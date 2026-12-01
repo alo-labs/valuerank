@@ -3014,3 +3014,9 @@ Asked on I64 Q1 whether future O71 admissions should be executed by the build fr
   - (Low) The O220 paragraph says which ranked populations grew.
   - (Low) "the seven other leaves keep their weights" now reads "six since O220".
 - The rest of the figures were verified correct by the reviewer (plan rows, fallbacks, separability, cost allocations, bars, excluded classes, admission counts, anchor movements, retained weight, agreement statistics).
+- Confirmation round on the folded sentences (Fable 5.2, medium effort): no Critical or High findings. Folded:
+  - (Medium) The cause given for the other excluded configurations was too strong. Vals' Code Migration board has no GPT-6.2 Sol, GPT-6.2 Astra or Gemini 4 Carbon row at any effort, and Claude Fable 5.2 was run below its top effort. The sentence now says the boards normally run the top effort and points to the logged searches.
+  - (Low) The O220 paragraph states the bar move once, adding that the two grown rankings' bars moved with their larger populations.
+  - (Low) The admission bullet says only the AI Coding Daily and common-leaf references grew.
+  - (Low) A code comment in `quality.py` now says six leaves outside software engineering.
+  Under O209 the targeted check of r239 is complete.

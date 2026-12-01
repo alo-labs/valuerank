@@ -46,7 +46,7 @@ class Leaf:
     source: str  # "aa" (AA-run) or "independent"
 
 
-# The seven leaves outside software engineering, shared by every ranking.
+# The six leaves outside software engineering (since O220), shared by every ranking.
 COMMON_LEAVES = (
     # O220 (2026-12-01): GDPval-AA (5) and AA-LCR (5) are excluded for now (AA stopped publishing both for the newest
     # models, which O213/O214 had left listed but unranked). Each domain keeps its share: GDPval-AA's 5 points are split
