@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "methodologyVersion": "3.2.0",
-  "anchorVersion": "v3-2026-11-26-a5-aicd",
+  "methodologyVersion": "3.3.0",
+  "anchorVersion": "v3-2026-11-26-a6-aicd",
   "frozenAt": "2026-11-26",
   "basketVersion": "SDLC basket v1",
   "mainWorkload": "9c122a3ecb672aae",
@@ -23,6 +23,9 @@
           "units": "USD per workload pass",
           "referenceIds": [
             "claude-opus-5-5-high",
+            "gemini-4-neon",
+            "gemini-4-neon-high",
+            "gemini-4-neon-medium",
             "gpt-6-astra-high",
             "gpt-6-luna",
             "gpt-6-luna-high",
@@ -34,10 +37,18 @@
             "gpt-6.1-terra",
             "gpt-6.1-terra-high",
             "gpt-6.1-terra-medium",
-            "gpt-6.1-terra-xhigh"
+            "gpt-6.1-terra-xhigh",
+            "gpt-6.2-astra-high",
+            "gpt-6.2-astra-medium",
+            "gpt-6.2-sol-high",
+            "gpt-6.2-sol-low",
+            "gpt-6.2-sol-medium"
           ],
           "referenceCosts": {
             "claude-opus-5-5-high": 2480.1275531297215,
+            "gemini-4-neon": 4518.996313753299,
+            "gemini-4-neon-high": 2729.365288133566,
+            "gemini-4-neon-medium": 1487.2619569008632,
             "gpt-6-astra-high": 2834.1008457247967,
             "gpt-6-luna": 112.83624696325522,
             "gpt-6-luna-high": 56.84404666658542,
@@ -49,10 +60,15 @@
             "gpt-6.1-terra": 688.2678341354039,
             "gpt-6.1-terra-high": 236.92003656268736,
             "gpt-6.1-terra-medium": 174.91112841117481,
-            "gpt-6.1-terra-xhigh": 330.42122570274984
+            "gpt-6.1-terra-xhigh": 330.42122570274984,
+            "gpt-6.2-astra-high": 1768.7919206227386,
+            "gpt-6.2-astra-medium": 1385.559975207443,
+            "gpt-6.2-sol-high": 484.8461404075612,
+            "gpt-6.2-sol-low": 216.877518411701,
+            "gpt-6.2-sol-medium": 376.6791553650894
           },
           "low": 18.261574215300808,
-          "high": 5668.201691449593,
+          "high": 9037.992627506597,
           "padding": 2.0
         },
         "plan": {
@@ -84,29 +100,29 @@
   "barReferences": [
     {
       "id": "bar:median-quality",
-      "level": 43.9525094379525,
-      "levelConfiguration": "gpt-6.1-sol-low",
-      "levelSd": 1.9723691692266585,
+      "level": 51.89599677582698,
+      "levelConfiguration": "gpt-6.1-sol-medium",
+      "levelSd": 2.0217755071777814,
       "rule": "lower-median displayed quality of the non-provisional cohort configurations at freeze (E192; headline bar)"
     },
     {
       "id": "bar:lower-quartile-quality",
-      "level": 32.99256194814045,
-      "levelConfiguration": "gpt-6-luna-xhigh",
-      "levelSd": 1.8977961256883247,
+      "level": 35.108282676171115,
+      "levelConfiguration": "gpt-6-luna",
+      "levelSd": 1.9703793386832922,
       "rule": "lower-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
     },
     {
       "id": "bar:upper-quartile-quality",
-      "level": 53.3843738333008,
-      "levelConfiguration": "gpt-6.1-sol-medium",
-      "levelSd": 1.994625526113457,
+      "level": 58.09238231608219,
+      "levelConfiguration": "gpt-6-astra-high",
+      "levelSd": 2.0169031100722914,
       "rule": "upper-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
     }
   ],
   "anchorPolicy": {
     "policyId": "complete-evidence-panel",
-    "version": 5,
+    "version": 6,
     "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
     "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions and API-cost fallbacks are scored on these anchors and flagged, and are outside the Plan clip gate",
     "minimumReferences": 2,
@@ -131,6 +147,9 @@
       "claude-haiku-5-5-high",
       "claude-haiku-5-5-medium",
       "claude-opus-5-5-high",
+      "gemini-4-neon",
+      "gemini-4-neon-high",
+      "gemini-4-neon-medium",
       "gpt-6-astra-high",
       "gpt-6-luna",
       "gpt-6-luna-high",
@@ -142,23 +161,28 @@
       "gpt-6.1-terra",
       "gpt-6.1-terra-high",
       "gpt-6.1-terra-medium",
-      "gpt-6.1-terra-xhigh"
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-astra-high",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gpt-6.2-sol-low",
+      "gpt-6.2-sol-medium"
     ],
     "bars": [
       {
         "id": "bar:median-quality",
-        "level": 43.9525094379525,
-        "levelConfiguration": "gpt-6.1-sol-low"
+        "level": 51.89599677582698,
+        "levelConfiguration": "gpt-6.1-sol-medium"
       },
       {
         "id": "bar:lower-quartile-quality",
-        "level": 32.99256194814045,
-        "levelConfiguration": "gpt-6-luna-xhigh"
+        "level": 35.108282676171115,
+        "levelConfiguration": "gpt-6-luna"
       },
       {
         "id": "bar:upper-quartile-quality",
-        "level": 53.3843738333008,
-        "levelConfiguration": "gpt-6.1-sol-medium"
+        "level": 58.09238231608219,
+        "levelConfiguration": "gpt-6-astra-high"
       }
     ]
   }

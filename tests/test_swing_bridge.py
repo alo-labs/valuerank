@@ -29,7 +29,7 @@ def test_replay_attributes_each_change_to_its_class_with_named_fields():
     previous = release(CONFIGURATIONS, docs, frozen)
     changed = copy.deepcopy(docs)
     pages = {item["model"]["slug"]: item["model"] for item in changed["snapshot"]["pages"]}
-    pages["b-max"]["gdpval"] = 2500.0  # a benchmark-record update
+    pages["b-max"]["hleDiamond"] = 0.9  # a benchmark-record update (a scored leaf; O220 retired GDPval-AA)
     for item in pages["a-max"]["intelligenceIndexEvaluations"]:
         item["costPerTask"] = 0.25  # token use
     pages["a-max"]["intelligenceIndexCost"].update(total=0.25 * sum(ALL_TASKS.values()), cacheRead=1.0)  # the Index total still reconciles
@@ -47,7 +47,7 @@ def test_replay_attributes_each_change_to_its_class_with_named_fields():
     assert b["api"]["steps"]["benchmarkRecord"] > 0 and b["plan"]["steps"]["planEvidence"] != 0
     assert sum(value for value in a["api"]["steps"].values()) == pytest.approx(a["api"]["swing"])
     assert set(a["api"]["orderDependence"]) == set(sb.ORDER)
-    assert "snapshot:pages[model.slug=b-max].model.gdpval" in result["changedFields"]["benchmarkRecord"]
+    assert "snapshot:pages[model.slug=b-max].model.hleDiamond" in result["changedFields"]["benchmarkRecord"]
     assert result["changedFields"]["planEvidence"] == ["planRoutes"] and "snapshot:pages[model.slug=c-max]" not in result["changedFields"]["cohort"]
     assert "configurations" in result["changedFields"]["cohort"]
     assert result["status"] == "passed" and result["held"] == [] and all(item["attributed"] for item in a.values())

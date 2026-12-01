@@ -7,42 +7,25 @@
   "selectedPage": "https://artificialanalysis.ai/models/gpt-6-2-sol-medium",
   "summary": {
     "rank": {
-      "api": null,
-      "plan": null
+      "api": 3,
+      "plan": 20
     },
     "overall": {
-      "api": null,
-      "plan": null
+      "api": 57.22324804037754,
+      "plan": 44.6809947415646
     },
-    "quality": null,
-    "qualityRank": null,
+    "quality": 59.22482310314438,
+    "qualityRank": 6,
     "coverage": {
-      "pct": 0.0,
-      "costAvailable": false,
-      "missing": [
-        "FrontierCode 2.0",
-        "Terminal-Bench 4.1 (AA run)",
-        "Bug Hunt Bench",
-        "Vibe Code Bench v1.1 (Vals)",
-        "Code Migration v1.1 (Vals)",
-        "LiveBench 2.0 Overall",
-        "GDPval-AA v2.1",
-        "GDP.pdf (AA)",
-        "AutomationBench-AA",
-        "AA-Omniscience v1.1",
-        "AA-LCR v1.1",
-        "HLE-Diamond",
-        "Terminal-Bench-Science 0.1",
-        "CritPt v2 (hard subset)"
-      ],
-      "provisional": null,
+      "pct": 100.0,
+      "costAvailable": true,
+      "missing": [],
+      "provisional": false,
       "provisionalReasons": []
     },
-    "grade": "missing",
-    "rankingEligible": false,
-    "exclusionReasons": [
-      "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no GDPval-AA v2.1, AA-LCR v1.1"
-    ],
+    "grade": "measured",
+    "rankingEligible": true,
+    "exclusionReasons": [],
     "flags": []
   },
   "dimensions": [
@@ -50,242 +33,419 @@
       "key": "frontierCode",
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
-      "weightPct": 11.25,
-      "value": null,
+      "weightPct": 15.75,
+      "value": 0.413984848484848,
       "decimals": 3,
       "unit": "AA score (0-1)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 41.3984848484848,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+      },
+      "observedAt": "2026-11-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
-    },
-    {
-      "key": "livebench2Overall",
-      "label": "LiveBench 2.0 Overall",
-      "category": "Software engineering",
-      "weightPct": 11.25,
-      "value": null,
-      "decimals": 1,
-      "unit": "LiveBench's weighted Overall of seven category scores (0-100)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
-      "evaluatedVariant": null,
-      "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "terminalBench",
       "label": "Terminal-Bench 4.1 (AA run)",
       "category": "Software engineering",
-      "weightPct": 8.25,
-      "value": null,
+      "weightPct": 12.75,
+      "value": 53.5353535353535,
       "decimals": 1,
       "unit": "% resolved",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
-      "evaluatedVariant": null,
+      "normalized": 53.5353535353535,
+      "source": {
+        "name": "Artificial Analysis Terminal-Bench 4.1 run (mini-SWE-agent)",
+        "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
+      },
+      "observedAt": "2026-11-26",
+      "evaluatedVariant": "mini-SWE-agent",
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "automationBench",
       "label": "AutomationBench-AA",
       "category": "Professional work",
-      "weightPct": 7.5,
-      "value": null,
+      "weightPct": 10.0,
+      "value": 0.7028139746749251,
       "decimals": 3,
       "unit": "AA score (0-1)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 70.28139746749251,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "url": "https://artificialanalysis.ai/evaluations/automationbench-aa"
+      },
+      "observedAt": "2026-11-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
+    },
+    {
+      "key": "bugHunt",
+      "label": "Bug Hunt Bench",
+      "category": "Software engineering",
+      "weightPct": 9.0,
+      "value": 95.0,
+      "decimals": 1,
+      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
+      "normalized": 68.24712643678161,
+      "source": {
+        "name": "Bug Hunt Bench published runs",
+        "url": "https://bughunt.productcompass.pm/"
+      },
+      "observedAt": "2026-11-25",
+      "evaluatedVariant": "GPT-6.2 Sol (medium effort) - mean of 3 / Codex CLI",
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "aiCodingDaily",
+      "label": "AI Coding Daily (excl. bug finding)",
+      "category": "Software engineering",
+      "weightPct": 7.5,
+      "value": 74.99,
+      "decimals": 1,
+      "unit": "points of 80",
+      "normalized": 93.73749999999998,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "url": "https://aicodingdaily.com/leaderboard"
+      },
+      "observedAt": "2026-11-26",
+      "evaluatedVariant": "GPT-6.2-Sol (Medium) / Codex CLI",
+      "note": null,
+      "grade": "measured"
     },
     {
       "key": "omniscience",
       "label": "AA-Omniscience v1.1",
       "category": "Reliability",
       "weightPct": 7.5,
-      "value": null,
+      "value": 34.2,
       "decimals": 1,
       "unit": "AA Omniscience Index (-100 to 100)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 67.1,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "url": "https://artificialanalysis.ai/evaluations/omniscience"
+      },
+      "observedAt": "2026-11-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
-    },
-    {
-      "key": "bugHunt",
-      "label": "Bug Hunt Bench",
-      "category": "Software engineering",
-      "weightPct": 6.0,
-      "value": null,
-      "decimals": 1,
-      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
-      "evaluatedVariant": null,
-      "note": null,
-      "grade": "missing"
-    },
-    {
-      "key": "codeMigration",
-      "label": "Code Migration v1.1 (Vals)",
-      "category": "Software engineering",
-      "weightPct": 4.5,
-      "value": null,
-      "decimals": 1,
-      "unit": "% of hidden tests passed",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
-      "evaluatedVariant": null,
-      "note": null,
-      "grade": "missing"
-    },
-    {
-      "key": "vibeCode",
-      "label": "Vibe Code Bench v1.1 (Vals)",
-      "category": "Software engineering",
-      "weightPct": 3.75,
-      "value": null,
-      "decimals": 1,
-      "unit": "% of test workflows passed",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
-      "evaluatedVariant": null,
-      "note": null,
-      "grade": "missing"
-    },
-    {
-      "key": "gdpval",
-      "label": "GDPval-AA v2.1",
-      "category": "Professional work",
-      "weightPct": 3.75,
-      "value": null,
-      "decimals": 1,
-      "unit": "Elo",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
-      "evaluatedVariant": null,
-      "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "gdpPdf",
       "label": "GDP.pdf (AA)",
       "category": "Professional work",
-      "weightPct": 3.75,
-      "value": null,
+      "weightPct": 5.0,
+      "value": 0.292,
       "decimals": 3,
       "unit": "share of tasks fully passed (0-1)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 29.2,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "url": "https://artificialanalysis.ai/evaluations/gdp-pdf"
+      },
+      "observedAt": "2026-11-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
-    },
-    {
-      "key": "lcr",
-      "label": "AA-LCR v1.1",
-      "category": "Knowledge and science",
-      "weightPct": 3.75,
-      "value": null,
-      "decimals": 3,
-      "unit": "accuracy (0-1)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
-      "evaluatedVariant": null,
-      "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "hle",
       "label": "HLE-Diamond",
       "category": "Knowledge and science",
-      "weightPct": 1.25,
-      "value": null,
+      "weightPct": 2.5,
+      "value": 0.507,
       "decimals": 3,
       "unit": "accuracy (0-1)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 50.7,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "url": "https://artificialanalysis.ai/evaluations/hle-diamond"
+      },
+      "observedAt": "2026-11-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "tbScience",
       "label": "Terminal-Bench-Science 0.1",
       "category": "Knowledge and science",
-      "weightPct": 1.25,
-      "value": null,
+      "weightPct": 2.5,
+      "value": 0.604761904761905,
       "decimals": 3,
       "unit": "% resolved (0-1)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 60.476190476190496,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "url": "https://artificialanalysis.ai/evaluations/terminal-bench-science"
+      },
+      "observedAt": "2026-11-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "critpt",
       "label": "CritPt v2 (hard subset)",
       "category": "Knowledge and science",
-      "weightPct": 1.25,
-      "value": null,
+      "weightPct": 2.5,
+      "value": 0.64,
       "decimals": 3,
       "unit": "score (0-1)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 64.0,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "url": "https://artificialanalysis.ai/evaluations/critpt-v2"
+      },
+      "observedAt": "2026-11-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     }
   ],
   "cost": {
-    "apiUsd": null,
-    "planUsd": null,
-    "fallback": null,
+    "apiUsd": 376.6791553650894,
+    "planUsd": 376.6791553650894,
+    "fallback": "api",
     "route": null,
-    "subset": null,
+    "subset": false,
     "partialComponents": [],
-    "workload": null,
-    "planFlags": [],
+    "workload": "9c122a3ecb672aae",
+    "planFlags": [
+      "API-cost fallback: no admitted Plan route",
+      "cross-estimand ordering not identified"
+    ],
     "costScore": {
-      "api": null,
-      "plan": null
+      "api": 51.21852285207704,
+      "plan": 1.0495096568252638
     },
-    "components": [],
+    "components": [
+      {
+        "key": "coding-agent-index",
+        "label": "Coding Agent Index",
+        "costUsd": 184.11521459441812,
+        "completeness": "confirmed-complete",
+        "source": "AA Coding Agent Index v2.1 cost to run (mean API cost per task) x 322 tasks",
+        "agent": "Codex",
+        "admitted": false
+      },
+      {
+        "key": "aa-briefcase",
+        "label": "AA-Briefcase",
+        "costUsd": 47.753442407543545,
+        "completeness": "confirmed-complete",
+        "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
+        "agent": null,
+        "admitted": true
+      },
+      {
+        "key": "gdp-pdf",
+        "label": "GDP.pdf",
+        "costUsd": 33.44426,
+        "completeness": "confirmed-complete",
+        "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
+        "agent": null,
+        "admitted": true
+      },
+      {
+        "key": "automationbench-aa",
+        "label": "AutomationBench-AA",
+        "costUsd": 118.24541316277131,
+        "completeness": "confirmed-complete",
+        "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
+        "agent": null,
+        "admitted": true
+      },
+      {
+        "key": "terminalbench-4-1",
+        "label": "Terminal-Bench 4.1 (AA Index run)",
+        "costUsd": 44.71425445193143,
+        "completeness": "confirmed-complete",
+        "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
+        "agent": null,
+        "admitted": true
+      },
+      {
+        "key": "frontiercode-2-0",
+        "label": "FrontierCode 2.0",
+        "costUsd": 60.42169474429192,
+        "completeness": "confirmed-complete",
+        "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
+        "agent": null,
+        "admitted": true
+      },
+      {
+        "key": "terminal-bench-science",
+        "label": "Terminal-Bench-Science",
+        "costUsd": 72.10009059855119,
+        "completeness": "confirmed-complete",
+        "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
+        "agent": null,
+        "admitted": true
+      }
+    ],
     "aaCostCaveat": null,
-    "selectionReason": null,
+    "selectionReason": "no eligible route",
     "planAmount": null
   },
   "plans": [],
   "scenarios": {
     "status": "current",
-    "api": [],
-    "plan": []
+    "api": [
+      {
+        "stratum": "S0",
+        "kernel": "primary",
+        "targetProfile": "published-record reporting precision",
+        "unevaluable": null,
+        "top1": 0.0,
+        "top3": 1.0,
+        "frontier": 1.0
+      },
+      {
+        "stratum": "S1",
+        "kernel": "primary",
+        "targetProfile": "published-record reporting precision + conventional identification of missing leaves",
+        "unevaluable": null,
+        "top1": 0.0,
+        "top3": 1.0,
+        "frontier": 1.0
+      },
+      {
+        "stratum": "S2",
+        "kernel": "primary",
+        "targetProfile": "published-record reporting precision + conventional identification of missing leaves + weight-specification stress",
+        "unevaluable": null,
+        "top1": 0.1085,
+        "top3": 1.0,
+        "frontier": 1.0
+      },
+      {
+        "stratum": "S1",
+        "kernel": "endpoint-heavy",
+        "targetProfile": "published-record reporting precision + conventional identification of missing leaves",
+        "unevaluable": null,
+        "top1": 0.0,
+        "top3": 1.0,
+        "frontier": 1.0
+      },
+      {
+        "stratum": "S1M",
+        "kernel": "primary",
+        "targetProfile": "published-record reporting precision + conventional identification of missing leaves + conventional range sensitivity inside published 95% confidence intervals (no tail model)",
+        "unevaluable": null,
+        "top1": 0.0,
+        "top3": 1.0,
+        "frontier": 1.0
+      },
+      {
+        "stratum": "S1T",
+        "kernel": "primary",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "unevaluable": null,
+        "top1": 0.2693,
+        "top3": 0.7983,
+        "frontier": 0.9957
+      },
+      {
+        "stratum": "S1T",
+        "kernel": "recentred",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "unevaluable": null,
+        "top1": 0.2709,
+        "top3": 0.8183,
+        "frontier": 0.9961
+      }
+    ],
+    "plan": [
+      {
+        "stratum": "S0",
+        "kernel": "primary",
+        "targetProfile": "published-record reporting precision",
+        "unevaluable": null,
+        "top1": 0.0,
+        "top3": 0.0,
+        "frontier": 1.0
+      },
+      {
+        "stratum": "S1",
+        "kernel": "primary",
+        "targetProfile": "published-record reporting precision + conventional identification of missing leaves",
+        "unevaluable": null,
+        "top1": 0.0,
+        "top3": 0.0,
+        "frontier": 1.0
+      },
+      {
+        "stratum": "S2",
+        "kernel": "primary",
+        "targetProfile": "published-record reporting precision + conventional identification of missing leaves + weight-specification stress",
+        "unevaluable": null,
+        "top1": 0.0,
+        "top3": 0.0,
+        "frontier": 0.9823
+      },
+      {
+        "stratum": "S1",
+        "kernel": "endpoint-heavy",
+        "targetProfile": "published-record reporting precision + conventional identification of missing leaves",
+        "unevaluable": null,
+        "top1": 0.0,
+        "top3": 0.0,
+        "frontier": 1.0
+      },
+      {
+        "stratum": "S1M",
+        "kernel": "primary",
+        "targetProfile": "published-record reporting precision + conventional identification of missing leaves + conventional range sensitivity inside published 95% confidence intervals (no tail model)",
+        "unevaluable": null,
+        "top1": 0.0,
+        "top3": 0.0,
+        "frontier": 1.0
+      },
+      {
+        "stratum": "S1T",
+        "kernel": "primary",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "unevaluable": null,
+        "top1": 0.0,
+        "top3": 0.0,
+        "frontier": 0.6322
+      },
+      {
+        "stratum": "S1T",
+        "kernel": "recentred",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "unevaluable": null,
+        "top1": 0.0,
+        "top3": 0.0,
+        "frontier": 0.6479
+      }
+    ]
   },
   "intervals": {
-    "api": null,
+    "api": {
+      "definite": "certified",
+      "possible": "certified"
+    },
     "plan": null
   },
-  "history": [],
+  "history": [
+    {
+      "version": "v3.3.0",
+      "date": "2026-12-01",
+      "rank": {
+        "api": 3,
+        "plan": 20
+      }
+    }
+  ],
   "frontier": {
     "onAaFrontier": true,
     "aaFrontierNote": "On the observed Artificial Analysis Intelligence Index versus total cost frontier as GPT-6.2 Sol (medium).",
@@ -299,7 +459,7 @@
       "track": "max",
       "label": "Max-effort ranking",
       "href": "/rankings/",
-      "shown": true,
+      "shown": false,
       "rankingEligible": false,
       "rank": {
         "api": null,
@@ -314,15 +474,15 @@
       "track": "aicd",
       "label": "AI Coding Daily ranking",
       "href": "/rankings/ai-coding-daily/",
-      "shown": false,
-      "rankingEligible": false,
+      "shown": true,
+      "rankingEligible": true,
       "rank": {
-        "api": null,
-        "plan": null
+        "api": 3,
+        "plan": 20
       },
       "overall": {
-        "api": null,
-        "plan": null
+        "api": 57.22324804037754,
+        "plan": 44.6809947415646
       }
     },
     {
@@ -330,14 +490,14 @@
       "label": "Common-leaf ranking (diagnostic)",
       "href": "/rankings/common-leaves/",
       "shown": false,
-      "rankingEligible": false,
+      "rankingEligible": true,
       "rank": {
-        "api": null,
-        "plan": null
+        "api": 8,
+        "plan": 30
       },
       "overall": {
-        "api": null,
-        "plan": null
+        "api": 52.44907683132391,
+        "plan": 44.73174036412728
       }
     }
   ]

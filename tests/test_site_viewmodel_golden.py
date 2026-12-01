@@ -107,7 +107,7 @@ def test_rankings_header_and_bases(bundle, scores, v3):
     rankings = bundle.rankings
     assert rankings["version"] == VERSION and rankings["publishDate"] == DATE
     assert rankings["observedAt"] == scores["observedAt"] and rankings["defaultBasis"] == "plan"
-    assert rankings["methodologyVersion"] == v3["methodologyVersion"] == "3.2.0" and rankings["basketVersion"] == "SDLC basket v1"
+    assert rankings["methodologyVersion"] == v3["methodologyVersion"] == "3.3.0" and rankings["basketVersion"] == "SDLC basket v1"
     assert {basis: rankings["bases"][basis]["costUnit"] for basis in ("api", "plan")} == {"api": "USD per basket run", "plan": "USD per basket run"}
     assert rankings["costWeightPct"] == 25.0
     assert set(rankings["categories"]) == {"cost", "code", "prod", "rely", "intel"}
@@ -147,10 +147,11 @@ def test_roster_has_45_models_with_the_5_max_effort_rows_ranked_first(bundle, v3
     # O53: the reason names what each ranking lacks.
     mimo = by_slug(bundle.rankings)["mimo-v2-6-flash"]
     assert not mimo["rankingEligible"] and "(O36, O53): Max-effort ranking: no Bug Hunt Bench" in mimo["exclusionReasons"][-1]
-    # Gemini 4 Carbon now has a matched Bug Hunt run (data/scores.json models[gemini-4-carbon].bugHunt) but no AA-LCR.
+    # Gemini 4 Carbon has a matched Bug Hunt run (data/scores.json models[gemini-4-carbon].bugHunt); since O220 AA-LCR is no
+    # leaf, so it lacks only each leading ranking's own board (and is ranked in the common-leaf ranking).
     carbon = by_slug(bundle.rankings)["gemini-4-carbon"]
-    assert not carbon["rankingEligible"] and "(O36, O53): Max-effort ranking: no Code Migration v1.1 (Vals), AA-LCR v1.1" in carbon["exclusionReasons"][-1]
-    assert carbon["exclusionReasons"][-1].endswith("AI Coding Daily ranking: no AI Coding Daily (excl. bug finding), AA-LCR v1.1")
+    assert not carbon["rankingEligible"] and "(O36, O53): Max-effort ranking: no Code Migration v1.1 (Vals)" in carbon["exclusionReasons"][-1]
+    assert carbon["exclusionReasons"][-1].endswith("AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)") and "AA-LCR" not in carbon["exclusionReasons"][-1]
     # O140: MiMo-V2.6-Flash is matched on AI Coding Daily, so only Bug Hunt is missing there.
     assert by_slug(bundle.rankings)["mimo-v2-6-flash"]["exclusionReasons"][-1].endswith("AI Coding Daily ranking: no Bug Hunt Bench")
     # O51: every cohort configuration has an AA cost today, so no ranked row lacks a value score.
@@ -393,7 +394,7 @@ def test_tb4_document(bundle, data, synthetic):
 
 def test_changelog_document(bundle):
     versions = bundle.changelog["versions"]
-    assert versions[0]["version"] == VERSION and versions[0]["models"] == 5 and versions[0]["dimensions"] == len(bundle.rankings["dimensions"]) == 15
+    assert versions[0]["version"] == VERSION and versions[0]["models"] == 5 and versions[0]["dimensions"] == len(bundle.rankings["dimensions"]) == 13
     assert versions[-1]["version"] == "v1.5.0" and versions[-1]["rankChanges"] == []
 
 
@@ -402,8 +403,8 @@ def test_changelog_document(bundle):
 
 def test_index_page(bundle):
     page = viewmodel.index_page(bundle)
-    assert page["headline"]["api"] == "GPT-6.1 Sol (max) leads the API ranking at 60.6; GPT-6 Astra (max) leads on quality."
-    assert page["headline"]["plan"] == "GPT-6.1 Sol (max) leads the Plan ranking at 66.9; GPT-6 Astra (max) leads on quality."
+    assert page["headline"]["api"] == "GPT-6.1 Sol (max) leads the API ranking at 59.8; GPT-6 Astra (max) leads on quality."
+    assert page["headline"]["plan"] == "GPT-6.1 Sol (max) leads the Plan ranking at 66.0; GPT-6 Astra (max) leads on quality."
     assert page["picks"] == bundle.rankings["picks"] and page["rankingsJson"] is bundle.rankings
     assert len(page["models"]) == 5 and page["dimensions"] == bundle.rankings["dimensions"]
     assert len(page["chart"]["api"]) == len(page["chart"]["plan"]) == 5  # a row without a cost has no point and set(page["chart"]["plan"][0]) == {"slug", "name", "x", "y", "pareto", "costLabel"}
@@ -443,7 +444,7 @@ def test_benchmark_pages_wrap_their_documents(bundle):
 def test_methodology_page(bundle, v3):
     page = viewmodel.methodology_page(bundle)
     method = page["method"]
-    assert method["costLabel"].startswith("contestant-model API token cost") and method["barLevel"] == "quality 64.3 (the displayed quality of Claude Opus 5.5 (max) at freeze)"
+    assert method["costLabel"].startswith("contestant-model API token cost") and method["barLevel"] == "quality 62.7 (the displayed quality of Claude Opus 5.5 (max) at freeze)"
     assert method["anchors"]["api"]["low"] == v3["workloads"][v3["mainWorkload"]]["anchors"]["api"]["low"]
     assert method["streamDescriptions"]["S0"] == "published-record reporting precision" and method["notQuantified"]
     example = page["workedExample"]
@@ -500,7 +501,7 @@ def test_the_ai_coding_daily_ranking_is_a_bundle_of_its_own(bundle, scores):
     assert rankings["track"] == {"key": "aicd", "label": "AI Coding Daily ranking", "href": "/rankings/ai-coding-daily/"}
     assert bundle.rankings["track"]["key"] == "max" and set(bundle.extras["tracks"]) == {"aicd", "common"}
     ranked = {m["slug"] for m in rankings["models"] if m["rankingEligible"]}
-    assert len(ranked) == len(scores["v3Tracks"]["aicd"]["rows"]) == 15
+    assert len(ranked) == len(scores["v3Tracks"]["aicd"]["rows"]) == 23  # O220: 15 before GDPval-AA and AA-LCR left
     assert "aiCodingDaily" in {d["key"] for d in rankings["dimensions"]} and "vibeCode" not in {d["key"] for d in rankings["dimensions"]}
     # A configuration ranked only there takes its model page from that ranking, and every page lists both rankings.
     opus_high = bundle.models["claude-opus-5-5-high"]

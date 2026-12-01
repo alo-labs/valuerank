@@ -156,27 +156,29 @@ def test_readme_states_what_the_interval_outputs_support(emitted):
     api_sentence = next(line for line in readme.splitlines() if line.startswith("- API basis, main workload"))
     assert "is GPT-6.1 Sol (max), GPT-6 Astra (max), GPT-6 Luna (max); the possible frontier adds none. Cheapest at or above" in api_sentence
     assert "Not evaluable" not in api_sentence
-    # E192: the bars are quality levels (the O34 ladder over the 5 ranked rows: 63.9 Sonnet, 64.3 Opus, 64.3 Sol), so each output
+    # E192: the bars are quality levels (the O34 ladder over the 5 ranked rows at the O220 weights: 62.0 Sonnet, 62.7 Opus,
+    # 63.2 Sol), so each output
     # compares alternatives instead of returning the bar setter. O187: with 5 rows the like-for-like workload cross-check
     # panel is below its 8-row floor (diagnostics.workloadCrossCheck n 5, minRows 8), so every bar's label is withheld.
     withheld = ("labels withheld: the ranking's like-for-like workload cost check (basket cost against Terminal-Bench cost per attempted task) "
                 "cannot be computed (a panel below the 8-row floor or no rank variation), so no label is cleared by it (O187).")
-    assert api_sentence.count(f"Cheapest at or above quality 64.3: {withheld}") == 2
-    assert api_sentence.count(f"Cheapest at or above quality 63.9: {withheld}") == 1
+    assert api_sentence.count(f"Cheapest at or above quality 62.7: {withheld}") == 1
+    assert api_sentence.count(f"Cheapest at or above quality 62.0: {withheld}") == 1
+    assert api_sentence.count(f"Cheapest at or above quality 63.2: {withheld}") == 1
     assert "(confirmed)" not in api_sentence and "Bar comparison" not in api_sentence
     # E196: the nominal cost weight is printed with cost's share of the variance in value
-    # (costInfluence.{api,plan}.commonWorkload.varianceAllocation.cost = 0.643 and 0.207).
-    assert "value is a 25% cost score (nominal weight; 64% of API and 21% of Plan value variance)" in readme
-    assert ("That weight is nominal: on the current panel cost accounts for 64% of the variance in API value and 21% in Plan value, "
-            "because cost scores spread more than quality scores on the API basis and less on the other") in readme
+    # (costInfluence.{api,plan}.commonWorkload.varianceAllocation.cost = 0.326 and 0.047 since O220).
+    assert "value is a 25% cost score (nominal weight; 33% of API and 5% of Plan value variance)" in readme
+    assert ("That weight is nominal: on the current panel cost accounts for 33% of the variance in API value and 5% in Plan value, "
+            "because quality scores spread more than cost scores") in readme
     assert "Plan basis: interval outputs not evaluated (no row has FullCost and an identified M_W (E61/E67))." in readme
     assert "so the Plan ranking is labelled exploratory" in readme
-    assert "GPT-6.1 Sol (max) leads the Plan ranking at 66.9; GPT-6.1 Sol (max) leads the API ranking at 60.6; GPT-6 Astra (max) leads on quality." in readme
+    assert "GPT-6.1 Sol (max) leads the Plan ranking at 66.0; GPT-6.1 Sol (max) leads the API ranking at 59.8; GPT-6 Astra (max) leads on quality." in readme
     # The quality rank covers every cohort row with quality evidence, a cost-less one included (its quality is shown).
     # E203: the displayed record on the headline scale, beside the interval claims (displayedCheapest.api.bars).
-    assert ("- API basis, displayed record (not a claim; E203): cheapest at or above quality 64.3: GPT-6.1 Sol (max) ($1,435.80 per basket run; 3 reach it); "
-            "at or above quality 63.9: GPT-6.1 Sol (max) ($1,435.80 per basket run; 4 reach it); "
-            "at or above quality 64.3: GPT-6.1 Sol (max) ($1,435.80 per basket run; 2 reach it).") in readme
+    assert ("- API basis, displayed record (not a claim; E203): cheapest at or above quality 62.7: GPT-6.1 Sol (max) ($1,435.80 per basket run; 3 reach it); "
+            "at or above quality 62.0: GPT-6.1 Sol (max) ($1,435.80 per basket run; 4 reach it); "
+            "at or above quality 63.2: GPT-6.1 Sol (max) ($1,435.80 per basket run; 2 reach it).") in readme
     # O143: cheaper same-family efforts on AA's chart that the ranking could not evaluate are named beside the displayed record.
     assert ("- API basis, cheaper same-family efforts on AA's chart that this ranking could not evaluate (O143, E201c): below GPT-6.1 Sol (max): "
             "GPT-6.1 Sol (xhigh), GPT-6.1 Sol (high), GPT-6.1 Sol (medium), GPT-6.1 Sol (low).") in readme
@@ -190,7 +192,7 @@ def test_readme_states_what_the_interval_outputs_support(emitted):
             "AA-Briefcase, which has no quality leaf, makes up 15%; the Coding Agent Index's SWE-Atlas QnA (124 of its 322 tasks) has no quality leaf either") in readme
     # Reviewer 79 (E299): the O145 retained rows leave the frontier-only population (5 ranked, 3 retained: GPT-6 Astra, Claude
     # Sonnet 5.5, GPT-6 Luna), leaving GPT-6.1 Sol (max) and Claude Opus 5.5 (max) (diagnostics.frontierAnchors.bar).
-    assert ("- **Frontier-families bar (E199, sensitivity; the frozen bar stays primary):** quality 64.3 over 2 configurations; cheapest at or above it on the "
+    assert ("- **Frontier-families bar (E199, sensitivity; the frozen bar stays primary):** quality 62.7 over 2 configurations; cheapest at or above it on the "
             "API main workload: GPT-6.1 Sol (max) (confirmed) (compares 3 configurations that can qualify).") in (emitted / "scores.md").read_text()
     assert "FrontierCode 2.0 and Terminal-Bench-Science once at API rates" in readme
 
@@ -199,9 +201,9 @@ def test_methodology_leaf_weights_fill_the_quality_share(emitted):
     text = (emitted / "methodology.md").read_text()
     rows = [cells(row) for row in table_rows(text, "| Leaf | Group | Weight, max-effort ranking | Weight, AI Coding Daily ranking")]
     # O53-O55: every leaf of either ranking, with a dash where a ranking does not use it; each column fills 100% of quality.
-    # 15 leaves since the GDP.pdf leaf (gdpPdf, 5%, O210) joined GDPval-AA (now 5%) in general professional work.
-    assert len(rows) == 15
-    assert any(row[0].startswith("[GDP.pdf (AA)]") and row[2:5] == ["5.00%", "5.00%", "5.00%"] for row in rows)
+    # 13 leaves since O220 excluded GDPval-AA and AA-LCR; GDP.pdf takes 20/3% of general professional work.
+    assert len(rows) == 13
+    assert any(row[0].startswith("[GDP.pdf (AA)]") and row[2:5] == ["6.67%", "6.67%", "6.67%"] for row in rows)
     for column in (2, 3, 4):
         assert sum(float(row[column].rstrip("%")) for row in rows if row[column] != "—") == pytest.approx(100.0, abs=0.05)
     assert "Value on a basis = **25%** × cost score + **75%** × quality score" in text
@@ -214,13 +216,14 @@ def test_methodology_leaf_weights_fill_the_quality_share(emitted):
     assert ("- Left the frontier and near gap at this release, kept one more release (O145) (3): GPT-6 Astra (max), "
             "Claude Sonnet 5.5 (max), GPT-6 Luna (max)") in cohort
     # O36/O38: configurations still missing a benchmark after the logged search are listed with the gap, not ranked; O53 names
-    # those the AI Coding Daily ranking ranks (14 listed here plus GPT-6 Luna (max) make its 15 rows).
+    # those the AI Coding Daily ranking ranks (22 listed here plus GPT-6 Luna (max) make its 23 rows since O220).
     assert ("40 more cohort configurations are listed, not ranked, because a quality benchmark is still missing after an exhaustive search logged within 7 days "
-            "of the cutoff (O36; a required frontier family is listed the same way, O38): GPT-6.1 Sol (high) (no Vibe Code Bench v1.1 (Vals), "
-            "Code Migration v1.1 (Vals), LiveBench 2.0 Overall); GPT-6.1 Terra (max) (no Code Migration v1.1 (Vals));") in cohort
+            "of the cutoff (O36; a required frontier family is listed the same way, O38): GPT-6.2 Astra (high) (no Vibe Code Bench v1.1 (Vals), "
+            "Code Migration v1.1 (Vals), LiveBench 2.0 Overall); Gemini 4 Neon (high) (no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), "
+            "LiveBench 2.0 Overall); Gemini 4 Neon (xhigh) (no Code Migration v1.1 (Vals));") in cohort
     assert "MiMo-V2.6-Flash (no Bug Hunt Bench, LiveBench 2.0 Overall)" in cohort
-    assert "GPT-6.2 Sol (max) (no Code Migration v1.1 (Vals), GDPval-AA v2.1, AA-LCR v1.1)" in cohort
-    assert "Of these, 14 are ranked in the AI Coding Daily ranking (O53): GPT-6.1 Sol (high), GPT-6.1 Terra (max), GPT-6.1 Sol (medium)," in cohort
+    assert "GPT-6.2 Sol (max) (no Code Migration v1.1 (Vals));" in cohort and "GDPval-AA" not in cohort and "AA-LCR" not in cohort
+    assert "Of these, 22 are ranked in the AI Coding Daily ranking (O53): GPT-6.2 Astra (high), Gemini 4 Neon (high), Gemini 4 Neon (xhigh)," in cohort
     # The v5 cohort is the whole 45-configuration roster (5 ranked + 40 listed), so no roster model is left outside it;
     # any "remaining roster models" sentence must count none.
     remaining = re.search(r"The remaining (\d+) roster models? (?:is|are) not ranked", cohort)
@@ -248,7 +251,7 @@ def test_scores_md_ranking_matches_scores_json(emitted):
     assert "| $1,178 per month: assumed API-equivalent consumption (owner-named transfer) from claude-pro-opus55-semianalysis |" in text
     assert "| GPT-6.1 Sol (max) | ChatGPT Pro 500 $500 · GPT-6.1 Sol (10.772×, measured) | $5,386 per month: measured-workload capacity |" in text
     # The kernel checks are all met for the headline bar's candidate, but O187 withholds the label (cross-check panel of 5 < 8).
-    assert ("| quality 64.3 | GPT-6.1 Sol (max) | labels withheld: the ranking's like-for-like workload cost check (basket cost against Terminal-Bench "
+    assert ("| quality 62.7 | GPT-6.1 Sol (max) | labels withheld: the ranking's like-for-like workload cost check (basket cost against Terminal-Bench "
             "cost per attempted task) cannot be computed (a panel below the 8-row floor or no rank variation), so no label is cleared by it (O187) "
             "| 100.0% to 100.0% | UU met, UH met, HU met, HH met | no |") in text
 
@@ -365,10 +368,10 @@ def test_plan_interval_outputs_and_unconfirmed_bars_are_described(repo_copy, pin
     readme = (repo_copy / "README.md").read_text()
     plan_sentence = next(line for line in readme.splitlines() if line.startswith("- Plan basis, main workload"))
     assert "Not evaluable" not in plan_sentence
-    # The headline bar is the lower-median quality, 64.3 (Claude Opus 5.5 (max)'s 64.32), comparing 3 configurations.
-    assert "Cheapest at or above quality 64.3: not unique; possibly GPT-6 Luna (max), GPT-6.1 Sol (max)." in plan_sentence
-    assert "Cheapest at or above quality 64.3: unresolved." in plan_sentence
-    assert "Cheapest at or above quality 64.3: GPT-6 Astra (max) (confirmed). (Bar comparison: compares 3 configurations that can qualify.)" in plan_sentence
+    # The headline bar is the lower-median quality, 62.7 (Claude Opus 5.5 (max)'s 62.67 at the O220 weights), comparing 3 configurations.
+    assert "Cheapest at or above quality 62.7: not unique; possibly GPT-6 Luna (max), GPT-6.1 Sol (max)." in plan_sentence
+    assert "Cheapest at or above quality 62.7: unresolved." in plan_sentence
+    assert "Cheapest at or above quality 62.7: GPT-6 Astra (max) (confirmed). (Bar comparison: compares 3 configurations that can qualify.)" in plan_sentence
     # Reviewer 72 (O63): the labelled rows' safety-refusal flags follow the labels (rows[].agentSafety: 966 attempts this release).
     assert "GPT-6.1 Sol (max) (15 blocked and 0 fallback attempts of 966)." in plan_sentence
     # O182: under uncertain agreement the labels are issued and carry the cross-check warning.

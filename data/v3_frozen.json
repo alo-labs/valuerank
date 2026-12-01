@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "methodologyVersion": "3.2.0",
-  "anchorVersion": "v3-2026-11-26-a5",
+  "methodologyVersion": "3.3.0",
+  "anchorVersion": "v3-2026-11-26-a6",
   "frozenAt": "2026-11-26",
   "basketVersion": "SDLC basket v1",
   "mainWorkload": "2774ca1a24867d8c",
@@ -65,29 +65,29 @@
   "barReferences": [
     {
       "id": "bar:median-quality",
-      "level": 64.31852033742345,
+      "level": 62.673261697762456,
       "levelConfiguration": "claude-opus-5-5",
-      "levelSd": 1.2978841152438967,
+      "levelSd": 1.3377455452150302,
       "rule": "lower-median displayed quality of the non-provisional cohort configurations at freeze (E192; headline bar)"
     },
     {
       "id": "bar:lower-quartile-quality",
-      "level": 63.9203449199042,
+      "level": 62.025311184857756,
       "levelConfiguration": "claude-sonnet-5-5",
-      "levelSd": 1.328525770273772,
+      "levelSd": 1.3679811194678182,
       "rule": "lower-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
     },
     {
       "id": "bar:upper-quartile-quality",
-      "level": 64.34855482940519,
+      "level": 63.21564042512522,
       "levelConfiguration": "gpt-6.1-sol",
-      "levelSd": 1.3739452723989327,
+      "levelSd": 1.4126197762860773,
       "rule": "upper-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
     }
   ],
   "anchorPolicy": {
     "policyId": "complete-evidence-panel",
-    "version": 5,
+    "version": 6,
     "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
     "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions and API-cost fallbacks are scored on these anchors and flagged, and are outside the Plan clip gate",
     "minimumReferences": 2,
@@ -118,17 +118,17 @@
     "bars": [
       {
         "id": "bar:median-quality",
-        "level": 64.31852033742345,
+        "level": 62.673261697762456,
         "levelConfiguration": "claude-opus-5-5"
       },
       {
         "id": "bar:lower-quartile-quality",
-        "level": 63.9203449199042,
+        "level": 62.025311184857756,
         "levelConfiguration": "claude-sonnet-5-5"
       },
       {
         "id": "bar:upper-quartile-quality",
-        "level": 64.34855482940519,
+        "level": 63.21564042512522,
         "levelConfiguration": "gpt-6.1-sol"
       }
     ]

@@ -4,10 +4,10 @@
     "label": "Max-effort ranking",
     "href": "/rankings/"
   },
-  "version": "v3.2.0",
-  "publishDate": "November 27, 2026",
+  "version": "v3.3.0",
+  "publishDate": "December 1, 2026",
   "observedAt": "2026-11-26T14:00:00Z",
-  "methodologyVersion": "3.2.0",
+  "methodologyVersion": "3.3.0",
   "basketVersion": "SDLC basket v1",
   "bases": {
     "api": {
@@ -214,22 +214,12 @@
       "sourceUrl": "https://livebench.ai/new"
     },
     {
-      "key": "gdpval",
-      "label": "GDPval-AA v2.1",
-      "fullLabel": "GDPval-AA v2.1",
-      "category": "prod",
-      "weightPct": 3.75,
-      "priority": 5.0,
-      "higherBetter": true,
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa"
-    },
-    {
       "key": "gdpPdf",
       "label": "GDP.pdf (AA)",
       "fullLabel": "GDP.pdf (AA)",
       "category": "prod",
-      "weightPct": 3.75,
-      "priority": 5.0,
+      "weightPct": 5.0,
+      "priority": 6.666666666666667,
       "higherBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/evaluations/gdp-pdf"
     },
@@ -238,8 +228,8 @@
       "label": "AutomationBench-AA",
       "fullLabel": "AutomationBench-AA",
       "category": "prod",
-      "weightPct": 7.5,
-      "priority": 10.0,
+      "weightPct": 10.0,
+      "priority": 13.333333333333334,
       "higherBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/evaluations/automationbench-aa"
     },
@@ -254,22 +244,12 @@
       "sourceUrl": "https://artificialanalysis.ai/evaluations/omniscience"
     },
     {
-      "key": "lcr",
-      "label": "AA-LCR v1.1",
-      "fullLabel": "AA-LCR v1.1",
-      "category": "intel",
-      "weightPct": 3.75,
-      "priority": 5.0,
-      "higherBetter": true,
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning"
-    },
-    {
       "key": "hle",
       "label": "HLE-Diamond",
       "fullLabel": "HLE-Diamond",
       "category": "intel",
-      "weightPct": 1.25,
-      "priority": 1.6666666666666667,
+      "weightPct": 2.5,
+      "priority": 3.3333333333333335,
       "higherBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/evaluations/hle-diamond"
     },
@@ -278,8 +258,8 @@
       "label": "Terminal-Bench-Science 0.1",
       "fullLabel": "Terminal-Bench-Science 0.1",
       "category": "intel",
-      "weightPct": 1.25,
-      "priority": 1.6666666666666667,
+      "weightPct": 2.5,
+      "priority": 3.3333333333333335,
       "higherBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/evaluations/terminal-bench-science"
     },
@@ -288,8 +268,8 @@
       "label": "CritPt v2 (hard subset)",
       "fullLabel": "CritPt v2 (hard subset)",
       "category": "intel",
-      "weightPct": 1.25,
-      "priority": 1.6666666666666667,
+      "weightPct": 2.5,
+      "priority": 3.3333333333333335,
       "higherBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/evaluations/critpt-v2"
     }
@@ -330,10 +310,10 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 60.62551864255374,
-        "plan": 66.85695554482207
+        "api": 59.77583283934378,
+        "plan": 66.00726974161209
       },
-      "quality": 64.34855482940519,
+      "quality": 63.21564042512522,
       "qualityRank": 2,
       "dims": {
         "costComposite": null,
@@ -343,11 +323,9 @@
         "vibeCode": 75.101,
         "codeMigration": 77.324,
         "livebench2Overall": 81.17,
-        "gdpval": 55.36900000000001,
         "gdpPdf": 31.0,
         "automationBench": 64.86844882398171,
         "omniscience": 71.01666666666667,
-        "lcr": 83.0,
         "hle": 58.8,
         "tbScience": 58.0952380952381,
         "critpt": 69.5
@@ -363,11 +341,9 @@
         "vibeCode": 75.101,
         "codeMigration": 77.324,
         "livebench2Overall": 81.17,
-        "gdpval": 1607.38,
         "gdpPdf": 0.31,
         "automationBench": 0.6486844882398171,
         "omniscience": 42.03333333333333,
-        "lcr": 0.83,
         "hle": 0.588,
         "tbScience": 0.580952380952381,
         "critpt": 0.695
@@ -462,7 +438,7 @@
       "aaFrontierIntelligenceGap": null,
       "aaFrontierFootnote": null,
       "rank": {
-        "api": 4,
+        "api": 5,
         "plan": 2
       },
       "rankWithinWorkload": {
@@ -471,10 +447,10 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 51.404073926690316,
-        "plan": 64.01376128327243
+        "api": 49.982798625405486,
+        "plan": 62.59248598198759
       },
-      "quality": 63.9203449199042,
+      "quality": 62.025311184857756,
       "qualityRank": 4,
       "dims": {
         "costComposite": null,
@@ -484,11 +460,9 @@
         "vibeCode": 80.88,
         "codeMigration": 86.875,
         "livebench2Overall": 76.79,
-        "gdpval": 66.891,
         "gdpPdf": 25.8,
         "automationBench": 71.76882128193995,
         "omniscience": 65.23333333333333,
-        "lcr": 82.6666666666667,
         "hle": 53.300000000000004,
         "tbScience": 53.3333333333333,
         "critpt": 59.0
@@ -504,11 +478,9 @@
         "vibeCode": 80.88,
         "codeMigration": 86.875,
         "livebench2Overall": 76.79,
-        "gdpval": 1837.82,
         "gdpPdf": 0.258,
         "automationBench": 0.7176882128193995,
         "omniscience": 30.466666666666665,
-        "lcr": 0.826666666666667,
         "hle": 0.533,
         "tbScience": 0.533333333333333,
         "critpt": 0.59
@@ -570,7 +542,7 @@
       "tier": "Premium",
       "band": {
         "api": [
-          4,
+          3,
           5
         ],
         "plan": [
@@ -599,7 +571,7 @@
       "aaFrontierIntelligenceGap": 3,
       "aaFrontierFootnote": null,
       "rank": {
-        "api": 5,
+        "api": 4,
         "plan": 3
       },
       "rankWithinWorkload": {
@@ -608,10 +580,10 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 51.36753359625901,
-        "plan": 63.626282304716064
+        "api": 50.13358961651326,
+        "plan": 62.39233832497032
       },
-      "quality": 64.31852033742345,
+      "quality": 62.673261697762456,
       "qualityRank": 3,
       "dims": {
         "costComposite": null,
@@ -621,11 +593,9 @@
         "vibeCode": 78.49,
         "codeMigration": 81.012,
         "livebench2Overall": 83.44,
-        "gdpval": 68.3135,
         "gdpPdf": 26.200000000000003,
         "automationBench": 69.5386812863607,
         "omniscience": 74.06666666666666,
-        "lcr": 84.6666666666667,
         "hle": 67.9,
         "tbScience": 59.047619047619,
         "critpt": 68.0
@@ -641,11 +611,9 @@
         "vibeCode": 78.49,
         "codeMigration": 81.012,
         "livebench2Overall": 83.44,
-        "gdpval": 1866.27,
         "gdpPdf": 0.262,
         "automationBench": 0.6953868128636069,
         "omniscience": 48.13333333333333,
-        "lcr": 0.846666666666667,
         "hle": 0.679,
         "tbScience": 0.59047619047619,
         "critpt": 0.68
@@ -710,7 +678,7 @@
       "tier": "Premium",
       "band": {
         "api": [
-          4,
+          3,
           5
         ],
         "plan": [
@@ -719,144 +687,6 @@
         ]
       },
       "bandExcludesTransfer": false
-    },
-    {
-      "slug": "gpt-6-luna",
-      "name": "GPT-6 Luna (max)",
-      "shortName": "GPT-6 Luna (max)",
-      "developer": "OpenAI",
-      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-luna",
-      "aaVariant": "max",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 27.8552004938153,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "left cohort",
-      "aaFrontierConfiguration": "GPT-6 Luna (max)",
-      "aaFrontierIntelligenceGap": null,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 3,
-        "plan": 4
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 52.95089126760901,
-        "plan": 56.07953461080042
-      },
-      "quality": 41.439379481067235,
-      "qualityRank": 5,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 25.1747727272727,
-        "terminalBench": 12.6262626262626,
-        "bugHunt": 29.45402298850575,
-        "vibeCode": 65.315,
-        "codeMigration": 46.669,
-        "livebench2Overall": 60.42,
-        "gdpval": 47.15449999999999,
-        "gdpPdf": 22.8,
-        "automationBench": 53.16814034483175,
-        "omniscience": 45.86666666666667,
-        "lcr": 83.3333333333333,
-        "hle": 22.2,
-        "tbScience": 8.57142857142857,
-        "critpt": 42.5
-      },
-      "costDims": {
-        "api": 87.48542662723433,
-        "plan": 100.0
-      },
-      "raw": {
-        "frontierCode": 0.251747727272727,
-        "terminalBench": 12.6262626262626,
-        "bugHunt": 41.0,
-        "vibeCode": 65.315,
-        "codeMigration": 46.669,
-        "livebench2Overall": 60.42,
-        "gdpval": 1443.09,
-        "gdpPdf": 0.228,
-        "automationBench": 0.5316814034483175,
-        "omniscience": -8.266666666666667,
-        "lcr": 0.833333333333333,
-        "hle": 0.222,
-        "tbScience": 0.0857142857142857,
-        "critpt": 0.425
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 174.71545036374937,
-        "planUsd": 16.219406829163514,
-        "fallback": null,
-        "route": {
-          "id": "chatgpt-pro500-gpt-6-luna-common-gpt-assumption",
-          "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
-          "planFeeUsd": 500,
-          "valueMultiple": 10.772,
-          "grade": "assumption",
-          "assumptionKind": "transfer",
-          "evidenceLabel": "Provisional assumption",
-          "sourceModel": "GPT-6.1 Sol",
-          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-          "sourceDate": "2026-10-06"
-        },
-        "subset": false,
-        "partialComponents": [],
-        "workload": "2774ca1a24867d8c",
-        "planFlags": [
-          "workload-unmatched",
-          "owner-named transfer (assumption)",
-          "possibly-superseded",
-          "measured inside an acknowledged accounting-fault window (O91, O92)",
-          "valuation basis unverified"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": true,
-        "plan": true
-      },
-      "frontierStatus": {
-        "api": {
-          "definite": "certified",
-          "possible": "certified"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 1.0,
-          "frontier": 1.0
-        },
-        "plan": null
-      },
-      "flags": [],
-      "tier": "Budget",
-      "band": {
-        "api": [
-          2,
-          3
-        ],
-        "plan": [
-          4,
-          5
-        ]
-      },
-      "bandExcludesTransfer": true
     },
     {
       "slug": "gpt-6-astra",
@@ -878,7 +708,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 2,
-        "plan": 5
+        "plan": 4
       },
       "rankWithinWorkload": {
         "api": null,
@@ -886,10 +716,10 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 54.21033258517324,
-        "plan": 55.54294169922863
+        "api": 53.717361703512125,
+        "plan": 55.04997081756751
       },
-      "quality": 65.51797482932908,
+      "quality": 64.86068032044759,
       "qualityRank": 1,
       "dims": {
         "costComposite": null,
@@ -899,11 +729,9 @@
         "vibeCode": 77.535,
         "codeMigration": 80.579,
         "livebench2Overall": 84.25,
-        "gdpval": 54.3515,
         "gdpPdf": 31.0,
         "automationBench": 68.49174806688876,
         "omniscience": 71.21666666666667,
-        "lcr": 80.6666666666667,
         "hle": 63.800000000000004,
         "tbScience": 63.3333333333333,
         "critpt": 70.5
@@ -919,11 +747,9 @@
         "vibeCode": 77.535,
         "codeMigration": 80.579,
         "livebench2Overall": 84.25,
-        "gdpval": 1587.03,
         "gdpPdf": 0.31,
         "automationBench": 0.6849174806688876,
         "omniscience": 42.43333333333333,
-        "lcr": 0.806666666666667,
         "hle": 0.638,
         "tbScience": 0.633333333333333,
         "critpt": 0.705
@@ -989,7 +815,7 @@
       "band": {
         "api": [
           2,
-          3
+          2
         ],
         "plan": [
           4,
@@ -997,6 +823,140 @@
         ]
       },
       "bandExcludesTransfer": false
+    },
+    {
+      "slug": "gpt-6-luna",
+      "name": "GPT-6 Luna (max)",
+      "shortName": "GPT-6 Luna (max)",
+      "developer": "OpenAI",
+      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-luna",
+      "aaVariant": "max",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 27.8552004938153,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "left cohort",
+      "aaFrontierConfiguration": "GPT-6 Luna (max)",
+      "aaFrontierIntelligenceGap": null,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 3,
+        "plan": 5
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 50.587693883372665,
+        "plan": 53.71633722656408
+      },
+      "quality": 38.28844963541877,
+      "qualityRank": 5,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 25.1747727272727,
+        "terminalBench": 12.6262626262626,
+        "bugHunt": 29.45402298850575,
+        "vibeCode": 65.315,
+        "codeMigration": 46.669,
+        "livebench2Overall": 60.42,
+        "gdpPdf": 22.8,
+        "automationBench": 53.16814034483175,
+        "omniscience": 45.86666666666667,
+        "hle": 22.2,
+        "tbScience": 8.57142857142857,
+        "critpt": 42.5
+      },
+      "costDims": {
+        "api": 87.48542662723433,
+        "plan": 100.0
+      },
+      "raw": {
+        "frontierCode": 0.251747727272727,
+        "terminalBench": 12.6262626262626,
+        "bugHunt": 41.0,
+        "vibeCode": 65.315,
+        "codeMigration": 46.669,
+        "livebench2Overall": 60.42,
+        "gdpPdf": 0.228,
+        "automationBench": 0.5316814034483175,
+        "omniscience": -8.266666666666667,
+        "hle": 0.222,
+        "tbScience": 0.0857142857142857,
+        "critpt": 0.425
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 174.71545036374937,
+        "planUsd": 16.219406829163514,
+        "fallback": null,
+        "route": {
+          "id": "chatgpt-pro500-gpt-6-luna-common-gpt-assumption",
+          "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+          "planFeeUsd": 500,
+          "valueMultiple": 10.772,
+          "grade": "assumption",
+          "assumptionKind": "transfer",
+          "evidenceLabel": "Provisional assumption",
+          "sourceModel": "GPT-6.1 Sol",
+          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+          "sourceDate": "2026-10-06"
+        },
+        "subset": false,
+        "partialComponents": [],
+        "workload": "2774ca1a24867d8c",
+        "planFlags": [
+          "workload-unmatched",
+          "owner-named transfer (assumption)",
+          "possibly-superseded",
+          "measured inside an acknowledged accounting-fault window (O91, O92)",
+          "valuation basis unverified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": true,
+        "plan": true
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "certified",
+          "possible": "certified"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 1.0,
+          "frontier": 1.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": "Budget",
+      "band": {
+        "api": [
+          3,
+          5
+        ],
+        "plan": [
+          4,
+          5
+        ]
+      },
+      "bandExcludesTransfer": true
     },
     {
       "slug": "claude-fable-5-2-high",
@@ -1036,11 +996,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -1056,11 +1014,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -1075,11 +1031,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -1156,11 +1110,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -1176,11 +1128,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -1195,11 +1145,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -1276,11 +1224,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -1296,11 +1242,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -1315,11 +1259,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -1396,11 +1338,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -1416,11 +1356,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -1435,11 +1373,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -1516,11 +1452,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -1536,11 +1470,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -1555,11 +1487,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -1636,11 +1566,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -1656,11 +1584,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -1675,11 +1601,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -1756,11 +1680,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -1776,11 +1698,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -1795,11 +1715,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -1876,11 +1794,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -1896,11 +1812,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -1915,11 +1829,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -1996,11 +1908,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -2016,11 +1926,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -2035,11 +1943,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -2116,11 +2022,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -2136,11 +2040,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -2155,11 +2057,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -2236,11 +2136,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -2256,11 +2154,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -2275,11 +2171,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -2356,11 +2250,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -2376,11 +2268,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -2395,11 +2285,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -2476,11 +2364,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -2496,11 +2382,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -2515,11 +2399,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -2596,11 +2478,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -2616,11 +2496,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -2635,11 +2513,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -2716,11 +2592,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -2736,11 +2610,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -2755,11 +2627,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -2836,11 +2706,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -2856,11 +2724,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -2875,11 +2741,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -2956,11 +2820,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -2976,11 +2838,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -2995,11 +2855,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -3076,11 +2934,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -3096,11 +2952,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -3115,11 +2969,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -3196,11 +3048,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -3216,11 +3066,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -3235,11 +3083,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -3316,11 +3162,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -3336,11 +3180,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -3355,11 +3197,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -3436,11 +3276,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -3456,11 +3294,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -3475,11 +3311,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -3556,11 +3390,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -3576,11 +3408,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -3595,11 +3425,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -3676,11 +3504,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -3696,11 +3522,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -3715,11 +3539,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -3796,11 +3618,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -3816,11 +3636,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -3835,11 +3653,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -3887,7 +3703,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no GDPval-AA v2.1, AA-LCR v1.1"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 60.2902482358449,
@@ -3916,11 +3732,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -3936,11 +3750,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -3955,11 +3767,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -4007,7 +3817,7 @@
       "aaVariant": "max",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Code Migration v1.1 (Vals), GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding), GDPval-AA v2.1, AA-LCR v1.1"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Code Migration v1.1 (Vals); AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 62.189304109902,
@@ -4036,11 +3846,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -4056,11 +3864,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -4075,11 +3881,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -4127,7 +3931,7 @@
       "aaVariant": "medium",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no GDPval-AA v2.1, AA-LCR v1.1"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 57.0491302643707,
@@ -4156,11 +3960,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -4176,11 +3978,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -4195,11 +3995,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -4247,7 +4045,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding), GDPval-AA v2.1, AA-LCR v1.1"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 61.762252739159,
@@ -4276,11 +4074,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -4296,11 +4092,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -4315,11 +4109,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -4367,7 +4159,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no GDPval-AA v2.1, AA-LCR v1.1"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 54.8393607736891,
@@ -4396,11 +4188,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -4416,11 +4206,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -4435,11 +4223,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -4487,7 +4273,7 @@
       "aaVariant": "low",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no GDPval-AA v2.1, AA-LCR v1.1"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 40.552508943285,
@@ -4516,11 +4302,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -4536,11 +4320,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -4555,11 +4337,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -4607,7 +4387,7 @@
       "aaVariant": "max",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Code Migration v1.1 (Vals), GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding), GDPval-AA v2.1, AA-LCR v1.1"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Code Migration v1.1 (Vals); AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 57.2576209885477,
@@ -4636,11 +4416,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -4656,11 +4434,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -4675,11 +4451,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -4727,7 +4501,7 @@
       "aaVariant": "medium",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no GDPval-AA v2.1, AA-LCR v1.1"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 52.4252053351351,
@@ -4756,11 +4530,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -4776,11 +4548,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -4795,11 +4565,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -4847,7 +4615,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding), GDPval-AA v2.1, AA-LCR v1.1"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 55.6340966236337,
@@ -4876,11 +4644,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -4896,11 +4662,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -4915,11 +4679,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -4967,7 +4729,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Code Migration v1.1 (Vals), AA-LCR v1.1; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding), AA-LCR v1.1"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Code Migration v1.1 (Vals); AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 60.1267489305361,
@@ -4996,11 +4758,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -5016,11 +4776,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -5035,11 +4793,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -5087,7 +4843,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no GDPval-AA v2.1, AA-LCR v1.1"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 59.8209643895434,
@@ -5116,11 +4872,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -5136,11 +4890,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -5155,11 +4907,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -5207,7 +4957,7 @@
       "aaVariant": "medium",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no GDPval-AA v2.1, AA-LCR v1.1"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 54.91279955124,
@@ -5236,11 +4986,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -5256,11 +5004,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -5275,11 +5021,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -5327,7 +5071,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Code Migration v1.1 (Vals), GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no GDPval-AA v2.1, AA-LCR v1.1"
+        "Not in the max-effort ranking: no Code Migration v1.1 (Vals); ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 61.5497642907825,
@@ -5356,11 +5100,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -5376,11 +5118,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -5395,11 +5135,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -5476,11 +5214,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -5496,11 +5232,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -5515,11 +5249,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -5567,7 +5299,7 @@
       "aaVariant": "max",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no Bug Hunt Bench, GDPval-AA v2.1, AA-LCR v1.1"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench"
       ],
       "intelligenceIndex": {
         "value": 36.0920058571983,
@@ -5596,11 +5328,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -5616,11 +5346,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -5635,11 +5363,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -5687,7 +5413,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no Bug Hunt Bench, AI Coding Daily (excl. bug finding), GDPval-AA v2.1, AA-LCR v1.1"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench, AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 34.1654659114838,
@@ -5716,11 +5442,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -5736,11 +5460,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -5755,11 +5477,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -5828,10 +5548,10 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 60.62551864255374,
-        "plan": 66.85695554482207
+        "api": 59.77583283934378,
+        "plan": 66.00726974161209
       },
-      "quality": 64.34855482940519,
+      "quality": 63.21564042512522,
       "qualityRank": 2,
       "dims": {
         "costComposite": null,
@@ -5841,11 +5561,9 @@
         "vibeCode": 75.101,
         "codeMigration": 77.324,
         "livebench2Overall": 81.17,
-        "gdpval": 55.36900000000001,
         "gdpPdf": 31.0,
         "automationBench": 64.86844882398171,
         "omniscience": 71.01666666666667,
-        "lcr": 83.0,
         "hle": 58.8,
         "tbScience": 58.0952380952381,
         "critpt": 69.5
@@ -5861,11 +5579,9 @@
         "vibeCode": 75.101,
         "codeMigration": 77.324,
         "livebench2Overall": 81.17,
-        "gdpval": 1607.38,
         "gdpPdf": 0.31,
         "automationBench": 0.6486844882398171,
         "omniscience": 42.03333333333333,
-        "lcr": 0.83,
         "hle": 0.588,
         "tbScience": 0.580952380952381,
         "critpt": 0.695
@@ -5967,7 +5683,7 @@
       "aaFrontierIntelligenceGap": null,
       "aaFrontierFootnote": null,
       "rank": {
-        "api": 4,
+        "api": 5,
         "plan": 2
       },
       "rankWithinWorkload": {
@@ -5976,10 +5692,10 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 51.404073926690316,
-        "plan": 64.01376128327243
+        "api": 49.982798625405486,
+        "plan": 62.59248598198759
       },
-      "quality": 63.9203449199042,
+      "quality": 62.025311184857756,
       "qualityRank": 4,
       "dims": {
         "costComposite": null,
@@ -5989,11 +5705,9 @@
         "vibeCode": 80.88,
         "codeMigration": 86.875,
         "livebench2Overall": 76.79,
-        "gdpval": 66.891,
         "gdpPdf": 25.8,
         "automationBench": 71.76882128193995,
         "omniscience": 65.23333333333333,
-        "lcr": 82.6666666666667,
         "hle": 53.300000000000004,
         "tbScience": 53.3333333333333,
         "critpt": 59.0
@@ -6009,11 +5723,9 @@
         "vibeCode": 80.88,
         "codeMigration": 86.875,
         "livebench2Overall": 76.79,
-        "gdpval": 1837.82,
         "gdpPdf": 0.258,
         "automationBench": 0.7176882128193995,
         "omniscience": 30.466666666666665,
-        "lcr": 0.826666666666667,
         "hle": 0.533,
         "tbScience": 0.533333333333333,
         "critpt": 0.59
@@ -6075,7 +5787,7 @@
       "tier": "Premium",
       "band": {
         "api": [
-          4,
+          3,
           5
         ],
         "plan": [
@@ -6111,7 +5823,7 @@
       "aaFrontierIntelligenceGap": 3,
       "aaFrontierFootnote": null,
       "rank": {
-        "api": 5,
+        "api": 4,
         "plan": 3
       },
       "rankWithinWorkload": {
@@ -6120,10 +5832,10 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 51.36753359625901,
-        "plan": 63.626282304716064
+        "api": 50.13358961651326,
+        "plan": 62.39233832497032
       },
-      "quality": 64.31852033742345,
+      "quality": 62.673261697762456,
       "qualityRank": 3,
       "dims": {
         "costComposite": null,
@@ -6133,11 +5845,9 @@
         "vibeCode": 78.49,
         "codeMigration": 81.012,
         "livebench2Overall": 83.44,
-        "gdpval": 68.3135,
         "gdpPdf": 26.200000000000003,
         "automationBench": 69.5386812863607,
         "omniscience": 74.06666666666666,
-        "lcr": 84.6666666666667,
         "hle": 67.9,
         "tbScience": 59.047619047619,
         "critpt": 68.0
@@ -6153,11 +5863,9 @@
         "vibeCode": 78.49,
         "codeMigration": 81.012,
         "livebench2Overall": 83.44,
-        "gdpval": 1866.27,
         "gdpPdf": 0.262,
         "automationBench": 0.6953868128636069,
         "omniscience": 48.13333333333333,
-        "lcr": 0.846666666666667,
         "hle": 0.679,
         "tbScience": 0.59047619047619,
         "critpt": 0.68
@@ -6222,7 +5930,7 @@
       "tier": "Premium",
       "band": {
         "api": [
-          4,
+          3,
           5
         ],
         "plan": [
@@ -6236,151 +5944,6 @@
         "plan": "Claude Pro",
         "routeId": "claude-pro-opus55-semianalysis",
         "multiple": 58.9,
-        "representative": true
-      }
-    },
-    {
-      "slug": "gpt-6-luna",
-      "name": "GPT-6 Luna (max) · ChatGPT Pro 500",
-      "shortName": "GPT-6 Luna (max)",
-      "developer": "OpenAI",
-      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-luna",
-      "aaVariant": "max",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 27.8552004938153,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "left cohort",
-      "aaFrontierConfiguration": "GPT-6 Luna (max)",
-      "aaFrontierIntelligenceGap": null,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 3,
-        "plan": 4
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 52.95089126760901,
-        "plan": 56.07953461080042
-      },
-      "quality": 41.439379481067235,
-      "qualityRank": 5,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 25.1747727272727,
-        "terminalBench": 12.6262626262626,
-        "bugHunt": 29.45402298850575,
-        "vibeCode": 65.315,
-        "codeMigration": 46.669,
-        "livebench2Overall": 60.42,
-        "gdpval": 47.15449999999999,
-        "gdpPdf": 22.8,
-        "automationBench": 53.16814034483175,
-        "omniscience": 45.86666666666667,
-        "lcr": 83.3333333333333,
-        "hle": 22.2,
-        "tbScience": 8.57142857142857,
-        "critpt": 42.5
-      },
-      "costDims": {
-        "api": 87.48542662723433,
-        "plan": 100.0
-      },
-      "raw": {
-        "frontierCode": 0.251747727272727,
-        "terminalBench": 12.6262626262626,
-        "bugHunt": 41.0,
-        "vibeCode": 65.315,
-        "codeMigration": 46.669,
-        "livebench2Overall": 60.42,
-        "gdpval": 1443.09,
-        "gdpPdf": 0.228,
-        "automationBench": 0.5316814034483175,
-        "omniscience": -8.266666666666667,
-        "lcr": 0.833333333333333,
-        "hle": 0.222,
-        "tbScience": 0.0857142857142857,
-        "critpt": 0.425
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 174.71545036374937,
-        "planUsd": 16.219406829163514,
-        "fallback": null,
-        "route": {
-          "id": "chatgpt-pro500-gpt-6-luna-common-gpt-assumption",
-          "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
-          "planFeeUsd": 500,
-          "valueMultiple": 10.772,
-          "grade": "assumption",
-          "assumptionKind": "transfer",
-          "evidenceLabel": "Provisional assumption",
-          "sourceModel": "GPT-6.1 Sol",
-          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-          "sourceDate": "2026-10-06"
-        },
-        "subset": false,
-        "partialComponents": [],
-        "workload": "2774ca1a24867d8c",
-        "planFlags": [
-          "workload-unmatched",
-          "owner-named transfer (assumption)",
-          "possibly-superseded",
-          "measured inside an acknowledged accounting-fault window (O91, O92)",
-          "valuation basis unverified"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": true,
-        "plan": true
-      },
-      "frontierStatus": {
-        "api": {
-          "definite": "certified",
-          "possible": "certified"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 1.0,
-          "frontier": 1.0
-        },
-        "plan": null
-      },
-      "flags": [],
-      "tier": "Budget",
-      "band": {
-        "api": [
-          2,
-          3
-        ],
-        "plan": [
-          4,
-          5
-        ]
-      },
-      "bandExcludesTransfer": true,
-      "key": "gpt-6-luna--chatgpt-pro-500",
-      "planRow": {
-        "plan": "ChatGPT Pro 500",
-        "routeId": "chatgpt-pro500-gpt-6-luna-common-gpt-assumption",
-        "multiple": 10.772,
         "representative": true
       }
     },
@@ -6404,7 +5967,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 2,
-        "plan": 5
+        "plan": 4
       },
       "rankWithinWorkload": {
         "api": null,
@@ -6412,10 +5975,10 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 54.21033258517324,
-        "plan": 55.54294169922863
+        "api": 53.717361703512125,
+        "plan": 55.04997081756751
       },
-      "quality": 65.51797482932908,
+      "quality": 64.86068032044759,
       "qualityRank": 1,
       "dims": {
         "costComposite": null,
@@ -6425,11 +5988,9 @@
         "vibeCode": 77.535,
         "codeMigration": 80.579,
         "livebench2Overall": 84.25,
-        "gdpval": 54.3515,
         "gdpPdf": 31.0,
         "automationBench": 68.49174806688876,
         "omniscience": 71.21666666666667,
-        "lcr": 80.6666666666667,
         "hle": 63.800000000000004,
         "tbScience": 63.3333333333333,
         "critpt": 70.5
@@ -6445,11 +6006,9 @@
         "vibeCode": 77.535,
         "codeMigration": 80.579,
         "livebench2Overall": 84.25,
-        "gdpval": 1587.03,
         "gdpPdf": 0.31,
         "automationBench": 0.6849174806688876,
         "omniscience": 42.43333333333333,
-        "lcr": 0.806666666666667,
         "hle": 0.638,
         "tbScience": 0.633333333333333,
         "critpt": 0.705
@@ -6515,7 +6074,7 @@
       "band": {
         "api": [
           2,
-          3
+          2
         ],
         "plan": [
           4,
@@ -6528,6 +6087,147 @@
         "plan": "ChatGPT Pro 200",
         "routeId": "chatgpt-pro200-gpt6astra-semianalysis",
         "multiple": 14.485,
+        "representative": true
+      }
+    },
+    {
+      "slug": "gpt-6-luna",
+      "name": "GPT-6 Luna (max) · ChatGPT Pro 500",
+      "shortName": "GPT-6 Luna (max)",
+      "developer": "OpenAI",
+      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-luna",
+      "aaVariant": "max",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 27.8552004938153,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "left cohort",
+      "aaFrontierConfiguration": "GPT-6 Luna (max)",
+      "aaFrontierIntelligenceGap": null,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 3,
+        "plan": 5
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 50.587693883372665,
+        "plan": 53.71633722656408
+      },
+      "quality": 38.28844963541877,
+      "qualityRank": 5,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 25.1747727272727,
+        "terminalBench": 12.6262626262626,
+        "bugHunt": 29.45402298850575,
+        "vibeCode": 65.315,
+        "codeMigration": 46.669,
+        "livebench2Overall": 60.42,
+        "gdpPdf": 22.8,
+        "automationBench": 53.16814034483175,
+        "omniscience": 45.86666666666667,
+        "hle": 22.2,
+        "tbScience": 8.57142857142857,
+        "critpt": 42.5
+      },
+      "costDims": {
+        "api": 87.48542662723433,
+        "plan": 100.0
+      },
+      "raw": {
+        "frontierCode": 0.251747727272727,
+        "terminalBench": 12.6262626262626,
+        "bugHunt": 41.0,
+        "vibeCode": 65.315,
+        "codeMigration": 46.669,
+        "livebench2Overall": 60.42,
+        "gdpPdf": 0.228,
+        "automationBench": 0.5316814034483175,
+        "omniscience": -8.266666666666667,
+        "hle": 0.222,
+        "tbScience": 0.0857142857142857,
+        "critpt": 0.425
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 174.71545036374937,
+        "planUsd": 16.219406829163514,
+        "fallback": null,
+        "route": {
+          "id": "chatgpt-pro500-gpt-6-luna-common-gpt-assumption",
+          "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+          "planFeeUsd": 500,
+          "valueMultiple": 10.772,
+          "grade": "assumption",
+          "assumptionKind": "transfer",
+          "evidenceLabel": "Provisional assumption",
+          "sourceModel": "GPT-6.1 Sol",
+          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+          "sourceDate": "2026-10-06"
+        },
+        "subset": false,
+        "partialComponents": [],
+        "workload": "2774ca1a24867d8c",
+        "planFlags": [
+          "workload-unmatched",
+          "owner-named transfer (assumption)",
+          "possibly-superseded",
+          "measured inside an acknowledged accounting-fault window (O91, O92)",
+          "valuation basis unverified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": true,
+        "plan": true
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "certified",
+          "possible": "certified"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 1.0,
+          "frontier": 1.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": "Budget",
+      "band": {
+        "api": [
+          3,
+          5
+        ],
+        "plan": [
+          4,
+          5
+        ]
+      },
+      "bandExcludesTransfer": true,
+      "key": "gpt-6-luna--chatgpt-pro-500",
+      "planRow": {
+        "plan": "ChatGPT Pro 500",
+        "routeId": "chatgpt-pro500-gpt-6-luna-common-gpt-assumption",
+        "multiple": 10.772,
         "representative": true
       }
     },
@@ -6569,11 +6269,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -6589,11 +6287,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -6608,11 +6304,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -6689,11 +6383,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -6709,11 +6401,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -6728,11 +6418,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -6809,11 +6497,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -6829,11 +6515,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -6848,11 +6532,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -6929,11 +6611,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -6949,11 +6629,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -6968,11 +6646,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -7049,11 +6725,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -7069,11 +6743,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -7088,11 +6760,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -7169,11 +6839,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -7189,11 +6857,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -7208,11 +6874,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -7289,11 +6953,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -7309,11 +6971,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -7328,11 +6988,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -7409,11 +7067,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -7429,11 +7085,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -7448,11 +7102,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -7529,11 +7181,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -7549,11 +7199,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -7568,11 +7216,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -7649,11 +7295,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -7669,11 +7313,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -7688,11 +7330,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -7769,11 +7409,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -7789,11 +7427,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -7808,11 +7444,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -7889,11 +7523,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -7909,11 +7541,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -7928,11 +7558,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -8009,11 +7637,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -8029,11 +7655,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -8048,11 +7672,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -8129,11 +7751,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -8149,11 +7769,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -8168,11 +7786,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -8249,11 +7865,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -8269,11 +7883,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -8288,11 +7900,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -8369,11 +7979,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -8389,11 +7997,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -8408,11 +8014,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -8489,11 +8093,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -8509,11 +8111,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -8528,11 +8128,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -8609,11 +8207,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -8629,11 +8225,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -8648,11 +8242,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -8729,11 +8321,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -8749,11 +8339,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -8768,11 +8356,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -8849,11 +8435,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -8869,11 +8453,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -8888,11 +8470,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -8969,11 +8549,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -8989,11 +8567,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -9008,11 +8584,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -9089,11 +8663,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -9109,11 +8681,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -9128,11 +8698,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -9209,11 +8777,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -9229,11 +8795,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -9248,11 +8812,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -9329,11 +8891,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -9349,11 +8909,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -9368,11 +8926,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -9420,7 +8976,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no GDPval-AA v2.1, AA-LCR v1.1"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 60.2902482358449,
@@ -9449,11 +9005,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -9469,11 +9023,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -9488,11 +9040,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -9540,7 +9090,7 @@
       "aaVariant": "max",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Code Migration v1.1 (Vals), GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding), GDPval-AA v2.1, AA-LCR v1.1"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Code Migration v1.1 (Vals); AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 62.189304109902,
@@ -9569,11 +9119,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -9589,11 +9137,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -9608,11 +9154,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -9660,7 +9204,7 @@
       "aaVariant": "medium",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no GDPval-AA v2.1, AA-LCR v1.1"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 57.0491302643707,
@@ -9689,11 +9233,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -9709,11 +9251,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -9728,11 +9268,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -9780,7 +9318,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding), GDPval-AA v2.1, AA-LCR v1.1"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 61.762252739159,
@@ -9809,11 +9347,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -9829,11 +9365,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -9848,11 +9382,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -9900,7 +9432,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no GDPval-AA v2.1, AA-LCR v1.1"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 54.8393607736891,
@@ -9929,11 +9461,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -9949,11 +9479,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -9968,11 +9496,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -10020,7 +9546,7 @@
       "aaVariant": "low",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no GDPval-AA v2.1, AA-LCR v1.1"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 40.552508943285,
@@ -10049,11 +9575,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -10069,11 +9593,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -10088,11 +9610,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -10140,7 +9660,7 @@
       "aaVariant": "max",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Code Migration v1.1 (Vals), GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding), GDPval-AA v2.1, AA-LCR v1.1"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Code Migration v1.1 (Vals); AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 57.2576209885477,
@@ -10169,11 +9689,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -10189,11 +9707,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -10208,11 +9724,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -10260,7 +9774,7 @@
       "aaVariant": "medium",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no GDPval-AA v2.1, AA-LCR v1.1"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 52.4252053351351,
@@ -10289,11 +9803,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -10309,11 +9821,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -10328,11 +9838,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -10380,7 +9888,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding), GDPval-AA v2.1, AA-LCR v1.1"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 55.6340966236337,
@@ -10409,11 +9917,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -10429,11 +9935,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -10448,11 +9952,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -10500,7 +10002,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Code Migration v1.1 (Vals), AA-LCR v1.1; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding), AA-LCR v1.1"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Code Migration v1.1 (Vals); AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 60.1267489305361,
@@ -10529,11 +10031,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -10549,11 +10049,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -10568,11 +10066,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -10620,7 +10116,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no GDPval-AA v2.1, AA-LCR v1.1"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 59.8209643895434,
@@ -10649,11 +10145,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -10669,11 +10163,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -10688,11 +10180,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -10740,7 +10230,7 @@
       "aaVariant": "medium",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no GDPval-AA v2.1, AA-LCR v1.1"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 54.91279955124,
@@ -10769,11 +10259,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -10789,11 +10277,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -10808,11 +10294,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -10860,7 +10344,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Code Migration v1.1 (Vals), GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no GDPval-AA v2.1, AA-LCR v1.1"
+        "Not in the max-effort ranking: no Code Migration v1.1 (Vals); ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 61.5497642907825,
@@ -10889,11 +10373,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -10909,11 +10391,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -10928,11 +10408,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -11009,11 +10487,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -11029,11 +10505,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -11048,11 +10522,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -11100,7 +10572,7 @@
       "aaVariant": "max",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no Bug Hunt Bench, GDPval-AA v2.1, AA-LCR v1.1"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench"
       ],
       "intelligenceIndex": {
         "value": 36.0920058571983,
@@ -11129,11 +10601,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -11149,11 +10619,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -11168,11 +10636,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -11220,7 +10686,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall, GDPval-AA v2.1, AA-LCR v1.1; AI Coding Daily ranking: no Bug Hunt Bench, AI Coding Daily (excl. bug finding), GDPval-AA v2.1, AA-LCR v1.1"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench, AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 34.1654659114838,
@@ -11249,11 +10715,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -11269,11 +10733,9 @@
         "vibeCode": null,
         "codeMigration": null,
         "livebench2Overall": null,
-        "gdpval": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
-        "lcr": null,
         "hle": null,
         "tbScience": null,
         "critpt": null
@@ -11288,11 +10750,9 @@
           "Vibe Code Bench v1.1 (Vals)",
           "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
-          "GDPval-AA v2.1",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
-          "AA-LCR v1.1",
           "HLE-Diamond",
           "Terminal-Bench-Science 0.1",
           "CritPt v2 (hard subset)"
@@ -11337,22 +10797,22 @@
       "value": {
         "slug": "gpt-6-1-sol",
         "label": "Best overall value",
-        "reason": "GPT-6.1 Sol (max) has the highest overall score in the API ranking at 60.6, costing $1,435.80 per basket run.",
-        "score": 60.62551864255374,
+        "reason": "GPT-6.1 Sol (max) has the highest overall score in the API ranking at 59.8, costing $1,435.80 per basket run.",
+        "score": 59.77583283934378,
         "unit": "overall"
       },
       "other": {
         "slug": "gpt-6-astra",
         "label": "Best quality, any cost",
-        "reason": "GPT-6 Astra (max) has the best quality score (65.5) before cost; it ranks #2 in the API ranking.",
-        "score": 65.51797482932908,
+        "reason": "GPT-6 Astra (max) has the best quality score (64.9) before cost; it ranks #2 in the API ranking.",
+        "score": 64.86068032044759,
         "unit": "quality"
       },
       "budget": {
         "slug": "gpt-6-luna",
         "label": "Best on a budget",
-        "reason": "GPT-6 Luna (max) scores best overall (53.0) among the cheapest third, at $174.72 per basket run.",
-        "score": 52.95089126760901,
+        "reason": "GPT-6 Luna (max) scores best overall (50.6) among the cheapest third, at $174.72 per basket run.",
+        "score": 50.587693883372665,
         "unit": "overall"
       }
     },
@@ -11360,22 +10820,22 @@
       "value": {
         "slug": "gpt-6-1-sol",
         "label": "Best overall value",
-        "reason": "GPT-6.1 Sol (max) has the highest overall score in the Plan ranking at 66.9, costing $133.29 per basket run.",
-        "score": 66.85695554482207,
+        "reason": "GPT-6.1 Sol (max) has the highest overall score in the Plan ranking at 66.0, costing $133.29 per basket run.",
+        "score": 66.00726974161209,
         "unit": "overall"
       },
       "other": {
         "slug": "gpt-6-astra",
         "label": "Best quality, any cost",
-        "reason": "GPT-6 Astra (max) has the best quality score (65.5) before cost; it ranks #5 in the Plan ranking.",
-        "score": 65.51797482932908,
+        "reason": "GPT-6 Astra (max) has the best quality score (64.9) before cost; it ranks #4 in the Plan ranking.",
+        "score": 64.86068032044759,
         "unit": "quality"
       },
       "budget": {
         "slug": "gpt-6-luna",
         "label": "Best on a budget",
-        "reason": "GPT-6 Luna (max) scores best overall (56.1) among the cheapest third, at $16.22 per basket run.",
-        "score": 56.07953461080042,
+        "reason": "GPT-6 Luna (max) scores best overall (53.7) among the cheapest third, at $16.22 per basket run.",
+        "score": 53.71633722656408,
         "unit": "overall"
       }
     }

@@ -97,29 +97,13 @@
       "notes": "LiveBench 2.0's own run at each model's top effort (release 2026-10-25, served at livebench.ai/new); Overall is LiveBench's weighted mean of its seven categories (Long Agentic 2, Coding 1.5, Design 1.5, the others 1), as LiveBench computes it."
     },
     {
-      "id": "gdpval",
-      "name": "GDPval-AA v2.1",
-      "owner": "Artificial Analysis",
-      "url": "https://artificialanalysis.ai/evaluations/gdpval-aa",
-      "observedAt": "2026-11-26",
-      "role": "quality leaf (Professional work)",
-      "weightPct": 3.75,
-      "coverage": {
-        "available": 5,
-        "cohort": 5
-      },
-      "unit": "Elo",
-      "execution": "AA-run",
-      "notes": "Scored with AA's integration transform, (Elo - 500) / 2000, on the Elo AA's model page displays at the capture (O70)."
-    },
-    {
       "id": "gdpPdf",
       "name": "GDP.pdf (AA)",
       "owner": "Artificial Analysis",
       "url": "https://artificialanalysis.ai/evaluations/gdp-pdf",
       "observedAt": "2026-11-26",
       "role": "quality leaf (Professional work)",
-      "weightPct": 3.75,
+      "weightPct": 5.0,
       "coverage": {
         "available": 5,
         "cohort": 5
@@ -135,7 +119,7 @@
       "url": "https://artificialanalysis.ai/evaluations/automationbench-aa",
       "observedAt": "2026-11-26",
       "role": "quality leaf (Professional work)",
-      "weightPct": 7.5,
+      "weightPct": 10.0,
       "coverage": {
         "available": 5,
         "cohort": 5
@@ -161,29 +145,13 @@
       "notes": "Scored as AA's Omniscience Index I (correct minus incorrect over all questions), z = (I + 100) / 2 (owner decision O28)."
     },
     {
-      "id": "lcr",
-      "name": "AA-LCR v1.1",
-      "owner": "Artificial Analysis",
-      "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning",
-      "observedAt": "2026-11-26",
-      "role": "quality leaf (Knowledge and science)",
-      "weightPct": 3.75,
-      "coverage": {
-        "available": 5,
-        "cohort": 5
-      },
-      "unit": "accuracy (0-1)",
-      "execution": "AA-run",
-      "notes": null
-    },
-    {
       "id": "hle",
       "name": "HLE-Diamond",
       "owner": "Artificial Analysis",
       "url": "https://artificialanalysis.ai/evaluations/hle-diamond",
       "observedAt": "2026-11-26",
       "role": "quality leaf (Knowledge and science)",
-      "weightPct": 1.25,
+      "weightPct": 2.5,
       "coverage": {
         "available": 5,
         "cohort": 5
@@ -199,7 +167,7 @@
       "url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
       "observedAt": "2026-11-26",
       "role": "quality leaf (Knowledge and science)",
-      "weightPct": 1.25,
+      "weightPct": 2.5,
       "coverage": {
         "available": 5,
         "cohort": 5
@@ -215,7 +183,7 @@
       "url": "https://artificialanalysis.ai/evaluations/critpt-v2",
       "observedAt": "2026-11-26",
       "role": "quality leaf (Knowledge and science)",
-      "weightPct": 1.25,
+      "weightPct": 2.5,
       "coverage": {
         "available": 5,
         "cohort": 5
@@ -269,7 +237,7 @@
     "requiredPanelSize": 4
   },
   "qualitySourceShares": {
-    "aa": 0.6600000000000001,
+    "aa": 0.6599999999999999,
     "independent": 0.33999999999999997
   },
   "frontier": {

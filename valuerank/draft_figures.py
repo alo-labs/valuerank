@@ -670,7 +670,7 @@ def _bug_hunt_search_empty(model_id: str):
     return holds
 
 
-AA_LEAF_FIELDS = (*value_v3.FRACTION_LEAVES.values(), "terminalBench41", "omniscience", "gdpval")
+AA_LEAF_FIELDS = (*value_v3.FRACTION_LEAVES.values(), "terminalBench41", "omniscience")
 _INTERVAL_SUFFIX = re.compile(r"(?i)(?:Interval|Ci95|Ci|Lower|Upper|Stderr|Se|Error)\Z")
 
 
@@ -727,7 +727,6 @@ ABSENCE_CLAIMS = {
     "semianalysis.article": ("the SemiAnalysis article is not captured (no content hash)", _semianalysis_unhashed),
     "aa.cacheRateWindow": ("AA's pages carry no cache-rate measurement window", _no_key("aa/aa_v432_snapshot.json", r"(?i)cache\w*(?:window|date|period)")),
     "aa.otherCostBoundaries": ("AA's captured pages carry no cost-boundary statement for any other component", _no_key("aa/aa_v432_snapshot.json", r"(?i)boundary")),
-    "aa.eloScaleFactor": ("AA's captured pages carry no GDPval-AA Elo scale factor", _no_key("aa/aa_v432_snapshot.json", r"(?i)scale(?:Factor)?\Z|eloScale")),
     "ifbench.cohort": ("no captured page of a cohort configuration carries an IFBench result", _cohort_ifbench_absent),
     "plan.repeats": ("no Plan route of a cohort configuration records repeated measurements", lambda data: not [route for route in _cohort_plan_routes(data) if (route.get("observedRuns") or 1) > 1]),
     "plan.burnEvidence": ("no Plan route of a cohort configuration records category-specific meter burn evidence", lambda data: not [route for route in _cohort_plan_routes(data) if any(re.search(r"(?i)burn|meterWeight", key) for key in route)]),
@@ -737,8 +736,9 @@ ABSENCE_CLAIMS = {
     "livebench.taskCounts": ("the 2026-10-23 LiveBench release carries no task counts",
                              _no_key("research/2026-10-25-board-reread/livebench/categories-20261023.json", r"(?i)count|tasks|questions")),
     "aa.terminalBenchInterval": ("AA's pages carry no Terminal-Bench 4.1 interval", lambda data: not _leaf_interval_fields(data, ("terminalBench41",))),
-    "aa.leafIntervals": ("AA's pages carry no interval for a ValueRank AA leaf other than GDPval-AA's",
-                         lambda data: _leaf_interval_fields(data, AA_LEAF_FIELDS) == {"gdpvalInterval"}),
+    # O220: GDPval-AA, whose displayed rating interval was the one exception, is no longer a leaf.
+    "aa.leafIntervals": ("AA's pages carry no interval for an AA leaf ValueRank scores",
+                         lambda data: not _leaf_interval_fields(data, AA_LEAF_FIELDS)),
 }
 # I61 L6: the vocabulary of a statement that a source publishes, provides, states or sells nothing of a kind.
 ABSENCE = re.compile(r"\bnot captured\b|\b(?:carries|carry|publishes|publish|published|captures|capture|sells|sell) (?:no|none)\b|"

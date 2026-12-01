@@ -1,30 +1,30 @@
 {
-  "previousAnchorVersion": "v3-2026-11-26-a4",
-  "anchorVersion": "v3-2026-11-26-a5",
+  "previousAnchorVersion": "v3-2026-11-26-a5",
+  "anchorVersion": "v3-2026-11-26-a6",
   "rows": [
     {
       "row": "gpt-6.1-sol",
       "api": {
         "previous": {
           "costScore": 49.45641008199944,
-          "value": 60.62551864255374,
+          "value": 59.77583283934378,
           "rank": 1
         },
         "current": {
           "costScore": 49.45641008199944,
-          "value": 60.62551864255374,
+          "value": 59.77583283934378,
           "rank": 1
         }
       },
       "plan": {
         "previous": {
-          "costScore": 78.91227510562544,
-          "value": 67.98948489846025,
+          "costScore": 74.38215769107272,
+          "value": 66.00726974161209,
           "rank": 1
         },
         "current": {
           "costScore": 74.38215769107272,
-          "value": 66.85695554482207,
+          "value": 66.00726974161209,
           "rank": 1
         }
       }
@@ -34,24 +34,24 @@
       "api": {
         "previous": {
           "costScore": 12.514573372765675,
-          "value": 51.36753359625901,
-          "rank": 5
+          "value": 50.13358961651326,
+          "rank": 4
         },
         "current": {
           "costScore": 12.514573372765675,
-          "value": 51.36753359625901,
-          "rank": 5
+          "value": 50.13358961651326,
+          "rank": 4
         }
       },
       "plan": {
         "previous": {
-          "costScore": 68.34892970487594,
-          "value": 65.32612267928657,
+          "costScore": 61.54956820659391,
+          "value": 62.39233832497032,
           "rank": 3
         },
         "current": {
           "costScore": 61.54956820659391,
-          "value": 63.626282304716064,
+          "value": 62.39233832497032,
           "rank": 3
         }
       }
@@ -61,25 +61,25 @@
       "api": {
         "previous": {
           "costScore": 20.287405852705753,
-          "value": 54.21033258517324,
+          "value": 53.717361703512125,
           "rank": 2
         },
         "current": {
           "costScore": 20.287405852705753,
-          "value": 54.21033258517324,
+          "value": 53.717361703512125,
           "rank": 2
         }
       },
       "plan": {
         "previous": {
-          "costScore": 38.771171298344626,
-          "value": 58.83127394658296,
+          "costScore": 25.61784230892729,
+          "value": 55.04997081756751,
           "rank": 4
         },
         "current": {
           "costScore": 25.61784230892729,
-          "value": 55.54294169922863,
-          "rank": 5
+          "value": 55.04997081756751,
+          "rank": 4
         }
       }
     },
@@ -88,24 +88,24 @@
       "api": {
         "previous": {
           "costScore": 13.85526094704866,
-          "value": 51.404073926690316,
-          "rank": 4
+          "value": 49.982798625405486,
+          "rank": 5
         },
         "current": {
           "costScore": 13.85526094704866,
-          "value": 51.404073926690316,
-          "rank": 4
+          "value": 49.982798625405486,
+          "rank": 5
         }
       },
       "plan": {
         "previous": {
-          "costScore": 70.60805991200806,
-          "value": 65.59227366793016,
+          "costScore": 64.29401037337709,
+          "value": 62.59248598198759,
           "rank": 2
         },
         "current": {
           "costScore": 64.29401037337709,
-          "value": 64.01376128327243,
+          "value": 62.59248598198759,
           "rank": 2
         }
       }
@@ -115,25 +115,25 @@
       "api": {
         "previous": {
           "costScore": 87.48542662723433,
-          "value": 52.95089126760901,
+          "value": 50.587693883372665,
           "rank": 3
         },
         "current": {
           "costScore": 87.48542662723433,
-          "value": 52.95089126760901,
+          "value": 50.587693883372665,
           "rank": 3
         }
       },
       "plan": {
         "previous": {
           "costScore": 100.0,
-          "value": 56.07953461080042,
+          "value": 53.71633722656408,
           "rank": 5
         },
         "current": {
           "costScore": 100.0,
-          "value": 56.07953461080042,
-          "rank": 4
+          "value": 53.71633722656408,
+          "rank": 5
         }
       }
     }
@@ -152,185 +152,46 @@
           "status": "labels withheld: the ranking's like-for-like workload cost check (basket cost against Terminal-Bench cost per attempted task) cannot be computed (a panel below the 8-row floor or no rank variation), so no label is cleared by it (O187)",
           "rows": {
             "gpt-6.1-sol": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -1.1028799122982278
+            },
+            "claude-opus-5-5": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -1.6452586396609945
+            },
+            "gpt-6-astra": {
               "confirmed": "certified",
               "possible": "certified",
               "possibleCheapest": "certified",
               "witnessReferenceQuality": 64.31852033742345,
-              "displayedMargin": 0.030034491981737688
-            },
-            "claude-opus-5-5": {
-              "confirmed": "disproved",
-              "possible": "certified",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": 0.0
-            },
-            "gpt-6-astra": {
-              "confirmed": "certified",
-              "possible": "certified",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": 1.1994544919056267
+              "displayedMargin": 0.5421599830241348
             },
             "claude-sonnet-5-5": {
               "confirmed": "disproved",
               "possible": "disproved",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": -0.3981754175192478
+              "displayedMargin": -2.2932091525656944
             },
             "gpt-6-luna": {
               "confirmed": "disproved",
               "possible": "disproved",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": -22.879140856356216
+              "displayedMargin": -26.03007070200468
             }
           },
           "possibleCheapest": [
-            "gpt-6.1-sol"
-          ],
-          "confirmedCheapest": null,
-          "uncheckedCheaperSiblings": {
-            "gpt-6.1-sol": [
-              "GPT-6.1 Sol (xhigh)",
-              "GPT-6.1 Sol (high)",
-              "GPT-6.1 Sol (medium)",
-              "GPT-6.1 Sol (low)"
-            ]
-          },
-          "uncheckedCheaperSiblingsBasis": "lower AA total Index cost; workload- and Plan-cost ordering unverified (E318)",
-          "possibleBlockerQualifierN": 0,
-          "possibleQualifierN": 3,
-          "confirmedQualifierN": 2,
-          "comparison": "compares 3 configurations that can qualify",
-          "evaluatedStatus": "certified",
-          "withheldConfirmedCheapest": "gpt-6.1-sol"
-        },
-        {
-          "reference": {
-            "id": "bar:lower-quartile-quality",
-            "level": 63.9203449199042,
-            "levelConfiguration": "claude-sonnet-5-5",
-            "levelSd": 1.328525770273772,
-            "rule": "lower-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
-          },
-          "status": "labels withheld: the ranking's like-for-like workload cost check (basket cost against Terminal-Bench cost per attempted task) cannot be computed (a panel below the 8-row floor or no rank variation), so no label is cleared by it (O187)",
-          "rows": {
-            "gpt-6.1-sol": {
-              "confirmed": "certified",
-              "possible": "certified",
-              "possibleCheapest": "certified",
-              "witnessReferenceQuality": 63.9203449199042,
-              "displayedMargin": 0.4282099095009855
-            },
-            "claude-opus-5-5": {
-              "confirmed": "certified",
-              "possible": "certified",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": 0.3981754175192478
-            },
-            "gpt-6-astra": {
-              "confirmed": "certified",
-              "possible": "certified",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": 1.5976299094248745
-            },
-            "claude-sonnet-5-5": {
-              "confirmed": "disproved",
-              "possible": "certified",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": 0.0
-            },
-            "gpt-6-luna": {
-              "confirmed": "disproved",
-              "possible": "disproved",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": -22.480965438836968
-            }
-          },
-          "possibleCheapest": [
-            "gpt-6.1-sol"
-          ],
-          "confirmedCheapest": null,
-          "uncheckedCheaperSiblings": {
-            "gpt-6.1-sol": [
-              "GPT-6.1 Sol (xhigh)",
-              "GPT-6.1 Sol (high)",
-              "GPT-6.1 Sol (medium)",
-              "GPT-6.1 Sol (low)"
-            ]
-          },
-          "uncheckedCheaperSiblingsBasis": "lower AA total Index cost; workload- and Plan-cost ordering unverified (E318)",
-          "possibleBlockerQualifierN": 0,
-          "possibleQualifierN": 4,
-          "confirmedQualifierN": 3,
-          "comparison": "compares 4 configurations that can qualify",
-          "evaluatedStatus": "certified",
-          "withheldConfirmedCheapest": "gpt-6.1-sol"
-        },
-        {
-          "reference": {
-            "id": "bar:upper-quartile-quality",
-            "level": 64.34855482940519,
-            "levelConfiguration": "gpt-6.1-sol",
-            "levelSd": 1.3739452723989327,
-            "rule": "upper-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
-          },
-          "status": "labels withheld: the ranking's like-for-like workload cost check (basket cost against Terminal-Bench cost per attempted task) cannot be computed (a panel below the 8-row floor or no rank variation), so no label is cleared by it (O187)",
-          "rows": {
-            "gpt-6.1-sol": {
-              "confirmed": "disproved",
-              "possible": "certified",
-              "possibleCheapest": "certified",
-              "witnessReferenceQuality": 64.34855482940519,
-              "displayedMargin": 0.0
-            },
-            "claude-opus-5-5": {
-              "confirmed": "disproved",
-              "possible": "disproved",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": -0.030034491981737688
-            },
-            "gpt-6-astra": {
-              "confirmed": "certified",
-              "possible": "certified",
-              "possibleCheapest": "certified",
-              "witnessReferenceQuality": 64.34855482940519,
-              "displayedMargin": 1.169419999923889
-            },
-            "claude-sonnet-5-5": {
-              "confirmed": "disproved",
-              "possible": "disproved",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": -0.4282099095009855
-            },
-            "gpt-6-luna": {
-              "confirmed": "disproved",
-              "possible": "disproved",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": -22.909175348337953
-            }
-          },
-          "possibleCheapest": [
-            "gpt-6.1-sol",
             "gpt-6-astra"
           ],
           "confirmedCheapest": null,
           "uncheckedCheaperSiblings": {
-            "gpt-6.1-sol": [
-              "GPT-6.1 Sol (xhigh)",
-              "GPT-6.1 Sol (high)",
-              "GPT-6.1 Sol (medium)",
-              "GPT-6.1 Sol (low)"
-            ],
             "gpt-6-astra": [
               "GPT-6 Astra (xhigh)",
               "GPT-6 Astra (high)",
@@ -340,20 +201,152 @@
           },
           "uncheckedCheaperSiblingsBasis": "lower AA total Index cost; workload- and Plan-cost ordering unverified (E318)",
           "possibleBlockerQualifierN": 0,
-          "possibleQualifierN": 2,
+          "possibleQualifierN": 1,
           "confirmedQualifierN": 1,
-          "comparison": "compares 2 configurations that can qualify",
+          "comparison": "vacuous: fewer than two evaluable configurations, label-eligible or blocker, can qualify",
           "evaluatedStatus": "certified",
-          "withheldConfirmedCheapest": null
+          "withheldConfirmedCheapest": "gpt-6-astra"
+        },
+        {
+          "reference": {
+            "id": "bar:lower-quartile-quality",
+            "level": 63.9203449199042,
+            "levelConfiguration": "claude-sonnet-5-5",
+            "levelSd": 1.328525770273772,
+            "rule": "lower-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
+          },
+          "status": "labels withheld: the ranking's like-for-like workload cost check (basket cost against Terminal-Bench cost per attempted task) cannot be computed (a panel below the 8-row floor or no rank variation), so no label is cleared by it (O187)",
+          "rows": {
+            "gpt-6.1-sol": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -0.70470449477898
+            },
+            "claude-opus-5-5": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -1.2470832221417467
+            },
+            "gpt-6-astra": {
+              "confirmed": "certified",
+              "possible": "certified",
+              "possibleCheapest": "certified",
+              "witnessReferenceQuality": 63.9203449199042,
+              "displayedMargin": 0.9403354005433826
+            },
+            "claude-sonnet-5-5": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -1.8950337350464466
+            },
+            "gpt-6-luna": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -25.63189528448543
+            }
+          },
+          "possibleCheapest": [
+            "gpt-6-astra"
+          ],
+          "confirmedCheapest": null,
+          "uncheckedCheaperSiblings": {
+            "gpt-6-astra": [
+              "GPT-6 Astra (xhigh)",
+              "GPT-6 Astra (high)",
+              "GPT-6 Astra (medium)",
+              "GPT-6 Astra (low)"
+            ]
+          },
+          "uncheckedCheaperSiblingsBasis": "lower AA total Index cost; workload- and Plan-cost ordering unverified (E318)",
+          "possibleBlockerQualifierN": 0,
+          "possibleQualifierN": 1,
+          "confirmedQualifierN": 1,
+          "comparison": "vacuous: fewer than two evaluable configurations, label-eligible or blocker, can qualify",
+          "evaluatedStatus": "certified",
+          "withheldConfirmedCheapest": "gpt-6-astra"
+        },
+        {
+          "reference": {
+            "id": "bar:upper-quartile-quality",
+            "level": 64.34855482940519,
+            "levelConfiguration": "gpt-6.1-sol",
+            "levelSd": 1.3739452723989327,
+            "rule": "upper-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
+          },
+          "status": "labels withheld: the ranking's like-for-like workload cost check (basket cost against Terminal-Bench cost per attempted task) cannot be computed (a panel below the 8-row floor or no rank variation), so no label is cleared by it (O187)",
+          "rows": {
+            "gpt-6.1-sol": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -1.1329144042799655
+            },
+            "claude-opus-5-5": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -1.6752931316427322
+            },
+            "gpt-6-astra": {
+              "confirmed": "certified",
+              "possible": "certified",
+              "possibleCheapest": "certified",
+              "witnessReferenceQuality": 64.34855482940519,
+              "displayedMargin": 0.5121254910423971
+            },
+            "claude-sonnet-5-5": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -2.323243644547432
+            },
+            "gpt-6-luna": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -26.060105193986416
+            }
+          },
+          "possibleCheapest": [
+            "gpt-6-astra"
+          ],
+          "confirmedCheapest": null,
+          "uncheckedCheaperSiblings": {
+            "gpt-6-astra": [
+              "GPT-6 Astra (xhigh)",
+              "GPT-6 Astra (high)",
+              "GPT-6 Astra (medium)",
+              "GPT-6 Astra (low)"
+            ]
+          },
+          "uncheckedCheaperSiblingsBasis": "lower AA total Index cost; workload- and Plan-cost ordering unverified (E318)",
+          "possibleBlockerQualifierN": 0,
+          "possibleQualifierN": 1,
+          "confirmedQualifierN": 1,
+          "comparison": "vacuous: fewer than two evaluable configurations, label-eligible or blocker, can qualify",
+          "evaluatedStatus": "certified",
+          "withheldConfirmedCheapest": "gpt-6-astra"
         }
       ],
       "current": [
         {
           "reference": {
             "id": "bar:median-quality",
-            "level": 64.31852033742345,
+            "level": 62.673261697762456,
             "levelConfiguration": "claude-opus-5-5",
-            "levelSd": 1.2978841152438967,
+            "levelSd": 1.3377455452150302,
             "rule": "lower-median displayed quality of the non-provisional cohort configurations at freeze (E192; headline bar)"
           },
           "status": "labels withheld: the ranking's like-for-like workload cost check (basket cost against Terminal-Bench cost per attempted task) cannot be computed (a panel below the 8-row floor or no rank variation), so no label is cleared by it (O187)",
@@ -362,8 +355,8 @@
               "confirmed": "certified",
               "possible": "certified",
               "possibleCheapest": "certified",
-              "witnessReferenceQuality": 64.31852033742345,
-              "displayedMargin": 0.030034491981737688
+              "witnessReferenceQuality": 62.673261697762456,
+              "displayedMargin": 0.5423787273627667
             },
             "claude-opus-5-5": {
               "confirmed": "disproved",
@@ -377,21 +370,21 @@
               "possible": "certified",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": 1.1994544919056267
+              "displayedMargin": 2.1874186226851293
             },
             "claude-sonnet-5-5": {
               "confirmed": "disproved",
               "possible": "disproved",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": -0.3981754175192478
+              "displayedMargin": -0.6479505129046998
             },
             "gpt-6-luna": {
               "confirmed": "disproved",
               "possible": "disproved",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": -22.879140856356216
+              "displayedMargin": -24.384812062343684
             }
           },
           "possibleCheapest": [
@@ -417,9 +410,9 @@
         {
           "reference": {
             "id": "bar:lower-quartile-quality",
-            "level": 63.9203449199042,
+            "level": 62.025311184857756,
             "levelConfiguration": "claude-sonnet-5-5",
-            "levelSd": 1.328525770273772,
+            "levelSd": 1.3679811194678182,
             "rule": "lower-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
           },
           "status": "labels withheld: the ranking's like-for-like workload cost check (basket cost against Terminal-Bench cost per attempted task) cannot be computed (a panel below the 8-row floor or no rank variation), so no label is cleared by it (O187)",
@@ -428,22 +421,22 @@
               "confirmed": "certified",
               "possible": "certified",
               "possibleCheapest": "certified",
-              "witnessReferenceQuality": 63.9203449199042,
-              "displayedMargin": 0.4282099095009855
+              "witnessReferenceQuality": 62.025311184857756,
+              "displayedMargin": 1.1903292402674666
             },
             "claude-opus-5-5": {
               "confirmed": "certified",
               "possible": "certified",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": 0.3981754175192478
+              "displayedMargin": 0.6479505129046998
             },
             "gpt-6-astra": {
               "confirmed": "certified",
               "possible": "certified",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": 1.5976299094248745
+              "displayedMargin": 2.835369135589829
             },
             "claude-sonnet-5-5": {
               "confirmed": "disproved",
@@ -457,7 +450,7 @@
               "possible": "disproved",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": -22.480965438836968
+              "displayedMargin": -23.736861549438984
             }
           },
           "possibleCheapest": [
@@ -483,9 +476,9 @@
         {
           "reference": {
             "id": "bar:upper-quartile-quality",
-            "level": 64.34855482940519,
+            "level": 63.21564042512522,
             "levelConfiguration": "gpt-6.1-sol",
-            "levelSd": 1.3739452723989327,
+            "levelSd": 1.4126197762860773,
             "rule": "upper-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
           },
           "status": "labels withheld: the ranking's like-for-like workload cost check (basket cost against Terminal-Bench cost per attempted task) cannot be computed (a panel below the 8-row floor or no rank variation), so no label is cleared by it (O187)",
@@ -494,7 +487,7 @@
               "confirmed": "disproved",
               "possible": "certified",
               "possibleCheapest": "certified",
-              "witnessReferenceQuality": 64.34855482940519,
+              "witnessReferenceQuality": 63.21564042512522,
               "displayedMargin": 0.0
             },
             "claude-opus-5-5": {
@@ -502,28 +495,28 @@
               "possible": "disproved",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": -0.030034491981737688
+              "displayedMargin": -0.5423787273627667
             },
             "gpt-6-astra": {
               "confirmed": "certified",
               "possible": "certified",
               "possibleCheapest": "certified",
-              "witnessReferenceQuality": 64.34855482940519,
-              "displayedMargin": 1.169419999923889
+              "witnessReferenceQuality": 63.21564042512522,
+              "displayedMargin": 1.6450398953223626
             },
             "claude-sonnet-5-5": {
               "confirmed": "disproved",
               "possible": "disproved",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": -0.4282099095009855
+              "displayedMargin": -1.1903292402674666
             },
             "gpt-6-luna": {
               "confirmed": "disproved",
               "possible": "disproved",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": -22.909175348337953
+              "displayedMargin": -24.92719078970645
             }
           },
           "possibleCheapest": [
