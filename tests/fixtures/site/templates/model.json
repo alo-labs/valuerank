@@ -606,5 +606,89 @@
       "possible": "certified"
     },
     "plan": null
-  }
+  },
+  "basisNotes": {
+    "aaIndexVersion": "Example Index v0.1",
+    "observedAt": "2030-01-01",
+    "unitClaim": "Unit claim sentence.",
+    "failureRate": "Failure-rate sentence.",
+    "aaDependence": "Depends on Example Index v0.1 observed 2030-01-01.",
+    "maximumRule": "Maximum-rule sentence."
+  },
+  "allowanceEvidence": [
+    {
+      "plan": "Alpha Pro",
+      "provider": "Alpha Labs",
+      "planFeeUsd": 200,
+      "routeIds": [
+        "r1",
+        "r-absent"
+      ],
+      "measuredRoutes": [],
+      "range": {
+        "weeklyUsd": {
+          "low": 1000,
+          "high": 1700
+        },
+        "monthlyMultiple": {
+          "low": 20.0,
+          "high": 34.0
+        },
+        "measurerCount": 2,
+        "earliest": "2029-12-01",
+        "latest": "2030-01-05"
+      },
+      "measurements": [
+        {
+          "measurer": "Measurer <b>x</b> One",
+          "evidenceClass": "controlled_account_measurement",
+          "evidenceLabel": "Controlled account measurement",
+          "grade": "measured",
+          "sourceGrade": "B2",
+          "reportedFigure": "about $1,700 per week",
+          "planLabelAsReported": "Alpha Pro",
+          "method": "Meter test on five accounts",
+          "pricedModel": "Alpha One",
+          "window": {
+            "start": "2030-01-01",
+            "end": "2030-01-05"
+          },
+          "reportDate": "2030-01-05",
+          "weeklyEquivalentUsd": {
+            "low": 1700,
+            "high": 1700
+          },
+          "impliedMonthlyMultiple": {
+            "low": 34.0,
+            "high": 34.0
+          },
+          "sourceUrl": "https://example.test/m1",
+          "note": null
+        },
+        {
+          "measurer": "Solo poster",
+          "evidenceClass": "single_seat_measurement",
+          "evidenceLabel": "Single-seat measurement",
+          "grade": "estimate",
+          "sourceGrade": "C3",
+          "reportedFigure": "about $1,000 per week",
+          "planLabelAsReported": "Alpha Pro 20x",
+          "method": "Own session logs",
+          "pricedModel": "not stated",
+          "window": null,
+          "reportDate": "2029-12-01",
+          "weeklyEquivalentUsd": {
+            "low": 1000,
+            "high": 1000
+          },
+          "impliedMonthlyMultiple": {
+            "low": 20.0,
+            "high": 20.0
+          },
+          "sourceUrl": null,
+          "note": "Older than the others."
+        }
+      ]
+    }
+  ]
 }

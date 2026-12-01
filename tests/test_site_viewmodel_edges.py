@@ -118,3 +118,23 @@ def test_a_plan_exploratory_label_only_when_the_identification_yield_says_so(dat
     bundle = viewmodel.build_bundle(data)
     page = viewmodel.methodology_page(bundle)
     assert bundle.rankings["planExploratory"] is False and not any(item.startswith("Subscription Value Multiples") for item in page["limitations"])
+
+
+def test_allowance_plan_without_a_route_and_with_an_unknown_class_degrades_explicitly(data):
+    def change(document):
+        document["plans"].append({
+            "plan": "Orphan Plan", "provider": "Nobody", "planFeeUsd": 10,
+            "measurements": [{
+                "measurer": "Z", "evidenceClass": "hearsay", "sourceGrade": "D5", "reportedFigure": "about $4 per week",
+                "planLabelAsReported": "Orphan", "method": "Not given", "pricedModel": "not stated", "window": None,
+                "reportDate": "2026-01-01", "weeklyEquivalentUsd": {"low": 4, "high": 4},
+                "impliedMonthlyMultiple": {"low": 1.6, "high": 1.6}, "sourceUrl": None, "note": None,
+            }],
+        })
+    edit(data, "plan_allowance_measurements.json", change)
+    bundle = viewmodel.build_bundle(data)
+    orphan = bundle.plans["allowanceEvidence"][-1]
+    assert orphan["plan"] == "Orphan Plan" and orphan["routeIds"] == []
+    assert orphan["measurements"][0]["grade"] == "assumption" and orphan["measurements"][0]["evidenceLabel"] == "hearsay"
+    assert orphan["range"]["measurerCount"] == 1
+    assert all(entry["plan"] != "Orphan Plan" for slug in bundle.models for entry in viewmodel.model_page(bundle, slug)["allowanceEvidence"])

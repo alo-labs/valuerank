@@ -38,6 +38,17 @@ Hand-curated snapshots (record the observation date and source inside each file)
 - `data/aa_reconciliation_inventory.json`: the observed AA frontier (the reconciliation gate rejects inventories older than 7 days).
 - `data/aa_mapping.json`: add or retire roster entries when the frontier changes.
 - `data/provider_claims.json`, `data/plan_cost_routes.json`: provider claims and subscription routes with their evidence.
+- `data/plan_allowance_measurements.json`: independent measurements of plan allowances by measurer (dated ranges with an evidence class), shown beside the routes on `/plans/` and the model pages and in README. Add a measurement only with its date, method, priced model and source; it is context, never a route numerator (the numerator rules are in `AGENTS.md`).
+
+Neighbour watch (check on every refresh, record what changed in the research directory; set by `research/2026-10-17-value-ranking-sites-landscape/`):
+
+- RemakeBench Capacity Index: any aggregate score or ranking that joins plan cost to quality would end the narrow uniqueness claim in `valuerank/positioning.py`; also refresh its weekly allowance figures.
+- Wokey weekly figures: the cross-check series for Claude plan allowances (five-account gate, Monday cadence).
+- BenchLM best-value pages: the nearest formula-dependent API price-performance ranking; note any plan-cost or evidence-grade feature.
+- Klu plan footnotes: subscription-only models listed with plan prices; note any computed value metric.
+- SuperCLUE token-cost quadrant: confirm on the primary site (so far seen only through a national business daily).
+
+Update the positioning copy, the neighbour families it names and the allowance snapshot together when the watch finds a change.
 
 Document the refresh in a new dated directory under `research/` (sources, evidence, decisions). Earlier refresh records such as `research/2026-09-29-valuerank-refresh-v4-3-2/` show the expected shape.
 
