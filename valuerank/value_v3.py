@@ -47,7 +47,7 @@ from valuerank.clock import utcnow
 from valuerank.paths import DATA, ROOT
 from valuerank.plan_costs import COST_WEIGHT_PCT
 
-METHODOLOGY_VERSION = "3.2.0"
+METHODOLOGY_VERSION = "3.3.0"
 BASKET_VERSION = "SDLC basket v1"
 BETA = COST_WEIGHT_PCT / 100.0
 BASES = ("api", "plan")
@@ -59,7 +59,6 @@ FRACTION_LEAVES = {
     "frontierCode": "frontierCode20",
     "gdpPdf": "gdpPdfAllPass",
     "automationBench": "automationBenchPartialScore",
-    "lcr": "lcr",
     "hle": "hleDiamond",
     "tbScience": "terminalBenchScience",
     "critpt": "critptAgenticHard",
@@ -73,10 +72,9 @@ SCENARIO_RUNS = (("S0", False), ("S1", False), ("S2", False), ("S1", True), ("S1
 SAMPLING_STREAM = "S1T"  # O39: benchmark sampling noise, independent-task approximation (never a label)
 # O39: each leaf's sampling unit, the published task count of the run the leaf reads (AA's evaluation pages and
 # methodology; FrontierCode 1.1 Main's 100 tasks; Bug Hunt's 105 planted bugs).
-LCR_TASKS = 100  # AA-LCR v1.1's documents; v5 runs it outside the Index, so it is no longer a basket component (O137)
 SAMPLING_TASKS = {
     "frontierCode": basket.INDEX_SDLC_TASKS["frontiercode-2-0"], "terminalBench": basket.INDEX_SDLC_TASKS["terminalbench-4-1"], "gdpPdf": basket.INDEX_SDLC_TASKS["gdp-pdf"],
-    "bugHunt": 105, "automationBench": basket.INDEX_SDLC_TASKS["automationbench-aa"], "lcr": LCR_TASKS,
+    "bugHunt": 105, "automationBench": basket.INDEX_SDLC_TASKS["automationbench-aa"],
     "tbScience": basket.INDEX_SDLC_TASKS["terminal-bench-science"], "hle": basket.INDEX_RESIDUAL_TASKS["hle-diamond"],
     "critpt": basket.INDEX_RESIDUAL_TASKS["critpt-v2-hard"], "omniscience": basket.INDEX_RESIDUAL_TASKS["omniscience"],
     # O53-O55: AI Coding Daily's seven graded projects (judged points read as a binomial share, an assumption). Vals
@@ -87,14 +85,8 @@ SAMPLING_TASKS = {
 # mean of seven category variance bounds p(1 - p)/n (exact for binary outcomes, an upper bound for fractional part scores). Counts are LiveBench's published task counts; Reasoning and Data Analysis publish only their parts (4
 # and 3), each holding several short questions, so reading them as 4 and 3 trials overstates their noise (the wide reading).
 LIVEBENCH_CATEGORY_TASKS = {"long_agentic": 18, "reasoning": 4, "coding": 29, "browser": 25, "data_analysis": 3, "research": 22, "design": 25}
-# O39: GDPval-AA is a fitted Elo with no task-level outcome; AA's model page displays each configuration's rating interval
-# without its level, so the stream reads the row's own interval as a 95% normal interval (I60 M2): an assumption,
-# labelled. A row without a captured interval takes the -26/+26 width AA displayed for Claude Opus 5.5 on 2026-10-20.
-GDPVAL_RATING_SD = 26.0 / 1.96
-GDPVAL_SOURCE = "AA GDPval-AA v2.1 Elo as displayed on AA's model page at the capture (E90, O70)"
 SAMPLING_ASSUMPTIONS = (
     "tasks are independent and each leaf's score is a mean over its published task count (a binomial leaf drawn from its Jeffreys posterior Beta(k + 1/2, n - k + 1/2), O142; plug-in SDs with the proportion (k + 1/2) / (n + 1), I28); attempts averaged within a task and tasks shared across models are ignored, so the noise is approximate",
-    "GDPval-AA: each row's rating interval as AA's model page displays it, read as a 95% normal interval (AA states no level), SD = half-width / 1.96",
     f"AA-Omniscience: each of {SAMPLING_TASKS['omniscience']:,} questions scores +1, 0 or -1, with the shares from AA's accuracy and hallucination rate",
     "Vals boards (Vibe Code Bench v1.1, Code Migration v1.1): Vals' published standard error per record, read as the leaf's SD",
     "AI Coding Daily: judged points over its seven graded projects read as a binomial share of 80 points (an assumption; the board publishes no error)",
@@ -228,11 +220,6 @@ def leaf_evidence(model_id: str, effort: str | None, page: dict, tb4_rows: list[
             {"source": "tbench.ai Terminal-Bench 4.1 leaderboard", "configuration": tb4["model"], "agent": tb4.get("agent"),
              "ci95HalfWidthPct": tb4.get("uncertaintyPct")},
             "tb4", f"rows[model={tb4['model']}, agent={tb4.get('agent')}].resolutionRatePct")
-    if page.get("gdpval") is not None:
-        # E90, O70: the Elo AA's model page displays at the capture (AA refits it as models join; the Index total does not
-        # move with it), with the page's displayed rating interval beside it (I60 M2; its level is not stated).
-        add("gdpval", page["gdpval"], q.gdpval_z(page["gdpval"]),
-            {"source": GDPVAL_SOURCE, "ratingInterval": page.get("gdpvalInterval"), "intervalLevel": "not stated by AA"}, "snapshot", f"{page_path}.gdpval")
     for key, field in FRACTION_LEAVES.items():
         if page.get(field) is not None:
             add(key, page[field], q.fraction_z(page[field]), {"source": f"AA field {field}"}, "snapshot", f"{page_path}.{field}")
@@ -419,13 +406,6 @@ METERING_BASES = ("provider-reported", "canonical-tokenizer fallback", "not publ
 # E174/E175: source facts the registry pins (each source's own displayed dates and documented interval levels).
 SOURCE_INTERVALS = [
     {"leaf": "terminalBench", "status": "captured", "level": "95% (tbench.ai: \"The whiskers span the 95% confidence interval\")", "stream": "S1M"},
-    {
-        "leaf": "gdpval", "status": "captured, level unstated",
-        "field": "model.gdpvalInterval {lower, upper} on every AA model page (captured since the 2026-10-23 re-capture, O47)",
-        "method": "Crowd-BT maximum likelihood with sandwich-estimator confidence intervals (AA methodology, GDPval-AA v2.1)",
-        "level": "not stated by the source (the 95% level on AA's methodology page belongs to AA-Briefcase)",
-        "stream": "S1T: each row's half-width / 1.96 as its SD (read as a 95% interval, an analyst convention); published beside the leaf in each row's provenance (ratingInterval)",
-    },
 ]
 SOURCE_DATES = {"LiveBench 2.0": {"release": "2026-10-14", "lastUpdated": "2026-10-18", "observedOn": "2026-10-20", "role": "retired quality source (O26)"}}
 
@@ -1142,7 +1122,6 @@ def assemble(configurations: list[dict], documents: dict, *, release_day: date, 
         "planRoutes": documents["planRoutes"]["routes"],
         "changeRecords": change_records,
         "costMix": documents["planRoutes"].get("costMix"),
-        "gdpvalPrevious": documents.get("aaPreviousCapture"),
         "codingAgents": documents.get("codingAgents"),
         "pages": documents["snapshot"]["pages"],
     }
@@ -1627,7 +1606,7 @@ def bar_levels(assembled: dict) -> tuple[list[str], list[dict]]:
 # E160: the registered rule that selects each workload's anchor references (separate from workload admission).
 ANCHOR_POLICY = {
     "policyId": "complete-evidence-panel",
-    "version": 5,  # a5: re-frozen for O219 (the Plan anchors over one row per configuration, on its most favorable plan); a4: O170's 0-100 Bug Hunt scale
+    "version": 6,  # a6: re-frozen for O220 (GDPval-AA and AA-LCR leave every ranking, so the ranked populations grow); a5: re-frozen for O219 (the Plan anchors over one row per configuration, on its most favorable plan); a4: O170's 0-100 Bug Hunt scale
     "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
     "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions and API-cost fallbacks are scored on these anchors and flagged, and are outside the Plan clip gate",
     "minimumReferences": 2,
@@ -3165,8 +3144,6 @@ def score(assembled: dict, frozen: dict) -> dict:
             "gapFillBars": gap_fill_bars(assembled, frozen, frontiercode_cross_source(cohort_rows, assembled["cognition"])["meanOffset"]),
             "anchorStability": _anchor_stability(rows, frozen, main, per_row),
             "omniscienceAbstentionSensitivity": _abstention_sensitivity(rows, per_row),
-            "gdpvalLogisticSensitivity": _gdpval_logistic_sensitivity(rows, per_row),
-            "gdpvalMovement": gdpval_movement(assembled, rows),
             "qualitySourceShares": q.source_shares(),
             "qualityAgreement": agreement,
             "qualitySubstitutionAgreement": _substitution_agreement(rows, per_row),
@@ -3393,56 +3370,6 @@ def _abstention_sensitivity(rows: list[dict], per_row: dict) -> dict:
         primary[row["id"]] = value
         penalised[row["id"]] = anchor_math.value_score(per_row[row["id"]]["api"]["costScore"], q.summarize(observations).displayed, BETA)
     return {"rule": "z_pen = max(0, I)", "rankChanges": diagnostics.paired_rank_change(primary, penalised)}
-
-
-def gdpval_movement(assembled: dict, rows: list[dict]) -> dict | None:
-    """E90, O70, I60 M1: how far the displayed GDPval-AA Elo moved since the capture this one replaced, and whether the
-    page's Intelligence Index total moved with it (it does not when AA keeps a rating frozen at addition in the Index)."""
-
-    previous = assembled.get("gdpvalPrevious")
-    if not previous:
-        return None
-    before = {page["id"]: page for page in previous["pages"]}
-    common, moved, index_moved, frozen_index, deltas = 0, 0, 0, 0, {}
-    for page in assembled["pages"]:
-        old, model = before.get(page.get("id")), page["model"]
-        if old is None or old.get("gdpval") is None or model.get("gdpval") is None:
-            continue
-        common += 1
-        delta = model["gdpval"] - old["gdpval"]
-        index_changed = model.get("intelligenceIndex") != old.get("intelligenceIndex")
-        moved += delta != 0
-        index_moved += index_changed
-        frozen_index += delta != 0 and not index_changed
-        deltas[page["id"]] = delta
-    weight = q.LEAF_BY_KEY["gdpval"].weight / 100.0
-    # A row's z moves by delta / 20 (E90) and its value by (1 - beta) x the leaf weight x that.
-    ranked = [abs(deltas[row["id"]]) for row in rows if row["id"] in deltas]
-    largest = max(ranked, default=0.0)
-    return {"previousCapturedAt": previous["capturedAt"], "previousSha256": previous["sha256"], "commonPages": common,
-            "eloMoved": moved, "indexMoved": index_moved, "eloMovedIndexUnchanged": frozen_index,
-            "minDeltaElo": min(deltas.values(), default=0.0), "maxDeltaElo": max(deltas.values(), default=0.0),
-            "rankedLargestAbsDeltaElo": largest, "rankedLargestAbsDeltaZ": largest / 20.0,
-            "rankedLargestAbsDeltaValue": (1.0 - BETA) * weight * largest / 20.0}
-
-
-def _gdpval_logistic_sensitivity(rows: list[dict], per_row: dict) -> dict:
-    """E181: ranks per basis with the GDPval-AA leaf mapped by the logistic win probability against AA's anchor."""
-
-    result = {"rule": "z = 100 / (1 + 10^((1600 - E) / 400)) against AA's pinned anchor; every other input fixed"}
-    for basis in BASES:
-        primary, logistic = {}, {}
-        for row in rows:
-            value = per_row[row["id"]][basis]["value"]
-            if value is None:
-                continue
-            # O36: every scored row has the GDPval-AA leaf.
-            published = row["evidence"]["provenance"]["gdpval"]["evidence"]["publishedValue"]
-            observations = {**row["evidence"]["observations"], "gdpval": q.Observation(q.gdpval_logistic_z(published))}
-            primary[row["id"]] = value
-            logistic[row["id"]] = anchor_math.value_score(per_row[row["id"]][basis]["costScore"], q.summarize(observations).displayed, BETA)
-        result[basis] = {"rankChanges": diagnostics.paired_rank_change(primary, logistic)}
-    return result
 
 
 def _z_by_leaf(rows: list[dict]) -> dict:
@@ -3776,7 +3703,6 @@ def _plan_row_json(row: dict, scores: dict, rank: int | None) -> dict:
 # E155: uncertainty outside every v1 stream, printed beside the scenario outputs.
 NOT_QUANTIFIED = (
     "benchmark repeatability beyond S1T's independent-task approximation (correlated tasks, harness and attempt effects): not quantified in v1 scenario shares",
-    "fitted-parameter uncertainty beyond S1T's assumed GDPval-AA rating interval: not quantified in v1 scenario shares",
 )
 
 # E147: the registered kernel-check object for v1 (multiples and price lists are fixed inputs, not drawn).
@@ -3791,26 +3717,17 @@ def _binomial_variance(score: float, tasks: int) -> float:
     return p * (1.0 - p) / tasks
 
 
-def gdpval_row_sd(source: dict) -> float:
-    """I60 M2: the row's displayed GDPval-AA interval read as a 95% normal interval, in Elo."""
-
-    interval = source.get("ratingInterval")
-    return (interval["upper"] - interval["lower"]) / 2.0 / 1.96 if interval else GDPVAL_RATING_SD
-
-
 # E354, E355 (reviewers 131, 134, 137): any non-negative dependence between LiveBench's seven categories raises its Overall SD
 # by at most sqrt(7) (Cauchy-Schwarz); the separability statement, bands and margin are restated at that factor.
 LIVEBENCH_DEPENDENCE_FACTOR = math.sqrt(7.0)
 
 
-def sampling_sd(key: str, observation: q.Observation, source: dict, gdpval_sd: float | None = None, tasks_of: dict | None = None,
+def sampling_sd(key: str, observation: q.Observation, source: dict, tasks_of: dict | None = None,
                 bug_hunt_rho: float = 0.0, livebench_factor: float = 1.0) -> float:
     """O39: the plug-in standard error of one leaf's z score under the independent-task approximation (binomial
     leaves with the Jeffreys-type proportion, I28)."""
 
     z = observation.z
-    if key == "gdpval":
-        return (gdpval_row_sd(source) if gdpval_sd is None else gdpval_sd) * 100.0 / 2000.0  # E90: z = (Elo - 500) / 20
     if source.get("stderr") is not None:
         return source["stderr"]  # Vals' published standard error, in percentage points (the leaf's z unit)
     if key == "bugHunt" and source.get("planted") is None:
@@ -3844,8 +3761,7 @@ def sampling_sd(key: str, observation: q.Observation, source: dict, gdpval_sd: f
 
 
 def binomial_leaf(key: str, source: dict) -> bool:
-    """O142: a leaf whose S1T noise is the plug-in binomial over its published task count (not GDPval-AA's rating
-    interval, AA-Omniscience's three-outcome index, LiveBench's category mixture or a Vals published standard error)."""
+    """O142: a leaf whose S1T noise is the plug-in binomial over its published task count (not AA-Omniscience's three-outcome index, LiveBench's category mixture or a Vals published standard error)."""
 
     return key in SAMPLING_TASKS and key not in ("omniscience", "bugHunt") and source.get("stderr") is None
 
@@ -3855,7 +3771,7 @@ def sampling_kernel(key: str, observation: q.Observation, source: dict) -> scena
     Beta(k + 1/2, n - k + 1/2) with k = n x z / 100, which stays inside 0-100 without clipping; every other leaf draws
     from a normal with its plug-in SD, clipped to the 0-100 score domain."""
 
-    derivation = scenarios.ANALYST_CONVENTION if key == "gdpval" else scenarios.PUBLISHED_PRECISION
+    derivation = scenarios.PUBLISHED_PRECISION
     if binomial_leaf(key, source):
         tasks = SAMPLING_TASKS[key]
         successes = min(1.0, max(0.0, observation.z / 100.0)) * tasks
@@ -3863,12 +3779,12 @@ def sampling_kernel(key: str, observation: q.Observation, source: dict) -> scena
     return scenarios.Kernel("normal", (observation.z, sampling_sd(key, observation, source), 0.0, observation.upper), None, scenarios.TASK_SAMPLING, derivation)
 
 
-def quality_sd(row: dict, gdpval_sd: float | None = None, tasks_of: dict | None = None, bug_hunt_rho: float = 0.0,
+def quality_sd(row: dict, tasks_of: dict | None = None, bug_hunt_rho: float = 0.0,
                livebench_factor: float = 1.0) -> float:
     """O39: a row's analytic quality SD from its leaves' task-sampling SDs (cost is not drawn)."""
 
     observations, provenance = row["evidence"]["observations"], row["evidence"]["provenance"]
-    return math.sqrt(sum((q.LEAF_BY_KEY[key].weight / 100.0 * sampling_sd(key, value, provenance.get(key) or {}, gdpval_sd, tasks_of, bug_hunt_rho, livebench_factor)) ** 2
+    return math.sqrt(sum((q.LEAF_BY_KEY[key].weight / 100.0 * sampling_sd(key, value, provenance.get(key) or {}, tasks_of, bug_hunt_rho, livebench_factor)) ** 2
                          for key, value in observations.items()))
 
 
@@ -3878,7 +3794,6 @@ def rank_separability(assembled: dict, per_row: dict, exchange: dict | None = No
     adjacent ranks are separable, per basis (a diagnostic beside the ranks; scores and labels unchanged)."""
 
     sd = {row["id"]: (1.0 - BETA) * quality_sd(row) for row in assembled["rows"]}
-    wide = {row["id"]: (1.0 - BETA) * quality_sd(row, GDPVAL_WIDE_SD) for row in assembled["rows"]}
     # E263: AI Coding Daily's noise reads its seven graded projects as n = 7 trials of the points share (wide); the narrow
     # reading, n = 80 (one trial per point), is a named sensitivity in the ranking that has the leaf.
     narrow = {row["id"]: (1.0 - BETA) * quality_sd(row, tasks_of={**SAMPLING_TASKS, "aiCodingDaily": AICD_NARROW_TASKS}) for row in assembled["rows"]}
@@ -3930,7 +3845,6 @@ def rank_separability(assembled: dict, per_row: dict, exchange: dict | None = No
             "crossWorkloadAdjacentPairs": len(across),
             # I26: a shared task set correlates two rows' errors, which narrows the true threshold; the grid shows how far.
             "byCorrelation": {f"{rho:.1f}": adjacent(sd, rho)[0] for rho in SEPARABILITY_CORRELATIONS},
-            "gdpvalWide": dict(zip(("separableAdjacentPairs", "medianSeparation"), adjacent(wide, 0.0))),
             **({"aicdNarrow": dict(zip(("separableAdjacentPairs", "medianSeparation"), adjacent(narrow, 0.0)))} if "aiCodingDaily" in q.LEAF_BY_KEY else {}),
             "bands": _bands_on_workload(ranked, off, sd, configuration_of),
         }
@@ -3997,7 +3911,6 @@ def clipped_tolerance(scores: dict, exchange: dict, median: float | None, doubli
 SEPARABILITY_CORRELATIONS = (0.0, 0.3, 0.6)
 BUG_HUNT_RHOS = (-1.0, 0.0, 1.0)  # E309: planted/unplanted correlation stress endpoints (not estimates)
 AICD_NARROW_TASKS = 80  # E263: one trial per point of 80, the narrow reading of AI Coding Daily's noise
-GDPVAL_WIDE_SD = 26.0  # I26, I60: AA's displayed +/-26 Elo for Claude Opus 5.5 read as one SD for every row, the wide reading of an interval whose level is unstated
 SEPARABILITY_BIAS = ("net direction not established: treating two rows' errors as independent overstates the threshold, because every row "
                      "is scored on the same tasks and attempts are averaged within a task; sources it omits (run-to-run and harness "
                      "variance, AA's single cost run and, on the Plan basis, owner-assumption error) work the other way")

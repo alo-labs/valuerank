@@ -28,11 +28,9 @@ LEAF_FAMILIES = {
     "bugHunt": "bug-hunt",
     "frontierCode": "frontiercode-2-0",
     "terminalBench": "terminal-bench-v4",
-    "gdpval": "gdpval-aa",
     "gdpPdf": "gdp-pdf",  # O210: AA's GDP.pdf all-pass score is priced by the Index's GDP.pdf component
     "automationBench": "automationbench-aa",
     "omniscience": "omniscience",
-    "lcr": "artificial-analysis-long-context-reasoning",
     "hle": "hle-diamond",
     "tbScience": "terminal-bench-science",
     "critpt": "critpt-v2-hard",
@@ -65,16 +63,13 @@ MATCHED_FAMILIES = {
 }
 UNPRICED_REASONS = {
     "bugHunt": "the owner's runs publish no cost",
-    # O137: AA runs GDPval-AA and AA-LCR outside the v5 Index and publishes no cost for them.
-    "gdpval": "run by AA outside the Intelligence Index v5, which publishes no cost for it (O137)",
-    "lcr": "run by AA outside the Intelligence Index v5, which publishes no cost for it (O137)",
     "vibeCode": "run by Vals AI, outside every AA cost component",
     "codeMigration": "run by Vals AI, outside every AA cost component",
     "livebench2Overall": "run by LiveBench, outside every AA cost component",
     "aiCodingDaily": "run by AI Coding Daily, outside every AA cost component",
 }
-# Leaves whose score is a solved fraction, so a cost per solved task is defined (not GDPval's Elo or the Omniscience index).
-SOLVED_FRACTION_LEAVES = {"frontierCode", "terminalBench", "lcr", "hle", "tbScience", "critpt"}
+# Leaves whose score is a solved fraction, so a cost per solved task is defined (not the Omniscience index).
+SOLVED_FRACTION_LEAVES = {"frontierCode", "terminalBench", "hle", "tbScience", "critpt"}
 MATCHED_MIN_PRICED_WEIGHT = 0.40
 MATCHED_RATIO_LIMIT = 1.5
 MATCHED_RANK_LIMIT = 3

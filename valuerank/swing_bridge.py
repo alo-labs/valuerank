@@ -34,7 +34,7 @@ CLASSES = {
     # O173: the live Bug Hunt board sets the leaf's scale (O170), so a new board maximum is its own named swing cause.
     "bugHuntScale": {"fields": (), "documents": ("bugHuntScoreboard",)},
     "planEvidence": {"fields": (), "documents": ("planRoutes", "planReports")},
-    # I60: the replaced capture's digest feeds only the GDPval movement diagnostic, so it moves with the snapshot's cohort.
+    # I60: the replaced capture's digest (it fed the GDPval movement diagnostic until O220 retired the leaf) moves with the snapshot's cohort.
     "cohort": {"fields": (), "documents": ("configurationMap", "frontierCapture", "roster", "aaPreviousCapture")},
 }
 # I84 L1, I85 L2: the O100 register classifies notes that sit in several classes (the chart in cohort and, under O103, the

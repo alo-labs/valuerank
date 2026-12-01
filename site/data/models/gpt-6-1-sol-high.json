@@ -7,15 +7,15 @@
   "selectedPage": "https://artificialanalysis.ai/models/gpt-6-1-sol-high",
   "summary": {
     "rank": {
-      "api": 1,
+      "api": 5,
       "plan": 1
     },
     "overall": {
-      "api": 53.1569788452822,
-      "plan": 57.203208240336124
+      "api": 53.33956280644909,
+      "plan": 56.295082625763186
     },
-    "quality": 56.88167566904072,
-    "qualityRank": 3,
+    "quality": 55.6708415162768,
+    "qualityRank": 10,
     "coverage": {
       "pct": 100.0,
       "costAvailable": true,
@@ -66,6 +66,24 @@
       "grade": "measured"
     },
     {
+      "key": "automationBench",
+      "label": "AutomationBench-AA",
+      "category": "Professional work",
+      "weightPct": 10.0,
+      "value": 0.6449523732184466,
+      "decimals": 3,
+      "unit": "AA score (0-1)",
+      "normalized": 64.49523732184466,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "url": "https://artificialanalysis.ai/evaluations/automationbench-aa"
+      },
+      "observedAt": "2026-11-26",
+      "evaluatedVariant": null,
+      "note": null,
+      "grade": "measured"
+    },
+    {
       "key": "bugHunt",
       "label": "Bug Hunt Bench",
       "category": "Software engineering",
@@ -102,24 +120,6 @@
       "grade": "measured"
     },
     {
-      "key": "automationBench",
-      "label": "AutomationBench-AA",
-      "category": "Professional work",
-      "weightPct": 7.5,
-      "value": 0.6449523732184466,
-      "decimals": 3,
-      "unit": "AA score (0-1)",
-      "normalized": 64.49523732184466,
-      "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
-        "url": "https://artificialanalysis.ai/evaluations/automationbench-aa"
-      },
-      "observedAt": "2026-11-26",
-      "evaluatedVariant": null,
-      "note": null,
-      "grade": "measured"
-    },
-    {
       "key": "omniscience",
       "label": "AA-Omniscience v1.1",
       "category": "Reliability",
@@ -138,28 +138,10 @@
       "grade": "measured"
     },
     {
-      "key": "gdpval",
-      "label": "GDPval-AA v2.1",
-      "category": "Professional work",
-      "weightPct": 3.75,
-      "value": 1521.54,
-      "decimals": 1,
-      "unit": "Elo",
-      "normalized": 51.077,
-      "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
-        "url": "https://artificialanalysis.ai/evaluations/gdpval-aa"
-      },
-      "observedAt": "2026-11-26",
-      "evaluatedVariant": null,
-      "note": null,
-      "grade": "measured"
-    },
-    {
       "key": "gdpPdf",
       "label": "GDP.pdf (AA)",
       "category": "Professional work",
-      "weightPct": 3.75,
+      "weightPct": 5.0,
       "value": 0.32,
       "decimals": 3,
       "unit": "share of tasks fully passed (0-1)",
@@ -174,28 +156,10 @@
       "grade": "measured"
     },
     {
-      "key": "lcr",
-      "label": "AA-LCR v1.1",
-      "category": "Knowledge and science",
-      "weightPct": 3.75,
-      "value": 0.823333333333333,
-      "decimals": 3,
-      "unit": "accuracy (0-1)",
-      "normalized": 82.3333333333333,
-      "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
-        "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning"
-      },
-      "observedAt": "2026-11-26",
-      "evaluatedVariant": null,
-      "note": null,
-      "grade": "measured"
-    },
-    {
       "key": "hle",
       "label": "HLE-Diamond",
       "category": "Knowledge and science",
-      "weightPct": 1.25,
+      "weightPct": 2.5,
       "value": 0.519,
       "decimals": 3,
       "unit": "accuracy (0-1)",
@@ -213,7 +177,7 @@
       "key": "tbScience",
       "label": "Terminal-Bench-Science 0.1",
       "category": "Knowledge and science",
-      "weightPct": 1.25,
+      "weightPct": 2.5,
       "value": 0.461904761904762,
       "decimals": 3,
       "unit": "% resolved (0-1)",
@@ -231,7 +195,7 @@
       "key": "critpt",
       "label": "CritPt v2 (hard subset)",
       "category": "Knowledge and science",
-      "weightPct": 1.25,
+      "weightPct": 2.5,
       "value": 0.685,
       "decimals": 3,
       "unit": "score (0-1)",
@@ -273,7 +237,7 @@
       "valuation basis unverified"
     ],
     "costScore": {
-      "api": 41.982888374006606,
+      "api": 46.345726676965946,
       "plan": 58.16780595422233
     },
     "components": [
@@ -371,7 +335,7 @@
       "usdPerRun": 47.31233493564381,
       "selected": true,
       "planRank": 1,
-      "planValue": 57.203208240336124
+      "planValue": 56.295082625763186
     },
     {
       "id": "chatgpt-plus-gpt-6.1-sol-high-common-gpt-assumption",
@@ -436,63 +400,63 @@
         "kernel": "primary",
         "targetProfile": "published-record reporting precision",
         "unevaluable": null,
-        "top1": 1.0,
-        "top3": 1.0,
-        "frontier": 1.0
+        "top1": 0.0,
+        "top3": 0.0,
+        "frontier": 0.0
       },
       {
         "stratum": "S1",
         "kernel": "primary",
         "targetProfile": "published-record reporting precision + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 1.0,
-        "top3": 1.0,
-        "frontier": 1.0
+        "top1": 0.0,
+        "top3": 0.0,
+        "frontier": 0.0
       },
       {
         "stratum": "S2",
         "kernel": "primary",
         "targetProfile": "published-record reporting precision + conventional identification of missing leaves + weight-specification stress",
         "unevaluable": null,
-        "top1": 0.8136,
-        "top3": 1.0,
-        "frontier": 1.0
+        "top1": 0.0,
+        "top3": 0.0,
+        "frontier": 0.0
       },
       {
         "stratum": "S1",
         "kernel": "endpoint-heavy",
         "targetProfile": "published-record reporting precision + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 1.0,
-        "top3": 1.0,
-        "frontier": 1.0
+        "top1": 0.0,
+        "top3": 0.0,
+        "frontier": 0.0
       },
       {
         "stratum": "S1M",
         "kernel": "primary",
         "targetProfile": "published-record reporting precision + conventional identification of missing leaves + conventional range sensitivity inside published 95% confidence intervals (no tail model)",
         "unevaluable": null,
-        "top1": 1.0,
-        "top3": 1.0,
-        "frontier": 1.0
+        "top1": 0.0,
+        "top3": 0.0,
+        "frontier": 0.0
       },
       {
         "stratum": "S1T",
         "kernel": "primary",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors, an assumed reading of GDPval-AA's displayed rating interval and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.4685,
-        "top3": 0.9699,
-        "frontier": 0.904
+        "top1": 0.0009,
+        "top3": 0.0271,
+        "frontier": 0.0094
       },
       {
         "stratum": "S1T",
         "kernel": "recentred",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors, an assumed reading of GDPval-AA's displayed rating interval and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.4558,
-        "top3": 0.9719,
-        "frontier": 0.9022
+        "top1": 0.0001,
+        "top3": 0.0199,
+        "frontier": 0.0086
       }
     ],
     "plan": [
@@ -519,9 +483,9 @@
         "kernel": "primary",
         "targetProfile": "published-record reporting precision + conventional identification of missing leaves + weight-specification stress",
         "unevaluable": null,
-        "top1": 0.7529,
+        "top1": 0.9358,
         "top3": 1.0,
-        "frontier": 0.9911
+        "frontier": 0.9999
       },
       {
         "stratum": "S1",
@@ -544,36 +508,36 @@
       {
         "stratum": "S1T",
         "kernel": "primary",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors, an assumed reading of GDPval-AA's displayed rating interval and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.4222,
-        "top3": 0.9786,
-        "frontier": 0.7399
+        "top1": 0.496,
+        "top3": 0.9865,
+        "frontier": 0.7973
       },
       {
         "stratum": "S1T",
         "kernel": "recentred",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors, an assumed reading of GDPval-AA's displayed rating interval and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.4247,
-        "top3": 0.9819,
-        "frontier": 0.7463
+        "top1": 0.4987,
+        "top3": 0.9901,
+        "frontier": 0.8088
       }
     ]
   },
   "intervals": {
     "api": {
-      "definite": "certified",
-      "possible": "certified"
+      "definite": "disproved",
+      "possible": "disproved"
     },
     "plan": null
   },
   "history": [
     {
-      "version": "v3.2.0",
-      "date": "2026-11-27",
+      "version": "v3.3.0",
+      "date": "2026-12-01",
       "rank": {
-        "api": 1,
+        "api": 5,
         "plan": 1
       }
     }
@@ -609,12 +573,12 @@
       "shown": true,
       "rankingEligible": true,
       "rank": {
-        "api": 1,
+        "api": 5,
         "plan": 1
       },
       "overall": {
-        "api": 53.1569788452822,
-        "plan": 57.203208240336124
+        "api": 53.33956280644909,
+        "plan": 56.295082625763186
       }
     },
     {
@@ -624,12 +588,12 @@
       "shown": false,
       "rankingEligible": true,
       "rank": {
-        "api": 4,
+        "api": 14,
         "plan": 4
       },
       "overall": {
-        "api": 49.28637290925597,
-        "plan": 54.98440081585634
+        "api": 48.378247294683035,
+        "plan": 54.07627520128341
       }
     }
   ]

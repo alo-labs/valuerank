@@ -181,7 +181,7 @@ class StubFacts:
 
 def cost_world(**overrides):
     diagnostics = {
-        "basketReadiness": {"pricedMixCoverage": 2 / 3, "pricedLeaves": ["terminalBench", "lcr"], "components": {"coding-agent-index": {"status": "pending capture"}, "scicode": {"status": "admitted"}}},
+        "basketReadiness": {"pricedMixCoverage": 2 / 3, "pricedLeaves": ["terminalBench", "hle"], "components": {"coding-agent-index": {"status": "pending capture"}, "scicode": {"status": "admitted"}}},
         "sweCompanion": {"rows": {"a": {"flag": True}, "b": {"flag": False}}},
         "costedBarLadder": {"excluded": ["a"], "population": 2, "levels": [50.0, 45.04, 55.0]},
         "matchedCost": {"status": "evaluated", "pricedQualityWeight": 0.5, "reversals": [["a", "b"]], "warnings": []},
@@ -215,7 +215,7 @@ def cost_world(**overrides):
 
 def test_cost_diagnostics_markdown_covers_readiness_family_and_subset_bridges():
     text = ed.cost_diagnostics_markdown(cost_world())
-    assert "priced leaves cover 67% of nominal quality weight (Terminal-Bench 4.1 (AA run), AA-LCR v1.1)" in text and "pending components: Coding Agent Index" in text
+    assert "priced leaves cover 67% of nominal quality weight (Terminal-Bench 4.1 (AA run), HLE-Diamond)" in text and "pending components: Coding Agent Index" in text
     assert "flagged far from the median ratio: a." in text and "reversals with separated intervals: 1" in text
     assert "have no cost (a); without them (2 rows) the ladder (headline, lower quartile, upper quartile) would be 50.0 / 45.0 / 55.0." in text
     assert ed.costed_ladder_text({"excluded": [], "population": 3, "levels": []}, StubFacts({})).endswith("today every such row has a cost, so the ladder is unchanged.")
@@ -631,6 +631,24 @@ def test_route_brackets_markdown_tables_evaluated_rows_and_names_unevaluated_one
     assert "| B on claude-max-5x | O146 | 0.500 | 29.32–58.63 | 62.21–64.44 | 3 |" in text
     Facts.v3["planRouteBrackets"] = Facts.v3["planRouteBrackets"][:2]
     assert "1 change Plan rank within their bracket.\n\n" in ed.route_brackets_markdown(Facts()) and "Not computable" not in ed.route_brackets_markdown(Facts())
+
+
+def test_displayed_cheapest_sentences_mark_an_aa_cost_caveat_on_a_cheapest_row():
+    """I80 L5 (O94): a bar's cheapest row whose AA cost omits a pricing term is marked with its factor, or without one."""
+
+    class Facts:
+        labels = staticmethod(lambda row_ids: ", ".join(row_ids))
+        label = staticmethod(lambda row_id: row_id.upper())
+        v3 = {"displayedCheapest": {basis: {"bars": [
+            {"level": 50.0, "cheapest": ["a"], "costUsd": 12.0, "qualifierN": 3},
+            {"level": 60.0, "cheapest": ["b@plan"], "costUsd": 20.0, "qualifierN": 2, "margin": {"level": 64.0, "cheapest": ["c"], "costUsd": 30.0}},
+        ], "margin": 4.0} for basis in ("api", "plan")},
+              "rows": [{"id": "a", "aaCostCaveat": True, "aaCostCaveatFactor": 5.0}, {"id": "b", "aaCostCaveat": True}, {"id": "c"}],
+              "diagnostics": {"gapFillBars": {"bases": {"api": [], "plan": []}}}}
+
+    caveat = next(item for item in ed.displayed_cheapest_sentences(Facts) if item.startswith("AA cost caveat (O94"))
+    assert caveat == ("AA cost caveat (O94; ranked at the published cost, no label of its own) on these bars' cheapest rows: "
+                      "A (AA's cost omits a pricing term; up to 5× on its cost); B (AA's cost omits a pricing term; no factor stated).")
 
 
 def test_displayed_cheapest_sentences_name_unchecked_cheaper_siblings():

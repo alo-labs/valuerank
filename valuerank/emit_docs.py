@@ -48,11 +48,9 @@ LEAF_TRANSFORMS = {
     "bugHunt": "z = planted + unplanted bugs fixed (O163; no rescaling or ceiling)",
     "frontierCode": "z = 100 × score",
     "terminalBench": "z = resolution %",
-    "gdpval": "z = 100 × (Elo − 500) / 2000 (AA's integration transform)",
     "gdpPdf": "z = 100 × share of tasks fully passed (O210)",
     "automationBench": "z = 100 × score",
     "omniscience": "z = (I + 100) / 2 on AA's Omniscience Index I (O28)",
-    "lcr": "z = 100 × accuracy",
     "hle": "z = 100 × accuracy",
     "tbScience": "z = 100 × resolution rate",
     "critpt": "z = 100 × score",
@@ -516,7 +514,7 @@ def search_gap_text(policy):
 def sampling_counts_text():
     """O39, O142: each binomial leaf's published task count, from the engine's table (never restated by hand)."""
 
-    labels = {"frontierCode": "FrontierCode 2.0", "terminalBench": "Terminal-Bench 4.1", "gdpPdf": "GDP.pdf", "automationBench": "AutomationBench-AA", "lcr": "AA-LCR",
+    labels = {"frontierCode": "FrontierCode 2.0", "terminalBench": "Terminal-Bench 4.1", "gdpPdf": "GDP.pdf", "automationBench": "AutomationBench-AA",
               "tbScience": "Terminal-Bench-Science", "hle": "HLE-Diamond", "critpt": "CritPt v2 (hard subset)"}
     counts = ", ".join(f"{label} {value_v3.SAMPLING_TASKS[key]:,}" for key, label in labels.items())
     return f"{counts}, Bug Hunt's {value_v3.SAMPLING_TASKS['bugHunt']} bugs"
@@ -1163,7 +1161,7 @@ Plan cost = basket API cost ÷ a subscription route's Value Multiple, at full ut
 
 {streams}
 
-S1 also runs with the endpoint-heavy kernel. **S1T (owner decision O39, as amended by O142)** redraws every leaf with task-sampling noise from its published task count: a binomial leaf from its Jeffreys posterior Beta(k + ½, n − k + ½) on the 0–100 scale, which stays inside the score domain without clipping (O142), every other leaf from a normal with its plug-in SD (the proportion taken as (k + ½)/(n + 1), so a 0% or 100% score keeps a positive spread), clipped to 0–100 ({sampling_counts_text()}, AA-Omniscience's {value_v3.SAMPLING_TASKS['omniscience']:,} questions scored +1/0/−1, LiveBench 2.0 Overall as the weighted mean of its seven category shares, with the release's weights (O67) (Long Agentic 18, Reasoning 4, Coding 29, Browser 25, Data Analysis 3, Research 22, Design 25; Reasoning and Data Analysis publish only their parts, so their counts are the wide reading, E264), AI Coding Daily's 6 graded projects), with GDPval-AA drawn from each row's displayed rating interval read as a 95% normal interval (an assumption) and the two Vals boards from Vals' published standard error (E256). Tasks are treated as independent, so it is an approximation; it never authorises a label or changes a score. From the same noise the ranking prints a **noise band** beside each rank (O42): rows in value order join the current band while their value is not separable from the band's first row (1.96 × √(SD_i² + SD_j²), with analytic quality-leaf SDs; cost is not drawn), otherwise they start a new one, so every row is inseparable from its band's first row and adjacent rows in different bands may also be inseparable. Shared tasks correlate two rows' errors and narrow the true threshold (separable adjacent ranks at correlations 0.3 and 0.6 are published), while omitted sources widen it (run-to-run and harness variance, AA's single cost run, owner-assumption error on the Plan basis); the net direction is not established. Each bar also has a **noise-margin companion** (O44): the cheapest configuration whose displayed quality clears the bar by at least the quality noise margin, 1.96 × √2 × the median row's quality SD. On the Plan basis the core streams (S1, S2, S1M and S1T) run with owner assumptions off (E167): a row whose selected route rests on any owner assumption is unevaluable there, never reselected or replaced by API cost, while S0 keeps the displayed record. {interval_notes}A cheapest-above-the-bar label is published only when the share clears a sequential threshold with its per-look error controlled. Not quantified in these shares:
+S1 also runs with the endpoint-heavy kernel. **S1T (owner decision O39, as amended by O142)** redraws every leaf with task-sampling noise from its published task count: a binomial leaf from its Jeffreys posterior Beta(k + ½, n − k + ½) on the 0–100 scale, which stays inside the score domain without clipping (O142), every other leaf from a normal with its plug-in SD (the proportion taken as (k + ½)/(n + 1), so a 0% or 100% score keeps a positive spread), clipped to 0–100 ({sampling_counts_text()}, AA-Omniscience's {value_v3.SAMPLING_TASKS['omniscience']:,} questions scored +1/0/−1, LiveBench 2.0 Overall as the weighted mean of its seven category shares, with the release's weights (O67) (Long Agentic 18, Reasoning 4, Coding 29, Browser 25, Data Analysis 3, Research 22, Design 25; Reasoning and Data Analysis publish only their parts, so their counts are the wide reading, E264), AI Coding Daily's 6 graded projects), with the two Vals boards from Vals' published standard error (E256). Tasks are treated as independent, so it is an approximation; it never authorises a label or changes a score. From the same noise the ranking prints a **noise band** beside each rank (O42): rows in value order join the current band while their value is not separable from the band's first row (1.96 × √(SD_i² + SD_j²), with analytic quality-leaf SDs; cost is not drawn), otherwise they start a new one, so every row is inseparable from its band's first row and adjacent rows in different bands may also be inseparable. Shared tasks correlate two rows' errors and narrow the true threshold (separable adjacent ranks at correlations 0.3 and 0.6 are published), while omitted sources widen it (run-to-run and harness variance, AA's single cost run, owner-assumption error on the Plan basis); the net direction is not established. Each bar also has a **noise-margin companion** (O44): the cheapest configuration whose displayed quality clears the bar by at least the quality noise margin, 1.96 × √2 × the median row's quality SD. On the Plan basis the core streams (S1, S2, S1M and S1T) run with owner assumptions off (E167): a row whose selected route rests on any owner assumption is unevaluable there, never reselected or replaced by API cost, while S0 keeps the displayed record. {interval_notes}A cheapest-above-the-bar label is published only when the share clears a sequential threshold with its per-look error controlled. Not quantified in these shares:
 
 {not_quantified}
 
@@ -1560,7 +1558,7 @@ def rank_change_text(changes, names_label):
             f"({names_label([row_id for row_id, change in moved.items() if abs(change) == largest])})")
 
 
-LEAF_LABELS = {key: leaf.label for key, leaf in q.ALL_LEAVES.items()}
+LEAF_LABELS = {**q.RETIRED_LEAF_LABELS, **{key: leaf.label for key, leaf in q.ALL_LEAVES.items()}}
 
 
 def gap_fill_text(sensitivity, facts):
@@ -1828,7 +1826,6 @@ def diagnostics_markdown(facts):
     drift = diagnostics["groupDrift"]
     shares = diagnostics["qualitySourceShares"]
     abstention = diagnostics["omniscienceAbstentionSensitivity"]
-    logistic = diagnostics["gdpvalLogisticSensitivity"]
     lines = [
         f"- **Terminal-Bench cross-source agreement (AA's {harness['defaultHarness']} run against tbench.ai):** {harness['agreement']['status']}; {len(harness['harnessMixed'])} rows take the leaf from tbench.ai (gap fill).",
         workload_cross_check_text(facts, diagnostics.get("workloadCrossCheck")),
@@ -1849,7 +1846,6 @@ def diagnostics_markdown(facts):
         f"- **Non-discriminating leaves:** {names(diagnostics['nonDiscriminatingLeaves'])}.",
         f"- **Group drift:** {drift['status']}" + ("; flagged: " + names([group for group, item in drift.get('groups', {}).items() if item['flag']]) if drift.get("groups") else "") + ".",
         f"- **Omniscience abstention sensitivity** ({abstention['rule']}): {rank_change_text(abstention['rankChanges']['changes'], facts.labels)}.",
-        f"- **GDPval-AA logistic sensitivity** ({logistic['rule']}): API {rank_change_text(logistic['api']['rankChanges']['changes'], facts.labels)}; Plan {rank_change_text(logistic['plan']['rankChanges']['changes'], facts.labels)}.",
     ]
     stability = diagnostics["anchorStability"]
     lines.append(

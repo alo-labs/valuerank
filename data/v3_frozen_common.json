@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "methodologyVersion": "3.2.0",
-  "anchorVersion": "v3-2026-11-26-a5-common",
+  "methodologyVersion": "3.3.0",
+  "anchorVersion": "v3-2026-11-26-a6-common",
   "frozenAt": "2026-11-26",
   "basketVersion": "SDLC basket v1",
   "mainWorkload": "9c122a3ecb672aae",
@@ -26,6 +26,10 @@
             "claude-opus-5-5-high",
             "claude-opus-5-5-xhigh",
             "claude-sonnet-5-5",
+            "gemini-4-carbon",
+            "gemini-4-neon",
+            "gemini-4-neon-high",
+            "gemini-4-neon-medium",
             "gpt-6-astra",
             "gpt-6-astra-high",
             "gpt-6-astra-xhigh",
@@ -43,13 +47,26 @@
             "gpt-6.1-terra-high",
             "gpt-6.1-terra-low",
             "gpt-6.1-terra-medium",
-            "gpt-6.1-terra-xhigh"
+            "gpt-6.1-terra-xhigh",
+            "gpt-6.2-astra",
+            "gpt-6.2-astra-high",
+            "gpt-6.2-astra-medium",
+            "gpt-6.2-astra-xhigh",
+            "gpt-6.2-sol",
+            "gpt-6.2-sol-high",
+            "gpt-6.2-sol-low",
+            "gpt-6.2-sol-medium",
+            "gpt-6.2-sol-xhigh"
           ],
           "referenceCosts": {
             "claude-opus-5-5": 7048.371103550178,
             "claude-opus-5-5-high": 2480.1275531297215,
             "claude-opus-5-5-xhigh": 4214.225428780345,
             "claude-sonnet-5-5": 6644.38086168003,
+            "gemini-4-carbon": 5716.86521089418,
+            "gemini-4-neon": 4518.996313753299,
+            "gemini-4-neon-high": 2729.365288133566,
+            "gemini-4-neon-medium": 1487.2619569008632,
             "gpt-6-astra": 4767.904669232116,
             "gpt-6-astra-high": 2834.1008457247967,
             "gpt-6-astra-xhigh": 3186.48452284256,
@@ -67,7 +84,16 @@
             "gpt-6.1-terra-high": 236.92003656268736,
             "gpt-6.1-terra-low": 104.94518085323462,
             "gpt-6.1-terra-medium": 174.91112841117481,
-            "gpt-6.1-terra-xhigh": 330.42122570274984
+            "gpt-6.1-terra-xhigh": 330.42122570274984,
+            "gpt-6.2-astra": 3055.7388997811263,
+            "gpt-6.2-astra-high": 1768.7919206227386,
+            "gpt-6.2-astra-medium": 1385.559975207443,
+            "gpt-6.2-astra-xhigh": 2085.107456220534,
+            "gpt-6.2-sol": 788.3446489345478,
+            "gpt-6.2-sol-high": 484.8461404075612,
+            "gpt-6.2-sol-low": 216.877518411701,
+            "gpt-6.2-sol-medium": 376.6791553650894,
+            "gpt-6.2-sol-xhigh": 555.0905560635667
           },
           "low": 3.973618760881127,
           "high": 14096.742207100357,
@@ -114,29 +140,29 @@
   "barReferences": [
     {
       "id": "bar:median-quality",
-      "level": 48.199098389204664,
-      "levelConfiguration": "gpt-6.1-sol-medium",
-      "levelSd": 1.8225697950314061,
+      "level": 53.56141424447421,
+      "levelConfiguration": "gpt-6.1-terra",
+      "levelSd": 1.9376517918349903,
       "rule": "lower-median displayed quality of the non-provisional cohort configurations at freeze (E192; headline bar)"
     },
     {
       "id": "bar:lower-quartile-quality",
-      "level": 30.584325890467724,
-      "levelConfiguration": "gpt-6.1-terra-low",
-      "levelSd": 1.4001894989093435,
+      "level": 35.64261147307435,
+      "levelConfiguration": "gpt-6.1-sol-low",
+      "levelSd": 1.6726379743924003,
       "rule": "lower-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
     },
     {
       "id": "bar:upper-quartile-quality",
-      "level": 55.981867313529335,
-      "levelConfiguration": "gpt-6.1-sol-xhigh",
-      "levelSd": 1.9347564197198055,
+      "level": 57.31068255678667,
+      "levelConfiguration": "gpt-6.1-sol",
+      "levelSd": 1.9878273808937599,
       "rule": "upper-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
     }
   ],
   "anchorPolicy": {
     "policyId": "complete-evidence-panel",
-    "version": 5,
+    "version": 6,
     "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
     "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions and API-cost fallbacks are scored on these anchors and flagged, and are outside the Plan clip gate",
     "minimumReferences": 2,
@@ -169,6 +195,10 @@
       "claude-opus-5-5-high",
       "claude-opus-5-5-xhigh",
       "claude-sonnet-5-5",
+      "gemini-4-carbon",
+      "gemini-4-neon",
+      "gemini-4-neon-high",
+      "gemini-4-neon-medium",
       "gpt-6-astra",
       "gpt-6-astra-high",
       "gpt-6-astra-xhigh",
@@ -186,23 +216,32 @@
       "gpt-6.1-terra-high",
       "gpt-6.1-terra-low",
       "gpt-6.1-terra-medium",
-      "gpt-6.1-terra-xhigh"
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-astra",
+      "gpt-6.2-astra-high",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-high",
+      "gpt-6.2-sol-low",
+      "gpt-6.2-sol-medium",
+      "gpt-6.2-sol-xhigh"
     ],
     "bars": [
       {
         "id": "bar:median-quality",
-        "level": 48.199098389204664,
-        "levelConfiguration": "gpt-6.1-sol-medium"
+        "level": 53.56141424447421,
+        "levelConfiguration": "gpt-6.1-terra"
       },
       {
         "id": "bar:lower-quartile-quality",
-        "level": 30.584325890467724,
-        "levelConfiguration": "gpt-6.1-terra-low"
+        "level": 35.64261147307435,
+        "levelConfiguration": "gpt-6.1-sol-low"
       },
       {
         "id": "bar:upper-quartile-quality",
-        "level": 55.981867313529335,
-        "levelConfiguration": "gpt-6.1-sol-xhigh"
+        "level": 57.31068255678667,
+        "levelConfiguration": "gpt-6.1-sol"
       }
     ]
   }

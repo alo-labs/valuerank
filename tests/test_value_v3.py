@@ -84,7 +84,7 @@ REGISTRY = {leaf.key: ["Registered party"] for leaf in FIXTURE_LEAVES}
 
 def documents(**overrides) -> dict:
     base = {
-        "snapshot": {"pages": [page("a-max", 1.0), page("b-max", 4.0, gdpval=2000.0, gdpPdfAllPass=0.75), page("c-max", 0.5, frontierCode20=None)]},
+        "snapshot": {"pages": [page("a-max", 1.0), page("b-max", 4.0, automationBenchPartialScore=0.5625, gdpPdfAllPass=0.75), page("c-max", 0.5, frontierCode20=None)]},
         "bugHunt": {"models": [
             {"modelId": "a", "matched": True, "effort": "max", "fixedOf105": 52.0, "extras": 0.0, "sampleN": 3},
             {"modelId": "b", "matched": False, "fixedOf105": None},
@@ -251,10 +251,10 @@ def test_freeze_anchors_and_bar_reference():
     assert main["role"] == "main" and main["anchors"]["api"]["referenceIds"] == ["a", "b"]
     subset = next(entry for entry in frozen["workloads"].values() if entry["role"] == "subset")
     assert subset["anchors"]["api"]["referenceIds"] == ["a", "b", "c"]
-    # E192: the bar is the lower-median displayed quality of the population (c 49.00, a 51.05, b 51.75; O36 makes every row complete;
-    # O163: a's Bug Hunt leaf is its 52 bugs fixed, unrescaled).
+    # E192: the bar is the lower-median displayed quality of the population (c 46.50, a 48.55, b 49.25 at the O220 weights; O36
+    # makes every row complete; O163: a's Bug Hunt leaf is its 52 bugs fixed, unrescaled).
     assert frozen["barReferences"][0]["id"] == v.BAR_ID and frozen["barReferences"][0]["levelConfiguration"] == "a"
-    assert frozen["barReferences"][0]["level"] == pytest.approx(51.05, abs=1e-4) and frozen["barPolicy"]["population"] == ["a", "b", "c"]
+    assert frozen["barReferences"][0]["level"] == pytest.approx(48.55, abs=1e-4) and frozen["barPolicy"]["population"] == ["a", "b", "c"]
     assert frozen["anchorPolicy"]["policyId"] == "complete-evidence-panel" and main["anchorStatus"] == "frozen"
     # E160: the main workload needs at least two complete-evidence references.
     lone = v.assemble(CONFIGURATIONS[:1], documents(), release_day=DAY)
@@ -385,9 +385,12 @@ def test_score_flags_partial_components_dominance_and_saturation():
     mapping["rows"]["b"]["itbench-aa"] = "B (max)"
     agents = documents()["codingAgents"]
     agents["configurations"].append({"label": "Agent - C (max)", "meanCostPerTaskUsd": 2.0, "totalCostUsd": 600.0, "components": []})
-    result, frozen = scored(planRoutes=routes, costCharts=charts, configurationMap=mapping, codingAgents=agents,
-                            snapshot={"pages": [page("a-max", 1.0, gdpval=2700.0), page("b-max", 4.0), page("c-max", 0.5)]})
+    result, frozen = scored(planRoutes=routes, costCharts=charts, configurationMap=mapping, codingAgents=agents)
     assert result["admission"]["components"]["itbench-aa"]["admitted"] is False
+    # E110: since O220 retired GDPval-AA's unbounded Elo no scored leaf can lie past an anchor (O170 bounds Bug Hunt by the
+    # board), so the audit's disclosure is exercised with an injected saturated entry.
+    audit = result["rows"][0]["evidence"]["clipAudit"]
+    audit.append({**audit[0], "anchorPosition": "above", "action": "disclose saturation"})
     output = v.score(result, frozen)
     manifest = {item["rule"]: item["status"] for item in output["manifest"]}
     assert manifest["route dominance filter (E88)"] == "fired" and manifest["quality clipping audit (E110)"] == "fired"
@@ -406,8 +409,8 @@ def test_partial_component_rows_are_flagged():
 
 
 def test_cost_influence_flag_fires_when_quality_dominates():
-    pages = [page("a-max", 1.0, hleDiamond=0.0, terminalBenchScience=0.0, critptAgenticHard=0.0, lcr=0.0),
-             page("b-max", 1.0001, hleDiamond=1.0, terminalBenchScience=1.0, critptAgenticHard=1.0, lcr=1.0), page("c-max", 0.5)]
+    pages = [page("a-max", 1.0, hleDiamond=0.0, terminalBenchScience=0.0, critptAgenticHard=0.0),
+             page("b-max", 1.0001, hleDiamond=1.0, terminalBenchScience=1.0, critptAgenticHard=1.0), page("c-max", 0.5)]
     agents = documents()["codingAgents"]
     agents["configurations"][1]["meanCostPerTaskUsd"] = 2.0
     result, frozen = scored(snapshot={"pages": pages}, codingAgents=agents)
@@ -453,7 +456,7 @@ def test_quality_substitution_agreement_holds_cost_fixed_and_swaps_quality():
 
 def test_disjoint_evidence_agreement_compares_aa_only_with_independent_only_quality():
     rows = [
-        agreement_row("x", 40.0, 40.0, frontierCode=30.0, gdpval=30.0),
+        agreement_row("x", 40.0, 40.0, frontierCode=30.0, gdpPdf=30.0),
         agreement_row("y", 50.0, 50.0, frontierCode=50.0),
         agreement_row("z", 60.0, 60.0, frontierCode=70.0, omniscience=70.0),
         agreement_row("none", 70.0, 70.0),  # no AA-executed leaf: left out of the panel
@@ -577,21 +580,22 @@ def test_scenarios_hash_attach_and_bar_labels():
     assert shift["row"] in {"a", "b"} and 0.0 <= shift["clipRate"] <= 1.0
     # Reviewer 102: clipped-normal kernels report their realised displacement too (no posterior shift of their own).
     kernel = scenarios.Kernel("normal", (99.0, 5.0, 0.0, 100.0), None, scenarios.TASK_SAMPLING)
-    normal = v.sampling_mean_shift([scenarios.RowInputs("n", {"bugHunt": kernel, "lcr": scenarios.Kernel("fixed", (50.0,))}, scenarios.Kernel("fixed", (1.0,)))], 3)
+    normal = v.sampling_mean_shift([scenarios.RowInputs("n", {"bugHunt": kernel, "hle": scenarios.Kernel("fixed", (50.0,))}, scenarios.Kernel("fixed", (1.0,)))], 3)
     assert normal["bugHunt"]["maxShift"] == 0.0 and normal["bugHunt"]["maxPostClipShift"] < 0.0 and normal["bugHunt"]["clipRate"] > 0.0
-    assert "lcr" not in normal  # a fixed kernel has no sampling displacement
+    assert "hle" not in normal  # a fixed kernel has no sampling displacement
     # O39: S1T redraws every observed leaf with its task-sampling noise.
     sampled = {item.row: item for item in v.scenario_panel(result, "api", sampling=True)}
-    # O142: a binomial leaf draws from its Jeffreys Beta posterior; GDPval-AA keeps the clipped normal.
-    assert sampled["a"].leaves["frontierCode"].family == "beta" and sampled["a"].leaves["gdpval"].family == "normal"
-    assert sampled["a"].leaves["gdpval"].derivation == scenarios.ANALYST_CONVENTION
+    # O142: a binomial leaf draws from its Jeffreys Beta posterior; AA-Omniscience's three-outcome index keeps the clipped normal,
+    # at published precision (O220 retired GDPval-AA, the one analyst-derived kernel).
+    assert sampled["a"].leaves["frontierCode"].family == "beta" and sampled["a"].leaves["omniscience"].family == "normal"
+    assert sampled["a"].leaves["omniscience"].derivation == scenarios.PUBLISHED_PRECISION
     tasks = v.SAMPLING_TASKS["frontierCode"]
     alpha, beta, published = sampled["a"].leaves["frontierCode"].params
     assert alpha + beta == pytest.approx(tasks + 1.0) and published == result["rows"][0]["evidence"]["observations"]["frontierCode"].z
     assert shift["maxShift"] == pytest.approx(max((scenarios.mean_shift(*item.leaves["frontierCode"].params) for item in sampled.values()), key=abs))
-    assert not v.binomial_leaf("omniscience", {}) and not v.binomial_leaf("vibeCode", {"stderr": 1.0}) and not v.binomial_leaf("gdpval", {})
+    assert not v.binomial_leaf("omniscience", {}) and not v.binomial_leaf("vibeCode", {"stderr": 1.0})
     assert document["results"]["api"][-1]["variedTargets"] == ["identification convention", "task sampling (independent-task approximation)"]
-    assert document["streamDescriptions"]["S0"] == "published-record reporting precision" and len(document["notQuantified"]) == 2
+    assert document["streamDescriptions"]["S0"] == "published-record reporting precision" and len(document["notQuantified"]) == 1
     assert document["barLabels"][0]["status"] == "evaluated"
     current = v.attach_scenarios(v.score(result, frozen), document, document["inputHash"])
     assert current["scenarios"]["status"] == "current" and current["gates"]["hold"] is False
@@ -802,11 +806,10 @@ def test_abstention_sensitivity_and_demand_registry():
     rows = {row["id"]: row for row in output["rows"]}
     assert rows["a"]["quality"]["leaves"]["omniscience"]["abstentionPenalisedZ"] == 0.0
     assert rows["a"]["quality"]["leaves"]["omniscience"]["unansweredOrPartialShare"] == pytest.approx(0.8 * 0.25)
-    # E181: the GDPval-AA logistic alternative is published per basis as rank changes on the common panel.
-    logistic = output["diagnostics"]["gdpvalLogisticSensitivity"]
-    assert logistic["rule"].startswith("z = 100 / (1 + 10^((1600 - E) / 400))") and logistic["api"]["rankChanges"]["panel"] == ["a", "b"]
+    # O220 retired the E181 GDPval-AA logistic sensitivity with the leaf.
+    assert "gdpvalLogisticSensitivity" not in output["diagnostics"] and "gdpvalMovement" not in output["diagnostics"]
     # E128: with every question correct nothing is unanswered (the conditional hallucination rate is undefined).
-    perfect = [page("a-max", 1.0, omniscience=100.0, omniscienceAccuracy=1.0, omniscienceHallucinationRate=None), page("b-max", 4.0), page("c-max", 0.5, gdpval=None)]
+    perfect = [page("a-max", 1.0, omniscience=100.0, omniscienceAccuracy=1.0, omniscienceHallucinationRate=None), page("b-max", 4.0), page("c-max", 0.5, omniscience=None)]
     perfect_rows = {row["id"]: row for row in v.score(*scored(snapshot={"pages": perfect}, leafEvidence=searched("c")))["rows"]}
     assert perfect_rows["a"]["quality"]["leaves"]["omniscience"]["unansweredOrPartialShare"] == 0.0
     registry = rows["a"]["demandRegistry"]
@@ -862,7 +865,7 @@ def test_deletion_branches_renormalise_the_remaining_observed_leaves():
     assert aa_out["status"] == "not identifiable under the coverage rule" and aa_out["retainedNominalWeight"] == pytest.approx(0.15)
     deep = sensitivity["leave-out:frontierCode"]
     assert deep["status"] == "evaluated" and deep["retainedNominalWeight"] == pytest.approx(0.75)
-    assert sensitivity["basket-scope"]["status"] == "evaluated" and sensitivity["basket-scope"]["retainedNominalWeight"] == pytest.approx(0.8667, abs=1e-4)
+    assert sensitivity["basket-scope"]["status"] == "evaluated" and sensitivity["basket-scope"]["retainedNominalWeight"] == pytest.approx(0.8333, abs=1e-4)  # O220: Omniscience 10 + HLE-Diamond and CritPt 10/3 each removed
     assert deep["bases"]["api"]["rankChanges"]["panel"] == ["a", "b", "c"] and deep["unevaluableRows"] == []
     rows = [{"id": "x", "evidence": {"observations": {"frontierCode": q.Observation(50.0)}}}]
     per_row = {"x": {"api": {"value": 40.0, "costScore": 20.0}, "plan": {"value": None, "costScore": None}}}
@@ -980,7 +983,8 @@ def test_evidence_bundle_hashes_every_input_artifact(tmp_path, monkeypatch):
     built = v.build(configurations, data, release_day=DAY)
     assert built["evidenceBundle"]["bundleHash"] == bundle["bundleHash"]
     leaves = {row["id"]: row["quality"]["leaves"] for row in built["rows"]}
-    assert leaves["a"]["gdpval"]["evidence"] == {"artifact": "data/aa/aa_v432_snapshot.json", "locator": "pages[model.slug=a-max].model.gdpval", "publishedValue": 1500.0}
+    assert leaves["a"]["gdpPdf"]["evidence"] == {"artifact": "data/aa/aa_v432_snapshot.json", "locator": "pages[model.slug=a-max].model.gdpPdfAllPass", "publishedValue": 0.5}
+    assert "gdpval" not in leaves["a"] and "lcr" not in leaves["a"]  # O220: captured on the page, not scored
     assert leaves["a"]["bugHunt"]["evidence"]["locator"] == "models[modelId=a].fixedOf105 + models[modelId=a].extras"
     assert leaves["a"]["bugHunt"]["evidence"]["artifact"] == "data/bug_hunt.json"
 
@@ -1125,7 +1129,7 @@ def test_plan_anchors_freeze_over_measured_plan_rows_only():
     assert v.plan_measured({"plan": {"fallback": None, "grade": "controlled"}}) and v.plan_measured({"plan": {"fallback": None, "grade": "reports"}})
     assert not v.plan_measured({"plan": {"fallback": None, "grade": "assumption"}}) and not v.plan_measured({"plan": {"fallback": "api", "grade": None}})
     result, frozen = scored()
-    assert frozen["anchorVersion"] == f"v3-2026-10-19-a{v.ANCHOR_POLICY['version']}" == "v3-2026-10-19-a5"
+    assert frozen["anchorVersion"] == f"v3-2026-10-19-a{v.ANCHOR_POLICY['version']}" == "v3-2026-10-19-a6"
     # A non-main workload whose references are b (measured) and c (API-cost fallback): one measured Plan reference.
     rows = {row["id"]: row for row in result["rows"]}
     for row_id in ("b", "c"):
@@ -1339,8 +1343,8 @@ def test_release_publishes_gate_metering_and_source_registry_facts():
     assert rows["a"]["valuation"]["tokenMeteringBasis"].startswith("not published per configuration")
     assert rows["a"]["valuation"]["cacheRateProvenance"].startswith("AA's live measurement")
     assert output["meteringMix"] == {"provider-reported": 0, "canonical-tokenizer fallback": 0, "not published per configuration": 3}
-    gdpval = next(item for item in output["sourceIntervals"] if item["leaf"] == "gdpval")
-    assert gdpval["status"] == "captured, level unstated" and gdpval["level"].startswith("not stated")
+    # O220: GDPval-AA's unstated-level rating interval left with the leaf; Terminal-Bench's documented 95% interval remains.
+    assert [item["leaf"] for item in output["sourceIntervals"]] == ["terminalBench"]
     assert output["sourceDates"]["LiveBench 2.0"]["release"] == "2026-10-14"
 
 
@@ -1415,9 +1419,9 @@ def test_scenario_labels_never_go_to_or_past_an_unsafe_blocker(monkeypatch):
     record = {"id": "old", "aaSlug": "a-max", "prices": PRICES, "tariffStatus": "superseded"}
     flagged = gated_world(priced_page("a-max", 1.0, PRICES, price1mOutputTokens=15.0), [record])
     frozen = v.freeze(flagged, frozen_at="2026-10-19")
-    # At level 51.05 (inside the blocker a's reporting-precision bounds, 51.0425-51.0575) b is cheapest whenever a falls
-    # short, and a can reach the level and undercut it; d (50.75) falls short.
-    frozen["barReferences"] = [{"id": v.BAR_ID, "level": 51.05, "levelConfiguration": "b", "rule": "x"}]
+    # At level 48.55 (inside the blocker a's reporting-precision bounds, 48.5425-48.5575, at the O220 weights) b is cheapest
+    # whenever a falls short, and a can reach the level and undercut it; d (48.25) falls short.
+    frozen["barReferences"] = [{"id": v.BAR_ID, "level": 48.55, "levelConfiguration": "b", "rule": "x"}]
     monkeypatch.setattr(v.scenarios, "kernel_robust_cheapest", lambda *args, **kwargs: {"label": True, "reading": "supported"})
     (bar,) = v.bar_labels(flagged, frozen, seed=1, batch=20)
     assert sorted(bar["candidates"]) == ["b"]
@@ -1839,11 +1843,9 @@ def test_listed_frontier_family_search_needs_a_resolved_open_web_step():
 
 
 def test_sampling_noise_per_leaf_and_rank_separability():
-    """O39: plug-in binomial noise from each leaf's task count, GDPval-AA from its assumed rating interval, Omniscience
-    from its +1/0/-1 question shares; the separability diagnostic counts adjacent ranks apart by more than that noise."""
+    """O39: plug-in binomial noise from each leaf's task count, Omniscience from its +1/0/-1 question shares; the separability diagnostic counts adjacent ranks apart by more than that noise."""
 
     assert v.sampling_sd("frontierCode", q.Observation(50.0), {}) == pytest.approx(100 * (0.25 / 132) ** 0.5)  # FrontierCode 2.0's 132 tasks (O136)
-    assert v.sampling_sd("gdpval", q.Observation(55.0), {}) == pytest.approx(26.0 / 1.96 / 20.0)
     ternary = v.sampling_sd("omniscience", q.Observation(60.0), {"accuracy": 0.5, "hallucinationRate": 0.4})
     # O136: AA-Omniscience v1.1 has 3,000 questions.
     assert ternary == pytest.approx(100 * ((0.5 + 0.2 - 0.3 ** 2) / 3000) ** 0.5 / 2)
@@ -1859,7 +1861,7 @@ def test_sampling_noise_per_leaf_and_rank_separability():
     api = separability["api"]
     assert set(separability["valueSd"]) == {"a", "b", "c"} and api["adjacentPairs"] == 1 and api["crossWorkloadAdjacentPairs"] >= 1
     assert api["crossWorkloadAdjacentPairs"] + 1 >= 2 and (api["medianSeparation"] is None) == (api["adjacentPairs"] == 0)
-    assert len(separability["assumptions"]) == len(v.SAMPLING_ASSUMPTIONS) == 5
+    assert len(separability["assumptions"]) == len(v.SAMPLING_ASSUMPTIONS) == 4
     lone = v.rank_separability({"rows": result["rows"][:1]}, {"a": {basis: {"value": 1.0} for basis in v.BASES}})
     assert {key: lone["api"][key] for key in ("adjacentPairs", "separableAdjacentPairs", "medianSeparation")} == {"adjacentPairs": 0, "separableAdjacentPairs": 0, "medianSeparation": None}
     assert lone["api"]["bands"] == {"a": [1, 1]}
@@ -1889,7 +1891,7 @@ def test_bug_hunt_sampling_noise_is_a_binomial_planted_part_plus_a_poisson_unpla
     assert not v.binomial_leaf("bugHunt", {"planted": 52.0}) and v.binomial_leaf("frontierCode", {})
     kernel = v.sampling_kernel("bugHunt", observation, {"planted": 52.0, "unplanted": 7.5})
     assert kernel.family == "normal" and kernel.params[0] == 59.5 and kernel.params[2:] == (0.0, 100.0)  # O170: 0-100 like every leaf
-    assert v.sampling_kernel("gdpval", q.Observation(55.0), {}).params[2:] == (0.0, 100.0)
+    assert v.sampling_kernel("omniscience", q.Observation(55.0), {"accuracy": 0.5, "hallucinationRate": 0.4}).params[2:] == (0.0, 100.0)
     # The S1T stream carries a's planted and unplanted counts from its evidence into the kernel.
     record = {"modelId": "a", "matched": True, "effort": "max", "fixedOf105": 60.0, "extras": 30.0, "sampleN": 3}
     result, _ = scored(bugHunt={"models": [record]})
@@ -1949,7 +1951,7 @@ def test_rank_bands_correlation_grid_and_listed_indicative_values():
     joint = separability["api"]["jointAdverseStress"]
     assert joint["liveBenchFactor"] == pytest.approx((14) ** 0.5) and joint["qualityMargin"] >= dependence["qualityMargin"] - 1e-9
     assert joint["qualityMargin"] >= covariance["+1"]["qualityMargin"] - 1e-9 and joint["separableAdjacentPairs"] <= dependence["separableAdjacentPairs"]
-    assert set(separability["api"]["gdpvalWide"]) == {"separableAdjacentPairs", "medianSeparation"} and set(separability["api"]["bands"]) == {"a", "b"}
+    assert "gdpvalWide" not in separability["api"] and set(separability["api"]["bands"]) == {"a", "b"}  # O220 retired the wide GDPval reading
     assert output["listedIndicative"] == []
     # O41: a frontier-family configuration listed for a missing leaf keeps an indicative value apart from the ranking.
     configurations = [dict(item, frontierFamily=True) for item in CONFIGURATIONS]
@@ -2224,32 +2226,6 @@ def test_the_basket_captures_describe_the_same_aa_state_and_predate_the_cutoff()
     # I60 L1: the chart capture is tested against the cutoff too.
     with pytest.raises(ValueError, match=r"AA frontier chart capture \(2026-10-20T00:00:00Z\) was taken after the release cutoff"):
         v.assemble(CONFIGURATIONS, documents(snapshot=pages, frontierCapture={"captured_at": "2026-10-20T00:00:00Z", "points": []}), release_day=DAY)
-
-
-def test_gdpval_noise_reads_each_rows_displayed_interval():
-    """I60 M2: S1T reads the row's own GDPval-AA interval as a 95% interval; without one, the -26/+26 width."""
-
-    observation = q.gdpval_z(1600.0)
-    assert v.gdpval_row_sd({"ratingInterval": {"lower": 1580, "upper": 1619.2}}) == pytest.approx(19.6 / 1.96)
-    assert v.gdpval_row_sd({}) == v.GDPVAL_RATING_SD
-    assert v.sampling_sd("gdpval", observation, {"ratingInterval": {"lower": 1580, "upper": 1619.2}}) == pytest.approx(0.5)
-    assert v.sampling_sd("gdpval", observation, {"ratingInterval": {"lower": 1580, "upper": 1619.2}}, v.GDPVAL_WIDE_SD) == pytest.approx(1.3)
-
-
-def test_gdpval_movement_compares_the_replaced_capture():
-    """E90, O70: pages whose displayed Elo moved, the Index total beside it, and the largest ranked move."""
-
-    assert v.gdpval_movement({"gdpvalPrevious": None}, []) is None
-    previous = {"capturedAt": "t0", "sha256": "h", "pages": [{"id": "a", "gdpval": 1600.0, "intelligenceIndex": 50.0},
-                                                            {"id": "b", "gdpval": 1500.0, "intelligenceIndex": 40.0},
-                                                            {"id": "c", "gdpval": None, "intelligenceIndex": 30.0}]}
-    pages = [{"id": "a", "model": {"gdpval": 1604.0, "intelligenceIndex": 50.0}}, {"id": "b", "model": {"gdpval": 1500.0, "intelligenceIndex": 41.0}},
-             {"id": "c", "model": {"gdpval": 1400.0}}, {"id": "d", "model": {"gdpval": 1400.0}}, {"model": {"gdpval": 1.0}}]
-    movement = v.gdpval_movement({"gdpvalPrevious": previous, "pages": pages}, [{"id": "a"}, {"id": "z"}])
-    assert movement["commonPages"] == 2 and movement["eloMoved"] == 1 and movement["indexMoved"] == 1 and movement["eloMovedIndexUnchanged"] == 1
-    assert (movement["minDeltaElo"], movement["maxDeltaElo"], movement["rankedLargestAbsDeltaElo"]) == (0.0, 4.0, 4.0)
-    assert movement["rankedLargestAbsDeltaZ"] == pytest.approx(0.2)
-    assert movement["rankedLargestAbsDeltaValue"] == pytest.approx((1 - v.BETA) * q.LEAF_BY_KEY["gdpval"].weight / 100 * 0.2)
 
 
 def test_rereads_name_the_pinned_capture_and_match_their_files(tmp_path):

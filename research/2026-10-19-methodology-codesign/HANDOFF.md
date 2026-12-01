@@ -69,3 +69,11 @@ The user paused all work on 2026-11-05. Resume only when the user says so. Sessi
 - Release identity: v3.2.0, November 27, 2026, methodology 3.2.0; `data/ranking_history_v1.5.json` v310 holds v3.1.0's API ranks. Plan anchors re-frozen as `v3-2026-11-26-a5` (and -aicd, -common), with the dual run a4 to a5 in `data/v3_dual_run*.json`; the previous anchors are kept in `research/2026-11-27-o219/previous-anchors/`.
 - Effect: the max-effort ranking has 5 plan rows (was 19), the AI Coding Daily ranking 15 (was 63); the leader is GPT-6.1 Sol at 66.9 on the Plan basis.
 - Draft **r238** (`draft-r238.md`, source `draft-r238.src.md`, review copy `perplexity/draft-r238.md`, changed-text extract `perplexity/changes-r238.md`, parts `perplexity/parts-changes-r238/`).
+
+
+## State at the 2026-12-01 release (supersedes the 2026-11-27 state above)
+- Owner decision O220 (ledger.md): GDPval-AA and AA-LCR are excluded from every ranking for now. Domain shares are kept: GDP.pdf 6⅔ and AutomationBench-AA 13⅓; HLE-Diamond, Terminal-Bench-Science and CritPt v2 3⅓ each. The GDPval-only diagnostics are retired.
+- Release identity: v3.3.0, December 1, 2026, methodology 3.3.0; `data/ranking_history_v1.5.json` v320 holds v3.2.0's API ranks. Every ranking's anchors were re-frozen as `v3-2026-11-26-a6` (-aicd, -common), with the dual run a5 to a6 in `data/v3_dual_run*.json`; the a5 anchors are kept in `research/2026-12-01-o220/previous-anchors/`.
+- Effect: ranked rows are max-effort 5, AI Coding Daily 23 (was 15) and common-leaf 42 (was 29).
+- Draft **r239** (`draft-r239.md`, source `draft-r239.src.md`, review copy `perplexity/draft-r239.md`, changed-text extract `perplexity/changes-r239.md`, parts `perplexity/parts-changes-r239/`).
+- The current-state summary for the move to a Claude Project is `planning/handoffs/HANDOFF-2026-11-29.md`.

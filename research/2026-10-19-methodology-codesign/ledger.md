@@ -2987,3 +2987,36 @@ Asked on I64 Q1 whether future O71 admissions should be executed by the build fr
   - The band span count is marked as one that cannot be non-zero while O219 holds (kept as a build check).
   - The dual run's API side is said to compare identical anchors.
   Under O209 the targeted check of r238 is complete.
+
+## Owner decision O220 (2026-12-01): GDPval-AA and AA-LCR excluded for now
+- Context: a 2026-12-01 re-check of every source found no new benchmark data that would rank more configurations. AA still publishes neither GDPval-AA nor AA-LCR for GPT-6.2 Sol and Astra, Gemini 4 Neon or Muse Ember, nor AA-LCR for Gemini 4 Carbon. Asked how many configurations dropping AI Coding Daily, GDPval-AA and AA-LCR would add, the owner was shown the counts by ranking. The owner then decided: "Exclude GDPval-AA and AA-LCR and rebuild the rankings." This reverses O213 and O214 for now; AI Coding Daily stays.
+- Weights (asked; each domain keeps its AGENTS.md share):
+  - GDPval-AA's 5 points: the owner chose "Split proportionally", so GDP.pdf has 20/3 (6⅔%) and AutomationBench-AA 40/3 (13⅓%).
+  - AA-LCR's 5 points: the owner chose "Split equally over the three", so HLE-Diamond, Terminal-Bench-Science and CritPt v2 have 10/3 (3⅓%) each. The long-context part of its group has no leaf.
+- Applied:
+  - Both leaves are removed from every ranking (`quality.COMMON_LEAVES`). Their AA values stay in the raw data, unscored.
+  - The diagnostics that read the GDPval-AA leaf are retired: the E181 logistic sensitivity, the E90/O70 movement between captures, the I26/I60 wide rating-interval separability and the unstated-level source interval (E174).
+  - S1T no longer draws a fitted rating.
+  - The ranked populations grow: max-effort stays at 5, AI Coding Daily goes from 15 to 23 and the common-leaf ranking from 29 to 42. So every ranking's anchors were re-frozen as policy a6 (`v3-2026-11-26-a6`, -aicd, -common), with the O12 dual run against a5 in `data/v3_dual_run*.json`; the previous anchors are kept in `research/2026-12-01-o220/previous-anchors/`.
+  - Release v3.3.0 (December 1, 2026), methodology 3.3.0, draft r239. The release cutoff stays 2026-11-26T14:00:00Z: this is a methodology-only release on the 2026-11-26 capture, like v3.2.0.
+- Also found on 2026-12-01, for the next release: AI Coding Daily added a sixth project, "Improve-Speed", and its total is now out of 100. The current 80-point leaf (O215) can still be computed, but `parse_aicd.py` misreads the new 14-cell row layout. The board needs an owner decision, like O215, before the next capture.
+
+## Targeted check on r239 (O209), Fable 5.2 at medium effort (2026-12-01)
+- The Perplexity session had expired (all four Kimi K3 and GLM 5.3 sends returned "Not signed in"), so on the owner's instruction the check ran as a Fable 5.2 subagent at medium effort over the whole changed-text extract (`perplexity/changes-r239.md`, 35 entries). It verified each figure against `data/scores.json`, the frozen anchors and the dual-run files.
+- No Critical findings. Folded:
+  - (High) Three sentences rendered the live anchor version (a6) inside prose about O219. They now name a5 for O219 and a6 for O220, say the dual-run files hold a5 against a6, and say the O220 re-freeze moved the AI Coding Daily API high anchor. The O219 paragraph says its a4-against-a5 dual run was replaced.
+  - (Medium) The missing-core sentence still explained Gemini 4 Carbon's exclusion by Bug Hunt and a shared leaf. Bug Hunt does list Carbon, and since O220 it lacks only each leading ranking's own board, so the Carbon clauses are removed.
+  - (Medium) S1T's list of what its draws represent still named a fitted-rating interval; it now names a task-count plug-in normal.
+  - (Low) The S1T stream description now matches scores.json, and the "fitted-parameter uncertainty" clause is dropped.
+  - (Low) The versioning list no longer grounds the previous-capture digest in E90.
+  - (Low) GDP.pdf's 100 tasks are added to S1T's task counts.
+  - (Low) The possibly-superseded count is stated "of" the plan rows.
+  - (Low) The O220 paragraph says which ranked populations grew.
+  - (Low) "the seven other leaves keep their weights" now reads "six since O220".
+- The rest of the figures were verified correct by the reviewer (plan rows, fallbacks, separability, cost allocations, bars, excluded classes, admission counts, anchor movements, retained weight, agreement statistics).
+- Confirmation round on the folded sentences (Fable 5.2, medium effort): no Critical or High findings. Folded:
+  - (Medium) The cause given for the other excluded configurations was too strong. Vals' Code Migration board has no GPT-6.2 Sol, GPT-6.2 Astra or Gemini 4 Carbon row at any effort, and Claude Fable 5.2 was run below its top effort. The sentence now says the boards normally run the top effort and points to the logged searches.
+  - (Low) The O220 paragraph states the bar move once, adding that the two grown rankings' bars moved with their larger populations.
+  - (Low) The admission bullet says only the AI Coding Daily and common-leaf references grew.
+  - (Low) A code comment in `quality.py` now says six leaves outside software engineering.
+  Under O209 the targeted check of r239 is complete.
