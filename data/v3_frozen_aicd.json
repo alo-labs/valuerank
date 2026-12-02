@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "methodologyVersion": "3.3.0",
-  "anchorVersion": "v3-2026-11-26-a6-aicd",
+  "methodologyVersion": "3.4.0",
+  "anchorVersion": "v3-2026-11-26-a7-aicd",
   "frozenAt": "2026-11-26",
   "basketVersion": "SDLC basket v1",
   "mainWorkload": "9c122a3ecb672aae",
@@ -122,7 +122,7 @@
   ],
   "anchorPolicy": {
     "policyId": "complete-evidence-panel",
-    "version": 6,
+    "version": 7,
     "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
     "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions and API-cost fallbacks are scored on these anchors and flagged, and are outside the Plan clip gate",
     "minimumReferences": 2,

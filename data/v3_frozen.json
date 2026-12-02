@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "methodologyVersion": "3.3.0",
-  "anchorVersion": "v3-2026-11-26-a6",
+  "methodologyVersion": "3.4.0",
+  "anchorVersion": "v3-2026-11-26-a7",
   "frozenAt": "2026-11-26",
   "basketVersion": "SDLC basket v1",
   "mainWorkload": "2774ca1a24867d8c",
@@ -25,16 +25,26 @@
           "referenceIds": [
             "claude-opus-5-5",
             "claude-sonnet-5-5",
+            "gemini-4-carbon",
+            "gemini-4-neon",
             "gpt-6-astra",
             "gpt-6-luna",
-            "gpt-6.1-sol"
+            "gpt-6.1-sol",
+            "gpt-6.1-terra",
+            "gpt-6.2-astra",
+            "gpt-6.2-sol"
           ],
           "referenceCosts": {
             "claude-opus-5-5": 11109.815873733918,
             "claude-sonnet-5-5": 10314.721013086955,
+            "gemini-4-carbon": 8856.381725810556,
+            "gemini-4-neon": 6728.022472739971,
             "gpt-6-astra": 7223.31220571871,
             "gpt-6-luna": 174.71545036374937,
-            "gpt-6.1-sol": 1435.8027861947912
+            "gpt-6.1-sol": 1435.8027861947912,
+            "gpt-6.1-terra": 1181.2006319706009,
+            "gpt-6.2-astra": 4703.387123478778,
+            "gpt-6.2-sol": 1179.8095838206784
           },
           "low": 87.35772518187468,
           "high": 22219.631747467836,
@@ -65,29 +75,29 @@
   "barReferences": [
     {
       "id": "bar:median-quality",
-      "level": 62.673261697762456,
-      "levelConfiguration": "claude-opus-5-5",
-      "levelSd": 1.3377455452150302,
+      "level": 62.414596644986666,
+      "levelConfiguration": "gpt-6.1-sol",
+      "levelSd": 1.537037482472308,
       "rule": "lower-median displayed quality of the non-provisional cohort configurations at freeze (E192; headline bar)"
     },
     {
       "id": "bar:lower-quartile-quality",
-      "level": 62.025311184857756,
+      "level": 60.5327212481342,
       "levelConfiguration": "claude-sonnet-5-5",
-      "levelSd": 1.3679811194678182,
+      "levelSd": 1.4967191024495456,
       "rule": "lower-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
     },
     {
       "id": "bar:upper-quartile-quality",
-      "level": 63.21564042512522,
-      "levelConfiguration": "gpt-6.1-sol",
-      "levelSd": 1.4126197762860773,
+      "level": 64.60474148432122,
+      "levelConfiguration": "gpt-6.2-sol",
+      "levelSd": 1.5309641037429096,
       "rule": "upper-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
     }
   ],
   "anchorPolicy": {
     "policyId": "complete-evidence-panel",
-    "version": 6,
+    "version": 7,
     "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
     "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions and API-cost fallbacks are scored on these anchors and flagged, and are outside the Plan clip gate",
     "minimumReferences": 2,
@@ -111,25 +121,30 @@
     "population": [
       "claude-opus-5-5",
       "claude-sonnet-5-5",
+      "gemini-4-carbon",
+      "gemini-4-neon",
       "gpt-6-astra",
       "gpt-6-luna",
-      "gpt-6.1-sol"
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol"
     ],
     "bars": [
       {
         "id": "bar:median-quality",
-        "level": 62.673261697762456,
-        "levelConfiguration": "claude-opus-5-5"
+        "level": 62.414596644986666,
+        "levelConfiguration": "gpt-6.1-sol"
       },
       {
         "id": "bar:lower-quartile-quality",
-        "level": 62.025311184857756,
+        "level": 60.5327212481342,
         "levelConfiguration": "claude-sonnet-5-5"
       },
       {
         "id": "bar:upper-quartile-quality",
-        "level": 63.21564042512522,
-        "levelConfiguration": "gpt-6.1-sol"
+        "level": 64.60474148432122,
+        "levelConfiguration": "gpt-6.2-sol"
       }
     ]
   }

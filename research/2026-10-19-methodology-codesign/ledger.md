@@ -3020,3 +3020,27 @@ Asked on I64 Q1 whether future O71 admissions should be executed by the build fr
   - (Low) The admission bullet says only the AI Coding Daily and common-leaf references grew.
   - (Low) A code comment in `quality.py` now says six leaves outside software engineering.
   Under O209 the targeted check of r239 is complete.
+
+## Owner decision O221 (2026-12-02): Code Migration dropped from the max-effort ranking
+- Context: asked why GPT-6.2 Sol and Astra, GPT-6.1 Terra, Claude Fable 5.2 and the new Gemini models were still not in the main ranking, the owner was shown that each family's top-effort configuration lacked one board. For GPT-6.2 Sol (max), GPT-6.2 Astra (max), GPT-6.1 Terra (max), Gemini 4 Neon (xhigh) and Gemini 4 Carbon (high), that board was Vals' Code Migration v1.1, which Vals has not run for those models at any effort. Claude Fable 5.2 (high) lacks LiveBench, and Fable 5.2 (xhigh) lacks Vibe Code Bench and Code Migration. Gemini 4 Hydrogen and Argon are outside the cohort, 6–19 Index points below AA's frontier at their cost (O51).
+- Decision: the owner said, "Drop Code Migration from the main ranking and rebuild." Claude Fable 5.2 (xhigh) stays unranked: it still lacks Vibe Code Bench.
+- Weights (following the owner's proportional choice at O220): software engineering keeps its 60%, and the max-effort ranking's other software-engineering leaves share Code Migration's 6% in proportion (× 60/54). FrontierCode 2.0 and LiveBench 2.0 Overall take 16⅔ each, so LiveBench still ties FrontierCode under O61. Terminal-Bench takes 110/9 (12.2), Bug Hunt 80/9 (8.9) and Vibe Code Bench 50/9 (5.6).
+- Applied:
+  - Code Migration is removed from `quality.TRACKS["max"]`. Its Vals records stay in `data/swe_tracks.json`, unscored, and the leaf-search log labels it "(excluded, O221)".
+  - The max-effort ranking ranks 10 configurations (was 5): GPT-6.2 Sol (max), GPT-6.2 Astra (max), GPT-6.1 Terra (max), Gemini 4 Neon (xhigh) and Gemini 4 Carbon join.
+  - Anchors re-frozen as policy a7, with the a6-to-a7 dual run; the a6 anchors are kept in `research/2026-12-02-o221/previous-anchors/`. The max-effort API references grow from 5 to 10, but neither anchor value moves, because the cheapest and dearest references are unchanged; the Plan references are unchanged and the bars moved. The AI Coding Daily and common-leaf anchor objects are re-issued as a7 with identical values.
+  - Release v3.4.0 (December 2, 2026), methodology 3.4.0, draft r240. The cutoff stays 2026-11-26T14:00:00Z.
+
+## Targeted check on r240 (O209), Fable 5.2 at medium effort (2026-12-02)
+- The subagent reviewed all 39 entries of `perplexity/changes-r240.md` against the data. It found one Critical, five High, two Medium and one Low finding; all are verified and folded:
+  - (Critical) The O187 gate sentence still said the max-effort ranking's labels were withheld because its check could not be computed. With 10 rows the like-for-like τ_b is 1.00 and both rankings' labels stand; the sentence now renders both values.
+  - (High) The workload cross-check sentence rendered the status string where the max-effort τ_b belongs; it now renders 1.00 on 10 configurations.
+  - (High) The E205 sentence said the max-effort one-row-per-family panel was too small. It now gives that bar, 64.9 over 5 family primaries.
+  - (High) Three anchor-history sentences rendered the live version (a7) where O220's a6 is meant: the admission bullet, the dual-run sentence (now a6 against a7, O221) and the re-capture paragraph. They now name a6 for O220 and a7 for O221.
+  - (Medium) Gemini 4 Carbon was still described as ranked by no leading ranking; it is one of the max-effort ranking's API-cost fallback rows now.
+  - (Medium) The common-leaf sentence said ten shared leaves at O49's weights. It now renders the count (nine; eleven from O210 until O220) and the O220 weights for the leaves outside software engineering.
+  - (Low) The dual-run replacement chain now ends at a6 against a7.
+- Confirmation round on the folded sentences (Fable 5.2, medium effort): no Critical, High or Low findings. One Medium point is folded: the common-leaf ranking shared eleven leaves from O210 (GDP.pdf) until O220, not ten. Under O209 the targeted check of r240 is complete.
+
+## Owner instruction (2026-12-02): always publish
+- The owner said: "Merge it once CI is green and always publish after any change." Every change's PR is merged into `main` as soon as CI is green on its head, and the deployed site is then checked for the new version. Recorded in AGENTS.md (Publishing) and the handoff.

@@ -59,16 +59,16 @@ def test_export_writes_frontier_tier_fields_and_model_inclusion(data, tmp_path):
 def test_models_index_lists_every_roster_model_ranked_first(bundle, tmp_path):
     page = viewmodel.models_page(bundle)
     models = page["models"]
-    # 2026-11-26: 45 configurations, 5 ranked in the max-effort ranking (data/scores.json v3.rows).
+    # 45 configurations, 10 ranked in the max-effort ranking since O221 (data/scores.json v3.rows).
     assert len(models) == 45
     assert {"slug", "name", "developer", "rank", "overall", "grade", "rankingEligible", "coveragePct"} <= set(models[0])
     ranked = [m for m in models if m["rank"]["plan"] is not None]
     plan_ranks = [m["rank"]["plan"] for m in ranked]
-    assert plan_ranks == sorted(plan_ranks) and plan_ranks[0] == 1 and len(ranked) == 5
-    assert models[:5] == ranked and all(m["rank"]["plan"] is None for m in models[5:])
+    assert plan_ranks == sorted(plan_ranks) and plan_ranks[0] == 1 and len(ranked) == 10
+    assert models[:10] == ranked and all(m["rank"]["plan"] is None for m in models[10:])
     # O51: every configuration with the max-effort ranking's full set has a cost and a rank there.
-    assert [m["slug"] for m in models[5:] if m["rankingEligible"]] == []
-    assert page["rankedCount"] == 5 and page["unrankedCount"] == 40
+    assert [m["slug"] for m in models[10:] if m["rankingEligible"]] == []
+    assert page["rankedCount"] == 10 and page["unrankedCount"] == 35
     # O184: a subset-workload row, ranked only within its workload, follows the ranked rows. This release has no subset row,
     # so a copy of the data gives GPT-6 Luna (max) the engine's outcome for one.
     copy = tmp_path / "data"
@@ -82,7 +82,7 @@ def test_models_index_lists_every_roster_model_ranked_first(bundle, tmp_path):
     luna["planScore"].update({"rank": None, "rankWithinWorkload": 1})
     (copy / "scores.json").write_text(json.dumps(scores))
     moved = viewmodel.models_page(viewmodel.build_bundle(copy))["models"]
-    assert [m["rank"]["plan"] is not None for m in moved[:5]] == [True, True, True, True, False] and moved[4]["slug"] == "gpt-6-luna"
+    assert [m["rank"]["plan"] is not None for m in moved[:10]] == [True] * 9 + [False] and moved[9]["slug"] == "gpt-6-luna"
 
 
 def test_index_models_carry_the_coverage_object(bundle):

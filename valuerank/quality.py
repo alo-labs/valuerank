@@ -68,13 +68,15 @@ COMMON_LEAVES = (
 # the AI Coding Daily ranking adds AI Coding Daily (its bug-finding column excluded: it overlaps Bug Hunt). O49 dropped
 # DeepSWE; software engineering stays 60% of quality in both. O136: FrontierCode is version 2.0, the v5 Index's.
 TRACKS = {
+    # O221 (2026-12-02): Vals Code Migration v1.1 (6) leaves the max-effort ranking (Vals has not run GPT-6.2, GPT-6.1 Terra,
+    # Gemini 4 Neon or Gemini 4 Carbon on it); software engineering keeps its 60%, the other leaves sharing the 6 in proportion
+    # (x 60/54), so LiveBench still ties FrontierCode (O61).
     "max": (
-        Leaf("frontierCode", "FrontierCode 2.0", "swe", 15.0, "aa"),
-        Leaf("terminalBench", "Terminal-Bench 4.1 (AA run)", "swe", 11.0, "aa"),
-        Leaf("bugHunt", "Bug Hunt Bench", "swe", 8.0, "independent"),
-        Leaf("vibeCode", "Vibe Code Bench v1.1 (Vals)", "swe", 5.0, "independent"),
-        Leaf("codeMigration", "Code Migration v1.1 (Vals)", "swe", 6.0, "independent"),
-        Leaf("livebench2Overall", "LiveBench 2.0 Overall", "swe", 15.0, "independent"),
+        Leaf("frontierCode", "FrontierCode 2.0", "swe", 50.0 / 3.0, "aa"),
+        Leaf("terminalBench", "Terminal-Bench 4.1 (AA run)", "swe", 110.0 / 9.0, "aa"),
+        Leaf("bugHunt", "Bug Hunt Bench", "swe", 80.0 / 9.0, "independent"),
+        Leaf("vibeCode", "Vibe Code Bench v1.1 (Vals)", "swe", 50.0 / 9.0, "independent"),
+        Leaf("livebench2Overall", "LiveBench 2.0 Overall", "swe", 50.0 / 3.0, "independent"),
         *COMMON_LEAVES,
     ),
     "aicd": (
@@ -117,7 +119,8 @@ LEADING_TRACKS = tuple(track for track in TRACKS if track not in DIAGNOSTIC_TRAC
 # Every leaf of every ranking, for labels and domains.
 ALL_LEAVES = {leaf.key: leaf for track in TRACKS.values() for leaf in track}
 # O220: leaves no ranking scores any more, labelled where earlier evidence about them is still published (the leaf-search log).
-RETIRED_LEAF_LABELS = {"gdpval": "GDPval-AA v2.1 (excluded, O220)", "lcr": "AA-LCR v1.1 (excluded, O220)"}
+RETIRED_LEAF_LABELS = {"gdpval": "GDPval-AA v2.1 (excluded, O220)", "lcr": "AA-LCR v1.1 (excluded, O220)",
+                       "codeMigration": "Code Migration v1.1 (Vals) (excluded, O221)"}
 
 # The active ranking's leaves; every scoring function reads these, and ``active_track`` switches them.
 TRACK = DEFAULT_TRACK
@@ -293,7 +296,6 @@ LEAF_DOMAINS = {
     "tbScience": ("fraction", 0.0, 1.0),
     "critpt": ("fraction", 0.0, 1.0),
     "vibeCode": ("percent", 0.0, 100.0),
-    "codeMigration": ("percent", 0.0, 100.0),
     "livebench2Overall": ("percent", 0.0, 100.0),
     "aiCodingDaily": ("points of 80", 0.0, AICD_POINTS),
 }

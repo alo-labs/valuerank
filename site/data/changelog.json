@@ -1,11 +1,70 @@
 {
   "versions": [
     {
+      "version": "v3.4.0",
+      "date": "December 2, 2026",
+      "models": 10,
+      "dimensions": 12,
+      "summary": "10 models ranked on 12 dimensions; GPT-6.2 Sol (max) is first on the API basis.",
+      "rankChanges": [
+        {
+          "slug": "gpt-6-1-sol",
+          "name": "GPT-6.1 Sol (max)",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "slug": "gpt-6-astra",
+          "name": "GPT-6 Astra (max)",
+          "from": 2,
+          "to": 6
+        },
+        {
+          "slug": "gpt-6-luna",
+          "name": "GPT-6 Luna (max)",
+          "from": 3,
+          "to": 8
+        },
+        {
+          "slug": "claude-opus-5-5",
+          "name": "Claude Opus 5.5 (max)",
+          "from": 4,
+          "to": 9
+        },
+        {
+          "slug": "claude-sonnet-5-5",
+          "name": "Claude Sonnet 5.5",
+          "from": 5,
+          "to": 10
+        }
+      ],
+      "ranks": {
+        "claude-opus-5-5": 9,
+        "claude-sonnet-5-5": 10,
+        "gemini-4-carbon": 7,
+        "gemini-4-neon": 5,
+        "gpt-6-astra": 6,
+        "gpt-6-luna": 8,
+        "gpt-6-1-sol": 2,
+        "gpt-6-1-terra": 4,
+        "gpt-6-2-astra": 3,
+        "gpt-6-2-sol": 1
+      },
+      "added": [
+        "gemini-4-carbon",
+        "gemini-4-neon",
+        "gpt-6-1-terra",
+        "gpt-6-2-astra",
+        "gpt-6-2-sol"
+      ],
+      "removed": []
+    },
+    {
       "version": "v3.3.0",
       "date": "December 1, 2026",
       "models": 5,
-      "dimensions": 13,
-      "summary": "5 models ranked on 13 dimensions; GPT-6.1 Sol (max) is first on the API basis.",
+      "dimensions": null,
+      "summary": "5 models ranked; GPT-6.1 Sol (max) first.",
       "rankChanges": [
         {
           "slug": "claude-opus-5-5",

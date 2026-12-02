@@ -36,7 +36,6 @@ LEAF_FAMILIES = {
     "critpt": "critpt-v2-hard",
     # O53-O55: leaves run outside AA, whose task families no AA cost component prices.
     "vibeCode": "vals-vibe-code-bench",
-    "codeMigration": "vals-code-migration",
     "livebench2Overall": "livebench-2-overall",
     "aiCodingDaily": "ai-coding-daily",
 }
@@ -64,7 +63,6 @@ MATCHED_FAMILIES = {
 UNPRICED_REASONS = {
     "bugHunt": "the owner's runs publish no cost",
     "vibeCode": "run by Vals AI, outside every AA cost component",
-    "codeMigration": "run by Vals AI, outside every AA cost component",
     "livebench2Overall": "run by LiveBench, outside every AA cost component",
     "aiCodingDaily": "run by AI Coding Daily, outside every AA cost component",
 }
