@@ -18,11 +18,8 @@ jobs:
   verify:
     uses: ./.github/workflows/ci.yml
 
-  deploy:
+  build:
     needs: verify
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -36,6 +33,16 @@ jobs:
         with:
           path: site/
 
+  # Deploy in its own job: the artifact's metadata has time to register before
+  # deploy-pages looks it up, and a failed deploy can be re-run on its own
+  # without uploading a second "github-pages" artifact to the same run.
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
