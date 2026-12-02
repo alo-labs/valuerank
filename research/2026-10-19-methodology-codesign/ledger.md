@@ -3041,3 +3041,6 @@ Asked on I64 Q1 whether future O71 admissions should be executed by the build fr
   - (Medium) The common-leaf sentence said ten shared leaves at O49's weights. It now renders the count (nine; eleven from O210 until O220) and the O220 weights for the leaves outside software engineering.
   - (Low) The dual-run replacement chain now ends at a6 against a7.
 - Confirmation round on the folded sentences (Fable 5.2, medium effort): no Critical, High or Low findings. One Medium point is folded: the common-leaf ranking shared eleven leaves from O210 (GDP.pdf) until O220, not ten. Under O209 the targeted check of r240 is complete.
+
+## Owner instruction (2026-12-02): always publish
+- The owner said: "Merge it once CI is green and always publish after any change." Every change's PR is merged into `main` as soon as CI is green on its head, and the deployed site is then checked for the new version. Recorded in AGENTS.md (Publishing) and the handoff.
