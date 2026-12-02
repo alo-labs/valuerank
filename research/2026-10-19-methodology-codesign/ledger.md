@@ -3030,3 +3030,13 @@ Asked on I64 Q1 whether future O71 admissions should be executed by the build fr
   - The max-effort ranking ranks 10 configurations (was 5): GPT-6.2 Sol (max), GPT-6.2 Astra (max), GPT-6.1 Terra (max), Gemini 4 Neon (xhigh) and Gemini 4 Carbon join.
   - Anchors re-frozen as policy a7, with the a6-to-a7 dual run; the a6 anchors are kept in `research/2026-12-02-o221/previous-anchors/`. The max-effort API references grow from 5 to 10, but neither anchor value moves, because the cheapest and dearest references are unchanged; the Plan references are unchanged and the bars moved. The AI Coding Daily and common-leaf anchor objects are re-issued as a7 with identical values.
   - Release v3.4.0 (December 2, 2026), methodology 3.4.0, draft r240. The cutoff stays 2026-11-26T14:00:00Z.
+
+## Targeted check on r240 (O209), Fable 5.2 at medium effort (2026-12-02)
+- The subagent reviewed all 39 entries of `perplexity/changes-r240.md` against the data. It found one Critical, five High, two Medium and one Low finding; all are verified and folded:
+  - (Critical) The O187 gate sentence still said the max-effort ranking's labels were withheld because its check could not be computed. With 10 rows the like-for-like τ_b is 1.00 and both rankings' labels stand; the sentence now renders both values.
+  - (High) The workload cross-check sentence rendered the status string where the max-effort τ_b belongs; it now renders 1.00 on 10 configurations.
+  - (High) The E205 sentence said the max-effort one-row-per-family panel was too small. It now gives that bar, 64.9 over 5 family primaries.
+  - (High) Three anchor-history sentences rendered the live version (a7) where O220's a6 is meant: the admission bullet, the dual-run sentence (now a6 against a7, O221) and the re-capture paragraph. They now name a6 for O220 and a7 for O221.
+  - (Medium) Gemini 4 Carbon was still described as ranked by no leading ranking; it is one of the max-effort ranking's API-cost fallback rows now.
+  - (Medium) The common-leaf sentence said ten shared leaves at O49's weights. It now renders the count (nine; ten until O220) and the O220 weights for the leaves outside software engineering.
+  - (Low) The dual-run replacement chain now ends at a6 against a7.
