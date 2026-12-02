@@ -3038,5 +3038,6 @@ Asked on I64 Q1 whether future O71 admissions should be executed by the build fr
   - (High) The E205 sentence said the max-effort one-row-per-family panel was too small. It now gives that bar, 64.9 over 5 family primaries.
   - (High) Three anchor-history sentences rendered the live version (a7) where O220's a6 is meant: the admission bullet, the dual-run sentence (now a6 against a7, O221) and the re-capture paragraph. They now name a6 for O220 and a7 for O221.
   - (Medium) Gemini 4 Carbon was still described as ranked by no leading ranking; it is one of the max-effort ranking's API-cost fallback rows now.
-  - (Medium) The common-leaf sentence said ten shared leaves at O49's weights. It now renders the count (nine; ten until O220) and the O220 weights for the leaves outside software engineering.
+  - (Medium) The common-leaf sentence said ten shared leaves at O49's weights. It now renders the count (nine; eleven from O210 until O220) and the O220 weights for the leaves outside software engineering.
   - (Low) The dual-run replacement chain now ends at a6 against a7.
+- Confirmation round on the folded sentences (Fable 5.2, medium effort): no Critical, High or Low findings. One Medium point is folded: the common-leaf ranking shared eleven leaves from O210 (GDP.pdf) until O220, not ten. Under O209 the targeted check of r240 is complete.
