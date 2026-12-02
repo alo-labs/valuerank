@@ -52,7 +52,7 @@ def test_readme_ranks_configurations_in_plan_order(emitted):
     assert [row[3] for row in ranked] == [f"{row['planScore']['value']:.1f}" for row in by_plan]
     assert [row[4] for row in ranked] == [f"{row['api']['value']:.1f}" for row in by_plan]
     # O53/O54: the leading max-effort ranking has one configuration per family at its top effort.
-    assert rows[0][2].startswith("[GPT-6.1 Sol (max)](https://valuerank.alolabs.dev/models/gpt-6-1-sol/)")
+    assert rows[0][2].startswith("[GPT-6.2 Sol (max)](https://valuerank.alolabs.dev/models/gpt-6-2-sol/)")
     assert any(row[2].startswith("[Claude Opus 5.5 (max)](https://valuerank.alolabs.dev/models/claude-opus-5-5/)") for row in ranked)
     # Every cohort configuration has an AA cost today, so no row is unranked for want of one; since the 2026-11-26 release no
     # ranked row is on a subset workload either (MiMo-V2.6-Pro left the cohort), so nothing follows the ranked rows. The O184
@@ -82,9 +82,9 @@ def test_readme_places_a_subset_workload_row_after_the_ranked_rows(repo_copy, pi
     edit_json(repo_copy, "scores.json", subset_row)
     assert emit(repo_copy) == 0
     rows = [cells(row) for row in table_rows((repo_copy / "README.md").read_text(), "| Plan rank | API rank | Configuration")]
-    assert [row[2].split("]")[0] for row in rows[:-1]] == ["[GPT-6.1 Sol (max)", "[GPT-6.1 Terra (max)", "[Claude Opus 5.5 (max)", "[Claude Sonnet 5.5 (max)",
-                                                        "[GPT-6 Astra (max)", "[GPT-6.2 Astra (max)", "[Gemini 4 Neon (xhigh)", "[Gemini 4 Carbon (high)",
-                                                        "[GPT-6.2 Sol (max)"]
+    assert [row[2].split("]")[0] for row in rows[:-1]] == ["[GPT-6.2 Sol (max)", "[GPT-6.1 Sol (max)", "[GPT-6.1 Terra (max)", "[Claude Opus 5.5 (max)",
+                                                        "[Claude Sonnet 5.5 (max)", "[GPT-6.2 Astra (max)", "[GPT-6 Astra (max)", "[Gemini 4 Neon (xhigh)",
+                                                        "[Gemini 4 Carbon (high)"]
     assert (rows[-1][0], rows[-1][1], rows[-1][2].split("]")[0]) == ("1 (own workload, O184)", "1 (own workload, O184)", "[GPT-6 Luna (max)")
     assert rows[-1][10].startswith("subset cost")
 
@@ -113,12 +113,14 @@ def test_readme_flags_fallback_and_subset_rows(emitted):
     aicd = ranking_rows(readme, "### AI Coding Daily ranking")
     assert aicd["Claude Haiku 5.5 (high)"][10] == "AA cost caveat, route possibly superseded"
     # O13/O17: rows without an admitted Plan route are flagged API-cost fallback and show no route; a row scored on a
-    # subset workload is flagged subset cost. Since O221 the four newly ranked families with no plan route fall back to API cost;
+    # subset workload is flagged subset cost. Since O222 GPT-6.2 Sol and Astra take their O45 routes, so only the two Gemini
+    # families with no plan route fall back to API cost;
     # no ranked row is on a subset workload (that case is rebuilt synthetically in
     # test_readme_flags_an_api_cost_fallback_row_and_a_subset_cost_row).
     fallback = {label for label, row in rows.items() if "API-cost fallback" in row[10]}
     subset = {label for label, row in rows.items() if "subset cost" in row[10]}
-    assert fallback == {"GPT-6.2 Astra (max)", "Gemini 4 Neon (xhigh)", "Gemini 4 Carbon (high)", "GPT-6.2 Sol (max)"}
+    assert fallback == {"Gemini 4 Neon (xhigh)", "Gemini 4 Carbon (high)"}
+    assert rows["GPT-6.2 Sol (max)"][9] == "ChatGPT Pro 500 $500 · common GPT assumption (10.772×, assumption)"
     assert subset == set()
     # O219: each configuration has one Plan row, on its most favorable plan; GPT-6 Luna (max)'s OpenCode Go route (O198, 1.5x) is
     # a disclosed alternative, and its ranked row is ChatGPT Pro 500, the plan with the largest multiple.
@@ -167,13 +169,13 @@ def test_readme_states_what_the_interval_outputs_support(emitted):
     assert "Cheapest at or above quality 64.6: not unique; possibly GPT-6.2 Astra (max), GPT-6.2 Sol (max)." in api_sentence
     assert "labels withheld" not in api_sentence
     # E196: the nominal cost weight is printed with cost's covariance allocation of value variance (costInfluence.{api,plan}.
-    # commonWorkload.varianceAllocation.cost = 0.34 and 1.13 since O221); above 100% on the Plan basis means quality's is negative.
-    assert "value is a 25% cost score (nominal weight; 34% of API and 113% of Plan value variance)" in readme
-    assert ("That weight is nominal: on the current panel cost's covariance allocation of value variance is 34% on the API basis and 113% on "
-            "the Plan basis; an allocation above 100% means quality's is negative") in readme
+    # commonWorkload.varianceAllocation.cost = 0.34 and 0.89 since O222).
+    assert "value is a 25% cost score (nominal weight; 34% of API and 89% of Plan value variance)" in readme
+    assert ("That weight is nominal: on the current panel cost accounts for 34% of the variance in API value and 89% in Plan value, "
+            "because cost scores spread more than quality scores on the Plan basis and less on the other") in readme
     assert "Plan basis: interval outputs not evaluated (no row has FullCost and an identified M_W (E61/E67))." in readme
     assert "so the Plan ranking is labelled exploratory" in readme
-    assert "GPT-6.1 Sol (max) leads the Plan ranking at 65.4; GPT-6.2 Sol (max) leads the API ranking at 61.7; GPT-6.2 Astra (max) leads on quality." in readme
+    assert "GPT-6.2 Sol (max) leads the Plan ranking at 68.9 (owner-named transfer); GPT-6.2 Sol (max) leads the API ranking at 61.7" in readme
     # The quality rank covers every cohort row with quality evidence, a cost-less one included (its quality is shown).
     # E203: the displayed record on the headline scale, beside the interval claims (displayedCheapest.api.bars).
     assert ("- API basis, displayed record (not a claim; E203): cheapest at or above quality 62.4: GPT-6.2 Sol (max) ($1,179.81 per basket run; 6 reach it); "
@@ -182,8 +184,7 @@ def test_readme_states_what_the_interval_outputs_support(emitted):
     # O143: cheaper same-family efforts on AA's chart that the ranking could not evaluate are named beside the displayed record.
     assert ("- API basis, cheaper same-family efforts on AA's chart that this ranking could not evaluate (O143, E201c): below GPT-6.2 Sol (max): "
             "GPT-6.2 Sol (xhigh), GPT-6.2 Sol (high), GPT-6.2 Sol (medium), GPT-6.2 Sol (low).") in readme
-    assert ("- Plan basis, cheaper same-family efforts on AA's chart that this ranking could not evaluate (O143, E201c): below GPT-6.1 Sol (max): "
-            "GPT-6.1 Sol (xhigh), GPT-6.1 Sol (high), GPT-6.1 Sol (medium), GPT-6.1 Sol (low); below GPT-6.2 Sol (max): "
+    assert ("- Plan basis, cheaper same-family efforts on AA's chart that this ranking could not evaluate (O143, E201c): below GPT-6.2 Sol (max): "
             "GPT-6.2 Sol (xhigh), GPT-6.2 Sol (high), GPT-6.2 Sol (medium), GPT-6.2 Sol (low).") in readme
     # O50: the max-effort ranking admits the Coding Agent Index (v2.1: 124 of its 322 tasks are SWE-Atlas QnA), so the coding share
     # names it and its unrewarded SWE-Atlas QnA. Since O210 GDP.pdf has a quality leaf, so AA-Briefcase alone has none.
@@ -245,9 +246,10 @@ def test_scores_md_ranking_matches_scores_json(emitted):
     assert len(table_rows(text, "| Model | Reasons")) == len(v3["incompleteEvidence"]) == 35
     assert "### API basis: rank 1" in text and "### Plan basis: on the frontier" in text
     # O48/O219: the Plan streams exclude transfer-dependent plan rows, each named as a configuration on its plan (one row per
-    # configuration since O219: the max-effort ranking's three owner-assumption rows since O221).
+    # configuration since O219: the max-effort ranking's five owner-assumption rows since O222, GPT-6.2 Sol and Astra included).
     assert ("Plan streams S1, S2, S1 endpoint-heavy, S1M, S1T and S1T recentred run with owner assumptions off (owner-named transfers, O46 provider quota ceilings "
-            "and O198 published dollar limits; E167): Claude Sonnet 5.5 (max) on Claude Pro, GPT-6 Luna (max) on ChatGPT Pro 500, GPT-6.1 Terra (max) on ChatGPT Pro 500 depend on an owner assumption "
+            "and O198 published dollar limits; E167): Claude Sonnet 5.5 (max) on Claude Pro, GPT-6 Luna (max) on ChatGPT Pro 500, GPT-6.1 Terra (max) on ChatGPT Pro 500, "
+            "GPT-6.2 Astra (max) on ChatGPT Pro 500, GPT-6.2 Sol (max) on ChatGPT Pro 500 depend on an owner assumption "
             "and are unevaluable there (—), never reselected or replaced by API cost.") in text
     assert "| $1,178 per month: assumed API-equivalent consumption (owner-named transfer) from claude-pro-opus55-semianalysis |" in text
     assert "| GPT-6.1 Sol (max) | ChatGPT Pro 500 $500 · GPT-6.1 Sol (10.772×, measured) | $5,386 per month: measured-workload capacity |" in text

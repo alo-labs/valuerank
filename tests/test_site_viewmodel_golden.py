@@ -347,7 +347,7 @@ def test_model_history_and_frontier_notes(bundle):
 def test_plans_document(bundle, v3, synthetic):
     plans = bundle.plans
     # O45/O46: one route record per model and plan.
-    assert plans["asOf"] == "2026-11-26" and len(plans["routes"]) == 177 and len(plans["candidates"]) == 10
+    assert plans["asOf"] == "2026-11-26" and len(plans["routes"]) == 213 and len(plans["candidates"]) == 10
     assert plans["identificationYield"] == v3["identificationYield"]
     route = next(r for r in plans["routes"] if r["id"] == "claude-pro-opus55-semianalysis")
     assert route["grade"] == "measured" and route["modelSlugs"] == ["claude-opus-5-5"] and route["valueMultiple"] == 58.9
@@ -408,7 +408,7 @@ def test_changelog_document(bundle):
 def test_index_page(bundle):
     page = viewmodel.index_page(bundle)
     assert page["headline"]["api"] == "GPT-6.2 Sol (max) leads the API ranking at 61.7; GPT-6.2 Astra (max) leads on quality."
-    assert page["headline"]["plan"] == "GPT-6.1 Sol (max) leads the Plan ranking at 65.4; GPT-6.2 Astra (max) leads on quality."
+    assert page["headline"]["plan"] == "GPT-6.2 Sol (max) leads the Plan ranking at 68.9 (owner-named transfer); GPT-6.2 Astra (max) leads on quality."
     assert page["picks"] == bundle.rankings["picks"] and page["rankingsJson"] is bundle.rankings
     assert len(page["models"]) == 10 and page["dimensions"] == bundle.rankings["dimensions"]
     assert len(page["chart"]["api"]) == len(page["chart"]["plan"]) == 10  # a row without a cost has no point and set(page["chart"]["plan"][0]) == {"slug", "name", "x", "y", "pareto", "costLabel"}
