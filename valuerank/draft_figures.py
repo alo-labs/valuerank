@@ -341,7 +341,7 @@ def registry_figures(capture: dict, plan_document: dict, release: str) -> dict:
     latest = max((entry for entry in policy.get("searchLog") or [] if entry.get("searchedOn") == cutoff and not entry.get("singleProvider")),
                  key=lambda entry: len(entry.get("stages") or []), default={})
     # Reviewer (r241 L1): a stage run by a stand-in names it.
-    stages = [f"{stage['stage']} (run as {stage['actualStage']})" if stage.get("actualStage") not in (None, stage["stage"]) else stage["stage"] for stage in latest.get("stages") or []]
+    stages = [f"{stage['stage']}, run as {stage['actualStage'].split(' (')[0]}" if stage.get("actualStage") not in (None, stage["stage"]) else stage["stage"] for stage in latest.get("stages") or []]
     figures.update({"evidence.searchStageCount": len(stages) or 1, "evidence.searchStages": series(stages) or "plain web search",
                     "evidence.searchProviders": series([name for name in latest.get("providers") or [] if name != "DeepSeek"]) or "the providers logged"})
     reports = [route for route in plan_document["routes"] if route.get("valueMultipleKind") in pr.REPORT_KINDS]

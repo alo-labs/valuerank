@@ -31,7 +31,7 @@ HyperResearch agreed with stages 1 to 3 on every cell: no cell has an in-window 
 
 ## Reports queued for the next re-capture
 
-The reports that would admit cells were measured after the 2026-11-26 cutoff, which the build's window test excludes (`plan_admission.exclusion`); moving the cutoff is a full re-capture under O65/O68. They are listed in `reports.json` with their archives:
+The reports that would admit cells were measured after the 2026-11-26 cutoff, which the build's window test excludes (`plan_admission.exclusion`); moving the cutoff is a full re-capture under O65/O68. They are listed in `reports.json` with their archives; the one in-window reading (AI Coding Daily, Neon on Google AI Pro) is also in `data/plan_reports.json`, where its cell fails with one report:
 
 | Cell (weekly) | Reports after the cutoff | Concordance (O86) |
 |---|---|---|

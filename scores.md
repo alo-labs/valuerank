@@ -1572,7 +1572,7 @@ A plan meter counts tokens (O126), so a multiple measured on one model or effort
 
 ### Plan allowance report cells (O71, O81)
 
-71 cells; 1 passes. A cell on a plan the Plan ranking does not list is evidence only (O85).
+72 cells; 1 passes. A cell on a plan the Plan ranking does not list is evidence only (O85).
 
 | Provider | Plan | Model | Unit | Region | Eligible reports | Verdict |
 |---|---|---|---|---|---|---|
@@ -1601,6 +1601,7 @@ A plan meter counts tokens (O126), so a multiple measured on one model or effort
 | Anthropic | Claude Pro | — | week | global | 0 of 1 | fails: 0 non-provisional report(s) in the current partition |
 | Anthropic | Claude Team Premium (not listed) | Claude Opus 5.5 | week | global | 0 of 1 | fails: 0 non-provisional report(s) in the current partition |
 | Google | Google AI (tier unstated) (not listed) | gemini-4-argon | week | global | 0 of 1 | fails: 0 non-provisional report(s) in the current partition |
+| Google | Google AI Pro | Gemini 4 Neon | week | global | 1 of 1 | fails: 1 non-provisional report(s) in the current partition |
 | Google | Google AI Pro | gemini-4-argon | week | global | 0 of 3 | fails: 0 non-provisional report(s) in the current partition |
 | Google | Google AI Pro | gemini-4-hydrogen | 5h | global | 0 of 1 | fails: a 5-hour figure never converts to a billing period (O82) |
 | Google | Google AI Ultra 20x | Gemini 4 Carbon | 5h | global | 0 of 1 | fails: a 5-hour figure never converts to a billing period (O82) |
