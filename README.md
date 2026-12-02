@@ -1,9 +1,9 @@
 # ValueRank
 **Frontier AI configurations ranked by value for software engineering and DevOps: benchmark quality against what the work costs**
 
-**Version:** v3.4.0
+**Version:** v3.5.0
 **Updated:** December 2, 2026
-**Methodology:** 3.4.0 · SDLC basket v1 · anchor version v3-2026-11-26-a7
+**Methodology:** 3.5.0 · SDLC basket v1 · anchor version v3-2026-11-26-a8
 **Scope:** 10 cohort configurations (10 with a value score) from a 45-model AA-mapped roster; value is a 25% cost score (nominal weight; 34% of API and 89% of Plan value variance) plus 75% quality over 11 benchmark leaves
 
 ## Current result
@@ -99,7 +99,7 @@ Not ranked in the max-effort ranking (35 roster models): Claude Fable 5.2 (high)
 
 ### AI Coding Daily ranking
 
-The configurations AI Coding Daily has tested, mostly at high and medium effort, scored on the AA leaves plus AI Coding Daily. Its leaves: FrontierCode 2.0 21%, Terminal-Bench 4.1 (AA run) 17%, Bug Hunt Bench 12%, AI Coding Daily (excl. bug finding) 10% (software engineering 60%), plus the 6 leaves outside software engineering every ranking shares. It ranks 23 configurations, each with every leaf for its exact configuration (O36); its cost anchors and quality bars are its own (anchor version `v3-2026-11-26-a7-aicd`), so its values are not comparable with the max-effort ranking's. The interactive table is at [valuerank.alolabs.dev/rankings/ai-coding-daily/](https://valuerank.alolabs.dev/rankings/ai-coding-daily/).
+The configurations AI Coding Daily has tested, mostly at high and medium effort, scored on the AA leaves plus AI Coding Daily. Its leaves: FrontierCode 2.0 21%, Terminal-Bench 4.1 (AA run) 17%, Bug Hunt Bench 12%, AI Coding Daily (excl. bug finding) 10% (software engineering 60%), plus the 6 leaves outside software engineering every ranking shares. It ranks 23 configurations, each with every leaf for its exact configuration (O36); its cost anchors and quality bars are its own (anchor version `v3-2026-11-26-a8-aicd`), so its values are not comparable with the max-effort ranking's. The interactive table is at [valuerank.alolabs.dev/rankings/ai-coding-daily/](https://valuerank.alolabs.dev/rankings/ai-coding-daily/).
 
 **API basis: higher-cost configurations tend to score higher here because their quality differences outweigh their cost penalties (cost's covariance allocation of value variance is -65%); Plan basis: higher-cost configurations tend to score higher here because their quality differences outweigh their cost penalties (cost's covariance allocation of value variance is -7%); at equal quality, lower cost never lowers the value score. For the cheapest configuration meeting a quality level, use cheapest-above-bar (O179, O180; weights unchanged).**
 
@@ -147,7 +147,7 @@ Cohort configurations without this ranking's full set (22): Claude Fable 5.2 (hi
 
 ### Common-leaf ranking (diagnostic)
 
-Diagnostic only (O121): every configuration with AA's leaves and Bug Hunt, at any effort, scored on the ten leaves the two leading rankings share; it earns no label and never holds a release. Its leaves: FrontierCode 2.0 25%, Terminal-Bench 4.1 (AA run) 20%, Bug Hunt Bench 15% (software engineering 60%), plus the 6 leaves outside software engineering every ranking shares. It ranks 42 configurations, each with every leaf for its exact configuration (O36); its cost anchors and quality bars are its own (anchor version `v3-2026-11-26-a7-common`), so its values are not comparable with the max-effort ranking's. The interactive table is at [valuerank.alolabs.dev/rankings/common-leaves/](https://valuerank.alolabs.dev/rankings/common-leaves/).
+Diagnostic only (O121): every configuration with AA's leaves and Bug Hunt, at any effort, scored on the ten leaves the two leading rankings share; it earns no label and never holds a release. Its leaves: FrontierCode 2.0 25%, Terminal-Bench 4.1 (AA run) 20%, Bug Hunt Bench 15% (software engineering 60%), plus the 6 leaves outside software engineering every ranking shares. It ranks 42 configurations, each with every leaf for its exact configuration (O36); its cost anchors and quality bars are its own (anchor version `v3-2026-11-26-a8-common`), so its values are not comparable with the max-effort ranking's. The interactive table is at [valuerank.alolabs.dev/rankings/common-leaves/](https://valuerank.alolabs.dev/rankings/common-leaves/).
 
 **API basis: higher-cost configurations tend to score higher here because their quality differences outweigh their cost penalties (cost's covariance allocation of value variance is -48%); Plan basis: higher-cost configurations tend to score higher here because their quality differences outweigh their cost penalties (cost's covariance allocation of value variance is -37%); at equal quality, lower cost never lowers the value score. For the cheapest configuration meeting a quality level, use cheapest-above-bar (O179, O180; weights unchanged).**
 
@@ -273,7 +273,7 @@ AA footnote (Claude Haiku 5.5 (high), Claude Haiku 5.5 (medium), Claude Haiku 5.
 ## How v3 scores value
 
 - **Cost is the SDLC basket.** SDLC basket v1: AA's published cost of running the Coding Agent Index, AA-Briefcase, GDP.pdf, AutomationBench-AA, Terminal-Bench 4.1 (AA Index run), FrontierCode 2.0 and Terminal-Bench-Science once at API rates, in USD per basket run. Pending capture: ITBench-AA. v2 used AA's cost to run the whole Intelligence Index per Index point.
-- **Cost keeps its magnitude.** The cost score is 100 × (ln c_H − ln c) / (ln c_H − ln c_L), clipped to 0–100, against anchors frozen with anchor version `v3-2026-11-26-a7`. A model entering or leaving the cohort does not move another model's score. At the API anchors, doubling cost costs 3.13 value points, which 4.17 quality points offset.
+- **Cost keeps its magnitude.** The cost score is 100 × (ln c_H − ln c) / (ln c_H − ln c_L), clipped to 0–100, against anchors frozen with anchor version `v3-2026-11-26-a8`. A model entering or leaving the cohort does not move another model's score. At the API anchors, doubling cost costs 3.13 value points, which 4.17 quality points offset.
 - **Quality is measured, not ranked.** Each leaf (11 in the max-effort ranking) is placed on fixed 0–100 anchors from its raw value, so quality no longer depends on which other models are ranked. Only configurations with every leaf are ranked (O36), so all ranked rows are scored on the same benchmarks; each leaf filled from another party or a provider is listed in [raw-data.md](raw-data.md#leaf-gap-fills-and-searches-o36).
 - **Plan value is route evidence.** Each subscription route carries its Value Multiple, evidence grade (controlled measurement, concordant reports, owner-named assumption) and identification status; the Plan ranking is labelled exploratory until multiples are identified on the basket.
 - **Uncertainty is shown, not hidden.** Interval outputs certify which frontier and cheapest-above-a-bar claims the published record supports; scenario shares report frequencies over declared streams.
@@ -285,7 +285,7 @@ AA footnote (Claude Haiku 5.5 (high), Claude Haiku 5.5 (medium), Claude Haiku 5.
 - [AA Coding Agent Index v2.1](https://artificialanalysis.ai/agents/coding-agents): the Coding Agent Index cost (FrontierCode 2.0, Terminal-Bench and SWE-Atlas-QnA-AA) for each exact configuration (O50); AA withdrew DeepSWE v1.1 in October 2026 and it is no longer a leaf (O49).
 - AA's own Terminal-Bench 4.1 run (the leaf; [tbench.ai](https://www.tbench.ai/leaderboard/terminal-bench/4.1) rows fill a gap and serve as a cross-check, O37), [Bug Hunt Bench](https://bughunt.productcompass.pm/) owner-published runs, [Cognition's FrontierCode leaderboard](https://cognition.com/data/frontier-code-2.0/data.json) and model-provider results for leaves AA has not run (O36).
 - [SemiAnalysis subscription measurements](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) (owner-selected 2026-10-07) for the Claude and ChatGPT plan Value Multiples; owner-named transfers are labelled as assumptions.
-- The evidence bundle in `data/scores.json` lists every input artifact with its SHA-256; bundle hash `0b68039e5f26df419e1e7b2ed8b2754b79f18256202233ed6c9055fe68d8dffe`.
+- The evidence bundle in `data/scores.json` lists every input artifact with its SHA-256; bundle hash `8d291ddab307c4f1d2c1b5e57efad9cfeca756684d83382f7f3e968277cffa98`.
 - [Methodology co-design record](research/2026-10-19-methodology-codesign/): the reviewed specification, every owner and editor decision, and each reviewer's findings.
 
 ## Files

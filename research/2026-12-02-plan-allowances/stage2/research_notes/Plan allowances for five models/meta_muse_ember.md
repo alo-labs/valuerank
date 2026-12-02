@@ -10,3 +10,6 @@ Researcher notes, stage 2. Paths relative to `../../archive/`.
 ## End-user reports
 - None found tying a Muse Code meter to API dollars or tokens for Muse Ember on any tier. Sweeps: r/MetaAI, r/LocalLLaMA, r/singularity, r/codex (Ember, Muse Code, Muse, usage limit), HN (Muse Ember 200 comment hits, Muse Code 1,026), Bluesky (Muse Ember 99, Muse Code 100), OpenAI and Google forums, V2EX (muse ember 0, muse code 13), web search (GitHub usage-tracker PRs only).
 - Pawel Huryn's Muse Code measurements (High Usage, Spark 1.3, Oct 1–3) concern Muse Spark, not Ember.
+
+### Added after the retry sweep
+- BladeMasterRUSH__TTV (r/MetaAI comment 19taqkrksfztx, 2026-11-28): "$50 plan directly maps to like - 600m of realistic token use a month, wonder full, some wonder, mostly ember". Power tier, mixed models, approximate — flagged, not eligible.

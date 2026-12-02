@@ -1,6 +1,6 @@
 {
-  "previousAnchorVersion": "v3-2026-11-26-a6",
-  "anchorVersion": "v3-2026-11-26-a7",
+  "previousAnchorVersion": "v3-2026-11-26-a7",
+  "anchorVersion": "v3-2026-11-26-a8",
   "rows": [
     {
       "row": "gpt-6.2-astra",
@@ -18,14 +18,14 @@
       },
       "plan": {
         "previous": {
-          "costScore": 0.0,
-          "value": 51.74197906011735,
-          "rank": 7
+          "costScore": 30.528446999872664,
+          "value": 59.37409081008552,
+          "rank": 6
         },
         "current": {
-          "costScore": 0.0,
-          "value": 51.74197906011735,
-          "rank": 7
+          "costScore": 30.528446999872664,
+          "value": 59.37409081008552,
+          "rank": 6
         }
       }
     },
@@ -45,14 +45,14 @@
       },
       "plan": {
         "previous": {
-          "costScore": 0.0,
-          "value": 48.45355611324092,
-          "rank": 10
+          "costScore": 81.63978383870325,
+          "value": 68.86350207291673,
+          "rank": 1
         },
         "current": {
-          "costScore": 0.0,
-          "value": 48.45355611324092,
-          "rank": 10
+          "costScore": 81.63978383870325,
+          "value": 68.86350207291673,
+          "rank": 1
         }
       }
     },
@@ -74,12 +74,12 @@
         "previous": {
           "costScore": 0.0,
           "value": 48.679336311954984,
-          "rank": 9
+          "rank": 10
         },
         "current": {
           "costScore": 0.0,
           "value": 48.679336311954984,
-          "rank": 9
+          "rank": 10
         }
       }
     },
@@ -101,12 +101,12 @@
         "previous": {
           "costScore": 0.0,
           "value": 50.91187640991689,
-          "rank": 8
+          "rank": 9
         },
         "current": {
           "costScore": 0.0,
           "value": 50.91187640991689,
-          "rank": 8
+          "rank": 9
         }
       }
     },
@@ -128,12 +128,12 @@
         "previous": {
           "costScore": 74.38215769107272,
           "value": 65.40648690650818,
-          "rank": 1
+          "rank": 2
         },
         "current": {
           "costScore": 74.38215769107272,
           "value": 65.40648690650818,
-          "rank": 1
+          "rank": 2
         }
       }
     },
@@ -155,12 +155,12 @@
         "previous": {
           "costScore": 61.54956820659391,
           "value": 61.487559177025354,
-          "rank": 3
+          "rank": 4
         },
         "current": {
           "costScore": 61.54956820659391,
           "value": 61.487559177025354,
-          "rank": 3
+          "rank": 4
         }
       }
     },
@@ -182,12 +182,12 @@
         "previous": {
           "costScore": 25.61784230892729,
           "value": 54.35038216204679,
-          "rank": 5
+          "rank": 7
         },
         "current": {
           "costScore": 25.61784230892729,
           "value": 54.35038216204679,
-          "rank": 5
+          "rank": 7
         }
       }
     },
@@ -209,12 +209,12 @@
         "previous": {
           "costScore": 64.29401037337709,
           "value": 61.47304352944492,
-          "rank": 4
+          "rank": 5
         },
         "current": {
           "costScore": 64.29401037337709,
           "value": 61.47304352944492,
-          "rank": 4
+          "rank": 5
         }
       }
     },
@@ -236,12 +236,12 @@
         "previous": {
           "costScore": 81.59623351076407,
           "value": 64.68812066472715,
-          "rank": 2
+          "rank": 3
         },
         "current": {
           "costScore": 81.59623351076407,
           "value": 64.68812066472715,
-          "rank": 2
+          "rank": 3
         }
       }
     },
@@ -263,12 +263,12 @@
         "previous": {
           "costScore": 100.0,
           "value": 53.27041361298576,
-          "rank": 6
+          "rank": 8
         },
         "current": {
           "costScore": 100.0,
           "value": 53.27041361298576,
-          "rank": 6
+          "rank": 8
         }
       }
     }
@@ -279,9 +279,9 @@
         {
           "reference": {
             "id": "bar:median-quality",
-            "level": 62.673261697762456,
-            "levelConfiguration": "claude-opus-5-5",
-            "levelSd": 1.3377455452150302,
+            "level": 62.414596644986666,
+            "levelConfiguration": "gpt-6.1-sol",
+            "levelSd": 1.537037482472308,
             "rule": "lower-median displayed quality of the non-provisional cohort configurations at freeze (E192; headline bar)"
           },
           "status": "certified",
@@ -291,169 +291,70 @@
               "possible": "certified",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": 6.316043715727346
+              "displayedMargin": 6.574708768503136
             },
             "gpt-6.2-sol": {
               "confirmed": "certified",
               "possible": "certified",
               "possibleCheapest": "certified",
-              "witnessReferenceQuality": 62.673261697762456,
-              "displayedMargin": 1.9314797865587678
+              "witnessReferenceQuality": 62.414596644986666,
+              "displayedMargin": 2.1901448393345575
             },
             "gemini-4-carbon": {
               "confirmed": "certified",
               "possible": "certified",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": 2.2325200515108605
+              "displayedMargin": 2.49118510428665
             },
             "gemini-4-neon": {
               "confirmed": "certified",
               "possible": "certified",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": 5.2092401821267345
+              "displayedMargin": 5.467905234902524
             },
             "gpt-6.1-sol": {
               "confirmed": "disproved",
-              "possible": "disproved",
+              "possible": "certified",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": -0.25866505277578966
+              "displayedMargin": 0.0
             },
             "claude-opus-5-5": {
               "confirmed": "disproved",
               "possible": "disproved",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": -1.2063721972599524
+              "displayedMargin": -0.9477071444841627
             },
             "gpt-6-astra": {
               "confirmed": "certified",
               "possible": "certified",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": 1.254633748657504
+              "displayedMargin": 1.5132988014332938
             },
             "claude-sonnet-5-5": {
               "confirmed": "disproved",
               "possible": "disproved",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": -2.1405404496282543
+              "displayedMargin": -1.8818753968524646
             },
             "gpt-6.1-terra": {
               "confirmed": "disproved",
               "possible": "disproved",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": -3.6211786483809405
+              "displayedMargin": -3.362513595605151
             },
             "gpt-6-luna": {
               "confirmed": "disproved",
               "possible": "disproved",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": -24.9793768804481
-            }
-          },
-          "possibleCheapest": [
-            "gpt-6.2-sol"
-          ],
-          "confirmedCheapest": "gpt-6.2-sol",
-          "uncheckedCheaperSiblings": {
-            "gpt-6.2-sol": [
-              "GPT-6.2 Sol (xhigh)",
-              "GPT-6.2 Sol (high)",
-              "GPT-6.2 Sol (medium)",
-              "GPT-6.2 Sol (low)"
-            ]
-          },
-          "uncheckedCheaperSiblingsBasis": "lower AA total Index cost; workload- and Plan-cost ordering unverified (E318)",
-          "possibleBlockerQualifierN": 0,
-          "possibleQualifierN": 5,
-          "confirmedQualifierN": 5,
-          "comparison": "compares 5 configurations that can qualify"
-        },
-        {
-          "reference": {
-            "id": "bar:lower-quartile-quality",
-            "level": 62.025311184857756,
-            "levelConfiguration": "claude-sonnet-5-5",
-            "levelSd": 1.3679811194678182,
-            "rule": "lower-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
-          },
-          "status": "certified",
-          "rows": {
-            "gpt-6.2-astra": {
-              "confirmed": "certified",
-              "possible": "certified",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": 6.963994228632046
-            },
-            "gpt-6.2-sol": {
-              "confirmed": "certified",
-              "possible": "certified",
-              "possibleCheapest": "certified",
-              "witnessReferenceQuality": 62.025311184857756,
-              "displayedMargin": 2.5794302994634677
-            },
-            "gemini-4-carbon": {
-              "confirmed": "certified",
-              "possible": "certified",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": 2.8804705644155604
-            },
-            "gemini-4-neon": {
-              "confirmed": "certified",
-              "possible": "certified",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": 5.857190695031434
-            },
-            "gpt-6.1-sol": {
-              "confirmed": "certified",
-              "possible": "certified",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": 0.3892854601289102
-            },
-            "claude-opus-5-5": {
-              "confirmed": "disproved",
-              "possible": "disproved",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": -0.5584216843552525
-            },
-            "gpt-6-astra": {
-              "confirmed": "certified",
-              "possible": "certified",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": 1.902584261562204
-            },
-            "claude-sonnet-5-5": {
-              "confirmed": "disproved",
-              "possible": "disproved",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": -1.4925899367235544
-            },
-            "gpt-6.1-terra": {
-              "confirmed": "disproved",
-              "possible": "disproved",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": -2.9732281354762407
-            },
-            "gpt-6-luna": {
-              "confirmed": "disproved",
-              "possible": "disproved",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": -24.3314263675434
+              "displayedMargin": -24.72071182767231
             }
           },
           "possibleCheapest": [
@@ -471,16 +372,16 @@
           "uncheckedCheaperSiblingsBasis": "lower AA total Index cost; workload- and Plan-cost ordering unverified (E318)",
           "possibleBlockerQualifierN": 0,
           "possibleQualifierN": 6,
-          "confirmedQualifierN": 6,
+          "confirmedQualifierN": 5,
           "comparison": "compares 6 configurations that can qualify"
         },
         {
           "reference": {
-            "id": "bar:upper-quartile-quality",
-            "level": 63.21564042512522,
-            "levelConfiguration": "gpt-6.1-sol",
-            "levelSd": 1.4126197762860773,
-            "rule": "upper-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
+            "id": "bar:lower-quartile-quality",
+            "level": 60.5327212481342,
+            "levelConfiguration": "claude-sonnet-5-5",
+            "levelSd": 1.4967191024495456,
+            "rule": "lower-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
           },
           "status": "certified",
           "rows": {
@@ -489,70 +390,70 @@
               "possible": "certified",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": 5.77366498836458
+              "displayedMargin": 8.4565841653556
             },
             "gpt-6.2-sol": {
               "confirmed": "certified",
               "possible": "certified",
               "possibleCheapest": "certified",
-              "witnessReferenceQuality": 63.21564042512522,
-              "displayedMargin": 1.3891010591960011
+              "witnessReferenceQuality": 60.5327212481342,
+              "displayedMargin": 4.072020236187022
             },
             "gemini-4-carbon": {
               "confirmed": "certified",
               "possible": "certified",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": 1.6901413241480938
+              "displayedMargin": 4.373060501139115
             },
             "gemini-4-neon": {
               "confirmed": "certified",
               "possible": "certified",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": 4.666861454763968
+              "displayedMargin": 7.349780631754989
             },
             "gpt-6.1-sol": {
-              "confirmed": "disproved",
-              "possible": "disproved",
+              "confirmed": "certified",
+              "possible": "certified",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": -0.8010437801385564
+              "displayedMargin": 1.8818753968524646
             },
             "claude-opus-5-5": {
-              "confirmed": "disproved",
-              "possible": "disproved",
+              "confirmed": "certified",
+              "possible": "certified",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": -1.748750924622719
+              "displayedMargin": 0.9341682523683019
             },
             "gpt-6-astra": {
               "confirmed": "certified",
               "possible": "certified",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": 0.7122550212947374
+              "displayedMargin": 3.3951741982857584
             },
             "claude-sonnet-5-5": {
               "confirmed": "disproved",
-              "possible": "disproved",
+              "possible": "certified",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": -2.682919176991021
+              "displayedMargin": 0.0
             },
             "gpt-6.1-terra": {
               "confirmed": "disproved",
               "possible": "disproved",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": -4.163557375743707
+              "displayedMargin": -1.4806381987526862
             },
             "gpt-6-luna": {
               "confirmed": "disproved",
               "possible": "disproved",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
-              "displayedMargin": -25.521755607810867
+              "displayedMargin": -22.838836430819846
             }
           },
           "possibleCheapest": [
@@ -569,9 +470,115 @@
           },
           "uncheckedCheaperSiblingsBasis": "lower AA total Index cost; workload- and Plan-cost ordering unverified (E318)",
           "possibleBlockerQualifierN": 0,
-          "possibleQualifierN": 5,
-          "confirmedQualifierN": 5,
-          "comparison": "compares 5 configurations that can qualify"
+          "possibleQualifierN": 8,
+          "confirmedQualifierN": 7,
+          "comparison": "compares 8 configurations that can qualify"
+        },
+        {
+          "reference": {
+            "id": "bar:upper-quartile-quality",
+            "level": 64.60474148432122,
+            "levelConfiguration": "gpt-6.2-sol",
+            "levelSd": 1.5309641037429096,
+            "rule": "upper-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
+          },
+          "status": "certified",
+          "rows": {
+            "gpt-6.2-astra": {
+              "confirmed": "certified",
+              "possible": "certified",
+              "possibleCheapest": "certified",
+              "witnessReferenceQuality": 64.60474148432122,
+              "displayedMargin": 4.3845639291685785
+            },
+            "gpt-6.2-sol": {
+              "confirmed": "disproved",
+              "possible": "certified",
+              "possibleCheapest": "certified",
+              "witnessReferenceQuality": 64.60474148432122,
+              "displayedMargin": 0.0
+            },
+            "gemini-4-carbon": {
+              "confirmed": "certified",
+              "possible": "certified",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": 0.3010402649520927
+            },
+            "gemini-4-neon": {
+              "confirmed": "certified",
+              "possible": "certified",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": 3.2777603955679666
+            },
+            "gpt-6.1-sol": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -2.1901448393345575
+            },
+            "claude-opus-5-5": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -3.13785198381872
+            },
+            "gpt-6-astra": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -0.6768460379012637
+            },
+            "claude-sonnet-5-5": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -4.072020236187022
+            },
+            "gpt-6.1-terra": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -5.552658434939708
+            },
+            "gpt-6-luna": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -26.91085666700687
+            }
+          },
+          "possibleCheapest": [
+            "gpt-6.2-astra",
+            "gpt-6.2-sol"
+          ],
+          "confirmedCheapest": null,
+          "uncheckedCheaperSiblings": {
+            "gpt-6.2-astra": [
+              "GPT-6.2 Astra (xhigh)",
+              "GPT-6.2 Astra (high)",
+              "GPT-6.2 Astra (medium)",
+              "GPT-6.2 Astra (low)"
+            ],
+            "gpt-6.2-sol": [
+              "GPT-6.2 Sol (xhigh)",
+              "GPT-6.2 Sol (high)",
+              "GPT-6.2 Sol (medium)",
+              "GPT-6.2 Sol (low)"
+            ]
+          },
+          "uncheckedCheaperSiblingsBasis": "lower AA total Index cost; workload- and Plan-cost ordering unverified (E318)",
+          "possibleBlockerQualifierN": 0,
+          "possibleQualifierN": 4,
+          "confirmedQualifierN": 3,
+          "comparison": "compares 4 configurations that can qualify"
         }
       ],
       "current": [

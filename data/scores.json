@@ -1,5 +1,5 @@
 {
-  "version": "v3.4.0",
+  "version": "v3.5.0",
   "publishDate": "December 2, 2026",
   "observedAt": "2026-11-26T14:00:00Z",
   "benchmarkVersion": "Artificial Analysis Intelligence Index v5.0",
@@ -9660,10 +9660,10 @@
   },
   "appendixNonRanked": [],
   "v3": {
-    "methodologyVersion": "3.4.0",
+    "methodologyVersion": "3.5.0",
     "basketVersion": "SDLC basket v1",
     "beta": 0.25,
-    "anchorVersion": "v3-2026-11-26-a7",
+    "anchorVersion": "v3-2026-11-26-a8",
     "barPolicy": {
       "policyId": "quality-quartile-ladder",
       "version": 3,
@@ -9710,7 +9710,7 @@
     },
     "anchorPolicy": {
       "policyId": "complete-evidence-panel",
-      "version": 7,
+      "version": 8,
       "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
       "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions and API-cost fallbacks are scored on these anchors and flagged, and are outside the Plan clip gate",
       "minimumReferences": 2,
@@ -12539,7 +12539,7 @@
         "region": "global",
         "status": "fails: 0 non-provisional report(s) in the current partition",
         "listed": true,
-        "currentPartition": 0,
+        "currentPartition": 1,
         "partitionsWithReports": [],
         "configurations": [
           "gemini-4-argon"
@@ -12628,7 +12628,7 @@
         "region": "global",
         "status": "fails: a 5-hour figure never converts to a billing period (O82)",
         "listed": true,
-        "currentPartition": 0,
+        "currentPartition": 1,
         "partitionsWithReports": [],
         "configurations": [
           "gemini-4-hydrogen"
@@ -14759,7 +14759,7 @@
         "region": "global",
         "status": "fails: a 5-hour figure never converts to a billing period (O82)",
         "listed": true,
-        "currentPartition": 1,
+        "currentPartition": 2,
         "partitionsWithReports": [
           1
         ],
@@ -14772,10 +14772,7 @@
         "value": null,
         "monthlyUsd": null,
         "multiple": null,
-        "range": [
-          9.75,
-          11.75
-        ],
+        "range": null,
         "feasibleRange": null,
         "reports": [
           {
@@ -14802,21 +14799,18 @@
             "valueUpper": 9.75,
             "testLower": 9.75,
             "testUpper": 9.75,
-            "partition": 1,
+            "partition": null,
             "provisional": false,
             "speedMode": null,
             "stage": "S2",
-            "excluded": null,
+            "excluded": "spans a partition split",
             "acrossResets": false,
             "acrossSplit": false,
             "inferenceRechecked": null,
             "archive": null
           }
         ],
-        "allReportsBand": [
-          9.791666666666668,
-          11.7
-        ],
+        "allReportsBand": null,
         "admittingObservers": [],
         "discordantObservers": [],
         "searchedThrough": "2026-11-26",
@@ -15682,6 +15676,18 @@
           "direction": "likely understated"
         },
         {
+          "rowId": "gpt-6.2-astra@chatgpt-pro-500",
+          "routeId": "chatgpt-pro500-gpt-6.2-astra-common-gpt-assumption",
+          "change": "2026-11-24",
+          "factor": 0.7143,
+          "multiple": 10.772,
+          "scaledMultiple": 7.694439600000001,
+          "displayedValue": 59.37409081008552,
+          "value": 56.26537862416536,
+          "rank": 6,
+          "direction": "likely overstated"
+        },
+        {
           "rowId": "gpt-6.2-sol@chatgpt-pro-500",
           "routeId": "chatgpt-pro500-gpt-6.2-sol-common-gpt-assumption",
           "change": "2026-10-29",
@@ -15692,6 +15698,18 @@
           "value": 73.45355611324092,
           "rank": 1,
           "direction": "likely understated"
+        },
+        {
+          "rowId": "gpt-6.2-sol@chatgpt-pro-500",
+          "routeId": "chatgpt-pro500-gpt-6.2-sol-common-gpt-assumption",
+          "change": "2026-11-24",
+          "factor": 0.8,
+          "multiple": 10.772,
+          "scaledMultiple": 8.617600000000001,
+          "displayedValue": 68.86350207291673,
+          "value": 66.80172628050728,
+          "rank": 1,
+          "direction": "likely overstated"
         },
         {
           "rowId": "gpt-6.1-sol@chatgpt-pro-500",
@@ -26890,7 +26908,7 @@
       "anchorStability": {
         "exchangeRateSeries": [
           {
-            "anchorVersion": "v3-2026-11-26-a7",
+            "anchorVersion": "v3-2026-11-26-a8",
             "valuePointsPerCostDoubling": 3.128643343191418,
             "qualityPointsPerCostDoubling": 4.171524457588557,
             "anchorRatio": 254.35222473121416
@@ -31403,7 +31421,7 @@
         {
           "key": "planRoutes",
           "artifact": "data/plan_cost_routes.json",
-          "sha256": "e4288e827b461abc847f42dea255b25d158496a145076f97e2b3c56f8486b519",
+          "sha256": "37c4a94de15ad294e75c61de7fbe38579d4a41bb8863012f4adf71d0ff457641",
           "capturedAt": "2026-11-26",
           "extractor": "editorial Plan evidence registry"
         },
@@ -31473,26 +31491,26 @@
         {
           "key": "anchors",
           "artifact": "data/v3_frozen.json",
-          "sha256": "0f410d438652ae32bedba1ba86c98842c05896936ec960345fe24f086831d855",
+          "sha256": "5d8ab4e64b7eb6ce4de92e12b8564194b6d528458e5bb77bbcc3e046db5805c6",
           "capturedAt": "2026-11-26",
           "extractor": "valuerank.value_v3 freeze"
         },
         {
           "key": "anchors:aicd",
           "artifact": "data/v3_frozen_aicd.json",
-          "sha256": "97775cc55f6102bc0daf363643929c4b0304a7cd436602b3f9ae9f9de485baac",
+          "sha256": "417738a3460ac0cb88b98f8089331e3420e5f7baf9e64a81f33e07651ca4469c",
           "capturedAt": "2026-11-26",
           "extractor": "valuerank.value_v3 freeze"
         },
         {
           "key": "anchors:common",
           "artifact": "data/v3_frozen_common.json",
-          "sha256": "d445fea70363c339c990d9547136c27b7c96a44ed5e0317552bc98e4eb6b8396",
+          "sha256": "4b1632c02251547a7a62e51d58c99eb8703f543c6b9be58502ccb11a56775975",
           "capturedAt": "2026-11-26",
           "extractor": "valuerank.value_v3 freeze"
         }
       ],
-      "bundleHash": "0b68039e5f26df419e1e7b2ed8b2754b79f18256202233ed6c9055fe68d8dffe",
+      "bundleHash": "8d291ddab307c4f1d2c1b5e57efad9cfeca756684d83382f7f3e968277cffa98",
       "rebuild": "every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages"
     },
     "track": {
@@ -36295,10 +36313,10 @@
   },
   "v3Tracks": {
     "aicd": {
-      "methodologyVersion": "3.4.0",
+      "methodologyVersion": "3.5.0",
       "basketVersion": "SDLC basket v1",
       "beta": 0.25,
-      "anchorVersion": "v3-2026-11-26-a7-aicd",
+      "anchorVersion": "v3-2026-11-26-a8-aicd",
       "barPolicy": {
         "policyId": "quality-quartile-ladder",
         "version": 3,
@@ -36358,7 +36376,7 @@
       },
       "anchorPolicy": {
         "policyId": "complete-evidence-panel",
-        "version": 7,
+        "version": 8,
         "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
         "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions and API-cost fallbacks are scored on these anchors and flagged, and are outside the Plan clip gate",
         "minimumReferences": 2,
@@ -39489,7 +39507,7 @@
           "region": "global",
           "status": "fails: 0 non-provisional report(s) in the current partition",
           "listed": true,
-          "currentPartition": 0,
+          "currentPartition": 1,
           "partitionsWithReports": [],
           "configurations": [
             "gemini-4-argon"
@@ -39578,7 +39596,7 @@
           "region": "global",
           "status": "fails: a 5-hour figure never converts to a billing period (O82)",
           "listed": true,
-          "currentPartition": 0,
+          "currentPartition": 1,
           "partitionsWithReports": [],
           "configurations": [
             "gemini-4-hydrogen"
@@ -41709,7 +41727,7 @@
           "region": "global",
           "status": "fails: a 5-hour figure never converts to a billing period (O82)",
           "listed": true,
-          "currentPartition": 1,
+          "currentPartition": 2,
           "partitionsWithReports": [
             1
           ],
@@ -41722,10 +41740,7 @@
           "value": null,
           "monthlyUsd": null,
           "multiple": null,
-          "range": [
-            9.75,
-            11.75
-          ],
+          "range": null,
           "feasibleRange": null,
           "reports": [
             {
@@ -41752,21 +41767,18 @@
               "valueUpper": 9.75,
               "testLower": 9.75,
               "testUpper": 9.75,
-              "partition": 1,
+              "partition": null,
               "provisional": false,
               "speedMode": null,
               "stage": "S2",
-              "excluded": null,
+              "excluded": "spans a partition split",
               "acrossResets": false,
               "acrossSplit": false,
               "inferenceRechecked": null,
               "archive": null
             }
           ],
-          "allReportsBand": [
-            9.791666666666668,
-            11.7
-          ],
+          "allReportsBand": null,
           "admittingObservers": [],
           "discordantObservers": [],
           "searchedThrough": "2026-11-26",
@@ -42729,6 +42741,18 @@
             "direction": "likely understated"
           },
           {
+            "rowId": "gpt-6.2-astra-high@chatgpt-pro-500",
+            "routeId": "chatgpt-pro500-gpt-6.2-astra-high-common-gpt-assumption",
+            "change": "2026-11-24",
+            "factor": 0.7143,
+            "multiple": 10.772,
+            "scaledMultiple": 7.694439600000001,
+            "displayedValue": 57.108609559018134,
+            "value": 54.79281760565257,
+            "rank": 9,
+            "direction": "likely overstated"
+          },
+          {
             "rowId": "gpt-6.2-astra-medium@chatgpt-pro-500",
             "routeId": "chatgpt-pro500-gpt-6.2-astra-medium-common-gpt-assumption",
             "change": "2026-10-29",
@@ -42739,6 +42763,18 @@
             "value": 60.79914295101224,
             "rank": 2,
             "direction": "likely understated"
+          },
+          {
+            "rowId": "gpt-6.2-astra-medium@chatgpt-pro-500",
+            "routeId": "chatgpt-pro500-gpt-6.2-astra-medium-common-gpt-assumption",
+            "change": "2026-11-24",
+            "factor": 0.7143,
+            "multiple": 10.772,
+            "scaledMultiple": 7.694439600000001,
+            "displayedValue": 56.02822902158061,
+            "value": 53.71243706821505,
+            "rank": 9,
+            "direction": "likely overstated"
           },
           {
             "rowId": "gpt-6.2-sol-high@chatgpt-pro-500",
@@ -42753,6 +42789,18 @@
             "direction": "likely understated"
           },
           {
+            "rowId": "gpt-6.2-sol-high@chatgpt-pro-500",
+            "routeId": "chatgpt-pro500-gpt-6.2-sol-high-common-gpt-assumption",
+            "change": "2026-11-24",
+            "factor": 0.8,
+            "multiple": 10.772,
+            "scaledMultiple": 8.617600000000001,
+            "displayedValue": 60.53849903127261,
+            "value": 59.00260779909911,
+            "rank": 2,
+            "direction": "likely overstated"
+          },
+          {
             "rowId": "gpt-6.2-sol-medium@chatgpt-pro-500",
             "routeId": "chatgpt-pro500-gpt-6.2-sol-medium-common-gpt-assumption",
             "change": "2026-10-29",
@@ -42763,6 +42811,18 @@
             "value": 65.81239460714306,
             "rank": 1,
             "direction": "likely understated"
+          },
+          {
+            "rowId": "gpt-6.2-sol-medium@chatgpt-pro-500",
+            "routeId": "chatgpt-pro500-gpt-6.2-sol-medium-common-gpt-assumption",
+            "change": "2026-11-24",
+            "factor": 0.8,
+            "multiple": 10.772,
+            "scaledMultiple": 8.617600000000001,
+            "displayedValue": 61.041480677711434,
+            "value": 59.505589445537936,
+            "rank": 2,
+            "direction": "likely overstated"
           },
           {
             "rowId": "gpt-6.1-sol-high@chatgpt-pro-500",
@@ -42811,6 +42871,18 @@
             "value": 61.61646449633872,
             "rank": 1,
             "direction": "likely understated"
+          },
+          {
+            "rowId": "gpt-6.2-sol-low@chatgpt-pro-500",
+            "routeId": "chatgpt-pro500-gpt-6.2-sol-low-common-gpt-assumption",
+            "change": "2026-11-24",
+            "factor": 0.8,
+            "multiple": 10.772,
+            "scaledMultiple": 8.617600000000001,
+            "displayedValue": 57.03914938853022,
+            "value": 55.50325815635672,
+            "rank": 7,
+            "direction": "likely overstated"
           },
           {
             "rowId": "gpt-6-astra-high@chatgpt-pro-200",
@@ -63656,7 +63728,7 @@
         "anchorStability": {
           "exchangeRateSeries": [
             {
-              "anchorVersion": "v3-2026-11-26-a7-aicd",
+              "anchorVersion": "v3-2026-11-26-a8-aicd",
               "valuePointsPerCostDoubling": 2.7929692234822014,
               "qualityPointsPerCostDoubling": 3.7239589646429354,
               "anchorRatio": 494.9185935971469
@@ -70609,7 +70681,7 @@
           {
             "key": "planRoutes",
             "artifact": "data/plan_cost_routes.json",
-            "sha256": "e4288e827b461abc847f42dea255b25d158496a145076f97e2b3c56f8486b519",
+            "sha256": "37c4a94de15ad294e75c61de7fbe38579d4a41bb8863012f4adf71d0ff457641",
             "capturedAt": "2026-11-26",
             "extractor": "editorial Plan evidence registry"
           },
@@ -70679,26 +70751,26 @@
           {
             "key": "anchors",
             "artifact": "data/v3_frozen.json",
-            "sha256": "0f410d438652ae32bedba1ba86c98842c05896936ec960345fe24f086831d855",
+            "sha256": "5d8ab4e64b7eb6ce4de92e12b8564194b6d528458e5bb77bbcc3e046db5805c6",
             "capturedAt": "2026-11-26",
             "extractor": "valuerank.value_v3 freeze"
           },
           {
             "key": "anchors:aicd",
             "artifact": "data/v3_frozen_aicd.json",
-            "sha256": "97775cc55f6102bc0daf363643929c4b0304a7cd436602b3f9ae9f9de485baac",
+            "sha256": "417738a3460ac0cb88b98f8089331e3420e5f7baf9e64a81f33e07651ca4469c",
             "capturedAt": "2026-11-26",
             "extractor": "valuerank.value_v3 freeze"
           },
           {
             "key": "anchors:common",
             "artifact": "data/v3_frozen_common.json",
-            "sha256": "d445fea70363c339c990d9547136c27b7c96a44ed5e0317552bc98e4eb6b8396",
+            "sha256": "4b1632c02251547a7a62e51d58c99eb8703f543c6b9be58502ccb11a56775975",
             "capturedAt": "2026-11-26",
             "extractor": "valuerank.value_v3 freeze"
           }
         ],
-        "bundleHash": "0b68039e5f26df419e1e7b2ed8b2754b79f18256202233ed6c9055fe68d8dffe",
+        "bundleHash": "8d291ddab307c4f1d2c1b5e57efad9cfeca756684d83382f7f3e968277cffa98",
         "rebuild": "every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages"
       },
       "track": {
@@ -79635,10 +79707,10 @@
       }
     },
     "common": {
-      "methodologyVersion": "3.4.0",
+      "methodologyVersion": "3.5.0",
       "basketVersion": "SDLC basket v1",
       "beta": 0.25,
-      "anchorVersion": "v3-2026-11-26-a7-common",
+      "anchorVersion": "v3-2026-11-26-a8-common",
       "barPolicy": {
         "policyId": "quality-quartile-ladder",
         "version": 3,
@@ -79717,7 +79789,7 @@
       },
       "anchorPolicy": {
         "policyId": "complete-evidence-panel",
-        "version": 7,
+        "version": 8,
         "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
         "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions and API-cost fallbacks are scored on these anchors and flagged, and are outside the Plan clip gate",
         "minimumReferences": 2,
@@ -83306,7 +83378,7 @@
           "region": "global",
           "status": "fails: 0 non-provisional report(s) in the current partition",
           "listed": true,
-          "currentPartition": 0,
+          "currentPartition": 1,
           "partitionsWithReports": [],
           "configurations": [
             "gemini-4-argon"
@@ -83395,7 +83467,7 @@
           "region": "global",
           "status": "fails: a 5-hour figure never converts to a billing period (O82)",
           "listed": true,
-          "currentPartition": 0,
+          "currentPartition": 1,
           "partitionsWithReports": [],
           "configurations": [
             "gemini-4-hydrogen"
@@ -85526,7 +85598,7 @@
           "region": "global",
           "status": "fails: a 5-hour figure never converts to a billing period (O82)",
           "listed": true,
-          "currentPartition": 1,
+          "currentPartition": 2,
           "partitionsWithReports": [
             1
           ],
@@ -85539,10 +85611,7 @@
           "value": null,
           "monthlyUsd": null,
           "multiple": null,
-          "range": [
-            9.75,
-            11.75
-          ],
+          "range": null,
           "feasibleRange": null,
           "reports": [
             {
@@ -85569,21 +85638,18 @@
               "valueUpper": 9.75,
               "testLower": 9.75,
               "testUpper": 9.75,
-              "partition": 1,
+              "partition": null,
               "provisional": false,
               "speedMode": null,
               "stage": "S2",
-              "excluded": null,
+              "excluded": "spans a partition split",
               "acrossResets": false,
               "acrossSplit": false,
               "inferenceRechecked": null,
               "archive": null
             }
           ],
-          "allReportsBand": [
-            9.791666666666668,
-            11.7
-          ],
+          "allReportsBand": null,
           "admittingObservers": [],
           "discordantObservers": [],
           "searchedThrough": "2026-11-26",
@@ -86944,6 +87010,18 @@
             "direction": "likely understated"
           },
           {
+            "rowId": "gpt-6.2-astra-high@chatgpt-pro-500",
+            "routeId": "chatgpt-pro500-gpt-6.2-astra-high-common-gpt-assumption",
+            "change": "2026-11-24",
+            "factor": 0.7143,
+            "multiple": 10.772,
+            "scaledMultiple": 7.694439600000001,
+            "displayedValue": 57.34246910430844,
+            "value": 55.31678724912581,
+            "rank": 8,
+            "direction": "likely overstated"
+          },
+          {
             "rowId": "gpt-6.2-astra@chatgpt-pro-500",
             "routeId": "chatgpt-pro500-gpt-6.2-astra-common-gpt-assumption",
             "change": "2026-10-29",
@@ -86954,6 +87032,18 @@
             "value": 57.74885014466941,
             "rank": 5,
             "direction": "likely understated"
+          },
+          {
+            "rowId": "gpt-6.2-astra@chatgpt-pro-500",
+            "routeId": "chatgpt-pro500-gpt-6.2-astra-common-gpt-assumption",
+            "change": "2026-11-24",
+            "factor": 0.7143,
+            "multiple": 10.772,
+            "scaledMultiple": 7.694439600000001,
+            "displayedValue": 53.57561093574891,
+            "value": 51.54992908056628,
+            "rank": 18,
+            "direction": "likely overstated"
           },
           {
             "rowId": "gpt-6.2-sol@chatgpt-pro-500",
@@ -86968,6 +87058,18 @@
             "direction": "likely understated"
           },
           {
+            "rowId": "gpt-6.2-sol@chatgpt-pro-500",
+            "routeId": "chatgpt-pro500-gpt-6.2-sol-common-gpt-assumption",
+            "change": "2026-11-24",
+            "factor": 0.8,
+            "multiple": 10.772,
+            "scaledMultiple": 8.617600000000001,
+            "displayedValue": 58.253338476167414,
+            "value": 56.9098555281304,
+            "rank": 6,
+            "direction": "likely overstated"
+          },
+          {
             "rowId": "gpt-6.2-astra-medium@chatgpt-pro-500",
             "routeId": "chatgpt-pro500-gpt-6.2-astra-medium-common-gpt-assumption",
             "change": "2026-10-29",
@@ -86978,6 +87080,18 @@
             "value": 59.81870165772233,
             "rank": 1,
             "direction": "likely understated"
+          },
+          {
+            "rowId": "gpt-6.2-astra-medium@chatgpt-pro-500",
+            "routeId": "chatgpt-pro500-gpt-6.2-astra-medium-common-gpt-assumption",
+            "change": "2026-11-24",
+            "factor": 0.7143,
+            "multiple": 10.772,
+            "scaledMultiple": 7.694439600000001,
+            "displayedValue": 55.64546244880182,
+            "value": 53.6197805936192,
+            "rank": 11,
+            "direction": "likely overstated"
           },
           {
             "rowId": "gpt-6.2-sol-high@chatgpt-pro-500",
@@ -86992,6 +87106,18 @@
             "direction": "likely understated"
           },
           {
+            "rowId": "gpt-6.2-sol-high@chatgpt-pro-500",
+            "routeId": "chatgpt-pro500-gpt-6.2-sol-high-common-gpt-assumption",
+            "change": "2026-11-24",
+            "factor": 0.8,
+            "multiple": 10.772,
+            "scaledMultiple": 8.617600000000001,
+            "displayedValue": 58.979659852356946,
+            "value": 57.636176904319925,
+            "rank": 4,
+            "direction": "likely overstated"
+          },
+          {
             "rowId": "gpt-6.2-sol-medium@chatgpt-pro-500",
             "routeId": "chatgpt-pro500-gpt-6.2-sol-medium-common-gpt-assumption",
             "change": "2026-10-29",
@@ -87002,6 +87128,18 @@
             "value": 63.21591085280245,
             "rank": 1,
             "direction": "likely understated"
+          },
+          {
+            "rowId": "gpt-6.2-sol-medium@chatgpt-pro-500",
+            "routeId": "chatgpt-pro500-gpt-6.2-sol-medium-common-gpt-assumption",
+            "change": "2026-11-24",
+            "factor": 0.8,
+            "multiple": 10.772,
+            "scaledMultiple": 8.617600000000001,
+            "displayedValue": 59.04267164388195,
+            "value": 57.69918869584494,
+            "rank": 4,
+            "direction": "likely overstated"
           },
           {
             "rowId": "gpt-6.1-sol@chatgpt-pro-500",
@@ -87074,6 +87212,18 @@
             "value": 57.46558160710153,
             "rank": 5,
             "direction": "likely understated"
+          },
+          {
+            "rowId": "gpt-6.2-sol-low@chatgpt-pro-500",
+            "routeId": "chatgpt-pro500-gpt-6.2-sol-low-common-gpt-assumption",
+            "change": "2026-11-24",
+            "factor": 0.8,
+            "multiple": 10.772,
+            "scaledMultiple": 8.617600000000001,
+            "displayedValue": 53.46168818918646,
+            "value": 52.11820524114945,
+            "rank": 17,
+            "direction": "likely overstated"
           },
           {
             "rowId": "gpt-6-astra-high@chatgpt-pro-200",
@@ -87244,6 +87394,18 @@
             "direction": "likely understated"
           },
           {
+            "rowId": "gpt-6.2-astra-xhigh@chatgpt-pro-500",
+            "routeId": "chatgpt-pro500-gpt-6.2-astra-xhigh-common-gpt-assumption",
+            "change": "2026-11-24",
+            "factor": 0.7143,
+            "multiple": 10.772,
+            "scaledMultiple": 7.694439600000001,
+            "displayedValue": 57.131605164705036,
+            "value": 55.10592330952241,
+            "rank": 8,
+            "direction": "likely overstated"
+          },
+          {
             "rowId": "gpt-6.2-sol-xhigh@chatgpt-pro-500",
             "routeId": "chatgpt-pro500-gpt-6.2-sol-xhigh-common-gpt-assumption",
             "change": "2026-10-29",
@@ -87254,6 +87416,18 @@
             "value": 62.41860646717826,
             "rank": 1,
             "direction": "likely understated"
+          },
+          {
+            "rowId": "gpt-6.2-sol-xhigh@chatgpt-pro-500",
+            "routeId": "chatgpt-pro500-gpt-6.2-sol-xhigh-common-gpt-assumption",
+            "change": "2026-11-24",
+            "factor": 0.8,
+            "multiple": 10.772,
+            "scaledMultiple": 8.617600000000001,
+            "displayedValue": 58.24536725825776,
+            "value": 56.90188431022074,
+            "rank": 6,
+            "direction": "likely overstated"
           }
         ]
       },
@@ -121789,7 +121963,7 @@
         "anchorStability": {
           "exchangeRateSeries": [
             {
-              "anchorVersion": "v3-2026-11-26-a7-common",
+              "anchorVersion": "v3-2026-11-26-a8-common",
               "valuePointsPerCostDoubling": 2.1199698202398185,
               "qualityPointsPerCostDoubling": 2.8266264269864245,
               "anchorRatio": 3547.582960367966
@@ -132942,7 +133116,7 @@
           {
             "key": "planRoutes",
             "artifact": "data/plan_cost_routes.json",
-            "sha256": "e4288e827b461abc847f42dea255b25d158496a145076f97e2b3c56f8486b519",
+            "sha256": "37c4a94de15ad294e75c61de7fbe38579d4a41bb8863012f4adf71d0ff457641",
             "capturedAt": "2026-11-26",
             "extractor": "editorial Plan evidence registry"
           },
@@ -133012,26 +133186,26 @@
           {
             "key": "anchors",
             "artifact": "data/v3_frozen.json",
-            "sha256": "0f410d438652ae32bedba1ba86c98842c05896936ec960345fe24f086831d855",
+            "sha256": "5d8ab4e64b7eb6ce4de92e12b8564194b6d528458e5bb77bbcc3e046db5805c6",
             "capturedAt": "2026-11-26",
             "extractor": "valuerank.value_v3 freeze"
           },
           {
             "key": "anchors:aicd",
             "artifact": "data/v3_frozen_aicd.json",
-            "sha256": "97775cc55f6102bc0daf363643929c4b0304a7cd436602b3f9ae9f9de485baac",
+            "sha256": "417738a3460ac0cb88b98f8089331e3420e5f7baf9e64a81f33e07651ca4469c",
             "capturedAt": "2026-11-26",
             "extractor": "valuerank.value_v3 freeze"
           },
           {
             "key": "anchors:common",
             "artifact": "data/v3_frozen_common.json",
-            "sha256": "d445fea70363c339c990d9547136c27b7c96a44ed5e0317552bc98e4eb6b8396",
+            "sha256": "4b1632c02251547a7a62e51d58c99eb8703f543c6b9be58502ccb11a56775975",
             "capturedAt": "2026-11-26",
             "extractor": "valuerank.value_v3 freeze"
           }
         ],
-        "bundleHash": "0b68039e5f26df419e1e7b2ed8b2754b79f18256202233ed6c9055fe68d8dffe",
+        "bundleHash": "8d291ddab307c4f1d2c1b5e57efad9cfeca756684d83382f7f3e968277cffa98",
         "rebuild": "every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages"
       },
       "track": {

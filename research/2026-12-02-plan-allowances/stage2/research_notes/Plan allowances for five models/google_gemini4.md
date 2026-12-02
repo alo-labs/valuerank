@@ -41,3 +41,6 @@ Researcher notes, stage 2. Paths relative to `../../archive/`.
 1. ubelai (r/google_antigravity 1xt8owo, 2026-11-11): Ultra 20x; Carbon (Low) + Flash; "If billed at Published Launch ($2 / $10 / $0.10): $12.24 burned"; "Actual live Language Server remainingFraction: 94.22% remaining (5.78% burned)"; 158-s pure-Carbon delta: "+0.28242%" of 5 h, "@ $2 / $10 / $0.10 (Launch): $0.58"; "On Ultra 20x ($2,400 weekly / $600 per 5 hours)" (at the 3x metered card).
 2. submartingale (V2EX t/1257050, 2026-11-14): Ultra 20x, "~$990 / 周" with gemini-4-carbon 6.7% of the mix. Mixed models.
 3. qirenzhr (forum 208340), Letter_G (202614): no meter-to-$ tie.
+
+### Added after the retry sweep
+- lex_orandi_62 (r/google_antigravity comment 19tip93jqmn6o on 1yau0qg, 2026-12-02): Ultra 20x; "1,164 Carbon (High) steps burned $173.84 (~13.5% of 20x weekly)" after Dec 1 (priced at Carbon $4/$20); mixed-model pool "$2,196 API-USD/week" (Nov 26–30) and "~$1,287–$1,296" (Dec 1–2); claims "effective weekly Gemini capacity was cut by ~41% after the Dec 1 global reset". The 13.5% is relative to the poster's own pool calibration.

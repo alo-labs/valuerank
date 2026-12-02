@@ -47,7 +47,7 @@ from valuerank.clock import utcnow
 from valuerank.paths import DATA, ROOT
 from valuerank.plan_costs import COST_WEIGHT_PCT
 
-METHODOLOGY_VERSION = "3.4.0"
+METHODOLOGY_VERSION = "3.5.0"
 BASKET_VERSION = "SDLC basket v1"
 BETA = COST_WEIGHT_PCT / 100.0
 BASES = ("api", "plan")
@@ -652,6 +652,27 @@ def source_clocks(documents: dict) -> list[dict]:
 
 
 O71_STAGES = ("plain web search", "Claude's Deep Research", "Silver Bullet's Deep Research")
+# O222 (2026-12-02): HyperResearch is the fourth stage; a search from O222_FROM on must run all four, an earlier one three.
+O222_STAGES = O71_STAGES + ("HyperResearch",)
+O222_FROM = "2026-12-02"
+
+
+def required_stages(searched_on: str) -> tuple:
+    """The O71 stages a search of that date must record (O71, O222)."""
+
+    return O222_STAGES if searched_on >= O222_FROM else O71_STAGES
+
+
+def staged(entry: dict) -> bool:
+    """A search log entry that ran every stage its date requires (O71, O75, O222)."""
+
+    return tuple(_stage_names(entry)) == required_stages(entry.get("searchedOn") or "")
+
+
+def all_provider(entry: dict) -> bool:
+    """An all-provider search: neither a single provider's nor a search of named cells (O222's targeted searches)."""
+
+    return not entry.get("singleProvider") and not entry.get("targetedCells")
 # I62 L6: the providers an O71 search must cover are derived from the cohort's developers (named as the plans' sellers).
 PLAN_PROVIDER = {"Google DeepMind": "Google", "Moonshot AI": "Kimi"}
 O71_FROM = "2026-10-25"
@@ -667,14 +688,14 @@ def check_o71_search(policy: dict, providers: set[str] = frozenset()) -> None:
     """O71, O75, I61 L3: from O71 on, the all-provider search that sets the cutoff ran all three stages over every cohort
     provider's plans, and records each stage."""
 
-    entries = [entry for entry in policy.get("searchLog") or [] if entry.get("searchedOn") and not entry.get("singleProvider")
+    entries = [entry for entry in policy.get("searchLog") or [] if entry.get("searchedOn") and all_provider(entry)
                and not entry.get("freshnessCheck")]
     latest = max(entries, key=lambda entry: entry["searchedOn"], default=None)
     if latest is None or latest["searchedOn"] < O71_FROM:
         return
     stages = tuple(stage.get("stage") for stage in latest.get("stages") or [])
-    if stages != O71_STAGES or not all(stage.get("record") and stage.get("outcome") for stage in latest["stages"]):
-        raise ValueError(f"the all-provider search of {latest['searchedOn']} does not record the three O71 stages in order (O71, O75)")
+    if stages != required_stages(latest["searchedOn"]) or not all(stage.get("record") and stage.get("outcome") for stage in latest["stages"]):
+        raise ValueError(f"the all-provider search of {latest['searchedOn']} does not record the O71 stages in order (O71, O75, O222)")
     missing = sorted(set(providers) - set(latest.get("providers") or []))
     if missing:
         raise ValueError(f"the all-provider search of {latest['searchedOn']} omits {', '.join(missing)} (O71)")
@@ -688,8 +709,8 @@ def check_freshness(policy: dict, release_day: date) -> dict | None:
     """O167: the monthly three-stage clock and the release-time freshness checks. Returns the clocks for publication."""
 
     log = [entry for entry in policy.get("searchLog") or [] if entry.get("searchedOn")]
-    staged = [entry for entry in log if tuple(_stage_names(entry)) == O71_STAGES]
-    three_stage = max((entry["searchedOn"] for entry in staged if not entry.get("singleProvider")), default=None)
+    staged_entries = [entry for entry in log if staged(entry)]
+    three_stage = max((entry["searchedOn"] for entry in staged_entries if all_provider(entry)), default=None)
     if three_stage is None or three_stage < O71_FROM:
         return None
     if (release_day - date.fromisoformat(three_stage)).days > RESEARCH_MAX_AGE_DAYS:
@@ -697,7 +718,7 @@ def check_freshness(policy: dict, release_day: date) -> dict | None:
     checks = [entry for entry in log if entry.get("freshnessCheck")]
     for check in checks:
         for provider in sorted({change["provider"] for change in check.get("changesFound") or []}):
-            if not any(entry["searchedOn"] >= check["searchedOn"] and provider in (entry.get("providers") or []) for entry in staged):
+            if not any(entry["searchedOn"] >= check["searchedOn"] and provider in (entry.get("providers") or []) for entry in staged_entries):
                 raise ValueError(f"the freshness check of {check['searchedOn']} found a {provider} change with no three-stage search after it (O167)")
     return {"threeStage": three_stage, "freshnessCheck": max((entry["searchedOn"] for entry in checks), default=None)}
 
@@ -716,8 +737,7 @@ def o71_coverage(policy: dict, configurations: list[dict], listed_plans) -> dict
     pool, O87). Returns {"cells": n, "uncovered": [(model, plan)]} over every cohort model's sellers' current plans."""
 
     plans = [plan for plan in listed_plans if "(" not in plan]
-    entries = [entry for entry in policy.get("searchLog") or [] if (entry.get("searchedOn") or "") >= O71_FROM
-               and tuple(stage.get("stage") for stage in entry.get("stages") or []) == O71_STAGES]
+    entries = [entry for entry in policy.get("searchLog") or [] if (entry.get("searchedOn") or "") >= O71_FROM and staged(entry)]
     cells, uncovered = 0, []
     for model, provider in sorted({(configuration_family(item), PLAN_PROVIDER.get(item["developer"], item["developer"]))
                                    for item in configurations if item.get("developer")}):
@@ -734,8 +754,7 @@ def cell_search_dates(policy: dict, listed_plans) -> dict:
     and the plan's seller (and the plan, when the entry lists plans). A cell's report window ends there."""
 
     plans = [plan for plan in listed_plans if "(" not in plan]
-    entries = [entry for entry in policy.get("searchLog") or [] if (entry.get("searchedOn") or "") >= O71_FROM
-               and tuple(stage.get("stage") for stage in entry.get("stages") or []) == O71_STAGES]
+    entries = [entry for entry in policy.get("searchLog") or [] if (entry.get("searchedOn") or "") >= O71_FROM and staged(entry)]
     dates = {}
     for entry in entries:
         for model in entry.get("models") or []:
@@ -751,6 +770,32 @@ def check_o71_coverage(policy: dict, configurations: list[dict], listed_plans) -
         cells = "; ".join(f"{model} on {plan}" for model, plan in coverage["uncovered"])
         raise ValueError(f"no three-stage O71 search names these cohort model and plan cells (O71, O75): {cells}")
     return coverage
+
+
+def check_o222_fallbacks(policy: dict, configurations: list[dict], routes: list[dict], listed_plans) -> list[tuple]:
+    """O222 (2026-12-02): a cohort configuration with no route record goes to the API-cost fallback, and from O222_FROM on
+    every such model's cell on each of its seller's listed plans must be named by a four-stage search. Returns the cells."""
+
+    if not any((entry.get("searchedOn") or "") >= O222_FROM for entry in policy.get("searchLog") or []):
+        return []
+    routed = [model for route in routes for model in route.get("modelIds") or []]
+    plans = [plan for plan in listed_plans if "(" not in plan]
+    entries = [entry for entry in policy.get("searchLog") or [] if (entry.get("searchedOn") or "") >= O222_FROM and staged(entry)]
+    cells, uncovered = [], []
+    for item in configurations:
+        if not item.get("developer") or any(item["id"] == model or item["id"].startswith(model + "-") for model in routed):
+            continue
+        model, provider = configuration_family(item), PLAN_PROVIDER.get(item["developer"], item["developer"])
+        for plan in (plan for plan in plans if plan_seller(plan) == provider):
+            if (model, plan) in cells:
+                continue
+            cells.append((model, plan))
+            if not any(model in (entry.get("models") or []) and provider in (entry.get("providers") or [])
+                       and plan in (entry.get("plans") or plans) for entry in entries):
+                uncovered.append((model, plan))
+    if uncovered:
+        raise ValueError("these API-cost fallback cells have no four-stage search (O222): " + "; ".join(f"{model} on {plan}" for model, plan in uncovered))
+    return cells
 
 
 def check_rereads(documents: dict) -> None:
@@ -949,8 +994,8 @@ def assemble(configurations: list[dict], documents: dict, *, release_day: date, 
     policy = documents["planRoutes"].get("evidencePolicy") or {}
     searched = policy.get("searchCutoff")
     # I51 L6, I52 L1: the search cutoff is the date of the latest all-provider search in the log, never a free-standing date.
-    all_provider = [entry["searchedOn"] for entry in policy.get("searchLog") or [] if not entry.get("singleProvider")]
-    if searched and searched != max(all_provider, default=None):
+    all_provider_dates = [entry["searchedOn"] for entry in policy.get("searchLog") or [] if all_provider(entry)]
+    if searched and searched != max(all_provider_dates, default=None):
         raise ValueError(f"the search cutoff {searched} is not the date of the latest all-provider search in the search log (E218)")
     # I77 L5: the registry's "as of" date is the evidence search cutoff it was last brought up to, never a stale stamp.
     if searched and documents["planRoutes"].get("asOf") and documents["planRoutes"]["asOf"] != searched:
@@ -960,6 +1005,7 @@ def assemble(configurations: list[dict], documents: dict, *, release_day: date, 
     research_coverage = None
     if any((entry.get("searchedOn") or "") >= O71_FROM for entry in policy.get("searchLog") or []):
         research_coverage = check_o71_coverage(policy, configurations, (documents.get("planReports") or {}).get("listedPlans") or {})
+    check_o222_fallbacks(policy, configurations, documents["planRoutes"]["routes"], (documents.get("planReports") or {}).get("listedPlans") or {})
     # O81: the build decides every O71 cell's admission from the report table, and refuses an unsupported report route.
     # O87: cells are keyed by the model (the configuration's AA family), so reports at any effort pool.
     families = {item["id"]: configuration_family(item) for item in configurations}
@@ -1606,7 +1652,7 @@ def bar_levels(assembled: dict) -> tuple[list[str], list[dict]]:
 # E160: the registered rule that selects each workload's anchor references (separate from workload admission).
 ANCHOR_POLICY = {
     "policyId": "complete-evidence-panel",
-    "version": 7,  # a7: re-frozen for O221 (Code Migration leaves the max-effort ranking, whose ranked population grows); a6: re-frozen for O220 (GDPval-AA and AA-LCR leave every ranking, so the ranked populations grow); a5: re-frozen for O219 (the Plan anchors over one row per configuration, on its most favorable plan); a4: O170's 0-100 Bug Hunt scale
+    "version": 8,  # a8: re-frozen for O222 (GPT-6.2 Sol and Astra gain their O45 ChatGPT routes, so their Plan rows leave the API-cost fallback); a7: re-frozen for O221 (Code Migration leaves the max-effort ranking, whose ranked population grows); a6: re-frozen for O220 (GDPval-AA and AA-LCR leave every ranking, so the ranked populations grow); a5: re-frozen for O219 (the Plan anchors over one row per configuration, on its most favorable plan); a4: O170's 0-100 Bug Hunt scale
     "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
     "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions and API-cost fallbacks are scored on these anchors and flagged, and are outside the Plan clip gate",
     "minimumReferences": 2,
@@ -2840,7 +2886,8 @@ def announced_change_sensitivity(plan_rows: list[dict], per_plan: dict, frozen: 
         route = selected["route"]
         measured = route.get("sourcePublicationDate") or route.get("validFrom") or ""
         for record in quantified:
-            if record["provider"] != route.get("provider") or (record.get("plans") and route.get("plan") not in record["plans"]) or not measured < record["date"]:
+            # E360: a record naming models applies only to those models' routes (plan_admission.applies).
+            if not plan_admission.applies(record, route) or not measured < record["date"]:
                 continue
             factor = float(record["announcedFactor"])
             anchors = _anchors_for(frozen, row["cost"]["workload"], "plan")
