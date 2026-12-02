@@ -58,15 +58,16 @@ def test_each_ranking_keeps_its_own_files_and_summary():
         assert v.source_leaves()["Artificial Analysis"][:2] == ("frontierCode", "terminalBench")
 
 
-def test_a_publisher_of_two_leaves_is_a_source_branch():
-    """E258: in the max-effort ranking Vals AI publishes two leaves, so it has a leave-one-source-out branch and its leaves
-    carry only the leave-one-benchmark-out label; Bug Hunt and LiveBench 2.0 Overall (O61) stay single-leaf sources."""
+def test_a_publisher_of_one_leaf_is_its_own_source_branch():
+    """E258: since O221 dropped Code Migration, Vals AI publishes one leaf in the max-effort ranking, so like Bug Hunt and
+    LiveBench 2.0 Overall (O61) it is a single-leaf source whose leave-one-out branch carries both labels; Artificial
+    Analysis keeps its multi-leaf source branch."""
 
     branches = {branch["id"]: branch for branch in v.deletion_branches()}
-    assert branches["leave-source-out:Vals AI"]["removed"] == ["vibeCode", "codeMigration"]
-    assert "leave-source-out:LiveBench" not in branches
+    assert "leave-source-out:Vals AI" not in branches and "leave-source-out:LiveBench" not in branches
+    assert branches["leave-source-out:Artificial Analysis"]["labels"] == ["leave-one-source-out"]
     assert branches["leave-out:livebench2Overall"]["labels"] == ["leave-one-benchmark-out", "leave-one-source-out"]
-    assert branches["leave-out:vibeCode"]["labels"] == ["leave-one-benchmark-out"]
+    assert branches["leave-out:vibeCode"]["labels"] == ["leave-one-benchmark-out", "leave-one-source-out"]
     assert branches["leave-out:bugHunt"]["labels"] == ["leave-one-benchmark-out", "leave-one-source-out"]
     with q.active_track("aicd"):
         assert set(v.source_leaves()) == {"Artificial Analysis"}

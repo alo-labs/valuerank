@@ -3020,3 +3020,13 @@ Asked on I64 Q1 whether future O71 admissions should be executed by the build fr
   - (Low) The admission bullet says only the AI Coding Daily and common-leaf references grew.
   - (Low) A code comment in `quality.py` now says six leaves outside software engineering.
   Under O209 the targeted check of r239 is complete.
+
+## Owner decision O221 (2026-12-02): Code Migration dropped from the max-effort ranking
+- Context: asked why GPT-6.2 Sol and Astra, GPT-6.1 Terra, Claude Fable 5.2 and the new Gemini models were still not in the main ranking, the owner was shown that each family's top-effort configuration lacked one board. For GPT-6.2 Sol (max), GPT-6.2 Astra (max), GPT-6.1 Terra (max), Gemini 4 Neon (xhigh) and Gemini 4 Carbon (high), that board was Vals' Code Migration v1.1, which Vals has not run for those models at any effort. Claude Fable 5.2 (high) lacks LiveBench, and Fable 5.2 (xhigh) lacks Vibe Code Bench and Code Migration. Gemini 4 Hydrogen and Argon are outside the cohort, 6–19 Index points below AA's frontier at their cost (O51).
+- Decision: the owner said, "Drop Code Migration from the main ranking and rebuild." Claude Fable 5.2 (xhigh) stays unranked: it still lacks Vibe Code Bench.
+- Weights (following the owner's proportional choice at O220): software engineering keeps its 60%, and the max-effort ranking's other software-engineering leaves share Code Migration's 6% in proportion (× 60/54). FrontierCode 2.0 and LiveBench 2.0 Overall take 16⅔ each, so LiveBench still ties FrontierCode under O61. Terminal-Bench takes 110/9 (12.2), Bug Hunt 80/9 (8.9) and Vibe Code Bench 50/9 (5.6).
+- Applied:
+  - Code Migration is removed from `quality.TRACKS["max"]`. Its Vals records stay in `data/swe_tracks.json`, unscored, and the leaf-search log labels it "(excluded, O221)".
+  - The max-effort ranking ranks 10 configurations (was 5): GPT-6.2 Sol (max), GPT-6.2 Astra (max), GPT-6.1 Terra (max), Gemini 4 Neon (xhigh) and Gemini 4 Carbon join.
+  - Anchors re-frozen as policy a7, with the a6-to-a7 dual run; the a6 anchors are kept in `research/2026-12-02-o221/previous-anchors/`. The max-effort API references grow from 5 to 10, but neither anchor value moves, because the cheapest and dearest references are unchanged; the Plan references are unchanged and the bars moved. The AI Coding Daily and common-leaf anchor objects are re-issued as a7 with identical values.
+  - Release v3.4.0 (December 2, 2026), methodology 3.4.0, draft r240. The cutoff stays 2026-11-26T14:00:00Z.

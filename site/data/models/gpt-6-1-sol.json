@@ -7,15 +7,15 @@
   "selectedPage": "https://artificialanalysis.ai/models/gpt-6-1-sol",
   "summary": {
     "rank": {
-      "api": 1,
+      "api": 2,
       "plan": 1
     },
     "overall": {
-      "api": 59.77583283934378,
-      "plan": 66.00726974161209
+      "api": 59.175050004239864,
+      "plan": 65.40648690650818
     },
-    "quality": 63.21564042512522,
-    "qualityRank": 2,
+    "quality": 62.414596644986666,
+    "qualityRank": 6,
     "coverage": {
       "pct": 100.0,
       "costAvailable": true,
@@ -33,7 +33,7 @@
       "key": "frontierCode",
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
-      "weightPct": 11.25,
+      "weightPct": 12.5,
       "value": 0.406262878787879,
       "decimals": 3,
       "unit": "AA score (0-1)",
@@ -51,7 +51,7 @@
       "key": "livebench2Overall",
       "label": "LiveBench 2.0 Overall",
       "category": "Software engineering",
-      "weightPct": 11.25,
+      "weightPct": 12.5,
       "value": 81.17,
       "decimals": 1,
       "unit": "LiveBench's weighted Overall of seven category scores (0-100)",
@@ -87,7 +87,7 @@
       "key": "terminalBench",
       "label": "Terminal-Bench 4.1 (AA run)",
       "category": "Software engineering",
-      "weightPct": 8.25,
+      "weightPct": 9.1667,
       "value": 56.565656565656596,
       "decimals": 1,
       "unit": "% resolved",
@@ -123,7 +123,7 @@
       "key": "bugHunt",
       "label": "Bug Hunt Bench",
       "category": "Software engineering",
-      "weightPct": 6.0,
+      "weightPct": 6.6667,
       "value": 109.6,
       "decimals": 1,
       "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
@@ -156,28 +156,10 @@
       "grade": "measured"
     },
     {
-      "key": "codeMigration",
-      "label": "Code Migration v1.1 (Vals)",
-      "category": "Software engineering",
-      "weightPct": 4.5,
-      "value": 77.324,
-      "decimals": 1,
-      "unit": "% of hidden tests passed",
-      "normalized": 77.324,
-      "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
-        "url": "https://www.vals.ai/benchmarks/code-migration-v1-1"
-      },
-      "observedAt": "2026-11-26",
-      "evaluatedVariant": "openai/gpt-6.1-sol / Pi agent harness, the same for every model",
-      "note": null,
-      "grade": "measured"
-    },
-    {
       "key": "vibeCode",
       "label": "Vibe Code Bench v1.1 (Vals)",
       "category": "Software engineering",
-      "weightPct": 3.75,
+      "weightPct": 4.1667,
       "value": 75.101,
       "decimals": 1,
       "unit": "% of test workflows passed",
@@ -379,7 +361,7 @@
       "usdPerRun": 133.29026979156993,
       "selected": true,
       "planRank": 1,
-      "planValue": 66.00726974161209
+      "planValue": 65.40648690650818
     },
     {
       "id": "chatgpt-plus-gpt61sol-semianalysis",
@@ -444,63 +426,63 @@
         "kernel": "primary",
         "targetProfile": "published-record reporting precision",
         "unevaluable": null,
-        "top1": 1.0,
+        "top1": 0.0,
         "top3": 1.0,
-        "frontier": 1.0
+        "frontier": 0.0
       },
       {
         "stratum": "S1",
         "kernel": "primary",
         "targetProfile": "published-record reporting precision + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 1.0,
+        "top1": 0.0,
         "top3": 1.0,
-        "frontier": 1.0
+        "frontier": 0.0
       },
       {
         "stratum": "S2",
         "kernel": "primary",
         "targetProfile": "published-record reporting precision + conventional identification of missing leaves + weight-specification stress",
         "unevaluable": null,
-        "top1": 1.0,
+        "top1": 0.0,
         "top3": 1.0,
-        "frontier": 1.0
+        "frontier": 0.0
       },
       {
         "stratum": "S1",
         "kernel": "endpoint-heavy",
         "targetProfile": "published-record reporting precision + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 1.0,
+        "top1": 0.0,
         "top3": 1.0,
-        "frontier": 1.0
+        "frontier": 0.0
       },
       {
         "stratum": "S1M",
         "kernel": "primary",
         "targetProfile": "published-record reporting precision + conventional identification of missing leaves + conventional range sensitivity inside published 95% confidence intervals (no tail model)",
         "unevaluable": null,
-        "top1": 1.0,
+        "top1": 0.0,
         "top3": 1.0,
-        "frontier": 1.0
+        "frontier": 0.0
       },
       {
         "stratum": "S1T",
         "kernel": "primary",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 1.0,
-        "top3": 1.0,
-        "frontier": 1.0
+        "top1": 0.0572,
+        "top3": 0.8835,
+        "frontier": 0.1559
       },
       {
         "stratum": "S1T",
         "kernel": "recentred",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 1.0,
-        "top3": 1.0,
-        "frontier": 1.0
+        "top1": 0.055,
+        "top3": 0.875,
+        "frontier": 0.1589
       }
     ],
     "plan": [
@@ -554,7 +536,7 @@
         "kernel": "primary",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.9937,
+        "top1": 0.9945,
         "top3": 1.0,
         "frontier": 1.0
       },
@@ -563,7 +545,7 @@
         "kernel": "recentred",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.9933,
+        "top1": 0.9934,
         "top3": 1.0,
         "frontier": 1.0
       }
@@ -571,8 +553,8 @@
   },
   "intervals": {
     "api": {
-      "definite": "certified",
-      "possible": "certified"
+      "definite": "disproved",
+      "possible": "disproved"
     },
     "plan": null
   },
@@ -638,6 +620,14 @@
       "date": "2026-12-01",
       "rank": {
         "api": 1,
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.4.0",
+      "date": "2026-12-02",
+      "rank": {
+        "api": 2,
         "plan": 1
       }
     }
@@ -658,12 +648,12 @@
       "shown": true,
       "rankingEligible": true,
       "rank": {
-        "api": 1,
+        "api": 2,
         "plan": 1
       },
       "overall": {
-        "api": 59.77583283934378,
-        "plan": 66.00726974161209
+        "api": 59.175050004239864,
+        "plan": 65.40648690650818
       }
     },
     {

@@ -47,7 +47,7 @@ from valuerank.clock import utcnow
 from valuerank.paths import DATA, ROOT
 from valuerank.plan_costs import COST_WEIGHT_PCT
 
-METHODOLOGY_VERSION = "3.3.0"
+METHODOLOGY_VERSION = "3.4.0"
 BASKET_VERSION = "SDLC basket v1"
 BETA = COST_WEIGHT_PCT / 100.0
 BASES = ("api", "plan")
@@ -88,7 +88,7 @@ LIVEBENCH_CATEGORY_TASKS = {"long_agentic": 18, "reasoning": 4, "coding": 29, "b
 SAMPLING_ASSUMPTIONS = (
     "tasks are independent and each leaf's score is a mean over its published task count (a binomial leaf drawn from its Jeffreys posterior Beta(k + 1/2, n - k + 1/2), O142; plug-in SDs with the proportion (k + 1/2) / (n + 1), I28); attempts averaged within a task and tasks shared across models are ignored, so the noise is approximate",
     f"AA-Omniscience: each of {SAMPLING_TASKS['omniscience']:,} questions scores +1, 0 or -1, with the shares from AA's accuracy and hallucination rate",
-    "Vals boards (Vibe Code Bench v1.1, Code Migration v1.1): Vals' published standard error per record, read as the leaf's SD",
+    "Vals Vibe Code Bench: Vals' published standard error per record, read as the leaf's SD",
     "AI Coding Daily: judged points over its seven graded projects read as a binomial share of 80 points (an assumption; the board publishes no error)",
 )
 MEASUREMENT_STREAM = "S1M"  # E162/E165: S1 plus conventional range sensitivity inside published 95% intervals (Terminal-Bench today)
@@ -1606,7 +1606,7 @@ def bar_levels(assembled: dict) -> tuple[list[str], list[dict]]:
 # E160: the registered rule that selects each workload's anchor references (separate from workload admission).
 ANCHOR_POLICY = {
     "policyId": "complete-evidence-panel",
-    "version": 6,  # a6: re-frozen for O220 (GDPval-AA and AA-LCR leave every ranking, so the ranked populations grow); a5: re-frozen for O219 (the Plan anchors over one row per configuration, on its most favorable plan); a4: O170's 0-100 Bug Hunt scale
+    "version": 7,  # a7: re-frozen for O221 (Code Migration leaves the max-effort ranking, whose ranked population grows); a6: re-frozen for O220 (GDPval-AA and AA-LCR leave every ranking, so the ranked populations grow); a5: re-frozen for O219 (the Plan anchors over one row per configuration, on its most favorable plan); a4: O170's 0-100 Bug Hunt scale
     "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
     "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions and API-cost fallbacks are scored on these anchors and flagged, and are outside the Plan clip gate",
     "minimumReferences": 2,

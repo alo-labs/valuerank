@@ -57,7 +57,8 @@ def test_the_manifest_covers_both_rankings_and_the_external_facts():
     manifest = f.named_figures(SCORES)
     assert {"max.weight.livebench2Overall", "aicd.weight.aiCodingDaily", "max.share.independent", "cohort.plotted", "excluded.names",
             "aa.firstVertex", "max.beyondAnchors.api", "mimoCeilings.tiers"} <= set(manifest)
-    assert manifest["max.weight.livebench2Overall"] == "15" and manifest["max.share.independent"] == "34%"
+    assert manifest["max.weight.livebench2Overall"] == "16.67" and manifest["max.share.independent"] == "31%"  # O221 weights
+    assert manifest["aicd.weight.aiCodingDaily"] == "10"  # a whole weight prints without decimals
     assert all(isinstance(value, str) for value in manifest.values())
 
 
@@ -253,7 +254,7 @@ def test_subset_strata_and_excluded_missing_leaves_render_from_the_build(tmp_pat
         section["incompleteEvidence"] = []
     # Reviewer 78 H: with nothing in neither ranking, a consistent copy's cohort is the ranked rows alone, so the
     # configurations that were excluded leave the captured cohort too (or the coverage figures do not close).
-    with pytest.raises(f.FigureError, match=r"coverage does not close: 27 ranked \+ 0 in neither != cohort 45"):
+    with pytest.raises(f.FigureError, match=r"coverage does not close: 30 ranked \+ 0 in neither != cohort 45"):
         f.named_figures(empty)
     data = tmp_path / "data"
     shutil.copytree(DATA, data, ignore=shutil.ignore_patterns("site", "*.html"))
@@ -264,7 +265,7 @@ def test_subset_strata_and_excluded_missing_leaves_render_from_the_build(tmp_pat
     capture["retained"] = [item for item in capture["retained"] if item["sourceUrl"] not in urls]
     (data / "aa_frontier_capture.json").write_text(json.dumps(capture))
     figures = f.named_figures(empty, data)
-    assert figures["cohort.size"] == figures["rankedAny"] == "27" and figures["excluded"] == "0"
+    assert figures["cohort.size"] == figures["rankedAny"] == "30" and figures["excluded"] == "0"
     assert figures["subsetStrata"] == "no ranking has a subset stratum" and figures["excluded.missingCore"] == "none"
 
 
@@ -275,11 +276,12 @@ def test_excluded_configurations_partition_into_five_classes():
     order = lambda ids: f.series([names[item] for item in sorted(ids)])
     excluded = {item["id"] for item in SCORES["v3"]["incompleteEvidence"]} & {item["id"] for item in SCORES["v3Tracks"]["aicd"]["incompleteEvidence"]}
     figures = f.family_figures(SCORES, excluded, order)
-    assert figures["excluded.frontierPrimaries"] == "Claude Fable 5.2 (max), GPT-6.2 Astra (max), GPT-6.2 Sol (max) and Muse Ember (max)"
+    # O221: GPT-6.2 Astra (max) and GPT-6.2 Sol (max) are ranked in the max-effort ranking now.
+    assert figures["excluded.frontierPrimaries"] == "Claude Fable 5.2 (max) and Muse Ember (max)"
     # O220: the GPT-6.2 and Gemini 4 Neon rows that lacked only GDPval-AA and AA-LCR are ranked in AI Coding Daily now.
     assert figures["excluded.frontierPoints"] == (
         "Claude Fable 5.2 (xhigh), Claude Haiku 5.5 (low), GPT-6 Luna (low), GPT-6.2 Astra (xhigh), GPT-6.2 Sol (xhigh) and Muse Ember (xhigh)")
-    assert figures["excluded.nearPrimaries"] == "Gemini 4 Carbon (high)"
+    assert figures["excluded.nearPrimaries"] == "none"  # O221: Gemini 4 Carbon (high) is ranked
     assert figures["excluded.nearPoints"] == "Claude Fable 5.2 (high) and Claude Haiku 5.5 (xhigh)"
     assert figures["excluded.nearFamilyPoints"] == "none"
     assert figures["excluded.retainedPoints"] == "Claude Opus 5.5 (xhigh), GPT-6 Astra (xhigh), GPT-6.1 Sol (xhigh), GPT-6.1 Terra (low) and MiMo-V2.6-Flash"

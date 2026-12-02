@@ -787,11 +787,11 @@
     "claudeApplication": "User authorizes (2026-10-18, Option 2) applying Opus 5.5's measured SemiAnalysis Claude plan multiples to every other Claude model. Opus 5.5 keeps its exact measured routes; the shared routes are labelled user assumptions, carry the recorded caution that allowances are model-specific (Fable 5.1 measured 12.4-12.7x on the same plans), and are superseded by any exact measurement for the listed model. Claude Fable 5.1 (retained 2026-10-21, owner decision O31) has exact SemiAnalysis measurements on Max 5x (12.73x) and Max 20x (12.425x), which replace the shared routes for it; it has no Pro route, because the source records Fable as unavailable on Pro, so there is no Pro allowance to measure or assume. Owner decision O33 (2026-10-21) ranks Claude Haiku 5.5 (max, high, medium, low) and Claude Sonnet 5.5 (xhigh, high, medium, low) as their own rows; as other Claude models in the roster they take the shared assumption routes. Owner decision O88 (2026-10-28): Opus 5.5's other efforts (xhigh, high, medium) take its figure as a same-model measurement from another effort (measured evidence under O90), not as the shared assumption; the multiple is the same."
   },
   "identificationYield": {
-    "rows": 5,
+    "rows": 10,
     "pointIdentified": 0,
     "setIdentified": 0,
-    "unidentified": 5,
-    "configurations": 5,
+    "unidentified": 10,
+    "configurations": 10,
     "configurationBalancedYield": 0.0,
     "exploratory": true
   },
@@ -3811,7 +3811,7 @@
       "slug": "claude-opus-5-5",
       "name": "Claude Opus 5.5 (max)",
       "rank": {
-        "api": 4,
+        "api": 9,
         "plan": 3
       },
       "apiUsd": 11109.815873733918,
@@ -3830,7 +3830,7 @@
         "faultWindow": null,
         "costUsd": 188.62166169327534,
         "costScore": 61.54956820659391,
-        "value": 62.39233832497032,
+        "value": 61.487559177025354,
         "rank": 2
       }
     },
@@ -3838,8 +3838,8 @@
       "slug": "claude-sonnet-5-5",
       "name": "Claude Sonnet 5.5",
       "rank": {
-        "api": 5,
-        "plan": 2
+        "api": 10,
+        "plan": 4
       },
       "apiUsd": 10314.721013086955,
       "planUsd": 175.1225978452794,
@@ -3856,10 +3856,48 @@
       }
     },
     {
+      "slug": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "rank": {
+        "api": 7,
+        "plan": 9
+      },
+      "apiUsd": 8856.381725810556,
+      "planUsd": 8856.381725810556,
+      "fallback": "api",
+      "routeId": null,
+      "flags": [
+        "API-cost fallback: no admitted Plan route",
+        "cross-estimand ordering not identified"
+      ],
+      "measuredOnly": {
+        "status": "no measured route"
+      }
+    },
+    {
+      "slug": "gemini-4-neon",
+      "name": "Gemini 4 Neon (xhigh)",
+      "rank": {
+        "api": 5,
+        "plan": 8
+      },
+      "apiUsd": 6728.022472739971,
+      "planUsd": 6728.022472739971,
+      "fallback": "api",
+      "routeId": null,
+      "flags": [
+        "API-cost fallback: no admitted Plan route",
+        "cross-estimand ordering not identified"
+      ],
+      "measuredOnly": {
+        "status": "no measured route"
+      }
+    },
+    {
       "slug": "gpt-6-1-sol",
       "name": "GPT-6.1 Sol (max)",
       "rank": {
-        "api": 1,
+        "api": 2,
         "plan": 1
       },
       "apiUsd": 1435.8027861947912,
@@ -3879,16 +3917,76 @@
         "faultWindow": "OpenAI support e-mail quoted by Vanja Petreski: Pro 200 → Pro 500 upgrades kept the previous plan's allowance until corrected on 2026-10-16",
         "costUsd": 133.29026979156993,
         "costScore": 74.38215769107272,
-        "value": 66.00726974161209,
+        "value": 65.40648690650818,
         "rank": 1
+      }
+    },
+    {
+      "slug": "gpt-6-1-terra",
+      "name": "GPT-6.1 Terra (max)",
+      "rank": {
+        "api": 4,
+        "plan": 2
+      },
+      "apiUsd": 1181.2006319706009,
+      "planUsd": 109.65471889812484,
+      "fallback": null,
+      "routeId": "chatgpt-pro500-gpt-6.1-terra-common-gpt-assumption",
+      "flags": [
+        "workload-unmatched",
+        "owner-named transfer (assumption)",
+        "possibly-superseded",
+        "measured inside an acknowledged accounting-fault window (O91, O92)",
+        "valuation basis unverified"
+      ],
+      "measuredOnly": {
+        "status": "no measured route"
+      }
+    },
+    {
+      "slug": "gpt-6-2-astra",
+      "name": "GPT-6.2 Astra (max)",
+      "rank": {
+        "api": 3,
+        "plan": 7
+      },
+      "apiUsd": 4703.387123478778,
+      "planUsd": 4703.387123478778,
+      "fallback": "api",
+      "routeId": null,
+      "flags": [
+        "API-cost fallback: no admitted Plan route",
+        "cross-estimand ordering not identified"
+      ],
+      "measuredOnly": {
+        "status": "no measured route"
+      }
+    },
+    {
+      "slug": "gpt-6-2-sol",
+      "name": "GPT-6.2 Sol (max)",
+      "rank": {
+        "api": 1,
+        "plan": 10
+      },
+      "apiUsd": 1179.8095838206784,
+      "planUsd": 1179.8095838206784,
+      "fallback": "api",
+      "routeId": null,
+      "flags": [
+        "API-cost fallback: no admitted Plan route",
+        "cross-estimand ordering not identified"
+      ],
+      "measuredOnly": {
+        "status": "no measured route"
       }
     },
     {
       "slug": "gpt-6-astra",
       "name": "GPT-6 Astra (max)",
       "rank": {
-        "api": 2,
-        "plan": 4
+        "api": 6,
+        "plan": 5
       },
       "apiUsd": 7223.31220571871,
       "planUsd": 498.67533349801244,
@@ -3906,7 +4004,7 @@
         "faultWindow": null,
         "costUsd": 498.67533349801244,
         "costScore": 25.61784230892729,
-        "value": 55.04997081756751,
+        "value": 54.35038216204679,
         "rank": 3
       }
     },
@@ -3914,8 +4012,8 @@
       "slug": "gpt-6-luna",
       "name": "GPT-6 Luna (max)",
       "rank": {
-        "api": 3,
-        "plan": 5
+        "api": 8,
+        "plan": 6
       },
       "apiUsd": 174.71545036374937,
       "planUsd": 16.219406829163514,

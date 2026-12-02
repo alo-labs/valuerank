@@ -7,15 +7,15 @@
   "selectedPage": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
   "summary": {
     "rank": {
-      "api": 5,
-      "plan": 2
+      "api": 10,
+      "plan": 4
     },
     "overall": {
-      "api": 49.982798625405486,
-      "plan": 62.59248598198759
+      "api": 48.863356172862815,
+      "plan": 61.47304352944492
     },
-    "quality": 62.025311184857756,
-    "qualityRank": 4,
+    "quality": 60.5327212481342,
+    "qualityRank": 8,
     "coverage": {
       "pct": 100.0,
       "costAvailable": true,
@@ -33,7 +33,7 @@
       "key": "frontierCode",
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
-      "weightPct": 11.25,
+      "weightPct": 12.5,
       "value": 0.419350252525253,
       "decimals": 3,
       "unit": "AA score (0-1)",
@@ -51,7 +51,7 @@
       "key": "livebench2Overall",
       "label": "LiveBench 2.0 Overall",
       "category": "Software engineering",
-      "weightPct": 11.25,
+      "weightPct": 12.5,
       "value": 76.79,
       "decimals": 1,
       "unit": "LiveBench's weighted Overall of seven category scores (0-100)",
@@ -87,7 +87,7 @@
       "key": "terminalBench",
       "label": "Terminal-Bench 4.1 (AA run)",
       "category": "Software engineering",
-      "weightPct": 8.25,
+      "weightPct": 9.1667,
       "value": 65.1515151515151,
       "decimals": 1,
       "unit": "% resolved",
@@ -123,7 +123,7 @@
       "key": "bugHunt",
       "label": "Bug Hunt Bench",
       "category": "Software engineering",
-      "weightPct": 6.0,
+      "weightPct": 6.6667,
       "value": 77.6,
       "decimals": 1,
       "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
@@ -156,28 +156,10 @@
       "grade": "measured"
     },
     {
-      "key": "codeMigration",
-      "label": "Code Migration v1.1 (Vals)",
-      "category": "Software engineering",
-      "weightPct": 4.5,
-      "value": 86.875,
-      "decimals": 1,
-      "unit": "% of hidden tests passed",
-      "normalized": 86.875,
-      "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
-        "url": "https://www.vals.ai/benchmarks/code-migration-v1-1"
-      },
-      "observedAt": "2026-11-26",
-      "evaluatedVariant": "anthropic/claude-sonnet-5-5 / Pi agent harness, the same for every model",
-      "note": null,
-      "grade": "measured"
-    },
-    {
       "key": "vibeCode",
       "label": "Vibe Code Bench v1.1 (Vals)",
       "category": "Software engineering",
-      "weightPct": 3.75,
+      "weightPct": 4.1667,
       "value": 80.88,
       "decimals": 1,
       "unit": "% of test workflows passed",
@@ -378,8 +360,8 @@
       "planIntervalEligible": false,
       "usdPerRun": 175.1225978452794,
       "selected": true,
-      "planRank": 2,
-      "planValue": 62.59248598198759
+      "planRank": 4,
+      "planValue": 61.47304352944492
     },
     {
       "id": "claude-max20x-claude-sonnet-5-5-common-opus55-assumption",
@@ -445,8 +427,8 @@
         "targetProfile": "published-record reporting precision + conventional identification of missing leaves + weight-specification stress",
         "unevaluable": null,
         "top1": 0.0,
-        "top3": 0.1533,
-        "frontier": 0.0001
+        "top3": 0.0,
+        "frontier": 0.0
       },
       {
         "stratum": "S1",
@@ -472,8 +454,8 @@
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
         "top1": 0.0,
-        "top3": 0.2174,
-        "frontier": 0.042
+        "top3": 0.0,
+        "frontier": 0.0
       },
       {
         "stratum": "S1T",
@@ -481,8 +463,8 @@
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
         "top1": 0.0,
-        "top3": 0.2308,
-        "frontier": 0.0434
+        "top3": 0.0,
+        "frontier": 0.0
       }
     ],
     "plan": [
@@ -492,7 +474,7 @@
         "targetProfile": "published-record reporting precision",
         "unevaluable": null,
         "top1": 0.0,
-        "top3": 1.0,
+        "top3": 0.0,
         "frontier": 0.0
       },
       {
@@ -612,7 +594,15 @@
       "date": "2026-12-01",
       "rank": {
         "api": 5,
-        "plan": 2
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.4.0",
+      "date": "2026-12-02",
+      "rank": {
+        "api": 10,
+        "plan": 4
       }
     }
   ],
@@ -632,12 +622,12 @@
       "shown": true,
       "rankingEligible": true,
       "rank": {
-        "api": 5,
-        "plan": 2
+        "api": 10,
+        "plan": 4
       },
       "overall": {
-        "api": 49.982798625405486,
-        "plan": 62.59248598198759
+        "api": 48.863356172862815,
+        "plan": 61.47304352944492
       }
     },
     {

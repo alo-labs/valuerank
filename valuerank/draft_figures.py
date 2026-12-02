@@ -160,7 +160,8 @@ def named_figures(scores: dict, data: Path = DATA) -> dict:
         section = scores["v3"] if track == q.DEFAULT_TRACK else scores["v3Tracks"][track]
         with q.active_track(track):
             for leaf in q.LEAVES:
-                figures[f"{track}.weight.{leaf.key}"] = f"{leaf.weight:g}"
+                # O221: weights in thirds and ninths print to two decimals (16.67, 12.22); whole weights stay plain (15).
+                figures[f"{track}.weight.{leaf.key}"] = f"{leaf.weight:.2f}".rstrip("0").rstrip(".")
             shares = q.source_shares()
             figures[f"{track}.share.aa"] = f"{shares['aa'] * 100:.0f}%"
             figures[f"{track}.share.independent"] = f"{shares['independent'] * 100:.0f}%"

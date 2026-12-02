@@ -42,7 +42,7 @@ describe('answer page', () => {
     assert.equal(await page.locator('h1 [data-basis-only="api"]').isVisible(), false);
     assert.equal(await page.evaluate(() => document.documentElement.dataset.basis), 'plan');
     assert.equal(await page.locator('[data-pick]:visible').count(), 3);
-    assert.equal(await page.locator('#index-body tr').count(), 5); // O219: one row per ranked configuration
+    assert.equal(await page.locator('#index-body tr').count(), 10); // O219: one row per ranked configuration (10 since O221)
     assert.equal(await query(page), '');
     assert.deepEqual(errors, []);
     await context.close();
@@ -98,7 +98,7 @@ describe('evidence footnotes', () => {
   test('the answer page has no Evidence column and its notes follow the basis', async () => {
     const { page, context, errors } = await open('/');
     assert.equal(await page.locator('#answer-table thead th', { hasText: 'Evidence' }).count(), 0);
-    assert.equal(await page.locator('#index-evidence li').count(), 5);
+    assert.equal(await page.locator('#index-evidence li').count(), 10);
     assert.equal(await notesMatchRows(page, '#index-body', '#index-evidence'), true);
     await page.locator('#basis-toggle [data-basis="api"]').click();
     assert.equal(await notesMatchRows(page, '#index-body', '#index-evidence'), true);
@@ -153,8 +153,8 @@ describe('evidence footnotes', () => {
 describe('rankings instrument', () => {
   test('filters, sorting, columns and comparison all live in the URL', async () => {
     const { page, context, errors } = await open('/rankings/');
-    // O53/O219: the max-effort ranking's Plan basis has one row per ranked configuration, on its most favorable plan (5), then
-    // every roster model it does not rank (40, of the 45-configuration cohort).
+    // O53/O219: the max-effort ranking's Plan basis has one row per ranked configuration, on its most favorable plan (10 since O221), then
+    // every roster model it does not rank (35, of the 45-configuration cohort).
     assert.equal(await page.locator('#rankings-body tr').count(), 45);
 
     await page.locator('#filters input[name="provider"][value="OpenAI"]').check();
@@ -290,7 +290,7 @@ describe('charts, model, plans and listing pages', () => {
     await page.locator('#models-table a.model-name', { hasText: /^GPT-6\.1 Sol \(max\)$/ }).click();
     await page.waitForURL(/\/models\/gpt-6-1-sol\/$/);
     assert.equal(await page.locator('h1').innerText(), 'GPT-6.1 Sol (max)');
-    assert.equal(await page.locator('#dimension-table tbody tr').count(), 12); // the max-effort ranking's twelve leaves (O55, O61, O210; O220 excluded GDPval-AA and AA-LCR)
+    assert.equal(await page.locator('#dimension-table tbody tr').count(), 11); // the max-effort ranking's eleven leaves (O55, O61, O210; O220 excluded GDPval-AA and AA-LCR, O221 Code Migration)
     assert.equal(await page.locator('nav[aria-label="Primary"] a[aria-current="page"]').innerText(), 'Models');
     await context.close();
   });

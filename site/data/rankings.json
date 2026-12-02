@@ -4,10 +4,10 @@
     "label": "Max-effort ranking",
     "href": "/rankings/"
   },
-  "version": "v3.3.0",
-  "publishDate": "December 1, 2026",
+  "version": "v3.4.0",
+  "publishDate": "December 2, 2026",
   "observedAt": "2026-11-26T14:00:00Z",
-  "methodologyVersion": "3.3.0",
+  "methodologyVersion": "3.4.0",
   "basketVersion": "SDLC basket v1",
   "bases": {
     "api": {
@@ -158,8 +158,8 @@
       "label": "FrontierCode 2.0",
       "fullLabel": "FrontierCode 2.0",
       "category": "code",
-      "weightPct": 11.25,
-      "priority": 15.0,
+      "weightPct": 12.5,
+      "priority": 16.666666666666668,
       "higherBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
     },
@@ -168,8 +168,8 @@
       "label": "Terminal-Bench 4.1 (AA run)",
       "fullLabel": "Terminal-Bench 4.1 (AA run)",
       "category": "code",
-      "weightPct": 8.25,
-      "priority": 11.0,
+      "weightPct": 9.1667,
+      "priority": 12.222222222222221,
       "higherBetter": true,
       "sourceUrl": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
     },
@@ -178,8 +178,8 @@
       "label": "Bug Hunt Bench",
       "fullLabel": "Bug Hunt Bench",
       "category": "code",
-      "weightPct": 6.0,
-      "priority": 8.0,
+      "weightPct": 6.6667,
+      "priority": 8.88888888888889,
       "higherBetter": true,
       "sourceUrl": "https://bughunt.productcompass.pm/"
     },
@@ -188,28 +188,18 @@
       "label": "Vibe Code Bench v1.1 (Vals)",
       "fullLabel": "Vibe Code Bench v1.1 (Vals)",
       "category": "code",
-      "weightPct": 3.75,
-      "priority": 5.0,
+      "weightPct": 4.1667,
+      "priority": 5.555555555555555,
       "higherBetter": true,
       "sourceUrl": "https://www.vals.ai/benchmarks/vibe-code"
-    },
-    {
-      "key": "codeMigration",
-      "label": "Code Migration v1.1 (Vals)",
-      "fullLabel": "Code Migration v1.1 (Vals)",
-      "category": "code",
-      "weightPct": 4.5,
-      "priority": 6.0,
-      "higherBetter": true,
-      "sourceUrl": "https://www.vals.ai/benchmarks/code-migration-v1-1"
     },
     {
       "key": "livebench2Overall",
       "label": "LiveBench 2.0 Overall",
       "fullLabel": "LiveBench 2.0 Overall",
       "category": "code",
-      "weightPct": 11.25,
-      "priority": 15.0,
+      "weightPct": 12.5,
+      "priority": 16.666666666666668,
       "higherBetter": true,
       "sourceUrl": "https://livebench.ai/new"
     },
@@ -301,7 +291,7 @@
       "aaFrontierIntelligenceGap": 2,
       "aaFrontierFootnote": null,
       "rank": {
-        "api": 1,
+        "api": 2,
         "plan": 1
       },
       "rankWithinWorkload": {
@@ -310,18 +300,17 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 59.77583283934378,
-        "plan": 66.00726974161209
+        "api": 59.175050004239864,
+        "plan": 65.40648690650818
       },
-      "quality": 63.21564042512522,
-      "qualityRank": 2,
+      "quality": 62.414596644986666,
+      "qualityRank": 6,
       "dims": {
         "costComposite": null,
         "frontierCode": 40.6262878787879,
         "terminalBench": 56.565656565656596,
         "bugHunt": 78.73563218390805,
         "vibeCode": 75.101,
-        "codeMigration": 77.324,
         "livebench2Overall": 81.17,
         "gdpPdf": 31.0,
         "automationBench": 64.86844882398171,
@@ -339,7 +328,6 @@
         "terminalBench": 56.565656565656596,
         "bugHunt": 109.6,
         "vibeCode": 75.101,
-        "codeMigration": 77.324,
         "livebench2Overall": 81.17,
         "gdpPdf": 0.31,
         "automationBench": 0.6486844882398171,
@@ -383,21 +371,21 @@
       },
       "grade": "measured",
       "pareto": {
-        "api": true,
+        "api": false,
         "plan": true
       },
       "frontierStatus": {
         "api": {
-          "definite": "certified",
-          "possible": "certified"
+          "definite": "disproved",
+          "possible": "disproved"
         },
         "plan": null
       },
       "scenario": {
         "api": {
-          "top1": 1.0,
+          "top1": 0.0,
           "top3": 1.0,
-          "frontier": 1.0
+          "frontier": 0.0
         },
         "plan": {
           "top1": 1.0,
@@ -410,35 +398,35 @@
       "band": {
         "api": [
           1,
-          1
+          3
         ],
         "plan": [
           1,
-          1
+          2
         ]
       },
       "bandExcludesTransfer": false
     },
     {
-      "slug": "claude-sonnet-5-5",
-      "name": "Claude Sonnet 5.5",
-      "shortName": "Sonnet 5.5",
-      "developer": "Anthropic",
-      "aaUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+      "slug": "gpt-6-1-terra",
+      "name": "GPT-6.1 Terra (max)",
+      "shortName": "GPT-6.1 Terra (max)",
+      "developer": "OpenAI",
+      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-1-terra",
       "aaVariant": "max",
       "rankingEligible": true,
       "exclusionReasons": [],
       "intelligenceIndex": {
-        "value": 54.7282014953324,
+        "value": 51.3907865344692,
         "status": "measured"
       },
       "speed": null,
       "aaFrontierTier": "left cohort",
-      "aaFrontierConfiguration": "Claude Sonnet 5.5 (max)",
+      "aaFrontierConfiguration": "GPT-6.1 Terra (max)",
       "aaFrontierIntelligenceGap": null,
       "aaFrontierFootnote": null,
       "rank": {
-        "api": 5,
+        "api": 4,
         "plan": 2
       },
       "rankWithinWorkload": {
@@ -447,43 +435,41 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 49.982798625405486,
-        "plan": 62.59248598198759
+        "api": 57.534201938547234,
+        "plan": 64.68812066472715
       },
-      "quality": 62.025311184857756,
-      "qualityRank": 4,
+      "quality": 59.052083049381515,
+      "qualityRank": 9,
       "dims": {
         "costComposite": null,
-        "frontierCode": 41.9350252525253,
-        "terminalBench": 65.1515151515151,
-        "bugHunt": 55.747126436781606,
-        "vibeCode": 80.88,
-        "codeMigration": 86.875,
-        "livebench2Overall": 76.79,
-        "gdpPdf": 25.8,
-        "automationBench": 71.76882128193995,
-        "omniscience": 65.23333333333333,
-        "hle": 53.300000000000004,
-        "tbScience": 53.3333333333333,
-        "critpt": 59.0
+        "frontierCode": 42.075101010101,
+        "terminalBench": 56.565656565656596,
+        "bugHunt": 63.7212643678161,
+        "vibeCode": 75.52,
+        "livebench2Overall": 78.57,
+        "gdpPdf": 28.599999999999998,
+        "automationBench": 60.167623272577266,
+        "omniscience": 64.78333333333333,
+        "hle": 47.3,
+        "tbScience": 57.619047619047606,
+        "critpt": 68.0
       },
       "costDims": {
-        "api": 13.85526094704866,
-        "plan": 64.29401037337709
+        "api": 52.98055860604439,
+        "plan": 81.59623351076407
       },
       "raw": {
-        "frontierCode": 0.419350252525253,
-        "terminalBench": 65.1515151515151,
-        "bugHunt": 77.6,
-        "vibeCode": 80.88,
-        "codeMigration": 86.875,
-        "livebench2Overall": 76.79,
-        "gdpPdf": 0.258,
-        "automationBench": 0.7176882128193995,
-        "omniscience": 30.466666666666665,
-        "hle": 0.533,
-        "tbScience": 0.533333333333333,
-        "critpt": 0.59
+        "frontierCode": 0.42075101010101,
+        "terminalBench": 56.565656565656596,
+        "bugHunt": 88.7,
+        "vibeCode": 75.52,
+        "livebench2Overall": 78.57,
+        "gdpPdf": 0.286,
+        "automationBench": 0.6016762327257726,
+        "omniscience": 29.566666666666666,
+        "hle": 0.473,
+        "tbScience": 0.576190476190476,
+        "critpt": 0.68
       },
       "coverage": {
         "pct": 100.0,
@@ -493,18 +479,18 @@
         "provisionalReasons": []
       },
       "cost": {
-        "apiUsd": 10314.721013086955,
-        "planUsd": 175.1225978452794,
+        "apiUsd": 1181.2006319706009,
+        "planUsd": 109.65471889812484,
         "fallback": null,
         "route": {
-          "id": "claude-pro-claude-sonnet-5-5-common-opus55-assumption",
-          "planLabel": "Claude Pro $20 · common Claude assumption",
-          "planFeeUsd": 20,
-          "valueMultiple": 58.9,
+          "id": "chatgpt-pro500-gpt-6.1-terra-common-gpt-assumption",
+          "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+          "planFeeUsd": 500,
+          "valueMultiple": 10.772,
           "grade": "assumption",
           "assumptionKind": "transfer",
           "evidenceLabel": "Provisional assumption",
-          "sourceModel": "Opus 5.5",
+          "sourceModel": "GPT-6.1 Sol",
           "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
           "sourceDate": "2026-10-06"
         },
@@ -515,13 +501,14 @@
           "workload-unmatched",
           "owner-named transfer (assumption)",
           "possibly-superseded",
+          "measured inside an acknowledged accounting-fault window (O91, O92)",
           "valuation basis unverified"
         ]
       },
       "grade": "measured",
       "pareto": {
         "api": false,
-        "plan": false
+        "plan": true
       },
       "frontierStatus": {
         "api": {
@@ -539,15 +526,15 @@
         "plan": null
       },
       "flags": [],
-      "tier": "Premium",
+      "tier": "Near-Budget",
       "band": {
         "api": [
-          3,
+          4,
           5
         ],
         "plan": [
-          2,
-          3
+          1,
+          2
         ]
       },
       "bandExcludesTransfer": true
@@ -571,7 +558,7 @@
       "aaFrontierIntelligenceGap": 3,
       "aaFrontierFootnote": null,
       "rank": {
-        "api": 4,
+        "api": 9,
         "plan": 3
       },
       "rankWithinWorkload": {
@@ -580,18 +567,17 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 50.13358961651326,
-        "plan": 62.39233832497032
+        "api": 49.2288104685683,
+        "plan": 61.487559177025354
       },
-      "quality": 62.673261697762456,
-      "qualityRank": 3,
+      "quality": 61.4668895005025,
+      "qualityRank": 7,
       "dims": {
         "costComposite": null,
         "frontierCode": 46.8989141414141,
         "terminalBench": 59.09090909090911,
         "bugHunt": 36.42241379310345,
         "vibeCode": 78.49,
-        "codeMigration": 81.012,
         "livebench2Overall": 83.44,
         "gdpPdf": 26.200000000000003,
         "automationBench": 69.5386812863607,
@@ -609,7 +595,6 @@
         "terminalBench": 59.09090909090911,
         "bugHunt": 50.7,
         "vibeCode": 78.49,
-        "codeMigration": 81.012,
         "livebench2Overall": 83.44,
         "gdpPdf": 0.262,
         "automationBench": 0.6953868128636069,
@@ -678,15 +663,146 @@
       "tier": "Premium",
       "band": {
         "api": [
-          3,
-          5
+          9,
+          10
         ],
         "plan": [
-          2,
-          3
+          3,
+          4
         ]
       },
       "bandExcludesTransfer": false
+    },
+    {
+      "slug": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "shortName": "Sonnet 5.5",
+      "developer": "Anthropic",
+      "aaUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+      "aaVariant": "max",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 54.7282014953324,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "left cohort",
+      "aaFrontierConfiguration": "Claude Sonnet 5.5 (max)",
+      "aaFrontierIntelligenceGap": null,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 10,
+        "plan": 4
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 48.863356172862815,
+        "plan": 61.47304352944492
+      },
+      "quality": 60.5327212481342,
+      "qualityRank": 8,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 41.9350252525253,
+        "terminalBench": 65.1515151515151,
+        "bugHunt": 55.747126436781606,
+        "vibeCode": 80.88,
+        "livebench2Overall": 76.79,
+        "gdpPdf": 25.8,
+        "automationBench": 71.76882128193995,
+        "omniscience": 65.23333333333333,
+        "hle": 53.300000000000004,
+        "tbScience": 53.3333333333333,
+        "critpt": 59.0
+      },
+      "costDims": {
+        "api": 13.85526094704866,
+        "plan": 64.29401037337709
+      },
+      "raw": {
+        "frontierCode": 0.419350252525253,
+        "terminalBench": 65.1515151515151,
+        "bugHunt": 77.6,
+        "vibeCode": 80.88,
+        "livebench2Overall": 76.79,
+        "gdpPdf": 0.258,
+        "automationBench": 0.7176882128193995,
+        "omniscience": 30.466666666666665,
+        "hle": 0.533,
+        "tbScience": 0.533333333333333,
+        "critpt": 0.59
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 10314.721013086955,
+        "planUsd": 175.1225978452794,
+        "fallback": null,
+        "route": {
+          "id": "claude-pro-claude-sonnet-5-5-common-opus55-assumption",
+          "planLabel": "Claude Pro $20 · common Claude assumption",
+          "planFeeUsd": 20,
+          "valueMultiple": 58.9,
+          "grade": "assumption",
+          "assumptionKind": "transfer",
+          "evidenceLabel": "Provisional assumption",
+          "sourceModel": "Opus 5.5",
+          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+          "sourceDate": "2026-10-06"
+        },
+        "subset": false,
+        "partialComponents": [],
+        "workload": "2774ca1a24867d8c",
+        "planFlags": [
+          "workload-unmatched",
+          "owner-named transfer (assumption)",
+          "possibly-superseded",
+          "valuation basis unverified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": false,
+        "plan": false
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "disproved",
+          "possible": "disproved"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": "Premium",
+      "band": {
+        "api": [
+          9,
+          10
+        ],
+        "plan": [
+          3,
+          4
+        ]
+      },
+      "bandExcludesTransfer": true
     },
     {
       "slug": "gpt-6-astra",
@@ -707,8 +823,8 @@
       "aaFrontierIntelligenceGap": null,
       "aaFrontierFootnote": null,
       "rank": {
-        "api": 2,
-        "plan": 4
+        "api": 6,
+        "plan": 5
       },
       "rankWithinWorkload": {
         "api": null,
@@ -716,18 +832,17 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 53.717361703512125,
-        "plan": 55.04997081756751
+        "api": 53.017773047991405,
+        "plan": 54.35038216204679
       },
-      "quality": 64.86068032044759,
-      "qualityRank": 1,
+      "quality": 63.92789544641996,
+      "qualityRank": 5,
       "dims": {
         "costComposite": null,
         "frontierCode": 42.374797979798004,
         "terminalBench": 59.09090909090911,
         "bugHunt": 71.83908045977012,
         "vibeCode": 77.535,
-        "codeMigration": 80.579,
         "livebench2Overall": 84.25,
         "gdpPdf": 31.0,
         "automationBench": 68.49174806688876,
@@ -745,7 +860,6 @@
         "terminalBench": 59.09090909090911,
         "bugHunt": 100,
         "vibeCode": 77.535,
-        "codeMigration": 80.579,
         "livebench2Overall": 84.25,
         "gdpPdf": 0.31,
         "automationBench": 0.6849174806688876,
@@ -788,21 +902,21 @@
       },
       "grade": "measured",
       "pareto": {
-        "api": true,
+        "api": false,
         "plan": true
       },
       "frontierStatus": {
         "api": {
-          "definite": "certified",
-          "possible": "certified"
+          "definite": "disproved",
+          "possible": "disproved"
         },
         "plan": null
       },
       "scenario": {
         "api": {
           "top1": 0.0,
-          "top3": 1.0,
-          "frontier": 1.0
+          "top3": 0.0,
+          "frontier": 0.0
         },
         "plan": {
           "top1": 0.0,
@@ -814,12 +928,12 @@
       "tier": "Expensive",
       "band": {
         "api": [
-          2,
-          2
+          6,
+          8
         ],
         "plan": [
-          4,
-          5
+          5,
+          7
         ]
       },
       "bandExcludesTransfer": false
@@ -843,8 +957,8 @@
       "aaFrontierIntelligenceGap": null,
       "aaFrontierFootnote": null,
       "rank": {
-        "api": 3,
-        "plan": 5
+        "api": 8,
+        "plan": 6
       },
       "rankWithinWorkload": {
         "api": null,
@@ -852,18 +966,17 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 50.587693883372665,
-        "plan": 53.71633722656408
+        "api": 50.14177026979435,
+        "plan": 53.27041361298576
       },
-      "quality": 38.28844963541877,
-      "qualityRank": 5,
+      "quality": 37.693884817314355,
+      "qualityRank": 10,
       "dims": {
         "costComposite": null,
         "frontierCode": 25.1747727272727,
         "terminalBench": 12.6262626262626,
         "bugHunt": 29.45402298850575,
         "vibeCode": 65.315,
-        "codeMigration": 46.669,
         "livebench2Overall": 60.42,
         "gdpPdf": 22.8,
         "automationBench": 53.16814034483175,
@@ -881,7 +994,6 @@
         "terminalBench": 12.6262626262626,
         "bugHunt": 41.0,
         "vibeCode": 65.315,
-        "codeMigration": 46.669,
         "livebench2Overall": 60.42,
         "gdpPdf": 0.228,
         "automationBench": 0.5316814034483175,
@@ -939,7 +1051,7 @@
       "scenario": {
         "api": {
           "top1": 0.0,
-          "top3": 1.0,
+          "top3": 0.0,
           "frontier": 1.0
         },
         "plan": null
@@ -948,15 +1060,503 @@
       "tier": "Budget",
       "band": {
         "api": [
-          3,
-          5
+          6,
+          8
         ],
         "plan": [
-          4,
-          5
+          5,
+          7
         ]
       },
       "bandExcludesTransfer": true
+    },
+    {
+      "slug": "gpt-6-2-astra",
+      "name": "GPT-6.2 Astra (max)",
+      "shortName": "GPT-6.2 Astra (max)",
+      "developer": "OpenAI",
+      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+      "aaVariant": "max",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 62.189304109902,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "frontier",
+      "aaFrontierConfiguration": "GPT-6.2 Astra (max)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 3,
+        "plan": 7
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 58.75033700331325,
+        "plan": 51.74197906011735
+      },
+      "quality": 68.9893054134898,
+      "qualityRank": 1,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 45.3801767676768,
+        "terminalBench": 64.6464646464647,
+        "bugHunt": 88.14655172413794,
+        "vibeCode": 78.567,
+        "livebench2Overall": 84.87,
+        "gdpPdf": 29.799999999999997,
+        "automationBench": 77.24838304241672,
+        "omniscience": 75.0,
+        "hle": 72.2,
+        "tbScience": 78.0952380952381,
+        "critpt": 71.5
+      },
+      "costDims": {
+        "api": 28.03343177278359,
+        "plan": 0.0
+      },
+      "raw": {
+        "frontierCode": 0.453801767676768,
+        "terminalBench": 64.6464646464647,
+        "bugHunt": 122.7,
+        "vibeCode": 78.567,
+        "livebench2Overall": 84.87,
+        "gdpPdf": 0.298,
+        "automationBench": 0.7724838304241671,
+        "omniscience": 50,
+        "hle": 0.722,
+        "tbScience": 0.780952380952381,
+        "critpt": 0.715
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 4703.387123478778,
+        "planUsd": 4703.387123478778,
+        "fallback": "api",
+        "route": null,
+        "subset": false,
+        "partialComponents": [],
+        "workload": "2774ca1a24867d8c",
+        "planFlags": [
+          "API-cost fallback: no admitted Plan route",
+          "cross-estimand ordering not identified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": true,
+        "plan": true
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "certified",
+          "possible": "certified"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 1.0,
+          "frontier": 1.0
+        },
+        "plan": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 1.0
+        }
+      },
+      "flags": [],
+      "tier": "Expensive",
+      "band": {
+        "api": [
+          1,
+          3
+        ],
+        "plan": [
+          5,
+          7
+        ]
+      },
+      "bandExcludesTransfer": false
+    },
+    {
+      "slug": "gemini-4-neon",
+      "name": "Gemini 4 Neon (xhigh)",
+      "shortName": "Gem 4 Neon (xhigh)",
+      "developer": "Google DeepMind",
+      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-neon",
+      "aaVariant": "xhigh",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 61.5497642907825,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "near",
+      "aaFrontierConfiguration": "Gemini 4 Neon (xhigh)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 5,
+        "plan": 8
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 56.30434499621512,
+        "plan": 50.91187640991689
+      },
+      "quality": 67.88250187988919,
+      "qualityRank": 2,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 44.4105303030303,
+        "terminalBench": 65.1515151515151,
+        "bugHunt": 73.99425287356323,
+        "vibeCode": 80.228,
+        "livebench2Overall": 87.44,
+        "gdpPdf": 28.000000000000004,
+        "automationBench": 79.33804374911678,
+        "omniscience": 77.38333333333333,
+        "hle": 71.3,
+        "tbScience": 70.0,
+        "critpt": 60.5
+      },
+      "costDims": {
+        "api": 21.56987434519293,
+        "plan": 0.0
+      },
+      "raw": {
+        "frontierCode": 0.444105303030303,
+        "terminalBench": 65.1515151515151,
+        "bugHunt": 103,
+        "vibeCode": 80.228,
+        "livebench2Overall": 87.44,
+        "gdpPdf": 0.28,
+        "automationBench": 0.7933804374911678,
+        "omniscience": 54.766666666666666,
+        "hle": 0.713,
+        "tbScience": 0.7,
+        "critpt": 0.605
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 6728.022472739971,
+        "planUsd": 6728.022472739971,
+        "fallback": "api",
+        "route": null,
+        "subset": false,
+        "partialComponents": [],
+        "workload": "2774ca1a24867d8c",
+        "planFlags": [
+          "API-cost fallback: no admitted Plan route",
+          "cross-estimand ordering not identified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": false,
+        "plan": false
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "disproved",
+          "possible": "disproved"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        },
+        "plan": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        }
+      },
+      "flags": [],
+      "tier": "Expensive",
+      "band": {
+        "api": [
+          4,
+          5
+        ],
+        "plan": [
+          8,
+          10
+        ]
+      },
+      "bandExcludesTransfer": false
+    },
+    {
+      "slug": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "shortName": "Gem 4 Carbon",
+      "developer": "Google DeepMind",
+      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-carbon",
+      "aaVariant": "high",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 60.1267489305361,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "near",
+      "aaFrontierConfiguration": "Gemini 4 Carbon (high)",
+      "aaFrontierIntelligenceGap": 2,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 7,
+        "plan": 9
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 52.831188680170435,
+        "plan": 48.679336311954984
+      },
+      "quality": 64.90578174927332,
+      "qualityRank": 3,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 40.560606060606105,
+        "terminalBench": 66.1616161616162,
+        "bugHunt": 59.12356321839081,
+        "vibeCode": 75.772,
+        "livebench2Overall": 83.33,
+        "gdpPdf": 28.4,
+        "automationBench": 77.81660572624064,
+        "omniscience": 76.75,
+        "hle": 69.1,
+        "tbScience": 64.7619047619048,
+        "critpt": 69.0
+      },
+      "costDims": {
+        "api": 16.607409472861807,
+        "plan": 0.0
+      },
+      "raw": {
+        "frontierCode": 0.405606060606061,
+        "terminalBench": 66.1616161616162,
+        "bugHunt": 82.3,
+        "vibeCode": 75.772,
+        "livebench2Overall": 83.33,
+        "gdpPdf": 0.284,
+        "automationBench": 0.7781660572624064,
+        "omniscience": 53.5,
+        "hle": 0.691,
+        "tbScience": 0.647619047619048,
+        "critpt": 0.69
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 8856.381725810556,
+        "planUsd": 8856.381725810556,
+        "fallback": "api",
+        "route": null,
+        "subset": false,
+        "partialComponents": [],
+        "workload": "2774ca1a24867d8c",
+        "planFlags": [
+          "API-cost fallback: no admitted Plan route",
+          "cross-estimand ordering not identified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": false,
+        "plan": false
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "disproved",
+          "possible": "disproved"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        },
+        "plan": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        }
+      },
+      "flags": [],
+      "tier": "Expensive",
+      "band": {
+        "api": [
+          6,
+          8
+        ],
+        "plan": [
+          8,
+          10
+        ]
+      },
+      "bandExcludesTransfer": false
+    },
+    {
+      "slug": "gpt-6-2-sol",
+      "name": "GPT-6.2 Sol (max)",
+      "shortName": "GPT-6.2 Sol (max)",
+      "developer": "OpenAI",
+      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+      "aaVariant": "max",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 57.2576209885477,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "frontier",
+      "aaFrontierConfiguration": "GPT-6.2 Sol (max)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 1,
+        "plan": 10
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 61.704014457948645,
+        "plan": 48.45355611324092
+      },
+      "quality": 64.60474148432122,
+      "qualityRank": 4,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 44.3797727272727,
+        "terminalBench": 60.1010101010101,
+        "bugHunt": 79.52586206896552,
+        "vibeCode": 79.483,
+        "livebench2Overall": 80.31,
+        "gdpPdf": 30.0,
+        "automationBench": 71.27833267998683,
+        "omniscience": 70.18333333333334,
+        "hle": 64.0,
+        "tbScience": 67.6190476190476,
+        "critpt": 62.5
+      },
+      "costDims": {
+        "api": 53.00183337883089,
+        "plan": 0.0
+      },
+      "raw": {
+        "frontierCode": 0.443797727272727,
+        "terminalBench": 60.1010101010101,
+        "bugHunt": 110.7,
+        "vibeCode": 79.483,
+        "livebench2Overall": 80.31,
+        "gdpPdf": 0.3,
+        "automationBench": 0.7127833267998683,
+        "omniscience": 40.36666666666667,
+        "hle": 0.64,
+        "tbScience": 0.676190476190476,
+        "critpt": 0.625
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 1179.8095838206784,
+        "planUsd": 1179.8095838206784,
+        "fallback": "api",
+        "route": null,
+        "subset": false,
+        "partialComponents": [],
+        "workload": "2774ca1a24867d8c",
+        "planFlags": [
+          "API-cost fallback: no admitted Plan route",
+          "cross-estimand ordering not identified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": true,
+        "plan": true
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "certified",
+          "possible": "certified"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 1.0,
+          "top3": 1.0,
+          "frontier": 1.0
+        },
+        "plan": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 1.0
+        }
+      },
+      "flags": [],
+      "tier": "Expensive",
+      "band": {
+        "api": [
+          1,
+          3
+        ],
+        "plan": [
+          8,
+          10
+        ]
+      },
+      "bandExcludesTransfer": false
     },
     {
       "slug": "claude-fable-5-2-high",
@@ -994,7 +1594,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -1012,7 +1611,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -1029,7 +1627,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -1081,7 +1678,7 @@
       "aaVariant": "max",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 64.7656159586463,
@@ -1108,7 +1705,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -1126,7 +1722,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -1143,7 +1738,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -1195,7 +1789,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals); AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals); AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 62.2167392403357,
@@ -1222,7 +1816,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -1240,7 +1833,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -1257,7 +1849,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -1309,7 +1900,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 29.9753255687531,
@@ -1336,7 +1927,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -1354,7 +1944,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -1371,7 +1960,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -1423,7 +2011,7 @@
       "aaVariant": "low",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 18.6180055310996,
@@ -1450,7 +2038,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -1468,7 +2055,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -1485,7 +2071,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -1537,7 +2122,7 @@
       "aaVariant": "medium",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 24.6013254343023,
@@ -1564,7 +2149,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -1582,7 +2166,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -1599,7 +2182,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -1651,7 +2233,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 34.5882708981578,
@@ -1678,7 +2260,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -1696,7 +2277,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -1713,7 +2293,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -1765,7 +2344,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 51.7854907722244,
@@ -1792,7 +2371,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -1810,7 +2388,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -1827,7 +2404,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -1879,7 +2455,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 57.5154105625052,
@@ -1906,7 +2482,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -1924,7 +2499,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -1941,7 +2515,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -1993,7 +2566,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 54.900343373011,
@@ -2020,7 +2593,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -2038,7 +2610,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -2055,7 +2626,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -2107,7 +2677,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 55.3562519074731,
@@ -2134,7 +2704,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -2152,7 +2721,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -2169,7 +2737,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -2221,7 +2788,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 21.4795221369633,
@@ -2248,7 +2815,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -2266,7 +2832,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -2283,7 +2848,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -2335,7 +2899,7 @@
       "aaVariant": "low",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 9.66610812336462,
@@ -2362,7 +2926,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -2380,7 +2943,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -2397,7 +2959,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -2449,7 +3010,7 @@
       "aaVariant": "medium",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 18.4542156192416,
@@ -2476,7 +3037,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -2494,7 +3054,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -2511,7 +3070,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -2563,7 +3121,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 23.4508728089378,
@@ -2590,7 +3148,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -2608,7 +3165,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -2625,7 +3181,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -2677,7 +3232,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 50.2786181431485,
@@ -2704,7 +3259,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -2722,7 +3276,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -2739,7 +3292,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -2791,7 +3343,7 @@
       "aaVariant": "low",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 34.8029244314559,
@@ -2818,7 +3370,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -2836,7 +3387,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -2853,7 +3403,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -2905,7 +3454,7 @@
       "aaVariant": "medium",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 46.3468797067114,
@@ -2932,7 +3481,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -2950,7 +3498,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -2967,7 +3514,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -3019,7 +3565,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 52.407714202786,
@@ -3046,7 +3592,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -3064,7 +3609,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -3081,7 +3625,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -3133,7 +3676,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 42.5354609722664,
@@ -3160,7 +3703,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -3178,7 +3720,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -3195,7 +3736,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -3247,7 +3787,7 @@
       "aaVariant": "low",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 29.4169280792131,
@@ -3274,7 +3814,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -3292,7 +3831,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -3309,121 +3847,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
-          "LiveBench 2.0 Overall",
-          "GDP.pdf (AA)",
-          "AutomationBench-AA",
-          "AA-Omniscience v1.1",
-          "HLE-Diamond",
-          "Terminal-Bench-Science 0.1",
-          "CritPt v2 (hard subset)"
-        ],
-        "provisional": null,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": null,
-        "planUsd": null,
-        "fallback": null,
-        "route": null,
-        "subset": null,
-        "partialComponents": [],
-        "workload": null,
-        "planFlags": []
-      },
-      "grade": "missing",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": null,
-        "plan": null
-      },
-      "scenario": {
-        "api": null,
-        "plan": null
-      },
-      "flags": [],
-      "tier": null,
-      "band": {
-        "api": null,
-        "plan": null
-      },
-      "bandExcludesTransfer": false
-    },
-    {
-      "slug": "gpt-6-1-terra",
-      "name": "GPT-6.1 Terra (max)",
-      "shortName": "GPT-6.1 Terra (max)",
-      "developer": "OpenAI",
-      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-1-terra",
-      "aaVariant": "max",
-      "rankingEligible": false,
-      "exclusionReasons": [
-        "Not in the max-effort ranking: no Code Migration v1.1 (Vals); ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
-      ],
-      "intelligenceIndex": {
-        "value": 51.3907865344692,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "left cohort",
-      "aaFrontierConfiguration": "GPT-6.1 Terra (max)",
-      "aaFrontierIntelligenceGap": null,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": null,
-        "plan": null
-      },
-      "overall": {
-        "api": null,
-        "plan": null
-      },
-      "quality": null,
-      "qualityRank": null,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "vibeCode": null,
-        "codeMigration": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "costDims": {
-        "api": null,
-        "plan": null
-      },
-      "raw": {
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "vibeCode": null,
-        "codeMigration": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "coverage": {
-        "pct": 0.0,
-        "costAvailable": false,
-        "missing": [
-          "FrontierCode 2.0",
-          "Terminal-Bench 4.1 (AA run)",
-          "Bug Hunt Bench",
-          "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -3475,7 +3898,7 @@
       "aaVariant": "medium",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 38.1147026172924,
@@ -3502,7 +3925,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -3520,7 +3942,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -3537,7 +3958,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -3589,7 +4009,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 45.250051789066,
@@ -3616,7 +4036,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -3634,7 +4053,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -3651,7 +4069,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -3703,7 +4120,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 60.2902482358449,
@@ -3730,7 +4147,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -3748,7 +4164,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -3765,121 +4180,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
-          "LiveBench 2.0 Overall",
-          "GDP.pdf (AA)",
-          "AutomationBench-AA",
-          "AA-Omniscience v1.1",
-          "HLE-Diamond",
-          "Terminal-Bench-Science 0.1",
-          "CritPt v2 (hard subset)"
-        ],
-        "provisional": null,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": null,
-        "planUsd": null,
-        "fallback": null,
-        "route": null,
-        "subset": null,
-        "partialComponents": [],
-        "workload": null,
-        "planFlags": []
-      },
-      "grade": "missing",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": null,
-        "plan": null
-      },
-      "scenario": {
-        "api": null,
-        "plan": null
-      },
-      "flags": [],
-      "tier": null,
-      "band": {
-        "api": null,
-        "plan": null
-      },
-      "bandExcludesTransfer": false
-    },
-    {
-      "slug": "gpt-6-2-astra",
-      "name": "GPT-6.2 Astra (max)",
-      "shortName": "GPT-6.2 Astra (max)",
-      "developer": "OpenAI",
-      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-astra",
-      "aaVariant": "max",
-      "rankingEligible": false,
-      "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Code Migration v1.1 (Vals); AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
-      ],
-      "intelligenceIndex": {
-        "value": 62.189304109902,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "frontier",
-      "aaFrontierConfiguration": "GPT-6.2 Astra (max)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": null,
-        "plan": null
-      },
-      "overall": {
-        "api": null,
-        "plan": null
-      },
-      "quality": null,
-      "qualityRank": null,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "vibeCode": null,
-        "codeMigration": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "costDims": {
-        "api": null,
-        "plan": null
-      },
-      "raw": {
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "vibeCode": null,
-        "codeMigration": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "coverage": {
-        "pct": 0.0,
-        "costAvailable": false,
-        "missing": [
-          "FrontierCode 2.0",
-          "Terminal-Bench 4.1 (AA run)",
-          "Bug Hunt Bench",
-          "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -3931,7 +4231,7 @@
       "aaVariant": "medium",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 57.0491302643707,
@@ -3958,7 +4258,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -3976,7 +4275,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -3993,7 +4291,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -4045,7 +4342,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 61.762252739159,
@@ -4072,7 +4369,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -4090,7 +4386,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -4107,7 +4402,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -4159,7 +4453,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 54.8393607736891,
@@ -4186,7 +4480,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -4204,7 +4497,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -4221,7 +4513,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -4273,7 +4564,7 @@
       "aaVariant": "low",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 40.552508943285,
@@ -4300,7 +4591,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -4318,7 +4608,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -4335,121 +4624,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
-          "LiveBench 2.0 Overall",
-          "GDP.pdf (AA)",
-          "AutomationBench-AA",
-          "AA-Omniscience v1.1",
-          "HLE-Diamond",
-          "Terminal-Bench-Science 0.1",
-          "CritPt v2 (hard subset)"
-        ],
-        "provisional": null,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": null,
-        "planUsd": null,
-        "fallback": null,
-        "route": null,
-        "subset": null,
-        "partialComponents": [],
-        "workload": null,
-        "planFlags": []
-      },
-      "grade": "missing",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": null,
-        "plan": null
-      },
-      "scenario": {
-        "api": null,
-        "plan": null
-      },
-      "flags": [],
-      "tier": null,
-      "band": {
-        "api": null,
-        "plan": null
-      },
-      "bandExcludesTransfer": false
-    },
-    {
-      "slug": "gpt-6-2-sol",
-      "name": "GPT-6.2 Sol (max)",
-      "shortName": "GPT-6.2 Sol (max)",
-      "developer": "OpenAI",
-      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-sol",
-      "aaVariant": "max",
-      "rankingEligible": false,
-      "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Code Migration v1.1 (Vals); AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
-      ],
-      "intelligenceIndex": {
-        "value": 57.2576209885477,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "frontier",
-      "aaFrontierConfiguration": "GPT-6.2 Sol (max)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": null,
-        "plan": null
-      },
-      "overall": {
-        "api": null,
-        "plan": null
-      },
-      "quality": null,
-      "qualityRank": null,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "vibeCode": null,
-        "codeMigration": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "costDims": {
-        "api": null,
-        "plan": null
-      },
-      "raw": {
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "vibeCode": null,
-        "codeMigration": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "coverage": {
-        "pct": 0.0,
-        "costAvailable": false,
-        "missing": [
-          "FrontierCode 2.0",
-          "Terminal-Bench 4.1 (AA run)",
-          "Bug Hunt Bench",
-          "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -4501,7 +4675,7 @@
       "aaVariant": "medium",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 52.4252053351351,
@@ -4528,7 +4702,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -4546,7 +4719,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -4563,7 +4735,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -4615,7 +4786,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 55.6340966236337,
@@ -4642,7 +4813,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -4660,7 +4830,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -4677,121 +4846,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
-          "LiveBench 2.0 Overall",
-          "GDP.pdf (AA)",
-          "AutomationBench-AA",
-          "AA-Omniscience v1.1",
-          "HLE-Diamond",
-          "Terminal-Bench-Science 0.1",
-          "CritPt v2 (hard subset)"
-        ],
-        "provisional": null,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": null,
-        "planUsd": null,
-        "fallback": null,
-        "route": null,
-        "subset": null,
-        "partialComponents": [],
-        "workload": null,
-        "planFlags": []
-      },
-      "grade": "missing",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": null,
-        "plan": null
-      },
-      "scenario": {
-        "api": null,
-        "plan": null
-      },
-      "flags": [],
-      "tier": null,
-      "band": {
-        "api": null,
-        "plan": null
-      },
-      "bandExcludesTransfer": false
-    },
-    {
-      "slug": "gemini-4-carbon",
-      "name": "Gemini 4 Carbon",
-      "shortName": "Gem 4 Carbon",
-      "developer": "Google DeepMind",
-      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-carbon",
-      "aaVariant": "high",
-      "rankingEligible": false,
-      "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Code Migration v1.1 (Vals); AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
-      ],
-      "intelligenceIndex": {
-        "value": 60.1267489305361,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "near",
-      "aaFrontierConfiguration": "Gemini 4 Carbon (high)",
-      "aaFrontierIntelligenceGap": 2,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": null,
-        "plan": null
-      },
-      "overall": {
-        "api": null,
-        "plan": null
-      },
-      "quality": null,
-      "qualityRank": null,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "vibeCode": null,
-        "codeMigration": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "costDims": {
-        "api": null,
-        "plan": null
-      },
-      "raw": {
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "vibeCode": null,
-        "codeMigration": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "coverage": {
-        "pct": 0.0,
-        "costAvailable": false,
-        "missing": [
-          "FrontierCode 2.0",
-          "Terminal-Bench 4.1 (AA run)",
-          "Bug Hunt Bench",
-          "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -4843,7 +4897,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 59.8209643895434,
@@ -4870,7 +4924,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -4888,7 +4941,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -4905,7 +4957,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -4957,7 +5008,7 @@
       "aaVariant": "medium",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 54.91279955124,
@@ -4984,7 +5035,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -5002,7 +5052,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -5019,121 +5068,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
-          "LiveBench 2.0 Overall",
-          "GDP.pdf (AA)",
-          "AutomationBench-AA",
-          "AA-Omniscience v1.1",
-          "HLE-Diamond",
-          "Terminal-Bench-Science 0.1",
-          "CritPt v2 (hard subset)"
-        ],
-        "provisional": null,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": null,
-        "planUsd": null,
-        "fallback": null,
-        "route": null,
-        "subset": null,
-        "partialComponents": [],
-        "workload": null,
-        "planFlags": []
-      },
-      "grade": "missing",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": null,
-        "plan": null
-      },
-      "scenario": {
-        "api": null,
-        "plan": null
-      },
-      "flags": [],
-      "tier": null,
-      "band": {
-        "api": null,
-        "plan": null
-      },
-      "bandExcludesTransfer": false
-    },
-    {
-      "slug": "gemini-4-neon",
-      "name": "Gemini 4 Neon (xhigh)",
-      "shortName": "Gem 4 Neon (xhigh)",
-      "developer": "Google DeepMind",
-      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-neon",
-      "aaVariant": "xhigh",
-      "rankingEligible": false,
-      "exclusionReasons": [
-        "Not in the max-effort ranking: no Code Migration v1.1 (Vals); ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
-      ],
-      "intelligenceIndex": {
-        "value": 61.5497642907825,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "near",
-      "aaFrontierConfiguration": "Gemini 4 Neon (xhigh)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": null,
-        "plan": null
-      },
-      "overall": {
-        "api": null,
-        "plan": null
-      },
-      "quality": null,
-      "qualityRank": null,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "vibeCode": null,
-        "codeMigration": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "costDims": {
-        "api": null,
-        "plan": null
-      },
-      "raw": {
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "vibeCode": null,
-        "codeMigration": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "coverage": {
-        "pct": 0.0,
-        "costAvailable": false,
-        "missing": [
-          "FrontierCode 2.0",
-          "Terminal-Bench 4.1 (AA run)",
-          "Bug Hunt Bench",
-          "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -5212,7 +5146,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -5230,7 +5163,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -5247,7 +5179,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -5299,7 +5230,7 @@
       "aaVariant": "max",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench"
       ],
       "intelligenceIndex": {
         "value": 36.0920058571983,
@@ -5326,7 +5257,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -5344,7 +5274,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -5361,7 +5290,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -5413,7 +5341,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench, AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench, AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 34.1654659114838,
@@ -5440,7 +5368,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -5458,7 +5385,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -5475,7 +5401,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -5539,7 +5464,7 @@
       "aaFrontierIntelligenceGap": 2,
       "aaFrontierFootnote": null,
       "rank": {
-        "api": 1,
+        "api": 2,
         "plan": 1
       },
       "rankWithinWorkload": {
@@ -5548,18 +5473,17 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 59.77583283934378,
-        "plan": 66.00726974161209
+        "api": 59.175050004239864,
+        "plan": 65.40648690650818
       },
-      "quality": 63.21564042512522,
-      "qualityRank": 2,
+      "quality": 62.414596644986666,
+      "qualityRank": 6,
       "dims": {
         "costComposite": null,
         "frontierCode": 40.6262878787879,
         "terminalBench": 56.565656565656596,
         "bugHunt": 78.73563218390805,
         "vibeCode": 75.101,
-        "codeMigration": 77.324,
         "livebench2Overall": 81.17,
         "gdpPdf": 31.0,
         "automationBench": 64.86844882398171,
@@ -5577,7 +5501,6 @@
         "terminalBench": 56.565656565656596,
         "bugHunt": 109.6,
         "vibeCode": 75.101,
-        "codeMigration": 77.324,
         "livebench2Overall": 81.17,
         "gdpPdf": 0.31,
         "automationBench": 0.6486844882398171,
@@ -5621,21 +5544,21 @@
       },
       "grade": "measured",
       "pareto": {
-        "api": true,
+        "api": false,
         "plan": true
       },
       "frontierStatus": {
         "api": {
-          "definite": "certified",
-          "possible": "certified"
+          "definite": "disproved",
+          "possible": "disproved"
         },
         "plan": null
       },
       "scenario": {
         "api": {
-          "top1": 1.0,
+          "top1": 0.0,
           "top3": 1.0,
-          "frontier": 1.0
+          "frontier": 0.0
         },
         "plan": {
           "top1": 1.0,
@@ -5648,11 +5571,11 @@
       "band": {
         "api": [
           1,
-          1
+          3
         ],
         "plan": [
           1,
-          1
+          2
         ]
       },
       "bandExcludesTransfer": false,
@@ -5665,25 +5588,25 @@
       }
     },
     {
-      "slug": "claude-sonnet-5-5",
-      "name": "Claude Sonnet 5.5 · Claude Pro",
-      "shortName": "Sonnet 5.5",
-      "developer": "Anthropic",
-      "aaUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+      "slug": "gpt-6-1-terra",
+      "name": "GPT-6.1 Terra (max) · ChatGPT Pro 500",
+      "shortName": "GPT-6.1 Terra (max)",
+      "developer": "OpenAI",
+      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-1-terra",
       "aaVariant": "max",
       "rankingEligible": true,
       "exclusionReasons": [],
       "intelligenceIndex": {
-        "value": 54.7282014953324,
+        "value": 51.3907865344692,
         "status": "measured"
       },
       "speed": null,
       "aaFrontierTier": "left cohort",
-      "aaFrontierConfiguration": "Claude Sonnet 5.5 (max)",
+      "aaFrontierConfiguration": "GPT-6.1 Terra (max)",
       "aaFrontierIntelligenceGap": null,
       "aaFrontierFootnote": null,
       "rank": {
-        "api": 5,
+        "api": 4,
         "plan": 2
       },
       "rankWithinWorkload": {
@@ -5692,43 +5615,41 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 49.982798625405486,
-        "plan": 62.59248598198759
+        "api": 57.534201938547234,
+        "plan": 64.68812066472715
       },
-      "quality": 62.025311184857756,
-      "qualityRank": 4,
+      "quality": 59.052083049381515,
+      "qualityRank": 9,
       "dims": {
         "costComposite": null,
-        "frontierCode": 41.9350252525253,
-        "terminalBench": 65.1515151515151,
-        "bugHunt": 55.747126436781606,
-        "vibeCode": 80.88,
-        "codeMigration": 86.875,
-        "livebench2Overall": 76.79,
-        "gdpPdf": 25.8,
-        "automationBench": 71.76882128193995,
-        "omniscience": 65.23333333333333,
-        "hle": 53.300000000000004,
-        "tbScience": 53.3333333333333,
-        "critpt": 59.0
+        "frontierCode": 42.075101010101,
+        "terminalBench": 56.565656565656596,
+        "bugHunt": 63.7212643678161,
+        "vibeCode": 75.52,
+        "livebench2Overall": 78.57,
+        "gdpPdf": 28.599999999999998,
+        "automationBench": 60.167623272577266,
+        "omniscience": 64.78333333333333,
+        "hle": 47.3,
+        "tbScience": 57.619047619047606,
+        "critpt": 68.0
       },
       "costDims": {
-        "api": 13.85526094704866,
-        "plan": 64.29401037337709
+        "api": 52.98055860604439,
+        "plan": 81.59623351076407
       },
       "raw": {
-        "frontierCode": 0.419350252525253,
-        "terminalBench": 65.1515151515151,
-        "bugHunt": 77.6,
-        "vibeCode": 80.88,
-        "codeMigration": 86.875,
-        "livebench2Overall": 76.79,
-        "gdpPdf": 0.258,
-        "automationBench": 0.7176882128193995,
-        "omniscience": 30.466666666666665,
-        "hle": 0.533,
-        "tbScience": 0.533333333333333,
-        "critpt": 0.59
+        "frontierCode": 0.42075101010101,
+        "terminalBench": 56.565656565656596,
+        "bugHunt": 88.7,
+        "vibeCode": 75.52,
+        "livebench2Overall": 78.57,
+        "gdpPdf": 0.286,
+        "automationBench": 0.6016762327257726,
+        "omniscience": 29.566666666666666,
+        "hle": 0.473,
+        "tbScience": 0.576190476190476,
+        "critpt": 0.68
       },
       "coverage": {
         "pct": 100.0,
@@ -5738,18 +5659,18 @@
         "provisionalReasons": []
       },
       "cost": {
-        "apiUsd": 10314.721013086955,
-        "planUsd": 175.1225978452794,
+        "apiUsd": 1181.2006319706009,
+        "planUsd": 109.65471889812484,
         "fallback": null,
         "route": {
-          "id": "claude-pro-claude-sonnet-5-5-common-opus55-assumption",
-          "planLabel": "Claude Pro $20 · common Claude assumption",
-          "planFeeUsd": 20,
-          "valueMultiple": 58.9,
+          "id": "chatgpt-pro500-gpt-6.1-terra-common-gpt-assumption",
+          "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+          "planFeeUsd": 500,
+          "valueMultiple": 10.772,
           "grade": "assumption",
           "assumptionKind": "transfer",
           "evidenceLabel": "Provisional assumption",
-          "sourceModel": "Opus 5.5",
+          "sourceModel": "GPT-6.1 Sol",
           "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
           "sourceDate": "2026-10-06"
         },
@@ -5760,13 +5681,14 @@
           "workload-unmatched",
           "owner-named transfer (assumption)",
           "possibly-superseded",
+          "measured inside an acknowledged accounting-fault window (O91, O92)",
           "valuation basis unverified"
         ]
       },
       "grade": "measured",
       "pareto": {
         "api": false,
-        "plan": false
+        "plan": true
       },
       "frontierStatus": {
         "api": {
@@ -5784,23 +5706,23 @@
         "plan": null
       },
       "flags": [],
-      "tier": "Premium",
+      "tier": "Near-Budget",
       "band": {
         "api": [
-          3,
+          4,
           5
         ],
         "plan": [
-          2,
-          3
+          1,
+          2
         ]
       },
       "bandExcludesTransfer": true,
-      "key": "claude-sonnet-5-5--claude-pro",
+      "key": "gpt-6-1-terra--chatgpt-pro-500",
       "planRow": {
-        "plan": "Claude Pro",
-        "routeId": "claude-pro-claude-sonnet-5-5-common-opus55-assumption",
-        "multiple": 58.9,
+        "plan": "ChatGPT Pro 500",
+        "routeId": "chatgpt-pro500-gpt-6.1-terra-common-gpt-assumption",
+        "multiple": 10.772,
         "representative": true
       }
     },
@@ -5823,7 +5745,7 @@
       "aaFrontierIntelligenceGap": 3,
       "aaFrontierFootnote": null,
       "rank": {
-        "api": 4,
+        "api": 9,
         "plan": 3
       },
       "rankWithinWorkload": {
@@ -5832,18 +5754,17 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 50.13358961651326,
-        "plan": 62.39233832497032
+        "api": 49.2288104685683,
+        "plan": 61.487559177025354
       },
-      "quality": 62.673261697762456,
-      "qualityRank": 3,
+      "quality": 61.4668895005025,
+      "qualityRank": 7,
       "dims": {
         "costComposite": null,
         "frontierCode": 46.8989141414141,
         "terminalBench": 59.09090909090911,
         "bugHunt": 36.42241379310345,
         "vibeCode": 78.49,
-        "codeMigration": 81.012,
         "livebench2Overall": 83.44,
         "gdpPdf": 26.200000000000003,
         "automationBench": 69.5386812863607,
@@ -5861,7 +5782,6 @@
         "terminalBench": 59.09090909090911,
         "bugHunt": 50.7,
         "vibeCode": 78.49,
-        "codeMigration": 81.012,
         "livebench2Overall": 83.44,
         "gdpPdf": 0.262,
         "automationBench": 0.6953868128636069,
@@ -5930,12 +5850,12 @@
       "tier": "Premium",
       "band": {
         "api": [
-          3,
-          5
+          9,
+          10
         ],
         "plan": [
-          2,
-          3
+          3,
+          4
         ]
       },
       "bandExcludesTransfer": false,
@@ -5943,6 +5863,144 @@
       "planRow": {
         "plan": "Claude Pro",
         "routeId": "claude-pro-opus55-semianalysis",
+        "multiple": 58.9,
+        "representative": true
+      }
+    },
+    {
+      "slug": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5 · Claude Pro",
+      "shortName": "Sonnet 5.5",
+      "developer": "Anthropic",
+      "aaUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+      "aaVariant": "max",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 54.7282014953324,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "left cohort",
+      "aaFrontierConfiguration": "Claude Sonnet 5.5 (max)",
+      "aaFrontierIntelligenceGap": null,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 10,
+        "plan": 4
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 48.863356172862815,
+        "plan": 61.47304352944492
+      },
+      "quality": 60.5327212481342,
+      "qualityRank": 8,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 41.9350252525253,
+        "terminalBench": 65.1515151515151,
+        "bugHunt": 55.747126436781606,
+        "vibeCode": 80.88,
+        "livebench2Overall": 76.79,
+        "gdpPdf": 25.8,
+        "automationBench": 71.76882128193995,
+        "omniscience": 65.23333333333333,
+        "hle": 53.300000000000004,
+        "tbScience": 53.3333333333333,
+        "critpt": 59.0
+      },
+      "costDims": {
+        "api": 13.85526094704866,
+        "plan": 64.29401037337709
+      },
+      "raw": {
+        "frontierCode": 0.419350252525253,
+        "terminalBench": 65.1515151515151,
+        "bugHunt": 77.6,
+        "vibeCode": 80.88,
+        "livebench2Overall": 76.79,
+        "gdpPdf": 0.258,
+        "automationBench": 0.7176882128193995,
+        "omniscience": 30.466666666666665,
+        "hle": 0.533,
+        "tbScience": 0.533333333333333,
+        "critpt": 0.59
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 10314.721013086955,
+        "planUsd": 175.1225978452794,
+        "fallback": null,
+        "route": {
+          "id": "claude-pro-claude-sonnet-5-5-common-opus55-assumption",
+          "planLabel": "Claude Pro $20 · common Claude assumption",
+          "planFeeUsd": 20,
+          "valueMultiple": 58.9,
+          "grade": "assumption",
+          "assumptionKind": "transfer",
+          "evidenceLabel": "Provisional assumption",
+          "sourceModel": "Opus 5.5",
+          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+          "sourceDate": "2026-10-06"
+        },
+        "subset": false,
+        "partialComponents": [],
+        "workload": "2774ca1a24867d8c",
+        "planFlags": [
+          "workload-unmatched",
+          "owner-named transfer (assumption)",
+          "possibly-superseded",
+          "valuation basis unverified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": false,
+        "plan": false
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "disproved",
+          "possible": "disproved"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": "Premium",
+      "band": {
+        "api": [
+          9,
+          10
+        ],
+        "plan": [
+          3,
+          4
+        ]
+      },
+      "bandExcludesTransfer": true,
+      "key": "claude-sonnet-5-5--claude-pro",
+      "planRow": {
+        "plan": "Claude Pro",
+        "routeId": "claude-pro-claude-sonnet-5-5-common-opus55-assumption",
         "multiple": 58.9,
         "representative": true
       }
@@ -5966,8 +6024,8 @@
       "aaFrontierIntelligenceGap": null,
       "aaFrontierFootnote": null,
       "rank": {
-        "api": 2,
-        "plan": 4
+        "api": 6,
+        "plan": 5
       },
       "rankWithinWorkload": {
         "api": null,
@@ -5975,18 +6033,17 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 53.717361703512125,
-        "plan": 55.04997081756751
+        "api": 53.017773047991405,
+        "plan": 54.35038216204679
       },
-      "quality": 64.86068032044759,
-      "qualityRank": 1,
+      "quality": 63.92789544641996,
+      "qualityRank": 5,
       "dims": {
         "costComposite": null,
         "frontierCode": 42.374797979798004,
         "terminalBench": 59.09090909090911,
         "bugHunt": 71.83908045977012,
         "vibeCode": 77.535,
-        "codeMigration": 80.579,
         "livebench2Overall": 84.25,
         "gdpPdf": 31.0,
         "automationBench": 68.49174806688876,
@@ -6004,7 +6061,6 @@
         "terminalBench": 59.09090909090911,
         "bugHunt": 100,
         "vibeCode": 77.535,
-        "codeMigration": 80.579,
         "livebench2Overall": 84.25,
         "gdpPdf": 0.31,
         "automationBench": 0.6849174806688876,
@@ -6047,21 +6103,21 @@
       },
       "grade": "measured",
       "pareto": {
-        "api": true,
+        "api": false,
         "plan": true
       },
       "frontierStatus": {
         "api": {
-          "definite": "certified",
-          "possible": "certified"
+          "definite": "disproved",
+          "possible": "disproved"
         },
         "plan": null
       },
       "scenario": {
         "api": {
           "top1": 0.0,
-          "top3": 1.0,
-          "frontier": 1.0
+          "top3": 0.0,
+          "frontier": 0.0
         },
         "plan": {
           "top1": 0.0,
@@ -6073,12 +6129,12 @@
       "tier": "Expensive",
       "band": {
         "api": [
-          2,
-          2
+          6,
+          8
         ],
         "plan": [
-          4,
-          5
+          5,
+          7
         ]
       },
       "bandExcludesTransfer": false,
@@ -6109,8 +6165,8 @@
       "aaFrontierIntelligenceGap": null,
       "aaFrontierFootnote": null,
       "rank": {
-        "api": 3,
-        "plan": 5
+        "api": 8,
+        "plan": 6
       },
       "rankWithinWorkload": {
         "api": null,
@@ -6118,18 +6174,17 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 50.587693883372665,
-        "plan": 53.71633722656408
+        "api": 50.14177026979435,
+        "plan": 53.27041361298576
       },
-      "quality": 38.28844963541877,
-      "qualityRank": 5,
+      "quality": 37.693884817314355,
+      "qualityRank": 10,
       "dims": {
         "costComposite": null,
         "frontierCode": 25.1747727272727,
         "terminalBench": 12.6262626262626,
         "bugHunt": 29.45402298850575,
         "vibeCode": 65.315,
-        "codeMigration": 46.669,
         "livebench2Overall": 60.42,
         "gdpPdf": 22.8,
         "automationBench": 53.16814034483175,
@@ -6147,7 +6202,6 @@
         "terminalBench": 12.6262626262626,
         "bugHunt": 41.0,
         "vibeCode": 65.315,
-        "codeMigration": 46.669,
         "livebench2Overall": 60.42,
         "gdpPdf": 0.228,
         "automationBench": 0.5316814034483175,
@@ -6205,7 +6259,7 @@
       "scenario": {
         "api": {
           "top1": 0.0,
-          "top3": 1.0,
+          "top3": 0.0,
           "frontier": 1.0
         },
         "plan": null
@@ -6214,12 +6268,12 @@
       "tier": "Budget",
       "band": {
         "api": [
-          3,
-          5
+          6,
+          8
         ],
         "plan": [
-          4,
-          5
+          5,
+          7
         ]
       },
       "bandExcludesTransfer": true,
@@ -6228,6 +6282,522 @@
         "plan": "ChatGPT Pro 500",
         "routeId": "chatgpt-pro500-gpt-6-luna-common-gpt-assumption",
         "multiple": 10.772,
+        "representative": true
+      }
+    },
+    {
+      "slug": "gpt-6-2-astra",
+      "name": "GPT-6.2 Astra (max) · API-cost fallback",
+      "shortName": "GPT-6.2 Astra (max)",
+      "developer": "OpenAI",
+      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+      "aaVariant": "max",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 62.189304109902,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "frontier",
+      "aaFrontierConfiguration": "GPT-6.2 Astra (max)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 3,
+        "plan": 7
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 58.75033700331325,
+        "plan": 51.74197906011735
+      },
+      "quality": 68.9893054134898,
+      "qualityRank": 1,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 45.3801767676768,
+        "terminalBench": 64.6464646464647,
+        "bugHunt": 88.14655172413794,
+        "vibeCode": 78.567,
+        "livebench2Overall": 84.87,
+        "gdpPdf": 29.799999999999997,
+        "automationBench": 77.24838304241672,
+        "omniscience": 75.0,
+        "hle": 72.2,
+        "tbScience": 78.0952380952381,
+        "critpt": 71.5
+      },
+      "costDims": {
+        "api": 28.03343177278359,
+        "plan": 0.0
+      },
+      "raw": {
+        "frontierCode": 0.453801767676768,
+        "terminalBench": 64.6464646464647,
+        "bugHunt": 122.7,
+        "vibeCode": 78.567,
+        "livebench2Overall": 84.87,
+        "gdpPdf": 0.298,
+        "automationBench": 0.7724838304241671,
+        "omniscience": 50,
+        "hle": 0.722,
+        "tbScience": 0.780952380952381,
+        "critpt": 0.715
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 4703.387123478778,
+        "planUsd": 4703.387123478778,
+        "fallback": "api",
+        "route": null,
+        "subset": false,
+        "partialComponents": [],
+        "workload": "2774ca1a24867d8c",
+        "planFlags": [
+          "API-cost fallback: no admitted Plan route",
+          "cross-estimand ordering not identified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": true,
+        "plan": true
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "certified",
+          "possible": "certified"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 1.0,
+          "frontier": 1.0
+        },
+        "plan": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 1.0
+        }
+      },
+      "flags": [],
+      "tier": "Expensive",
+      "band": {
+        "api": [
+          1,
+          3
+        ],
+        "plan": [
+          5,
+          7
+        ]
+      },
+      "bandExcludesTransfer": false,
+      "key": "gpt-6-2-astra--api",
+      "planRow": {
+        "plan": null,
+        "routeId": null,
+        "multiple": null,
+        "representative": true
+      }
+    },
+    {
+      "slug": "gemini-4-neon",
+      "name": "Gemini 4 Neon (xhigh) · API-cost fallback",
+      "shortName": "Gem 4 Neon (xhigh)",
+      "developer": "Google DeepMind",
+      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-neon",
+      "aaVariant": "xhigh",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 61.5497642907825,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "near",
+      "aaFrontierConfiguration": "Gemini 4 Neon (xhigh)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 5,
+        "plan": 8
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 56.30434499621512,
+        "plan": 50.91187640991689
+      },
+      "quality": 67.88250187988919,
+      "qualityRank": 2,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 44.4105303030303,
+        "terminalBench": 65.1515151515151,
+        "bugHunt": 73.99425287356323,
+        "vibeCode": 80.228,
+        "livebench2Overall": 87.44,
+        "gdpPdf": 28.000000000000004,
+        "automationBench": 79.33804374911678,
+        "omniscience": 77.38333333333333,
+        "hle": 71.3,
+        "tbScience": 70.0,
+        "critpt": 60.5
+      },
+      "costDims": {
+        "api": 21.56987434519293,
+        "plan": 0.0
+      },
+      "raw": {
+        "frontierCode": 0.444105303030303,
+        "terminalBench": 65.1515151515151,
+        "bugHunt": 103,
+        "vibeCode": 80.228,
+        "livebench2Overall": 87.44,
+        "gdpPdf": 0.28,
+        "automationBench": 0.7933804374911678,
+        "omniscience": 54.766666666666666,
+        "hle": 0.713,
+        "tbScience": 0.7,
+        "critpt": 0.605
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 6728.022472739971,
+        "planUsd": 6728.022472739971,
+        "fallback": "api",
+        "route": null,
+        "subset": false,
+        "partialComponents": [],
+        "workload": "2774ca1a24867d8c",
+        "planFlags": [
+          "API-cost fallback: no admitted Plan route",
+          "cross-estimand ordering not identified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": false,
+        "plan": false
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "disproved",
+          "possible": "disproved"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        },
+        "plan": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        }
+      },
+      "flags": [],
+      "tier": "Expensive",
+      "band": {
+        "api": [
+          4,
+          5
+        ],
+        "plan": [
+          8,
+          10
+        ]
+      },
+      "bandExcludesTransfer": false,
+      "key": "gemini-4-neon--api",
+      "planRow": {
+        "plan": null,
+        "routeId": null,
+        "multiple": null,
+        "representative": true
+      }
+    },
+    {
+      "slug": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon · API-cost fallback",
+      "shortName": "Gem 4 Carbon",
+      "developer": "Google DeepMind",
+      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-carbon",
+      "aaVariant": "high",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 60.1267489305361,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "near",
+      "aaFrontierConfiguration": "Gemini 4 Carbon (high)",
+      "aaFrontierIntelligenceGap": 2,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 7,
+        "plan": 9
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 52.831188680170435,
+        "plan": 48.679336311954984
+      },
+      "quality": 64.90578174927332,
+      "qualityRank": 3,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 40.560606060606105,
+        "terminalBench": 66.1616161616162,
+        "bugHunt": 59.12356321839081,
+        "vibeCode": 75.772,
+        "livebench2Overall": 83.33,
+        "gdpPdf": 28.4,
+        "automationBench": 77.81660572624064,
+        "omniscience": 76.75,
+        "hle": 69.1,
+        "tbScience": 64.7619047619048,
+        "critpt": 69.0
+      },
+      "costDims": {
+        "api": 16.607409472861807,
+        "plan": 0.0
+      },
+      "raw": {
+        "frontierCode": 0.405606060606061,
+        "terminalBench": 66.1616161616162,
+        "bugHunt": 82.3,
+        "vibeCode": 75.772,
+        "livebench2Overall": 83.33,
+        "gdpPdf": 0.284,
+        "automationBench": 0.7781660572624064,
+        "omniscience": 53.5,
+        "hle": 0.691,
+        "tbScience": 0.647619047619048,
+        "critpt": 0.69
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 8856.381725810556,
+        "planUsd": 8856.381725810556,
+        "fallback": "api",
+        "route": null,
+        "subset": false,
+        "partialComponents": [],
+        "workload": "2774ca1a24867d8c",
+        "planFlags": [
+          "API-cost fallback: no admitted Plan route",
+          "cross-estimand ordering not identified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": false,
+        "plan": false
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "disproved",
+          "possible": "disproved"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        },
+        "plan": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        }
+      },
+      "flags": [],
+      "tier": "Expensive",
+      "band": {
+        "api": [
+          6,
+          8
+        ],
+        "plan": [
+          8,
+          10
+        ]
+      },
+      "bandExcludesTransfer": false,
+      "key": "gemini-4-carbon--api",
+      "planRow": {
+        "plan": null,
+        "routeId": null,
+        "multiple": null,
+        "representative": true
+      }
+    },
+    {
+      "slug": "gpt-6-2-sol",
+      "name": "GPT-6.2 Sol (max) · API-cost fallback",
+      "shortName": "GPT-6.2 Sol (max)",
+      "developer": "OpenAI",
+      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+      "aaVariant": "max",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 57.2576209885477,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "frontier",
+      "aaFrontierConfiguration": "GPT-6.2 Sol (max)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 1,
+        "plan": 10
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 61.704014457948645,
+        "plan": 48.45355611324092
+      },
+      "quality": 64.60474148432122,
+      "qualityRank": 4,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 44.3797727272727,
+        "terminalBench": 60.1010101010101,
+        "bugHunt": 79.52586206896552,
+        "vibeCode": 79.483,
+        "livebench2Overall": 80.31,
+        "gdpPdf": 30.0,
+        "automationBench": 71.27833267998683,
+        "omniscience": 70.18333333333334,
+        "hle": 64.0,
+        "tbScience": 67.6190476190476,
+        "critpt": 62.5
+      },
+      "costDims": {
+        "api": 53.00183337883089,
+        "plan": 0.0
+      },
+      "raw": {
+        "frontierCode": 0.443797727272727,
+        "terminalBench": 60.1010101010101,
+        "bugHunt": 110.7,
+        "vibeCode": 79.483,
+        "livebench2Overall": 80.31,
+        "gdpPdf": 0.3,
+        "automationBench": 0.7127833267998683,
+        "omniscience": 40.36666666666667,
+        "hle": 0.64,
+        "tbScience": 0.676190476190476,
+        "critpt": 0.625
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 1179.8095838206784,
+        "planUsd": 1179.8095838206784,
+        "fallback": "api",
+        "route": null,
+        "subset": false,
+        "partialComponents": [],
+        "workload": "2774ca1a24867d8c",
+        "planFlags": [
+          "API-cost fallback: no admitted Plan route",
+          "cross-estimand ordering not identified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": true,
+        "plan": true
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "certified",
+          "possible": "certified"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 1.0,
+          "top3": 1.0,
+          "frontier": 1.0
+        },
+        "plan": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 1.0
+        }
+      },
+      "flags": [],
+      "tier": "Expensive",
+      "band": {
+        "api": [
+          1,
+          3
+        ],
+        "plan": [
+          8,
+          10
+        ]
+      },
+      "bandExcludesTransfer": false,
+      "key": "gpt-6-2-sol--api",
+      "planRow": {
+        "plan": null,
+        "routeId": null,
+        "multiple": null,
         "representative": true
       }
     },
@@ -6267,7 +6837,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -6285,7 +6854,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -6302,7 +6870,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -6354,7 +6921,7 @@
       "aaVariant": "max",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 64.7656159586463,
@@ -6381,7 +6948,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -6399,7 +6965,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -6416,7 +6981,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -6468,7 +7032,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals); AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals); AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 62.2167392403357,
@@ -6495,7 +7059,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -6513,7 +7076,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -6530,7 +7092,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -6582,7 +7143,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 29.9753255687531,
@@ -6609,7 +7170,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -6627,7 +7187,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -6644,7 +7203,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -6696,7 +7254,7 @@
       "aaVariant": "low",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 18.6180055310996,
@@ -6723,7 +7281,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -6741,7 +7298,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -6758,7 +7314,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -6810,7 +7365,7 @@
       "aaVariant": "medium",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 24.6013254343023,
@@ -6837,7 +7392,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -6855,7 +7409,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -6872,7 +7425,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -6924,7 +7476,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 34.5882708981578,
@@ -6951,7 +7503,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -6969,7 +7520,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -6986,7 +7536,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -7038,7 +7587,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 51.7854907722244,
@@ -7065,7 +7614,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -7083,7 +7631,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -7100,7 +7647,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -7152,7 +7698,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 57.5154105625052,
@@ -7179,7 +7725,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -7197,7 +7742,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -7214,7 +7758,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -7266,7 +7809,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 54.900343373011,
@@ -7293,7 +7836,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -7311,7 +7853,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -7328,7 +7869,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -7380,7 +7920,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 55.3562519074731,
@@ -7407,7 +7947,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -7425,7 +7964,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -7442,7 +7980,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -7494,7 +8031,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 21.4795221369633,
@@ -7521,7 +8058,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -7539,7 +8075,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -7556,7 +8091,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -7608,7 +8142,7 @@
       "aaVariant": "low",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 9.66610812336462,
@@ -7635,7 +8169,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -7653,7 +8186,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -7670,7 +8202,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -7722,7 +8253,7 @@
       "aaVariant": "medium",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 18.4542156192416,
@@ -7749,7 +8280,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -7767,7 +8297,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -7784,7 +8313,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -7836,7 +8364,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 23.4508728089378,
@@ -7863,7 +8391,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -7881,7 +8408,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -7898,7 +8424,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -7950,7 +8475,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 50.2786181431485,
@@ -7977,7 +8502,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -7995,7 +8519,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -8012,7 +8535,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -8064,7 +8586,7 @@
       "aaVariant": "low",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 34.8029244314559,
@@ -8091,7 +8613,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -8109,7 +8630,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -8126,7 +8646,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -8178,7 +8697,7 @@
       "aaVariant": "medium",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 46.3468797067114,
@@ -8205,7 +8724,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -8223,7 +8741,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -8240,7 +8757,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -8292,7 +8808,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 52.407714202786,
@@ -8319,7 +8835,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -8337,7 +8852,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -8354,7 +8868,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -8406,7 +8919,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 42.5354609722664,
@@ -8433,7 +8946,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -8451,7 +8963,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -8468,7 +8979,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -8520,7 +9030,7 @@
       "aaVariant": "low",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 29.4169280792131,
@@ -8547,7 +9057,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -8565,7 +9074,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -8582,121 +9090,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
-          "LiveBench 2.0 Overall",
-          "GDP.pdf (AA)",
-          "AutomationBench-AA",
-          "AA-Omniscience v1.1",
-          "HLE-Diamond",
-          "Terminal-Bench-Science 0.1",
-          "CritPt v2 (hard subset)"
-        ],
-        "provisional": null,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": null,
-        "planUsd": null,
-        "fallback": null,
-        "route": null,
-        "subset": null,
-        "partialComponents": [],
-        "workload": null,
-        "planFlags": []
-      },
-      "grade": "missing",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": null,
-        "plan": null
-      },
-      "scenario": {
-        "api": null,
-        "plan": null
-      },
-      "flags": [],
-      "tier": null,
-      "band": {
-        "api": null,
-        "plan": null
-      },
-      "bandExcludesTransfer": false
-    },
-    {
-      "slug": "gpt-6-1-terra",
-      "name": "GPT-6.1 Terra (max)",
-      "shortName": "GPT-6.1 Terra (max)",
-      "developer": "OpenAI",
-      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-1-terra",
-      "aaVariant": "max",
-      "rankingEligible": false,
-      "exclusionReasons": [
-        "Not in the max-effort ranking: no Code Migration v1.1 (Vals); ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
-      ],
-      "intelligenceIndex": {
-        "value": 51.3907865344692,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "left cohort",
-      "aaFrontierConfiguration": "GPT-6.1 Terra (max)",
-      "aaFrontierIntelligenceGap": null,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": null,
-        "plan": null
-      },
-      "overall": {
-        "api": null,
-        "plan": null
-      },
-      "quality": null,
-      "qualityRank": null,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "vibeCode": null,
-        "codeMigration": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "costDims": {
-        "api": null,
-        "plan": null
-      },
-      "raw": {
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "vibeCode": null,
-        "codeMigration": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "coverage": {
-        "pct": 0.0,
-        "costAvailable": false,
-        "missing": [
-          "FrontierCode 2.0",
-          "Terminal-Bench 4.1 (AA run)",
-          "Bug Hunt Bench",
-          "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -8748,7 +9141,7 @@
       "aaVariant": "medium",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 38.1147026172924,
@@ -8775,7 +9168,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -8793,7 +9185,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -8810,7 +9201,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -8862,7 +9252,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 45.250051789066,
@@ -8889,7 +9279,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -8907,7 +9296,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -8924,7 +9312,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -8976,7 +9363,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 60.2902482358449,
@@ -9003,7 +9390,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -9021,7 +9407,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -9038,121 +9423,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
-          "LiveBench 2.0 Overall",
-          "GDP.pdf (AA)",
-          "AutomationBench-AA",
-          "AA-Omniscience v1.1",
-          "HLE-Diamond",
-          "Terminal-Bench-Science 0.1",
-          "CritPt v2 (hard subset)"
-        ],
-        "provisional": null,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": null,
-        "planUsd": null,
-        "fallback": null,
-        "route": null,
-        "subset": null,
-        "partialComponents": [],
-        "workload": null,
-        "planFlags": []
-      },
-      "grade": "missing",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": null,
-        "plan": null
-      },
-      "scenario": {
-        "api": null,
-        "plan": null
-      },
-      "flags": [],
-      "tier": null,
-      "band": {
-        "api": null,
-        "plan": null
-      },
-      "bandExcludesTransfer": false
-    },
-    {
-      "slug": "gpt-6-2-astra",
-      "name": "GPT-6.2 Astra (max)",
-      "shortName": "GPT-6.2 Astra (max)",
-      "developer": "OpenAI",
-      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-astra",
-      "aaVariant": "max",
-      "rankingEligible": false,
-      "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Code Migration v1.1 (Vals); AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
-      ],
-      "intelligenceIndex": {
-        "value": 62.189304109902,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "frontier",
-      "aaFrontierConfiguration": "GPT-6.2 Astra (max)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": null,
-        "plan": null
-      },
-      "overall": {
-        "api": null,
-        "plan": null
-      },
-      "quality": null,
-      "qualityRank": null,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "vibeCode": null,
-        "codeMigration": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "costDims": {
-        "api": null,
-        "plan": null
-      },
-      "raw": {
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "vibeCode": null,
-        "codeMigration": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "coverage": {
-        "pct": 0.0,
-        "costAvailable": false,
-        "missing": [
-          "FrontierCode 2.0",
-          "Terminal-Bench 4.1 (AA run)",
-          "Bug Hunt Bench",
-          "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -9204,7 +9474,7 @@
       "aaVariant": "medium",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 57.0491302643707,
@@ -9231,7 +9501,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -9249,7 +9518,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -9266,7 +9534,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -9318,7 +9585,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 61.762252739159,
@@ -9345,7 +9612,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -9363,7 +9629,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -9380,7 +9645,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -9432,7 +9696,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 54.8393607736891,
@@ -9459,7 +9723,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -9477,7 +9740,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -9494,7 +9756,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -9546,7 +9807,7 @@
       "aaVariant": "low",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 40.552508943285,
@@ -9573,7 +9834,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -9591,7 +9851,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -9608,121 +9867,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
-          "LiveBench 2.0 Overall",
-          "GDP.pdf (AA)",
-          "AutomationBench-AA",
-          "AA-Omniscience v1.1",
-          "HLE-Diamond",
-          "Terminal-Bench-Science 0.1",
-          "CritPt v2 (hard subset)"
-        ],
-        "provisional": null,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": null,
-        "planUsd": null,
-        "fallback": null,
-        "route": null,
-        "subset": null,
-        "partialComponents": [],
-        "workload": null,
-        "planFlags": []
-      },
-      "grade": "missing",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": null,
-        "plan": null
-      },
-      "scenario": {
-        "api": null,
-        "plan": null
-      },
-      "flags": [],
-      "tier": null,
-      "band": {
-        "api": null,
-        "plan": null
-      },
-      "bandExcludesTransfer": false
-    },
-    {
-      "slug": "gpt-6-2-sol",
-      "name": "GPT-6.2 Sol (max)",
-      "shortName": "GPT-6.2 Sol (max)",
-      "developer": "OpenAI",
-      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-sol",
-      "aaVariant": "max",
-      "rankingEligible": false,
-      "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Code Migration v1.1 (Vals); AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
-      ],
-      "intelligenceIndex": {
-        "value": 57.2576209885477,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "frontier",
-      "aaFrontierConfiguration": "GPT-6.2 Sol (max)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": null,
-        "plan": null
-      },
-      "overall": {
-        "api": null,
-        "plan": null
-      },
-      "quality": null,
-      "qualityRank": null,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "vibeCode": null,
-        "codeMigration": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "costDims": {
-        "api": null,
-        "plan": null
-      },
-      "raw": {
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "vibeCode": null,
-        "codeMigration": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "coverage": {
-        "pct": 0.0,
-        "costAvailable": false,
-        "missing": [
-          "FrontierCode 2.0",
-          "Terminal-Bench 4.1 (AA run)",
-          "Bug Hunt Bench",
-          "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -9774,7 +9918,7 @@
       "aaVariant": "medium",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 52.4252053351351,
@@ -9801,7 +9945,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -9819,7 +9962,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -9836,7 +9978,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -9888,7 +10029,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 55.6340966236337,
@@ -9915,7 +10056,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -9933,7 +10073,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -9950,121 +10089,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
-          "LiveBench 2.0 Overall",
-          "GDP.pdf (AA)",
-          "AutomationBench-AA",
-          "AA-Omniscience v1.1",
-          "HLE-Diamond",
-          "Terminal-Bench-Science 0.1",
-          "CritPt v2 (hard subset)"
-        ],
-        "provisional": null,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": null,
-        "planUsd": null,
-        "fallback": null,
-        "route": null,
-        "subset": null,
-        "partialComponents": [],
-        "workload": null,
-        "planFlags": []
-      },
-      "grade": "missing",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": null,
-        "plan": null
-      },
-      "scenario": {
-        "api": null,
-        "plan": null
-      },
-      "flags": [],
-      "tier": null,
-      "band": {
-        "api": null,
-        "plan": null
-      },
-      "bandExcludesTransfer": false
-    },
-    {
-      "slug": "gemini-4-carbon",
-      "name": "Gemini 4 Carbon",
-      "shortName": "Gem 4 Carbon",
-      "developer": "Google DeepMind",
-      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-carbon",
-      "aaVariant": "high",
-      "rankingEligible": false,
-      "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Code Migration v1.1 (Vals); AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
-      ],
-      "intelligenceIndex": {
-        "value": 60.1267489305361,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "near",
-      "aaFrontierConfiguration": "Gemini 4 Carbon (high)",
-      "aaFrontierIntelligenceGap": 2,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": null,
-        "plan": null
-      },
-      "overall": {
-        "api": null,
-        "plan": null
-      },
-      "quality": null,
-      "qualityRank": null,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "vibeCode": null,
-        "codeMigration": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "costDims": {
-        "api": null,
-        "plan": null
-      },
-      "raw": {
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "vibeCode": null,
-        "codeMigration": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "coverage": {
-        "pct": 0.0,
-        "costAvailable": false,
-        "missing": [
-          "FrontierCode 2.0",
-          "Terminal-Bench 4.1 (AA run)",
-          "Bug Hunt Bench",
-          "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -10116,7 +10140,7 @@
       "aaVariant": "high",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 59.8209643895434,
@@ -10143,7 +10167,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -10161,7 +10184,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -10178,7 +10200,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -10230,7 +10251,7 @@
       "aaVariant": "medium",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
+        "Not in the max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
       ],
       "intelligenceIndex": {
         "value": 54.91279955124,
@@ -10257,7 +10278,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -10275,7 +10295,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -10292,121 +10311,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
-          "LiveBench 2.0 Overall",
-          "GDP.pdf (AA)",
-          "AutomationBench-AA",
-          "AA-Omniscience v1.1",
-          "HLE-Diamond",
-          "Terminal-Bench-Science 0.1",
-          "CritPt v2 (hard subset)"
-        ],
-        "provisional": null,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": null,
-        "planUsd": null,
-        "fallback": null,
-        "route": null,
-        "subset": null,
-        "partialComponents": [],
-        "workload": null,
-        "planFlags": []
-      },
-      "grade": "missing",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": null,
-        "plan": null
-      },
-      "scenario": {
-        "api": null,
-        "plan": null
-      },
-      "flags": [],
-      "tier": null,
-      "band": {
-        "api": null,
-        "plan": null
-      },
-      "bandExcludesTransfer": false
-    },
-    {
-      "slug": "gemini-4-neon",
-      "name": "Gemini 4 Neon (xhigh)",
-      "shortName": "Gem 4 Neon (xhigh)",
-      "developer": "Google DeepMind",
-      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-neon",
-      "aaVariant": "xhigh",
-      "rankingEligible": false,
-      "exclusionReasons": [
-        "Not in the max-effort ranking: no Code Migration v1.1 (Vals); ranked in the AI Coding Daily ranking, common-leaf diagnostic ranking"
-      ],
-      "intelligenceIndex": {
-        "value": 61.5497642907825,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "near",
-      "aaFrontierConfiguration": "Gemini 4 Neon (xhigh)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": null,
-        "plan": null
-      },
-      "overall": {
-        "api": null,
-        "plan": null
-      },
-      "quality": null,
-      "qualityRank": null,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "vibeCode": null,
-        "codeMigration": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "costDims": {
-        "api": null,
-        "plan": null
-      },
-      "raw": {
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "vibeCode": null,
-        "codeMigration": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "coverage": {
-        "pct": 0.0,
-        "costAvailable": false,
-        "missing": [
-          "FrontierCode 2.0",
-          "Terminal-Bench 4.1 (AA run)",
-          "Bug Hunt Bench",
-          "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -10485,7 +10389,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -10503,7 +10406,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -10520,7 +10422,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -10572,7 +10473,7 @@
       "aaVariant": "max",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench"
       ],
       "intelligenceIndex": {
         "value": 36.0920058571983,
@@ -10599,7 +10500,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -10617,7 +10517,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -10634,7 +10533,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -10686,7 +10584,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench, AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench, AI Coding Daily (excl. bug finding)"
       ],
       "intelligenceIndex": {
         "value": 34.1654659114838,
@@ -10713,7 +10611,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -10731,7 +10628,6 @@
         "terminalBench": null,
         "bugHunt": null,
         "vibeCode": null,
-        "codeMigration": null,
         "livebench2Overall": null,
         "gdpPdf": null,
         "automationBench": null,
@@ -10748,7 +10644,6 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "Vibe Code Bench v1.1 (Vals)",
-          "Code Migration v1.1 (Vals)",
           "LiveBench 2.0 Overall",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
@@ -10795,24 +10690,24 @@
   "picks": {
     "api": {
       "value": {
-        "slug": "gpt-6-1-sol",
+        "slug": "gpt-6-2-sol",
         "label": "Best overall value",
-        "reason": "GPT-6.1 Sol (max) has the highest overall score in the API ranking at 59.8, costing $1,435.80 per basket run.",
-        "score": 59.77583283934378,
+        "reason": "GPT-6.2 Sol (max) has the highest overall score in the API ranking at 61.7, costing $1,179.81 per basket run.",
+        "score": 61.704014457948645,
         "unit": "overall"
       },
       "other": {
-        "slug": "gpt-6-astra",
-        "label": "Best quality, any cost",
-        "reason": "GPT-6 Astra (max) has the best quality score (64.9) before cost; it ranks #2 in the API ranking.",
-        "score": 64.86068032044759,
-        "unit": "quality"
+        "slug": "gpt-6-1-sol",
+        "label": "Best on a subscription",
+        "reason": "GPT-6.1 Sol (max) ranks #1 on a subscription and #2 in the API ranking.",
+        "score": 65.40648690650818,
+        "unit": "overall on a subscription"
       },
       "budget": {
-        "slug": "gpt-6-luna",
+        "slug": "gpt-6-1-terra",
         "label": "Best on a budget",
-        "reason": "GPT-6 Luna (max) scores best overall (50.6) among the cheapest third, at $174.72 per basket run.",
-        "score": 50.587693883372665,
+        "reason": "GPT-6.1 Terra (max) scores best overall (57.5) among the cheapest third, at $1,181.20 per basket run.",
+        "score": 57.534201938547234,
         "unit": "overall"
       }
     },
@@ -10820,22 +10715,22 @@
       "value": {
         "slug": "gpt-6-1-sol",
         "label": "Best overall value",
-        "reason": "GPT-6.1 Sol (max) has the highest overall score in the Plan ranking at 66.0, costing $133.29 per basket run.",
-        "score": 66.00726974161209,
+        "reason": "GPT-6.1 Sol (max) has the highest overall score in the Plan ranking at 65.4, costing $133.29 per basket run.",
+        "score": 65.40648690650818,
         "unit": "overall"
       },
       "other": {
-        "slug": "gpt-6-astra",
-        "label": "Best quality, any cost",
-        "reason": "GPT-6 Astra (max) has the best quality score (64.9) before cost; it ranks #4 in the Plan ranking.",
-        "score": 64.86068032044759,
-        "unit": "quality"
+        "slug": "gpt-6-2-sol",
+        "label": "Best at API rates",
+        "reason": "GPT-6.2 Sol (max) ranks #1 at API rates and #10 in the Plan ranking.",
+        "score": 61.704014457948645,
+        "unit": "overall at API rates"
       },
       "budget": {
-        "slug": "gpt-6-luna",
+        "slug": "gpt-6-1-terra",
         "label": "Best on a budget",
-        "reason": "GPT-6 Luna (max) scores best overall (53.7) among the cheapest third, at $16.22 per basket run.",
-        "score": 53.71633722656408,
+        "reason": "GPT-6.1 Terra (max) scores best overall (64.7) among the cheapest third, at $109.65 per basket run.",
+        "score": 64.68812066472715,
         "unit": "overall"
       }
     }

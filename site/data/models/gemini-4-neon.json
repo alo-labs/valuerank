@@ -7,14 +7,14 @@
   "selectedPage": "https://artificialanalysis.ai/models/gemini-4-neon",
   "summary": {
     "rank": {
-      "api": 10,
-      "plan": 12
+      "api": 5,
+      "plan": 8
     },
     "overall": {
-      "api": 51.51117056156002,
-      "plan": 48.71820133807782
+      "api": 56.30434499621512,
+      "plan": 50.91187640991689
     },
-    "quality": 64.95760178410376,
+    "quality": 67.88250187988919,
     "qualityRank": 2,
     "coverage": {
       "pct": 100.0,
@@ -33,7 +33,7 @@
       "key": "frontierCode",
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
-      "weightPct": 15.75,
+      "weightPct": 12.5,
       "value": 0.444105303030303,
       "decimals": 3,
       "unit": "AA score (0-1)",
@@ -48,20 +48,20 @@
       "grade": "measured"
     },
     {
-      "key": "terminalBench",
-      "label": "Terminal-Bench 4.1 (AA run)",
+      "key": "livebench2Overall",
+      "label": "LiveBench 2.0 Overall",
       "category": "Software engineering",
-      "weightPct": 12.75,
-      "value": 65.1515151515151,
+      "weightPct": 12.5,
+      "value": 87.44,
       "decimals": 1,
-      "unit": "% resolved",
-      "normalized": 65.1515151515151,
+      "unit": "LiveBench's weighted Overall of seven category scores (0-100)",
+      "normalized": 87.44,
       "source": {
-        "name": "Artificial Analysis Terminal-Bench 4.1 run (mini-SWE-agent)",
-        "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
+        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "url": "https://livebench.ai/new"
       },
       "observedAt": "2026-11-26",
-      "evaluatedVariant": "mini-SWE-agent",
+      "evaluatedVariant": "gemini-4-neon / LiveBench's own, one run per model at its top effort",
       "note": null,
       "grade": "measured"
     },
@@ -84,38 +84,20 @@
       "grade": "measured"
     },
     {
-      "key": "bugHunt",
-      "label": "Bug Hunt Bench",
+      "key": "terminalBench",
+      "label": "Terminal-Bench 4.1 (AA run)",
       "category": "Software engineering",
-      "weightPct": 9.0,
-      "value": 103,
+      "weightPct": 9.1667,
+      "value": 65.1515151515151,
       "decimals": 1,
-      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": 73.99425287356323,
+      "unit": "% resolved",
+      "normalized": 65.1515151515151,
       "source": {
-        "name": "Bug Hunt Bench published runs",
-        "url": "https://bughunt.productcompass.pm/"
-      },
-      "observedAt": "2026-11-25",
-      "evaluatedVariant": "Gemini 4 Neon (xhigh effort, Antigravity CLI 1.5.16) - mean of 3 / Antigravity CLI",
-      "note": null,
-      "grade": "measured"
-    },
-    {
-      "key": "aiCodingDaily",
-      "label": "AI Coding Daily (excl. bug finding)",
-      "category": "Software engineering",
-      "weightPct": 7.5,
-      "value": 70.13,
-      "decimals": 1,
-      "unit": "points of 80",
-      "normalized": 87.6625,
-      "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
-        "url": "https://aicodingdaily.com/leaderboard"
+        "name": "Artificial Analysis Terminal-Bench 4.1 run (mini-SWE-agent)",
+        "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
       },
       "observedAt": "2026-11-26",
-      "evaluatedVariant": "Gemini 4 Neon (Xhigh) / Antigravity",
+      "evaluatedVariant": "mini-SWE-agent",
       "note": null,
       "grade": "measured"
     },
@@ -138,6 +120,24 @@
       "grade": "measured"
     },
     {
+      "key": "bugHunt",
+      "label": "Bug Hunt Bench",
+      "category": "Software engineering",
+      "weightPct": 6.6667,
+      "value": 103,
+      "decimals": 1,
+      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
+      "normalized": 73.99425287356323,
+      "source": {
+        "name": "Bug Hunt Bench published runs",
+        "url": "https://bughunt.productcompass.pm/"
+      },
+      "observedAt": "2026-11-25",
+      "evaluatedVariant": "Gemini 4 Neon (xhigh effort, Antigravity CLI 1.5.16) - mean of 3 / Antigravity CLI",
+      "note": null,
+      "grade": "measured"
+    },
+    {
       "key": "gdpPdf",
       "label": "GDP.pdf (AA)",
       "category": "Professional work",
@@ -152,6 +152,24 @@
       },
       "observedAt": "2026-11-26",
       "evaluatedVariant": null,
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "vibeCode",
+      "label": "Vibe Code Bench v1.1 (Vals)",
+      "category": "Software engineering",
+      "weightPct": 4.1667,
+      "value": 80.228,
+      "decimals": 1,
+      "unit": "% of test workflows passed",
+      "normalized": 80.228,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "url": "https://www.vals.ai/benchmarks/vibe-code"
+      },
+      "observedAt": "2026-11-26",
+      "evaluatedVariant": "google/cobalt-c-high-1p00 / OpenHands, the same for every model",
       "note": null,
       "grade": "measured"
     },
@@ -211,19 +229,19 @@
     }
   ],
   "cost": {
-    "apiUsd": 4518.996313753299,
-    "planUsd": 4518.996313753299,
+    "apiUsd": 6728.022472739971,
+    "planUsd": 6728.022472739971,
     "fallback": "api",
     "route": null,
     "subset": false,
     "partialComponents": [],
-    "workload": "9c122a3ecb672aae",
+    "workload": "2774ca1a24867d8c",
     "planFlags": [
       "API-cost fallback: no admitted Plan route",
       "cross-estimand ordering not identified"
     ],
     "costScore": {
-      "api": 11.17187689392881,
+      "api": 21.56987434519293,
       "plan": 0.0
     },
     "components": [
@@ -234,7 +252,7 @@
         "completeness": "confirmed-complete",
         "source": "AA Coding Agent Index v2.1 cost to run (mean API cost per task) x 322 tasks",
         "agent": "Antigravity CLI",
-        "admitted": false
+        "admitted": true
       },
       {
         "key": "aa-briefcase",
@@ -324,7 +342,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0
+        "frontier": 0.008
       },
       {
         "stratum": "S1",
@@ -349,9 +367,9 @@
         "kernel": "primary",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.0,
-        "top3": 0.0008,
-        "frontier": 0.1199
+        "top1": 0.0001,
+        "top3": 0.0477,
+        "frontier": 0.3016
       },
       {
         "stratum": "S1T",
@@ -359,8 +377,8 @@
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
         "top1": 0.0,
-        "top3": 0.0009,
-        "frontier": 0.1158
+        "top3": 0.0499,
+        "frontier": 0.298
       }
     ],
     "plan": [
@@ -389,7 +407,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0
+        "frontier": 0.0074
       },
       {
         "stratum": "S1",
@@ -415,8 +433,8 @@
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
         "top1": 0.0,
-        "top3": 0.0008,
-        "frontier": 0.1146
+        "top3": 0.0109,
+        "frontier": 0.2927
       },
       {
         "stratum": "S1T",
@@ -424,8 +442,8 @@
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
         "top1": 0.0,
-        "top3": 0.0005,
-        "frontier": 0.1188
+        "top3": 0.0119,
+        "frontier": 0.2873
       }
     ]
   },
@@ -438,11 +456,11 @@
   },
   "history": [
     {
-      "version": "v3.3.0",
-      "date": "2026-12-01",
+      "version": "v3.4.0",
+      "date": "2026-12-02",
       "rank": {
-        "api": 10,
-        "plan": 12
+        "api": 5,
+        "plan": 8
       }
     }
   ],
@@ -459,22 +477,22 @@
       "track": "max",
       "label": "Max-effort ranking",
       "href": "/rankings/",
-      "shown": false,
-      "rankingEligible": false,
+      "shown": true,
+      "rankingEligible": true,
       "rank": {
-        "api": null,
-        "plan": null
+        "api": 5,
+        "plan": 8
       },
       "overall": {
-        "api": null,
-        "plan": null
+        "api": 56.30434499621512,
+        "plan": 50.91187640991689
       }
     },
     {
       "track": "aicd",
       "label": "AI Coding Daily ranking",
       "href": "/rankings/ai-coding-daily/",
-      "shown": true,
+      "shown": false,
       "rankingEligible": true,
       "rank": {
         "api": 10,

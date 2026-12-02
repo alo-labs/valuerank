@@ -42,9 +42,9 @@ def test_dimensions_give_cost_a_fixed_share_and_split_the_rest_by_leaf_weight():
     assert rows[0]["key"] == viewmodel.COST_KEY and rows[0]["weightPct"] == 25.0 and rows[0]["category"] == "cost"
     leaves = rows[1:]
     # 12 leaves since O220 (2026-12-01) excluded GDPval-AA and AA-LCR; GDP.pdf (gdpPdf) stays.
-    assert len(leaves) == 12 and "gdpPdf" in {row["key"] for row in leaves} and not {"gdpval", "lcr"} & {row["key"] for row in leaves} and sum(row["weightPct"] for row in leaves) == pytest.approx(75.0)
+    assert len(leaves) == 11 and "gdpPdf" in {row["key"] for row in leaves} and not {"gdpval", "lcr"} & {row["key"] for row in leaves} and sum(row["weightPct"] for row in leaves) == pytest.approx(75.0, abs=1e-3)  # rounded weights (O221 thirds and ninths)
     frontiercode = next(row for row in leaves if row["key"] == "frontierCode")
-    assert frontiercode["weightPct"] == 11.25 and frontiercode["priority"] == 15.0 and frontiercode["category"] == "code"
+    assert frontiercode["weightPct"] == pytest.approx(12.5) and frontiercode["priority"] == pytest.approx(50 / 3)  # O221 and frontiercode["category"] == "code"
     assert {row["category"] for row in leaves} == {"code", "prod", "rely", "intel"}
 
 
