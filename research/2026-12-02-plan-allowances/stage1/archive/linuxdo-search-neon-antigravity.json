@@ -1,0 +1,108 @@
+<html dir="ltr">
+<head>
+    <title>Just a moment...</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="icon" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHZlcnNpb249IjEuMiIgYmFzZVByb2ZpbGU9InRpbnktcHMiIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTIwIDEyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+TElOVVggRE8gTG9nbzwvdGl0bGU+PGNsaXBQYXRoIGlkPSJhIj48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NyIvPjwvY2xpcFBhdGg+PGNpcmNsZSBmaWxsPSIjZjBmMGYwIiBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiLz48cmVjdCBmaWxsPSIjMWMxYzFlIiBjbGlwLXBhdGg9InVybCgjYSkiIHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIzMCIvPjxyZWN0IGZpbGw9IiNmMGYwZjAiIGNsaXAtcGF0aD0idXJsKCNhKSIgeD0iMTAiIHk9IjQwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjQwIi8+PHJlY3QgZmlsbD0iI2ZmYjAwMyIgY2xpcC1wYXRoPSJ1cmwoI2EpIiB4PSIxMCIgeT0iODAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMzAiLz48L3N2Zz4="/>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .container {
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            justify-content: center;
+            width: 100%;
+        }
+
+        @keyframes enlarge-appear {
+            0% {
+                opacity: 0;
+                transform: scale(75%);
+            }
+            to {
+                opacity: 1;
+                transform: scale(100%);
+            }
+        }
+
+        .logo {
+            color: #8e8ea0;
+        }
+
+        .scale-appear {
+            border-radius: 18px;
+        }
+
+        .data:empty {
+			display: none;
+        }
+
+        .data {
+            border-radius: 5px;
+            color: #8e8ea0;
+            max-width: 420px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .data ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .blocked-icon {
+            color: #ef4444;
+        }
+
+        .message {
+            align-items: center;
+            display: flex;
+            font-size: 1.5rem;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .explanation {
+            font-size: .9rem;
+            line-height: 1.5;
+            max-width: 420px;
+            opacity: 50%;
+            text-align: center;
+            width: 100%;
+        }
+
+        .explanation a {
+            color: #000;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #2d303e;
+                color: #eee;
+            }
+
+            .logo {
+                color: #acacbe;
+            }
+
+            .explanation a {
+                color: #fff;
+            }
+        }
+    </style>
+<meta http-equiv="refresh" content="360"></head>
+<body>
+<div class="container">
+    <div class="logo">
+        <img class="scale-appear"
+             src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHZlcnNpb249IjEuMiIgYmFzZVByb2ZpbGU9InRpbnktcHMiIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTIwIDEyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+TElOVVggRE8gTG9nbzwvdGl0bGU+PGNsaXBQYXRoIGlkPSJhIj48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NyIvPjwvY2xpcFBhdGg+PGNpcmNsZSBmaWxsPSIjZjBmMGYwIiBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiLz48cmVjdCBmaWxsPSIjMWMxYzFlIiBjbGlwLXBhdGg9InVybCgjYSkiIHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIzMCIvPjxyZWN0IGZpbGw9IiNmMGYwZjAiIGNsaXAtcGF0aD0idXJsKCNhKSIgeD0iMTAiIHk9IjQwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjQwIi8+PHJlY3QgZmlsbD0iI2ZmYjAwMyIgY2xpcC1wYXRoPSJ1cmwoI2EpIiB4PSIxMCIgeT0iODAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMzAiLz48L3N2Zz4="/>
+    </div>
+	<div class="main-wrapper" role="main"><div class="main-content"><noscript><div class="h2"><span id="challenge-error-text">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script>(function(){window._cf_chl_opt = {cFPWv: 'b',cH: 'F0ZXB0USC_sguyjvrSeWc_MJqxvTPEExx6Y5NCfC34A-1796225060-1.2.1.1-dNj11LB_XEQnK1H_B8NRGHHqCCmadVcnC.e6VmdjyCMqcLtpriSRkDY_y.mmI9wQ',cITimeS: '1796225060',cRay: 'a63b56858e48b031',cTplC:1,cTplO:0,cTplV:5,cType: 'managed',cUPMDTk:"/search.json?q=neon%20antigravity%20%E9%A2%9D%E5%BA%A6%20after%3A2026-11-16\u0026__cf_chl_tk=kC3eQ5xGwOGCtpSf3_Um0MJXrImBJFm_Ebgx5AS.A.A-1796225060-1.0.1.1-_nbqM7EoFhBwC907WyexUAzKryl5Y_rFZeHB2Miv4KI",cvId: '3',cZone: 'linux.do',fa:"/search.json?q=neon%20antigravity%20%E9%A2%9D%E5%BA%A6%20after%3A2026-11-16\u0026__cf_chl_f_tk=kC3eQ5xGwOGCtpSf3_Um0MJXrImBJFm_Ebgx5AS.A.A-1796225060-1.0.1.1-_nbqM7EoFhBwC907WyexUAzKryl5Y_rFZeHB2Miv4KI",md: 'AsYtAq9scGDVfDKvwQxsCLCeq03SMB6upd2xyevMzTo-1796225060-1.2.1.1-jiWEIblgA7N.pAXEnrMyio6_J6S2hkJJB7k7uqHnGNaV_qz8k4IizZpmw4AOj.agdAw0cnIbe7rm3wOiA3N2604fZyHUXbBREacrWPQQTnvKaQ9bEFp12iC4F9VxBhPTgvUW0wQ8z.J1Mc7dR.tYanzVWp5n9r9YjqqHfXfVCvtcDnmckI0Ce1pVNtUI.SIBhU7h98ooTvndQ8_BoKuCQEeXeYklY1j1zHW.gWxg0yVqtzcuD58J0aOK_eDcD4p2pHfdycxUnK7sYTe50TSbSw6tpsSds4VNmbx860sO15b.LenYozZQy2QQX_zQwSdlUiOZysk_6Thr_1QyYNLn5YKScQ4zi.5Is63cM1Nz36NA2Ow0QHFAgXnWFvrREuJtz4QKLMAwESrnAZsTqqmvpsnF4rG.5MTd5sjP7uzh2wmIEpJa8JcRjPmaHZ53QFh5ZkLSlqk2A.xwVq80HKPMwiBlSax1B_6EZgNwyKcBoCqMqNidC0u2kwRkQhgzNkqki5vMZTDrdkbwKkbQaQ_vIEOeZrfFgH9nl1Zw9Ywzf76pIUByTXJVN2Q0WGyn9.nOzOngq4YtCC_VgdFm571QC3gZw8MYuq5rho9Ctq6TSdDRTdNAIJ08AQhmQBoH0xmqR3ZhbGyym7bApQp4xWi7gF_u4rn61pftdt1F9TERfUqZ68l.g3e8VZ3Ib6qpi2Ns5f_XCekiMuxbOxeR0V5EhCpz4a_uC6lIKacmcQ4j6lL_MX00wrHCgInJhMBTg_9BocWwjH83u9anrG4nXNbkwgBKUVvfdtOglNHYx2jriYsS9Uq0BSqvBhIsdpQxAhIKXvV28EC7URNNBrJwWcvWvewJ4.a44VWoD4.tHGhXmprXgPjOy1o0m2u4DDtEnlzFDp35QU.lkDZUkWV_ay9.fLniIh.3VEIIhQMg3lBtMjPAkPc6i5Y5llm78WVDmwbU6rj1xOFxe76y1UHUwrP3_k12JwuJkd4rIoUZ_L2ymtM.RXc06mj0xaSJJ16XFkDSTIbW0Ig4NAtybAs_EzNBhkGcPmlN.W0utC4PONI2X_E3WFFkI8gwYV2DJ2N3pTGZlDuqib_LJ5.CSU7zRgsfe._hD8OoC5nbWaqYJNBJYYhoXMXZ3jGtGf9WvkOBIafXaOhEg4YxmSs9LM7glyj7mQ',mdrd: 'Ztfx3bnnYp0ImTHg_6NFQ0kAIaDyn4IH9kHtPxrAuv8-1796225060-1.2.1.1-oe2utUtF8cr6RWcUu_OFtVBt7DvY5qId6escTmGhNCqEcqHJb5ZIOGjpxfZ6CT3CQYKsFr0MD2psmm8jfy2tOPKpnQxw1kVYeV6vr.QcFwDDU_lyUUeX.8ogNunRL5CSc2vnH8mrEj6Ia4_3PeumHIdFVy7cXcRpMCP8dFO1RLSVZCgxExA00mzr6jcz4pma7XTeDjxsnX4kDlb.o5Lf07vhZayMj8eQHVex31A_3is',};var a = document.createElement('script');a.src = '/cdn-cgi/challenge-platform/h/b/orchestrate/chl_page/v1?ray=a63b56858e48b031';window._cf_chl_opt.cOgUHash = location.hash === '' && location.href.indexOf('#') !== -1 ? '#' : location.hash;window._cf_chl_opt.cOgUQuery = location.search === '' && location.href.slice(0, location.href.length - window._cf_chl_opt.cOgUHash.length).indexOf('?') !== -1 ? '?' : location.search;if (window.history && window.history.replaceState) {var ogU = location.pathname + window._cf_chl_opt.cOgUQuery + window._cf_chl_opt.cOgUHash;history.replaceState(null, null,"/search.json?q=neon%20antigravity%20%E9%A2%9D%E5%BA%A6%20after%3A2026-11-16\u0026__cf_chl_rt_tk=kC3eQ5xGwOGCtpSf3_Um0MJXrImBJFm_Ebgx5AS.A.A-1796225060-1.0.1.1-_nbqM7EoFhBwC907WyexUAzKryl5Y_rFZeHB2Miv4KI"+ window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null, null, ogU);}}document.getElementsByTagName('head')[0].appendChild(a);}());</script>
+</div>
+</body>
+</html>
+

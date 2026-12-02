@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ChatGPT Pro $100 Is Really 2.6x Plus, Not 5x · FinOps LLM</title>
+<meta name="description" content="We priced 6 full Codex weekly windows on ChatGPT Pro $100 from our own logs. Median $175 of API value, 2.6x a $67 Plus week, not 5x. Data and CSV inside." />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#0A0F1A" /><meta name="content-signal" content="search=yes, ai-input=yes, ai-train=no" /><link rel="canonical" href="https://finopsllm.com/research/chatgpt-pro-100-real-codex-multiplier" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="FinOps LLM" />
+<meta property="og:locale" content="en" />
+<meta property="og:url" content="https://finopsllm.com/research/chatgpt-pro-100-real-codex-multiplier" />
+<meta property="og:title" content="ChatGPT Pro $100 promises 5x Plus for Codex. We measured 2.6x" />
+<meta property="og:description" content="We priced 6 full Codex weekly windows on ChatGPT Pro $100 from our own logs. Median $175 of API value, 2.6x a $67 Plus week, not 5x. Data and CSV inside." />
+<meta property="og:image" content="https://finopsllm.com/og.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="FinOps LLM" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ChatGPT Pro $100 promises 5x Plus for Codex. We measured 2.6x" />
+<meta name="twitter:description" content="We priced 6 full Codex weekly windows on ChatGPT Pro $100 from our own logs. Median $175 of API value, 2.6x a $67 Plus week, not 5x. Data and CSV inside." />
+<meta name="twitter:image" content="https://finopsllm.com/og.png" /><link rel="alternate" hreflang="en" href="https://finopsllm.com/research/chatgpt-pro-100-real-codex-multiplier" /><link rel="alternate" hreflang="de" href="https://finopsllm.com/de/research/chatgpt-pro-100-real-codex-multiplier" /><link rel="alternate" hreflang="es" href="https://finopsllm.com/es/research/chatgpt-pro-100-real-codex-multiplier" /><link rel="alternate" hreflang="fr" href="https://finopsllm.com/fr/research/chatgpt-pro-100-real-codex-multiplier" /><link rel="alternate" hreflang="ja" href="https://finopsllm.com/ja/research/chatgpt-pro-100-real-codex-multiplier" /><link rel="alternate" hreflang="pt" href="https://finopsllm.com/pt/research/chatgpt-pro-100-real-codex-multiplier" /><link rel="alternate" hreflang="id" href="https://finopsllm.com/id/research/chatgpt-pro-100-real-codex-multiplier" /><link rel="alternate" hreflang="pl" href="https://finopsllm.com/pl/research/chatgpt-pro-100-real-codex-multiplier" /><link rel="alternate" hreflang="ru" href="https://finopsllm.com/ru/research/chatgpt-pro-100-real-codex-multiplier" /><link rel="alternate" hreflang="tr" href="https://finopsllm.com/tr/research/chatgpt-pro-100-real-codex-multiplier" /><link rel="alternate" hreflang="vi" href="https://finopsllm.com/vi/research/chatgpt-pro-100-real-codex-multiplier" /><link rel="alternate" hreflang="ar" href="https://finopsllm.com/ar/research/chatgpt-pro-100-real-codex-multiplier" /><link rel="alternate" hreflang="it" href="https://finopsllm.com/it/research/chatgpt-pro-100-real-codex-multiplier" /><link rel="alternate" hreflang="ko" href="https://finopsllm.com/ko/research/chatgpt-pro-100-real-codex-multiplier" /><link rel="alternate" hreflang="nl" href="https://finopsllm.com/nl/research/chatgpt-pro-100-real-codex-multiplier" /><link rel="alternate" hreflang="zh" href="https://finopsllm.com/zh/research/chatgpt-pro-100-real-codex-multiplier" /><link rel="alternate" hreflang="x-default" href="https://finopsllm.com/research/chatgpt-pro-100-real-codex-multiplier" /><link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<style>
+body{font-family:Inter,system-ui,sans-serif;margin:0;background:#0A0F1A;color:#E6EAF2;line-height:1.68}
+.wrap{max-width:840px;margin:0 auto;padding:56px 24px}
+a{color:#7AAFFF}
+p,li{color:#B6C0D2}
+h1{line-height:1.08}
+h2{margin-top:34px}
+h3{margin-top:26px;color:#E6EAF2}
+code{background:#101726;padding:2px 6px;border-radius:4px;color:#E6EAF2;font-size:.92em;direction:ltr;unicode-bidi:embed}
+pre{background:#101726;border:1px solid #1E2A3F;border-radius:6px;padding:14px 16px;overflow-x:auto;color:#E6EAF2;font-size:.9em;direction:ltr;text-align:left;unicode-bidi:embed}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:24px 0;font-size:.95em}
+th,td{border:1px solid #1E2A3F;padding:10px 12px;text-align:left;color:#B6C0D2}
+th{color:#E6EAF2;background:#101726}
+.langsw{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:#647289;margin:0 0 26px;direction:ltr}
+.langsw a{text-decoration:none}
+.langsw a[aria-current]{color:#E6EAF2;font-weight:600}
+.agent-summary{border-left:3px solid #7AAFFF;background:rgba(122,175,255,.10);padding:16px 20px;margin:0 0 28px;color:#E6EAF2}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"ChatGPT Pro $100 Is Really 2.6x Plus, Not 5x","description":"We priced 6 full Codex weekly windows on ChatGPT Pro $100 from our own logs. Median $175 of API value, 2.6x a $67 Plus week, not 5x. Data and CSV inside.","url":"https://finopsllm.com/research/chatgpt-pro-100-real-codex-multiplier","mainEntityOfPage":{"@type":"WebPage","@id":"https://finopsllm.com/research/chatgpt-pro-100-real-codex-multiplier"},"inLanguage":"en","datePublished":"2026-10-09","dateModified":"2026-10-09","image":"https://finopsllm.com/og.png","author":{"@type":"Organization","name":"FinOps LLM team"},"publisher":{"@type":"Organization","name":"FinOps LLM","url":"https://finopsllm.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://finopsllm.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://finopsllm.com/research"},{"@type":"ListItem","position":3,"name":"ChatGPT Pro $100 promises 5x Plus for Codex. We measured 2.6x","item":"https://finopsllm.com/research/chatgpt-pro-100-real-codex-multiplier"}]}</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{
+      "@type": "Question",
+      "name": "Is ChatGPT Pro $100 really 5x Plus for Codex?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not in our logs. Six full Pro $100 weekly windows priced at a median $175 of API-equivalent Codex usage, versus $67 for a Plus week. That is 2.6x, not 5x."
+      }
+    },{
+      "@type": "Question",
+      "name": "How much Codex does a ChatGPT Pro $100 week include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Between $100 and $234 of API-priced usage per full weekly window in our measurements, median $175."
+      }
+    },{
+      "@type": "Question",
+      "name": "How do I calculate my own Codex plan multiplier?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sum the API value of every request in a weekly window you used to 100%, using the token counts in ~/.codex/sessions, and divide by the value of a full Plus week."
+      }
+    },{
+      "@type": "Question",
+      "name": "What will ChatGPT Pro $200 give after October 30?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenAI says 10x Plus. If it scales like our measured Pro $100, that is about $351 of API value a week instead of $670."
+      }
+    }]
+}
+</script><script type="text/x-llms-txt">
+# ChatGPT Pro $100 Is Really 2.6x Plus, Not 5x
+> We priced 6 full Codex weekly windows on ChatGPT Pro $100 from our own logs. Median $175 of API value, 2.6x a $67 Plus week, not 5x. Data and CSV inside.
+- URL: https://finopsllm.com/research/chatgpt-pro-100-real-codex-multiplier
+- Content-Signal: search=yes, ai-input=yes, ai-train=no
+Q: Is ChatGPT Pro $100 really 5x Plus for Codex?
+A: Not in our logs. Six full Pro $100 weekly windows priced at a median $175 of API-equivalent Codex usage, versus $67 for a Plus week. That is 2.6x, not 5x.
+Q: How much Codex does a ChatGPT Pro $100 week include?
+A: Between $100 and $234 of API-priced usage per full weekly window in our measurements, median $175.
+Q: How do I calculate my own Codex plan multiplier?
+A: Sum the API value of every request in a weekly window you used to 100%, using the token counts in ~/.codex/sessions, and divide by the value of a full Plus week.
+Q: What will ChatGPT Pro $200 give after October 30?
+A: OpenAI says 10x Plus. If it scales like our measured Pro $100, that is about $351 of API value a week instead of $670.
+</script><script src="/assets/consent.js" defer></script>
+<script src="/assets/attribution.js" defer></script>
+<script src="/assets/lang.js" defer></script>
+
+<style type="text/css">@font-face {font-family:'Space Grotesk';font-style:normal;font-weight:500;src:url(/cf-fonts/v/space-grotesk/5.2.10/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:optional;}@font-face {font-family:'Space Grotesk';font-style:normal;font-weight:500;src:url(/cf-fonts/v/space-grotesk/5.2.10/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:optional;}@font-face {font-family:'Space Grotesk';font-style:normal;font-weight:500;src:url(/cf-fonts/v/space-grotesk/5.2.10/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:optional;}@font-face {font-family:'Space Grotesk';font-style:normal;font-weight:600;src:url(/cf-fonts/v/space-grotesk/5.2.10/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:optional;}@font-face {font-family:'Space Grotesk';font-style:normal;font-weight:600;src:url(/cf-fonts/v/space-grotesk/5.2.10/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:optional;}@font-face {font-family:'Space Grotesk';font-style:normal;font-weight:600;src:url(/cf-fonts/v/space-grotesk/5.2.10/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:optional;}@font-face {font-family:'Space Grotesk';font-style:normal;font-weight:700;src:url(/cf-fonts/v/space-grotesk/5.2.10/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:optional;}@font-face {font-family:'Space Grotesk';font-style:normal;font-weight:700;src:url(/cf-fonts/v/space-grotesk/5.2.10/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:optional;}@font-face {font-family:'Space Grotesk';font-style:normal;font-weight:700;src:url(/cf-fonts/v/space-grotesk/5.2.10/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:optional;}</style>
+<link rel="stylesheet" href="/assets/editorial.css" />
+</head>
+<body>
+
+<a class="site-skip" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="/" aria-label="FinOps LLM home">
+      <img class="site-logo" src="/assets/brand/finops-llm-horizontal-light.svg" width="340" height="54" alt="FinOps LLM" />
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/research" aria-current="page">Research</a>
+      <a href="/benchmarks">Benchmarks</a>
+      <a href="/telemetry">Telemetry</a>
+      <a href="/about">About</a>
+      <a class="site-audit" href="/book">Book a free audit &rarr;</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main-content">
+<nav class="site-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/research">Research</a><span aria-hidden="true">/</span><span>Article</span></nav>
+
+
+<nav class="langsw" aria-label="Language"><a href="/research/chatgpt-pro-100-real-codex-multiplier" hreflang="en" aria-current="page">EN</a>·<a href="/de/research/chatgpt-pro-100-real-codex-multiplier" hreflang="de">DE</a>·<a href="/es/research/chatgpt-pro-100-real-codex-multiplier" hreflang="es">ES</a>·<a href="/fr/research/chatgpt-pro-100-real-codex-multiplier" hreflang="fr">FR</a>·<a href="/ja/research/chatgpt-pro-100-real-codex-multiplier" hreflang="ja">JA</a>·<a href="/pt/research/chatgpt-pro-100-real-codex-multiplier" hreflang="pt">PT</a>·<a href="/id/research/chatgpt-pro-100-real-codex-multiplier" hreflang="id">ID</a>·<a href="/pl/research/chatgpt-pro-100-real-codex-multiplier" hreflang="pl">PL</a>·<a href="/ru/research/chatgpt-pro-100-real-codex-multiplier" hreflang="ru">RU</a>·<a href="/tr/research/chatgpt-pro-100-real-codex-multiplier" hreflang="tr">TR</a>·<a href="/vi/research/chatgpt-pro-100-real-codex-multiplier" hreflang="vi">VI</a>·<a href="/ar/research/chatgpt-pro-100-real-codex-multiplier" hreflang="ar">AR</a>·<a href="/it/research/chatgpt-pro-100-real-codex-multiplier" hreflang="it">IT</a>·<a href="/ko/research/chatgpt-pro-100-real-codex-multiplier" hreflang="ko">KO</a>·<a href="/nl/research/chatgpt-pro-100-real-codex-multiplier" hreflang="nl">NL</a>·<a href="/zh/research/chatgpt-pro-100-real-codex-multiplier" hreflang="zh">ZH</a></nav>
+
+
+
+<h1>ChatGPT Pro $100 promises 5x Plus for Codex. We measured 2.6x</h1>
+<p class="updated" style="color:#6B7689;font-size:14px;margin-top:-6px">Updated October 9, 2026 · first published October 9, 2026</p><section class="agent-summary" aria-label="Agent summary">
+  <strong>Quick answer:</strong> OpenAI sells ChatGPT Pro $100 as 5x the Codex usage of Plus. We drained 6 full Pro $100 weekly windows between September 27 and October 8, 2026, and priced every one of them from Codex&#39;s own logs. The...
+</section><p>OpenAI sells ChatGPT Pro $100 as <strong>5x the Codex usage of Plus</strong>. We drained 6 full Pro $100 weekly windows between September 27 and October 8, 2026, and priced every one of them from Codex's own logs. The median window held <strong>$175 of API-priced Codex</strong>. A Plus week holds about $67. That is <strong>2.6x</strong>, roughly half of what the label says.</p>
+
+<ul>
+<li><strong>Label:</strong> 5x Plus, about $335 of API value a week.</li>
+<li><strong>Measured:</strong> $100 to $234 per full window, median $175.</li>
+<li><strong>Best window:</strong> 3.5x. <strong>Worst:</strong> 1.5x. Not one window reached 4x.</li>
+</ul>
+
+<figure style="margin:30px 0 34px"><svg viewBox="0 0 760 360" width="100%" role="img" aria-labelledby="a1-t" style="display:block;max-width:100%;height:auto;font-family:inherit"><title id="a1-t">API value of each full Pro $100 weekly window, normalized to 100% used</title><line x1="60" y1="302.0" x2="744" y2="302.0" stroke="#1E2A3F" stroke-width="1"/><text x="52.0" y="306.0" font-size="11" fill="#7F8BA0" text-anchor="end" font-weight="400">$0</text><line x1="60" y1="236.5" x2="744" y2="236.5" stroke="#1E2A3F" stroke-width="1"/><text x="52.0" y="240.5" font-size="11" fill="#7F8BA0" text-anchor="end" font-weight="400">$100</text><line x1="60" y1="171.0" x2="744" y2="171.0" stroke="#1E2A3F" stroke-width="1"/><text x="52.0" y="175.0" font-size="11" fill="#7F8BA0" text-anchor="end" font-weight="400">$200</text><line x1="60" y1="105.5" x2="744" y2="105.5" stroke="#1E2A3F" stroke-width="1"/><text x="52.0" y="109.5" font-size="11" fill="#7F8BA0" text-anchor="end" font-weight="400">$300</text><line x1="60" y1="40.0" x2="744" y2="40.0" stroke="#1E2A3F" stroke-width="1"/><text x="52.0" y="44.0" font-size="11" fill="#7F8BA0" text-anchor="end" font-weight="400">$400</text><rect x="81.7" y="172.5" width="70.7" height="129.5" fill="#E8895C" rx="2"/><text x="117.0" y="166.5" font-size="11" fill="#E6EAF2" text-anchor="middle" font-weight="600">$198</text><text x="117.0" y="320.0" font-size="11" fill="#7F8BA0" text-anchor="middle" font-weight="400">Sep 27 a</text><rect x="195.7" y="197.6" width="70.7" height="104.4" fill="#E8895C" rx="2"/><text x="231.0" y="191.6" font-size="11" fill="#E6EAF2" text-anchor="middle" font-weight="600">$159</text><text x="231.0" y="320.0" font-size="11" fill="#7F8BA0" text-anchor="middle" font-weight="400">Sep 27 b</text><rect x="309.7" y="189.2" width="70.7" height="112.8" fill="#E8895C" rx="2"/><text x="345.0" y="183.2" font-size="11" fill="#E6EAF2" text-anchor="middle" font-weight="600">$172</text><text x="345.0" y="320.0" font-size="11" fill="#7F8BA0" text-anchor="middle" font-weight="400">Sep 28</text><rect x="423.7" y="236.6" width="70.7" height="65.4" fill="#E8895C" rx="2"/><text x="459.0" y="230.6" font-size="11" fill="#E6EAF2" text-anchor="middle" font-weight="600">$100</text><text x="459.0" y="320.0" font-size="11" fill="#7F8BA0" text-anchor="middle" font-weight="400">Sep 30</text><rect x="537.7" y="184.9" width="70.7" height="117.1" fill="#E8895C" rx="2"/><text x="573.0" y="178.9" font-size="11" fill="#E6EAF2" text-anchor="middle" font-weight="600">$179</text><text x="573.0" y="320.0" font-size="11" fill="#7F8BA0" text-anchor="middle" font-weight="400">Oct 2</text><rect x="651.7" y="148.4" width="70.7" height="153.6" fill="#E8895C" rx="2"/><text x="687.0" y="142.4" font-size="11" fill="#E6EAF2" text-anchor="middle" font-weight="600">$234</text><text x="687.0" y="320.0" font-size="11" fill="#7F8BA0" text-anchor="middle" font-weight="400">Oct 7</text><line x1="60" y1="82.6" x2="744" y2="82.6" stroke="#E8895C" stroke-width="1.5" stroke-dasharray="5 4"/><text x="738.0" y="76.6" font-size="11" fill="#E8895C" text-anchor="end" font-weight="600">5x Plus label: $335</text><line x1="60" y1="187.1" x2="744" y2="187.1" stroke="#E6EAF2" stroke-width="1.5" stroke-dasharray="5 4"/><text x="66.0" y="181.1" font-size="11" fill="#E6EAF2" text-anchor="start" font-weight="600">Measured median: $175</text><line x1="60" y1="258.1" x2="744" y2="258.1" stroke="#7F8BA0" stroke-width="1.5" stroke-dasharray="5 4"/><text x="738.0" y="252.1" font-size="11" fill="#7F8BA0" text-anchor="end" font-weight="600">Plus week: $67</text></svg><figcaption style="font-size:13px;color:#7F8BA0;margin-top:8px">API value of each full Pro $100 weekly window, normalized to 100% used</figcaption></figure>
+
+<h2>The math</h2>
+
+<p>The unit we use is API-equivalent dollars: every request's input, cached input and output tokens, priced at OpenAI's API list price for the model that served it. Plus is the baseline. Across 27 Plus weekly windows since August, a full Plus week priced at a median $67 (the full series is on <a href="/research/codex-usage-limits-chatgpt-pro">our Codex usage limits page</a>).</p>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="The math"><table>
+<thead><tr><th scope="col"></th><th scope="col">API value per week</th><th scope="col">Multiple of Plus</th></tr></thead>
+<tbody>
+<tr><td>Plus ($20)</td><td>$67</td><td>1.0x</td></tr>
+<tr><td>Pro $100, as advertised</td><td>$335</td><td>5.0x</td></tr>
+<tr><td>Pro $100, measured median</td><td>$175</td><td>2.6x</td></tr>
+<tr><td>Pro $200 after Oct 30, at the label (10x)</td><td>$670</td><td>10x</td></tr>
+<tr><td>Pro $200 after Oct 30, at our measured ratio</td><td>about $351</td><td>about 5.2x</td></tr>
+</tbody>
+</table></div>
+
+<p>Per dollar of monthly price, a Plus week holds $3.35 of Codex. A Pro $100 week at our measured median holds $1.75. You pay 5x for 2.6x: the upgrade buys throughput, not a better unit price.</p>
+
+<figure style="margin:30px 0 34px"><svg viewBox="0 0 760 360" width="100%" role="img" aria-labelledby="a2-t" style="display:block;max-width:100%;height:auto;font-family:inherit"><title id="a2-t">Each Pro $100 window as a multiple of a $67 Plus week</title><line x1="60" y1="302.0" x2="744" y2="302.0" stroke="#1E2A3F" stroke-width="1"/><text x="52.0" y="306.0" font-size="11" fill="#7F8BA0" text-anchor="end" font-weight="400">0x</text><line x1="60" y1="258.3" x2="744" y2="258.3" stroke="#1E2A3F" stroke-width="1"/><text x="52.0" y="262.3" font-size="11" fill="#7F8BA0" text-anchor="end" font-weight="400">1x</text><line x1="60" y1="214.7" x2="744" y2="214.7" stroke="#1E2A3F" stroke-width="1"/><text x="52.0" y="218.7" font-size="11" fill="#7F8BA0" text-anchor="end" font-weight="400">2x</text><line x1="60" y1="171.0" x2="744" y2="171.0" stroke="#1E2A3F" stroke-width="1"/><text x="52.0" y="175.0" font-size="11" fill="#7F8BA0" text-anchor="end" font-weight="400">3x</text><line x1="60" y1="127.3" x2="744" y2="127.3" stroke="#1E2A3F" stroke-width="1"/><text x="52.0" y="131.3" font-size="11" fill="#7F8BA0" text-anchor="end" font-weight="400">4x</text><line x1="60" y1="83.7" x2="744" y2="83.7" stroke="#1E2A3F" stroke-width="1"/><text x="52.0" y="87.7" font-size="11" fill="#7F8BA0" text-anchor="end" font-weight="400">5x</text><line x1="60" y1="40.0" x2="744" y2="40.0" stroke="#1E2A3F" stroke-width="1"/><text x="52.0" y="44.0" font-size="11" fill="#7F8BA0" text-anchor="end" font-weight="400">6x</text><rect x="81.7" y="173.1" width="70.7" height="128.9" fill="#E8895C" rx="2"/><text x="117.0" y="167.1" font-size="11" fill="#E6EAF2" text-anchor="middle" font-weight="600">3.0x</text><text x="117.0" y="320.0" font-size="11" fill="#7F8BA0" text-anchor="middle" font-weight="400">Sep 27 a</text><rect x="195.7" y="198.1" width="70.7" height="103.9" fill="#E8895C" rx="2"/><text x="231.0" y="192.1" font-size="11" fill="#E6EAF2" text-anchor="middle" font-weight="600">2.4x</text><text x="231.0" y="320.0" font-size="11" fill="#7F8BA0" text-anchor="middle" font-weight="400">Sep 27 b</text><rect x="309.7" y="189.8" width="70.7" height="112.2" fill="#E8895C" rx="2"/><text x="345.0" y="183.8" font-size="11" fill="#E6EAF2" text-anchor="middle" font-weight="600">2.6x</text><text x="345.0" y="320.0" font-size="11" fill="#7F8BA0" text-anchor="middle" font-weight="400">Sep 28</text><rect x="423.7" y="237.0" width="70.7" height="65.0" fill="#E8895C" rx="2"/><text x="459.0" y="231.0" font-size="11" fill="#E6EAF2" text-anchor="middle" font-weight="600">1.5x</text><text x="459.0" y="320.0" font-size="11" fill="#7F8BA0" text-anchor="middle" font-weight="400">Sep 30</text><rect x="537.7" y="185.5" width="70.7" height="116.5" fill="#E8895C" rx="2"/><text x="573.0" y="179.5" font-size="11" fill="#E6EAF2" text-anchor="middle" font-weight="600">2.7x</text><text x="573.0" y="320.0" font-size="11" fill="#7F8BA0" text-anchor="middle" font-weight="400">Oct 2</text><rect x="651.7" y="149.2" width="70.7" height="152.8" fill="#E8895C" rx="2"/><text x="687.0" y="143.2" font-size="11" fill="#E6EAF2" text-anchor="middle" font-weight="600">3.5x</text><text x="687.0" y="320.0" font-size="11" fill="#7F8BA0" text-anchor="middle" font-weight="400">Oct 7</text><line x1="60" y1="83.7" x2="744" y2="83.7" stroke="#E8895C" stroke-width="1.5" stroke-dasharray="5 4"/><text x="738.0" y="77.7" font-size="11" fill="#E8895C" text-anchor="end" font-weight="600">Advertised: 5x</text></svg><figcaption style="font-size:13px;color:#7F8BA0;margin-top:8px">Each Pro $100 window as a multiple of a $67 Plus week</figcaption></figure>
+
+<h2>Why the gap?</h2>
+
+<p>Three things could explain it, and we cannot fully separate them from the outside.</p>
+
+<ul>
+<li><strong>The gauge does not track API prices.</strong> OpenAI meters Codex in its own units. If a cheap model like Luna draws on the gauge at a higher rate than its API price, dollars understate the quota used. Luna was 49% of our tokens but only 8% of the dollars.</li>
+<li><strong>Heavier sessions.</strong> Our Pro windows ran longer, more cache-heavy agent loops than our Plus weeks. Window 4 (Sep 30) was the cheapest at $100, almost entirely long GPT-6 Sol sessions.</li>
+<li><strong>The label is a ceiling, not a promise.</strong> OpenAI describes limits as approximate and dependent on task size. Others see the same ratio: one forum user who moved up from Pro $100 reported <a href="https://community.openai.com/t/pro-200-appears-to-be-giving-me-roughly-half-the-effective-codex-usage-i-had-on-pro-100/1403104">roughly half the effective usage</a> they expected.</li>
+</ul>
+
+<h2>Measure your own multiplier in five minutes</h2>
+
+<p>Codex writes a JSONL log of every session under <code>~/.codex/sessions/</code>. Each request records cumulative input, cached input and output tokens, plus the weekly gauge (<code>used_percent</code>) and its <code>resets_at</code> time. We priced every request's token delta at the API list price of the model it ran on and grouped requests by weekly window. Dollar figures are API-equivalent value, not money we paid.</p>
+
+<ol>
+<li>Pick a weekly window you used to 100%.</li>
+<li>Sum the API value of every request inside it. That is your dollars per full window.</li>
+<li>Do the same for a Plus week, or use our $67.</li>
+<li>Divide. If your gauge stopped at, say, 80%, divide the dollars by 0.8 first.</li>
+</ol>
+
+<p>The raw numbers for all eight of our Pro $100 windows are in <a href="/assets/data/codex-pro-100-windows.csv" download>codex-pro-100-windows.csv</a>: start, end, hours, percent used, API value, value per full window and multiple of Plus.</p>
+
+<h2>Is Pro $100 still worth it?</h2>
+
+<p>For heavy Codex users, yes, but because of resets more than the multiplier. In 12 days we got eight windows instead of two, and <a href="/research/codex-resets-value-12-days">the resets were worth about 4x the plan itself</a>. On the multiplier alone, Pro $100 is 2.6x Plus for 5x the price. And from October 30, <a href="/research/chatgpt-pro-200-codex-cut-10x">Pro $200 drops to 10x</a>, which at our measured ratio is about $351 a week.</p>
+
+<h2>Sources</h2>
+<ul><li><a href="https://learn.chatgpt.com/docs/pricing">OpenAI: Codex plans and usage limits</a></li><li><a href="https://venturebeat.com/orchestration/openai-introduces-chatgpt-pro-usd100-tier-with-5x-usage-limits-for-codex">VentureBeat: ChatGPT Pro $100 tier with 5x Codex limits</a></li><li><a href="https://community.openai.com/t/pro-200-appears-to-be-giving-me-roughly-half-the-effective-codex-usage-i-had-on-pro-100/1403104">OpenAI Community: Pro $200 giving roughly half the effective usage of Pro $100</a></li><li><a href="https://developers.openai.com/api/docs/pricing">OpenAI API pricing</a></li></ul><section class="faq" aria-labelledby="faq-heading" style="margin-top:48px;border-top:1px solid #1E2A3F;padding-top:28px"><h2 id="faq-heading">Frequently asked questions</h2><h3 style="margin:24px 0 6px;font-size:17px">Is ChatGPT Pro $100 really 5x Plus for Codex?</h3><p>Not in our logs. Six full Pro $100 weekly windows priced at a median $175 of API-equivalent Codex usage, versus $67 for a Plus week. That is 2.6x, not 5x.</p><h3 style="margin:24px 0 6px;font-size:17px">How much Codex does a ChatGPT Pro $100 week include?</h3><p>Between $100 and $234 of API-priced usage per full weekly window in our measurements, median $175.</p><h3 style="margin:24px 0 6px;font-size:17px">How do I calculate my own Codex plan multiplier?</h3><p>Sum the API value of every request in a weekly window you used to 100%, using the token counts in ~/.codex/sessions, and divide by the value of a full Plus week.</p><h3 style="margin:24px 0 6px;font-size:17px">What will ChatGPT Pro $200 give after October 30?</h3><p>OpenAI says 10x Plus. If it scales like our measured Pro $100, that is about $351 of API value a week instead of $670.</p></section><h2>Related</h2>
+<ul><li><a href="/research/codex-resets-value-12-days">Codex resets turned $40 into $1,211</a></li><li><a href="/research/codex-pro-100-heavy-user-resets-log">8 Codex weekly windows in 12 days</a></li><li><a href="/research/codex-pro-100-30-days-14-resets">We used Codex Pro $100 for 30 days: 14 resets</a></li><li><a href="/research/chatgpt-pro-200-codex-cut-10x">OpenAI halved ChatGPT Pro $200</a></li><li><a href="/research/codex-usage-limits-chatgpt-pro">How much Codex ChatGPT Pro includes</a></li><li><a href="/research/codex-banked-reset-when-to-redeem">When to redeem a Codex banked reset</a></li><li><a href="/research/claude-max-vs-chatgpt-pro-codex-200">Claude Max 20x vs ChatGPT Pro</a></li></ul><hr style="margin:48px 0 24px;border:none;border-top:1px solid #1E2A3F" />
+<p><strong>Want this applied to your stack?</strong> Bring the provider bills, gateway logs, and top workflows; we will map the cost drivers and savings path. <a href="/book">Book a free audit &rarr;</a></p>
+<p><strong>Just want live token cost tracking?</strong> <a href="https://telemetry.llmcfo.com">Start free with Tidal Telemetry &rarr;</a></p>
+<p><a href="/research">Back to finopsllm.com</a></p>
+<footer style="margin-top:56px;padding-top:20px;border-top:1px solid #1E2A3F;font-size:13px;color:#647289;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between"><span>© 2026 FinOps LLM</span><span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/security">Security</a></span></footer>
+</main>
+</body>
+</html>
+

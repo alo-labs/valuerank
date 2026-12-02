@@ -263,6 +263,526 @@
   },
   "models": [
     {
+      "slug": "gpt-6-2-sol-medium",
+      "name": "GPT-6.2 Sol (medium)",
+      "shortName": "GPT-6.2 Sol (medium)",
+      "developer": "OpenAI",
+      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-sol-medium",
+      "aaVariant": "medium",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 52.4252053351351,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "frontier",
+      "aaFrontierConfiguration": "GPT-6.2 Sol (medium)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 3,
+        "plan": 1
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 57.22324804037754,
+        "plan": 61.041480677711434
+      },
+      "quality": 59.22482310314438,
+      "qualityRank": 6,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 41.3984848484848,
+        "terminalBench": 53.5353535353535,
+        "bugHunt": 68.24712643678161,
+        "aiCodingDaily": 93.73749999999998,
+        "gdpPdf": 29.2,
+        "automationBench": 70.28139746749251,
+        "omniscience": 67.1,
+        "hle": 50.7,
+        "tbScience": 60.476190476190496,
+        "critpt": 64.0
+      },
+      "costDims": {
+        "api": 51.21852285207704,
+        "plan": 66.4914534014126
+      },
+      "raw": {
+        "frontierCode": 0.413984848484848,
+        "terminalBench": 53.5353535353535,
+        "bugHunt": 95.0,
+        "aiCodingDaily": 74.99,
+        "gdpPdf": 0.292,
+        "automationBench": 0.7028139746749251,
+        "omniscience": 34.2,
+        "hle": 0.507,
+        "tbScience": 0.604761904761905,
+        "critpt": 0.64
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 376.6791553650894,
+        "planUsd": 34.96835827748695,
+        "fallback": null,
+        "route": {
+          "id": "chatgpt-pro500-gpt-6.2-sol-medium-common-gpt-assumption",
+          "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+          "planFeeUsd": 500,
+          "valueMultiple": 10.772,
+          "grade": "assumption",
+          "assumptionKind": "transfer",
+          "evidenceLabel": "Provisional assumption",
+          "sourceModel": "GPT-6.1 Sol",
+          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+          "sourceDate": "2026-10-06"
+        },
+        "subset": false,
+        "partialComponents": [],
+        "workload": "9c122a3ecb672aae",
+        "planFlags": [
+          "workload-unmatched",
+          "owner-named transfer (assumption)",
+          "possibly-superseded",
+          "measured inside an acknowledged accounting-fault window (O91, O92)",
+          "valuation basis unverified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": true,
+        "plan": true
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "certified",
+          "possible": "certified"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 1.0,
+          "frontier": 1.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": "Mid-Range",
+      "band": {
+        "api": [
+          1,
+          4
+        ],
+        "plan": [
+          1,
+          4
+        ]
+      },
+      "bandExcludesTransfer": true
+    },
+    {
+      "slug": "gpt-6-2-sol-high",
+      "name": "GPT-6.2 Sol (high)",
+      "shortName": "GPT-6.2 Sol (high)",
+      "developer": "OpenAI",
+      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-sol-high",
+      "aaVariant": "high",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 54.8393607736891,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "frontier",
+      "aaFrontierConfiguration": "GPT-6.2 Sol (high)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 2,
+        "plan": 2
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 57.440615658192954,
+        "plan": 60.53849903127261
+      },
+      "quality": 60.87087818700872,
+      "qualityRank": 5,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 40.224898989898996,
+        "terminalBench": 58.0808080808081,
+        "bugHunt": 73.56321839080461,
+        "aiCodingDaily": 93.2625,
+        "gdpPdf": 28.799999999999997,
+        "automationBench": 69.85330673395808,
+        "omniscience": 69.15,
+        "hle": 58.3,
+        "tbScience": 67.6190476190476,
+        "critpt": 61.5
+      },
+      "costDims": {
+        "api": 47.149828071745645,
+        "plan": 59.541361564064275
+      },
+      "raw": {
+        "frontierCode": 0.40224898989899,
+        "terminalBench": 58.0808080808081,
+        "bugHunt": 102.4,
+        "aiCodingDaily": 74.61,
+        "gdpPdf": 0.288,
+        "automationBench": 0.6985330673395808,
+        "omniscience": 38.3,
+        "hle": 0.583,
+        "tbScience": 0.676190476190476,
+        "critpt": 0.615
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 484.8461404075612,
+        "planUsd": 45.00985336126636,
+        "fallback": null,
+        "route": {
+          "id": "chatgpt-pro500-gpt-6.2-sol-high-common-gpt-assumption",
+          "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+          "planFeeUsd": 500,
+          "valueMultiple": 10.772,
+          "grade": "assumption",
+          "assumptionKind": "transfer",
+          "evidenceLabel": "Provisional assumption",
+          "sourceModel": "GPT-6.1 Sol",
+          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+          "sourceDate": "2026-10-06"
+        },
+        "subset": false,
+        "partialComponents": [],
+        "workload": "9c122a3ecb672aae",
+        "planFlags": [
+          "workload-unmatched",
+          "owner-named transfer (assumption)",
+          "possibly-superseded",
+          "measured inside an acknowledged accounting-fault window (O91, O92)",
+          "valuation basis unverified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": true,
+        "plan": true
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "certified",
+          "possible": "certified"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 1.0,
+          "frontier": 1.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": "Premium",
+      "band": {
+        "api": [
+          1,
+          4
+        ],
+        "plan": [
+          1,
+          4
+        ]
+      },
+      "bandExcludesTransfer": true
+    },
+    {
+      "slug": "gpt-6-2-astra-high",
+      "name": "GPT-6.2 Astra (high)",
+      "shortName": "GPT-6.2 Astra (high)",
+      "developer": "OpenAI",
+      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-astra-high",
+      "aaVariant": "high",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 60.2902482358449,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "frontier",
+      "aaFrontierConfiguration": "GPT-6.2 Astra (high)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 1,
+        "plan": 3
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 57.7038761748623,
+        "plan": 57.108609559018134
+      },
+      "quality": 68.17513967245024,
+      "qualityRank": 1,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 47.1319444444444,
+        "terminalBench": 62.121212121212096,
+        "bugHunt": 97.55747126436783,
+        "aiCodingDaily": 95.4125,
+        "gdpPdf": 28.599999999999998,
+        "automationBench": 76.01806664137662,
+        "omniscience": 73.38333333333333,
+        "hle": 65.9,
+        "tbScience": 75.2380952380952,
+        "critpt": 71.5
+      },
+      "costDims": {
+        "api": 26.29008568209849,
+        "plan": 23.90901921872181
+      },
+      "raw": {
+        "frontierCode": 0.471319444444444,
+        "terminalBench": 62.121212121212096,
+        "bugHunt": 135.8,
+        "aiCodingDaily": 76.33,
+        "gdpPdf": 0.286,
+        "automationBench": 0.7601806664137661,
+        "omniscience": 46.766666666666666,
+        "hle": 0.659,
+        "tbScience": 0.752380952380952,
+        "critpt": 0.715
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 1768.7919206227386,
+        "planUsd": 164.2027404959839,
+        "fallback": null,
+        "route": {
+          "id": "chatgpt-pro500-gpt-6.2-astra-high-common-gpt-assumption",
+          "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+          "planFeeUsd": 500,
+          "valueMultiple": 10.772,
+          "grade": "assumption",
+          "assumptionKind": "transfer",
+          "evidenceLabel": "Provisional assumption",
+          "sourceModel": "GPT-6.1 Sol",
+          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+          "sourceDate": "2026-10-06"
+        },
+        "subset": false,
+        "partialComponents": [],
+        "workload": "9c122a3ecb672aae",
+        "planFlags": [
+          "workload-unmatched",
+          "owner-named transfer (assumption)",
+          "possibly-superseded",
+          "measured inside an acknowledged accounting-fault window (O91, O92)",
+          "valuation basis unverified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": true,
+        "plan": true
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "certified",
+          "possible": "certified"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 1.0,
+          "top3": 1.0,
+          "frontier": 1.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": "Expensive",
+      "band": {
+        "api": [
+          1,
+          4
+        ],
+        "plan": [
+          1,
+          4
+        ]
+      },
+      "bandExcludesTransfer": true
+    },
+    {
+      "slug": "gpt-6-2-sol-low",
+      "name": "GPT-6.2 Sol (low)",
+      "shortName": "GPT-6.2 Sol (low)",
+      "developer": "OpenAI",
+      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-sol-low",
+      "aaVariant": "low",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 40.552508943285,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "frontier",
+      "aaFrontierConfiguration": "GPT-6.2 Sol (low)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 9,
+        "plan": 4
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 51.64557143719543,
+        "plan": 57.03914938853022
+      },
+      "quality": 48.82195266178496,
+      "qualityRank": 13,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 31.3682323232323,
+        "terminalBench": 37.878787878787904,
+        "bugHunt": 46.47988505747127,
+        "aiCodingDaily": 93.2,
+        "gdpPdf": 28.599999999999998,
+        "automationBench": 63.23411367140339,
+        "omniscience": 62.38333333333333,
+        "hle": 34.5,
+        "tbScience": 37.142857142857096,
+        "critpt": 57.99999999999999
+      },
+      "costDims": {
+        "api": 60.11642776342681,
+        "plan": 81.690739568766
+      },
+      "raw": {
+        "frontierCode": 0.313682323232323,
+        "terminalBench": 37.878787878787904,
+        "bugHunt": 64.7,
+        "aiCodingDaily": 74.56,
+        "gdpPdf": 0.286,
+        "automationBench": 0.6323411367140339,
+        "omniscience": 24.766666666666666,
+        "hle": 0.345,
+        "tbScience": 0.371428571428571,
+        "critpt": 0.58
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 216.877518411701,
+        "planUsd": 20.133449536919883,
+        "fallback": null,
+        "route": {
+          "id": "chatgpt-pro500-gpt-6.2-sol-low-common-gpt-assumption",
+          "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+          "planFeeUsd": 500,
+          "valueMultiple": 10.772,
+          "grade": "assumption",
+          "assumptionKind": "transfer",
+          "evidenceLabel": "Provisional assumption",
+          "sourceModel": "GPT-6.1 Sol",
+          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+          "sourceDate": "2026-10-06"
+        },
+        "subset": false,
+        "partialComponents": [],
+        "workload": "9c122a3ecb672aae",
+        "planFlags": [
+          "workload-unmatched",
+          "owner-named transfer (assumption)",
+          "possibly-superseded",
+          "measured inside an acknowledged accounting-fault window (O91, O92)",
+          "valuation basis unverified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": true,
+        "plan": true
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "certified",
+          "possible": "certified"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 1.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": "Near-Budget",
+      "band": {
+        "api": [
+          5,
+          11
+        ],
+        "plan": [
+          1,
+          4
+        ]
+      },
+      "bandExcludesTransfer": true
+    },
+    {
       "slug": "gpt-6-1-sol-high",
       "name": "GPT-6.1 Sol (high)",
       "shortName": "GPT-6.1 Sol (high)",
@@ -282,7 +802,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 5,
-        "plan": 1
+        "plan": 5
       },
       "rankWithinWorkload": {
         "api": null,
@@ -361,7 +881,7 @@
       "grade": "measured",
       "pareto": {
         "api": false,
-        "plan": true
+        "plan": false
       },
       "frontierStatus": {
         "api": {
@@ -390,11 +910,141 @@
           11
         ],
         "plan": [
-          1,
-          7
+          5,
+          12
         ]
       },
       "bandExcludesTransfer": false
+    },
+    {
+      "slug": "gpt-6-2-astra-medium",
+      "name": "GPT-6.2 Astra (medium)",
+      "shortName": "GPT-6.2 Astra (medium)",
+      "developer": "OpenAI",
+      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-astra-medium",
+      "aaVariant": "medium",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 57.0491302643707,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "near",
+      "aaFrontierConfiguration": "GPT-6.2 Astra (medium)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 4,
+        "plan": 6
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 55.926675251393185,
+        "plan": 56.02822902158061
+      },
+      "quality": 64.4936056477372,
+      "qualityRank": 3,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 46.559797979798,
+        "terminalBench": 59.09090909090911,
+        "bugHunt": 81.17816091954023,
+        "aiCodingDaily": 94.77499999999999,
+        "gdpPdf": 28.4,
+        "automationBench": 72.83488043087559,
+        "omniscience": 72.38333333333333,
+        "hle": 56.00000000000001,
+        "tbScience": 74.7619047619048,
+        "critpt": 67.5
+      },
+      "costDims": {
+        "api": 30.225884062361132,
+        "plan": 30.632099143110825
+      },
+      "raw": {
+        "frontierCode": 0.46559797979798,
+        "terminalBench": 59.09090909090911,
+        "bugHunt": 113.0,
+        "aiCodingDaily": 75.82,
+        "gdpPdf": 0.284,
+        "automationBench": 0.7283488043087559,
+        "omniscience": 44.766666666666666,
+        "hle": 0.56,
+        "tbScience": 0.747619047619048,
+        "critpt": 0.675
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 1385.559975207443,
+        "planUsd": 128.62606528104743,
+        "fallback": null,
+        "route": {
+          "id": "chatgpt-pro500-gpt-6.2-astra-medium-common-gpt-assumption",
+          "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+          "planFeeUsd": 500,
+          "valueMultiple": 10.772,
+          "grade": "assumption",
+          "assumptionKind": "transfer",
+          "evidenceLabel": "Provisional assumption",
+          "sourceModel": "GPT-6.1 Sol",
+          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+          "sourceDate": "2026-10-06"
+        },
+        "subset": false,
+        "partialComponents": [],
+        "workload": "9c122a3ecb672aae",
+        "planFlags": [
+          "workload-unmatched",
+          "owner-named transfer (assumption)",
+          "possibly-superseded",
+          "measured inside an acknowledged accounting-fault window (O91, O92)",
+          "valuation basis unverified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": true,
+        "plan": true
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "certified",
+          "possible": "certified"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 1.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": "Expensive",
+      "band": {
+        "api": [
+          1,
+          4
+        ],
+        "plan": [
+          5,
+          12
+        ]
+      },
+      "bandExcludesTransfer": true
     },
     {
       "slug": "gpt-6-1-sol-medium",
@@ -416,7 +1066,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 8,
-        "plan": 2
+        "plan": 7
       },
       "rankWithinWorkload": {
         "api": null,
@@ -524,8 +1174,8 @@
           11
         ],
         "plan": [
-          1,
-          7
+          5,
+          12
         ]
       },
       "bandExcludesTransfer": false
@@ -550,7 +1200,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 17,
-        "plan": 3
+        "plan": 8
       },
       "rankWithinWorkload": {
         "api": null,
@@ -628,7 +1278,7 @@
       "grade": "measured",
       "pareto": {
         "api": false,
-        "plan": true
+        "plan": false
       },
       "frontierStatus": {
         "api": {
@@ -657,8 +1307,8 @@
           17
         ],
         "plan": [
-          1,
-          7
+          5,
+          12
         ]
       },
       "bandExcludesTransfer": false
@@ -683,7 +1333,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 6,
-        "plan": 4
+        "plan": 9
       },
       "rankWithinWorkload": {
         "api": null,
@@ -762,7 +1412,7 @@
       "grade": "measured",
       "pareto": {
         "api": false,
-        "plan": true
+        "plan": false
       },
       "frontierStatus": {
         "api": {
@@ -787,8 +1437,8 @@
           11
         ],
         "plan": [
-          1,
-          7
+          5,
+          12
         ]
       },
       "bandExcludesTransfer": true
@@ -813,7 +1463,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 14,
-        "plan": 5
+        "plan": 10
       },
       "rankWithinWorkload": {
         "api": null,
@@ -892,7 +1542,7 @@
       "grade": "measured",
       "pareto": {
         "api": false,
-        "plan": true
+        "plan": false
       },
       "frontierStatus": {
         "api": {
@@ -917,8 +1567,8 @@
           17
         ],
         "plan": [
-          1,
-          7
+          5,
+          12
         ]
       },
       "bandExcludesTransfer": true
@@ -943,7 +1593,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 15,
-        "plan": 6
+        "plan": 11
       },
       "rankWithinWorkload": {
         "api": null,
@@ -1047,8 +1697,8 @@
           17
         ],
         "plan": [
-          1,
-          7
+          5,
+          12
         ]
       },
       "bandExcludesTransfer": true
@@ -1073,7 +1723,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 12,
-        "plan": 7
+        "plan": 12
       },
       "rankWithinWorkload": {
         "api": null,
@@ -1152,7 +1802,7 @@
       "grade": "measured",
       "pareto": {
         "api": false,
-        "plan": true
+        "plan": false
       },
       "frontierStatus": {
         "api": {
@@ -1177,8 +1827,8 @@
           17
         ],
         "plan": [
-          1,
-          7
+          5,
+          12
         ]
       },
       "bandExcludesTransfer": true
@@ -1203,7 +1853,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 16,
-        "plan": 8
+        "plan": 13
       },
       "rankWithinWorkload": {
         "api": null,
@@ -1282,7 +1932,7 @@
       "grade": "measured",
       "pareto": {
         "api": false,
-        "plan": true
+        "plan": false
       },
       "frontierStatus": {
         "api": {
@@ -1311,8 +1961,8 @@
           17
         ],
         "plan": [
-          8,
-          15
+          13,
+          18
         ]
       },
       "bandExcludesTransfer": false
@@ -1337,7 +1987,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 18,
-        "plan": 9
+        "plan": 14
       },
       "rankWithinWorkload": {
         "api": null,
@@ -1441,131 +2091,11 @@
           22
         ],
         "plan": [
-          8,
-          15
+          13,
+          18
         ]
       },
       "bandExcludesTransfer": true
-    },
-    {
-      "slug": "gpt-6-2-astra-high",
-      "name": "GPT-6.2 Astra (high)",
-      "shortName": "GPT-6.2 Astra (high)",
-      "developer": "OpenAI",
-      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-astra-high",
-      "aaVariant": "high",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 60.2902482358449,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "frontier",
-      "aaFrontierConfiguration": "GPT-6.2 Astra (high)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 1,
-        "plan": 10
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 57.7038761748623,
-        "plan": 51.13135475433768
-      },
-      "quality": 68.17513967245024,
-      "qualityRank": 1,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 47.1319444444444,
-        "terminalBench": 62.121212121212096,
-        "bugHunt": 97.55747126436783,
-        "aiCodingDaily": 95.4125,
-        "gdpPdf": 28.599999999999998,
-        "automationBench": 76.01806664137662,
-        "omniscience": 73.38333333333333,
-        "hle": 65.9,
-        "tbScience": 75.2380952380952,
-        "critpt": 71.5
-      },
-      "costDims": {
-        "api": 26.29008568209849,
-        "plan": 0.0
-      },
-      "raw": {
-        "frontierCode": 0.471319444444444,
-        "terminalBench": 62.121212121212096,
-        "bugHunt": 135.8,
-        "aiCodingDaily": 76.33,
-        "gdpPdf": 0.286,
-        "automationBench": 0.7601806664137661,
-        "omniscience": 46.766666666666666,
-        "hle": 0.659,
-        "tbScience": 0.752380952380952,
-        "critpt": 0.715
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 1768.7919206227386,
-        "planUsd": 1768.7919206227386,
-        "fallback": "api",
-        "route": null,
-        "subset": false,
-        "partialComponents": [],
-        "workload": "9c122a3ecb672aae",
-        "planFlags": [
-          "API-cost fallback: no admitted Plan route",
-          "cross-estimand ordering not identified"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": true,
-        "plan": true
-      },
-      "frontierStatus": {
-        "api": {
-          "definite": "certified",
-          "possible": "certified"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 1.0,
-          "top3": 1.0,
-          "frontier": 1.0
-        },
-        "plan": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 1.0
-        }
-      },
-      "flags": [],
-      "tier": "Expensive",
-      "band": {
-        "api": [
-          1,
-          4
-        ],
-        "plan": [
-          8,
-          15
-        ]
-      },
-      "bandExcludesTransfer": false
     },
     {
       "slug": "claude-haiku-5-5-high",
@@ -1587,7 +2117,7 @@
       "aaFrontierFootnote": "Claude Haiku 5.5 has 5x higher pricing on longer-context inputs which are not currently reflected; we are working to include this in cost figures across Artificial Analysis.",
       "rank": {
         "api": 19,
-        "plan": 11
+        "plan": 15
       },
       "rankWithinWorkload": {
         "api": null,
@@ -1691,8 +2221,8 @@
           22
         ],
         "plan": [
-          8,
-          15
+          13,
+          18
         ]
       },
       "bandExcludesTransfer": true
@@ -1717,7 +2247,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 10,
-        "plan": 12
+        "plan": 16
       },
       "rankWithinWorkload": {
         "api": null,
@@ -1800,7 +2330,7 @@
         "plan": {
           "top1": 0.0,
           "top3": 0.0,
-          "frontier": 0.0
+          "frontier": 1.0
         }
       },
       "flags": [],
@@ -1811,128 +2341,8 @@
           11
         ],
         "plan": [
-          8,
-          15
-        ]
-      },
-      "bandExcludesTransfer": false
-    },
-    {
-      "slug": "gpt-6-2-astra-medium",
-      "name": "GPT-6.2 Astra (medium)",
-      "shortName": "GPT-6.2 Astra (medium)",
-      "developer": "OpenAI",
-      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-astra-medium",
-      "aaVariant": "medium",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 57.0491302643707,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "near",
-      "aaFrontierConfiguration": "GPT-6.2 Astra (medium)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 4,
-        "plan": 13
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 55.926675251393185,
-        "plan": 48.3702042358029
-      },
-      "quality": 64.4936056477372,
-      "qualityRank": 3,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 46.559797979798,
-        "terminalBench": 59.09090909090911,
-        "bugHunt": 81.17816091954023,
-        "aiCodingDaily": 94.77499999999999,
-        "gdpPdf": 28.4,
-        "automationBench": 72.83488043087559,
-        "omniscience": 72.38333333333333,
-        "hle": 56.00000000000001,
-        "tbScience": 74.7619047619048,
-        "critpt": 67.5
-      },
-      "costDims": {
-        "api": 30.225884062361132,
-        "plan": 0.0
-      },
-      "raw": {
-        "frontierCode": 0.46559797979798,
-        "terminalBench": 59.09090909090911,
-        "bugHunt": 113.0,
-        "aiCodingDaily": 75.82,
-        "gdpPdf": 0.284,
-        "automationBench": 0.7283488043087559,
-        "omniscience": 44.766666666666666,
-        "hle": 0.56,
-        "tbScience": 0.747619047619048,
-        "critpt": 0.675
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 1385.559975207443,
-        "planUsd": 1385.559975207443,
-        "fallback": "api",
-        "route": null,
-        "subset": false,
-        "partialComponents": [],
-        "workload": "9c122a3ecb672aae",
-        "planFlags": [
-          "API-cost fallback: no admitted Plan route",
-          "cross-estimand ordering not identified"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": true,
-        "plan": true
-      },
-      "frontierStatus": {
-        "api": {
-          "definite": "certified",
-          "possible": "certified"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 1.0
-        },
-        "plan": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 1.0
-        }
-      },
-      "flags": [],
-      "tier": "Expensive",
-      "band": {
-        "api": [
-          1,
-          4
-        ],
-        "plan": [
-          8,
-          15
+          13,
+          18
         ]
       },
       "bandExcludesTransfer": false
@@ -1957,7 +2367,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 13,
-        "plan": 14
+        "plan": 17
       },
       "rankWithinWorkload": {
         "api": null,
@@ -2035,7 +2445,7 @@
       "grade": "measured",
       "pareto": {
         "api": false,
-        "plan": true
+        "plan": false
       },
       "frontierStatus": {
         "api": {
@@ -2064,8 +2474,8 @@
           17
         ],
         "plan": [
-          8,
-          15
+          13,
+          18
         ]
       },
       "bandExcludesTransfer": false
@@ -2090,7 +2500,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 7,
-        "plan": 15
+        "plan": 18
       },
       "rankWithinWorkload": {
         "api": null,
@@ -2173,7 +2583,7 @@
         "plan": {
           "top1": 0.0,
           "top3": 0.0,
-          "frontier": 0.0
+          "frontier": 1.0
         }
       },
       "flags": [],
@@ -2184,8 +2594,8 @@
           11
         ],
         "plan": [
-          8,
-          15
+          13,
+          18
         ]
       },
       "bandExcludesTransfer": false
@@ -2210,7 +2620,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 20,
-        "plan": 16
+        "plan": 19
       },
       "rankWithinWorkload": {
         "api": null,
@@ -2314,8 +2724,8 @@
           22
         ],
         "plan": [
-          16,
-          21
+          19,
+          22
         ]
       },
       "bandExcludesTransfer": true
@@ -2340,7 +2750,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 21,
-        "plan": 17
+        "plan": 20
       },
       "rankWithinWorkload": {
         "api": null,
@@ -2444,8 +2854,8 @@
           22
         ],
         "plan": [
-          16,
-          21
+          19,
+          22
         ]
       },
       "bandExcludesTransfer": true
@@ -2470,7 +2880,7 @@
       "aaFrontierFootnote": "Claude Haiku 5.5 has 5x higher pricing on longer-context inputs which are not currently reflected; we are working to include this in cost figures across Artificial Analysis.",
       "rank": {
         "api": 22,
-        "plan": 18
+        "plan": 21
       },
       "rankWithinWorkload": {
         "api": null,
@@ -2574,251 +2984,11 @@
           22
         ],
         "plan": [
-          16,
-          21
+          19,
+          22
         ]
       },
       "bandExcludesTransfer": true
-    },
-    {
-      "slug": "gpt-6-2-sol-high",
-      "name": "GPT-6.2 Sol (high)",
-      "shortName": "GPT-6.2 Sol (high)",
-      "developer": "OpenAI",
-      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-sol-high",
-      "aaVariant": "high",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 54.8393607736891,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "frontier",
-      "aaFrontierConfiguration": "GPT-6.2 Sol (high)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 2,
-        "plan": 19
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 57.440615658192954,
-        "plan": 45.65315864025654
-      },
-      "quality": 60.87087818700872,
-      "qualityRank": 5,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 40.224898989898996,
-        "terminalBench": 58.0808080808081,
-        "bugHunt": 73.56321839080461,
-        "aiCodingDaily": 93.2625,
-        "gdpPdf": 28.799999999999997,
-        "automationBench": 69.85330673395808,
-        "omniscience": 69.15,
-        "hle": 58.3,
-        "tbScience": 67.6190476190476,
-        "critpt": 61.5
-      },
-      "costDims": {
-        "api": 47.149828071745645,
-        "plan": 0.0
-      },
-      "raw": {
-        "frontierCode": 0.40224898989899,
-        "terminalBench": 58.0808080808081,
-        "bugHunt": 102.4,
-        "aiCodingDaily": 74.61,
-        "gdpPdf": 0.288,
-        "automationBench": 0.6985330673395808,
-        "omniscience": 38.3,
-        "hle": 0.583,
-        "tbScience": 0.676190476190476,
-        "critpt": 0.615
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 484.8461404075612,
-        "planUsd": 484.8461404075612,
-        "fallback": "api",
-        "route": null,
-        "subset": false,
-        "partialComponents": [],
-        "workload": "9c122a3ecb672aae",
-        "planFlags": [
-          "API-cost fallback: no admitted Plan route",
-          "cross-estimand ordering not identified"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": true,
-        "plan": true
-      },
-      "frontierStatus": {
-        "api": {
-          "definite": "certified",
-          "possible": "certified"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 1.0,
-          "frontier": 1.0
-        },
-        "plan": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 1.0
-        }
-      },
-      "flags": [],
-      "tier": "Expensive",
-      "band": {
-        "api": [
-          1,
-          4
-        ],
-        "plan": [
-          16,
-          21
-        ]
-      },
-      "bandExcludesTransfer": false
-    },
-    {
-      "slug": "gpt-6-2-sol-medium",
-      "name": "GPT-6.2 Sol (medium)",
-      "shortName": "GPT-6.2 Sol (medium)",
-      "developer": "OpenAI",
-      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-sol-medium",
-      "aaVariant": "medium",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 52.4252053351351,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "frontier",
-      "aaFrontierConfiguration": "GPT-6.2 Sol (medium)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 3,
-        "plan": 20
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 57.22324804037754,
-        "plan": 44.6809947415646
-      },
-      "quality": 59.22482310314438,
-      "qualityRank": 6,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 41.3984848484848,
-        "terminalBench": 53.5353535353535,
-        "bugHunt": 68.24712643678161,
-        "aiCodingDaily": 93.73749999999998,
-        "gdpPdf": 29.2,
-        "automationBench": 70.28139746749251,
-        "omniscience": 67.1,
-        "hle": 50.7,
-        "tbScience": 60.476190476190496,
-        "critpt": 64.0
-      },
-      "costDims": {
-        "api": 51.21852285207704,
-        "plan": 1.0495096568252638
-      },
-      "raw": {
-        "frontierCode": 0.413984848484848,
-        "terminalBench": 53.5353535353535,
-        "bugHunt": 95.0,
-        "aiCodingDaily": 74.99,
-        "gdpPdf": 0.292,
-        "automationBench": 0.7028139746749251,
-        "omniscience": 34.2,
-        "hle": 0.507,
-        "tbScience": 0.604761904761905,
-        "critpt": 0.64
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 376.6791553650894,
-        "planUsd": 376.6791553650894,
-        "fallback": "api",
-        "route": null,
-        "subset": false,
-        "partialComponents": [],
-        "workload": "9c122a3ecb672aae",
-        "planFlags": [
-          "API-cost fallback: no admitted Plan route",
-          "cross-estimand ordering not identified"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": true,
-        "plan": true
-      },
-      "frontierStatus": {
-        "api": {
-          "definite": "certified",
-          "possible": "certified"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 1.0,
-          "frontier": 1.0
-        },
-        "plan": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 1.0
-        }
-      },
-      "flags": [],
-      "tier": "Expensive",
-      "band": {
-        "api": [
-          1,
-          4
-        ],
-        "plan": [
-          16,
-          21
-        ]
-      },
-      "bandExcludesTransfer": false
     },
     {
       "slug": "gemini-4-neon-medium",
@@ -2840,7 +3010,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 11,
-        "plan": 21
+        "plan": 22
       },
       "rankWithinWorkload": {
         "api": null,
@@ -2934,8 +3104,8 @@
           11
         ],
         "plan": [
-          16,
-          21
+          19,
+          22
         ]
       },
       "bandExcludesTransfer": false
@@ -2960,7 +3130,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 23,
-        "plan": 22
+        "plan": 23
       },
       "rankWithinWorkload": {
         "api": null,
@@ -3064,131 +3234,11 @@
           23
         ],
         "plan": [
-          22,
+          23,
           23
         ]
       },
       "bandExcludesTransfer": true
-    },
-    {
-      "slug": "gpt-6-2-sol-low",
-      "name": "GPT-6.2 Sol (low)",
-      "shortName": "GPT-6.2 Sol (low)",
-      "developer": "OpenAI",
-      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-sol-low",
-      "aaVariant": "low",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 40.552508943285,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "frontier",
-      "aaFrontierConfiguration": "GPT-6.2 Sol (low)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 9,
-        "plan": 23
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 51.64557143719543,
-        "plan": 40.67866345238339
-      },
-      "quality": 48.82195266178496,
-      "qualityRank": 13,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 31.3682323232323,
-        "terminalBench": 37.878787878787904,
-        "bugHunt": 46.47988505747127,
-        "aiCodingDaily": 93.2,
-        "gdpPdf": 28.599999999999998,
-        "automationBench": 63.23411367140339,
-        "omniscience": 62.38333333333333,
-        "hle": 34.5,
-        "tbScience": 37.142857142857096,
-        "critpt": 57.99999999999999
-      },
-      "costDims": {
-        "api": 60.11642776342681,
-        "plan": 16.248795824178664
-      },
-      "raw": {
-        "frontierCode": 0.313682323232323,
-        "terminalBench": 37.878787878787904,
-        "bugHunt": 64.7,
-        "aiCodingDaily": 74.56,
-        "gdpPdf": 0.286,
-        "automationBench": 0.6323411367140339,
-        "omniscience": 24.766666666666666,
-        "hle": 0.345,
-        "tbScience": 0.371428571428571,
-        "critpt": 0.58
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 216.877518411701,
-        "planUsd": 216.877518411701,
-        "fallback": "api",
-        "route": null,
-        "subset": false,
-        "partialComponents": [],
-        "workload": "9c122a3ecb672aae",
-        "planFlags": [
-          "API-cost fallback: no admitted Plan route",
-          "cross-estimand ordering not identified"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": true,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": {
-          "definite": "certified",
-          "possible": "certified"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 1.0
-        },
-        "plan": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 0.0
-        }
-      },
-      "flags": [],
-      "tier": "Expensive",
-      "band": {
-        "api": [
-          5,
-          11
-        ],
-        "plan": [
-          22,
-          23
-        ]
-      },
-      "bandExcludesTransfer": false
     },
     {
       "slug": "claude-fable-5-2-high",
@@ -5569,6 +5619,554 @@
   ],
   "planModels": [
     {
+      "slug": "gpt-6-2-sol-medium",
+      "name": "GPT-6.2 Sol (medium) · ChatGPT Pro 500",
+      "shortName": "GPT-6.2 Sol (medium)",
+      "developer": "OpenAI",
+      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-sol-medium",
+      "aaVariant": "medium",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 52.4252053351351,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "frontier",
+      "aaFrontierConfiguration": "GPT-6.2 Sol (medium)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 3,
+        "plan": 1
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 57.22324804037754,
+        "plan": 61.041480677711434
+      },
+      "quality": 59.22482310314438,
+      "qualityRank": 6,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 41.3984848484848,
+        "terminalBench": 53.5353535353535,
+        "bugHunt": 68.24712643678161,
+        "aiCodingDaily": 93.73749999999998,
+        "gdpPdf": 29.2,
+        "automationBench": 70.28139746749251,
+        "omniscience": 67.1,
+        "hle": 50.7,
+        "tbScience": 60.476190476190496,
+        "critpt": 64.0
+      },
+      "costDims": {
+        "api": 51.21852285207704,
+        "plan": 66.4914534014126
+      },
+      "raw": {
+        "frontierCode": 0.413984848484848,
+        "terminalBench": 53.5353535353535,
+        "bugHunt": 95.0,
+        "aiCodingDaily": 74.99,
+        "gdpPdf": 0.292,
+        "automationBench": 0.7028139746749251,
+        "omniscience": 34.2,
+        "hle": 0.507,
+        "tbScience": 0.604761904761905,
+        "critpt": 0.64
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 376.6791553650894,
+        "planUsd": 34.96835827748695,
+        "fallback": null,
+        "route": {
+          "id": "chatgpt-pro500-gpt-6.2-sol-medium-common-gpt-assumption",
+          "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+          "planFeeUsd": 500,
+          "valueMultiple": 10.772,
+          "grade": "assumption",
+          "assumptionKind": "transfer",
+          "evidenceLabel": "Provisional assumption",
+          "sourceModel": "GPT-6.1 Sol",
+          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+          "sourceDate": "2026-10-06"
+        },
+        "subset": false,
+        "partialComponents": [],
+        "workload": "9c122a3ecb672aae",
+        "planFlags": [
+          "workload-unmatched",
+          "owner-named transfer (assumption)",
+          "possibly-superseded",
+          "measured inside an acknowledged accounting-fault window (O91, O92)",
+          "valuation basis unverified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": true,
+        "plan": true
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "certified",
+          "possible": "certified"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 1.0,
+          "frontier": 1.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": "Mid-Range",
+      "band": {
+        "api": [
+          1,
+          4
+        ],
+        "plan": [
+          1,
+          4
+        ]
+      },
+      "bandExcludesTransfer": true,
+      "key": "gpt-6-2-sol-medium--chatgpt-pro-500",
+      "planRow": {
+        "plan": "ChatGPT Pro 500",
+        "routeId": "chatgpt-pro500-gpt-6.2-sol-medium-common-gpt-assumption",
+        "multiple": 10.772,
+        "representative": true
+      }
+    },
+    {
+      "slug": "gpt-6-2-sol-high",
+      "name": "GPT-6.2 Sol (high) · ChatGPT Pro 500",
+      "shortName": "GPT-6.2 Sol (high)",
+      "developer": "OpenAI",
+      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-sol-high",
+      "aaVariant": "high",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 54.8393607736891,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "frontier",
+      "aaFrontierConfiguration": "GPT-6.2 Sol (high)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 2,
+        "plan": 2
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 57.440615658192954,
+        "plan": 60.53849903127261
+      },
+      "quality": 60.87087818700872,
+      "qualityRank": 5,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 40.224898989898996,
+        "terminalBench": 58.0808080808081,
+        "bugHunt": 73.56321839080461,
+        "aiCodingDaily": 93.2625,
+        "gdpPdf": 28.799999999999997,
+        "automationBench": 69.85330673395808,
+        "omniscience": 69.15,
+        "hle": 58.3,
+        "tbScience": 67.6190476190476,
+        "critpt": 61.5
+      },
+      "costDims": {
+        "api": 47.149828071745645,
+        "plan": 59.541361564064275
+      },
+      "raw": {
+        "frontierCode": 0.40224898989899,
+        "terminalBench": 58.0808080808081,
+        "bugHunt": 102.4,
+        "aiCodingDaily": 74.61,
+        "gdpPdf": 0.288,
+        "automationBench": 0.6985330673395808,
+        "omniscience": 38.3,
+        "hle": 0.583,
+        "tbScience": 0.676190476190476,
+        "critpt": 0.615
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 484.8461404075612,
+        "planUsd": 45.00985336126636,
+        "fallback": null,
+        "route": {
+          "id": "chatgpt-pro500-gpt-6.2-sol-high-common-gpt-assumption",
+          "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+          "planFeeUsd": 500,
+          "valueMultiple": 10.772,
+          "grade": "assumption",
+          "assumptionKind": "transfer",
+          "evidenceLabel": "Provisional assumption",
+          "sourceModel": "GPT-6.1 Sol",
+          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+          "sourceDate": "2026-10-06"
+        },
+        "subset": false,
+        "partialComponents": [],
+        "workload": "9c122a3ecb672aae",
+        "planFlags": [
+          "workload-unmatched",
+          "owner-named transfer (assumption)",
+          "possibly-superseded",
+          "measured inside an acknowledged accounting-fault window (O91, O92)",
+          "valuation basis unverified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": true,
+        "plan": true
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "certified",
+          "possible": "certified"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 1.0,
+          "frontier": 1.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": "Premium",
+      "band": {
+        "api": [
+          1,
+          4
+        ],
+        "plan": [
+          1,
+          4
+        ]
+      },
+      "bandExcludesTransfer": true,
+      "key": "gpt-6-2-sol-high--chatgpt-pro-500",
+      "planRow": {
+        "plan": "ChatGPT Pro 500",
+        "routeId": "chatgpt-pro500-gpt-6.2-sol-high-common-gpt-assumption",
+        "multiple": 10.772,
+        "representative": true
+      }
+    },
+    {
+      "slug": "gpt-6-2-astra-high",
+      "name": "GPT-6.2 Astra (high) · ChatGPT Pro 500",
+      "shortName": "GPT-6.2 Astra (high)",
+      "developer": "OpenAI",
+      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-astra-high",
+      "aaVariant": "high",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 60.2902482358449,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "frontier",
+      "aaFrontierConfiguration": "GPT-6.2 Astra (high)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 1,
+        "plan": 3
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 57.7038761748623,
+        "plan": 57.108609559018134
+      },
+      "quality": 68.17513967245024,
+      "qualityRank": 1,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 47.1319444444444,
+        "terminalBench": 62.121212121212096,
+        "bugHunt": 97.55747126436783,
+        "aiCodingDaily": 95.4125,
+        "gdpPdf": 28.599999999999998,
+        "automationBench": 76.01806664137662,
+        "omniscience": 73.38333333333333,
+        "hle": 65.9,
+        "tbScience": 75.2380952380952,
+        "critpt": 71.5
+      },
+      "costDims": {
+        "api": 26.29008568209849,
+        "plan": 23.90901921872181
+      },
+      "raw": {
+        "frontierCode": 0.471319444444444,
+        "terminalBench": 62.121212121212096,
+        "bugHunt": 135.8,
+        "aiCodingDaily": 76.33,
+        "gdpPdf": 0.286,
+        "automationBench": 0.7601806664137661,
+        "omniscience": 46.766666666666666,
+        "hle": 0.659,
+        "tbScience": 0.752380952380952,
+        "critpt": 0.715
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 1768.7919206227386,
+        "planUsd": 164.2027404959839,
+        "fallback": null,
+        "route": {
+          "id": "chatgpt-pro500-gpt-6.2-astra-high-common-gpt-assumption",
+          "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+          "planFeeUsd": 500,
+          "valueMultiple": 10.772,
+          "grade": "assumption",
+          "assumptionKind": "transfer",
+          "evidenceLabel": "Provisional assumption",
+          "sourceModel": "GPT-6.1 Sol",
+          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+          "sourceDate": "2026-10-06"
+        },
+        "subset": false,
+        "partialComponents": [],
+        "workload": "9c122a3ecb672aae",
+        "planFlags": [
+          "workload-unmatched",
+          "owner-named transfer (assumption)",
+          "possibly-superseded",
+          "measured inside an acknowledged accounting-fault window (O91, O92)",
+          "valuation basis unverified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": true,
+        "plan": true
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "certified",
+          "possible": "certified"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 1.0,
+          "top3": 1.0,
+          "frontier": 1.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": "Expensive",
+      "band": {
+        "api": [
+          1,
+          4
+        ],
+        "plan": [
+          1,
+          4
+        ]
+      },
+      "bandExcludesTransfer": true,
+      "key": "gpt-6-2-astra-high--chatgpt-pro-500",
+      "planRow": {
+        "plan": "ChatGPT Pro 500",
+        "routeId": "chatgpt-pro500-gpt-6.2-astra-high-common-gpt-assumption",
+        "multiple": 10.772,
+        "representative": true
+      }
+    },
+    {
+      "slug": "gpt-6-2-sol-low",
+      "name": "GPT-6.2 Sol (low) · ChatGPT Pro 500",
+      "shortName": "GPT-6.2 Sol (low)",
+      "developer": "OpenAI",
+      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-sol-low",
+      "aaVariant": "low",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 40.552508943285,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "frontier",
+      "aaFrontierConfiguration": "GPT-6.2 Sol (low)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 9,
+        "plan": 4
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 51.64557143719543,
+        "plan": 57.03914938853022
+      },
+      "quality": 48.82195266178496,
+      "qualityRank": 13,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 31.3682323232323,
+        "terminalBench": 37.878787878787904,
+        "bugHunt": 46.47988505747127,
+        "aiCodingDaily": 93.2,
+        "gdpPdf": 28.599999999999998,
+        "automationBench": 63.23411367140339,
+        "omniscience": 62.38333333333333,
+        "hle": 34.5,
+        "tbScience": 37.142857142857096,
+        "critpt": 57.99999999999999
+      },
+      "costDims": {
+        "api": 60.11642776342681,
+        "plan": 81.690739568766
+      },
+      "raw": {
+        "frontierCode": 0.313682323232323,
+        "terminalBench": 37.878787878787904,
+        "bugHunt": 64.7,
+        "aiCodingDaily": 74.56,
+        "gdpPdf": 0.286,
+        "automationBench": 0.6323411367140339,
+        "omniscience": 24.766666666666666,
+        "hle": 0.345,
+        "tbScience": 0.371428571428571,
+        "critpt": 0.58
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 216.877518411701,
+        "planUsd": 20.133449536919883,
+        "fallback": null,
+        "route": {
+          "id": "chatgpt-pro500-gpt-6.2-sol-low-common-gpt-assumption",
+          "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+          "planFeeUsd": 500,
+          "valueMultiple": 10.772,
+          "grade": "assumption",
+          "assumptionKind": "transfer",
+          "evidenceLabel": "Provisional assumption",
+          "sourceModel": "GPT-6.1 Sol",
+          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+          "sourceDate": "2026-10-06"
+        },
+        "subset": false,
+        "partialComponents": [],
+        "workload": "9c122a3ecb672aae",
+        "planFlags": [
+          "workload-unmatched",
+          "owner-named transfer (assumption)",
+          "possibly-superseded",
+          "measured inside an acknowledged accounting-fault window (O91, O92)",
+          "valuation basis unverified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": true,
+        "plan": true
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "certified",
+          "possible": "certified"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 1.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": "Near-Budget",
+      "band": {
+        "api": [
+          5,
+          11
+        ],
+        "plan": [
+          1,
+          4
+        ]
+      },
+      "bandExcludesTransfer": true,
+      "key": "gpt-6-2-sol-low--chatgpt-pro-500",
+      "planRow": {
+        "plan": "ChatGPT Pro 500",
+        "routeId": "chatgpt-pro500-gpt-6.2-sol-low-common-gpt-assumption",
+        "multiple": 10.772,
+        "representative": true
+      }
+    },
+    {
       "slug": "gpt-6-1-sol-high",
       "name": "GPT-6.1 Sol (high) · ChatGPT Pro 500",
       "shortName": "GPT-6.1 Sol (high)",
@@ -5588,7 +6186,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 5,
-        "plan": 1
+        "plan": 5
       },
       "rankWithinWorkload": {
         "api": null,
@@ -5667,7 +6265,7 @@
       "grade": "measured",
       "pareto": {
         "api": false,
-        "plan": true
+        "plan": false
       },
       "frontierStatus": {
         "api": {
@@ -5696,8 +6294,8 @@
           11
         ],
         "plan": [
-          1,
-          7
+          5,
+          12
         ]
       },
       "bandExcludesTransfer": false,
@@ -5705,6 +6303,143 @@
       "planRow": {
         "plan": "ChatGPT Pro 500",
         "routeId": "chatgpt-pro500-gpt-6.1-sol-high-common-gpt-assumption",
+        "multiple": 10.772,
+        "representative": true
+      }
+    },
+    {
+      "slug": "gpt-6-2-astra-medium",
+      "name": "GPT-6.2 Astra (medium) · ChatGPT Pro 500",
+      "shortName": "GPT-6.2 Astra (medium)",
+      "developer": "OpenAI",
+      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-astra-medium",
+      "aaVariant": "medium",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 57.0491302643707,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "near",
+      "aaFrontierConfiguration": "GPT-6.2 Astra (medium)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 4,
+        "plan": 6
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 55.926675251393185,
+        "plan": 56.02822902158061
+      },
+      "quality": 64.4936056477372,
+      "qualityRank": 3,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 46.559797979798,
+        "terminalBench": 59.09090909090911,
+        "bugHunt": 81.17816091954023,
+        "aiCodingDaily": 94.77499999999999,
+        "gdpPdf": 28.4,
+        "automationBench": 72.83488043087559,
+        "omniscience": 72.38333333333333,
+        "hle": 56.00000000000001,
+        "tbScience": 74.7619047619048,
+        "critpt": 67.5
+      },
+      "costDims": {
+        "api": 30.225884062361132,
+        "plan": 30.632099143110825
+      },
+      "raw": {
+        "frontierCode": 0.46559797979798,
+        "terminalBench": 59.09090909090911,
+        "bugHunt": 113.0,
+        "aiCodingDaily": 75.82,
+        "gdpPdf": 0.284,
+        "automationBench": 0.7283488043087559,
+        "omniscience": 44.766666666666666,
+        "hle": 0.56,
+        "tbScience": 0.747619047619048,
+        "critpt": 0.675
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 1385.559975207443,
+        "planUsd": 128.62606528104743,
+        "fallback": null,
+        "route": {
+          "id": "chatgpt-pro500-gpt-6.2-astra-medium-common-gpt-assumption",
+          "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+          "planFeeUsd": 500,
+          "valueMultiple": 10.772,
+          "grade": "assumption",
+          "assumptionKind": "transfer",
+          "evidenceLabel": "Provisional assumption",
+          "sourceModel": "GPT-6.1 Sol",
+          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+          "sourceDate": "2026-10-06"
+        },
+        "subset": false,
+        "partialComponents": [],
+        "workload": "9c122a3ecb672aae",
+        "planFlags": [
+          "workload-unmatched",
+          "owner-named transfer (assumption)",
+          "possibly-superseded",
+          "measured inside an acknowledged accounting-fault window (O91, O92)",
+          "valuation basis unverified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": true,
+        "plan": true
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "certified",
+          "possible": "certified"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 1.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": "Expensive",
+      "band": {
+        "api": [
+          1,
+          4
+        ],
+        "plan": [
+          5,
+          12
+        ]
+      },
+      "bandExcludesTransfer": true,
+      "key": "gpt-6-2-astra-medium--chatgpt-pro-500",
+      "planRow": {
+        "plan": "ChatGPT Pro 500",
+        "routeId": "chatgpt-pro500-gpt-6.2-astra-medium-common-gpt-assumption",
         "multiple": 10.772,
         "representative": true
       }
@@ -5729,7 +6464,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 8,
-        "plan": 2
+        "plan": 7
       },
       "rankWithinWorkload": {
         "api": null,
@@ -5837,8 +6572,8 @@
           11
         ],
         "plan": [
-          1,
-          7
+          5,
+          12
         ]
       },
       "bandExcludesTransfer": false,
@@ -5870,7 +6605,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 17,
-        "plan": 3
+        "plan": 8
       },
       "rankWithinWorkload": {
         "api": null,
@@ -5948,7 +6683,7 @@
       "grade": "measured",
       "pareto": {
         "api": false,
-        "plan": true
+        "plan": false
       },
       "frontierStatus": {
         "api": {
@@ -5977,8 +6712,8 @@
           17
         ],
         "plan": [
-          1,
-          7
+          5,
+          12
         ]
       },
       "bandExcludesTransfer": false,
@@ -6010,7 +6745,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 6,
-        "plan": 4
+        "plan": 9
       },
       "rankWithinWorkload": {
         "api": null,
@@ -6089,7 +6824,7 @@
       "grade": "measured",
       "pareto": {
         "api": false,
-        "plan": true
+        "plan": false
       },
       "frontierStatus": {
         "api": {
@@ -6114,8 +6849,8 @@
           11
         ],
         "plan": [
-          1,
-          7
+          5,
+          12
         ]
       },
       "bandExcludesTransfer": true,
@@ -6147,7 +6882,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 14,
-        "plan": 5
+        "plan": 10
       },
       "rankWithinWorkload": {
         "api": null,
@@ -6226,7 +6961,7 @@
       "grade": "measured",
       "pareto": {
         "api": false,
-        "plan": true
+        "plan": false
       },
       "frontierStatus": {
         "api": {
@@ -6251,8 +6986,8 @@
           17
         ],
         "plan": [
-          1,
-          7
+          5,
+          12
         ]
       },
       "bandExcludesTransfer": true,
@@ -6284,7 +7019,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 15,
-        "plan": 6
+        "plan": 11
       },
       "rankWithinWorkload": {
         "api": null,
@@ -6388,8 +7123,8 @@
           17
         ],
         "plan": [
-          1,
-          7
+          5,
+          12
         ]
       },
       "bandExcludesTransfer": true,
@@ -6421,7 +7156,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 12,
-        "plan": 7
+        "plan": 12
       },
       "rankWithinWorkload": {
         "api": null,
@@ -6500,7 +7235,7 @@
       "grade": "measured",
       "pareto": {
         "api": false,
-        "plan": true
+        "plan": false
       },
       "frontierStatus": {
         "api": {
@@ -6525,8 +7260,8 @@
           17
         ],
         "plan": [
-          1,
-          7
+          5,
+          12
         ]
       },
       "bandExcludesTransfer": true,
@@ -6558,7 +7293,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 16,
-        "plan": 8
+        "plan": 13
       },
       "rankWithinWorkload": {
         "api": null,
@@ -6637,7 +7372,7 @@
       "grade": "measured",
       "pareto": {
         "api": false,
-        "plan": true
+        "plan": false
       },
       "frontierStatus": {
         "api": {
@@ -6666,8 +7401,8 @@
           17
         ],
         "plan": [
-          8,
-          15
+          13,
+          18
         ]
       },
       "bandExcludesTransfer": false,
@@ -6699,7 +7434,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 18,
-        "plan": 9
+        "plan": 14
       },
       "rankWithinWorkload": {
         "api": null,
@@ -6803,8 +7538,8 @@
           22
         ],
         "plan": [
-          8,
-          15
+          13,
+          18
         ]
       },
       "bandExcludesTransfer": true,
@@ -6813,133 +7548,6 @@
         "plan": "ChatGPT Pro 500",
         "routeId": "chatgpt-pro500-gpt-6-luna-common-gpt-assumption",
         "multiple": 10.772,
-        "representative": true
-      }
-    },
-    {
-      "slug": "gpt-6-2-astra-high",
-      "name": "GPT-6.2 Astra (high) · API-cost fallback",
-      "shortName": "GPT-6.2 Astra (high)",
-      "developer": "OpenAI",
-      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-astra-high",
-      "aaVariant": "high",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 60.2902482358449,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "frontier",
-      "aaFrontierConfiguration": "GPT-6.2 Astra (high)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 1,
-        "plan": 10
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 57.7038761748623,
-        "plan": 51.13135475433768
-      },
-      "quality": 68.17513967245024,
-      "qualityRank": 1,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 47.1319444444444,
-        "terminalBench": 62.121212121212096,
-        "bugHunt": 97.55747126436783,
-        "aiCodingDaily": 95.4125,
-        "gdpPdf": 28.599999999999998,
-        "automationBench": 76.01806664137662,
-        "omniscience": 73.38333333333333,
-        "hle": 65.9,
-        "tbScience": 75.2380952380952,
-        "critpt": 71.5
-      },
-      "costDims": {
-        "api": 26.29008568209849,
-        "plan": 0.0
-      },
-      "raw": {
-        "frontierCode": 0.471319444444444,
-        "terminalBench": 62.121212121212096,
-        "bugHunt": 135.8,
-        "aiCodingDaily": 76.33,
-        "gdpPdf": 0.286,
-        "automationBench": 0.7601806664137661,
-        "omniscience": 46.766666666666666,
-        "hle": 0.659,
-        "tbScience": 0.752380952380952,
-        "critpt": 0.715
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 1768.7919206227386,
-        "planUsd": 1768.7919206227386,
-        "fallback": "api",
-        "route": null,
-        "subset": false,
-        "partialComponents": [],
-        "workload": "9c122a3ecb672aae",
-        "planFlags": [
-          "API-cost fallback: no admitted Plan route",
-          "cross-estimand ordering not identified"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": true,
-        "plan": true
-      },
-      "frontierStatus": {
-        "api": {
-          "definite": "certified",
-          "possible": "certified"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 1.0,
-          "top3": 1.0,
-          "frontier": 1.0
-        },
-        "plan": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 1.0
-        }
-      },
-      "flags": [],
-      "tier": "Expensive",
-      "band": {
-        "api": [
-          1,
-          4
-        ],
-        "plan": [
-          8,
-          15
-        ]
-      },
-      "bandExcludesTransfer": false,
-      "key": "gpt-6-2-astra-high--api",
-      "planRow": {
-        "plan": null,
-        "routeId": null,
-        "multiple": null,
         "representative": true
       }
     },
@@ -6963,7 +7571,7 @@
       "aaFrontierFootnote": "Claude Haiku 5.5 has 5x higher pricing on longer-context inputs which are not currently reflected; we are working to include this in cost figures across Artificial Analysis.",
       "rank": {
         "api": 19,
-        "plan": 11
+        "plan": 15
       },
       "rankWithinWorkload": {
         "api": null,
@@ -7067,8 +7675,8 @@
           22
         ],
         "plan": [
-          8,
-          15
+          13,
+          18
         ]
       },
       "bandExcludesTransfer": true,
@@ -7100,7 +7708,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 10,
-        "plan": 12
+        "plan": 16
       },
       "rankWithinWorkload": {
         "api": null,
@@ -7183,7 +7791,7 @@
         "plan": {
           "top1": 0.0,
           "top3": 0.0,
-          "frontier": 0.0
+          "frontier": 1.0
         }
       },
       "flags": [],
@@ -7194,139 +7802,12 @@
           11
         ],
         "plan": [
-          8,
-          15
+          13,
+          18
         ]
       },
       "bandExcludesTransfer": false,
       "key": "gemini-4-neon--api",
-      "planRow": {
-        "plan": null,
-        "routeId": null,
-        "multiple": null,
-        "representative": true
-      }
-    },
-    {
-      "slug": "gpt-6-2-astra-medium",
-      "name": "GPT-6.2 Astra (medium) · API-cost fallback",
-      "shortName": "GPT-6.2 Astra (medium)",
-      "developer": "OpenAI",
-      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-astra-medium",
-      "aaVariant": "medium",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 57.0491302643707,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "near",
-      "aaFrontierConfiguration": "GPT-6.2 Astra (medium)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 4,
-        "plan": 13
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 55.926675251393185,
-        "plan": 48.3702042358029
-      },
-      "quality": 64.4936056477372,
-      "qualityRank": 3,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 46.559797979798,
-        "terminalBench": 59.09090909090911,
-        "bugHunt": 81.17816091954023,
-        "aiCodingDaily": 94.77499999999999,
-        "gdpPdf": 28.4,
-        "automationBench": 72.83488043087559,
-        "omniscience": 72.38333333333333,
-        "hle": 56.00000000000001,
-        "tbScience": 74.7619047619048,
-        "critpt": 67.5
-      },
-      "costDims": {
-        "api": 30.225884062361132,
-        "plan": 0.0
-      },
-      "raw": {
-        "frontierCode": 0.46559797979798,
-        "terminalBench": 59.09090909090911,
-        "bugHunt": 113.0,
-        "aiCodingDaily": 75.82,
-        "gdpPdf": 0.284,
-        "automationBench": 0.7283488043087559,
-        "omniscience": 44.766666666666666,
-        "hle": 0.56,
-        "tbScience": 0.747619047619048,
-        "critpt": 0.675
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 1385.559975207443,
-        "planUsd": 1385.559975207443,
-        "fallback": "api",
-        "route": null,
-        "subset": false,
-        "partialComponents": [],
-        "workload": "9c122a3ecb672aae",
-        "planFlags": [
-          "API-cost fallback: no admitted Plan route",
-          "cross-estimand ordering not identified"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": true,
-        "plan": true
-      },
-      "frontierStatus": {
-        "api": {
-          "definite": "certified",
-          "possible": "certified"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 1.0
-        },
-        "plan": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 1.0
-        }
-      },
-      "flags": [],
-      "tier": "Expensive",
-      "band": {
-        "api": [
-          1,
-          4
-        ],
-        "plan": [
-          8,
-          15
-        ]
-      },
-      "bandExcludesTransfer": false,
-      "key": "gpt-6-2-astra-medium--api",
       "planRow": {
         "plan": null,
         "routeId": null,
@@ -7354,7 +7835,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 13,
-        "plan": 14
+        "plan": 17
       },
       "rankWithinWorkload": {
         "api": null,
@@ -7432,7 +7913,7 @@
       "grade": "measured",
       "pareto": {
         "api": false,
-        "plan": true
+        "plan": false
       },
       "frontierStatus": {
         "api": {
@@ -7461,8 +7942,8 @@
           17
         ],
         "plan": [
-          8,
-          15
+          13,
+          18
         ]
       },
       "bandExcludesTransfer": false,
@@ -7494,7 +7975,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 7,
-        "plan": 15
+        "plan": 18
       },
       "rankWithinWorkload": {
         "api": null,
@@ -7577,7 +8058,7 @@
         "plan": {
           "top1": 0.0,
           "top3": 0.0,
-          "frontier": 0.0
+          "frontier": 1.0
         }
       },
       "flags": [],
@@ -7588,8 +8069,8 @@
           11
         ],
         "plan": [
-          8,
-          15
+          13,
+          18
         ]
       },
       "bandExcludesTransfer": false,
@@ -7621,7 +8102,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 20,
-        "plan": 16
+        "plan": 19
       },
       "rankWithinWorkload": {
         "api": null,
@@ -7725,8 +8206,8 @@
           22
         ],
         "plan": [
-          16,
-          21
+          19,
+          22
         ]
       },
       "bandExcludesTransfer": true,
@@ -7758,7 +8239,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 21,
-        "plan": 17
+        "plan": 20
       },
       "rankWithinWorkload": {
         "api": null,
@@ -7862,8 +8343,8 @@
           22
         ],
         "plan": [
-          16,
-          21
+          19,
+          22
         ]
       },
       "bandExcludesTransfer": true,
@@ -7895,7 +8376,7 @@
       "aaFrontierFootnote": "Claude Haiku 5.5 has 5x higher pricing on longer-context inputs which are not currently reflected; we are working to include this in cost figures across Artificial Analysis.",
       "rank": {
         "api": 22,
-        "plan": 18
+        "plan": 21
       },
       "rankWithinWorkload": {
         "api": null,
@@ -7999,8 +8480,8 @@
           22
         ],
         "plan": [
-          16,
-          21
+          19,
+          22
         ]
       },
       "bandExcludesTransfer": true,
@@ -8009,260 +8490,6 @@
         "plan": "Claude Pro",
         "routeId": "claude-pro-claude-haiku-5-5-medium-common-opus55-assumption",
         "multiple": 58.9,
-        "representative": true
-      }
-    },
-    {
-      "slug": "gpt-6-2-sol-high",
-      "name": "GPT-6.2 Sol (high) · API-cost fallback",
-      "shortName": "GPT-6.2 Sol (high)",
-      "developer": "OpenAI",
-      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-sol-high",
-      "aaVariant": "high",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 54.8393607736891,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "frontier",
-      "aaFrontierConfiguration": "GPT-6.2 Sol (high)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 2,
-        "plan": 19
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 57.440615658192954,
-        "plan": 45.65315864025654
-      },
-      "quality": 60.87087818700872,
-      "qualityRank": 5,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 40.224898989898996,
-        "terminalBench": 58.0808080808081,
-        "bugHunt": 73.56321839080461,
-        "aiCodingDaily": 93.2625,
-        "gdpPdf": 28.799999999999997,
-        "automationBench": 69.85330673395808,
-        "omniscience": 69.15,
-        "hle": 58.3,
-        "tbScience": 67.6190476190476,
-        "critpt": 61.5
-      },
-      "costDims": {
-        "api": 47.149828071745645,
-        "plan": 0.0
-      },
-      "raw": {
-        "frontierCode": 0.40224898989899,
-        "terminalBench": 58.0808080808081,
-        "bugHunt": 102.4,
-        "aiCodingDaily": 74.61,
-        "gdpPdf": 0.288,
-        "automationBench": 0.6985330673395808,
-        "omniscience": 38.3,
-        "hle": 0.583,
-        "tbScience": 0.676190476190476,
-        "critpt": 0.615
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 484.8461404075612,
-        "planUsd": 484.8461404075612,
-        "fallback": "api",
-        "route": null,
-        "subset": false,
-        "partialComponents": [],
-        "workload": "9c122a3ecb672aae",
-        "planFlags": [
-          "API-cost fallback: no admitted Plan route",
-          "cross-estimand ordering not identified"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": true,
-        "plan": true
-      },
-      "frontierStatus": {
-        "api": {
-          "definite": "certified",
-          "possible": "certified"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 1.0,
-          "frontier": 1.0
-        },
-        "plan": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 1.0
-        }
-      },
-      "flags": [],
-      "tier": "Expensive",
-      "band": {
-        "api": [
-          1,
-          4
-        ],
-        "plan": [
-          16,
-          21
-        ]
-      },
-      "bandExcludesTransfer": false,
-      "key": "gpt-6-2-sol-high--api",
-      "planRow": {
-        "plan": null,
-        "routeId": null,
-        "multiple": null,
-        "representative": true
-      }
-    },
-    {
-      "slug": "gpt-6-2-sol-medium",
-      "name": "GPT-6.2 Sol (medium) · API-cost fallback",
-      "shortName": "GPT-6.2 Sol (medium)",
-      "developer": "OpenAI",
-      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-sol-medium",
-      "aaVariant": "medium",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 52.4252053351351,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "frontier",
-      "aaFrontierConfiguration": "GPT-6.2 Sol (medium)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 3,
-        "plan": 20
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 57.22324804037754,
-        "plan": 44.6809947415646
-      },
-      "quality": 59.22482310314438,
-      "qualityRank": 6,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 41.3984848484848,
-        "terminalBench": 53.5353535353535,
-        "bugHunt": 68.24712643678161,
-        "aiCodingDaily": 93.73749999999998,
-        "gdpPdf": 29.2,
-        "automationBench": 70.28139746749251,
-        "omniscience": 67.1,
-        "hle": 50.7,
-        "tbScience": 60.476190476190496,
-        "critpt": 64.0
-      },
-      "costDims": {
-        "api": 51.21852285207704,
-        "plan": 1.0495096568252638
-      },
-      "raw": {
-        "frontierCode": 0.413984848484848,
-        "terminalBench": 53.5353535353535,
-        "bugHunt": 95.0,
-        "aiCodingDaily": 74.99,
-        "gdpPdf": 0.292,
-        "automationBench": 0.7028139746749251,
-        "omniscience": 34.2,
-        "hle": 0.507,
-        "tbScience": 0.604761904761905,
-        "critpt": 0.64
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 376.6791553650894,
-        "planUsd": 376.6791553650894,
-        "fallback": "api",
-        "route": null,
-        "subset": false,
-        "partialComponents": [],
-        "workload": "9c122a3ecb672aae",
-        "planFlags": [
-          "API-cost fallback: no admitted Plan route",
-          "cross-estimand ordering not identified"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": true,
-        "plan": true
-      },
-      "frontierStatus": {
-        "api": {
-          "definite": "certified",
-          "possible": "certified"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 1.0,
-          "frontier": 1.0
-        },
-        "plan": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 1.0
-        }
-      },
-      "flags": [],
-      "tier": "Expensive",
-      "band": {
-        "api": [
-          1,
-          4
-        ],
-        "plan": [
-          16,
-          21
-        ]
-      },
-      "bandExcludesTransfer": false,
-      "key": "gpt-6-2-sol-medium--api",
-      "planRow": {
-        "plan": null,
-        "routeId": null,
-        "multiple": null,
         "representative": true
       }
     },
@@ -8286,7 +8513,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 11,
-        "plan": 21
+        "plan": 22
       },
       "rankWithinWorkload": {
         "api": null,
@@ -8380,8 +8607,8 @@
           11
         ],
         "plan": [
-          16,
-          21
+          19,
+          22
         ]
       },
       "bandExcludesTransfer": false,
@@ -8413,7 +8640,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 23,
-        "plan": 22
+        "plan": 23
       },
       "rankWithinWorkload": {
         "api": null,
@@ -8517,7 +8744,7 @@
           23
         ],
         "plan": [
-          22,
+          23,
           23
         ]
       },
@@ -8527,133 +8754,6 @@
         "plan": "ChatGPT Pro 500",
         "routeId": "chatgpt-pro500-gpt-6-luna-medium-common-gpt-assumption",
         "multiple": 10.772,
-        "representative": true
-      }
-    },
-    {
-      "slug": "gpt-6-2-sol-low",
-      "name": "GPT-6.2 Sol (low) · API-cost fallback",
-      "shortName": "GPT-6.2 Sol (low)",
-      "developer": "OpenAI",
-      "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-sol-low",
-      "aaVariant": "low",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 40.552508943285,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "frontier",
-      "aaFrontierConfiguration": "GPT-6.2 Sol (low)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 9,
-        "plan": 23
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 51.64557143719543,
-        "plan": 40.67866345238339
-      },
-      "quality": 48.82195266178496,
-      "qualityRank": 13,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 31.3682323232323,
-        "terminalBench": 37.878787878787904,
-        "bugHunt": 46.47988505747127,
-        "aiCodingDaily": 93.2,
-        "gdpPdf": 28.599999999999998,
-        "automationBench": 63.23411367140339,
-        "omniscience": 62.38333333333333,
-        "hle": 34.5,
-        "tbScience": 37.142857142857096,
-        "critpt": 57.99999999999999
-      },
-      "costDims": {
-        "api": 60.11642776342681,
-        "plan": 16.248795824178664
-      },
-      "raw": {
-        "frontierCode": 0.313682323232323,
-        "terminalBench": 37.878787878787904,
-        "bugHunt": 64.7,
-        "aiCodingDaily": 74.56,
-        "gdpPdf": 0.286,
-        "automationBench": 0.6323411367140339,
-        "omniscience": 24.766666666666666,
-        "hle": 0.345,
-        "tbScience": 0.371428571428571,
-        "critpt": 0.58
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 216.877518411701,
-        "planUsd": 216.877518411701,
-        "fallback": "api",
-        "route": null,
-        "subset": false,
-        "partialComponents": [],
-        "workload": "9c122a3ecb672aae",
-        "planFlags": [
-          "API-cost fallback: no admitted Plan route",
-          "cross-estimand ordering not identified"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": true,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": {
-          "definite": "certified",
-          "possible": "certified"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 1.0
-        },
-        "plan": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 0.0
-        }
-      },
-      "flags": [],
-      "tier": "Expensive",
-      "band": {
-        "api": [
-          5,
-          11
-        ],
-        "plan": [
-          22,
-          23
-        ]
-      },
-      "bandExcludesTransfer": false,
-      "key": "gpt-6-2-sol-low--api",
-      "planRow": {
-        "plan": null,
-        "routeId": null,
-        "multiple": null,
         "representative": true
       }
     },
@@ -11044,10 +11144,10 @@
         "unit": "overall"
       },
       "other": {
-        "slug": "gpt-6-1-sol-high",
+        "slug": "gpt-6-2-sol-medium",
         "label": "Best on a subscription",
-        "reason": "GPT-6.1 Sol (high) ranks #1 on a subscription and #5 in the API ranking.",
-        "score": 56.295082625763186,
+        "reason": "GPT-6.2 Sol (medium) ranks #1 on a subscription and #3 in the API ranking.",
+        "score": 61.041480677711434,
         "unit": "overall on a subscription"
       },
       "budget": {
@@ -11060,24 +11160,24 @@
     },
     "plan": {
       "value": {
-        "slug": "gpt-6-1-sol-high",
+        "slug": "gpt-6-2-sol-medium",
         "label": "Best overall value",
-        "reason": "GPT-6.1 Sol (high) has the highest overall score in the Plan ranking at 56.3, costing $47.31 per basket run.",
-        "score": 56.295082625763186,
+        "reason": "GPT-6.2 Sol (medium) has the highest overall score in the Plan ranking at 61.0, costing $34.97 per basket run.",
+        "score": 61.041480677711434,
         "unit": "overall"
       },
       "other": {
         "slug": "gpt-6-2-astra-high",
         "label": "Best at API rates",
-        "reason": "GPT-6.2 Astra (high) ranks #1 at API rates and #10 in the Plan ranking.",
+        "reason": "GPT-6.2 Astra (high) ranks #1 at API rates and #3 in the Plan ranking.",
         "score": 57.7038761748623,
         "unit": "overall at API rates"
       },
       "budget": {
-        "slug": "gpt-6-1-terra-medium",
+        "slug": "gpt-6-2-sol-low",
         "label": "Best on a budget",
-        "reason": "GPT-6.1 Terra (medium) scores best overall (53.0) among the cheapest third, at $16.24 per basket run.",
-        "score": 52.97075141119303,
+        "reason": "GPT-6.2 Sol (low) scores best overall (57.0) among the cheapest third, at $20.13 per basket run.",
+        "score": 57.03914938853022,
         "unit": "overall"
       }
     }
