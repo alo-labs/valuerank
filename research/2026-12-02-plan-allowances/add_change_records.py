@@ -24,15 +24,15 @@ RECORDS = [
               "(Sottiaux, X, 2026-11-26T02:50Z; follow-up email of 2026-11-25 as quoted in OpenAI community topic 1420514, which also quotes "
               "\"no rate-limit changes for GPT-6.1 Sol, GPT-6 Astra, or other models\"); factor 1/1.25 for Sol; dated from the first email and "
               "IndividualPlus2011's retest of 2026-11-24 (the community thread answering the first email opens 2026-11-25T03:41Z); scoped to "
-              "GPT-6.2 Sol (E360). " + BASE + " (stage 1-3 Part A)"},
+              "GPT-6.2 Sol (E360). " + BASE + " (Part A)"},
     {"provider": "OpenAI", "plans": CHATGPT, "modelIds": ["gpt-6.2-astra"], "date": "2026-11-24", "type": "limit", "direction": "adverse",
      "announcedFactor": round(1 / 1.4, 4),
      "basis": "provider announcement (O77, O101): the same GPT-6.2 billing correction, \"you will reach your limits 40% faster on GPT-6.2 Astra\"; "
-              "factor 1/1.40; scoped to GPT-6.2 Astra (E360). " + BASE + " (stage 1-3 Part A)"},
+              "factor 1/1.40; scoped to GPT-6.2 Astra (E360). " + BASE + " (Part A)"},
     {"provider": "Google", "plans": ["Google AI Pro"], "date": "2026-11-23", "type": "limit", "direction": "benign",
      "basis": "provider announcement (O77, O101) with two observers (O79): the separate Argon bucket moved \"to the general Gemini bucket\" "
               "for paid Google AI Pro (Varun Mohan, X, 2026-11-23); mcD0m and gabriel_GAGRA read the weekly pool moving from $105 to $120 "
-              "of API value; benign for the models on the general bucket, factor unstated. " + BASE + " (stage 1-3 Part A)"},
+              "of API value; benign for the models on the general bucket, factor unstated. " + BASE + " (Part A)"},
     {"provider": "Google", "plans": ["Google AI Pro", "Google AI Ultra 5x", "Google AI Ultra 20x"], "date": "2026-11-25", "type": "metering",
      "basis": "Varun Mohan, X, 2026-11-25: \"We've increased the cache hit rate for Neon in Antigravity again by another 4.5%. This means you can "
               "complete 28% more tasks within quota ... increased Neon usage on the subscription by close to 75% through caching and harness "

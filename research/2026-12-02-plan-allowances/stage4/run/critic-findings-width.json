@@ -1,0 +1,72 @@
+{
+  "critic_type": "width",
+  "vault_tag": "plan-allowance-model-evidence-e73309",
+  "draft_path": "research/notes/final_report_plan-allowance-model-evidence-e73309.md",
+  "word_budget_note": "Draft is ~6,200 words against a hard 6,000 ceiling. Coverage additions below total roughly +230 to +280 words; finding W8 (bloat) proposes roughly -350 to -420 words of cuts. The patcher should apply W8 cuts together with any additions so the net lands under 6,000.",
+  "findings": [
+    {
+      "id": "W1",
+      "severity": "major",
+      "location": "§3.C Google Part A table, first row (\"11-26†, 12-01†\" resets) and §6 item 1 (X post-ID decodes)",
+      "issue": "Part A asks for every change since 2026-11-05 with a classification, including 'leaves unchanged'. The draft lists the 11-26 and 12-01 Antigravity quota resets (and mentions the 11-21 and 11-23 resets inside other rows) but drops three in-window Google resets: 2026-11-06 (\"Gemini and Argon quota\"), 2026-11-13 and 2026-11-17 (\"across all models\", for Antigravity's first birthday). The draft's own rule says resets 'still move Part B window boundaries'. Two of them bracket the Neon launch, and Zydr114's Part B row (#8) depends on the reset the day before it (the draft calls it the 11-18 reset). Without them the reset timeline is incomplete in exactly the period where Part B windows begin.",
+      "evidence": "interim-report-google-part-a-dating-and-classification rows 1, 3 and 4: x.com/_mohansolo/status/2118855362518675720 (2026-11-06T23:57:39Z, \"Resetting everyone's Gemini and Argon quota on Antigravity.\"); .../2121380918355234957 (2026-11-13T23:13:18Z, \"we're resetting everyone's Gemini quota on Antigravity!\"); .../2122836883877347836 (2026-11-17T23:38:48Z, \"we're resetting quota for everyone across all models!\"). Decodes were cross-checked against agyresets.com UTC stamps. Vault notes: varun-mohan-on-x-resetting-everyones-gemini-and-argon-quota-on-antigravity-lots, varun-mohan-on-x-to-mark-a-week-of-relentless-shipping-were-resetting-everyones, varun-mohan-on-x-one-more-thing-in-honor-of-antigravity-turning-1-were-resetting.",
+      "recommendation": "Don't add new rows. Widen the existing reset row's date cell to \"11-06†, 11-13†, 11-17†, 11-26†, 12-01†\", widen the model column to \"Gemini (+Argon 11-06; all models 11-17)\", and add the three citations. Add three compact Sources lines, and append the three decodes to §6 item 1 as bare \"id → timestamp\" pairs. Net change: about +55 words (about 40 of them in Sources and §6)."
+    },
+    {
+      "id": "W2",
+      "severity": "major",
+      "location": "§3.B OpenAI Part A table, after the 2026-11-25/26 correction row (or merged with the \"Starting in December\" row)",
+      "issue": "The brief names 'shared allowances' as a metering rule to report. The draft reports the announced December ChatGPT+Codex shared pool but omits the in-window start of that sharing: from 2026-11-24 a small group of Pro users was moved onto a combined Chat and Work meter. This is the only dated in-window shared-allowance change on the Pro tiers. It also bears on Part B, because Pro reports after 11-24 may come from accounts whose meter also counts chat. The comparisons file (Tension 3) told the drafter to state this, and it was lost in compression.",
+      "evidence": "interim-report-openai-astra-and-pro-tier-gap-recheck, Part A ruling 3: Tibo on X (x.com/thsottiaux/status/2125284868414394550): \"We're beginning to roll out the combined Chat and Work experience to a small group of Pro users\". The X note has no timestamp; the 2026-11-24 date rests on TechCrunch 2026-11-25 (\"said in a post on X on Tuesday\"; \"Chat and Work will share a single usage meter\"). Corroborated by Dialogue (Pro 100 pilot, community 1411466 post 350, 2026-11-26). Vault notes: tibo-on-x-hi-were-beginning-to-roll-out-the-combined-chat-and-work-experience-to, openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work.",
+      "recommendation": "Add one row: \"2026-11-24 (per TechCrunch 11-25; X post undated) | Pro (small group) | all | [Tibo X, TechCrunch] | \\\"We're beginning to roll out the combined Chat and Work experience to a small group of Pro users\\\" | Cannot be classified (shared Chat+Work meter; no size)\". Add two Sources lines. Net change: about +50 words."
+    },
+    {
+      "id": "W3",
+      "severity": "major",
+      "location": "§4.B Ineligible near-misses list (next to the kirillshsh and qirenzhr lines) and the §5 Carbon × AI Pro (Antigravity) verdict line",
+      "issue": "The brief says to list every openable report and to mark those where several models were mixed. The most detailed Carbon report in the corpus is missing: Jiarong_Van (Google forum 206490, 2026-11-28, \"Google AI Pro\"). It gives a weekly meter movement, a token total and a poster-priced dollar figure, but on a day that switched from Neon to Carbon and used subagents. The draft lists weaker Carbon near-misses (kirillshsh with no tier, qirenzhr with no meter) but not this one. As a result, the Carbon verdict's statement that 'every Carbon report is mixed or lacks a meter reading' rests on weaker examples than the corpus holds.",
+      "evidence": "interim-report-shared-antigravity-gemini-pool-carbon-ultra-gemini-app, Carbon x Pro table: Jiarong_Van, https://discuss.ai.google.dev/t/206490/1, 2026-11-28, Antigravity Desktop 2.35.2, \"48.92M total tokens consuming 40.74 percentage points of my weekly quota (75.13% -> 34.39%)\", $17.75 at Carbon intro price $2/$10. Flags: mixed (Neon to Carbon, subagents), poster-priced at list. Also cited in coverage-gaps.md ('Gemini 4 Carbon x any: 0 (Jiarong_Van mixed)').",
+      "recommendation": "Add one bullet to §4.B: \"Jiarong_Van — Pro, Carbon after Neon plus subagents, \\\"48.92M total tokens consuming 40.74 percentage points of my weekly quota\\\", $17.75 poster-priced at Carbon intro list; MIX, PL [new ref]\". Cite it in the Carbon × AI Pro verdict line as \"Closest: Jiarong_Van, mixed\". Add one Sources line. Net change: about +40 words."
+    },
+    {
+      "id": "W4",
+      "severity": "minor",
+      "location": "§5 verdict lines for GPT-6.2 Astra × Pro 100 and Astra × Pro 200 (currently with no 'Closest'); §4.B near-miss list",
+      "issue": "Coverage is uneven across the OpenAI 'not found' cells. Sol × Pro cells and Astra × Plus each name a closest near-miss, but Astra × Pro 100 and Pro 200 name none, although the corpus holds openable Astra-on-Pro meter posts. Dialogue gives Astra × Pro 100 weekly points on the shared pilot meter. #65194 shows Astra hitting a usage limit with 91% of the Pro weekly allowance remaining. szhlopp gives Sol × Pro 200 \"5% ... on a 6.2-sol task\", a stronger Pro 200 near-miss than the meter-bug #64609. PerfectScholar #63954 (Astra × Plus) is the only measured Astra five-hour-to-weekly ratio. All are percentage-only, so they stay ineligible. The point is to apply the same 'Closest' treatment across the matrix, as the survey register expects.",
+      "evidence": "interim-report-openai-astra-and-pro-tier-gap-recheck: Dialogue, community 1411466 post 350, 2026-11-26 (\"6.2 Astra Pro and Max in parallel ... cut my weekly balance by about 10 points on Nov 25\"); szhlopp, 1409401 post 1077, 2026-12-01, Pro 200; #63954 PerfectScholar 2026-11-25, Plus, Astra, 16 pp and 15 pp weekly per exhausted 5h; vault note gpt-62-astra-reports-a-usage-limit-with-91-of-the-pro-weekly-allowance-remaining (#65194).",
+      "recommendation": "Add \"Closest: Dialogue (1411466/350), % only, pilot shared meter\" to Astra × Pro 100, and \"Closest: #65194, meter bug\" to Astra × Pro 200 if the tier is confirmed in the note (otherwise leave it). Optionally add a single §4.B bullet: \"Dialogue (Pro 100, Astra), szhlopp (Pro 200, Sol), #63954 (Plus, Astra) — weekly-point readings only; %\". Net change: about +45 words."
+    },
+    {
+      "id": "W5",
+      "severity": "minor",
+      "location": "§3.B paragraph after the OpenAI table (\"No release-note or changelog entry ...\")",
+      "issue": "Users in Tenriffa's thread report an OpenAI reset on the morning of 2026-12-02 (posts 19 and 20). The corpus found no provider source for it. Part A covers credits and resets, so a one-line 'not found' keeps the account complete: the draft already treats resets as Part B window boundaries, and this reset would end Tenriffa's measurement series. Related: on 2026-11-25 OpenAI Support said on the forum that Pro 500 promotional resets \"don't have guaranteed availability or timing\".",
+      "evidence": "interim-report-openai-astra-and-pro-tier-gap-recheck: \"Posts 19/20 (12-02T12:27Z/12:39Z): both users 'received the reset this morning' (a Dec 2 reset; provider source not located)\"; OpenAI_Support (Mo), community 1420898, 2026-11-25: \"free promotional resets are separate from your regular scheduled refreshes and don't have guaranteed availability or timing.\"",
+      "recommendation": "Append one sentence to the existing paragraph: \"Users in [47] reported a further reset on the morning of 2026-12-02; a provider source was not found.\" Net change: about +20 words, with no new reference."
+    },
+    {
+      "id": "W6",
+      "severity": "minor",
+      "location": "§5 Muse Ember verdict line, and/or the sentence after §4.B (\"No Muse Ember report met the rule...\")",
+      "issue": "The deep-inference directive asks that every audited absence say what was searched. The Ember verdict cites only t3code and tokscale [58, 26]. The venue audit behind it (Meta docs and changelog, LimitDigest, OneHuman, tokscale, the GitHub 'Muse Code' screen of 923 hits, press) appears only in scattered §1 and §2 rows. The Muse interim also states that X, Reddit (r/MetaAI), V2EX, LINUX DO and Zhihu were not directly searched for Ember beyond the width sweep. The Google and OpenAI absences are scoped more carefully than this one.",
+      "evidence": "interim-report-muse-ember-allowance-and-usage-audit, Part B audit table: tokscale (aggregator, no tier/meter), LimitDigest (only a Wonder Full report), press (API price only); \"X, Reddit (r/MetaAI etc.), HN, GitHub, V2EX, LINUX DO, Zhihu: not directly searched by me; width sweep found no Ember plan report\".",
+      "recommendation": "In the sentence after §4.B, add the scope: \"(searched: GitHub 'Muse Code' 923 hits, HN, V2EX, LimitDigest, OneHuman, tokscale; r/MetaAI, X search and Zhihu not reached)\". Net change: about +25 words."
+    },
+    {
+      "id": "W7",
+      "severity": "minor",
+      "location": "§4.A row 5 (12HCL), 'Quoted figures' cell",
+      "issue": "12HCL also published a default-agent A/B datum, \"$0.48 of API usage moved the 5-hour limit ~1.0%\" (post 3, 2026-11-27). It is the only five-hour-window value in the Neon × Pro cell and the only one of 12HCL's figures taken on the default agent, which the draft uses as its clean regime. Row 5 quotes only the weekly figures. A five-hour value matters for a cell whose verdict is entirely weekly.",
+      "evidence": "interim-report-neon-pro-student-custom-agent-4x-and-list-price-derivation: forum 206181 post 3, 12HCL, 2026-11-27T11:23Z: \"default agent (agy app): $0.48 of API usage moved the 5-hour limit ~1.0%\" (marginal; single A/B; no weekly figure).",
+      "recommendation": "Append to row 5's figures: \"; post 3 default agent: \\\"$0.48 of API usage moved the 5-hour limit ~1.0%\\\"\". Net change: about +15 words."
+    },
+    {
+      "id": "W8",
+      "severity": "major",
+      "location": "§4.C 'Sol × Plus spans the correction' paragraph; §6 items 1 and 4; §1 volume table 'Other' row",
+      "issue": "Bloat (B1). The report exceeds the 6,000-word ceiling, and several passages repeat content that already appears in table cells. (a) The §4.C Sol × Plus paragraph restates flags already in the §4.A Flags column and again in the §5 Sol × Plus verdict line: haowang's Business-labelled windows, masik's \"Starting now\" boundary, aungaung99's 2-versus-1 conflict and Tenriffa's missing per-window split. Each fact appears three times. Only its last sentence (post-correction counts 2 and 1) is new. (b) §6 item 4 does a comparison that it then says 'settles nothing'. It feeds no finding and the brief does not ask for it. (c) §6 item 1 spells out each decode in prose. (d) The §1 'Other' volume row repeats venue reach that §2 covers in full.",
+      "evidence": "Compare §4.A rows 1–4 Flags column, §4.C first paragraph and the §5 Sol × Plus row: the same four caveats appear in all three. §6 item 4 ends \"so this comparison settles nothing\".",
+      "recommendation": "(a) Cut the §4.C Sol paragraph to one sentence: \"Post-correction reports number 2; post-correction reports covering a full window number 1 (caveats as flagged in §4.A).\" Saves about 90 words. (b) Delete §6 item 4. Saves about 75 words; the regime split remains in §4.A. (c) Compress §6 item 1 to the formula, one worked example, and a compact 'id → UTC' list. Saves about 30–40 words even after adding W1's three decodes. (d) Drop the §1 'Other' row or merge it into the HN/V2EX row in §2. Saves about 15 words. Total about -210 to -220 words. If more cuts are needed, the §3.D OneHuman/LimitDigest secondary rows (103–104) could fold into the one-line paragraph below the table, saving about 40 words."
+    }
+  ]
+}

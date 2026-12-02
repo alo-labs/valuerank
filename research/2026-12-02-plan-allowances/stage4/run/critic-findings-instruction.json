@@ -1,0 +1,119 @@
+{
+  "critic_type": "instruction",
+  "summary": {
+    "structural_mirror": "PASS: the draft's H2 sequence matches required_section_headings exactly (1 Method and Volume, 2 Reached and Not Reached, 3 Part A, 4 Part B, 5 Per-Cell Verdicts, 6 Labelled Arithmetic, Sources).",
+    "decomposition_gaps": "None found. The decomposition captures every cell, plan, venue, format cue and evidence rule in the query.",
+    "word_budget_note": "wc -w on the whole file gives 5,975 words, which leaves about 25 words of headroom under the 6,000 ceiling (the orchestrator's estimate was about 6,200, so check with the gate's own counter). Every net-positive fix below comes with a paired cut. Findings 4 and 10 together free roughly 230 words.",
+    "readability_checks": "R1: the flag codes are defined in section 1, so skipped. R2: citation density is far above 9 per 1,000 words because nearly every table row is cited, so skipped. R3 and R5 do not apply (response_format is structured). R4: the comparisons are already tabular. R6: no comparison axes were dropped."
+  },
+  "findings": [
+    {
+      "severity": "major",
+      "atomic_item": "a Part B table (one row per report, with flags)",
+      "failure_mode": "wrong-format",
+      "location": "Section 4, subsection 'B. Ineligible near-misses (handle — disqualifier)', 16 bullets starting with 'haowang W3–W4 — Sol on a \"Business\"-labelled tier'",
+      "issue": "The brief asks for every opened report to be listed with flags ('Mark any report where the plan tier or model is not stated, ... mixed, ... derived ..., or ... aggregator'). The draft puts only the 8 eligible reports in the table. The 16 flagged reports (MIX, T?, DER, AGG, %) appear as prose bullets without the required report date, window, effort/speed or entrypoint fields, so they are not 'one row per report'.",
+      "requires_orchestrator_restructure": true,
+      "recommendation": "Turn subsection 4B into a compact second table (or append rows to the 4A table with an 'Eligible: no' marker). Use the same columns as 4A and fill unknown cells with 'n/s'. Put the date from the Sources entry in each row (for example #64133 2026-11-26, #63097 2026-11-22, #65228 2026-12-02, #64609 2026-11-29, Adam Holter 2026-11-23, Wokey Codex 2026-11-30, t3code #27096 2026-10-29, kirillshsh 2026-11-19, qirenzhr 2026-12-02). Use the section 1 flag codes, not free text. Expected net change: about +120 words. Fund it from finding 10 (cut arithmetic items 3 and 4, about -110) and from trimming the Outlook paragraph in section 5 (about -60, since the brief does not ask for an outlook)."
+    },
+    {
+      "severity": "major",
+      "atomic_item": "a per-cell verdict line (\"N independent eligible reports; values ...\")",
+      "failure_mode": "wrong-format",
+      "location": "Section 5 table, rows 'Gemini 4 Neon × Ultra 5x (Antigravity)' ('0 clean; 1 conditional ...'), 'Gemini 4 Neon × Ultra 20x' ('1 independent eligible report (tokens only ...): ...'), the Gemini-app rows ('0 for each tier; values not found'), and 'Gemini 4 Carbon × AI Pro ... / Ultra 5x / Ultra 20x' and 'Muse Ember × Everyday / High / Power / Maximum' (several cells merged into one line)",
+      "issue": "The brief defines a cell as model × plan and asks for one verdict line per cell in a fixed form. Seven rows depart from the form ('0 clean; 1 conditional', '0 for each tier', a colon in place of '; values'), and four rows merge 3 or 4 cells into one line, so 13 cells have no line of their own.",
+      "requires_orchestrator_restructure": false,
+      "recommendation": "Split the merged rows so that each cell has its own row: Neon (Gemini app) × Pro, Ultra 5x and Ultra 20x; Carbon (Antigravity) × the same three; Carbon (Gemini app) × the same three; Ember × Everyday, High, Power and Maximum. Each should read '0 independent eligible reports; values not found.' Rewrite Neon × Ultra 5x as '0 independent eligible reports; values not found (1 conditional, excluded: \"~15%\" weekly for \"~17.5M uncached input\" [50]).' Rewrite Neon × Ultra 20x as '1 independent eligible report; values: ...'. Expected net change: about +45 words. Pay for it by dropping the repeated caveat clauses already stated in 4C."
+    },
+    {
+      "severity": "major",
+      "atomic_item": "a one-line verbatim quote",
+      "failure_mode": "under-covered",
+      "location": "Section 3: table B row '2026-11-17 rule (page undated)' ('Paraphrase: Ultrafast draws included Work and Codex allowance at 6x ...'), row '\"Starting in December\"' ('Paraphrase: the usage allowance will be shared ...'); table C rows for the agy usage subcommand ('(paraphrase)'), Carbon API price '(paraphrase)', and 'Plan page lists Ultra 20x at $199.99 per month (paraphrase)'; table E rows for Astra USD '$8 / $0.40 / $40 (paraphrase)' and Neon API '$3 input ... (paraphrase)'; Part B row 6 'stated cost per 1% of weekly limit about $1.20 (paraphrase)'",
+      "issue": "The brief asks for 'a one-line verbatim quote' per Part A change and says 'quote what the source says'. Eight cells in the Verbatim, numerator and 'Quoted figures (verbatim)' columns hold the researcher's paraphrase. Two of them, the Ultrafast 6x rule and the December shared pool, are among the most consequential metering changes.",
+      "requires_orchestrator_restructure": false,
+      "recommendation": "Replace each paraphrase with the shortest verbatim span from the archived page ([32], [33], [14], [36], [20], [1], [37], [40]). Where the archived text cannot provide a verbatim line (for example the JS-shell changelog), write 'verbatim not captured (JS shell); paraphrase:' so the deviation is explicit. Do not reword the figures. Expected net change: about +10 words."
+    },
+    {
+      "severity": "major",
+      "atomic_item": "Do not estimate, extrapolate or convert figures yourself: quote what the source says, then (separately, labelled) show any arithmetic.",
+      "failure_mode": "under-covered",
+      "location": "Section 6, items 3 ('Tenriffa per window ... assuming the third window ended at 100% and all logged tokens fall inside the three windows') and 4 ('Correction-factor comparison, direction only')",
+      "issue": "The brief permits labelled arithmetic but forbids estimation and extrapolation. Item 3 rests on two stated assumptions to estimate tokens and dollars per window that the source never reports ($8.47, 60.5M per 100%). Item 4 then compares those estimates and ends by saying 'this comparison settles nothing'.",
+      "requires_orchestrator_restructure": false,
+      "recommendation": "Delete items 3 and 4. Item 2 can stay: it reproduces a source-stated figure, which is verification, not estimation. If anything on Tenriffa is kept, limit it to arithmetic on his stated totals with no allocation assumption. Expected net change: about -110 words, which pays for findings 1 and 2."
+    },
+    {
+      "severity": "major",
+      "atomic_item": "every change to usage limits, plan price, credits, metering rules (including shared allowances, speed-mode multipliers, cache accounting) or which models the plan includes",
+      "failure_mode": "under-covered",
+      "location": "Section 3 D (Meta table: no credits, speed-mode or cache rows) and Section 3 C (Google: no credits-change or speed-mode row); the closing lines of each provider subsection",
+      "issue": "The brief names six change categories per plan and requires 'not found' where nothing was found. OpenAI covers most of them. For Meta, nothing is stated on credits, speed-mode multipliers, cache accounting or shared allowances. For Google, nothing is stated on in-window changes to AI credits or on speed modes. A reader cannot tell 'searched, none' from 'not checked'.",
+      "requires_orchestrator_restructure": false,
+      "recommendation": "Add one closing line to each of 3B, 3C and 3D in this form: 'Not found in window (sources checked: [n, m]): price change; credits change; speed-mode multiplier; cache-accounting change; shared-allowance change; ...', listing only the categories without a row. This also satisfies the deep-inference rule that every audited absence names what was searched. Expected net change: about +60 words."
+    },
+    {
+      "severity": "major",
+      "atomic_item": "Give date, provider, plan(s), model(s), source URL",
+      "failure_mode": "under-covered",
+      "location": "Section 3 table B rows dated '2026-11-17 rule (page undated)', 'standing (page undated)', '\"Starting in December\" (page undated)', 'standing', 'in window'; table C 'after 2026-11-30', 'in window'; table D 'standing (undated)', 'in window'",
+      "issue": "The brief requires a date for every change. The row '2026-11-17 rule (page undated)' gives a date the cited page does not carry, without saying where the date comes from. Rows labelled 'standing' or 'in window' are standing terms or absence checks, not dated changes, yet they sit in the change table with classifications.",
+      "requires_orchestrator_restructure": false,
+      "recommendation": "For the Ultrafast row, name the source of the 2026-11-17 date (for example 'dated by the launch changelog [16]') or change it to 'undated'. Mark rows that are standing terms rather than changes with a short 'standing term, not a change' label in the Classification column, and relabel the 'in window ... Unchanged (no price change found)' rows to 'No change found', in line with the brief's 'not found' rule. Expected net change: about +15 words."
+    },
+    {
+      "severity": "minor",
+      "atomic_item": "Part A table: date | provider | plan(s) | model(s) | source URL | one-line verbatim quote | classification ... | stated factor if any",
+      "failure_mode": "wrong-format",
+      "location": "Section 3 tables B, C, D (column 'Source' holds '[27, 17]' and similar; there is no Provider column) and Section 4A (column 'URL' holds '[13]' and similar)",
+      "issue": "The brief asks for a source URL in each Part A row and a URL in each Part B row. The tables carry bracketed indices that resolve to URLs only in Sources, and the provider appears only in the subsection heading, not as a column.",
+      "requires_orchestrator_restructure": false,
+      "recommendation": "In the 4A URL column, replace each [n] with the bare URL from Sources; this is word-neutral, since a URL counts as one token. In Part A, either do the same for single-source rows or rename the column 'Source (URL in Sources)'. Provider can stay implicit in the subsection heading, but adding '(Provider: OpenAI)' to each table caption makes the column explicit. Expected net change: about 0 to +5 words."
+    },
+    {
+      "severity": "minor",
+      "atomic_item": "Do not estimate, extrapolate or convert figures yourself: quote what the source says, then (separately, labelled) show any arithmetic.",
+      "failure_mode": "under-covered",
+      "location": "Section 6 lead-in 'none of it is used in §§1–5' versus Section 1 'Dates marked † were decoded from X post IDs (§6)' and the † dates in the 3B and 3C tables; Section 4C 'Tenriffa's tokens span about 26 hours'",
+      "issue": "Section 6 says none of its arithmetic is used in sections 1 to 5, but item 1 supplies the † dates used throughout Part A. Separately, 'about 26 hours' in 4C is researcher arithmetic (2026-11-28 08:12 to 2026-11-29 10:20) appearing outside the labelled section, which contradicts the statement 'Sections 1 to 5 contain no arithmetic by the researcher'.",
+      "requires_orchestrator_restructure": false,
+      "recommendation": "Change the section 6 lead-in to 'Item 1 supplies the † dates in §3; items 2 and later are not used in §§1–5.' In 4C, replace 'span about 26 hours' with the quoted endpoints ('logged 11-28 08:12 to 11-29 10:20 UTC'). Expected net change: about +8 words."
+    },
+    {
+      "severity": "minor",
+      "atomic_item": "Save a copy of every page you rely on under your stage folder's `archive/` ... If a page cannot be saved byte-exact, say so.",
+      "failure_mode": "under-covered",
+      "location": "Section 3 tables (rows citing X posts [5], [7], [8], [9], [30], [34], [35], [38], [39], [28] and the JS-shell changelog [14]) and the Sources list",
+      "issue": "The brief requires saying so for each page that could not be saved byte-exact. The draft states this in aggregate (X and the changelog are JS shells; GitHub is NB; some 'mid-thread chunks not saved') but marks NB only in Part B. The Part A rows and Sources entries that rest on non-byte-exact captures carry no mark, and it is unclear whether [6] (post 1062) is among the unsaved chunks.",
+      "requires_orchestrator_restructure": false,
+      "recommendation": "Append ' — NB' to each Sources entry whose archived bytes are not the quoted text: the X posts, [14], the GitHub issues, [13] text, and [6] if it was not saved. Expected net change: about +20 words. Pay for it by shortening the Archive limitations paragraph, which then becomes redundant, by a similar amount."
+    },
+    {
+      "severity": "minor",
+      "atomic_item": "method and volume (queries, sources swept)",
+      "failure_mode": "under-covered",
+      "location": "Section 1 volume table, row 'Web queries | 26 planned (5 adversarial ...)'",
+      "issue": "The brief asks for the volume of queries actually run. The draft gives queries 'planned' plus '16 fetch batches', so the executed query count is not stated. 'About 230 sources' also sits beside an exact 397-row manifest without reconciling the two.",
+      "requires_orchestrator_restructure": false,
+      "recommendation": "State the executed web-query count (for example '26 run' if all were run), and give the exact source count from the manifest in place of 'About 230'. Expected net change: about 0 words."
+    },
+    {
+      "severity": "minor",
+      "atomic_item": "Say \"not found\" where you find nothing.",
+      "failure_mode": "under-covered",
+      "location": "Section 3 D rows '$5/$15/$50/$200 ... Unchanged (secondary)' [29] and 'No new Meta post ... Unchanged (secondary)' [43]",
+      "issue": "Meta plan prices and the absence of changes are classified 'Unchanged' on the strength of two aggregators (OneHuman, LimitDigest). No first-party Meta page is quoted for the $5/$15/$50/$200 prices, and the pre-window baseline could not be checked (Wayback 403).",
+      "requires_orchestrator_restructure": false,
+      "recommendation": "Quote the price line from the first-party subscriptions page [4] if it is in the archived capture. If it is not, relabel both rows 'First-party price change: not found; secondary sources only [29, 43]'. Expected net change: about +5 words."
+    },
+    {
+      "severity": "minor",
+      "atomic_item": "a per-cell verdict line (\"N independent eligible reports; values ...\")",
+      "failure_mode": "under-covered",
+      "location": "Section 5 row 'Gemini 4 Neon × AI Pro (Antigravity)': '2 independent eligible reports; ... same thread, so strict count 1'",
+      "issue": "The verdict states 2 independent reports, then retracts this in the same cell ('same thread, so strict count 1'). Section 1 defines independence as separate accounts with separate measurements, and a shared thread as correlation only. The line should state the count under the defined rule and give the alternative as a labelled variant, not resolve the question both ways.",
+      "requires_orchestrator_restructure": false,
+      "recommendation": "Keep '2 independent eligible reports' (consistent with the section 1 definition) and reword the tail to 'correlated: same thread (strict same-thread count 1)'. Do the same for Sol × Plus, where 'Strict current-regime count: 2' is already in that form. Expected net change: about 0 words."
+    }
+  ]
+}

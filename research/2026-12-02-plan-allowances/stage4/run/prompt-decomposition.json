@@ -1,0 +1,98 @@
+{
+  "sub_questions": [
+    "Part A: For each named plan, what changes to usage limits occurred between 2026-11-05 and 2026-12-02 (date, provider, plan, model, URL, verbatim quote, classification cut/raise/unchanged/unclassifiable with stated factor)?",
+    "Part A: What changes to plan price occurred since 2026-11-05 for each named plan?",
+    "Part A: What changes to credits occurred since 2026-11-05 for each named plan?",
+    "Part A: What changes to metering rules occurred since 2026-11-05 (shared allowances, speed-mode multipliers, cache accounting)?",
+    "Part A: What changes occurred to which models each plan includes since 2026-11-05?",
+    "Part A: What provider-published numerators exist per plan (dollar or credit quota, token allowance, message estimates per five hours)?",
+    "Part B: Which end-user reports dated 2026-10-02 to 2026-12-02 tie a plan's usage meter (five-hour, weekly, monthly percentage, or hitting the limit) to API-priced dollars or token counts for one named model on one named plan tier?",
+    "Part B: For each report: observer handle, URL, plan tier, model, report date, measurement window and its start/end, quoted figures (dollars, tokens, % of meter), effort or speed mode, entrypoint (CLI, IDE, app, headless)?",
+    "Part B: Which reports must be flagged (plan tier not stated, model not stated, several models mixed, figure derived from ratio or credit table rather than measured, aggregator)?",
+    "Method: what queries were run and what sources swept; what was reached and not reached?",
+    "Verdict: per cell, how many independent eligible reports exist and what values do they give?"
+  ],
+  "entities": [
+    {"name": "GPT-6.2 Sol", "type": "model", "provider": "OpenAI", "launched": "2026-11-17 in Codex and ChatGPT Work", "plans": ["ChatGPT Plus ($20)", "ChatGPT Pro 100", "ChatGPT Pro 200", "ChatGPT Pro 500"], "required_fields": ["Part A plan changes", "provider numerators", "Part B reports", "per-cell verdict"]},
+    {"name": "GPT-6.2 Astra", "type": "model", "provider": "OpenAI", "launched": "2026-11-17 in Codex and ChatGPT Work", "plans": ["ChatGPT Plus ($20)", "ChatGPT Pro 100", "ChatGPT Pro 200", "ChatGPT Pro 500"], "required_fields": ["Part A plan changes", "provider numerators", "Part B reports", "per-cell verdict"]},
+    {"name": "Gemini 4 Neon", "type": "model", "provider": "Google", "launched": "2026-11-18", "plans": ["Google AI Pro", "Google AI Ultra 5x ($99.99)", "Google AI Ultra 20x ($199.99)"], "surfaces": ["Antigravity", "Gemini app"], "required_fields": ["Part A plan changes", "provider numerators", "Part B reports", "per-cell verdict"]},
+    {"name": "Gemini 4 Carbon", "type": "model", "provider": "Google", "launched": "Ultra since 2026-11-10; paid AI Pro in Antigravity since 2026-11-23", "plans": ["Google AI Pro", "Google AI Ultra 5x ($99.99)", "Google AI Ultra 20x ($199.99)"], "surfaces": ["Antigravity", "Gemini app"], "required_fields": ["Part A plan changes", "provider numerators", "Part B reports", "per-cell verdict"]},
+    {"name": "Muse Ember", "type": "model", "provider": "Meta", "launched": "2026-11-09", "plans": ["Muse Code Everyday ($5)", "Muse Code High ($15)", "Muse Code Power ($50)", "Muse Code Maximum ($200)"], "required_fields": ["Part A plan changes", "provider numerators", "Part B reports", "per-cell verdict"]},
+    {"name": "ChatGPT Plus ($20)", "type": "plan", "provider": "OpenAI"},
+    {"name": "ChatGPT Pro 100", "type": "plan", "provider": "OpenAI"},
+    {"name": "ChatGPT Pro 200", "type": "plan", "provider": "OpenAI"},
+    {"name": "ChatGPT Pro 500", "type": "plan", "provider": "OpenAI"},
+    {"name": "Google AI Pro", "type": "plan", "provider": "Google"},
+    {"name": "Google AI Ultra 5x ($99.99)", "type": "plan", "provider": "Google"},
+    {"name": "Google AI Ultra 20x ($199.99)", "type": "plan", "provider": "Google"},
+    {"name": "Muse Code Everyday ($5)", "type": "plan", "provider": "Meta"},
+    {"name": "Muse Code High ($15)", "type": "plan", "provider": "Meta"},
+    {"name": "Muse Code Power ($50)", "type": "plan", "provider": "Meta"},
+    {"name": "Muse Code Maximum ($200)", "type": "plan", "provider": "Meta"},
+    {"name": "Codex", "type": "surface", "provider": "OpenAI"},
+    {"name": "ChatGPT Work", "type": "surface", "provider": "OpenAI"},
+    {"name": "Antigravity", "type": "surface", "provider": "Google"},
+    {"name": "Gemini app", "type": "surface", "provider": "Google"},
+    {"name": "ValueRank", "type": "context", "note": "the user's ranking system where these five models currently have no plan route and fall back to API cost; do not write anything under valuerank/"},
+    {"name": "Source venues to sweep", "type": "category", "members": ["r/codex", "r/ChatGPTPro", "r/OpenAI", "r/google_antigravity", "r/Bard", "r/GeminiAI", "r/singularity", "r/LocalLLaMA", "r/MetaAI", "Hacker News", "Google AI developer forum", "OpenAI developer community", "X", "Bluesky", "GitHub issues openai/codex", "GitHub google-gemini", "GitHub Antigravity", "V2EX", "LINUX DO", "Zhihu", "YouTube descriptions", "blogs", "usage trackers (ccusage-style tools, Wokey, aiplans.dev, Atlas ADE)"]}
+  ],
+  "required_formats": [
+    "Part A table: date | provider | plan(s) | model(s) | source URL | one-line verbatim quote | classification (cuts / raises / leaves unchanged / cannot be classified) | stated factor if any",
+    "Part A provider-published numerators (dollar or credit quota, token allowance, message estimates per five hours) where they exist",
+    "Part B table: one row per report with observer handle | URL | plan tier | model | report date | measurement window (+ start/end) | quoted figures | effort/speed mode | entrypoint | flags",
+    "Part B flags: tier not stated; model not stated; several models mixed; derived from ratio or credit table; aggregator",
+    "Per-cell verdict line: 'N independent eligible reports; values ...'",
+    "Every claim cited with a URL and a date",
+    "'not found' where nothing found",
+    "Verbatim quotes, no estimation/extrapolation/conversion; any arithmetic shown separately and labelled"
+  ],
+  "required_sections": [
+    "Method and volume (queries, sources swept)",
+    "What was reached and not reached",
+    "Part A table",
+    "Part B table (one row per report, with flags)",
+    "Per-cell verdict lines"
+  ],
+  "required_section_headings": [
+    "## 1. Method and Volume",
+    "## 2. Reached and Not Reached",
+    "## 3. Part A: Plan Terms and Changes Since 2026-11-05",
+    "## 4. Part B: End-User Reports Dated 2026-10-02 to 2026-12-02",
+    "## 5. Per-Cell Verdicts",
+    "## 6. Labelled Arithmetic",
+    "## Sources"
+  ],
+  "time_horizons": [],
+  "time_periods": [
+    {"period": "as of 2026-12-02", "type": "as-of", "primary_source": "provider plan/pricing/help pages and changelogs current on 2026-12-02", "issuer": "OpenAI, Google, Meta"},
+    {"period": "2026-11-05 to 2026-12-02", "type": "window", "primary_source": "provider changelogs, release notes, help-center plan pages, official announcements (Part A)", "issuer": "OpenAI, Google, Meta"},
+    {"period": "2026-10-02 to 2026-12-02", "type": "window", "primary_source": "dated end-user posts (Part B)", "issuer": "end users"},
+    {"period": "2026-11-17", "type": "event-anchored", "primary_source": "OpenAI GPT-6.2 Sol/Astra launch announcement in Codex and ChatGPT Work", "issuer": "OpenAI"},
+    {"period": "2026-11-18", "type": "event-anchored", "primary_source": "Google Gemini 4 Neon launch announcement", "issuer": "Google"},
+    {"period": "2026-11-10", "type": "event-anchored", "primary_source": "Gemini 4 Carbon on Google AI Ultra announcement", "issuer": "Google"},
+    {"period": "2026-11-23", "type": "event-anchored", "primary_source": "Gemini 4 Carbon on paid AI Pro in Antigravity announcement", "issuer": "Google"},
+    {"period": "2026-11-09", "type": "event-anchored", "primary_source": "Meta Muse Ember launch announcement / Muse Code plans page", "issuer": "Meta"}
+  ],
+  "scope_conditions": [
+    "first-party subscription plans only (not API pricing, not third-party resellers) for Part A",
+    "Part B reports must be dated 2026-10-02 to 2026-12-02 and be openable",
+    "eligible Part B report = one named model on one named plan tier, meter tied to API-priced dollars or token counts",
+    "allowances are effort-invariant: a report at any reasoning effort counts for the model",
+    "Google cells cover both Antigravity and the Gemini app",
+    "list only reports actually opened; mark aggregators and derived figures",
+    "no estimation, extrapolation, or unit conversion by the researcher"
+  ],
+  "pipeline_tier": "full",
+  "response_format": "structured",
+  "citation_style": "inline",
+  "levers": {
+    "register": "survey",
+    "register_confidence": "high",
+    "domain_notes": "Sourcing: provider primary documents first (OpenAI help center / Codex pricing & changelog, Google AI plans / Antigravity & Gemini app release notes, Meta Muse Code pricing) for Part A; then dated first-person end-user posts (Reddit, HN, GitHub issues, X, Bluesky, V2EX, LINUX DO, Zhihu, forums, usage trackers) for Part B. Evidence norm: verbatim quotes with URL and date; a measured user figure tied to one model on one tier outranks aggregator or ratio-derived figures, which must be flagged; 'not found' is a valid and expected answer. Recency window is strict: Part A changes on/after 2026-11-05, Part B reports 2026-10-02 to 2026-12-02; pages behind logins/Cloudflare are queued as escalations, never bypassed.",
+    "inference_depth": "deep",
+    "rationale": {
+      "register": "brief is an evidence-collection brief with tables and counts; it forbids estimation and asks for no recommendation beyond per-cell report counts",
+      "inference_depth": "Part B lives in forums, social media and GitHub issues (gray web), and very recent models make findings sparse; inference over absences ('not found') is central"
+    }
+  }
+}

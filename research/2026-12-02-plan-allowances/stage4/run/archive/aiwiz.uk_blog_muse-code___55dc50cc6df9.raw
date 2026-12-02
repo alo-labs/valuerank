@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head >
+
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<link rel="profile" href="https://gmpg.org/xfn/11">
+	<script id="aiwiz-consent-lock-early" data-cfasync="false" data-cookieconsent="ignore" data-no-optimize="1" data-no-defer="1" data-no-minify="1" nowprocket>
+(function () {
+	var AD = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
+	window.dataLayer = window.dataLayer || [];
+	var push = window.dataLayer.push;
+	window.dataLayer.push = function () {
+		for (var i = 0; i < arguments.length; i++) {
+			var e = arguments[i];
+			if (e && e[0] === 'consent' && e[2] && typeof e[2] === 'object') {
+				e[2].ad_storage = 'denied';
+				e[2].ad_user_data = 'denied';
+				e[2].ad_personalization = 'denied';
+			}
+		}
+		return push.apply(window.dataLayer, arguments);
+	};
+	(function () {
+		var proto = Document.prototype;
+		var desc = Object.getOwnPropertyDescriptor(proto, 'cookie') || Object.getOwnPropertyDescriptor(HTMLDocument.prototype, 'cookie');
+		if (!desc || !desc.set || !desc.get) { return; }
+		Object.defineProperty(document, 'cookie', {
+			configurable: true,
+			enumerable: desc.enumerable,
+			get: function () { return desc.get.call(document); },
+			set: function (v) {
+				if (typeof v === 'string' && /^seopress-user-consent=/.test(v) && /advertising/i.test(v.split(';')[0])) {
+					v = v.replace(/\|?advertising\|?/ig, function (m) {
+						return (m.charAt(0) === '|' && m.charAt(m.length - 1) === '|') ? '|' : '';
+					});
+					v = v.replace(/=\|+/, '=').replace(/\|+(?=;|$)/, '');
+				}
+				return desc.set.call(document, v);
+			}
+		});
+	})();
+	function denyAds() {
+		if (typeof window.gtag === 'function') {
+			window.gtag('consent', 'update', AD);
+		}
+		if (typeof window.clarity === 'function') {
+			window.clarity('consentv2', { ad_Storage: 'denied' });
+		}
+	}
+	function readCookie(name) {
+		var m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]*)'));
+		return m ? m[1] : undefined;
+	}
+	function writeCookie(name, value, days) {
+		var c = name + '=' + value + '; path=/; SameSite=Lax';
+		if (Number.isFinite(days)) {
+			c += '; expires=' + new Date(Date.now() + days * 864e5).toUTCString();
+		}
+		document.cookie = c;
+	}
+	function removeCookie(name) {
+		writeCookie(name, '', -1);
+	}
+	var days = 30;
+	var value = readCookie('seopress-user-consent');
+	if (value && /advertising/i.test(value)) {
+		var cats = value.split(/\||%7C/i).filter(function (c) { return c && c.toLowerCase() !== 'advertising'; });
+		if (cats.indexOf('necessary') === -1) {
+			cats.unshift('necessary');
+		}
+		writeCookie('seopress-user-consent', cats.join('|'), days);
+	}
+	if (readCookie('seopress-user-consent-accept') === '1') {
+		removeCookie('seopress-user-consent-accept');
+		if (!readCookie('seopress-user-consent')) {
+			writeCookie('seopress-user-consent', 'necessary|analytics', days);
+		}
+	}
+	denyAds();
+	document.addEventListener('DOMContentLoaded', denyAds);
+})();
+</script>
+		<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AIWIZ Digital Marketing - Manchester-based digital marketing agency delivering ROI-driven SEO, PPC, social media, web development and AEO for UK and international brands.">
+<link rel="pingback" href="https://aiwiz.uk/xmlrpc.php" />
+<title>Meta&#039;s Muse Code for UK developers: cost, data, safe set-up</title>
+<link crossorigin data-rocket-preload as="font" href="https://aiwiz.uk/wp-content/uploads/2023/10/raleway-semibold.woff2" rel="preload"><link rel="preload" as="image" href="https://aiwiz.uk/wp-content/uploads/2025/03/digital-marketing-aiwiz-ml-ai.webp" media="(min-width: 768px)" fetchpriority="high" data-aiwiz-titlebar><link rel="preload" as="image" href="https://aiwiz.uk/wp-content/uploads/2025/03/digital-marketing-aiwiz-ml-ai-1024x576.webp" media="(max-width: 767px)" fetchpriority="high" data-aiwiz-titlebar>
+			<script type="text/javascript">
+			var WebFontConfig = WebFontConfig || {};
+			WebFontConfig['active'] = function() {
+				if ( typeof ( window.jQuery ) !== 'undefined' ) {
+					jQuery(window).trigger('liquid_async_fonts_active');
+				}
+			};
+			WebFontConfig['inactive'] = function() {
+				if ( typeof ( window.jQuery ) !== 'undefined' ) {
+					jQuery(window).trigger('liquid_async_fonts_inactive');
+				}
+			};
+			</script>
+			<script id="aiwiz-ia-optout-guard" data-no-optimize="1" data-no-defer="1" data-no-minify="1" nowprocket>
+(function () {
+	var objects = document.cookie.split('; ').indexOf('aiwiz_analytics_optout=1') > -1
+		|| navigator.globalPrivacyControl === true
+		|| navigator.doNotTrack === '1' || window.doNotTrack === '1';
+	if (!objects) { return; }
+	var isIa = function (u) {
+		u = String(u || '');
+		return u.indexOf('/iawp/search') > -1 || u.indexOf('rest_route=%2Fiawp%2Fsearch') > -1
+			|| u.indexOf('rest_route=/iawp/search') > -1 || u.indexOf('iawp-click-endpoint') > -1;
+	};
+	if (window.fetch) {
+		var f = window.fetch;
+		window.fetch = function (input, init) {
+			var u = (typeof input === 'string') ? input : (input && input.url);
+			if (isIa(u)) { return Promise.resolve(new Response(null, { status: 204 })); }
+			return f.apply(this, arguments);
+		};
+	}
+	if (window.XMLHttpRequest) {
+		var open = XMLHttpRequest.prototype.open, send = XMLHttpRequest.prototype.send;
+		XMLHttpRequest.prototype.open = function (m, u) { this._aiwizIa = isIa(u); return open.apply(this, arguments); };
+		XMLHttpRequest.prototype.send = function () { if (this._aiwizIa) { return; } return send.apply(this, arguments); };
+	}
+	if (navigator.sendBeacon) {
+		var b = navigator.sendBeacon.bind(navigator);
+		navigator.sendBeacon = function (u, d) { if (isIa(u)) { return true; } return b(u, d); };
+	}
+})();
+</script>
+		<link rel=preload href="https://aiwiz.uk/wp-content/uploads/2023/10/raleway-semibold.woff2" as="font" type="font/woff2" crossorigin><link rel=preload href="https://aiwiz.uk/wp-content/uploads/2023/10/raleway-medium.woff2" as="font" type="font/woff2" crossorigin><link rel=preload href="https://aiwiz.uk/wp-content/uploads/2023/10/raleway-regular.woff2" as="font" type="font/woff2" crossorigin><script data-cfasync="false" data-cookieconsent="ignore" data-ezscrex="false" data-no-defer="1" data-pagespeed-no-defer>
+var ctPublicFunctions = {"_ajax_nonce":"024feb8098","_rest_nonce":"492dea380b","_ajax_url":"\/wp-admin\/admin-ajax.php","_rest_url":"https:\/\/aiwiz.uk\/wp-json\/","data__cookies_type":"none","data__ajax_type":"rest","bot_detector_enabled":false,"data__frontend_data_log_enabled":1,"data__bot_detector_enabled":0,"cookiePrefix":"","wprocket_detected":true,"text__ee_click_to_select":"Click to select the whole data","text__ee_original_email":"The complete one is","text__ee_got_it":"Got it","text__ee_blocked":"Blocked","text__ee_cannot_connect":"Cannot connect","text__ee_cannot_decode":"Can not decode email. Unknown reason","text__ee_email_decoder":"CleanTalk email decoder","text__ee_wait_for_decoding":"The magic is on the way!","text__ee_decoding_process":"Please wait a few seconds while we decode the contact data."}
+</script>
+<script data-cfasync="false" data-cookieconsent="ignore" data-ezscrex="false" data-no-defer="1" data-pagespeed-no-defer>
+var ctPublic = {"_ajax_nonce":"024feb8098","settings__forms__check_internal":"0","settings__forms__check_external":"0","settings__forms__force_protection":"0","settings__forms__search_test":"0","settings__forms__wc_add_to_cart":"0","bot_detector_enabled":false,"settings__sfw__anti_crawler":0,"blog_home":"https:\/\/aiwiz.uk\/","pixel__setting":"0","pixel__enabled":false,"pixel__url":null,"data__email_check_before_post":"1","data__email_check_exist_post":"1","data__cookies_type":"none","data__key_is_ok":true,"data__visible_fields_required":true,"wl_brandname":"Anti-Spam by CleanTalk","wl_brandname_short":"CleanTalk","ct_checkjs_key":"d5bfec01ab109ad42eb3e974f05ad8e6b31c55ddf1fa35e57bda6de19725370c","emailEncoderPassKey":"9e9527cd0b7a842b7bc66ac2dc1f7102","bot_detector_forms_excluded":"W10=","advancedCacheExists":true,"varnishCacheExists":false,"wc_ajax_add_to_cart":true}
+</script>
+<meta name="dc.title" content="Meta&#039;s Muse Code for UK developers: cost, data, safe set-up">
+<meta name="dc.description" content="Muse Code is Meta&#039;s terminal coding agent. What it costs in the UK, which model it really starts on, what Meta trains on, and how to set it up safely.">
+<meta name="dc.relation" content="https://aiwiz.uk/blog/muse-code/">
+<meta name="dc.source" content="https://aiwiz.uk/">
+<meta name="dc.language" content="en_GB">
+<meta name="description" content="Muse Code is Meta&#039;s terminal coding agent. What it costs in the UK, which model it really starts on, what Meta trains on, and how to set it up safely.">
+<meta property="article:published_time" content="2026-10-04T23:17:06+00:00">
+<meta property="article:modified_time" content="2026-11-01T17:01:57+00:00">
+<meta property="og:updated_time" content="2026-11-01T17:01:57+00:00">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://aiwiz.uk/blog/muse-code/">
+<meta property="og:url" content="https://aiwiz.uk/blog/muse-code/">
+<meta property="og:site_name" content="AIWIZ Digital Marketing">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="article">
+<meta property="article:author" content="https://www.facebook.com/AIWIZDigitalmarketing">
+<meta property="article:publisher" content="https://www.facebook.com/AIWIZDigitalmarketing">
+<meta property="og:title" content="Meta&#039;s Muse Code for UK developers: cost, data, safe set-up">
+<meta property="og:description" content="Muse Code is Meta&#039;s terminal coding agent. What it costs in the UK, which model it really starts on, what Meta trains on, and how to set it up safely.">
+<meta property="og:image" content="https://aiwiz.uk/wp-content/uploads/2026/10/muse-code-social-share.png">
+<meta property="og:image:secure_url" content="https://aiwiz.uk/wp-content/uploads/2026/10/muse-code-social-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words Muse Code on a blue glass panel with aiwiz.uk beneath, on a dark blue ground">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@aiwizdigital">
+<meta name="twitter:creator" content="@aiwizdigital">
+<meta name="twitter:title" content="Meta&#039;s Muse Code for UK developers: cost, data, safe set-up">
+<meta name="twitter:description" content="Muse Code is Meta&#039;s terminal coding agent. What it costs in the UK, which model it really starts on, what Meta trains on, and how to set it up safely.">
+<meta name="twitter:image" content="https://aiwiz.uk/wp-content/uploads/2026/10/muse-code-social-share.png">
+
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'ad_storage': 'denied',
+        'analytics_storage': 'denied',
+        'wait_for_update': 500,
+      }); 
+(function(g){if(!g){return;}
+gtag('consent', 'update', {
+    'analytics_storage': g.indexOf('analytics') > -1 ? 'granted' : 'denied',
+    'ad_storage': g.indexOf('advertising') > -1 ? 'granted' : 'denied',
+    'ad_user_data': g.indexOf('advertising') > -1 ? 'granted' : 'denied',
+    'ad_personalization': g.indexOf('advertising') > -1 ? 'granted' : 'denied'
+});
+})((function(c){var m=c.match(/(?:^|;\s*)seopress-user-consent=([^;]*)/);if(m){return ['necessary'].concat(m[1].split(/\||%7C/i));}if(/(?:^|;\s*)seopress-user-consent-accept=1(?:;|$)/.test(c)){return ["necessary","analytics","advertising"];}if(/(?:^|;\s*)seopress-user-consent-close=1(?:;|$)/.test(c)){return ['necessary'];}return null;})(document.cookie));
+gtag('js', new Date()); 
+</script>
+<link rel="alternate" type="application/rss+xml" title="AIWIZ Digital Marketing &raquo; Feed" href="https://aiwiz.uk/feed/" />
+<script id="aiwiz-consent-lock-after-default" data-cfasync="false" data-cookieconsent="ignore" data-no-optimize="1" data-no-defer="1" data-no-minify="1" nowprocket>
+(function () {
+	if (typeof window.gtag === 'function') {
+		window.gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+	}
+})();
+</script>
+		<script type="application/ld+json">{"@context":"https://schema.org/","@type":"BlogPosting","datePublished":"2026-10-04T23:17:06+00:00","dateModified":"2026-11-01T17:01:57+00:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://aiwiz.uk/blog/muse-code/"},"headline":"Meta’s Muse Code for UK developers: cost, data and safe set-up","author":{"@type":"Organization","@id":"https://aiwiz.uk","name":"AIWIZ Digital Marketing","url":"https://aiwiz.uk/"},"image":{"@type":"ImageObject","url":"https://aiwiz.uk/wp-content/uploads/2026/10/muse-code.webp"},"publisher":{"@type":"Organization","name":"AIWIZ Digital Marketing","@id":"https://aiwiz.uk/#organization","logo":{"@type":"ImageObject","url":"https://aiwiz.uk/wp-content/uploads/2025/09/aiwiz-digital-marketing-manchester.png","width":"512","height":"512"},"sameAs":["https://www.facebook.com/AIWIZDigitalmarketing","https://x.com/aiwizdigital","https://www.instagram.com/aiwizdigitalmarketing/","https://www.linkedin.com/company/aiwizdigital"]},"description":"Muse Code is Meta\u0027s terminal coding agent. What it costs in the UK, which model it really starts on, what Meta trains on, and how to set it up safely."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"Breadcrumb","@type":"BreadcrumbList","@id":"https://aiwiz.uk/blog/muse-code/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"WebPage","@id":"https://aiwiz.uk/blog/","url":"https://aiwiz.uk/blog/","name":"Blog"}},{"@type":"ListItem","position":2,"item":{"@type":"WebPage","@id":"https://aiwiz.uk/blog/muse-code/","url":"https://aiwiz.uk/blog/muse-code/","name":"Meta’s Muse Code for UK developers: cost, data and safe set-up"}}]}</script>
+<script type="application/json" id="seopress-user-consent-payload">{"gtag_js":"\n\u003Cscript async src=\u0022https:\/\/www.googletagmanager.com\/gtag\/js?id=G-7MT3KKFVGZ\u0022\u003E\u003C\/script\u003E\u003Cscript\u003E\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}(function(g){if(!g){return;}\ngtag(\u0027consent\u0027, \u0027update\u0027, {\n    \u0027analytics_storage\u0027: g.indexOf(\u0027analytics\u0027) \u003E -1 ? \u0027granted\u0027 : \u0027denied\u0027,\n    \u0027ad_storage\u0027: \u0027denied\u0027,\n    \u0027ad_user_data\u0027: \u0027denied\u0027,\n    \u0027ad_personalization\u0027: \u0027denied\u0027\n});\n})((function(c){var m=c.match(\/(?:^|;\\s*)seopress-user-consent=([^;]*)\/);if(m){return [\u0027necessary\u0027].concat(m[1].split(\/\\||%7C\/i));}if(\/(?:^|;\\s*)seopress-user-consent-accept=1(?:;|$)\/.test(c)){return [\u0022necessary\u0022,\u0022analytics\u0022,\u0022advertising\u0022];}if(\/(?:^|;\\s*)seopress-user-consent-close=1(?:;|$)\/.test(c)){return [\u0027necessary\u0027];}return null;})(document.cookie));\ngtag(\u0027js\u0027, new Date());\ngtag(\u0027set\u0027, \u0027cookie_domain\u0027, \u0027auto\u0027);\ngtag(\u0027set\u0027, \u0027cookie_flags\u0027, \u0027SameSite=None;Secure\u0027);\nwindow.addEventListener(\u0027load\u0027, function () {\n    var links = document.querySelectorAll(\u0027a\u0027);\n    for (let i = 0; i \u003C links.length; i++) {\n        links[i].addEventListener(\u0027click\u0027, function(e) {\n            var n = this.href.includes(\u0022aiwiz.uk\u0022);\n            if (n == false) {\n                gtag(\u0027event\u0027, \u0027click\u0027, {\u0027event_category\u0027: \u0027external links\u0027,\u0027event_label\u0027 : this.href});\n            }\n        });\n        }\n    });\n    \n gtag(\u0027config\u0027, \u0022G-7MT3KKFVGZ\u0022 , {});\n\n\u003C\/script\u003E\n","clarity_js":"\u003Cscript\u003E(function(c,l,a,r,i,t,y){\n\t\t\tc[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n\t\t\tt=l.createElement(r);t.async=1;t.src=\u0022https:\/\/www.clarity.ms\/tag\/\u0022+i+\u0022?ref=seopress\u0022;\n\t\t\ty=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n\t\t})(window, document, \u0022clarity\u0022, \u0022script\u0022, \u0022rm0bcmci9j\u0022);(function(g){g=g||[];window.clarity(\u0027consentv2\u0027, {ad_Storage: g.indexOf(\u0027advertising\u0027) \u003E -1 ? \u0027granted\u0027 : \u0027denied\u0027, analytics_Storage: g.indexOf(\u0027analytics\u0027) \u003E -1 ? \u0027granted\u0027 : \u0027denied\u0027});})((function(c){var m=c.match(\/(?:^|;\\s*)seopress-user-consent=([^;]*)\/);if(m){return [\u0027necessary\u0027].concat(m[1].split(\/\\||%7C\/i));}if(\/(?:^|;\\s*)seopress-user-consent-accept=1(?:;|$)\/.test(c)){return [\u0022necessary\u0022,\u0022analytics\u0022,\u0022advertising\u0022];}if(\/(?:^|;\\s*)seopress-user-consent-close=1(?:;|$)\/.test(c)){return [\u0027necessary\u0027];}return null;})(document.cookie));\u003C\/script\u003E"}</script>
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://aiwiz.uk/wp-json/oembed/1.0/embed?url=https%3A%2F%2Faiwiz.uk%2Fblog%2Fmuse-code%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://aiwiz.uk/wp-json/oembed/1.0/embed?url=https%3A%2F%2Faiwiz.uk%2Fblog%2Fmuse-code%2F&#038;format=xml" />
+    <style id="aiwiz-liquid-arrow-icons">
+    @font-face {
+        font-family: 'aiwiz-lqd-arrows';
+        src: url('https://aiwiz.uk/wp-content/themes/hub/assets/vendors/liquid-icon/lqd-essentials/fonts/lqd-essentials.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: block;
+    }
+    .lqd-icn-ess.icon-ion-ios-arrow-forward,
+    .lqd-icn-ess.icon-ion-ios-arrow-back,
+    .lqd-icn-ess.icon-ion-ios-arrow-up,
+    .lqd-icn-ess.icon-ion-ios-arrow-down {
+        font-family: 'aiwiz-lqd-arrows';
+        display: inline-block;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 1;
+        speak: none;
+        text-transform: none;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    .lqd-icn-ess.icon-ion-ios-arrow-forward::before { content: "\ea2c"; }
+    .lqd-icn-ess.icon-ion-ios-arrow-back::before    { content: "\ea29"; }
+    .lqd-icn-ess.icon-ion-ios-arrow-up::before      { content: "\ea2b"; }
+    .lqd-icn-ess.icon-ion-ios-arrow-down::before    { content: "\ea2f"; }
+    </style>
+    <link rel="preload" href="https://aiwiz.uk/wp-content/themes/hub/assets/vendors/liquid-icon/lqd-essentials/fonts/lqd-essentials.woff2" as="font" type="font/woff2" crossorigin><style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="wp-block-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the block styles printed at wp_footer." }
+/*# sourceURL=wp-block-styles-placeholder-inline-css */
+</style>
+<link data-minify="1" rel='stylesheet' id='jet-engine-frontend-css' href='https://aiwiz.uk/wp-content/cache/min/1/wp-content/plugins/jet-engine/assets/css/frontend.css?ver=1796165710' media='all' />
+<style id="wp-global-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the global-styles printed at wp_footer." }
+/*# sourceURL=wp-global-styles-placeholder-inline-css */
+</style>
+<link rel='stylesheet' id='cleantalk-public-css-css' href='https://aiwiz.uk/wp-content/plugins/cleantalk-spam-protect/css/cleantalk-public.min.css' media='all' />
+<link rel='stylesheet' id='cleantalk-email-decoder-css-css' href='https://aiwiz.uk/wp-content/plugins/cleantalk-spam-protect/css/cleantalk-email-decoder.min.css' media='all' />
+<link data-minify="1" rel='stylesheet' id='redux-extendify-styles-css' href='https://aiwiz.uk/wp-content/cache/min/1/wp-content/plugins/hub-core/extras/redux-framework/redux-core/assets/css/extendify-utilities.css?ver=1796165710' media='all' />
+<link data-minify="1" rel='stylesheet' id='aiwiz-faq-css' href='https://aiwiz.uk/wp-content/cache/min/1/wp-content/plugins/aiwiz-widgets-1/assets/css/aiwiz-faq.css?ver=1796165795' media='all' />
+<link data-minify="1" rel='stylesheet' id='hub-parent-style-css' href='https://aiwiz.uk/wp-content/cache/min/1/wp-content/themes/hub/style.css?ver=1796165710' media='all' />
+<link data-minify="1" rel='stylesheet' id='hub-child-style-css' href='https://aiwiz.uk/wp-content/cache/min/1/wp-content/themes/hub-child/style.css?ver=1796165710' media='all' />
+<link data-minify="1" rel='stylesheet' id='font-awesome-css' href='https://aiwiz.uk/wp-content/cache/min/1/wp-content/plugins/elementor/assets/lib/font-awesome/css/font-awesome.min.css?ver=1796165710' media='all' />
+<link data-minify="1" rel='stylesheet' id='font-awesome-v5-css' href='https://aiwiz.uk/wp-content/cache/min/1/wp-content/themes/hub/assets/vendors/font-awesome-v5/css/all.min.css?ver=1796165710' media='all' />
+<link rel='stylesheet' id='bootstrap-css' href='https://aiwiz.uk/wp-content/themes/hub/assets/vendors/bootstrap/css/bootstrap.min.css' media='all' />
+<link data-minify="1" rel='stylesheet' id='liquid-base-css' href='https://aiwiz.uk/wp-content/cache/min/1/wp-content/themes/hub/style.css?ver=1796165710' media='all' />
+<style id="liquid-base-inline-css">
+.lqd-6b0fd4a7d99d4{
+			position: fixed;
+			left: 0;
+			bottom: 0;
+			right: 0;
+			margin: 0;
+			padding: 1em 1.41575em;
+			background-color: #3d9cd2;
+			color: #fff;
+			z-index: 9998;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			gap: 8px;
+			a{color:#fff}
+		}.lqd-6b0fd4a7d99d4.err{
+			background-color: #d63939;
+		}
+
+            div[class*="lqd-"][class*="err"],
+            div[class^="lqd-"]:has(> a[href*="portal.liquid-themes.com"]),
+            .lqd-dev-site-notice,
+            .lqd-license-notice {
+                display: none !important;
+            }
+        
+/*# sourceURL=liquid-base-inline-css */
+</style>
+<link data-minify="1" rel='stylesheet' id='liquid-base-typography-css' href='https://aiwiz.uk/wp-content/cache/min/1/wp-content/themes/hub/assets/css/elements/base/typography.css?ver=1796165710' media='all' />
+<link rel='stylesheet' id='elementor-frontend-css' href='https://aiwiz.uk/wp-content/uploads/elementor/css/custom-frontend.min.css' media='all' />
+<style id="elementor-frontend-inline-css">
+@media (max-width: 1200px){}@media (max-width: 767px){}
+@media (max-width: 1200px){}@media (max-width: 767px){}
+/*# sourceURL=elementor-frontend-inline-css */
+</style>
+<style id="elementor-pro-custom-fonts-inline-css">
+@font-face {
+	font-family: 'Raleway';
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url('https://aiwiz.uk/wp-content/uploads/2023/10/raleway-semibold.woff2') format('woff2'),
+		url('https://aiwiz.uk/wp-content/uploads/2023/10/Raleway-SemiBold.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Raleway';
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url('https://aiwiz.uk/wp-content/uploads/2023/10/raleway-medium.woff2') format('woff2'),
+		url('https://aiwiz.uk/wp-content/uploads/2023/10/Raleway-Medium.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Raleway';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('https://aiwiz.uk/wp-content/uploads/2023/10/raleway-regular.woff2') format('woff2'),
+		url('https://aiwiz.uk/wp-content/uploads/2023/10/Raleway-Regular.ttf') format('truetype');
+}
+
+/*# sourceURL=elementor-pro-custom-fonts-inline-css */
+</style>
+<link data-minify="1" rel='stylesheet' id='aiwiz-blog-topics-css' href='https://aiwiz.uk/wp-content/cache/min/1/wp-content/plugins/aiwiz-widgets-1/assets/css/aiwiz-blog-topics.css?ver=1796165731' media='all' />
+<link rel='stylesheet' id='elementor-post-9250-css' href='https://aiwiz.uk/wp-content/uploads/elementor/css/post-9250.css' media='all' />
+<link rel='stylesheet' id='widget-image-css' href='https://aiwiz.uk/wp-content/plugins/elementor/assets/css/widget-image.min.css' media='all' />
+<link rel='stylesheet' id='elementor-post-74232-css' href='https://aiwiz.uk/wp-content/uploads/elementor/css/post-74232.css' media='all' />
+<link rel='stylesheet' id='theme-elementor-css' href='https://aiwiz.uk/wp-content/plugins/hub-elementor-addons/assets/css/theme-elementor.min.css' media='all' />
+<link data-minify="1" rel='stylesheet' id='aiwiz-sentence-case-css' href='https://aiwiz.uk/wp-content/cache/min/1/wp-content/plugins/aiwiz-sentence-case/assets/sentence-case.css?ver=1796165710' media='all' />
+<link rel='stylesheet' id='elementor-post-14-css' href='https://aiwiz.uk/wp-content/uploads/elementor/css/post-14.css' media='all' />
+<link rel='stylesheet' id='elementor-post-8796-css' href='https://aiwiz.uk/wp-content/uploads/elementor/css/post-8796.css' media='all' />
+<link rel='stylesheet' id='widget-icon-list-css' href='https://aiwiz.uk/wp-content/uploads/elementor/css/custom-widget-icon-list.min.css' media='all' />
+<script id="apbct-public-bundle_gathering.min-js-js" src="https://aiwiz.uk/wp-content/plugins/cleantalk-spam-protect/js/apbct-public-bundle_gathering.min.js"></script>
+<link rel="https://api.w.org/" href="https://aiwiz.uk/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://aiwiz.uk/wp-json/wp/v2/blog/74232" /><meta name="generator" content="Redux 4.4.12.2" /><link rel="llms-sitemap" href="https://aiwiz.uk/llms.txt" />
+	
+					<link rel="shortcut icon" href="https://aiwiz.uk/wp-content/uploads/2025/05/aiwiz-digital-marketing-manchester-leeds-uk.svg" />
+				
+					<!-- For iPhone -->
+			<link rel="apple-touch-icon-precomposed" href="https://aiwiz.uk/wp-content/uploads/2025/05/aiwiz-digital-marketing-manchester-leeds-uk.svg">
+					<!-- For iPhone 4 Retina display -->
+			<link rel="apple-touch-icon" sizes="114x114" href="https://aiwiz.uk/wp-content/uploads/2025/05/aiwiz-digital-marketing-manchester-leeds-uk.svg">
+					<!-- For iPad -->
+			<link rel="apple-touch-icon" sizes="72x72" href="https://aiwiz.uk/wp-content/uploads/2025/05/aiwiz-digital-marketing-manchester-leeds-uk.svg">
+					<!-- For iPad Retina display -->
+			<link rel="apple-touch-icon" sizes="144x144" href="https://aiwiz.uk/wp-content/uploads/2025/05/aiwiz-digital-marketing-manchester-leeds-uk.svg">
+			
+	<script type="text/javascript">
+				window.liquidParams = {
+					currentZIndex: 10,
+					lazyLoadOffset: 900,
+					ccOuterSize: 36,
+					ccActiveCircleBg: 1,
+					ccActiveCircleBc: 1,
+				};
+				window.liquidIsElementor = true;
+			</script><meta name="generator" content="Elementor 4.4.2; features: e_font_icon_svg; settings: css_print_method-external, google_font-disabled, font_display-block">
+			<style>
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) * {
+					background-image: none !important;
+				}
+				@media screen and (max-height: 1024px) {
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+				@media screen and (max-height: 640px) {
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+			</style>
+			<style>.breadcrumb {list-style:none;margin:0;padding-inline-start:0;}.breadcrumb li {margin:0;display:inline-block;position:relative;}.breadcrumb li::after{content:' > ';margin-left:5px;margin-right:5px;}.breadcrumb li:last-child::after{display:none}</style><link rel="icon" href="https://aiwiz.uk/wp-content/uploads/2025/09/aiwiz-digital-marketing-manchester-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://aiwiz.uk/wp-content/uploads/2025/09/aiwiz-digital-marketing-manchester-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://aiwiz.uk/wp-content/uploads/2025/09/aiwiz-digital-marketing-manchester-180x180.png" />
+<meta name="msapplication-TileImage" content="https://aiwiz.uk/wp-content/uploads/2025/09/aiwiz-digital-marketing-manchester-512x512.png" />
+<style id="wp-custom-css">
+/* AIWIZ shared blog tables v1.1.0 — 7 September 2026.
+   One shared component for pricing, details and comparisons.
+   The repeated component class deliberately outranks legacy theme selectors. */
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table {
+  --table-px: 1.25rem;
+  --table-py: 1rem;
+  --table-font: 1rem;
+  --table-navy: #06273a;
+  --table-divider: #eef2f5;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  margin: 1.75rem 0 2.25rem;
+  border: 1px solid #e5ebee;
+  border-radius: .75rem;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(6 39 58 / 6%);
+  color: #263238;
+  font-family: Raleway, Arial, sans-serif;
+}
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table__caption,
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table__hint {
+  box-sizing: border-box;
+  padding: var(--table-py) var(--table-px);
+  margin: 0;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: break-word;
+  color: var(--table-navy);
+}
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table__caption {
+  background: #fbf5df;
+  color: #06273a;
+  border-block-end: 1px solid #e8d58f;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table__scroll {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table__scroll:focus-visible {
+  outline: 3px solid #0b6f98;
+  outline-offset: -3px;
+}
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table table {
+  box-sizing: border-box;
+  display: table;
+  inline-size: 100%;
+  max-inline-size: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: auto;
+  font: inherit;
+  font-size: var(--table-font);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table th,
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table td {
+  box-sizing: border-box;
+  inline-size: auto;
+  max-inline-size: none;
+  min-inline-size: 10rem;
+  padding: var(--table-py) var(--table-px);
+  border: 0;
+  border-block-end: 1px solid var(--table-divider);
+  font: inherit;
+  font-size: var(--table-font);
+  text-align: start;
+  vertical-align: top;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table thead th {
+  background: #0b3a57;
+  color: #fff;
+  border-block-end: 2px solid #f5d76e;
+  font-weight: 600;
+}
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table tbody th[scope="row"] {
+  font-weight: 600;
+  color: var(--table-navy);
+}
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table tbody tr:nth-child(odd) { background: #f6f7f8; }
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table tbody tr:hover,
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table tbody tr:focus-within { background: #edf2f5; }
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table tbody tr:last-child > * { border-block-end: 0; }
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table :is(p, ul, ol) { margin: 0; font: inherit; }
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table :is(a, code) { overflow-wrap: anywhere; }
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table a { color: inherit; text-decoration: underline; }
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table a:focus-visible { outline: 2px solid #0b6f98; outline-offset: 2px; }
+/* Content profiles change column space, not typography or cell padding. */
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table--details :is(th, td):first-child { min-inline-size: 7rem; }
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table--details :is(th, td):nth-child(2) { min-inline-size: 10.5rem; }
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table--compact :is(th, td) { min-inline-size: 3.5rem; }
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table--compact :is(th, td):first-child { min-inline-size: 6.5rem; }
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table .aiwiz-col-value { min-inline-size: 6.5rem; }
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table .aiwiz-col-prose { min-inline-size: 13rem; }
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table .aiwiz-value { white-space: nowrap; }
+body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table__hint { padding-block-start: .5rem; padding-block-end: .5rem; font-size: .875rem; }
+@media (max-width: 64rem) {
+  body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table { --table-px: .75rem; --table-py: .75rem; --table-font: .875rem; }
+}
+@media (max-width: 47.9375rem) {
+  body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table { --table-px: .5rem; }
+}
+@media print {
+  body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table { box-shadow: none; --table-px: .25rem; --table-py: .25rem; --table-font: 10pt; }
+  body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table__scroll { overflow: visible; }
+  body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table :is(th, td) { min-inline-size: 0 !important; }
+  body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table .aiwiz-value { white-space: normal; }
+  body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table thead { display: table-header-group; }
+  body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table tr { break-inside: avoid; }
+  body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table__hint { display: none; }
+}
+@media (forced-colors: active) {
+  body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table { border-color: CanvasText; box-shadow: none; }
+  body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table :is(th, td) { border-color: CanvasText; }
+  body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table.aiwiz-table thead th { background: Canvas; color: CanvasText; border-block-end-color: Highlight; }
+}
+
+@media (min-width: 75rem) {
+  body.single-blog #lqd-site-content .elementor-widget-text-editor .aiwiz-table__hint { display: none; }
+}
+
+/* Portfolio category archives: match case-study spacing and keep images visible. */
+body.tax-liquid-portfolio-category main.content > .container {
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+body.tax-liquid-portfolio-category .liquid-portfolio-list-row .carousel-item .lqd-pf-item-style-3 .lqd-pf-img {
+  padding-top: 0;
+}
+body.tax-liquid-portfolio-category .lqd-pf-item-style-3 .lqd-pf-overlay-bg {
+  background: rgba(6, 39, 58, .16);
+}
+
+/* Table scroll hint: show it only while the table really scrolls sideways (25 September 2026).
+   Uses a scroll-driven animation: the timeline is inactive when nothing overflows, so the hint stays collapsed.
+   Browsers without scroll-driven animations keep the earlier width-based rules. */
+@supports (animation-timeline: scroll()) and (timeline-scope: none) {
+  body #lqd-site-content .elementor-widget-text-editor figure.aiwiz-table { timeline-scope: --aiwiz-table-x; }
+  body #lqd-site-content .elementor-widget-text-editor figure.aiwiz-table .aiwiz-table__scroll { scroll-timeline: --aiwiz-table-x x; }
+  body #lqd-site-content .elementor-widget-text-editor figure.aiwiz-table .aiwiz-table__hint { display: block; max-block-size: 0; padding-block: 0; overflow: hidden; visibility: hidden; animation: aiwiz-table-hint linear both; animation-timeline: --aiwiz-table-x; }
+  /* News posts: widget CSS sets the hint's padding with a stronger selector, which left the collapsed hint as an empty band
+     about 16 px high under the table caption (Microsoft Advertising Activate 2026, 8 November 2026). This rule outranks
+     widget CSS and keeps the collapsed hint at zero height; the animation still adds the padding while the table scrolls. */
+  html body #lqd-site-content .elementor-widget-text-editor figure.aiwiz-table.aiwiz-table .aiwiz-table__hint.aiwiz-table__hint { padding-block: 0; }
+  @keyframes aiwiz-table-hint { from, to { max-block-size: none; padding-block: .5rem; visibility: visible; } }
+}
+
+</style>
+<style id='liquid-stylesheet-inline-css' type='text/css'>@font-face {
+font-family:"Raleway - Semi Bold";
+src:url(https://aiwiz.uk/wp-content/uploads/2023/10/Raleway-SemiBold.ttf);font-weight:600;
+font-display:swap;
+}
+@font-face {
+font-family:"Raleway - Medium";
+src:url(https://aiwiz.uk/wp-content/uploads/2023/10/Raleway-Medium.ttf);font-weight:500;
+font-display:swap;
+}
+@font-face {
+font-family:"Raleway - Regular";
+src:url(https://aiwiz.uk/wp-content/uploads/2023/10/Raleway-Regular.ttf);font-weight:400;
+font-display:swap;
+}
+body{--lqd-cc-size-inner:6px;--lqd-cc-size-outer:36px;--lqd-cc-bg:rgb(100, 0, 0);--lqd-cc-bc:rgba(100, 0, 0, 0.82);--lqd-cc-active-bw:2px;--lqd-cc-active-bg:rgba(141, 0, 0, 0.92);--lqd-cc-active-bc:rgba(141, 0, 0, 0.92);--lqd-cc-active-circle-txt:rgba(242, 248, 255, 0.6);--lqd-cc-active-circle-color:rgba(141, 0, 0, 0.46);--lqd-cc-active-arrow-color:rgb(100, 0, 0);}.lqd-preloader-dissolve-el{background:rgba(0, 0, 0, 0.61);}.titlebar-inner h1{font-family:Raleway - Semi Bold;font-size:30;font-weight:600;text-transform:initial;line-height:1;letter-spacing:1;color:#ffffff !important;}.titlebar-inner p{font-family:Raleway;font-size:18;font-weight:600;text-transform:initial;color:#ffffff !important;}.titlebar-inner{padding-top:90px;padding-bottom:90px;}.titlebar{background-image:url( https://aiwiz.uk/wp-content/uploads/2025/03/digital-marketing-aiwiz-ml-ai.webp);background-repeat:no-repeat;background-size:cover;background-position:left top;}@media (max-width:767px){.titlebar{background-image:url(https://aiwiz.uk/wp-content/uploads/2025/03/digital-marketing-aiwiz-ml-ai-1024x576.webp);}}.titlebar > .titlebar-overlay.lqd-overlay{background:rgba(6, 39, 58, 0.56);}.titlebar .titlebar-scroll-link{color:rgb(255, 255, 255);}body.tag .titlebar{background-image:url( https://aiwiz.uk/wp-content/uploads/2024/01/ai-ml-digital-marketing-social-media.webp);background-repeat:no-repeat;background-position:left center;}body.category .titlebar{background-image:url( https://aiwiz.uk/wp-content/uploads/2025/03/digital-marketing-aiwiz-ml-ai.webp);}@media (max-width:767px){body.category .titlebar{background-image:url(https://aiwiz.uk/wp-content/uploads/2025/03/digital-marketing-aiwiz-ml-ai-1024x576.webp);}}body.author .titlebar{background-image:url( https://aiwiz.uk/wp-content/uploads/2024/01/ai-ml-web-design-digital-marketing-advertising.webp);background-repeat:no-repeat;background-size:cover;background-position:left center;}@media screen and (min-width: 992px){body.has-sidebar #lqd-contents-wrap{padding-top:25px;}}@media ( min-width: 1201px ){.is-stuck > .elementor > .e-container:not(.lqd-stickybar-wrap){background:#FFFFFF !important;}.is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element > p, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element .nav-trigger, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element .lqd-scrl-indc, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element > .lqd-custom-menu, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element > .btn-naked, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element > .btn-underlined, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element > .social-icon li a, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element > .lqd-custom-menu > ul > li > a, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element > .navbar-collapse .main-nav > li > a, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element .ld-module-trigger .ld-module-trigger-txt, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element .lqd-module-badge-outline .ld-module-trigger-count, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element .ld-module-trigger-icon, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element > .lqd-custom-menu .lqd-custom-menu-dropdown-btn{color:#111111;}.is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element .nav-trigger.bordered .bars:before{border-color:#111111;}.is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element .nav-trigger .bar, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element .lqd-scrl-indc .lqd-scrl-indc-line{background:#111111;}.is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element > .btn-naked:hover, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element > .btn-underlined:hover, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element > .social-icon li a:hover, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element > .lqd-custom-menu > ul > li > a:hover, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element > .navbar-collapse .main-nav > li > a:hover, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element > .navbar-collapse .main-nav > li:hover > a, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element > .navbar-collapse .main-nav > li.is-active > a, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element > .navbar-collapse .main-nav > li.current-menu-ancestor > a, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element > .navbar-collapse .main-nav > li.current_page_item > a, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element > .navbar-collapse .main-nav > li.current-menu-item > a, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element > .iconbox h3, .is-stuck > .elementor > .e-container > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element > .iconbox .iconbox-icon-container{color:#000000;}}@media screen and (max-width: 1200px){.main-header .navbar-header{background:rgb(255, 255, 255);}.main-header .ld-module-trigger, .main-header .ld-search-form .input-icon{color:rgb(0, 0, 0);}.main-header .nav-trigger .bar, .main-header .nav-trigger.style-2 .bar:before, .main-header .nav-trigger.style-2 .bar:after{background-color:rgb(0, 0, 0);}[data-mobile-nav-style=modern] .lqd-mobile-sec:before{background:rgb(255, 255, 255);}[data-mobile-nav-style=modern] .lqd-mobile-sec .navbar-collapse ul .nav-item-children > li > a, [data-mobile-nav-style=modern] .lqd-mobile-sec .navbar-collapse ul > li > a, [data-mobile-nav-style=modern] .lqd-mobile-sec .navbar-collapse ul.nav.main-nav .nav-item-children > li > a, [data-mobile-nav-style=modern] .lqd-mobile-sec .navbar-collapse ul.nav.main-nav > li > a, [data-mobile-nav-style=modern] .lqd-mobile-sec .submenu-expander, [data-mobile-nav-style=modern] .lqd-mobile-sec .megamenu .ld-fancy-heading > *, [data-mobile-nav-style=modern] .lqd-mobile-sec .navbar-collapse .nav-trigger{color:rgb(0, 0, 0);}[data-mobile-nav-style=modern] .lqd-mobile-sec .navbar-collapse .nav-trigger .bar{background-color:rgb(0, 0, 0);}[data-mobile-nav-style=modern] .lqd-mobile-sec .navbar-collapse ul .nav-item-children > li > a:hover, [data-mobile-nav-style=modern] .lqd-mobile-sec .navbar-collapse ul > li > a:hover, [data-mobile-nav-style=modern] .lqd-mobile-sec .navbar-collapse ul.nav.main-nav .nav-item-children > li > a:hover, [data-mobile-nav-style=modern] .lqd-mobile-sec .navbar-collapse ul.nav.main-nav > li > a:hover{color:rgb(0, 0, 0);}[data-mobile-nav-style=modern] .lqd-mobile-sec .navbar-collapse .nav-trigger .bars{border-color:rgba( 0, 0, 0, 0.3);}[data-mobile-nav-scheme=dark] .lqd-mobile-sec .submenu-expander{background-color:rgba( 0, 0, 0, 0.05);}}:root {
+  --gold-primary: #f5d76e;
+  --gold-light: #f9e7a0;
+  --gold-lightest: #fff4cc;
+  --gold-shadow: rgba(245, 215, 110, 0.5);
+  --gold-glow: rgba(255, 244, 204, 0.7);
+  --text-dark: #333;
+}
+
+.wpcf7-submit,
+.gold-sparkle,
+.elementor-button.btn,
+.ld_button .elementor-button {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  z-index: 1;
+  will-change: transform, box-shadow;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.wpcf7-submit:focus-visible,
+.gold-sparkle:focus-visible,
+.elementor-button.btn:focus-visible,
+.ld_button .elementor-button:focus-visible {
+  outline: 2px solid var(--gold-primary);
+  outline-offset: 2px;
+}
+
+.wpcf7-submit:hover,
+.gold-sparkle:hover,
+.elementor-button.btn:hover,
+.ld_button .elementor-button:hover {
+  background: linear-gradient(45deg, var(--gold-primary), var(--gold-light), var(--gold-lightest), var(--gold-light), var(--gold-primary)) !important;
+  background-size: 300% 300% !important;
+  transform: translateZ(0);
+  box-shadow: 0 6px 15px var(--gold-shadow), 0 0 12px var(--gold-glow), inset 0 1px 3px rgba(255, 255, 255, 0.8);
+  color: var(--text-dark) !important;
+  animation: goldEntrance 0.4s ease-out forwards, goldShimmer 3s ease-in-out infinite 0.4s, goldPulse 2s ease-in-out infinite 0.4s !important;
+}
+
+.wpcf7-submit:hover {
+  border: none !important;
+}
+
+.wpcf7-submit:hover,
+.gold-sparkle:hover,
+.elementor-button.btn:hover,
+.ld_button .elementor-button:hover,
+.wpcf7-submit:hover .btn-txt,
+.gold-sparkle:hover .btn-txt,
+.elementor-button.btn:hover .btn-txt,
+.ld_button .elementor-button:hover .btn-txt,
+.gold-sparkle:hover .elementor-button-text,
+.elementor-button.btn:hover .elementor-button-text,
+.ld_button .elementor-button:hover .elementor-button-text {
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.9), 0 0 10px var(--gold-glow), 0 0 15px var(--gold-shadow);
+  letter-spacing: normal;
+  color: var(--text-dark) !important;
+  position: relative;
+  z-index: 5;
+}
+
+.elementor-button.btn:hover .btn-txt .split-unit,
+.ld_button .elementor-button:hover .btn-txt .split-unit,
+.elementor-button.btn:hover .btn-txt .lqd-chars .split-inner,
+.ld_button .elementor-button:hover .btn-txt .lqd-chars .split-inner {
+  color: var(--text-dark) !important;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.9), 0 0 10px var(--gold-glow), 0 0 15px var(--gold-shadow);
+}
+
+.wpcf7-submit::after,
+.gold-sparkle::after,
+.elementor-button.btn::after,
+.ld_button .elementor-button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+  transform: skewX(-20deg) translateZ(0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  will-change: left, opacity;
+}
+
+.wpcf7-submit:hover::after,
+.gold-sparkle:hover::after,
+.elementor-button.btn:hover::after,
+.ld_button .elementor-button:hover::after {
+  animation: shimmerSweep 1.5s ease-in-out infinite;
+}
+
+.wpcf7-submit::before,
+.gold-sparkle::before,
+.elementor-button.btn::before,
+.ld_button .elementor-button::before {
+  content: "";
+  position: absolute;
+  top: -150%;
+  left: -150%;
+  width: 400%;
+  height: 400%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 1%, rgba(255, 255, 255, 0.8) 4%, rgba(255, 255, 255, 0.4) 10%, transparent 40%);
+  transform: rotate(0deg) translateZ(0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  mix-blend-mode: screen;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+.wpcf7-submit:hover::before,
+.gold-sparkle:hover::before,
+.elementor-button.btn:hover::before,
+.ld_button .elementor-button:hover::before {
+  animation: sparkleRotate 4s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+}
+
+.gold-sparkle .elementor-button-icon,
+.gold-sparkle .btn-txt,
+.elementor-button.btn .elementor-button-icon,
+.elementor-button.btn .btn-txt,
+.ld_button .elementor-button .btn-icon,
+.ld_button .elementor-button .btn-txt {
+  position: relative;
+  z-index: 5;
+}
+
+.elementor-button.btn:hover .btn-icon,
+.ld_button .elementor-button:hover .btn-icon,
+.elementor-button.btn:hover .btn-icon svg,
+.ld_button .elementor-button:hover .btn-icon svg {
+  position: relative;
+  z-index: 5;
+  color: var(--text-dark) !important;
+  fill: var(--text-dark) !important;
+}
+
+.wpcf7-submit:disabled:hover {
+  background: #e0e0e0 !important;
+  animation: none !important;
+  transform: none !important;
+  box-shadow: none !important;
+  color: #888 !important;
+  border: none !important;
+  text-shadow: none !important;
+}
+
+.wpcf7 form.submitting .ajax-loader {
+  z-index: 10;
+}
+
+.elementor-nav-menu .elementor-button,
+.menu .elementor-button,
+.nav .elementor-button,
+.navbar .elementor-button,
+.header .elementor-button:not(.btn),
+.site-header .elementor-button:not(.btn),
+.elementor-button:not(.btn):not(.gold-sparkle) {
+  position: static !important;
+  overflow: visible !important;
+  animation: none !important;
+  transform: none !important;
+  background: var(--original-background) !important;
+  box-shadow: none !important;
+  border: var(--original-border) !important;
+}
+
+.elementor-nav-menu .elementor-button::before,
+.elementor-nav-menu .elementor-button::after,
+.menu .elementor-button::before,
+.menu .elementor-button::after,
+.nav .elementor-button::before,
+.nav .elementor-button::after,
+.navbar .elementor-button::before,
+.navbar .elementor-button::after,
+.header .elementor-button:not(.btn)::before,
+.header .elementor-button:not(.btn)::after,
+.site-header .elementor-button:not(.btn)::before,
+.site-header .elementor-button:not(.btn)::after {
+  display: none !important;
+}
+
+@keyframes goldShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes sparkleRotate {
+  0% { opacity: 0; transform: rotate(0deg) translateZ(0); }
+  15% { opacity: 0.9; }
+  30% { opacity: 0.2; }
+  45% { opacity: 0.7; }
+  60% { opacity: 0.2; }
+  75% { opacity: 0.5; }
+  100% { opacity: 0; transform: rotate(360deg) translateZ(0); }
+}
+
+@keyframes shimmerSweep {
+  0% { left: -100%; opacity: 0; }
+  20% { opacity: 0; }
+  50% { opacity: 0.9; }
+  80% { opacity: 0; }
+  100% { left: 100%; opacity: 0; }
+}
+
+@keyframes goldPulse {
+  0%, 100% { box-shadow: 0 6px 15px var(--gold-shadow), 0 0 12px var(--gold-glow); }
+  50% { box-shadow: 0 6px 20px rgba(245, 215, 110, 0.7), 0 0 18px rgba(255, 244, 204, 0.9); }
+}
+
+@keyframes goldEntrance {
+  0% { background: var(--original-background, #06273a); }
+  100% { background: linear-gradient(45deg, var(--gold-primary), var(--gold-light), var(--gold-lightest), var(--gold-light), var(--gold-primary)); background-size: 300% 300%; }
+}
+
+
+
+.lqd-back-to-top {
+  bottom: calc(var(--original-bottom, 40px) + 40px);
+  transition: bottom 0.3s ease;
+}
+
+.is-stuck .elementor-widget-text-editor .elementor-widget-container > h6 {
+  color: #102020;
+  transition: color 0.2s ease;
+}
+
+.is-stuck .elementor-widget-text-editor .elementor-widget-container > h6 > span:first-child {
+  color: inherit;
+}
+
+.entry-header .entry-title.lqd-lp-title a {
+  color: #06273a;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.entry-header .entry-title.lqd-lp-title a:hover,
+.entry-header .entry-title.lqd-lp-title a:focus {
+  color: #06273a;
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .lqd-back-to-top {
+    bottom: calc(var(--original-bottom, 30px) + 30px);
+  }
+}
+
+*:focus:not(:focus-visible) {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+*:focus-visible {
+    outline: 2px solid var(--aiwiz-gold, #f5d76e) !important;
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+body {
+    --color-primary: var(--e-global-color-primary, #06273A);
+}</style>
+<style id="rocket-lazyrender-inline-css">[data-wpr-lazyrender] {content-visibility: auto;}</style><meta name="generator" content="WP Rocket 3.24.3" data-wpr-features="wpr_minify_js wpr_auto_preload_fonts wpr_automatic_lazy_rendering wpr_oci wpr_minify_css wpr_preload_links wpr_host_fonts_locally wpr_desktop wpr_insights" /></head>
+
+<body class="wp-singular blog-template blog-template-elementor_header_footer single single-blog postid-74232 wp-embed-responsive wp-theme-hub wp-child-theme-hub-child lqd-preloader-activated lqd-page-not-loaded lqd-preloader-style-dissolve sidebar-widgets-outline lazyload-enabled elementor-default elementor-template-full-width elementor-kit-9250 elementor-page elementor-page-74232" dir="ltr" data-mobile-nav-breakpoint="1200" data-mobile-nav-style="classic" data-mobile-nav-scheme="gray" data-mobile-nav-trigger-alignment="right" data-mobile-header-scheme="custom" data-mobile-logo-alignment="default" data-overlay-onmobile="false" data-disable-carousel-onmobile="true" data-disable-animations-onmobile="true" data-lqd-cc="true">
+	
+	<script type="text/javascript">
+				window.liquidBreakpoints = {"mobile":{"label":"Mobile Portrait","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet Portrait","value":1200,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet Landscape","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Laptop","value":1440,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"Widescreen","value":2400,"default_value":2400,"direction":"min","is_enabled":false}};
+
+				function getLiquidActiveBreakpoint() {
+					const mms = [ {
+						mm: window.matchMedia( "(min-width: 1201px)" ),
+						breakpointKey: "desktop"
+					} ];
+
+					Object.entries( window.liquidBreakpoints ).forEach( ( [ breakpointKey, { direction, is_enabled, value } ] ) => {
+						if ( !is_enabled ) return;
+
+						mms.push( {
+							mm: window.matchMedia( `(${ direction }-width: ${ value }px)` ),
+							breakpointKey
+						} );
+					} );
+
+					return mms.filter( ( { mm } ) => mm.matches )?.at( -1 )?.breakpointKey || "desktop";
+				}
+
+				document.body.setAttribute("data-elementor-device-mode", getLiquidActiveBreakpoint());
+			</script><div data-nosnippet class="seopress-user-consent seopress-user-message seopress-user-consent-hide">
+        <p>We use analytics cookies (Google Analytics and Microsoft Clarity) only if you allow them. Accept them all, reject them all, or choose which ones you allow. Read our <a href="https://aiwiz.uk/cookie-policy/">cookie policy</a>.</p>
+        <fieldset id="seopress-user-consent-categories" class="seopress-user-consent-categories seopress-user-consent-hide">
+            <legend>Choose which cookies you allow</legend>
+            <div class="seopress-user-consent-category"><span class="seopress-user-consent-category-text"><strong>Necessary</strong>
+                    <span id="seopress-user-consent-category-necessary-desc">Required for the site to work, such as remembering this choice.</span></span>
+                <span class="seopress-user-consent-category-always">Always active</span>
+            </div>
+            <label class="seopress-user-consent-category" for="seopress-user-consent-category-analytics"><span class="seopress-user-consent-category-text"><strong>Analytics</strong>
+                    <span id="seopress-user-consent-category-analytics-desc">Help us understand how visitors use the site, with audience measurement and visit statistics.</span></span>
+                <input type="checkbox" id="seopress-user-consent-category-analytics" name="seopress-user-consent-category" value="analytics" aria-describedby="seopress-user-consent-category-analytics-desc">
+            </label>
+            
+        </fieldset>
+        <p>
+            <button id="seopress-user-consent-accept" type="button">Accept all</button>
+            <button type="button" id="seopress-user-consent-close">Reject all</button>
+            <button type="button" id="seopress-user-consent-customize" aria-expanded="false" aria-controls="seopress-user-consent-categories">Customize</button>
+            <button type="button" id="seopress-user-consent-save" class="seopress-user-consent-hide">Save my choices</button>
+        </p>
+    </div><div  class="seopress-user-consent-backdrop seopress-user-consent-hide"></div><div data-nosnippet class="seopress-user-consent seopress-edit-choice">
+        <p>
+            <button id="seopress-user-consent-edit" type="button">Cookies</button>
+        </p>
+    </div><style>.seopress-user-consent {position: fixed;z-index: 8000;display: inline-flex;flex-direction: column;justify-content: center;border: none;box-sizing: border-box;left: 0;right: 0;width: 100%;max-width: 100vw;padding: 18px 24px;bottom:0;text-align:center;background:#FFFFFF;box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);}@media (max-width: 782px) {.seopress-user-consent {padding: 16px;}.seopress-user-consent.seopress-user-message {flex-direction: column !important;align-items: stretch;gap: 16px;}.seopress-user-consent.seopress-user-message p:first-child {margin: 0 !important;text-align: center;}.seopress-user-consent.seopress-user-message p:last-child {width: 100%; flex-direction: column;justify-content: stretch;gap: 10px;}.seopress-user-consent.seopress-user-message button {width: 100% !important;min-width: auto !important;}}}.seopress-user-consent.seopress-user-message p:first-child {margin: 0;line-height: 1.6;flex: 1;}.seopress-user-consent p {margin: 0;font-size: 15px;line-height: 1.6;color:#2c3e50;}.seopress-user-consent a{color:#06273a;text-decoration: underline;font-weight: 500;}.seopress-user-consent a:hover{text-decoration: none;opacity: 0.7;}.seopress-user-consent.seopress-user-message {flex-direction: row;align-items: center;gap: 24px;}.seopress-user-consent.seopress-user-message p:last-child {display: flex;gap: 12px;justify-content: flex-end;flex-wrap: nowrap;margin: 0;flex-shrink: 0;}.seopress-user-consent button {padding: 12px 24px;border: none;border-radius: 6px;font-size: 15px;font-weight: 600;cursor: pointer;transition: all 0.2s ease;flex: 0 1 auto;min-width: 120px;background:#06273a;color:#ffffff;}.seopress-user-consent button:hover{transform: translateY(-1px);box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);background:rgba(6,39,58,0.86);}#seopress-user-consent-close,#seopress-user-consent-save{border: 2px solid #d1d5db !important;background:#ffffff;color:#374151;}#seopress-user-consent-close:hover,#seopress-user-consent-save:hover{background:#f9fafb;color:#1f2937;}@media (max-width: 480px) {.seopress-user-consent.seopress-user-message p:last-child {flex-direction: column;}.seopress-user-consent button {width: 100%;min-width: auto;}}.seopress-user-consent.seopress-user-message.seopress-user-consent-expanded{flex-direction:column;align-items:stretch;max-height:calc(100vh - 40px);overflow-y:auto;}.seopress-user-consent.seopress-user-message.seopress-user-consent-expanded p:first-child{flex:none;margin:0 0 16px 0;}.seopress-user-consent-expanded p:last-child{justify-content:center;flex-wrap:wrap;}.seopress-user-consent-categories{border:0;margin:0 0 16px 0;padding:0;min-width:0;text-align:left;}.seopress-user-consent-categories legend{padding:0;margin:0 0 8px 0;font-size:16px;font-weight:600;color:inherit;}.seopress-user-consent-category{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:12px 0;border-top:1px solid rgba(0,0,0,.1);font-size:15px;line-height:1.5;cursor:pointer;}div.seopress-user-consent-category{cursor:default;}.seopress-user-consent-category:first-of-type{border-top:0;}.seopress-user-consent-category-text{display:flex;flex-direction:column;gap:2px;}.seopress-user-consent-category-text span,.seopress-user-consent-category-always{font-size:13px;opacity:.85;color:#646970;}.seopress-user-consent-category-always{white-space:nowrap;}.seopress-user-consent-category input{width:20px;height:20px;margin:2px 0 0 0;flex-shrink:0;cursor:pointer;accent-color:#06273a;}.seopress-user-consent-category input:focus-visible{outline:2px solid #06273a;outline-offset:2px;}#seopress-user-consent-customize{background:none;border:none;box-shadow:none;transform:none;min-width:0;padding:12px 8px;text-decoration:underline;color:inherit;}#seopress-user-consent-customize:hover{background:none;color:inherit;box-shadow:none;transform:none;text-decoration:none;}.seopress-user-consent button:focus-visible{outline:2px solid #06273a;outline-offset:2px;}.seopress-user-consent-hide{display:none !important;}.seopress-edit-choice{
+        background: none;
+        justify-content: flex-start;
+        align-items: flex-start;
+        z-index: 7999;
+        border: none;
+        width: auto;
+        transform: none !important;
+        left: 20px !important;
+        right: auto !important;
+        bottom: 20px;
+        top: auto;
+        box-shadow: none;
+        padding: 0;
+    }label.seopress-user-consent-category[for="seopress-user-consent-category-advertising"],#seopress-user-consent-category-advertising{display:none!important;}</style>
+	<div ><div  class="screen-reader-text">Skip links</div><ul class="liquid-skip-link screen-reader-text"><li><a href="#primary-nav" class="screen-reader-shortcut"> Skip to primary navigation</a></li><li><a href="#lqd-site-content" class="screen-reader-shortcut"> Skip to content</a></li></ul></div>
+<div class="lqd-preloader-wrap lqd-preloader-dissolve"
+data-preloader-options='{ "animationType": "scale", "animationTargets": ".lqd-preloader-dissolve-el", "stagger": 12, "dir": "y", "duration": 600 }'>
+	<div  class="lqd-preloader-inner d-flex flex-column">
+
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+					<div  class="lqd-preloader-dissolve-el w-100 flex-grow-1"></div>
+		
+	</div>
+</div>
+	<div  id="wrap">
+
+		<div class="titlebar"  >
+	
+				<div  class="titlebar-overlay lqd-overlay"></div>
+		<div  class="lqd-sticky-placeholder d-none"></div><header  class="header site-header main-header main-header-overlay   is-not-stuck" data-sticky-header="true" data-sticky-values-measured="false" id="header">
+    
+    		<div data-elementor-type="wp-post" data-elementor-id="14" class="elementor elementor-14" data-elementor-post-type="liquid-header">
+				<div class="elementor-element elementor-element-280bfe5 elementor-hidden-tablet elementor-hidden-mobile e-flex e-con-boxed e-con e-parent" data-id="280bfe5" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-6b45b21 e-con-full e-flex e-con e-child" data-id="6b45b21" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-5cc6820 elementor-widget__width-auto elementor-widget elementor-widget-ld_header_image" data-id="5cc6820" data-element_type="widget" data-e-type="widget" data-widget_type="ld_header_image.default">
+				<div class="elementor-widget-container">
+							
+		<div class="module-logo d-flex yes  navbar-brand-plain" id="size-logo">
+			<a class="navbar-brand d-flex p-0 pos-rel" href="https://aiwiz.uk/" rel="home"><span class="navbar-brand-inner post-rel"><img width="764" height="217" class="logo-light pos-abs" src="https://aiwiz.uk/wp-content/uploads/2019/12/aiwiz-digital-marketing-logo-white-uk.svg?t=1787421770" alt="AIWIZ Digital Marketing" srcset="https://aiwiz.uk/wp-content/uploads/2019/12/aiwiz-digital-marketing-logo-white-uk.svg?t=1787421775 2x" />   <img width="764" height="217" class="logo-sticky" src="https://aiwiz.uk/wp-content/uploads/2019/12/aiwiz-digital-marketing-logo-uk.svg?t=1787421776" alt="AIWIZ Digital Marketing" srcset="https://aiwiz.uk/wp-content/uploads/2019/12/aiwiz-digital-marketing-logo-uk.svg?t=1787421786 2x" /> <img width="764" height="217" class="logo-default" src="https://aiwiz.uk/wp-content/uploads/2019/12/aiwiz-digital-marketing-logo-white-uk.svg?t=1787421763" alt="AIWIZ Digital Marketing" srcset="https://aiwiz.uk/wp-content/uploads/2019/12/aiwiz-digital-marketing-logo-white-uk.svg?t=1787421766 2x" /></span></a>		</div>
+
+						</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-bb8f85d e-con-full e-flex e-con e-child" data-id="bb8f85d" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-4fe3e61 elementor-widget__width-auto elementor-widget elementor-widget-ld_header_menu" data-id="4fe3e61" data-element_type="widget" data-e-type="widget" data-widget_type="ld_header_menu.default">
+				<div class="elementor-widget-container">
+							<div class="module-primary-nav d-flex">
+			<div class="collapse navbar-collapse d-inline-flex p-0 lqd-submenu-cover  " id="main-header-collapse" aria-expanded="false" role="navigation">
+			<ul id="primary-nav" class="main-nav d-flex reset-ul inline-ul lqd-menu-counter-right lqd-menu-items-inline main-nav-hover-fade-inactive" data-submenu-options='{"toggleType":"fade","handler":"click"}' ><li id="menu-item-10265" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-10265"><a href="https://aiwiz.uk/">Home</a></li>
+<li id="menu-item-15206" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-15206"><a href="https://aiwiz.uk/about/">About</a></li>
+<li id="menu-item-10256" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10256"><a href="https://aiwiz.uk/services/">Services</a></li>
+<li id="menu-item-12849" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12849"><a href="https://aiwiz.uk/case-studies/">Case studies</a></li>
+<li id="menu-item-69364" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-69364"><a href="https://aiwiz.uk/news/">News</a></li>
+<li id="menu-item-69363" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-69363"><a href="https://aiwiz.uk/blog/">Blog</a></li>
+<li id="menu-item-41185" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-41185"><a href="https://aiwiz.uk/careers/">Careers </a></li>
+<li id="menu-item-56711" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-56711"><a href="https://aiwiz.uk/digital-marketing-internships/">Internships</a></li>
+<li id="menu-item-10264" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10264"><a href="https://aiwiz.uk/contact/">Contact</a></li>
+</ul>			</div>
+		</div>
+						</div>
+				</div>
+				</div>
+					</div>
+				</div>
+				</div>
+		<div class="lqd-mobile-sec pos-rel">
+		<div class="lqd-mobile-sec-inner navbar-header d-flex align-items-stretch w-100">
+			<div class="lqd-mobile-modules-container empty"></div>
+			<button
+			type="button"
+			class="navbar-toggle collapsed nav-trigger style-mobile d-flex pos-rel align-items-center justify-content-center"
+			data-ld-toggle="true"
+			data-toggle="collapse"
+			data-bs-toggle="collapse"
+			data-target="#lqd-mobile-sec-nav"
+			data-bs-target="#lqd-mobile-sec-nav"
+			aria-expanded="false"
+			data-toggle-options='{ "changeClassnames": {"html": "mobile-nav-activated"} }'>
+				<span class="sr-only">Toggle navigation</span>
+				<span class="bars d-inline-block pos-rel z-index-1">
+					<span class="bars-inner d-flex flex-column w-100 h-100">
+						<span class="bar d-inline-block"></span>
+						<span class="bar d-inline-block"></span>
+						<span class="bar d-inline-block"></span>
+					</span>
+				</span>
+			</button>
+
+			<a class="navbar-brand d-flex pos-rel" href="https://aiwiz.uk/">
+				<span class="navbar-brand-inner">
+					<img width="764" height="217" class="logo-default" src="https://aiwiz.uk/wp-content/uploads/2019/12/aiwiz-digital-marketing-logo-uk.svg" alt="AIWIZ Digital Marketing" srcset="https://aiwiz.uk/wp-content/uploads/2019/12/aiwiz-digital-marketing-logo-uk.svg 2x" />
+				</span>
+			</a>
+
+		</div>
+
+		<div class="lqd-mobile-sec-nav w-100 pos-abs z-index-10">
+
+			<div class="mobile-navbar-collapse navbar-collapse collapse w-100" id="lqd-mobile-sec-nav" aria-expanded="false" role="navigation"><ul id="mobile-primary-nav" class="reset-ul lqd-mobile-main-nav main-nav nav"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-10265"><a href="https://aiwiz.uk/">Home</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-15206"><a href="https://aiwiz.uk/about/">About</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10256"><a href="https://aiwiz.uk/services/">Services</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12849"><a href="https://aiwiz.uk/case-studies/">Case studies</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-69364"><a href="https://aiwiz.uk/news/">News</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-69363"><a href="https://aiwiz.uk/blog/">Blog</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-41185"><a href="https://aiwiz.uk/careers/">Careers </a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-56711"><a href="https://aiwiz.uk/digital-marketing-internships/">Internships</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10264"><a href="https://aiwiz.uk/contact/">Contact</a></li>
+</ul></div>
+
+		</div>
+
+	</div>
+</header>		<div  class="titlebar-inner">
+		<div class="container titlebar-container">
+			<div class="row titlebar-container d-flex flex-wrap align-items-center">
+
+				<div class="titlebar-col col-xs-12 ">
+
+					<h1>Meta&#8217;s Muse Code for UK developers: cost, data and safe set-up</h1>
+															
+				</div>
+
+								
+			</div>
+		</div>
+	</div>
+	</div>    <div  class="aiwiz-blog-byline">
+        <div  class="entry-meta d-flex flex-wrap align-items-center">
+
+            <div class="byline">
+                <figure><img alt='' src='https://secure.gravatar.com/avatar/eb3b2938dd02d8226a000f60708928eb5fb08a37ccf1c57b300b51a5708a4fc3?s=57&#038;r=g' srcset='https://secure.gravatar.com/avatar/eb3b2938dd02d8226a000f60708928eb5fb08a37ccf1c57b300b51a5708a4fc3?s=114&#038;r=g 2x' class='avatar avatar-57 photo' height='57' width='57' decoding='async'/></figure>
+                <span class="d-flex flex-column">
+                    <span>Author</span>
+                    <span class="entry-author">AIWIZ Digital</span>
+                </span>
+            </div>
+
+            <div class="posted-on">
+                <span>Published on:</span>
+                <time class="entry-date published" datetime="2026-10-04T23:17:06+00:00">4 October 2026</time>
+            </div>
+
+                        <div class="post-last-updated posted-on">
+                <span>Updated</span>
+                <time class="entry-date last-updated" datetime="2026-11-01T17:01:57+00:00">1 November 2026</time>
+            </div>
+            
+            
+        </div>
+    </div>
+    
+		<main  class="content" id="lqd-site-content">
+
+			
+			<div  class="container" id="lqd-contents-wrap">
+
+					<div data-elementor-type="wp-post" data-elementor-id="74232" class="elementor elementor-74232" data-elementor-post-type="blog">
+				<div class="elementor-element elementor-element-defb1dc e-flex e-con-boxed e-con e-parent" data-id="defb1dc" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-4d92956 e-con-full e-flex e-con e-child" data-id="4d92956" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-4bab3f9 elementor-widget elementor-widget-theme-post-featured-image elementor-widget-image" data-id="4bab3f9" data-element_type="widget" data-e-type="widget" data-widget_type="theme-post-featured-image.default">
+												<figure class="wp-caption">
+										<img fetchpriority="high" decoding="async" width="2400" height="1260" src="https://aiwiz.uk/wp-content/uploads/2026/10/muse-code.webp" class="attachment-full size-full wp-image-74221" alt="Muse Code in white and light blue type on a tilted glass panel over a dark blue background" srcset="https://aiwiz.uk/wp-content/uploads/2026/10/muse-code.webp 2400w, https://aiwiz.uk/wp-content/uploads/2026/10/muse-code-480x252.webp 480w, https://aiwiz.uk/wp-content/uploads/2026/10/muse-code-1200x630.webp 1200w, https://aiwiz.uk/wp-content/uploads/2026/10/muse-code-150x79.webp 150w, https://aiwiz.uk/wp-content/uploads/2026/10/muse-code-768x403.webp 768w, https://aiwiz.uk/wp-content/uploads/2026/10/muse-code-1536x806.webp 1536w, https://aiwiz.uk/wp-content/uploads/2026/10/muse-code-2048x1075.webp 2048w" sizes="(max-width: 1059px) calc(100vw - 35px), (max-width: 1200px) 1024px, 1140px" />											<figcaption class="widget-image-caption wp-caption-text">Muse Code is Meta's coding agent for the terminal and CI, built for its Muse Spark models.</figcaption>
+										</figure>
+									</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-6be39ed e-flex e-con-boxed e-con e-parent" data-id="6be39ed" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-76cd244 elementor-widget elementor-widget-text-editor" data-id="76cd244" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+									<p dir="ltr">Muse Code is Meta&#8217;s answer to Claude Code and Codex: a coding agent that lives in your terminal, runs on Meta&#8217;s Muse Spark and Muse Wonder models and costs from $5 a month. The price is the headline. The setting that matters more is which model it starts on, because when we installed it the default was the tier Meta trains on.</p>
+<h2 dir="ltr">The answer in brief</h2>
+<ul dir="ltr">
+<li><strong>What it is:</strong> a terminal and CI coding agent from Meta that plans, edits and runs commands, with approvals and an operating-system sandbox on by default.</li>
+<li><strong>Status:</strong> out of beta since 31 August 2026, on macOS, Linux and Windows.</li>
+<li><strong>Cost:</strong> plans at $5, $15, $50 and $200 a month, or pay-as-you-go through the Meta Model API (checked 24 October 2026). The $50 and $200 plans include Muse Wonder Full.</li>
+<li><strong>UK access:</strong> yes. The UK is not a restricted territory, and we ran it from the UK on 27 September and 4 October 2026.</li>
+<li><strong>Watch out for:</strong> with no model saved, versions 1.4.0 and 1.4.2 both started on <code>muse-spark-1.3-contributor</code>, the model Meta can train on, and 1.4.2 started at <code>max</code> reasoning effort. Meta&#8217;s own API terms forbid sending it confidential code or personal data, so switch to <code>muse-spark-1.3</code> first and, on a subscription, turn Contributor mode off in <code>/settings</code> on each computer you use, and with <code>--contributor-mode off</code> in scripts and CI: since version 1.4.6 it is on by default and overrides the model you pick.</li>
+<li><strong>Our view:</strong> worth a trial on personal projects. Don&#8217;t use it on client repositories until you have fixed the model, the permission profile and the data question.</li>
+</ul>
+<h2 dir="ltr">What is Muse Code?</h2>
+<p dir="ltr">Meta describes <a href="https://dev.meta.ai/docs/muse-code">Muse Code</a> as its &#8220;coding agent for the terminal and CI, built for Muse Spark&#8221;. You run <code>muse</code> in a project folder and give it a task. It plans the work, edits files and runs commands, stopping for your approval on anything risky.</p>
+<p dir="ltr">It runs two ways from the same binary. <code>muse</code> opens an interactive terminal session with slash commands. <code>muse exec "&lt;prompt&gt;"</code> runs one task to completion for scripts and CI pipelines. There is also a TypeScript SDK, in developer preview, for driving sessions from your own program.</p>
+<p dir="ltr">Meta&#8217;s pitch rests on three things:</p>
+<ul dir="ltr">
+<li><strong>Many agents at once.</strong> A lead agent can hand bounded tasks to subagents. They share your checkout unless the lead asks for an isolated Git worktree for a child, which Meta recommends whenever parallel children write files. By default one agent tree runs eight agents at a time, including the lead; you can set 1 to 64, and an unconfigured session at the <code>ultra</code> effort level uses 64.</li>
+<li><strong>An audit trail.</strong> Every session is an append-only event log, so you can see which agent did what, and resume or replay a run.</li>
+<li><strong>A model trained with the tool.</strong> Meta says Muse Spark was &#8220;co-trained&#8221; with Muse Code, so tool calls succeed more often than in a generic wrapper. That is Meta&#8217;s claim; we have not benchmarked it.</li>
+</ul>
+<h2 dir="ltr">When did Meta release Muse Code?</h2>
+<ul dir="ltr">
+<li><strong>5 August 2026:</strong> Meta released Muse Spark 1.2 and &#8220;an early beta of Muse Code&#8221; in its <a href="https://dev.meta.ai/resources/blog/build-with-muse-code">launch post</a>.</li>
+<li><strong>31 August 2026:</strong> Muse Code <a href="https://dev.meta.ai/resources/blog/muse-code-new-plans-and-features">came out of beta</a>, adding messages between sessions, multi-agent workflows, rewind, the SDK preview and subscription plans.</li>
+<li><strong>2 September 2026:</strong> Meta released <a href="https://aiwiz.uk/blog/muse-spark-1-3/">Muse Spark 1.3</a>, which Muse Code can use.</li>
+</ul>
+<p dir="ltr">The installer gave us version 1.4.0 on Windows on 27 September 2026 and version 1.4.2 on Ubuntu under WSL on 4 October 2026. Meta&#8217;s public <a href="https://dev.meta.ai/docs/muse-code/changelog">changelog</a> lists 1.4.0, 1.4.1 and 1.4.2 as of 4 October 2026, but gives no release dates; by 1 November 2026 it had reached 1.4.13. Check the version you actually have with <code>muse --version</code>.</p>
+<h2 dir="ltr">How much does Muse Code cost?</h2>
+<p dir="ltr">You can pay a flat monthly fee or pay per token. Meta&#8217;s public prices are in US dollars, the changelog says <code>/usage</code> and <code>/models</code> label costs as USD, and dollars were all the dashboard showed us when signed in from the UK on 4 October 2026. The plan prices below were checked on 4 October 2026.</p>
+<figure id="aiwiz-table-74232-1" class="aiwiz-table aiwiz-table--compact aiwiz-table--cards-640">
+<figcaption id="aiwiz-table-74232-1-caption" class="aiwiz-table__caption">Muse Code subscription plans, US list prices</figcaption>
+<p class="aiwiz-table__hint" id="aiwiz-table-74232-1-hint">If the table extends beyond the screen, scroll sideways to view all columns.</p>
+<div class="aiwiz-table__scroll" tabindex="0" role="region" aria-labelledby="aiwiz-table-74232-1-caption" aria-describedby="aiwiz-table-74232-1-hint">
+<table role="table" aria-labelledby="aiwiz-table-74232-1-caption">
+<thead role="rowgroup">
+<tr role="row">
+<th id="aiwiz-table-74232-1-col-0" role="columnheader" scope="col">Plan</th>
+<th id="aiwiz-table-74232-1-col-1" role="columnheader" scope="col">Price</th>
+<th id="aiwiz-table-74232-1-col-2" role="columnheader" scope="col">Usage</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<th id="aiwiz-table-74232-1-row-0" role="rowheader" scope="row">Everyday Usage</th>
+<td role="cell" headers="aiwiz-table-74232-1-row-0 aiwiz-table-74232-1-col-1"><span class="aiwiz-mobile-label" aria-hidden="true">Price</span>$5 a month</td>
+<td role="cell" headers="aiwiz-table-74232-1-row-0 aiwiz-table-74232-1-col-2"><span class="aiwiz-mobile-label" aria-hidden="true">Usage</span>10 to 50 prompts every 5 hours</td>
+</tr>
+<tr role="row">
+<th id="aiwiz-table-74232-1-row-1" role="rowheader" scope="row">High Usage</th>
+<td role="cell" headers="aiwiz-table-74232-1-row-1 aiwiz-table-74232-1-col-1"><span class="aiwiz-mobile-label" aria-hidden="true">Price</span>$15 a month</td>
+<td role="cell" headers="aiwiz-table-74232-1-row-1 aiwiz-table-74232-1-col-2"><span class="aiwiz-mobile-label" aria-hidden="true">Usage</span>5 times Everyday Usage</td>
+</tr>
+<tr role="row">
+<th id="aiwiz-table-74232-1-row-2" role="rowheader" scope="row">Power Usage</th>
+<td role="cell" headers="aiwiz-table-74232-1-row-2 aiwiz-table-74232-1-col-1"><span class="aiwiz-mobile-label" aria-hidden="true">Price</span>$50 a month</td>
+<td role="cell" headers="aiwiz-table-74232-1-row-2 aiwiz-table-74232-1-col-2"><span class="aiwiz-mobile-label" aria-hidden="true">Usage</span>20 times Everyday Usage, plus early access to features and Muse Wonder Full</td>
+</tr>
+<tr role="row">
+<th id="aiwiz-table-74232-1-row-3" role="rowheader" scope="row">Maximum Usage</th>
+<td role="cell" headers="aiwiz-table-74232-1-row-3 aiwiz-table-74232-1-col-1"><span class="aiwiz-mobile-label" aria-hidden="true">Price</span>$200 a month</td>
+<td role="cell" headers="aiwiz-table-74232-1-row-3 aiwiz-table-74232-1-col-2"><span class="aiwiz-mobile-label" aria-hidden="true">Usage</span>80 times Everyday Usage</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+<p dir="ltr">Source: <a href="https://dev.meta.ai/products/muse-code">Muse Code product page</a> and <a href="https://dev.meta.ai/docs/muse-code/subscriptions">subscription docs</a>, checked 4 October 2026.</p>
+<p dir="ltr">Five details from the <a href="https://dev.meta.ai/docs/muse-code/subscriptions">subscription docs</a> are worth knowing before you sign up:</p>
+<ul dir="ltr">
+<li><strong>Region.</strong> &#8220;Subscription benefits and availability may vary by region.&#8221; Meta shows what is available during onboarding. Signed in from the UK on 4 October 2026, we saw prices in US dollars only, so the cost in pounds moves with the exchange rate.</li>
+<li><strong>One key only.</strong> A plan covers the Muse Code API key created during sign-up. Any other key on the same Meta Model API account is billed pay-as-you-go.</li>
+<li><strong>Limits.</strong> If you hit your limit you can upgrade or wait; on Maximum Usage, the top plan, you can only wait. Since version 1.4.13, <code>muse usage</code> shows your allowance. Besides the 5-hour window, the 1.4.0 changelog mentions a weekly usage window; Meta does not publish its size.</li>
+<li><strong>Refunds.</strong> There are &#8220;no refunds for canceled subscriptions&#8221; unless the law requires one.</li>
+<li><strong>Data.</strong> Since version 1.4.6, Meta&#8217;s help page says &#8220;Muse Code subscriptions default to Contributor mode&#8221;, which lets Meta train on your prompts, code, files and the responses you get back. You can turn it off in <code>/settings</code>, on each computer you use.</li>
+</ul>
+<p dir="ltr">Pay-as-you-go runs through the Meta Model API with no subscription. Meta&#8217;s <a href="https://dev.meta.ai/docs/pricing-rate-limits">pricing page</a> lists two tiers:</p>
+<figure id="aiwiz-table-74232-2" class="aiwiz-table aiwiz-table--compact aiwiz-table--cards-800">
+<figcaption id="aiwiz-table-74232-2-caption" class="aiwiz-table__caption">Meta Model API pay-as-you-go prices per million tokens (USD), checked 4 October 2026</figcaption>
+<p class="aiwiz-table__hint" id="aiwiz-table-74232-2-hint">If the table extends beyond the screen, scroll sideways to view all columns.</p>
+<div class="aiwiz-table__scroll" tabindex="0" role="region" aria-labelledby="aiwiz-table-74232-2-caption" aria-describedby="aiwiz-table-74232-2-hint">
+<table role="table" aria-labelledby="aiwiz-table-74232-2-caption">
+<thead role="rowgroup">
+<tr role="row">
+<th id="aiwiz-table-74232-2-col-0" role="columnheader" scope="col">Model</th>
+<th id="aiwiz-table-74232-2-col-1" role="columnheader" scope="col">Input</th>
+<th id="aiwiz-table-74232-2-col-2" role="columnheader" scope="col">Cached input</th>
+<th id="aiwiz-table-74232-2-col-3" role="columnheader" scope="col">Output</th>
+<th id="aiwiz-table-74232-2-col-4" role="columnheader" scope="col">Meta may train on it?</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<th id="aiwiz-table-74232-2-row-0" role="rowheader" scope="row"><code>muse-spark-1.3</code> (Standard)</th>
+<td role="cell" headers="aiwiz-table-74232-2-row-0 aiwiz-table-74232-2-col-1"><span class="aiwiz-mobile-label" aria-hidden="true">Input</span>$1.25</td>
+<td role="cell" headers="aiwiz-table-74232-2-row-0 aiwiz-table-74232-2-col-2"><span class="aiwiz-mobile-label" aria-hidden="true">Cached input</span>$0.15</td>
+<td role="cell" headers="aiwiz-table-74232-2-row-0 aiwiz-table-74232-2-col-3"><span class="aiwiz-mobile-label" aria-hidden="true">Output</span>$4.25</td>
+<td role="cell" headers="aiwiz-table-74232-2-row-0 aiwiz-table-74232-2-col-4"><span class="aiwiz-mobile-label" aria-hidden="true">Meta may train on it?</span>No</td>
+</tr>
+<tr role="row">
+<th id="aiwiz-table-74232-2-row-1" role="rowheader" scope="row"><code>muse-spark-1.3-contributor</code></th>
+<td role="cell" headers="aiwiz-table-74232-2-row-1 aiwiz-table-74232-2-col-1"><span class="aiwiz-mobile-label" aria-hidden="true">Input</span>$0.10</td>
+<td role="cell" headers="aiwiz-table-74232-2-row-1 aiwiz-table-74232-2-col-2"><span class="aiwiz-mobile-label" aria-hidden="true">Cached input</span>$0.002</td>
+<td role="cell" headers="aiwiz-table-74232-2-row-1 aiwiz-table-74232-2-col-3"><span class="aiwiz-mobile-label" aria-hidden="true">Output</span>$0.20</td>
+<td role="cell" headers="aiwiz-table-74232-2-row-1 aiwiz-table-74232-2-col-4"><span class="aiwiz-mobile-label" aria-hidden="true">Meta may train on it?</span>Yes</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+<p dir="ltr">Prices per million tokens. Source: <a href="https://dev.meta.ai/docs/pricing-rate-limits">Meta Model API pricing</a>, checked 4 October 2026. The 1.2 models are priced the same.</p>
+<p dir="ltr">Two things push a pay-as-you-go bill up. Muse Spark&#8217;s reasoning tokens are billed as output, and Muse Code may start at the most expensive setting. Meta&#8217;s configuration docs give <code>high</code> as the default reasoning effort, but with nothing saved in its settings, our 1.4.2 install started at <code>max</code>, the deepest level, shown in gold on the status line. A 1.4.0 changelog entry points the same way: first-login sessions on 1.3 models &#8220;now show max reasoning effort&#8221;. Muse Code also runs four background &#8220;observer&#8221; agents by default (memory recall, skill recall, goal tracking and verification), and Meta&#8217;s <a href="https://dev.meta.ai/docs/muse-code/extending">docs</a> say each one &#8220;makes its own model calls&#8221;. Use <code>/effort</code> to set a lower level; Muse Code saves it for later sessions.</p>
+<h2 dir="ltr">Which model does Muse Code start on?</h2>
+<p dir="ltr">Not the one the docs say. Meta&#8217;s <a href="https://dev.meta.ai/docs/muse-code/configuration">configuration docs</a> say &#8220;The default model is muse-spark-1.2&#8221;. In our tests, Muse Code starts on <code>muse-spark-1.3-contributor</code> whenever no model is saved, and says so on screen.</p>
+<ul dir="ltr">
+<li><strong>Windows, version 1.4.0, 27 September 2026:</strong> it started on Contributor, including after we removed the model setting from its settings file.</li>
+<li><strong>Ubuntu under WSL, version 1.4.2, 4 October 2026:</strong> on first sign-in it reported &#8220;Model set to muse-spark-1.3-contributor&#8221; and wrote that model into a new settings file. With the settings cleared again, it started on Contributor at <code>max</code> reasoning effort and saved neither choice.</li>
+</ul>
+<figure id="attachment_74223" aria-describedby="caption-attachment-74223" style="width: 1200px" class="wp-caption aligncenter"><picture><source media="(max-width: 900px)" srcset="https://aiwiz.uk/wp-content/uploads/2026/10/muse-code-wsl-contributor-default-mobile.webp 1542w" sizes="(max-width: 767px) 100vw, calc(100vw - 35px)" width="1542" height="780"><img loading="lazy" class="size-full wp-image-74223" src="https://aiwiz.uk/wp-content/uploads/2026/10/muse-code-wsl-contributor-default.webp" srcset="https://aiwiz.uk/wp-content/uploads/2026/10/muse-code-wsl-contributor-default.webp 1200w, https://aiwiz.uk/wp-content/uploads/2026/10/muse-code-wsl-contributor-default-2x.webp 1624w" sizes="auto, (max-width: 767px) 100vw, (max-width: 1175px) calc(100vw - 35px), 1140px" width="1200" height="362" alt="Muse Code 1.4.2 in an Ubuntu terminal under WSL showing Model set to muse-spark-1.3-contributor, the notice Your content, including inter-session messages, may be used for product improvement, and the status line muse-spark-1.3-contributor, max, demo, Auto-review" loading="lazy" decoding="async"></picture><figcaption id="caption-attachment-74223" class="wp-caption-text">Figure 1. With nothing saved, Muse Code starts on the Contributor model at max reasoning effort and warns that your content may be used for product improvement.</figcaption></figure>
+<p dir="ltr">That fits what Meta said at launch: &#8220;Muse Code starts on a contributor tier&#8221;. The Contributor model is cheap because you let Meta train on your prompts and completions. The on-screen notice is broader than you might expect: &#8220;Your content, including inter-session messages, may be used for product improvement.&#8221;</p>
+<p dir="ltr">The good news is that the fix sticks. Switch before you open anything you would not publish (on a subscription, since version 1.4.6, also turn Contributor mode off in <code>/settings</code> on each computer, or requests still go to the Contributor model):</p>
+<ol dir="ltr">
+<li>Type <code>/models</code> in a session and pick <code>muse-spark-1.3</code>, or start with <code>muse --model muse-spark-1.3</code>. In version 1.4.2 the picker showed the training notice beside each Contributor model.</li>
+<li>Muse Code saves the choice to <code>~/.config/muse/settings.json</code>. When we signed out and back in on 4 October 2026, it kept <code>muse-spark-1.3</code>. If you edit the file by hand, keep <code>"schema_version": 1</code> in it or every command fails at startup.</li>
+<li>Check the status line at the start of each session, and again after an update.</li>
+</ol>
+<figure id="attachment_74226" aria-describedby="caption-attachment-74226" style="width: 1200px" class="wp-caption aligncenter"><picture><source media="(max-width: 900px)" srcset="https://aiwiz.uk/wp-content/uploads/2026/10/muse-code-standard-model-ask-me-mobile.webp 1362w" sizes="(max-width: 767px) 100vw, calc(100vw - 35px)" width="1362" height="550"><img loading="lazy" class="size-full wp-image-74226" src="https://aiwiz.uk/wp-content/uploads/2026/10/muse-code-standard-model-ask-me.webp" srcset="https://aiwiz.uk/wp-content/uploads/2026/10/muse-code-standard-model-ask-me.webp 1200w, https://aiwiz.uk/wp-content/uploads/2026/10/muse-code-standard-model-ask-me-2x.webp 1640w" sizes="auto, (max-width: 767px) 100vw, (max-width: 1175px) calc(100vw - 35px), 1140px" width="1200" height="462" alt="Muse Code 1.4.2 after switching from muse-spark-1.3-contributor to muse-spark-1.3 and changing permissions to Ask me, with the status line muse-spark-1.3, high, /demo, Ask me" loading="lazy" decoding="async"></picture><figcaption id="caption-attachment-74226" class="wp-caption-text">Figure 2. The status line is the check: muse-spark-1.3 means the Standard model unless Contributor mode is on (version 1.4.6 and later), and Ask me means a person approves each action.</figcaption></figure>
+<h2 dir="ltr">Can UK developers use Muse Code?</h2>
+<p dir="ltr">Yes. Meta&#8217;s <a href="https://dev.meta.ai/legal/geographic-use-policy">Geographic Use Policy</a> (last updated 12 October 2026) lists the Restricted Territories where the Meta Model API is unavailable. Neither the UK nor any EU country is on it, and the only model-specific restriction it lists is Muse Image in India. Meta&#8217;s <a href="https://dev.meta.ai/docs/models">models page</a> adds that Muse Wonder and Muse Wonder Full are not currently available in South Korea. We installed and ran Muse Code from the UK on 27 September 2026 (Windows) and 4 October 2026 (Ubuntu under WSL).</p>
+<p dir="ltr">Meta&#8217;s policy also says it &#8220;may enable or restrict access in any jurisdiction at any time&#8221;, so treat this as a snapshot. Our <a href="https://aiwiz.uk/blog/muse-spark-1-3/">Muse Spark 1.3 guide</a> covers UK access for the model in more detail.</p>
+<h2 dir="ltr">What does Meta do with your code?</h2>
+<p dir="ltr">On a subscription it depends first on Contributor mode, which is on by default since version 1.4.6; with it off, or on pay-as-you-go, it depends on the model. Meta&#8217;s <a href="https://dev.meta.ai/legal/commitments">Data Commitments</a> say:</p>
+<ul dir="ltr">
+<li><strong>Standard models</strong> (<code>muse-spark-1.3</code>, <code>muse-spark-1.2</code>): Meta &#8220;does not use your Content from Standard Services to train Meta Models&#8221;. It can still process content to detect abuse and protect safety.</li>
+<li><strong>Contributor models</strong> (<code>muse-spark-1.3-contributor</code>, <code>muse-spark-1.2-contributor</code>): Meta may use your inputs and outputs to &#8220;train, develop, evaluate, and improve&#8221; its models, products and services.</li>
+</ul>
+<p dir="ltr">Turning Contributor mode off needs more care than the setting suggests. Muse Code saves it on the computer you are using, so change it in <code>/settings</code> on each computer, and check it again on a new one, where the first interactive session turns it back on. In scripts and CI, set it on every run with <code>--contributor-mode off</code> or <code>MUSE_CONTRIBUTOR_MODE=0</code>, because a headless run can start with it on. Use version 1.4.8 or later: Meta&#8217;s <a href="https://dev.meta.ai/docs/muse-code/changelog">changelog</a> says that release made turning it off fully opt out, &#8220;including background requests&#8221;. The setting applies to subscriptions only, as Meta&#8217;s <a href="https://dev.meta.ai/docs/muse-code/subscriptions">subscription docs</a> explain; with a pay-as-you-go key, the model you pick decides.</p>
+<p dir="ltr">The <a href="https://dev.meta.ai/legal/terms-of-service">Meta Model API terms</a> (last updated 9 October 2026), which also cover Meta&#8217;s &#8220;coding harness&#8221;, turn that into rules:</p>
+<ul dir="ltr">
+<li><strong>Contributor is off-limits for confidential work.</strong> Section 6.2 says you &#8220;must not submit sensitive, confidential, or personal information&#8221; to the discounted services, and that code you are required by contract to keep confidential must not go there either. For agencies and freelancers, that rules out client repositories on Contributor.</li>
+<li><strong>Standard comes with processor terms.</strong> Under section 5.1, Meta processes Standard content as your processor under its <a href="https://www.facebook.com/legal/terms/Meta-Global-Processor-Terms">Global Processor Terms</a> and authorises the subprocessors on a published list. Customers in the European Region contract with Meta Platforms Ireland.</li>
+</ul>
+<p dir="ltr">Standard is the necessary choice for client work, not the whole answer. The terms we read do not say which country processes a given Muse Code request, so check the processor terms and subprocessor list against your own UK GDPR obligations before you send personal data through the agent. Meta also offers <a href="https://dev.meta.ai/help/policies-and-privacy/zero-data-retention">Zero Data Retention</a> to qualifying accounts through its sales team.</p>
+<h2 dir="ltr">How safe is Muse Code on your machine?</h2>
+<p dir="ltr">The defaults are careful, with a few settings to tighten. Meta&#8217;s <a href="https://dev.meta.ai/docs/muse-code/permissions">permissions docs</a> describe two independent layers:</p>
+<ul dir="ltr">
+<li><strong>Approval.</strong> Before a tool call with side effects, Muse Code checks it against a policy. It splits compound shell commands into stages and holds the first risky one: in <code>wc -l report.log &amp;&amp; echo cleaning &amp;&amp; rm -rf report.log</code>, only the <code>rm -rf</code> stops for review. If you reject it, nothing runs, not even the safe stages before it.</li>
+<li><strong>Sandbox.</strong> Shell commands run inside an operating-system sandbox (Seatbelt on macOS, bubblewrap on Linux, a Windows sandbox on Windows). The agent can write to the workspace and a temp folder only, and its own <code>.git</code>, <code>.muse</code> and <code>.agents</code> folders stay read-only. Network access is approved per destination by default.</li>
+</ul>
+<p dir="ltr">We tested this on 4 October 2026 with the same pattern in a throwaway project. Muse Code held the command at &#8220;Stage 3/3&#8221; on <code>rm -rf build</code>, showed the exact arguments, and offered to allow it once, allow <code>rm</code> in this workspace, or abort. We aborted, and it reported &#8220;no changes made&#8221;.</p>
+<figure id="attachment_74229" aria-describedby="caption-attachment-74229" style="width: 1200px" class="wp-caption aligncenter"><picture><source media="(max-width: 900px)" srcset="https://aiwiz.uk/wp-content/uploads/2026/10/muse-code-staged-approval-rm-rf-mobile.webp 1362w" sizes="(max-width: 767px) 100vw, calc(100vw - 35px)" width="1362" height="1330"><img loading="lazy" class="size-full wp-image-74229" src="https://aiwiz.uk/wp-content/uploads/2026/10/muse-code-staged-approval-rm-rf.webp" srcset="https://aiwiz.uk/wp-content/uploads/2026/10/muse-code-staged-approval-rm-rf.webp 1200w, https://aiwiz.uk/wp-content/uploads/2026/10/muse-code-staged-approval-rm-rf-2x.webp 1864w" sizes="auto, (max-width: 767px) 100vw, (max-width: 1175px) calc(100vw - 35px), 1140px" width="1200" height="523" alt="Muse Code asking Would you like to run the following command for wc -l README.md &#038;&#038; echo cleaning &#038;&#038; rm -rf build, held at Stage 3/3 with Current argv rm, -rf, build, and the options Allow this stage once, Always allow in this workspace: rm, and Abort the entire command" loading="lazy" decoding="async"></picture><figcaption id="caption-attachment-74229" class="wp-caption-text">Figure 3. Muse Code holds a compound command at its risky stage and shows the exact arguments before anything runs.</figcaption></figure>
+<p dir="ltr">Four defaults deserve a second look:</p>
+<ul dir="ltr">
+<li><strong>Auto-review is the starting profile.</strong> An automated reviewer, not you, decides eligible approval requests. Choose &#8220;Ask me&#8221; with <code>/permissions</code> to decide every eligible request yourself (routine safe actions still pass without a prompt). Muse Code saves the choice as the default for new sessions and <code>muse exec</code> runs, but a headless run has no one to answer a prompt, so a held action there stays unresolved.</li>
+<li><strong>Hooks and MCP servers sit outside the sandbox.</strong> Hook commands run &#8220;directly through your shell&#8221;, and MCP tools &#8220;are not sandboxed&#8221;. Only add ones whose code you have read.</li>
+<li><strong>Committed memory loads even in untrusted folders.</strong> Meta tells you to treat a repo&#8217;s <code>MEMORY.md</code> as &#8220;a prompt-injection surface&#8221;.</li>
+<li><strong><code>--yolo</code> removes both layers</strong> and trusts the workspace. Meta says to use it only in a disposable, isolated environment, &#8220;never&#8221; on a workstation with real credentials.</li>
+</ul>
+<p dir="ltr">Muse Code is also conservative with your repository. The docs say it won&#8217;t commit, amend or push unless you ask in the session.</p>
+<h2 dir="ltr">Will Muse Code pick up your Claude Code set-up?</h2>
+<p dir="ltr">Yes, and that is worth knowing before you run it in a project you already use with Claude Code. Muse Code reads <code>CLAUDE.md</code> as project instructions: at each folder level it uses the first of <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.agents/AGENTS.md</code> and <code>.claude/CLAUDE.md</code> that exists. It also discovers personal skills in <code>~/.claude/skills</code> and Codex skills by default, and it scans a repository&#8217;s <code>.claude/skills</code> folder. When we started it on Windows on 5 October 2026, it also announced it was &#8220;Including your Codex personal rules&#8221; from our existing Codex set-up, with <code>/settings</code> to manage them.</p>
+<p dir="ltr">For switchers there is a built-in <code>/migrate</code> skill that imports Claude Code or Codex memory notes and MCP servers, and <code>muse skills import --from claude</code> brings in skills. Project instructions, skills and hooks load only after you trust the workspace.</p>
+<h2 dir="ltr">Does Muse Code work on Windows?</h2>
+<p dir="ltr">Yes, with gaps. Meta&#8217;s <a href="https://dev.meta.ai/docs/muse-code">overview</a> lists four differences on Windows:</p>
+<ul dir="ltr">
+<li>the agent runs commands through PowerShell rather than Bash;</li>
+<li>the sandbox may show a User Account Control prompt the first time it starts;</li>
+<li>voice input is unavailable, although the 1.4.0 <a href="https://dev.meta.ai/docs/muse-code/changelog">changelog</a> says it is now on by default on Windows x64 and ARM64, and it worked in our test (see below);</li>
+<li>session messaging is unavailable.</li>
+</ul>
+<p dir="ltr">We tested voice input on Windows 11 on 5 October 2026 with version 1.4.2 in PowerShell. It needed no set-up: Alt+V started recording from the microphone, a level meter appeared in the status line, and Muse Code typed what we said into the prompt without sending it. Its <code>/voice status</code> check reads &#8220;audio is sent to internal ASR; mic opens only while recording&#8221;, so your speech leaves the machine whichever model you use, and once you send it, the text is treated like any other prompt on the tier you chose. We checked: <code>/voice status</code> reports the same internal ASR route on both <code>muse-spark-1.3</code> and the Contributor model. Meta&#8217;s docs do not say how the audio itself is handled.</p>
+<p dir="ltr">Running Muse Code in Ubuntu under WSL gets you the Linux build instead, with Bash and the bubblewrap sandbox. We installed version 1.4.2 that way on 4 October 2026 and tested sign-in, model selection and approvals; we did not test voice input or session messaging there. One difference to expect: in our test, &#8220;Log in with browser&#8221; reported &#8220;Couldn&#8217;t open a browser&#8221; and fell back to a device code. You open the auth.meta.com link it prints, check the code matches and approve.</p>
+<p dir="ltr">Mac users should note that the current Apple silicon package does not include the workflow engine, so multi-agent workflows are unavailable there. Meta&#8217;s product page says &#8220;Available for MacOS and Windows&#8221;, while its docs also cover Linux.</p>
+<h2 dir="ltr">How do you install and remove Muse Code?</h2>
+<p dir="ltr">Install with Meta&#8217;s one-line installer:</p>
+<ul dir="ltr">
+<li><strong>macOS and Linux:</strong> <code>curl -fsSL https://dev.meta.ai/install.sh | bash</code></li>
+<li><strong>Windows (PowerShell):</strong> <code>irm https://dev.meta.ai/install.ps1 | iex</code></li>
+</ul>
+<p dir="ltr">Meta&#8217;s overview pipes the script to <code>sh</code>, but it is a Bash script, and Meta&#8217;s own blog and product page pipe it to <code>bash</code>, so use <code>bash</code>. Then run <code>muse</code> in a project folder. On first run it asks whether to trust the workspace and how to sign in: in the browser or with an API key. For CI, set <code>META_API_KEY</code>. Meta Managed Account users must use an API key.</p>
+<p dir="ltr">On Linux and WSL, the installer puts a small <code>muse</code> launcher and the program (about 330 MB for version 1.4.2) in <code>~/.local/bin</code>, and adds that folder to your PATH in <code>.bashrc</code> if it is missing. Read the script first if you prefer: it is plain Bash and checks the launcher&#8217;s SHA-256 when Meta&#8217;s server sends one.</p>
+<p dir="ltr">We found no uninstall command in Meta&#8217;s docs, changelog or installer scripts. <code>muse logout</code> removes the stored sign-in, but not a <code>META_API_KEY</code> you exported yourself. On Windows, the installer we ran on 27 September 2026 put a 424 MB program in <code>%LOCALAPPDATA%\Programs\muse</code> and added it to your user PATH. Settings and sign-in went to <code>~\.config\muse</code>, and sessions, skills and plugins to <code>~\.local\share\muse</code>. It also left sandbox folders under <code>AppData\LocalLow</code> and <code>muse-workspace-probe</code> folders under <code>%TEMP%</code>. Removing those folders and the PATH entry, which is what we did, also deletes your local sessions. Revoking the API key on the Meta Model API dashboard and cancelling any subscription are separate steps.</p>
+<h2 dir="ltr">AIWIZ verdict</h2>
+<p dir="ltr">Muse Code is a serious tool, not a demo. The sandbox, staged approvals and event log are thoughtful, and a $5 plan makes it cheap to try.</p>
+<p dir="ltr">It is not ready to point at client work out of the box. In two installs a week apart, it started on the Contributor model, which Meta&#8217;s own terms say must not receive confidential code. Its configuration docs still name a different default, and Meta does not say which country processes a given request. Try it on your own projects on the Everyday plan or Standard pay-as-you-go. Before any client repository, switch to <code>muse-spark-1.3</code>, turn Contributor mode off in <code>/settings</code> on every computer if you subscribe (with <code>--contributor-mode off</code> in scripts and CI, on version 1.4.8 or later), choose &#8220;Ask me&#8221; if you want to decide approvals yourself, and check Meta&#8217;s processor terms against your own data obligations.</p>
+<p dir="ltr">For the model underneath, read our <a href="https://aiwiz.uk/blog/muse-spark-1-3/">Muse Spark 1.3 guide</a>. For the rest of Meta&#8217;s Muse family, see <a href="https://aiwiz.uk/blog/meta-muse/">What is Meta Muse?</a>.</p>
+								</div>
+				<div class="elementor-element elementor-element-7a8bdb3 elementor-widget elementor-widget-aiwiz_faq" data-id="7a8bdb3" data-element_type="widget" data-e-type="widget" data-widget_type="aiwiz_faq.default">
+				<div class="elementor-widget-container">
+					<script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "What is Muse Code?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Muse Code is Meta's coding agent for the terminal and CI. It plans, edits files and runs commands in your project, with approvals and an operating-system sandbox switched on by default. It runs Meta's Muse Spark models through the Meta Model API. Meta released it in beta on 5 August 2026 and took it out of beta on 31 August 2026."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How much does Muse Code cost?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "There are two ways to pay. Meta lists four monthly plans at $5, $15, $50 and $200 in US dollars, and the docs say availability and benefits vary by region. Alternatively you pay per token with a Meta Model API key: $1.25 per million input tokens and $4.25 per million output on the Standard muse-spark-1.3 model, or $0.10 and $0.20 on the Contributor model, which Meta can train on (checked 28 September 2026)."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I use Muse Code in the UK?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Meta's Geographic Use Policy (last updated 12 October 2026) does not list the UK as a Restricted Territory, and we installed and ran Muse Code from the UK on 27 September 2026. Signed in from the UK on 4 October 2026, the Meta Model API dashboard showed prices in US dollars only. Meta says plan availability varies by region."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does Meta train on code I send through Muse Code?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "On a subscription, Contributor mode is on by default since version 1.4.6, and Meta may train on that content until you turn it off in /settings. The setting is saved per computer, so change it on each one, pass --contributor-mode off on every run in scripts and CI, and use version 1.4.8 or later, the first that fully opts out of background requests. Otherwise it depends on the model. Meta's Data Commitments say it does not use content from Standard models such as muse-spark-1.3 to train its models, but it may use content from Contributor models such as muse-spark-1.3-contributor. Meta's API terms go further: you must not send Contributor models sensitive, confidential or personal information, or code you are required to keep confidential. In our tests of versions 1.4.0 (Windows, 27 September 2026) and 1.4.2 (Ubuntu under WSL, 4 October 2026), it started on the Contributor model, so check the status line and switch before you open client code."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Which model does Muse Code use by default?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Meta's docs say muse-spark-1.2, but in our tests Muse Code starts on muse-spark-1.3-contributor whenever no model is saved: version 1.4.0 on Windows on 27 September 2026 and version 1.4.2 on Ubuntu under WSL on 4 October 2026. Pick muse-spark-1.3 with the /models command or muse --model muse-spark-1.3. Muse Code saves the choice in ~/.config/muse/settings.json, and it survived signing out and back in. Since version 1.4.6, subscribers also need to turn Contributor mode off in /settings on each computer they use, and with --contributor-mode off in scripts and CI, because it is on by default and routes requests to the Contributor model."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does Muse Code work on Windows?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, with gaps. Meta supports macOS, Linux and Windows. On Windows the agent runs commands through PowerShell, the sandbox may ask for administrator approval the first time, and session messaging is not available. Meta's overview also says voice input is unavailable, but voice dictation worked when we tested version 1.4.2 on Windows 11 on 5 October 2026, as its 1.4.0 changelog says it should. Workflows are missing from the current Apple silicon macOS build. Running it in Ubuntu under WSL gives you the Linux build instead. In our test, it could not open a browser from WSL and signed in with a device code."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Will Muse Code read my Claude Code files?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It can. Muse Code reads a CLAUDE.md file as project instructions where there is no AGENTS.md at the same level, discovers skills in ~/.claude/skills by default, and ships a /migrate skill that imports Claude Code or Codex memory notes and MCP servers. Project instructions and skills load only after you trust the workspace."
+            }
+        }
+    ]
+}</script>
+
+        <div class="aiwiz-faq">
+            <div class="aiwiz-faq__container">
+                                    <h2 class="aiwiz-faq__title">Frequently asked questions</h2>
+                
+                <div class="aiwiz-faq__list">
+                                        <details class="aiwiz-faq__item">
+                        <summary class="aiwiz-faq__question">What is Muse Code?</summary>
+                        <div class="aiwiz-faq__answer"><p>Muse Code is Meta's coding agent for the terminal and CI. It plans, edits files and runs commands in your project, with approvals and an operating-system sandbox switched on by default. It runs Meta's Muse Spark models through the Meta Model API. Meta released it in beta on 5 August 2026 and took it out of beta on 31 August 2026.</p></div>
+                    </details>
+                                        <details class="aiwiz-faq__item">
+                        <summary class="aiwiz-faq__question">How much does Muse Code cost?</summary>
+                        <div class="aiwiz-faq__answer"><p>There are two ways to pay. Meta lists four monthly plans at $5, $15, $50 and $200 in US dollars, and the docs say availability and benefits vary by region. Alternatively you pay per token with a Meta Model API key: $1.25 per million input tokens and $4.25 per million output on the Standard muse-spark-1.3 model, or $0.10 and $0.20 on the Contributor model, which Meta can train on (checked 28 September 2026).</p></div>
+                    </details>
+                                        <details class="aiwiz-faq__item">
+                        <summary class="aiwiz-faq__question">Can I use Muse Code in the UK?</summary>
+                        <div class="aiwiz-faq__answer"><p>Yes. Meta's Geographic Use Policy (last updated 12 October 2026) does not list the UK as a Restricted Territory, and we installed and ran Muse Code from the UK on 27 September 2026. Signed in from the UK on 4 October 2026, the Meta Model API dashboard showed prices in US dollars only. Meta says plan availability varies by region.</p></div>
+                    </details>
+                                        <details class="aiwiz-faq__item">
+                        <summary class="aiwiz-faq__question">Does Meta train on code I send through Muse Code?</summary>
+                        <div class="aiwiz-faq__answer"><p>On a subscription, Contributor mode is on by default since version 1.4.6, and Meta may train on that content until you turn it off in /settings. The setting is saved per computer, so change it on each one, pass --contributor-mode off on every run in scripts and CI, and use version 1.4.8 or later, the first that fully opts out of background requests. Otherwise it depends on the model. Meta's Data Commitments say it does not use content from Standard models such as muse-spark-1.3 to train its models, but it may use content from Contributor models such as muse-spark-1.3-contributor. Meta's API terms go further: you must not send Contributor models sensitive, confidential or personal information, or code you are required to keep confidential. In our tests of versions 1.4.0 (Windows, 27 September 2026) and 1.4.2 (Ubuntu under WSL, 4 October 2026), it started on the Contributor model, so check the status line and switch before you open client code.</p></div>
+                    </details>
+                                        <details class="aiwiz-faq__item">
+                        <summary class="aiwiz-faq__question">Which model does Muse Code use by default?</summary>
+                        <div class="aiwiz-faq__answer"><p>Meta's docs say muse-spark-1.2, but in our tests Muse Code starts on muse-spark-1.3-contributor whenever no model is saved: version 1.4.0 on Windows on 27 September 2026 and version 1.4.2 on Ubuntu under WSL on 4 October 2026. Pick muse-spark-1.3 with the /models command or muse --model muse-spark-1.3. Muse Code saves the choice in ~/.config/muse/settings.json, and it survived signing out and back in. Since version 1.4.6, subscribers also need to turn Contributor mode off in /settings on each computer they use, and with --contributor-mode off in scripts and CI, because it is on by default and routes requests to the Contributor model.</p></div>
+                    </details>
+                                        <details class="aiwiz-faq__item">
+                        <summary class="aiwiz-faq__question">Does Muse Code work on Windows?</summary>
+                        <div class="aiwiz-faq__answer"><p>Yes, with gaps. Meta supports macOS, Linux and Windows. On Windows the agent runs commands through PowerShell, the sandbox may ask for administrator approval the first time, and session messaging is not available. Meta's overview also says voice input is unavailable, but voice dictation worked when we tested version 1.4.2 on Windows 11 on 5 October 2026, as its 1.4.0 changelog says it should. Workflows are missing from the current Apple silicon macOS build. Running it in Ubuntu under WSL gives you the Linux build instead. In our test, it could not open a browser from WSL and signed in with a device code.</p></div>
+                    </details>
+                                        <details class="aiwiz-faq__item">
+                        <summary class="aiwiz-faq__question">Will Muse Code read my Claude Code files?</summary>
+                        <div class="aiwiz-faq__answer"><p>It can. Muse Code reads a CLAUDE.md file as project instructions where there is no AGENTS.md at the same level, discovers skills in ~/.claude/skills by default, and ships a /migrate skill that imports Claude Code or Codex memory notes and MCP servers. Project instructions and skills load only after you trust the workspace.</p></div>
+                    </details>
+                                    </div>
+            </div>
+        </div>
+
+        				</div>
+				</div>
+					</div>
+				</div>
+				</div>
+		
+						</div>
+					</main>
+		<div  class="lqd-back-to-top pos-fix" data-back-to-top="true">
+			<a href="#wrap" class="d-inline-flex align-items-center justify-content-center border-radius-circle circle pos-rel overflow-hidden" data-localscroll="true">
+			
+				<svg class="d-inline-block" xmlns="http://www.w3.org/2000/svg" width="21" height="32" viewBox="0 0 21 32" style="width: 1em; heigth: 1em;"><path fill="white" d="M10.5 13.625l-7.938 7.938c-.562.562-1.562.562-2.124 0C.124 21.25 0 20.875 0 20.5s.125-.75.438-1.063L9.5 10.376c.563-.563 1.5-.5 2.063.063l9 9c.562.562.562 1.562 0 2.125s-1.563.562-2.125 0z"></path></svg>
+			</a>
+		</div><style>.main-footer {background-color: #143331;background-size: inherit;background-repeat: no-repeat}</style><footer data-wpr-lazyrender="1" class="main-footer site-footer footer" id="footer">
+
+			<div  data-elementor-type="wp-post" data-elementor-id="8796" class="elementor elementor-8796" data-elementor-post-type="liquid-footer">
+				<div class="elementor-element elementor-element-debedb1 e-flex e-con-boxed e-con e-parent" data-id="debedb1" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-763ccc6 e-con-full e-flex e-con e-child" data-id="763ccc6" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-f8c876a elementor-widget__width-inherit elementor-widget elementor-widget-image" data-id="f8c876a" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+																<a href="https://aiwiz.uk/">
+							<img width="512" height="512" src="https://aiwiz.uk/wp-content/uploads/2025/05/aiwiz-digital-marketing-manchester-leeds-uk.svg" class="attachment-full size-full wp-image-20772" alt="AIWIZ Digital Marketing Agency professional logo featuring golden geometric design, serving Manchester, Leeds and Dorset with WordPress development and SEO services" />								</a>
+															</div>
+				<div class="elementor-element elementor-element-629369d elementor-widget elementor-widget-hub_fancy_heading" data-id="629369d" data-element_type="widget" data-e-type="widget" data-widget_type="hub_fancy_heading.default">
+				<div class="elementor-widget-container">
+					
+		<div id="ld-fancy-heading-6b0fd4a8953e0" class="ld-fancy-heading pos-rel">
+			<p class="ld-fh-element d-inline-block pos-rel  lqd-highlight-classic lqd-highlight-grow-left p"  > AIWIZ DIGITAL MARKETING LIMITED, company no 14375202, registered in England and Wales. Registered office: 109 Cheetham Hill Road, Manchester, M8 8PY. VAT GB 460480796.</p>		</div>
+
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-62868df elementor-icon-list--layout-inline elementor-widget__width-inherit elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="62868df" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+							<ul class="elementor-icon-list-items elementor-inline-items">
+							<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://www.facebook.com/AIWIZDigitalmarketing">
+
+												<span class="elementor-icon-list-icon">
+							<svg aria-hidden="true" class="e-font-icon-svg e-fab-facebook" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"></path></svg>						</span>
+										<span class="elementor-icon-list-text">Facebook</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://x.com/aiwizdigital">
+
+												<span class="elementor-icon-list-icon">
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path></svg>						</span>
+										<span class="elementor-icon-list-text">X</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://www.linkedin.com/company/aiwizdigital">
+
+												<span class="elementor-icon-list-icon">
+							<svg aria-hidden="true" class="e-font-icon-svg e-fab-linkedin" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"></path></svg>						</span>
+										<span class="elementor-icon-list-text">LinkedIn</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://www.instagram.com/aiwizdigitalmarketing/">
+
+												<span class="elementor-icon-list-icon">
+							<svg aria-hidden="true" class="e-font-icon-svg e-fab-instagram" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path></svg>						</span>
+										<span class="elementor-icon-list-text">Instagram</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+		<div class="elementor-element elementor-element-8d6fd73 e-con-full e-flex e-con e-child" data-id="8d6fd73" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-e9af9e7 elementor-widget elementor-widget-hub_fancy_heading" data-id="e9af9e7" data-element_type="widget" data-e-type="widget" data-widget_type="hub_fancy_heading.default">
+				<div class="elementor-widget-container">
+					
+		<div id="ld-fancy-heading-6b0fd4a895e3a" class="ld-fancy-heading pos-rel">
+			<h3 class="ld-fh-element d-inline-block pos-rel  elementor-heading-title lqd-highlight-classic lqd-highlight-grow-left h3"  > Contact</h3>		</div>
+
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-2367d28 elementor-align-left elementor-widget elementor-widget-ld_icon_box" data-id="2367d28" data-element_type="widget" data-e-type="widget" data-widget_type="ld_icon_box.default">
+				<div class="elementor-widget-container">
+					
+			<div id="ld_icon_box_2367d28" class="iconbox d-flex flex-grow-1 pos-rel align-items-center iconbox-side"   >
+
+				
+				<div class="iconbox-icon-wrap  "><div class="iconbox-icon-container d-inline-flex   "><svg aria-hidden="true" class="e-font-icon-svg e-far-envelope" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M464 64H48C21.49 64 0 85.49 0 112v288c0 26.51 21.49 48 48 48h416c26.51 0 48-21.49 48-48V112c0-26.51-21.49-48-48-48zm0 48v40.805c-22.422 18.259-58.168 46.651-134.587 106.49-16.841 13.247-50.201 45.072-73.413 44.701-23.208.375-56.579-31.459-73.413-44.701C106.18 199.465 70.425 171.067 48 152.805V112h416zM48 400V214.398c22.914 18.251 55.409 43.862 104.938 82.646 21.857 17.205 60.134 55.186 103.062 54.955 42.717.231 80.509-37.199 103.053-54.947 49.528-38.783 82.032-64.401 104.947-82.653V400H48z"></path></svg></div></div>
+				
+				<div class="contents ">
+				
+				<h3 class="lqd-iconbox-heading " >Get in touch about a project? </h3>				<p><span style="font-size: 16px;color: #ffffff">info@aiwiz.uk</span></p>
+				
+				</div>
+				<a href="mailto:info@aiwiz.uk" class="lqd-overlay z-index-2" target="_self" aria-label="Get in touch about a project?"></a>
+			</div>
+
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-4f0abcb elementor-align-left elementor-widget elementor-widget-ld_icon_box" data-id="4f0abcb" data-element_type="widget" data-e-type="widget" data-widget_type="ld_icon_box.default">
+				<div class="elementor-widget-container">
+					
+			<div id="ld_icon_box_4f0abcb" class="iconbox d-flex flex-grow-1 pos-rel align-items-center iconbox-side"   >
+
+				
+				<div class="iconbox-icon-wrap  "><div class="iconbox-icon-container d-inline-flex   "><svg aria-hidden="true" class="e-font-icon-svg e-far-map" viewBox="0 0 576 512" xmlns="http://www.w3.org/2000/svg"><path d="M560.02 32c-1.96 0-3.98.37-5.96 1.16L384.01 96H384L212 35.28A64.252 64.252 0 0 0 191.76 32c-6.69 0-13.37 1.05-19.81 3.14L20.12 87.95A32.006 32.006 0 0 0 0 117.66v346.32C0 473.17 7.53 480 15.99 480c1.96 0 3.97-.37 5.96-1.16L192 416l172 60.71a63.98 63.98 0 0 0 40.05.15l151.83-52.81A31.996 31.996 0 0 0 576 394.34V48.02c0-9.19-7.53-16.02-15.98-16.02zM224 90.42l128 45.19v285.97l-128-45.19V90.42zM48 418.05V129.07l128-44.53v286.2l-.64.23L48 418.05zm480-35.13l-128 44.53V141.26l.64-.24L528 93.95v288.97z"></path></svg></div></div>
+				
+				<div class="contents ">
+				
+				<h3 class="lqd-iconbox-heading " >Visit </h3>				<p><span style="font-size: 16px;color: #ffffff"> Cheetham Hill, Manchester, United Kingdom</span></p>
+				
+				</div>
+				
+			</div>
+
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-c4a5d9d elementor-align-left elementor-widget elementor-widget-ld_icon_box" data-id="c4a5d9d" data-element_type="widget" data-e-type="widget" data-widget_type="ld_icon_box.default">
+				<div class="elementor-widget-container">
+					
+			<div id="ld_icon_box_c4a5d9d" class="iconbox d-flex flex-grow-1 pos-rel align-items-center iconbox-side"   >
+
+				
+				<div class="iconbox-icon-wrap  "><div class="iconbox-icon-container d-inline-flex   "><svg aria-hidden="true" class="e-font-icon-svg e-far-clock" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm0 448c-110.5 0-200-89.5-200-200S145.5 56 256 56s200 89.5 200 200-89.5 200-200 200zm61.8-104.4l-84.9-61.7c-3.1-2.3-4.9-5.9-4.9-9.7V116c0-6.6 5.4-12 12-12h32c6.6 0 12 5.4 12 12v141.7l66.8 48.6c5.4 3.9 6.5 11.4 2.6 16.8L334.6 349c-3.9 5.3-11.4 6.5-16.8 2.6z"></path></svg></div></div>
+				
+				<div class="contents ">
+				
+				<h3 class="lqd-iconbox-heading " >Monday-Friday: 8am-6pm </h3>				<p><span style="font-size: 16px;color: #ffffff">+44 1612 415 015</span></p>
+				
+				</div>
+				<a href="tel:+441612415015" class="lqd-overlay z-index-2" target="_self" aria-label="Monday-Friday: 8am-6pm"></a>
+			</div>
+
+						</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-b549a8b e-con-full e-flex e-con e-child" data-id="b549a8b" data-element_type="container" data-e-type="container">
+		<div class="elementor-element elementor-element-23ef1b7 e-con-full e-flex e-con e-child" data-id="23ef1b7" data-element_type="container" data-e-type="container">
+		<div class="elementor-element elementor-element-f0b604c e-con-full e-flex e-con e-child" data-id="f0b604c" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-b20bcac elementor-widget elementor-widget-hub_fancy_heading" data-id="b20bcac" data-element_type="widget" data-e-type="widget" data-widget_type="hub_fancy_heading.default">
+				<div class="elementor-widget-container">
+					
+		<div id="ld-fancy-heading-6b0fd4a8a1a1d" class="ld-fancy-heading pos-rel">
+			<h3 class="ld-fh-element d-inline-block pos-rel  elementor-heading-title lqd-highlight-classic lqd-highlight-grow-left h3"  > Company</h3>		</div>
+
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-96c909a elementor-widget elementor-widget-ld_custom_menu" data-id="96c909a" data-element_type="widget" data-e-type="widget" data-widget_type="ld_custom_menu.default">
+				<div class="elementor-widget-container">
+					
+			<div				class="lqd-fancy-menu lqd-custom-menu pos-rel lqd-menu-td-none"
+							>
+			
+						<ul id="lqd-custom-menu-96c909a" class="reset-ul   "><li id="menu-item-15207" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-15207"><a href="https://aiwiz.uk/about/">About</a></li>
+<li id="menu-item-41187" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-41187"><a href="https://aiwiz.uk/case-studies/">Case studies</a></li>
+<li id="menu-item-11024" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11024"><a href="https://aiwiz.uk/services/">Services</a></li>
+<li id="menu-item-11026" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11026"><a href="https://aiwiz.uk/contact/">Contact</a></li>
+</ul>									</div>
+						</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-e541618 e-con-full e-flex e-con e-child" data-id="e541618" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-c36d24b elementor-widget elementor-widget-hub_fancy_heading" data-id="c36d24b" data-element_type="widget" data-e-type="widget" data-widget_type="hub_fancy_heading.default">
+				<div class="elementor-widget-container">
+					
+		<div id="ld-fancy-heading-6b0fd4a8ab0bd" class="ld-fancy-heading pos-rel">
+			<h3 class="ld-fh-element d-inline-block pos-rel  elementor-heading-title lqd-highlight-classic lqd-highlight-grow-left h3"  > Links</h3>		</div>
+
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-b5fb088 elementor-widget elementor-widget-ld_custom_menu" data-id="b5fb088" data-element_type="widget" data-e-type="widget" data-widget_type="ld_custom_menu.default">
+				<div class="elementor-widget-container">
+					
+			<div				class="lqd-fancy-menu lqd-custom-menu pos-rel lqd-menu-td-none"
+							>
+			
+						<ul id="lqd-custom-menu-b5fb088" class="reset-ul   "><li id="menu-item-41188" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-41188"><a href="https://aiwiz.uk/careers/">Careers </a></li>
+<li id="menu-item-69366" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-69366"><a href="https://aiwiz.uk/blog/">Blog</a></li>
+<li id="menu-item-69365" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-69365"><a href="https://aiwiz.uk/news/">News</a></li>
+</ul>									</div>
+						</div>
+				</div>
+				</div>
+				</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-817a880 e-flex e-con-boxed e-con e-parent" data-id="817a880" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-955b4ee e-con-full e-flex e-con e-child" data-id="955b4ee" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-9809031 elementor-widget elementor-widget-hub_fancy_heading" data-id="9809031" data-element_type="widget" data-e-type="widget" data-widget_type="hub_fancy_heading.default">
+				<div class="elementor-widget-container">
+					
+		<div id="ld-fancy-heading-6b0fd4a8ae151" class="ld-fancy-heading pos-rel">
+			<p class="ld-fh-element d-inline-block pos-rel  lqd-highlight-classic lqd-highlight-grow-left p"  > Copyright © 2026 AIWIZ DIGITAL MARKETING LIMITED. All rights reserved.</p>		</div>
+
+						</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-cd58e98 e-con-full e-flex e-con e-child" data-id="cd58e98" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-2faaf0f elementor-widget elementor-widget-ld_custom_menu" data-id="2faaf0f" data-element_type="widget" data-e-type="widget" data-widget_type="ld_custom_menu.default">
+				<div class="elementor-widget-container">
+					
+			<div				class="lqd-fancy-menu lqd-custom-menu pos-rel lqd-menu-td-none"
+							>
+			
+						<ul id="lqd-custom-menu-2faaf0f" class="reset-ul inline-ul  "><li id="menu-item-11030" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-privacy-policy menu-item-11030"><a rel="privacy-policy" href="https://aiwiz.uk/privacy-policy/">Privacy policy</a></li>
+<li id="menu-item-11031" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11031"><a href="https://aiwiz.uk/cookie-policy/">Cookie policy</a></li>
+<li id="menu-item-11033" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11033"><a href="https://aiwiz.uk/terms-of-use/">Terms of use</a></li>
+</ul>									</div>
+						</div>
+				</div>
+				</div>
+					</div>
+				</div>
+				</div>
+		</footer>
+	</div>
+
+	
+	<script id="aiwiz-consent-lock-banner" data-cfasync="false" data-cookieconsent="ignore" data-no-optimize="1" data-no-defer="1" data-no-minify="1" nowprocket>
+(function () {
+	function hideAdvertising() {
+		var label = document.querySelector('label.seopress-user-consent-category[for="seopress-user-consent-category-advertising"]');
+		if (label && label.parentNode) {
+			label.parentNode.removeChild(label);
+		}
+		var box = document.getElementById('seopress-user-consent-category-advertising');
+		if (box) {
+			box.checked = false;
+			if (box.parentNode && box.parentNode !== document.body) {
+				if (box.parentNode.tagName === 'LABEL') {
+					var p = box.parentNode;
+					if (p.parentNode) {
+						p.parentNode.removeChild(p);
+					}
+				}
+			}
+		}
+	}
+	function onAcceptAll(e) {
+		var t = e.target && e.target.closest ? e.target.closest('#seopress-user-consent-accept') : null;
+		if (!t) {
+			return;
+		}
+		e.preventDefault();
+		e.stopImmediatePropagation();
+		hideAdvertising();
+		var analytics = document.getElementById('seopress-user-consent-category-analytics');
+		if (analytics) {
+			analytics.checked = true;
+		}
+		var adv = document.getElementById('seopress-user-consent-category-advertising');
+		if (adv) {
+			adv.checked = false;
+		}
+		var save = document.getElementById('seopress-user-consent-save');
+		if (save) {
+			save.click();
+		}
+		(function strip() {
+			var m = document.cookie.match(/(?:^|;\s*)seopress-user-consent=([^;]*)/);
+			if (m && /advertising/i.test(m[1])) {
+				var cats = m[1].split(/\||%7C/i).filter(function (c) { return c && c.toLowerCase() !== 'advertising'; });
+				if (cats.indexOf('necessary') === -1) { cats.unshift('necessary'); }
+				var days = 30;
+				document.cookie = 'seopress-user-consent=' + cats.join('|') + '; path=/; SameSite=Lax; expires=' + new Date(Date.now() + days * 864e5).toUTCString();
+			}
+		})();
+		if (typeof window.gtag === 'function') {
+			window.gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+		}
+		if (typeof window.clarity === 'function') {
+			window.clarity('consentv2', { ad_Storage: 'denied' });
+		}
+	}
+	function clearAnalyticsCookies() {
+		var names = ['_ga', '_ga_7MT3KKFVGZ', '_clck', '_clsk'];
+		var domains = ['; domain=.aiwiz.uk', '; domain=aiwiz.uk', ''];
+		names.forEach(function (name) {
+			domains.forEach(function (domain) {
+				document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + domain;
+			});
+		});
+	}
+	function onConsentEvent(e) {
+		if (typeof window.gtag === 'function') {
+			window.gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+		}
+		if (typeof window.clarity === 'function') {
+			window.clarity('consentv2', { ad_Storage: 'denied' });
+		}
+		var granted = e && e.detail && e.detail.categories;
+		if (Array.isArray(granted) && granted.indexOf('analytics') === -1) {
+			if (typeof window.clarity === 'function') {
+				window.clarity('stop');
+			}
+			clearAnalyticsCookies();
+		} else if (Array.isArray(granted) && typeof window.clarity === 'function') {
+			window.clarity('start');
+		}
+	}
+	document.addEventListener('click', onAcceptAll, true);
+	document.addEventListener('seopress.consent', onConsentEvent, false);
+	var stored = document.cookie.match(/(?:^|;\s*)seopress-user-consent=([^;]*)/);
+	if (stored && stored[1].indexOf('analytics') === -1) {
+		clearAnalyticsCookies();
+	}
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', hideAdvertising);
+	} else {
+		hideAdvertising();
+	}
+})();
+</script>
+		<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/hub-child/*","/wp-content/themes/hub/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+        <script id="independent-analytics-script"   >
+            // Do not change this comment line otherwise Speed Optimizer won't be able to detect this script
+
+            (function () {
+                function sendRequest(url, body) {
+                    if(!window.fetch) {
+                        const xhr = new XMLHttpRequest();
+                        xhr.open("POST", url, true);
+                        xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
+                        xhr.send(JSON.stringify(body))
+                        return
+                    }
+
+                    fetch(url, {
+                        method: 'POST',
+                        body: JSON.stringify(body),
+                        keepalive: true,
+                        headers: {
+                            'Content-Type': 'application/json;charset=UTF-8'
+                        }
+                    }).catch(() => {});
+                }
+                const calculateParentDistance = (child, parent) => {
+                    let count = 0;
+                    let currentElement = child;
+
+                    // Traverse up the DOM tree until we reach parent or the top of the DOM
+                    while (currentElement && currentElement !== parent) {
+                        currentElement = currentElement.parentNode;
+                        count++;
+                    }
+
+                    // If parent was not found in the hierarchy, return -1
+                    if (!currentElement) {
+                        return -1; // Indicates parent is not an ancestor of element
+                    }
+
+                    return count; // Number of layers between element and parent
+                }
+                const isMatchingClass = (linkRule, href, classes, ids) => {
+                    return classes.includes(linkRule.value)
+                }
+                const isMatchingId = (linkRule, href, classes, ids) => {
+                    return ids.includes(linkRule.value)
+                }
+                const parseUrl = (href) => {
+                    try {
+                        return new URL(href)
+                    } catch (error) {
+                        return null
+                    }
+                }
+                const isMatchingDomain = (linkRule, href, classes, ids) => {
+                    const url = parseUrl(href)
+                    if(!url) {
+                        return false
+                    }
+
+                    const host = url.host
+                    const hostsToMatch = [host]
+
+                    if(host.startsWith('www.')) {
+                        hostsToMatch.push(host.substring(4))
+                    } else {
+                        hostsToMatch.push('www.' + host)
+                    }
+
+                    return hostsToMatch.includes(linkRule.value)
+                }
+                const isMatchingExtension = (linkRule, href, classes, ids) => {
+                    const url = parseUrl(href)
+                    if(!url) {
+                        return false
+                    }
+
+                    return url.pathname.endsWith('.' + linkRule.value)
+                }
+                const isMatchingSubdirectory = (linkRule, href, classes, ids) => {
+                    const url = parseUrl(href)
+                    if(!url) {
+                        return false
+                    }
+
+                    return url.pathname.startsWith('/' + linkRule.value + '/')
+                }
+                const isMatchingProtocol = (linkRule, href, classes, ids) => {
+                    const url = parseUrl(href)
+                    if(!url) {
+                        return false
+                    }
+
+                    return url.protocol === linkRule.value + ':'
+                }
+                const isMatchingExternal = (linkRule, href, classes, ids) => {
+                    const linkUrl = parseUrl(href)
+                    const siteUrl = parseUrl(document.location.href)
+                    if(!linkUrl || !siteUrl) {
+                        return false
+                    }
+
+                    const matchingProtocols = ['http:', 'https:']
+
+                    // Links to subdomains will appear to be external matches according to JavaScript,
+                    // but the PHP rules will filter those events out.
+                    return matchingProtocols.includes(linkUrl.protocol) && siteUrl.host !== linkUrl.host
+                }
+                const isMatch = (linkRule, href, classes, ids) => {
+                    switch (linkRule.type) {
+                        case 'class':
+                            return isMatchingClass(linkRule, href, classes, ids)
+                        case 'id':
+                            return isMatchingId(linkRule, href, classes, ids)
+                        case 'domain':
+                            return isMatchingDomain(linkRule, href, classes, ids)
+                        case 'extension':
+                            return isMatchingExtension(linkRule, href, classes, ids)
+                        case 'subdirectory':
+                            return isMatchingSubdirectory(linkRule, href, classes, ids)
+                        case 'protocol':
+                            return isMatchingProtocol(linkRule, href, classes, ids)
+                        case 'external':
+                            return isMatchingExternal(linkRule, href, classes, ids)
+                        default:
+                            return false;
+                    }
+                }
+                const track = (element) => {
+                    const href = element.href ?? null
+                    const classes = Array.from(element.classList)
+                    const ids = [element.id]
+                    const linkRules = [{"type":"extension","value":"pdf"},{"type":"extension","value":"zip"},{"type":"protocol","value":"mailto"},{"type":"protocol","value":"tel"}]
+                    if(linkRules.length === 0) {
+                        return
+                    }
+
+                    // For link rules that target an id, we need to allow that id to appear
+                    // in any ancestor up to the 7th ancestor. This loop looks for those matches
+                    // and counts them.
+                    linkRules.forEach((linkRule) => {
+                        if(linkRule.type !== 'id') {
+                            return;
+                        }
+
+                        const matchingAncestor = element.closest('#' + linkRule.value)
+
+                        if(!matchingAncestor || matchingAncestor.matches('html, body')) {
+                            return;
+                        }
+
+                        const depth = calculateParentDistance(element, matchingAncestor)
+
+                        if(depth < 7) {
+                            ids.push(linkRule.value)
+                        }
+                    });
+
+                    // For link rules that target a class, we need to allow that class to appear
+                    // in any ancestor up to the 7th ancestor. This loop looks for those matches
+                    // and counts them.
+                    linkRules.forEach((linkRule) => {
+                        if(linkRule.type !== 'class') {
+                            return;
+                        }
+
+                        const matchingAncestor = element.closest('.' + linkRule.value)
+
+                        if(!matchingAncestor || matchingAncestor.matches('html, body')) {
+                            return;
+                        }
+
+                        const depth = calculateParentDistance(element, matchingAncestor)
+
+                        if(depth < 7) {
+                            classes.push(linkRule.value)
+                        }
+                    });
+
+                    const hasMatch = linkRules.some((linkRule) => {
+                        return isMatch(linkRule, href, classes, ids)
+                    })
+
+                    if(!hasMatch) {
+                        return
+                    }
+
+                    const url = "https://aiwiz.uk/wp-content/plugins/independent-analytics/iawp-click-endpoint.php";
+                    const siteId = "";
+                    const body = {
+                        href: href,
+                        classes: classes.join(' '),
+                        ids: ids.join(' '),
+                        siteId: siteId,
+                        ...{"payload":{"resource":"singular","singular_id":74232,"page":1},"signature":"720b0129b1bd68fe196fe2f88bd36da4"}                    };
+
+                    sendRequest(url, body)
+                }
+                let hasSearched = false;
+                function search() {
+                    if(hasSearched) {
+                        return;
+                    }
+                    hasSearched = true;
+
+                    if (document.hasOwnProperty("visibilityState") && document.visibilityState === "prerender") {
+                        return;
+                    }
+
+                                            if (navigator.webdriver || /bot|crawler|spider|crawling|semrushbot|chrome-lighthouse/i.test(navigator.userAgent)) {
+                            return;
+                        }
+                    
+                    let referrer_url = null;
+
+                    if (typeof document.referrer === 'string' && document.referrer.length > 0) {
+                        referrer_url = document.referrer;
+                    }
+
+                    const params = location.search.slice(1).split('&').reduce((acc, s) => {
+                        const [k, v] = s.split('=');
+                        return Object.assign(acc, {[k]: v});
+                    }, {});
+
+                    const url = "https://aiwiz.uk/wp-json/iawp/search";
+                    const body = {
+                        referrer_url,
+                        utm_source: params.utm_source,
+                        utm_medium: params.utm_medium,
+                        utm_campaign: params.utm_campaign,
+                        utm_term: params.utm_term,
+                        utm_content: params.utm_content,
+                        gclid: params.gclid,
+                        fbclid: params.fbclid,
+                        oppref: params.oppref,
+                        msclkid: params.msclkid,
+                        ...{"payload":{"resource":"singular","singular_id":74232,"page":1},"signature":"720b0129b1bd68fe196fe2f88bd36da4"}                    };
+
+                    sendRequest(url, body)
+                }
+                document.addEventListener('mousedown', function (event) {
+                                        if (navigator.webdriver || /bot|crawler|spider|crawling|semrushbot|chrome-lighthouse/i.test(navigator.userAgent)) {
+                        return;
+                    }
+                    
+                    const element = event.target.closest('a')
+
+                    if(!element) {
+                        return
+                    }
+
+                    const isPro = false
+                    if(!isPro) {
+                        return
+                    }
+
+                    // Don't track left clicks with this event. The click event is used for that.
+                    if(event.button === 0) {
+                        return
+                    }
+
+                    track(element)
+                }, true)
+                document.addEventListener('click', function (event) {
+                                        if (navigator.webdriver || /bot|crawler|spider|crawling|semrushbot|chrome-lighthouse/i.test(navigator.userAgent)) {
+                        return;
+                    }
+                    
+                    const element = event.target.closest('a, button, input[type="submit"], input[type="button"]')
+
+                    if(!element) {
+                        return
+                    }
+
+                    const isPro = false
+                    if(!isPro) {
+                        return
+                    }
+
+                    track(element)
+                }, true)
+                document.addEventListener('play', function (event) {
+                                        if (navigator.webdriver || /bot|crawler|spider|crawling|semrushbot|chrome-lighthouse/i.test(navigator.userAgent)) {
+                        return;
+                    }
+                    
+                    const element = event.target.closest('audio, video')
+
+                    if(!element) {
+                        return
+                    }
+
+                    const isPro = false
+                    if(!isPro) {
+                        return
+                    }
+
+                    track(element)
+                }, true)
+                document.addEventListener("DOMContentLoaded", function (e) {
+                    search();
+                });
+                document.addEventListener("iawpSearch", function (e) {
+                    search();
+                });
+            })();
+        </script>
+        			<script>
+				( () => {
+					const lazyloadRunObserver = () => {
+						const lazyloadBackgrounds = document.querySelectorAll( `.e-con.e-parent:not(.e-lazyloaded)` );
+						const lazyloadBackgroundObserver = new IntersectionObserver( ( entries ) => {
+							entries.forEach( ( entry ) => {
+								if ( entry.isIntersecting ) {
+									let lazyloadBackground = entry.target;
+									if( lazyloadBackground ) {
+										lazyloadBackground.classList.add( 'e-lazyloaded' );
+									}
+									lazyloadBackgroundObserver.unobserve( entry.target );
+								}
+							});
+						}, { rootMargin: '200px 0px 200px 0px' } );
+						lazyloadBackgrounds.forEach( ( lazyloadBackground ) => {
+							lazyloadBackgroundObserver.observe( lazyloadBackground );
+						} );
+					};
+					const events = [
+						'DOMContentLoaded',
+						'elementor/lazyload/observe',
+					];
+					events.forEach( ( event ) => {
+						document.addEventListener( event, lazyloadRunObserver );
+					} );
+				} )();
+			</script>
+			<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<script data-minify="1" id="aiwiz-faq-js" src="https://aiwiz.uk/wp-content/cache/min/1/wp-content/plugins/aiwiz-widgets-1/assets/js/aiwiz-faq.js?ver=1796165795"></script>
+<script id="rocket-browser-checker-js-after">
+"use strict";var _createClass=function(){function defineProperties(target,props){for(var i=0;i<props.length;i++){var descriptor=props[i];descriptor.enumerable=descriptor.enumerable||!1,descriptor.configurable=!0,"value"in descriptor&&(descriptor.writable=!0),Object.defineProperty(target,descriptor.key,descriptor)}}return function(Constructor,protoProps,staticProps){return protoProps&&defineProperties(Constructor.prototype,protoProps),staticProps&&defineProperties(Constructor,staticProps),Constructor}}();function _classCallCheck(instance,Constructor){if(!(instance instanceof Constructor))throw new TypeError("Cannot call a class as a function")}var RocketBrowserCompatibilityChecker=function(){function RocketBrowserCompatibilityChecker(options){_classCallCheck(this,RocketBrowserCompatibilityChecker),this.passiveSupported=!1,this._checkPassiveOption(this),this.options=!!this.passiveSupported&&options}return _createClass(RocketBrowserCompatibilityChecker,[{key:"_checkPassiveOption",value:function(self){try{var options={get passive(){return!(self.passiveSupported=!0)}};window.addEventListener("test",null,options),window.removeEventListener("test",null,options)}catch(err){self.passiveSupported=!1}}},{key:"initRequestIdleCallback",value:function(){!1 in window&&(window.requestIdleCallback=function(cb){var start=Date.now();return setTimeout(function(){cb({didTimeout:!1,timeRemaining:function(){return Math.max(0,50-(Date.now()-start))}})},1)}),!1 in window&&(window.cancelIdleCallback=function(id){return clearTimeout(id)})}},{key:"isDataSaverModeOn",value:function(){return"connection"in navigator&&!0===navigator.connection.saveData}},{key:"supportsLinkPrefetch",value:function(){var elem=document.createElement("link");return elem.relList&&elem.relList.supports&&elem.relList.supports("prefetch")&&window.IntersectionObserver&&"isIntersecting"in IntersectionObserverEntry.prototype}},{key:"isSlowConnection",value:function(){return"connection"in navigator&&"effectiveType"in navigator.connection&&("2g"===navigator.connection.effectiveType||"slow-2g"===navigator.connection.effectiveType)}}]),RocketBrowserCompatibilityChecker}();
+//# sourceURL=rocket-browser-checker-js-after
+</script>
+<script id="rocket-preload-links-js-extra">
+var RocketPreloadLinksConfig = {"excludeUris":"/(?:.+/)?feed(?:/(?:.+/?)?)?$|/(?:.+/)?embed/|/(index.php/)?(.*)wp-json(/.*|$)|/refer/|/go/|/recommend/|/recommends/","usesTrailingSlash":"1","imageExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php","fileExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php|html|htm","siteUrl":"https://aiwiz.uk","onHoverDelay":"100","rateThrottle":"3"};
+//# sourceURL=rocket-preload-links-js-extra
+</script>
+<script id="rocket-preload-links-js-after">
+(function() {
+"use strict";var r="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},e=function(){function i(e,t){for(var n=0;n<t.length;n++){var i=t[n];i.enumerable=i.enumerable||!1,i.configurable=!0,"value"in i&&(i.writable=!0),Object.defineProperty(e,i.key,i)}}return function(e,t,n){return t&&i(e.prototype,t),n&&i(e,n),e}}();function i(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}var t=function(){function n(e,t){i(this,n),this.browser=e,this.config=t,this.options=this.browser.options,this.prefetched=new Set,this.eventTime=null,this.threshold=1111,this.numOnHover=0}return e(n,[{key:"init",value:function(){!this.browser.supportsLinkPrefetch()||this.browser.isDataSaverModeOn()||this.browser.isSlowConnection()||(this.regex={excludeUris:RegExp(this.config.excludeUris,"i"),images:RegExp(".("+this.config.imageExt+")$","i"),fileExt:RegExp(".("+this.config.fileExt+")$","i")},this._initListeners(this))}},{key:"_initListeners",value:function(e){-1<this.config.onHoverDelay&&document.addEventListener("mouseover",e.listener.bind(e),e.listenerOptions),document.addEventListener("mousedown",e.listener.bind(e),e.listenerOptions),document.addEventListener("touchstart",e.listener.bind(e),e.listenerOptions)}},{key:"listener",value:function(e){var t=e.target.closest("a"),n=this._prepareUrl(t);if(null!==n)switch(e.type){case"mousedown":case"touchstart":this._addPrefetchLink(n);break;case"mouseover":this._earlyPrefetch(t,n,"mouseout")}}},{key:"_earlyPrefetch",value:function(t,e,n){var i=this,r=setTimeout(function(){if(r=null,0===i.numOnHover)setTimeout(function(){return i.numOnHover=0},1e3);else if(i.numOnHover>i.config.rateThrottle)return;i.numOnHover++,i._addPrefetchLink(e)},this.config.onHoverDelay);t.addEventListener(n,function e(){t.removeEventListener(n,e,{passive:!0}),null!==r&&(clearTimeout(r),r=null)},{passive:!0})}},{key:"_addPrefetchLink",value:function(i){return this.prefetched.add(i.href),new Promise(function(e,t){var n=document.createElement("link");n.rel="prefetch",n.href=i.href,n.onload=e,n.onerror=t,document.head.appendChild(n)}).catch(function(){})}},{key:"_prepareUrl",value:function(e){if(null===e||"object"!==(void 0===e?"undefined":r(e))||!1 in e||-1===["http:","https:"].indexOf(e.protocol))return null;var t=e.href.substring(0,this.config.siteUrl.length),n=this._getPathname(e.href,t),i={original:e.href,protocol:e.protocol,origin:t,pathname:n,href:t+n};return this._isLinkOk(i)?i:null}},{key:"_getPathname",value:function(e,t){var n=t?e.substring(this.config.siteUrl.length):e;return n.startsWith("/")||(n="/"+n),this._shouldAddTrailingSlash(n)?n+"/":n}},{key:"_shouldAddTrailingSlash",value:function(e){return this.config.usesTrailingSlash&&!e.endsWith("/")&&!this.regex.fileExt.test(e)}},{key:"_isLinkOk",value:function(e){return null!==e&&"object"===(void 0===e?"undefined":r(e))&&(!this.prefetched.has(e.href)&&e.origin===this.config.siteUrl&&-1===e.href.indexOf("?")&&-1===e.href.indexOf("#")&&!this.regex.excludeUris.test(e.href)&&!this.regex.images.test(e.href))}}],[{key:"run",value:function(){"undefined"!=typeof RocketPreloadLinksConfig&&new n(new RocketBrowserCompatibilityChecker({capture:!0,passive:!0}),RocketPreloadLinksConfig).init()}}]),n}();t.run();
+}());
+
+//# sourceURL=rocket-preload-links-js-after
+</script>
+<script id="jquery-core-js" src="https://aiwiz.uk/wp-includes/js/jquery/jquery.min.js"></script>
+<script id="fastdom-js" src="https://aiwiz.uk/wp-content/themes/hub/assets/vendors/fastdom/fastdom.min.js"></script>
+<script id="bootstrap-js" src="https://aiwiz.uk/wp-content/themes/hub/assets/vendors/bootstrap/js/bootstrap.min.js"></script>
+<script id="imagesloaded-js" src="https://aiwiz.uk/wp-includes/js/imagesloaded.min.js"></script>
+<script id="jquery-ui-js" src="https://aiwiz.uk/wp-content/themes/hub/assets/vendors/jquery-ui/jquery-ui.min.js"></script>
+<script data-minify="1" id="jquery-fresco-js" src="https://aiwiz.uk/wp-content/cache/min/1/wp-content/themes/hub/assets/vendors/fresco/js/fresco.js?ver=1796165710"></script>
+<script id="lity-js" src="https://aiwiz.uk/wp-content/themes/hub/assets/vendors/lity/lity.min.js"></script>
+<script id="gsap-js" src="https://aiwiz.uk/wp-content/themes/hub/assets/vendors/gsap/minified/gsap.min.js"></script>
+<script id="scrollTrigger-js" src="https://aiwiz.uk/wp-content/themes/hub/assets/vendors/gsap/minified/ScrollTrigger.min.js"></script>
+<script data-minify="1" id="jquery-fontfaceobserver-js" src="https://aiwiz.uk/wp-content/cache/min/1/wp-content/themes/hub/assets/vendors/fontfaceobserver.js?ver=1796165710"></script>
+<script data-minify="1" id="intersection-observer-js" src="https://aiwiz.uk/wp-content/cache/min/1/wp-content/themes/hub/assets/vendors/intersection-observer.js?ver=1796165710"></script>
+<script id="jquery-lazyload-js" src="https://aiwiz.uk/wp-content/themes/hub/assets/vendors/lazyload.min.js"></script>
+<script id="jquery-tinycolor-js" src="https://aiwiz.uk/wp-content/themes/hub/assets/vendors/tinycolor-min.js"></script>
+<script id="liquid-theme-js" src="https://aiwiz.uk/wp-content/themes/hub/assets/js/theme.min.js"></script>
+<script id="jquery-migrate-js" src="https://aiwiz.uk/wp-includes/js/jquery/jquery-migrate.min.js"></script>
+<script id="seopress-cookies-js" src="https://aiwiz.uk/wp-content/plugins/wp-seopress/assets/js/seopress-cookies.min.js"></script>
+<script id="seopress-cookies-ajax-js-extra">
+var seopressAjaxGAUserConsent = {"seopress_cookies_expiration_days":"30","requirements":{"gtag_js":[["analytics"]],"matomo_js":[["analytics"]],"matomo_body_js":[["analytics"]],"clarity_js":[["analytics"]],"custom":[["analytics","advertising"]],"head_js":[["analytics","advertising"]],"body_js":[["analytics","advertising"]],"footer_js":[["analytics","advertising"]]}};
+//# sourceURL=seopress-cookies-ajax-js-extra
+</script>
+<script id="seopress-cookies-ajax-js" src="https://aiwiz.uk/wp-content/plugins/wp-seopress/assets/js/seopress-cookies-ajax.min.js"></script>
+<script id="elementor-webpack-runtime-js" src="https://aiwiz.uk/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js"></script>
+<script id="elementor-frontend-modules-js" src="https://aiwiz.uk/wp-content/plugins/elementor/assets/js/frontend-modules.min.js"></script>
+<script id="jquery-ui-core-js-before">
+jQuery.uiBackCompat = true;
+//# sourceURL=jquery-ui-core-js-before
+</script>
+<script id="jquery-ui-core-js" src="https://aiwiz.uk/wp-includes/js/jquery/ui/core.min.js"></script>
+<script id="elementor-frontend-js-before">
+var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Share on Facebook","shareOnX":"Share on X","pinIt":"Pin it","download":"Download","downloadImage":"Download image","fullscreen":"Fullscreen","zoom":"Zoom","share":"Share","playVideo":"Play Video","previous":"Previous","next":"Next","close":"Close","a11yCarouselPrevSlideMessage":"Previous slide","a11yCarouselNextSlideMessage":"Next slide","a11yCarouselFirstSlideMessage":"This is the first slide","a11yCarouselLastSlideMessage":"This is the last slide","a11yCarouselPaginationBulletMessage":"Go to slide"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1201,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Mobile Portrait","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet Portrait","value":1200,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet Landscape","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Laptop","value":1440,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"Widescreen","value":2400,"default_value":2400,"direction":"min","is_enabled":false}},"hasCustomBreakpoints":true},"version":"4.4.2","is_static":false,"experimentalFeatures":{"e_font_icon_svg":true,"container":true,"e_optimized_markup":true,"theme_builder_v2":true,"e_mcp_revision_snapshots":true,"nested-elements":true,"markdown_rendering":true,"import-export-customization":true,"e_pro_atomic_form":true,"e_pro_collection_loop":true,"mega-menu":true},"urls":{"assets":"https:\/\/aiwiz.uk\/wp-content\/plugins\/elementor\/assets\/","ajaxurl":"https:\/\/aiwiz.uk\/wp-admin\/admin-ajax.php","uploadUrl":"https:\/\/aiwiz.uk\/wp-content\/uploads"},"nonces":{"floatingButtonsClickTracking":"152bf8626c","atomicFormsSendForm":"d509783b69"},"swiperClass":"swiper","settings":{"page":[],"editorPreferences":[]},"kit":{"viewport_tablet":1200,"body_background_background":"classic","active_breakpoints":["viewport_mobile","viewport_tablet","viewport_laptop"],"viewport_mobile":767,"global_image_lightbox":"yes","lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes","lightbox_enable_share":"yes","lightbox_title_src":"title","lightbox_description_src":"description"},"post":{"id":74232,"title":"Meta%27s%20Muse%20Code%20for%20UK%20developers%3A%20cost%2C%20data%2C%20safe%20set-up","excerpt":"Muse Code is Meta's terminal coding agent. What it costs in the UK, which model it really starts on, what Meta trains on, and how to set it up safely.","featuredImage":"https:\/\/aiwiz.uk\/wp-content\/uploads\/2026\/10\/muse-code-1200x630.webp"}};
+//# sourceURL=elementor-frontend-js-before
+</script>
+<script id="elementor-frontend-js" src="https://aiwiz.uk/wp-content/plugins/elementor/assets/js/frontend.min.js"></script>
+<script id="splittext-js" src="https://aiwiz.uk/wp-content/themes/hub/assets/vendors/gsap/utils/SplitText.min.js"></script>
+<script id="wp-hooks-js" src="https://aiwiz.uk/wp-includes/js/dist/hooks.min.js"></script>
+<script id="wp-i18n-js" src="https://aiwiz.uk/wp-includes/js/dist/i18n.min.js"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="elementor-pro-frontend-js-before">
+var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/aiwiz.uk\/wp-admin\/admin-ajax.php","nonce":"54e1ed5089","urls":{"assets":"https:\/\/aiwiz.uk\/wp-content\/plugins\/elementor-pro\/assets\/","rest":"https:\/\/aiwiz.uk\/wp-json\/"},"settings":{"lazy_load_background_images":true},"popup":{"hasPopUps":false},"shareButtonsNetworks":{"facebook":{"title":"Facebook","has_counter":true},"twitter":{"title":"Twitter"},"linkedin":{"title":"LinkedIn","has_counter":true},"pinterest":{"title":"Pinterest","has_counter":true},"reddit":{"title":"Reddit","has_counter":true},"vk":{"title":"VK","has_counter":true},"odnoklassniki":{"title":"OK","has_counter":true},"tumblr":{"title":"Tumblr"},"digg":{"title":"Digg"},"skype":{"title":"Skype"},"stumbleupon":{"title":"StumbleUpon","has_counter":true},"mix":{"title":"Mix"},"telegram":{"title":"Telegram"},"pocket":{"title":"Pocket","has_counter":true},"xing":{"title":"XING","has_counter":true},"whatsapp":{"title":"WhatsApp"},"email":{"title":"Email"},"print":{"title":"Print"},"x-twitter":{"title":"X"},"threads":{"title":"Threads"}},"facebook_sdk":{"lang":"en_GB","app_id":""},"lottie":{"defaultAnimationUrl":"https:\/\/aiwiz.uk\/wp-content\/plugins\/elementor-pro\/modules\/lottie\/assets\/animations\/default.json"}};
+//# sourceURL=elementor-pro-frontend-js-before
+</script>
+<script id="elementor-pro-frontend-js" src="https://aiwiz.uk/wp-content/plugins/elementor-pro/assets/js/frontend.min.js"></script>
+<script id="pro-elements-handlers-js" src="https://aiwiz.uk/wp-content/plugins/elementor-pro/assets/js/elements-handlers.min.js"></script>
+<div  class="lqd-cc lqd-cc--inner pos-fix pointer-events-none"></div>
+
+	<div  class="lqd-cc--el lqd-cc-solid lqd-cc-explore d-flex align-items-center justify-content-center border-radius-circle circle pos-fix pointer-events-none">
+		<div  class="lqd-cc-solid-bg d-flex pos-abs lqd-overlay"></div>
+		<div  class="lqd-cc-solid-txt d-flex justify-content-center text-center pos-rel">
+			<div  class="lqd-cc-solid-txt-inner">Explore</div>
+		</div>
+	</div>
+
+	<div  class="lqd-cc--el lqd-cc-solid lqd-cc-drag d-flex align-items-center justify-content-center border-radius-circle circle pos-fix pointer-events-none">
+		<div  class="lqd-cc-solid-bg d-flex pos-abs lqd-overlay"></div>
+		<div  class="lqd-cc-solid-ext lqd-cc-solid-ext-left d-inline-flex align-items-center">
+			<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" style="width: 1em; height: 1em;"><path fill="currentColor" d="M19.943 6.07L9.837 14.73a1.486 1.486 0 0 0 0 2.25l10.106 8.661c.96.826 2.457.145 2.447-1.125V7.195c0-1.27-1.487-1.951-2.447-1.125z"></path></svg>
+		</div>
+		<div  class="lqd-cc-solid-txt d-flex justify-content-center text-center pos-rel">
+			<div  class="lqd-cc-solid-txt-inner">Drag</div>
+		</div>
+		<div  class="lqd-cc-solid-ext lqd-cc-solid-ext-right d-inline-flex align-items-center">
+			<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" style="width: 1em; height: 1em;"><path fill="currentColor" d="M11.768 25.641l10.106-8.66a1.486 1.486 0 0 0 0-2.25L11.768 6.07c-.96-.826-2.457-.145-2.447 1.125v17.321c0 1.27 1.487 1.951 2.447 1.125z"></path></svg>
+		</div>
+	</div>
+
+	<div  class="lqd-cc--el lqd-cc-arrow d-inline-flex align-items-center pos-fix pos-tl pointer-events-none">
+		<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+			<path d="M60.4993 0V4.77005H8.87285L80 75.9207L75.7886 79.1419L4.98796 8.35478V60.4993H0V0H60.4993Z"/>
+		</svg>
+	</div>
+
+	<div  class="lqd-cc--el lqd-cc-custom-icon border-radius-circle circle pos-fix pointer-events-none">
+		<div  class="lqd-cc-ci d-inline-flex align-items-center justify-content-center border-radius-circle circle pos-rel">
+			<svg width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" style="width: 1em; height: 1em;"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M16.03 6a1 1 0 0 1 1 1v8.02h8.02a1 1 0 1 1 0 2.01h-8.02v8.02a1 1 0 1 1-2.01 0v-8.02h-8.02a1 1 0 1 1 0-2.01h8.02v-8.01a1 1 0 0 1 1.01-1.01z"></path></svg>
+		</div>
+	</div>
+
+	<div  class="lqd-cc lqd-cc--outer pos-fix pos-tl pointer-events-none"></div><template id="lqd-temp-snickersbar">
+			<div class="lqd-snickersbar d-flex flex-wrap lqd-snickersbar-in" data-item-id>
+				<div class="lqd-snickersbar-inner d-flex flex-wrap align-items-center">
+					<div class="lqd-snickersbar-detail">
+						<p style="display: none;" class="lqd-snickersbar-addding-temp mt-0 mb-0">Adding {{itemName}} to cart</p>
+						<p style="display: none;" class="lqd-snickersbar-added-temp mt-0 mb-0">Added {{itemName}} to cart</p>
+						<p class="lqd-snickersbar-msg d-flex align-items-center mt-0 mb-0"></p>
+						<p class="lqd-snickersbar-msg-done d-flex align-items-center mt-0 mb-0"></p>
+					</div>
+					<div class="lqd-snickersbar-ext ml-4 ms-4"></div>
+				</div>
+			</div>
+		</template><template id="lqd-temp-sticky-header-sentinel">
+		<div class="lqd-sticky-sentinel invisible pos-abs pointer-events-none"></div>
+	</template><template id="lqd-temp-modal-box">
+		<div class="lqd-lity-top-wrap">
+			<div class="lqd-lity" role="dialog" aria-label="Dialog Window (Press escape to close)" tabindex="-1" data-modal-type="{{MODAL-TYPE}}">
+				<div class="lqd-lity-backdrop"></div>
+				<div class="lqd-lity-wrap" role="document">
+					<div class="lqd-lity-loader" aria-hidden="true">Loading...</div>
+					<div class="lqd-lity-container">
+						<div class="lqd-lity-content"></div>
+					</div>
+					<div class="lqd-lity-close-btn-wrap">
+						<svg class="lqd-lity-close-arrow" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 32 32"><path fill="currentColor" d="M26.688 14.664H10.456l7.481-7.481L16 5.313 5.312 16 16 26.688l1.87-1.87-7.414-7.482h16.232v-2.672z"></path></svg>
+						<button class="lqd-lity-close" type="button" aria-label="Close (Press escape to close)" data-lqd-lity-close>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 6l-12 12" />
+                                <path d="M6 6l12 12" />
+                            </svg>
+                        </button>
+						<span class="lqd-lity-trigger-txt"></span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</template><script id="aiwiz-ga4-lead-event" data-no-optimize="1" data-no-defer="1" data-no-minify="1" nowprocket>
+(function () {
+	document.addEventListener('wpcf7mailsent', function (e) {
+		var c = window.seopressConsent;
+		if (!c || typeof c.has !== 'function' || !c.has('analytics')) { return; }
+		if (typeof window.gtag !== 'function') { return; }
+		var d = (e && e.detail) || {};
+		var id = String(d.contactFormId || '');
+		if (id === '43043' || id === '54343') { return; }
+		window.gtag('event', 'generate_lead', {
+			form_id: id,
+			form_location: window.location.pathname
+		});
+	}, false);
+})();
+</script>
+		<script id="seopress-webmcp">
+(function(){var ctx=(typeof navigator!=="undefined")?navigator.modelContext:null;if(!ctx||typeof ctx.provideContext!=="function")return;var tools=[{"name":"search_site","description":"Full-text search of AIWIZ Digital Marketing.","inputSchema":{"type":"object","properties":{"query":{"type":"string","description":"The search query."}},"required":["query"]}},{"name":"fetch_as_markdown","description":"Fetch any public page on this site as Markdown.","inputSchema":{"type":"object","properties":{"url":{"type":"string","description":"Absolute URL of a page on this site."}},"required":["url"]}}];tools.forEach(function(t){if(t.name==="search_site"){t.execute=async function(a){var q=(a&&a.query)||"";var r=await fetch("https://aiwiz.uk/wp-json/wp/v2/search?search="+encodeURIComponent(q));if(!r.ok)return{error:"search failed",status:r.status};return{results:await r.json()};};}else if(t.name==="fetch_as_markdown"){t.execute=async function(a){var u=(a&&a.url)||"";var r=await fetch(u,{headers:{"Accept":"text/markdown"}});return{contentType:r.headers.get("content-type")||"",body:await r.text()};};}});try{ctx.provideContext({tools:tools});}catch(e){}})();
+</script>
+
+</body>
+</html>
+<!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me - Debug: cached@1796199593 -->

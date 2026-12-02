@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>[Bug] Abnormal weekly Gemini quota drain after Dec 1 reset (64% burned in ~20h on Google AI Pro) - Google Antigravity - Google AI Developers Forum</title>
+    <meta name="description" content="Hi Antigravity team, 
+Since the December 1 reset, my Gemini weekly quota has been draining abnormally fast even with normal daily coding. 
+Environment: 
+
+Plan: Google AI Pro (paid)
+Client: Antigravity v2.37.0
+Models used…">
+    <meta name="generator" content="Discourse 2026.12.0-latest - https://github.com/discourse/discourse version 55417f9539ba28bade1bf558a4816baad65248df">
+<link rel="icon" type="image/png" href="https://d3qe71uytubmmx.cloudfront.net/optimized/3X/8/8/88be55a0931c66b04a4c40aea967c11ffae49c7a_2_32x32.png">
+<link rel="apple-touch-icon" type="image/png" href="https://d3qe71uytubmmx.cloudfront.net/optimized/2X/8/8bfe64fc593eb7baba8df149ebba4457c16ca1f9_2_180x180.png">
+<meta name="theme-color" media="all" content="#1f1f1f">
+
+<meta name="color-scheme" content="dark">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+<link rel="canonical" href="https://discuss.ai.google.dev/t/bug-abnormal-weekly-gemini-quota-drain-after-dec-1-reset-64-burned-in-20h-on-google-ai-pro/208320" />
+
+<meta name="discourse-track-view-session-id" content="rOgmR3bxMOQQKzvMjgsrTA6z6bNYZ444">
+  <link rel="search" type="application/opensearchdescription+xml" href="https://discuss.ai.google.dev/opensearch.xml" title="Google AI Developers Forum Search">
+
+    
+    <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/color_definitions_google-ai-for-developers_15_13_14fb382c601c7d9090088613c12f2eccd4a5f309.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" class="light-scheme" data-scheme-id="15"/>
+
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common"  />
+
+
+
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/automation_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="automation"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/boards_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="boards"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/checklist_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="checklist"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-ai_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-ai"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-cakeday_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-cakeday"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-data-explorer_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-data-explorer"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-details_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-details"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-github_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-github"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-lazy-videos_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-lazy-videos"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-local-dates_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-local-dates"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-narrative-bot_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-narrative-bot"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-policy_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-policy"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-presence_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-presence"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-reactions_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-reactions"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-solved_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-solved"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-staff-alias_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-staff-alias"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-templates_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-templates"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-topic-voting_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-topic-voting"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-workflows_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-workflows"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/footnote_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="footnote"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/hosted-site_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="hosted-site"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/poll_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="poll"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/spoiler-alert_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="spoiler-alert"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-ai_mobile_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="(width < 40rem)" rel="stylesheet" data-target="discourse-ai_mobile"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-reactions_mobile_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="(width < 40rem)" rel="stylesheet" data-target="discourse-reactions_mobile"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-ai_desktop_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-ai_desktop"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-reactions_desktop_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-reactions_desktop"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/poll_desktop_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="(width >= 40rem)" rel="stylesheet" data-target="poll_desktop"  />
+
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_4_3a95d027becce6e074be49078dff9f6b3119b109.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="4" data-theme-name="discourse header search"/>
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_13_f9bf34001aae55aed0b2329604f5f3b13a1f7443.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="13" data-theme-name="google ai"/>
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_9_c036912d4086192fb9245809676208d54b73cca2.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="9" data-theme-name="global notice custom css"/>
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_21_4c7d97ca7ce8ccd6318e4b26a209bb44659d82b0.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="21" data-theme-name="hide individual user profiles"/>
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_18_7c34ee8e82545e5edc623dbe1b228621cca20c5a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="18" data-theme-name="hide moderator and admin accounts"/>
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_8_dff99ec6babc6e827aefe974deaf779de7e9a305.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="8" data-theme-name="temp fixes"/>
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/mobile_theme_13_508af6e2546556834b795cc9bcaf2d5ae4d2be6e.css?__ws=discuss.ai.google.dev" media="(width < 40rem)" rel="stylesheet" data-target="mobile_theme" data-theme-id="13" data-theme-name="google ai"/>
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/desktop_theme_13_3fd351e5220ddcf7b3439d6402a1a476e884db17.css?__ws=discuss.ai.google.dev" media="(width >= 40rem)" rel="stylesheet" data-target="desktop_theme" data-theme-id="13" data-theme-name="google ai"/>
+
+
+
+
+    
+    
+        <link rel="alternate nofollow" type="application/rss+xml" title="RSS feed of &#39;[Bug] Abnormal weekly Gemini quota drain after Dec 1 reset (64% burned in ~20h on Google AI Pro)&#39;" href="https://discuss.ai.google.dev/t/bug-abnormal-weekly-gemini-quota-drain-after-dec-1-reset-64-burned-in-20h-on-google-ai-pro/208320.rss" />
+    <meta property="og:site_name" content="Google AI Developers Forum" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://d3qe71uytubmmx.cloudfront.net/original/2X/8/8bfe64fc593eb7baba8df149ebba4457c16ca1f9.png" />
+<meta property="og:image" content="https://d3qe71uytubmmx.cloudfront.net/original/2X/8/8bfe64fc593eb7baba8df149ebba4457c16ca1f9.png" />
+<meta property="og:url" content="https://discuss.ai.google.dev/t/bug-abnormal-weekly-gemini-quota-drain-after-dec-1-reset-64-burned-in-20h-on-google-ai-pro/208320" />
+<meta name="twitter:url" content="https://discuss.ai.google.dev/t/bug-abnormal-weekly-gemini-quota-drain-after-dec-1-reset-64-burned-in-20h-on-google-ai-pro/208320" />
+<meta property="og:title" content="[Bug] Abnormal weekly Gemini quota drain after Dec 1 reset (64% burned in ~20h on Google AI Pro)" />
+<meta name="twitter:title" content="[Bug] Abnormal weekly Gemini quota drain after Dec 1 reset (64% burned in ~20h on Google AI Pro)" />
+<meta property="og:description" content="Hi Antigravity team,  Since the December 1 reset, my Gemini weekly quota has been draining abnormally fast even with normal daily coding.  Environment:   Plan: Google AI Pro (paid) Client: Antigravity v2.37.0 Models used: Gemini 4 Neon, Gemini 4 Carbon  What happened:  Between the evening of Dec 1 and the morning of Dec 2 (UTC+8), I was just doing regular everyday coding—the same workload I used to run without issues. Yet in only about 20 hours after the reset, my Gemini weekly quota already dro..." />
+<meta name="twitter:description" content="Hi Antigravity team,  Since the December 1 reset, my Gemini weekly quota has been draining abnormally fast even with normal daily coding.  Environment:   Plan: Google AI Pro (paid) Client: Antigravity v2.37.0 Models used: Gemini 4 Neon, Gemini 4 Carbon  What happened:  Between the evening of Dec 1 and the morning of Dec 2 (UTC+8), I was just doing regular everyday coding—the same workload I used to run without issues. Yet in only about 20 hours after the reset, my Gemini weekly quota already dro..." />
+<meta property="og:article:section" content="Google Antigravity" />
+<meta property="og:article:section:color" content="3AB54A" />
+<meta property="og:article:tag" content="bug" />
+<meta property="article:published_time" content="2026-12-02T09:15:33+00:00" />
+<meta property="og:ignore_canonical" content="true" />
+
+
+    <link rel="alternate" type="text/markdown" href="https://discuss.ai.google.dev/t/bug-abnormal-weekly-gemini-quota-drain-after-dec-1-reset-64-burned-in-20h-on-google-ai-pro/208320.md">
+    
+
+  </head>
+  <body class="crawler ">
+    
+    <header>
+  <a href="/">Google AI Developers Forum</a>
+</header>
+
+    <div id="main-outlet" class="wrap" role="main">
+        <div id="topic-title">
+    <h1>
+      <a href="/t/bug-abnormal-weekly-gemini-quota-drain-after-dec-1-reset-64-burned-in-20h-on-google-ai-pro/208320">[Bug] Abnormal weekly Gemini quota drain after Dec 1 reset (64% burned in ~20h on Google AI Pro)</a>
+    </h1>
+
+      <div class="topic-category" itemscope itemtype="http://schema.org/BreadcrumbList">
+          <span itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+            <a href="/c/antigravity/64" class="badge-wrapper bullet" itemprop="item">
+              <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+              <span class='badge-category clear-badge'>
+                <span class='category-name' itemprop='name'>Google Antigravity</span>
+              </span>
+            </a>
+            <meta itemprop="position" content="1" />
+          </span>
+        <span itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+          <meta itemprop="name" content="[Bug] Abnormal weekly Gemini quota drain after Dec 1 reset (64% burned in ~20h on Google AI Pro)" />
+          <link itemprop="item" href="https://discuss.ai.google.dev/t/bug-abnormal-weekly-gemini-quota-drain-after-dec-1-reset-64-burned-in-20h-on-google-ai-pro/208320" />
+          <meta itemprop="position" content="2" />
+        </span>
+      </div>
+
+      <div class="topic-category">
+        <div class='discourse-tags list-tags'>
+            <a href='https://discuss.ai.google.dev/tag/bug' class='discourse-tag' rel="tag">bug</a>
+        </div>
+      </div>
+  </div>
+
+  
+
+    <div itemscope="itemscope" itemtype="http://schema.org/DiscussionForumPosting">
+      <meta itemprop='headline' content='[Bug] Abnormal weekly Gemini quota drain after Dec 1 reset (64% burned in ~20h on Google AI Pro)'>
+      <link itemprop='url' href='https://discuss.ai.google.dev/t/bug-abnormal-weekly-gemini-quota-drain-after-dec-1-reset-64-burned-in-20h-on-google-ai-pro/208320'>
+      <meta itemprop='datePublished' content='2026-12-02T09:15:33Z'>
+      <meta itemprop='keywords' content='bug'>
+          <meta itemprop='articleSection' content='Google Antigravity'>
+        <div itemprop='publisher' itemscope itemtype="http://schema.org/Organization">
+          <meta itemprop='name' content='Google AI Developers Forum'>
+            <div itemprop='logo' itemscope itemtype="http://schema.org/ImageObject">
+              <meta itemprop='url' content='https://d3qe71uytubmmx.cloudfront.net/original/1X/9c9b743566b5ef0d0701ebba72bf83038f42ea0b.png'>
+            </div>
+        </div>
+
+      
+
+
+
+          <div id='post_1'  class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://discuss.ai.google.dev/u/Speer_Albert'><span itemprop="name">Speer_Albert</span></a>
+                  <meta itemprop='url' content='https://discuss.ai.google.dev/u/Speer_Albert'>
+                
+              </span>
+
+                <link itemprop="mainEntityOfPage" href="https://discuss.ai.google.dev/t/bug-abnormal-weekly-gemini-quota-drain-after-dec-1-reset-64-burned-in-20h-on-google-ai-pro/208320">
+
+
+              <span class="crawler-post-infos">
+                  <time  datetime='2026-12-02T09:15:33Z' class='post-time'>
+                    December 2, 2026,  9:15am
+                  </time>
+                  <meta itemprop='dateModified' content='2026-12-02T09:15:33Z'>
+              <span itemprop="position">1</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>Hi Antigravity team,</p>
+<p>Since the December 1 reset, my Gemini weekly quota has been draining abnormally fast even with normal daily coding.</p>
+<p>Environment:</p>
+<ul>
+<li>Plan: Google AI Pro (paid)</li>
+<li>Client: Antigravity v2.37.0</li>
+<li>Models used: Gemini 4 Neon, Gemini 4 Carbon</li>
+</ul>
+<p>What happened:<br>
+Between the evening of Dec 1 and the morning of Dec 2 (UTC+8), I was just doing regular everyday coding—the same workload I used to run without issues. Yet in only about 20 hours after the reset, my Gemini weekly quota already dropped to 36% remaining (64% burned).</p>
+<p>At this rate, the weekly limit will lock me out well before the 7-day cycle ends, making the 5-hour refresh unusable. I have attached a screenshot of my View Usage panel below.</p>
+<p>Could the team check if there is still a quota metering bug affecting Pro accounts after the Dec 1 reset, and consider resetting the affected weekly quotas? Thanks.</p>
+            </div>
+
+              <div itemprop="interactionStatistic" itemscope="itemscope" itemtype="http://schema.org/InteractionCounter">
+                  <meta itemprop="interactionType" content="http://schema.org/LikeAction"/>
+                  <meta itemprop="userInteractionCount" content="0" />
+                <span class='post-likes'></span>
+              </div>
+
+
+            
+
+
+          </div>
+
+    </div>
+
+
+    <div id="related-topics" class="more-topics__list " role="complementary" aria-labelledby="related-topics-title">
+  <h3 id="related-topics-title" class="more-topics__list-title">
+    Related topics
+  </h3>
+  <div class="topic-list-container" itemscope itemtype='http://schema.org/ItemList'>
+    <meta itemprop='itemListOrder' content='http://schema.org/ItemListOrderDescending'>
+    <table class='topic-list'>
+      <thead>
+        <tr>
+          <th>Topic</th>
+          <th></th>
+          <th class="replies">Replies</th>
+          <th class="views">Views</th>
+          <th>Activity</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="topic-list-item" id="topic-list-item-208159">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='1'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.ai.google.dev/t/bug-abnormal-60-weekly-quota-drain-in-a-few-hours-on-gemini-carbon-google-ai-pro/208159' class='title raw-link raw-topic-link'>[Bug] Abnormal 60% weekly quota drain in a few hours on Gemini Carbon (Google AI Pro)</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/antigravity/64' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Google Antigravity</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.ai.google.dev/tag/bug/7' class='discourse-tag'>bug</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/gemini/44' class='discourse-tag'>gemini</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/rate-limits/415' class='discourse-tag'>rate-limits</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>0</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>57</span>
+            </td>
+            <td>
+              December 2, 2026
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-208419">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='2'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.ai.google.dev/t/bug-google-ai-pro-abnormal-weekly-quota-drain-5-hour-window-lockout-after-dec-1-update/208419' class='title raw-link raw-topic-link'>[Bug] Google AI Pro — Abnormal Weekly Quota Drain &amp; 5-Hour Window Lockout After Dec 1 Update</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/antigravity/64' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Google Antigravity</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.ai.google.dev/tag/bug/7' class='discourse-tag'>bug</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/models/20' class='discourse-tag'>models</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/gemini/44' class='discourse-tag'>gemini</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/billing/406' class='discourse-tag'>billing</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/rate-limits/415' class='discourse-tag'>rate-limits</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>0</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>6</span>
+            </td>
+            <td>
+              December 2, 2026
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-207594">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='3'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.ai.google.dev/t/weekly-gemini-models-quota-drained-to-3-after-updating-to-v2-36-0-google-ai-pro/207594' class='title raw-link raw-topic-link'>Weekly Gemini Models quota drained to 3% after updating to v2.36.0 (Google AI Pro)</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/antigravity/64' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Google Antigravity</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.ai.google.dev/tag/bug/7' class='discourse-tag'>bug</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>0</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>52</span>
+            </td>
+            <td>
+              December 1, 2026
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-206770">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='4'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.ai.google.dev/t/bug-severe-weekly-gemini-quota-drain-after-nov-26-update-57-lost-in-2-days-on-google-ai-pro/206770' class='title raw-link raw-topic-link'>[Bug] Severe Weekly Gemini Quota Drain After Nov 26 Update (57% Lost in ~2 Days on Google AI Pro)</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/antigravity/64' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Google Antigravity</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.ai.google.dev/tag/bug/7' class='discourse-tag'>bug</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/gemini/44' class='discourse-tag'>gemini</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/rate-limits/415' class='discourse-tag'>rate-limits</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>4</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>511</span>
+            </td>
+            <td>
+              November 30, 2026
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-208160">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='5'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.ai.google.dev/t/bug-google-ai-pro-gemini-weekly-limit-not-reset-to-100-after-dec-1-reset-but-refresh-timer-was-pushed-back-to-6d-6h/208160' class='title raw-link raw-topic-link'>[Bug] Google AI Pro: Gemini weekly limit NOT reset to 100% after Dec 1 reset, but refresh timer was pushed back to 6d 6h</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/antigravity/64' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Google Antigravity</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.ai.google.dev/tag/feedback/5' class='discourse-tag'>feedback</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/bug/7' class='discourse-tag'>bug</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/rate-limits/415' class='discourse-tag'>rate-limits</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>0</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>61</span>
+            </td>
+            <td>
+              December 2, 2026
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+
+
+    </div>
+    <footer class="container wrap">
+  <nav class='crawler-nav'>
+    <ul>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/' itemprop="url">Home </a>
+        </span>
+      </li>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/categories' itemprop="url">Categories </a>
+        </span>
+      </li>
+      
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/guidelines' itemprop="url">Guidelines </a>
+        </span>
+      </li>
+        <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+          <span itemprop='name'>
+            <a href='https://policies.google.com/terms' itemprop="url">Terms of Service </a>
+          </span>
+        </li>
+        <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+          <span itemprop='name'>
+            <a href='https://policies.google.com/privacy' itemprop="url">Privacy Policy </a>
+          </span>
+        </li>
+    </ul>
+  </nav>
+  <p class='powered-by-link'>Powered by <a href="https://www.discourse.org">Discourse</a>, best viewed with JavaScript enabled</p>
+</footer>
+
+    
+    
+  </body>
+  
+</html>

@@ -1,0 +1,122 @@
+{
+ "gaps": [
+  {
+   "id": "pp-1",
+   "type": "period-pinned-primary",
+   "target_position": "2026-11-09 Muse Ember launch date and Muse Code plan inclusion, from a DATED Meta primary",
+   "search_queries": [
+    "@AIatMeta Muse Ember X post November 2026",
+    "Meta newsroom Muse Ember launch",
+    "about.fb.com news Muse Ember",
+    "Alexandr Wang Muse Ember Muse Code plans"
+   ],
+   "source_type": "provider-primary (dated X post / newsroom)",
+   "priority": "critical",
+   "rationale": "Meta's developer blog and docs are undated; the 2026-11-09 date rests on press (TestingCatalog, Fello, Unite, CASRAI). Part A needs a dated provider statement for the Ember inclusion change."
+  },
+  {
+   "id": "cc-1",
+   "type": "overturning",
+   "target_position": "Neon x Google AI Pro = 2 flagged eligible reports (12HCL $1.10, Kevin13 $1.20 per 1% weekly), both student-discount Pro, one correlated thread. The AdamHoltererer X post (\"21x the plan price, about $420/month\") was cited only second-hand by Kevin13 and never opened.",
+   "search_queries": [
+    "AdamHoltererer x.com Antigravity Neon quota 21x plan price $420 month",
+    "x.com AdamHoltererer status Gemini 4 Neon Antigravity usage Pro weekly",
+    "Antigravity Neon Pro weekly quota token logs dollars per percent non-student AI Pro"
+   ],
+   "source_type": "investigative",
+   "priority": "critical",
+   "rationale": "Individual X status pages are reachable. If the post is a first-person Pro measurement it is a third observer outside the Kevin13/12HCL thread (fixes the strict-count-of-1 problem and tests the student-Pro flag). If the 21x/$420 figure is another tier, mixed-model or derived, it must be recorded as ineligible. It is the one named lead that could change the Neon x Pro count either way."
+  },
+  {
+   "id": "cc-2",
+   "type": "overturning",
+   "target_position": "Neon x Ultra 5x (Zydr114, conditional, cache-eviction anomaly) and Neon x Ultra 20x (ferghost1, #2086 comment, ~60% single-model confidence) each rest on one thin report; mascarenhas #1890 \"$6.00 per weekly pp\" Neon is a named lead with unknown tier.",
+   "search_queries": [
+    "antigravity-cli issue 1890 mascarenhas $6.00 per weekly percent Neon Ultra",
+    "Antigravity Ultra Neon weekly quota percent tokens agy ccusage forum",
+    "discuss.ai.google.dev Antigravity Ultra 20x Neon usage tokens per percent weekly"
+   ],
+   "source_type": "investigative",
+   "priority": "critical",
+   "rationale": "Ultra cells have n=1 each. mascarenhas, if Ultra 5x/20x and Neon-only, adds a second row; if Pro, it conflicts with $1.10-$1.20. Also check whether ferghost1's ledger contains Carbon or Orchestrator rows (shared pool), which would flip the 20x cell to 0. GitHub crawler text and Discourse JSON are reachable."
+  },
+  {
+   "id": "cc-3",
+   "type": "overturning",
+   "target_position": "Carbon x any plan = 0 eligible (pool attribution), and Carbon weighting after the 12-01 API price doubling = unclassifiable. A Carbon-only ledger, or a Google statement on pool weighting, would overturn both.",
+   "search_queries": [
+    "Gemini 4 Carbon Antigravity Ultra quota percent tokens Carbon only weekly usage",
+    "Gemini 4 Carbon price doubling December 1 Antigravity quota weighting",
+    "Carbon Antigravity Pro weekly usage drain percent tokens forum github agy"
+   ],
+   "source_type": "investigative",
+   "priority": "high",
+   "rationale": "Carbon is the costliest model on the shared Gemini meter, so a user running only Carbon (CLI --model, headless) would give the cleanest ledger. Search HN Algolia, X, Google forum and antigravity-cli issues for Carbon-only sessions and any 12-01 price-change statement tied to quota. Otherwise the Carbon verdict rests on absence in reached venues only."
+  },
+  {
+   "id": "cc-4",
+   "type": "overturning",
+   "target_position": "Sol x Pro 100/200/500 and Astra x all tiers = 0 eligible. Two near-misses (#65228 jacksoncoin0202-ops Pro 500 with local logs and support case 21686184; Tenriffa Astra logs for 12-01/02 on Plus) could become eligible rows once a token total is given.",
+   "search_queries": [
+    "jacksoncoin0202-ops codex issue 65228 Pro 500 tokens per percent weekly Astra Sol",
+    "community.openai.com Tenriffa Astra Plus weekly percent tokens JSONL 1422616",
+    "codex Pro 200 GPT-6.2 Astra weekly percent tokens ccusage codex token usage report"
+   ],
+   "source_type": "investigative",
+   "priority": "critical",
+   "rationale": "Five of six OpenAI cells are zero. Re-poll Discourse JSON for thread 1422616 (Tenriffa's 12-01/02 Astra tests; later posts may carry token sums), re-read #65228 comments for log extracts, and search X and HN Algolia for ccusage-codex screenshots naming Pro tier and Astra/Sol. One verified row moves a cell from 0 to 1; the 'Pro users post percentages' mechanism is refuted by a single counterexample."
+  },
+  {
+   "id": "cc-5",
+   "type": "independent-verification",
+   "target_position": "Part A OpenAI: no in-window change to Pro 100/500 allowance (doubling dated 2026-10-29, pre-window); the 12-01 'Updated: 20 hours ago' stamp on help 9793128 is an unidentified edit; Plus message estimates (Astra 6-50, Sol 17-180) unchanged after the 11-25/26 correction.",
+   "search_queries": [
+    "web.archive.org/web/2026 help.openai.com/en/articles/9793128 about ChatGPT Pro tiers",
+    "web.archive.org learn.chatgpt.com/codex/pricing Astra Sol messages per 5 hours",
+    "developers.openai.com/codex/changelog November 2026 Ultrafast credits multiplier cache"
+   ],
+   "source_type": "industry",
+   "priority": "high",
+   "rationale": "No Wayback snapshot of help 9793128 or the Codex pricing page from before 11-05 or after 11-26 was obtained ('Wayback not checked'). A diff would show whether Pro ratios, Plus estimates, Ultrafast/speed-mode multipliers or credit rates changed in-window, overturning the UNCHANGED ruling or resolving the 12-01 edit. Also check the Codex changelog for dated speed-mode or cache-accounting entries."
+  },
+  {
+   "id": "cc-6",
+   "type": "overturning",
+   "target_position": "Muse Ember: no dated Part A change since 11-05 other than inclusion on all four plans (11-09); Part B = 0. The Wayback snapshot of the Muse Code subscriptions page near 2026-11-05 was blocked, so in-window status of Ember inclusion is medium confidence. (pp-1 covers the dated Meta launch primary; this gap is the pre-11-05 baseline and plan-term diffs.)",
+   "search_queries": [
+    "web.archive.org dev.meta.ai muse-code subscriptions Everyday High Power Maximum",
+    "Muse Code plan limits change November 2026 Everyday 10-50 prompts 5 hours High Power Maximum multiplier",
+    "Muse Code Ember usage limit percent plan news.ycombinator.com OR x.com Muse Ember Maximum Power"
+   ],
+   "source_type": "industry",
+   "priority": "high",
+   "rationale": "Whether the 5/15/50/200 prices and 5x/20x/80x multipliers differ from before 11-05 decides if Part A for Muse is empty or has a CUTS/RAISES row. Try alternate archive routes (archive.ph, Wayback CDX with id_ suffix) and Meta changelog entries, plus X and HN Algolia for any Ember meter-versus-token report on Power/Maximum."
+  },
+  {
+   "id": "cc-7",
+   "type": "overturning",
+   "target_position": "Gemini app (Neon/Carbon) x Pro/Ultra = 0 reports because the app has no visible percent meter; app limits unchanged (Pro 4x standard, Ultra 5x/20x of Pro), release notes end 2026.11.19.",
+   "search_queries": [
+    "Gemini app Settings Usage limits Neon weekly limit percent Ultra screenshot",
+    "support.google.com gemini community Gemini 4 Neon usage limit reached AI Pro weekly limit",
+    "Gemini アプリ Neon 利用上限 Ultra 週間 パーセント"
+   ],
+   "source_type": "investigative",
+   "priority": "high",
+   "rationale": "The Google Part A note says a Settings > Usage Limits panel exists and is user-observable only, which contradicts the 'no visible meter, structurally unreportable' premise in Tension 4. Panel readings with prompt counts or token sizes for Neon would make the cell testable; the JP X lead from batch 14 was flagged. Gemini Apps community threads may also show in-window limit changes absent from release notes, overturning UNCHANGED (not found)."
+  },
+  {
+   "id": "cc-8",
+   "type": "independent-verification",
+   "target_position": "Google Part A: 4x custom-agent cut and revert classed net UNCHANGED, with revert date resting on second-hand staff wording via Kevin13 (GitHub #1890/#1886 not re-fetched); no real quota change on or after 12-01 (Wisevoter rejected).",
+   "search_queries": [
+    "antigravity-cli issue 1890 custom agent 4x quota reverted staff reply November 30",
+    "Antigravity changelog 1.5.20 OR 1.5.21 custom agent quota weighting fix",
+    "Antigravity weekly quota change December 2026 Pro Ultra Mohan x.com"
+   ],
+   "source_type": "industry",
+   "priority": "high",
+   "rationale": "The 4x window decides whether the $0.30/$0.31 and $1.10/$1.20 Neon x Pro figures sit in the same regime, and the engineer wording is second-hand. A primary read of #1890 (crawler text with dated comments) and the changelog around agy 1.5.17-1.5.21, plus a check for any genuine 12-01 or later quota change, would confirm the regime split or reveal a dated cut/raise that moves a Part A classification."
+  }
+ ]
+}

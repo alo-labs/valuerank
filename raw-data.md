@@ -1088,7 +1088,7 @@ Each routed row's amount with what it measures, how it was derived and which obj
 
 ## Evidence bundle
 
-Bundle hash `8d291ddab307c4f1d2c1b5e57efad9cfeca756684d83382f7f3e968277cffa98`: every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages.
+Bundle hash `d0db5849ca49f086acf4faa9c68dc72276ad3fd96bdadf1d57fc518f4c7e8069`: every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages.
 
 | Key | Artifact | SHA-256 | Captured | Extractor |
 |---|---|---|---|---|
@@ -1102,7 +1102,7 @@ Bundle hash `8d291ddab307c4f1d2c1b5e57efad9cfeca756684d83382f7f3e968277cffa98`: 
 | frontierCapture | `data/aa_frontier_capture.json` | `69a062faea329e408166def17d8de4e2404f621a33c100f1d5e889b18935a705` | 2026-11-26T02:18:20Z | browser capture of AA's Intelligence Index vs cost chart from public tooltips (frontier membership, E195; unevaluated cheaper siblings, E201) |
 | roster | `data/aa_mapping.json` | `bbdddb3a6775ccd470c6cceb9c4eceab0f6a6779ca79c58cb95665fbc5f2d8e7` | 2026-11-26T02:18:20Z | editorial roster: every configuration AA plots on its rendered frontier or within 3 Index points of it (O51) |
 | bugHuntScoreboard | `data/bug_hunt_scoreboard.json` | `e319bcaf9437ee330bea87d378d358698737097e7849aae129257aa0f42c8737` | 2026-11-26T03:03:40Z | the owner's combined scoreboard at the pinned commit (O31 roster check) |
-| planRoutes | `data/plan_cost_routes.json` | `37c4a94de15ad294e75c61de7fbe38579d4a41bb8863012f4adf71d0ff457641` | 2026-11-26 | editorial Plan evidence registry |
+| planRoutes | `data/plan_cost_routes.json` | `4ff65f45954852f98dca0afd24b9dfd99e0ee951b52f3b3eec88a3fd5d4d142b` | 2026-12-02 | editorial Plan evidence registry |
 | priceRecords | `data/price_records.json` | `0c32e22ffec53a7ad9939927c8016a975c74e8b05d9ee05fe29f920cd1007ae5` | 2026-11-26T13:45:00Z | editorial E141 price-record registry (superseded and promotional tariffs) |
 | leafEvidence | `data/leaf_evidence.json` | `634150d417abddc730c879ef23fe06a47227752dada50d8cae9baccbd78e44f6` | 2026-11-26 | editorial supplementary leaf evidence and the exhaustive-search log (O36) |
 | cognitionFrontierCode | `data/cognition_frontiercode.json` | `b1901aef26f065b3df1eb95508c13f45e87b003f33f46dda9c11526534d2b5a8` | 2026-11-26 | Cognition's FrontierCode leaderboard data (https://cognition.com/data/frontiercode-leaderboard/data.json), captured unchanged (O37) |

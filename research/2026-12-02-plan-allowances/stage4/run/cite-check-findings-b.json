@@ -1,0 +1,56 @@
+[
+  {
+    "verdict": "unsupported",
+    "severity": "major",
+    "sentence": "A non-staff forum poster (Rebbanpalli_Naveen, 2026-11-27; archived forum JSON: staff false, title \"Regular\") said \"paid student plans do not have lower Antigravity limits than regular AI Pro plans\", restating the reporter's own reading of the Plans page [42]; that page distinguishes only paid plans from \"standard free and promotional trials\", which get \"A lower quota entitlement\" [2].",
+    "cited_note_id": "google-ai-pro-paid-student-plan-antigravity-gemini-4-neon-quota-71-below-expecte",
+    "correct_note_id": null,
+    "evidence": "The note body lists 'post by Rebbanpalli_Naveen on Nov 27' only as a header with no post text, so the quoted sentence, staff=false and title 'Regular' cannot be confirmed from the note (Plans-page half is supported by plans-google-antigravity-docs).",
+    "suggested_fix": "Confirm the quote against the archived forum JSON; if it cannot be confirmed, delete the Rebbanpalli_Naveen quote and keep only the Plans-page sentence."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "| 6 | Kevin13 | [40] | \"Google AI Pro\" (\"paid India student plan\" [42]) | Gemini 4 Neon (High) | 2026-11-27; re-test 2026-11-30 | weekly; one A/B turn pair via `/usage` | default agent \"$0.562\" for \"0.469%\" weekly; stated cost per 1% of weekly limit about $1.20 (paraphrase); 11-30: \"Default agent: $1.20 per 1%, unchanged\" | High | agy CLI 1.5.18 / 1.5.20 | default agent (unaffected); re-tested after revert | PL (\"$3/M input, $0.15/M cached, $15/M output\"); student-discount Pro; small sample |",
+    "cited_note_id": "antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent",
+    "correct_note_id": null,
+    "evidence": "Note body supports the 11-27 A/B ($0.562, 0.469%, $1.20 per 1%, agy 1.5.18) but the 11-30 re-test, the verbatim quote \"Default agent: $1.20 per 1%, unchanged\" and agy 1.5.20 appear only in the curator summary, not in the fetched body (replies are header-only).",
+    "suggested_fix": "Verify the 11-30 quote against the archived thread JSON; otherwise soften to the 11-27 A/B and drop the quotation marks and the 1.5.20 re-test."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "| 5 | 12HCL | [48] | \"Google AI Pro, paid, student discount\" | Gemini 4 Neon (High) | 2026-11-27 | weekly; data 23–25 Nov | \"per 1% of the weekly limit about $1.10\"; \"25 Nov: $18.39 of Neon used 16% of the weekly limit\" | High | agy CLI via `agy acp --agent` | before surcharge; spans 11-23/24/25 changes | PL (\"cached input at 5%\"); no cache split; student-discount Pro; same thread as #6; weak |",
+    "cited_note_id": "paid-google-ai-pro-student-discount-antigravity-gemini-quota-about-36x-smaller-s",
+    "correct_note_id": null,
+    "evidence": "Figures, plan, model and effort are in the post, but it states only 'Client: Antigravity CLI 1.5.18'; the 'agy acp --agent' entrypoint is not in the body and sits oddly with the 23-25 Nov data being labelled pre-surcharge.",
+    "suggested_fix": "Change entrypoint to 'agy CLI 1.5.18 (as stated)' and drop 'via agy acp --agent' unless the later thread post can be quoted."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "critical",
+    "sentence": "| 1 | haowang | [13] | Plus (tracker labels W1–W2 Plus, W3–W4 \"Business\") | GPT-6.2 Sol (plus codex-auto-review rows) | 2026-11-19 | four exhausted five-hour windows; times n/s | \"11.93 10.91 11.51 11.18, 平均 11.38\"; \"6.2-sol 一个 Plus 5h 额度可以用七八十兆 tokens\"; screenshots, Sol only: W1 \"76.61M\" input, \"$11.78\"; W2 \"71.61M\", \"$10.75\"; \"所有成本均未考虑长上下文阶梯价\" | n/s | tracker of local Codex logs | PRE | PL; auxiliary rows; W3–W4 tier conflict; NB (screenshots byte-exact) |",
+    "cited_note_id": "gpt-62-sol-模型价格不变但-codex-额度有所增加-搞七捻三-linux-do",
+    "correct_note_id": null,
+    "evidence": "The post text supports the four dollar figures, the average, the 七八十兆 quote and the long-context caveat, and calls all four windows Plus; the screenshot values (76.61M, $11.78, 71.61M, $10.75), the 'Business' label on W3-W4 and the auxiliary rows are image-only and not in the note body.",
+    "suggested_fix": "Keep only text-verifiable figures, or state that the screenshot values and tier labels come from images read from the archive and are not in the page text."
+  },
+  {
+    "verdict": "unsupported",
+    "severity": "major",
+    "sentence": "- haowang W3–W4 — Sol on a \"Business\"-labelled tier; tier conflict [13].",
+    "cited_note_id": "gpt-62-sol-模型价格不变但-codex-额度有所增加-搞七捻三-linux-do",
+    "correct_note_id": null,
+    "evidence": "The note text never mentions 'Business'; it describes all four windows as Plus 5-hour limits, so the tier conflict exists only if read from the unarchived screenshots.",
+    "suggested_fix": "Soften to 'screenshots reportedly label W3-W4 differently from the post text (Plus)', or delete the sentence."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "- Tenriffa posts 15–16 — Plus, Astra High and Ultrafast; percentage-point readings only [47].",
+    "cited_note_id": "tenriffa-codex-quota-vs-761-sol-calls-on-plus-openai-community-1422616",
+    "correct_note_id": null,
+    "evidence": "The note records 'Astra Ultra' (post 15) and 'Astra Ultra 0 decisions' (post 16), not 'Ultrafast'; post 15 also includes Sol High, and 'Plus' is explicit only in post 16 (post 15 is 'Plus per thread').",
+    "suggested_fix": "Replace 'Ultrafast' with 'Ultra' as written, or confirm that Ultra means Ultrafast mode from the archived JSON."
+  }
+]

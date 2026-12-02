@@ -1,0 +1,108 @@
+<html dir="ltr">
+<head>
+    <title>Just a moment...</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="icon" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHZlcnNpb249IjEuMiIgYmFzZVByb2ZpbGU9InRpbnktcHMiIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTIwIDEyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+TElOVVggRE8gTG9nbzwvdGl0bGU+PGNsaXBQYXRoIGlkPSJhIj48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NyIvPjwvY2xpcFBhdGg+PGNpcmNsZSBmaWxsPSIjZjBmMGYwIiBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiLz48cmVjdCBmaWxsPSIjMWMxYzFlIiBjbGlwLXBhdGg9InVybCgjYSkiIHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIzMCIvPjxyZWN0IGZpbGw9IiNmMGYwZjAiIGNsaXAtcGF0aD0idXJsKCNhKSIgeD0iMTAiIHk9IjQwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjQwIi8+PHJlY3QgZmlsbD0iI2ZmYjAwMyIgY2xpcC1wYXRoPSJ1cmwoI2EpIiB4PSIxMCIgeT0iODAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMzAiLz48L3N2Zz4="/>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .container {
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            justify-content: center;
+            width: 100%;
+        }
+
+        @keyframes enlarge-appear {
+            0% {
+                opacity: 0;
+                transform: scale(75%);
+            }
+            to {
+                opacity: 1;
+                transform: scale(100%);
+            }
+        }
+
+        .logo {
+            color: #8e8ea0;
+        }
+
+        .scale-appear {
+            border-radius: 18px;
+        }
+
+        .data:empty {
+			display: none;
+        }
+
+        .data {
+            border-radius: 5px;
+            color: #8e8ea0;
+            max-width: 420px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .data ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .blocked-icon {
+            color: #ef4444;
+        }
+
+        .message {
+            align-items: center;
+            display: flex;
+            font-size: 1.5rem;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .explanation {
+            font-size: .9rem;
+            line-height: 1.5;
+            max-width: 420px;
+            opacity: 50%;
+            text-align: center;
+            width: 100%;
+        }
+
+        .explanation a {
+            color: #000;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #2d303e;
+                color: #eee;
+            }
+
+            .logo {
+                color: #acacbe;
+            }
+
+            .explanation a {
+                color: #fff;
+            }
+        }
+    </style>
+<meta http-equiv="refresh" content="360"></head>
+<body>
+<div class="container">
+    <div class="logo">
+        <img class="scale-appear"
+             src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHZlcnNpb249IjEuMiIgYmFzZVByb2ZpbGU9InRpbnktcHMiIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTIwIDEyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+TElOVVggRE8gTG9nbzwvdGl0bGU+PGNsaXBQYXRoIGlkPSJhIj48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NyIvPjwvY2xpcFBhdGg+PGNpcmNsZSBmaWxsPSIjZjBmMGYwIiBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiLz48cmVjdCBmaWxsPSIjMWMxYzFlIiBjbGlwLXBhdGg9InVybCgjYSkiIHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIzMCIvPjxyZWN0IGZpbGw9IiNmMGYwZjAiIGNsaXAtcGF0aD0idXJsKCNhKSIgeD0iMTAiIHk9IjQwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjQwIi8+PHJlY3QgZmlsbD0iI2ZmYjAwMyIgY2xpcC1wYXRoPSJ1cmwoI2EpIiB4PSIxMCIgeT0iODAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMzAiLz48L3N2Zz4="/>
+    </div>
+	<div class="main-wrapper" role="main"><div class="main-content"><noscript><div class="h2"><span id="challenge-error-text">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script>(function(){window._cf_chl_opt = {cFPWv: 'b',cH: '4PEsFvVxbkXPVyGkuQFulL8L.iHjv_1.ZmKOSP9gO08-1796224207-1.2.1.1-uAa6d9H9PCWjPEfxI3YcHTugCnk5pBNTL9wcDtocHbMI3OU0fKqBXhOUyvb0gcQU',cITimeS: '1796224207',cRay: 'a63b41b31e24b36e',cTplC:1,cTplO:0,cTplV:5,cType: 'managed',cUPMDTk:"/t/topic/3204066?__cf_chl_tk=rUlJdaQooOY2FXj8OswS4tK4DoVE5QNEmN242rCVXNI-1796224207-1.0.1.1-lN3C.hEf_dRcKzYlcgVGpAvbZXDy9xJHyBgHKPVY5UE",cvId: '3',cZone: 'linux.do',fa:"/t/topic/3204066?__cf_chl_f_tk=rUlJdaQooOY2FXj8OswS4tK4DoVE5QNEmN242rCVXNI-1796224207-1.0.1.1-lN3C.hEf_dRcKzYlcgVGpAvbZXDy9xJHyBgHKPVY5UE",md: 'Oj7GxbXIr_eRU1LBzvlBLZ7tH8KXZ2UM8NBuKj3c_us-1796224207-1.2.1.1-IEqrQELOYtVcEucmAKSj4S9bIfOb7JOjl9E86MzVhmKdzac1ZteblpuHZzYEGqjjciCIZUfzEXspAesD_zfBveDlevkNKz5elGahNQz5JkK8k25cpXGC8hLM1BDhiVfweOtKDgkMuV5vlOG0ST9LfozQRqLaHSfEioOZrP1KRvnqoKVMvS79RwmvxeWNGWBjCIx7D8w2qnANakuo_PsaOnnVDlhapdpIFJ0oFf0naXnpS22LEjOw__aSMqyD0bGFXmJJ5gqj8wA_izSPnmsZbzKO7suG9qAdY9ixzoJD9NhviomB1SqAGZEscXMx61Jg0DT.yxOmNsz0vCa2Vhc6uRKaIT5u2mz2hUWmh9iK_mAwoz66.zAAaGvzXqlW7BlOyjfw_DsHRLtDeXYA9_CxMpTvrTReVElWCe_BkAdr8Oe60QAkbEtwMMovmusWdT0bi9ryEXHDKzV15gT6eYQDrmff18kvYkk74aCpzlmRwVoIFGYPq2OrhzQZtu6qw4DIQmL09B7JOHoQ_rxKMs7zUIWyN4v0qmHitp_UWFp2OUQTsknQ.nlbh5hIc7WgeNvEWCwoy1jXfte9WlbHu4EXxGGvyljMcORYW66RfC8_SJal9MR9PCZbG6J2i5kr3vrmh1ITDRBxGF5YonMHF0TDYiAOXLxd.IIScTUa9pS9Ul5EjjXGjDT1U1kxgVzQ7pB2_EOlk2DRk.gcHePN78u5y1vmmqqNbDdpa9TeLYNCVut.cYzOmu6IZytlYu.hQO9Zvi3HJYDVVfdprg4YITbIKgoL59BJdhnGK6BKLjTNhjw2OydkJQOWAIkUJlx0Y4JMfuxX6KTeFopojuTO5iRtQmigpr9AUyFykz8ROnii5GaEugQ8FmPBeA4VM31n32uzgH3TU4QV6QeSc.OUehYiFKubh2JU1PIFa8k4uiV4LS4CkTE0UGXX9fiLjgp_mvOddznuab3hJpXoSvhHigRTzWnfXI8BCzEp0e9ujKhjkQtYCUsdQ_60dFx5pynG4AUa57f1kjfLLPcRAG7yyT2SkxkPaNWljia5bE2cOv0fSTvcicptEYjHUxZvZ8lW5pKt',mdrd: '5jp7osTsscGQqO8CIbz.xVOVKdiJI4j9XsyOPzrfeSk-1796224207-1.2.1.1-z8UiOq9BQeTEWv1YrFzruCUImd8okdd8bBzfDqrnIRRgaw4mSjGXmzD2oCe5f4yGkgLLBaTEGnpSbKsnb3ZLLdNWO.m4JeKkO6xv2rZlCAP1GRqOfVWNKVNdROLInCrPHxeVVQcdQ7Rmqies1pktSrOzkSUUsxgc4AtW.akDJXeAf92lRf1SuMqRm9F75e63yT9kcug2vQO818FgnQc.tHVCfR75wnjEfL637Y0o.V09KOvzfjAgyBi4exDezf_kLiRA9SNyuRqethaRQkLO0U1NRPWGq.tbX_1Zgszf2wEF.w2i5AT93Kz_RdHYF5ZI',};var a = document.createElement('script');a.src = '/cdn-cgi/challenge-platform/h/b/orchestrate/chl_page/v1?ray=a63b41b31e24b36e';window._cf_chl_opt.cOgUHash = location.hash === '' && location.href.indexOf('#') !== -1 ? '#' : location.hash;window._cf_chl_opt.cOgUQuery = location.search === '' && location.href.slice(0, location.href.length - window._cf_chl_opt.cOgUHash.length).indexOf('?') !== -1 ? '?' : location.search;if (window.history && window.history.replaceState) {var ogU = location.pathname + window._cf_chl_opt.cOgUQuery + window._cf_chl_opt.cOgUHash;history.replaceState(null, null,"/t/topic/3204066?__cf_chl_rt_tk=rUlJdaQooOY2FXj8OswS4tK4DoVE5QNEmN242rCVXNI-1796224207-1.0.1.1-lN3C.hEf_dRcKzYlcgVGpAvbZXDy9xJHyBgHKPVY5UE"+ window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null, null, ogU);}}document.getElementsByTagName('head')[0].appendChild(a);}());</script>
+</div>
+</body>
+</html>
+

@@ -1,0 +1,663 @@
+<!DOCTYPE html><html lang="en"><head><script>(function(w,i,g){w[g]=w[g]||[];if(typeof w[g].push=='function')w[g].push(i)})
+(window,'GTM-5QTMJPDV','google_tags_first_party');</script><script>(function(w,d,s,l){w[l]=w[l]||[];(function(){w[l].push(arguments);})('set', 'developer_id.dY2E1Nz', true);
+		var f=d.getElementsByTagName(s)[0],
+		j=d.createElement(s);j.async=true;j.src='/fs72/';
+		f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><!-- Credentials leave the URL before consent, tags, attribution or page scripts.
+         Values required by sign-in stay in memory until their consumer takes them;
+         only the public PKCE challenge uses its existing tab-scoped storage. --><script data-credential-bootstrap>
+      (function () {
+        try {
+          var url = new URL(location.href);
+          var hash = new URLSearchParams(url.hash.slice(1));
+          var auth = new URLSearchParams();
+          var changed = false;
+          var hashChanged = false;
+          var names = ['token', 'link', 'refresh_token', 'access_token', 'handoff', 'claimchallenge'];
+          var values = {};
+          [url.searchParams, hash].forEach(function (params, index) {
+            Array.from(params.keys()).forEach(function (key) {
+              var name = key.toLowerCase();
+              if (names.indexOf(name) === -1) return;
+              values[name] = (values[name] || []).concat(params.getAll(key));
+              params.delete(key);
+              changed = true;
+              if (index === 1) hashChanged = true;
+            });
+          });
+          ['link', 'handoff', 'refresh_token'].forEach(function (name) {
+            var found = values[name] || [];
+            var pattern = name === 'refresh_token' ? /^[A-Za-z0-9._~-]{1,4096}$/ : /^[a-f0-9]{64}$/;
+            if (found.length === 1 && pattern.test(found[0])) auth.set(name, found[0]);
+          });
+          /* new_account is an OAuth-fragment flag. A query copy is stripped and ignored. */
+          var created = [];
+          Array.from(hash.keys()).forEach(function (key) {
+            if (key.toLowerCase() !== 'new_account') return;
+            created = created.concat(hash.getAll(key));
+            hash.delete(key);
+            changed = true;
+            hashChanged = true;
+          });
+          Array.from(url.searchParams.keys()).forEach(function (key) {
+            if (key.toLowerCase() !== 'new_account') return;
+            url.searchParams.delete(key);
+            changed = true;
+          });
+          if (created.length === 1 && created[0] === '1') auth.set('new_account', '1');
+          if (auth.size) window.__automaterAuthFragment = '#' + auth.toString();
+          if (values.claimchallenge) {
+            var claims = values.claimchallenge;
+            var challenge = claims.length === 1 && /^[A-Za-z0-9_-]{43}$/.test(claims[0]) ? claims[0] : null;
+            window.__automaterClaimChallenge = challenge;
+            try {
+              if (challenge) sessionStorage.setItem('automater-upgrade-claim-challenge', challenge);
+              else sessionStorage.removeItem('automater-upgrade-claim-challenge');
+            } catch (_) {}
+          }
+          if (hashChanged) url.hash = hash.toString();
+          if (changed) history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+        } catch (_) {
+          // A failed cleanup must never enable this document's tag loader.
+          window.__automaterCredentialCleanupFailed = true;
+        }
+      })();
+    </script><!-- Host-only hints (UGC ruling, Russ 2026-10-22): automater_signed_in,
+     automater_pro, automater_admin and the referral cookies live on THIS
+     host only — a .automater.ai cookie reaches every user app on
+     *.space.automater.ai. An old shared-domain copy is expired and, when no
+     host-only copy exists, moved onto this host. The account app hands the
+     hints over as #automater_hints=s1p0a1 on its links here; they are
+     stored before anything reads them and the fragment leaves the address
+     bar. Rules and tests: src/lib/hint-cookies.ts. --><script>
+  (function () {
+    try {
+      var scope = '; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+      var has = function (name) { return new RegExp('(?:^|; )' + name + '=').test(document.cookie); };
+      if (/(^|\.)automater\.ai$/.test(location.hostname)) {
+        ['automater_signed_in', 'automater_pro', 'automater_admin', 'automater_ref', 'automater_ref_attribution'].forEach(function (name) {
+          var old = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+          if (!old) return;
+          document.cookie = name + '=; Domain=.automater.ai; Path=/; Max-Age=0; Secure';
+          if (old[1] && !has(name)) document.cookie = name + '=' + old[1] + '; Max-Age=2592000' + scope;
+        });
+      }
+      var hints = /^#automater_hints=((?:[spa][01]){1,3})$/.exec(location.hash);
+      if (hints) {
+        var names = { s: 'automater_signed_in', p: 'automater_pro', a: 'automater_admin' };
+        hints[1].replace(/([spa])([01])/g, function (_, key, on) {
+          document.cookie = names[key] + (on === '1' ? '=1; Max-Age=2592000' : '=; Max-Age=0') + scope;
+          return '';
+        });
+        history.replaceState(history.state, '', location.pathname + location.search);
+      }
+    } catch (e) {}
+  })();
+</script><!-- Consent Mode v2 defaults (2026-09-19). Must stay ABOVE the GTM bootstrap:
+         Analytics and the three ad signals use Google's regional defaults. Customer
+         matching starts denied in opt-in regions and granted elsewhere. Essentials only,
+         Global Privacy Control or conflicting saved consent choices deny matching.
+         CookieConsent.astro records a new choice. --><script>
+      (function () {
+        var regions = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','GB','CH','IS','LI','NO'];
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.gtag = window.gtag || gtag;
+        gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', region: regions });
+        gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+        var cookies = document.cookie;
+        var match = cookies.match(/(?:^|; )automater_consent=(all|essential)(?:;|$)/);
+        var choice = match ? match[1] : null;
+        var gpc = navigator.globalPrivacyControl === true;
+        /* "Essentials only" and Global Privacy Control refuse the three ad signals
+           and leave analytics at the regional default: off in EEA/UK/CH, on
+           elsewhere (Russ, 2026-09-25). The banner copy says the same. */
+        if (choice || gpc) {
+          var ads = choice === 'all' && !gpc ? 'granted' : 'denied';
+          // Keep the existing choice for analytics and ads, but require every consent cookie to agree for matching.
+          var adUserData = ads === 'granted' && cookies.split(';').every(function (entry) {
+            var cookie = entry.trimStart();
+            return !cookie.startsWith('automater_consent=') || cookie === 'automater_consent=all';
+          }) ? 'granted' : 'denied';
+          var update = { ad_storage: ads, ad_user_data: adUserData, ad_personalization: ads };
+          if (choice === 'all') update.analytics_storage = 'granted';
+          gtag('consent', 'update', update);
+        }
+        /* Owner exclusion (2026-09-20, Russ): the container never loads — no GA4,
+           no Signals, no Clarity — when the superadmin hint cookie (host-only,
+           handed over by the account app) is present, when ?notrack=1 was visited once (kept
+           a year on .automater.ai; ?notrack=0 clears), or off the production
+           domain (dev servers). One cookie domain covers every subdomain. */
+        var prod = /(^|\.)automater\.ai$/.test(location.hostname);
+        var notrack = /[?&]notrack=([01])(?:&|$)/.exec(location.search);
+        if (notrack) document.cookie = 'automater_notrack=' + (notrack[1] === '1' ? '1; Max-Age=31536000' : '; Max-Age=0') + '; Path=/; SameSite=Lax' + (prod ? '; Domain=.automater.ai; Secure' : '');
+        var track = prod && !window.__automaterCredentialCleanupFailed && !/(?:^|; )(automater_admin=1|automater_notrack=1|automater_internal=1)(?:;|$)/.test(document.cookie);
+        /* Cloudflare's tag gateway injects its own async copy of the container at
+           the top of the head on browser navigations, outside the loader gate
+           below (consent audit F4, 2026-10-08). An untracked page therefore also
+           denies every signal here, before that copy can run: the ad pixels and
+           Clarity obey Consent Mode even where nothing else stops them. */
+        if (document.documentElement?.dataset?.design === 'showcase') track = false;
+        if (!track) gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+        window.automaterConsent = { regions: regions, choice: choice, track: track };
+      })();
+    </script><!-- This is the application's sole GTM bootstrap. An already injected/loaded
+         copy is adopted without a second gtm.start or request. Cloudflare must
+         have automatic injection disabled before production ownership is complete:
+         source code cannot order a tag prepended by the edge ahead of this head. --><script data-tag-bootstrap>
+      (function () {
+        var id = 'GTM-5QTMJPDV';
+        // Restored documents must never present the previous navigation's marker.
+        var clearMicrosoftReady = function () {
+          document.documentElement.removeAttribute('data-automater-microsoft-gtm-ready');
+        };
+        clearMicrosoftReady();
+        window.addEventListener('pagehide', clearMicrosoftReady);
+        window.addEventListener('pageshow', function (event) {
+          if (event.persisted) clearMicrosoftReady();
+        });
+        if (window.top !== window.self || !window.automaterConsent.track || window.__automaterTagBootstrap) return;
+        window.__automaterTagBootstrap = true;
+        if (window.google_tag_manager && window.google_tag_manager[id]) return;
+        var existing = Array.from(document.scripts).some(function (script) {
+          if (!script.src) return false;
+          try {
+            var url = new URL(script.src, location.href);
+            return /(?:^|\/)gtm\.js$/.test(url.pathname) && url.searchParams.get('id') === id;
+          } catch (_) { return false; }
+        });
+        if (existing) return;
+        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = '/fs72/gtm.js?id=' + id;
+        document.head.appendChild(script);
+      })();
+    </script><meta name="description" content="Codex usage limits tightened after the GPT-6.2 billing fix. Re-measure your week with /status and /usage, then set model, effort and speed for each task."><meta name="theme-color" content="#070b10"><meta property="og:type" content="article"><meta property="article:published_time" content="2026-11-27T00:00:00.000Z"><meta property="article:modified_time" content="2026-11-27T00:00:00.000Z"><meta name="author" content="Russell Winslow"><meta property="article:author" content="https://alienlab.io/"><link rel="author" href="https://alienlab.io/"><meta property="og:site_name" content="Automater"><meta property="og:locale" content="en_US"><meta property="og:title" content="Codex Usage Limits After the GPT-6.2 Fix: Re-Baseline | Automater Intel"><meta property="og:description" content="Codex usage limits tightened after the GPT-6.2 billing fix. Re-measure your week with /status and /usage, then set model, effort and speed for each task."><meta property="og:url" content="https://automater.ai/intel/codex-usage-limits-gpt-6-2-rebaseline/"><meta property="og:image" content="https://app-objects.automater.ai/newsroom/80eb203d9fd3b9106ba3aa862a2daeee28558bc69ef2a1d4ab15e74f4a936771.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="Hero for codex usage limits: three channel strips for task:refactor-api-01, task:test-triage-02 and task:docs-edit-03, each listing model, reasoning and speed with a weekly budget meter, under corrected-meter chips for GPT-6.2 Astra x1.4, GPT-6.2 Sol x1.25 and other models x1.0."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@automater_ai"><meta name="twitter:title" content="Codex Usage Limits After the GPT-6.2 Fix: Re-Baseline | Automater Intel"><meta name="twitter:description" content="Codex usage limits tightened after the GPT-6.2 billing fix. Re-measure your week with /status and /usage, then set model, effort and speed for each task."><meta name="twitter:image" content="https://app-objects.automater.ai/newsroom/80eb203d9fd3b9106ba3aa862a2daeee28558bc69ef2a1d4ab15e74f4a936771.png"><meta name="twitter:image:alt" content="Hero for codex usage limits: three channel strips for task:refactor-api-01, task:test-triage-02 and task:docs-edit-03, each listing model, reasoning and speed with a weekly budget meter, under corrected-meter chips for GPT-6.2 Astra x1.4, GPT-6.2 Sol x1.25 and other models x1.0."><meta name="robots" content="max-image-preview:large"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/automater-logo.png"><link rel="canonical" href="https://automater.ai/intel/codex-usage-limits-gpt-6-2-rebaseline/"><link rel="alternate" type="application/rss+xml" title="Automater Intel" href="/intel/feed.xml"><!-- Archivo is font-display: optional (global.css): a face that is not in
+         hand at first paint leaves the whole visit on the system fallback. So
+         every page preloads it here (2026-10-24: the homepage lost its own
+         preload when the beta page became /, and the header fell back to Segoe UI). --><link rel="preload" href="/fonts/archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Codex Usage Limits After the GPT-6.2 Billing Fix: Re-Baseline Your Week and Stretch Your Allowance","@id":"https://automater.ai/intel/codex-usage-limits-gpt-6-2-rebaseline/#article","url":"https://automater.ai/intel/codex-usage-limits-gpt-6-2-rebaseline/","inLanguage":"en-US","isAccessibleForFree":true,"description":"Codex usage limits tightened after the GPT-6.2 billing fix. Re-measure your week with /status and /usage, then set model, effort and speed for each task.","datePublished":"2026-11-27T00:00:00.000Z","dateModified":"2026-11-27T00:00:00.000Z","author":{"@type":"Person","name":"Russell Winslow","url":"https://alienlab.io/","image":"https://automater.ai/_astro/russell-winslow.CWdhfD0_.jpg"},"publisher":{"@type":"Organization","name":"Automater","logo":{"@type":"ImageObject","url":"https://automater.ai/automater-logo.png"}},"mainEntityOfPage":"https://automater.ai/intel/codex-usage-limits-gpt-6-2-rebaseline/","image":["https://app-objects.automater.ai/newsroom/80eb203d9fd3b9106ba3aa862a2daeee28558bc69ef2a1d4ab15e74f4a936771.png","https://app-objects.automater.ai/newsroom/48e8a52025cd384ae1cc4413ec28a7b094c7d129ebd014568b213631144abc59.png","https://app-objects.automater.ai/newsroom/fc2fbf88e7100a85d3484c4399c676d70445f608f51272dfb873f6712f4415a6.png","https://app-objects.automater.ai/newsroom/b80c4cbfbf6c3b450f9e202f08b5842da4ce10e9c18878a2121fade920c70008.png","https://app-objects.automater.ai/newsroom/44aa8739e06c8425b675c43a29e708d31439b3e77f0d8bf23f3c3a074fd2695a.png"],"articleSection":"Tools & Reviews","keywords":"codex, usage-limits, gpt-6-2, reasoning-effort, config-toml, cost-ops, troubleshooting","wordCount":3942}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Intel","item":"https://automater.ai/intel/"},{"@type":"ListItem","position":2,"name":"Codex Usage Limits After the GPT-6.2 Billing Fix: Re-Baseline Your Week and Stretch Your Allowance","item":"https://automater.ai/intel/codex-usage-limits-gpt-6-2-rebaseline/"}]}</script><title>Codex Usage Limits After the GPT-6.2 Fix: Re-Baseline | Automater Intel</title><script>
+      document.documentElement.classList.add('has-js');
+      if (window.top !== window.self || new URLSearchParams(window.location.search).get('embed') === '1') document.documentElement.classList.add('is-embedded');
+      /* Dark is the site's default; only a light choice made with the footer
+         toggle is honoured, and only under the versioned key (2026-09-19,
+         Russ: "make sure the default site view is dark mode" — the light
+         theme was a day old, so every browser opens dark once more; the
+         toggle persists from here on). */
+      try { localStorage.removeItem('automater-theme'); if (localStorage.getItem('automater-theme:2') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+      /* The owner's parallax pick (the footer's Parallax switch, superadmin
+         only, 2026-09-19): `automater_parallax=classic` runs the ground grid
+         the classic way; absent is the shipped default (global.css). */
+      try { if (/(?:^|;\s*)automater_parallax=classic(?:;|$)/.test(document.cookie)) document.documentElement.dataset.parallax = 'classic'; } catch {}
+      /* The owner's footer Cards switch uses this before first paint. A saved
+         full-size choice only applies with the superadmin hint cookie. */
+      try { if (/(?:^|;\s*)automater_admin=1(?:;|$)/.test(document.cookie) && /(?:^|;\s*)automater_cards=full(?:;|$)/.test(document.cookie)) document.documentElement.dataset.cards = 'full'; } catch {}
+    </script><link rel="stylesheet" href="/_astro/SiteLayout.DpJJXOm0.css"><link rel="stylesheet" href="/_astro/IntelCard.BSIx2SS9.css"><link rel="stylesheet" href="/_astro/IntelClosingBanner.BhFcDV7S.css"><link rel="stylesheet" href="/_astro/IntelShare.BAoJp_Gu.css"><link rel="stylesheet" href="/_astro/IntelNewsletter.C8F1DDzY.css"><link rel="stylesheet" href="/_astro/CloseBand.Jh-ucZ-C.css"><link rel="stylesheet" href="/_astro/SendLink.D5QjeeL8.css"><link rel="stylesheet" href="/_astro/IntelArticlePage.BzgNJeV_.css"></head><body data-api-base="https://api.automater.ai"><div class="site-light" data-site-light aria-hidden="true"></div><!-- Tracking requires the synchronous scrub/consent gate; no noscript
+         iframe can bypass it when JavaScript is unavailable. --><div id="automater-consent" hidden role="region" aria-label="Cookie consent" data-astro-cid-kror3uvh><p data-astro-cid-kror3uvh>We use cookies to measure how the site is used and how our ads perform (Google Analytics and Ads, Microsoft Clarity, and the Meta, OpenAI and X ad pixels). &ldquo;Essentials only&rdquo; turns off advertising cookies everywhere, and analytics too in the EEA, UK and Switzerland. <a href="/privacy" data-astro-cid-kror3uvh>Privacy Policy</a></p><div data-astro-cid-kror3uvh><button type="button" data-consent="essential" data-astro-cid-kror3uvh>Essentials only</button><button type="button" data-consent="all" data-astro-cid-kror3uvh>Accept all</button></div></div><script>
+  (function () {
+    var el = document.getElementById('automater-consent');
+    var consent = window.automaterConsent;
+    if (!el || !consent) return;
+    var host = location.hostname;
+    var shared = host === 'automater.ai' || host.endsWith('.automater.ai');
+    function choose(value) {
+      document.cookie = 'automater_consent=' + value + '; Path=/; Max-Age=31536000; SameSite=Lax' + (shared ? '; Domain=.automater.ai; Secure' : '');
+      var all = value === 'all';
+      var ads = all && navigator.globalPrivacyControl !== true ? 'granted' : 'denied';
+      var update = { ad_storage: ads, ad_user_data: ads, ad_personalization: ads };
+      /* "Essentials only" leaves analytics at the regional default, as the head
+         replay does on later pages; only a switch away from "Accept all" has a
+         grant on this page to take back. ponytail: no region lookup here, so
+         that switch turns analytics off everywhere until the next page. */
+      if (all) update.analytics_storage = 'granted';
+      else if (consent.choice === 'all') update.analytics_storage = 'denied';
+      /* An untracked page (the owner, ?notrack=1, a dev host) keeps the full
+         denial the head pushed: the cookie still records the choice, but
+         nothing is granted here. */
+      if (consent.track !== false) {
+        gtag('consent', 'update', update);
+        /* Same page, not the next one (consent audit F11): GTM re-fires tags on
+           this event, and the queue stub holds Clarity's consent call until the
+           recorder loads and replays it. */
+        dataLayer.push({ event: 'automater_consent_update', automater_consent: value });
+        window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+        if (all) window.clarity('consent'); else window.clarity('consent', false);
+      }
+      consent.choice = value;
+      el.hidden = true;
+    }
+    el.addEventListener('click', function (event) {
+      var button = event.target.closest('[data-consent]');
+      if (button) choose(button.getAttribute('data-consent'));
+    });
+    document.addEventListener('click', function (event) {
+      if (event.target.closest('[data-cookie-settings]')) el.hidden = false;
+    });
+    consent.open = function () { el.hidden = false; };
+    if (consent.choice || !consent.track || window.top !== window.self) return;
+    fetch('/cdn-cgi/trace').then(function (r) { return r.ok ? r.text() : ''; }).then(function (text) {
+      var loc = /^loc=([A-Z]{2})$/m.exec(text);
+      if (loc && consent.regions.indexOf(loc[1]) !== -1) el.hidden = false;
+    }).catch(function () {});
+  })();
+</script><a class="skip-link" href="#content">Skip to content</a><header class="site-header" data-placement="top" data-astro-cid-fzpbxy5g><div class="shell nav-shell" data-astro-cid-fzpbxy5g><div class="home" data-astro-cid-fzpbxy5g><a class="home-link" href="/#top" data-astro-cid-fzpbxy5g><span class="brand-mark" aria-label="Automater" data-astro-cid-77qc4tpx><span class="mark" data-astro-cid-77qc4tpx><img src="/automater-logo-120.webp" alt="" width="40" height="40" decoding="async" data-astro-cid-77qc4tpx><span class="orbit" aria-hidden="true" data-orbit data-astro-cid-77qc4tpx><span class="orbit__lap" data-astro-cid-77qc4tpx><i class="orbit__streak" data-astro-cid-77qc4tpx></i><i class="orbit__dot" data-astro-cid-77qc4tpx></i></span></span></span><strong data-astro-cid-77qc4tpx>Automater</strong></span><script type="module">var e=matchMedia(`(prefers-reduced-motion: reduce)`).matches&&!document.documentElement.hasAttribute(`data-motion-forced`),t=Array.from(document.querySelectorAll(`[data-orbit]`));if(t.length&&!e){let e=227,n=window.scrollY,r=0,i=!0,a=e=>{for(let n of t)n.style.transform=`rotate(${e}deg)`};window.addEventListener(`scroll`,()=>{let o=window.scrollY;if(o!==n){i=o>n,e+=(o-n)/900*360,n=o;for(let e of t)e.removeAttribute(`data-settling`);a(e),window.clearTimeout(r),r=window.setTimeout(()=>{let n=(e-227)/360;e=(i?Math.ceil(n):Math.floor(n))*360+227;for(let e of t)e.setAttribute(`data-settling`,``);a(e)},180)}},{passive:!0})}</script></a><span class="switch-wrap" data-word="switch" data-chip-default="on" data-astro-cid-fzpbxy5g><button class="switch" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lite-navigation-switch" data-menu-trigger="switch" data-astro-cid-fzpbxy5g><span class="switch-label" data-astro-cid-fzpbxy5g>Lite</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="M2.5 4.5 6 8l3.5-3.5" data-astro-cid-fzpbxy5g></path></svg></button><div class="panel panel--small panel--switch" id="lite-navigation-switch" data-menu-panel="switch" hidden data-astro-cid-fzpbxy5g><ul class="rows" data-astro-cid-fzpbxy5g><li data-astro-cid-fzpbxy5g><a class="row row--switch" href="/features/dictation/" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>Mini<i class="tag tag--green" data-astro-cid-fzpbxy5g>Free</i></b></a></li><li data-astro-cid-fzpbxy5g><a class="row row--switch is-current" href="/" aria-current="page" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>Lite<i class="tag tag--green" data-astro-cid-fzpbxy5g>Free</i></b><svg class="cur" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="m3.5 8.5 3 3 6-7" data-astro-cid-fzpbxy5g></path></svg></a></li><li data-astro-cid-fzpbxy5g><a class="row row--switch" href="/desktop" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>Desktop<i class="tag tag--amber" data-astro-cid-fzpbxy5g>Beta</i></b></a></li><li data-astro-cid-fzpbxy5g><a class="row row--switch" href="/lite/mobile-beta/" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>Mobile<i class="tag tag--amber" data-astro-cid-fzpbxy5g>Beta</i></b></a></li><li data-astro-cid-fzpbxy5g><a class="row row--switch" href="/#pro" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>Go PRO</b></a></li><li data-admin-only hidden data-astro-cid-fzpbxy5g><a class="row row--switch row--admin" href="https://admin.automater.ai/" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>Desktop backend</b></a></li></ul></div></span></div><button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="lite-navigation" aria-expanded="false" data-nav-toggle data-astro-cid-fzpbxy5g><span data-astro-cid-fzpbxy5g></span><span data-astro-cid-fzpbxy5g></span><span data-astro-cid-fzpbxy5g></span></button><nav id="lite-navigation" aria-label="Main navigation" data-lite-navigation data-astro-cid-fzpbxy5g><div class="word" data-word="product" data-astro-cid-fzpbxy5g><button class="word-trigger" type="button" aria-expanded="false" aria-controls="lite-navigation-product" data-menu-trigger="product" data-astro-cid-fzpbxy5g>Product<svg class="chev" viewBox="0 0 12 12" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="M2.5 4.5 6 8l3.5-3.5" data-astro-cid-fzpbxy5g></path></svg></button><div class="panel panel--small panel--product" id="lite-navigation-product" data-menu-panel="product" hidden data-astro-cid-fzpbxy5g><div class="product-menu-head" data-astro-cid-fzpbxy5g><p class="k" data-astro-cid-fzpbxy5g>Automater Lite</p><a class="product-pro" href="/#pro" data-astro-cid-fzpbxy5g>Go PRO</a></div><ul class="rows" data-astro-cid-fzpbxy5g><li data-astro-cid-fzpbxy5g><a class="row" href="/#panel" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>Free panel</b><span data-astro-cid-fzpbxy5g>Activity, session search and usage in one panel.</span></a></li><li data-astro-cid-fzpbxy5g><a class="row" href="/#lite" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>Agent activity</b><span data-astro-cid-fzpbxy5g>Stop hunting through terminals and desktop apps.</span></a></li><li data-astro-cid-fzpbxy5g><a class="row" href="/#voice" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>Voice</b><span data-astro-cid-fzpbxy5g>Say the prompt. Lite types it. Local dictation, free.</span></a></li><li data-astro-cid-fzpbxy5g><a class="row" href="/#works" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>Compatibility</b><span data-astro-cid-fzpbxy5g>Check the 41 supported AI apps and CLIs.</span></a></li><li data-astro-cid-fzpbxy5g><a class="row" href="/#how" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>How it works</b><span data-astro-cid-fzpbxy5g>Install it. It finds your sessions. They stay on your machine.</span></a></li><li data-astro-cid-fzpbxy5g><a class="row" href="/#pricing" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>Pricing</b><span data-astro-cid-fzpbxy5g>Start free. Go PRO when you need the controls.</span></a></li><li data-astro-cid-fzpbxy5g><a class="row" href="/#faq" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>FAQ</b><span data-astro-cid-fzpbxy5g>Questions people ask.</span></a></li></ul><div class="foot foot--products" aria-label="Explore Automater products" data-astro-cid-fzpbxy5g><span class="foot-k" data-astro-cid-fzpbxy5g>Products</span><a class="chip product-mini" href="/features/dictation/" data-astro-cid-fzpbxy5g>Mini</a><a class="chip product-lite" href="/" aria-current="page" data-astro-cid-fzpbxy5g>Lite</a><a class="chip product-desktop" href="/desktop" data-astro-cid-fzpbxy5g>Desktop<i class="tag tag--amber" data-astro-cid-fzpbxy5g>Beta</i></a><a class="chip product-mobile" href="/lite/mobile-beta/" data-astro-cid-fzpbxy5g>Mobile<i class="tag tag--amber" data-astro-cid-fzpbxy5g>Beta</i></a></div></div></div><div class="word word--wide" data-word="resources" data-astro-cid-fzpbxy5g><button class="word-trigger" type="button" aria-expanded="false" aria-controls="lite-navigation-resources" data-menu-trigger="resources" data-astro-cid-fzpbxy5g>Resources<svg class="chev" viewBox="0 0 12 12" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="M2.5 4.5 6 8l3.5-3.5" data-astro-cid-fzpbxy5g></path></svg></button><div class="panel panel--wide" id="lite-navigation-resources" data-menu-panel="resources" hidden data-astro-cid-fzpbxy5g><div class="mega" data-astro-cid-fzpbxy5g><div class="col col--raised" data-astro-cid-fzpbxy5g><p class="k" data-astro-cid-fzpbxy5g>Newsroom<em data-astro-cid-fzpbxy5g>465 stories</em></p><ul class="rows" data-astro-cid-fzpbxy5g><li data-astro-cid-fzpbxy5g><a class="row" href="/news/" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>All stories</b><span data-astro-cid-fzpbxy5g>Every story, as it lands.</span></a></li></ul><a class="story" href="/news/varlock-joins-cloudflare-env-schema-coding-agents/" data-astro-cid-fzpbxy5g><span class="story-art" data-astro-cid-fzpbxy5g><img src="https://app-objects.automater.ai/newsroom/599d8fe771c39e457dbe9221998f74fdd0f56b535409a67e8d2c7c0932f0a386.svg" data-theme-art="light" alt="" width="1200" height="630" loading="lazy" decoding="async" data-astro-cid-fzpbxy5g><img src="https://app-objects.automater.ai/newsroom/4b4389dfa94a05a289bca0e88157740a959706ab4564ada0e07adbb2d6788bcb.svg" data-theme-art="dark" alt="" width="1200" height="630" loading="lazy" decoding="async" data-astro-cid-fzpbxy5g></span><span class="story-copy" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>Varlock joins Cloudflare and will stay open source and vendor-neutral</b><time datetime="2026-12-02T14:45:06.904Z" data-astro-cid-fzpbxy5g>Dec 2</time></span></a><a class="story" href="/news/openembed-multimodal-search-weights-post-training-data/" data-astro-cid-fzpbxy5g><span class="story-art" data-astro-cid-fzpbxy5g><img src="https://app-objects.automater.ai/newsroom/bec594b0f11eae00c364171189a5e7d01f841b5ffbe6036eed9c74318dcdbec6.svg" data-theme-art="light" alt="" width="1200" height="630" loading="lazy" decoding="async" data-astro-cid-fzpbxy5g><img src="https://app-objects.automater.ai/newsroom/8c096fc83f4f7e1d25755625338ebd2aa2f39f51e5cef4924d63055efb7b6d4b.svg" data-theme-art="dark" alt="" width="1200" height="630" loading="lazy" decoding="async" data-astro-cid-fzpbxy5g></span><span class="story-copy" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>OpenEmbed releases four multimodal search models and their post-training recipes</b><time datetime="2026-12-02T13:44:28.498Z" data-astro-cid-fzpbxy5g>Dec 2</time></span></a><a class="story" href="/news/enterprisesim-postgresql-agent-benchmark-timeouts-concurrent-writes/" data-astro-cid-fzpbxy5g><span class="story-art" data-astro-cid-fzpbxy5g><img src="https://app-objects.automater.ai/newsroom/b3808c3a3cf33128e0130dae0a078ea03292b0979a3bd0e34774f62dbd62d1a0.svg" data-theme-art="light" alt="" width="1200" height="630" loading="lazy" decoding="async" data-astro-cid-fzpbxy5g><img src="https://app-objects.automater.ai/newsroom/e8c8beb11399a1ebbe92484c3ff9cc4745ccb7193af2e1de9500942a1a70303b.svg" data-theme-art="dark" alt="" width="1200" height="630" loading="lazy" decoding="async" data-astro-cid-fzpbxy5g></span><span class="story-copy" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>EnterpriseSim checks what AI agents actually commit to the database</b><time datetime="2026-12-02T11:43:21.156Z" data-astro-cid-fzpbxy5g>Dec 2</time></span></a><a class="story" href="/news/aws-strands-stash-agent-tool-results-local-files/" data-astro-cid-fzpbxy5g><span class="story-art" data-astro-cid-fzpbxy5g><img src="https://app-objects.automater.ai/newsroom/2c781a55126146b488ba984f5e6ba510898081e41d288bcb4eca2cae83a6d011.svg" data-theme-art="light" alt="" width="1200" height="630" loading="lazy" decoding="async" data-astro-cid-fzpbxy5g><img src="https://app-objects.automater.ai/newsroom/6d68c35326dd364e73cc2085e8335e996174e5264328f372000f580ae886740b.svg" data-theme-art="dark" alt="" width="1200" height="630" loading="lazy" decoding="async" data-astro-cid-fzpbxy5g></span><span class="story-copy" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>AWS releases Strands Stash to keep large agent tool results in local files</b><time datetime="2026-12-02T07:44:29.422Z" data-astro-cid-fzpbxy5g>Dec 2</time></span></a><a class="story" href="/news/codex-cli-0-173-0-mcp-connection-sharing-default-legacy-servers/" data-astro-cid-fzpbxy5g><span class="story-art" data-astro-cid-fzpbxy5g><img src="https://app-objects.automater.ai/newsroom/c8705ca9e409d1e47cb9dfedb9d9503a2dc3646aed77ccd056ae0ededf233a29.svg" data-theme-art="light" alt="" width="1200" height="630" loading="lazy" decoding="async" data-astro-cid-fzpbxy5g><img src="https://app-objects.automater.ai/newsroom/ad8897da86fb7b48ca8b26c25a955b6c25d0ffbfa97d7f56e0ce0b2a7f560925.svg" data-theme-art="dark" alt="" width="1200" height="630" loading="lazy" decoding="async" data-astro-cid-fzpbxy5g></span><span class="story-copy" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>Codex CLI 0.173.0 Shares MCP Connections by Default and Accepts Legacy Local Servers</b><time datetime="2026-12-02T04:44:45.639Z" data-astro-cid-fzpbxy5g>Dec 2</time></span></a><a class="feed" href="/news/feed.xml" data-astro-cid-fzpbxy5g>RSS feed</a></div><div class="col" data-astro-cid-fzpbxy5g><p class="k" data-astro-cid-fzpbxy5g>Library<em data-astro-cid-fzpbxy5g>396 articles</em></p><div class="cats" data-astro-cid-fzpbxy5g><a href="/intel/" data-astro-cid-fzpbxy5g>All articles<small data-astro-cid-fzpbxy5g>396</small></a><a href="/intel/cat/tools-and-reviews/" data-astro-cid-fzpbxy5g>Tools &amp; Reviews<small data-astro-cid-fzpbxy5g>143</small></a><a href="/intel/cat/playbooks/" data-astro-cid-fzpbxy5g>Playbooks<small data-astro-cid-fzpbxy5g>142</small></a><a href="/intel/cat/the-agent-stack/" data-astro-cid-fzpbxy5g>The Agent Stack<small data-astro-cid-fzpbxy5g>38</small></a><a href="/intel/cat/industry-analysis/" data-astro-cid-fzpbxy5g>Industry Analysis<small data-astro-cid-fzpbxy5g>19</small></a><a href="/intel/cat/agentic-foundations/" data-astro-cid-fzpbxy5g>Agentic Foundations<small data-astro-cid-fzpbxy5g>14</small></a><a href="/intel/cat/security/" data-astro-cid-fzpbxy5g>Security<small data-astro-cid-fzpbxy5g>8</small></a><a href="/intel/cat/product/" data-astro-cid-fzpbxy5g>Product<small data-astro-cid-fzpbxy5g>6</small></a></div><a class="newsletter" href="/intel/#newsletter" data-astro-cid-fzpbxy5g><span class="newsletter-words" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>Newsletter</b><span data-astro-cid-fzpbxy5g>The week in AI tooling, in your inbox.</span></span><span class="newsletter-cta" data-astro-cid-fzpbxy5g>Subscribe</span></a></div><div class="col" data-astro-cid-fzpbxy5g><p class="k" data-astro-cid-fzpbxy5g>Tools</p><ul class="rows" data-astro-cid-fzpbxy5g><li data-astro-cid-fzpbxy5g><a class="row" href="/resources/" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>Resources hub</b><span data-astro-cid-fzpbxy5g>Trackers, finders and the media kit, in one place.</span></a></li><li data-astro-cid-fzpbxy5g><a class="row" href="/resources/ai-tool-versions/" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>AI tool version tracker</b><span data-astro-cid-fzpbxy5g>The current build of every AI CLI and app we track.</span></a></li><li data-astro-cid-fzpbxy5g><a class="row" href="/resources/ai-logos/" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>AI logo finder<i class="tag tag--blue" data-astro-cid-fzpbxy5g>New</i></b><span data-astro-cid-fzpbxy5g>Every AI tool&#39;s mark, in SVG and PNG.</span></a></li><li data-astro-cid-fzpbxy5g><a class="row" href="/leaderboard/" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>Leaderboard</b><span data-astro-cid-fzpbxy5g>Opt-in rankings from Lite users&#39; sessions.</span></a></li><li data-astro-cid-fzpbxy5g><a class="row" href="/media/" data-astro-cid-fzpbxy5g><b data-astro-cid-fzpbxy5g>Media kit</b><span data-astro-cid-fzpbxy5g>Logos, screenshots and boilerplate for press.</span></a></li></ul></div><a class="feature" href="/intel/interactive-answer-surface-checklist/" data-astro-cid-fzpbxy5g><span class="kicker" data-astro-cid-fzpbxy5g><i data-astro-cid-fzpbxy5g></i>Featured guide</span><span class="feature-art" data-astro-cid-fzpbxy5g><img src="/intel/media/i9-11-hero-e857aac315a9.svg" data-theme-art="light" alt="" width="1200" height="675" loading="lazy" decoding="async" data-astro-cid-fzpbxy5g><img src="/intel/media/i9-11-hero-e857aac315a9-dark.svg" data-theme-art="dark" alt="" width="1200" height="675" loading="lazy" decoding="async" data-astro-cid-fzpbxy5g></span><b data-astro-cid-fzpbxy5g>GPT-6 Interactive Answers Can Carry a Submit Button: Keep an Answer-Surface UI Register</b><span class="more" data-astro-cid-fzpbxy5g>Read the guide</span></a></div><div class="foot foot--wide" data-astro-cid-fzpbxy5g><a href="/#faq" data-astro-cid-fzpbxy5g>FAQ</a><a href="/featured/" data-astro-cid-fzpbxy5g>Featured on</a><a href="/contact/" data-astro-cid-fzpbxy5g>Contact</a></div></div></div><a class="word-link" href="/leaderboard/" data-astro-cid-fzpbxy5g>Leaderboard</a><a class="word-link" href="/contact/" data-astro-cid-fzpbxy5g>Contact</a><div class="mobile-sheet" data-astro-cid-fzpbxy5g><button class="sheet-close" type="button" data-nav-close aria-label="Close navigation" data-astro-cid-fzpbxy5g><svg viewBox="0 0 20 20" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="m5 5 10 10M15 5 5 15" data-astro-cid-fzpbxy5g></path></svg></button><section class="sheet-group" aria-labelledby="lite-navigation-mobile-product" data-astro-cid-fzpbxy5g><h2 class="sheet-heading" id="lite-navigation-mobile-product" data-astro-cid-fzpbxy5g>Product</h2><ul class="sheet-rows" data-astro-cid-fzpbxy5g><li data-astro-cid-fzpbxy5g><a class="sheet-row" data-mobile-product href="/#panel" data-astro-cid-fzpbxy5g><span data-astro-cid-fzpbxy5g>Free panel</span><svg viewBox="0 0 12 12" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="m4.5 2.5 3.5 3.5-3.5 3.5" data-astro-cid-fzpbxy5g></path></svg></a></li><li data-astro-cid-fzpbxy5g><a class="sheet-row" data-mobile-product href="/#lite" data-astro-cid-fzpbxy5g><span data-astro-cid-fzpbxy5g>Agent activity</span><svg viewBox="0 0 12 12" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="m4.5 2.5 3.5 3.5-3.5 3.5" data-astro-cid-fzpbxy5g></path></svg></a></li><li data-astro-cid-fzpbxy5g><a class="sheet-row" data-mobile-product href="/#voice" data-astro-cid-fzpbxy5g><span data-astro-cid-fzpbxy5g>Voice</span><svg viewBox="0 0 12 12" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="m4.5 2.5 3.5 3.5-3.5 3.5" data-astro-cid-fzpbxy5g></path></svg></a></li><li data-astro-cid-fzpbxy5g><a class="sheet-row" data-mobile-product href="/#works" data-astro-cid-fzpbxy5g><span data-astro-cid-fzpbxy5g>Compatibility</span><svg viewBox="0 0 12 12" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="m4.5 2.5 3.5 3.5-3.5 3.5" data-astro-cid-fzpbxy5g></path></svg></a></li><li data-astro-cid-fzpbxy5g><a class="sheet-row" data-mobile-product href="/#how" data-astro-cid-fzpbxy5g><span data-astro-cid-fzpbxy5g>How it works</span><svg viewBox="0 0 12 12" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="m4.5 2.5 3.5 3.5-3.5 3.5" data-astro-cid-fzpbxy5g></path></svg></a></li><li data-astro-cid-fzpbxy5g><a class="sheet-row" data-mobile-product href="/#pricing" data-astro-cid-fzpbxy5g><span data-astro-cid-fzpbxy5g>Pricing</span><svg viewBox="0 0 12 12" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="m4.5 2.5 3.5 3.5-3.5 3.5" data-astro-cid-fzpbxy5g></path></svg></a></li><li data-astro-cid-fzpbxy5g><a class="sheet-row" data-mobile-product href="/#faq" data-astro-cid-fzpbxy5g><span data-astro-cid-fzpbxy5g>FAQ</span><svg viewBox="0 0 12 12" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="m4.5 2.5 3.5 3.5-3.5 3.5" data-astro-cid-fzpbxy5g></path></svg></a></li></ul></section><section class="sheet-group" aria-labelledby="lite-navigation-mobile-resources" data-astro-cid-fzpbxy5g><h2 class="sheet-heading" id="lite-navigation-mobile-resources" data-astro-cid-fzpbxy5g>Resources</h2><ul class="sheet-rows" data-astro-cid-fzpbxy5g><li data-astro-cid-fzpbxy5g><a class="sheet-row" href="/intel/" data-astro-cid-fzpbxy5g><span data-astro-cid-fzpbxy5g>Intel guides</span><svg viewBox="0 0 12 12" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="m4.5 2.5 3.5 3.5-3.5 3.5" data-astro-cid-fzpbxy5g></path></svg></a></li><li data-astro-cid-fzpbxy5g><a class="sheet-row" href="/news/" data-astro-cid-fzpbxy5g><span data-astro-cid-fzpbxy5g>Newsroom</span><svg viewBox="0 0 12 12" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="m4.5 2.5 3.5 3.5-3.5 3.5" data-astro-cid-fzpbxy5g></path></svg></a></li><li data-astro-cid-fzpbxy5g><a class="sheet-row" href="/resources/ai-tool-versions/" data-astro-cid-fzpbxy5g><span data-astro-cid-fzpbxy5g>Tool versions</span><svg viewBox="0 0 12 12" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="m4.5 2.5 3.5 3.5-3.5 3.5" data-astro-cid-fzpbxy5g></path></svg></a></li><li data-astro-cid-fzpbxy5g><a class="sheet-row" href="/changelog/" data-astro-cid-fzpbxy5g><span data-astro-cid-fzpbxy5g>Changelog</span><svg viewBox="0 0 12 12" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="m4.5 2.5 3.5 3.5-3.5 3.5" data-astro-cid-fzpbxy5g></path></svg></a></li></ul><details class="sheet-more" data-astro-cid-fzpbxy5g><summary data-astro-cid-fzpbxy5g>More resources</summary><ul class="sheet-rows" data-astro-cid-fzpbxy5g><li data-astro-cid-fzpbxy5g><a class="sheet-row" href="/resources/" data-astro-cid-fzpbxy5g><span data-astro-cid-fzpbxy5g>Resources hub</span><svg viewBox="0 0 12 12" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="m4.5 2.5 3.5 3.5-3.5 3.5" data-astro-cid-fzpbxy5g></path></svg></a></li><li data-astro-cid-fzpbxy5g><a class="sheet-row" href="/resources/ai-logos/" data-astro-cid-fzpbxy5g><span data-astro-cid-fzpbxy5g>AI logo finder</span><svg viewBox="0 0 12 12" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="m4.5 2.5 3.5 3.5-3.5 3.5" data-astro-cid-fzpbxy5g></path></svg></a></li><li data-astro-cid-fzpbxy5g><a class="sheet-row" href="/media/" data-astro-cid-fzpbxy5g><span data-astro-cid-fzpbxy5g>Media kit</span><svg viewBox="0 0 12 12" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="m4.5 2.5 3.5 3.5-3.5 3.5" data-astro-cid-fzpbxy5g></path></svg></a></li></ul></details></section><section class="sheet-group" aria-labelledby="lite-navigation-mobile-company" data-astro-cid-fzpbxy5g><h2 class="sheet-heading" id="lite-navigation-mobile-company" data-astro-cid-fzpbxy5g>Company</h2><ul class="sheet-rows" data-astro-cid-fzpbxy5g><li data-astro-cid-fzpbxy5g><a class="sheet-row" href="/leaderboard/" data-astro-cid-fzpbxy5g><span data-astro-cid-fzpbxy5g>Leaderboard</span><svg viewBox="0 0 12 12" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="m4.5 2.5 3.5 3.5-3.5 3.5" data-astro-cid-fzpbxy5g></path></svg></a></li><li data-astro-cid-fzpbxy5g><a class="sheet-row" href="/contact/" data-astro-cid-fzpbxy5g><span data-astro-cid-fzpbxy5g>Contact</span><svg viewBox="0 0 12 12" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="m4.5 2.5 3.5 3.5-3.5 3.5" data-astro-cid-fzpbxy5g></path></svg></a></li><li data-astro-cid-fzpbxy5g><a class="sheet-row" data-site-account-link href="/sign-in" data-astro-cid-fzpbxy5g>Account</a></li></ul></section><a class="download sheet-download cta-sweep" href="/downloads/?src=site-menu" data-astro-cid-fzpbxy5g>Download Automater Lite</a></div></nav><div class="actions" data-astro-cid-fzpbxy5g><a class="sign-in" data-site-account-link href="/sign-in" data-astro-cid-fzpbxy5g>Account</a><a class="button ghost-pro cta-ring" href="/upgrade?product=live-pro&amp;src=site-nav-pro" data-astro-cid-fzpbxy5g>Upgrade to PRO</a><a class="download cta-sweep" data-lite-download href="/downloads/?src=site-nav" data-astro-cid-fzpbxy5g>Download</a></div></div><div class="scrim" data-menu-scrim hidden data-astro-cid-fzpbxy5g></div></header><script>
+  /* ── Two readings the transparent header needs ─────────────────────────
+     Inline, and placed immediately after the element it decorates, so both
+     land while the parser is still inside <body> — before the first paint. A
+     deferred module here would flash a solid bar and then dissolve it, which is
+     worse than not having the mode at all.
+
+     Neither reading DECIDES anything: the CSS in index.astro's global block
+     owns when the bar is clear (Classic hero) and when it is chrome again. This
+     only publishes the two facts that CSS cannot compute for itself.
+
+       1. --site-header-h — the selected bar's measured height, so the overlay
+          rule and viewport geometry use the real row at every breakpoint.
+          A zero reading is DROPPED because the inactive instance is display:none.
+       2. data-scrolled — set past 24px, and only when the value CHANGES: the
+          listener runs on every frame of a scroll, so writing unconditionally
+          would thrash the style engine. */
+  (function () {
+    var topHeader = document.querySelector('.site-header[data-placement="top"]');
+    if (!topHeader) return;
+    var selectedHeader = function () {
+      /* Whichever instance is actually RENDERED, rather than inferring it from
+         data-navpos. Below 1150px index.astro pins the top bar even when the
+         preference says `below` (the hero is taller than the viewport there, so
+         a bar placed after it never reaches the fold), which makes the
+         preference a bad proxy: this used to measure the hidden instance, read
+         0, drop it, and leave --site-header-h stale from the previous layout.
+         offsetHeight is 0 for display:none, so the first non-zero one is the
+         live bar at every breakpoint. */
+      var all = document.querySelectorAll('.site-header');
+      for (var i = 0; i < all.length; i += 1) {
+        if (all[i].offsetHeight) return all[i];
+      }
+      return null;
+    };
+    var publish = function () {
+      var header = selectedHeader();
+      var h = header ? header.offsetHeight : 0;
+      if (h) document.documentElement.style.setProperty('--site-header-h', h + 'px');
+    };
+    /* In the first frame rather than here (2026-09-24, the PageSpeed pass):
+       reading offsetHeight while the page is still parsing forced a whole
+       layout before the first paint. rAF runs before that paint, so the
+       frame still draws with the measured value and nothing shifts. */
+    requestAnimationFrame(publish);
+    document.addEventListener('DOMContentLoaded', publish, { once: true });
+    window.addEventListener('resize', publish, { passive: true });
+    var SCROLLED_AT = 24;
+    var scrolled = null;
+    var sync = function () {
+      var next = window.scrollY > SCROLLED_AT;
+      if (next === scrolled) return;
+      scrolled = next;
+      if (next) topHeader.setAttribute('data-scrolled', '');
+      else topHeader.removeAttribute('data-scrolled');
+    };
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+    /* A restored page (bfcache, or a reload that keeps the scroll offset) can
+       come back mid-page without ever firing a scroll event. */
+    window.addEventListener('pageshow', sync);
+  })();
+    </script><script type="module">var e=/(?:^|;\s*)automater_admin=1(?:;|$)/.test(document.cookie),t=e?document.cookie.match(/(?:^|;\s*)automater_nav_switch=(on|off)(?:;|$)/)?.[1]:void 0,n=`automater-switch-seen`,r=(()=>{try{return localStorage.getItem(n)!==`1`}catch{return!0}})();document.querySelectorAll(`.site-header`).forEach(i=>{t&&i.querySelector(`.switch-wrap`)?.toggleAttribute(`hidden`,t===`off`),r&&i.querySelector(`button.switch`)?.setAttribute(`data-hint`,``),i.querySelectorAll(`[data-admin-only]`).forEach(t=>{e?t.hidden=!1:t.remove()}),i.querySelectorAll(`[data-menu-panel="product"] a[href^="#"], [data-mobile-product][href^="#"]`).forEach(e=>{document.getElementById(decodeURIComponent(e.hash.slice(1)))||e.closest(`li`)?.remove()});let a=i.querySelector(`[data-nav-toggle]`),o=i.querySelector(`[data-lite-navigation]`);if(!a||!o)return;let s=matchMedia(`(min-width: 1081px)`),c=matchMedia(`(hover: hover) and (pointer: fine)`),l=Array.from(i.querySelectorAll(`[data-menu-trigger]`)),u=i.querySelector(`[data-menu-scrim]`),d=e=>i.querySelector(`[data-menu-panel="${e.dataset.menuTrigger}"]`),f=e=>e.closest(`[data-word]`)??e,p=e=>e.getAttribute(`aria-expanded`)===`true`,m=0,h=0,g=(e,t)=>{if(!s.matches||!(t.classList.contains(`panel--wide`)||t.classList.contains(`panel--switch`)))return;let n=e.getBoundingClientRect(),r=t.getBoundingClientRect();t.style.setProperty(`--menu-arrow`,`${Math.round(n.left+n.width/2-r.left-6)}px`)},_=()=>{u&&(u.hidden=!(l.some(p)&&s.matches))},v=e=>{let t=d(e);e.setAttribute(`aria-expanded`,`false`),e.classList.remove(`is-open`),t&&(t.hidden=!0),_()},y=()=>l.forEach(v),b=e=>{let t=d(e);if(t&&(s.matches&&l.forEach(t=>{t!==e&&v(t)}),e.setAttribute(`aria-expanded`,`true`),e.classList.add(`is-open`),t.hidden=!1,g(e,t),_(),e.dataset.menuTrigger===`switch`)){try{localStorage.setItem(n,`1`)}catch{}document.querySelectorAll(`.switch[data-hint]`).forEach(e=>e.removeAttribute(`data-hint`))}};l.forEach(e=>{let t=f(e);e.addEventListener(`click`,()=>{window.clearTimeout(m),window.clearTimeout(h),p(e)?v(e):b(e)}),t.addEventListener(`pointerenter`,t=>{!s.matches||!c.matches||t.pointerType===`touch`||(window.clearTimeout(h),!p(e)&&(window.clearTimeout(m),m=window.setTimeout(()=>b(e),120)))}),t.addEventListener(`pointerleave`,t=>{!s.matches||!c.matches||t.pointerType===`touch`||(window.clearTimeout(m),window.clearTimeout(h),h=window.setTimeout(()=>{p(e)&&v(e)},180))}),t.addEventListener(`focusout`,n=>{!s.matches||t.contains(n.relatedTarget)||p(e)&&v(e)})});let x=()=>{o.removeAttribute(`data-open`),a.setAttribute(`aria-expanded`,`false`),a.setAttribute(`aria-label`,`Open navigation`),y()};i.addEventListener(`keydown`,e=>{if(e.key!==`Escape`)return;if(!s.matches&&o.hasAttribute(`data-open`)){e.preventDefault(),x(),a.focus();return}let t=l.find(p);t&&(y(),t.focus())}),document.addEventListener(`pointerdown`,e=>{i.contains(e.target)||(s.matches?l.some(p)&&y():x())}),i.addEventListener(`focusout`,e=>{!s.matches&&!i.contains(e.relatedTarget)&&x()}),u?.addEventListener(`pointerdown`,y),a.addEventListener(`click`,()=>{y();let e=o.toggleAttribute(`data-open`);a.setAttribute(`aria-expanded`,String(e)),a.setAttribute(`aria-label`,e?`Close navigation`:`Open navigation`)}),i.querySelector(`[data-nav-close]`)?.addEventListener(`click`,()=>{x(),a.focus()}),o.querySelectorAll(`a`).forEach(e=>e.addEventListener(`click`,x)),s.addEventListener(`change`,x),window.addEventListener(`resize`,()=>{s.matches&&l.filter(p).forEach(e=>{let t=d(e);t&&g(e,t)})},{passive:!0})});</script><script>
+      (function () {
+        var syncAccountNav = function () {
+          var signedIn = /(?:^|;\s*)automater_signed_in=1(?:;|$)/.test(document.cookie);
+          document.querySelectorAll('[data-site-account-link]').forEach(function (a) {
+            a.textContent = signedIn ? 'My Account' : 'Account';
+            a.href = signedIn ? 'https://account.automater.ai/overview' : '/sign-in';
+          });
+        };
+        syncAccountNav();
+        document.addEventListener('DOMContentLoaded', syncAccountNav, { once: true });
+        document.addEventListener('automater:account', syncAccountNav);
+        window.addEventListener('pageshow', syncAccountNav);
+      })();
+    </script><main id="content"><div class="reading-progress" aria-hidden="true" data-astro-cid-osl3e3gm><div data-reading-progress data-astro-cid-osl3e3gm></div></div><article class="intel-article" data-intel-revision="4249643d7f3d147afbedfcec5ea6189e8e28f71ee652c9cec1bd350ce5c6a460" data-astro-cid-osl3e3gm><div class="shell article-grid" data-astro-cid-osl3e3gm><header class="article-masthead" data-astro-cid-osl3e3gm><nav class="breadcrumbs" aria-label="Breadcrumb" data-astro-cid-osl3e3gm><a href="/intel/" data-astro-cid-osl3e3gm>INTEL</a><span aria-hidden="true" data-astro-cid-osl3e3gm>/</span><a href="/intel/cat/tools-and-reviews/" data-astro-cid-osl3e3gm>Tools &amp; Reviews</a></nav><h1 data-astro-cid-osl3e3gm>Codex Usage Limits After the GPT-6.2 Billing Fix: Re-Baseline Your Week and Stretch Your Allowance</h1><p class="article-deck" data-astro-cid-osl3e3gm>Codex usage limits tightened after the GPT-6.2 billing fix. Re-measure your week with /status and /usage, then set model, effort and speed for each task.</p><div class="article-byline" data-astro-cid-osl3e3gm><img class="author-portrait" src="/_astro/russell-winslow-portrait.DPcN5yTt.webp" alt="Portrait of Russell Winslow" width="52" height="52" loading="eager" decoding="async" data-astro-cid-osl3e3gm><div data-astro-cid-osl3e3gm><strong data-astro-cid-osl3e3gm><a href="https://alienlab.io/" rel="author" data-astro-cid-osl3e3gm>Russell Winslow</a></strong><span data-astro-cid-osl3e3gm><time datetime="2026-11-27T00:00:00.000Z" data-astro-cid-osl3e3gm>November 27, 2026</time><i aria-hidden="true" data-astro-cid-osl3e3gm>·</i>18 min read<span class="article-views" data-intel-views data-slug="codex-usage-limits-gpt-6-2-rebaseline" data-api-base="https://api.automater.ai" title="Only you see this until views go public" hidden data-astro-cid-osl3e3gm><i aria-hidden="true" data-astro-cid-osl3e3gm>·</i><span data-intel-views-count data-astro-cid-osl3e3gm></span></span></span></div><a class="back-link" href="/intel/#library" data-astro-cid-osl3e3gm>All articles <span aria-hidden="true" data-astro-cid-osl3e3gm>↗</span></a></div><figure class="article-hero" data-astro-cid-osl3e3gm><img src="https://app-objects.automater.ai/newsroom/333775825e57e1a0eebcc28b13751610853b2f899a341b8ab2e032ce2a918d08.svg" data-theme-art="light" alt="Hero for codex usage limits: three channel strips for task:refactor-api-01, task:test-triage-02 and task:docs-edit-03, each listing model, reasoning and speed with a weekly budget meter, under corrected-meter chips for GPT-6.2 Astra x1.4, GPT-6.2 Sol x1.25 and other models x1.0." width="1200" height="675" loading="lazy" fetchpriority="high" data-diagram data-astro-cid-osl3e3gm><img src="https://app-objects.automater.ai/newsroom/abbe38875bddb03567b8e4f9838ee60b1a8ba541c304fc6e2f6ea20ae294923a.svg" data-theme-art="dark" alt="Hero for codex usage limits: three channel strips for task:refactor-api-01, task:test-triage-02 and task:docs-edit-03, each listing model, reasoning and speed with a weekly budget meter, under corrected-meter chips for GPT-6.2 Astra x1.4, GPT-6.2 Sol x1.25 and other models x1.0." width="1200" height="675" loading="lazy" fetchpriority="high" data-diagram data-astro-cid-osl3e3gm><figcaption data-astro-cid-osl3e3gm>Illustrative plan: each recurring task gets its own model, reasoning effort and speed, with a weekly budget cap sized for the corrected meter. Multipliers from Tibo&#39;s Nov 26, 2026 post on X; keys from OpenAI&#39;s Codex configuration reference.</figcaption></figure></header><aside class="reading-rail" data-astro-cid-osl3e3gm><button class="rail-theme" type="button" data-intel-theme aria-pressed="false" data-astro-cid-osl3e3gm><span class="rail-theme__glyph" aria-hidden="true" data-astro-cid-osl3e3gm>◐</span><span data-intel-theme-label data-astro-cid-osl3e3gm>Read in dark</span></button><details class="contents" open data-astro-cid-osl3e3gm><summary data-astro-cid-osl3e3gm>IN THIS ARTICLE <span aria-hidden="true" data-astro-cid-osl3e3gm>↓</span></summary><nav aria-label="Table of contents" data-astro-cid-osl3e3gm><a href="#what-changed-on-the-meter" data-toc-link data-astro-cid-osl3e3gm><span data-astro-cid-osl3e3gm>01</span>What changed on the meter</a><a href="#before-you-start-what-you-need-on-hand" data-toc-link data-astro-cid-osl3e3gm><span data-astro-cid-osl3e3gm>02</span>Before you start: what you need on hand</a><a href="#step-1-capture-a-baseline-with-status-usage-and-the-dashboard" data-toc-link data-astro-cid-osl3e3gm><span data-astro-cid-osl3e3gm>03</span>Step 1: Capture a baseline with /status, /usage and the dashboard</a><a href="#step-2-project-last-week-onto-the-corrected-meter" data-toc-link data-astro-cid-osl3e3gm><span data-astro-cid-osl3e3gm>04</span>Step 2: Project last week onto the corrected meter</a><a href="#step-3-assign-a-model-effort-and-speed-to-each-task" data-toc-link data-astro-cid-osl3e3gm><span data-astro-cid-osl3e3gm>05</span>Step 3: Assign a model, effort and speed to each task</a><a href="#step-4-write-the-profile-files" data-toc-link data-astro-cid-osl3e3gm><span data-astro-cid-osl3e3gm>06</span>Step 4: Write the profile files</a><a href="#step-5-run-the-two-day-check" data-toc-link data-astro-cid-osl3e3gm><span data-astro-cid-osl3e3gm>07</span>Step 5: Run the two-day check</a><a href="#when-the-numbers-drift-five-failure-checks" data-toc-link data-astro-cid-osl3e3gm><span data-astro-cid-osl3e3gm>08</span>When the numbers drift: five failure checks</a><a href="#banked-reset-credits-or-a-bigger-plan" data-toc-link data-astro-cid-osl3e3gm><span data-astro-cid-osl3e3gm>09</span>Banked reset, credits or a bigger plan</a><a href="#thread-hygiene-that-cuts-re-reads" data-toc-link data-astro-cid-osl3e3gm><span data-astro-cid-osl3e3gm>10</span>Thread hygiene that cuts re-reads</a><a href="#rollback-and-the-api-key-overflow-path" data-toc-link data-astro-cid-osl3e3gm><span data-astro-cid-osl3e3gm>11</span>Rollback and the API-key overflow path</a><a href="#sources" data-toc-link data-astro-cid-osl3e3gm><span data-astro-cid-osl3e3gm>12</span>Sources</a></nav></details><a class="rail-back" href="/intel/" data-astro-cid-osl3e3gm>← Explore Intel</a><form class="intel-news" id="intel-news-rail" method="post" data-intel-news data-api-base="https://api.automater.ai" aria-labelledby="intel-news-rail-title" data-astro-cid-y7xc62e6><div class="intel-news__words" data-astro-cid-y7xc62e6><p class="intel-news__eyebrow" data-astro-cid-y7xc62e6>Newsletter</p><h3 id="intel-news-rail-title" class="intel-news__title" data-astro-cid-y7xc62e6>The week in AI tooling, in your inbox.</h3><p class="intel-news__blurb" data-astro-cid-y7xc62e6>One email a week: the latest tips, trends, techniques and articles from the past week. Nothing else.</p></div><div class="intel-news__form" data-astro-cid-y7xc62e6><fieldset disabled data-form-fields style="display: contents;" data-astro-cid-y7xc62e6><label class="intel-news__field" data-astro-cid-y7xc62e6><span class="vh" data-astro-cid-y7xc62e6>Email</span><input required type="email" name="email" autocomplete="email" placeholder="you@company.com" data-astro-cid-y7xc62e6></label><button class="intel-news__go" type="submit" data-astro-cid-y7xc62e6>Go <span aria-hidden="true" data-astro-cid-y7xc62e6>→</span></button></fieldset><p data-form-fallback data-astro-cid-y7xc62e6>Signup unavailable? Read <a href="/intel/" data-astro-cid-y7xc62e6>Automater Intel</a> or email <a href="mailto:hello@automater.ai" data-astro-cid-y7xc62e6>hello@automater.ai</a>.</p><p class="intel-news__status" role="status" aria-live="polite" data-astro-cid-y7xc62e6></p></div></form><script type="module" src="/_astro/IntelNewsletter.astro_astro_type_script_index_0_lang.CRPFejzi.js"></script></aside><div class="reading-column" data-astro-cid-osl3e3gm><div class="article-prose" data-article-body data-astro-cid-osl3e3gm><!--email_off--><p>If your Codex week now runs out on Wednesday instead of Friday, the meter changed, not your habits. Codex usage limits on GPT-6.2 Astra and GPT-6.2 Sol drain faster this week than last, because OpenAI corrected a launch billing mistake that had been discounting both models. The same refactor, the same test triage and the same docs pass now take a bigger share of the same allowance.</p>
+<p>This guide is for a Plus, Pro or Business developer who uses Codex CLI or the desktop app every day on GPT-6.2 and keeps running out of allowance mid-week. You will finish with three things: a re-measured weekly budget, a model, reasoning effort and speed assigned to each recurring task, and a set of profile files that make those assignments the default whenever you start a session. The worked example follows one illustrative developer week with three tasks, <code>task:refactor-api-01</code>, <code>task:test-triage-02</code> and <code>task:docs-edit-03</code>. Every command and configuration key in it comes from OpenAI’s Codex documentation, and every number that was not measured is labelled illustrative.</p>
+<p>If you are actually deciding between Plus and the Pro tiers, start with the <a href="/intel/chatgpt-pro-codex-tier-picker/" rel="noopener noreferrer">ChatGPT Pro Codex tier picker</a>. This guide assumes you are staying on your current plan for now and want the week to fit it again.</p>
+<h2 id="what-changed-on-the-meter">What changed on the meter</h2>
+<p>On November 26, 2026, Tibo, who leads Codex at OpenAI, <a href="https://x.com/i/status/2125784147889393806" rel="noopener noreferrer">posted on X</a> that a billing mistake at the GPT-6.2 launch had incorrectly discounted GPT-6.2 Astra and Sol usage for most users. With the fix in place, the same work uses more of your plan’s allowance. Compared with the previous week, users reach their limits 40% faster on GPT-6.2 Astra and 25% faster on GPT-6.2 Sol. Four further details from the same post shape the plan:</p>
+<ul>
+<li>Both GPT-6.2 models should still go further than GPT-6 Astra and GPT-6.1 Sol did.</li>
+<li>Other models were not affected, so GPT-6.1 Terra, GPT-6.1 Sol and GPT-6 Luna keep the metering they already had.</li>
+<li>OpenAI will not charge for the difference on past usage.</li>
+<li>Everyone on Go, Plus, Pro and Business gets one banked reset as an apology.</li>
+</ul>
+<p>The post does not define “40% faster” precisely. This guide models it as a multiplier: work that took 10% of your week on Astra last week is projected to take about 14% now, and the same Sol work about 12.5%. Treat those multipliers as a starting projection. Your own measurements replace them after the first day.</p>
+<p>Keep the size of the meter in view as well. OpenAI’s <a href="https://developers.openai.com/codex/pricing" rel="noopener noreferrer">Codex pricing page</a> estimates 6 to 50 local messages per five-hour period on Plus for GPT-6.2 Astra and 17 to 180 for GPT-6.2 Sol, and calls those estimates rather than fixed limits. Pro plans currently have no five-hour limit, weekly limits may apply, and cloud tasks can use more of the allowance than local messages. The same page says model choice, context, reasoning, tool use, retrieval and caching all affect usage, so prompt length alone is not a reliable guide to what a task will cost.</p>
+<p></p><figure><img src="https://app-objects.automater.ai/newsroom/57e91c710110c4a5f422834ab568f2026d68d065bf12671975cacafd686ac2e0.png" alt="OpenAI's Codex pricing documentation page as captured, opening with the overview of included usage, credits and API-key billing." width="1440" height="1000" loading="lazy" decoding="async" /><figcaption>OpenAI's Codex pricing documentation (developers.openai.com), the page that lists included-usage estimates, speed multipliers and token rates. Capture shows the page as served. · <a href="https://developers.openai.com/codex/pricing" rel="noopener noreferrer">Original source</a></figcaption></figure><p></p>
+<h2 id="before-you-start-what-you-need-on-hand">Before you start: what you need on hand</h2>
+<ul>
+<li>[ ] A ChatGPT sign-in for Codex rather than an API key. The <code>/usage</code> command shows a sign-in requirement when the session lacks Codex service account auth, and API-key sessions bill at API rates outside your plan.</li>
+<li>[ ] A Codex CLI build recent enough to accept arguments on <code>/model</code>, for example <code>/model gpt-6.2-sol --reasoning=low</code>. If you plan to use GPT-6.1 Terra, you need CLI 0.159.0 or later; the <a href="/intel/codex-cli-install-update-uninstall/" rel="noopener noreferrer">Codex CLI install and update guide</a> covers upgrading.</li>
+<li>[ ] Access to the usage dashboard at <code>chatgpt.com/codex/settings/usage</code>, which shows current limits and reset times.</li>
+<li>[ ] A short list of the work you repeat every week. Three to five task types is plenty.</li>
+<li>[ ] A text file or spreadsheet for the numbers you record in the next step.</li>
+</ul>
+<p>Nothing here requires admin rights. If you are in a Business workspace and an administrator manages your defaults, read the effort failure check later in this guide before you write profiles, because managed defaults interact with explicit overrides.</p>
+<h2 id="step-1-capture-a-baseline-with-status-usage-and-the-dashboard">Step 1: Capture a baseline with /status, /usage and the dashboard</h2>
+<p>You cannot re-plan a meter you have not read. Do this at the start of a working day, before you run anything heavy.</p>
+<ol>
+<li>Start a session with <code>codex</code> in the repository you work in most.</li>
+<li>Type <code>/status</code>. The <a href="https://developers.openai.com/codex/cli/slash-commands" rel="noopener noreferrer">Codex slash command reference</a> says it prints the active model, approval policy, writable roots and current token usage, and the pricing page says <code>/status</code> is how you see remaining limits during an active CLI session. Copy the five-hour and weekly figures into your file.</li>
+<li>Type <code>/usage weekly</code>, then <code>/usage daily</code>. These open account token activity for the selected view. The weekly view is your history; the daily view shows which days were heavy and which task you were doing on them.</li>
+<li>Open the usage dashboard and record the weekly percentage used and the reset time for each meter. When the dashboard and the CLI disagree, trust the dashboard and note the difference.</li>
+<li>Type <code>/statusline</code> and enable the rate-limits item and the model-with-reasoning item. The picker writes your choice to <code>tui.status_line</code> in <code>config.toml</code>, so later sessions keep showing them in the footer.</li>
+<li>Write down which model, effort and speed each recurring task used last week. If you are unsure, <code>/resume</code> an older session for that task and run <code>/status</code> inside it.</li>
+</ol>
+<p>Expected observation: the footer now shows the model, its reasoning level and your remaining limits, and your file holds today’s weekly percentage, both reset times and a line per task describing last week’s settings. If <code>/usage</code> asks you to sign in, you are in an API-key session; sign in with ChatGPT before continuing, or the rest of the measurements describe the wrong bill.</p>
+<h2 id="step-2-project-last-week-onto-the-corrected-meter">Step 2: Project last week onto the corrected meter</h2>
+<p>Now apply the multipliers to the tasks that ran on GPT-6.2. The shares below are the illustrative developer’s estimates of how much of one weekly allowance each task used last week, read from <code>/usage weekly</code> and the dashboard. Yours come from Step 1.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Last week’s setting</th>
+<th>Share of week, last week</th>
+<th>Multiplier after the fix</th>
+<th>Projected share now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>task:refactor-api-01</code></td>
+<td>GPT-6.2 Astra, high effort, Standard</td>
+<td>35%</td>
+<td>×1.4</td>
+<td>49%</td>
+</tr>
+<tr>
+<td><code>task:test-triage-02</code></td>
+<td>GPT-6.2 Astra, medium effort, Standard</td>
+<td>25%</td>
+<td>×1.4</td>
+<td>35%</td>
+</tr>
+<tr>
+<td><code>task:docs-edit-03</code></td>
+<td>GPT-6.2 Sol, Fast mode on</td>
+<td>15%</td>
+<td>×1.25</td>
+<td>about 19%</td>
+</tr>
+<tr>
+<td>Total</td>
+<td></td>
+<td>75%</td>
+<td></td>
+<td>about 103%</td>
+</tr>
+</tbody>
+</table>
+<p>The last row is the problem in one number. Last week this developer finished with a quarter of the allowance spare. Repeating the same choices this week overruns the allowance before Friday, with nothing held back for an unplanned debugging session.</p>
+<p>Two details keep the projection honest. Only rows that ran on GPT-6.2 get a multiplier; a task that already ran on Terra or Luna keeps its share. And the Fast multiplier is already inside the docs figure, because the 15% was measured with Fast on. Turning Fast off later is a real saving, not double counting.</p>
+<p></p><figure><img src="https://app-objects.automater.ai/newsroom/4aced24744796ba6081a12a5b5c133ce8923c9ecd38ead522c46fc7dca1f7498.svg" alt="Illustrative stacked horizontal bar chart of codex usage limits: last week's three tasks used 35, 25 and 15 percent of the weekly allowance for 75 percent; the same choices on corrected metering use 49, 35 and 19 for 103 percent, past a dashed weekly-limit line; re-planned budget caps are 49, 20 and 9 for 78 percent." width="1200" height="800" loading="lazy" decoding="async" data-diagram data-theme-art="light" /><img src="https://app-objects.automater.ai/newsroom/ab57b87a73f87e75a3ddf495a5d1cf1eddf011907f0dcbd44e7e0cf0956a5bea.svg" alt="Illustrative stacked horizontal bar chart of codex usage limits: last week's three tasks used 35, 25 and 15 percent of the weekly allowance for 75 percent; the same choices on corrected metering use 49, 35 and 19 for 103 percent, past a dashed weekly-limit line; re-planned budget caps are 49, 20 and 9 for 78 percent." width="1200" height="800" loading="lazy" decoding="async" data-diagram data-theme-art="dark" /><figcaption>Illustrative: the worked example's week overshoots the weekly limit after the fix unless two of three tasks change settings. Rows 1 and 2 apply the x1.4 Astra and x1.25 Sol multipliers from Tibo's Nov 26, 2026 post; row 3 is a budget, not a measurement.</figcaption></figure><p></p>
+<h2 id="step-3-assign-a-model-effort-and-speed-to-each-task">Step 3: Assign a model, effort and speed to each task</h2>
+<p>Each task has three dials. The <a href="https://developers.openai.com/codex/models" rel="noopener noreferrer">Codex models guide</a> and the pricing page describe each one.</p>
+<p><strong>Model.</strong> OpenAI recommends GPT-6.2 Astra for demanding work, such as tracing a bug across services, and GPT-6.2 Sol for everyday coding. GPT-6.1 Terra is described as a fast, efficient choice for writing, and GPT-6 Luna as the option for focused, repeatable tasks such as extraction and structured summaries. At Standard speed, the pricing page lists GPT-6.2 Astra at 200 credits per million input tokens, 10 per million cached input tokens and 1,000 per million output tokens; GPT-6.2 Sol at 50, 2.5 and 250; GPT-6.1 Terra at 25, 1.25 and 125. The page also says credit prices alone do not determine included subscription usage, so read those numbers as a weight ratio, not a forecast.</p>
+<p><strong>Reasoning effort.</strong> Higher effort can improve results on complex tasks, but it takes longer and uses more tokens. For GPT-6.2 Astra and Sol, the models guide says to start with the effort your client selects and adjust from there. The <a href="https://developers.openai.com/codex/learn/best-practices" rel="noopener noreferrer">Codex best practices guide</a> maps Low to faster, well-scoped tasks, Medium or High to complex changes and debugging, and Extra High to long, agentic, reasoning-heavy work. Max and Ultra exist for the hardest problems, and Ultra runs subagents in parallel, which multiplies the work done per request.</p>
+<p><strong>Speed.</strong> Speed multipliers apply to included usage relative to Standard mode for the same model. Fast costs 2x for GPT-6.2 Astra and Sol and 2.5x for GPT-6.1 and GPT-6 models. Ultrafast costs 6x for the GPT-6.2 models and 8x for GPT-6 Astra and GPT-6.1 Sol. A Fast toggle left on a GPT-6.2 model doubles that task’s burn for as long as it stays on.</p>
+<p>Here is the illustrative developer’s re-plan:</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Model</th>
+<th>Effort</th>
+<th>Speed</th>
+<th>Weekly budget cap</th>
+<th>Why this choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>task:refactor-api-01</code></td>
+<td><code>gpt-6.2-astra</code></td>
+<td><code>medium</code> (was high)</td>
+<td>Standard</td>
+<td>49%</td>
+<td>Cross-service change, the work Astra is for; the cap absorbs the full ×1.4</td>
+</tr>
+<tr>
+<td><code>task:test-triage-02</code></td>
+<td><code>gpt-6.2-sol</code></td>
+<td><code>medium</code></td>
+<td>Standard</td>
+<td>20%</td>
+<td>Debugging one package does not need Astra; Sol is the recommended everyday model</td>
+</tr>
+<tr>
+<td><code>task:docs-edit-03</code></td>
+<td><code>gpt-6.1-terra</code></td>
+<td><code>low</code></td>
+<td>Standard</td>
+<td>9%</td>
+<td>A writing task on a model the fix did not touch, with the Fast multiplier removed</td>
+</tr>
+<tr>
+<td>Reserve</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>22%</td>
+<td>Unplanned debugging, reviews and one bad day</td>
+</tr>
+</tbody>
+</table>
+<p>The refactor keeps its projected 49% on purpose. When one task genuinely needs the strongest model, protect it and take the savings from tasks that do not. The triage and docs caps are budgets the developer sets, not measurements; Step 5 tests whether they hold. If they do not, change the cap or the setting, not your memory of what the task cost.</p>
+<p>Two further levers are worth knowing. GPT-6 Luna is the lightest option for extraction or classification chores, and the models guide suggests starting Luna at High effort. If you lean on subagents, the <a href="https://developers.openai.com/codex/config-reference" rel="noopener noreferrer">Codex configuration reference</a> documents <code>agents.default_subagent_model</code> and <code>agents.default_subagent_reasoning_effort</code>, so spawned helpers do not inherit Astra by default. For a deeper treatment of effort as a cost lever, see <a href="/intel/effort-level-cost-per-completed-task/" rel="noopener noreferrer">pricing effort per completed task</a>; for speed, see <a href="/intel/fast-mode-speed-budget/" rel="noopener noreferrer">writing a speed budget</a>.</p>
+<h2 id="step-4-write-the-profile-files">Step 4: Write the profile files</h2>
+<p>The configuration reference says profile files live next to <code>config.toml</code> as <code>$CODEX_HOME/profile-name.config.toml</code>, and you select one with <code>--profile profile-name</code>. With the default home directory that means <code>~/.codex/</code>. Project-scoped <code>.codex/config.toml</code> files cannot select or define profiles, so these files belong in your user directory.</p>
+<p>The four files below are illustrative and limited to documented keys. Confirm each model appears in your <code>/model</code> picker before you save it, because availability depends on your plan and workspace.</p>
+<pre><code class="language-toml"># ~/.codex/config.toml  (base defaults for every session)
+#:schema https://developers.openai.com/codex/config-schema.json
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+# No service_tier line: new turns start at Standard speed.
+</code></pre>
+<pre><code class="language-toml"># ~/.codex/refactor.config.toml  (codex --profile refactor)
+model = "gpt-6.2-astra"
+model_reasoning_effort = "medium"
+
+[agents]
+default_subagent_model = "gpt-6.2-sol"
+default_subagent_reasoning_effort = "medium"
+</code></pre>
+<pre><code class="language-toml"># ~/.codex/triage.config.toml  (codex --profile triage)
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+</code></pre>
+<pre><code class="language-toml"># ~/.codex/docs.config.toml  (codex --profile docs)
+model = "gpt-6.1-terra"
+model_reasoning_effort = "low"
+</code></pre>
+<p>Apply them in this order:</p>
+<ol>
+<li>Open <code>~/.codex/config.toml</code> and look for a <code>service_tier</code> line. The configuration reference says <code>fast</code> maps to the priority request tier; remove that line so new turns default to Standard.</li>
+<li>Create the three profile files with the contents above, adjusting model slugs to what your picker offers.</li>
+<li>Start a triage session with <code>codex --profile triage</code> in the repository and glance at the footer before typing a prompt.</li>
+<li>Type <code>/debug-config</code>. It prints config layers in precedence order, lowest first, so you can see the profile file sitting above your base config.</li>
+<li>When a triage session turns out to be a cross-service bug, change the session directly with <code>/model gpt-6.2-astra --reasoning=medium</code>. The slash command reference documents this inline form, which changes the current session without editing any file.</li>
+</ol>
+<p>Expected observation: with <code>--profile triage</code> the footer reads <code>gpt-6.2-sol</code> with medium reasoning; with <code>--profile docs</code> it reads <code>gpt-6.1-terra</code> with low reasoning. If Terra does not offer <code>low</code>, the <code>/model</code> picker lists the levels it does support, because available levels depend on the model and client.</p>
+<h2 id="step-5-run-the-two-day-check">Step 5: Run the two-day check</h2>
+<p>A plan is only a hypothesis until the meter agrees. The illustrative developer planned 78% of the week across five working days, so the pace to hit is roughly 16% of the weekly meter per day. The rows below are illustrative expected observations for this case, not results from a test that was run.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>task:refactor-api-01</code>, Monday 09:00, weekly meter freshly reset, profile <code>refactor</code></td>
+<td>Run <code>codex --profile refactor</code>, then <code>/status</code> before the first prompt</td>
+<td>Illustrative: footer shows <code>gpt-6.2-astra</code> with medium reasoning; after the morning session the weekly meter has moved about 10 points, one fifth of the 49% cap</td>
+</tr>
+<tr>
+<td><code>task:test-triage-02</code>, failing test in <code>packages/billing</code>, profile <code>triage</code></td>
+<td>Run <code>codex --profile triage</code>, scope the prompt to the failing test file, then <code>/usage daily</code> after the fix lands</td>
+<td>Illustrative: footer shows <code>gpt-6.2-sol</code> with medium reasoning; the day’s triage share stays near 4 points, one fifth of the 20% cap</td>
+</tr>
+<tr>
+<td><code>task:docs-edit-03</code>, README and changelog update, profile <code>docs</code></td>
+<td>Run <code>codex --profile docs</code>, check that the footer has no Fast item, then edit</td>
+<td>Illustrative: footer shows <code>gpt-6.1-terra</code> with low reasoning and no Fast indicator; the edit costs about 2 points of the weekly meter</td>
+</tr>
+<tr>
+<td>End of day one, all three tasks run once</td>
+<td>Open the dashboard and compare weekly used with the plan</td>
+<td>Illustrative: weekly used reads about 16%; the five-hour meter shows its own reset time and has no effect on the weekly number</td>
+</tr>
+<tr>
+<td>End of day two, same task mix</td>
+<td>Run <code>/status</code> and <code>/usage weekly</code>, then compare with the day-one figure</td>
+<td>Illustrative: weekly used reads about 32%; anything above roughly 36% sends you to the failure checks below</td>
+</tr>
+</tbody>
+</table>
+<p>Read the result as a pace, not a pass mark. Landing within a few points of the plan means the caps are realistic. Overshooting means one task is heavier than budgeted, and <code>/usage daily</code> alongside your notes shows which one. Undershooting is fine; carry the spare into the reserve rather than raising effort everywhere at once.</p>
+<p>After two clean days, stop checking every session. Look at the dashboard once a day, and the pricing page’s advice to review it every week or two becomes enough once the plan is stable.</p>
+<h2 id="when-the-numbers-drift-five-failure-checks">When the numbers drift: five failure checks</h2>
+<p>Most overruns after a re-plan come from one of five causes. Work down the table from the top.</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Check</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Effort looks unchanged after an override</td>
+<td>The override went to a different session, or a managed default is in play</td>
+<td>Read the model-with-reasoning footer item, then <code>/debug-config</code> for layer order</td>
+<td>Re-apply with <code>/model --reasoning=&lt;level&gt;</code> in the live session; set both <code>model</code> and <code>model_reasoning_effort</code> in each profile</td>
+</tr>
+<tr>
+<td>A Business workspace default stops applying when you pass <code>--profile</code></td>
+<td>Managed <code>[models.new_thread]</code> defaults are ignored once you explicitly override model or effort</td>
+<td><code>/debug-config</code> shows the policy sources</td>
+<td>The configuration reference says an explicit <code>--model</code>, <code>--config</code> or <code>--profile</code> override makes Codex ignore both <code>model</code> and <code>model_reasoning_effort</code> in <code>[models.new_thread]</code>; put both keys in your profile</td>
+</tr>
+<tr>
+<td>Burn roughly doubles on one task</td>
+<td>Fast left on, or Ultrafast selected</td>
+<td>Footer Fast item, <code>/status</code>, and any <code>service_tier</code> line in <code>config.toml</code></td>
+<td>Type <code>/fast</code> to toggle it off; it saves the selection, so check again in the next session</td>
+</tr>
+<tr>
+<td>Weekly limit exhausted although the five-hour window just reset</td>
+<td>The two meters are separate</td>
+<td>Dashboard shows both meters and both reset times</td>
+<td>A five-hour reset never refills the weekly meter; go to the next section for weekly options</td>
+</tr>
+<tr>
+<td>Spikes with no obvious task change</td>
+<td>Cloud tasks, image generation or a growing context</td>
+<td><code>/status</code> token usage and <code>/mcp</code> for active servers</td>
+<td>Prefer local runs where either works; image generation uses included limits 3 to 5 times faster on average than similar turns without it</td>
+</tr>
+</tbody>
+</table>
+<p>The second row catches people who configure carefully. If an administrator supplies a default model and effort for new threads, and you add a profile that sets only the model, the managed effort is dropped along with the managed model. The fix is to treat every profile as complete: name both the model and the effort, even when the effort matches what you had before.</p>
+<p></p><figure><img src="https://app-objects.automater.ai/newsroom/126c7c1dc51b5a58ae7fff9750d5d0f1104b9ad8da87ed82b9eabd03f0621f68.svg" alt="Decision diagram for codex usage limits: a limit warning passes through a /status plus usage check and fans to four exits: five-hour spent with weekly room means wait or switch lighter; weekly spent with a reset available means redeem it in /usage; weekly spent with no reset means credits or an API key; burn ahead of plan means audit speed and effort." width="1200" height="800" loading="lazy" decoding="async" data-diagram data-theme-art="light" /><img src="https://app-objects.automater.ai/newsroom/2b4db1855ee3955054d9ded3dee77d6300b91b7ce51e46cab098c218b2f2f8fd.svg" alt="Decision diagram for codex usage limits: a limit warning passes through a /status plus usage check and fans to four exits: five-hour spent with weekly room means wait or switch lighter; weekly spent with a reset available means redeem it in /usage; weekly spent with no reset means credits or an API key; burn ahead of plan means audit speed and effort." width="1200" height="800" loading="lazy" decoding="async" data-diagram data-theme-art="dark" /><figcaption>When Codex warns about a limit, read which meter is empty before acting; only the weekly options cost a reset or money. Based on OpenAI's Codex pricing page and slash command reference.</figcaption></figure><p></p>
+<h2 id="banked-reset-credits-or-a-bigger-plan">Banked reset, credits or a bigger plan</h2>
+<p>When the weekly meter is empty, you have three ways forward and one way to waste money. Choose with this table.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Do</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weekly meter empty, a reset available, plan already re-baselined</td>
+<td>Type <code>/usage</code> and choose the option to redeem an available reset</td>
+<td>The CLI documents redeeming an earned reset from the <code>/usage</code> menu; spending it after the re-plan buys days the plan already accounts for</td>
+</tr>
+<tr>
+<td>Weekly meter empty, plan not re-baselined yet</td>
+<td>Hold the reset; finish Steps 1 to 3 on a lighter model first</td>
+<td>Spending it on the old settings refills a meter that will empty again at the same speed</td>
+</tr>
+<tr>
+<td>Weekly meter empty, no reset, two days of work left</td>
+<td>Buy credits on Plus or Pro, or use workspace credits on Business with flexible pricing</td>
+<td>The pricing page says Plus and Pro users can buy credits to keep working without upgrading</td>
+</tr>
+<tr>
+<td>Overruns three weeks running after a clean re-plan</td>
+<td>Revisit the plan tier</td>
+<td>The allowance, not the settings, is now the constraint</td>
+</tr>
+</tbody>
+</table>
+<p>The post does not say where its apology reset appears, so check both <code>/usage</code> and the dashboard before assuming it is missing. Treat it as perishable insurance, the idea behind <a href="/intel/banked-rate-limit-reset-ledger/" rel="noopener noreferrer">keeping a reset ledger</a>, and write down when you spent it and why.</p>
+<p>Credits are easier to judge with arithmetic. OpenAI’s <a href="https://help.openai.com/en/articles/20001106-codex-rate-card" rel="noopener noreferrer">Codex rate card</a> gives the formula: input tokens divided by a million times the input rate, plus cached input times its rate, plus output times its rate. An illustrative GPT-6.2 Sol turn with 50,000 uncached input tokens, 150,000 cached input tokens and 10,000 output tokens costs 2.5 + 0.375 + 2.5, about 5.4 credits. The same turn on GPT-6.2 Astra costs 10 + 1.5 + 10, or 21.5 credits, four times as much. With purchased credits, Fast doubles either figure. The rate card, written for Business and Enterprise credit billing, puts a typical GPT-6.2 Sol Codex task at 2 to 15 credits, which matches this scale.</p>
+<p></p><figure><img src="https://app-objects.automater.ai/newsroom/89a3bae792c19a6787625a3a2f6d89b0b42abcaaf4dc0ec07df3ab7b26ffa484.png" alt="OpenAI Help Center article titled ChatGPT Rate Card for Business and Enterprise/Edu credit-based pricing, as captured." width="1440" height="1000" loading="lazy" decoding="async" /><figcaption>OpenAI Help Center rate card for credit-based pricing, which gives the token-based credit formula used in this guide's arithmetic. Capture shows the article as served. · <a href="https://help.openai.com/en/articles/20001106-codex-rate-card" rel="noopener noreferrer">Original source</a></figcaption></figure><p></p>
+<p>If you are regularly buying credits for work you could plan around, the tier picker linked at the top is the better tool. Plan pricing, the Pro tiers at $100, $200 and $500 a month, and the December move to a <a href="/news/chatgpt-codex-shared-token-allowance-december/" rel="noopener noreferrer">shared ChatGPT and Codex token allowance</a> all change that decision, and none of them change the per-task settings in this guide.</p>
+<h2 id="thread-hygiene-that-cuts-re-reads">Thread hygiene that cuts re-reads</h2>
+<p>Every turn re-sends context. A thread that has accumulated three unrelated tasks charges you for all three on every message. These habits come straight from OpenAI’s guidance and cost nothing to adopt.</p>
+<ul>
+<li>[ ] Keep one chat per coherent unit of work. Start the next task with <code>/new</code>, or <code>/clear</code> when you also want a clean terminal. The best practices guide warns that one chat for an entire project bloats context and worsens results.</li>
+<li>[ ] Use <code>/compact</code> after a long run so Codex keeps a summary instead of the full transcript.</li>
+<li>[ ] Write scoped prompts with four parts: goal, context, constraints and a done-when line, such as “done when <code>npm test -- billing</code> passes”.</li>
+<li>[ ] Point at specific files with <code>@</code> or <code>/mention</code> rather than describing a whole directory.</li>
+<li>[ ] Keep <code>AGENTS.md</code> short. Nest task-specific files in subdirectories and reference longer documents instead of pasting them; <code>project_doc_max_bytes</code> caps how much Codex reads.</li>
+<li>[ ] Disable MCP servers you are not using with <code>mcp_servers.&lt;id&gt;.enabled = false</code>. The pricing page notes every MCP server adds context to your messages; the <a href="/intel/codex-mcp-servers-setup-config-toml/" rel="noopener noreferrer">Codex MCP setup guide</a> shows where those entries live.</li>
+<li>[ ] Fork with <code>/fork</code> only when the work truly branches, so one investigation does not drag another’s history along.</li>
+</ul>
+<p>For <code>task:refactor-api-01</code>, hygiene matters most. A cross-service refactor that runs all week in one Astra thread pays the corrected Astra rate on an ever-growing context. Splitting it into one thread per service, each opened with <code>codex --profile refactor</code> and a done-when line, keeps each turn small. If you run several agents in parallel, the same discipline applies across the whole set; <a href="/intel/agentic-ops/" rel="noopener noreferrer">AgentOps for agent fleets</a> covers that wider view.</p>
+<h2 id="rollback-and-the-api-key-overflow-path">Rollback and the API-key overflow path</h2>
+<p>Profiles change defaults, not your base configuration, so rolling back is quick. Overflow onto an API key is the escape hatch when the week is gone and the work is not.</p>
+<ol>
+<li>To return to your old behaviour, start Codex without <code>--profile</code>. Sessions then use <code>~/.codex/config.toml</code> alone.</li>
+<li>To retire a profile entirely, rename it, for example <code>triage.config.toml</code> to <code>triage.config.toml.bak</code>. Codex looks for the exact <code>profile-name.config.toml</code> file name.</li>
+<li>Run <code>/debug-config</code> in a new session to confirm that no profile layer is loaded.</li>
+<li>For overflow, the pricing page says all users may run extra local chats with an API key, charged at standard API rates. <code>codex login</code> authenticates with a ChatGPT account, an API key or an access token; check <code>codex login --help</code> on your build for the API-key option, then confirm with <code>codex login status</code>, which exits with 0 when credentials are present.</li>
+<li>While on the key, expect differences: model availability follows the API models your key can use, and cloud features such as GitHub code review and Slack are not available.</li>
+<li>To switch back, run <code>codex logout</code>, which removes saved credentials for both API-key and ChatGPT authentication, then <code>codex login</code> with no flags to open the browser ChatGPT sign-in.</li>
+</ol>
+<p>Expected observation after step 6: <code>/usage</code> opens token activity again instead of a sign-in requirement, and the footer’s rate-limit item returns to your plan’s meters. If the footer still shows no limits, you are still on the key.</p>
+<p>The useful part of this guide outlasts the correction itself. Any time a vendor changes how a model is metered, the same loop applies: read both meters, project last week onto the new rates, give each task a deliberate model, effort and speed, write those choices into profiles, and check the pace for two days before trusting it.</p>
+<h2 id="sources">Sources</h2>
+<ol>
+<li>Tibo (OpenAI Codex), <a href="https://x.com/i/status/2125784147889393806" rel="noopener noreferrer">post on X about the GPT-6.2 billing fix</a>, November 26, 2026.</li>
+<li>OpenAI, <a href="https://developers.openai.com/codex/pricing" rel="noopener noreferrer">Codex pricing</a>: included usage, speed multipliers, token rates and usage FAQ.</li>
+<li>OpenAI, <a href="https://developers.openai.com/codex/cli/slash-commands" rel="noopener noreferrer">Codex slash commands and CLI reference</a>.</li>
+<li>OpenAI, <a href="https://developers.openai.com/codex/config-reference" rel="noopener noreferrer">Codex configuration reference</a>.</li>
+<li>OpenAI, <a href="https://developers.openai.com/codex/models" rel="noopener noreferrer">Codex models</a>.</li>
+<li>OpenAI, <a href="https://developers.openai.com/codex/learn/best-practices" rel="noopener noreferrer">Codex best practices</a>.</li>
+<li>OpenAI Help Center, <a href="https://help.openai.com/en/articles/20001106-codex-rate-card" rel="noopener noreferrer">ChatGPT rate card for Business and Enterprise/Edu credit-based pricing</a>.</li>
+</ol>
+<figure class="social-embed" data-x-embed data-post-id="2125784147889393806"><figcaption class="social-embed__source"><a href="https://x.com/i/status/2125784147889393806" rel="noopener noreferrer">Tibo on X: "We made a billing mistake at launch of GPT-6.2 that incorrectly discounted GPT-6.2 Astra and Sol usage for most users.
+
+We’ve fixed this now, so the same work will use more of your plan’s usage allowance. Comparing to last week, you will reach your limits 40% faster on GPT-6.2 Astra an… </a></figcaption><button class="social-embed__load" type="button" data-x-load>Load X post</button><p class="social-embed__privacy">Loading this post connects to X.</p><p class="social-embed__status" data-x-status role="status">The original source is available above.</p><div data-x-content></div></figure><!--/email_off--></div><aside class="guide-news" aria-labelledby="guide-news-title" data-astro-cid-osl3e3gm><h2 id="guide-news-title" data-astro-cid-osl3e3gm>Latest News on this</h2><ul role="list" data-astro-cid-osl3e3gm><li data-astro-cid-osl3e3gm><a href="/news/openai-aws-daybreak-gpt-6-cyber-bedrock-codex-continuum/" data-astro-cid-osl3e3gm>OpenAI&#39;s Cyber Models Land on Amazon Bedrock — and Continuum Findings Now Flow Into Codex</a><time datetime="2026-12-01T19:45:54.172Z" data-astro-cid-osl3e3gm>Dec 1, 2026</time></li><li data-astro-cid-osl3e3gm><a href="/news/codex-cloud-browser-desktop-preview-links-ssh/" data-astro-cid-osl3e3gm>Codex Cloud agents get a browser and desktop: cloud coding tasks can now verify their own UI work</a><time datetime="2026-12-01T05:00:42.852Z" data-astro-cid-osl3e3gm>Dec 1, 2026</time></li><li data-astro-cid-osl3e3gm><a href="/news/aws-transform-mainframe-build-agent-mcp/" data-astro-cid-osl3e3gm>AWS Transform&#39;s Mainframe Build Agent Can Be Driven From Claude Code, Codex, Cursor or Devin</a><time datetime="2026-11-30T01:48:33.242Z" data-astro-cid-osl3e3gm>Nov 29, 2026</time></li></ul><a class="guide-news__more" href="/news/" data-astro-cid-osl3e3gm>All News <span aria-hidden="true" data-astro-cid-osl3e3gm>↗</span></a></aside><footer class="article-end" data-astro-cid-osl3e3gm><span data-astro-cid-osl3e3gm>YOU'RE THROUGH THIS ONE.</span><h2 data-astro-cid-osl3e3gm>Keep connecting the dots.</h2><div class="intel-share" data-intel-share data-url="https://automater.ai/intel/codex-usage-limits-gpt-6-2-rebaseline/" data-title="Codex Usage Limits After the GPT-6.2 Billing Fix: Re-Baseline Your Week and Stretch Your Allowance" data-summary="Codex usage limits tightened after the GPT-6.2 billing fix. Re-measure your week with /status and /usage, then set model, effort and speed for each task." data-astro-cid-q6so4zjl><p class="intel-share__label" data-astro-cid-q6so4zjl>Share this</p><div class="intel-share__row" data-astro-cid-q6so4zjl><a class="intel-share__net" href="https://x.com/intent/post?url=https%3A%2F%2Fautomater.ai%2Fintel%2Fcodex-usage-limits-gpt-6-2-rebaseline%2F&amp;text=Codex%20Usage%20Limits%20After%20the%20GPT-6.2%20Billing%20Fix%3A%20Re-Baseline%20Your%20Week%20and%20Stretch%20Your%20Allowance&amp;via=automater_ai" target="_blank" rel="noopener noreferrer" aria-label="Share this article on X" data-astro-cid-q6so4zjl><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-astro-cid-q6so4zjl><use href="#share-x" data-astro-cid-q6so4zjl></use></svg></a><a class="intel-share__net" href="https://bsky.app/intent/compose?text=Codex%20Usage%20Limits%20After%20the%20GPT-6.2%20Billing%20Fix%3A%20Re-Baseline%20Your%20Week%20and%20Stretch%20Your%20Allowance%20https%3A%2F%2Fautomater.ai%2Fintel%2Fcodex-usage-limits-gpt-6-2-rebaseline%2F" target="_blank" rel="noopener noreferrer" aria-label="Share this article on Bluesky" data-astro-cid-q6so4zjl><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-astro-cid-q6so4zjl><use href="#share-bluesky" data-astro-cid-q6so4zjl></use></svg></a><a class="intel-share__net" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fautomater.ai%2Fintel%2Fcodex-usage-limits-gpt-6-2-rebaseline%2F" target="_blank" rel="noopener noreferrer" aria-label="Share this article on LinkedIn" data-astro-cid-q6so4zjl><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-astro-cid-q6so4zjl><use href="#share-linkedin" data-astro-cid-q6so4zjl></use></svg></a><a class="intel-share__net" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fautomater.ai%2Fintel%2Fcodex-usage-limits-gpt-6-2-rebaseline%2F" target="_blank" rel="noopener noreferrer" aria-label="Share this article on Facebook" data-astro-cid-q6so4zjl><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-astro-cid-q6so4zjl><use href="#share-facebook" data-astro-cid-q6so4zjl></use></svg></a><a class="intel-share__net" href="https://www.reddit.com/submit?url=https%3A%2F%2Fautomater.ai%2Fintel%2Fcodex-usage-limits-gpt-6-2-rebaseline%2F&amp;title=Codex%20Usage%20Limits%20After%20the%20GPT-6.2%20Billing%20Fix%3A%20Re-Baseline%20Your%20Week%20and%20Stretch%20Your%20Allowance" target="_blank" rel="noopener noreferrer" aria-label="Share this article on Reddit" data-astro-cid-q6so4zjl><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-astro-cid-q6so4zjl><use href="#share-reddit" data-astro-cid-q6so4zjl></use></svg></a><a class="intel-share__net" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fautomater.ai%2Fintel%2Fcodex-usage-limits-gpt-6-2-rebaseline%2F&amp;t=Codex%20Usage%20Limits%20After%20the%20GPT-6.2%20Billing%20Fix%3A%20Re-Baseline%20Your%20Week%20and%20Stretch%20Your%20Allowance" target="_blank" rel="noopener noreferrer" aria-label="Share this article on Hacker News" data-astro-cid-q6so4zjl><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-astro-cid-q6so4zjl><use href="#share-hn" data-astro-cid-q6so4zjl></use></svg></a><button class="intel-share__pill" type="button" data-share-copy data-astro-cid-q6so4zjl>Copy link</button><button class="intel-share__pill" type="button" data-share-native hidden data-astro-cid-q6so4zjl>Share&hellip;</button><span class="intel-share__status" role="status" aria-live="polite" data-astro-cid-q6so4zjl></span></div></div><svg class="intel-share__sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" data-astro-cid-q6so4zjl><symbol id="share-x" viewBox="0 0 24 24" data-astro-cid-q6so4zjl><path d="M18.9 2H22l-7.1 8.1L23.2 22h-6.5l-5.1-6.7L5.8 22H2.7l7.6-8.7L2 2h6.6l4.6 6.1L18.9 2Zm-1.1 18h1.7L7.3 3.8H5.5L17.8 20Z" data-astro-cid-q6so4zjl></path></symbol><symbol id="share-bluesky" viewBox="0 0 24 24" data-astro-cid-q6so4zjl><path d="M12 10.8C10.9 8.6 7.9 4.6 5.1 2.6 2.4.7 1.4 1 .8 1.3.1 1.7 0 2.8 0 3.4c0 .6.3 5.3.6 6.1.8 2.6 3.6 3.5 6.2 3.2-3.6.5-6.8 1.9-2.6 6.6 4.6 4.8 6.3-1.1 7.2-4 .9 2.9 1.9 8.7 7.1 4 3.9-4 1-6.1-2.6-6.6 2.6.3 5.4-.6 6.2-3.2.3-.8.6-5.5.6-6.1 0-.6-.1-1.7-.8-2.1-.6-.3-1.6-.6-4.3 1.3-2.8 2-5.8 6-6.9 8.2Z" data-astro-cid-q6so4zjl></path></symbol><symbol id="share-linkedin" viewBox="0 0 24 24" data-astro-cid-q6so4zjl><path d="M5 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.1a4.2 4.2 0 0 1 3.8-2c4 0 4.8 2.6 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4V9Z" data-astro-cid-q6so4zjl></path></symbol><symbol id="share-facebook" viewBox="0 0 24 24" data-astro-cid-q6so4zjl><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z" data-astro-cid-q6so4zjl></path></symbol><symbol id="share-reddit" viewBox="0 0 24 24" data-astro-cid-q6so4zjl><path d="M22 11.4a2.3 2.3 0 0 0-3.9-1.6 11.3 11.3 0 0 0-5.5-1.7l.9-4.2 2.9.6a1.8 1.8 0 1 0 .2-1.4l-3.5-.8a.7.7 0 0 0-.8.5l-1.1 5.3a11.4 11.4 0 0 0-5.6 1.7A2.3 2.3 0 1 0 3.2 14a4.3 4.3 0 0 0 0 .7c0 3.3 3.9 6 8.8 6s8.8-2.7 8.8-6a4.3 4.3 0 0 0 0-.7 2.3 2.3 0 0 0 1.2-2.6ZM8 13.7a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm8.4 4a5.9 5.9 0 0 1-4.4 1.4 5.9 5.9 0 0 1-4.4-1.4.5.5 0 0 1 .7-.7 5 5 0 0 0 3.7 1.1 5 5 0 0 0 3.7-1.1.5.5 0 1 1 .7.7Zm-.9-2.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z" data-astro-cid-q6so4zjl></path></symbol><symbol id="share-hn" viewBox="0 0 24 24" data-astro-cid-q6so4zjl><path fill-rule="evenodd" d="M2 2h20v20H2V2Zm9 12.6L7.6 8h2.1L12 12.1 14.3 8h2.1L13 14.6V17h-2v-2.4Z" data-astro-cid-q6so4zjl></path></symbol></svg><script type="module">document.querySelectorAll(`[data-intel-share]`).forEach(e=>{let t=e.querySelector(`.intel-share__status`),n=e.dataset.url||window.location.href,r=e.dataset.title||document.title;e.querySelector(`[data-share-copy]`)?.addEventListener(`click`,async()=>{try{await navigator.clipboard.writeText(n),t.textContent=`Link copied.`}catch{t.textContent=`Could not copy — the link is in the address bar.`}window.setTimeout(()=>{t.textContent=``},2600)});let i=e.querySelector(`[data-share-native]`);i&&typeof navigator.share==`function`&&(i.hidden=!1,i.addEventListener(`click`,async()=>{try{await navigator.share({title:r,text:e.dataset.summary||r,url:n})}catch{}}))});</script><div class="article-tags" data-astro-cid-osl3e3gm><a href="/intel/?q=codex#library" data-astro-cid-osl3e3gm>codex</a><a href="/intel/?q=usage-limits#library" data-astro-cid-osl3e3gm>usage limits</a><a href="/intel/?q=gpt-6-2#library" data-astro-cid-osl3e3gm>gpt 6 2</a><a href="/intel/?q=reasoning-effort#library" data-astro-cid-osl3e3gm>reasoning effort</a><a href="/intel/?q=config-toml#library" data-astro-cid-osl3e3gm>config toml</a><a href="/intel/?q=cost-ops#library" data-astro-cid-osl3e3gm>cost ops</a><a href="/intel/?q=troubleshooting#library" data-astro-cid-osl3e3gm>troubleshooting</a></div><a href="/intel/#library" data-astro-cid-osl3e3gm>Back to the library <span aria-hidden="true" data-astro-cid-osl3e3gm>↗</span></a></footer></div></div></article><section class="related-section" data-astro-cid-osl3e3gm><div class="shell" data-astro-cid-osl3e3gm><div class="related-heading" data-astro-cid-osl3e3gm><div data-astro-cid-osl3e3gm><p data-astro-cid-osl3e3gm>YOUR NEXT READ</p><h2 data-astro-cid-osl3e3gm>Stay in the loop.</h2></div><a href="/intel/" data-astro-cid-osl3e3gm>Explore all Intel ↗</a></div><div class="related-grid" data-astro-cid-osl3e3gm><article class="intel-card" data-intel-card data-category="Tools &amp; Reviews" data-search="claude code prompt caching explained: read the /usage cache line, pick the 5-minute or 1-hour ttl, and stop breaking the prefix claude code prompt caching guide: read the /usage prompt cache (main) line, pick a 5m or 1h ttl per bucket in settings.json, and fix what breaks the prefix. claude-code prompt-caching cache-ttl usage-limits statusline troubleshooting cost-ops" data-astro-cid-bhurrkns><a class="intel-card-link" href="/intel/claude-code-prompt-caching/" target="_top" data-astro-cid-bhurrkns><div class="intel-card-art" data-astro-cid-bhurrkns><img src="https://app-objects.automater.ai/newsroom/6a4f28bc80aca90770202dc7cac3cdde09c9bdeea63b7bf40e7b4d00cfaca193.svg" data-theme-art="light" alt="" width="1200" height="675" loading="lazy" decoding="async" data-astro-cid-bhurrkns><img src="https://app-objects.automater.ai/newsroom/27b44f4bfe97d9b2f02e4cb76f81fb70af79294163940807b70d2b7ef0624869.svg" data-theme-art="dark" alt="" width="1200" height="675" loading="lazy" decoding="async" data-astro-cid-bhurrkns></div><div class="intel-card-copy" data-astro-cid-bhurrkns><div class="intel-meta" data-astro-cid-bhurrkns><span data-astro-cid-bhurrkns>Tools &amp; Reviews</span><span data-astro-cid-bhurrkns>24 min read</span></div><h3 data-astro-cid-bhurrkns>Claude Code Prompt Caching Explained: Read the /usage Cache Line, Pick the 5-Minute or 1-Hour TTL, and Stop Breaking the Prefix</h3><p data-astro-cid-bhurrkns>Claude Code prompt caching guide: read the /usage Prompt cache (main) line, pick a 5m or 1h TTL per bucket in settings.json, and fix what breaks the prefix.</p><span class="intel-card-bottom" data-astro-cid-bhurrkns>Read the story <span aria-hidden="true" data-astro-cid-bhurrkns>→</span></span></div></a></article><article class="intel-card" data-intel-card data-category="Tools &amp; Reviews" data-search="chatgpt pro codex limits: measure a week of burn, then pick plus, pro 100, pro 200 or pro 500 chatgpt pro codex limits after the oct 29 change: what openai documents for pro 100, 200 and 500, a 7-day /status and usage drill, and a plan decision table. chatgpt-pro codex usage-limits plan-selection codex-credits ultrafast cost-ops" data-astro-cid-bhurrkns><a class="intel-card-link" href="/intel/chatgpt-pro-codex-tier-picker/" target="_top" data-astro-cid-bhurrkns><div class="intel-card-art" data-astro-cid-bhurrkns><img src="https://app-objects.automater.ai/newsroom/ff984d9e09ac179ab677bf5a1705f2e433d9c4131e967421adae22d4de78ee26.svg" data-theme-art="light" alt="" width="1200" height="675" loading="lazy" decoding="async" data-astro-cid-bhurrkns><img src="https://app-objects.automater.ai/newsroom/a935370c7bae6e95f1e200de8c0b5c172ee6fab7ec8c846b3b2ed2e6783996e9.svg" data-theme-art="dark" alt="" width="1200" height="675" loading="lazy" decoding="async" data-astro-cid-bhurrkns></div><div class="intel-card-copy" data-astro-cid-bhurrkns><div class="intel-meta" data-astro-cid-bhurrkns><span data-astro-cid-bhurrkns>Tools &amp; Reviews</span><span data-astro-cid-bhurrkns>22 min read</span></div><h3 data-astro-cid-bhurrkns>ChatGPT Pro Codex Limits: Measure a Week of Burn, Then Pick Plus, Pro 100, Pro 200 or Pro 500</h3><p data-astro-cid-bhurrkns>ChatGPT Pro Codex limits after the Oct 29 change: what OpenAI documents for Pro 100, 200 and 500, a 7-day /status and Usage drill, and a plan decision table.</p><span class="intel-card-bottom" data-astro-cid-bhurrkns>Read the story <span aria-hidden="true" data-astro-cid-bhurrkns>→</span></span></div></a></article><article class="intel-card" data-intel-card data-category="Tools &amp; Reviews" data-search="claude code mcp timeout and codex tool_timeout_sec: set startup, tool-call and idle timeouts and fix hanging mcp tool calls fix a claude code mcp timeout: tell startup, per-call, remote first-byte and idle timers apart, set them per server, and match codex tool_timeout_sec settings. claude-code codex mcp mcp-servers timeouts troubleshooting configuration" data-astro-cid-bhurrkns><a class="intel-card-link" href="/intel/mcp-server-timeout-claude-code-codex/" target="_top" data-astro-cid-bhurrkns><div class="intel-card-art" data-astro-cid-bhurrkns><img src="https://app-objects.automater.ai/newsroom/f8e24c9c0e8a3a4dee5956e4a350aeaee3d38d6aa550ddddbf3545a1ce007b95.svg" data-theme-art="light" alt="" width="1200" height="675" loading="lazy" decoding="async" data-astro-cid-bhurrkns><img src="https://app-objects.automater.ai/newsroom/6a7c2993bb2eafba3bbc7ad678f4a41dc754b9e0d48db827da9d9af1cfbbc9d3.svg" data-theme-art="dark" alt="" width="1200" height="675" loading="lazy" decoding="async" data-astro-cid-bhurrkns></div><div class="intel-card-copy" data-astro-cid-bhurrkns><div class="intel-meta" data-astro-cid-bhurrkns><span data-astro-cid-bhurrkns>Tools &amp; Reviews</span><span data-astro-cid-bhurrkns>22 min read</span></div><h3 data-astro-cid-bhurrkns>Claude Code MCP Timeout and Codex tool_timeout_sec: Set Startup, Tool-Call and Idle Timeouts and Fix Hanging MCP Tool Calls</h3><p data-astro-cid-bhurrkns>Fix a Claude Code MCP timeout: tell startup, per-call, remote first-byte and idle timers apart, set them per server, and match Codex tool_timeout_sec settings.</p><span class="intel-card-bottom" data-astro-cid-bhurrkns>Read the story <span aria-hidden="true" data-astro-cid-bhurrkns>→</span></span></div></a></article></div></div></section><div data-intel-closing data-astro-cid-65tafsej><div data-closing-variant="ideas" data-astro-cid-65tafsej><section class="shell intel-outro" aria-labelledby="intel-outro-title" data-astro-cid-65tafsej><div data-astro-cid-65tafsej><span class="section-label" data-astro-cid-65tafsej>PUT THE IDEAS TO WORK</span><h2 id="intel-outro-title" data-astro-cid-65tafsej>Many assistants.<br data-astro-cid-65tafsej>One place to remember.</h2><p data-astro-cid-65tafsej>Bring your AI sessions, context, and usage together with Automater.</p></div><a class="button primary" href="/" data-astro-cid-65tafsej>Meet Automater <span aria-hidden="true" data-astro-cid-65tafsej>↗</span></a></section></div><div data-closing-variant="boss" hidden data-astro-cid-65tafsej><section class="close" aria-labelledby="close-title" data-astro-cid-442e3amo><div class="close__shell" data-astro-cid-442e3amo><div class="close__band" data-reveal data-astro-cid-442e3amo><div class="close__copy" data-astro-cid-442e3amo><p class="close__eyebrow" data-astro-cid-442e3amo>Get started</p><h2 id="close-title" data-astro-cid-442e3amo>Be the boss of all your AIs.</h2><p class="close__lede" data-astro-cid-442e3amo>Lite is free forever, installs in about a minute, and reads the session history you already have.</p><div class="close__row" data-astro-cid-442e3amo><a class="close__btn" data-lite-download href="/downloads/?src=beta-close" data-astro-cid-442e3amo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-442e3amo><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" data-astro-cid-442e3amo></path></svg>Download Lite</a><div class="close__also" data-astro-cid-442e3amo><p data-astro-cid-442e3amo>Also for macOS (Apple silicon) and Linux.</p><div class="sl sl--inline" data-send-link data-variant="inline" data-src="beta-close-later" data-link="https://automater.ai/downloads/?src=beta-close-later" data-state="idle" data-astro-cid-hiokmztw><p class="sl__ask" data-astro-cid-hiokmztw>Not at your own computer? <button class="sl__toggle" type="button" data-sl-toggle aria-expanded="false" disabled data-astro-cid-hiokmztw>Email yourself the link</button></p><p class="sl__fallback" data-form-fallback data-astro-cid-hiokmztw>Open <a href="https://automater.ai/downloads/?src=beta-close-later" data-astro-cid-hiokmztw>Downloads</a> on your computer, or email <a href="mailto:hello@automater.ai" data-astro-cid-hiokmztw>hello@automater.ai</a>.</p><div class="sl__panel" data-sl-panel hidden data-astro-cid-hiokmztw><template data-sl-frame-template data-astro-cid-hiokmztw><iframe class="sl__frame" height="80" title="Email yourself the Automater Lite download link" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer" data-astro-cid-hiokmztw></iframe></template><p class="sl__loading" data-sl-loading role="status" hidden data-astro-cid-hiokmztw>Loading email form…</p></div></div><script type="module" src="/_astro/SendLink.astro_astro_type_script_index_0_lang.B5XZmV_H.js"></script></div></div><p class="close__fine" data-astro-cid-442e3amo>Signed installer. No account. Session content stays on your disk.</p></div><div class="close__art" aria-hidden="true" data-astro-cid-442e3amo><img src="/shots/beta/mini-home-sessions.png?v=2026-11-10-walkthrough-redraw" alt="" width="585" height="876" loading="lazy" decoding="async" data-astro-cid-442e3amo></div></div><!-- quotes: real customer quotes only; none yet --></div></section></div><script>
+    (() => {
+      const root = document.currentScript?.closest('[data-intel-closing]');
+      if (!root) return;
+      // Choose once per page visit, before the footer renders. Never rotate an active form.
+      let variant = 'boss';
+      try {
+        const key = 'automater-intel-closing';
+        variant = sessionStorage.getItem(key) === 'boss' ? 'ideas' : 'boss';
+        sessionStorage.setItem(key, variant);
+      } catch { /* Storage is optional; the new banner still works without it. */ }
+      root.querySelectorAll('[data-closing-variant]').forEach((panel) => {
+        panel.hidden = panel.dataset.closingVariant !== variant;
+      });
+      root.dataset.activeBanner = variant;
+    })();
+  </script></div><dialog class="diagram-dialog" aria-label="Enlarged article illustration" data-astro-cid-osl3e3gm><form method="dialog" data-astro-cid-osl3e3gm><button type="submit" aria-label="Close illustration" data-astro-cid-osl3e3gm>Close ×</button></form><div class="diagram-scroll" data-astro-cid-osl3e3gm><img data-enlarged-diagram alt="" data-astro-cid-osl3e3gm></div><p data-diagram-caption data-astro-cid-osl3e3gm></p></dialog><script type="module" src="/_astro/IntelArticlePage.astro_astro_type_script_index_0_lang.CtdAn_bl.js"></script></main><footer data-astro-cid-nns7i3if><div class="shell footer-grid" data-astro-cid-nns7i3if><div class="footer-brand" data-astro-cid-nns7i3if><span class="brand-mark" aria-label="Automater" data-astro-cid-77qc4tpx><span class="mark" data-astro-cid-77qc4tpx><img src="/automater-logo-120.webp" alt="" width="40" height="40" decoding="async" data-astro-cid-77qc4tpx></span><strong data-astro-cid-77qc4tpx>Automater</strong></span><p data-astro-cid-nns7i3if>The free tray app that remembers what your AI agents forget.</p><form class="intel-news intel-news--footer" id="newsletter" method="post" data-intel-news data-api-base="https://api.automater.ai" aria-labelledby="intel-news-footer-title" data-astro-cid-y7xc62e6><div class="intel-news__words" data-astro-cid-y7xc62e6><h3 id="intel-news-footer-title" class="intel-news__title" data-astro-cid-y7xc62e6>The week in AI tooling</h3><p class="intel-news__blurb" data-astro-cid-y7xc62e6>One useful email. Every week.</p></div><div class="intel-news__form" data-astro-cid-y7xc62e6><fieldset disabled data-form-fields style="display: contents;" data-astro-cid-y7xc62e6><label class="intel-news__field" data-astro-cid-y7xc62e6><span class="vh" data-astro-cid-y7xc62e6>Email</span><input required type="email" name="email" autocomplete="email" placeholder="Your email address" data-astro-cid-y7xc62e6></label><button class="intel-news__go" type="submit" aria-label="Subscribe to the weekly newsletter" data-astro-cid-y7xc62e6><span aria-hidden="true" data-astro-cid-y7xc62e6>→</span></button></fieldset><p data-form-fallback data-astro-cid-y7xc62e6>Signup unavailable? Read <a href="/intel/" data-astro-cid-y7xc62e6>Automater Intel</a> or email <a href="mailto:hello@automater.ai" data-astro-cid-y7xc62e6>hello@automater.ai</a>.</p><p class="intel-news__status" role="status" aria-live="polite" data-astro-cid-y7xc62e6></p></div></form><div class="socials footer-socials" data-astro-cid-y2qsmizv><a href="https://www.facebook.com/people/Automater/61593959613141/" target="_blank" rel="noopener noreferrer" aria-label="Automater on Facebook" data-astro-cid-y2qsmizv><svg viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-y2qsmizv><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z" data-astro-cid-y2qsmizv></path></svg></a><a href="https://x.com/automater_ai" target="_blank" rel="me noopener noreferrer" aria-label="Automater on X" data-astro-cid-y2qsmizv><svg viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-y2qsmizv><path d="M18.9 2H22l-7.1 8.1L23.2 22h-6.5l-5.1-6.7L5.8 22H2.7l7.6-8.7L2 2h6.6l4.6 6.1L18.9 2Zm-1.1 18h1.7L7.3 3.8H5.5L17.8 20Z" data-astro-cid-y2qsmizv></path></svg></a><a href="https://www.linkedin.com/company/automater-ai/" target="_blank" rel="noopener noreferrer" aria-label="Automater on LinkedIn" data-astro-cid-y2qsmizv><svg viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-y2qsmizv><path d="M5 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.1a4.2 4.2 0 0 1 3.8-2c4 0 4.8 2.6 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4V9Z" data-astro-cid-y2qsmizv></path></svg></a><a href="https://github.com/automater-ai" target="_blank" rel="noopener noreferrer" aria-label="Automater on GitHub" data-astro-cid-y2qsmizv><svg viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-y2qsmizv><path d="M12 .5A11.5 11.5 0 0 0 8.4 22.9c.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.5 11.5 0 0 0 12 .5Z" data-astro-cid-y2qsmizv></path></svg></a><a href="https://www.youtube.com/@automater_ai" target="_blank" rel="noopener noreferrer" aria-label="Automater on YouTube" data-astro-cid-y2qsmizv><svg viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-y2qsmizv><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 4.8 12 4.8 12 4.8s-7 0-8.9.6A3 3 0 0 0 1 7.5 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.5 31 31 0 0 0-.5-4.5ZM9.8 15.3V8.7l5.8 3.3-5.8 3.3Z" data-astro-cid-y2qsmizv></path></svg></a></div></div><div data-astro-cid-nns7i3if><strong data-astro-cid-nns7i3if>Products</strong><a href="/" data-astro-cid-nns7i3if>Automater Lite</a><a href="/features/dictation/" data-astro-cid-nns7i3if>Automater Mini</a><a href="/desktop/" data-astro-cid-nns7i3if>Automater Desktop</a><a href="/lite/mobile-beta/" data-astro-cid-nns7i3if>Automater Mobile</a><a href="/#pro" data-astro-cid-nns7i3if>PRO Account Cards</a><a href="/#pricing" data-astro-cid-nns7i3if>Pricing</a><a href="/changelog/" data-astro-cid-nns7i3if>Changelog</a></div><div data-astro-cid-nns7i3if><strong data-astro-cid-nns7i3if>Community</strong><a href="/resources/" data-astro-cid-nns7i3if>Resources</a><a href="/news/" data-astro-cid-nns7i3if>Newsroom</a><a href="/intel/" data-astro-cid-nns7i3if>Intel</a><a href="#newsletter" data-astro-cid-nns7i3if>Newsletter</a><a href="/leaderboard" data-astro-cid-nns7i3if>Leaderboard</a><a href="/featured/" data-astro-cid-nns7i3if>Featured on</a><a href="/media/" data-astro-cid-nns7i3if>Press &amp; media kit</a><a href="/#contact" data-astro-cid-nns7i3if>Contact Us</a></div><div data-astro-cid-nns7i3if><strong data-astro-cid-nns7i3if>Account</strong><a href="https://account.automater.ai/login?returnTo=site" data-astro-cid-nns7i3if>Sign in</a><a href="https://account.automater.ai/overview" data-astro-cid-nns7i3if>My account</a><a data-lite-download href="/downloads/?src=site-footer" data-astro-cid-nns7i3if>Download Automater Lite</a><a href="/upgrade?product=live-pro&src=site-footer" data-astro-cid-nns7i3if>Upgrade to PRO</a></div></div><div class="shell legal" data-astro-cid-nns7i3if><span data-astro-cid-nns7i3if>© 2026 Automater AI</span><span data-astro-cid-nns7i3if>Built for local control.</span><nav class="legal-links" aria-label="Legal" data-astro-cid-nns7i3if><a href="/privacy" data-astro-cid-nns7i3if>Privacy</a><a href="/terms" data-astro-cid-nns7i3if>Terms</a><button type="button" data-cookie-settings data-astro-cid-nns7i3if>Cookie settings</button><button type="button" data-cookie-settings data-astro-cid-nns7i3if>Do Not Sell or Share</button></nav><div class="legal-tools" data-legal-tools data-astro-cid-nns7i3if><button class="theme" type="button" data-theme-toggle aria-label="Toggle color theme" data-astro-cid-nns7i3if><span aria-hidden="true" data-astro-cid-nns7i3if>◐</span></button></div></div></footer><script type="module">var e=e=>document.cookie.match(RegExp(`(?:^|;\\s*)${e}=([^;]*)`))?.[1],t=document.querySelector(`[data-legal-tools]`);if(t&&e(`automater_admin`)===`1`){let n=window.location.hostname,r=n===`automater.ai`?``:`https://automater.ai`,i=n===`automater.ai`||n.endsWith(`.automater.ai`)?`; Domain=.automater.ai`:``,a=(e,t)=>{let n=document.createElement(`div`);n.className=t?`design-switch ${t}`:`design-switch`,n.setAttribute(`role`,`group`),n.setAttribute(`aria-label`,e);let r=document.createElement(`span`);return r.className=`ds-label`,r.textContent=e,n.append(r),n},o=(e,t,n)=>{let r=document.createElement(`a`);return r.className=n?`ds-opt is-on`:`ds-opt`,r.href=t,r.textContent=e,n&&r.setAttribute(`aria-current`,`true`),r},s=(t,n,r,o,s=null)=>{let c=e(n)??s,l=a(t,o);for(let[e,t]of r){let r=t===c,a=document.createElement(`button`);a.type=`button`,a.className=r?`ds-opt is-on`:`ds-opt`,a.textContent=e,r&&a.setAttribute(`aria-pressed`,`true`),a.addEventListener(`click`,()=>{document.cookie=t?`${n}=${t}; Path=/; Max-Age=31536000; SameSite=Lax${i}`:`${n}=; Path=/; Max-Age=0; SameSite=Lax${i}`,window.location.reload()}),l.append(a)}return l},c=(t,n,r,o)=>{let s=e(n),c=s&&r.some(([,e])=>e===s)?s:o,l=a(t),u=document.createElement(`select`);u.className=`ds-select`,u.setAttribute(`aria-label`,t);for(let[e,t]of r){let n=document.createElement(`option`);n.value=t,n.textContent=e,n.selected=t===c,u.append(n)}return u.addEventListener(`change`,()=>{document.cookie=`${n}=${u.value}; Path=/; Max-Age=31536000; SameSite=Lax${i}`,window.location.reload()}),l.append(u),l},l=n===`classic.automater.ai`,u=l||/^\/classic\/?$/.test(window.location.pathname),d=l?``:`https://classic.automater.ai`,f=s(`Preview templates (only you)`,`automater_social_preview`,[[`Off`,null],[`On`,`1`]],`fomo-switch`),p=c(`Promo Bar`,`automater_promo`,[[`Off`,`off`],[`Top`,`top`],[`Bottom`,`bottom`]],`bottom`),m=s(`Initial navbar position`,`automater_navpos`,[[`Above Hero`,`above`],[`Below Hero`,`below`]],void 0,`above`),h=s(`Parallax`,`automater_parallax`,[[`Reversed`,null],[`Classic`,`classic`]]);if(t.prepend(f,p,m,h),document.querySelector(`[data-card-explorer]`)){let e=s(`Cards`,`automater_cards`,[[`Explorer`,null],[`Full size`,`full`]]);t.prepend(e)}let g=document.createElement(`a`);if(g.className=`ds-cross`,g.href=l?`https://automater.ai/`:`https://classic.automater.ai/`,g.textContent=l?`Current site ↗`:`Classic site ↗`,t.prepend(g),u){let e=a(`Design`);e.append(o(`V1`,`${d}/v1/`,!1),o(`V2`,`${d}/`,!0),o(`Current site`,`${r||`https://automater.ai`}/`,!1));let n=s(`Sub-hero`,`automater_subhero`,[[`Small`,`small`],[`Big`,`big`]],void 0,`small`),i=s(`Hero`,`automater_immersive`,[[`Standard`,null],[`Immersive`,`1`]]),c=s(`Icons`,`automater_hero_icons`,[[`On`,`on`],[`Off`,`off`]],void 0,`off`),l=s(`Wallpaper chooser`,`automater_hero_wallpaper_chooser`,[[`On`,`on`],[`Off`,`off`]],void 0,`off`);t.prepend(e),t.append(n,i,c,l)}let _=document.createElement(`div`);_.className=`ds-quick`,_.setAttribute(`role`,`group`),_.setAttribute(`aria-labelledby`,`ds-quick-title`);let v=document.createElement(`p`);v.className=`ds-quick__title`,v.id=`ds-quick-title`,v.textContent=`Superadmin quick settings`;let y=s(`Logo dropdown`,`automater_nav_switch`,[[`Site default`,null],[`On`,`on`],[`Off`,`off`]]),b=document.createElement(`p`);b.className=`ds-quick__help`,b.textContent=`Your browser only. Visitors see the site default (on); the public switch is the admin's Site menu card.`;let x=document.createElement(`a`);x.className=`ds-cross`,x.href=`https://admin.automater.ai/#/admin/homepage/menu`,x.textContent=`Edit the site menu (admin)`,_.append(v,y,b,x),t.prepend(_)}</script><div class="overlay" id="download-overlay" hidden data-astro-cid-2rnq6epl><div class="backdrop" data-download-close data-astro-cid-2rnq6epl></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="download-overlay-title" tabindex="-1" data-astro-cid-2rnq6epl><button type="button" class="close" data-download-close aria-label="Close download options" data-astro-cid-2rnq6epl>✕</button><span class="kicker" data-astro-cid-2rnq6epl>Downloads</span><h2 id="download-overlay-title" data-astro-cid-2rnq6epl>Automater downloads</h2><p class="copy" data-astro-cid-2rnq6epl>Automater Desktop downloads are paused for now. The beta list hears first when they reopen.</p><p class="copy" data-astro-cid-2rnq6epl><a class="button primary" href="/desktop/?src=desktop-installers#waitlist" data-astro-cid-2rnq6epl>Join the Desktop beta list</a></p><p class="lite-line" data-astro-cid-2rnq6epl>Looking for the free tray app?<a data-lite-download href="/downloads/?src=desktop-installers" data-astro-cid-2rnq6epl>Download Automater Lite</a></p></div></div><script type="module">var e=document.getElementById(`download-overlay`),t=e?.querySelector(`.panel`),n=null;function r(r){e&&(n=r,e.hidden=!1,document.body.style.overflow=`hidden`,t?.focus({preventScroll:!0}))}function i(){!e||e.hidden||(e.hidden=!0,document.body.style.overflow=``,n?.focus({preventScroll:!0}))}document.querySelectorAll(`[data-download-trigger]`).forEach(e=>{e.addEventListener(`click`,t=>{t.preventDefault(),r(e)})}),e?.querySelectorAll(`[data-download-close]`).forEach(e=>e.addEventListener(`click`,i)),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&i()});</script><div class="desktop-overlay" data-desktop-overlay hidden data-astro-cid-ajfckg2x><button class="backdrop" type="button" data-desktop-overlay-close aria-label="Close Automater Desktop" tabindex="-1" data-astro-cid-ajfckg2x></button><section class="panel" role="dialog" aria-modal="true" aria-labelledby="desktop-overlay-title" data-astro-cid-ajfckg2x><div class="bar" data-astro-cid-ajfckg2x><div data-astro-cid-ajfckg2x><span data-astro-cid-ajfckg2x>Automater Desktop</span><strong id="desktop-overlay-title" data-astro-cid-ajfckg2x>Automater Desktop (beta)</strong></div><button class="close" type="button" data-desktop-overlay-close aria-label="Close Automater Desktop" data-astro-cid-ajfckg2x>Close</button></div><iframe title="Automater Desktop product page" data-desktop-overlay-frame data-src="/desktop?embed=1" data-astro-cid-ajfckg2x></iframe></section></div><script type="module">var e=document.querySelector(`[data-desktop-overlay]`),t=e?.querySelector(`[data-desktop-overlay-frame]`),n=e?.querySelector(`.close`),r=Array.from(document.querySelectorAll(`.site-header, #content, body > footer, #download-overlay, [data-promo-banner]`)),i=null,a=``,o=r=>{r.key===`Escape`&&s(),!(r.key!==`Tab`||!e||e.hidden||!t||!n)&&(r.shiftKey&&document.activeElement===n?(r.preventDefault(),t.focus()):!r.shiftKey&&document.activeElement===t&&(r.preventDefault(),n.focus()))},s=()=>{!e||e.hidden||(e.hidden=!0,r.forEach(e=>{e.inert=!1}),document.body.style.overflow=a,i?.focus({preventScroll:!0}))},c=o=>{!e||!t||(i=o,t.hasAttribute(`src`)||(t.src=t.dataset.src||`/desktop?embed=1`),e.hidden=!1,a=document.body.style.overflow,document.body.style.overflow=`hidden`,r.forEach(e=>{e.inert=!0}),n?.focus({preventScroll:!0}))};document.querySelectorAll(`[data-desktop-overlay-trigger]`).forEach(e=>{e.addEventListener(`click`,t=>{t.metaKey||t.ctrlKey||t.shiftKey||t.altKey||t.button!==0||(t.preventDefault(),c(e))})}),e?.querySelectorAll(`[data-desktop-overlay-close]`).forEach(e=>{e.addEventListener(`click`,s)}),t?.addEventListener(`load`,()=>{try{t.contentDocument?.addEventListener(`keydown`,o)}catch{}}),document.addEventListener(`keydown`,o);</script><script type="module" src="/_astro/SiteLayout.astro_astro_type_script_index_0_lang.Du_uBbLc.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0ea5055bb57e4538ba71bb45e5fd55c8","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body></html>

@@ -1,0 +1,44 @@
+# Draft C — must_read_note_ids (n=41)
+Angle: Practitioner / per-cell decision view (see draft-angles.md)
+
+- interim-report-plus-sol-eligibility-pre-post-correction-and-entrypoint
+- interim-report-neon-pro-student-custom-agent-4x-and-list-price-derivation
+- interim-report-shared-antigravity-gemini-pool-carbon-ultra-gemini-app
+- interim-report-openai-astra-and-pro-tier-gap-recheck
+- interim-report-google-part-a-dating-and-classification
+- interim-report-muse-ember-allowance-and-usage-audit
+- source-analysis-changelog-google-antigravity-docs
+- pricing-chatgpt-learn
+- about-chatgpt-pro-tiers-openai-help-center
+- tibo-on-x-we-made-a-billing-mistake-at-launch-of-gpt-62-that-incorrectly-discoun
+- introducing-gpt-62-astra-and-sol-openai
+- plans-google-antigravity-docs
+- gemini-apps-limits-feature-availability-gemini-apps-help
+- subscriptions-meta-model-api
+- start-building-with-muse-ember-our-smallest-most-efficient-model
+- chatgpt-work-and-codex-openai-help-center
+- chatgpt-and-codex-will-share-one-usage-limit-starting-in-december-notebookcheck
+- how-resets-work-in-codex-openai-help-center
+- tibo-on-x-saw-some-confusions-but-all-pro-plans-have-no-5-hour-limits-and-give-t
+- gpt-62-sol-模型价格不变但-codex-额度有所增加-搞七捻三-linux-do
+- tenriffa-codex-quota-vs-761-sol-calls-on-plus-openai-community-1422616
+- aungaung99-gpt-62-sol-plus-2pp-of-5h-for-68468-tokens-openaicodex-64580
+- 206181json
+- 206231json
+- introducing-gemini-4-neon
+- gemini-4-carbon-is-now-available
+- choose-a-model-google-antigravity-docs
+- changes-to-antigravity-plans-google-antigravity-blog
+- varun-mohan-on-x-one-more-thing-as-part-of-this-change-were-also-getting-rid-of
+- varun-mohan-on-x-weve-increased-the-cache-hit-rate-for-neon-in-antigravity-again
+- bug-agy-acp-agent-custom-agent-consumes-4x-gemini-quota-per-token-in-1517-vs-151
+- changes-to-gemini-model-access-and-limits-gemini-apps-help
+- antigravity-limits-measured-ai-pro-92-of-gemini-a-week-wokey
+- codex-usage-limits-november-2026-chatgpt-plus-pro-weekly-limits-measured
+- adam-holter-on-x-how-subsidized-are-the-different-tiers-for-different-subscripti
+- muse-ember-meta-model-api
+- muse-code-meta
+- muse-code-usage-draining-fast-metas-fixes-and-resets
+- meta-muse-code-pricing-and-usage-limits-limitdigest
+- muse-limits-and-pricing-nov-2026-onehuman
+- google-triples-antigravity-gemini-quotas-for-paid-plans-wisevoter

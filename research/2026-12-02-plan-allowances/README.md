@@ -9,9 +9,13 @@ The owner asked why GPT-6.2 Sol, GPT-6.2 Astra, Gemini 4 Neon and Gemini 4 Carbo
 | 1 | Plain web search (38 WebSearch queries, 24 exploratory and 59 API queries against Arctic Shift, Hacker News, GitHub, the OpenAI forum and LINUX DO); 144 archived files | `stage1/` |
 | 2 | Claude's Deep Research (`anthropic-skills:deep-research`, loaded through the Skill tool, researcher loop followed by hand because the subagent had no Agent tool); Reddit (Arctic Shift, about 5,144 items), Hacker News, Bluesky, the Google and OpenAI forums, V2EX, X by id; 345 archived files | `stage2/` |
 | 3 | Silver Bullet Deep Research (`silver-deep-research`, deep mode, from the Silver Bullet checkout in this environment; search-cli absent, so WebSearch/WebFetch/curl, recorded in `run_manifest.json`); 43 sources, 103 evidence quotes, 47 claims, every quote an exact substring of its archived copy; 86 archived files | `stage3/` |
-| 4 | HyperResearch (`hyperresearch` 0.13.3 from PyPI, own virtualenv, vault outside the repository, `/hyperresearch` pipeline run headless at the full tier) | `stage4/` |
+| 4 | HyperResearch (`hyperresearch` 0.13.3 from PyPI, own virtualenv, vault outside the repository, `/hyperresearch` pipeline run headless through `claude -p` at the full tier, all 16 steps plus the cite check, 94.8 minutes, `run verify` passed); about 230 sources, 26 planned queries, the OpenAI community threads 1409401 and 1411466 read in full, the openai/codex and antigravity-cli GitHub issue searches, about 30 Google forum threads; 397 manifest rows (316 archived) | `stage4/` (`final_report.md`, `run/` with its archive and manifest, `notes/`, `run-verify.json`, `run-report.json`) |
 
 Every stage archived the pages it relied on with SHA-256 manifests. Not reached by any stage: reddit.com directly (HTTP 403; the Arctic Shift mirror keeps posts as first captured, so later edits such as IndividualPlus2011's updated table are missing), GitHub issue pages (session policy), LINUX DO and Zhihu (Cloudflare; not automated), X search, YouTube.
+
+## What stage 4 added
+
+HyperResearch agreed with stages 1 to 3 on every cell: no cell has an in-window concordant weekly or monthly pair. It added readings the other stages had not found (haowang's pre-correction GPT-6.2 Sol five-hour windows on Plus, aungaung99's one-task Plus reading, ferghost1's Neon token ledger on Ultra 20x after the 2026-12-01 reset, Zydr114's Neon Ultra 5x session), excluded several near-misses for model mixing (GitHub openai/codex #64133, #65228; antigravity-cli #2086, #1665), and noted that Kevin13 and 12HCL wrote in the same forum thread, so their independence is weaker than two separate posts. It did not surface the SearchInformed or AI Coding Daily weekly figures, which stages 1 to 3 found. Its per-cell verdicts are in `stage4/final_report.md` section 5.
 
 ## Plan changes registered (up to the 2026-11-26 cutoff)
 

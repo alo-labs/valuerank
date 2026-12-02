@@ -1,0 +1,76 @@
+{
+  "loci": [
+    {
+      "name": "plus-sol-eligibility-pre-post-correction-and-entrypoint",
+      "one_line": "Which of the 4 GPT-6.2 Sol × Plus reports (haowang 11-19, masik19772097-ux 11-25, aungaung99 11-29, Tenriffa 11-29) are eligible single-model single-tier measured meter↔token/$ reports, and how must each be flagged (pre/post the 11-25/26 metering correction, third-party entrypoint OpenCode, multi-window aggregate, coarse 2-pp meter)?",
+      "flavor": "dialectical",
+      "merged_from": ["a:gpt62-sol-plus-pre-vs-post-correction-eligibility", "b:plus-sol-eligibility-pre-post-correction-and-entrypoint"],
+      "importance": 10, "uncertainty": 7, "disagreement": 7, "decision_impact": 9,
+      "composite_score": 33,
+      "source_budget": 6,
+      "rationale": "The only cell with >2 candidate reports; the per-cell verdict line depends on these eligibility rulings. Mostly re-reading existing notes (linux.do crawler text, community 1422616, #63912, #64580) plus any comment threads reachable; verify exact verbatim figures and window start/end."
+    },
+    {
+      "name": "neon-pro-student-custom-agent-4x-and-list-price-derivation",
+      "one_line": "Do 12HCL ($1.10/1% weekly) and Kevin13 ($1.20/1%) constitute 2 independent eligible Gemini 4 Neon × Google AI Pro reports, given student-discount Pro, custom- vs default-agent (4x window 11-26..11-30), safety-monitor drain, and poster-computed list-price dollars?",
+      "flavor": "dialectical",
+      "merged_from": ["a:neon-pro-per-percent-eligibility", "b:neon-pro-student-custom-agent-4x-and-list-price-derivation"],
+      "importance": 9, "uncertainty": 7, "disagreement": 6, "decision_impact": 8,
+      "composite_score": 30,
+      "source_budget": 6,
+      "rationale": "Determines the Neon × Pro verdict and its values; needs exact verbatim, token breakdowns, agent type per figure, and whether Google documents student Pro limits as identical to Pro."
+    },
+    {
+      "name": "shared-antigravity-gemini-pool-carbon-ultra-gemini-app",
+      "one_line": "Are there single-model eligible reports for Gemini 4 Carbon (any tier), Neon on Ultra 5x/20x, or either model in the Gemini app — and how does Antigravity's shared Gemini pool (Neon/Carbon/Hydrogen, Argon merged 11-23) contaminate candidate reports (ferghost1, Zydr114, Jiarong_Van, williamnie)?",
+      "flavor": "synthesis",
+      "merged_from": ["a:google-ultra-neon-carbon-single-model-reports", "b:shared-antigravity-gemini-pool-mixed-model-leakage-carbon-neon-ultra"],
+      "importance": 8, "uncertainty": 7, "disagreement": 5, "decision_impact": 7,
+      "composite_score": 27,
+      "source_budget": 10,
+      "rationale": "Four Google sub-cells hinge on this; unfetched forum leads (/t/206677 31 posts Pro weekly, /t/202548 Ultra 20x, /t/208102, /t/207965, /t/207520, /t/206348, /t/205357) and antigravity-cli billing/quota issues are reachable via Discourse JSON and GitHub search API."
+    },
+    {
+      "name": "openai-astra-and-pro-tier-gap-recheck",
+      "one_line": "Is there any eligible GPT-6.2 Astra report (any tier) or any GPT-6.2 report on Pro 100/200/500 in reachable venues (unread comment pages of codex issues & community threads 1409401 posts 21–1056, 1411466 posts 21–408), and what in-window Part A items remain unsettled (Pro doubling date 10-29 vs help-page edit ~12-01; December shared-meter sizing)?",
+      "flavor": "dialectical",
+      "merged_from": ["a:gpt62-pro-tier-and-astra-not-found-recheck", "b:openai-pro-tier-and-astra-gap-and-speed-multiplier-stale-pages"],
+      "importance": 8, "uncertainty": 6, "disagreement": 5, "decision_impact": 7,
+      "composite_score": 26,
+      "source_budget": 10,
+      "rationale": "Seven of ten OpenAI sub-cells are 'not found'; the long community threads are the largest unread reachable corpus. Must avoid Reddit/X login walls."
+    },
+    {
+      "name": "google-part-a-dating-and-classification",
+      "one_line": "For each Google in-window change (11-10 Carbon Ultra, 11-18 Neon, 11-21 +22%, 11-23 Carbon→Pro + Argon bucket merge + reset, 11-24 Neon −12% quota/task, 11-25 +28% tasks, 11-26..30 custom-agent 4x and revert, 12-01 Argon/3.8 Flash removal + reset), confirm primary URL, UTC date, surface, verbatim, and cut/raise/unchanged/unclassifiable with factor.",
+      "flavor": "technical",
+      "merged_from": ["a:google-part-a-dating-and-classification"],
+      "importance": 7, "uncertainty": 4, "disagreement": 4, "decision_impact": 5,
+      "composite_score": 20,
+      "source_budget": 4,
+      "rationale": "Primaries largely pinned (batch 13); remaining work is verification of tweet-ID dates and classification consistency, plus Gemini-app-side changes (release notes end 2026.11.19)."
+    },
+    {
+      "name": "muse-ember-allowance-and-usage-audit",
+      "one_line": "Confirm Muse Code price ladder and Ember inclusion with dates, any dateable Meta change ≥11-05 (incl. 'usage draining fast, Meta fixes and resets' event), and record the audited absence of Ember Part B reports with venues checked.",
+      "flavor": "synthesis",
+      "merged_from": ["a:muse-ember-plan-inclusion-and-ember-usage-reports", "b:muse-ember-allowance-numerators-and-consumer-vs-code-confusion"],
+      "importance": 6, "uncertainty": 4, "disagreement": 3, "decision_impact": 5,
+      "composite_score": 18,
+      "source_budget": 4,
+      "rationale": "Mostly settled by Meta docs; shallow pass to lock dates and the 'usage draining' event and to make the absence audit explicit."
+    }
+  ],
+  "skip_loci": [
+    {"slug": "speed-multiplier-2x6x-vs-2.5x8x", "reason": "Resolved by scope: 2x/6x = GPT-6.2, 2.5x/8x = GPT-6/6.1 (batch 15 table); no residual fight.", "analyst": "a"},
+    {"slug": "plus-5h-estimates-6.2-rows", "reason": "Resolved: help 20001516 is scoped to GPT-6/6.1 and points to the Codex pricing page.", "analyst": "a"},
+    {"slug": "muse-weekly-caps-500M-3B", "reason": "Resolved: consumer Muse app, not Muse Code (batch 16).", "analyst": "a"},
+    {"slug": "aggregator-dollar-per-week-wokey-goremy", "reason": "All aggregators/derived, none eligible by brief; flag-only, no depth to gain.", "analyst": "a,b"},
+    {"slug": "pro-10x-20x-50x-ratio", "reason": "Ratio only; canonical source Tibo X 11-08 is clear; classification is unclassifiable restatement.", "analyst": "a"},
+    {"slug": "blocked-venues-reddit-bluesky-linuxdo-zhihu", "reason": "Cannot be bypassed; recorded as unaudited per brief, not a locus.", "analyst": "a"},
+    {"slug": "google-3x-weekly-dec1", "reason": "Already resolved in contradiction graph: wisevoter misdated the 2026-05-22 primaries; Dec 1 primaries announce reset and model removals only.", "analyst": "b"},
+    {"slug": "ultra-multiplier-numerator", "reason": "Ratio-only and settled as a scoped/temporal difference; no new depth source expected.", "analyst": "b"}
+  ],
+  "total_source_budget": 40,
+  "inference_depth_review": "kept deep (step 1 value fits: load-bearing questions live in forum/GitHub gray web and audited absences)"
+}
