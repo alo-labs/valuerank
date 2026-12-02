@@ -1,6 +1,6 @@
 # ValueRank Methodology
 
-**Version:** v3.4.0 (methodology 3.4.0)
+**Version:** v3.5.0 (methodology 3.5.0)
 **Updated:** December 2, 2026
 
 This page summarises how ValueRank scores value. The normative specification, its review record and every owner and editor decision are in [research/2026-10-19-methodology-codesign/](research/2026-10-19-methodology-codesign/); where this summary is less precise, the specification governs.
@@ -103,7 +103,7 @@ Cost score S_C = 100 × (ln c_H − ln c) / (ln c_H − ln c_L), clipped to 0–
 | `2774ca1a24867d8c` (main) | api | $87.36 | $22,219.63 | 10 | frozen |
 | `2774ca1a24867d8c` (main) | plan | $66.65 | $997.35 | 3 | frozen |
 
-**Anchor policy** (`complete-evidence-panel` v7). Population: ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel. Plan anchors: the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions and API-cost fallbacks are scored on these anchors and flagged, and are outside the Plan clip gate. At least 2 references; below that, anchors unavailable: configurations on that workload get no cost score (the main workload must meet the minimum). Lifetime: reference IDs and costs are frozen; a population or rule change is a new anchor version with an old/new bridge, and evidence lost after freezing never rebuilds an anchor.
+**Anchor policy** (`complete-evidence-panel` v8). Population: ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel. Plan anchors: the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions and API-cost fallbacks are scored on these anchors and flagged, and are outside the Plan clip gate. At least 2 references; below that, anchors unavailable: configurations on that workload get no cost score (the main workload must meet the minimum). Lifetime: reference IDs and costs are frozen; a population or rule change is a new anchor version with an old/new bridge, and evidence lost after freezing never rebuilds an anchor.
 
 **Exchange rate.** In the unclipped region a cost doubling changes value by −100 × 0.25 × ln 2 / ln(c_H / c_L) points, offset by +100 × 0.25 × ln 2 / ((1 − 0.25) × ln(c_H / c_L)) quality points. At the main-workload anchors:
 
@@ -117,7 +117,7 @@ Cost score S_C = 100 × (ln c_H − ln c) / (ln c_H − ln c_L), clipped to 0–
 | Basis | Panel | Cost's share | Status | Cost's variance allocation | Tau, cost vs value | Tau, quality vs value |
 |---|---:|---:|---|---:|---:|---:|
 | api | 10 | 48.0% | defined | 34.5% | 0.56 | 0.33 |
-| plan | 10 | 60.0% | defined | 113.5% | 0.60 | -0.33 |
+| plan | 10 | 57.4% | defined | 88.9% | 0.58 | -0.11 |
 
 ## Quality
 
@@ -168,7 +168,7 @@ Plan cost = basket API cost ÷ a subscription route's Value Multiple, at full ut
 
 **Interval outputs (O25).** Each observed leaf is placed anywhere inside its published reporting precision, each missing leaf anywhere in 0–100 and each cost inside its rounding. A configuration is on the **definite frontier** when no other configuration can beat it on both cost and quality for any values in those boxes, and on the **possible frontier** when some values put it there. The **cheapest above a quality bar** is confirmed only when its worst cost is below the best cost of every other configuration that could qualify. The bar is pinned by policy `quality-quartile-ladder` v3: the lower quartile, lower median (the headline bar) and upper quartile, each the displayed quality at zero-based position floor((n - 1) * k / 4), k = 1, 2, 3 (O34) of non-provisional ranked configurations with a displayed quality, ordered by displayed quality ascending, then configuration ID, selected deterministic at anchor freeze, before any bar outcome is computed; the displayed quality at each ladder position, frozen as a level; the configuration at that position is recorded for audit and competes like any other; a frozen level is never a configuration, so no bar can return its setter by construction; whether a result compares alternatives is published per result (possibleQualifierN, E198); fixed for the anchor version; replaced only by a versioned re-freeze that publishes old- and new-bar results on the common evaluable panel. Current headline bar: quality 62.4 (the displayed quality of GPT-6.1 Sol (max) at freeze); ladder: quality 60.5, quality 64.6.
 
-**Scenario shares** are frequencies over declared streams, never probabilities (10,000 scenarios per run, seed 20261126, input hash `7a0dc06c557956f2`):
+**Scenario shares** are frequencies over declared streams, never probabilities (10,000 scenarios per run, seed 20261126, input hash `0e97cbe326a82b82`):
 
 - **S0**: published-record reporting precision.
 - **S1**: published-record reporting precision + conventional identification of missing leaves.
@@ -190,14 +190,14 @@ Diagnostics are published beside the ranking and never change a score: Terminal-
 |---|---|---|
 | clip gate (E20) | passed | no basis exceeds the clipping allowance |
 | cost influence flag (E91) | passed | cost not discriminating (< 10%); informational only; beta never changes (O2) |
-| realised influence (E272) | fired | Plan: quality term offsetting (cost 113% of value variance); informational only, beta never changes (O2) |
+| realised influence (E272) | passed | cost's value-variance allocation lies within 0-100% on both bases |
 | quality influence flag (E126) | passed | quality not discriminating (cost share > 90%); informational only |
 | subset scoring (O17) | vacuous | subset rows scored on their own workload and anchors |
 | partial component flag (E37) | vacuous | AA declined- or missing-task markers, or an Index reconstruction that misses AA's total (E209) |
 | route dominance filter (E88) | vacuous | certifiably dearer routes set aside |
 | Plan exploratory label (E61) | fired | fewer than half of Plan rows have an identified M_W |
-| Plan evidence lifecycle and change detection (E18, E151, E269, O77, O79) | fired | 6 of 10 plan rows carry a possibly-superseded or expired route: claude-opus-5-5@claude-pro, claude-sonnet-5-5@claude-pro, gpt-6-astra@chatgpt-pro-200, gpt-6-luna@chatgpt-pro-500, gpt-6.1-sol@chatgpt-pro-500, gpt-6.1-terra@chatgpt-pro-500 |
-| acknowledged accounting-fault windows (O91, O92, O93, O95, O96) | fired | 3 of 10 plan rows rest on a measurement inside an acknowledged fault window; they stay selected and yield to two concordant user reports for their own model and plan, and the transfers resting on them follow: gpt-6-luna@chatgpt-pro-500, gpt-6.1-sol@chatgpt-pro-500, gpt-6.1-terra@chatgpt-pro-500 |
+| Plan evidence lifecycle and change detection (E18, E151, E269, O77, O79) | fired | 8 of 10 plan rows carry a possibly-superseded or expired route: claude-opus-5-5@claude-pro, claude-sonnet-5-5@claude-pro, gpt-6-astra@chatgpt-pro-200, gpt-6-luna@chatgpt-pro-500, gpt-6.1-sol@chatgpt-pro-500, gpt-6.1-terra@chatgpt-pro-500, gpt-6.2-astra@chatgpt-pro-500, gpt-6.2-sol@chatgpt-pro-500 |
+| acknowledged accounting-fault windows (O91, O92, O93, O95, O96) | fired | 5 of 10 plan rows rest on a measurement inside an acknowledged fault window; they stay selected and yield to two concordant user reports for their own model and plan, and the transfers resting on them follow: gpt-6-luna@chatgpt-pro-500, gpt-6.1-sol@chatgpt-pro-500, gpt-6.1-terra@chatgpt-pro-500, gpt-6.2-astra@chatgpt-pro-500, gpt-6.2-sol@chatgpt-pro-500 |
 | AA cost omits a pricing term (O94, O98, O100, O106, O108, O109, O114) | passed | no AA cost note names an omitted pricing term |
 | valuation-basis gate (E170) | passed | every ranked row is compatible as captured or after evidenced revaluation |
 | source clocks and evidence freshness (O59, O60, O65, E211, E216, E217, E218) | passed | every capture is within its age gate and none after the cutoff unless its source predates the cutoff's day; the build stops otherwise |
@@ -227,7 +227,7 @@ Diagnostics are published beside the ranking and never change a score: Terminal-
 
 - [data/scores.json](data/scores.json): the `v3` section holds every row, workload, anchor, interval output, scenario result, diagnostic and the evidence bundle
 - [data/plan_cost_routes.json](data/plan_cost_routes.json): subscription routes, their evidence, sources and policy
-- [data/v3_frozen.json](data/v3_frozen.json): frozen anchors, bar policy and anchor policy for anchor version `v3-2026-11-26-a7`
+- [data/v3_frozen.json](data/v3_frozen.json): frozen anchors, bar policy and anchor policy for anchor version `v3-2026-11-26-a8`
 - [data/v3_scenarios.json](data/v3_scenarios.json): scenario-share runs for every stream
 - [data/tb4.json](data/tb4.json), [data/bug_hunt.json](data/bug_hunt.json): independent benchmark snapshots ([data/aa_deepswe.json](data/aa_deepswe.json) keeps AA's last DeepSWE v1.1 capture, no longer scored, O49)
 - [data/leaf_evidence.json](data/leaf_evidence.json), [data/cognition_frontiercode.json](data/cognition_frontiercode.json): leaf gap fills and the exhaustive-search log (O36/O37)

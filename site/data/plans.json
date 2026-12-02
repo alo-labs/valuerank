@@ -354,6 +354,55 @@
           "Muse Ember",
           "MiMo-V2.6-Flash"
         ]
+      },
+      {
+        "searchedOn": "2026-12-02",
+        "targetedCells": true,
+        "scope": "The five cohort models with no plan route (GPT-6.2 Sol, GPT-6.2 Astra, Gemini 4 Neon, Gemini 4 Carbon, Muse Ember) on every plan that offers them (ChatGPT Plus and Pro 100/200/500; Google AI Pro and Ultra 5x/20x in Antigravity and the Gemini app; Muse Code Everyday/High/Power/Maximum), in the four O222 stages",
+        "record": "research/2026-12-02-plan-allowances/",
+        "providers": [
+          "OpenAI",
+          "Google",
+          "Meta"
+        ],
+        "models": [
+          "GPT-6.2 Sol",
+          "GPT-6.2 Astra",
+          "Gemini 4 Neon",
+          "Gemini 4 Carbon",
+          "Muse Ember"
+        ],
+        "reached": "web search; provider help centres, pricing pages, release notes and staff X posts; Reddit via Arctic Shift; Hacker News; Bluesky; X posts by id via fxtwitter; the Google AI developer forum and OpenAI community (Discourse JSON); V2EX; GitHub issue search for openai/codex and antigravity-cli (stage 4); aicodingdaily.com; SearchInformed's charts",
+        "unreachable": "reddit.com directly (HTTP 403; the mirror keeps first-captured text); GitHub issue pages in stages 1-3 (session policy); LINUX DO and Zhihu (Cloudflare, not automated); X search; YouTube; meta.ai's Muse Code pricing page (401)",
+        "changesFound": "research/2026-12-02-plan-allowances/README.md: OpenAI's GPT-6.2 billing correction (adverse, model-scoped, E360), Google AI Pro's bucket merge (benign), Google's caching and custom-agent metering records; post-cutoff changes queued",
+        "qualifyingNewReports": 0,
+        "qualifyingNewReportsNote": "no in-window concordant weekly or monthly pair; pairs measured after the 2026-11-26 cutoff are queued in research/2026-12-02-plan-allowances/reports.json",
+        "stages": [
+          {
+            "stage": "plain web search",
+            "actualStage": "plain web search",
+            "record": "research/2026-12-02-plan-allowances/stage1/README.md",
+            "outcome": "38 web searches and 83 API queries, 144 archived files; per-cell verdicts in stage1/README.md"
+          },
+          {
+            "stage": "Claude's Deep Research",
+            "actualStage": "Claude's Deep Research",
+            "record": "research/2026-12-02-plan-allowances/stage2/README.md",
+            "outcome": "anthropic-skills:deep-research (researcher loop by hand); about 5,144 Reddit items, 2,664 HN hits, 1,169 Bluesky posts, forum, V2EX and X sweeps; 345 archived files"
+          },
+          {
+            "stage": "Silver Bullet's Deep Research",
+            "actualStage": "Silver Bullet's Deep Research",
+            "record": "research/2026-12-02-plan-allowances/stage3/README.md",
+            "outcome": "silver-deep-research, deep mode; 43 sources, 103 verified quotes, 47 claims (0 unsupported); 86 archived files"
+          },
+          {
+            "stage": "HyperResearch",
+            "actualStage": "HyperResearch",
+            "record": "research/2026-12-02-plan-allowances/stage4/final_report.md",
+            "outcome": "hyperresearch 0.13.3, full tier, 16 steps, run verify passed; about 230 sources, 316 archived pages; agrees with stages 1-3 on every cell"
+          }
+        ]
       }
     ],
     "defaultNumerator": "Actual API-priced end-user-reported use or reported estimate anchored to measured use; exact model, tier and dates required.",
@@ -778,6 +827,72 @@
           "date": "2026-11-23",
           "type": "availability",
           "basis": "Gemini 4 Carbon offered on paid Google AI Pro in Antigravity (research/2026-11-26-plan-allowances/)"
+        },
+        {
+          "provider": "OpenAI",
+          "plans": [
+            "ChatGPT Plus",
+            "ChatGPT Pro 100",
+            "ChatGPT Pro 200",
+            "ChatGPT Pro 500"
+          ],
+          "modelIds": [
+            "gpt-6.2-sol"
+          ],
+          "date": "2026-11-24",
+          "type": "limit",
+          "direction": "adverse",
+          "announcedFactor": 0.8,
+          "basis": "provider announcement (O77, O101): OpenAI's GPT-6.2 billing correction, \"We made a billing mistake at launch of GPT-6.2 that incorrectly discounted GPT-6.2 Astra and Sol usage ... you will reach your limits 40% faster on GPT-6.2 Astra and 25% faster on Sol\" (Sottiaux, X, 2026-11-26T02:50Z; follow-up email of 2026-11-25 as quoted in OpenAI community topic 1420514, which also quotes \"no rate-limit changes for GPT-6.1 Sol, GPT-6 Astra, or other models\"); factor 1/1.25 for Sol; dated from the first email and IndividualPlus2011's retest of 2026-11-24 (the community thread answering the first email opens 2026-11-25T03:41Z); scoped to GPT-6.2 Sol (E360). research/2026-12-02-plan-allowances/ (stage 1-3 Part A)"
+        },
+        {
+          "provider": "OpenAI",
+          "plans": [
+            "ChatGPT Plus",
+            "ChatGPT Pro 100",
+            "ChatGPT Pro 200",
+            "ChatGPT Pro 500"
+          ],
+          "modelIds": [
+            "gpt-6.2-astra"
+          ],
+          "date": "2026-11-24",
+          "type": "limit",
+          "direction": "adverse",
+          "announcedFactor": 0.7143,
+          "basis": "provider announcement (O77, O101): the same GPT-6.2 billing correction, \"you will reach your limits 40% faster on GPT-6.2 Astra\"; factor 1/1.40; scoped to GPT-6.2 Astra (E360). research/2026-12-02-plan-allowances/ (stage 1-3 Part A)"
+        },
+        {
+          "provider": "Google",
+          "plans": [
+            "Google AI Pro"
+          ],
+          "date": "2026-11-23",
+          "type": "limit",
+          "direction": "benign",
+          "basis": "provider announcement (O77, O101) with two observers (O79): the separate Argon bucket moved \"to the general Gemini bucket\" for paid Google AI Pro (Varun Mohan, X, 2026-11-23); mcD0m and gabriel_GAGRA read the weekly pool moving from $105 to $120 of API value; benign for the models on the general bucket, factor unstated. research/2026-12-02-plan-allowances/ (stage 1-3 Part A)"
+        },
+        {
+          "provider": "Google",
+          "plans": [
+            "Google AI Pro",
+            "Google AI Ultra 5x",
+            "Google AI Ultra 20x"
+          ],
+          "date": "2026-11-25",
+          "type": "metering",
+          "basis": "Varun Mohan, X, 2026-11-25: \"We've increased the cache hit rate for Neon in Antigravity again by another 4.5%. This means you can complete 28% more tasks within quota ... increased Neon usage on the subscription by close to 75% through caching and harness improvements\"; a caching and harness change, logged, not split (O99), like the 2026-11-21 record. research/2026-12-02-plan-allowances/"
+        },
+        {
+          "provider": "Google",
+          "plans": [
+            "Google AI Pro",
+            "Google AI Ultra 5x",
+            "Google AI Ultra 20x"
+          ],
+          "date": "2026-11-26",
+          "type": "metering",
+          "basis": "Antigravity CLI 1.5.17/1.5.18 charged custom agents (--agent) 4x the quota of the default agent for the same tokens (Kevin13 and 12HCL, Google AI developer forum topics 206231 and 206181; Antigravity issue #1890), from about 2026-11-26 until the team reverted it on 2026-11-30; default-agent metering unchanged in a side-by-side test, so it is logged as metering (O99), not an accounting fault. research/2026-12-02-plan-allowances/"
         }
       ]
     },
@@ -3804,6 +3919,618 @@
         "claude-opus-5-5"
       ],
       "notes": "O218 (2026-11-26): the passing O71 cell Claude Opus 5.5 x Claude Max 20x x week (WuM1ha1nho, gianfrugo; archived with SHA-256 under research/2026-11-26-plan-allowances/archive/) as a report route. Each multiple is the report's weekly API-priced value midpoint x 52/12 / $200; the pooled multiple is their geometric mean. Both used Claude Code on Opus 5.5 at list prices after the 2026-10-30 Max 20x partition opened."
+    },
+    {
+      "id": "chatgpt-plus-gpt-6.2-sol-low-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Plus $20 · common GPT assumption",
+      "planFeeUsd": 20,
+      "valueMultiple": 8.1,
+      "apiEquivalentUsd": 162,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6 Astra",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-sol-low"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-sol-low: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Plus (GPT-6 Astra's 8.1x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-sol-low. GPT-6.2 Sol joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Plus in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro100-gpt-6.2-sol-low-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 100 $100 · common GPT assumption",
+      "planFeeUsd": 100,
+      "valueMultiple": 10.55,
+      "apiEquivalentUsd": 1055,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-sol-low"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-sol-low: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 100 (GPT-6.1 Sol's 10.55x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-sol-low. GPT-6.2 Sol joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 100 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro200-gpt-6.2-sol-low-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 200 $200 · common GPT assumption",
+      "planFeeUsd": 200,
+      "valueMultiple": 10.42,
+      "apiEquivalentUsd": 2084,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-sol-low"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-sol-low: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 200 (GPT-6.1 Sol's 10.42x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-sol-low. GPT-6.2 Sol joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 200 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro500-gpt-6.2-sol-low-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+      "planFeeUsd": 500,
+      "valueMultiple": 10.772,
+      "apiEquivalentUsd": 5386,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-sol-low"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-sol-low: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 500 (GPT-6.1 Sol's 10.772x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-sol-low. GPT-6.2 Sol joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 500 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-plus-gpt-6.2-sol-medium-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Plus $20 · common GPT assumption",
+      "planFeeUsd": 20,
+      "valueMultiple": 8.1,
+      "apiEquivalentUsd": 162,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6 Astra",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-sol-medium"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-sol-medium: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Plus (GPT-6 Astra's 8.1x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-sol-medium. GPT-6.2 Sol joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Plus in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro100-gpt-6.2-sol-medium-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 100 $100 · common GPT assumption",
+      "planFeeUsd": 100,
+      "valueMultiple": 10.55,
+      "apiEquivalentUsd": 1055,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-sol-medium"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-sol-medium: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 100 (GPT-6.1 Sol's 10.55x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-sol-medium. GPT-6.2 Sol joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 100 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro200-gpt-6.2-sol-medium-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 200 $200 · common GPT assumption",
+      "planFeeUsd": 200,
+      "valueMultiple": 10.42,
+      "apiEquivalentUsd": 2084,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-sol-medium"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-sol-medium: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 200 (GPT-6.1 Sol's 10.42x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-sol-medium. GPT-6.2 Sol joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 200 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro500-gpt-6.2-sol-medium-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+      "planFeeUsd": 500,
+      "valueMultiple": 10.772,
+      "apiEquivalentUsd": 5386,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-sol-medium"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-sol-medium: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 500 (GPT-6.1 Sol's 10.772x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-sol-medium. GPT-6.2 Sol joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 500 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-plus-gpt-6.2-sol-high-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Plus $20 · common GPT assumption",
+      "planFeeUsd": 20,
+      "valueMultiple": 8.1,
+      "apiEquivalentUsd": 162,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6 Astra",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-sol-high"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-sol-high: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Plus (GPT-6 Astra's 8.1x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-sol-high. GPT-6.2 Sol joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Plus in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro100-gpt-6.2-sol-high-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 100 $100 · common GPT assumption",
+      "planFeeUsd": 100,
+      "valueMultiple": 10.55,
+      "apiEquivalentUsd": 1055,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-sol-high"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-sol-high: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 100 (GPT-6.1 Sol's 10.55x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-sol-high. GPT-6.2 Sol joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 100 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro200-gpt-6.2-sol-high-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 200 $200 · common GPT assumption",
+      "planFeeUsd": 200,
+      "valueMultiple": 10.42,
+      "apiEquivalentUsd": 2084,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-sol-high"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-sol-high: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 200 (GPT-6.1 Sol's 10.42x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-sol-high. GPT-6.2 Sol joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 200 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro500-gpt-6.2-sol-high-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+      "planFeeUsd": 500,
+      "valueMultiple": 10.772,
+      "apiEquivalentUsd": 5386,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-sol-high"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-sol-high: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 500 (GPT-6.1 Sol's 10.772x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-sol-high. GPT-6.2 Sol joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 500 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-plus-gpt-6.2-sol-xhigh-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Plus $20 · common GPT assumption",
+      "planFeeUsd": 20,
+      "valueMultiple": 8.1,
+      "apiEquivalentUsd": 162,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6 Astra",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-sol-xhigh"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-sol-xhigh: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Plus (GPT-6 Astra's 8.1x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-sol-xhigh. GPT-6.2 Sol joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Plus in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro100-gpt-6.2-sol-xhigh-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 100 $100 · common GPT assumption",
+      "planFeeUsd": 100,
+      "valueMultiple": 10.55,
+      "apiEquivalentUsd": 1055,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-sol-xhigh"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-sol-xhigh: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 100 (GPT-6.1 Sol's 10.55x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-sol-xhigh. GPT-6.2 Sol joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 100 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro200-gpt-6.2-sol-xhigh-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 200 $200 · common GPT assumption",
+      "planFeeUsd": 200,
+      "valueMultiple": 10.42,
+      "apiEquivalentUsd": 2084,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-sol-xhigh"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-sol-xhigh: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 200 (GPT-6.1 Sol's 10.42x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-sol-xhigh. GPT-6.2 Sol joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 200 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro500-gpt-6.2-sol-xhigh-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+      "planFeeUsd": 500,
+      "valueMultiple": 10.772,
+      "apiEquivalentUsd": 5386,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-sol-xhigh"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-sol-xhigh: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 500 (GPT-6.1 Sol's 10.772x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-sol-xhigh. GPT-6.2 Sol joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 500 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-plus-gpt-6.2-sol-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Plus $20 · common GPT assumption",
+      "planFeeUsd": 20,
+      "valueMultiple": 8.1,
+      "apiEquivalentUsd": 162,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6 Astra",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-sol"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-sol: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Plus (GPT-6 Astra's 8.1x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-sol. GPT-6.2 Sol joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Plus in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro100-gpt-6.2-sol-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 100 $100 · common GPT assumption",
+      "planFeeUsd": 100,
+      "valueMultiple": 10.55,
+      "apiEquivalentUsd": 1055,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-sol"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-sol: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 100 (GPT-6.1 Sol's 10.55x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-sol. GPT-6.2 Sol joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 100 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro200-gpt-6.2-sol-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 200 $200 · common GPT assumption",
+      "planFeeUsd": 200,
+      "valueMultiple": 10.42,
+      "apiEquivalentUsd": 2084,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-sol"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-sol: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 200 (GPT-6.1 Sol's 10.42x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-sol. GPT-6.2 Sol joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 200 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro500-gpt-6.2-sol-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+      "planFeeUsd": 500,
+      "valueMultiple": 10.772,
+      "apiEquivalentUsd": 5386,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-sol"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-sol: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 500 (GPT-6.1 Sol's 10.772x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-sol. GPT-6.2 Sol joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 500 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-plus-gpt-6.2-astra-medium-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Plus $20 · common GPT assumption",
+      "planFeeUsd": 20,
+      "valueMultiple": 8.1,
+      "apiEquivalentUsd": 162,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6 Astra",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-astra-medium"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-astra-medium: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Plus (GPT-6 Astra's 8.1x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-astra-medium. GPT-6.2 Astra joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Plus in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro100-gpt-6.2-astra-medium-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 100 $100 · common GPT assumption",
+      "planFeeUsd": 100,
+      "valueMultiple": 10.55,
+      "apiEquivalentUsd": 1055,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-astra-medium"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-astra-medium: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 100 (GPT-6.1 Sol's 10.55x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-astra-medium. GPT-6.2 Astra joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 100 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro200-gpt-6.2-astra-medium-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 200 $200 · common GPT assumption",
+      "planFeeUsd": 200,
+      "valueMultiple": 10.42,
+      "apiEquivalentUsd": 2084,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-astra-medium"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-astra-medium: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 200 (GPT-6.1 Sol's 10.42x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-astra-medium. GPT-6.2 Astra joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 200 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro500-gpt-6.2-astra-medium-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+      "planFeeUsd": 500,
+      "valueMultiple": 10.772,
+      "apiEquivalentUsd": 5386,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-astra-medium"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-astra-medium: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 500 (GPT-6.1 Sol's 10.772x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-astra-medium. GPT-6.2 Astra joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 500 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-plus-gpt-6.2-astra-high-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Plus $20 · common GPT assumption",
+      "planFeeUsd": 20,
+      "valueMultiple": 8.1,
+      "apiEquivalentUsd": 162,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6 Astra",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-astra-high"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-astra-high: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Plus (GPT-6 Astra's 8.1x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-astra-high. GPT-6.2 Astra joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Plus in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro100-gpt-6.2-astra-high-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 100 $100 · common GPT assumption",
+      "planFeeUsd": 100,
+      "valueMultiple": 10.55,
+      "apiEquivalentUsd": 1055,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-astra-high"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-astra-high: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 100 (GPT-6.1 Sol's 10.55x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-astra-high. GPT-6.2 Astra joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 100 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro200-gpt-6.2-astra-high-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 200 $200 · common GPT assumption",
+      "planFeeUsd": 200,
+      "valueMultiple": 10.42,
+      "apiEquivalentUsd": 2084,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-astra-high"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-astra-high: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 200 (GPT-6.1 Sol's 10.42x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-astra-high. GPT-6.2 Astra joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 200 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro500-gpt-6.2-astra-high-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+      "planFeeUsd": 500,
+      "valueMultiple": 10.772,
+      "apiEquivalentUsd": 5386,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-astra-high"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-astra-high: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 500 (GPT-6.1 Sol's 10.772x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-astra-high. GPT-6.2 Astra joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 500 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-plus-gpt-6.2-astra-xhigh-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Plus $20 · common GPT assumption",
+      "planFeeUsd": 20,
+      "valueMultiple": 8.1,
+      "apiEquivalentUsd": 162,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6 Astra",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-astra-xhigh"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-astra-xhigh: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Plus (GPT-6 Astra's 8.1x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-astra-xhigh. GPT-6.2 Astra joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Plus in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro100-gpt-6.2-astra-xhigh-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 100 $100 · common GPT assumption",
+      "planFeeUsd": 100,
+      "valueMultiple": 10.55,
+      "apiEquivalentUsd": 1055,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-astra-xhigh"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-astra-xhigh: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 100 (GPT-6.1 Sol's 10.55x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-astra-xhigh. GPT-6.2 Astra joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 100 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro200-gpt-6.2-astra-xhigh-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 200 $200 · common GPT assumption",
+      "planFeeUsd": 200,
+      "valueMultiple": 10.42,
+      "apiEquivalentUsd": 2084,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-astra-xhigh"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-astra-xhigh: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 200 (GPT-6.1 Sol's 10.42x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-astra-xhigh. GPT-6.2 Astra joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 200 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro500-gpt-6.2-astra-xhigh-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+      "planFeeUsd": 500,
+      "valueMultiple": 10.772,
+      "apiEquivalentUsd": 5386,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-astra-xhigh"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-astra-xhigh: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 500 (GPT-6.1 Sol's 10.772x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-astra-xhigh. GPT-6.2 Astra joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 500 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-plus-gpt-6.2-astra-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Plus $20 · common GPT assumption",
+      "planFeeUsd": 20,
+      "valueMultiple": 8.1,
+      "apiEquivalentUsd": 162,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6 Astra",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-astra"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-astra: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Plus (GPT-6 Astra's 8.1x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-astra. GPT-6.2 Astra joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Plus in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro100-gpt-6.2-astra-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 100 $100 · common GPT assumption",
+      "planFeeUsd": 100,
+      "valueMultiple": 10.55,
+      "apiEquivalentUsd": 1055,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-astra"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-astra: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 100 (GPT-6.1 Sol's 10.55x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-astra. GPT-6.2 Astra joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 100 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro200-gpt-6.2-astra-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 200 $200 · common GPT assumption",
+      "planFeeUsd": 200,
+      "valueMultiple": 10.42,
+      "apiEquivalentUsd": 2084,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-astra"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-astra: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 200 (GPT-6.1 Sol's 10.42x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-astra. GPT-6.2 Astra joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 200 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro500-gpt-6.2-astra-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+      "planFeeUsd": 500,
+      "valueMultiple": 10.772,
+      "apiEquivalentUsd": 5386,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-2-astra"
+      ],
+      "notes": "Common GPT assumption for gpt-6.2-astra: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 500 (GPT-6.1 Sol's 10.772x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-astra. GPT-6.2 Astra joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 500 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis."
     }
   ],
   "candidates": [
@@ -3812,7 +4539,7 @@
       "name": "Claude Opus 5.5 (max)",
       "rank": {
         "api": 9,
-        "plan": 3
+        "plan": 4
       },
       "apiUsd": 11109.815873733918,
       "planUsd": 188.62166169327534,
@@ -3839,7 +4566,7 @@
       "name": "Claude Sonnet 5.5",
       "rank": {
         "api": 10,
-        "plan": 4
+        "plan": 5
       },
       "apiUsd": 10314.721013086955,
       "planUsd": 175.1225978452794,
@@ -3860,7 +4587,7 @@
       "name": "Gemini 4 Carbon",
       "rank": {
         "api": 7,
-        "plan": 9
+        "plan": 10
       },
       "apiUsd": 8856.381725810556,
       "planUsd": 8856.381725810556,
@@ -3879,7 +4606,7 @@
       "name": "Gemini 4 Neon (xhigh)",
       "rank": {
         "api": 5,
-        "plan": 8
+        "plan": 9
       },
       "apiUsd": 6728.022472739971,
       "planUsd": 6728.022472739971,
@@ -3898,7 +4625,7 @@
       "name": "GPT-6.1 Sol (max)",
       "rank": {
         "api": 2,
-        "plan": 1
+        "plan": 2
       },
       "apiUsd": 1435.8027861947912,
       "planUsd": 133.29026979156993,
@@ -3926,7 +4653,7 @@
       "name": "GPT-6.1 Terra (max)",
       "rank": {
         "api": 4,
-        "plan": 2
+        "plan": 3
       },
       "apiUsd": 1181.2006319706009,
       "planUsd": 109.65471889812484,
@@ -3948,15 +4675,18 @@
       "name": "GPT-6.2 Astra (max)",
       "rank": {
         "api": 3,
-        "plan": 7
+        "plan": 6
       },
       "apiUsd": 4703.387123478778,
-      "planUsd": 4703.387123478778,
-      "fallback": "api",
-      "routeId": null,
+      "planUsd": 436.6308135424042,
+      "fallback": null,
+      "routeId": "chatgpt-pro500-gpt-6.2-astra-common-gpt-assumption",
       "flags": [
-        "API-cost fallback: no admitted Plan route",
-        "cross-estimand ordering not identified"
+        "workload-unmatched",
+        "owner-named transfer (assumption)",
+        "possibly-superseded",
+        "measured inside an acknowledged accounting-fault window (O91, O92)",
+        "valuation basis unverified"
       ],
       "measuredOnly": {
         "status": "no measured route"
@@ -3967,15 +4697,18 @@
       "name": "GPT-6.2 Sol (max)",
       "rank": {
         "api": 1,
-        "plan": 10
+        "plan": 1
       },
       "apiUsd": 1179.8095838206784,
-      "planUsd": 1179.8095838206784,
-      "fallback": "api",
-      "routeId": null,
+      "planUsd": 109.52558334763074,
+      "fallback": null,
+      "routeId": "chatgpt-pro500-gpt-6.2-sol-common-gpt-assumption",
       "flags": [
-        "API-cost fallback: no admitted Plan route",
-        "cross-estimand ordering not identified"
+        "workload-unmatched",
+        "owner-named transfer (assumption)",
+        "possibly-superseded",
+        "measured inside an acknowledged accounting-fault window (O91, O92)",
+        "valuation basis unverified"
       ],
       "measuredOnly": {
         "status": "no measured route"
@@ -3986,7 +4719,7 @@
       "name": "GPT-6 Astra (max)",
       "rank": {
         "api": 6,
-        "plan": 5
+        "plan": 7
       },
       "apiUsd": 7223.31220571871,
       "planUsd": 498.67533349801244,
@@ -4013,7 +4746,7 @@
       "name": "GPT-6 Luna (max)",
       "rank": {
         "api": 8,
-        "plan": 6
+        "plan": 8
       },
       "apiUsd": 174.71545036374937,
       "planUsd": 16.219406829163514,

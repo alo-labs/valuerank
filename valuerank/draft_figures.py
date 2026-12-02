@@ -331,14 +331,17 @@ def registry_figures(capture: dict, plan_document: dict, release: str) -> dict:
     records = plan_admission.profile_records(policy.get("reportEligibilityProfile") or {})
     splits = plan_admission.splitting(records)
     # I90 L3: in date order.
-    figures["evidence.partitionSplits"] = series([f"{item['provider']} at {item['date']}" for item in sorted(splits, key=lambda item: item["date"])]) or "none"
+    # E360: a model-scoped record names its models.
+    figures["evidence.partitionSplits"] = series([f"{item['provider']} at {item['date']}" + (f" ({', '.join(item['modelIds'])} only)" if item.get("modelIds") else "")
+                                                  for item in sorted(splits, key=lambda item: item["date"])]) or "none"
     figures["evidence.meterResets"] = series([f"{item['provider']} at {item['date']}" for item in sorted(records, key=lambda item: item["date"]) if item.get("type") == "reset"]) or "none"
     # O99: metering-only announcements are logged but split nothing.
     figures["evidence.meteringAnnouncements"] = series([f"{item['provider']} at {item['date']}" for item in records if item.get("type") == "metering"]) or "none"
     # I61 L3: the stages and providers of the search that sets the cutoff, from its log entry.
     latest = max((entry for entry in policy.get("searchLog") or [] if entry.get("searchedOn") == cutoff and not entry.get("singleProvider")),
                  key=lambda entry: len(entry.get("stages") or []), default={})
-    stages = [stage["stage"] for stage in latest.get("stages") or []]
+    # Reviewer (r241 L1): a stage run by a stand-in names it.
+    stages = [f"{stage['stage']}, run as {stage['actualStage'].split(' (')[0]}" if stage.get("actualStage") not in (None, stage["stage"]) else stage["stage"] for stage in latest.get("stages") or []]
     figures.update({"evidence.searchStageCount": len(stages) or 1, "evidence.searchStages": series(stages) or "plain web search",
                     "evidence.searchProviders": series([name for name in latest.get("providers") or [] if name != "DeepSeek"]) or "the providers logged"})
     reports = [route for route in plan_document["routes"] if route.get("valueMultipleKind") in pr.REPORT_KINDS]

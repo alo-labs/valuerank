@@ -1,0 +1,148 @@
+{
+  "analyst_id": "b",
+  "loci": [
+    {
+      "name": "plus-sol-eligibility-pre-post-correction-and-entrypoint",
+      "flavor": "dialectical",
+      "one_line": "Which of the four claimed GPT-6.2 Sol x Plus reports are genuinely eligible once the 2026-11-25/26 undercount correction (Sol 25% faster) and third-party entrypoints (OpenCode) are applied, and are their values comparable?",
+      "rationale": "The coverage table counts 4 independent eligible Sol x Plus reports. Adversarially: (1) haowang (LINUX DO, 2026-11-19, ~$11.38 per 5h at list price) falls inside the launch-week discounted-billing window (11-17..11-26), so it meters pre-correction; aungaung99 (11-29) and Tenriffa (11-28/29) are post-correction. (2) masik19772097-ux (#63912, 2026-11-25T13:06Z) states OpenCode 2.3.2 via ChatGPT OAuth (note body: 'third-party integration, not a confirmed reproduction in the official Codex CLI'), gives '3M+ tokens incl. cache' and '11% of the five-hour limit', no dollars, approximate, and sits on the correction boundary (email dated Nov 25 US vs Nov 26 UTC per contradiction graph). It is probably not eligible as a clean report. (3) Tenriffa's 180.73M tokens span ~26 h and three 5h windows with only two percentages quoted (100.5%, 98.2%), so tokens cannot be apportioned per window, and the author calls his 28% excess 'not proof of a billing error'. (4) aungaung99 is 2pp of a rounded meter on one task (68,468 tokens), a very coarse resolution. The true clean count may be 1-2, not 4, and the values span orders of magnitude of resolution. Depth work should reclassify each row and state per-row pre/post-correction status, entrypoint, and arithmetic separately.",
+      "corpus_evidence": [
+        "chatgpt-and-codex-severe-productivity-degradation-and-excessive-quota-consumptio",
+        "tenriffa-codex-quota-vs-761-sol-calls-on-plus-openai-community-1422616",
+        "aungaung99-gpt-62-sol-plus-2pp-of-5h-for-68468-tokens-openaicodex-64580",
+        "1420514json",
+        "tibo-on-x-we-made-a-billing-mistake-at-launch-of-gpt-62-that-incorrectly-discoun"
+      ],
+      "opposing_positions": [
+        {"position": "Four independent eligible Sol x Plus reports (haowang, masik19772097-ux, aungaung99, Tenriffa); the correction is future-only and does not disqualify earlier figures.", "sources": ["tenriffa-codex-quota-vs-761-sol-calls-on-plus-openai-community-1422616", "aungaung99-gpt-62-sol-plus-2pp-of-5h-for-68468-tokens-openaicodex-64580"]},
+        {"position": "Eligibility is narrower: haowang is pre-correction under discounted billing; masik is OpenCode (third-party), approximate, boundary-dated; Tenriffa's tokens are not per-window; only post-correction first-party-CLI/Desktop rows are comparable.", "sources": ["chatgpt-and-codex-severe-productivity-degradation-and-excessive-quota-consumptio", "1420514json", "tibo-on-x-we-made-a-billing-mistake-at-launch-of-gpt-62-that-incorrectly-discoun"]}
+      ],
+      "suggested_starting_urls": [
+        "https://github.com/openai/codex/issues/63912",
+        "https://community.openai.com/t/1422616",
+        "https://community.openai.com/t/1420514",
+        "https://github.com/openai/codex/issues/64580"
+      ],
+      "suggested_searches": [
+        "codex GPT-6.2 Sol Plus five-hour percent tokens November 2026",
+        "OpenAI correction email 40% faster Astra 25% faster Sol effective date",
+        "linux.do GPT-6.2 sol plus 5小时 额度 美元"
+      ]
+    },
+    {
+      "name": "neon-pro-student-custom-agent-4x-and-list-price-derivation",
+      "flavor": "dialectical",
+      "one_line": "What is the defensible dollars-per-1%-meter value for Gemini 4 Neon on Google AI Pro once student-discount status, the 4x custom-agent billing window (2026-11-26..11-30, reverted), safety-monitor drain, and poster-computed list pricing are controlled for?",
+      "rationale": "The graph already has two clusters: $1.10-1.20 per 1% weekly vs $0.30-0.31 per 1%. 12HCL (206181) and Kevin13 (205982, 206231) are both student-discount Pro, and the post-26-Nov figures are custom-agent 4x. Kevin13 diagnosed 12HCL, so they are independent accounts but not independent in method. Kevin13's 205982 headline ($19.97 = 72% weekly) is in the 4x window. All dollars are poster-computed at list price and ignore Google's AI-credit rate; the safety-monitor drain (a_memnynay 38-44% of consumption; Kevin13 ~5%) means the meter percent is not purely the named model's tokens. The only clean quantity is Kevin13's controlled default-agent A/B ($1.20 per 1% weekly, $0.562 for 0.469%) and the 11-30 post-revert re-run. Whether student Pro has the same allowance as paid non-student Pro (and whether the Jiarong_Van non-student Pro Carbon/Neon mix of 11-28 corroborates) is unresolved; the Wokey Pro figure ($92/wk) is an aggregator that disagrees (~$110-120/wk implied). Depth should verify student-plan allowance parity and select the eligible rows.",
+      "corpus_evidence": [
+        "paid-google-ai-pro-student-discount-antigravity-gemini-quota-about-36x-smaller-s",
+        "antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent",
+        "google-ai-pro-paid-student-plan-antigravity-gemini-4-neon-quota-71-below-expecte",
+        "antigravity-limits-measured-ai-pro-92-of-gemini-a-week-wokey",
+        "source-analysis-changelog-google-antigravity-docs"
+      ],
+      "opposing_positions": [
+        {"position": "Pro Neon weekly worth ~ $110-120 (about $1.10-1.20 per 1%); two independent eligible reports.", "sources": ["paid-google-ai-pro-student-discount-antigravity-gemini-quota-about-36x-smaller-s", "antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent"]},
+        {"position": "Pro Neon weekly worth only ~$28-31 (about $0.30 per 1%) under the same observers; or ~$92 per Wokey aggregation. The figures are 4x-window, student, or pooled-account artifacts and not a stable per-tier value.", "sources": ["google-ai-pro-paid-student-plan-antigravity-gemini-4-neon-quota-71-below-expecte", "antigravity-limits-measured-ai-pro-92-of-gemini-a-week-wokey"]}
+      ],
+      "suggested_starting_urls": [
+        "https://discuss.ai.google.dev/t/206181",
+        "https://discuss.ai.google.dev/t/206231",
+        "https://discuss.ai.google.dev/t/205982",
+        "https://discuss.ai.google.dev/t/206490",
+        "https://github.com/google-gemini/antigravity-cli/issues/1890"
+      ],
+      "suggested_searches": [
+        "Google AI Pro student plan Antigravity quota same as Pro",
+        "antigravity safety monitor quota drain provider acknowledgement",
+        "Antigravity custom agent 4x quota revert 2026-11-30"
+      ]
+    },
+    {
+      "name": "shared-antigravity-gemini-pool-mixed-model-leakage-carbon-neon-ultra",
+      "flavor": "convergent",
+      "one_line": "Can any Carbon-on-Pro/Ultra or Neon-on-Ultra (5x/20x) report be isolated from the shared Antigravity Gemini pool (Neon/Carbon/Hydrogen after the 11-23 Argon-bucket merge), or are these cells genuine audited absences?",
+      "rationale": "Since 2026-11-23 the Argon bucket was merged into a general Gemini bucket and staff say Pro includes Neon, Carbon and Hydrogen on one quota, so a meter percent cannot be attributed to a single model unless the session was single-model. Jiarong_Van (206490, 11-28) switched Neon to Carbon the same day and so is mixed-within-day; Zydr114 (202481, Neon x Ultra 5x) is conditional with a cache-eviction anomaly; ferghost1 (#2086 comment, Neon x Ultra 20x) is tokens only; williamnie in #2086 is mixed Neon+Hydrogen with tier absent. Several Ultra posters never state 5x or 20x (203507, 207790, Paradoks). The 'Ultra 5x' and '20x' counts of 1 each therefore rest on weak attribution, and the Carbon cell hinges on whether Jiarong_Van is excluded. Depth should open each, check tier labels (Ultra x5 vs x20), and verify whether any single-model session exists, including Carbon Ultra reports since 11-10 (pre-merge Argon-era meter).",
+      "corpus_evidence": [
+        "antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent",
+        "plans-google-antigravity-docs",
+        "source-analysis-changelog-google-antigravity-docs",
+        "antigravity-limits-measured-ai-pro-92-of-gemini-a-week-wokey"
+      ],
+      "suggested_starting_urls": [
+        "https://discuss.ai.google.dev/t/206490",
+        "https://discuss.ai.google.dev/t/202481",
+        "https://github.com/google-gemini/antigravity-cli/issues/2086",
+        "https://discuss.ai.google.dev/t/203209",
+        "https://discuss.ai.google.dev/t/208159"
+      ],
+      "suggested_searches": [
+        "Antigravity Gemini 4 Carbon Ultra weekly quota percent tokens",
+        "Antigravity Argon bucket merged Gemini bucket 2026-11-23 quota",
+        "Google AI Ultra 20x Antigravity Neon cost per percent"
+      ]
+    },
+    {
+      "name": "openai-pro-tier-and-astra-gap-and-speed-multiplier-stale-pages",
+      "flavor": "dialectical",
+      "one_line": "For GPT-6.2 Sol/Astra on Pro 100/200/500 (Part A and B), which OpenAI pages are current: Fast 2x/Ultrafast 6x vs 2.5x/8x, Plus 5h estimates (Astra 6-50, Sol 17-180), Pro doubling, and is the Pro Part B absence real?",
+      "rationale": "The contradiction graph resolves multipliers as scope-by-model, but help 20001516 is flagged by the batch notes as stale (still shows 8x and no 6.2 rows) while pricing-chatgpt-learn shows 2x/6x, and developers.openai.com pricing still lists Ultrafast for Pro 500 only. The Pro 100/200/500 allowance doubling is dated both 2026-10-29 (pre-window baseline) and a help-page 'updated ~12-01' change (Pro 100/500 doubled Work+Codex, Pro 200 'lower allowance' doubled), which would be an in-window raise missing from the Part A classification. Tibo's 10X/20X/50X (11-08) vs an OpenAI email citing 25x for Pro 500 is a ratio conflict. The December shared ChatGPT+Codex token allowance (help 20001625) and the Pro group joining the shared meter on 11-24 change metering in window but sizes are 'not found'. Part B for Pro and for Astra has 0 eligible while Dialogue (Pro 100 pilot, in 1420514) gives only weekly drops with Astra Pro+Max, and Tenriffa posts 15/16 give Astra % only (Plus). Depth should search for primary dates on the Pro doubling edit, any Pro or Astra token-tied report (codex #64609, #65194, #64983, #65228), and check Astra x Plus rows.",
+      "corpus_evidence": [
+        "pricing-chatgpt-learn",
+        "1420514json",
+        "tenriffa-codex-quota-vs-761-sol-calls-on-plus-openai-community-1422616",
+        "tibo-on-x-we-made-a-billing-mistake-at-launch-of-gpt-62-that-incorrectly-discoun"
+      ],
+      "opposing_positions": [
+        {"position": "GPT-6.2 uses Fast 2x/Ultrafast 6x; Plus 5h estimates exist for 6.2; Pro 100/500 doubling is an in-window raise.", "sources": ["pricing-chatgpt-learn"]},
+        {"position": "Help pages still show 2.5x/8x with no 6.2 rows; Pro doubling predates the window (2026-10-29); the Pro and Astra Part B cells have no eligible report.", "sources": ["1420514json", "tibo-on-x-we-made-a-billing-mistake-at-launch-of-gpt-62-that-incorrectly-discoun"]}
+      ],
+      "suggested_starting_urls": [
+        "https://help.openai.com/en/articles/20001516",
+        "https://help.openai.com/en/articles/20001625",
+        "https://help.openai.com/en/articles/20001275",
+        "https://developers.openai.com/codex/pricing",
+        "https://github.com/openai/codex/issues/65194"
+      ],
+      "suggested_searches": [
+        "ChatGPT Pro 100 GPT-6.2 Astra weekly percent tokens codex",
+        "Codex Pro 200 GPT-6.2 Sol usage dollars ccusage",
+        "OpenAI Pro allowance doubled December 2026 help center"
+      ]
+    },
+    {
+      "name": "muse-ember-allowance-numerators-and-consumer-vs-code-confusion",
+      "flavor": "convergent",
+      "one_line": "Do any Meta primary or end-user sources give a Muse Code numerator (5h prompt counts, weekly token caps) for Muse Ember specifically, and are the 500M/3B weekly caps and 5x/20x/80x ratios consumer-app or Muse Code figures?",
+      "rationale": "Meta primaries say Ember is in all four Muse Code plans and each has a 5h plus weekly allowance, with the weekly size unpublished. Secondary sources (onehuman, limitdigest) give 'Power $20/month 500M tokens per week' and Everyday '10-50 prompts every 5 hours', 5x/20x/80x; the graph flags the onehuman rows as consumer-app labelled, and the plan prices differ ($20 Power vs the brief's $50 Power). A price mismatch suggests either a price change in window or a different product, which Part A must classify. Muse Code usage-drain reports exist (claims-muse-code-usage-draining-fast-metas-fixes-and-resets, Meta fixes/resets) but are Wonder/Spark era or mixed. Part B has 0; the museplaybooks claim that Ember is per-token-only contradicts Meta docs but concerns the consumer app. Depth should confirm the Muse Code price ladder as of 12-02, locate the Meta changelog dates for fixes/resets, and make the audited-absence record explicit (r/MetaAI unreached).",
+      "corpus_evidence": [
+        "muse-limits-and-pricing-nov-2026-onehuman",
+        "subscriptions-meta-model-api"
+      ],
+      "suggested_starting_urls": [
+        "https://dev.meta.ai/docs/subscriptions",
+        "https://dev.meta.ai/docs/changelog",
+        "https://www.reddit.com/r/MetaAI/"
+      ],
+      "suggested_searches": [
+        "Muse Code Everyday High Power Maximum price $5 $15 $50 $200",
+        "Muse Ember Muse Code usage limit percent tokens",
+        "Muse Code usage reset fix Meta November 2026"
+      ]
+    }
+  ],
+  "skip_loci": [
+    {
+      "slug": "google-3x-weekly-dec1",
+      "reason": "Already resolved in contradiction graph: wisevoter misdated the 2026-05-22 primaries; Dec 1 primaries announce reset and model removals only."
+    },
+    {
+      "slug": "ultra-multiplier-numerator",
+      "reason": "Ratio-only and settled as a scoped/temporal difference; no new depth source expected."
+    },
+    {
+      "slug": "aggregator-dollar-per-week-values",
+      "reason": "Wokey, goremy and resetgemini are all flagged aggregators and never count as eligible, so deeper reading cannot change the verdicts."
+    }
+  ]
+}

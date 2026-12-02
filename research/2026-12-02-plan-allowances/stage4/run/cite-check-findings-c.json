@@ -1,0 +1,56 @@
+[
+  {
+    "verdict": "partially-supported",
+    "severity": "critical",
+    "sentence": "| GPT-6.2 Sol × Plus | **4 independent eligible reports; values:** PRE, haowang $11.78 / 76.61M input and $10.75 / 71.61M input per exhausted five-hour window [13]; PRE/boundary, masik \"более трёх миллионов\" tokens for 11% of five-hour [45]; POST, aungaung99 68,468 tokens for five-hour 100% to 98% [46]; POST, Tenriffa \"180.73 million processed tokens\" across windows at 100.5%, 98.2% and a third exhausted [47].",
+    "cited_note_id": "gpt-62-sol-模型价格不变但-codex-额度有所增加-搞七捻三-linux-do",
+    "correct_note_id": null,
+    "evidence": "The note's text lists only four-window totals ($11.93, $10.91, $11.51, $11.18; avg $11.38; ~80.89M avg input) and the 'seventy-eighty million tokens per Plus 5h' remark; $11.78, 76.61M, $10.75 and 71.61M appear only inside screenshots that are not in the note text.",
+    "suggested_fix": "Soften to the figures the note text states ($11.93/$10.91/$11.51/$11.18 per exhausted Plus 5h window, avg $11.38, 'seventy to eighty million tokens'), or state that the Sol-only $11.78/76.61M and $10.75/71.61M come from screenshots in the archive."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "critical",
+    "sentence": "2. **haowang W1 reproduced from Sol list prices** [13, 1].",
+    "cited_note_id": "gpt-62-sol-模型价格不变但-codex-额度有所增加-搞七捻三-linux-do",
+    "correct_note_id": null,
+    "evidence": "[1] does give Sol USD rates ($2 / $0.10 / $10 per M), but the W1 inputs (76.61M input, $11.78) are not in [13]'s text, only in screenshots, so the reproduction cannot be traced to the note.",
+    "suggested_fix": "Delete or soften the reproduction claim, or cite the archived screenshot for W1 token counts."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "Between 2026-11-19 and 11-24 LAN-TIAN documented an Ultra 20x account whose meter behaved as if untiered while the client logged a `SetUserTier` call with an empty `userTier` value [59], so a tier label alone is weak evidence of the entitlement applied.",
+    "cited_note_id": "lan-tian-google-ai-developers-forum-202548-ultra-20x-quota-stuck-on-5x-pro-bucke",
+    "correct_note_id": null,
+    "evidence": "The poster says the meter behaved as if capped at a 5x Pro bucket (weekly mirroring the 5-hour window), not 'untiered'; the empty SetUserTier is logged on 11-19 and 11-24/25.",
+    "suggested_fix": "Replace 'as if untiered' with 'as if on a 5x Pro-sized bucket'."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "- mascarenhas #1890 — \"consumer OAuth plan\", Neon XHigh, \"~$6.00 API-equivalent per weekly percentage point\"; T? [10].",
+    "cited_note_id": "bug-agy-acp-agent-custom-agent-consumes-4x-gemini-quota-per-token-in-1517-vs-151",
+    "correct_note_id": null,
+    "evidence": "Quote and 'consumer OAuth plan' / Neon XHigh are in the note, but the note text never names the author 'mascarenhas'; the handle is not verifiable from it.",
+    "suggested_fix": "Verify the handle against the archived page or replace it with 'issue #1890 OP'."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "- williamnie #2086 — Neon plus Hydrogen, \"3.92%\" five-hour, \"2.39%\" weekly; T?, MIX [49].",
+    "cited_note_id": "bug-weekly-limit-is-only-164x-the-5-hour-limit-for-gemini-models-1-full-5h-windo",
+    "correct_note_id": null,
+    "evidence": "Figures, models and unstated tier match, but the note text does not name the OP as 'williamnie' (only ferghost1 is named).",
+    "suggested_fix": "Verify the handle against the archive or replace with 'issue #2086 OP'."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "Google states its gains per task [7, 8, 9].",
+    "cited_note_id": "varun-mohan-on-x-reset-everyones-gemini-quota-on-antigravity-the-caching-improve",
+    "correct_note_id": null,
+    "evidence": "Only [8] is per task ('12% less quota per task'); [7] says caching raised 'the amount you can get done in quota by 22%' and [9] says '28% more tasks within quota' and 'close to 75%' on the subscription.",
+    "suggested_fix": "Soften to 'Google states its gains as work done per quota'."
+  }
+]

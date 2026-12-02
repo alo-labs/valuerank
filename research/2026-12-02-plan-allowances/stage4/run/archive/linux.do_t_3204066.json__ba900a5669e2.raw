@@ -1,0 +1,108 @@
+<html dir="ltr">
+<head>
+    <title>Just a moment...</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="icon" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHZlcnNpb249IjEuMiIgYmFzZVByb2ZpbGU9InRpbnktcHMiIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTIwIDEyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+TElOVVggRE8gTG9nbzwvdGl0bGU+PGNsaXBQYXRoIGlkPSJhIj48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NyIvPjwvY2xpcFBhdGg+PGNpcmNsZSBmaWxsPSIjZjBmMGYwIiBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiLz48cmVjdCBmaWxsPSIjMWMxYzFlIiBjbGlwLXBhdGg9InVybCgjYSkiIHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIzMCIvPjxyZWN0IGZpbGw9IiNmMGYwZjAiIGNsaXAtcGF0aD0idXJsKCNhKSIgeD0iMTAiIHk9IjQwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjQwIi8+PHJlY3QgZmlsbD0iI2ZmYjAwMyIgY2xpcC1wYXRoPSJ1cmwoI2EpIiB4PSIxMCIgeT0iODAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMzAiLz48L3N2Zz4="/>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .container {
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            justify-content: center;
+            width: 100%;
+        }
+
+        @keyframes enlarge-appear {
+            0% {
+                opacity: 0;
+                transform: scale(75%);
+            }
+            to {
+                opacity: 1;
+                transform: scale(100%);
+            }
+        }
+
+        .logo {
+            color: #8e8ea0;
+        }
+
+        .scale-appear {
+            border-radius: 18px;
+        }
+
+        .data:empty {
+			display: none;
+        }
+
+        .data {
+            border-radius: 5px;
+            color: #8e8ea0;
+            max-width: 420px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .data ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .blocked-icon {
+            color: #ef4444;
+        }
+
+        .message {
+            align-items: center;
+            display: flex;
+            font-size: 1.5rem;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .explanation {
+            font-size: .9rem;
+            line-height: 1.5;
+            max-width: 420px;
+            opacity: 50%;
+            text-align: center;
+            width: 100%;
+        }
+
+        .explanation a {
+            color: #000;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #2d303e;
+                color: #eee;
+            }
+
+            .logo {
+                color: #acacbe;
+            }
+
+            .explanation a {
+                color: #fff;
+            }
+        }
+    </style>
+<meta http-equiv="refresh" content="360"></head>
+<body>
+<div class="container">
+    <div class="logo">
+        <img class="scale-appear"
+             src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHZlcnNpb249IjEuMiIgYmFzZVByb2ZpbGU9InRpbnktcHMiIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTIwIDEyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+TElOVVggRE8gTG9nbzwvdGl0bGU+PGNsaXBQYXRoIGlkPSJhIj48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NyIvPjwvY2xpcFBhdGg+PGNpcmNsZSBmaWxsPSIjZjBmMGYwIiBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiLz48cmVjdCBmaWxsPSIjMWMxYzFlIiBjbGlwLXBhdGg9InVybCgjYSkiIHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIzMCIvPjxyZWN0IGZpbGw9IiNmMGYwZjAiIGNsaXAtcGF0aD0idXJsKCNhKSIgeD0iMTAiIHk9IjQwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjQwIi8+PHJlY3QgZmlsbD0iI2ZmYjAwMyIgY2xpcC1wYXRoPSJ1cmwoI2EpIiB4PSIxMCIgeT0iODAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMzAiLz48L3N2Zz4="/>
+    </div>
+	<div class="main-wrapper" role="main"><div class="main-content"><noscript><div class="h2"><span id="challenge-error-text">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script>(function(){window._cf_chl_opt = {cFPWv: 'b',cH: '.i5aE76lHbmB6mQmToZ.KuEbjy4iHo0JgKtHfZ2jSxQ-1796224274-1.2.1.1-d5v1IYr7BfoPPbj8Mqt0FB8BxBv22sMnbxi7G4B2Y5prfdaX..bMCJOHBp83CFTb',cITimeS: '1796224274',cRay: 'a63b43529baa0f93',cTplC:1,cTplO:0,cTplV:5,cType: 'managed',cUPMDTk:"/t/3204066.json?__cf_chl_tk=9xF7th.oJvspntAWSAEeYfJbFaEJr3x.Z_m6K.8SSVA-1796224274-1.0.1.1-HOs_OWE5MhDrnQnKpI0vwbyutuyd8BgFjV8mEjhceHQ",cvId: '3',cZone: 'linux.do',fa:"/t/3204066.json?__cf_chl_f_tk=9xF7th.oJvspntAWSAEeYfJbFaEJr3x.Z_m6K.8SSVA-1796224274-1.0.1.1-HOs_OWE5MhDrnQnKpI0vwbyutuyd8BgFjV8mEjhceHQ",md: 'lLBaHBkHsYiWnobpy.KKM.SCiUcJ5fsQIFwmdxgKz_Y-1796224274-1.2.1.1-d22PZfjU2U8JLJR5UNcbu1psjgu3BQuVUtfoy.fDsZDDJA36_E_qJUTBSkrEnHLJHvo2dDZj7pdcNjekjLHB0LHLBfKebvqZqwKoVSb3NvaRKK4YkWWlX0htqvY8oECzGSs9x17uG9H4o4x1zbSkF1wGw4nI_BerEsFswnkOhTz7Iu2bRSa5EtpXqmRpZE4ZcYIBgfah4Ze6nWfsMV2E129lTAmcwzeeuK026PIk1nBqhc_x9zKLrR04cHtHpBkSqppj6_H1K6PysmeJXiqW0czxBW6Jr3L6DQJ3QS7pUM.b.QNLMrknmdi_BgF001L3gu5n4ukCcdlt2qXij7AkRF9E3RHEJ0DkOP4xgSsy8Nq8PJyel5yQpdG1omr2he4jUEBQJ2rtBh64HGIKlgw1r.sSamfMe.Pe0l7MdrXjsBn4sTtkeebArfbvYYTSn7iIUM7JxTrIX3negMEJyMQ92tg0aKB0wivAy_JxidRfRnTf9UNobuVgvOLUznD7gpRHc8P8gk_p6FW7bkCzNIuhaW.Tb4R_M9qMH37alA_VlmnRdq.2QkY_3kaMRyYsKggsmcRUkSg.1U7MKIk8b0sS6ga51LziOafgNQ7yDb0nzALbcy5L_m9xtr1oLey137n7FbMxTWCfRTazQlN48PG8pqc9P0hdhf0yHQF.kP7CgUpkivXwL49e_4Min1HfQmpfVG6uWvYF0VtIYd8n7_NBLkWm8Go3uafaDBeeI4uLRuFMc9bJY.6LMFE4xqS3XNQIlWmnSUBLnitxOnnD58xBfyDl5ztwas6_QFYXZhLuC.3Km3F3AfK.XjutBnRz5KkJ51MsRYuJmvUaYt_M9wuz4eM6hXGJRQCiIq_rrWO2FTjLlUlGHzf1OAnkcTKav7RZttPbPKPqoN6W69.6dgjuAmjCPK1xGbRL9E_yTq4eZ8gl8KWhEYJ7HmixpDBQ6OMpoDiZAx6HoOoTlCuyj3gjDGwq.LVt4tJmkLaT4j3klyBz31SwmeQTy99LDs7d6XV.pzVDeeF9.xLOkT5ArP_V2J35ovMZHnFWx2xGQobjxT1HpgDOxgyrrTnIe_IptsZu',mdrd: 'jSkNKeamLpLh9WG.DD7_zqF2llJY2zPMLmDUt7HoM_w-1796224274-1.2.1.1-t8yZDRxGWJ4WQsXs4nJV7BCEnLYM7xMq0Y8ALKG6ZnHSjTHDgaTvEloVbfLKoDaBr9T2Ebsy6RWzGWPRHxKOHPDxueT4B4JrPoJFLuXdWYc6bByaMJAjN8NvK3ReQwoFvEhVZVLCPlpXQM9_fpiTwNnvvv.lXQ5LOpLbwMU1AtMLzve2H0wgyzuoW4Gc3SEFS1pwUPHz4WK0RaY.zeMGfOIblyb4hNx3_zHhK8BGPczpZjt0HQUVgBWdETBCSRsUo4MsRPU.Hy5DAqQ4SdiGD_LaO3CtEDmzTGSZkvhY8DNqKZigYPWGiU2L3wStkLL.',};var a = document.createElement('script');a.src = '/cdn-cgi/challenge-platform/h/b/orchestrate/chl_page/v1?ray=a63b43529baa0f93';window._cf_chl_opt.cOgUHash = location.hash === '' && location.href.indexOf('#') !== -1 ? '#' : location.hash;window._cf_chl_opt.cOgUQuery = location.search === '' && location.href.slice(0, location.href.length - window._cf_chl_opt.cOgUHash.length).indexOf('?') !== -1 ? '?' : location.search;if (window.history && window.history.replaceState) {var ogU = location.pathname + window._cf_chl_opt.cOgUQuery + window._cf_chl_opt.cOgUHash;history.replaceState(null, null,"/t/3204066.json?__cf_chl_rt_tk=9xF7th.oJvspntAWSAEeYfJbFaEJr3x.Z_m6K.8SSVA-1796224274-1.0.1.1-HOs_OWE5MhDrnQnKpI0vwbyutuyd8BgFjV8mEjhceHQ"+ window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null, null, ogU);}}document.getElementsByTagName('head')[0].appendChild(a);}());</script>
+</div>
+</body>
+</html>
+

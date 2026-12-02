@@ -1129,7 +1129,7 @@ def test_plan_anchors_freeze_over_measured_plan_rows_only():
     assert v.plan_measured({"plan": {"fallback": None, "grade": "controlled"}}) and v.plan_measured({"plan": {"fallback": None, "grade": "reports"}})
     assert not v.plan_measured({"plan": {"fallback": None, "grade": "assumption"}}) and not v.plan_measured({"plan": {"fallback": "api", "grade": None}})
     result, frozen = scored()
-    assert frozen["anchorVersion"] == f"v3-2026-10-19-a{v.ANCHOR_POLICY['version']}" == "v3-2026-10-19-a7"
+    assert frozen["anchorVersion"] == f"v3-2026-10-19-a{v.ANCHOR_POLICY['version']}" == "v3-2026-10-19-a8"
     # A non-main workload whose references are b (measured) and c (API-cost fallback): one measured Plan reference.
     rows = {row["id"]: row for row in result["rows"]}
     for row_id in ("b", "c"):
@@ -2307,9 +2307,9 @@ def test_the_o71_search_records_three_stages_over_every_provider():
     v.check_o71_search({"searchLog": [{"searchedOn": "2026-10-21"}]})  # before O71
     v.check_o71_search({})
     v.check_o71_search({"searchLog": [{"searchedOn": None}]})
-    with pytest.raises(ValueError, match="does not record the three O71 stages"):
+    with pytest.raises(ValueError, match="does not record the O71 stages"):
         v.check_o71_search({"searchLog": [{**good, "stages": stages[:2]}]})
-    with pytest.raises(ValueError, match="does not record the three O71 stages"):
+    with pytest.raises(ValueError, match="does not record the O71 stages"):
         v.check_o71_search({"searchLog": [{**good, "stages": [*stages[:2], {"stage": v.O71_STAGES[2], "record": "r"}]}]})
     with pytest.raises(ValueError, match="omits Kimi"):
         v.check_o71_search({"searchLog": [{**good, "providers": ["Anthropic"]}]}, providers)
@@ -2340,6 +2340,33 @@ def test_o71_coverage_is_keyed_by_model_and_plan_not_provider():
     assert ("GPT-6.1 Terra", "ChatGPT Pro 200") not in dates and ("GPT-6.1 Sol", "Kimi Plus") not in dates
     assert len(v.o71_coverage({"searchLog": [earlier, {**partial, "plans": None, "stages": stages[:2]}]}, configurations, plans)["uncovered"]) == 3
     assert v.check_o71_coverage({"searchLog": [earlier, {**partial, "plans": None}]}, configurations, plans) == {"cells": 5, "uncovered": []}
+
+
+def test_o222_requires_four_stages_and_a_search_of_every_fallback_cell():
+    """O222 (2026-12-02): a search from O222_FROM on records HyperResearch as its fourth stage; a targeted search neither sets
+    the cutoff nor counts as all-provider; every cohort model with no route record is searched on its seller's plans."""
+
+    three = [{"stage": name, "record": "r", "outcome": "o"} for name in v.O71_STAGES]
+    four = [*three, {"stage": "HyperResearch", "record": "r", "outcome": "o"}]
+    assert v.required_stages("2026-12-01") == v.O71_STAGES and v.required_stages("2026-12-02") == v.O222_STAGES
+    assert v.staged({"searchedOn": "2026-11-26", "stages": three}) and not v.staged({"searchedOn": "2026-12-02", "stages": three})
+    assert v.staged({"searchedOn": "2026-12-02", "stages": four}) and not v.staged({"searchedOn": "2026-11-26", "stages": four})
+    assert v.all_provider({}) and not v.all_provider({"targetedCells": True}) and not v.all_provider({"singleProvider": True})
+    v.check_o71_search({"searchLog": [{"searchedOn": "2026-12-02", "providers": ["OpenAI"], "stages": four}]}, {"OpenAI"})
+    with pytest.raises(ValueError, match="does not record the O71 stages"):
+        v.check_o71_search({"searchLog": [{"searchedOn": "2026-12-02", "providers": ["OpenAI"], "stages": three}]}, {"OpenAI"})
+    plans = {"Google AI Pro": 19.99, "Google AI Ultra 5x": 99.99, "ChatGPT Plus": 20, "ChatGPT Pro 200 (grandfathered 20x)": 200}
+    configurations = [{"id": "gemini-4-neon-high", "family": "Gemini 4 Neon", "developer": "Google DeepMind"},
+                      {"id": "gemini-4-neon", "family": "Gemini 4 Neon", "developer": "Google DeepMind"},
+                      {"id": "gpt-6.2-sol-low", "family": "GPT-6.2 Sol", "developer": "OpenAI"}, {"id": "x", "name": "No developer"}]
+    routes = [{"modelIds": ["gpt-6.2-sol"]}, {}]
+    assert v.check_o222_fallbacks({"searchLog": [{"searchedOn": "2026-11-26", "stages": three}]}, configurations, routes, plans) == []
+    targeted = {"searchedOn": "2026-12-02", "targetedCells": True, "providers": ["Google"], "models": ["Gemini 4 Neon"], "stages": four}
+    assert v.check_o222_fallbacks({"searchLog": [targeted]}, configurations, routes, plans) == [("Gemini 4 Neon", "Google AI Pro"), ("Gemini 4 Neon", "Google AI Ultra 5x")]
+    with pytest.raises(ValueError, match="no four-stage search .*Gemini 4 Neon on Google AI Ultra 5x"):
+        v.check_o222_fallbacks({"searchLog": [{**targeted, "plans": ["Google AI Pro"]}]}, configurations, routes, plans)
+    with pytest.raises(ValueError, match="no four-stage search"):
+        v.check_o222_fallbacks({"searchLog": [{**targeted, "stages": three}]}, configurations, routes, plans)
 
 
 def test_plan_evidence_names_a_same_model_measurement():
@@ -2952,6 +2979,11 @@ def test_o186_announced_limit_change_rescales_the_multiple_as_a_sensitivity():
     shrink = v.announced_change_sensitivity([row], per_plan, frozen, [dict(records[0], announcedFactor=0.5)])
     assert shrink["rows"][0]["direction"] == "likely overstated"
     assert v.announced_change_sensitivity([dict(row, plan={"multiple": None})], per_plan, frozen, records)["rows"] == []
+    # E360: a record naming models rescores only those models' routes.
+    scoped = dict(records[0], modelIds=["gpt-6.2-sol"])
+    assert v.announced_change_sensitivity([row], per_plan, frozen, [scoped])["rows"] == []
+    sol_row = dict(row, routeSelection={"selected": {"route": dict(route, modelIds=["gpt-6.2-sol-low"])}})
+    assert len(v.announced_change_sensitivity([sol_row], per_plan, frozen, [scoped])["rows"]) == 1
 
 
 def test_a_flagged_plan_blocker_that_an_adverse_change_postdates_competes_over_a_widened_cost_range(monkeypatch):

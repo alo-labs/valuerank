@@ -1,0 +1,6 @@
+Archive notes (stage 3, 2026-12-02)
+- Every file is the raw response body as fetched by curl; MANIFEST.tsv gives URL, UTC fetch time, SHA-256, bytes, HTTP status, file name.
+- Reddit pages: reddit.com returned HTTP 403 to this session, so threads are archived as Arctic Shift API JSON (posts/ids and comments/tree). These are mirror copies, not reddit.com bytes.
+- X posts: archived as fxtwitter API JSON (api.fxtwitter.com), not x.com HTML. Chart images are archived from pbs.twimg.com; quotes from them in evidence.jsonl are manual transcriptions.
+- Discourse topics: archived as /t/<id>.json plus /t/<id>/posts.json pages.
+- NOT ARCHIVED: https://github.com/google-antigravity/antigravity-cli/issues/2086 (GitHub blocked by the session's repository policy; read via WebFetch only). Cannot be saved byte-exact from this session.

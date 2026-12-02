@@ -1,0 +1,101 @@
+[
+  {
+    "cluster_id": "google-3x-weekly-dec1",
+    "fight": "Did Google triple weekly Gemini quotas for paid Antigravity plans on 2026-12-01?",
+    "side_a": {"position": "Yes — tripled on 2026-12-01", "claims": ["Weekly Gemini quotas for all paid Antigravity plans were increased to three times their prior level"], "sources": ["wisevoter (2026-12-01, cites Times of India, no primary)"]},
+    "side_b": {"position": "No — the 3x posts are dated 2026-05-22; the 2026-12-01 primaries announce a reset + model removals with no multiplier; changelog has no such entry", "claims": ["we're 3x'ing the weekly Gemini quotas AGAIN on all paid plans (Mohan, 2026-05-22)", "Some of the models like Gemini 3.8 Flash and Argon are leaving AGY. (Mohan, 2026-12-01)"], "sources": ["x.com/_mohansolo/status/2057656550286885284", "x.com/sundarpichai/status/2057658091831996593", "x.com/_mohansolo/status/2127648858826223888", "source-analysis-changelog-google-antigravity-docs"]},
+    "evidence_quality_delta": "side_b far stronger: dated primaries vs one unsourced secondary",
+    "scope_overlap": "genuine factual conflict; side_a misdated",
+    "decision_relevance": "high"
+  },
+  {
+    "cluster_id": "openai-correction-date",
+    "fight": "When did OpenAI announce the GPT-6.2 metering correction (40% faster Astra / 25% faster Sol)?",
+    "side_a": {"position": "2026-11-25 (email, US time)", "claims": ["correction email Nov 25"], "sources": ["community.openai.com thread 1420514 (Trujillo)", "openai-community quotes"]},
+    "side_b": {"position": "2026-11-26 (X post '2:50 AM · Nov 26, 2026'; GitHub #64248 'November 26, 2026 notice'; robban quote 2026-11-26T11:49Z)", "claims": ["you will reach your limits 40% faster on GPT-6.2 Astra and 25% faster on Sol"], "sources": ["tibo-on-x-we-made-a-billing-mistake-at-launch-of-gpt-62-that-incorrectly-discoun", "community 1409401/1062"]},
+    "evidence_quality_delta": "both primary-adjacent; difference is time zone",
+    "scope_overlap": "scoped differently and both right (US Nov 25 evening = Nov 26 UTC/Asia)",
+    "decision_relevance": "medium — affects which Part B reports are pre/post correction (masik19772097-ux 2026-11-25T13:06Z sits on the boundary)"
+  },
+  {
+    "cluster_id": "openai-speed-multipliers",
+    "fight": "Is Ultrafast 6x or 8x and Fast 2x or 2.5x of included usage?",
+    "side_a": {"position": "Fast 2.5x / Ultrafast 8x", "claims": ["Fast mode uses your included allowance at 2.5 times the rate, and Ultrafast for GPT-6 Astra and GPT-6.1 Sol uses it at 8 times the rate"], "sources": ["about-chatgpt-pro-tiers-openai-help-center", "help 20001516"]},
+    "side_b": {"position": "Fast 2x / Ultrafast 6x for GPT-6.2 Astra/Sol", "claims": ["Speed multipliers table: GPT-6.2 Fast 2x, Ultrafast 6x included; credits 3x through 2027-02-28 then 6x"], "sources": ["pricing-chatgpt-learn", "help 20001275"]},
+    "evidence_quality_delta": "equal (both OpenAI primaries)",
+    "scope_overlap": "scoped differently, both right: 2.5x/8x = GPT-6/6.1; 2x/6x = GPT-6.2",
+    "decision_relevance": "high for the GPT-6.2 cells (use 2x/6x)"
+  },
+  {
+    "cluster_id": "openai-plus-5h-estimates",
+    "fight": "Does OpenAI publish Plus 5-hour message estimates for GPT-6.2?",
+    "side_a": {"position": "No — help 20001516 lists only GPT-6/6.1 rows", "claims": ["GPT-6 Astra 5–45, GPT-6.1 Sol 15–160 ..."], "sources": ["help 20001516"]},
+    "side_b": {"position": "Yes — Astra 6–50, Sol 17–180 (Plus & Standard Business)", "claims": ["GPT-6.2 Astra 6-50", "GPT-6.2 Sol 17-180"], "sources": ["pricing-chatgpt-learn"]},
+    "evidence_quality_delta": "equal",
+    "scope_overlap": "resolved: 20001516 says 'For GPT-6.2 Astra and GPT-6.2 Sol usage and Ultrafast guidance, see ChatGPT Work and Codex'",
+    "decision_relevance": "high (Part A numerator)"
+  },
+  {
+    "cluster_id": "pro-multipliers-vs-plus",
+    "fight": "What multiple of Plus do Pro tiers get, and did Plus change?",
+    "side_a": {"position": "Pro 100 = 10X, Pro 200 = 20X, Pro 500 = 50X of Plus (Tibo, 2026-11-08)", "claims": ["all pro plans have no 5 hour limits and give the following usage compared to Plus: Pro 100 = 10X, Pro 200 = 20X, Pro 500 = 50X"], "sources": ["tibo-on-x-saw-some-confusions-but-all-pro-plans-have-no-5-hour-limits-and-give-t"]},
+    "side_b": {"position": "Earlier: Plus=1X, Pro 100=5X, Pro 200=10X (Sept 29), doubled Oct 29; an X reply claims Plus was halved; OpenAI email cited Pro 500 as '25 times the usage of Plus'", "claims": ["Plus usage is unchanged (Pro tiers help page)"], "sources": ["modelpeers changes", "about-chatgpt-pro-tiers-openai-help-center", "whizi / toolcolumn secondary"]},
+    "evidence_quality_delta": "Tibo post + help page ('Plus usage is unchanged') outweigh unverified replies",
+    "scope_overlap": "partly temporal (pre/post 10-29 doubling); 25x figure is pre-doubling",
+    "decision_relevance": "medium — ratio only, not a numerator; must be labelled ratio"
+  },
+  {
+    "cluster_id": "muse-ember-in-subscription",
+    "fight": "Is Muse Ember included in Muse Code subscriptions or sold per token?",
+    "side_a": {"position": "Included on all four plans", "claims": ["Muse Ember is now available in all Muse Code subscription plans", "Access to Muse Ember, Muse Spark, Muse Wonder and Muse Image (Everyday)"], "sources": ["start-building-with-muse-ember-our-smallest-most-efficient-model", "subscriptions-meta-model-api"]},
+    "side_b": {"position": "Sold per token, not part of subscription; plan cards omit Ember", "claims": ["Ember is a developer model sold by the token through Muse Code and the Meta Model API, not part of the Muse subscription"], "sources": ["museplaybooks (2026-11-16, third-party, about consumer Muse app)", "dev.meta.ai plan cards (stale)"]},
+    "evidence_quality_delta": "side_a = Meta docs; side_b = third-party about a different product + stale card text",
+    "scope_overlap": "side_b refers to consumer Muse subscription → scoped differently",
+    "decision_relevance": "high (Part A inclusion)"
+  },
+  {
+    "cluster_id": "muse-weekly-caps",
+    "fight": "Does Muse Code publish weekly token caps (500M/3B)?",
+    "side_a": {"position": "Power 500M, Maximum 3B tokens/week", "claims": ["Power $20/month 500M Muse tokens per week"], "sources": ["muse-limits-and-pricing-nov-2026-onehuman"]},
+    "side_b": {"position": "Weekly allowance exists but unsized for Muse Code", "claims": ["Your plan has a five-hour allowance and a weekly allowance."], "sources": ["subscriptions-meta-model-api"]},
+    "evidence_quality_delta": "side_b primary; side_a's rows are labelled consumer app",
+    "scope_overlap": "scoped differently — consumer Muse app vs Muse Code; both right",
+    "decision_relevance": "high (avoid false numerator)"
+  },
+  {
+    "cluster_id": "neon-pro-per-percent",
+    "fight": "How many API-priced dollars does 1% of the Pro weekly Gemini quota buy on Neon in Antigravity?",
+    "side_a": {"position": "≈$1.10–$1.20 per 1% weekly (default agent, poster-priced at list)", "claims": ["12HCL: about $1.10 per 1% (11-23..25)", "Kevin13: $0.562 for 0.469% → $1.20/1% (11-27, default agent; 11-30 after revert)"], "sources": ["paid-google-ai-pro-student-discount-antigravity-gemini-quota-about-36x-smaller-s", "forum 206231"]},
+    "side_b": {"position": "≈$0.30–$0.31 per 1% (custom agent during 4x billing 11-26..11-30)", "claims": ["12HCL: about $0.31 since 26 Nov", "Kevin13 custom agent $0.30/1%"], "sources": ["same threads"]},
+    "evidence_quality_delta": "same observers; side_b explained by provider-acknowledged custom-agent rate later reverted",
+    "scope_overlap": "scoped differently (agent type, dates)",
+    "decision_relevance": "high — Part B values for Neon × Pro"
+  },
+  {
+    "cluster_id": "antigravity-weekly-dollar-aggregators",
+    "fight": "What is a Pro / Ultra Antigravity week worth in API dollars?",
+    "side_a": {"position": "Wokey: Pro ≈$92/wk, $24/5h; Ultra $199.99 ≈$1,300/wk, $370/5h (regression-derived, pooled accounts, mixed models)", "claims": [], "sources": ["wokey antigravity-limits"]},
+    "side_b": {"position": "goremy (unnamed creator): Ultra $200 ≈$330/5h, $1,139/wk; resetgemini estimate Ultra 20x ≈$1,940–2,215/wk; user Kevin13-implied Pro ≈$120/wk (100 × $1.20 — orchestrator arithmetic, not a source claim)", "claims": [], "sources": ["goremy", "resetgemini"]},
+    "evidence_quality_delta": "all aggregators/derived; none eligible",
+    "scope_overlap": "different methods and dates (pre/post 11-21..25 efficiency raises)",
+    "decision_relevance": "medium — context only, flagged aggregator"
+  },
+  {
+    "cluster_id": "carbon-pro-gemini-app",
+    "fight": "Is Gemini 4 Carbon available to Google AI Pro in the Gemini app (not just Antigravity)?",
+    "side_a": {"position": "Pro in Antigravity only (since 11-23); Gemini app still Ultra-only", "claims": ["Paid Pro users will now have access to Carbon (Antigravity)"], "sources": ["Mohan X 11-23", "chromegeek", "pasqualepillitteri"]},
+    "side_b": {"position": "Forum staff: 'Paid Google AI Pro plans include Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen...' (Antigravity forum, surface unspecified)", "claims": [], "sources": ["discuss.ai.google.dev/t/207407 post 4 (2026-12-01)"]},
+    "evidence_quality_delta": "side_a more specific; side_b is Antigravity-forum context",
+    "scope_overlap": "likely scoped to Antigravity → both right",
+    "decision_relevance": "medium (Gemini app cell for Carbon × Pro)"
+  },
+  {
+    "cluster_id": "ultra-multiplier-numerator",
+    "fight": "Does Google publish Ultra 5x/20x as a token numerator for Antigravity?",
+    "side_a": {"position": "Yes, as ratios: Ultra gets '5X worth of tokens' / '20X worth of tokens' vs Pro (Antigravity blog 2026-05-19, pre-window); Gemini app 'AI Ultra: 5x or 20x higher than AI Pro limits'", "claims": [], "sources": ["changes-to-antigravity-plans-google-antigravity-blog", "Gemini Apps help"]},
+    "side_b": {"position": "Current Antigravity plans page states only 'high' / 'highest', no multiples", "claims": ["The highest, most generous quota, refreshed every five hours"], "sources": ["plans-google-antigravity-docs"]},
+    "evidence_quality_delta": "both Google primaries",
+    "scope_overlap": "temporal/scope: ratio stated in May blog, not restated on current plans page",
+    "decision_relevance": "medium — ratio only; no absolute numerator either way"
+  }
+]

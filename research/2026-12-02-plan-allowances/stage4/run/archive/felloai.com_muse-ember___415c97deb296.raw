@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#39A1FF">
+<script>
+(function (w, d) {
+  // Production only. Previews live on *.pages.dev and the team browses them;
+  // without this, every preview visit lands in the property the business makes
+  // decisions from, and an Ads conversion tag firing there moves real bidding.
+  // Loud rather than silent: if this ever stops matching the live hostname, the
+  // console says so instead of measurement quietly ceasing to exist.
+  var HOSTS = ["felloai.com", "www.felloai.com"];
+  if (HOSTS.indexOf(w.location.hostname) === -1) {
+    if (w.console && console.info) {
+      console.info('[analytics] off on ' + w.location.hostname + ' — enabled only on ' + HOSTS.join(', '));
+    }
+    return;
+  }
+
+  w.dataLayer = w.dataLayer || [];
+  function gtag() { w.dataLayer.push(arguments); }
+  w.gtag = w.gtag || gtag;
+
+  function load(src) {
+    var s = d.createElement('script');
+    s.async = true;
+    s.src = src;
+    d.head.appendChild(s);
+  }
+
+  // Google tag + Google Ads
+  load('https://www.googletagmanager.com/gtag/js?id=GT-NMDFXTG');
+  gtag('set', 'linker', { domains: ["felloai.com", "www.felloai.com"] });
+  gtag('js', new Date());
+  gtag('config', 'GT-NMDFXTG');
+  gtag('config', 'AW-16659128524');
+
+  // Google Tag Manager
+  w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  load('https://www.googletagmanager.com/gtm.js?id=GTM-M2VS84ZR');
+
+  // Microsoft Clarity
+  w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); };
+  load('https://www.clarity.ms/tag/tjy9qv2uv0');
+})(window, document);
+</script>
+<title>Meta Muse Ember: Price, Benchmarks and the 200K Catch</title>
+<meta name="description" content="Meta Muse Ember costs $0.10/$0.50 per million tokens, the same as Claude Haiku 5.5. The full benchmark table, the 200K price step, and how to use it today.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://felloai.com/muse-ember/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fello AI">
+<meta property="og:url" content="https://felloai.com/muse-ember/">
+<meta property="og:title" content="Meta Muse Ember: Price, Benchmarks and the 200K Catch">
+<meta property="og:description" content="Meta Muse Ember costs $0.10/$0.50 per million tokens, the same as Claude Haiku 5.5. The full benchmark table, the 200K price step, and how to use it today.">
+<meta property="og:image" content="https://felloai.com/wp-content/uploads/2026/11/muse-ember-hero.webp">
+<meta property="og:image:alt" content="White rounded app icon with a blue Muse M logo glowing on a dark blue background with light streaks, beside the yellow headline Meta Muse Ember and the line The Cheapest Muse Just Launched.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felloai">
+<meta name="twitter:title" content="Meta Muse Ember: Price, Benchmarks and the 200K Catch">
+<meta name="twitter:description" content="Meta Muse Ember costs $0.10/$0.50 per million tokens, the same as Claude Haiku 5.5. The full benchmark table, the 200K price step, and how to use it today.">
+<meta name="twitter:image" content="https://felloai.com/wp-content/uploads/2026/11/muse-ember-hero.webp">
+<link rel="alternate" type="application/rss+xml" title="Fello AI Blog" href="/feed.xml">
+<link rel="preload" as="image" href="/wp-content/uploads/2026/11/muse-ember-hero.webp" fetchpriority="high">
+<link rel="stylesheet" href="/assets/base.css?v=10c905b3">
+<style>:root{--accent:#39A1FF;}.blob-2{background:#39A1FF;}</style>
+<link rel="stylesheet" href="/assets/article.css?v=10c905b3">
+<script>(function(d,n){var b,s;try{b=+localStorage.fabAB}catch(e){}if(!(b>=0&&b<1)){b=Math.random();try{localStorage.fabAB=b}catch(e){}}var v=Math.floor(b*n);if(v){s=d.createElement('style');s.textContent='.article-ad[data-v]:not([data-v="'+v+'"]){display:none!important}'+'.article-ad[data-v="'+v+'"]{display:block!important}';d.head.appendChild(s);}})(document,8)</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Lenka Vojtechova", "url": "https://felloai.com/author/lenka-vojtechova/"}, "dateModified": "2026-11-09T19:46:20", "datePublished": "2026-11-09T19:46:20", "description": "Meta Muse Ember costs $0.10/$0.50 per million tokens, the same as Claude Haiku 5.5. The full benchmark table, the 200K price step, and how to use it today.", "headline": "Meta Muse Ember: Same Price as Claude Haiku, a Third of the Cost per Task", "image": "https://felloai.com/wp-content/uploads/2026/11/muse-ember-hero.webp", "mainEntityOfPage": {"@id": "https://felloai.com/muse-ember/", "@type": "WebPage"}, "publisher": {"@type": "Organization", "logo": {"@type": "ImageObject", "url": "https://felloai.com/assets/app-icon.png"}, "name": "Fello AI"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://felloai.com/", "name": "Home", "position": 1}, {"@type": "ListItem", "item": "https://felloai.com/category/ai-news/", "name": "AI News", "position": 2}, {"@type": "ListItem", "item": "https://felloai.com/muse-ember/", "name": "Meta Muse Ember: Same Price as Claude Haiku, a Third of the Cost per Task", "position": 3}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "No. Muse Ember is available only through the paid Meta Model API and in Muse Code. The API costs $0.10 per million input tokens and $0.50 per million output tokens, and Muse Code plans start at $5 a month. Meta has not added it to the free Meta AI app or the Muse agent."}, "name": "Is Muse Ember free?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "No. Muse Ember is a proprietary model, and Meta has not released its weights. Artificial Analysis lists it as proprietary, and Meta\u2019s launch post names only hosted access through the Meta Model API and Muse Code."}, "name": "Is Muse Ember open source?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Muse Ember matches Claude Haiku 5.5 on overall intelligence and costs about a third as much per task. Both score 36 on the Artificial Analysis Intelligence Index , with Haiku slightly ahead before rounding. Ember wins clearly on business automation and agentic coding, while Haiku 5.5 wins on FrontierCode 2.0, the test of merge-ready code."}, "name": "Is Muse Ember better than Claude Haiku 5.5?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Muse Ember has a 1 million token context window and can output up to 512,000 tokens. Prompts over 200,000 tokens are billed at a higher rate, $0.30 per million input tokens and $1.50 per million output tokens."}, "name": "What is the Muse Ember context window?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "No. Ember-1 is a separate model from Fireworks AI that appears on several model-comparison sites, often next to Meta\u2019s Muse models. Meta\u2019s model is called Muse Ember, with the API ID muse-ember-1.0 ."}, "name": "Is Muse Ember the same as Ember-1?"}]}</script></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bg"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div><div class="blob blob-4"></div></div>
+<div class="nav-wrap">
+  <nav class="nav">
+    <a href="/" class="nav-logo" style="text-decoration:none;"><img src="/assets/app-icon-120.webp" width="34" height="34" alt="Fello AI" style="border-radius:10px;display:block;flex-shrink:0;">Fello AI</a>
+    <div class="nav-links">
+      <a href="/all-about-ai/">All About AI</a><a href="/best-ai-models/">Best AI Models</a><a href="/getting-started-with-fello-ai/">Getting Started</a><a href="/frequently-asked-questions/">FAQs</a><a href="/newsletter/">Newsletter</a>
+    </div>
+    <button class="nav-menu-btn" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <a href="https://apps.apple.com/app/id6447705369?ct=felloai-web-nav" class="nav-cta" data-placement="nav"><svg width="14" height="14" viewBox="0 0 814 1000" fill="white"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-57.8-155.5-127.4C46 790.7 0 663 0 541.8c0-207.5 135.4-317.3 269-317.3 70.1 0 128.4 46.4 172.5 46.4 42.8 0 109.5-49 188.6-49 30.4 0 108.2 2.6 168.6 71.9zm-234.5-172.5c31.8-37.6 54.3-89.7 54.3-141.8 0-7.1-.6-14.3-1.9-20.1-51.5 2-112.6 34.4-149.4 72.1-28.5 30.4-55.7 82.5-55.7 135.3 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 46.4 0 105.1-30.4 137.2-64.9z"/></svg>Download</a>
+  </nav>
+</div>
+
+<style>
+.beta-bar{position:absolute;top:94px;left:0;right:0;z-index:40;display:flex;justify-content:center;padding:0 24px;}
+.beta-bar[hidden]{display:none;}
+.beta-bar-wrap{position:relative;max-width:100%;}
+.beta-bar-link{max-width:100%;display:flex;align-items:center;gap:14px;padding:7px 48px 7px 7px;background:rgba(255,255,255,0.06);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,0.12);border-radius:999px;font-size:15px;color:rgba(255,255,255,0.8);box-shadow:0 6px 28px rgba(0,0,0,0.25);text-decoration:none;transition:border-color .15s,background .15s;}
+.beta-bar-link:hover{border-color:rgba(255,255,255,0.25);background:rgba(255,255,255,0.09);}
+.beta-bar-tag{font-size:12.5px;font-weight:700;color:#fff;padding:6px 13px;border-radius:999px;background:linear-gradient(90deg,#4682ff,#965aff);flex-shrink:0;}
+.beta-bar-txt{min-width:0;}
+.beta-bar-cta{color:#fff;font-weight:600;white-space:nowrap;}
+.beta-bar-x{position:absolute;top:50%;right:8px;transform:translateY(-50%);background:none;border:0;color:rgba(255,255,255,0.4);cursor:pointer;padding:6px;line-height:0;border-radius:999px;}
+.beta-bar-x:hover{color:#fff;background:rgba(255,255,255,0.08);}
+@media(max-width:640px){
+  .beta-bar{top:80px;padding:0 16px;}
+  .beta-bar-link{border-radius:20px;font-size:13.5px;line-height:1.35;gap:10px;}
+}
+/* Above the cookie banner (consent.html): on a phone it would otherwise cover
+   the Continue button. It is back on top once the dialog closes. */
+.bq-modal{position:fixed;inset:0;z-index:2147483100;display:flex;align-items:center;justify-content:center;padding:20px;}
+.bq-modal[hidden],.bq-step[hidden]{display:none;}
+.bq-backdrop{position:absolute;inset:0;background:rgba(8,8,10,0.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+.bq-panel{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 40px);overflow-y:auto;background:#141416;border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:28px 28px 24px;box-shadow:0 24px 70px rgba(0,0,0,0.6);}
+.bq-x{position:absolute;top:12px;right:12px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:8px;color:rgba(255,255,255,0.45);cursor:pointer;}
+.bq-x:hover{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.85);}
+.bq-tag{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;padding:4px 11px;border-radius:999px;background:linear-gradient(90deg,#4682ff,#965aff);margin-bottom:12px;}
+.bq-h{margin:0 0 6px;font-size:20px;line-height:1.3;font-weight:650;color:#fff;}
+.bq-p{margin:0 0 20px;font-size:14px;line-height:1.55;color:rgba(255,255,255,0.62);}
+.bq-q{margin:0 0 18px;padding:0;border:0;}
+.bq-q legend,.bq-l{display:block;padding:0;margin:0 0 9px;font-size:14px;font-weight:600;color:#fff;}
+.bq-q legend small{font-weight:400;color:rgba(255,255,255,0.4);margin-left:6px;}
+.bq-chips{display:flex;flex-wrap:wrap;gap:7px;}
+.bq-chip{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:7px 14px;font-size:13.5px;color:rgba(255,255,255,0.8);cursor:pointer;font-family:inherit;transition:background .12s,border-color .12s,color .12s;}
+.bq-chip:hover{border-color:rgba(255,255,255,0.3);}
+.bq-chip[aria-pressed="true"]{background:rgba(57,161,255,0.16);border-color:#39A1FF;color:#fff;}
+.bq-input{width:100%;box-sizing:border-box;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:10px 14px;font-size:14px;color:#fff;font-family:inherit;}
+.bq-input::placeholder{color:rgba(255,255,255,0.36);}
+.bq-hint{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,0.42);}
+.bq-btn{width:100%;margin-top:4px;background:#39A1FF;color:#fff;border:0;border-radius:11px;padding:12px 18px;font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s;}
+.bq-btn:hover{background:#55b0ff;}
+.bq-msg{width:100%;box-sizing:border-box;resize:none;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,0.85);font-family:inherit;}
+.bq-fallback{margin:8px 0 18px;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,0.42);}
+.bq-addr{color:rgba(255,255,255,0.8);font-weight:600;user-select:all;}
+.bq-x:focus-visible,.bq-chip:focus-visible,.bq-btn:focus-visible,.bq-input:focus,.bq-msg:focus{outline:2px solid #39A1FF;outline-offset:2px;}
+@media (max-width:420px){.bq-panel{padding:24px 20px 20px;}}
+</style>
+<div class="beta-bar" id="beta-bar" hidden>
+  <div class="beta-bar-wrap">
+    <a class="beta-bar-link" href="#"><span class="beta-bar-tag">Beta</span><span class="beta-bar-txt">Help shape Fello AI&#39;s future and be the first to try new features.</span><span class="beta-bar-cta">Join the beta&nbsp;&rarr;</span></a>
+    <button type="button" class="beta-bar-x" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+  </div>
+</div>
+<div class="bq-modal" id="bq-modal" role="dialog" aria-modal="true" aria-labelledby="bq-title" hidden>
+  <div class="bq-backdrop" data-bq-close></div>
+  <div class="bq-panel" role="document">
+    <button type="button" class="bq-x" data-bq-close aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></button>
+    <span class="bq-tag">Beta</span>
+    <div class="bq-step" data-step="ask">
+      <h2 class="bq-h" id="bq-title">Join the Fello AI beta</h2>
+      <p class="bq-p">Tap your answers and we&#39;ll write the email for you. You just press Send.</p>
+      <fieldset class="bq-q" data-q="device" data-multi>
+        <legend>Where do you use Fello AI?<small>Pick any</small></legend>
+        <div class="bq-chips">
+          <button type="button" class="bq-chip" data-k="mac" aria-pressed="false">Mac</button>
+          <button type="button" class="bq-chip" data-k="iphone" aria-pressed="false">iPhone</button>
+          <button type="button" class="bq-chip" data-k="ipad" aria-pressed="false">iPad</button>
+        </div>
+      </fieldset>
+      <fieldset class="bq-q" data-q="use" data-multi>
+        <legend>What do you use AI for?<small>Pick any</small></legend>
+        <div class="bq-chips">
+          <button type="button" class="bq-chip" data-k="writing" aria-pressed="false">Writing</button>
+          <button type="button" class="bq-chip" data-k="work" aria-pressed="false">Work</button>
+          <button type="button" class="bq-chip" data-k="coding" aria-pressed="false">Coding</button>
+          <button type="button" class="bq-chip" data-k="study" aria-pressed="false">Studying</button>
+          <button type="button" class="bq-chip" data-k="research" aria-pressed="false">Research</button>
+          <button type="button" class="bq-chip" data-k="other" aria-pressed="false">Other</button>
+        </div>
+      </fieldset>
+      <fieldset class="bq-q" data-q="since">
+        <legend>How long have you used Fello AI?</legend>
+        <div class="bq-chips">
+          <button type="button" class="bq-chip" data-k="new" aria-pressed="false">Not yet</button>
+          <button type="button" class="bq-chip" data-k="month" aria-pressed="false">Under a month</button>
+          <button type="button" class="bq-chip" data-k="half" aria-pressed="false">1–6 months</button>
+          <button type="button" class="bq-chip" data-k="long" aria-pressed="false">6+ months</button>
+        </div>
+      </fieldset>
+      <div class="bq-q">
+        <label class="bq-l" for="bq-email">TestFlight email</label>
+        <input class="bq-input" id="bq-email" type="email" autocomplete="email" placeholder="name@example.com">
+        <p class="bq-hint">Only if it&#39;s different from the address you&#39;ll email us from.</p>
+      </div>
+      <button type="button" class="bq-btn" data-bq-go>Continue to email&nbsp;&rarr;</button>
+    </div>
+    <div class="bq-step" data-step="done" hidden>
+      <h2 class="bq-h">Almost there</h2>
+      <p class="bq-p">Your mail app should now be open with your answers filled in. Press Send and we&#39;ll get you an invite.</p>
+      <textarea class="bq-msg" readonly rows="1" aria-label="Fello AI beta: I&#39;d like to join"></textarea>
+      <p class="bq-fallback">Mail app didn&#39;t open? Copy the message above and send it to <span class="bq-addr"></span>.</p>
+      <button type="button" class="bq-btn" data-bq-close>Done</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'felloBetaBanner', bar = document.getElementById('beta-bar');
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+  var ua = navigator.userAgent || '';
+  if (!/iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(ua)) return;
+  bar.hidden = false;
+  // The pill floats under the fixed nav; push the page down by its height.
+  function fit() { document.body.style.paddingTop = bar.hidden ? '' : (bar.offsetHeight + 12) + 'px'; }
+  function dismiss() {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    bar.hidden = true; fit();
+  }
+  fit(); addEventListener('resize', fit);
+
+  var T = {
+    subject: "Fello AI beta: I\u0027d like to join",
+    greeting: "Hi Fello AI team,",
+    intro: "I\u0027d like to join the Fello AI beta.",
+    device: "Device",
+    use: "What I use AI for",
+    since: "How long I\u0027ve been using Fello AI",
+    testflight: "TestFlight email",
+    thanks: "Thanks!"
+  };
+  var ADDR = ['hello', 'felloai.com'].join('@');
+  var modal = document.getElementById('bq-modal'), panel = modal.querySelector('.bq-panel');
+  var ask = modal.querySelector('[data-step="ask"]'), done = modal.querySelector('[data-step="done"]');
+  var email = document.getElementById('bq-email'), lastFocus = null, finished = false;
+
+  // iPadOS reports a Mac user agent; touch points tell the two apart.
+  var dev = /iPhone|iPod/i.test(ua) ? 'iphone'
+          : (/iPad/i.test(ua) || navigator.maxTouchPoints > 1) ? 'ipad' : 'mac';
+  modal.querySelector('[data-q="device"] [data-k="' + dev + '"]').setAttribute('aria-pressed', 'true');
+
+  modal.querySelectorAll('.bq-chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var q = chip.closest('.bq-q'), on = chip.getAttribute('aria-pressed') !== 'true';
+      if (!q.hasAttribute('data-multi')) {
+        q.querySelectorAll('.bq-chip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      }
+      chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+  function picked(q, attr) {
+    return Array.prototype.map.call(
+      modal.querySelectorAll('[data-q="' + q + '"] .bq-chip[aria-pressed="true"]'),
+      function (c) { return attr ? c.getAttribute(attr) : c.textContent.trim(); });
+  }
+  function message() {
+    var lines = [T.greeting, '', T.intro, ''];
+    function add(label, v) { if (v) lines.push(label + ': ' + v); }
+    add(T.device, picked('device').join(', '));
+    add(T.use, picked('use').join(', '));
+    add(T.since, picked('since').join(''));
+    add(T.testflight, email.value.trim());
+    lines.push('', T.thanks);
+    return lines.join('\n');
+  }
+
+  function open() {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    // Claims the session's single overlay slot, so the newsletter exit popup
+    // stays quiet once the reader has been interrupted by this.
+    try { sessionStorage.setItem('fello_overlay', '1'); } catch (e) {}
+    document.documentElement.style.overflow = 'hidden';
+    panel.querySelector('.bq-x').focus();
+  }
+  function close() {
+    modal.hidden = true;
+    document.documentElement.style.overflow = '';
+    // Closing before "Continue" keeps the pill; after it, the job is done.
+    if (finished) dismiss();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  bar.querySelector('.beta-bar-link').addEventListener('click', function (e) {
+    e.preventDefault();
+    if (window.ftrack) window.ftrack('betaBanner_click', { location: location.pathname });
+    open();
+  });
+  bar.querySelector('.beta-bar-x').addEventListener('click', dismiss);
+
+  modal.querySelector('[data-bq-go]').addEventListener('click', function () {
+    var body = message();
+    if (window.ftrack) window.ftrack('betaForm_submit', {
+      device: picked('device', 'data-k').join(','),
+      use: picked('use', 'data-k').join(','),
+      since: picked('since', 'data-k').join(''),
+      location: location.pathname
+    });
+    finished = true;
+    modal.querySelector('.bq-addr').textContent = ADDR;
+    var msg = modal.querySelector('.bq-msg');
+    msg.value = body;
+    ask.hidden = true; done.hidden = false;
+    // Grow to the whole message so nothing hides behind a scrollbar.
+    msg.style.height = msg.scrollHeight + 2 + 'px';
+    location.href = 'mailto:' + ADDR + '?subject=' + encodeURIComponent(T.subject) +
+      '&body=' + encodeURIComponent(body);
+  });
+  modal.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('[data-bq-close]')) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) close();
+  });
+  // Keep tab focus inside the dialog while it is open.
+  panel.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var f = Array.prototype.filter.call(panel.querySelectorAll('button, input, textarea'),
+      function (el) { return el.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+})();
+</script>
+
+<div class="page-wrap" id="main" tabindex="-1">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a><span class="bc-sep" aria-hidden="true">&rsaquo;</span><a href="/category/ai-news/">AI News</a><span class="bc-sep" aria-hidden="true">&rsaquo;</span><span class="bc-current">Meta Muse Ember: Same Price as Claude Haiku, a Third of the Cost per Task</span>
+  </nav>
+  <!-- HERO -->
+  <div class="article-hero">
+    <span class="sec-tag">AI News</span>
+    <h1 class="article-h1">Meta Muse Ember: Same Price as Claude Haiku, a Third of the Cost per Task</h1>
+    <p class="article-meta">By <a href="/author/lenka-vojtechova/" class="article-author">Lenka Vojtechova</a> &nbsp;&middot;&nbsp; Updated November 9, 2026 &nbsp;&middot;&nbsp; 11 min read</p>
+    <div class="article-tags">
+      <a href="/tag/ai-news/" class="article-tag">AI News</a><a href="/tag/ai-model-review/" class="article-tag">AI Model Review</a><a href="/tag/ai-agents/" class="article-tag">AI Agents</a><a href="/tag/ai-coding/" class="article-tag">AI Coding</a><a href="/tag/meta/" class="article-tag">Meta</a><a href="/tag/muse-spark/" class="article-tag">Muse Spark</a>
+    </div>
+  </div>
+
+  <!-- COVER IMAGE -->
+  <div class="article-cover">
+    <img src="/wp-content/uploads/2026/11/muse-ember-hero.webp" alt="White rounded app icon with a blue Muse M logo glowing on a dark blue background with light streaks, beside the yellow headline Meta Muse Ember and the line The Cheapest Muse Just Launched." class="article-cover-img" width="1672" height="941" fetchpriority="high" srcset="/wp-content/uploads/2026/11/muse-ember-card.webp 800w, /wp-content/uploads/2026/11/muse-ember-hero.webp 1672w" sizes="(max-width:1100px) 100vw, 1100px">
+    <p class="ai-image-note">The featured image for this article was created with the help of AI.</p>
+  </div>
+
+  <!-- ARTICLE LAYOUT -->
+  <div class="article-layout">
+
+    <!-- MAIN CONTENT -->
+    <main class="article-body" id="article-main">
+
+      
+<p class="wp-block-paragraph"><strong>Muse Ember</strong> is Meta&#8217;s smallest and cheapest AI model, released on <strong>November 9, 2026</strong>. It is built for the small, repeated steps AI agents run all day: tool calls, routing, data extraction and quick code fixes. It lists at <strong>$0.10 per million input tokens and $0.50 per million output tokens</strong>, exactly what Claude Haiku 5.5 and GPT-6 Luna cost. The difference is how many tokens it burns. Artificial Analysis scores Meta Muse Ember <strong>36</strong>, level with Claude Haiku 5.5, at <strong>$0.14 per task against $0.41</strong>.</p>
+
+<p class="wp-block-paragraph">That makes the headline claim true but easy to misread. Muse Ember is not cheaper per token than its rivals. Above 200,000 tokens of context its price triples, a detail that sits on Meta&#8217;s developer page but not in the launch post. Below: the full benchmark table with who actually ran each test, the two price tiers, where Ember fits next to Muse Spark and Muse Wonder, and whether you can use it.</p>
+
+<h2 class="wp-block-heading" id="the-key-takeaways">The Key Takeaways</h2>
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<ul class="wp-block-list">
+<li><strong>Same sticker price:</strong> Muse Ember, Claude Haiku 5.5 and GPT-6 Luna all list at <strong>$0.10 in / $0.50 out</strong> per million tokens for normal-length prompts.</li>
+<li><strong>Cheaper per task:</strong> on the Artificial Analysis Intelligence Index, Ember scores <strong>36 for $0.14 a task</strong>; Haiku 5.5 scores 36 for <strong>$0.41</strong>, because it wrote <strong>298M output tokens to Ember&#8217;s 115M</strong>.</li>
+<li><strong>Wins 7 of Meta&#8217;s 10 rows</strong>, ties 2 and loses 1: Claude Haiku 5.5 beats it on FrontierCode 2.0, the test of whether code is good enough to merge (<strong>34.9 vs 27.2</strong>).</li>
+<li><strong>The 200K catch:</strong> prompts over 200,000 tokens cost <strong>$0.30 in / $1.50 out</strong>, three times the headline rate.</li>
+<li><strong>Developers only:</strong> Muse Ember runs in the Meta Model API and Muse Code. Meta has not put it in the Meta AI app or the Muse agent.</li>
+</ul>
+</blockquote>
+
+<h2 class="wp-block-heading" id="what-is-meta-muse-ember">What Is Meta Muse Ember?</h2><div class="article-ad" data-banner="app-promo-compare-dl" data-v="0"><span class="article-ad-label">From the publisher</span><p class="article-ad-h3">See which AI answers best</p><p class="article-ad-p">Ask GPT, Claude and Gemini the same question and compare the answers. On Mac, iPhone and iPad.</p><a href="https://apps.apple.com/app/id6447705369?ct=felloai-web-banner-app-promo-compare-dl" class="article-ad-cta" data-placement="article-banner" data-banner-cta="app-promo-compare-dl" target="_blank" rel="noopener">Download now!</a></div><div class="article-ad" data-banner="app-promo-compare-try" data-v="1"><span class="article-ad-label">From the publisher</span><p class="article-ad-h3">See which AI answers best</p><p class="article-ad-p">Ask GPT, Claude and Gemini the same question and compare the answers. On Mac, iPhone and iPad.</p><a href="https://apps.apple.com/app/id6447705369?ct=felloai-web-banner-app-promo-compare-try" class="article-ad-cta" data-placement="article-banner" data-banner-cta="app-promo-compare-try" target="_blank" rel="noopener">Try it free</a></div><div class="article-ad" data-banner="app-promo-money-dl" data-v="2"><span class="article-ad-label">From the publisher</span><p class="article-ad-h3">Stop paying for three AI subscriptions</p><p class="article-ad-p">Get GPT, Claude and Gemini in one app on one plan. On Mac, iPhone and iPad.</p><a href="https://apps.apple.com/app/id6447705369?ct=felloai-web-banner-app-promo-money-dl" class="article-ad-cta" data-placement="article-banner" data-banner-cta="app-promo-money-dl" target="_blank" rel="noopener">Download now!</a></div><div class="article-ad" data-banner="app-promo-money-try" data-v="3"><span class="article-ad-label">From the publisher</span><p class="article-ad-h3">Stop paying for three AI subscriptions</p><p class="article-ad-p">Get GPT, Claude and Gemini in one app on one plan. On Mac, iPhone and iPad.</p><a href="https://apps.apple.com/app/id6447705369?ct=felloai-web-banner-app-promo-money-try" class="article-ad-cta" data-placement="article-banner" data-banner-cta="app-promo-money-try" target="_blank" rel="noopener">Try it free</a></div><div class="article-ad" data-banner="app-promo-outcome" data-v="4"><span class="article-ad-label">From the publisher</span><p class="article-ad-h3">Stop tab-hopping between AI apps</p><p class="article-ad-p">Ask ChatGPT, Claude and Gemini the same question in one window and keep the best answer. On Mac, iPhone and iPad.</p><a href="https://apps.apple.com/app/id6447705369?ct=felloai-web-banner-app-promo-outcome" class="article-ad-cta" data-placement="article-banner" data-banner-cta="app-promo-outcome" target="_blank" rel="noopener">Try it free</a></div><div class="article-ad" data-banner="app-promo-outcome-dl" data-v="5"><span class="article-ad-label">From the publisher</span><p class="article-ad-h3">Stop tab-hopping between AI apps</p><p class="article-ad-p">Ask ChatGPT, Claude and Gemini the same question in one window and keep the best answer. On Mac, iPhone and iPad.</p><a href="https://apps.apple.com/app/id6447705369?ct=felloai-web-banner-app-promo-outcome-dl" class="article-ad-cta" data-placement="article-banner" data-banner-cta="app-promo-outcome-dl" target="_blank" rel="noopener">Download now!</a></div><div class="article-ad" data-banner="app-promo-read-dl" data-v="6"><span class="article-ad-label">From the publisher</span><p class="article-ad-h3">Don&#39;t just read about AI models. Try them</p><p class="article-ad-p">The newest AI models, ready in one app. On Mac, iPhone and iPad.</p><a href="https://apps.apple.com/app/id6447705369?ct=felloai-web-banner-app-promo-read-dl" class="article-ad-cta" data-placement="article-banner" data-banner-cta="app-promo-read-dl" target="_blank" rel="noopener">Download now!</a></div><div class="article-ad" data-banner="app-promo-read-try" data-v="7"><span class="article-ad-label">From the publisher</span><p class="article-ad-h3">Don&#39;t just read about AI models. Try them</p><p class="article-ad-p">The newest AI models, ready in one app. On Mac, iPhone and iPad.</p><a href="https://apps.apple.com/app/id6447705369?ct=felloai-web-banner-app-promo-read-try" class="article-ad-cta" data-placement="article-banner" data-banner-cta="app-promo-read-try" target="_blank" rel="noopener">Try it free</a></div>
+
+<p class="wp-block-paragraph">Meta Muse Ember is the smallest model in Meta&#8217;s Muse family, built to be the cheap worker inside an AI agent rather than the model you chat with. Meta Superintelligence Labs released it on November 9, 2026, with the API model ID <code>muse-ember-1.0</code>. Meta&#8217;s <strong><a href="https://research.meta.ai/blog/muse-ember" target="_blank" rel="noopener">launch post</a></strong> describes it as designed for &#8220;the work agents repeat all day: tool calls, coding subtasks, routing, extraction, and long document parsing.&#8221;</p>
+
+<p class="wp-block-paragraph">Muse Ember has a <strong>1 million token context window</strong> and can write up to <strong>512,000 tokens</strong> in one answer. Meta says it natively understands text, images, audio and video. An agent can read a screenshot, a scanned contract or a meeting recording without handing it to a second model. One discrepancy is worth knowing: the Artificial Analysis model page lists Ember&#8217;s inputs as text and image only, so audio and video support rests on Meta&#8217;s word for now.</p>
+
+<p class="wp-block-paragraph">Muse Ember is also the first Meta model trained using Muse Wonder Full, the larger frontier model Meta released in October. In practice that means the big model taught the small one. Meta&#8217;s own pitch for how to use the two together fits in one line: &#8220;Muse Wonder plans, Muse Ember handles the volume.&#8221;</p>
+
+<p class="wp-block-paragraph">AI at Meta announced Muse Ember on X with the same two claims the rest of this article tests, efficiency and agent work:</p>
+
+<figure class="wp-block-embed is-type-rich is-provider-x wp-block-embed-x"><div class="wp-block-embed__wrapper">
+<blockquote class="twitter-tweet" data-dnt="true" data-width="550"><p dir="ltr" lang="en">Today we're introducing Muse Ember, our smallest and most efficient model, built for complex reasoning execution and everyday agent work.<br/><br/>Muse Ember can carry workflows across apps, call tools in sequence, run tests and make targeted code fixes. With a 1M-token context window and native understanding of text, images, audio and video, it can also work across large document sets and varied inputs.</p>— AI at Meta (@AIatMeta) <a href="https://twitter.com/AIatMeta/status/2119853591703998787?ref_src=twsrc%5Etfw">November 9, 2026</a></blockquote></div></figure>
+
+<h2 class="wp-block-heading" id="muse-ember-benchmarks">Muse Ember Benchmarks: The Full Table and Who Ran Each Test</h2>
+
+<p class="wp-block-paragraph">Muse Ember leads or ties on 9 of the 10 benchmarks Meta published against Claude Haiku 5.5 and GPT-6 Luna, all three at max reasoning. The table below adds the column Meta&#8217;s chart leaves out: who produced each number. Five rows come from Artificial Analysis, an independent testing lab, four are Meta&#8217;s own runs, and one mixes sources.</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>Benchmark</th><th>Muse Ember</th><th>Claude Haiku 5.5</th><th>GPT-6 Luna</th><th>Who ran it</th></tr></thead><tbody>
+<tr><td>AutomationBench-AA (business workflows)</td><td><strong>37.8</strong></td><td>13.9</td><td>20.2</td><td>Artificial Analysis</td></tr>
+<tr><td>Agents&#8217; Last Exam</td><td><strong>61.6</strong></td><td>57.0</td><td>57.1</td><td>Meta</td></tr>
+<tr><td>Personal Superintelligence Index</td><td><strong>46.8</strong></td><td>36.1</td><td>37.0</td><td>Meta (internal composite)</td></tr>
+<tr><td>Terminal-Bench 4.0</td><td><strong>40.9</strong></td><td>39.2</td><td>16.4</td><td>Mixed (see below)</td></tr>
+<tr><td>Coding Agent Index-AA</td><td><strong>46</strong></td><td>37</td><td>31</td><td>Artificial Analysis</td></tr>
+<tr><td>FrontierCode 2.0-AA (mergeable code)</td><td>27.2</td><td><strong>34.9</strong></td><td>25.2</td><td>Artificial Analysis</td></tr>
+<tr><td>GDP.pdf-AA (long documents)</td><td><strong>22.8</strong></td><td>20.8</td><td><strong>22.8</strong></td><td>Artificial Analysis</td></tr>
+<tr><td>OSWorld 2.1 (computer use, partial / strict)</td><td><strong>69.5 / 33.8</strong></td><td>68.9 / 27.8</td><td>50.5 / 17.0</td><td>Meta</td></tr>
+<tr><td>PerceptionBench, with tools</td><td><strong>80.6</strong></td><td>78.6</td><td>62.8</td><td>Meta</td></tr>
+<tr><td>Artificial Analysis Intelligence Index v5</td><td><strong>36</strong></td><td><strong>36</strong></td><td>28</td><td>Artificial Analysis</td></tr>
+</tbody></table></figure>
+
+<p class="wp-block-paragraph">Higher is better in every row. Scores are percentages except the two indexes. Sources: Meta&#8217;s launch post and evaluation report, Artificial Analysis, November 9, 2026.</p>
+
+<h3 class="wp-block-heading" id="where-muse-ember-wins">Where Muse Ember wins</h3>
+
+<p class="wp-block-paragraph">Muse Ember&#8217;s clearest win is business automation. On AutomationBench-AA, Artificial Analysis&#8217;s run of Zapier&#8217;s 657 workflow tasks across simulated apps like Gmail, Salesforce and Slack, Ember completes <strong>37.8%</strong> of tasks in full. Claude Haiku 5.5 manages <strong>13.9%</strong>, so Ember finishes 2.7 times as many. That is the exact job Meta built it for: pull a record, call a tool, update another app, repeat.</p>
+
+<p class="wp-block-paragraph">Muse Ember also leads the Coding Agent Index-AA, <strong>46 to 37</strong> over Haiku 5.5. That comparison is fairer than most, because Artificial Analysis ran each model inside its maker&#8217;s own coding agent: Muse Code for Ember, Claude Code for Haiku and Codex for Luna. Against GPT-6 Luna, Ember wins every row except GDP.pdf, where they tie. The biggest gap is Terminal-Bench 4.0, at 40.9 against 16.4.</p>
+
+<h3 class="wp-block-heading" id="where-claude-haiku-still-wins">Where Claude Haiku still wins</h3>
+
+<p class="wp-block-paragraph">Claude Haiku 5.5 beats Muse Ember on FrontierCode 2.0, <strong>34.9 to 27.2</strong>. FrontierCode, from Cognition, grades real changes in real repositories on whether a maintainer would merge them. That makes it the closest row to asking whether the code is good enough to ship. If your agent writes pull requests rather than small fixes, that row matters more than the others.</p>
+
+<p class="wp-block-paragraph">Haiku 5.5 also edges Muse Ember on the unrounded Artificial Analysis Intelligence Index. Meta&#8217;s own cost chart, built on the index as published on launch day, shows <strong>36.2 against 35.8</strong>. Artificial Analysis&#8217;s live data, now on index version 5.0.1, puts them at about <strong>36.5 and 36.0</strong>. Both round to 36, and Artificial Analysis ranks <strong><a href="/claude-haiku/">Claude Haiku 5.5</a></strong> first and Ember second among the 32 models in their price class. &#8220;Matches Haiku&#8221; is fair. &#8220;Beats Haiku&#8221; on the index is not.</p>
+
+<h3 class="wp-block-heading" id="how-meta-picked-the-numbers">How Meta picked the numbers</h3>
+
+<p class="wp-block-paragraph">Meta&#8217;s four-page evaluation report explains two choices that flatter Muse Ember. First, the Terminal-Bench 4.0 row mixes sources. Ember&#8217;s score is an Artificial Analysis run in the mini-swe-agent harness. Haiku&#8217;s is Anthropic&#8217;s self-reported Claude Code result, and Luna&#8217;s is its Codex result from the public leaderboard. Three different setups sit in one row.</p>
+
+<p class="wp-block-paragraph">Second, Meta ran four of the ten rows itself. Its report calls the competitor runs &#8220;best-effort&#8221; and warns that prompts, tools and runtime &#8220;may not be optimally tuned for proprietary models.&#8221; The Personal Superintelligence Index is an internal composite of eight tests, and two of them, AutomationBench and GDP.pdf, already appear in the table on their own. Read the five Artificial Analysis rows as the independent evidence, and the rest as Meta&#8217;s case.</p>
+
+<h2 class="wp-block-heading" id="muse-ember-pricing">Muse Ember Pricing: Same Sticker as Haiku and Luna, Fewer Tokens</h2>
+
+<p class="wp-block-paragraph">Muse Ember costs <strong>$0.10 per million input tokens and $0.50 per million output tokens</strong> on the Meta Model API. That is the same list price as Claude Haiku 5.5 and GPT-6 Luna for normal-length prompts. TechCrunch&#8217;s launch story called Ember &#8220;significantly cheaper than frontier competitors like Haiku and Luna.&#8221;</p>
+
+<p class="wp-block-paragraph">Per token, it is not. The one list-price difference is cached input: <strong>$0.004</strong> per million tokens for Ember against $0.01 for both rivals, which matters for agents that resend the same long instructions on every call.</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>Model (API)</th><th>Input / M tokens</th><th>Cached input</th><th>Output / M tokens</th><th>Long-prompt price</th><th>AA cost per task</th></tr></thead><tbody>
+<tr><td><strong>Muse Ember</strong></td><td>$0.10</td><td>$0.004</td><td>$0.50</td><td>$0.30 / $1.50 over 200K</td><td><strong>$0.14</strong></td></tr>
+<tr><td>Claude Haiku 5.5</td><td>$0.10</td><td>$0.01</td><td>$0.50</td><td>$0.50 / $2.50 over 100K</td><td>$0.41</td></tr>
+<tr><td>GPT-6 Luna</td><td>$0.10</td><td>$0.01</td><td>$0.50</td><td>not compared</td><td>$0.15</td></tr>
+</tbody></table></figure>
+
+<p class="wp-block-paragraph">Prices from Meta&#8217;s developer page, Anthropic&#8217;s pricing docs and OpenAI&#8217;s API pricing page, checked November 9, 2026. Cost per task is Artificial Analysis&#8217;s average cost to run one Intelligence Index task at max reasoning.</p>
+
+<h3 class="wp-block-heading" id="why-muse-ember-costs-less-per-task">Why Muse Ember costs less per task</h3>
+
+<p class="wp-block-paragraph">Muse Ember costs less per task because it writes fewer tokens to reach the same answer. Running the full Artificial Analysis Intelligence Index, Ember at max reasoning produced <strong>115 million output tokens</strong>. Claude Haiku 5.5 at max produced <strong>298 million</strong>, about 2.6 times as many, at the same $0.50 output rate. That gap is most of the difference between $0.14 and $0.41 a task.</p>
+
+<p class="wp-block-paragraph">Muse Ember is not unusually terse, though. Artificial Analysis calls it &#8220;somewhat verbose&#8221; next to the median model in its price class, which wrote 97.1 million tokens. Ember simply talks far less than Haiku 5.5 at max. GPT-6 Luna wrote 110 million tokens and costs about the same per task, $0.15, but scores 8 points lower. If you want to understand why token counts drive the bill, our guide to <strong><a href="/gpt-6-sol-luna/">GPT-6 Sol and GPT-6 Luna pricing</a></strong> walks through the same arithmetic for OpenAI&#8217;s models.</p>
+
+<h3 class="wp-block-heading" id="the-200k-price-step">The 200K price step</h3>
+
+<p class="wp-block-paragraph">Muse Ember&#8217;s price triples once a prompt passes 200,000 tokens: <strong>$0.30 per million input, $0.012 cached and $1.50 output</strong>. Meta&#8217;s launch post quotes only the lower rate, while the pricing table on Meta&#8217;s <strong><a href="https://developer.meta.com/ai/products/muse-code" target="_blank" rel="noopener">Muse Code developer page</a></strong> lists both. Feeding Ember a whole codebase or document set, the use Meta advertises for the 1M window, lands on the higher tier.</p>
+
+<p class="wp-block-paragraph">Even so, Muse Ember stays cheaper than Claude Haiku 5.5 on long prompts. Haiku 5.5 switches to $0.50 in and $2.50 out above 100,000 tokens. Between 100K and 200K, Ember costs a fifth of Haiku per input token, and above 200K it still costs less.</p>
+
+<p class="wp-block-paragraph">The fair summary: same price on short prompts, cheaper on long ones, and cheaper per task across the board.</p>
+
+<h2 class="wp-block-heading" id="muse-ember-vs-muse-spark-vs-muse-wonder">Muse Ember vs Muse Spark vs Muse Wonder</h2>
+
+<p class="wp-block-paragraph">Muse Ember is the bottom tier of Meta&#8217;s three-model lineup. Muse Wonder takes the hardest problems, Muse Spark takes coding and agent workflows, and Muse Ember takes repeated agent steps at scale. The surprise is how close Ember sits to Muse Spark 1.3 on the Artificial Analysis index for a fraction of the cost.</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>Meta model</th><th>Input / output per M tokens</th><th>AA Intelligence Index</th><th>AA cost per task</th><th>Meta&#8217;s suggested job</th></tr></thead><tbody>
+<tr><td>Muse Wonder</td><td>$4 / $20</td><td>not compared here</td><td>not compared here</td><td>Planning, hardest problems</td></tr>
+<tr><td>Muse Spark 1.3</td><td>$1.25 / $4.25</td><td>37</td><td>$2.39</td><td>Coding and agent workflows</td></tr>
+<tr><td>Muse Spark 1.3 Contributor</td><td>$0.10 / $0.20</td><td>not listed</td><td>not listed</td><td>Spark 1.3 at a discount; Meta uses your data</td></tr>
+<tr><td><strong>Muse Ember</strong></td><td>$0.10 / $0.50</td><td>36</td><td><strong>$0.14</strong></td><td>Repeated agent steps at scale</td></tr>
+</tbody></table></figure>
+
+<p class="wp-block-paragraph">Muse Ember scores one point below Muse Spark 1.3 and costs about <strong>17 times less per task</strong>, $0.14 against $2.39. For most agent subtasks that trade is easy. Meta&#8217;s own pricing table hides one wrinkle: the Contributor version of <strong><a href="/muse-spark-1-3/">Muse Spark 1.3</a></strong> lists at $0.10 in and $0.20 out, cheaper per output token than Ember. The catch is in its label, &#8220;Used to improve our products,&#8221; so anything you send it can train Meta&#8217;s models. Ember carries no such label.</p>
+
+<p class="wp-block-paragraph">For the planner side of the pairing, <strong><a href="/muse-wonder/">Meta Muse Wonder</a></strong> costs $4 in and $20 out per million tokens, 40 times Ember&#8217;s input price. That price gap is the whole argument for Meta&#8217;s planner-and-worker setup: let the expensive model decide once, and let Ember carry out the hundred small steps that follow.</p>
+
+<h2 class="wp-block-heading" id="how-to-use-muse-ember-today">How to Use Muse Ember Today</h2>
+
+<p class="wp-block-paragraph">You can use Muse Ember in two places today: the Meta Model API, where you pay per token, and Muse Code, Meta&#8217;s terminal coding agent. Meta&#8217;s developer playground also lists the model for signed-in developers. Meta has not put Ember in the Meta AI app, WhatsApp or its consumer <strong><a href="/meta-muse-ai-agent/">Muse agent</a></strong>. The launch post only says Ember&#8217;s cost is &#8220;low enough to run in every product, for everyone.&#8221;</p>
+
+<h3 class="wp-block-heading" id="muse-ember-on-the-api-and-in-muse-code">Muse Ember on the API and in Muse Code</h3>
+
+<p class="wp-block-paragraph">Developers have two routes to Muse Ember, and both need an account with Meta&#8217;s developer platform:</p>
+
+<ol class="wp-block-list">
+<li><strong>API:</strong> sign in at Meta&#8217;s developer site, create a key and call <code>muse-ember-1.0</code>. Meta says the API works with OpenAI-SDK-compatible clients, and Ember supports the Responses API.</li>
+<li><strong>Muse Code:</strong> install the command-line agent and pick a plan: Everyday Usage at $5 a month, High Usage at $15, Power Usage at $50 or Maximum Usage at $200. The plan cards on November 9 still listed Muse Spark, Muse Wonder and Muse Image, not Ember, so check the model picker after you sign in.</li>
+</ol>
+
+<h3 class="wp-block-heading" id="muse-ember-for-everyone-else">Muse Ember for everyone else</h3>
+
+<p class="wp-block-paragraph">For most people, Muse Ember is not something to download. It is a part other companies will build into their agents. If what you wanted was a fast, capable model to talk to, you don&#8217;t have to bet on one vendor. <strong><a href="https://apps.apple.com/app/id6447705369?ct=felloai-web-article-body" data-placement="article-body" target="_blank" rel="noopener">Fello AI</a></strong> puts Claude, GPT, Gemini, Grok and DeepSeek in one Mac, iPhone and iPad app, so you switch models in the same chat instead of opening a new account.</p>
+
+<p class="wp-block-paragraph">Mark Zuckerberg posted the launch about ten minutes before Meta&#8217;s AI account did, and his version names the same two places to run it:</p>
+
+<figure class="wp-block-embed is-type-rich is-provider-x wp-block-embed-x"><div class="wp-block-embed__wrapper">
+<blockquote class="twitter-tweet" data-dnt="true" data-width="550"><p dir="ltr" lang="en">Releasing Muse Ember today -- our smallest model that delivers higher intelligence per dollar than others in its class. Built for token-heavy work that agents repeat all day: tool calls, coding subtasks, routing, extraction, and long document parsing. Available today on the Meta Model API and in Muse Code.</p>— Mark Zuckerberg (@finkd) <a href="https://twitter.com/finkd/status/2119851180948152590?ref_src=twsrc%5Etfw">November 9, 2026</a></blockquote></div></figure>
+
+<h2 class="wp-block-heading" id="should-you-switch-to-muse-ember">Should You Switch Your Agent&#8217;s Subtasks to Muse Ember?</h2>
+
+<p class="wp-block-paragraph">Yes, test Muse Ember if your agent spends most of its tokens on routine steps: tool calls, extraction, routing, document reading and small code fixes. On Artificial Analysis&#8217;s independent numbers it matches Claude Haiku 5.5&#8217;s score at a third of the cost per task, and it beats GPT-6 Luna at about the same cost. Partner testing points the same way. Every partner quote in Meta&#8217;s post was chosen by Meta, but the numbers are specific: Cloudflare&#8217;s CTO reports Ember ran &#8220;up to 30% faster at the tail,&#8221; and You.com measured a 95th-percentile latency of 2.2 seconds on coding tasks.</p>
+
+<p class="wp-block-paragraph">Keep Claude Haiku 5.5 or a bigger model where the output has to be merge-ready code. FrontierCode 2.0 is the one independent test Ember loses, and it is the one closest to a real pull request. Watch your prompt sizes, too: past 200,000 tokens, Ember&#8217;s rate triples.</p>
+
+<p class="wp-block-paragraph">The verdict: Muse Ember is not cheaper than its rivals on the price list, and Meta never quite says it is. It is cheaper on the bill, because it reaches Haiku-level answers with about 60% fewer output tokens. For agents that run thousands of small steps a day, the bill is the number that matters. On that number, Muse Ember beats both rivals Meta chose to compare it with.</p>
+
+<h2 class="wp-block-heading" id="frequently-asked-questions">Frequently Asked Questions</h2>
+
+<details class="wp-block-themeisle-blocks-accordion-item"><summary class="wp-block-themeisle-blocks-accordion-item__title"><div><strong>Is Muse Ember free?</strong></div></summary><div class="wp-block-themeisle-blocks-accordion-item__content">
+<p class="wp-block-paragraph">No. Muse Ember is available only through the paid Meta Model API and in Muse Code. The API costs $0.10 per million input tokens and $0.50 per million output tokens, and Muse Code plans start at $5 a month. Meta has not added it to the free Meta AI app or the Muse agent.</p>
+</div></details>
+
+<details class="wp-block-themeisle-blocks-accordion-item"><summary class="wp-block-themeisle-blocks-accordion-item__title"><div><strong>Is Muse Ember open source?</strong></div></summary><div class="wp-block-themeisle-blocks-accordion-item__content">
+<p class="wp-block-paragraph">No. Muse Ember is a proprietary model, and Meta has not released its weights. Artificial Analysis lists it as proprietary, and Meta&#8217;s launch post names only hosted access through the Meta Model API and Muse Code.</p>
+</div></details>
+
+<details class="wp-block-themeisle-blocks-accordion-item"><summary class="wp-block-themeisle-blocks-accordion-item__title"><div><strong>Is Muse Ember better than Claude Haiku 5.5?</strong></div></summary><div class="wp-block-themeisle-blocks-accordion-item__content">
+<p class="wp-block-paragraph">Muse Ember matches Claude Haiku 5.5 on overall intelligence and costs about a third as much per task. Both score 36 on the <strong><a href="https://artificialanalysis.ai/models/muse-ember" target="_blank" rel="noopener">Artificial Analysis Intelligence Index</a></strong>, with Haiku slightly ahead before rounding. Ember wins clearly on business automation and agentic coding, while Haiku 5.5 wins on FrontierCode 2.0, the test of merge-ready code.</p>
+</div></details>
+
+<details class="wp-block-themeisle-blocks-accordion-item"><summary class="wp-block-themeisle-blocks-accordion-item__title"><div><strong>What is the Muse Ember context window?</strong></div></summary><div class="wp-block-themeisle-blocks-accordion-item__content">
+<p class="wp-block-paragraph">Muse Ember has a 1 million token context window and can output up to 512,000 tokens. Prompts over 200,000 tokens are billed at a higher rate, $0.30 per million input tokens and $1.50 per million output tokens.</p>
+</div></details>
+
+<details class="wp-block-themeisle-blocks-accordion-item"><summary class="wp-block-themeisle-blocks-accordion-item__title"><div><strong>Is Muse Ember the same as Ember-1?</strong></div></summary><div class="wp-block-themeisle-blocks-accordion-item__content">
+<p class="wp-block-paragraph">No. Ember-1 is a separate model from Fireworks AI that appears on several model-comparison sites, often next to Meta&#8217;s Muse models. Meta&#8217;s model is called Muse Ember, with the API ID <code>muse-ember-1.0</code>.</p>
+</div></details>
+
+
+      <!-- SHARE BAR -->
+      <div class="article-share">
+        <span class="share-label">Share</span>
+        <a class="share-btn" data-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https://felloai.com/muse-ember/" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Facebook
+        </a>
+        <a class="share-btn" data-share="x" href="https://x.com/intent/tweet?url=https://felloai.com/muse-ember/&text=Meta%20Muse%20Ember%3A%20Same%20Price%20as%20Claude%20Haiku%2C%20a%20Third%20of%20the%20Cost%20per%20Task" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.741l7.734-8.849L2.044 2.25H8.08l4.265 5.638L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg>
+          X
+        </a>
+        <a class="share-btn" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https://felloai.com/muse-ember/" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a class="share-btn" data-share="threads" href="https://www.threads.net/intent/post?text=Meta%20Muse%20Ember%3A%20Same%20Price%20as%20Claude%20Haiku%2C%20a%20Third%20of%20the%20Cost%20per%20Task+https://felloai.com/muse-ember/" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 192 192" fill="currentColor"><path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.347-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.244-15.224-1.626-23.68-1.141-23.82 1.371-39.134 15.264-38.105 34.568.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.275-21.742C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.206 17.11 97.015 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 9.607 125.202.195 97.144 0h-.29C68.988.195 47.396 9.642 32.926 28.08 19.678 44.789 12.807 68.211 12.605 96v.576c.202 27.715 7.072 51.108 20.32 67.773 14.47 18.435 36.061 27.884 64.243 28.08h.29c24.582-.169 41.897-6.613 56.21-20.91 18.683-18.667 18.116-42.102 11.962-56.478-4.457-10.391-13.034-18.746-23.993-23.053Zm-41.79 31.686c-10.463.572-21.317-4.108-21.867-14.15-.408-7.659 5.452-16.204 23.295-17.208 2.037-.117 4.039-.174 6.008-.174 6.18 0 11.928.608 17.092 1.749-1.946 24.18-14.71 29.121-24.528 29.783Z"/></svg>
+          Threads
+        </a>
+        
+        
+        <a class="share-btn" data-share="email" href="mailto:?subject=Meta%20Muse%20Ember%3A%20Same%20Price%20as%20Claude%20Haiku%2C%20a%20Third%20of%20the%20Cost%20per%20Task&body=https://felloai.com/muse-ember/">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Email
+        </a>
+        
+        <button class="share-btn share-copy" data-share="copy" id="copy-link-btn" onclick="copyLink(this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy link
+        </button>
+      </div></main>
+
+    <!-- SIDEBAR -->
+    <aside class="article-sidebar">
+
+      <!-- Table of contents -->
+      <div class="sidebar-card">
+        <p class="sidebar-card-title">In this article</p>
+        <ul class="toc-list" id="toc-list"></ul>
+      </div>
+
+      <!-- Fello AI promo -->
+      
+      <a href="https://apps.apple.com/app/id6447705369?ct=felloai-web-article-sidebar" class="sb-ad" data-placement="article-sidebar" target="_blank" rel="noopener">
+        <div class="sb-ad-header">
+          <img src="/assets/app-icon-120.webp" class="sb-ad-icon" width="38" height="38" alt="Fello AI">
+          <div>
+            <div class="sb-ad-name">Fello AI</div>
+            <div class="sb-ad-from">From the publisher</div>
+          </div>
+        </div>
+        
+        <p class="sb-ad-headline">All AI models in one app</p>
+        <p class="sb-ad-body">ChatGPT, Claude, Gemini, Grok, DeepSeek and more. One native app for Mac, iPhone, and iPad.</p>
+        
+        <span class="sb-ad-btn">
+          <svg width="12" height="12" viewBox="0 0 814 1000" fill="white" style="display:inline;margin-right:5px;"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-57.8-155.5-127.4C46 790.7 0 663 0 541.8c0-207.5 135.4-317.3 269-317.3 70.1 0 128.4 46.4 172.5 46.4 42.8 0 109.5-49 188.6-49 30.4 0 108.2 2.6 168.6 71.9zm-234.5-172.5c31.8-37.6 54.3-89.7 54.3-141.8 0-7.1-.6-14.3-1.9-20.1-51.5 2-112.6 34.4-149.4 72.1-28.5 30.4-55.7 82.5-55.7 135.3 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 46.4 0 105.1-30.4 137.2-64.9z"/></svg>
+          Free on the App Store
+        </span>
+        <div class="sb-ad-stars">
+          <svg width="56" height="10" viewBox="0 0 56 10"><path d="M5 0l1.2 3.8H10L6.9 6.2l1.2 3.8L5 7.6 1.9 10l1.2-3.8L0 3.8h3.8z" fill="rgba(255,200,50,0.7)"/><path d="M17 0l1.2 3.8H22l-3.1 2.4 1.2 3.8L17 7.6l-3.1 2.4 1.2-3.8L12 3.8h3.8z" fill="rgba(255,200,50,0.7)"/><path d="M29 0l1.2 3.8H34l-3.1 2.4 1.2 3.8L29 7.6l-3.1 2.4 1.2-3.8L24 3.8h3.8z" fill="rgba(255,200,50,0.7)"/><path d="M41 0l1.2 3.8H45l-3.1 2.4 1.2 3.8L41 7.6l-3.1 2.4 1.2-3.8L36 3.8h3.8z" fill="rgba(255,200,50,0.7)"/><path d="M53 0l1.2 3.8H58l-3.1 2.4 1.2 3.8L53 7.6l-3.1 2.4 1.2-3.8L48 3.8h3.8z" fill="rgba(255,200,50,0.7)"/></svg>
+          <span class="sb-ad-stars-val">4.7  ·  Free to start</span>
+        </div>
+      </a>
+
+      <!-- Related articles -->
+      <div class="sidebar-card">
+        <p class="sidebar-card-title">Related reading</p>
+        <div class="sb-related-list">
+          <a href="/muse-wonder/" class="sb-rel-item"><div class="sb-rel-thumb"><img src="/wp-content/uploads/2026/10/muse-wonder-card.webp" alt="" loading="lazy" width="52" height="40" style="width:52px;height:40px;object-fit:cover;border-radius:7px;"></div><span class="sb-rel-title">Meta Muse Wonder: The Benchmarks, the Price, and Where Claude Still Wins</span></a><a href="/muse-spark-1-3/" class="sb-rel-item"><div class="sb-rel-thumb"><img src="/wp-content/uploads/2026/09/muse-spark-1-3-card.webp" alt="" loading="lazy" width="52" height="40" style="width:52px;height:40px;object-fit:cover;border-radius:7px;"></div><span class="sb-rel-title">Muse Spark 1.3: What Meta&#8217;s Own Benchmark Chart Actually Shows</span></a><a href="/muse-spark-1-2/" class="sb-rel-item"><div class="sb-rel-thumb"><img src="/wp-content/uploads/2026/08/meta-muse-spark-1.2-1536x864-card.webp" alt="" loading="lazy" width="52" height="40" style="width:52px;height:40px;object-fit:cover;border-radius:7px;"></div><span class="sb-rel-title">Muse Spark 1.2 and Muse Code: Meta&#8217;s Coding Agent for Mac</span></a>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<!-- BOTTOM NEWSLETTER -->
+<div class="bottom-nl-wrap" style="background:#000;position:relative;z-index:10;">
+  <div class="bottom-nl-inner">
+    <div class="bottom-nl-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#39A1FF" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </div>
+    <h3 class="bottom-nl-h3">Get the AI briefing</h3>
+    <p class="bottom-nl-p">Model releases, benchmark updates, and practical guides. One email a week, no spam.</p>
+    <form class="bottom-nl-form" onsubmit="handleNlSubmit(event,this)">
+      <input class="bottom-nl-input" type="email" name="email" placeholder="Enter your email" required autocomplete="email">
+      <input class="nl-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="bottom-nl-btn" type="submit" aria-live="polite">Subscribe</button>
+    </form>
+  </div>
+</div>
+
+<!-- MORE ARTICLES -->
+<div class="more-articles-wrap">
+  <div class="more-articles-inner">
+    <p class="more-articles-label">More from Fello AI</p>
+    <div class="more-grid">
+      
+      <a href="/ai-data-centers-in-space/" class="blog-card blog-sm">
+        <div class="blog-card-img" style="aspect-ratio:16/9;">
+          <img src="/wp-content/uploads/2026/11/ai-data-centers-in-space-card.webp" alt="AI Data Centers in Space: What the FCC Just Approved, and Can They Work?" loading="lazy" width="800" height="450" srcset="/wp-content/uploads/2026/11/ai-data-centers-in-space-sm.webp 400w, /wp-content/uploads/2026/11/ai-data-centers-in-space-card.webp 800w" sizes="(max-width:640px) 90vw, (max-width:960px) 33vw, 300px" style="width:100%;height:100%;object-fit:contain;display:block;">
+          
+        </div>
+        <div class="blog-card-body">
+          <span class="blog-cat">AI News</span>
+          <p class="blog-title">AI Data Centers in Space: What the FCC Just Approved, and Can They Work?</p>
+        </div>
+      </a>
+      
+      <a href="/exponential-time-hypothesis/" class="blog-card blog-sm">
+        <div class="blog-card-img" style="aspect-ratio:16/9;">
+          <img src="/wp-content/uploads/2026/11/exponential-time-hypothesis-card.webp" alt="Exponential Time Hypothesis Disproved? What OpenAI and Claude Actually Proved" loading="lazy" width="800" height="450" srcset="/wp-content/uploads/2026/11/exponential-time-hypothesis-sm.webp 400w, /wp-content/uploads/2026/11/exponential-time-hypothesis-card.webp 800w" sizes="(max-width:640px) 90vw, (max-width:960px) 33vw, 300px" style="width:100%;height:100%;object-fit:contain;display:block;">
+          
+        </div>
+        <div class="blog-card-body">
+          <span class="blog-cat">AI News</span>
+          <p class="blog-title">Exponential Time Hypothesis Disproved? What OpenAI and Claude Actually Proved</p>
+        </div>
+      </a>
+      
+      <a href="/gemini-5/" class="blog-card blog-sm">
+        <div class="blog-card-img" style="aspect-ratio:16/9;">
+          <img src="/wp-content/uploads/2026/11/gemini-5-card.webp" alt="Google Gemini 5 Release Date: What We Know So Far" loading="lazy" width="800" height="450" srcset="/wp-content/uploads/2026/11/gemini-5-sm.webp 400w, /wp-content/uploads/2026/11/gemini-5-card.webp 800w" sizes="(max-width:640px) 90vw, (max-width:960px) 33vw, 300px" style="width:100%;height:100%;object-fit:contain;display:block;">
+          
+        </div>
+        <div class="blog-card-body">
+          <span class="blog-cat">AI News</span>
+          <p class="blog-title">Google Gemini 5 Release Date: What We Know So Far</p>
+        </div>
+      </a>
+      
+    </div>
+  </div>
+</div>
+
+<div class="bfa-wrap">
+  <div class="bfa">
+    <div class="bfa-preview">
+      <img src="/assets/fello-ui-preview-v2.webp" class="bfa-preview-img" width="1210" height="636" loading="lazy" alt="App UI preview">
+    </div>
+    <div class="bfa-content">
+      <span class="bfa-label">From the publisher</span>
+      <div class="bfa-logo">
+        <img src="/assets/app-icon-120.webp" class="bfa-icon" width="48" height="48" alt="Fello AI">
+        <span class="bfa-appname">Fello AI</span>
+      </div>
+      
+      
+      <h3 class="bfa-h3">All major AI models. One app.</h3>
+      <p class="bfa-p">ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, and more in one lightweight native app for Mac, iPhone, and iPad. Upload files, create documents, search the web. Free to start.</p>
+      
+      <a href="https://apps.apple.com/app/id6447705369?ct=felloai-web-article-cta" class="bfa-cta" data-placement="article-cta" target="_blank" rel="noopener">
+        <svg width="13" height="13" viewBox="0 0 814 1000" fill="white"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-57.8-155.5-127.4C46 790.7 0 663 0 541.8c0-207.5 135.4-317.3 269-317.3 70.1 0 128.4 46.4 172.5 46.4 42.8 0 109.5-49 188.6-49 30.4 0 108.2 2.6 168.6 71.9zm-234.5-172.5c31.8-37.6 54.3-89.7 54.3-141.8 0-7.1-.6-14.3-1.9-20.1-51.5 2-112.6 34.4-149.4 72.1-28.5 30.4-55.7 82.5-55.7 135.3 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 46.4 0 105.1-30.4 137.2-64.9z"/></svg>
+        Download on the App Store
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="footer-brand-logo">
+        <div class="footer-brand-icon">
+          <img src="/assets/app-icon-120.webp" alt="Fello AI" width="38" height="38" style="border-radius:9px;display:block;">
+        </div>
+        <span class="footer-brand-name">Fello AI</span>
+      </div>
+      <p class="footer-brand-desc">Fello AI is a powerful AI chatbot for Mac, iPhone, and iPad that lets you use all top AI models (GPT-6, Claude 5.5, Grok 4.7, Gemini 4, DeepSeek V4.1, Kimi K3.1 Pro and more) all in one place.</p>
+      <a href="https://apps.apple.com/app/id6447705369?ct=felloai-web-footer" class="footer-appstore-btn" data-placement="footer" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Get it now!
+      </a>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/profile.php?id=61564971271650" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://x.com/fello_ai" target="_blank" rel="noopener" aria-label="X (Twitter)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.745l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <div class="footer-col-title">Resources</div>
+      <div class="footer-col-links">
+        <a href="/getting-started-with-fello-ai/">Getting Started with Fello AI</a>
+        <a href="/frequently-asked-questions/">Frequently Asked Questions</a>
+        <a href="/ai-chat-with-pdf/">Chat with PDFs</a>
+        <a href="/newsletter/">Subscribe to Newsletter</a>
+        
+        <a href="/contact-us/">Contact Us</a>
+        <a href="/press/">Press Kit</a>
+        <a href="/terms-of-use/">Terms of Use</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <div class="footer-col-title">Use AI on Your Mac</div>
+      <div class="footer-col-links">
+        
+        <a href="/chatgpt-desktop-client-for-your-mac/">Download ChatGPT Client on Your Mac</a>
+        <a href="/claude-ai-desktop-client-for-macos/">Download Claude App on Your Mac</a>
+        <a href="/gemini-ai-desktop-client-for-macos/">Download Gemini App on Your Mac</a>
+        <a href="/deepseek-desktop-client-for-macos/">Download DeepSeek App on Your Mac</a>
+        <a href="/perplexity-desktop-client-for-macos/">Download Perplexity App on Your Mac</a>
+        <a href="/grok-desktop-client-for-macos/">Download Grok AI App on Your Mac</a>
+        <a href="/kimi-desktop-client-for-macos/">Download Kimi App on Your Mac</a>
+        <a href="/glm-desktop-client-for-macos/">Download GLM App on Your Mac</a>
+        <a href="/qwen-desktop-client-for-macos/">Download Qwen App on Your Mac</a>
+        <a href="/muse-spark-desktop-client-for-macos/">Download Muse Spark App on Your Mac</a>
+        <a href="/mistral-desktop-client-for-macos/">Download Mistral App on Your Mac</a>
+        <a href="/nano-banana-desktop-client-for-macos/">Download Nano Banana App on Your Mac</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <div class="footer-col-title">How-To Guides</div>
+      <div class="footer-col-links">
+        <a href="/grok-privacy/">Grok Privacy Policy: What xAI Collects…</a>
+        <a href="/best-local-image-generation-models/">Best Local Image Generation Model in…</a>
+        <a href="/chatgpt-connectors/">ChatGPT Connectors: Where They Went and…</a>
+        <a href="/claude-in-chrome/">Claude in Chrome: How to Install and Use…</a>
+        <a href="/claude-for-small-business/">Claude for Small Business: What It Does,…</a>
+        <a href="/copilot-privacy/">Microsoft Copilot Privacy: Does Copilot…</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      Fello AI is an independently developed app and is not affiliated with, endorsed by, or sponsored by OpenAI, Anthropic, Google, Meta, Mistral, Alibaba, or xAI. © 2026 Fello AI. All rights reserved.
+<div class="footer-lang-switch">
+  <button class="footer-lang-btn" aria-expanded="false" aria-label="English — Change language">
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.5"/><path d="M8 1.5C8 1.5 5.5 4 5.5 8s2.5 6.5 2.5 6.5M8 1.5C8 1.5 10.5 4 10.5 8s-2.5 6.5-2.5 6.5M1.5 8h13"/></svg>
+    <span class="footer-lang-label">English</span>
+    <svg class="footer-lang-chevron" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l3 3 3-3"/></svg>
+  </button>
+  <div class="footer-lang-dropdown">
+    
+    <a href="/muse-ember/" data-lang="en" hreflang="en" aria-current="true">English</a><a href="/cs/muse-ember/" data-lang="cs" hreflang="cs">Čeština</a><a href="/de/muse-ember/" data-lang="de" hreflang="de">Deutsch</a><a href="/es/muse-ember/" data-lang="es" hreflang="es">Español</a><a href="/fr/muse-ember/" data-lang="fr" hreflang="fr">Français</a><a href="/pt/muse-ember/" data-lang="pt" hreflang="pt">Português</a>
+  </div>
+</div>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/base.js?v=10c905b3"></script>
+<script>
+// Auto-generate TOC from h2 headings
+(function(){
+  const h2s = document.querySelectorAll('#article-main h2');
+  const tocList = document.getElementById('toc-list');
+  if (!tocList || !h2s.length) return;
+
+  h2s.forEach(function(h2, i) {
+    const id = 'sec-' + i;
+    h2.id = id;
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#' + id;
+    a.textContent = h2.textContent;
+    a.addEventListener('click', function(e) {
+      e.preventDefault();
+      h2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    li.appendChild(a);
+    tocList.appendChild(li);
+  });
+
+  // Highlight active section
+  const links = tocList.querySelectorAll('a');
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      const link = tocList.querySelector('a[href="#' + entry.target.id + '"]');
+      if (link) {
+        if (entry.isIntersecting) {
+          links.forEach(function(l){ l.classList.remove('active'); });
+          link.classList.add('active');
+        }
+      }
+    });
+  }, { rootMargin: '-10% 0% -80% 0%' });
+
+  h2s.forEach(function(h2){ observer.observe(h2); });
+})();
+
+// Copy link
+function copyLink(btn) {
+  navigator.clipboard.writeText(location.href).then(function() {
+    var orig = btn.innerHTML;
+    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> ' + "Copied!";
+    setTimeout(function(){ btn.innerHTML = orig; }, 2000);
+  });
+}
+
+// Newsletter form. Until 2026-07-28 this function turned the button green and
+// threw the address away — every signup on every article, silently. It now
+// posts to /api/subscribe, which appends a row to a private Google Sheet, and
+// only says "Subscribed!" when that actually happened.
+// Cloudflare Turnstile. The widget and its script are not loaded until a reader
+// actually reaches for the email field — the same lazy pattern the tweet embed
+// below uses, so the overwhelming majority who never subscribe never pay for it.
+// On focus we pull in api.js and render an invisible (interaction-only) widget
+// into the form; Cloudflare only shows anything if it decides to challenge.
+// handleNlSubmit reads the token out of the widget and posts it alongside the
+// address, and /api/subscribe refuses the write unless Cloudflare confirms it.
+var NL_SITEKEY = '0x4AAAAAAERgfEF1BmNOfNde';   // public Turnstile sitekey — safe in page source
+var nlTsLoading = false;
+function nlLoadTurnstile(form) {
+  if (!NL_SITEKEY || nlTsLoading || form._nlWidget != null) return;
+  nlTsLoading = true;
+  var box = document.createElement('div');
+  box.className = 'cf-turnstile';
+  form.appendChild(box);
+  function render() {
+    if (!window.turnstile) return;
+    form._nlWidget = window.turnstile.render(box, {
+      sitekey: NL_SITEKEY, appearance: 'interaction-only', action: 'newsletter',
+      // The token arrives asynchronously, and when Cloudflare decides to
+      // challenge it does not exist until the reader clears it. Capturing it
+      // here is what lets handleNlSubmit wait rather than post an empty one.
+      callback: function (t) { form._nlToken = t || ''; },
+      'expired-callback': function () { form._nlToken = ''; },
+      'error-callback': function () { form._nlToken = ''; }
+    });
+  }
+  if (window.turnstile) return render();
+  var s = document.createElement('script');
+  s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  s.async = true; s.defer = true; s.onload = render;
+  document.head.appendChild(s);
+}
+
+function handleNlSubmit(e, form) {
+  e.preventDefault();
+  var btn = form.querySelector('button');
+  var input = form.querySelector('input[type=email]');
+  var trap = form.querySelector('input[name=website]');
+  if (btn.disabled) return;   // double-submit is a duplicate row, not a no-op
+  var LABEL = "Subscribe";
+
+  btn.disabled = true;
+  btn.textContent = "Subscribing\u2026";
+
+  // Wait for the token rather than posting an empty one. getResponse() is ""
+  // for as long as a raised challenge is unanswered, and /api/subscribe refuses
+  // an unsigned post — so reading it synchronously failed exactly the reader
+  // who was busy proving they are human. The button says whose turn it is,
+  // because it is the only feedback surface this form has.
+  function awaitToken() {
+    if (!window.turnstile || form._nlWidget == null) return Promise.resolve('');
+    var have = window.turnstile.getResponse(form._nlWidget) || form._nlToken;
+    if (have) return Promise.resolve(have);
+    btn.textContent = "Verify to continue";
+    return new Promise(function (resolve) {
+      var waited = 0;
+      var iv = setInterval(function () {
+        var got = window.turnstile.getResponse(form._nlWidget) || form._nlToken;
+        waited += 250;
+        if (got || waited >= 90000) { clearInterval(iv); resolve(got || ''); }
+      }, 250);
+    });
+  }
+
+  awaitToken().then(function (token) {
+    btn.textContent = "Subscribing\u2026";
+    // The Apps Script can be slow to wake, but not forever: without a ceiling a
+    // stalled request strands the button with no way back.
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctl) ctl.abort(); }, 30000);
+    return fetch('/api/subscribe', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      signal: ctl ? ctl.signal : undefined,
+      body: new URLSearchParams({
+        email: input.value,
+        website: trap ? trap.value : '',
+        source: location.pathname,
+        'cf-turnstile-response': token
+      })
+    }).then(function(r){ clearTimeout(timer); return r.ok; },
+            function(){ clearTimeout(timer); return false; });
+  })
+    .then(function(ok){
+      // The token is spent whether or not the write succeeded; a retry needs a
+      // fresh one, so re-arm the widget for the next attempt.
+      if (window.turnstile && form._nlWidget != null) { window.turnstile.reset(form._nlWidget); form._nlToken = ''; }
+      btn.textContent = ok ? "Subscribed!" : "Try again";
+      btn.style.background = ok ? '#1a8a4a' : '#a33a3a';
+      if (ok) {
+        input.value = '';
+        if (window.ftrack) window.ftrack('newsletter_signup', { location: location.pathname });
+      }
+      setTimeout(function(){
+        btn.disabled = false;
+        btn.textContent = LABEL;
+        btn.style.background = '';
+      }, 4000);
+    });
+}
+(function(){
+  var f = document.querySelector('.bottom-nl-form');
+  if (!f) return;
+  var email = f.querySelector('input[type=email]');
+  if (email) email.addEventListener('focus', function(){ nlLoadTurnstile(f); }, { once: true });
+})();
+</script>
+<script>
+// widgets.js is ~120KB and turns each blockquote into a cross-origin iframe, so
+// it is held back until a tweet is within about a screen of the viewport. Most
+// readers never reach the tweet and never pay for it; the ones who do have the
+// script in flight well before the blockquote is on screen.
+//
+// Its own tags are stripped from the body at build time (felloweb/embeds.py):
+// WordPress emitted one per tweet, up to nine identical copies in one article.
+// This is the only one, and it renders every blockquote on the page — the script
+// scans the whole document once on load, so there is no widgets.load() call.
+(function(){
+  var tweets=document.querySelectorAll('.twitter-tweet');
+  if(!tweets.length)return;
+  function load(){
+    var s=document.createElement('script');
+    s.async=true;s.charset='utf-8';
+    s.src='https://platform.twitter.com/widgets.js';
+    document.body.appendChild(s);
+  }
+  if(!('IntersectionObserver' in window))return load();
+  var io=new IntersectionObserver(function(entries){
+    for(var i=0;i<entries.length;i++){
+      if(entries[i].isIntersecting){ io.disconnect(); load(); return; }
+    }
+  },{rootMargin:'600px'});
+  tweets.forEach(function(t){ io.observe(t); });
+})();
+</script>
+
+<div id="wl-modal" class="wl-modal" role="dialog" aria-modal="true"
+     aria-labelledby="wl-title" hidden>
+  <div class="wl-backdrop" data-wl-close></div>
+  <div class="wl-panel" role="document">
+    <button type="button" class="wl-x" data-wl-close aria-label="Close">
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+    </button>
+
+    <img src="/assets/app-icon-120.webp" class="wl-icon" width="52" height="52" alt="Fello AI">
+    <h2 class="wl-h" id="wl-title">Available on Mac, iPhone and iPad</h2>
+    <p class="wl-p">Fello AI is only available for Apple devices. One subscription covers your Mac, iPhone and iPad.</p>
+
+    
+    <a class="wl-store"
+       href="https://apps.apple.com/app/id6447705369?ct=felloai-web-waitlist-modal"
+       data-placement="waitlist-modal" data-wl-store target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 814 1000" fill="currentColor" aria-hidden="true"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-57.8-155.5-127.4C46 790.7 0 663 0 541.8c0-207.5 135.4-317.3 269-317.3 70.1 0 128.4 46.4 172.5 46.4 42.8 0 109.5-49 188.6-49 30.4 0 108.2 2.6 168.6 71.9zm-234.5-172.5c31.8-37.6 54.3-89.7 54.3-141.8 0-7.1-.6-14.3-1.9-20.1-51.5 2-112.6 34.4-149.4 72.1-28.5 30.4-55.7 82.5-55.7 135.3 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 46.4 0 105.1-30.4 137.2-64.9z"/></svg>
+      Download on the App Store
+    </a>
+
+    <div class="wl-or"><span>or</span></div>
+
+    <p class="wl-wl-p">Using Windows or Android? Leave your email and we will tell you if that changes.</p>
+    <form class="wl-form" novalidate>
+      <input class="wl-input" type="email" name="email" required autocomplete="email"
+             placeholder="Enter your email" aria-label="Enter your email">
+      
+      <input class="wl-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="wl-btn" type="submit">Join the waitlist</button>
+    </form>
+    <p class="wl-status" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<style>
+.wl-modal{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:20px;}
+.wl-modal[hidden]{display:none;}
+.wl-backdrop{position:absolute;inset:0;background:rgba(8,8,10,0.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+.wl-panel{position:relative;width:100%;max-width:400px;max-height:calc(100vh - 40px);overflow-y:auto;background:#141416;border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:30px 28px 26px;box-shadow:0 24px 70px rgba(0,0,0,0.6);text-align:center;}
+.wl-x{position:absolute;top:12px;right:12px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:8px;color:rgba(255,255,255,0.45);cursor:pointer;}
+.wl-x:hover{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.85);}
+.wl-icon{border-radius:12px;margin:0 0 14px;}
+.wl-h{margin:0 0 9px;font-size:19px;line-height:1.3;font-weight:650;color:#fff;}
+.wl-p{margin:0 0 20px;font-size:14px;line-height:1.6;color:rgba(255,255,255,0.62);}
+.wl-store{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#fff;color:#111;border-radius:11px;padding:12px 18px;font-size:14px;font-weight:600;text-decoration:none;}
+.wl-store:hover{background:rgba(255,255,255,0.88);}
+.wl-or{position:relative;margin:20px 0 16px;}
+.wl-or::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(255,255,255,0.12);}
+.wl-or span{position:relative;background:#141416;padding:0 12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,0.38);}
+.wl-wl-p{margin:0 0 14px;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,0.62);}
+/* The [hidden] guard has to beat this rule: a class selector outranks the UA
+   stylesheet's [hidden]{display:none}, so without it `form.hidden = true` sets
+   the attribute and the form stays on screen. */
+.wl-form{display:flex;gap:8px;flex-wrap:wrap;}
+.wl-form[hidden]{display:none;}
+.wl-input{flex:1;min-width:150px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:11px 14px;font-size:14px;color:#fff;font-family:inherit;}
+.wl-input::placeholder{color:rgba(255,255,255,0.36);}
+.wl-input:focus{outline:2px solid #39A1FF;outline-offset:1px;border-color:transparent;}
+.wl-btn{flex-shrink:0;background:#39A1FF;color:#fff;border:0;border-radius:10px;padding:11px 20px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s;}
+.wl-btn:hover:not(:disabled){background:#55b0ff;}
+.wl-btn:disabled{opacity:.75;cursor:default;}
+.wl-x:focus-visible,.wl-store:focus-visible,.wl-btn:focus-visible{outline:2px solid #39A1FF;outline-offset:2px;}
+.wl-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
+.wl-status{margin:12px 0 0;font-size:13px;line-height:1.5;color:rgba(255,255,255,0.62);min-height:1px;}
+.wl-status.is-ok{color:#4ade80;}
+.wl-status.is-err{color:#f87171;}
+@media (max-width:420px){.wl-panel{padding:26px 20px 22px;}.wl-form{flex-direction:column;}.wl-btn{width:100%;}}
+</style>
+<script>
+(function () {
+  var modal = document.getElementById('wl-modal');
+  if (!modal) return;
+  var panel  = modal.querySelector('.wl-panel');
+  var form   = modal.querySelector('.wl-form');
+  var input  = modal.querySelector('.wl-input');
+  var trap   = modal.querySelector('.wl-trap');
+  var btn    = modal.querySelector('.wl-btn');
+  var status = modal.querySelector('.wl-status');
+  var LABEL  = "Join the waitlist";
+  var lastFocus = null;
+
+  // Same lazy Turnstile pattern the newsletter uses: the widget and its script
+  // are not fetched until the reader reaches for the email field, so the many
+  // who only read the modal and close it never pay for it.
+  var NL_SITEKEY = '0x4AAAAAAERgfEF1BmNOfNde';
+  var tsLoading = false, widget = null, tsToken = '';
+  function loadTurnstile() {
+    if (tsLoading || widget != null) return;
+    tsLoading = true;
+    var box = document.createElement('div');
+    box.className = 'cf-turnstile';
+    form.appendChild(box);
+    function render() {
+      if (!window.turnstile) return;
+      widget = window.turnstile.render(box, {
+        sitekey: NL_SITEKEY, appearance: 'interaction-only', action: 'waitlist',
+        // The token arrives asynchronously, and with interaction-only it does
+        // not exist at all until the reader clears a challenge Cloudflare
+        // decided to show. Capturing it here is what lets submit wait for it
+        // instead of posting an empty one and being refused.
+        callback: function (t) { tsToken = t || ''; },
+        'expired-callback': function () { tsToken = ''; },
+        'error-callback': function () { tsToken = ''; }
+      });
+    }
+    if (window.turnstile) return render();
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async = true; s.defer = true; s.onload = render;
+    document.head.appendChild(s);
+  }
+  input.addEventListener('focus', loadTurnstile, { once: true });
+
+  function open(platform) {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    // Claims the session's single overlay slot, so the newsletter exit popup
+    // stays quiet on a page where this already interrupted the reader once.
+    try { sessionStorage.setItem('fello_overlay', '1'); } catch (e) {}
+    document.documentElement.style.overflow = 'hidden';
+    if (window.ftrack) window.ftrack('waitlist_modal_open', { platform: platform || '', location: location.pathname });
+    panel.querySelector('.wl-x').focus();
+  }
+  function close() {
+    modal.hidden = true;
+    document.documentElement.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  modal.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('[data-wl-close]')) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) close();
+  });
+  // Keep tab focus inside the dialog while it is open.
+  panel.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var f = panel.querySelectorAll('button, a[href], input:not([tabindex="-1"])');
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (btn.disabled) return;
+    if (!input.value || input.value.indexOf('@') === -1) { input.focus(); return; }
+    btn.disabled = true;
+    btn.textContent = "Joining\u2026";
+    status.textContent = ''; status.className = 'wl-status';
+
+    // Wait for a token rather than posting an empty one. Reading getResponse()
+    // at submit time returns "" whenever Cloudflare has put a challenge up and
+    // the reader has not cleared it yet, and the endpoint refuses that with a
+    // 403 — so the submit would fail for the one reader who is definitely human
+    // enough to be filling the form in. If the wait is on them, say so instead
+    // of leaving the button sitting on "Joining…".
+    function awaitToken() {
+      if (!window.turnstile || widget == null) return Promise.resolve('');
+      var have = window.turnstile.getResponse(widget) || tsToken;
+      if (have) return Promise.resolve(have);
+      status.textContent = "Please complete the verification above.";
+      status.className = 'wl-status';
+      return new Promise(function (resolve) {
+        var waited = 0;
+        var iv = setInterval(function () {
+          var got = window.turnstile.getResponse(widget) || tsToken;
+          waited += 250;
+          if (got || waited >= 90000) { clearInterval(iv); resolve(got || ''); }
+        }, 250);
+      });
+    }
+
+    awaitToken().then(function (token) {
+      status.textContent = ''; status.className = 'wl-status';
+      // The Apps Script behind /api/subscribe can be slow to wake, but not
+      // forever: without a ceiling a stalled request leaves the button on
+      // "Joining…" with no way back.
+      var ctl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 30000);
+
+      return fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        signal: ctl ? ctl.signal : undefined,
+        body: new URLSearchParams({
+          email: input.value,
+          website: trap ? trap.value : '',
+          source: location.pathname,
+          list: 'waitlist',
+          'cf-turnstile-response': token
+        })
+      }).then(function (r) { clearTimeout(timer); return r.ok; },
+              function () { clearTimeout(timer); return false; });
+    }).then(function (ok) {
+      status.textContent = ok ? "You are on the list. Thanks!" : "That did not go through. Please try again.";
+      status.className = 'wl-status ' + (ok ? 'is-ok' : 'is-err');
+      btn.textContent = LABEL;
+      if (ok) {
+        input.value = '';
+        // Hides the Turnstile widget with it, since the widget is rendered
+        // into the form. Resetting the widget here would re-arm a challenge
+        // nobody is going to answer, so that only happens on the retry path.
+        form.hidden = true;
+      } else {
+        if (window.turnstile && widget != null) { window.turnstile.reset(widget); tsToken = ''; }
+        btn.disabled = false;
+      }
+      if (ok && window.ftrack) window.ftrack('waitlist_signup', { location: location.pathname });
+    });
+  });
+
+  // base.js owns the platform check and calls this; exposing open() rather than
+  // the check keeps one source of truth for "which platforms can install".
+  window.__felloWaitlist = { open: open, close: close };
+})();
+</script>
+
+<div id="nlp" class="nlp" role="dialog" aria-modal="true" aria-labelledby="nlp-t" hidden>
+  <div class="nlp-back" data-nlp-close></div>
+  <div class="nlp-card" role="document">
+    <button type="button" class="nlp-x" data-nlp-close aria-label="Close">
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    
+    <div class="nlp-mark" aria-hidden="true">
+      <span class="nlp-ring"></span><span class="nlp-ring"></span><span class="nlp-ring"></span>
+      <svg class="nlp-mail" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </div>
+    <h2 class="nlp-h" id="nlp-t">Get the AI briefing</h2>
+    <p class="nlp-p">Model releases, benchmark updates, and practical guides. One email a week, no spam.</p>
+    <form class="nlp-form" novalidate>
+      <input class="nlp-input" type="email" name="email" required autocomplete="email"
+             placeholder="Enter your email" aria-label="Enter your email">
+      <input class="nlp-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="nlp-btn" type="submit">Subscribe</button>
+    </form>
+    <p class="nlp-status" role="status" aria-live="polite"></p>
+    
+    <button type="button" class="nlp-no" data-nlp-close>Not right now</button>
+  </div>
+</div>
+<style>
+.nlp{position:fixed;inset:0;z-index:2147481000;display:flex;align-items:center;justify-content:center;padding:20px;}
+.nlp[hidden]{display:none;}
+.nlp-back{position:absolute;inset:0;background:rgba(8,8,10,0.7);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);}
+.nlp-card{position:relative;width:100%;max-width:390px;background:#141416;border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:40px 28px 24px;box-shadow:0 24px 70px rgba(0,0,0,0.6);text-align:center;}
+.nlp-x{position:absolute;top:11px;right:11px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:8px;color:rgba(255,255,255,0.45);cursor:pointer;}
+.nlp-x:hover{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.85);}
+/* Broadcast mark: an envelope over a soft accent bloom, with rings easing
+   outward on a slow stagger. It carries "this arrives, regularly" without a
+   word, and nothing in it is clickable or competes with the field below. */
+.nlp-mark{position:relative;width:76px;height:76px;margin:0 auto 22px;display:flex;align-items:center;justify-content:center;}
+.nlp-mark::before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle, rgba(57,161,255,0.30) 0%, rgba(57,161,255,0.10) 42%, rgba(57,161,255,0) 70%);
+  filter:blur(6px);pointer-events:none;}
+.nlp-ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(57,161,255,0.38);opacity:0;}
+.nlp-mail{position:relative;color:#39A1FF;filter:drop-shadow(0 0 12px rgba(57,161,255,0.38));}
+@media (prefers-reduced-motion: no-preference){
+  .nlp-ring{animation:nlp-ping 6s cubic-bezier(.25,.5,.3,1) infinite;}
+  .nlp-ring:nth-child(2){animation-delay:2s;}
+  .nlp-ring:nth-child(3){animation-delay:4s;}
+  @keyframes nlp-ping{
+    0%{transform:scale(.58);opacity:0}
+    14%{opacity:.34}
+    100%{transform:scale(2.05);opacity:0}
+  }
+}
+/* With motion suppressed the rings still say "broadcast", they just hold still. */
+@media (prefers-reduced-motion: reduce){
+  .nlp-ring{opacity:.3;}
+  .nlp-ring:nth-child(2){transform:scale(1.35);opacity:.18;}
+  .nlp-ring:nth-child(3){transform:scale(1.7);opacity:.09;}
+}
+.nlp-h{margin:0 0 8px;font-size:19px;line-height:1.3;font-weight:650;color:#fff;}
+.nlp-p{margin:0 0 18px;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,0.62);}
+.nlp-form{display:flex;gap:8px;flex-wrap:wrap;}
+.nlp-form[hidden]{display:none;}
+.nlp-input{flex:1;min-width:150px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:11px 14px;font-size:14px;color:#fff;font-family:inherit;}
+.nlp-input::placeholder{color:rgba(255,255,255,0.36);}
+.nlp-input:focus{outline:2px solid #39A1FF;outline-offset:1px;border-color:transparent;}
+.nlp-btn{flex-shrink:0;background:#39A1FF;color:#fff;border:0;border-radius:10px;padding:11px 20px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;}
+.nlp-btn:hover:not(:disabled){background:#55b0ff;}
+.nlp-btn:disabled{opacity:.75;cursor:default;}
+.nlp-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
+.nlp-status{margin:11px 0 0;font-size:13px;line-height:1.5;color:rgba(255,255,255,0.62);min-height:1px;}
+.nlp-status.is-ok{color:#4ade80;}
+.nlp-status.is-err{color:#f87171;}
+.nlp-no{margin:10px 0 0;background:none;border:0;padding:6px;font-size:12.5px;color:rgba(255,255,255,0.42);cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:2px;}
+.nlp-no:hover{color:rgba(255,255,255,0.7);}
+.nlp-x:focus-visible,.nlp-btn:focus-visible,.nlp-no:focus-visible{outline:2px solid #39A1FF;outline-offset:2px;}
+
+/* Bottom sheet wherever there is no mouse. Capped so the card cannot cover
+   more than about a quarter of the viewport, which keeps the scroll-triggered
+   variant inside Google's interstitial guidance. No dimming backdrop either:
+   the article stays readable behind it. */
+@media (hover: none), (pointer: coarse){
+  .nlp{align-items:flex-end;padding:0;}
+  .nlp-back{display:none;}
+  /* Same centred composition as the modal, anchored to the bottom edge rather
+     than floating in the middle. Height is left to the content: the 30% figure
+     is a rule of thumb for interstitials shown on arrival from search, and this
+     one only appears after 10s and half the article, which is well past the
+     engagement the guidance is about. */
+  .nlp-card{max-width:none;max-height:78vh;overflow-y:auto;border-radius:18px 18px 0 0;border-bottom:0;padding:30px 22px 20px;box-shadow:0 -10px 40px rgba(0,0,0,0.5);}
+  .nlp-h{font-size:18px;}
+  .nlp-p{font-size:13px;margin-bottom:16px;}
+  .nlp-mark{width:68px;height:68px;margin:0 auto 18px;}
+  .nlp-mark::before{width:134px;height:134px;}
+}
+@media (prefers-reduced-motion: no-preference){
+  /* The fade goes on the whole overlay, not the card. Fading the card alone
+     leaves a frame where it is transparent but already sized and stacked above
+     the backdrop, so the reader sees the article's own artwork cut to the shape
+     of the card before the background paints. Backdrop and card now arrive
+     together, and only the slide is the card's own. */
+  .nlp{animation:nlp-fade .2s ease-out;}
+  .nlp-card{animation:nlp-rise .24s cubic-bezier(.2,.7,.3,1);}
+  @keyframes nlp-fade{from{opacity:0}to{opacity:1}}
+  @keyframes nlp-rise{from{transform:translateY(10px)}to{transform:none}}
+}
+</style>
+<script>
+(function () {
+  try {
+    var el = document.getElementById('nlp');
+    if (!el) return;
+
+    var SEEN   = 'fello_nl_popup';      // dismissed or subscribed: never again
+    var OVERLAY= 'fello_overlay';       // one overlay per session, any kind
+    var MIN_MS = 10000;                 // time on page before it may fire
+    var DEPTH  = 0.5;                   // share of the article read, no-mouse path
+
+    function cookie(n) { return document.cookie.indexOf(n + '=') !== -1; }
+    function setCookie(n, v, days) {
+      document.cookie = n + '=' + v + ';path=/;max-age=' + (days * 86400) + ';samesite=lax';
+    }
+    function sess(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+    function setSess(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+
+    // ---- hard gates, all failing closed -------------------------------------
+    // The cookie notice has to be dealt with first: two overlays at once is the
+    // thing that makes a site feel hostile.
+    if (!cookie('fello_consent')) return;
+    if (cookie(SEEN)) return;
+    if (sess(OVERLAY)) return;                       // waitlist modal already had its turn
+    if (location.pathname.indexOf('/newsletter') !== -1) return;
+    // Nothing to read, nothing to interrupt.
+    if (document.documentElement.scrollHeight <= window.innerHeight + 200) return;
+
+    // QA override ?nlp=1: reviewing this otherwise means sitting on the page for
+    // ten seconds before every attempt. The trigger itself is not faked: the
+    // pointer still has to leave through the top, or the scroll still has to pass
+    // half. Only the dwell time is relaxed.
+    if (new URLSearchParams(location.search).get('nlp')) MIN_MS = 1000;
+
+    var hasMouse = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var start = Date.now();
+    var scrolled = false;
+    var done = false;
+
+    window.addEventListener('scroll', function () { scrolled = true; }, { passive: true });
+
+    function eligible() {
+      if (done) return false;
+      if (Date.now() - start < MIN_MS) return false;
+      // Re-checked at fire time, not only at load: the waitlist modal may have
+      // opened in the meantime, and the reader may have subscribed in the
+      // footer form.
+      if (sess(OVERLAY) || cookie(SEEN)) return false;
+      return true;
+    }
+
+    function fire() {
+      if (!eligible()) return;
+      done = true;
+      setSess(OVERLAY, '1');
+      open();
+    }
+
+    if (hasMouse) {
+      // Exit intent: the pointer leaves through the top edge, which is where the
+      // tab bar, the address bar and the back button are. relatedTarget is null
+      // only when it left the document rather than moved between elements.
+      document.addEventListener('mouseout', function (e) {
+        if (e.relatedTarget || e.clientY > 0) return;
+        if (!scrolled) return;                       // opened in a background tab, read nothing
+        fire();
+      });
+    } else {
+      window.addEventListener('scroll', function () {
+        if (done) return;
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        if (h > 0 && (window.scrollY / h) >= DEPTH) fire();
+      }, { passive: true });
+    }
+
+    // ---- the popup itself ----------------------------------------------------
+    var card   = el.querySelector('.nlp-card');
+    var form   = el.querySelector('.nlp-form');
+    var input  = el.querySelector('.nlp-input');
+    var trap   = el.querySelector('.nlp-trap');
+    var btn    = el.querySelector('.nlp-btn');
+    var status = el.querySelector('.nlp-status');
+    var LABEL  = "Subscribe";
+    var lastFocus = null;
+
+    var SITEKEY = '0x4AAAAAAERgfEF1BmNOfNde';
+    var tsLoading = false, widget = null, tsToken = '';
+    function loadTurnstile() {
+      if (tsLoading || widget != null) return;
+      tsLoading = true;
+      var box = document.createElement('div');
+      box.className = 'cf-turnstile';
+      form.appendChild(box);
+      function render() {
+        if (!window.turnstile) return;
+        widget = window.turnstile.render(box, {
+          sitekey: SITEKEY, appearance: 'interaction-only', action: 'newsletter',
+          callback: function (t) { tsToken = t || ''; },
+          'expired-callback': function () { tsToken = ''; },
+          'error-callback': function () { tsToken = ''; }
+        });
+      }
+      if (window.turnstile) return render();
+      var s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.async = true; s.defer = true; s.onload = render;
+      document.head.appendChild(s);
+    }
+    input.addEventListener('focus', loadTurnstile, { once: true });
+
+    function open() {
+      lastFocus = document.activeElement;
+      el.hidden = false;
+      if (window.ftrack) window.ftrack('newsletter_popup_shown', { location: location.pathname });
+      // Focus belongs inside a real modal; the bottom sheet leaves the
+      // reader where they were rather than jumping the page under them.
+      if (hasMouse) el.querySelector('.nlp-x').focus();
+    }
+    function close(reason) {
+      el.hidden = true;
+      // Dismissing is an answer. Asking again is what makes a popup a nuisance.
+      setCookie(SEEN, 'dismissed', 3650);
+      if (window.ftrack) window.ftrack('newsletter_popup_dismissed', { location: location.pathname, reason: reason || 'close' });
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    el.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-nlp-close]')) close('close');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !el.hidden) close('esc');
+    });
+    card.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var f = card.querySelectorAll('button, input:not([tabindex="-1"])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (btn.disabled) return;
+      if (!input.value || input.value.indexOf('@') === -1) { input.focus(); return; }
+      btn.disabled = true;
+      btn.textContent = "Subscribing\u2026";
+      status.textContent = ''; status.className = 'nlp-status';
+
+      function awaitToken() {
+        if (!window.turnstile || widget == null) return Promise.resolve('');
+        var have = window.turnstile.getResponse(widget) || tsToken;
+        if (have) return Promise.resolve(have);
+        status.textContent = "Verify to continue";
+        return new Promise(function (resolve) {
+          var waited = 0;
+          var iv = setInterval(function () {
+            var got = window.turnstile.getResponse(widget) || tsToken;
+            waited += 250;
+            if (got || waited >= 90000) { clearInterval(iv); resolve(got || ''); }
+          }, 250);
+        });
+      }
+
+      awaitToken().then(function (token) {
+        status.textContent = ''; status.className = 'nlp-status';
+        var ctl = ('AbortController' in window) ? new AbortController() : null;
+        var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 30000);
+        return fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          signal: ctl ? ctl.signal : undefined,
+          body: new URLSearchParams({
+            email: input.value,
+            website: trap ? trap.value : '',
+            source: location.pathname,
+            list: 'newsletter',
+            'cf-turnstile-response': token
+          })
+        }).then(function (r) { clearTimeout(timer); return r.ok; },
+                function () { clearTimeout(timer); return false; });
+      }).then(function (ok) {
+        status.textContent = ok ? "Subscribed!" : "Try again";
+        status.className = 'nlp-status ' + (ok ? 'is-ok' : 'is-err');
+        btn.textContent = LABEL;
+        if (ok) {
+          input.value = '';
+          form.hidden = true;
+          setCookie(SEEN, 'subscribed', 3650);
+          if (window.ftrack) window.ftrack('newsletter_signup', { location: location.pathname, source: 'exit-popup', placement: 'exit-popup' });
+          setTimeout(function () { el.hidden = true; }, 2500);
+        } else {
+          if (window.turnstile && widget != null) { window.turnstile.reset(widget); tsToken = ''; }
+          btn.disabled = false;
+        }
+      });
+    });
+  } catch (e) {
+    // An unexpected environment means no popup, never a broken article.
+  }
+})();
+</script>
+
+<div id="cookie-notice" class="cookie-notice" role="region" aria-label="We use cookies to analyze traffic and improve your experience." hidden>
+  <p class="cookie-notice-text">
+    We use cookies to analyze traffic and improve your experience.
+    <a href="/privacy-policy/" class="cookie-notice-link">Privacy Policy</a>
+  </p>
+  <button type="button" id="cookie-notice-accept" class="cookie-notice-accept">Accept</button>
+</div>
+<style>
+.cookie-notice{position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;background:rgba(20,20,22,0.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:14px 18px;box-shadow:0 12px 44px rgba(0,0,0,0.45);}
+.cookie-notice[hidden]{display:none;}
+.cookie-notice-text{flex:1;min-width:220px;margin:0;font-size:13px;line-height:1.5;color:rgba(255,255,255,0.72);}
+.cookie-notice-link{color:#39A1FF;text-decoration:none;white-space:nowrap;}
+.cookie-notice-link:hover{text-decoration:underline;}
+.cookie-notice-accept{flex-shrink:0;background:#39A1FF;color:#fff;border:0;border-radius:10px;padding:9px 22px;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s;}
+.cookie-notice-accept:hover{background:#55b0ff;}
+</style>
+<script>
+(function () {
+  var KEY = 'fello_consent';
+  var el = document.getElementById('cookie-notice');
+  if (!el) return;
+  if (document.cookie.indexOf(KEY + '=') !== -1) { el.remove(); return; }
+  el.hidden = false;
+  document.getElementById('cookie-notice-accept').addEventListener('click', function () {
+    var d = new Date();
+    d.setTime(d.getTime() + 180 * 24 * 60 * 60 * 1000);
+    document.cookie = KEY + '=accepted; expires=' + d.toUTCString() + '; path=/; SameSite=Lax';
+    el.remove();
+  });
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"43ac69f4c4434f70babdd5bf10669ba0","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a63b475e1bd80acc',t:'MTc5NjIyNDQ0MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a63b475e1bd80acc',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

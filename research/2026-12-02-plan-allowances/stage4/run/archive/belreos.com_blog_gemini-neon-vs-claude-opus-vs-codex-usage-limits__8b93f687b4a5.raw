@@ -1,0 +1,1048 @@
+<html lang="en" data-v2="true" data-theme="warm-light"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#1a1a2e"/><meta name="impact-site-verification" value="27cd775c-fbab-43c5-b0cc-af7ee0a06d12"/><title>Claude, Codex and Gemini 4 Neon Usage Limits Compared — Belreos</title>
+<meta name="description" content="Claude, Codex and Gemini 4 Neon coding limits compared: weekly caps, five-hour windows, Codex's December merge and Cursor's shared pool. See which plan fits.">
+<link rel="canonical" href="https://belreos.com/blog/gemini-neon-vs-claude-opus-vs-codex-usage-limits">
+<meta property="og:title" content="Claude, Codex and Gemini 4 Neon Usage Limits Compared — Belreos">
+<meta property="og:description" content="Claude, Codex and Gemini 4 Neon coding limits compared: weekly caps, five-hour windows, Codex's December merge and Cursor's shared pool. See which plan fits.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://belreos.com/blog/gemini-neon-vs-claude-opus-vs-codex-usage-limits">
+<meta property="og:site_name" content="Belreos">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://belreos.com/images/blog/gemini-neon-vs-claude-opus-vs-codex-usage-limits-hero.webp?v=0cfa667b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Claude, Codex and Gemini 4 Neon Usage Limits Compared — Belreos">
+<meta property="article:published_time" content="2026-11-27T19:17:26.962Z">
+<meta property="article:modified_time" content="2026-11-27T19:17:26.962Z">
+<meta property="article:author" content="Belreos">
+<meta property="article:section" content="Ai Coding">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@belreos">
+<meta name="twitter:title" content="Claude, Codex and Gemini 4 Neon Usage Limits Compared — Belreos">
+<meta name="twitter:description" content="Claude, Codex and Gemini 4 Neon coding limits compared: weekly caps, five-hour windows, Codex's December merge and Cursor's shared pool. See which plan fits.">
+<meta name="twitter:image" content="https://belreos.com/images/blog/gemini-neon-vs-claude-opus-vs-codex-usage-limits-hero.webp?v=0cfa667b">
+<meta name="twitter:image:alt" content="Claude, Codex and Gemini 4 Neon Usage Limits Compared — Belreos">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Gemini 4 Neon vs Claude Opus 5.5 vs Codex: Coding Usage Limits","description":"Gemini 4 Neon, Claude Opus 5.5 and Codex all sell coding access as an opaque allowance. We read the pricing pages to compare how each plan's limits work for a full week of coding.","image":{"@type":"ImageObject","url":"https://belreos.com/images/blog/gemini-neon-vs-claude-opus-vs-codex-usage-limits-hero.webp?v=0cfa667b","width":1200,"height":630},"author":{"@type":"Person","name":"Belreos Editorial"},"datePublished":"2026-11-27T19:17:26.962Z","dateModified":"2026-11-27T19:17:26.962Z","publisher":{"@type":"Organization","name":"Belreos","url":"https://belreos.com","logo":{"@type":"ImageObject","url":"https://belreos.com/images/belreos-logo.png","width":200,"height":60}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://belreos.com/blog/gemini-neon-vs-claude-opus-vs-codex-usage-limits"},"wordCount":2101}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://belreos.com"},{"@type":"ListItem","position":2,"name":"Journal","item":"https://belreos.com/blog"},{"@type":"ListItem","position":3,"name":"Gemini 4 Neon vs Claude Opus 5.5 vs Codex: Coding Usage Limits","item":"https://belreos.com/blog/gemini-neon-vs-claude-opus-vs-codex-usage-limits"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the usage limits on Claude Code, Codex and Gemini 4 Neon?","acceptedAnswer":{"@type":"Answer","text":"None of the three vendors publishes an exact token or message quota for its subscription tiers. Claude and Antigravity use a five-hour window plus a weekly limit, and OpenAI gives rough Codex message ranges per five-hour window that it says aren't fixed."}},{"@type":"Question","name":"How much does Claude Code cost?","acceptedAnswer":{"@type":"Answer","text":"Claude Code needs a paid Claude plan. Pro is $20 a month ($17 on annual billing), Max is $100 and Ultra is $200. Claude and Claude Code share the same limits."}},{"@type":"Question","name":"Is Codex limited the same way as ChatGPT?","acceptedAnswer":{"@type":"Answer","text":"Starting in December, OpenAI says Plus, Pro and Business allowances are shared across ChatGPT and Codex and measured in tokens, with Instant chat excluded. OpenAI says a small group may see it earlier, so it isn't live for everyone yet."}},{"@type":"Question","name":"Can I use Gemini 4 Neon for free?","acceptedAnswer":{"@type":"Answer","text":"Not in Antigravity. Its free tier includes Hydrogen but not Neon or Carbon. Neon is listed for Google AI Pro, Ultra and Business."}},{"@type":"Question","name":"Is Cursor's price all-inclusive?","acceptedAnswer":{"@type":"Answer","text":"No. Cursor's plans share a weekly pool with Grok features, and models from other vendors are billed separately at API list price."}},{"@type":"Question","name":"What is the best coding AI for heavy daily use?","acceptedAnswer":{"@type":"Answer","text":"We can't rank it from research alone. Weigh the limit structure first: Claude Ultra for verified accounts and Codex Pro currently have no five-hour window, and the weekly allowance behind each is not published. Our AI coding category lists the tools we've reviewed."}},{"@type":"Question","name":"Gemini 4 Neon vs Claude Opus 5.5 vs Codex: Coding Usage Limits","acceptedAnswer":{"@type":"Answer","text":"Gemini 4 Neon, Claude Opus 5.5 and Codex all sell coding access as an opaque allowance. We read the pricing pages to compare how each plan's limits work for a full week of coding."}},{"@type":"Question","name":"Is Grok Build (formerly Cursor) worth it in 2026?","acceptedAnswer":{"@type":"Answer","text":"Category leader for AI code editing, now Grok Build (formerly Cursor). Agent mode and Composer 2 lead the field. VS Code-only is a real limit, and Claude, GPT and Gemini cost extra."}},{"@type":"Question","name":"How much does Grok Build (formerly Cursor) cost?","acceptedAnswer":{"@type":"Answer","text":"Freemium: free tier available with paid upgrades"}},{"@type":"Question","name":"Is GitHub Copilot worth it in 2026?","acceptedAnswer":{"@type":"Answer","text":"Copilot's enterprise integration and GitHub platform depth remain unmatched. For solo developers doing intensive agentic coding, Cursor is now the stronger choice. Enterprise teams stay."}},{"@type":"Question","name":"How much does GitHub Copilot cost?","acceptedAnswer":{"@type":"Answer","text":"Paid subscription"}},{"@type":"Question","name":"Is ChatGPT worth it in 2026?","acceptedAnswer":{"@type":"Answer","text":"The best all-in-one consumer AI if breadth matters more than depth. For coding or long-form writing specialists, Claude or domain-specific tools are worth evaluating alongside it."}},{"@type":"Question","name":"How much does ChatGPT cost?","acceptedAnswer":{"@type":"Answer","text":"Freemium: free tier available with paid upgrades"}},{"@type":"Question","name":"Is Google Antigravity worth it in 2026?","acceptedAnswer":{"@type":"Answer","text":"Neon looks strong on one benchmark, but it's paid-only and Google publishes no quotas. Users on X say the Google AI Pro quota drains fast. Free tier gets Hydrogen. A good second tool, a hard sole one."}},{"@type":"Question","name":"How much does Google Antigravity cost?","acceptedAnswer":{"@type":"Answer","text":"Freemium: free tier available with paid upgrades"}},{"@type":"Question","name":"Is there a free ai coding tool?","acceptedAnswer":{"@type":"Answer","text":"Yes. Grok Build (formerly Cursor), ChatGPT, Google Antigravity offer free tiers. Check each tool's pricing page for current limits."}}]}</script><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/><link rel="preload" href="/styles.css?v=mx0fcsmi" as="style"/><link rel="stylesheet" href="/styles.css?v=mx0fcsmi"/><link rel="preconnect" href="https://www.googletagmanager.com"/><link rel="dns-prefetch" href="https://www.google-analytics.com"/><link rel="preload" href="/fonts/bricolage-grotesque-variable.woff2" as="font" type="font/woff2" crossorigin="anonymous"/><link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin="anonymous"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&amp;family=JetBrains+Mono:ital,wght@0,400..700;1,400..700&amp;display=swap"/><script async="" crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsuYmVscmVvcy5jb20k" src="https://clerk.belreos.com/npm/@clerk/clerk-js@5/dist/clerk.browser.js" type="text/javascript"></script><link rel="preconnect" href="https://clerk.belreos.com"/><script>
+(function(){
+  var p = new URLSearchParams(window.location.search);
+  if (p.get('notrack') === '1') {
+    document.cookie = 'notrack=1;path=/;max-age=31536000';
+    localStorage.setItem('exclude_analytics', 'true');
+  }
+  if (document.cookie.indexOf('notrack=1') !== -1 || localStorage.getItem('exclude_analytics')) return;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-0PSL3VK31J';
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0PSL3VK31J');
+})();
+</script></head><body style="font-family:var(--font-body);background-color:var(--bg);color:var(--ink);margin:0px;min-height:100vh"><header class="nav" id="site-nav"><div class="wrap nav-inner"><a class="brand" href="/" aria-label="Belreos home"><span class="brand-mark" id="logo-3d" aria-hidden="true" style="display:inline-block;width:100px;height:39px;line-height:39px;font-family:&#39;Bricolage Grotesque&#39;,system-ui,sans-serif;font-size:22px;font-weight:700;color:var(--ink)">Belreos</span></a><nav class="nav-links" aria-label="Primary"><span class="nav-indicator" aria-hidden="true"></span><div class="nav-item"><button class="nav-trigger" aria-haspopup="true" aria-expanded="false" data-menu="tools">Tools<svg class="chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 4.5 3 3 3-3"></path></svg></button><div class="mega" data-menu-panel="tools" role="menu" aria-label="Tools menu"><div class="mega-inner"><div class="mega-col"><span class="mega-eyebrow">By price</span><ul class="mega-list"><li><a href="/tools?price=free"><b>Free</b><span>Tools for free</span></a></li><li><a href="/tools?price=freemium"><b>Freemium</b><span>Free tier + paid</span></a></li><li><a href="/tools?price=paid"><b>Paid</b><span>Subscription required</span></a></li><li><a href="/tools?price=enterprise"><b>Enterprise</b><span>Teams &amp; orgs</span></a></li></ul></div><div class="mega-col"><span class="mega-eyebrow">By audience</span><ul class="mega-list"><li><a href="/for/writers"><b>Writers</b><span>Drafting, editing, SEO</span></a></li><li><a href="/for/designers"><b>Designers</b><span>Image, UI, brand</span></a></li><li><a href="/for/engineers"><b>Engineers</b><span>IDEs, agents, review</span></a></li><li><a href="/for/marketers"><b>Marketers</b><span>Ads, copy, analytics</span></a></li><li><a href="/for/founders"><b>Founders</b><span>Ops, research, hiring</span></a></li></ul></div></div></div></div><div class="nav-item"><button class="nav-trigger" aria-haspopup="true" aria-expanded="false" data-menu="categories">Categories<svg class="chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 4.5 3 3 3-3"></path></svg></button><div class="mega mega--grid" data-menu-panel="categories" role="menu" aria-label="Categories menu"><div class="mega-inner mega-inner--grid"><a class="mega-cat" href="/categories/ai-writing"><span class="mega-ico">✎</span><div><b>AI Writing Tools</b><span>Drafting, editing &amp; paraphrasing</span></div></a><a class="mega-cat" href="/categories/ai-art"><span class="mega-ico">◧</span><div><b>AI Art Generators</b><span>Image &amp; design</span></div></a><a class="mega-cat" href="/categories/ai-video"><span class="mega-ico">▶</span><div><b>AI Video Generators</b><span>Video creation &amp; editing</span></div></a><a class="mega-cat" href="/categories/ai-voice"><span class="mega-ico">♪</span><div><b>AI Voice Tools</b><span>Voice &amp; audio</span></div></a><a class="mega-cat" href="/categories/ai-coding"><span class="mega-ico">❬/❭</span><div><b>AI Coding Tools</b><span>IDEs, copilots</span></div></a><a class="mega-cat" href="/categories/ai-chatbot-builder"><span class="mega-ico">◈</span><div><b>AI Chatbot Builders</b><span>Chatbots &amp; assistants</span></div></a></div><div class="mega-foot"><a href="/categories">Browse all categories →</a></div></div></div><div class="nav-item"><button class="nav-trigger" aria-haspopup="true" aria-expanded="false" data-menu="journal">Journal<svg class="chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 4.5 3 3 3-3"></path></svg></button><div class="mega mega--narrow" data-menu-panel="journal" role="menu" aria-label="Journal menu"><div class="mega-inner"><div class="mega-col"><span class="mega-eyebrow">Sections</span><ul class="mega-list"><li><a href="/blog/comparisons"><b>Comparisons</b><span>Head-to-head tests</span></a></li><li><a href="/blog/reviews"><b>Reviews</b><span>Single-tool deep dives</span></a></li><li><a href="/blog/roundups"><b>Roundups</b><span>Best-of lists</span></a></li></ul></div><div class="mega-col mega-col--lead"><span class="mega-eyebrow">Latest</span><h4>The Journal</h4><p>Field reports, comparisons, and guides from the Belreos desk.</p><a class="mega-cta" href="/blog">Browse all posts →</a></div></div></div></div><a href="/about" class="nav-direct">About</a></nav><div class="nav-cta"><div data-theme-toggle="true" class="theme-toggle-host" style="position:relative"></div><div class="nav-lang-wrap" id="nav-lang-wrap" data-no-translate="true"><button class="btn btn-ghost nav-lang-btn" id="nav-lang-btn" aria-label="Switch language" aria-haspopup="true" aria-expanded="false" aria-controls="nav-lang-popover" data-lang="en"><svg class="nav-lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3c-2.5 3-4 5.5-4 9s1.5 6 4 9"></path><path d="M12 3c2.5 3 4 5.5 4 9s-1.5 6-4 9"></path><path d="M3.6 9h16.8M3.6 15h16.8"></path></svg><svg class="nav-lang-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="30 40"></circle></svg></button><div class="nav-lang-popover" id="nav-lang-popover" role="menu" aria-label="Select language"><button class="nav-lang-item" role="menuitem" data-lang="en" aria-pressed="true"><span class="nav-lang-flag">EN</span><span>English</span></button><button class="nav-lang-item" role="menuitem" data-lang="zh" aria-pressed="false"><span class="nav-lang-flag">中</span><span>中文</span></button><button class="nav-lang-item" role="menuitem" data-lang="de" aria-pressed="false"><span class="nav-lang-flag">DE</span><span>Deutsch</span></button><button class="nav-lang-item" role="menuitem" data-lang="es" aria-pressed="false"><span class="nav-lang-flag">ES</span><span>Español</span></button><button class="nav-lang-item" role="menuitem" data-lang="pt" aria-pressed="false"><span class="nav-lang-flag">PT</span><span>Português</span></button></div></div><div class="nav-search-wrap" id="nav-search-wrap" aria-hidden="true"><form class="nav-search-form" role="search" aria-label="Search AI tools" method="get" action="/tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input id="nav-search-input" type="search" name="q" placeholder="Search AI tools…" autocomplete="off" aria-label="Search AI tools"/><button type="submit" class="nav-search-submit" aria-label="Submit search"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></button></form></div><button class="btn btn-ghost" aria-label="Search tools" aria-expanded="false" aria-controls="nav-search-wrap" id="nav-search-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span class="nav-search-kbd">⌘K</span></button><button class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer"><span class="nav-burger-lines" aria-hidden="true"><span></span><span></span><span></span></span></button></div></div><div class="nav-drawer" id="nav-drawer" role="dialog" aria-modal="true" aria-label="Menu"><div class="nav-drawer-inner"><div class="nav-drawer-section"><button class="nav-drawer-acc" aria-expanded="false">Tools<span class="count">41</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"></path></svg></button><div class="nav-drawer-panel"><div class="nav-drawer-panel-inner"><ul class="nav-drawer-list"><li><a href="/tools?price=free">Free tools</a></li><li><a href="/tools?price=freemium">Freemium</a></li><li><a href="/tools?price=paid">Paid</a></li><li><a href="/for/writers">For writers</a></li><li><a href="/for/designers">For designers</a></li><li><a href="/for/engineers">For engineers</a></li><li><a href="/tools">Browse all tools <small>→</small></a></li></ul></div></div></div><div class="nav-drawer-section"><button class="nav-drawer-acc" aria-expanded="false">Categories<span class="count">14</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"></path></svg></button><div class="nav-drawer-panel"><div class="nav-drawer-panel-inner"><ul class="nav-drawer-list"><li><a href="/categories/ai-writing">AI Writing Tools</a></li><li><a href="/categories/ai-art">AI Art Generators</a></li><li><a href="/categories/ai-video">AI Video Generators</a></li><li><a href="/categories/ai-voice">AI Voice Tools</a></li><li><a href="/categories/ai-coding">AI Coding Tools</a></li><li><a href="/categories/ai-chatbot-builder">AI Chatbot Builders</a></li></ul></div></div></div><div class="nav-drawer-section"><button class="nav-drawer-acc" aria-expanded="false">Journal<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"></path></svg></button><div class="nav-drawer-panel"><div class="nav-drawer-panel-inner"><ul class="nav-drawer-list"><li><a href="/blog/comparisons">Comparisons <small>Head-to-head</small></a></li><li><a href="/blog/reviews">Reviews <small>Deep dives</small></a></li><li><a href="/blog/roundups">Roundups <small>Best-of lists</small></a></li><li><a href="/blog">All journal posts <small>→</small></a></li></ul></div></div></div><div class="nav-drawer-section"><a class="nav-drawer-acc" href="/about">About<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform:rotate(-90deg)"><path d="m6 9 6 6 6-6"></path></svg></a></div><div class="nav-drawer-foot"><form class="nav-drawer-search" role="search" aria-label="Search AI tools" method="get" action="/tools"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ink-3)" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="search" name="q" placeholder="Search 41 tools…" autocomplete="off" aria-label="Search AI tools"/></form><div class="nav-drawer-lang" id="drawer-lang-row" data-no-translate="true"><span class="nav-drawer-lang-label">Language</span><div class="nav-drawer-lang-btns"><button class="nav-drawer-lang-btn" data-lang="en" aria-label="English">EN</button><button class="nav-drawer-lang-btn" data-lang="zh" aria-label="Chinese">中</button><button class="nav-drawer-lang-btn" data-lang="de" aria-label="German">DE</button><button class="nav-drawer-lang-btn" data-lang="es" aria-label="Spanish">ES</button><button class="nav-drawer-lang-btn" data-lang="pt" aria-label="Portuguese">PT</button></div></div><div class="nav-drawer-meta"><span>Belreos</span><span>Dover, Delaware</span></div></div></div></div></header><style>
+html[data-v2] .jr-feat {
+  padding: 56px 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+html[data-v2] .jr-feat-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+html[data-v2] .jr-feat-art {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg, 16px);
+  overflow: hidden;
+  box-shadow: var(--shadow-2, 0 12px 32px rgba(0,0,0,.08));
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  text-decoration: none;
+  color: #F0EDE2;
+}
+html[data-v2] .jr-feat-art img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+html[data-v2] .jr-feat-art--img { background: var(--surface-2, #1a1a1a); }
+html[data-v2] .jr-feat-art-num {
+  position: absolute; top: 24px; left: 24px; z-index: 2;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 12px; letter-spacing: .14em;
+  color: rgba(240,237,226,.85); font-weight: 600; text-transform: uppercase;
+}
+html[data-v2] .jr-feat-art-title {
+  position: absolute; inset: auto 24px 24px 24px; z-index: 2;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 400; font-style: italic;
+  color: #F0EDE2; line-height: 1.15; letter-spacing: -.015em;
+  text-shadow: 0 2px 12px rgba(0,0,0,.35);
+}
+html[data-v2] .jr-feat-meta {
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px; letter-spacing: .1em;
+  color: var(--ink-3); text-transform: uppercase; font-weight: 600;
+  margin-bottom: 16px;
+}
+html[data-v2] .jr-feat-meta .pill {
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--primary); color: #F0EDE2;
+}
+html[data-v2] .jr-feat-h {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 400; letter-spacing: -.028em; line-height: 1.05;
+  margin: 0 0 18px; color: var(--ink);
+}
+html[data-v2] .jr-feat-h em { font-style: italic; color: var(--primary); font-weight: 400; }
+html[data-v2] .jr-feat-d {
+  font-family: var(--font-body);
+  font-size: 18px; line-height: 1.55;
+  color: var(--ink-2); max-width: 54ch;
+  margin: 0 0 22px;
+}
+html[data-v2] .jr-feat-cta {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 14px; font-weight: 500;
+  color: var(--primary); text-decoration: none;
+}
+html[data-v2] .jr-feat-cta:hover { text-decoration: underline; text-underline-offset: 4px; }
+html[data-v2] .jr-feat-byline {
+  display: flex; gap: 14px; align-items: center;
+  padding: 16px 0; border-top: 1px solid var(--line);
+}
+html[data-v2] .jr-feat-byline-avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary, #2D6A4F), var(--accent, #E9B279));
+  display: grid; place-items: center;
+  font-family: var(--font-display); font-size: 15px; font-weight: 500;
+  color: #F0EDE2; flex-shrink: 0;
+}
+html[data-v2] .jr-feat-byline-meta { display: flex; flex-direction: column; gap: 2px; }
+html[data-v2] .jr-feat-byline-name { font-weight: 500; color: var(--ink); font-size: 14px; }
+html[data-v2] .jr-feat-byline-sub {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--ink-3); letter-spacing: .04em;
+}
+html[data-v2] .jr-feat-byline .jr-feat-cta { margin-left: auto; }
+
+html[data-v2] .bp-grid {
+  max-width: var(--maxw); margin: 0 auto;
+  padding: 40px 24px 72px;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 220px;
+  gap: 48px;
+  align-items: start;
+}
+html[data-v2] .bp-rail-l, html[data-v2] .bp-rail-r {
+  position: sticky; top: 90px;
+  font-family: var(--font-body);
+}
+html[data-v2] .bp-rail-label {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px; letter-spacing: .14em;
+  color: var(--ink-3); text-transform: uppercase;
+  font-weight: 600; margin-bottom: 14px;
+}
+html[data-v2] .bp-toc { display: flex; flex-direction: column; gap: 2px; }
+html[data-v2] .bp-toc a {
+  display: block; padding: 6px 0 6px 12px;
+  font-size: 13px; line-height: 1.4;
+  color: var(--ink-2); text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: color .15s ease, border-color .15s ease;
+}
+html[data-v2] .bp-toc a:hover { color: var(--ink); border-left-color: var(--ink-3); }
+html[data-v2] .bp-toc a.lvl-3 { padding-left: 24px; font-size: 12px; color: var(--ink-3); }
+html[data-v2] .bp-share { display: flex; flex-direction: column; gap: 8px; }
+html[data-v2] .bp-share-btn {
+  display: flex; gap: 10px; align-items: center;
+  padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink-2);
+  font-family: inherit; font-size: 13px;
+  text-decoration: none; cursor: pointer;
+  transition: border-color .15s ease, color .15s ease, background .15s ease;
+}
+html[data-v2] .bp-share-btn:hover {
+  border-color: var(--ink-3); color: var(--ink); background: var(--surface-hover);
+}
+html[data-v2] .bp-share-count {
+  margin-top: 16px; padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: center;
+}
+html[data-v2] .bp-share-count .n {
+  font-family: var(--font-display);
+  font-size: 26px; font-weight: 500; color: var(--ink); line-height: 1;
+}
+html[data-v2] .bp-share-count .l {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px; color: var(--ink-3);
+  letter-spacing: .12em; text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* Journal masthead (blog index) */
+html[data-v2] .jr-masthead {
+  padding: 64px 0 40px;
+  border-bottom: 2px solid var(--ink);
+  position: relative;
+  margin-bottom: 32px;
+}
+html[data-v2] .jr-masthead-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  flex-wrap: wrap; gap: 8px 16px;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 11px; letter-spacing: .14em;
+  color: var(--ink-3); text-transform: uppercase; font-weight: 600;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+html[data-v2] .jr-masthead-row b { color: var(--ink); font-weight: 600; }
+html[data-v2] .jr-masthead-h {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 9vw, 120px);
+  font-weight: 400; letter-spacing: -0.045em;
+  line-height: 0.92;
+  margin: 0 0 24px;
+  color: var(--ink);
+}
+html[data-v2] .jr-masthead-h em { font-style: italic; color: var(--primary); font-weight: 400; }
+html[data-v2] .jr-masthead-d {
+  display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+html[data-v2] .jr-masthead-d p {
+  font-family: var(--font-body);
+  font-size: 20px; line-height: 1.5; color: var(--ink-2);
+  max-width: 58ch; margin: 0;
+}
+html[data-v2] .jr-masthead-d p em { font-style: italic; color: var(--primary); }
+html[data-v2] .jr-masthead-meta {
+  display: flex; flex-direction: column; gap: 8px;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; letter-spacing: .04em;
+  color: var(--ink-3);
+}
+html[data-v2] .jr-masthead-meta div {
+  display: flex; justify-content: space-between; gap: 24px;
+  border-bottom: 1px dashed var(--line); padding-bottom: 6px;
+}
+html[data-v2] .jr-masthead-meta b { color: var(--ink); font-weight: 500; }
+
+/* Blog post reading progress bar */
+html[data-v2] .bp-progress {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 3px; z-index: 80; pointer-events: none;
+}
+html[data-v2] .bp-progress-fill {
+  height: 100%; background: var(--accent);
+  width: 0%; transition: width 0.05s linear; transform-origin: left;
+}
+
+@media (max-width: 1100px) {
+  html[data-v2] .bp-grid { grid-template-columns: 200px minmax(0, 1fr); gap: 32px; }
+  html[data-v2] .bp-rail-r { display: none; }
+}
+@media (max-width: 980px) {
+  html[data-v2] .jr-masthead-d { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 720px) {
+  html[data-v2] .jr-masthead { padding: 36px 0 24px; }
+  html[data-v2] .jr-masthead-row { font-size: 10px; padding-bottom: 10px; margin-bottom: 18px; }
+  html[data-v2] .jr-masthead-h { font-size: clamp(44px, 13vw, 72px); margin-bottom: 18px; }
+  html[data-v2] .jr-masthead-d { padding-top: 16px; gap: 20px; }
+  html[data-v2] .jr-masthead-d p { font-size: 17px; line-height: 1.5; }
+  html[data-v2] .jr-masthead-meta { font-size: 11px; gap: 6px; }
+  html[data-v2] .jr-masthead-meta div { gap: 12px; padding-bottom: 5px; }
+}
+@media (max-width: 960px) {
+  html[data-v2] .jr-feat-grid { grid-template-columns: 1fr; gap: 28px; }
+  html[data-v2] .bp-grid { grid-template-columns: 1fr; gap: 24px; padding: 28px 24px 56px; }
+  html[data-v2] .bp-rail-l {
+    position: static;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  html[data-v2] .bp-rail-l > details > summary {
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-mono, monospace);
+    font-size: 11px; letter-spacing: .14em;
+    color: var(--ink-3); text-transform: uppercase; font-weight: 600;
+    padding: 8px 0;
+  }
+  html[data-v2] .bp-rail-l > details > summary::-webkit-details-marker { display: none; }
+  html[data-v2] .bp-rail-l > details[open] > summary { margin-bottom: 10px; }
+  html[data-v2] .bp-rail-r { display: none; }
+}
+
+/* Category filter pills */
+html[data-v2] .jr-cats {
+  padding-block: 24px;
+  border-bottom: 1px solid var(--line);
+  display: flex; gap: 6px; flex-wrap: wrap;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  margin-bottom: 40px;
+}
+html[data-v2] .jr-cat {
+  padding: 8px 16px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface);
+  font-size: 13px; color: var(--ink-2);
+  white-space: nowrap; text-decoration: none;
+  display: inline-flex; gap: 8px; align-items: center;
+  transition: border-color .15s, color .15s;
+}
+html[data-v2] .jr-cat:hover { border-color: var(--ink-3); color: var(--ink); }
+html[data-v2] .jr-cat.active { background: var(--ink); color: #F0EDE2; border-color: var(--ink); }
+html[data-v2] .jr-cat-count {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px; color: var(--ink-3);
+  padding: 1px 5px; background: var(--surface-hover);
+  border-radius: 4px; letter-spacing: 0;
+}
+html[data-v2] .jr-cat.active .jr-cat-count { background: rgba(240,237,226,.15); color: #F0EDE2; }
+
+/* Post grid */
+html[data-v2] .jr-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+  margin-bottom: 0;
+}
+html[data-v2] .jr-post {
+  display: flex; flex-direction: column; gap: 14px;
+  text-decoration: none; color: inherit;
+  transition: transform .2s ease;
+}
+html[data-v2] .jr-post:hover { transform: translateY(-3px); }
+html[data-v2] .jr-post:hover .jr-post-h { color: var(--primary); }
+html[data-v2] .jr-post-art {
+  aspect-ratio: 4/3; border-radius: 12px;
+  overflow: hidden; position: relative;
+  border: 1px solid var(--line);
+}
+html[data-v2] .jr-post-art::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.06) 0 2px, transparent 2px 12px);
+}
+html[data-v2] .jr-post-art--img { background: var(--surface-2, #1a1a1a); }
+html[data-v2] .jr-post-art--img::before { display: none; }
+html[data-v2] .jr-post-art--img .jr-post-art-glyph { display: none; }
+html[data-v2] .jr-post-art img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+html[data-v2] .jr-post-art-glyph {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-family: var(--font-display);
+  font-size: clamp(48px, 8vw, 90px);
+  font-weight: 400; font-style: italic;
+  color: rgba(240,237,226,.18);
+  letter-spacing: -0.03em; z-index: 1;
+}
+html[data-v2] .jr-post-art-type {
+  position: absolute; top: 12px; left: 12px; z-index: 2;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px; letter-spacing: .14em;
+  text-transform: uppercase; font-weight: 600;
+  padding: 4px 10px; border-radius: 4px;
+  background: rgba(15,28,22,.85); color: #F0EDE2;
+  backdrop-filter: blur(6px);
+}
+html[data-v2] .jr-post-art-num {
+  position: absolute; bottom: 12px; right: 14px; z-index: 2;
+  font-family: var(--font-display);
+  font-size: 11px; color: rgba(240,237,226,.5);
+  letter-spacing: .1em;
+}
+html[data-v2] .jr-post-art-num::before { content: '№'; padding-right: 2px; }
+html[data-v2] .jr-post-meta {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px; letter-spacing: .08em;
+  color: var(--ink-3); text-transform: uppercase;
+}
+html[data-v2] .jr-post-meta .cat { color: var(--accent); font-weight: 600; }
+html[data-v2] .jr-post-meta .sep { color: var(--line-strong); }
+html[data-v2] .jr-post-h {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 500;
+  line-height: 1.2; letter-spacing: -0.015em;
+  color: var(--ink); margin: 0;
+  transition: color .2s ease;
+}
+html[data-v2] .jr-post-dek {
+  font-size: 14px; color: var(--ink-2); line-height: 1.55; margin: 0;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+html[data-v2] .jr-empty {
+  font-family: var(--font-body); color: var(--ink-2);
+  text-align: center; padding: 64px 0;
+}
+
+/* Newsletter subscribe strip */
+html[data-v2] .jr-newsletter {
+  margin: 56px 0 0; padding: 48px;
+  background: #1B2A22; color: #F0EDE2;
+  border-radius: var(--radius-lg, 16px);
+  display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center;
+  position: relative; overflow: hidden;
+}
+html[data-v2] .jr-newsletter::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(50% 80% at 100% 0%, rgba(233,178,121,.12), transparent 60%),
+    radial-gradient(40% 70% at 0% 100%, rgba(135,169,107,.1), transparent 60%);
+  pointer-events: none;
+}
+html[data-v2] .jr-newsletter > * { position: relative; z-index: 1; }
+html[data-v2] .jr-newsletter-eyebrow {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px; letter-spacing: .14em;
+  color: #E9B279; text-transform: uppercase; font-weight: 600;
+  margin-bottom: 10px;
+}
+html[data-v2] .jr-newsletter h3 {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 400; letter-spacing: -0.02em; line-height: 1.1;
+  margin: 0 0 10px; color: #F0EDE2;
+}
+html[data-v2] .jr-newsletter h3 em { font-style: italic; color: #E9B279; font-weight: 400; }
+html[data-v2] .jr-newsletter p {
+  color: rgba(240,237,226,.7); max-width: 52ch; font-size: 15px; line-height: 1.55; margin: 0;
+}
+html[data-v2] .jr-newsletter-form {
+  display: flex; gap: 8px;
+  background: rgba(240,237,226,.08);
+  padding: 6px; border-radius: 999px;
+  border: 1px solid rgba(240,237,226,.15);
+}
+html[data-v2] .jr-newsletter-form input {
+  padding: 10px 18px; width: 260px; background: transparent;
+  border: 0; outline: 0; color: #F0EDE2;
+  font-family: inherit; font-size: 14px;
+}
+html[data-v2] .jr-newsletter-form input::placeholder { color: rgba(240,237,226,.45); }
+html[data-v2] .jr-newsletter-form button {
+  padding: 10px 20px; border-radius: 999px;
+  background: var(--accent); color: #F0EDE2; border: 0;
+  font-family: inherit; font-size: 14px; font-weight: 500;
+  cursor: pointer; white-space: nowrap;
+}
+
+/* Pagination */
+html[data-v2] .jr-pagination {
+  margin-top: 48px;
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 24px; border-top: 1px solid var(--line);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; color: var(--ink-3);
+}
+html[data-v2] .jr-pagination .next {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 20px; border: 1px solid var(--ink); border-radius: 999px;
+  background: var(--ink); color: #F0EDE2;
+  font-family: inherit; font-size: 14px; font-weight: 500;
+  text-decoration: none;
+}
+html[data-v2] .jr-pagination .next:hover { background: var(--primary); border-color: var(--primary); }
+
+@media (max-width: 980px) {
+  html[data-v2] .jr-grid { grid-template-columns: repeat(2, 1fr); }
+  html[data-v2] .jr-newsletter { grid-template-columns: 1fr; }
+  html[data-v2] .jr-newsletter-form input { width: 100%; }
+  html[data-v2] .jr-newsletter-form { flex-wrap: wrap; border-radius: 14px; }
+}
+@media (max-width: 600px) {
+  html[data-v2] main { padding-inline: 0 !important; }
+  html[data-v2] .jr-cats { flex-wrap: nowrap; overflow-x: auto; }
+  html[data-v2] .jr-cats::-webkit-scrollbar { display: none; }
+  html[data-v2] .jr-cat { flex-shrink: 0; }
+  html[data-v2] .jr-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  html[data-v2] .jr-post { min-width: 0; }
+  html[data-v2] .jr-post-h { font-size: 18px; }
+  html[data-v2] .jr-post-dek { display: none; }
+  html[data-v2] .jr-newsletter { padding: 32px 22px; border-radius: 14px; }
+  html[data-v2] .jr-pagination { flex-direction: column; gap: 12px; align-items: flex-start; margin-top: 32px; }
+  html[data-v2] .jr-pagination .next { width: 100%; justify-content: center; }
+}
+/* ── Blog post editorial template ─────────────────────────────────────────── */
+
+/* Hero */
+html[data-v2] .bp-hero { padding-block: 56px 40px; border-bottom: 1px solid var(--line); }
+html[data-v2] .bp-crumbs {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 11px; letter-spacing: .1em; color: var(--ink-3);
+  text-transform: uppercase; margin-bottom: 32px;
+}
+html[data-v2] .bp-crumbs a { color: var(--ink-3); text-decoration: none; }
+html[data-v2] .bp-crumbs a:hover { color: var(--accent); }
+html[data-v2] .bp-crumb-sep { color: var(--line-strong, #CFCDC2); }
+html[data-v2] .bp-eyebrow {
+  display: flex; gap: 12px; align-items: center;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 11px; letter-spacing: .12em; color: var(--ink-3);
+  text-transform: uppercase; margin-bottom: 18px;
+}
+html[data-v2] .bp-eyebrow-cat {
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--primary); color: #F0EDE2; font-weight: 600;
+}
+html[data-v2] .bp-h1 {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: clamp(40px, 6vw, 72px); font-weight: 400; letter-spacing: -0.03em;
+  line-height: 1.05; max-width: 22ch; margin: 0 0 20px; color: var(--ink);
+}
+html[data-v2] .bp-dek {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: clamp(18px, 2vw, 22px); font-weight: 400; font-style: italic;
+  color: var(--ink-2); max-width: 60ch; line-height: 1.5; margin-bottom: 28px;
+}
+
+/* Byline */
+html[data-v2] .bp-byline {
+  display: flex; align-items: center; gap: 16px;
+  padding: 20px 0; border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line); flex-wrap: wrap;
+}
+html[data-v2] .bp-byline-avatar {
+  width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: grid; place-items: center;
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: 17px; font-weight: 500; color: #F0EDE2;
+}
+html[data-v2] .bp-byline-name { font-weight: 500; color: var(--ink); font-size: 15px; }
+html[data-v2] .bp-byline-role {
+  font-family: var(--font-mono, monospace); font-size: 11px;
+  color: var(--ink-3); letter-spacing: .04em;
+}
+html[data-v2] .bp-byline-meta {
+  margin-left: auto; display: flex; gap: 20px;
+  font-family: var(--font-mono, monospace); font-size: 11px;
+  color: var(--ink-3); letter-spacing: .08em; text-transform: uppercase;
+}
+html[data-v2] .bp-byline-meta b { color: var(--ink); font-weight: 500; }
+
+/* Hero art block — gradient with optional image overlay */
+html[data-v2] .bp-hero-art {
+  margin: 32px 0 0; aspect-ratio: 16 / 7;
+  border-radius: var(--radius-lg, 20px);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2, #2D6A4F) 40%, #3A4432 100%);
+  position: relative; overflow: hidden;
+  box-shadow: var(--shadow-2, 0 12px 32px rgba(0,0,0,.08));
+}
+html[data-v2] .bp-hero-art::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(50% 80% at 80% 20%, rgba(233,178,121,.22), transparent 60%),
+    radial-gradient(40% 60% at 10% 100%, rgba(135,169,107,.15), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px 8px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 14px);
+}
+html[data-v2] .bp-hero-art-caption {
+  position: absolute; bottom: 20px; left: 24px; right: 24px;
+  display: flex; justify-content: space-between;
+  font-family: var(--font-mono, monospace); font-size: 11px; letter-spacing: .12em;
+  color: rgba(240,237,226,.65); text-transform: uppercase; z-index: 1;
+}
+
+/* Article body — drop cap, blockquote (pull quote), h2 section counter */
+html[data-v2] article.bp-body {
+  font-family: var(--font-display, 'Fraunces', ui-serif, Georgia, serif);
+  font-size: 20px; line-height: 1.65; color: var(--ink); counter-reset: section;
+}
+html[data-v2] article.bp-body p { margin-bottom: 22px; }
+html[data-v2] article.bp-body > p:first-of-type::first-letter {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: 80px; font-weight: 400; float: left;
+  line-height: 0.85; padding: 10px 14px 0 0; color: var(--primary);
+}
+html[data-v2] article.bp-body h2 {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: clamp(26px, 3vw, 34px); font-weight: 500; letter-spacing: -0.025em;
+  margin: 52px 0 16px; line-height: 1.15; position: relative;
+  padding-top: 26px; border-top: 1px solid var(--line);
+}
+html[data-v2] article.bp-body h2::before {
+  content: 'S ' counter(section, decimal-leading-zero); counter-increment: section;
+  position: absolute; top: 8px; left: 0;
+  font-family: var(--font-mono, monospace); font-size: 10.5px; letter-spacing: .12em;
+  color: var(--accent); text-transform: uppercase; font-weight: 600;
+}
+html[data-v2] article.bp-body h3 {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: 22px; font-weight: 500; margin: 36px 0 12px;
+}
+html[data-v2] article.bp-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+html[data-v2] article.bp-body a:hover { text-decoration-thickness: 2px; }
+html[data-v2] article.bp-body strong { color: var(--ink); font-weight: 600; }
+html[data-v2] article.bp-body blockquote {
+  margin: 32px -20px; padding: 22px 32px;
+  border-left: 4px solid var(--accent);
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: 24px; font-style: italic; color: var(--ink); line-height: 1.35;
+}
+html[data-v2] article.bp-body blockquote cite {
+  display: block; margin-top: 14px;
+  font-family: var(--font-body, 'Inter', sans-serif); font-size: 12px;
+  color: var(--ink-3); text-transform: uppercase;
+  letter-spacing: .1em; font-weight: 600; font-style: normal;
+}
+/*
+  Big-number stat block opt-in markup in post content:
+  <aside class="bp-stat">
+    <div class="bp-stat-n">23<small>/</small></div>
+    <div class="bp-stat-l">Your caption here</div>
+  </aside>
+*/
+html[data-v2] article.bp-body aside.bp-stat {
+  margin: 40px 0; padding: 32px;
+  background: var(--ink); color: #F0EDE2;
+  border-radius: var(--radius-lg, 20px);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center;
+  position: relative; overflow: hidden;
+}
+html[data-v2] article.bp-body aside.bp-stat::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(60% 80% at 100% 0%, rgba(233,178,121,.14), transparent 60%);
+}
+html[data-v2] article.bp-body aside.bp-stat > * { position: relative; z-index: 1; }
+html[data-v2] article.bp-body aside.bp-stat .bp-stat-n {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: clamp(56px, 8vw, 96px); font-weight: 500;
+  line-height: 0.92; letter-spacing: -0.04em; color: #E9B279;
+}
+html[data-v2] article.bp-body aside.bp-stat .bp-stat-n small {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 22px; font-weight: 500; color: rgba(240,237,226,.5);
+}
+html[data-v2] article.bp-body aside.bp-stat .bp-stat-l {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: 18px; font-style: italic; color: rgba(240,237,226,.75); line-height: 1.4;
+}
+
+/* ── Blog post tables ───────────────────────────────────────────────────────
+   Markdown tables inside article.bp-body get no styling by default.
+   Use display:block + overflow-x:auto on the table itself — no wrapper
+   element needed, works with sanitised HTML that cannot carry extra divs.
+   On wide viewports: comfortable full-width reading table.
+   On narrow/mobile:  horizontal scroll within the article column;
+   a thin scrollbar + right-fade cue (::after pseudo on the parent) signals
+   scrollability without hiding columns or collapsing to stacked cards,
+   which breaks multi-column comparison tables like the verdict table.
+*/
+html[data-v2] article.bp-body table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong, #CFCDC2) transparent;
+  border-collapse: collapse;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 32px 0 40px;
+  border-radius: 10px;
+  /* outer border ring — collapse hides individual cell borders at edges */
+  box-shadow: 0 0 0 1px var(--line);
+}
+html[data-v2] article.bp-body table::-webkit-scrollbar {
+  height: 4px;
+}
+html[data-v2] article.bp-body table::-webkit-scrollbar-track {
+  background: transparent;
+}
+html[data-v2] article.bp-body table::-webkit-scrollbar-thumb {
+  background: var(--line-strong, #CFCDC2);
+  border-radius: 999px;
+}
+html[data-v2] article.bp-body thead tr {
+  background: var(--surface, #F6F3EB);
+  border-bottom: 2px solid var(--line-strong, #CFCDC2);
+}
+html[data-v2] article.bp-body thead tr:first-child th:first-child {
+  border-top-left-radius: 10px;
+}
+html[data-v2] article.bp-body thead tr:first-child th:last-child {
+  border-top-right-radius: 10px;
+}
+html[data-v2] article.bp-body th {
+  padding: 13px 18px;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  text-align: left;
+  white-space: nowrap;
+}
+html[data-v2] article.bp-body td {
+  padding: 12px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+/* Zebra striping — every even body row gets a faint tint */
+html[data-v2] article.bp-body tbody tr:nth-child(even) {
+  background: var(--surface-hover, rgba(0,0,0,.025));
+}
+html[data-v2] article.bp-body tbody tr:last-child td {
+  border-bottom: none;
+}
+html[data-v2] article.bp-body tbody tr:hover {
+  background: var(--surface, #F6F3EB);
+  transition: background .12s ease;
+}
+/* First column — tool/item name — slightly bolder for scannability */
+html[data-v2] article.bp-body td:first-child {
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+/* Accommodate dark theme */
+[data-theme="dark"] html[data-v2] article.bp-body thead tr,
+html[data-v2][data-theme="dark"] article.bp-body thead tr {
+  background: var(--surface, rgba(255,255,255,.04));
+}
+[data-theme="dark"] html[data-v2] article.bp-body tbody tr:hover,
+html[data-v2][data-theme="dark"] article.bp-body tbody tr:hover {
+  background: var(--surface-hover, rgba(255,255,255,.07));
+}
+@media (max-width: 720px) {
+  html[data-v2] article.bp-body table {
+    font-size: 14px;
+  }
+  html[data-v2] article.bp-body th {
+    padding: 10px 14px;
+    font-size: 10px;
+  }
+  html[data-v2] article.bp-body td {
+    padding: 10px 14px;
+  }
+}
+
+/* ── Blog post <pre> blocks (AI prompts, etc.) ──────────────────────────────
+   Bare <pre> from markdown (no <code> child, no class) defaults to
+   white-space:pre + overflow-x:visible with zero box styling, which blows
+   out the whole page's horizontal scrollWidth, not just the block. This
+   content is prose meant to be read/copied on a phone (e.g. AI image
+   prompts), not code — wrap instead of scrolling. Box styling reuses the
+   existing .prose/.blog-prose pre treatment (surface bg, padding, radius)
+   so it matches the rest of the site rather than inventing a new look. */
+html[data-v2] article.bp-body pre {
+  background: var(--surface-hover);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg, 12px);
+  padding: 20px;
+  margin: 24px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 14px;
+  line-height: 1.6;
+}
+html[data-v2] article.bp-body pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  white-space: inherit;
+  overflow-wrap: inherit;
+}
+
+/* Tag chips */
+html[data-v2] .bp-end { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); }
+html[data-v2] .bp-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+html[data-v2] .bp-tag {
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--surface-hover); border: 1px solid var(--line);
+  font-size: 12px; color: var(--ink-2); text-decoration: none;
+  font-family: var(--font-body, 'Inter', sans-serif);
+}
+html[data-v2] .bp-tag:hover { border-color: var(--ink-3); color: var(--ink); }
+
+/* Author box */
+html[data-v2] .bp-author {
+  margin: 40px 0 0; padding: 24px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 16px;
+  display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center;
+}
+html[data-v2] .bp-author-avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: grid; place-items: center;
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: 20px; font-weight: 500; color: #F0EDE2;
+}
+html[data-v2] .bp-author-name {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: 20px; font-weight: 500; margin-bottom: 2px; color: var(--ink);
+}
+html[data-v2] .bp-author-role {
+  font-family: var(--font-mono, monospace); font-size: 11px;
+  color: var(--ink-3); letter-spacing: .04em; margin-bottom: 10px;
+}
+html[data-v2] .bp-author-bio {
+  font-size: 14px; color: var(--ink-2); line-height: 1.6; margin-bottom: 12px;
+}
+html[data-v2] .bp-author-links { display: flex; gap: 12px; font-size: 13px; }
+html[data-v2] .bp-author-links a { color: var(--accent); font-weight: 500; text-decoration: none; }
+html[data-v2] .bp-author-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* More from author row */
+html[data-v2] .bp-more { padding: 52px 0 80px; background: var(--surface-hover); border-top: 1px solid var(--line); }
+html[data-v2] .bp-more-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 28px; flex-wrap: wrap; gap: 8px;
+}
+html[data-v2] .bp-more-h {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin: 0; color: var(--ink);
+}
+html[data-v2] .bp-more-h em { font-style: italic; color: var(--primary); font-weight: 400; }
+html[data-v2] .bp-more-all {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 14px; color: var(--accent); text-decoration: none; font-weight: 500;
+}
+html[data-v2] .bp-more-all:hover { text-decoration: underline; text-underline-offset: 3px; }
+html[data-v2] .bp-more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+html[data-v2] .bp-mcard {
+  display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit;
+  padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+html[data-v2] .bp-mcard:hover { transform: translateY(-2px); box-shadow: var(--shadow-2, 0 8px 24px rgba(0,0,0,.07)); }
+html[data-v2] .bp-mcard-eyebrow {
+  font-family: var(--font-mono, monospace); font-size: 10.5px; letter-spacing: .12em;
+  color: var(--accent); text-transform: uppercase; font-weight: 600;
+}
+html[data-v2] .bp-mcard h3 {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: 19px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em;
+  color: var(--ink); margin: 0;
+}
+html[data-v2] .bp-mcard p { font-size: 13.5px; color: var(--ink-2); line-height: 1.55; margin: 0; }
+html[data-v2] .bp-mcard-meta {
+  margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line);
+  font-size: 12px; color: var(--ink-3); font-family: var(--font-mono, monospace); letter-spacing: .06em;
+}
+
+@media (max-width: 860px) {
+  html[data-v2] .bp-byline-meta { display: none; }
+  html[data-v2] .bp-more-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  html[data-v2] .bp-hero { padding-block: 28px 20px; }
+  html[data-v2] .bp-h1 { font-size: clamp(32px, 8vw, 44px); }
+  html[data-v2] .bp-dek { font-size: 17px; }
+  html[data-v2] .bp-hero-art { aspect-ratio: 4 / 3; border-radius: 10px; }
+  html[data-v2] article.bp-body { font-size: 17px; }
+  html[data-v2] article.bp-body > p:first-of-type::first-letter { font-size: 52px; }
+  html[data-v2] article.bp-body blockquote { font-size: 20px; margin: 22px 0; padding: 18px 20px; }
+  html[data-v2] article.bp-body aside.bp-stat { grid-template-columns: 1fr; padding: 22px; }
+  html[data-v2] article.bp-body aside.bp-stat .bp-stat-n { font-size: 48px; }
+  html[data-v2] .bp-more { padding: 40px 0 56px; }
+}
+/* Mobile grid collapse — single column below 900px.
+   Placed last in the cascade to override the 1100px two-column intermediate rule.
+   Covers both 768px (tablet) and 390px (phone) per HUD audit findings. */
+@media (max-width: 899px) {
+  html[data-v2] .bp-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px;
+    padding: 28px 16px 56px;
+  }
+  html[data-v2] .bp-rail-l {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  html[data-v2] .bp-rail-r {
+    display: block;
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    margin-top: 8px;
+  }
+  html[data-v2] .bp-rail-l > details > summary {
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-mono, monospace);
+    font-size: 11px; letter-spacing: .14em;
+    color: var(--ink-3); text-transform: uppercase; font-weight: 600;
+    padding: 8px 0;
+  }
+  html[data-v2] .bp-rail-l > details > summary::-webkit-details-marker { display: none; }
+  html[data-v2] .bp-rail-l > details[open] > summary { margin-bottom: 10px; }
+  /* Grid blowout fix: items default to min-width:auto which prevents shrinking
+     below their min-content size. Setting min-width:0 lets the 1fr column
+     actually resolve to the container width (375px) instead of content width. */
+  html[data-v2] .bp-grid > * { min-width: 0; }
+  /* Wide comparison tables scroll inside the column rather than expanding it.
+     display:block turns the table into a scrollable block box; mobile-only so
+     desktop table layout (which uses table display) is untouched. */
+  html[data-v2] .bp-body table { display: block; width: 100%; overflow-x: auto; }
+  /* Issue A — remove double horizontal padding on mobile.
+     globals.css sets .bp-body { padding: 32px 16px 56px } at ≤768px which
+     stacks with .bp-grid's 16px sides → ~32px each side on a 390px screen.
+     Zero the body's horizontal padding here; .bp-grid provides the outer gutter. */
+  html[data-v2] article.bp-body { padding-left: 0; padding-right: 0; }
+}
+
+/* Issue B — list indentation (global, not mobile-only).
+   Tailwind v4 preflight resets ul/ol to padding:0; margin:0; list-style:none.
+   No custom bp-body list rules exist anywhere, so lists throughout the article
+   have no indent — outside markers are clipped and wrapped lines bleed flush-left.
+   Restoring padding-left and list-style fixes this at all widths; desktop is
+   unaffected because the fix is additive (no existing desktop list rule to conflict with). */
+html[data-v2] article.bp-body ul,
+html[data-v2] article.bp-body ol {
+  padding-left: 1.25em;
+  margin-bottom: 22px;
+  list-style-position: outside;
+}
+html[data-v2] article.bp-body ul { list-style-type: disc; }
+html[data-v2] article.bp-body ol { list-style-type: decimal; }
+html[data-v2] article.bp-body li { margin-bottom: 6px; line-height: 1.6; }
+/* Prevent long tokens / URLs from forcing column overflow on narrow screens */
+html[data-v2] article.bp-body p,
+html[data-v2] article.bp-body li { overflow-wrap: break-word; }
+
+</style><div class="bp-progress" aria-hidden="true"><div class="bp-progress-fill"></div></div><script>(function(){if(document.documentElement.dataset.v2!=='true')return;var fill=document.querySelector('.bp-progress-fill');var article=document.querySelector('article.bp-body');if(!fill||!article)return;function update(){var rect=article.getBoundingClientRect();var scrolled=Math.max(0,-rect.top);var total=Math.max(1,article.offsetHeight-window.innerHeight);var pct=Math.min(100,(scrolled/total)*100);fill.style.width=pct+'%';}update();window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);})();</script><main><header class="bp-hero"><div class="wrap"><nav class="bp-crumbs"><a href="/">Home</a><span class="bp-crumb-sep">/</span><a href="/blog">Journal</a><span class="bp-crumb-sep">/</span><span>comparison</span></nav><div class="bp-eyebrow"><span class="bp-eyebrow-cat">comparison</span><span>· 10 min read</span></div><h1 class="bp-h1">Gemini 4 Neon vs Claude Opus 5.5 vs Codex: Coding Usage Limits</h1><p class="bp-dek">Gemini 4 Neon, Claude Opus 5.5 and Codex all sell coding access as an opaque allowance. We read the pricing pages to compare how each plan&#39;s limits work for a full week of coding.</p><div class="bp-byline"><span class="bp-byline-avatar">BE</span><div><div class="bp-byline-name">Belreos Editorial</div><div class="bp-byline-role">Content Team · Belreos</div></div><div class="bp-byline-meta"><span><b>Nov 27, 2026</b></span><span><b>10</b> min</span><span><b>2,100</b> words</span></div></div><div class="bp-hero-art" aria-hidden="true"><img src="/images/blog/gemini-neon-vs-claude-opus-vs-codex-usage-limits-hero.webp?v=0cfa667b" alt="Gemini 4 Neon vs Claude Opus 5.5 vs Codex: Coding Usage Limits" loading="eager" decoding="async" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;border-radius:inherit"/><div class="bp-hero-art-caption"><span>comparison · Nov 27, 2026</span><span>Belreos Journal</span></div></div></div></header><div class="bp-grid"><aside class="bp-rail-l"><div class="bp-rail-label" style="display:none">On this page</div><details open=""><summary>On this page</summary><nav class="bp-toc"><a href="#the-short-answer" class="lvl-2">The short answer</a><a href="#why-the-plan-price-tells-you-little" class="lvl-2">Why the plan price tells you little</a><a href="#gemini-4-neon-in-antigravity" class="lvl-2">Gemini 4 Neon in Antigravity</a><a href="#claude-code-and-opus-55" class="lvl-2">Claude Code and Opus 5.5</a><a href="#openai-codex-and-the-december-merge" class="lvl-2">OpenAI Codex and the December merge</a><a href="#cursor-sits-inside-the-x-subscription" class="lvl-2">Cursor sits inside the X subscription</a><a href="#the-plans-side-by-side" class="lvl-2">The plans side by side</a><a href="#what-a-working-day-looks-like-on-each" class="lvl-2">What a working day looks like on each</a><a href="#how-we-researched-limits" class="lvl-2">How we researched / limits</a><a href="#faq" class="lvl-2">FAQ</a><a href="#what-are-the-usage-limits-on-claude-code-codex-and-gemini-4-neon" class="lvl-3">What are the usage limits on Claude Code, Codex and Gemini 4 Neon?</a><a href="#how-much-does-claude-code-cost" class="lvl-3">How much does Claude Code cost?</a><a href="#is-codex-limited-the-same-way-as-chatgpt" class="lvl-3">Is Codex limited the same way as ChatGPT?</a><a href="#can-i-use-gemini-4-neon-for-free" class="lvl-3">Can I use Gemini 4 Neon for free?</a><a href="#is-cursors-price-all-inclusive" class="lvl-3">Is Cursor&#39;s price all-inclusive?</a><a href="#what-is-the-best-coding-ai-for-heavy-daily-use" class="lvl-3">What is the best coding AI for heavy daily use?</a></nav></details><style>@media (min-width: 961px) {
+                  html[data-v2] .bp-rail-l > details > summary { display: none; }
+                  html[data-v2] .bp-rail-l > .bp-rail-label { display: block !important; }
+                  html[data-v2] .bp-rail-l > details { display: contents; }
+                }</style></aside><article class="bp-body" id="article"><p>Gemini 4 Neon, Claude Opus 5.5 and OpenAI Codex are three ways to buy AI coding help on a subscription, and none of the three vendors says exactly how much work a plan covers. Each sells an allowance, not a number. If you code most days, pick the plan whose limit structure matches your week, not the one with the lowest sticker price. If you code a few hours a week, any entry plan will probably do and this comparison matters less.</p>
+<p>This is a research piece. We read the vendors' pricing and help pages on 2026-11-26 and collected public user reports. Apart from the Claude Ultra plan we pay for, we did not run these plans ourselves, and the limits box near the end spells out what that means.</p>
+<h2 id="the-short-answer">The short answer</h2>
+<p>Heavy daily users should look first at the plans with no five-hour window. Claude Ultra drops it for verified accounts, and Codex Pro currently has none. Everyone else is choosing between a five-hour window plus a weekly cap, and the weekly cap is the one that ends your week early.</p>
+<p>Neon is the model with the loudest complaints about burning quota on Google's Pro plan right now. Google says changes to caching (reusing work the model has already done) are already giving it more headroom. Codex is about to change shape in December. We think Claude has the clearest published structure of the three. If you want the best coding AI for the money, you can't read it off a price list, because the unit you are buying is hidden.</p>
+<h2 id="why-the-plan-price-tells-you-little">Why the plan price tells you little</h2>
+<p>No vendor in this comparison publishes an exact token (the chunk of text a model counts and bills by) or message quota for its subscription tiers. The one exception is OpenAI, which gives rough message ranges for Codex, and it says outright that they are not fixed limits.</p>
+<p>So "$20 a month" buys a different amount of work at each company, and the same company can change that amount without changing the price. Google, for one, said on 2026-11-26 that Neon gets about 75% more usage on the same plan after caching changes.</p>
+<p>Cost per task doesn't solve it either. Artificial Analysis's Coding Agent Index, read on 2026-11-26, lists Antigravity CLI with Neon at about $7 a task and Codex with GPT-6.2 Astra at about $5. Those are pay-per-use (API) costs for a benchmark task. They say nothing about how long a subscription allowance lasts.</p>
+<h2 id="gemini-4-neon-in-antigravity">Gemini 4 Neon in Antigravity</h2>
+<p>Google's <a href="/tools/antigravity">Antigravity</a> has a free tier, and Neon isn't on it. The free tier gets Hydrogen, Google's cheaper model, under a weekly quota. Neon and Carbon are listed for Google AI Pro, Ultra and Business.</p>
+<p>Google puts no number on that free Hydrogen quota, so its plan pages can't tell you how much work a free week covers. On Google's API price list, Hydrogen costs $1.50 per million input tokens against $3 for Neon.</p>
+<p>Google describes the Pro quota as "high", with a five-hour refresh plus a weekly limit, and gives no numbers. Ultra runs $100 to $200 a month, per Google's May 2026 announcement. The two sizes carry 5x and 20x Pro's quota. Google's Antigravity pages don't list the Pro price.</p>
+<p>The complaints are specific. One user on X, @Seikojinsama, wrote that a single project burned 96% of the weekly quota. It took a day and a half. Another, @Reclyo, said one window eats 25 to 35% of the weekly limit. Those are single-user reports, but there were many of them on 2026-11-26.</p>
+<p>Google's answer came from the Antigravity lead, Varun Mohan, who said the 75% gain arrived through caching and tooling changes. That is a vendor statement. It may fix the complaint for some users and not for others, and the only way to know is to watch your own weekly meter.</p>
+<p>One narrow warning if you like tracking usage in third-party tools. T3 Code says Google asked it to remove Antigravity usage-limit reporting for terms-of-service reasons, and that using Antigravity through its official protocol is fine.</p>
+<h2 id="claude-code-and-opus-55">Claude Code and Opus 5.5</h2>
+<p>Claude Code is Anthropic's coding agent, and it needs a paid plan. Claude Free has no Claude Code and no Opus. That makes Claude Code pricing simple to state and hard to compare: Pro is $20 a month, or $17 on annual billing. Max is $100.</p>
+<p>Pro and Max have a five-hour limit plus a weekly limit. Ultra costs $200, and verified Ultra accounts have a weekly limit only. Claude and Claude Code draw from the same pool, so a long chat in the app eats into the coding you planned for the afternoon.</p>
+<p>Anthropic announced Opus 5.5 on 2026-09-22 at $4 per million input tokens, against $5 for Opus 5. The same post raised five-hour limits on Pro, Max, Team and seat-based Enterprise plans. Anthropic's post is about the five-hour limits, and Anthropic's support pages don't say which plans include Opus 5.5.</p>
+<p>That last gap matters if you were about to buy Pro for Opus. Check the plan page before you pay.</p>
+<p>If you want a head-to-head of Claude Code against an editor-first tool, our <a href="/blog/claude-code-vs-cursor-2026">Claude Code vs Cursor comparison</a> covers the workflow split.</p>
+<h2 id="openai-codex-and-the-december-merge">OpenAI Codex and the December merge</h2>
+<p>OpenAI Codex is OpenAI's coding agent, and it comes with ChatGPT plans. Plus is $20 a month. Pro starts at $100. On Plus, OpenAI's pricing page estimates 17 to 180 GPT-6.2 Sol messages per five-hour window, against 6 to 50 for GPT-6.2 Astra. The page says these are not fixed limits and that weekly limits may also apply.</p>
+<p>Codex is the only one of the three that gives you any range at all. The spread is wide enough that it works as a warning more than a plan: a heavy Astra day likely sits near the bottom of the range.</p>
+<p>In December, things change. OpenAI's help page says Plus, Pro and Business allowances will be shared across <a href="/tools/chatgpt">ChatGPT</a> and Codex, measured in tokens, with Instant chat excluded. A small group of users may see the change before December. The page doesn't give the size of the shared pool, and it isn't live for everyone yet.</p>
+<p>What it means for you: if you use ChatGPT beyond Instant chat and also run Codex, you'll be spending one allowance, not two. Reading the model tiers in our <a href="/blog/gpt-56-sol-terra-luna-explained">explainer on OpenAI's Sol, Terra and Luna models</a> will help you guess which requests cost the most, since OpenAI says larger models and more complex tasks use more.</p>
+<p>A user on X posted an email attributed to OpenAI saying some GPT-6.2 Astra and Sol requests in Codex had used less allowance than intended, and that users may reach their limit sooner after the correction. The subscription price wasn't changing. It's user-posted, so treat it as unconfirmed.</p>
+<h2 id="cursor-sits-inside-the-x-subscription">Cursor sits inside the X subscription</h2>
+<p>Cursor pricing now lives inside the X Subscription sold by X Subscription Corp. The plans run from Plus at $8 to Ultra at $200, with Premium and Super in between. They share one weekly pool with Grok features.</p>
+<p>Models from other vendors aren't covered by the monthly price. Cursor bills them at the vendor's pay-per-use (API) list price. For a Neon user that means $3 per million input tokens, and Opus 5.5 costs $4 for the same amount.</p>
+<p>So Cursor is a different kind of buy. The plan covers Cursor and Grok, and when you pick Neon or Claude inside it, you pay for tokens on top. One user on X, @CHYchenhongyu, said an upgrade to Premium for "2x usage" burned 44.2% of the allowance in a day. That is one person's report, but it fits the worry that a pool shared across products can drain faster than the plan name suggests.</p>
+<p>For the deal behind this, see <a href="/blog/cursor-spacex-acquisition-developer-reaction">our read on how developers reacted to the Cursor and SpaceX deal</a>. For the editor itself, see the <a href="/tools/cursor">Cursor review</a>. If you'd rather compare it with a different editor assistant, <a href="/tools/github-copilot">GitHub Copilot</a> is the usual alternative, and our <a href="/blog/cursor-vs-github-copilot-2026">Cursor vs GitHub Copilot post</a> goes through it.</p>
+<h2 id="the-plans-side-by-side">The plans side by side</h2>
+<p>The table keeps each vendor's official limit structure in one place.</p>
+<table>
+<thead>
+<tr>
+<th>Plan family</th>
+<th>Entry paid plan</th>
+<th>Top tiers</th>
+<th>Limit structure</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Google (Antigravity, Neon)</td>
+<td>Google AI Pro</td>
+<td>Ultra $100 and $200</td>
+<td>Five-hour refresh plus weekly limit</td>
+</tr>
+<tr>
+<td>Anthropic (Claude Code, Opus 5.5)</td>
+<td>Pro $20</td>
+<td>Max $100, Ultra $200</td>
+<td>Five-hour plus weekly; verified Ultra weekly only</td>
+</tr>
+<tr>
+<td>OpenAI (Codex)</td>
+<td>Plus $20</td>
+<td>Pro $100, $200, $500</td>
+<td>Five-hour estimates, weekly may apply; Pro has no five-hour limit now</td>
+</tr>
+<tr>
+<td>Cursor (X Subscription)</td>
+<td>Plus $8</td>
+<td>Super $100, Ultra $200</td>
+<td>One weekly pool shared with Grok</td>
+</tr>
+</tbody></table>
+<h2 id="what-a-working-day-looks-like-on-each">What a working day looks like on each</h2>
+<p>A working day is longer than one five-hour window, so on Google, Claude and Codex you'll usually cross at least one reset between morning and evening. That sounds friendly, and it is, until the weekly limit arrives. We suspect that for anyone coding five days a week, the weekly cap decides which plan you need, and the five-hour window only decides how your day feels.</p>
+<p>Our read, from the plan structure and the reports above:</p>
+<ul>
+<li><strong>Heavy daily agent work:</strong> the no-five-hour options (verified Claude Ultra accounts, Codex Pro) remove one limit, and nothing else is promised.</li>
+<li><strong>Mixed chat and code on OpenAI:</strong> watch December. Your ChatGPT use beyond Instant chat will start to count.</li>
+<li><strong>Neon on Google AI Pro:</strong> budget for hitting the weekly cap early until Google's caching changes show up in your own meter.</li>
+<li><strong>Editor-first work with a model of your choice:</strong> Cursor's plan covers the editor, but model tokens are extra.</li>
+</ul>
+<p>We pay for Claude Ultra only, and as heavy users we hit its weekly limit every week.</p>
+<p><img src="/images/blog/gemini-neon-vs-claude-opus-vs-codex-usage-limits-claude-weekly-limit.webp" alt="Claude usage sheet showing 79% of the weekly all-models limit and 91% of the Fable-only limit used on a Thursday, with a warning that the allowance will run out before Monday's reset" /></p>
+<p><em>Our own Claude usage on a Thursday: 79% of the all-models weekly limit and 91% of the Fable-only limit used, resetting Monday at 6:00 PM. Fable is a Claude model with its own weekly cap.</em></p>
+<h2 id="how-we-researched-limits">How we researched / limits</h2>
+<ul>
+<li><strong>Mostly research.</strong> We didn't test Neon, Opus 5.5, Codex or Cursor. Apart from our own Claude usage screenshot above, everything here comes from vendor pricing pages, help pages, official posts and public user reports read on 2026-11-26.</li>
+<li><strong>User reports are single posts on X.</strong> They show a pattern, not a measured rate. We didn't have Reddit threads for this piece.</li>
+<li><strong>Opus 5.5 benchmark position.</strong> We didn't read a coding-index score for Opus 5.5, so this article makes no ranking claim for it against Neon.</li>
+<li><strong>Plans move fast.</strong> The OpenAI December change isn't live for everyone, and Google says it adjusted Neon usage this week. Check each pricing page before you buy.</li>
+</ul>
+<h2 id="faq">FAQ</h2>
+<h3 id="what-are-the-usage-limits-on-claude-code-codex-and-gemini-4-neon">What are the usage limits on Claude Code, Codex and Gemini 4 Neon?</h3>
+<p>None of the three vendors publishes an exact token or message quota for its subscription tiers. Claude and Antigravity use a five-hour window plus a weekly limit, and OpenAI gives rough Codex message ranges per five-hour window that it says aren't fixed.</p>
+<h3 id="how-much-does-claude-code-cost">How much does Claude Code cost?</h3>
+<p>Claude Code needs a paid Claude plan. Pro is $20 a month ($17 on annual billing), Max is $100 and Ultra is $200. Claude and Claude Code share the same limits.</p>
+<h3 id="is-codex-limited-the-same-way-as-chatgpt">Is Codex limited the same way as ChatGPT?</h3>
+<p>Starting in December, OpenAI says Plus, Pro and Business allowances are shared across ChatGPT and Codex and measured in tokens, with Instant chat excluded. OpenAI says a small group may see it earlier, so it isn't live for everyone yet.</p>
+<h3 id="can-i-use-gemini-4-neon-for-free">Can I use Gemini 4 Neon for free?</h3>
+<p>Not in Antigravity. Its free tier includes Hydrogen but not Neon or Carbon. Neon is listed for Google AI Pro, Ultra and Business.</p>
+<h3 id="is-cursors-price-all-inclusive">Is Cursor's price all-inclusive?</h3>
+<p>No. Cursor's plans share a weekly pool with Grok features, and models from other vendors are billed separately at API list price.</p>
+<h3 id="what-is-the-best-coding-ai-for-heavy-daily-use">What is the best coding AI for heavy daily use?</h3>
+<p>We can't rank it from research alone. Weigh the limit structure first: Claude Ultra for verified accounts and Codex Pro currently have no five-hour window, and the weekly allowance behind each is not published. Our <a href="/categories/ai-coding">AI coding category</a> lists the tools we've reviewed.</p>
+<div class="bp-end"><div class="bp-tags"><span class="bp-tag">AI Coding</span><span class="bp-tag">Developer Tools</span><span class="bp-tag">Comparison</span></div></div><div class="bp-author"><span class="bp-author-avatar">BE</span><div><div class="bp-author-name">Belreos Editorial</div><div class="bp-author-role">Content Team · Belreos</div><p class="bp-author-bio">Independent reviewer at Belreos.</p></div></div></article><aside class="bp-rail-r"><div class="bp-rail-label">Share this article</div><div class="bp-share"><a class="bp-share-btn" href="https://twitter.com/intent/tweet?text=Claude%2C%20Codex%20and%20Gemini%204%20Neon%20Usage%20Limits%20Compared&amp;url=https%3A%2F%2Fbelreos.com%2Fblog%2Fgemini-neon-vs-claude-opus-vs-codex-usage-limits" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h3l-7.5 8.6L22 22h-6.8l-5.3-7L4 22H1l8-9.2L2 2h6.9l4.8 6.3L18 2zm-1.2 18h1.7L7.3 4H5.5l11.3 16z"></path></svg>Post on X</a><a class="bp-share-btn" href="https://belreos.com/blog/gemini-neon-vs-claude-opus-vs-codex-usage-limits" onclick="navigator.clipboard.writeText(window.location.href).then(()=&gt;{this.textContent=&#39;Link copied&#39;},()=&gt;{this.textContent=&#39;Copy failed&#39;});return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"></path><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"></path></svg>Copy link</a><a class="bp-share-btn" href="mailto:?subject=Claude%2C%20Codex%20and%20Gemini%204%20Neon%20Usage%20Limits%20Compared&amp;body=https%3A%2F%2Fbelreos.com%2Fblog%2Fgemini-neon-vs-claude-opus-vs-codex-usage-limits"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>Email</a></div><div class="bp-share-count"><div class="n">11</div><div class="l">Reads · 48hrs</div></div></aside></div><section class="bp-more"><div class="wrap"><div class="bp-more-head"><h2 class="bp-more-h">Related reading</h2><a href="/blog" class="bp-more-all">All articles →</a></div><div class="bp-more-grid"><a href="/blog/best-ai-code-security-scanners-2026" class="bp-mcard"><span class="bp-mcard-eyebrow">article · Aug 2</span><h3>Is Your AI-Built App a Data Breach Waiting to Happen? The Best Security Scanners for Vibe-Coded Apps in 2026</h3><p>91.5% of vibe-coded apps ship with a vulnerability. We explain the three ways AI writes insecure code, compare Snyk, Semgrep, Socket, Aikido and GHAS, and give a five-minute security checklist.</p><div class="bp-mcard-meta">10 min read</div></a><a href="/blog/best-ai-code-review-tools-2026" class="bp-mcard"><span class="bp-mcard-eyebrow">article · Aug 2</span><h3>Best AI Code Review Tools in 2026: CodeRabbit vs Greptile vs Qodo (and Who Should Use Each)</h3><p>AI writes code faster than any team can review it. We compare CodeRabbit, Greptile, Qodo (formerly Qodo Merge), and GitHub Copilot code review on bug-catch rate, false positives, and price, then tell you which fits your team.</p><div class="bp-mcard-meta">9 min read</div></a><a href="/blog/claude-code-vs-cursor-2026" class="bp-mcard"><span class="bp-mcard-eyebrow">article · Aug 2</span><h3>Claude Code vs Cursor (2026): Which AI Coding Tool Actually Fits How You Work?</h3><p>Cursor and Claude Code represent two philosophies of AI-assisted development: drive-and-approve versus delegate-and-review. We compare pricing, token efficiency, context window, and workflow fit, with an honest verdict.</p><div class="bp-mcard-meta">9 min read</div></a></div></div></section></main><footer class="foot"><style>
+html[data-v2] .foot .foot-ticker-track {
+  animation: v2-footTickerScroll 60s linear infinite;
+}
+html[data-v2] .foot:hover .foot-ticker-track { animation-play-state: paused; }
+@keyframes v2-footTickerScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-v2] .foot .foot-ticker-track { animation: none; }
+}
+      </style><div class="wrap"><div class="foot-ticker" aria-hidden="true"><div class="foot-ticker-track"><span class="foot-ticker-item">TOOLS REVIEWED <b>41</b><span class="tkr-up"> ▲ 1</span></span><span class="foot-ticker-item">RATINGS AGGREGATED <b>71</b></span><span class="foot-ticker-item">NEWSLETTER <b>3</b> READERS</span><span class="foot-ticker-item">SPONSORED VERDICTS <b>0</b></span><span class="foot-ticker-item"><span class="tkr-dot">●</span> December 2026</span><span class="foot-ticker-item">TOOLS REVIEWED <b>41</b><span class="tkr-up"> ▲ 1</span></span><span class="foot-ticker-item">RATINGS AGGREGATED <b>71</b></span><span class="foot-ticker-item">NEWSLETTER <b>3</b> READERS</span><span class="foot-ticker-item">SPONSORED VERDICTS <b>0</b></span><span class="foot-ticker-item"><span class="tkr-dot">●</span> December 2026</span></div></div><div class="foot-masthead"><span class="foot-masthead-brand">Belreos<em>.</em></span><a class="foot-masthead-cta" href="/contact">Get in touch →</a></div><div class="foot-rail"><div class="foot-rail-group"><span class="foot-rail-label">Explore</span><a href="/tools">Tools</a><a href="/categories">Categories</a><a href="/blog">Journal</a></div><div class="foot-rail-group"><span class="foot-rail-label">Company</span><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/contact">Contact</a></div><div class="foot-rail-group"><span class="foot-rail-label">Trust</span><a href="/methodology">Methodology</a><a href="/transparency">Transparency</a><a href="/dropped">Dropped tools</a><a href="/refused">Refused reviews</a></div></div><div class="foot-fineprint"><span>© 2026 <b>Aslapalm, LLC</b> · All rights reserved</span><span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/affiliate-disclosure">Affiliate disclosure</a></span></div></div></footer><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script><script type="module" src="/logo-three.js?v=mx0fcsmi"></script><script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script><script src="/v2/theme.js?v=mx0fcsmi" defer></script><script src="/v2/belreos.js?v=mx0fcsmi" defer></script><script src="/v2/translate.js?v=mx0fcsmi" defer></script><script src="/analytics.js?v=mx0fcsmi" defer></script></body></html>

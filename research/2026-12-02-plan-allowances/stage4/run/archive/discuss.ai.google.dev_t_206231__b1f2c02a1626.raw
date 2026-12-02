@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Antigravity CLI: custom agents (--agent) use 4x the Gemini quota of the default agent - reproduced on 1.5.18 - Google Antigravity - Google AI Developers Forum</title>
+    <meta name="description" content="Using a custom agent in Antigravity CLI (agy --agent &lt;name&gt;, an agent.md with my own system prompt and tool list) drains the Gemini weekly and 5-hour limits 4x faster than the default agent for the same work. This matche…">
+    <meta name="generator" content="Discourse 2026.12.0-latest - https://github.com/discourse/discourse version 55417f9539ba28bade1bf558a4816baad65248df">
+<link rel="icon" type="image/png" href="https://d3qe71uytubmmx.cloudfront.net/optimized/3X/8/8/88be55a0931c66b04a4c40aea967c11ffae49c7a_2_32x32.png">
+<link rel="apple-touch-icon" type="image/png" href="https://d3qe71uytubmmx.cloudfront.net/optimized/2X/8/8bfe64fc593eb7baba8df149ebba4457c16ca1f9_2_180x180.png">
+<meta name="theme-color" media="all" content="#1f1f1f">
+
+<meta name="color-scheme" content="dark">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+<link rel="canonical" href="https://discuss.ai.google.dev/t/antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent-reproduced-on-1-5-18/206231" />
+
+<meta name="discourse-track-view-session-id" content="5i6oFdfWrNAW5BRkTBLIiDK6kbVqV5td">
+  <link rel="search" type="application/opensearchdescription+xml" href="https://discuss.ai.google.dev/opensearch.xml" title="Google AI Developers Forum Search">
+
+    
+    <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/color_definitions_google-ai-for-developers_15_13_14fb382c601c7d9090088613c12f2eccd4a5f309.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" class="light-scheme" data-scheme-id="15"/>
+
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common"  />
+
+
+
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/automation_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="automation"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/boards_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="boards"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/checklist_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="checklist"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-ai_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-ai"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-cakeday_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-cakeday"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-data-explorer_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-data-explorer"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-details_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-details"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-github_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-github"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-lazy-videos_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-lazy-videos"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-local-dates_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-local-dates"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-narrative-bot_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-narrative-bot"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-policy_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-policy"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-presence_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-presence"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-reactions_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-reactions"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-solved_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-solved"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-staff-alias_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-staff-alias"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-templates_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-templates"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-topic-voting_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-topic-voting"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-workflows_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-workflows"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/footnote_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="footnote"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/hosted-site_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="hosted-site"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/poll_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="poll"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/spoiler-alert_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="spoiler-alert"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-ai_mobile_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="(width < 40rem)" rel="stylesheet" data-target="discourse-ai_mobile"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-reactions_mobile_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="(width < 40rem)" rel="stylesheet" data-target="discourse-reactions_mobile"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-ai_desktop_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-ai_desktop"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-reactions_desktop_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-reactions_desktop"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/poll_desktop_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="(width >= 40rem)" rel="stylesheet" data-target="poll_desktop"  />
+
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_4_3a95d027becce6e074be49078dff9f6b3119b109.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="4" data-theme-name="discourse header search"/>
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_13_f9bf34001aae55aed0b2329604f5f3b13a1f7443.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="13" data-theme-name="google ai"/>
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_9_c036912d4086192fb9245809676208d54b73cca2.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="9" data-theme-name="global notice custom css"/>
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_21_4c7d97ca7ce8ccd6318e4b26a209bb44659d82b0.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="21" data-theme-name="hide individual user profiles"/>
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_18_7c34ee8e82545e5edc623dbe1b228621cca20c5a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="18" data-theme-name="hide moderator and admin accounts"/>
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_8_dff99ec6babc6e827aefe974deaf779de7e9a305.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="8" data-theme-name="temp fixes"/>
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/mobile_theme_13_508af6e2546556834b795cc9bcaf2d5ae4d2be6e.css?__ws=discuss.ai.google.dev" media="(width < 40rem)" rel="stylesheet" data-target="mobile_theme" data-theme-id="13" data-theme-name="google ai"/>
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/desktop_theme_13_3fd351e5220ddcf7b3439d6402a1a476e884db17.css?__ws=discuss.ai.google.dev" media="(width >= 40rem)" rel="stylesheet" data-target="desktop_theme" data-theme-id="13" data-theme-name="google ai"/>
+
+
+
+
+    
+    
+        <link rel="alternate nofollow" type="application/rss+xml" title="RSS feed of &#39;Antigravity CLI: custom agents (--agent) use 4x the Gemini quota of the default agent - reproduced on 1.5.18&#39;" href="https://discuss.ai.google.dev/t/antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent-reproduced-on-1-5-18/206231.rss" />
+    <meta property="og:site_name" content="Google AI Developers Forum" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://d3qe71uytubmmx.cloudfront.net/original/2X/8/8bfe64fc593eb7baba8df149ebba4457c16ca1f9.png" />
+<meta property="og:image" content="https://d3qe71uytubmmx.cloudfront.net/original/2X/8/8bfe64fc593eb7baba8df149ebba4457c16ca1f9.png" />
+<meta property="og:url" content="https://discuss.ai.google.dev/t/antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent-reproduced-on-1-5-18/206231" />
+<meta name="twitter:url" content="https://discuss.ai.google.dev/t/antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent-reproduced-on-1-5-18/206231" />
+<meta property="og:title" content="Antigravity CLI: custom agents (--agent) use 4x the Gemini quota of the default agent - reproduced on 1.5.18" />
+<meta name="twitter:title" content="Antigravity CLI: custom agents (--agent) use 4x the Gemini quota of the default agent - reproduced on 1.5.18" />
+<meta property="og:description" content="Using a custom agent in Antigravity CLI (agy --agent &lt;name&gt;, an agent.md with my own system prompt and tool list) drains the Gemini weekly and 5-hour limits 4x faster than the default agent for the same work. This matches GitHub issue #1890, which was reported on 1.5.17. I’ve confirmed it’s still there in 1.5.18.  Test   Google AI Pro, Linux, agy 1.5.18, Gemini 4 Neon (High), interactive CLI in the same terminal Two fresh conversations with identical messages: read two ~120 KB files with view_fi..." />
+<meta name="twitter:description" content="Using a custom agent in Antigravity CLI (agy --agent &lt;name&gt;, an agent.md with my own system prompt and tool list) drains the Gemini weekly and 5-hour limits 4x faster than the default agent for the same work. This matches GitHub issue #1890, which was reported on 1.5.17. I’ve confirmed it’s still there in 1.5.18.  Test   Google AI Pro, Linux, agy 1.5.18, Gemini 4 Neon (High), interactive CLI in the same terminal Two fresh conversations with identical messages: read two ~120 KB files with view_fi..." />
+<meta property="og:article:section" content="Google Antigravity" />
+<meta property="og:article:section:color" content="3AB54A" />
+<meta property="og:article:tag" content="rate-limits" />
+<meta property="og:article:tag" content="bug" />
+<meta name="twitter:label1" value="Reading time" />
+<meta name="twitter:data1" value="2 mins 🕑" />
+<meta name="twitter:label2" value="Likes" />
+<meta name="twitter:data2" value="3 ❤" />
+<meta property="article:published_time" content="2026-11-27T11:02:01+00:00" />
+<meta property="og:ignore_canonical" content="true" />
+
+
+    <link rel="alternate" type="text/markdown" href="https://discuss.ai.google.dev/t/antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent-reproduced-on-1-5-18/206231.md">
+    
+<script type="application/ld+json">{"@context":"http://schema.org","@type":"QAPage","name":"Antigravity CLI: custom agents (--agent) use 4x the Gemini quota of the default agent - reproduced on 1.5.18","datePublished":"2026-11-27T11:02:01.332Z","mainEntity":{"@type":"Question","answerCount":7,"author":{"@type":"Person","name":"Kevin13","url":"https://discuss.ai.google.dev/u/Kevin13"},"dateModified":"2026-11-27T20:15:09.210Z","datePublished":"2026-11-27T11:02:01.332Z","name":"Antigravity CLI: custom agents (--agent) use 4x the Gemini quota of the default agent - reproduced on 1.5.18","text":"Using a custom agent in Antigravity CLI (agy --agent \u003cname\u003e, an agent.md with my own system prompt and tool list) drains the Gemini weekly and 5-hour limits 4x faster than the default agent for the same work. This matches GitHub issue #1890, which was reported on 1.5.17. I’ve confirmed it’s still there in 1.5.18.\n\nTest\n\nGoogle AI Pro, Linux, agy 1.5.18, Gemini 4 Neon (High), interactive CLI in the same terminal\n\nTwo fresh conversations with identical messages: read two ~120 KB files with view_file and write a long review, then one follow-up\n\nQuota read from /usage JSON (remaining_fraction) before and after each turn. Token cost taken from the conversation DB and priced at Neon API rates ($3/M input, $0.15/M cached, $15/M output)\n\nCustom agent\n\nDefault agent\n\nAPI-equivalent cost\n\n$0.543\n\n$0.562\n\nWeekly quota used\n\n1.810%\n\n0.469%\n\n5-hour quota used\n\n7.24%\n\n1.87%\n\nCost per 1% of weekly limit\n\n$0.30\n\n$1.20\n\nEach turn came out at exactly 4.0x, and the 5-hour limit shows the same 4x.\n\nReal impact\n\nSince the Nov 26 reset I used about $21 of Gemini (API-equivalent, 95% cache hit rate) through custom agents. That took ~75% of my weekly limit and hit the 5-hour limit. At the default-agent rate the same work would have used ~18%. In other words, my weekly limit is worth ~$120 of usage with the default agent and only ~$30 with a custom agent.\n\n/usage itself says “Quota is consumed proportionally to the cost of the tokens”, and nothing in the 1.5.17 or 1.5.18 changelog mentions a multiplier for custom agents, so this looks like a bug rather than a policy.\n\n(The background safety monitors from #1886 also draw from the plan quota, but for me they were small, about 5% of usage.)\n\nRequests\n\nFix the custom-agent multiplier, or document it if it’s intentional.\n\nRestore the weekly quota it consumed for affected users.\n\nIf you use --agent (or a tool that launches agy with a custom agent) and your limits run out much faster than expected, this is likely why. The same work without --agent uses a quarter of the quota.","upvoteCount":1,"suggestedAnswer":[{"@type":"Answer","author":{"@type":"Person","name":"Kevin13","url":"https://discuss.ai.google.dev/u/Kevin13"},"dateModified":"2026-11-27T11:28:33.166Z","datePublished":"2026-11-27T11:28:33.121Z","text":"A note on the GitHub issue I linked: #1890 was reproduced through ACP (agy acp). I don’t use ACP. All my numbers above come from the regular interactive Antigravity CLI, started in a terminal with agy --agent \u003cname\u003e, and the 4x charge is there too. So it isn’t specific to ACP. It seems to apply to any custom agent loaded with --agent.","upvoteCount":0,"url":"https://discuss.ai.google.dev/t/antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent-reproduced-on-1-5-18/206231/2"},{"@type":"Answer","author":{"@type":"Person","name":"Kevin13","url":"https://discuss.ai.google.dev/u/Kevin13"},"dateModified":"2026-11-28T11:03:23.095Z","datePublished":"2026-11-28T11:03:23.066Z","text":"Update: it’s intentional, not a bug. About 10 hours after I posted this, an Antigravity engineer answered on GitHub #1890 and closed the issue:\n\nThis is intentional, not a regression. Conversations run by a custom agent (.agents/agents/*, plugin agents, and their subagents) are billed as custom-agent requests, which draw quota at a higher rate than the default agent. The default agent and built-in agents are unchanged.\n\nFor the standard rate, run without --agent and put your instructions in rules (AGENTS.md / GEMINI.md) or skills.\n\nMy measurements above still hold, but they describe a deliberate pricing change, not a bug. If you use --agent, plugin agents or subagents, expect about 4x the quota use for the same work. To get the normal rate, use the default agent with rules or skills.","upvoteCount":0,"url":"https://discuss.ai.google.dev/t/antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent-reproduced-on-1-5-18/206231/3"},{"@type":"Answer","author":{"@type":"Person","name":"Prasmit_Pradhan","url":"https://discuss.ai.google.dev/u/Prasmit_Pradhan"},"dateModified":"2026-11-28T19:23:51.606Z","datePublished":"2026-11-28T19:23:51.582Z","text":"Hello Kevin, Does this affect antigravity app too or this issue is only limited to agy, I observed my quota is draining at a more faster rate than the 2.36 update.","upvoteCount":0,"url":"https://discuss.ai.google.dev/t/antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent-reproduced-on-1-5-18/206231/4"},{"@type":"Answer","author":{"@type":"Person","name":"Kevin13","url":"https://discuss.ai.google.dev/u/Kevin13"},"dateModified":"2026-11-29T10:10:13.438Z","datePublished":"2026-11-29T10:10:13.409Z","text":"Hi, this is about default vs custom agent, not CLI vs app. Per the engineer’s comment on #1890, conversations run by custom agents (.agents/agents/*), plugin agents, and their subagents are billed at the higher rate. So if you use a custom agent in the app, it most likely applies to you too. To confirm, you can ask your agent to run an A/B test.","upvoteCount":0,"url":"https://discuss.ai.google.dev/t/antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent-reproduced-on-1-5-18/206231/5"},{"@type":"Answer","author":{"@type":"Person","name":"Prasmit_Pradhan","url":"https://discuss.ai.google.dev/u/Prasmit_Pradhan"},"dateModified":"2026-11-29T20:18:03.271Z","datePublished":"2026-11-29T20:18:03.248Z","text":"Thankyou for the suggestion I run custom 3 tier orcastration agent for better quota management and to keep main context window clean from chit chat, so I just moved it to gemini.md file and skill file with ai native dsl format so that it would take less token and it is burning quota considerably less than before.","upvoteCount":0,"url":"https://discuss.ai.google.dev/t/antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent-reproduced-on-1-5-18/206231/6"},{"@type":"Answer","author":{"@type":"Person","name":"Kevin13","url":"https://discuss.ai.google.dev/u/Kevin13"},"dateModified":"2026-11-30T08:53:23.400Z","datePublished":"2026-11-30T08:53:23.375Z","text":"Update: reverted. On Nov 30 the Antigravity team posted on #1890 that they’ve reverted the change, with no update needed on our end. I re-ran the same test on agy 1.5.20 (same task, Gemini 4 Neon High, about $0.50 of API-equivalent usage per side):\n\nCustom agent (--agent): $1.20 per 1% of the weekly limit, up from $0.30 before the revert\n\nDefault agent: $1.20 per 1%, unchanged\n\nCustom agents now use quota at the same rate as the default agent. Thanks to the team for listening, and to everyone who added their reports.","upvoteCount":2,"url":"https://discuss.ai.google.dev/t/antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent-reproduced-on-1-5-18/206231/7"},{"@type":"Answer","author":{"@type":"Person","name":"Rebbanpalli_Naveen","url":"https://discuss.ai.google.dev/u/Rebbanpalli_Naveen"},"dateModified":"2026-12-02T11:52:32.146Z","datePublished":"2026-12-02T11:52:32.109Z","text":"Hi @Kevin13 and @Prasmit_Pradhan,\n\nThank you for the detailed measurements and for confirming the November 30 update. As shared in GitHub issue #1890, the higher quota rate for custom agents has been reverted with no client update required, so custom agents now draw quota at the standard rate again across your sessions (including if you switch back from rules/skills in the Antigravity App or CLI).\n\nRegarding the earlier request to restore weekly quota, forum support cannot manually adjust or restore previously consumed quota; Google AI Pro baseline quotas refresh automatically on their regular five-hour and weekly schedules.\n\nIf either of you still sees unexpected quota consumption with custom agents, please share your client version, model, and usage details so we can look into this further.","upvoteCount":0,"url":"https://discuss.ai.google.dev/t/antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent-reproduced-on-1-5-18/206231/8"}]}}</script>
+  </head>
+  <body class="crawler ">
+    
+    <header>
+  <a href="/">Google AI Developers Forum</a>
+</header>
+
+    <div id="main-outlet" class="wrap" role="main">
+        <div id="topic-title">
+    <h1>
+      <a href="/t/antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent-reproduced-on-1-5-18/206231">Antigravity CLI: custom agents (--agent) use 4x the Gemini quota of the default agent - reproduced on 1.5.18</a>
+    </h1>
+
+      <div class="topic-category" itemscope itemtype="http://schema.org/BreadcrumbList">
+          <span itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+            <a href="/c/antigravity/64" class="badge-wrapper bullet" itemprop="item">
+              <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+              <span class='badge-category clear-badge'>
+                <span class='category-name' itemprop='name'>Google Antigravity</span>
+              </span>
+            </a>
+            <meta itemprop="position" content="1" />
+          </span>
+        <span itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+          <meta itemprop="name" content="Antigravity CLI: custom agents (--agent) use 4x the Gemini quota of the default agent - reproduced on 1.5.18" />
+          <link itemprop="item" href="https://discuss.ai.google.dev/t/antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent-reproduced-on-1-5-18/206231" />
+          <meta itemprop="position" content="2" />
+        </span>
+      </div>
+
+      <div class="topic-category">
+        <div class='discourse-tags list-tags'>
+            <a href='https://discuss.ai.google.dev/tag/rate-limits' class='discourse-tag' rel="tag">rate-limits</a>, 
+            <a href='https://discuss.ai.google.dev/tag/bug' class='discourse-tag' rel="tag">bug</a>
+        </div>
+      </div>
+  </div>
+
+  
+
+    <div itemscope="itemscope" itemtype="https://schema.org/QAPage">
+      <meta itemprop='name' content='Antigravity CLI: custom agents (--agent) use 4x the Gemini quota of the default agent - reproduced on 1.5.18'>
+      <link itemprop='url' href='https://discuss.ai.google.dev/t/antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent-reproduced-on-1-5-18/206231'>
+      <meta itemprop='datePublished' content='2026-11-27T11:02:01Z'>
+      <meta itemprop='keywords' content='rate-limits, bug'>
+
+      
+
+        <div itemprop="mainEntity" itemscope="itemscope" itemtype="https://schema.org/Question">
+          <meta itemprop='answerCount' content='7'><meta itemprop='datePublished' content='2026-11-27T11:02:01Z'><meta itemprop='name' content='Antigravity CLI: custom agents (--agent) use 4x the Gemini quota of the default agent - reproduced on 1.5.18'><meta itemprop='upvoteCount' content='1'>
+
+
+          <div id='post_1' data-qa-question="true" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://discuss.ai.google.dev/u/Kevin13'><span itemprop="name">Kevin13</span></a>
+                  <meta itemprop='url' content='https://discuss.ai.google.dev/u/Kevin13'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time  datetime='2026-11-27T11:02:01Z' class='post-time'>
+                    November 27, 2026, 11:02am
+                  </time>
+                  <meta itemprop='dateModified' content='2026-11-27T20:15:09Z'>
+              <span itemprop="position">1</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>Using a custom agent in Antigravity CLI (<code>agy --agent &lt;name&gt;</code>, an <code>agent.md</code> with my own system prompt and tool list) drains the Gemini weekly and 5-hour limits <strong>4x faster</strong> than the default agent for the same work. This matches GitHub issue <a href="https://github.com/google-antigravity/antigravity-cli/issues/1890" rel="noopener nofollow ugc">#1890</a>, which was reported on 1.5.17. I’ve confirmed it’s still there in <strong>1.5.18</strong>.</p>
+<p><strong>Test</strong></p>
+<ul>
+<li>Google AI Pro, Linux, agy 1.5.18, Gemini 4 Neon (High), interactive CLI in the same terminal</li>
+<li>Two fresh conversations with identical messages: read two ~120 KB files with <code>view_file</code> and write a long review, then one follow-up</li>
+<li>Quota read from <code>/usage</code> JSON (<code>remaining_fraction</code>) before and after each turn. Token cost taken from the conversation DB and priced at Neon API rates ($3/M input, $0.15/M cached, $15/M output)</li>
+</ul>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Custom agent</th>
+<th>Default agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API-equivalent cost</td>
+<td>$0.543</td>
+<td>$0.562</td>
+</tr>
+<tr>
+<td>Weekly quota used</td>
+<td>1.810%</td>
+<td>0.469%</td>
+</tr>
+<tr>
+<td>5-hour quota used</td>
+<td>7.24%</td>
+<td>1.87%</td>
+</tr>
+<tr>
+<td>Cost per 1% of weekly limit</td>
+<td><strong>$0.30</strong></td>
+<td><strong>$1.20</strong></td>
+</tr>
+</tbody>
+</table>
+</div><p>Each turn came out at exactly 4.0x, and the 5-hour limit shows the same 4x.</p>
+<p><strong>Real impact</strong><br>
+Since the Nov 26 reset I used about $21 of Gemini (API-equivalent, 95% cache hit rate) through custom agents. That took ~75% of my weekly limit and hit the 5-hour limit. At the default-agent rate the same work would have used ~18%. In other words, my weekly limit is worth ~$120 of usage with the default agent and only ~$30 with a custom agent.</p>
+<p><code>/usage</code> itself says “Quota is consumed proportionally to the cost of the tokens”, and nothing in the 1.5.17 or 1.5.18 changelog mentions a multiplier for custom agents, so this looks like a bug rather than a policy.</p>
+<p>(The background safety monitors from <a href="https://github.com/google-antigravity/antigravity-cli/issues/1886" rel="noopener nofollow ugc">#1886</a> also draw from the plan quota, but for me they were small, about 5% of usage.)</p>
+<p><strong>Requests</strong></p>
+<ol>
+<li>Fix the custom-agent multiplier, or document it if it’s intentional.</li>
+<li>Restore the weekly quota it consumed for affected users.</li>
+</ol>
+<p>If you use <code>--agent</code> (or a tool that launches agy with a custom agent) and your limits run out much faster than expected, this is likely why. The same work without <code>--agent</code> uses a quarter of the quota.</p>
+            </div>
+
+
+                <div class='crawler-linkback-list'>
+                    <div>
+                      <a href="https://discuss.ai.google.dev/t/google-ai-pro-paid-student-plan-antigravity-gemini-4-neon-quota-71-below-expected-120-month-api-equivalent-vs-420/205982/2">Google AI Pro (paid student plan): Antigravity Gemini 4 Neon quota ~71% below expected - ~$120/month API-equivalent vs ~$420</a>
+                    </div>
+                    <div>
+                      <a href="https://discuss.ai.google.dev/t/paid-google-ai-pro-student-discount-antigravity-gemini-quota-about-3-6x-smaller-since-26-nov-2026s-reset/206181/2">Paid Google AI Pro (student discount): Antigravity Gemini quota about 3.6x smaller since 26 Nov 2026&#39;s reset</a>
+                    </div>
+                    <div>
+                      <a href="https://discuss.ai.google.dev/t/google-ai-pro-paid-student-plan-antigravity-gemini-4-neon-quota-71-below-expected-120-month-api-equivalent-vs-420/205982/4">Google AI Pro (paid student plan): Antigravity Gemini 4 Neon quota ~71% below expected - ~$120/month API-equivalent vs ~$420</a>
+                    </div>
+                </div>
+
+            
+
+
+          </div>
+          <div id='post_2' itemprop="suggestedAnswer" itemscope="itemscope" itemtype="https://schema.org/Answer" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://discuss.ai.google.dev/u/Kevin13'><span itemprop="name">Kevin13</span></a>
+                  <meta itemprop='url' content='https://discuss.ai.google.dev/u/Kevin13'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2026-11-27T11:28:33Z' class='post-time'>
+                    November 27, 2026, 11:28am
+                  </time>
+                  <meta itemprop='dateModified' content='2026-11-27T11:28:33Z'>
+              <span itemprop="position">2</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>A note on the GitHub issue I linked: <a href="https://github.com/google-antigravity/antigravity-cli/issues/1890" rel="noopener nofollow ugc">#1890</a> was reproduced through ACP (<code>agy acp</code>). I don’t use ACP. All my numbers above come from the regular interactive Antigravity CLI, started in a terminal with <code>agy --agent &lt;name&gt;</code>, and the 4x charge is there too. So it isn’t specific to ACP. It seems to apply to any custom agent loaded with <code>--agent</code>.</p>
+            </div>
+
+
+
+            
+
+<meta itemprop='upvoteCount' content='0'><meta itemprop='url' content='https://discuss.ai.google.dev/t/antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent-reproduced-on-1-5-18/206231/2'>
+          </div>
+          <div id='post_3' itemprop="suggestedAnswer" itemscope="itemscope" itemtype="https://schema.org/Answer" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://discuss.ai.google.dev/u/Kevin13'><span itemprop="name">Kevin13</span></a>
+                  <meta itemprop='url' content='https://discuss.ai.google.dev/u/Kevin13'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2026-11-28T11:03:23Z' class='post-time'>
+                    November 28, 2026, 11:03am
+                  </time>
+                  <meta itemprop='dateModified' content='2026-11-28T11:03:23Z'>
+              <span itemprop="position">3</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p><strong>Update: it’s intentional, not a bug.</strong> About 10 hours after I posted this, an Antigravity engineer answered on GitHub <a href="https://github.com/google-antigravity/antigravity-cli/issues/1890" rel="noopener nofollow ugc">#1890</a> and closed the issue:</p>
+<blockquote>
+<p>This is intentional, not a regression. Conversations run by a custom agent (<code>.agents/agents/*</code>, plugin agents, and their subagents) are billed as custom-agent requests, which draw quota at a higher rate than the default agent. The default agent and built-in agents are unchanged.</p>
+<p>For the standard rate, run without <code>--agent</code> and put your instructions in rules (<code>AGENTS.md</code> / <code>GEMINI.md</code>) or skills.</p>
+</blockquote>
+<p>My measurements above still hold, but they describe a deliberate pricing change, not a bug. If you use <code>--agent</code>, plugin agents or subagents, expect about 4x the quota use for the same work. To get the normal rate, use the default agent with rules or skills.</p>
+            </div>
+
+
+                <div class='crawler-linkback-list'>
+                    <div>
+                      <a href="https://discuss.ai.google.dev/t/google-ai-pro-paid-student-plan-antigravity-gemini-4-neon-quota-71-below-expected-120-month-api-equivalent-vs-420/205982/5">Google AI Pro (paid student plan): Antigravity Gemini 4 Neon quota ~71% below expected - ~$120/month API-equivalent vs ~$420</a>
+                    </div>
+                </div>
+
+            
+
+<meta itemprop='upvoteCount' content='0'><meta itemprop='url' content='https://discuss.ai.google.dev/t/antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent-reproduced-on-1-5-18/206231/3'>
+          </div>
+          <div id='post_4' itemprop="suggestedAnswer" itemscope="itemscope" itemtype="https://schema.org/Answer" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://discuss.ai.google.dev/u/Prasmit_Pradhan'><span itemprop="name">Prasmit_Pradhan</span></a>
+                  <meta itemprop='url' content='https://discuss.ai.google.dev/u/Prasmit_Pradhan'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2026-11-28T19:23:51Z' class='post-time'>
+                    November 28, 2026,  7:23pm
+                  </time>
+                  <meta itemprop='dateModified' content='2026-11-28T19:23:51Z'>
+              <span itemprop="position">4</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>Hello Kevin, Does this affect antigravity app too or this issue is only limited to agy, I observed my quota is draining at a more faster rate than the 2.36 update.</p>
+            </div>
+
+
+
+            
+
+<meta itemprop='upvoteCount' content='0'><meta itemprop='url' content='https://discuss.ai.google.dev/t/antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent-reproduced-on-1-5-18/206231/4'>
+          </div>
+          <div id='post_5' itemprop="suggestedAnswer" itemscope="itemscope" itemtype="https://schema.org/Answer" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://discuss.ai.google.dev/u/Kevin13'><span itemprop="name">Kevin13</span></a>
+                  <meta itemprop='url' content='https://discuss.ai.google.dev/u/Kevin13'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2026-11-29T10:10:13Z' class='post-time'>
+                    November 29, 2026, 10:10am
+                  </time>
+                  <meta itemprop='dateModified' content='2026-11-29T10:10:13Z'>
+              <span itemprop="position">5</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>Hi, this is about default vs custom agent, not CLI vs app. Per the engineer’s comment on <span class="hashtag-raw">#1890</span>, conversations run by custom agents (<code>.agents/agents/*</code>), plugin agents, and their subagents are billed at the higher rate. So if you use a custom agent in the app, it most likely applies to you too. To confirm, you can ask your agent to run an A/B test.</p>
+            </div>
+
+
+
+            
+
+<meta itemprop='upvoteCount' content='0'><meta itemprop='url' content='https://discuss.ai.google.dev/t/antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent-reproduced-on-1-5-18/206231/5'>
+          </div>
+          <div id='post_6' itemprop="suggestedAnswer" itemscope="itemscope" itemtype="https://schema.org/Answer" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://discuss.ai.google.dev/u/Prasmit_Pradhan'><span itemprop="name">Prasmit_Pradhan</span></a>
+                  <meta itemprop='url' content='https://discuss.ai.google.dev/u/Prasmit_Pradhan'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2026-11-29T20:18:03Z' class='post-time'>
+                    November 29, 2026,  8:18pm
+                  </time>
+                  <meta itemprop='dateModified' content='2026-11-29T20:18:03Z'>
+              <span itemprop="position">6</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>Thankyou for the suggestion I run custom 3 tier orcastration agent for better quota management and to keep main context window clean from chit chat, so I just moved it to gemini.md file and skill file with ai native dsl format so that it would take less token and it is burning quota considerably less than before.</p>
+            </div>
+
+
+
+            
+
+<meta itemprop='upvoteCount' content='0'><meta itemprop='url' content='https://discuss.ai.google.dev/t/antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent-reproduced-on-1-5-18/206231/6'>
+          </div>
+          <div id='post_7' itemprop="suggestedAnswer" itemscope="itemscope" itemtype="https://schema.org/Answer" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://discuss.ai.google.dev/u/Kevin13'><span itemprop="name">Kevin13</span></a>
+                  <meta itemprop='url' content='https://discuss.ai.google.dev/u/Kevin13'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2026-11-30T08:53:23Z' class='post-time'>
+                    November 30, 2026,  8:53am
+                  </time>
+                  <meta itemprop='dateModified' content='2026-11-30T08:53:23Z'>
+              <span itemprop="position">7</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p><strong>Update: reverted.</strong> On Nov 30 the Antigravity team posted on <a href="https://github.com/google-antigravity/antigravity-cli/issues/1890" rel="noopener nofollow ugc">#1890</a> that they’ve reverted the change, with no update needed on our end. I re-ran the same test on agy 1.5.20 (same task, Gemini 4 Neon High, about $0.50 of API-equivalent usage per side):</p>
+<ul>
+<li>Custom agent (<code>--agent</code>): $1.20 per 1% of the weekly limit, up from $0.30 before the revert</li>
+<li>Default agent: $1.20 per 1%, unchanged</li>
+</ul>
+<p>Custom agents now use quota at the same rate as the default agent. Thanks to the team for listening, and to everyone who added their reports.</p>
+            </div>
+
+
+                <div class='crawler-linkback-list'>
+                    <div>
+                      <a href="https://discuss.ai.google.dev/t/google-ai-pro-paid-student-plan-antigravity-gemini-4-neon-quota-71-below-expected-120-month-api-equivalent-vs-420/205982/6">Google AI Pro (paid student plan): Antigravity Gemini 4 Neon quota ~71% below expected - ~$120/month API-equivalent vs ~$420</a>
+                    </div>
+                </div>
+
+            
+
+<meta itemprop='upvoteCount' content='2'><meta itemprop='url' content='https://discuss.ai.google.dev/t/antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent-reproduced-on-1-5-18/206231/7'>
+          </div>
+          <div id='post_8' itemprop="suggestedAnswer" itemscope="itemscope" itemtype="https://schema.org/Answer" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://discuss.ai.google.dev/u/Rebbanpalli_Naveen'><span itemprop="name">Rebbanpalli_Naveen</span></a>
+                  <meta itemprop='url' content='https://discuss.ai.google.dev/u/Rebbanpalli_Naveen'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2026-12-02T11:52:32Z' class='post-time'>
+                    December 2, 2026, 11:52am
+                  </time>
+                  <meta itemprop='dateModified' content='2026-12-02T11:52:32Z'>
+              <span itemprop="position">8</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>Hi <a class="mention" href="/u/kevin13">@Kevin13</a> and <a class="mention" href="/u/prasmit_pradhan">@Prasmit_Pradhan</a>,</p>
+<p>Thank you for the detailed measurements and for confirming the November 30 update. As shared in <a href="https://github.com/google-antigravity/antigravity-cli/issues/1890">GitHub issue #1890</a>, the higher quota rate for custom agents has been reverted with no client update required, so custom agents now draw quota at the standard rate again across your sessions (including if you switch back from rules/skills in the Antigravity App or CLI).</p>
+<p>Regarding the earlier request to restore weekly quota, forum support cannot manually adjust or restore previously consumed quota; Google AI Pro baseline quotas refresh automatically on their regular five-hour and weekly schedules.</p>
+<p>If either of you still sees unexpected quota consumption with custom agents, please share your client version, model, and usage details so we can look into this further.</p>
+            </div>
+
+
+
+            
+
+<meta itemprop='upvoteCount' content='0'><meta itemprop='url' content='https://discuss.ai.google.dev/t/antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent-reproduced-on-1-5-18/206231/8'>
+          </div>
+
+        </div>
+    </div>
+
+
+    <div id="related-topics" class="more-topics__list " role="complementary" aria-labelledby="related-topics-title">
+  <h3 id="related-topics-title" class="more-topics__list-title">
+    Related topics
+  </h3>
+  <div class="topic-list-container" itemscope itemtype='http://schema.org/ItemList'>
+    <meta itemprop='itemListOrder' content='http://schema.org/ItemListOrderDescending'>
+    <table class='topic-list'>
+      <thead>
+        <tr>
+          <th>Topic</th>
+          <th></th>
+          <th class="replies">Replies</th>
+          <th class="views">Views</th>
+          <th>Activity</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="topic-list-item" id="topic-list-item-206181">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='1'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.ai.google.dev/t/paid-google-ai-pro-student-discount-antigravity-gemini-quota-about-3-6x-smaller-since-26-nov-2026s-reset/206181' class='title raw-link raw-topic-link'>Paid Google AI Pro (student discount): Antigravity Gemini quota about 3.6x smaller since 26 Nov 2026&#39;s reset</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/antigravity/64' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Google Antigravity</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.ai.google.dev/tag/rate-limits/415' class='discourse-tag'>rate-limits</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>2</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>630</span>
+            </td>
+            <td>
+              November 27, 2026
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-206770">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='2'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.ai.google.dev/t/bug-severe-weekly-gemini-quota-drain-after-nov-26-update-57-lost-in-2-days-on-google-ai-pro/206770' class='title raw-link raw-topic-link'>[Bug] Severe Weekly Gemini Quota Drain After Nov 26 Update (57% Lost in ~2 Days on Google AI Pro)</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/antigravity/64' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Google Antigravity</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.ai.google.dev/tag/bug/7' class='discourse-tag'>bug</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/gemini/44' class='discourse-tag'>gemini</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/rate-limits/415' class='discourse-tag'>rate-limits</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>4</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>511</span>
+            </td>
+            <td>
+              November 30, 2026
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-207520">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='3'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.ai.google.dev/t/bug-google-ai-pro-antigravity-weekly-quota-draining-to-0-in-2-days/207520' class='title raw-link raw-topic-link'>[Bug] Google AI Pro — Antigravity weekly quota draining to 0% in 2 days</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/antigravity/64' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Google Antigravity</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.ai.google.dev/tag/feedback/5' class='discourse-tag'>feedback</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/bug/7' class='discourse-tag'>bug</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/models/20' class='discourse-tag'>models</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>4</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>313</span>
+            </td>
+            <td>
+              December 2, 2026
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-205982">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='4'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.ai.google.dev/t/google-ai-pro-paid-student-plan-antigravity-gemini-4-neon-quota-71-below-expected-120-month-api-equivalent-vs-420/205982' class='title raw-link raw-topic-link'>Google AI Pro (paid student plan): Antigravity Gemini 4 Neon quota ~71% below expected - ~$120/month API-equivalent vs ~$420</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/antigravity/64' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Google Antigravity</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.ai.google.dev/tag/rate-limits/415' class='discourse-tag'>rate-limits</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>5</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>1308</span>
+            </td>
+            <td>
+              November 30, 2026
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-206246">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='5'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.ai.google.dev/t/bug-claude-gpt-5h-quota-hit-0-and-weekly-quota-dropped-to-50-on-a-single-prompt-after-gemini-5h-limit-reached/206246' class='title raw-link raw-topic-link'>[Bug] Claude/GPT 5h quota hit 0% and weekly quota dropped to 50% on a single prompt after Gemini 5h limit reached</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/antigravity/64' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Google Antigravity</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.ai.google.dev/tag/bug/7' class='discourse-tag'>bug</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/rate-limits/415' class='discourse-tag'>rate-limits</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>1</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>101</span>
+            </td>
+            <td>
+              December 1, 2026
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+
+
+    </div>
+    <footer class="container wrap">
+  <nav class='crawler-nav'>
+    <ul>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/' itemprop="url">Home </a>
+        </span>
+      </li>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/categories' itemprop="url">Categories </a>
+        </span>
+      </li>
+      
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/guidelines' itemprop="url">Guidelines </a>
+        </span>
+      </li>
+        <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+          <span itemprop='name'>
+            <a href='https://policies.google.com/terms' itemprop="url">Terms of Service </a>
+          </span>
+        </li>
+        <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+          <span itemprop='name'>
+            <a href='https://policies.google.com/privacy' itemprop="url">Privacy Policy </a>
+          </span>
+        </li>
+    </ul>
+  </nav>
+  <p class='powered-by-link'>Powered by <a href="https://www.discourse.org">Discourse</a>, best viewed with JavaScript enabled</p>
+</footer>
+
+    
+    
+  </body>
+  
+</html>

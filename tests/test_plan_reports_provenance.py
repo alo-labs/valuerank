@@ -24,6 +24,7 @@ MIMO = ROOT / "research" / "2026-10-23-mimo-token-plans"
 ENTRANTS = ROOT / "research" / "2026-10-31-plan-allowances-v5-entrants"
 NOVEMBER = ROOT / "research" / "2026-11-05-plan-allowances"
 RELEASE = ROOT / "research" / "2026-11-26-plan-allowances"
+O222 = ROOT / "research" / "2026-12-02-plan-allowances"
 
 
 def record_files() -> list[Path]:
@@ -42,6 +43,8 @@ def record_files() -> list[Path]:
     # answers and the byte-exact archive's rendered text.
     files += [RELEASE / "README.md", RELEASE / "reports.json", RELEASE / "changes.json"] + sorted(RELEASE.glob("stage*/**/*.md"))
     files += sorted((RELEASE / "archive").rglob("*.md")) + sorted((RELEASE / "archive").rglob("*.json"))
+    # O222 (2026-12-02): the four-stage search of the fallback models: its record, queued reports and stage READMEs.
+    files += [O222 / "README.md", O222 / "reports.json"] + sorted(O222.glob("stage[1-3]/README.md")) + [O222 / "stage4" / "final_report.md"]
     return files
 
 

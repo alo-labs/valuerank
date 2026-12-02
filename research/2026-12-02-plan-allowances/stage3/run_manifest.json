@@ -1,0 +1,43 @@
+{
+  "version": "3.0.0",
+  "workflow_id": "WF-SILVER-DEEP-RESEARCH",
+  "atomic_flow": "AF-DECIDE",
+  "flow_step": "FS-SILVER_DEEP_RESEARCH",
+  "question": "As of 2026-12-02, what do first-party subscription plans actually allow for GPT-6.2 Sol and GPT-6.2 Astra (ChatGPT Plus, Pro 100, Pro 200, Pro 500), Gemini 4 Neon and Gemini 4 Carbon (Google AI Pro, Ultra 5x, Ultra 20x) and Muse Ember (Muse Code Everyday, High, Power, Maximum)? Part A: plan-term changes since 2026-11-05. Part B: end-user reports dated 2026-10-02 to 2026-12-02 tying a plan meter to API-priced dollars or token counts for one named model on one named plan tier.",
+  "query": "Plan allowances for GPT-6.2 Sol/Astra, Gemini 4 Neon/Carbon, Muse Ember on first-party plans (ValueRank O222 stage 3)",
+  "mode": "deep",
+  "research_type": "default",
+  "started_at": "2026-12-02T15:01:17Z",
+  "finished_at": "2026-12-02T17:30:00Z",
+  "report_dir": "/home/user/valuerank/research/2026-12-02-plan-allowances/stage3",
+  "artifact_paths": {
+    "sources": "sources.jsonl",
+    "evidence": "evidence.jsonl",
+    "claims": "claims.jsonl",
+    "report": "research_report.md"
+  },
+  "brief": "/home/user/valuerank/research/2026-12-02-plan-allowances/brief.md",
+  "out_dir_override": "SB_RESEARCH_OUT_DIR set to the stage3 folder per the caller's instruction instead of research/<date>-<slug>/",
+  "search_cli": {
+    "status": "unavailable",
+    "providers_available": []
+  },
+  "fallback_reason": "search-cli probe (command -v search) found no binary; deep mode degraded to host tools: WebSearch (standard/extended), WebFetch, curl against public JSON endpoints (Arctic Shift Reddit mirror, HN Algolia, Bluesky public AppView, fxtwitter, Discourse search.json). No Brave/Serper/Exa/Jina/Firecrawl provider was configured; see handoff.md for the recommendation.",
+  "provider_config": {
+    "primary": "host WebSearch + curl",
+    "scholarly": null
+  },
+  "retrieval": {
+    "intent_class": "factual",
+    "portals_attempted": [],
+    "portals_succeeded": [],
+    "fallback_reason": "non-landscape research type; portals not run"
+  },
+  "constraints": [
+    "no cookies/tokens/credentials stored",
+    "no automated logins or Cloudflare challenges",
+    "write only inside stage3",
+    "no SB hooks, /sb:init or enforcement state",
+    "no commit/push"
+  ]
+}

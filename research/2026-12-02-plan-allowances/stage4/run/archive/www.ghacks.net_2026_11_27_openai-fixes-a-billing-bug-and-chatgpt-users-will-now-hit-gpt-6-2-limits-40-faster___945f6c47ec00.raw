@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="canonical" href="https://www.ghacks.net/2026/11/27/openai-fixes-a-billing-bug-and-chatgpt-users-will-now-hit-gpt-6-2-limits-40-faster/" />
+
+    
+    <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+	<title>OpenAI Fixes a Billing Bug, and ChatGPT Users Will Now Hit GPT-6.2 Limits 40% Faster - gHacks Tech News</title>
+	<meta name="description" content="GPT-6.2 Astra now uses limits 40% faster and Sol 25% faster; OpenAI adds one free usage reset as an apology." />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="OpenAI Fixes a Billing Bug, and ChatGPT Users Will Now Hit GPT-6.2 Limits 40% Faster - gHacks Tech News" />
+	<meta property="og:description" content="GPT-6.2 Astra now uses limits 40% faster and Sol 25% faster; OpenAI adds one free usage reset as an apology." />
+	<meta property="og:url" content="https://www.ghacks.net/2026/11/27/openai-fixes-a-billing-bug-and-chatgpt-users-will-now-hit-gpt-6-2-limits-40-faster/" />
+	<meta property="og:site_name" content="gHacks" />
+	<meta property="article:publisher" content="https://www.facebook.com/ghacksnet" />
+	<meta property="article:published_time" content="2026-11-27T16:01:33+00:00" />
+	<meta property="article:modified_time" content="2026-11-27T16:01:37+00:00" />
+	<meta property="og:image" content="https://www.ghacks.net/wp-content/uploads/2026/11/gHacks-articles-2026-11-27T225931.679.webp" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="900" />
+	<meta property="og:image:type" content="image/webp" />
+	<meta name="author" content="Arthur Kay" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:creator" content="@ghacks" />
+	<meta name="twitter:site" content="@ghacks" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","@id":"https://www.ghacks.net/2026/11/27/openai-fixes-a-billing-bug-and-chatgpt-users-will-now-hit-gpt-6-2-limits-40-faster/#article","isPartOf":{"@id":"https://www.ghacks.net/2026/11/27/openai-fixes-a-billing-bug-and-chatgpt-users-will-now-hit-gpt-6-2-limits-40-faster/"},"author":{"name":"Arthur Kay","@id":"https://www.ghacks.net/#/schema/person/6e9df75100cea7457136bf6e10e9da4d"},"headline":"OpenAI Fixes a Billing Bug, and ChatGPT Users Will Now Hit GPT-6.2 Limits 40% Faster","datePublished":"2026-11-27T16:01:33+00:00","dateModified":"2026-11-27T16:01:37+00:00","mainEntityOfPage":{"@id":"https://www.ghacks.net/2026/11/27/openai-fixes-a-billing-bug-and-chatgpt-users-will-now-hit-gpt-6-2-limits-40-faster/"},"wordCount":429,"commentCount":0,"publisher":{"@id":"https://www.ghacks.net/#organization"},"image":{"@id":"https://www.ghacks.net/2026/11/27/openai-fixes-a-billing-bug-and-chatgpt-users-will-now-hit-gpt-6-2-limits-40-faster/#primaryimage"},"thumbnailUrl":"https://www.ghacks.net/wp-content/uploads/2026/11/gHacks-articles-2026-11-27T225931.679.webp","articleSection":["AI","ChatGPT"],"inLanguage":"en","potentialAction":[{"@type":"CommentAction","name":"Comment","target":["https://www.ghacks.net/2026/11/27/openai-fixes-a-billing-bug-and-chatgpt-users-will-now-hit-gpt-6-2-limits-40-faster/#respond"]}],"copyrightYear":"2026","copyrightHolder":{"@id":"https://www.ghacks.net/#organization"},"alternativeHeadline":""},{"@type":"WebPage","@id":"https://www.ghacks.net/2026/11/27/openai-fixes-a-billing-bug-and-chatgpt-users-will-now-hit-gpt-6-2-limits-40-faster/","url":"https://www.ghacks.net/2026/11/27/openai-fixes-a-billing-bug-and-chatgpt-users-will-now-hit-gpt-6-2-limits-40-faster/","name":"OpenAI Fixes a Billing Bug, and ChatGPT Users Will Now Hit GPT-6.2 Limits 40% Faster - gHacks Tech News","isPartOf":{"@id":"https://www.ghacks.net/#website"},"primaryImageOfPage":{"@id":"https://www.ghacks.net/2026/11/27/openai-fixes-a-billing-bug-and-chatgpt-users-will-now-hit-gpt-6-2-limits-40-faster/#primaryimage"},"image":{"@id":"https://www.ghacks.net/2026/11/27/openai-fixes-a-billing-bug-and-chatgpt-users-will-now-hit-gpt-6-2-limits-40-faster/#primaryimage"},"thumbnailUrl":"https://www.ghacks.net/wp-content/uploads/2026/11/gHacks-articles-2026-11-27T225931.679.webp","datePublished":"2026-11-27T16:01:33+00:00","dateModified":"2026-11-27T16:01:37+00:00","description":"GPT-6.2 Astra now uses limits 40% faster and Sol 25% faster; OpenAI adds one free usage reset as an apology.","breadcrumb":{"@id":"https://www.ghacks.net/2026/11/27/openai-fixes-a-billing-bug-and-chatgpt-users-will-now-hit-gpt-6-2-limits-40-faster/#breadcrumb"},"inLanguage":"en","potentialAction":[{"@type":"ReadAction","target":["https://www.ghacks.net/2026/11/27/openai-fixes-a-billing-bug-and-chatgpt-users-will-now-hit-gpt-6-2-limits-40-faster/"]}]},{"@type":"ImageObject","inLanguage":"en","@id":"https://www.ghacks.net/2026/11/27/openai-fixes-a-billing-bug-and-chatgpt-users-will-now-hit-gpt-6-2-limits-40-faster/#primaryimage","url":"https://www.ghacks.net/wp-content/uploads/2026/11/gHacks-articles-2026-11-27T225931.679.webp","contentUrl":"https://www.ghacks.net/wp-content/uploads/2026/11/gHacks-articles-2026-11-27T225931.679.webp","width":1200,"height":900,"caption":"OpenAI Fixes a Billing Bug, and ChatGPT Users Will Now Hit GPT-6.2 Limits 40% Faster"},{"@type":"BreadcrumbList","@id":"https://www.ghacks.net/2026/11/27/openai-fixes-a-billing-bug-and-chatgpt-users-will-now-hit-gpt-6-2-limits-40-faster/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Tech News","item":"https://www.ghacks.net/"},{"@type":"ListItem","position":2,"name":"AI","item":"https://www.ghacks.net/category/ai/"},{"@type":"ListItem","position":3,"name":"OpenAI Fixes a Billing Bug, and ChatGPT Users Will Now Hit GPT-6.2 Limits 40% Faster"}]},{"@type":"WebSite","@id":"https://www.ghacks.net/#website","url":"https://www.ghacks.net/","name":"gHacks","description":"Technology News, Software, Windows, Security, AI Updates","publisher":{"@id":"https://www.ghacks.net/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://www.ghacks.net/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en"},{"@type":"Organization","@id":"https://www.ghacks.net/#organization","name":"gHacks Technology News","alternateName":"gHacks","url":"https://www.ghacks.net/","logo":{"@type":"ImageObject","inLanguage":"en","@id":"https://www.ghacks.net/#/schema/logo/image/","url":"https://www.ghacks.net/wp-content/uploads/2015/03/ghacks-technology-news.jpg","contentUrl":"https://www.ghacks.net/wp-content/uploads/2015/03/ghacks-technology-news.jpg","width":235,"height":51,"caption":"gHacks Technology News"},"image":{"@id":"https://www.ghacks.net/#/schema/logo/image/"},"sameAs":["https://www.facebook.com/ghacksnet","https://x.com/ghacks","https://www.youtube.com/@ghacks","https://news.google.com/publications/CAAqJAgKIh5DQklTRUFnTWFnd0tDbWRvWVdOcmN5NXVaWFFvQUFQAQ?hl=en-US&gl=US&ceid=US:en"]},{"@type":"Person","@id":"https://www.ghacks.net/#/schema/person/6e9df75100cea7457136bf6e10e9da4d","name":"Arthur Kay","description":"Arthur Kay is a technology journalist with over six years of experience covering software developments, artificial intelligence tools, automation systems, cybersecurity threats, and digital platforms. At Ghacks Technology News, he reports on breaking tech news, operating system updates, AI advancements, and emerging software trends. His work focuses on translating complex technical changes into clear, practical insights, helping readers understand how new technologies affect security, productivity, and everyday digital life. Arthur combines technical accuracy with structured reporting to provide reliable coverage of the fast-moving technology landscape.","url":"https://www.ghacks.net/author/arthur/"}]}</script>
+
+
+<link rel='dns-prefetch' href='//widgetlogic.org' />
+<link rel="alternate" type="application/rss+xml" title="gHacks &raquo; Feed" href="https://www.ghacks.net/feed/" />
+<link rel="alternate" type="application/rss+xml" title="gHacks &raquo; Comments Feed" href="https://www.ghacks.net/comments/feed/" />
+<link rel="alternate" type="application/rss+xml" title="gHacks &raquo; OpenAI Fixes a Billing Bug, and ChatGPT Users Will Now Hit GPT-6.2 Limits 40% Faster Comments Feed" href="https://www.ghacks.net/2026/11/27/openai-fixes-a-billing-bug-and-chatgpt-users-will-now-hit-gpt-6-2-limits-40-faster/feed/" />
+<style id='classic-theme-styles-inline-css' type='text/css'>
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<link rel='stylesheet' id='block-widget-css' href='https://www.ghacks.net/wp-content/plugins/widget-logic/block_widget/css/widget.css?ver=1746540281' type='text/css' media='all' />
+<link rel='stylesheet' id='wpos-slick-style-css' href='https://www.ghacks.net/wp-content/plugins/ghacks-post-slider/assets/css/slick.css?ver=1.0.0' type='text/css' media='all' />
+<link rel='stylesheet' id='wppsac-public-style-css' href='https://www.ghacks.net/wp-content/plugins/ghacks-post-slider/assets/css/recent-post-style.css?ver=1.0.0' type='text/css' media='all' />
+<link rel='stylesheet' id='ghacks-style-css' href='https://www.ghacks.net/wp-content/themes/new-ghacks-preview/style.css?ver=1.2.3.4.69' type='text/css' media='all' />
+<link rel='stylesheet' id='single-css-css' href='https://www.ghacks.net/wp-content/themes/new-ghacks-preview/css/single.css?ver=1.2.3.4.69' type='text/css' media='all' />
+<script type="text/javascript" src="https://www.ghacks.net/wp-includes/js/jquery/jquery.min.js?ver=3.7.1" id="jquery-core-js"></script>
+<script type="text/javascript" src="https://www.ghacks.net/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1" id="jquery-migrate-js"></script>
+<style id="ghacks-theme-fixes">#site-footer{margin-top:0}</style>
+<link rel="icon" href="https://www.ghacks.net/wp-content/uploads/2017/03/cropped-ghacks-icon2-1-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://www.ghacks.net/wp-content/uploads/2017/03/cropped-ghacks-icon2-1-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://www.ghacks.net/wp-content/uploads/2017/03/cropped-ghacks-icon2-1-180x180.png" />
+<meta name="msapplication-TileImage" content="https://www.ghacks.net/wp-content/uploads/2017/03/cropped-ghacks-icon2-1-270x270.png" />
+<style id="gt-nav-fit">@media (min-width:1024px) and (max-width:1279px){header nav>ul>li{margin-right:12px!important}header nav>ul>li>a{white-space:nowrap}}</style>
+		<style type="text/css" id="wp-custom-css">
+			.ghacks-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 24px 0 32px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ghacks-data-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.45;
+  background: #fff;
+}
+
+.ghacks-data-table th,
+.ghacks-data-table td {
+  border: 1px solid #d6d6d6;
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.ghacks-data-table th {
+  font-weight: 700;
+  background: #f3f4f6;
+}
+
+.ghacks-data-table tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+.ghacks-data-table td:first-child,
+.ghacks-data-table th:first-child {
+  width: 18%;
+  white-space: nowrap;
+}
+
+.ghacks-data-table td:nth-child(2),
+.ghacks-data-table th:nth-child(2) {
+  width: 22%;
+}
+
+.ghacks-table-note {
+  font-size: 14px;
+  margin-top: -18px;
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .ghacks-data-table {
+    font-size: 14px;
+    min-width: 720px;
+  }
+
+  .ghacks-data-table th,
+  .ghacks-data-table td {
+    padding: 10px 12px;
+  }
+}
+
+/* ghacks article readability v2 (2026-11, v2.1 desktop scale: Apple HIG / Material 3 benchmark, 1.2 ratio) - article title + body only */
+header nav.fixed>ul{box-sizing:border-box}
+.ghacks-content article>header h1.heading--large{font-size:clamp(28px,1.1rem + 1.4vw,36px);line-height:1.2;font-weight:700!important;letter-spacing:-.015em;text-wrap:balance}
+.user-content{font-size:17px;line-height:1.7;overflow-wrap:break-word}
+.user-content p{font-size:inherit;line-height:inherit;margin:0 0 1.1em}
+.user-content h2{font-size:clamp(22px,1.1rem + .5vw,24px);line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:1.7em 0 .5em;scroll-margin-top:90px;text-wrap:balance}
+.user-content h3{font-size:clamp(19px,1rem + .3vw,20px);line-height:1.3;font-weight:700;margin:1.4em 0 .4em;scroll-margin-top:90px}
+.user-content h4{font-size:18px;line-height:1.35;font-weight:700;margin:1.3em 0 .4em}
+.user-content h2+h3{margin-top:.6em}
+.user-content a{color:inherit;text-decoration:underline;text-decoration-color:#F3B434;text-decoration-thickness:2px;text-underline-offset:3px}
+.user-content a:hover{background:#FDF3DC}
+.user-content ul,.user-content ol{font-size:inherit;line-height:inherit;margin:0 0 1.1em;padding-left:1.4em}
+.user-content li{margin:0 0 .45em;padding-left:.2em}
+.user-content li::marker{color:#8a8995}
+.user-content strong{font-weight:700}
+.user-content code{font-size:.88em;background:#f3f3f5;padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+.user-content td code{white-space:nowrap}
+.user-content img{max-width:100%;height:auto}
+.user-content .wp-caption{max-width:100%}
+.user-content .wp-caption-text{font-size:14px;line-height:1.45;color:#6b6a75;margin-top:6px;text-align:center}
+.user-content table:not(.ghacks-data-table){width:100%;border-collapse:collapse;margin:1.4em 0 1.6em;font-size:15px;line-height:1.5}
+.user-content table:not(.ghacks-data-table) th,.user-content table:not(.ghacks-data-table) td{border:1px solid #e2e2e6;padding:10px 12px;text-align:left;vertical-align:top}
+.user-content table:not(.ghacks-data-table) th{background:#f6f6f8;font-weight:700}
+.user-content table:not(.ghacks-data-table) tbody tr:nth-child(even) td{background:#fbfbfc}
+.user-content table:not(.ghacks-data-table) td:first-child{font-weight:600}
+.user-content details{border:1px solid #e2e2e6;border-radius:6px;margin:0 0 10px;background:#fff}
+.user-content summary{cursor:pointer;list-style:none;padding:14px 48px 14px 16px;position:relative;line-height:1.35}
+.user-content summary::-webkit-details-marker{display:none}
+.user-content summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:24px;line-height:1;color:#8a8995}
+.user-content details[open] summary::after{content:"\2212"}
+.user-content summary h3{display:block;font-size:17px;line-height:1.35;margin:0}
+.user-content details:last-of-type{margin-bottom:1.4em}
+.user-content summary:focus-visible{outline:2px solid #F3B434;outline-offset:2px}
+.user-content details>p,.user-content details>ul,.user-content details>ol{padding:0 16px;margin-bottom:14px}
+@media (max-width:599px){
+.user-content{font-size:17px;line-height:1.65}
+.user-content summary h3{font-size:17px}
+.user-content table:not(.ghacks-data-table){display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:15px}
+.user-content table:not(.ghacks-data-table) th,.user-content table:not(.ghacks-data-table) td{padding:8px 10px;min-width:96px}
+}
+
+/* ghacks article readability v3 (2026-11) - post footer, comments, comment form */
+.ghacks-content nav[aria-label="Post navigation"] ul{margin:2em 0 0;padding:1.2em 0 0;border-top:1px solid #e2e2e6}
+.ghacks-content nav[aria-label="Post navigation"] li{font-size:15px;line-height:1.5;color:#6b6a75;margin:0 0 .7em}
+.ghacks-content nav[aria-label="Post navigation"] a{color:#43414e;font-weight:600;text-decoration:underline;text-decoration-color:#F3B434;text-decoration-thickness:2px;text-underline-offset:3px}
+.ghacks-content nav[aria-label="Post navigation"] a:hover{background:#FDF3DC}
+.ghacks-content .border--top--gray>h3.heading--large,.ghacks-content .comment-respond>h3.heading--large{font-size:clamp(22px,1.1rem + .5vw,24px);line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.ghacks-content .comment-respond>h3 small{font-size:15px;font-weight:400;margin-left:.5em}
+.ghacks-content .comment-item__header{font-size:14px;padding:6px 10px;border-radius:4px}
+.ghacks-content .comment-item__header strong{font-weight:700;color:#43414e}
+.ghacks-content .comment-reply-link{font-size:13px;padding:5px 12px;display:inline-block;line-height:1.4}
+.ghacks-content .comment-item__content.user-content{font-size:16px;line-height:1.6;padding:0 10px 16px}
+.ghacks-content .comment-item__content.user-content p{margin:0 0 .8em}
+.ghacks-content .comment-item__content.user-content a{text-decoration-thickness:1px}
+.ghacks-content .comment-respond label{font-size:15px;font-weight:600;color:#43414e}
+.ghacks-content .comment-form-input{font-size:16px;border-radius:6px}
+.ghacks-content .comment-form-input:focus{outline:2px solid #F3B434;outline-offset:1px}
+.ghacks-content .comment-form-submit{color:#1f1f24!important;font-size:15px;font-weight:700;border-radius:6px;cursor:pointer}
+.ghacks-content .comment-form-submit:hover{filter:brightness(.95)}
+.ghacks-content .comment-form-cookies-consent label{font-weight:400;color:inherit}
+.ghacks-content #commentform .privacyBox{float:left;margin:.35em .6em 0 0}
+.ghacks-content #commentform .pprivacy{overflow:hidden;font-size:15px;line-height:1.5;padding:0!important}
+.ghacks-content #commentform .pprivacy a{text-decoration:underline;text-decoration-color:#F3B434;text-decoration-thickness:2px;text-underline-offset:3px;color:inherit}
+.ghacks-content #commentform .comment-fields{clear:both;padding-top:.75em}
+		</style>
+		
+
+</head>
+
+<body class="wp-singular post-template-default single single-post postid-226043 single-format-standard wp-theme-new-ghacks-preview">
+
+<header class="relative z-50 shadow-md flex flex-col" id="ghacks-header">
+    <div class="bg-[#3B3B3B] w-full border-b border-white/5 relative z-50">
+        <div class="max-w-[1168px] mx-auto px-4 h-[70px] flex items-center justify-between">
+            <div class="flex items-center">
+                <a href="https://www.ghacks.net" class="flex-shrink-0 z-10 flex items-center">
+                    <svg class="" style=" " width="42" height="42" viewBox="0 0 42 42" fill="#F3B434">
+                        <ellipse cx="21" cy="20.9" rx="20.7" ry="20.9" fill="#FFF"></ellipse>
+                        <path d="M41.6 20.7C31 33.8 18.1 36.4 2 29.3 3.6 32.8 6 35.8 9.1 38 20.8 40.9 29.6 39.1 37.5 33.3 40.1 29.9 41.6 25.6 41.6 20.9 41.6 20.8 41.6 20.8 41.6 20.7L41.6 20.7Z"></path>
+                        <path d="M12.3 19.4C8.7 19.4 4.8 18.5 0.7 17.1 0.4 18.3 0.3 19.6 0.3 20.9 0.3 21.9 0.4 22.8 0.5 23.7 4.6 25 8.6 25.8 12.4 26 12.4 26 11.3 22.9 12.3 19.4L12.3 19.4Z"></path>
+                        <path d="M28.6 15.7C31.2 18.1 31.6 21.9 31.6 21.9 34.9 20 37.9 17.5 40.6 14.4 39.8 12.1 38.7 10 37.3 8.1 34.7 11.4 31.8 14 28.6 15.7L28.6 15.7Z"></path>
+                        <path d="M28.2 20C28 18.7 27.2 17.7 26.2 17 24.7 16 22.8 15.6 20.7 16 18.5 16.4 16.6 17.8 15.8 19.4 15.3 20.4 15.1 21.4 15.3 22.5 15.6 24 16.6 25.2 18.1 26 18.1 26 18.1 26 17.9 27.2 17.2 28.4 17.2 28.4 17.2 28.4 19.6 28.3 21.1 26.7 21.6 26.7 22.2 26.6 22.8 26.5 24.6 26.1 26.1 25.2 27.1 24 28 22.8 28.5 21.4 28.2 20 28.2 20Z"></path>
+                        <path d="M31.4 3.6C31.5 3.4 31.6 3.3 31.7 3.1 30.1 2.1 28.4 1.3 26.5 0.8 21.4 6.4 14.9 7.7 6.9 5.6 5.4 7 4.2 8.6 3.2 10.3 13.4 14.3 25 12.7 31.4 3.6L31.4 3.6Z"></path>
+                    </svg>
+                    <div class="text-white text-[32px] font-normal ml-3 tracking-normal">
+                        <span class="gh-logo-accent">g</span>hacks.<span class="gh-logo-accent">net</span>
+                    </div>
+                </a>
+            </div>
+
+            <button type="button"
+                class="lg:hidden inline-flex items-center justify-center p-2 rounded-md text-white bg-transparent border-none shadow-none hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white transition-colors duration-200"
+                id="mobile-menu-btn" aria-expanded="false" aria-controls="site-navigation" aria-label="Toogle menu">
+                <svg class="block h-6 w-6" id="menu-open-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                    </path>
+                </svg>
+                <svg class="h-6 w-6 hidden" id="menu-close-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div id="mobile-menu-overlay"
+        class="fixed top-[70px] bottom-0 left-0 right-0 bg-black/50 z-40 lg:hidden transition-opacity duration-300 opacity-0 hidden">
+    </div>
+
+    <nav id="site-navigation" aria-label="Primary"
+        class="fixed top-[70px] bottom-0 left-0 z-50 w-[75vw] min-w-80 max-w-full bg-white transform transition-transform duration-300 shadow-xl overflow-y-auto lg:static lg:w-full lg:max-w-full lg:h-auto lg:bg-[#272727] lg:translate-x-0 lg:shadow-none lg:overflow-visible lg:transform-none -translate-x-full">
+
+                        <ul class="flex flex-col h-full w-full py-2 lg:py-0 lg:flex-row lg:items-center lg:h-12 lg:max-w-[1168px] lg:mx-auto lg:px-4 lg:relative">
+                                <li class="border-b border-gray-100 lg:border-none lg:mr-7 lg:relative group lg:h-full lg:flex lg:items-center">
+                    <a href="https://www.ghacks.net/" class="flex-1 px-4 py-3 text-[15px] font-normal transition-colors duration-200 block text-gray-700 hover:bg-gray-50 hover:text-secondary lg:bg-transparent lg:hover:bg-transparent lg:px-1 lg:text-[15px] lg:font-normal lg:transition-all lg:duration-200 lg:border-b-2 lg:text-white lg:border-transparent lg:hover:text-white lg:hover:border-[#F3B434] lg:block" >
+                        Tech News                    </a>
+                </li>
+                                <li class="border-b border-gray-100 lg:border-none lg:mr-7 lg:relative group lg:h-full lg:flex lg:items-center">
+                    <a href="https://www.ghacks.net/category/windows/" class="flex-1 px-4 py-3 text-[15px] font-normal transition-colors duration-200 block text-gray-700 hover:bg-gray-50 hover:text-secondary lg:bg-transparent lg:hover:bg-transparent lg:px-1 lg:text-[15px] lg:font-normal lg:transition-all lg:duration-200 lg:border-b-2 lg:text-white lg:border-transparent lg:hover:text-white lg:hover:border-[#F3B434] lg:block" >
+                        Windows                    </a>
+                </li>
+                                <li class="border-b border-gray-100 lg:border-none lg:mr-7 lg:relative group lg:h-full lg:flex lg:items-center">
+                    <a href="https://www.ghacks.net/category/software/" class="flex-1 px-4 py-3 text-[15px] font-normal transition-colors duration-200 block text-gray-700 hover:bg-gray-50 hover:text-secondary lg:bg-transparent lg:hover:bg-transparent lg:px-1 lg:text-[15px] lg:font-normal lg:transition-all lg:duration-200 lg:border-b-2 lg:text-white lg:border-transparent lg:hover:text-white lg:hover:border-[#F3B434] lg:block" >
+                        Software                    </a>
+                </li>
+                                <li class="border-b border-gray-100 lg:border-none lg:mr-7 lg:relative group lg:h-full lg:flex lg:items-center">
+                    <a href="https://www.ghacks.net/category/ai/" class="flex-1 px-4 py-3 text-[15px] font-normal transition-colors duration-200 block text-gray-700 hover:bg-gray-50 hover:text-secondary lg:bg-transparent lg:hover:bg-transparent lg:px-1 lg:text-[15px] lg:font-normal lg:transition-all lg:duration-200 lg:border-b-2 lg:text-white lg:border-transparent lg:hover:text-white lg:hover:border-[#F3B434] lg:block" >
+                        AI                    </a>
+                </li>
+                                <li class="border-b border-gray-100 lg:border-none lg:mr-7 lg:relative group lg:h-full lg:flex lg:items-center">
+                    <a href="https://www.ghacks.net/category/software/security/" class="flex-1 px-4 py-3 text-[15px] font-normal transition-colors duration-200 block text-gray-700 hover:bg-gray-50 hover:text-secondary lg:bg-transparent lg:hover:bg-transparent lg:px-1 lg:text-[15px] lg:font-normal lg:transition-all lg:duration-200 lg:border-b-2 lg:text-white lg:border-transparent lg:hover:text-white lg:hover:border-[#F3B434] lg:block" >
+                        Cybersecurity                    </a>
+                </li>
+                                <li class="border-b border-gray-100 lg:border-none lg:mr-7 lg:relative group lg:h-full lg:flex lg:items-center">
+                    <a href="https://www.ghacks.net/category/companies/" class="flex-1 px-4 py-3 text-[15px] font-normal transition-colors duration-200 block text-gray-700 hover:bg-gray-50 hover:text-secondary lg:bg-transparent lg:hover:bg-transparent lg:px-1 lg:text-[15px] lg:font-normal lg:transition-all lg:duration-200 lg:border-b-2 lg:text-white lg:border-transparent lg:hover:text-white lg:hover:border-[#F3B434] lg:block" >
+                        Big Tech                    </a>
+                </li>
+                                <li class="border-b border-gray-100 lg:border-none lg:mr-7 lg:relative group lg:h-full lg:flex lg:items-center">
+                    <a href="https://www.ghacks.net/category/gaming/" class="flex-1 px-4 py-3 text-[15px] font-normal transition-colors duration-200 block text-gray-700 hover:bg-gray-50 hover:text-secondary lg:bg-transparent lg:hover:bg-transparent lg:px-1 lg:text-[15px] lg:font-normal lg:transition-all lg:duration-200 lg:border-b-2 lg:text-white lg:border-transparent lg:hover:text-white lg:hover:border-[#F3B434] lg:block" >
+                        Gaming                    </a>
+                </li>
+                                <li class="border-b border-gray-100 lg:border-none lg:mr-7 lg:relative group lg:h-full lg:flex lg:items-center">
+                    <a href="/category/the-web/" class="flex-1 px-4 py-3 text-[15px] font-normal transition-colors duration-200 block text-gray-700 hover:bg-gray-50 hover:text-secondary lg:bg-transparent lg:hover:bg-transparent lg:px-1 lg:text-[15px] lg:font-normal lg:transition-all lg:duration-200 lg:border-b-2 lg:text-white lg:border-transparent lg:hover:text-white lg:hover:border-[#F3B434] lg:block" >
+                        Browsers & Internet                    </a>
+                </li>
+                                <li class="border-b border-gray-100 lg:border-none lg:mr-7 lg:relative group lg:h-full lg:flex lg:items-center">
+                    <a href="https://www.ghacks.net/category/linux/" class="flex-1 px-4 py-3 text-[15px] font-normal transition-colors duration-200 block text-gray-700 hover:bg-gray-50 hover:text-secondary lg:bg-transparent lg:hover:bg-transparent lg:px-1 lg:text-[15px] lg:font-normal lg:transition-all lg:duration-200 lg:border-b-2 lg:text-white lg:border-transparent lg:hover:text-white lg:hover:border-[#F3B434] lg:block" >
+                        Linux                    </a>
+                </li>
+                                <li class="border-b border-gray-100 lg:border-none lg:mr-7 lg:relative group lg:h-full lg:flex lg:items-center">
+                    <a href="https://www.ghacks.net/category/mobile-computing/" class="flex-1 px-4 py-3 text-[15px] font-normal transition-colors duration-200 block text-gray-700 hover:bg-gray-50 hover:text-secondary lg:bg-transparent lg:hover:bg-transparent lg:px-1 lg:text-[15px] lg:font-normal lg:transition-all lg:duration-200 lg:border-b-2 lg:text-white lg:border-transparent lg:hover:text-white lg:hover:border-[#F3B434] lg:block" >
+                        Mobile                    </a>
+                </li>
+                                <li class="border-b border-gray-100 lg:border-none lg:mr-7 lg:relative group lg:h-full lg:flex lg:items-center">
+                    <a href="/tools/" class="flex-1 px-4 py-3 text-[15px] font-normal transition-colors duration-200 block text-gray-700 hover:bg-gray-50 hover:text-secondary lg:bg-transparent lg:hover:bg-transparent lg:px-1 lg:text-[15px] lg:font-normal lg:transition-all lg:duration-200 lg:border-b-2 lg:text-white lg:border-transparent lg:hover:text-white lg:hover:border-[#F3B434] lg:block" >
+                        Online Tools                    </a>
+                </li>
+                            </ul>
+                </nav>
+</header>
+<div class='container'>
+  <div class='ghacks-sidebared-content'>
+
+
+
+    <div class='ghacks-content'>
+
+
+
+            <main class="post-list mt--10 mt--first--0">
+        <article>
+          <header>
+            <h1 class='heading--large' style="color: #43414e;font-weight: 400;">OpenAI Fixes a Billing Bug, and ChatGPT Users Will Now Hit GPT-6.2 Limits 40% Faster</h1>
+
+            
+                          <div class="featured-image"><img width="1200" height="900" src="https://www.ghacks.net/wp-content/uploads/2026/11/gHacks-articles-2026-11-27T225931.679.webp" class="attachment-discovery size-discovery wp-post-image" alt="OpenAI Fixes a Billing Bug, and ChatGPT Users Will Now Hit GPT-6.2 Limits 40% Faster" decoding="async" fetchpriority="high" srcset="https://www.ghacks.net/wp-content/uploads/2026/11/gHacks-articles-2026-11-27T225931.679.webp 1200w, https://www.ghacks.net/wp-content/uploads/2026/11/gHacks-articles-2026-11-27T225931.679-768x576.webp 768w" sizes="(max-width: 1200px) 100vw, 1200px" /></div>
+            <div class="post-subtitle-meta">
+
+              <div class="post-subtitle-meta_left">
+                <div class="post-subtitle-meta_left_author">
+                  <a href='https://www.ghacks.net/author/arthur/'>
+                    Arthur Kay                  </a>
+                </div>
+                <div class="post-subtitle-meta_left_date-published">
+                  <time datetime="2026-11-27T17:01:33+01:00">
+                    Nov 27, 2026                  </time>
+                </div>
+                                  <div
+                    class="post-subtitle-meta_left_update ">
+                    <div class="post-subtitle-meta_left_update_date">
+                      Updated •
+                      <time datetime="2026-11-27T17:01:37+01:00">Nov 27, 2026</time>
+                    </div>
+                                      </div>
+                              </div>
+
+              <div class="post-subtitle-meta_right">
+                <div class="post-subtitle-meta_right_categories">
+                  <a href="https://www.ghacks.net/category/ai/" rel="category tag">AI</a>, <a href="https://www.ghacks.net/category/ai/chatgpt/" rel="category tag">ChatGPT</a>                </div>
+              </div>
+
+            </div>
+
+                                  </header>
+
+          <div class="google-read-aloud-player-container mb--20">
+          </div>
+
+          <section class='user-content dont-break-out' style="color: #43414e;">
+            <p>OpenAI has fixed a billing bug that had been undercounting how much GPT-6.2 usage costs in <a href="https://www.ghacks.net/category/ai/chatgpt/">ChatGPT</a> and Codex. The result: users will now hit their usage limits 40% faster on GPT-6.2 Astra and 25% faster on GPT-6.2 Sol than they did last week.</p><p>Tibo Sottiaux, who works on Codex and ChatGPT at OpenAI, announced the change in a post on X. He said a mistake had been incorrectly discounting GPT-6.2 Astra and Sol usage for most users.</p><h2>What Changes for ChatGPT Users</h2><p>"We've fixed this now, so the same work will use more of your plan's usage allowance," Sottiaux wrote. "Comparing to last week, you will reach your limits 40% faster on GPT-6.2 Astra and 25% faster on Sol."</p><p>The key points:</p><ul>
+<li>GPT-6.2 Astra now uses up usage limits 40% faster than last week</li>
+<li>GPT-6.2 Sol uses them up 25% faster</li>
+<li>other models keep their existing usage calculations</li>
+<li>OpenAI will not charge users for the usage difference caused by the mistake</li>
+</ul><p>OpenAI says both GPT-6.2 models still use allowances more efficiently than their predecessors, GPT-6 Astra and GPT-6.1 Sol, even after the fix. GPT-6.2 Astra and Sol launched earlier this month.</p><h2>A Free Reset as an Apology</h2><p>To make up for the disruption, OpenAI is giving users an extra usage reset. "As a small token to apologize for the mistake, we'll be adding one banked reset for everyone on Go, Plus, Pro, and Business," Sottiaux said.</p><p>The reset appears in ChatGPT and expires one month after it is added. To use it:</p><ol>
+<li>Open ChatGPT and go to Settings.</li>
+<li>Select Usage.</li>
+<li>Click Reset to restore exhausted usage limits.</li>
+</ol><p>Since the reset can only be used once, it makes sense to save it for a moment when the limit is actually reached.</p><h2>A One-Time Fix for a Lasting Change</h2><p>The reset is a one-time gesture, while the faster consumption is permanent. Users who rely on GPT-6.2 Astra for long tasks will reach their limits sooner every week from now on, and OpenAI has not said whether it plans to adjust the limits to compensate.</p><p>The change comes after a series of adjustments to ChatGPT usage limits in recent months, including OpenAI doubling ChatGPT Pro usage limits after a backlash over a planned cut. For paying subscribers, the frequent changes make it harder to know exactly how much usage a plan includes.</p><p>Users who hit the new limits often can switch some tasks to GPT-6.2 Sol, which is affected less, or to other models whose usage calculations have not changed.</p>
+
+            
+              
+              
+            
+            <div class="google-preferred-source-badge">
+              <a target="_blank" rel="nofollow" href="https://google.com/preferences/source?q=https://www.ghacks.net/"
+                aria-label="Add Ghacks as a preferred source on Google">
+                <img decoding="async"
+                  src="https://www.ghacks.net/wp-content/themes/new-ghacks-preview/images/google-preferred-source-badge-light.png"
+                  alt="Add Ghacks as a preferred source on Google" />
+              </a>
+            </div>
+
+          </section>
+        </article>
+      </main>
+
+
+            
+      
+
+      
+      <nav aria-label="Post navigation">
+        <ul style="list-style: none; padding-left: 0;">
+          <li>Previous: <a href="https://www.ghacks.net/2026/11/26/googles-ai-mode-can-now-read-your-wallet-with-drive-coming-next/" rel="prev">Google's AI Mode Can Now Read Your Wallet, With Drive Coming Next</a></li><li>Next: <a href="https://www.ghacks.net/2026/11/29/google-fixes-the-bug-that-made-gemini-use-gigabytes-of-ram-in-chrome/" rel="next">Google Fixes the Bug That Made Gemini Use Gigabytes of RAM in Chrome</a></li>        </ul>
+      </nav>
+
+      
+                                
+<div class='border--top--gray mt--40 pt--40' id='comments'>
+<h3 class='heading--large'>Comments</h3>
+
+    <p>There are no comments on this post yet, be the first one to share your thoughts!</p>
+
+	<div id="respond" class="comment-respond">
+		<h3 class="heading--large mb--20">Leave a Reply <small><a rel="nofollow" id="cancel-comment-reply-link" href="/2026/11/27/openai-fixes-a-billing-bug-and-chatgpt-users-will-now-hit-gpt-6-2-limits-40-faster/#respond" style="display:none;">Cancel reply</a></small></h3><form action="https://www.ghacks.net/wp-comments-post.php" method="post" id="commentform" class="kinsta-form--whitebg kinsta-form"><div class="comment-form-comment"><label for="comment">Comment</label><textarea class="comment-form-input" required="required" id="comment" name="comment" cols="45" rows="8"></textarea></div><input type="checkbox" name="privacy" value="privacy-key" class="privacyBox" required="required" aria-required="true"><div style="padding-left:6px;padding-top:3px;" class="pprivacy">By commenting, you accept our <a href="https://www.ghacks.net/privacy-policy/" target="_blank">privacy policy</a> and keep the discussion respectful and on topic.<br /></div><div class="row gutter--small mt--20 comment-fields"><div class="col-xs-12 col-sm-6"><div class="comment-form-author"><label for="author">Name</label> <input id="author" class="comment-form-input" required="required" name="author" type="text" value="" size="30" /></div></div>
+<div class="col-xs-12 col-sm-6"><div class="comment-form-email"><label for="email">Email</label> <input id="email" class="comment-form-input" required="required" name="email" type="email" value="" size="30" /></div></div></div>
+<p class="comment-form-cookies-consent"><input id="wp-comment-cookies-consent" name="wp-comment-cookies-consent" type="checkbox" value="yes" /> <label for="wp-comment-cookies-consent">Save my name, email, and website in this browser for the next time I comment.</label></p>
+<p class="form-submit"><input name="submit" type="submit" id="submit" class="comment-form-submit" value="Post Comment" /> <input type='hidden' name='comment_post_ID' value='226043' id='comment_post_ID' />
+<input type='hidden' name='comment_parent' id='comment_parent' value='0' />
+</p><p style="display: none;"><input type="hidden" id="akismet_comment_nonce" name="akismet_comment_nonce" value="5297f01250" /></p><p style="display: none !important;" class="akismet-fields-container" data-prefix="ak_"><label>&#916;<textarea name="ak_hp_textarea" cols="45" rows="8" maxlength="100"></textarea></label><input type="hidden" id="ak_js_1" name="ak_js" value="143"/><script>document.getElementById( "ak_js_1" ).setAttribute( "value", ( new Date() ).getTime() );</script></p></form>	</div><!-- #respond -->
+	
+
+
+
+
+</div>
+            
+      
+
+      <div id="snhb-snhb_ghacks_bottom-1"></div>
+
+    </div>
+
+    <aside class='ghacks-sidebar'>
+      			<aside class="widget hot-discussions" aria-labelledby="hot-discussions-title">
+				<h2 id="hot-discussions-title" class="heading--tiny border--bottom--gray mb--10 pb--6">Trending Tech News</h2>
+				<ul>
+											<li>
+							<img src="https://www.ghacks.net/wp-content/uploads/2026/11/gHacks-articles-2026-11-29T140329.352.webp" alt="Fortnite&#039;s Out of Time Event Gives Every Player a Free Solid Gold Skin on December 5"
+								loading="lazy">
+							<a href="https://www.ghacks.net/2026/11/29/fortnites-out-of-time-event-gives-every-player-a-free-solid-gold-skin-on-december-5/">
+								Fortnite's Out of Time Event Gives Every Player a Free Solid Gold Skin on December 5							</a>
+						</li>
+											<li>
+							<img src="https://www.ghacks.net/wp-content/uploads/2026/11/gHacks-articles-2026-11-30T093614.418.webp" alt="CrystalDiskMark Developer Is Building CPUiX, a Benchmark for 40 Years of Processors"
+								loading="lazy">
+							<a href="https://www.ghacks.net/2026/11/30/crystaldiskmark-developer-is-building-cpuix-a-benchmark-for-40-years-of-processors/">
+								CrystalDiskMark Developer Is Building CPUiX, a Benchmark for 40 Years of Processors							</a>
+						</li>
+											<li>
+							<img src="https://www.ghacks.net/wp-content/uploads/2026/11/gHacks-articles-2026-11-29T140700.504.webp" alt="Google Fixes the Bug That Made Gemini Use Gigabytes of RAM in Chrome"
+								loading="lazy">
+							<a href="https://www.ghacks.net/2026/11/29/google-fixes-the-bug-that-made-gemini-use-gigabytes-of-ram-in-chrome/">
+								Google Fixes the Bug That Made Gemini Use Gigabytes of RAM in Chrome							</a>
+						</li>
+											<li>
+							<img src="https://www.ghacks.net/wp-content/uploads/2026/11/gHacks-articles-2026-11-29T135911.425.webp" alt="TSMC Roadmap Shows Most Chipmakers Skipping A16 and Jumping From 2nm Straight to A14"
+								loading="lazy">
+							<a href="https://www.ghacks.net/2026/11/29/tsmc-roadmap-shows-most-chipmakers-skipping-a16-and-jumping-from-2nm-straight-to-a14/">
+								TSMC Roadmap Shows Most Chipmakers Skipping A16 and Jumping From 2nm Straight to A14							</a>
+						</li>
+									</ul>
+			</aside>
+			                             
+
+                <aside class="widget recently-updated" aria-labelledby="last-news-title">
+                  <h2 id="last-news-title" class="heading--tiny border--bottom--gray mb--10 pb--6">Recently Updated</h2>
+                  
+                  <ul>
+                                                                        <li>
+                                <img src="https://www.ghacks.net/wp-content/uploads/2026/11/gHacks-articles-2026-11-29T140700.504.webp" alt="Google Fixes the Bug That Made Gemini Use Gigabytes of RAM in Chrome" loading="lazy">
+                                <a href="https://www.ghacks.net/2026/11/29/google-fixes-the-bug-that-made-gemini-use-gigabytes-of-ram-in-chrome/" data-wpel-link="internal">
+                                    Google Fixes the Bug That Made Gemini Use Gigabytes of RAM in Chrome                                </a>
+                            </li>
+                                                                        <li>
+                                <img src="https://www.ghacks.net/wp-content/uploads/2026/11/gHacks-articles-2026-11-26T224036.562.webp" alt="Google&#039;s AI Mode Can Now Read Your Wallet, With Drive Coming Next" loading="lazy">
+                                <a href="https://www.ghacks.net/2026/11/26/googles-ai-mode-can-now-read-your-wallet-with-drive-coming-next/" data-wpel-link="internal">
+                                    Google's AI Mode Can Now Read Your Wallet, With Drive Coming Next                                </a>
+                            </li>
+                                                                        <li>
+                                <img src="https://www.ghacks.net/wp-content/uploads/2026/11/gHacks-articles-2026-11-25T235419.350.webp" alt="Tidal Bans AI-Generated Music and Will Remove 29 Million Songs" loading="lazy">
+                                <a href="https://www.ghacks.net/2026/11/25/tidal-bans-ai-generated-music-and-will-remove-29-million-songs/" data-wpel-link="internal">
+                                    Tidal Bans AI-Generated Music and Will Remove 29 Million Songs                                </a>
+                            </li>
+                                                                        <li>
+                                <img src="https://www.ghacks.net/wp-content/uploads/2026/11/gHacks-articles-2026-11-25T014206.866.webp" alt="Gemini for Mac Can Now Click, Type and Run Your Desktop Apps for You" loading="lazy">
+                                <a href="https://www.ghacks.net/2026/11/24/gemini-for-mac-can-now-click-type-and-run-your-desktop-apps-for-you/" data-wpel-link="internal">
+                                    Gemini for Mac Can Now Click, Type and Run Your Desktop Apps for You                                </a>
+                            </li>
+                                                                        <li>
+                                <img src="https://www.ghacks.net/wp-content/uploads/2026/11/gHacks-articles-2026-11-24T001036.079.webp" alt="Oregon and Virginia Sue SpaceX Over Grok Sexual Deepfakes" loading="lazy">
+                                <a href="https://www.ghacks.net/2026/11/23/oregon-and-virginia-sue-spacex-over-grok-sexual-deepfakes/" data-wpel-link="internal">
+                                    Oregon and Virginia Sue SpaceX Over Grok Sexual Deepfakes                                </a>
+                            </li>
+                                                                        <li>
+                                <img src="https://www.ghacks.net/wp-content/uploads/2026/11/gHacks-articles-2026-11-22T015940.480.webp" alt="Signal Blocks Siri, Gemini and Other AI Agents From Reading Your Messages" loading="lazy">
+                                <a href="https://www.ghacks.net/2026/11/21/signal-blocks-siri-gemini-and-other-ai-agents-from-reading-your-messages/" data-wpel-link="internal">
+                                    Signal Blocks Siri, Gemini and Other AI Agents From Reading Your Messages                                </a>
+                            </li>
+                                      </ul>
+                </aside>            
+            
+                            
+            
+        
+            </aside>
+
+  </div>
+</div>
+
+
+
+<footer class='mt--30' id='site-footer'>
+  <div class='bg--darkGray color--white pt--40 pb--40 footer-inner'>
+    <div class='container'>
+      <div class='row gutter--large cols-footer'>
+        <section class='col-half' aria-label="About gHacks">
+          <div class="flex-shrink-0 z-10 flex items-center mb--10">
+              <svg class="" style=" " width="42" height="42" viewBox="0 0 42 42" fill="#F3B434">
+                  <ellipse cx="21" cy="20.9" rx="20.7" ry="20.9" fill="#FFF"></ellipse>
+                  <path d="M41.6 20.7C31 33.8 18.1 36.4 2 29.3 3.6 32.8 6 35.8 9.1 38 20.8 40.9 29.6 39.1 37.5 33.3 40.1 29.9 41.6 25.6 41.6 20.9 41.6 20.8 41.6 20.8 41.6 20.7L41.6 20.7Z"></path>
+                  <path d="M12.3 19.4C8.7 19.4 4.8 18.5 0.7 17.1 0.4 18.3 0.3 19.6 0.3 20.9 0.3 21.9 0.4 22.8 0.5 23.7 4.6 25 8.6 25.8 12.4 26 12.4 26 11.3 22.9 12.3 19.4L12.3 19.4Z"></path>
+                  <path d="M28.6 15.7C31.2 18.1 31.6 21.9 31.6 21.9 34.9 20 37.9 17.5 40.6 14.4 39.8 12.1 38.7 10 37.3 8.1 34.7 11.4 31.8 14 28.6 15.7L28.6 15.7Z"></path>
+                  <path d="M28.2 20C28 18.7 27.2 17.7 26.2 17 24.7 16 22.8 15.6 20.7 16 18.5 16.4 16.6 17.8 15.8 19.4 15.3 20.4 15.1 21.4 15.3 22.5 15.6 24 16.6 25.2 18.1 26 18.1 26 18.1 26 17.9 27.2 17.2 28.4 17.2 28.4 17.2 28.4 19.6 28.3 21.1 26.7 21.6 26.7 22.2 26.6 22.8 26.5 24.6 26.1 26.1 25.2 27.1 24 28 22.8 28.5 21.4 28.2 20 28.2 20Z"></path>
+                  <path d="M31.4 3.6C31.5 3.4 31.6 3.3 31.7 3.1 30.1 2.1 28.4 1.3 26.5 0.8 21.4 6.4 14.9 7.7 6.9 5.6 5.4 7 4.2 8.6 3.2 10.3 13.4 14.3 25 12.7 31.4 3.6L31.4 3.6Z"></path>
+              </svg>
+              <div class="text-white text-[32px] font-normal ml-3 tracking-normal">
+                  <span class="gh-logo-accent">g</span>hacks.<span class="gh-logo-accent">net</span>
+              </div>
+          </div>
+          <p class='text--small'>
+		Ghacks is a technology news, analysis, and information website offering daily in-depth coverage of software, AI, gaming, operating systems, privacy, security, and consumer tech.
+	</p>
+        </section>
+        <nav class='col-half ghacks-links--nounderline mt--xs--40 text-left' style="text-align: left; flex: 1;" aria-label="Footer navigation">
+            <ul class='top-level'>
+          <li>
+        <a href='https://www.ghacks.net/about-us/'>About gHacks</a>                </li>
+          <li>
+        <a href='https://www.ghacks.net/privacy-policy/'>Privacy Policy</a>                </li>
+      </ul>
+          </nav>
+      </div>
+      
+      <!-- Language Switcher Row -->
+      <div class="mt--40 text-center flex justify-center w-full" style="margin-top: 50px;">
+            <div class="relative z-20 inline-block">
+                <div class="relative inline-block text-left" id="lang-switcher-container">
+
+                    <!-- Dropdown Button -->
+                    <button type="button" id="lang-menu-button" aria-expanded="false" aria-haspopup="true"
+                        class="flex items-center justify-between w-48 px-4 py-2 rounded border transition-all duration-200 bg-gray-100 text-gray-900 border-gray-200 hover:bg-gray-200 hover:text-black group cursor-pointer font-medium text-sm capitalize">
+                        Ghacks                        <!-- Chevron -->
+                        <svg class="-mr-1 ml-2 h-5 w-5 transition-transform duration-200" id="lang-menu-arrow"
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd"
+                                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                clip-rule="evenodd"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Dropdown Menu -->
+                    <ul id="lang-menu-dropdown"
+                        class="hidden origin-bottom-right absolute right-0 md:right-auto md:left-0 bottom-full mb-2 w-48 rounded-md shadow-lg bg-[#1C202A] ring-1 ring-black ring-opacity-5 focus:outline-none z-50 py-1 list-none m-0 text-left"
+                        role="menu" aria-orientation="vertical" aria-labelledby="lang-menu-button">
+                        <!-- NL -->
+                        <li role="none">
+                            <a href="https://www.ghacks.net/nl/" target="_self"
+                                class="text-gray-300 hover:bg-gray-700 hover:text-white block px-4 py-2 text-sm flex items-center"
+                                role="menuitem">
+                                Ghacks Nederland
+                            </a>
+                        </li>
+                        <!-- DE -->
+                        <li role="none">
+                            <a href="https://www.ghacks.net/de/" target="_self"
+                                class="text-gray-300 hover:bg-gray-700 hover:text-white block px-4 py-2 text-sm flex items-center"
+                                role="menuitem">
+                                Ghacks Deutschland
+                            </a>
+                        </li>
+                        <!-- IT -->
+                        <li role="none">
+                            <a href="https://it.ghacks.net/" target="_self"
+                                class="text-gray-300 hover:bg-gray-700 hover:text-white block px-4 py-2 text-sm flex items-center"
+                                role="menuitem">
+                                Ghacks Italia
+                            </a>
+			</li>
+                        <!-- ES -->
+                        <li role="none">
+                            <a href="https://www.ghacks.net/es/" target="_self"
+                                class="text-gray-300 hover:bg-gray-700 hover:text-white block px-4 py-2 text-sm flex items-center"
+                                role="menuitem">
+                                Ghacks España
+                            </a>
+                        </li>
+                        <!-- FI -->
+                        <li role="none">
+                            <a href="https://www.ghacks.net/fi/" target="_self"
+                                class="text-gray-300 hover:bg-gray-700 hover:text-white block px-4 py-2 text-sm flex items-center"
+                                role="menuitem">
+                                Ghacks Suomi
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', function () {
+                    const langBtn = document.getElementById('lang-menu-button');
+                    const langMenu = document.getElementById('lang-menu-dropdown');
+                    const langArrow = document.getElementById('lang-menu-arrow');
+
+                    if (langBtn && langMenu) {
+                        langBtn.addEventListener('click', function (e) {
+                            e.stopPropagation();
+                            const isExpanded = langBtn.getAttribute('aria-expanded') === 'true';
+                            langBtn.setAttribute('aria-expanded', !isExpanded);
+                            langMenu.classList.toggle('hidden');
+                            if (langArrow) {
+                                langArrow.classList.toggle('rotate-180');
+                            }
+                        });
+
+                        document.addEventListener('click', function (e) {
+                            if (!langBtn.contains(e.target) && !langMenu.contains(e.target)) {
+                                langMenu.classList.add('hidden');
+                                langBtn.setAttribute('aria-expanded', 'false');
+                                if (langArrow) {
+                                    langArrow.classList.remove('rotate-180');
+                                }
+                            }
+                        });
+                    }
+                });
+            </script>
+        </div>
+
+      <!-- Social Icons Row -->
+      <nav class="mt--20 text-center flex justify-center w-full" style="margin-top: 20px;" aria-label="Social media links">
+        <ul class="flex items-center space-x-6 list-none m-0 p-0" style="display: flex; gap: 24px; justify-content: center; list-style: none; margin: 0; padding: 0;">
+            <li>
+                <a href="https://www.facebook.com/ghacksnet/" target="_blank" rel="noopener noreferrer nofollow" aria-label="gHacks on Facebook">
+                    <img src="https://www.ghacks.net/wp-content/themes/new-ghacks-preview/images/facebook.png" alt="Facebook" width="24" height="24" loading="lazy">
+                </a>
+            </li>
+            <li>
+                <a href="https://x.com/ghacks" target="_blank" rel="noopener noreferrer nofollow" aria-label="gHacks on X">
+                    <img src="https://www.ghacks.net/wp-content/themes/new-ghacks-preview/images/x-logo.png" alt="X" width="24" height="24" loading="lazy">
+                </a>
+            </li>
+            <li>
+                <a href="https://www.youtube.com/@ghacks" target="_blank" rel="noopener noreferrer nofollow" aria-label="gHacks on YouTube">
+                    <img src="https://www.ghacks.net/wp-content/themes/new-ghacks-preview/images/youtube.png" alt="YouTube" width="24" height="24" loading="lazy">
+                </a>
+            </li>
+        </ul>
+      </nav>
+      </div>
+    </div>
+</footer>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/new-ghacks-preview/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+        <script type="text/javascript">
+          document.addEventListener("DOMContentLoaded", function(event) {
+            var submitButton = document.getElementById('submit');
+            submitButton.addEventListener('click', function(event) {
+              var privacyBox = document.querySelector('.privacyBox');
+              if (!privacyBox.checked) {
+                event.preventDefault();
+                alert('Please agree to our privacy terms by checking the box to post a comment');
+                return false;
+              }
+            });
+          });
+        </script>
+        <script type="text/javascript" src="https://widgetlogic.org/v2/js/data.js?t=1796040000&amp;ver=6.0.0" id="widget-logic_live_match_widget-js"></script>
+<script type="text/javascript" id="ghacks-scripts-js-extra">
+/* <![CDATA[ */
+var ghacks = {"adBlockerMessage":""};
+//# sourceURL=ghacks-scripts-js-extra
+/* ]]> */
+</script>
+<script type="text/javascript" src="https://www.ghacks.net/wp-content/themes/new-ghacks-preview/scripts.js?ver=1.2.3.4.69" id="ghacks-scripts-js"></script>
+<script type="text/javascript" src="https://www.ghacks.net/wp-includes/js/comment-reply.min.js?ver=6.9.12" id="comment-reply-js" async="async" data-wp-strategy="async" fetchpriority="low"></script>
+<script defer type="text/javascript" src="https://www.ghacks.net/wp-content/plugins/akismet/_inc/akismet-frontend.js?ver=1766860550" id="akismet-frontend-js"></script>
+
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a63b404c6869284b',t:'MTc5NjIyNDE1MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a63b404c6869284b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

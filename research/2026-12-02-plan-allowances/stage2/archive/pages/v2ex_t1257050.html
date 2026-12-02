@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-site-theme="auto">
+<head>
+    <meta name="Content-Type" content="text/html;charset=utf-8">
+    <meta name="Referrer" content="unsafe-url">
+    <meta content="True" name="HandheldFriendly">
+    
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="detectify-verification" content="d0264f228155c7a1f72c3d91c17ce8fb" />
+<meta name="p:domain_verify" content="b87e3b55b409494aab88c1610b05a5f0"/>
+<meta name="alexaVerifyID" content="OFc8dmwZo7ttU4UCnDh1rKDtLlY" />
+<meta name="baidu-site-verification" content="D00WizvYyr" />
+<meta name="msvalidate.01" content="D9B08FEA08E3DA402BF07ABAB61D77DE" />
+<meta property="wb:webmaster" content="f2f4cb229bda06a4" />
+<meta name="google-site-verification" content="LM_cJR94XJIqcYJeOCscGVMWdaRUvmyz6cVOqkFplaU" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5060390720525238"
+     crossorigin="anonymous"></script>
+<script defer data-site="388d5c063206" src="https://stats.v2core.com/js/s.js"></script>
+    
+    <title>从 GPT Pro 切到 Google AI Ultra 两周实测： 30 亿 Tokens 账本与 Antigravity 对比 - V2EX</title>
+    <link rel="dns-prefetch" href="https://static.v2ex.com/" />
+<link rel="dns-prefetch" href="https://cdn.v2ex.com/" />
+<link rel="dns-prefetch" href="https://i.v2ex.co/" />
+<link rel="dns-prefetch" href="https://www.google-analytics.com/" />    
+    <style>
+        body {
+            min-width: 820px;
+            font-family: "Helvetica Neue", "Luxi Sans", "Segoe UI", "Hiragino Sans GB", "Microsoft Yahei", sans-serif, "Apple Logo";
+        }
+    </style>
+    <link rel="stylesheet" type="text/css" media="screen" href="/assets/129c1f8e1b06fbb34b19c93d63f13ea9a5dfb7d5-combo.css?t=1796224200">
+    
+
+
+
+
+
+<link rel="preload" as="style" href="/assets/f9850128dd1d7f883428653d64416cf3e377e219-night.css?t=1796224200">
+<link rel="preload" as="style" href="/static/css/vendor/tomorrow-night.css?v=b0e517e91324470337a008bd08305fec">
+<link rel="preload" as="style" href="/static/css/vendor/tomorrow.css?v=3c006808236080a5d98ba4e64b8f323f">
+
+<script>
+    function siteThemeMedia(theme) {
+        return {
+            light: {light: 'all', dark: 'not all'},
+            dark: {light: 'not all', dark: 'screen'},
+            auto: {light: '(prefers-color-scheme: light)', dark: 'screen and (prefers-color-scheme: dark)'},
+        }[theme];
+    }
+    function setSiteThemeMedia(theme) {
+        const media = siteThemeMedia(theme);
+        document.documentElement.dataset.siteTheme = theme;
+        document.querySelectorAll('[data-theme-scheme]').forEach(function(element) {
+            element.setAttribute('media', media[element.dataset.themeScheme]);
+        });
+        return window.matchMedia(media.dark).matches;
+    }
+    function storedSiteTheme() {
+        let theme = null;
+        try {
+            theme = localStorage.getItem('siteTheme');
+        } catch (error) {
+            // Storage is blocked: auto.
+        }
+        
+        return ['light', 'dark', 'auto'].includes(theme) ? theme : 'auto';
+    }
+    function storeSiteTheme(theme) {
+        try {
+            localStorage.setItem('siteTheme', theme);
+        } catch (error) {
+            // Storage is blocked: the choice lasts for this page.
+        }
+    }
+    document.documentElement.dataset.siteTheme = storedSiteTheme();
+    
+    document.write("\u003cmeta name=\"theme-color\" content=\"#ffffff\" media=\"$light\" data-theme-scheme=\"light\"\u003e\n\u003cmeta name=\"theme-color\" content=\"#18222d\" media=\"$dark\" data-theme-scheme=\"dark\"\u003e\n\u003clink rel=\"stylesheet\" type=\"text/css\" media=\"$dark\" href=\"/assets/f9850128dd1d7f883428653d64416cf3e377e219-night.css?t=1796224200\" data-theme-scheme=\"dark\"\u003e\n\u003clink rel=\"stylesheet\" type=\"text/css\" media=\"$dark\" href=\"/static/css/vendor/tomorrow-night.css?v=b0e517e91324470337a008bd08305fec\" data-theme-scheme=\"dark\"\u003e\n\u003clink rel=\"stylesheet\" type=\"text/css\" media=\"$light\" href=\"/static/css/vendor/tomorrow.css?v=3c006808236080a5d98ba4e64b8f323f\" data-theme-scheme=\"light\"\u003e"
+        .replace(/\$light/g, siteThemeMedia(document.documentElement.dataset.siteTheme).light)
+        .replace(/\$dark/g, siteThemeMedia(document.documentElement.dataset.siteTheme).dark));
+    const SITE_NIGHT = window.matchMedia(siteThemeMedia(document.documentElement.dataset.siteTheme).dark).matches ? 1 : 0;
+    
+</script>
+
+<noscript><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" data-theme-scheme="light">
+<meta name="theme-color" content="#18222d" media="screen and (prefers-color-scheme: dark)" data-theme-scheme="dark">
+<link rel="stylesheet" type="text/css" media="screen and (prefers-color-scheme: dark)" href="/assets/f9850128dd1d7f883428653d64416cf3e377e219-night.css?t=1796224200" data-theme-scheme="dark">
+<link rel="stylesheet" type="text/css" media="screen and (prefers-color-scheme: dark)" href="/static/css/vendor/tomorrow-night.css?v=b0e517e91324470337a008bd08305fec" data-theme-scheme="dark">
+<link rel="stylesheet" type="text/css" media="(prefers-color-scheme: light)" href="/static/css/vendor/tomorrow.css?v=3c006808236080a5d98ba4e64b8f323f" data-theme-scheme="light"></noscript>
+
+    <link rel="icon" sizes="192x192" href="/static/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon-180.png?v=91e795b8b5d9e2cbf2d886c3d4b7d63c">
+    
+    <link rel="shortcut icon" href="/static/favicon.ico" type="image/png">
+    
+    
+    <link rel="manifest" href="/manifest.webmanifest">
+    <script>
+        const LANG = 'enus';
+        const FEATURES = ['search', 'favorite-nodes-sort'];
+        const SOLANA_WEB3_URL = '/assets/f6493ddb7835bc10ae580acdd2e161e012a316e4-solana-web3.js?t=1796224200';
+    </script>
+    <script src="/assets/30830034ffb0c7123367b1f2bba819f4280f9af7-combo.js?t=1796224200" defer></script>
+    <meta name="description" content="分享创造 - @submartingale - &amp;gt; **📊 实测导读**：本文基于两台主力 Mac 本地 Tokei 统计的真实请求账本，完整拆解 **Google AI Ultra （$200/月）全套回血权益**、**Antigravity （">
+    
+    
+    <link rel="canonical" href="https://www.v2ex.com/t/1257050">
+    
+    
+
+
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="从 GPT Pro 切到 Google AI Ultra 两周实测： 30 亿 Tokens 账本与 Antigravity 对比 - V2EX" />
+<meta property="og:description" content="分享创造 - @submartingale - &gt; **📊 实测导读**：本文基于两台主力 Mac 本地 Tokei 统计的真实请求账本，完整拆解 **Google AI Ultra （$200/月）全套回血权益**、**Antigravity （" />
+<meta property="og:url" content="https://www.v2ex.com/t/1257050" />
+<meta property="og:site_name" content="V2EX" />
+
+<meta property="article:tag" content="create" />
+<meta property="article:section" content="分享创造" />
+<meta property="article:published_time" content="2026-11-14T07:46:29Z" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:description" content="分享创造 - @submartingale - &gt; **📊 实测导读**：本文基于两台主力 Mac 本地 Tokei 统计的真实请求账本，完整拆解 **Google AI Ultra （$200/月）全套回血权益**、**Antigravity （" />
+<meta name="twitter:title" content="从 GPT Pro 切到 Google AI Ultra 两周实测： 30 亿 Tokens 账本与 Antigravity 对比 - V2EX" />
+<meta name="twitter:image" content="https://cdn.v2ex.com/gravatar/5c71e3c77b7d39d8fc1029864a3913e7?s=73&d=retro" />
+<meta name="twitter:site" content="@V2EX" />
+<meta name="twitter:creator" content="@V2EX" />
+
+<script type="application/ld+json">{"comment": [{"text": "太高产了 就是界面的 ai 味太浓了 蓝紫渐变、紫色、圆角 最好改改 界面好看一点用的用户会更多一些", "datePublished": "2026-11-14T12:01:39Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/Julaoshi", "@type": "Person", "name": "Julaoshi"}}, {"text": "厉害哇", "datePublished": "2026-11-14T12:18:40Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/baitiao", "@type": "Person", "name": "baitiao"}}, {"text": "Google Ultra 如果是用土耳其区的话，这 200 就特别值。\n但是 Google 唯一的问题就是他妈的就只能使用反重力 antigravity ，反代就会被封号。", "datePublished": "2026-11-14T14:31:06Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/bao3", "@type": "Person", "name": "bao3"}}, {"text": "@Julaoshi 感谢，不过这个界面其实是画的一些 highlight 用这些元素多了一点，真正使用界面其实没这些颜色", "datePublished": "2026-11-14T17:00:03Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/submartingale", "@type": "Person", "name": "submartingale"}}, {"text": "受够了 GPT 的注水与叠甲，但工作流几乎 100% 集中在纯代码开发。希望 ultra 权益能剥离开来", "datePublished": "2026-11-15T00:02:58Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/learnest", "@type": "Person", "name": "learnest"}}, {"text": "@learnest 你如果把他看成额外赠送的就好一些，如果身边有用网页端/flow 的，你也可以拼车。当然闲鱼的就算了，因为反重力额度共享，家庭组不靠谱。如果用量不大，也可以折腾土区 5 倍，现在一个月 200 多 挺划算的。", "datePublished": "2026-11-15T04:56:12Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/submartingale", "@type": "Person", "name": "submartingale"}}, {"text": "@bao3 现在迭代挺快的，我自己的体验，除了触发安全审查比较慢，还有一个五分钟的 watchdog 比较蛋疼，其他体验都很好了，前面的这两个也可以通过某些方式来优化一下。", "datePublished": "2026-11-15T04:57:05Z", "@type": "Comment", "author": {"url": "https://www.v2ex.com/member/submartingale", "@type": "Person", "name": "submartingale"}}], "interactionStatistic": [{"userInteractionCount": 3664, "@type": "InteractionCounter", "interactionType": "https://schema.org/ViewAction"}, {"userInteractionCount": 5, "@type": "InteractionCounter", "interactionType": "https://schema.org/LikeAction"}, {"userInteractionCount": 7, "@type": "InteractionCounter", "interactionType": "https://schema.org/ReplyAction"}], "text": "📊 实测导读\n：本文基于两台主力 Mac 本地 Tokei 统计的真实请求账本，完整拆解\nGoogle AI Ultra （$200/月）全套回血权益\n、\nAntigravity （反重力） vs OpenAI Codex 单周真实额度反算与 12 款模型速度实测\n，以及两周高强度落地的开源输入法\nTypeFree v3.5.0\n与 AI 连载短剧实战消耗账单。\n先说清楚我为什么要从 GPT 订阅转到谷歌订阅。\n我前前后后用了大半年 OpenAI 的 $200/月（ Pro + Codex ）订阅。从刚开始的惊艳，到最近这几个月，GPT 给我的体感可以用四个词概括：\n疯狂“流口水” + 速度慢 + 不说人话不沾锅 + 写材料打满了补丁\n，实在让人受不了：\n疯狂“流口水” \u0026 速度慢\n：不管问多简单的问题，先给你铺垫一屏正确废话，真正有用的信息藏在中间；再加上吐字速度掉到\n30 tok/s\n出头，看着屏幕一字一顿往外蹦废话，耐心直接耗光。\n不说人话\n：满嘴八股黑话和套娃句式——动辄“不是 A ，而是 B”“本质上是……核心在于……”“在当前约束条件下形成闭环”。明明一句话能说清的事，非要给你端出三层嵌套的“汇报腔”。\n极度“不沾锅”（防御性叠甲）\n：一旦涉及方案拍板或具体判断，它永远不肯给你一个痛快话，而是左右各打五十大板，句尾还要挂一长串“视具体业务场景而定 / 需结合线上实际情况进一步验证 / 存在一定边界限制”。看起来面面俱到，实际上把所有风险和责任全摘干净了，等于没给结论。\n写材料“打满了补丁”\n：让它改文档是最崩溃的——它不会帮你重构逻辑，而是在原句上疯狂往上叠括号、加限定条件、塞“注：此处不含……”。改到第三版，整篇材料就像一件打满补丁的破棉袄，读着比自己从头写还累。\n就在我准备换掉它的时候，**\nGemini 4 Argon\n** 的表现给我留下了深刻的印象：信息密度高、不废话、吐字速度飞快。仔细调研了一圈权益和配额后，我在\n10 月 26 号\n正式订阅了\nGoogle 20x Ultra 会员（$200/月）\n。\n社区里聊主观体感的帖子很多，但很少有人算清底层配额账。趁着高强度跑满这两周，我把两台主力 Mac 本地 Tokei 统计的真实账本拉了出来，把\nGoogle 全套权益拆解\n、\nAntigravity （反重力） vs Codex 的单周真实额度反算与速度实测\n，以及这两周的实际场景验证与消耗账单完整摊开，给同样在纠结两家 $200 旗舰档位的同学做个硬核参考。\n一、Google AI Ultra （$200/月）全套权益拆解\n如果说 OpenAI 的 $200 是把技能点全点在“对话 + Codex 编程”上的极致偏科生，那 Google 这 $200 更像一套自带多重“回血”属性的\n全栈生产力全家桶\n：\n1. 核心模型与 Agent 开发工具\nGemini 全系旗舰最高配额（ 20x 档）\n：涵盖\nGemini 4 Carbon / Argon / Hydrogen\n等主力与推理模型，解锁\nDeep Think\n深度推理模式，并享有最高优先级流量调度。\nGoogle Antigravity （反重力）最高配额\n：支持多 Agent 协同、端到端编码与浏览器/桌面生态联动。核心亮点在于双池机制——不仅有\nGemini 模型独立周配额 + 5h 滚动窗口\n，还额外给了\n第三方模型（ Claude Opus/Sonnet 5.5 、GPT-OSS ）独立周配额\n。\nGemini CLI / Jules / Workspace AI\n：覆盖终端命令行工具、异步编程助手，以及 Gmail / Docs / Sheets 等办公套件的原生 AI 集成。\nProject Mariner\n：具备 Agent 级别的浏览器自动化操作能力。\n2. AI 影视与多模态工作流（ Google Flow 规则详拆）\n双积分池机制\n：\n月度主池 25,000 积分\n：Ultra 专属月度配额，\n按月度账单周期重置，当月未用完不滚存\n（耗尽后支持按会员价加购）。\n每日额外 50 积分\n：每天还赠送\n50 免费积分\n（从当天首次生成起算 24 小时滚动刷新，\n当日不滚存\n），适合日常小步试错。\n不同模型 / 画质档位扣费标准\n（以 Veo 3.1 / Flow 常用档位为例，单次生成可能包含多条变体）：\nLite 轻量档 / 图像工作流\n：通常\n5 ~ 10 积分/次\n（ Ultra 订阅对部分低优先级模式或图像模型享有折扣甚至\n0 积分\n）。\nFast 快速视频档（如 Veo Fast ）\n：标准价 20 积分/次，\nUltra 会员通常享半价（约 10 积分/次）\n，性价比最高，适合快速抽卡。\nQuality 高画质档（如 Veo Quality ）\n：最高成片质量与算力消耗，\n统一 100 积分/次\n（无 Ultra 折扣）。\n3. 云端算力与开发者 API“回血”\nGoogle Colab 高阶算力权益（ Colab Pro+）\n：自带\nColab 计算单元\n、高配 GPU 优先调度、更长单次运行时长，支持\n关闭浏览器标签页后依然不中断的后台运行\n。\n有效期\n：计算单元自发放之日起\n90 天滚动有效\n，可跨月累积，不用担心月底清零。\nGoogle Cloud / AI Studio 月度 API 赠金\n：包含 Google Developer Program 高级方案提供的\n每月 $100 生成式 AI 与 Cloud 赠金\n，可直接抵扣外部 API 调用与自建脚本开销。\n有效期\n：每笔月度赠金自发放之日起\n12 个月（ 1 年）有效\n，同样可跨月累积形成额度池。\n4. 存储与日常媒体生态\n30 TB Google One 云存储\n：Google Drive 、Gmail 、Google Photos 共享 30 TB 海量空间。\nYouTube Premium （个人版）\n：全平台免广告 + YouTube Music + 后台播放。\n二、硬核实测：Antigravity （反重力） vs Codex 额度与速度对决\n1. 单周真实配额反算\n统计口径说明\n：数据源自本地 Tokei 合并两台 Mac 的真实请求账本（\nin\n包含缓存读取，总消耗计算公式为\nin + out + thoughts\n）。单周 100% 满额容量均按\n“周期已消耗总量 ÷ 同期面板已用百分比”\n严格反算：\nCodex\n：取历史 10 个已用额度 ≥20% 的有效周周期均值（最近 4 个周期单周总量稳定在\n1.14B ~ 1.74B\nTokens ）。\nAntigravity\n：取本周实测数据（\n11-07 07:45\n至今，按已用\n87.69%\n快照反算，仅统计纯 Gemini 模型池口径）。\n平台\n统计周期与样本\n实测反算单周总额度 (Tokens)\n折合等价 API 成本\n额外独立额度\n实际模型使用比例\nCodex (GPT $200)** | 历史 10 个有效周期均值 *(近期 1.14B ~ 1.74B)* | **~11.4 亿** *(1.14B)* | **~$1,314 / 周\n无\n(纯 Codex 池)\n近 1 月主力\n：\ngpt-6-astra\n**54.8%**、\ngpt-6.1-sol\n45.2%\n(全周期含早期：\ngpt-5.6-sol\n58.3%、\ngpt-6-astra\n16.1%、\ngpt-5.5\n13.4%、\ngpt-6.1-sol\n4.3%)\nAntigravity (Google $200)** | 本周实测 *(已消耗 3.01B / 占比 87.69%)* | **~34.4 亿** *(3.44B)* | **~$990 / 周\n独立 Claude/GPT 周配额\n+ 5h 窗口\ngemini-4-argon\n37.1%\n+\nargon-d\n21.7%\n*(合计 58.8%)*、\ngemini-3.8-flash-tiered\n**32.0%**、\ngemini-4-carbon\n**6.7%**、\ngemini-3.8-flash\n**1.1%**、其他\n(orchestrator/worker/hydrogen 等)\n1.3%\n💡 账本细节解读（按 92% 缓存命中率测算）\n：虽然按官方 API 挂牌单价折算，Codex 的周等价金额略高，但落到实际干活的 Token 吞吐体量上，Antigravity 的优势非常明显——即便本周全用主力旗舰\nargon\n/\ncarbon\n，单周大约也能跑\n31.7 亿 Tokens\n；如果把主力切到新上线的\ngemini-4-hydrogen\n（单价便宜 25%），单周可用量更是能推高到约\n42.3 亿 Tokens\n，这还没算它额外附赠的独立 Claude/GPT 周配额“副油箱”。\n2. 模型生成速度与首字延迟实测\n以下为近一个月在两台设备上抓取的真实请求表现（已清洗剔除网络异常等脏数据）：\n系列\n模型\n样本数 (n)\n累计输出 Tokens\n平均生成速度 (tok/s)\n首字延迟 TTFT 中位数 (P50)\nGPT\nopenai/gpt-6-astra\n9,563\n6,445,056\n31.8 tok/s\n3.40s\nGPT\nopenai/gpt-6.1-sol\n7,694\n6,404,878\n34.3 tok/s\n4.90s\nGemini\ngemini-4-argon-d\n13,033\n11,036,990\n77.6 tok/s\n12.12s\nGemini\ngemini-4-argon\n4,722\n3,585,961\n79.1 tok/s\n12.21s\nGemini\ngemini-3.8-flash-tiered\n2,348\n1,266,531\n97.7 tok/s\n10.02s\nGemini\ngemini-4-carbon\n913\n960,984\n65.4 tok/s\n12.55s\nGemini\ngemini-pro-orchestrator\n74\n35,552\n58.1 tok/s\n12.65s\nGemini\ngemini-3.8-flash\n64\n48,468\n257.7 tok/s\n3.40s\nGemini\ngemini-flash-worker-agy\n37\n60,983\n326.2 tok/s\n4.76s\nGemini\ngemini-4-hydrogen\n(样本较少)\n23\n15,868\n202.7 tok/s\n4.49s\nGemini\ngemini-3.5-flash-lite\n19\n6,990\n165.8 tok/s\n2.75s\nGemini\ngemini-3.8-flash-n\n2\n599\n158.9 tok/s\n7.25s\n实战体感差异总结\n：\nCodex （低延迟跟手流）\n：持续吐字不算快（稳定在 30+ tok/s ），胜在\n首字响应极快（ 3.4s ~ 4.9s ）\n，高频结对编程时一问一答非常跟手。\nAntigravity （高吞吐爆发流）\n：Gemini 主力模型一旦开始输出，\n吐字速度是 GPT 的 2~2.5 倍（ 65 ~ 79 tok/s ）\n，大段改代码刷屏极快；痛点在于\nTTFT 首字明显偏慢（中位数普遍 12s+）\n，拆包看主要是因为前端自带安全审查侧车（每轮固定增加 +2s 左右开销）叠加超长上下文 Prefill 所致。\n最大惊喜\n：新出的\ngemini-4-hydrogen\n把首字延迟直接压到了\n4.49s\n，同时吐字狂飙到\n200+ tok/s\n，短板补齐后体感提升极其明显。\n3. 体验反转：从刚上手觉得难用，到连更十多版后真香的三板斧\n聊完冰冷的数据，也说句实在话：网上很多人吐槽 Antigravity （反重力）难用，其实我\n10 月 26 号刚订阅上手那几天也这么觉得\n。早期的桌面端和 IDE 插件在交互割裂感、长对话性能、首字延迟以及偶尔的思考块流式渲染上确实毛病不少，刚从顺手的终端或传统 IDE 切过来很容易劝退。\n但这一波让我改观的，是 Google 近乎恐怖的迭代速度。对照官方更新日志（\nantigravity.google/docs/changelog\n）与我本机的版本记录：从 10 月 26 日我订阅当天（当时桌面端刚更新到\nv2.27.0\n，本机旧版\nAntigravity IDE\n还是\nv2.6.0\n）到 11 月 13 日，不到三周时间里，官方连续推送了\nv2.27.0\n~\nv2.32.0\n共 11 个客户端版本\n（我本机当前主力跑在 11 月 11 日的\nv2.31.2\n），中间还穿插了\nGemini 4 Carbon\n（ 11 月 10 日）和\nGemini 4 Hydrogen + Orchestrator\n（ 11 月 12 日）两次核心模型与调度升级。把各种边角 Bug 、内置浏览器与插件分栏体验补齐后，有三个功能现在用起来是真香：\nRemote Control （远程接管本地桌面会话）\n：它和跑在云端沙盒里的 Remote Agents 不同，开启后可以直接通过浏览器或手机端（\nantigravity.google\n）连回你\n本机正在运行的 Antigravity 桌面端或 CLI\n。电脑里没提交的 Git 分支、本地文件、私有配置和正在跑的服务完全不用往云端搬，出门在外掏出手机就能接着盯进度、改代码、批命令——我后面搭的飞书远程协同流，很大一部分就是靠它把桌面与手机端彻底打通的。\nSwarm （\n/swarm\n多 Agent 并行协同，\nv2.31.0\n上线）\n：以前碰到跨前后端、多模块同时动工的大活，全塞进一个会话里上下文很快就会撑爆，改文件还容易前后打架。现在用\n/swarm\n可以在一个共享消息板上拉起多个各自拥有独立上下文的 Worker ，配合\nshare\n/\nbranch\n独立工作区并行改代码、跑测试、互不踩踏，还能顺手挂一个独立角色专门挑刺验收，复杂项目的推进节奏比单线对话稳太多。\nOrchestrator （单会话内动态多模型调度，随\nGemini 4 Hydrogen\n上线）\n：这是最近体感提升最明显的一个机制。以前用 AI 写代码总有个两难——全程挂重型推理模型不仅首字慢还烧高价额度，手动切小模型又经常在复杂排障时卡壳。Orchestrator 能在\n同一条会话轨迹里按步骤难度动态切换模型\n：碰到架构规划、棘手报错恢复时自动切\nGemini 4 Carbon\n深度推理；落到常规编码、改文件和跑单测时，无缝交给上面实测过的\nGemini 4 Hydrogen\n（中位首字\n4.49s\n、输出\n200+ tok/s\n）。既省下了大量主力周配额，又保住了复杂工程的完成度。\n三、能力验证与两周实战产出（防云评测说明）\n很多人可能会怀疑：Gemini 额度给这么大，是不是“只是量大但不够聪明”？就我这两周的高强度真实使用来看，\n在复杂工程和业务场景下完全够用，甚至长链路的稳定性和信息密度表现很稳\n。\n1. 我的日常真实工作与折腾场景（脱敏概括）\n企业级数仓、流批代码与后端服务研发\n：日常涉及大规模数仓 SQL （离线批处理与实时 Flink SQL 逻辑差异比对）、复杂业务口径与特征规则还原，以及\nPython 后端服务开发\n（包括时序预测 Worker 、数据质量巡检服务的后端接口优化与任务调度改造）。经常需要让模型跨大仓库检索定位历史逻辑，甚至接管并续查此前跨工具留下的长上下文。\n长篇业务沟通转全栈架构 \u0026 前后端重构\n：直接把长篇业务沟通转写稿喂给模型，提炼核心诉求、收敛前后端技术方案，不仅要从 UX/UI 与前端架构师视角诊断内部数据工作台的交互痛点、产出重构方案，还要同步推进对应的\n后端接口与 Worker 链路落地\n（单会话跑过 800+ 步、多 Subagent 并发协同）。\n本机开发者工具链与基础设施改造\n：自己魔改和开发了不少效率工具与 IDE 侧边栏插件（如本地多设备用量同步排障、Agent 执行链路与测速面板、远端构建超时定位、网络分流规则检测等），Gemini 在排查异步链路、改写后端服务和修 Bug 上非常利落。\n业余个人项目（ AI 视频 + 自研输入法）\n：平时下班还会自己鼓捣\n个人输入法工程\n和\nAI 连载短视频\n，从工程架构、脚本自动化到视频分镜提示词，这两周几乎全靠它主力推进。\n2. 这两周靠反重力（及配套工具）落地的作品\n作品一：TypeFree （开源 Android 输入法，目前已迭代至\nv3.5.0\n）\n：为解决“形码缺好用 AI 语音、大厂输入法又打不了音形”的自用痛点，我手搓了这款主力输入法。开源仓库：\nhttps://github.com/dengxuezhao/TypeFree/releases\n（微信视频号搜「 CrazyPudge 」可看军师、语音小鹤与帮写问 AI 三期真机演示）\n① ✦ Jev 军师模式（读屏识局与五层决策树）\n：提供读屏截屏多模态 AI 帮回，内置五层反装蠢决策树（自动区分“人情博弈局”与“技术探讨局”），支持按住麦克风语音说底牌实时重算，拒绝讨好型客服废话。\n② 🛡 端侧敏感隐私脱敏护盾\n：读屏内容在本地经正则与规则引擎自动拦截银行卡号、手机号等敏感信息，替换为\n[银行卡_1]\n、\n[手机号_1]\n占位符后再发往云端，上屏时本地自动无损回填，仅驻留内存、关面板即焚。\n③ 🎤 AI 流式语音输入与弧形快译\n：接入 Gemini Live 原生流式直出，配齐 45s 热连接预热、轻声耳语增益与外放音频自动避让；做到边说边上屏、自动去口癖、句中半路改口原地净写，以及按住麦克风上滑弧形转盘多语种快译。\n④ ✍️ 随身「帮写」创作台、顶栏「问 AI 」与智能剪贴板 2.0\n：纯粹「帮写」创作台覆盖空框 7 大体裁、有草稿免选中一键成文；🔍 顶栏「问 AI 」安全预览卡可在键盘内直接弹窗答疑，绝不误发群聊社死；智能剪贴板 2.0 支持顶栏双胶囊取件码一键净贴与大爆炸拆词。\n⑤ ⌨️ 原生 C++ Rime 音形底座与 BYOK 零订阅架构\n：底层基于原生 C++\nlibrime 1.17.0\nNDK 引擎，完整支持\n小鹤音形（四码顶功）/小鹤双拼/全拼\n，配齐 26 键上滑副符号与空格滑移光标；全面采用\nBYOK （自带 Key ）\n，支持 Gemini / DeepSeek / 豆包 / 硅基流动 / 百炼等自由混搭加密保存，零订阅费。\n作品二：AI 连载短剧 / 视频（小红书「可乐话不多」，小红书号：\n63640603870\n；微信视频号「 CrazyPudge 」同步更新）\n：使用 Google Flow （ Veo ）配合脚本工作流制作的最近 6 期系列视频（保留下方小红书直达链接，也可微信视频号搜「 CrazyPudge 」直接观看）：\n第 6 夜：恶霸大虎的河虾抵账，与门缝下的两颗小毛头\n第 5 夜：不让坐的空专座，与油纸包里的关东煮\n第 4 夜：连拒两道菜的小少爷，却被一口厚蛋烧吃哭\n第 3 夜：凌晨两点刚打烊，店里闯进一位不讲理的住客\n第 2 夜：刚下夜班过了零点，二十四岁生日好像也没人\n第 1 夜：改了八版方案想辞职，猫掌柜把信推了回来\n作品三：双飞书机器人生态（ Jarvis 总控管家 \u0026 影视搜索助手）\n：为了把 Antigravity 的多模型吞吐直接装进日常手机/桌面协同流，这两周顺手搭了一套双飞书 WebSocket 长连接机器人体系（独立 AppID 双连接并行在线、互不抢消息）：\n① 🤖 Jarvis 总控管家（多端同步 + 异步派单 + 独立 QA 质检）\n：打通飞书机器人、Antigravity 桌面 GUI 与 Remote Control 远程端三端上下文实时同步，支持在手机端随时接管桌面会话。架构上采用「轻总控 + 异步派单 + 独立验收」：主会话保持清爽，收到需求后通过\nfeishu_butler_dispatch\n跨项目拉起原生 GUI 子会话，并按任务复杂度动态分流模型池（卡片顶栏自带\n💧H\n/\n🔷A\n/\n💎C\n模型符号胶囊角标，防静默降级）；执行期间按周期将进展简报收拢进根卡片话题（ Thread ）不刷屏，完工后自动拉起一次性独立 QA 会话实证核验，最终推送带\n[满意]\n/\n[要改]\n/\n[看详情]\n按钮与折叠验收明细面板的 Card 2.0 交付卡，并支持飞书\n/compact\n平滑轮转。\n② 🎬 影视搜索助手（ Card 2.0 搜片 + 豆瓣简介面板 + 115/夸克转存）\n：独立常驻飞书长连接机器人（\n@larksuiteoapi/node-sdk\nWSClient ），本地 PGlite 内置\n802\n条已索引片源（聚合 7 大站点与频道），深度打通个人\n115\n/ 夸克双网盘扫码绑定与一键转存闭环。卡片全面采用飞书 Card JSON 2.0 （\nschema: \"2.0\"\n）：搜索结果顶部自动内嵌「📖 影片简介」折叠面板（串联豆瓣评分、导演主演与无剧透剧情看点，自动清洗历史脏标签与未开分占位），配合原生横向规格表与双列等宽交互按钮，同时支持\n/简介 \u003c片名\u003e\n、每日全网热榜定时推送与网盘目录一键转存。\n3. 两周高强度使用后的权益余量账单\nAntigravity （反重力）本周配额\n：\nGemini 主力周配额：已用\n89.26%\n/ 剩余 **10.74%**（两台电脑本周合计已跑掉约\n30+ 亿 Tokens\n，明日重置）\n第三方模型（ Claude/GPT ）周配额：已用\n100%\n/ 剩余 **0%**（彻底榨干，今日下午重置）\nGoogle Flow 视频创作积分\n：\n月度总额 25,000 积分（有效期至\n11 月 29 日 13:59\n，到期重置不滚存；另每日送 50 积分 24h 刷新）：已消耗\n7,733 积分\n/ 剩余\n17,267 积分\nGoogle Colab 算力单元（含 Colab Pro+）\n：\n当前账户剩余可用：\n2,496.96 计算单元\n（自发放日起\n90 天有效\n，可跨月累积）\nGoogle Cloud / AI Studio API 赠金（每月 $100 开发者额度）\n：\n本月已消耗\n约 $15.90 ~ $17.13\n（抵扣后账单实付 **$0.00**） / 当前剩余赠金 **`$83.93`**（每笔赠金自发放日起\n12 个月有效\n，可跨月累积）\nGoogle One 30TB \u0026 YouTube Premium\n：\n主力日常挂载，正常使用中。\n四、省流总结：两家 $200 到底怎么选？\n什么时候留守 GPT $200 （ Pro + Codex ）\n：你的工作流几乎 100% 集中在纯代码开发，且对交互首字响应（ TTFT 跟手感）和单点稳定性极其敏感，完全用不上视频生成、云端算力或周边存储生态。\n**什么时候切到 Google AI Ultra （$200 ）**：受够了 GPT 的注水与叠甲，或者你是多 Agent 并发吞吐狂魔（需要几十亿级 Token 池 + 额外 Claude/GPT 独立血包），同时手头还有做视频（ Flow/Veo ）、跑云端 GPU （ Colab ）、调外部 API （每月 $100 赠金回血）以及大容量网盘和 YouTube 免广告的需求——把这些刚需全算进去，Google 这 $200 的综合性价比确实直接拉满了。", "image": ["https://xuezhao.space/usr/uploads/2026/11/01_hero_overview.jpg", "https://xuezhao.space/usr/uploads/2026/11/02_jev_copilot_3step.jpg", "https://xuezhao.space/usr/uploads/2026/11/03_privacy_redaction_flow.jpg", "https://xuezhao.space/usr/uploads/2026/11/04_voice_input_3features.jpg", "https://xuezhao.space/usr/uploads/2026/11/05_writing_and_clipboard.jpg", "https://xuezhao.space/usr/uploads/2026/11/06_rime_and_geek_foundation.jpg", "https://xuezhao.space/usr/uploads/2026/11/07_jarvis_butler_feishu_chat.png", "https://xuezhao.space/usr/uploads/2026/11/08_film_search_feishu_chat.png"], "datePublished": "2026-11-14T07:46:29Z", "commentCount": 7, "mainEntityOfPage": "https://www.v2ex.com/t/1257050", "author": {"url": "https://www.v2ex.com/member/submartingale", "@type": "Person", "name": "submartingale"}, "headline": "从 GPT Pro 切到 Google AI Ultra 两周实测： 30 亿 Tokens 账本与 Antigravity 对比", "url": "https://www.v2ex.com/t/1257050", "isPartOf": {"url": "https://www.v2ex.com/go/create", "@type": "WebPage", "name": "分享创造"}, "@context": "https://schema.org", "@type": "DiscussionForumPosting"}</script>
+
+
+<script type="application/ld+json">{"@context": "https://schema.org", "itemListElement": [{"position": 1, "@type": "ListItem", "item": "https://www.v2ex.com/go/create", "name": "分享创造"}, {"position": 2, "@type": "ListItem", "item": "https://www.v2ex.com/t/1257050", "name": "从 GPT Pro 切到 Google AI Ultra 两周实测： 30 亿 Tokens 账本与 Antigravity 对比"}], "@type": "BreadcrumbList"}</script>
+
+<link rel="top" title="Back to Top" href="#">
+
+
+<link rel="amphtml" href="https://www.v2ex.com/amp/t/1257050" />
+<script>
+const topicId = 1257050;
+var once = "68934";
+
+document.addEventListener("DOMContentLoaded", () => {
+    // Whatever the topic's syntax: its replies can be Markdown.
+    highlightCode();
+    // On its own, so a failure here leaves the rest of the page working.
+    try {
+        setupReplyThreads(document.getElementById('topic-replies'));
+    } catch (error) {
+        console.error('Unable to set up reply threads', error);
+    }
+    protectTraffic();
+    expandHubPostCards(document.getElementById('Main'));
+    expandXPosts(document.getElementById('Main'));
+
+    if (typeof reloadTopicTips !== 'undefined') {
+        window.reloadTopicTips = reloadTopicTips;
+    }
+
+    const observer = new IntersectionObserver(
+        ([e]) => e.target.toggleAttribute('stuck', e.intersectionRatio < 1),
+        {threshold: [1]}
+    );
+
+    // A signed-out page, or one its viewer cannot reply on, has no reply box.
+    const replyBox = document.getElementById('reply-box');
+    if (replyBox) {
+        observer.observe(replyBox);
+    }
+
+    $('#Main').on('click', '.no, .ago', function () {
+        location.hash = $(this).parents('.cell').prop('id');
+    });
+
+    
+
+    // refresh once
+    document.addEventListener('visibilitychange', e => {
+        if (document.visibilityState === 'visible') {
+            fetchOnce().then(once => {
+                $('#once').val(once);
+            });
+        }
+    });
+
+    if (location.search.indexOf('p=') > -1) {
+    const p = Number(location.search.split('p=')[1].split('&')[0]);
+    if (p) {
+        const key = 'tp1257050';
+        if (lscache.set(key, p, 60 * 24 * 30)) { // 30 days
+            console.log(`Saved topic page number to ${key}: ` + p);
+        }
+    }
+}
+
+    
+});
+</script>
+<script type="text/javascript">
+function format(tpl) {
+    var index = 1, items = arguments;
+    return (tpl || '').replace(/{(\w*)}/g, function(match, p1) {
+        return items[index++] || p1 || match;
+    });
+}
+function loadCSS(url, callback) {
+    return $('<link type="text/css" rel="stylesheet"/>')
+        .attr({ href: url })
+        .on('load', callback)
+        .appendTo(document.head);
+}
+function lazyGist(element) {
+    var $btn = $(element);
+    var $self = $(element).parent();
+    var $link = $self.find('a');
+    $btn.prop('disabled', 'disabled').text('Loading...');
+    $.getJSON(format('{}.json?callback=?', $link.prop('href').replace($link.prop('hash'), '')))
+        .done(function(data) {
+            loadCSS(data.stylesheet, function() {
+                $self.replaceWith(data.div);
+                $('.gist .gist-file .gist-meta a').filter(function() { return this.href === $link.prop('href'); }).parents('.gist-file').siblings().remove();
+            });
+        })
+        .fail(function() { $self.replaceWith($('<a>').attr('href', url).text(url)); });
+}
+</script>
+
+
+    
+</head>
+<body>
+    
+    
+    <div id="Top">
+        <div class="content">
+            <div class="site-nav">
+                <a href="/" name="top" title="way to explore"><div id="Logo"></div></a>
+                <div id="search-container">
+                    <input id="search" type="text" maxlength="128" autocomplete="off" tabindex="1">
+                    <div id="search-result" class="box"></div>
+                </div>
+                <div class="tools" style="font-size: 13px;">
+                
+                    <a href="/" class="top">Home</a>
+                    <a href="https://edge.v2ex.com/signup" class="top">Sign Up</a>
+                    <a href="https://edge.v2ex.com/signin" class="top">Sign In</a>
+                
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="Wrapper">
+    <script>if (SITE_NIGHT) document.getElementById('Wrapper').classList.add('Night');</script>
+        <div class="content">
+            
+            <div id="Leftbar"></div>
+            <div id="Rightbar">
+                <div class="sep20"></div>
+                
+
+
+
+
+
+<div class="box" id="pro-campaign-container">
+    <!-- Campaign content will be loaded here -->
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    function escapeHtml(text) {
+        if (text === null || text === undefined) return '';
+        return String(text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function safeHttpsUrl(url) {
+        if (url === null || url === undefined) return '';
+        var value = String(url);
+        if (!/^https:\/\//i.test(value)) return '';
+        try {
+            var parsed = new URL(value);
+            if (parsed.protocol !== 'https:') return '';
+            return parsed.href;
+        } catch (e) {
+            return '';
+        }
+    }
+
+    function safeMemberUsername(username) {
+        if (username === null || username === undefined) return '';
+        username = String(username);
+        if (!/^[A-Za-z0-9_-]+$/.test(username)) return '';
+        return username;
+    }
+
+    function bindCampaignLinks(container) {
+        var items = container.querySelectorAll('[data-pro-link]');
+        for (var i = 0; i < items.length; i++) {
+            items[i].addEventListener('click', function() {
+                var link = this.getAttribute('data-pro-link');
+                if (link) {
+                    window.open(link, '_blank', 'noopener');
+                }
+            });
+        }
+    }
+
+    function renderCampaign(campaign) {
+        let html = '';
+        let displayFormat = campaign.display_format || 'text-only';
+        let linkUrl = safeHttpsUrl(campaign.link);
+        if (!linkUrl) return '';
+
+        let title = escapeHtml(campaign.title);
+        let description = escapeHtml(campaign.description);
+        let callToAction = escapeHtml(campaign.call_to_action);
+        let link = escapeHtml(linkUrl);
+        let imgSmallUrl = safeHttpsUrl(campaign.img_small_url);
+        let imgBannerUrl = safeHttpsUrl(campaign.img_banner_url);
+        let imgBigUrl = safeHttpsUrl(campaign.img_big_url);
+        let memberUsername = safeMemberUsername(campaign.member && campaign.member.username);
+        let promotedBy = memberUsername ? `Promoted by <a href="/member/${encodeURIComponent(memberUsername)}" target="_blank" rel="noopener noreferrer">${escapeHtml(memberUsername)}</a>` : 'Promoted by V2EX member';
+
+        if (displayFormat === 'small-with-description' && !imgSmallUrl) {
+            displayFormat = 'text-only';
+        } else if (displayFormat === 'banner-only' && !imgBannerUrl) {
+            displayFormat = 'text-only';
+        } else if ((displayFormat === 'big-only' || displayFormat === 'big-with-description' || displayFormat === 'big-with-title-description-button') && !imgBigUrl) {
+            displayFormat = 'text-only';
+        }
+
+        html = `<div class="pro-unit-title">${title}</div>`;
+        switch(displayFormat) {
+            case 'text-only':
+                html += `
+                    <div class="pro-unit">
+                    <div class="pro-unit-description flex-one-row gap10">
+                        <div data-pro-link="${link}">${description}</div>
+                        <div><a href="${link}" class="pro-unit-go" target="_blank" rel="noopener noreferrer">›</a>
+                        </div>
+                    </div>
+                    </div>
+                `;
+                break;
+
+            case 'small-with-description':
+                html += `<div class="pro-unit flex-one-row">
+                    ${imgSmallUrl ? `<div class="pro-unit-small-image">
+                        <a href="${link}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(imgSmallUrl)}" class="pro-unit-img" style="max-width: 130px; max-height: 100px;" alt="" /></a>
+                    </div>` : ''}
+                    <div data-pro-link="${link}" class="pro-unit-description">${description}</div>
+                </div>`;
+                break;
+
+            case 'banner-only':
+                html += `<div class="cell"><a href="${link}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(imgBannerUrl)}" class="pro-unit-img" style="max-width: 250px; max-height: 60px; display: block; vertical-align: bottom;" alt="" /></a></div>`;
+                break;
+
+            case 'big-only':
+                html += `<div class="cell"><a href="${link}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(imgBigUrl)}" class="pro-unit-img" style="max-width: 500px; max-height: 500px; width: 100%; display: block; vertical-align: bottom;" alt="" /></a></div>`;
+                break;
+
+            case 'big-with-description':
+                html += `<div class="inner" style="padding-bottom: 0px;"><a href="${link}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(imgBigUrl)}" class="pro-unit-img" style="max-width: 500px; max-height: 500px; width: 100%; display: block; vertical-align: bottom;" alt="" /></a></div>`;
+                html += `<div class="pro-unit-description flex-one-row gap10">
+                    <div data-pro-link="${link}">${description}</div>
+                    <div><a href="${link}" class="pro-unit-go" target="_blank" rel="noopener noreferrer">›</a></div></div>`;
+                break;
+
+            case 'big-with-title-description-button':
+                html += `<div class="inner" style="padding-bottom: 0px;"><a href="${link}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(imgBigUrl)}" class="pro-unit-img" style="max-width: 500px; max-height: 500px; width: 100%; display: block; vertical-align: bottom;" alt="" /></a></div>`;
+                html += `<div class="pro-unit-description">
+                    <div style="text-align: center" data-pro-link="${link}">${description}</div>
+                    </div>`;
+                html += `<div class="pro-unit-cta-container"><a href="${link}" target="_blank" rel="noopener noreferrer" class="pro-unit-cta">${callToAction}</a></div>`;
+                break;
+
+            default:
+                html += `
+                    <div class="pro-unit-description flex-one-row gap10">
+                        <div data-pro-link="${link}">${description}</div>
+                        <div><a href="${link}" class="pro-unit-go" target="_blank" rel="noopener noreferrer">›</a></div>
+                    </div>
+                `;
+        }
+
+        html += `<div class="pro-unit-from flex-one-row gap10">
+        <div>${promotedBy}</div>
+        <div><a href="/pro/about" target="_blank" rel="noopener noreferrer" class="fade"><i class="fa fa-question-circle fade"></i> <span style="font-size: 12px; color: var(--color-fade)">PRO</span></a></div>
+        </div>`
+
+        return html;
+    }
+
+    // Load campaign from emitter
+    var emitterUrl = '/pro/emitter';
+    var proFormat = null;
+    if (proFormat) {
+        emitterUrl += '?format=' + encodeURIComponent(proFormat);
+    }
+    var proMemberId = null;
+    if (proMemberId) {
+        emitterUrl += (proFormat ? '&' : '?') + 'member_id=' + encodeURIComponent(proMemberId);
+    }
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', emitterUrl, true);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+            if (xhr.status === 200) {
+                try {
+                    var campaign = JSON.parse(xhr.responseText);
+                    if (campaign && campaign.id) {
+                        var html = renderCampaign(campaign);
+                        var container = document.getElementById('pro-campaign-container');
+                        if (html) {
+                            container.innerHTML = html;
+                            bindCampaignLinks(container);
+                            container.style.display = '';
+                        } else {
+                            container.style.display = 'none';
+                        }
+                    } else {
+                        document.getElementById('pro-campaign-container').style.display = 'none';
+                    }
+                } catch (e) {
+                    document.getElementById('pro-campaign-container').style.display = 'none';
+                    console.log('Error parsing campaign data: ' + e.message);
+                }
+            } else {
+                document.getElementById('pro-campaign-container').style.display = 'none';
+                console.log('Error loading campaign: HTTP ' + xhr.status);
+            }
+        }
+    };
+
+    xhr.send();
+});
+</script>
+
+
+
+        
+        <div class="sep"></div>
+        <div class="box">
+            <div class="inner" id="node_sidebar">
+                <div class="sidebar_units">
+</div>
+爱意满满的作品展示区。
+<style type="text/css">
+#Wrapper {
+background-image: url("/static/img/shadow_light.png"), url("//static.v2ex.com/grids/air.png");
+background-repeat: repeat-x, repeat;
+}
+
+.box {
+border-bottom: 1px solid #cdd8ff;
+}
+</style>
+                
+            </div>
+            <div class="sidebar_compliance"><a href="/advertise" target="_blank">Advertisement</a></div>
+        </div>
+        
+    
+
+
+            </div>
+            <div id="Main">
+                <div class="sep20"></div>
+                
+<div class="box" style="border-bottom: 0px;">
+    
+    <div class="header"><div class="fr"><a href="/member/submartingale"><img src="https://cdn.v2ex.com/gravatar/5c71e3c77b7d39d8fc1029864a3913e7?s=73&d=retro" class="avatar" border="0" align="default" alt="submartingale" data-uid="633300" /></a></div>
+    <div class="flex-one-row gap10">
+        <div><a href="/">V2EX</a> <span class="chevron">&nbsp;›&nbsp;</span> <a href="/go/create">分享创造</a></div>
+        
+    </div>
+    <div class="sep10"></div>
+    <h1>从 GPT Pro 切到 Google AI Ultra 两周实测： 30 亿 Tokens 账本与 Antigravity 对比</h1>
+    <div id="topic_1257050_votes" class="votes">
+<a href="javascript:" onclick="upVoteTopic(1257050);" class="vote"><li class="fa fa-chevron-up"></li> &nbsp;1</a> &nbsp;<a href="javascript:" onclick="downVoteTopic(1257050);" class="vote"><li class="fa fa-chevron-down"></li></a></div> &nbsp; <small class="gray"><a href="/member/submartingale">submartingale</a> · <span title="2026-11-14 15:46:29 +08:00">Nov 14</span> · 3664 views</small>
+    </div>
+    
+    
+    
+    <div class="cell">
+        
+        <div class="topic_content"><div class="markdown_body"><blockquote>
+<p><strong>📊 实测导读</strong>：本文基于两台主力 Mac 本地 Tokei 统计的真实请求账本，完整拆解 <strong>Google AI Ultra （$200/月）全套回血权益</strong>、<strong>Antigravity （反重力） vs OpenAI Codex 单周真实额度反算与 12 款模型速度实测</strong>，以及两周高强度落地的开源输入法 <code>TypeFree v3.5.0</code> 与 AI 连载短剧实战消耗账单。
+先说清楚我为什么要从 GPT 订阅转到谷歌订阅。
+我前前后后用了大半年 OpenAI 的 $200/月（ Pro + Codex ）订阅。从刚开始的惊艳，到最近这几个月，GPT 给我的体感可以用四个词概括：<strong>疯狂“流口水” + 速度慢 + 不说人话不沾锅 + 写材料打满了补丁</strong>，实在让人受不了：</p>
+</blockquote>
+<ul>
+<li><strong>疯狂“流口水” &amp; 速度慢</strong>：不管问多简单的问题，先给你铺垫一屏正确废话，真正有用的信息藏在中间；再加上吐字速度掉到 <code>30 tok/s</code> 出头，看着屏幕一字一顿往外蹦废话，耐心直接耗光。</li>
+<li><strong>不说人话</strong>：满嘴八股黑话和套娃句式——动辄“不是 A ，而是 B”“本质上是……核心在于……”“在当前约束条件下形成闭环”。明明一句话能说清的事，非要给你端出三层嵌套的“汇报腔”。</li>
+<li><strong>极度“不沾锅”（防御性叠甲）</strong>：一旦涉及方案拍板或具体判断，它永远不肯给你一个痛快话，而是左右各打五十大板，句尾还要挂一长串“视具体业务场景而定 / 需结合线上实际情况进一步验证 / 存在一定边界限制”。看起来面面俱到，实际上把所有风险和责任全摘干净了，等于没给结论。</li>
+<li><strong>写材料“打满了补丁”</strong>：让它改文档是最崩溃的——它不会帮你重构逻辑，而是在原句上疯狂往上叠括号、加限定条件、塞“注：此处不含……”。改到第三版，整篇材料就像一件打满补丁的破棉袄，读着比自己从头写还累。
+就在我准备换掉它的时候，**<code>Gemini 4 Argon</code>** 的表现给我留下了深刻的印象：信息密度高、不废话、吐字速度飞快。仔细调研了一圈权益和配额后，我在 <strong>10 月 26 号</strong> 正式订阅了 <strong>Google 20x Ultra 会员（$200/月）</strong>。
+社区里聊主观体感的帖子很多，但很少有人算清底层配额账。趁着高强度跑满这两周，我把两台主力 Mac 本地 Tokei 统计的真实账本拉了出来，把 <strong>Google 全套权益拆解</strong>、<strong>Antigravity （反重力） vs Codex 的单周真实额度反算与速度实测</strong>，以及这两周的实际场景验证与消耗账单完整摊开，给同样在纠结两家 $200 旗舰档位的同学做个硬核参考。</li>
+</ul>
+<hr/>
+<h2>一、Google AI Ultra （$200/月）全套权益拆解</h2>
+<p>如果说 OpenAI 的 $200 是把技能点全点在“对话 + Codex 编程”上的极致偏科生，那 Google 这 $200 更像一套自带多重“回血”属性的<strong>全栈生产力全家桶</strong>：</p>
+<h3>1. 核心模型与 Agent 开发工具</h3>
+<ul>
+<li><strong>Gemini 全系旗舰最高配额（ 20x 档）</strong>：涵盖 <code>Gemini 4 Carbon / Argon / Hydrogen</code> 等主力与推理模型，解锁 <strong>Deep Think</strong> 深度推理模式，并享有最高优先级流量调度。</li>
+<li><strong>Google Antigravity （反重力）最高配额</strong>：支持多 Agent 协同、端到端编码与浏览器/桌面生态联动。核心亮点在于双池机制——不仅有 <strong>Gemini 模型独立周配额 + 5h 滚动窗口</strong>，还额外给了 <strong>第三方模型（ Claude Opus/Sonnet 5.5 、GPT-OSS ）独立周配额</strong>。</li>
+<li><strong>Gemini CLI / Jules / Workspace AI</strong>：覆盖终端命令行工具、异步编程助手，以及 Gmail / Docs / Sheets 等办公套件的原生 AI 集成。</li>
+<li><strong>Project Mariner</strong>：具备 Agent 级别的浏览器自动化操作能力。</li>
+</ul>
+<h3>2. AI 影视与多模态工作流（ Google Flow 规则详拆）</h3>
+<ul>
+<li>
+<strong>双积分池机制</strong>：<ul>
+<li><strong>月度主池 25,000 积分</strong>：Ultra 专属月度配额，<strong>按月度账单周期重置，当月未用完不滚存</strong>（耗尽后支持按会员价加购）。</li>
+<li><strong>每日额外 50 积分</strong>：每天还赠送 <strong>50 免费积分</strong>（从当天首次生成起算 24 小时滚动刷新，<strong>当日不滚存</strong>），适合日常小步试错。</li>
+</ul>
+</li>
+<li>
+<strong>不同模型 / 画质档位扣费标准</strong>（以 Veo 3.1 / Flow 常用档位为例，单次生成可能包含多条变体）：<ul>
+<li><strong>Lite 轻量档 / 图像工作流</strong>：通常 <strong>5 ~ 10 积分/次</strong>（ Ultra 订阅对部分低优先级模式或图像模型享有折扣甚至 <strong>0 积分</strong>）。</li>
+<li><strong>Fast 快速视频档（如 Veo Fast ）</strong>：标准价 20 积分/次，<strong>Ultra 会员通常享半价（约 10 积分/次）</strong>，性价比最高，适合快速抽卡。</li>
+<li><strong>Quality 高画质档（如 Veo Quality ）</strong>：最高成片质量与算力消耗，<strong>统一 100 积分/次</strong>（无 Ultra 折扣）。</li>
+</ul>
+</li>
+</ul>
+<h3>3. 云端算力与开发者 API“回血”</h3>
+<ul>
+<li>
+<strong>Google Colab 高阶算力权益（ Colab Pro+）</strong>：自带 <strong>Colab 计算单元</strong>、高配 GPU 优先调度、更长单次运行时长，支持<strong>关闭浏览器标签页后依然不中断的后台运行</strong>。<ul>
+<li><strong>有效期</strong>：计算单元自发放之日起 <strong>90 天滚动有效</strong>，可跨月累积，不用担心月底清零。</li>
+</ul>
+</li>
+<li>
+<strong>Google Cloud / AI Studio 月度 API 赠金</strong>：包含 Google Developer Program 高级方案提供的<strong>每月 $100 生成式 AI 与 Cloud 赠金</strong>，可直接抵扣外部 API 调用与自建脚本开销。<ul>
+<li><strong>有效期</strong>：每笔月度赠金自发放之日起 <strong>12 个月（ 1 年）有效</strong>，同样可跨月累积形成额度池。</li>
+</ul>
+</li>
+</ul>
+<h3>4. 存储与日常媒体生态</h3>
+<ul>
+<li><strong>30 TB Google One 云存储</strong>：Google Drive 、Gmail 、Google Photos 共享 30 TB 海量空间。</li>
+<li><strong>YouTube Premium （个人版）</strong>：全平台免广告 + YouTube Music + 后台播放。</li>
+</ul>
+<hr/>
+<h2>二、硬核实测：Antigravity （反重力） vs Codex 额度与速度对决</h2>
+<h3>1. 单周真实配额反算</h3>
+<p><strong>统计口径说明</strong>：数据源自本地 Tokei 合并两台 Mac 的真实请求账本（<code>in</code> 包含缓存读取，总消耗计算公式为 <code>in + out + thoughts</code>）。单周 100% 满额容量均按 <strong>“周期已消耗总量 ÷ 同期面板已用百分比”</strong> 严格反算：</p>
+<ul>
+<li><strong>Codex</strong>：取历史 10 个已用额度 ≥20% 的有效周周期均值（最近 4 个周期单周总量稳定在 <code>1.14B ~ 1.74B</code> Tokens ）。</li>
+<li><strong>Antigravity</strong>：取本周实测数据（<code>11-07 07:45</code> 至今，按已用 <code>87.69%</code> 快照反算，仅统计纯 Gemini 模型池口径）。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>统计周期与样本</th>
+<th>实测反算单周总额度 (Tokens)</th>
+<th>折合等价 API 成本</th>
+<th>额外独立额度</th>
+<th>实际模型使用比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Codex (GPT $200)** | 历史 10 个有效周期均值 *(近期 1.14B ~ 1.74B)* | **~11.4 亿** *(1.14B)* | **~$1,314 / 周</strong></td>
+<td>无 <em>(纯 Codex 池)</em></td>
+<td><strong>近 1 月主力</strong>：<code>gpt-6-astra</code> **54.8%**、<code>gpt-6.1-sol</code> <strong>45.2%</strong> <em>(全周期含早期：<code>gpt-5.6-sol</code> 58.3%、<code>gpt-6-astra</code> 16.1%、<code>gpt-5.5</code> 13.4%、<code>gpt-6.1-sol</code> 4.3%)</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Antigravity (Google $200)** | 本周实测 *(已消耗 3.01B / 占比 87.69%)* | **~34.4 亿** *(3.44B)* | **~$990 / 周</strong></td>
+<td><strong>独立 Claude/GPT 周配额</strong> + 5h 窗口</td>
+<td><code>gemini-4-argon</code> <strong>37.1%</strong> + <code>argon-d</code> <strong>21.7%</strong> *(合计 58.8%)*、<code>gemini-3.8-flash-tiered</code> **32.0%**、<code>gemini-4-carbon</code> **6.7%**、<code>gemini-3.8-flash</code> **1.1%**、其他 <em>(orchestrator/worker/hydrogen 等)</em> <strong>1.3%</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table><blockquote>
+<p><strong>💡 账本细节解读（按 92% 缓存命中率测算）</strong>：虽然按官方 API 挂牌单价折算，Codex 的周等价金额略高，但落到实际干活的 Token 吞吐体量上，Antigravity 的优势非常明显——即便本周全用主力旗舰 <code>argon</code> / <code>carbon</code>，单周大约也能跑 <strong>31.7 亿 Tokens</strong>；如果把主力切到新上线的 <code>gemini-4-hydrogen</code>（单价便宜 25%），单周可用量更是能推高到约 <strong>42.3 亿 Tokens</strong>，这还没算它额外附赠的独立 Claude/GPT 周配额“副油箱”。</p>
+</blockquote>
+<h3>2. 模型生成速度与首字延迟实测</h3>
+<p>以下为近一个月在两台设备上抓取的真实请求表现（已清洗剔除网络异常等脏数据）：</p>
+<table>
+<thead>
+<tr>
+<th>系列</th>
+<th>模型</th>
+<th>样本数 (n)</th>
+<th>累计输出 Tokens</th>
+<th>平均生成速度 (tok/s)</th>
+<th>首字延迟 TTFT 中位数 (P50)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GPT</strong></td>
+<td><code>openai/gpt-6-astra</code></td>
+<td><code>9,563</code></td>
+<td><code>6,445,056</code></td>
+<td><strong>31.8 tok/s</strong></td>
+<td><strong>3.40s</strong></td>
+</tr>
+<tr>
+<td><strong>GPT</strong></td>
+<td><code>openai/gpt-6.1-sol</code></td>
+<td><code>7,694</code></td>
+<td><code>6,404,878</code></td>
+<td><strong>34.3 tok/s</strong></td>
+<td><strong>4.90s</strong></td>
+</tr>
+<tr>
+<td><strong>Gemini</strong></td>
+<td><code>gemini-4-argon-d</code></td>
+<td><code>13,033</code></td>
+<td><code>11,036,990</code></td>
+<td><strong>77.6 tok/s</strong></td>
+<td><strong>12.12s</strong></td>
+</tr>
+<tr>
+<td><strong>Gemini</strong></td>
+<td><code>gemini-4-argon</code></td>
+<td><code>4,722</code></td>
+<td><code>3,585,961</code></td>
+<td><strong>79.1 tok/s</strong></td>
+<td><strong>12.21s</strong></td>
+</tr>
+<tr>
+<td><strong>Gemini</strong></td>
+<td><code>gemini-3.8-flash-tiered</code></td>
+<td><code>2,348</code></td>
+<td><code>1,266,531</code></td>
+<td><strong>97.7 tok/s</strong></td>
+<td><strong>10.02s</strong></td>
+</tr>
+<tr>
+<td><strong>Gemini</strong></td>
+<td><code>gemini-4-carbon</code></td>
+<td><code>913</code></td>
+<td><code>960,984</code></td>
+<td><strong>65.4 tok/s</strong></td>
+<td><strong>12.55s</strong></td>
+</tr>
+<tr>
+<td><strong>Gemini</strong></td>
+<td><code>gemini-pro-orchestrator</code></td>
+<td><code>74</code></td>
+<td><code>35,552</code></td>
+<td><strong>58.1 tok/s</strong></td>
+<td><strong>12.65s</strong></td>
+</tr>
+<tr>
+<td><strong>Gemini</strong></td>
+<td><code>gemini-3.8-flash</code></td>
+<td><code>64</code></td>
+<td><code>48,468</code></td>
+<td><strong>257.7 tok/s</strong></td>
+<td><strong>3.40s</strong></td>
+</tr>
+<tr>
+<td><strong>Gemini</strong></td>
+<td><code>gemini-flash-worker-agy</code></td>
+<td><code>37</code></td>
+<td><code>60,983</code></td>
+<td><strong>326.2 tok/s</strong></td>
+<td><strong>4.76s</strong></td>
+</tr>
+<tr>
+<td><strong>Gemini</strong></td>
+<td><code>gemini-4-hydrogen</code> <em>(样本较少)</em></td>
+<td><code>23</code></td>
+<td><code>15,868</code></td>
+<td><strong>202.7 tok/s</strong></td>
+<td><strong>4.49s</strong></td>
+</tr>
+<tr>
+<td><strong>Gemini</strong></td>
+<td><code>gemini-3.5-flash-lite</code></td>
+<td><code>19</code></td>
+<td><code>6,990</code></td>
+<td><strong>165.8 tok/s</strong></td>
+<td><strong>2.75s</strong></td>
+</tr>
+<tr>
+<td><strong>Gemini</strong></td>
+<td><code>gemini-3.8-flash-n</code></td>
+<td><code>2</code></td>
+<td><code>599</code></td>
+<td><strong>158.9 tok/s</strong></td>
+<td><strong>7.25s</strong></td>
+</tr>
+</tbody></table><p><strong>实战体感差异总结</strong>：</p>
+<ul>
+<li><strong>Codex （低延迟跟手流）</strong>：持续吐字不算快（稳定在 30+ tok/s ），胜在<strong>首字响应极快（ 3.4s ~ 4.9s ）</strong>，高频结对编程时一问一答非常跟手。</li>
+<li><strong>Antigravity （高吞吐爆发流）</strong>：Gemini 主力模型一旦开始输出，<strong>吐字速度是 GPT 的 2~2.5 倍（ 65 ~ 79 tok/s ）</strong>，大段改代码刷屏极快；痛点在于 <strong>TTFT 首字明显偏慢（中位数普遍 12s+）</strong>，拆包看主要是因为前端自带安全审查侧车（每轮固定增加 +2s 左右开销）叠加超长上下文 Prefill 所致。</li>
+<li><strong>最大惊喜</strong>：新出的 <code>gemini-4-hydrogen</code> 把首字延迟直接压到了 <strong>4.49s</strong>，同时吐字狂飙到 <strong>200+ tok/s</strong>，短板补齐后体感提升极其明显。</li>
+</ul>
+<h3>3. 体验反转：从刚上手觉得难用，到连更十多版后真香的三板斧</h3>
+<p>聊完冰冷的数据，也说句实在话：网上很多人吐槽 Antigravity （反重力）难用，其实我 <strong>10 月 26 号刚订阅上手那几天也这么觉得</strong>。早期的桌面端和 IDE 插件在交互割裂感、长对话性能、首字延迟以及偶尔的思考块流式渲染上确实毛病不少，刚从顺手的终端或传统 IDE 切过来很容易劝退。</p>
+<p>但这一波让我改观的，是 Google 近乎恐怖的迭代速度。对照官方更新日志（<code>antigravity.google/docs/changelog</code>）与我本机的版本记录：从 10 月 26 日我订阅当天（当时桌面端刚更新到 <code>v2.27.0</code>，本机旧版 <code>Antigravity IDE</code> 还是 <code>v2.6.0</code>）到 11 月 13 日，不到三周时间里，官方连续推送了 <strong><code>v2.27.0</code> ~ <code>v2.32.0</code> 共 11 个客户端版本</strong>（我本机当前主力跑在 11 月 11 日的 <code>v2.31.2</code>），中间还穿插了 <code>Gemini 4 Carbon</code>（ 11 月 10 日）和 <code>Gemini 4 Hydrogen + Orchestrator</code>（ 11 月 12 日）两次核心模型与调度升级。把各种边角 Bug 、内置浏览器与插件分栏体验补齐后，有三个功能现在用起来是真香：</p>
+<ul>
+<li><strong>Remote Control （远程接管本地桌面会话）</strong>：它和跑在云端沙盒里的 Remote Agents 不同，开启后可以直接通过浏览器或手机端（<code>antigravity.google</code>）连回你<strong>本机正在运行的 Antigravity 桌面端或 CLI</strong>。电脑里没提交的 Git 分支、本地文件、私有配置和正在跑的服务完全不用往云端搬，出门在外掏出手机就能接着盯进度、改代码、批命令——我后面搭的飞书远程协同流，很大一部分就是靠它把桌面与手机端彻底打通的。</li>
+<li><strong>Swarm （<code>/swarm</code> 多 Agent 并行协同，<code>v2.31.0</code> 上线）</strong>：以前碰到跨前后端、多模块同时动工的大活，全塞进一个会话里上下文很快就会撑爆，改文件还容易前后打架。现在用 <code>/swarm</code> 可以在一个共享消息板上拉起多个各自拥有独立上下文的 Worker ，配合 <code>share</code> / <code>branch</code> 独立工作区并行改代码、跑测试、互不踩踏，还能顺手挂一个独立角色专门挑刺验收，复杂项目的推进节奏比单线对话稳太多。</li>
+<li><strong>Orchestrator （单会话内动态多模型调度，随 <code>Gemini 4 Hydrogen</code> 上线）</strong>：这是最近体感提升最明显的一个机制。以前用 AI 写代码总有个两难——全程挂重型推理模型不仅首字慢还烧高价额度，手动切小模型又经常在复杂排障时卡壳。Orchestrator 能在<strong>同一条会话轨迹里按步骤难度动态切换模型</strong>：碰到架构规划、棘手报错恢复时自动切 <code>Gemini 4 Carbon</code> 深度推理；落到常规编码、改文件和跑单测时，无缝交给上面实测过的 <code>Gemini 4 Hydrogen</code>（中位首字 <code>4.49s</code>、输出 <code>200+ tok/s</code>）。既省下了大量主力周配额，又保住了复杂工程的完成度。</li>
+</ul>
+<hr/>
+<h2>三、能力验证与两周实战产出（防云评测说明）</h2>
+<p>很多人可能会怀疑：Gemini 额度给这么大，是不是“只是量大但不够聪明”？就我这两周的高强度真实使用来看，<strong>在复杂工程和业务场景下完全够用，甚至长链路的稳定性和信息密度表现很稳</strong>。</p>
+<h3>1. 我的日常真实工作与折腾场景（脱敏概括）</h3>
+<ul>
+<li><strong>企业级数仓、流批代码与后端服务研发</strong>：日常涉及大规模数仓 SQL （离线批处理与实时 Flink SQL 逻辑差异比对）、复杂业务口径与特征规则还原，以及 <strong>Python 后端服务开发</strong>（包括时序预测 Worker 、数据质量巡检服务的后端接口优化与任务调度改造）。经常需要让模型跨大仓库检索定位历史逻辑，甚至接管并续查此前跨工具留下的长上下文。</li>
+<li><strong>长篇业务沟通转全栈架构 &amp; 前后端重构</strong>：直接把长篇业务沟通转写稿喂给模型，提炼核心诉求、收敛前后端技术方案，不仅要从 UX/UI 与前端架构师视角诊断内部数据工作台的交互痛点、产出重构方案，还要同步推进对应的<strong>后端接口与 Worker 链路落地</strong>（单会话跑过 800+ 步、多 Subagent 并发协同）。</li>
+<li><strong>本机开发者工具链与基础设施改造</strong>：自己魔改和开发了不少效率工具与 IDE 侧边栏插件（如本地多设备用量同步排障、Agent 执行链路与测速面板、远端构建超时定位、网络分流规则检测等），Gemini 在排查异步链路、改写后端服务和修 Bug 上非常利落。</li>
+<li><strong>业余个人项目（ AI 视频 + 自研输入法）</strong>：平时下班还会自己鼓捣 <strong>个人输入法工程</strong> 和 <strong>AI 连载短视频</strong>，从工程架构、脚本自动化到视频分镜提示词，这两周几乎全靠它主力推进。</li>
+</ul>
+<h3>2. 这两周靠反重力（及配套工具）落地的作品</h3>
+<ul>
+<li><strong>作品一：TypeFree （开源 Android 输入法，目前已迭代至 <code>v3.5.0</code>）</strong>：为解决“形码缺好用 AI 语音、大厂输入法又打不了音形”的自用痛点，我手搓了这款主力输入法。开源仓库： <a href="https://github.com/dengxuezhao/TypeFree/releases" rel="nofollow">https://github.com/dengxuezhao/TypeFree/releases</a> （微信视频号搜「 CrazyPudge 」可看军师、语音小鹤与帮写问 AI 三期真机演示）</li>
+</ul>
+<p><img alt="图 1：TypeFree AI 输入法 v3.5 核心能力全景总览" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://xuezhao.space/usr/uploads/2026/11/01_hero_overview.jpg"/></p>
+<ul>
+<li><strong>① ✦ Jev 军师模式（读屏识局与五层决策树）</strong>：提供读屏截屏多模态 AI 帮回，内置五层反装蠢决策树（自动区分“人情博弈局”与“技术探讨局”），支持按住麦克风语音说底牌实时重算，拒绝讨好型客服废话。</li>
+</ul>
+<p><img alt="图 2：Jev 军师模式三步识局流程（读屏识局 → 潜台词雷达与三策胜率 → 按住说底牌重算）" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://xuezhao.space/usr/uploads/2026/11/02_jev_copilot_3step.jpg"/></p>
+<ul>
+<li><strong>② 🛡 端侧敏感隐私脱敏护盾</strong>：读屏内容在本地经正则与规则引擎自动拦截银行卡号、手机号等敏感信息，替换为 <code>[银行卡_1]</code>、<code>[手机号_1]</code> 占位符后再发往云端，上屏时本地自动无损回填，仅驻留内存、关面板即焚。</li>
+</ul>
+<p><img alt="图 3：端侧正则脱敏上传与本地自动回填闭环" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://xuezhao.space/usr/uploads/2026/11/03_privacy_redaction_flow.jpg"/></p>
+<ul>
+<li><strong>③ 🎤 AI 流式语音输入与弧形快译</strong>：接入 Gemini Live 原生流式直出，配齐 45s 热连接预热、轻声耳语增益与外放音频自动避让；做到边说边上屏、自动去口癖、句中半路改口原地净写，以及按住麦克风上滑弧形转盘多语种快译。</li>
+</ul>
+<p><img alt="图 4：AI 流式语音净写、弧形转盘快译与轻声耳语增益" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://xuezhao.space/usr/uploads/2026/11/04_voice_input_3features.jpg"/></p>
+<ul>
+<li><strong>④ ✍️ 随身「帮写」创作台、顶栏「问 AI 」与智能剪贴板 2.0</strong>：纯粹「帮写」创作台覆盖空框 7 大体裁、有草稿免选中一键成文；🔍 顶栏「问 AI 」安全预览卡可在键盘内直接弹窗答疑，绝不误发群聊社死；智能剪贴板 2.0 支持顶栏双胶囊取件码一键净贴与大爆炸拆词。</li>
+</ul>
+<p><img alt="图 5：随身「帮写」创作台、顶栏「问 AI 」与智能剪贴板 2.0" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://xuezhao.space/usr/uploads/2026/11/05_writing_and_clipboard.jpg"/></p>
+<ul>
+<li><strong>⑤ ⌨️ 原生 C++ Rime 音形底座与 BYOK 零订阅架构</strong>：底层基于原生 C++ <code>librime 1.17.0</code> NDK 引擎，完整支持<strong>小鹤音形（四码顶功）/小鹤双拼/全拼</strong>，配齐 26 键上滑副符号与空格滑移光标；全面采用 <strong>BYOK （自带 Key ）</strong>，支持 Gemini / DeepSeek / 豆包 / 硅基流动 / 百炼等自由混搭加密保存，零订阅费。</li>
+</ul>
+<p><img alt="图 6：252dp 四行紧凑键区、原生 C++ librime 底座与 BYOK 架构" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://xuezhao.space/usr/uploads/2026/11/06_rime_and_geek_foundation.jpg"/></p>
+<ul>
+<li>
+<strong>作品二：AI 连载短剧 / 视频（小红书「可乐话不多」，小红书号：<code>63640603870</code>；微信视频号「 CrazyPudge 」同步更新）</strong>：使用 Google Flow （ Veo ）配合脚本工作流制作的最近 6 期系列视频（保留下方小红书直达链接，也可微信视频号搜「 CrazyPudge 」直接观看）：<ol>
+<li><a href="https://www.xiaohongshu.com/explore/6af5c8500000000018038a8e?xsec_token=ABps42aBYfDPYwLYNvXVntvaPSH4Ts2ylSWWQJtd22vts=&amp;xsec_source=pc_user" rel="nofollow">第 6 夜：恶霸大虎的河虾抵账，与门缝下的两颗小毛头</a></li>
+<li><a href="https://www.xiaohongshu.com/explore/6af3d1310000000018029e0d?xsec_token=AB3-iwGPoBNqkoCbXHxuvmv7uOhmKGa5An36foXia-xUU=&amp;xsec_source=pc_user" rel="nofollow">第 5 夜：不让坐的空专座，与油纸包里的关东煮</a></li>
+<li><a href="https://www.xiaohongshu.com/explore/6af1e0ef00000000330289f1?xsec_token=ABQo1C4rDPf410F2OIJWlaB6DZ_Qriz_WrlbJ69dlTdbQ=&amp;xsec_source=pc_user" rel="nofollow">第 4 夜：连拒两道菜的小少爷，却被一口厚蛋烧吃哭</a></li>
+<li><a href="https://www.xiaohongshu.com/explore/6aef29410000000003021e7c?xsec_token=ABFkz0LZ7Dssb_jDTb2fUzk4mgB4KUiZz160-HUXvAw3s=&amp;xsec_source=pc_user" rel="nofollow">第 3 夜：凌晨两点刚打烊，店里闯进一位不讲理的住客</a></li>
+<li><a href="https://www.xiaohongshu.com/explore/6aec82790000000003004f24?xsec_token=ABniTB5o9S6Vw2l7Rx5699fraIYpUVmCId_FKRKeJYw8o=&amp;xsec_source=pc_user" rel="nofollow">第 2 夜：刚下夜班过了零点，二十四岁生日好像也没人</a></li>
+<li><a href="https://www.xiaohongshu.com/explore/6aeab57f000000000e02e242?xsec_token=AB5uhyY6whJ7QnvwWAmuh8-ggV2OUGk9MNs-fTAdCSpvg=&amp;xsec_source=pc_user" rel="nofollow">第 1 夜：改了八版方案想辞职，猫掌柜把信推了回来</a></li>
+</ol>
+</li>
+<li>
+<strong>作品三：双飞书机器人生态（ Jarvis 总控管家 &amp; 影视搜索助手）</strong>：为了把 Antigravity 的多模型吞吐直接装进日常手机/桌面协同流，这两周顺手搭了一套双飞书 WebSocket 长连接机器人体系（独立 AppID 双连接并行在线、互不抢消息）：<ul>
+<li><strong>① 🤖 Jarvis 总控管家（多端同步 + 异步派单 + 独立 QA 质检）</strong>：打通飞书机器人、Antigravity 桌面 GUI 与 Remote Control 远程端三端上下文实时同步，支持在手机端随时接管桌面会话。架构上采用「轻总控 + 异步派单 + 独立验收」：主会话保持清爽，收到需求后通过 <code>feishu_butler_dispatch</code> 跨项目拉起原生 GUI 子会话，并按任务复杂度动态分流模型池（卡片顶栏自带 <code>💧H</code> / <code>🔷A</code> / <code>💎C</code> 模型符号胶囊角标，防静默降级）；执行期间按周期将进展简报收拢进根卡片话题（ Thread ）不刷屏，完工后自动拉起一次性独立 QA 会话实证核验，最终推送带 <code>[满意]</code> / <code>[要改]</code> / <code>[看详情]</code> 按钮与折叠验收明细面板的 Card 2.0 交付卡，并支持飞书 <code>/compact</code> 平滑轮转。</li>
+</ul>
+</li>
+</ul>
+<p><img alt="图 7：Jarvis 总控管家飞书桌面端实测截图（异步派单卡 + 独立 QA 验收交付卡）" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://xuezhao.space/usr/uploads/2026/11/07_jarvis_butler_feishu_chat.png"/></p>
+<ul>
+<li><strong>② 🎬 影视搜索助手（ Card 2.0 搜片 + 豆瓣简介面板 + 115/夸克转存）</strong>：独立常驻飞书长连接机器人（<code>@larksuiteoapi/node-sdk</code> WSClient ），本地 PGlite 内置 <code>802</code> 条已索引片源（聚合 7 大站点与频道），深度打通个人 <code>115</code> / 夸克双网盘扫码绑定与一键转存闭环。卡片全面采用飞书 Card JSON 2.0 （<code>schema: "2.0"</code>）：搜索结果顶部自动内嵌「📖 影片简介」折叠面板（串联豆瓣评分、导演主演与无剧透剧情看点，自动清洗历史脏标签与未开分占位），配合原生横向规格表与双列等宽交互按钮，同时支持 <code>/简介 &lt;片名&gt;</code>、每日全网热榜定时推送与网盘目录一键转存。</li>
+</ul>
+<p><img alt="图 8：影视搜索助手飞书 Card 2.0 实测截图（豆瓣简介折叠面板 + 115/夸克转存）" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://xuezhao.space/usr/uploads/2026/11/08_film_search_feishu_chat.png"/></p>
+<h3>3. 两周高强度使用后的权益余量账单</h3>
+<ul>
+<li>
+<strong>Antigravity （反重力）本周配额</strong>：<ul>
+<li>Gemini 主力周配额：已用 <strong>89.26%</strong> / 剩余 **10.74%**（两台电脑本周合计已跑掉约 <strong>30+ 亿 Tokens</strong>，明日重置）</li>
+<li>第三方模型（ Claude/GPT ）周配额：已用 <strong>100%</strong> / 剩余 **0%**（彻底榨干，今日下午重置）</li>
+</ul>
+</li>
+<li>
+<strong>Google Flow 视频创作积分</strong>：<ul>
+<li>月度总额 25,000 积分（有效期至 <strong>11 月 29 日 13:59</strong>，到期重置不滚存；另每日送 50 积分 24h 刷新）：已消耗 <strong>7,733 积分</strong> / 剩余 <strong>17,267 积分</strong></li>
+</ul>
+</li>
+<li>
+<strong>Google Colab 算力单元（含 Colab Pro+）</strong>：<ul>
+<li>当前账户剩余可用：<strong>2,496.96 计算单元</strong>（自发放日起 <strong>90 天有效</strong>，可跨月累积）</li>
+</ul>
+</li>
+<li>
+<strong>Google Cloud / AI Studio API 赠金（每月 $100 开发者额度）</strong>：<ul>
+<li>本月已消耗 <strong>约 $15.90 ~ $17.13</strong>（抵扣后账单实付 **$0.00**） / 当前剩余赠金 **`$83.93`**（每笔赠金自发放日起 <strong>12 个月有效</strong>，可跨月累积）</li>
+</ul>
+</li>
+<li>
+<strong>Google One 30TB &amp; YouTube Premium</strong>：<ul>
+<li>主力日常挂载，正常使用中。</li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h2>四、省流总结：两家 $200 到底怎么选？</h2>
+<ul>
+<li><strong>什么时候留守 GPT $200 （ Pro + Codex ）</strong>：你的工作流几乎 100% 集中在纯代码开发，且对交互首字响应（ TTFT 跟手感）和单点稳定性极其敏感，完全用不上视频生成、云端算力或周边存储生态。</li>
+<li>**什么时候切到 Google AI Ultra （$200 ）**：受够了 GPT 的注水与叠甲，或者你是多 Agent 并发吞吐狂魔（需要几十亿级 Token 池 + 额外 Claude/GPT 独立血包），同时手头还有做视频（ Flow/Veo ）、跑云端 GPU （ Colab ）、调外部 API （每月 $100 赠金回血）以及大容量网盘和 YouTube 免广告的需求——把这些刚需全算进去，Google 这 $200 的综合性价比确实直接拉满了。</li>
+</ul>
+</div></div>
+        
+    </div>
+    
+    
+    <div class="cell">
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5060390720525238"
+    crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+    style="display:block; text-align:center;"
+    data-ad-layout="in-article"
+    data-ad-format="fluid"
+    data-ad-client="ca-pub-5060390720525238"
+    data-ad-slot="3793860149"></ins>
+<script>
+    (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+    </div>
+    
+    
+    
+</div>
+
+<!-- SOL tip topic -->
+
+
+<div class="sep20"></div>
+<div id="topic-replies">
+
+
+<div class="box reply-threads reply-threads-off">
+    <div class="cell"><div class="fr" style="margin: -3px -5px 0px 0px;"><a href="/tag/实测" class="tag"><li class="fa fa-tag"></li> 实测</a><a href="/tag/生产力" class="tag"><li class="fa fa-tag"></li> 生产力</a><a href="/tag/生态" class="tag"><li class="fa fa-tag"></li> 生态</a></div><span class="gray">7 replies &nbsp;<strong class="snow">•</strong> &nbsp;2026-11-15 12:57:05 +08:00</span>
+    </div>
+    
+
+    <div id="r_18291369" class="cell" data-reply-id="18291369">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/c4a0/452d/556606_normal.png?m=1784530402" class="avatar" border="0" align="default" alt="Julaoshi" data-uid="556606" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/Julaoshi" class="dark">Julaoshi</a></strong><div class="badges"></div><span class="ago" title="2026-11-14 20:01:39 +08:00">Nov 14</span></div>
+            <div class="flex-one-row gap10"><span class="no">1</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">太高产了  就是界面的 ai 味太浓了 蓝紫渐变、紫色、圆角 最好改改 界面好看一点用的用户会更多一些</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_18291401" class="cell" data-reply-id="18291401">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/f299/2f35/437730_normal.png?m=1722906172" class="avatar" border="0" align="default" alt="baitiao" data-uid="437730" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/baitiao" class="dark">baitiao</a></strong><div class="badges"></div><span class="ago" title="2026-11-14 20:18:40 +08:00">Nov 14</span></div>
+            <div class="flex-one-row gap10"><span class="no">2</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">厉害哇</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_18291578" class="cell" data-reply-id="18291578">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/avatar/0784/4316/17597_normal.png?m=1666646029" class="avatar" border="0" align="default" alt="bao3" data-uid="17597" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/bao3" class="dark">bao3</a></strong><div class="badges"></div><span class="ago" title="2026-11-14 22:31:06 +08:00">Nov 14</span></div>
+            <div class="flex-one-row gap10"><span class="no">3</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">Google Ultra 如果是用土耳其区的话，这 200 就特别值。<br />但是 Google 唯一的问题就是他妈的就只能使用反重力 antigravity ，反代就会被封号。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_18291761" class="cell" data-reply-id="18291761">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/5c71e3c77b7d39d8fc1029864a3913e7?s=48&d=retro" class="avatar" border="0" align="default" alt="submartingale" data-uid="633300" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/submartingale" class="dark">submartingale</a></strong><div class="badges"><div class="badge op">OP</div></div><span class="ago" title="2026-11-15 01:00:03 +08:00">Nov 15 via Android</span></div>
+            <div class="flex-one-row gap10"><span class="no">4</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/Julaoshi">Julaoshi</a> 感谢，不过这个界面其实是画的一些 highlight 用这些元素多了一点，真正使用界面其实没这些颜色</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_18291882" class="cell" data-reply-id="18291882">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/97e0cc6ee5648cb95daeaa135ae6c67c?s=48&d=retro" class="avatar" border="0" align="default" alt="learnest" data-uid="662553" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/learnest" class="dark">learnest</a></strong><div class="badges"></div><span class="ago" title="2026-11-15 08:02:58 +08:00">Nov 15</span></div>
+            <div class="flex-one-row gap10"><span class="no">5</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">受够了 GPT 的注水与叠甲，但工作流几乎 100% 集中在纯代码开发。希望 ultra 权益能剥离开来</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+    <div class="reply-ad"><div style="border-bottom: 1px solid var(--box-border-color);">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5060390720525238"
+        crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display: block; height: 72px;"
+     data-ad-format="fluid"
+     data-ad-layout-key="-hs-19-p-2z+is"
+     data-ad-client="ca-pub-5060390720525238"
+     data-ad-slot="1009394990"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div></div>
+    
+
+    <div id="r_18292232" class="cell" data-reply-id="18292232">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/5c71e3c77b7d39d8fc1029864a3913e7?s=48&d=retro" class="avatar" border="0" align="default" alt="submartingale" data-uid="633300" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/submartingale" class="dark">submartingale</a></strong><div class="badges"><div class="badge op">OP</div></div><span class="ago" title="2026-11-15 12:56:12 +08:00">Nov 15</span></div>
+            <div class="flex-one-row gap10"><span class="no">6</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/learnest">learnest</a> 你如果把他看成额外赠送的就好一些，如果身边有用网页端/flow 的，你也可以拼车。当然闲鱼的就算了，因为反重力额度共享，家庭组不靠谱。如果用量不大，也可以折腾土区 5 倍，现在一个月 200 多 挺划算的。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+
+    <div id="r_18292234" class="cell" data-reply-id="18292234">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td width="48" valign="top" align="center"><img src="https://cdn.v2ex.com/gravatar/5c71e3c77b7d39d8fc1029864a3913e7?s=48&d=retro" class="avatar" border="0" align="default" alt="submartingale" data-uid="633300" /></td>
+        <td width="10" valign="top"></td>
+        <td width="auto" valign="top" align="left">
+            <div class="flex-one-row">
+            <div class="flex-one-row gap10"><strong><a href="/member/submartingale" class="dark">submartingale</a></strong><div class="badges"><div class="badge op">OP</div></div><span class="ago" title="2026-11-15 12:57:05 +08:00">Nov 15</span></div>
+            <div class="flex-one-row gap10"><span class="no">7</span></div>
+            </div>
+            <div class="sep5"></div>
+            
+            <div class="reply_content">@<a href="/member/bao3">bao3</a> 现在迭代挺快的，我自己的体验，除了触发安全审查比较慢，还有一个五分钟的 watchdog 比较蛋疼，其他体验都很好了，前面的这两个也可以通过某些方式来优化一下。</div>
+            
+            
+        </td>
+    </tr>
+</table>
+</div>
+    
+    <div class="reply-ad"><div style="border-bottom: 1px solid var(--box-border-color);">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5060390720525238"
+        crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display: block; height: 72px;"
+     data-ad-format="fluid"
+     data-ad-layout-key="-hs-19-p-2z+is"
+     data-ad-client="ca-pub-5060390720525238"
+     data-ad-slot="1009394990"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div></div>
+    
+
+
+
+</div>
+<div class="sep20"></div>
+
+</div>
+
+
+
+
+
+            </div>
+            
+            
+        </div>
+        <div class="c"></div>
+        <div class="sep20"></div>
+    </div>
+    <div id="Bottom">
+        <div class="content">
+            <div class="inner">
+                <div class="sep10"></div>
+                    <div class="fr">
+                        <a href="https://www.digitalocean.com/?refcode=1b51f1a7651d" target="_blank"><div id="DigitalOcean"></div></a>
+                    </div>
+                    <strong><a href="/about" class="dark" target="_self">About</a> &nbsp; <span class="snow">·</span> &nbsp; <a href="https://edge.v2ex.com/help" class="dark" target="_self">Help</a> &nbsp; <span class="snow">·</span> &nbsp; <a href="/pro/about" class="dark" target="_self">Advertise</a> &nbsp; <span class="snow">·</span> &nbsp; <a href="https://blog.v2ex.com/" class="dark" target="_blank">Blog</a> &nbsp; <span class="snow">·</span> &nbsp; <a href="https://edge.v2ex.com/help/api" class="dark" target="_self">API</a> &nbsp; <span class="snow">·</span> &nbsp; <a href="/faq" class="dark" target="_self">FAQ</a> &nbsp; <span class="snow">·</span> &nbsp; <a href="/privacy" class="dark" target="_self">Privacy</a> &nbsp; <span class="snow">·</span> &nbsp; <a href="https://edge.v2ex.com/solana" class="dark" target="_self">Solana</a> &nbsp; <span class="snow">·</span> &nbsp; 2027 Online</strong> &nbsp; <span class="fade">Highest 6679</span> &nbsp; <span class="snow">·</span> &nbsp; <a href="/select/language" class="f11"><img src="/static/img/language.png?v=6a5cfa731dc71a3769f6daace6784739" width="16" align="absmiddle" id="ico-select-language" /> &nbsp; Select Language</a>
+                    <div class="sep20"></div>
+                    创意工作者们的社区
+                    <div class="sep5"></div>
+                    World is powered by solitude
+                    <div class="sep20"></div>
+                    <span class="small fade">VERSION: 3.9.8.5 · 56ms · <a href="/worldclock#utc">UTC 15:18</a> · <a href="/worldclock#pvg">PVG 23:18</a> · <a href="/worldclock#lax">LAX 07:18</a> · <a href="/worldclock#jfk">JFK 10:18</a><br />♥ Do have faith in what you're doing.</span>
+                <div class="sep10"></div>
+            </div>
+        </div>
+    </div>
+
+    
+
+    
+
+    
+    <script src="/b/i/5g1gEJx32j9Eletx4UJVwTDPfWLxSFRR-b5lJ5T68qxAecMYlPrgJj8g9i7ezrygokOo3vhlYJLxnLyBGULRjdaxbqGLpkmg4UnGrbwd17_TKBDgtPrt-CMCTfgXmQ9NwQrgWOURJFwaibhA6z6QuMpJZXezYixhz_wgi7mAFK8="></script>
+    
+
+    
+    <script>
+      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+      })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+      ga('create', 'UA-11940834-2', 'v2ex.com');
+      ga('send', 'pageview');
+      
+
+ga('send', 'event', 'Node', 'topic', 'create');
+
+
+
+    </script>
+    
+
+    
+    <script>document.addEventListener('DOMContentLoaded', function () { setupThemeSwitches(); setupInlineVideos(); });</script>
+<button class="scroll-top" data-scroll="up" type="button"><span>❯<span></button>
+</body>
+</html>

@@ -1,0 +1,136 @@
+{
+  "recommendations": [
+    {
+      "id": "rec-1",
+      "category": "make-list",
+      "severity": "moderate",
+      "section": "## 1. Method and Volume",
+      "current": "**Flags.** PL = poster-priced at list (observer or tracker multiplied logged tokens by list price; stays eligible, as the brief's \"derived\" category covers ratio, credit-table and regression figures). DER / AGG = derived / aggregator, never counted. MIX = several models drew the meter. T? / M? = tier / model not stated. % = percentage only. NB = page not byte-exact. Each row also carries its metering regime: OpenAI PRE or POST the 2026-11-26 correction [5, 6]; Google before, during or after the 2026-11-26 to 11-30 custom-agent surcharge [10]. Values are never pooled across regimes. Independent means separate accounts and measurements; a shared thread is noted as correlation. Dates marked † were decoded from X post IDs (§6). Sections 1 to 5 contain no arithmetic by the researcher.",
+      "recommended": "**Flags.**\n\n- **PL** = poster-priced at list (observer or tracker multiplied logged tokens by list price; stays eligible, as the brief's \"derived\" category covers ratio, credit-table and regression figures).\n- **DER / AGG** = derived / aggregator, never counted.\n- **MIX** = several models drew the meter.\n- **T? / M?** = tier / model not stated.\n- **%** = percentage only.\n- **NB** = page not byte-exact.\n\nEach row also carries its metering regime: OpenAI PRE or POST the 2026-11-26 correction [5, 6]; Google before, during or after the 2026-11-26 to 11-30 custom-agent surcharge [10]. Values are never pooled across regimes. Independent means separate accounts and measurements; a shared thread is noted as correlation. Dates marked † were decoded from X post IDs (§6). Sections 1 to 5 contain no arithmetic by the researcher.",
+      "rationale": "The flag codes are a legend that readers look up repeatedly while reading the §4A and §4B rows; as a bolded list they can be found at a glance instead of being dug out of a 900-character paragraph (word delta 0)."
+    },
+    {
+      "id": "rec-2",
+      "category": "make-list",
+      "severity": "moderate",
+      "section": "## 1. Method and Volume",
+      "current": "**Eligibility.** A Part B report is eligible only if it (1) is dated 2026-10-02 to 2026-12-02 and was opened; (2) names one model, with the observer's ledger showing that model drew all or nearly all metered usage — necessary because Antigravity's \"GEMINI MODELS\" meter pools Neon, Carbon and other models [12] and Codex meters are shared across models [1]; (3) names one tier; and (4) ties a meter reading to tokens or API-priced dollars for the same span.",
+      "recommended": "**Eligibility.** A Part B report is eligible only if it:\n\n1. is dated 2026-10-02 to 2026-12-02 and was opened;\n2. names one model, with the observer's ledger showing that model drew all or nearly all metered usage — necessary because Antigravity's \"GEMINI MODELS\" meter pools Neon, Carbon and other models [12] and Codex meters are shared across models [1];\n3. names one tier; and\n4. ties a meter reading to tokens or API-priced dollars for the same span.",
+      "rationale": "The four criteria are already enumerated inline as (1)-(4) and decide every verdict, so a numbered list makes each test visible on its own line (word delta 0)."
+    },
+    {
+      "id": "rec-3",
+      "category": "make-list",
+      "severity": "moderate",
+      "section": "## 3. Part A: Plan Terms and Changes Since 2026-11-05 (### A)",
+      "current": "Baseline terms before 2026-11-05, for context only: OpenAI, 2026-10-29: \"Pro 100 and Pro 500 plans now include twice their previous Work and Codex allowance.\" [27], with \"Plus usage is unchanged.\" [15]. Google, 2026-05-19: Ultra $100 gets \"5X worth of tokens\" and Ultra $200 \"20X worth of tokens\" compared with Pro, from one pool \"drawn down according to API pricing\" [3]; 2026-05-22†: \"We just 3xed the Antigravity limits again, but this time, the weekly quotas.\" [28]. Meta, current page (undated): the ladder includes Maximum at \"80x more usage than the Everyday Usage plan\" [4, 29].",
+      "recommended": "Baseline terms before 2026-11-05, for context only:\n\n- **OpenAI**, 2026-10-29: \"Pro 100 and Pro 500 plans now include twice their previous Work and Codex allowance.\" [27], with \"Plus usage is unchanged.\" [15].\n- **Google**, 2026-05-19: Ultra $100 gets \"5X worth of tokens\" and Ultra $200 \"20X worth of tokens\" compared with Pro, from one pool \"drawn down according to API pricing\" [3]; 2026-05-22†: \"We just 3xed the Antigravity limits again, but this time, the weekly quotas.\" [28].\n- **Meta**, current page (undated): the ladder includes Maximum at \"80x more usage than the Everyday Usage plan\" [4, 29].",
+      "rationale": "Three per-provider baselines with nested colons and quotes run together in prose; one bullet per provider, with the provider bolded, matches the B/C/D provider subsections that follow (word delta 0)."
+    },
+    {
+      "id": "rec-4",
+      "category": "bold-keyterms",
+      "severity": "moderate",
+      "section": "## 4. Part B: End-User Reports Dated 2026-10-02 to 2026-12-02 (### B)",
+      "current": "- #64133 — Plus, Sol Low plus Astra High, \"29,483,312\" tokens; MIX [51].\n- Tenriffa posts 15–16 — Plus, Astra High and \"Astra Ultra\"; percentage-point readings only [47].\n- oraziocost-dev #63097 — Pro 100, Sol xhigh, weekly \"Approximately 40%\" to exhausted; % [52].\n- #65228 — Pro 500, Astra plus Sol, \"Peak weekly usage\" 56% to 100%; MIX, throughput [53].\n- #64609 — Pro 200, Sol; limit hit while the meter showed full remaining; meter bug [54].\n- HN ariwilson, asadm — Sol/Astra cost-per-task figures such as \"$1.11 per fix\"; T?, no plan meter [23].\n- Kevin13 thread 205982 and 12HCL after 26 Nov — Pro, Neon; \"$19.97\" and \"about $0.31\" per 1%; custom-agent surcharge window [42, 48].\n- #1890 OP — \"consumer OAuth plan\", Neon XHigh, \"~$6.00 API-equivalent per weekly percentage point\"; T? [10].\n- #2086 OP — Neon plus Hydrogen, \"3.92%\" five-hour, \"2.39%\" weekly; T?, MIX [49].\n- kirillshsh #1665 — Neon plus Carbon, \"consumed 44% of the weekly Gemini quota\"; T?, MIX [55].\n- Jiarong_Van — Pro, Carbon after Neon plus subagents, \"48.92M total tokens consuming 40.74 percentage points of my weekly quota\", \"$17.02–$17.75\" poster-priced; MIX, PL [65].\n- qirenzhr — Carbon, \"input_tokens\": 438297, \"~$1.75+\"; MIX, no meter [56].\n- Adam Holter — Pro \"21x\", Ultra 5x \"24x\", Ultra 20x \"48x\", \"Neon preliminary\"; DER (ratio chart) [57].\n- Wokey Codex — Plus \"≈ $47 of API use a week\", Pro $200 \"≈ $1,095\"; AGG, DER, MIX [24].\n- Wokey Antigravity — Pro \"≈ $92\" per week, Ultra \"≈ $1,300\"; AGG, regression, MIX [25].\n- t3code #27096 and tokscale — Muse Wonder Full \"20%\" five-hour and \"45%\" weekly; Ember \"617.2M\" tokens; not Ember / AGG with no tier or meter [58, 26].",
+      "recommended": "- **#64133** — Plus, Sol Low plus Astra High, \"29,483,312\" tokens; MIX [51].\n- **Tenriffa posts 15–16** — Plus, Astra High and \"Astra Ultra\"; percentage-point readings only [47].\n- **oraziocost-dev #63097** — Pro 100, Sol xhigh, weekly \"Approximately 40%\" to exhausted; % [52].\n- **#65228** — Pro 500, Astra plus Sol, \"Peak weekly usage\" 56% to 100%; MIX, throughput [53].\n- **#64609** — Pro 200, Sol; limit hit while the meter showed full remaining; meter bug [54].\n- **HN ariwilson, asadm** — Sol/Astra cost-per-task figures such as \"$1.11 per fix\"; T?, no plan meter [23].\n- **Kevin13 thread 205982 and 12HCL after 26 Nov** — Pro, Neon; \"$19.97\" and \"about $0.31\" per 1%; custom-agent surcharge window [42, 48].\n- **#1890 OP** — \"consumer OAuth plan\", Neon XHigh, \"~$6.00 API-equivalent per weekly percentage point\"; T? [10].\n- **#2086 OP** — Neon plus Hydrogen, \"3.92%\" five-hour, \"2.39%\" weekly; T?, MIX [49].\n- **kirillshsh #1665** — Neon plus Carbon, \"consumed 44% of the weekly Gemini quota\"; T?, MIX [55].\n- **Jiarong_Van** — Pro, Carbon after Neon plus subagents, \"48.92M total tokens consuming 40.74 percentage points of my weekly quota\", \"$17.02–$17.75\" poster-priced; MIX, PL [65].\n- **qirenzhr** — Carbon, \"input_tokens\": 438297, \"~$1.75+\"; MIX, no meter [56].\n- **Adam Holter** — Pro \"21x\", Ultra 5x \"24x\", Ultra 20x \"48x\", \"Neon preliminary\"; DER (ratio chart) [57].\n- **Wokey Codex** — Plus \"≈ $47 of API use a week\", Pro $200 \"≈ $1,095\"; AGG, DER, MIX [24].\n- **Wokey Antigravity** — Pro \"≈ $92\" per week, Ultra \"≈ $1,300\"; AGG, regression, MIX [25].\n- **t3code #27096 and tokscale** — Muse Wonder Full \"20%\" five-hour and \"45%\" weekly; Ember \"617.2M\" tokens; not Ember / AGG with no tier or meter [58, 26].",
+      "rationale": "Bolding the handle or issue ID on each of the 16 near-misses gives the list the same scannable key column as the §4A table, at zero word cost and with no change to quoted text or [N] markers (word delta 0)."
+    },
+    {
+      "id": "rec-5",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 1. Method and Volume",
+      "current": "Each page was fetched with a plain HTTP GET (no cookies, no JavaScript) and its raw bytes saved under `archive/`, with a `MANIFEST.tsv` row recording URL, fetch time UTC, SHA-256, bytes, HTTP status and file.",
+      "recommended": "Each page was fetched with a plain HTTP GET (no cookies, no JavaScript) and its raw bytes saved under `archive/`. A `MANIFEST.tsv` row records URL, fetch time UTC, SHA-256, bytes, HTTP status and file.",
+      "rationale": "This 210-character sentence covers two things, fetching and the manifest; splitting them shortens it and saves a word (word delta -1)."
+    },
+    {
+      "id": "rec-6",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 1. Method and Volume",
+      "current": "so GitHub quotes are crawler text and NB; search-API JSON was archived.",
+      "recommended": "so GitHub quotes are crawler text and NB. Search-API JSON was archived.",
+      "rationale": "Ending the roughly 200-character proxy sentence at the semicolon makes the separate fact that search-API JSON was archived stand out (word delta 0)."
+    },
+    {
+      "id": "rec-7",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 3. Part A: Plan Terms and Changes Since 2026-11-05 (### A)",
+      "current": "as a factor or explicit more-or-less language; a model added to a plan counts as raises with no factor.",
+      "recommended": "as a factor or explicit more-or-less language. A model added to a plan counts as raises with no factor.",
+      "rationale": "Splitting the 205-character definition sentence sets the model-added rule apart as a rule of its own, and readers check it against many Part A rows (word delta 0)."
+    },
+    {
+      "id": "rec-8",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 3. Part A: Plan Terms and Changes Since 2026-11-05 (### B)",
+      "current": "stamps on 2026-12-02; with no diff available these edits cannot be classified [15, 32, 33].",
+      "recommended": "stamps on 2026-12-02. With no diff available, these edits cannot be classified [15, 32, 33].",
+      "rationale": "Splitting at the semicolon separates the observation (pages were updated) from the classification consequence (word delta 0)."
+    },
+    {
+      "id": "rec-9",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 3. Part A: Plan Terms and Changes Since 2026-11-05 (### C)",
+      "current": "restating the reporter's own reading of the Plans page [42]; that page distinguishes only paid plans from",
+      "recommended": "restating the reporter's own reading of the Plans page [42]. That page distinguishes only paid plans from",
+      "rationale": "The student-plan sentence runs about 400 characters; splitting it at the semicolon separates the forum claim from what the Plans page actually says (word delta 0)."
+    },
+    {
+      "id": "rec-10",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 3. Part A: Plan Terms and Changes Since 2026-11-05 (### D)",
+      "current": "The Meta changelog's entries are undated and none mentions Ember [22]; OneHuman's",
+      "recommended": "The Meta changelog's entries are undated and none mentions Ember [22]. OneHuman's",
+      "rationale": "Two unrelated provenance points, the changelog and the OneHuman date conflict, read more clearly as separate sentences (word delta 0)."
+    },
+    {
+      "id": "rec-11",
+      "category": "split-sentence",
+      "severity": "moderate",
+      "section": "## 4. Part B: End-User Reports Dated 2026-10-02 to 2026-12-02 (### C)",
+      "current": "12HCL's window begins on the day of the Argon-bucket merge and spans the 11-24 and 11-25 efficiency claims [39, 8, 9]; Kevin13's default-agent test follows those claims and was repeated after the revert, and he quotes the CLI's `/usage` text:",
+      "recommended": "12HCL's window begins on the day of the Argon-bucket merge and spans the 11-24 and 11-25 efficiency claims [39, 8, 9]. Kevin13's default-agent test follows those claims and was repeated after the revert. He quotes the CLI's `/usage` text:",
+      "rationale": "This sentence of about 330 characters covers two observers and a quoted CLI string; three sentences give each its own clause, and the quote that the inference sentence depends on stands out (word delta -1)."
+    },
+    {
+      "id": "rec-12",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 4. Part B: End-User Reports Dated 2026-10-02 to 2026-12-02 (### C)",
+      "current": "with an empty `userTier` value [59], so a tier label alone is weak evidence of the entitlement applied.",
+      "recommended": "with an empty `userTier` value [59]. A tier label alone is therefore weak evidence of the entitlement applied.",
+      "rationale": "The LAN-TIAN sentence runs about 270 characters; splitting it puts the evidential conclusion in a sentence of its own (word delta 0)."
+    },
+    {
+      "id": "rec-13",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 5. Per-Cell Verdicts",
+      "current": "Carbon in Antigravity draws on the pooled Gemini meter; Carbon reports are mixed [55, 56, 65]",
+      "recommended": "Carbon in Antigravity draws on the pooled Gemini meter. Carbon reports are mixed [55, 56, 65]",
+      "rationale": "Splitting the 210-character closing sentence separates the structural fact (pooled meter) from the evidence status (mixed or percentage-only reports) (word delta 0)."
+    }
+  ],
+  "summary": {
+    "total_recommendations": 13,
+    "by_category": {
+      "merge-paragraphs": 0,
+      "break-paragraph": 0,
+      "make-list": 3,
+      "make-table": 0,
+      "bold-keyterms": 1,
+      "split-sentence": 9,
+      "remove-hr": 0,
+      "add-whitespace": 0
+    },
+    "highest_severity": "moderate",
+    "expected_net_char_delta": 150
+  }
+}
