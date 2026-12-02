@@ -84,6 +84,8 @@ Commit the generated documents, the regenerated `site/`, the `data/` snapshots, 
 
 Pushing to `main` triggers `.github/workflows/deploy.yml`. It runs the CI checks, then uploads the committed `site/` directory to GitHub Pages without rebuilding it. The commit must therefore contain everything the site needs. The custom domain is set by `site/CNAME` (`valuerank.alolabs.dev`).
 
+The upload (`build` job) and the publication (`deploy` job) run as separate jobs. If only the `deploy` job fails, for example because GitHub could not yet find the uploaded artifact, re-run that job on its own: it reuses the run's artifact. Re-running the whole run, or the `build` job, uploads a second `github-pages` artifact and the deployment then refuses to pick one; start a fresh run with the workflow's manual trigger instead.
+
 ## Rolling back
 
 The published site is whatever is committed under `site/`. Revert the publication commit and push. The deployment workflow then republishes the previous `site/`.
