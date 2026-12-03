@@ -1,6 +1,6 @@
 """Capture the AI Coding Daily leaderboard with every row, as the 2026-10-25 .. 2026-11-01 reads did.
 
-    python3 -I research/2026-11-26-recapture/third-party/tools/capture_aicd.py <out-dir>
+    python3 -I research/2026-12-03-recapture/third-party/tools/capture_aicd.py <out-dir>
 
 Public page only: no sign-in, no private API. The leaderboard component ships a "show older models" control that is a
 Livewire property update; the same update the page's own button sends is replayed with hiddenOlderModelIds=[] so the

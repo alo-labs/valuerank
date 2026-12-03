@@ -11,7 +11,7 @@
  * resolves from <cwd>/node_modules, else from PLAYWRIGHT_DIR, else normally.
  *
  * Usage (from the repository root):
- *   node research/2026-11-26-recapture/third-party/tools/capture_tbench.js <out.json> <out.png> [url]
+ *   node research/2026-12-03-recapture/third-party/tools/capture_tbench.js <out.json> <out.png> [url]
  */
 const fs = require('fs');
 const path = require('path');

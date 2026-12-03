@@ -240,7 +240,7 @@ def bughunt() -> dict:
         if old_rows:
             note = join_notes(note, "The board marks these earlier rows of this configuration superseded: " + "; ".join(
                 f"{r['id']} ({r['fixed']} of 105, mean of {r['n_runs']}, {r['date']})" for r in old_rows) + f". The current row "
-                f"({run['harness']}{' ' + run['harness_version'] if run.get('harness_version') else ''}, {run['date']}) is the leaf.")
+                f"({run.get('harness_version') or run['harness']}, {run['date']}) is the leaf.")
         alternates = [{"id": other["id"], "fixed": other["fixed"], "nRuns": other["n_runs"], "harness": other["harness"],
                        "featured": other.get("featured")} for other in hit if other is not run]
         extra = {"harness": run["harness"], "harnessVersion": run.get("harness_version"), "date": run["date"], "nRuns": run["n_runs"],
@@ -528,48 +528,55 @@ def aicd(bughunt_board: dict) -> dict:
     rows = json.loads((HERE / "aicd" / "leaderboard-allrows-parsed.json").read_text())
     old_rows = {(r["model"], r["harness"]): r for r in json.loads((PREVIOUS / "aicd" / "leaderboard-allrows-parsed.json").read_text())}
     new_keys = {(r["model"], r["harness"]) for r in rows}
-    columns = ("laravel", "react", "bug", "edge")
+    columns = ("laravel", "react", "bug", "python", "edge", "penalty")
     header = aicd_header()
     identity_ok = 0
     for r in rows:
-        parts = [float(r[c]) for c in ("laravel", "react", "bug", "python", "edge") if r.get(c)]
+        parts = [float(r[c]) for c in ("laravel", "react", "bug", "python", "speed", "edge") if r.get(c)]
         if abs(sum(parts) + float(r["penalty"].replace("−", "-")) - float(r["total"])) <= 0.02:
             identity_ok += 1
     board = {"key": "aicd", "name": "AI Coding Daily LLM Coding Leaderboard",
-             "version": "v3 scoring: Laravel + React-TS + Bug Finding + Python + Edge-case (max 90) less a consistency penalty",
+             "version": "v4 scoring: Laravel + React-TS + Bug Finding + Python + Improve-Speed + Edge-case (max 100) less a consistency penalty",
              "readAt": READ["aicd"], "pageReadAt": READ["aicdPage"],
              "sourceUrl": "https://aicodingdaily.com/leaderboard (every row: Livewire POST to /livewire-71a08158/update with "
                           "hiddenOlderModelIds=[]; bestHarnessOnly false)",
              "rows": len(rows), "boardHeader": header,
              "leaf": {"definition": "Laravel Code Quality + React-TS Code Quality + Python Code Quality + Edge-case Testing, each max 20, so max 80",
                       "decision": "Owner decision 2026-11-26. Bug Finding is excluded; the per-project Consistency Penalty is NOT in the leaf "
-                                  "(it is a diagnostic: the total column is the five project columns plus the penalty, and the four leaf columns "
-                                  "are the displayed, pre-penalty values). A row without a Python Code Quality score (tested before the Python "
-                                  "project) is absent from this leaf, with the reason in the cell's note.",
-                      "previousLeaf": "Laravel + React-TS + Edge-case (max 60, 2026-11-01 and the first 2026-11-26 build); still stored per cell as "
-                                      "diagnostics.nonBug60 and used for valueChangesSince20261101"},
+                                  "(it is a diagnostic: the four leaf columns are the displayed, pre-penalty values). A row without a Python Code "
+                                  "Quality score is absent from this leaf, with the reason in the cell's note. The Improve-Speed column the board "
+                                  "added after 2026-11-26 (max 10) is not in the leaf either: the owner's definition names four columns and is kept "
+                                  "as decided (stored per cell as diagnostics.speed; an owner question in README.md).",
+                      "previousLeaf": "Laravel + React-TS + Edge-case (max 60, 2026-11-01); still stored per cell as diagnostics.nonBug60"},
              "values": "value = Laravel + React-TS + Python + Edge-case (max 80, the ValueRank leaf); each cell stores the four components, and the "
-                       "diagnostics (total of max 90, bug finding, penalty, the old 60-point sum); each row also carries every board column",
-             "methodologyChange": "Since 2026-11-11 the board scores 8 projects / 33 prompts and adds the Python 'Pricing Engine' project and a "
-                                  "per-project Consistency Penalty (methodology article, aicd/articles/methodology.html, published 2026-11-11). The "
-                                  "total moved from max 70 to max 90; Laravel, React-TS and Edge-case keep their max of 20 and their definitions. "
-                                  "Almost every row was re-dated 2026-11-13/14 (the dates fit the Python project being run then; the board gives no "
-                                  "reason); its Laravel, React-TS and Edge-case scores are unchanged except where listed in rowChangesSince20261101.",
+                       "diagnostics (total of max 100, bug finding, Improve-Speed, penalty, the old 60-point sum); each row also carries every board column",
+             "methodologyChange": "Since the 2026-11-26 read the board added a ninth scored column, Improve-Speed (max 10), between Python Code Quality "
+                                  "and Edge-case Testing; the total moved from max 90 to max 100. The board's changelog and its methodology article "
+                                  "(aicd/articles/methodology.html, re-read 2026-12-03, still describing 8 projects) do not mention it; the site's "
+                                  "video list has 'I Tested 16 LLMs on a LARGE Code Optimization Task' (Nov 28, 2026), and the related "
+                                  "'Slow App, 19 LLMs' article is premium (its public teaser only is saved). 32 of the 67 rows present in "
+                                  "both reads were re-dated, to 2026-11-29 .. 2026-12-01 (testedDateMoved below; the dates fit the Improve-Speed "
+                                  "runs, the board gives no reason); the 7 rows without an Improve-Speed score keep their 2026-11-13/14 date. 20 older "
+                                  "non-cohort rows (GPT-5.6, GPT-6 Sol, Opus 5, Sonnet 5, Kimi K3, DeepSeek V4 Flash and others) are gone from the "
+                                  "all-rows render, without a changelog entry. No "
+                                  "Laravel, React-TS, Bug Finding, Python, Edge-case or penalty value changed on any row present in both reads.",
              "totalIdentityCheck": f"{identity_ok} of {len(rows)} rows satisfy total = columns + penalty within 0.02",
+             "rowsWithoutImproveSpeed": sorted(f"{r['model']} [{r['harness']}, {r['tested']}]" for r in rows if not r.get("speed")),
              f"rowChangesSince{PREVIOUS_TAG}": {
                  "added": sorted(f"{m} [{h}]" for (m, h) in new_keys - set(old_rows)),
                  "removed": sorted(f"{m} [{h}]" for (m, h) in set(old_rows) - new_keys),
-                 "leafOrBugColumnChanged": [{"row": f"{r['model']} [{r['harness']}]",
+                 "scoredColumnChanged": [{"row": f"{r['model']} [{r['harness']}]",
                                              "changes": {c: [old_rows[k][c], r[c]] for c in columns if old_rows[k][c] != r[c]}}
                                             for r in rows for k in [(r["model"], r["harness"])]
                                             if k in old_rows and any(old_rows[k][c] != r[c] for c in columns)],
+                 "totalChanged": sum(1 for r in rows for k in [(r["model"], r["harness"])] if k in old_rows and old_rows[k]["total"] != r["total"]),
                  "testedDateMoved": sum(1 for r in rows for k in [(r["model"], r["harness"])] if k in old_rows and old_rows[k]["tested"] != r["tested"]),
                  "rowsCompared": sum(1 for r in rows if (r["model"], r["harness"]) in old_rows)},
              "coverage": {}}
     for model_id, (family, effort) in COHORT.items():
         prefix = AICD[family] + " ("
         family_rows = [row for row in rows if row["model"].startswith(prefix)]
-        wanted = "high" if family == "mimo-flash" else effort
+        wanted = effort
         hit = [row for row in family_rows if AICD_EFFORT.get(row["model"][len(prefix):-1]) == wanted]
         if not hit:
             board["coverage"][model_id] = cell("absent", note=near_note([(f"{row['model']} [{row['harness']}, {row['tested']}]", row["total"])
@@ -577,12 +584,12 @@ def aicd(bughunt_board: dict) -> dict:
             continue
         entries = []
         for row in hit:
-            if row["tested"] > CUTOFF[:10]:
-                raise ValueError(f"{row['model']} dated after the capture day")
+            if row["tested"] >= CUTOFF[:10]:
+                raise ValueError(f"{row['model']} dated on or after the cutoff's day (O60/O69): review")
             bug = float(row["bug"]) if row["bug"] else None
             python = float(row["python"]) if row.get("python") else None
             non_bug = round(float(row["laravel"]) + float(row["react"]) + float(row["edge"]), 2)
-            entries.append({"total": float(row["total"]), "nonBug": non_bug,
+            entries.append({"total": float(row["total"]), "nonBug": non_bug, "speed": float(row["speed"]) if row.get("speed") else None,
                             "leaf80": (round(float(row["laravel"]) + float(row["react"]) + python + float(row["edge"]), 2)
                                        if python is not None else None),
                             "laravel": float(row["laravel"]), "react": float(row["react"]), "bug": bug, "python": python,
@@ -604,11 +611,7 @@ def aicd(bughunt_board: dict) -> dict:
                 chosen, selection = dated[0], "E268: the latest test date."
             entries = [chosen] + [e for e in entries if e is not chosen]
         note = base_note(model_id)
-        if family == "mimo-flash":
-            note = (O135 + " The board's only MiMo-V2.6-Flash row is labelled High; Xiaomi documents every enabled level as the same "
-                    "reasoning ('Values xhigh, max and ultra are mapped to high'), so the High row is the documented default "
-                    "configuration (thinking enabled). The row does not name the provider route behind OpenCode.")
-        elif family == "ember":
+        if family == "ember":
             note = ("The board names the model 'Muse Ember 1.0'; AA, Vals and tbench.ai name it 'Muse Ember' (no version), and the board's own "
                     "video title is 'I Tested NEW Muse Ember on Coding' (aicd/model-pages/muse-ember-1-0.html). No other Muse Ember version "
                     "appears on any board, so '1.0' is read as the model's release name, not a second version. Flag for the owner (O36 asks for the "
@@ -626,20 +629,22 @@ def aicd(bughunt_board: dict) -> dict:
             continue
         extra["components"] = {"laravel": chosen_row["laravel"], "react": chosen_row["react"], "python": chosen_row["python"],
                                "edge": chosen_row["edge"], "leafMax": 80}
-        extra["diagnostics"] = {"total": chosen_row["total"], "totalMax": 90, "bug": chosen_row["bug"], "penalty": chosen_row["penalty"],
-                                "nonBug60": chosen_row["nonBug"], "note": "Bug Finding and the penalty are not in the leaf."}
+        extra["diagnostics"] = {"total": chosen_row["total"], "totalMax": 100, "bug": chosen_row["bug"], "speed": chosen_row["speed"],
+                                "penalty": chosen_row["penalty"], "nonBug60": chosen_row["nonBug"],
+                                "note": "Bug Finding, Improve-Speed and the penalty are not in the leaf."
+                                        + ("" if chosen_row["speed"] is not None else " This row has no Improve-Speed score.")}
         board["coverage"][model_id] = cell("exact", chosen_row["leaf80"], hit[0]["model"], wanted, note, **extra)
-    annotate(board, "aicd", PREVIOUS_OTHER, value_of=lambda c: c["rows"][0]["nonBug"] if c.get("rows") else c["value"])
-    board["valueChangesBasis"] = ("The 2026-11-01 value was Laravel + React-TS + Edge-case (max 60); the changes are compared on that basis "
-                                  "(diagnostics.nonBug60), not on today's 80-point value, which has no 2026-11-01 counterpart.")
+    annotate(board, "aicd", PREVIOUS_OTHER)
+    board["valueChangesBasis"] = "Both reads use the 80-point leaf (Laravel + React-TS + Python + Edge-case), so the comparison is like for like."
     return board
 
 
 def tbench() -> dict:
-    parsed = json.loads((HERE / "tbench" / "tbench-rows-parsed-2026-11-26.json").read_text())
-    old_parsed = json.loads((PREVIOUS / "tbench" / "tb4-rows-parsed-2026-11-01.json").read_text())
+    parsed = json.loads((HERE / "tbench" / "tbench-rows-parsed-2026-12-03.json").read_text())
+    old_parsed = json.loads(TB40_2026_11_01.read_text())  # the 2026-11-01 Terminal-Bench 4.0 rows, quoted in notes, never used
+    previous_41 = json.loads((PREVIOUS / "tbench" / "tbench-rows-parsed-2026-11-26.json").read_text())
     scrape = TBENCH_SCRAPE
-    scrape_40 = json.loads((HERE / "tbench" / "tbench-v40-scrape-2026-11-26.json").read_text())
+    scrape_40 = json.loads((HERE / "tbench" / "tbench-v40-scrape-2026-12-03.json").read_text())
     flight = _flight(scrape["scripts"])
     leaderboard = re.search(r'"id":"([0-9a-f-]+)","package_id":"[0-9a-f-]+","package":"terminal-bench/terminal-bench","dataset_version_ids":'
                             r'\[([^\]]*)\],"name":"([^"]+)","title":"([^"]+)","description":"([^"]+)"', flight)
@@ -656,28 +661,26 @@ def tbench() -> dict:
                              "rowVersionRule": "The embedded payload has one leaderboard (id above, name 4-1-0) and no per-row version field; every "
                                                "row is therefore a Terminal-Bench 4.1 row (cell.version)."},
              "versionsOffered": {"4.1": f"default board ({parsed['rowCount']} payload rows, {len(rendered)} in the rendered table)",
-                                 "4.0": f"older board, rendered with /?version=4.0 ({rendered_40} rows; saved only as tbench/tbench-v40-scrape-2026-11-26.json "
+                                 "4.0": f"older board, rendered with /?version=4.0 ({rendered_40} rows; saved only as tbench/tbench-v40-scrape-2026-12-03.json "
                                         "for reference, its rows are fetched client-side and are not in the embedded payload); 3.0 is also selectable "
                                         "(/leaderboard/terminal-bench/3.0 redirects to /?version=3.0). 4.0 values are never matched: AA's Index runs 4.1."},
              "note": f"Reference only: ValueRank's Terminal-Bench leaf comes from AA, whose Coding Agent Index v2.1 runs Terminal-Bench 4.1. The rendered "
                      f"table shows {len(rendered)} rows (one per model, its best effort); the page's own embedded leaderboard payload holds "
                      f"{parsed['rowCount']} rows (status 'display'), including lower-effort rows the default view hides.",
              "coverage": {}}
+    old_41 = {(r["model"], r["effort"], r["agent"]): r for r in previous_41["rows"]}
+    new_41 = {(r["model"], r["effort"], r["agent"]): r for r in parsed["rows"]}
+    board[f"rowChangesSince{PREVIOUS_TAG}"] = {
+        "previousLeaderboardUpdatedAt": previous_41["leaderboardUpdatedAt"], "previousRowCount": previous_41["rowCount"],
+        "added": [{"row": f"{k[0]} ({k[1]}) [{k[2]}]", "accuracy": new_41[k]["accuracy"], "date": new_41[k]["date"]} for k in new_41 if k not in old_41],
+        "removed": [f"{k[0]} ({k[1]}) [{k[2]}]" for k in old_41 if k not in new_41],
+        "accuracyChanged": [{"row": f"{k[0]} ({k[1]}) [{k[2]}]", "before": old_41[k]["accuracy"], "now": new_41[k]["accuracy"]}
+                            for k in new_41 if k in old_41 and old_41[k]["accuracy"] != new_41[k]["accuracy"]],
+        "newestRowDate": max(r["date"] or "" for r in parsed["rows"])}
+    if board[f"rowChangesSince{PREVIOUS_TAG}"]["newestRowDate"] >= CUTOFF[:10]:
+        raise ValueError("tbench.ai row dated on or after the cutoff's day (O60/O69): review")
     for model_id, (family, effort) in COHORT.items():
         rows = [row for row in parsed["rows"] if row["model"] == TBENCH[family]]
-        if family == "mimo-flash":
-            hit = [row for row in rows if row["effort"] == "none"]
-            if hit:
-                row = hit[0]
-                board["coverage"][model_id] = cell(
-                    "plausible", row["accuracy"], f"{row['model']} ({row['effort']})", row["effort"],
-                    O135 + " tbench.ai's only MiMo V2.6 Flash row is labelled effort 'none' on mini-swe-agent: the board does not say whether that is "
-                    "the provider default (thinking enabled) or reasoning off, so the row stays unmatched (the O140 rule for a board that records "
-                    "no effort). Version 4.1.", agent=row["agent"], ci95=row["ci95"], date=row["date"], version=version,
-                    renderedInTable=(f"{row['model']} ({row['effort']})", row["agent"]) in rendered)
-            else:
-                board["coverage"][model_id] = cell("absent", note="No MiMo V2.6 Flash row on tbench.ai.")
-            continue
         hit = [row for row in rows if row["effort"] == effort]
         if hit:
             row = hit[0]
@@ -708,18 +711,24 @@ def cognition() -> dict:
     """Cognition's FrontierCode 2.0 board (E234 cross-check source): rows, exact cohort mapping and artifact hashes."""
     path = HERE / "cognition" / "frontier-code-2.0-data.json"
     raw = json.loads(path.read_text())
-    previous = json.loads((PREVIOUS / "cognition" / "frontier-code-2.0-data.json").read_text())
+    previous = json.loads((PREVIOUS / "cognition" / "frontier-code-2.0-data.json").read_text())  # the 2026-11-26 data.json
     page_text = vals_page_text(HERE / "cognition" / "frontiercode.html")
     changelog = []
     section = page_text[page_text.find("Changelog Models added"):]
     for part in re.split(r"(?=(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}, 2026 )", section)[1:]:
         changelog.append(part.strip())
     chunk = next(p for p in sorted((HERE / "cognition" / "next-static").glob("*.js")) if "frontier-code-2.0/data.json" in p.read_text())
-    lineage_match = re.search(r'let o=(\{"GPT-6\.2 Sol":.*?\}),r=Object\.values', chunk.read_text())
-    lineage = json.loads(lineage_match.group(1)) if lineage_match else {}
+    # 2026-12-03: the minifier renamed the spread variable (r to s); the patterns accept any one-letter name.
+    lineage_match = re.search(r'let o=(\{"GPT-6\.2 Sol":.*?\}),\w=Object\.values', chunk.read_text())
+    if lineage_match is None:
+        raise ValueError(f"no lineage map in {chunk.name}")
+    lineage = json.loads(lineage_match.group(1))
     lineage_models = sorted({m for models in lineage.values() for m in models})
-    excluded_match = re.search(r'l=(\["Beam 1\.0".*?\.\.\.r\])', chunk.read_text())
-    defaults_hidden = re.findall(r'"([^"]+)"', excluded_match.group(1)) if excluded_match else []
+    excluded_match = re.search(r'l=(\["Beam 1\.0".*?\.\.\.\w\])', chunk.read_text())
+    if excluded_match is None:
+        raise ValueError(f"no excluded-model list in {chunk.name}")
+    defaults_hidden = re.findall(r'"([^"]+)"', excluded_match.group(1))
+    previous_document = json.loads((PREVIOUS / "cognition" / "frontiercode-2.0-2026-11-26.json").read_text())
     ld = re.search(r'"@type":"ItemList","name":"FrontierCode 2\.0 Leaderboard".*?"itemListElement":(\[.*?\])\}</script>',
                    (HERE / "cognition" / "frontiercode.html").read_text(), re.S)
     top10 = json.loads(ld.group(1)) if ld else []
@@ -750,7 +759,7 @@ def cognition() -> dict:
         item = {"configurationId": model_id, "displayName": config["displayName"], "chartTier": config["chartTier"]}
         model = COGNITION[family]
         if model is None or model not in raw["models"]:
-            name = {"ember": "Muse Ember", "terra": "GPT-6.1 Terra", "mimo-flash": "MiMo-V2.6-Flash"}[family]
+            name = {"ember": "Muse Ember", "terra": "GPT-6.1 Terra"}[family]
             item.update({"status": "no row", "reason": f"No {name} row on Cognition's FrontierCode 2.0 data.json ({len(raw['models'])} models; "
                                                         "none by that name)."})
         elif effort is None or effort not in raw["efforts"][model]:
@@ -770,7 +779,7 @@ def cognition() -> dict:
     exact = sum(1 for item in mapping if item["status"] == "exact")
     artifacts = []
     for rel, url in (("frontiercode.html", "https://cognition.com/frontiercode"),
-                     ("frontiercode-leaderboard-data.json", "https://cognition.com/data/frontiercode-leaderboard/data.json"),
+                     ("frontiercode-leaderboard-data.404.html", "https://cognition.com/data/frontiercode-leaderboard/data.json (HTTP 404 on 2026-12-03)"),
                      ("frontier-code-2.0-data.json", "https://cognition.com/data/frontier-code-2.0/data.json"),
                      ("blog-frontier-code-2.0.html", "https://cognition.com/blog/frontier-code-2.0")):
         artifacts.append({"path": rel, "url": url, "sha256": hashlib.sha256((HERE / "cognition" / rel).read_bytes()).hexdigest()})
@@ -790,8 +799,16 @@ def cognition() -> dict:
                                         "{label:'FrontierCode 2.0', dataUrl:'/data/frontier-code-2.0/data.json'}; read as text, not executed."},
         "capturedAt": READ["cognitionPage"], "dataJsonCapturedAt": READ["cognition"],
         "boardLastUpdated": "2026-11-24",
-        "boardLastUpdatedNote": "Latest entry in the page's own Changelog ('Nov 24, 2026: Added SWE-2.1.'). data.json HTTP Last-Modified: "
-                                f"{last_modified} (server header, not a board statement).",
+        "boardLastUpdatedNote": "Latest entry in the page's own Changelog ('Nov 24, 2026: Added SWE-2.1.', unchanged since 2026-11-26). "
+                                f"data.json HTTP Last-Modified: {last_modified} (server header of a redeploy, not a board statement; the file "
+                                "is byte-identical to the 2026-11-26 copy).",
+        "dataJsonIdenticalTo20261126": path.read_bytes() == (PREVIOUS / "cognition" / "frontier-code-2.0-data.json").read_bytes(),
+        "oldLeaderboardDataUrl": "https://cognition.com/data/frontiercode-leaderboard/data.json returned HTTP 404 on 2026-12-03 (it served the "
+                                 "FrontierCode 1.x data on 2026-11-26); the 404 page is saved as frontiercode-leaderboard-data.404.html.",
+        "chunkChangeNote": f"The board's data module is now in {chunk.name} (on 2026-11-26: " + next(q.name for q in sorted((PREVIOUS / "cognition" / "next-static").glob("*.js")) if "frontier-code-2.0/data.json" in q.read_text()) + "); its lineage map is "
+                           "unchanged" + ("" if lineage == previous_document["lineageMap"] else " -- NO: the lineage map CHANGED") + " and its "
+                           "excluded-model list is " + ("unchanged" if defaults_hidden == previous_document["excludedFromDefaultList"] else
+                                                        "changed: " + json.dumps(defaults_hidden)) + ".",
         "blogPublished": "2026-10-27", "taskCount": raw["subsets"]["main"], "subsets": raw["subsets"],
         "scoring": {"scoreField": "new_score", "score": "Score is a weighted aggregate of the rubric items. Solutions that don't pass blocking criteria "
                                                          "receive 0; runs flagged for unfair internet use receive 0 (board text). Since 2026-11-11 the "
@@ -806,17 +823,16 @@ def cognition() -> dict:
                              "2026-11-01 it held raw keys ('devin-cli', 'codex', 'claude-code').",
         "historicalLineageModels": lineage_models, "lineageMap": lineage,
         "historicalLineageNote": "Board JS (chunk above) lists these as lineage of the model that replaced them; they stay in data.json and are hidden from "
-                                 "the default list. On 2026-11-01 only GPT-5.5, GPT-5.6 Sol, GPT-6 Sol, Claude Opus 4.8, Claude Opus 5, SWE-1.6 and "
-                                 "SWE-1.7 were lineage; GPT-6.1 Sol, GPT-6 Astra and Claude Fable 5.1 now are too.",
+                                 "the default list (as on 2026-11-26: GPT-6.1 Sol, GPT-6 Astra and Claude Fable 5.1 among them).",
         "excludedFromDefaultList": defaults_hidden, "rowCount": len(rows), "modelCount": len(raw["models"]), "rows": rows,
         "ldJsonTop10Check": top10_check,
-        "blogCrossCheck": "The blog (2026-10-27) was edited in place: its results chart now lists Fable 5.2, GPT-6.2 Sol/Astra and Gemini 4 Neon with the "
-                          "same best-effort values as data.json's ld+json top 10 (checked above). Third-party mirrors were not used.",
-        "changelogSinceLastRead": changelog[:next(i for i, c in enumerate(changelog) if c.startswith("Oct 28, 2026"))],
-        "valueChangesSince20261101": changed_since,
+        "blogCrossCheck": "The blog (2026-10-27) was re-saved; the page's ld+json top 10 still equals data.json's best-effort scores (checked "
+                          "above). Third-party mirrors were not used.",
+        "changelogSinceLastRead": changelog[:next(i for i, c in enumerate(changelog) if c.startswith("Nov 24, 2026"))],
+        f"valueChangesSince{PREVIOUS_TAG}": changed_since,
         "cohortMapping": {"rule": "Exact Cognition model label + exact Cognition effort label only; no best-of across efforts; no assumed efforts.",
                           "aaSource": "data/aa_metrics.json models.<id>.metrics.frontierCode20 (AA FrontierCode 2.0); the AA cross-check fields "
-                                      "(aaFrontierCode20, aaMinusCognitionPts) are filled by the release build once the 2026-11-26 AA capture is merged: "
+                                      "(aaFrontierCode20, aaMinusCognitionPts) are filled by the release build once the 2026-12-03 AA capture is merged: "
                                       "this capture carries Cognition's side only.",
                           "counts": {"cohort": len(mapping), "exact": exact, "noRow": sum(1 for i in mapping if i["status"] == "no row")},
                           "configurations": mapping},
@@ -826,62 +842,69 @@ def cognition() -> dict:
 
 
 def later_rows() -> str:
-    return (f"No row on any board is dated after {CUTOFF} (the 2026-11-26 chart capture); the build stops on a Bug Hunt or AI Coding "
-            f"Daily row dated after that day. Newest rows: Bug Hunt 2026-11-25 (Gemini 4 Neon 1.5.16 reruns, commit {BUGHUNT_COMMIT[:7]}), AI Coding "
-            "Daily 2026-11-25 (Gemini 4 Carbon), Vals boards updated 2026-11-19 (v1.1) and 2026-11-21 (v1.1.1), LiveBench release 2026-11-06, "
-            "tbench.ai 4.1 leaderboard updated 2026-11-20, Cognition changelog 2026-11-24. Changes after the previous cutoff "
-            f"({PREVIOUS_CUTOFF}) are listed in README.md.")
+    return (f"No row on any board is dated after the cutoff {CUTOFF} (the 2026-12-03 chart capture), and none is dated on the cutoff's day; "
+            "the build stops on a Bug Hunt, AI Coding Daily or tbench.ai row dated on or after that day. Newest rows: Bug Hunt 2026-12-02 "
+            f"(Gemini 4 Neon Antigravity CLI 1.5.20 reruns, commit {BUGHUNT_COMMIT[:7]} at 2026-12-02T12:02:58Z), AI Coding Daily 2026-12-02 "
+            "(Ergo 1.0, not a cohort row; the newest cohort rows 2026-12-01: GPT-6 Luna High and Xhigh, GPT-6.1 Terra Medium, High and Xhigh), Vals Vibe Code v1.1.1 updated 2026-12-02, tbench.ai 4.1 "
+            "leaderboard updated 2026-12-01T23:53Z (newest row date 2026-11-18), Cognition changelog 2026-11-24 (data.json unchanged). "
+            "Disclosed under O60/O69: LiveBench release 20261106's files carry HTTP Last-Modified 2026-12-03T02:36:29Z, on the cutoff's day "
+            "and 23 minutes before the cutoff instant, from an in-place redeploy that added two non-cohort rows (Ergo 1.0, GLM-5.4); no "
+            "cohort value changed. The LiveBench table has no per-row dates. See README.md.")
 
 
 def main() -> None:
     bug = bughunt()
     boards = [bug, livebench(), aicd(bug), tbench()]
     other = {"capturedAt": max(READ[k] for k in ("bughunt", "livebench", "aicd", "tbench")),
-             "readAt": {"bugHunt": READ["bughunt"], "liveBench": READ["livebench"], "aiCodingDaily": READ["aicd"],
-                        "aiCodingDailyPage": READ["aicdPage"], "tbench": READ["tbench"], "cognition": READ["cognition"]},
-             "cutoff": CUTOFF,
-             "cohort": "research/2026-11-26-recapture/cohort.json (45 configurations: 20 frontier, 11 near, 14 retained)",
-             "retained": sorted(RETAINED),
-             "statusRule": "exact = source row names the same model version and the same reasoning effort as the AA configuration (where AA "
-                           "plots no effort: the documented default under O135/O140/O149 for MiMo-V2.6-Flash); plausible = same model, effort "
-                           "not confirmable (MiMo-V2.6-Flash rows that record no effort or 'default'/'none'; O140 keeps them unmatched); absent = "
-                           "no row at this effort or no row for the model. No value is transferred across efforts or versions. Leaves "
-                           "(owner decisions of 2026-11-26): AI Coding Daily value = Laravel + React-TS + Python + Edge-case (max 80; Bug "
-                           "Finding and the consistency penalty are not in it, the components and diagnostics are stored per cell; a row "
-                           "without a Python Code Quality score is absent); the Vals Vibe Code Bench leaf is v1.1.1 (each cell states "
-                           "version v1.1.1; v1.1 values are only in the vals catalogue's predecessorReference).",
+             "readAt": {"bugHunt": READ["bughunt"], "bugHuntClone": READ["bughuntClone"], "liveBench": READ["livebench"],
+                        "aiCodingDaily": READ["aicd"], "aiCodingDailyPage": READ["aicdPage"], "tbench": READ["tbench"],
+                        "cognition": READ["cognition"]},
+             "cutoff": CUTOFF, "previousCutoff": PREVIOUS_CUTOFF,
+             "cohort": f"research/2026-12-03-recapture/cohort.json (31 configurations: 20 frontier, 11 near, 0 retained; sha256 {COHORT_SHA256})",
+             "retained": [],
+             "statusRule": "exact = source row names the same model version and the same reasoning effort as the AA configuration; plausible = "
+                           "same model, effort not confirmable (a row without an effort); absent = no row at this effort or no row for the "
+                           "model. No value is transferred across efforts or versions. Leaves (owner decisions of 2026-11-26): AI Coding Daily "
+                           "value = Laravel + React-TS + Python + Edge-case (max 80; Bug Finding, Improve-Speed and the consistency penalty are "
+                           "not in it, the components and diagnostics are stored per cell; a row without a Python Code Quality score is absent); "
+                           "the Vals Vibe Code Bench leaf is v1.1.1 (each cell states version v1.1.1; v1.1 values are only in the vals "
+                           "catalogue's predecessorReference).",
              "laterRowCheck": later_rows(),
              "benchmarks": boards}
-    (HERE / f"coverage-2026-11-26.json").write_text(json.dumps(other, indent=1, ensure_ascii=False) + "\n")
+    (HERE / "coverage-2026-12-03.json").write_text(json.dumps(other, indent=1, ensure_ascii=False) + "\n")
     vals_document = vals()
-    (HERE / "vals-catalogue-2026-11-26.json").write_text(json.dumps(vals_document, indent=1, ensure_ascii=False) + "\n")
+    (HERE / "vals-catalogue-2026-12-03.json").write_text(json.dumps(vals_document, indent=1, ensure_ascii=False) + "\n")
     cognition_document = cognition()
-    (HERE / "cognition" / "frontiercode-2.0-2026-11-26.json").write_text(json.dumps(cognition_document, indent=1, ensure_ascii=False) + "\n")
-    print("wrote coverage-2026-11-26.json, vals-catalogue-2026-11-26.json and cognition/frontiercode-2.0-2026-11-26.json")
+    print("wrote coverage-2026-12-03.json, vals-catalogue-2026-12-03.json and cognition/frontiercode-2.0-2026-12-03.json")
     print(f"{'board':34} {'exact':>5} {'plausible':>9} {'absent':>6}")
     for board in boards + vals_document["benchmarks"]:
         c = counts(board)
         print(f"{board.get('key') or board['slug']:34} {c['exact']:>5} {c['plausible']:>9} {c['absent']:>6}")
     exact = sum(1 for i in cognition_document["cohortMapping"]["configurations"] if i["status"] == "exact")
     print(f"{'cognition-frontiercode-2.0':34} {exact:>5} {0:>9} {len(COHORT) - exact:>6}")
-    aicd_board = next(b for b in boards if b["key"] == "aicd")
-    no_python = sorted(m for m, c in aicd_board["coverage"].items() if c["status"] == "absent" and c.get("rows"))
-    leaf80 = sum(1 for c in aicd_board["coverage"].values() if c["status"] == "exact")
-    print(f"AI Coding Daily leaf: {leaf80} configurations on the 80-point leaf; {len(no_python)} rows dropped for no Python score "
-          f"({', '.join(no_python) or '-'}); {len(COHORT) - leaf80 - len(no_python)} with no row at the effort")
-    vibe = next(b for b in vals_document["benchmarks"] if b["slug"] == "vibe-code")
-    only_old = vibe["predecessorReference"]["v1_1OnlyConfigurations"]
-    v111 = sum(1 for c in vibe["coverage"].values() if c["status"] == "exact")
-    v11 = len(vibe["predecessorReference"]["values"])
-    print(f"Vibe Code leaf: {v111} configurations on v1.1.1 (all with version v1.1.1); {v11} would have matched on v1.1; "
-          f"v1.1-only configurations (no v1.1.1 value): {', '.join(only_old) or '-'}")
-    print("new-family exact matches:")
+    print(f"value or status changes since {PREVIOUS_TAG}:")
     for board in boards + vals_document["benchmarks"]:
-        hits = sorted(model_id for model_id, c in board["coverage"].items() if c["status"] == "exact" and COHORT[model_id][0] in NEW_FAMILIES)
+        changes = board[f"valueChangesSince{PREVIOUS_TAG}"]
+        print(f"  {board.get('key') or board['slug']}: " + ("; ".join(
+            f"{m} {v[PREVIOUS_TAG]['status']} {v[PREVIOUS_TAG]['value']} -> {v[TAG]['status']} {v[TAG]['value']}" for m, v in changes.items()) or "-"))
+    # The 2026-11-26 compiled Cognition capture kept the pre-remap ids (gpt-6-1-*, claude-haiku-5-5-xhigh); map them through the
+    # 2026-11-26 id-remap note.
+    remap = json.loads((PREVIOUS.parent / "id-remap-note.json").read_text())
+    previous_cognition = {remap.get(i["configurationId"], i["configurationId"]): (i["status"], i.get("cognitionScorePct")) for i in
+                          json.loads((PREVIOUS / "cognition" / "frontiercode-2.0-2026-11-26.json").read_text())["cohortMapping"]["configurations"]}
+    cognition_changes = [i["configurationId"] for i in cognition_document["cohortMapping"]["configurations"]
+                         if previous_cognition.get(i["configurationId"]) != (i["status"], i.get("cognitionScorePct"))]
+    print(f"  cognition-frontiercode-2.0 (cohort mapping): {', '.join(cognition_changes) or '-'}")
+    cognition_document["cohortMapping"][f"valueChangesSince{PREVIOUS_TAG}"] = {
+        m: {PREVIOUS_TAG: {"status": previous_cognition[m][0], "value": previous_cognition[m][1]},
+            TAG: {"status": i["status"], "value": i.get("cognitionScorePct")}}
+        for i in cognition_document["cohortMapping"]["configurations"] for m in [i["configurationId"]] if m in cognition_changes}
+    (HERE / "cognition" / "frontiercode-2.0-2026-12-03.json").write_text(json.dumps(cognition_document, indent=1, ensure_ascii=False) + "\n")
+    print("new exact cells (not exact on 2026-11-26):")
+    for board in boards + vals_document["benchmarks"]:
+        hits = sorted(m for m, v in board[f"valueChangesSince{PREVIOUS_TAG}"].items()
+                      if v[TAG]["status"] == "exact" and v[PREVIOUS_TAG]["status"] != "exact")
         print(f"  {board.get('key') or board['slug']}: {', '.join(hits) or '-'}")
-    hits = sorted(i["configurationId"] for i in cognition_document["cohortMapping"]["configurations"]
-                  if i["status"] == "exact" and COHORT[i["configurationId"]][0] in NEW_FAMILIES)
-    print(f"  cognition-frontiercode-2.0: {', '.join(hits) or '-'}")
 
 
 if __name__ == "__main__":
