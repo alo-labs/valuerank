@@ -22,18 +22,15 @@ COHORT_ALIAS: dict[str, str] = {}
 
 EXACT_ALIAS = {
     # O211/2026-11-26: the 4.1 board's rendered rows (one per model, its best effort) that are exactly a cohort configuration.
+    # O223/O145 (2026-12-03): GPT-6 Astra, GPT-6 Luna, GPT-6.1 Terra and Sonnet 5.5 at max left the cohort.
     "Fable 5.2 (max)": "claude-fable-5-2",
-    "GPT-6 Astra (max)": "gpt-6-astra",
-    "GPT-6 Luna (max)": "gpt-6-luna",
     "GPT-6.1 Sol (max)": "gpt-6.1-sol",
-    "GPT-6.1 Terra (max)": "gpt-6.1-terra",
     "GPT-6.2 Astra (max)": "gpt-6.2-astra",
     "GPT-6.2 Sol (max)": "gpt-6.2-sol",
     "Gemini 4 Carbon (high)": "gemini-4-carbon",
     "Gemini 4 Neon (xhigh)": "gemini-4-neon",
     "Muse Ember (xhigh)": "muse-ember-xhigh",
     "Opus 5.5 (max)": "claude-opus-5-5",
-    "Sonnet 5.5 (max)": "claude-sonnet-5-5",
 }
 
 

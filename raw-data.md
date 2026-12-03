@@ -1,6 +1,6 @@
-# ValueRank v3.6.0 Raw Data
+# ValueRank v3.7.0 Raw Data
 
-**Updated:** December 3, 2026 · methodology 3.6.0
+**Updated:** December 3, 2026 · methodology 3.7.0
 
 Every input behind the published scores, with the artifact and locator that holds it. Generated from the committed snapshots in [data/](data/); nothing here is edited by hand.
 
@@ -30,17 +30,17 @@ Every input behind the published scores, with the artifact and locator that hold
 | GPT-6.1 Sol (max) | HLE-Diamond | 0.588 | fraction | 58.80 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol].model.hleDiamond` |
 | GPT-6.1 Sol (max) | Terminal-Bench-Science 0.1 | 0.580952380952381 | fraction | 58.10 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol].model.terminalBenchScience` |
 | GPT-6.1 Sol (max) | CritPt v2 (hard subset) | 0.695 | fraction | 69.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol].model.critptAgenticHard` |
-| GPT-6.1 Terra (max) | FrontierCode 2.0 | 0.42075101010101 | fraction | 42.08 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-terra].model.frontierCode20` |
-| GPT-6.1 Terra (max) | Terminal-Bench 4.1 (AA run) | 56.565656565656596 | percent | 56.57 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-terra].model.terminalBench41` |
-| GPT-6.1 Terra (max) | Bug Hunt Bench | 88.7 | bugs fixed, planted plus unplanted (O163, O170) | 63.72 | GPT-6.1 Terra (max effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=gpt-6.1-terra].fixedOf105 + models[modelId=gpt-6.1-terra].extras` |
-| GPT-6.1 Terra (max) | Vibe Code Bench v1.1 (Vals) | 75.52 | percent | 75.52 | openai/gpt-6.1-terra | `data/swe_tracks.json` `records[modelId=gpt-6.1-terra, leaf=vibeCode].value` |
-| GPT-6.1 Terra (max) | LiveBench 2.0 Overall | 78.57 | percent | 78.57 | gpt-6.1-terra | `data/swe_tracks.json` `records[modelId=gpt-6.1-terra, leaf=livebench2Overall].value` |
-| GPT-6.1 Terra (max) | GDP.pdf (AA) | 0.286 | fraction | 28.60 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-terra].model.gdpPdfAllPass` |
-| GPT-6.1 Terra (max) | AutomationBench-AA | 0.6016762327257726 | fraction | 60.17 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-terra].model.automationBenchPartialScore` |
-| GPT-6.1 Terra (max) | AA-Omniscience v1.1 | 29.566666666666666 | AA Omniscience Index | 64.78 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-terra].model.omniscience` |
-| GPT-6.1 Terra (max) | HLE-Diamond | 0.473 | fraction | 47.30 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-terra].model.hleDiamond` |
-| GPT-6.1 Terra (max) | Terminal-Bench-Science 0.1 | 0.576190476190476 | fraction | 57.62 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-terra].model.terminalBenchScience` |
-| GPT-6.1 Terra (max) | CritPt v2 (hard subset) | 0.68 | fraction | 68.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-terra].model.critptAgenticHard` |
+| Gemini 4 Neon (xhigh) | FrontierCode 2.0 | 0.444105303030303 | fraction | 44.41 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon].model.frontierCode20` |
+| Gemini 4 Neon (xhigh) | Terminal-Bench 4.1 (AA run) | 65.1515151515151 | percent | 65.15 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon].model.terminalBench41` |
+| Gemini 4 Neon (xhigh) | Bug Hunt Bench | 109.0 | bugs fixed, planted plus unplanted (O163, O170) | 78.30 | Gemini 4 Neon (xhigh effort, Antigravity CLI 1.5.20) - mean of 5 | `data/bug_hunt.json` `models[modelId=gemini-4-neon].fixedOf105 + models[modelId=gemini-4-neon].extras` |
+| Gemini 4 Neon (xhigh) | Vibe Code Bench v1.1 (Vals) | 80.228 | percent | 80.23 | google/cobalt-c-high-1p00 | `data/swe_tracks.json` `records[modelId=gemini-4-neon, leaf=vibeCode].value` |
+| Gemini 4 Neon (xhigh) | LiveBench 2.0 Overall | 87.44 | percent | 87.44 | gemini-4-neon | `data/swe_tracks.json` `records[modelId=gemini-4-neon, leaf=livebench2Overall].value` |
+| Gemini 4 Neon (xhigh) | GDP.pdf (AA) | 0.28 | fraction | 28.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon].model.gdpPdfAllPass` |
+| Gemini 4 Neon (xhigh) | AutomationBench-AA | 0.7933804374911678 | fraction | 79.34 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon].model.automationBenchPartialScore` |
+| Gemini 4 Neon (xhigh) | AA-Omniscience v1.1 | 54.766666666666666 | AA Omniscience Index | 77.38 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon].model.omniscience` |
+| Gemini 4 Neon (xhigh) | HLE-Diamond | 0.713 | fraction | 71.30 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon].model.hleDiamond` |
+| Gemini 4 Neon (xhigh) | Terminal-Bench-Science 0.1 | 0.7 | fraction | 70.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon].model.terminalBenchScience` |
+| Gemini 4 Neon (xhigh) | CritPt v2 (hard subset) | 0.605 | fraction | 60.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon].model.critptAgenticHard` |
 | Claude Opus 5.5 (max) | FrontierCode 2.0 | 0.468989141414141 | fraction | 46.90 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5].model.frontierCode20` |
 | Claude Opus 5.5 (max) | Terminal-Bench 4.1 (AA run) | 59.09090909090911 | percent | 59.09 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5].model.terminalBench41` |
 | Claude Opus 5.5 (max) | Bug Hunt Bench | 50.7 | bugs fixed, planted plus unplanted (O163, O170) | 36.42 | Opus 5.5 (max effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=claude-opus-5-5].fixedOf105 + models[modelId=claude-opus-5-5].extras` |
@@ -52,17 +52,6 @@ Every input behind the published scores, with the artifact and locator that hold
 | Claude Opus 5.5 (max) | HLE-Diamond | 0.679 | fraction | 67.90 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5].model.hleDiamond` |
 | Claude Opus 5.5 (max) | Terminal-Bench-Science 0.1 | 0.59047619047619 | fraction | 59.05 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5].model.terminalBenchScience` |
 | Claude Opus 5.5 (max) | CritPt v2 (hard subset) | 0.68 | fraction | 68.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5].model.critptAgenticHard` |
-| Claude Sonnet 5.5 (max) | FrontierCode 2.0 | 0.419350252525253 | fraction | 41.94 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-sonnet-5-5].model.frontierCode20` |
-| Claude Sonnet 5.5 (max) | Terminal-Bench 4.1 (AA run) | 65.1515151515151 | percent | 65.15 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-sonnet-5-5].model.terminalBench41` |
-| Claude Sonnet 5.5 (max) | Bug Hunt Bench | 77.6 | bugs fixed, planted plus unplanted (O163, O170) | 55.75 | Sonnet 5.5 (max effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=claude-sonnet-5-5].fixedOf105 + models[modelId=claude-sonnet-5-5].extras` |
-| Claude Sonnet 5.5 (max) | Vibe Code Bench v1.1 (Vals) | 80.88 | percent | 80.88 | anthropic/claude-sonnet-5-5 | `data/swe_tracks.json` `records[modelId=claude-sonnet-5-5, leaf=vibeCode].value` |
-| Claude Sonnet 5.5 (max) | LiveBench 2.0 Overall | 76.79 | percent | 76.79 | claude-sonnet-5.5 | `data/swe_tracks.json` `records[modelId=claude-sonnet-5-5, leaf=livebench2Overall].value` |
-| Claude Sonnet 5.5 (max) | GDP.pdf (AA) | 0.258 | fraction | 25.80 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-sonnet-5-5].model.gdpPdfAllPass` |
-| Claude Sonnet 5.5 (max) | AutomationBench-AA | 0.7176882128193995 | fraction | 71.77 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-sonnet-5-5].model.automationBenchPartialScore` |
-| Claude Sonnet 5.5 (max) | AA-Omniscience v1.1 | 30.466666666666665 | AA Omniscience Index | 65.23 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-sonnet-5-5].model.omniscience` |
-| Claude Sonnet 5.5 (max) | HLE-Diamond | 0.533 | fraction | 53.30 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-sonnet-5-5].model.hleDiamond` |
-| Claude Sonnet 5.5 (max) | Terminal-Bench-Science 0.1 | 0.533333333333333 | fraction | 53.33 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-sonnet-5-5].model.terminalBenchScience` |
-| Claude Sonnet 5.5 (max) | CritPt v2 (hard subset) | 0.59 | fraction | 59.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-sonnet-5-5].model.critptAgenticHard` |
 | GPT-6.2 Astra (max) | FrontierCode 2.0 | 0.453801767676768 | fraction | 45.38 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra].model.frontierCode20` |
 | GPT-6.2 Astra (max) | Terminal-Bench 4.1 (AA run) | 64.6464646464647 | percent | 64.65 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra].model.terminalBench41` |
 | GPT-6.2 Astra (max) | Bug Hunt Bench | 122.7 | bugs fixed, planted plus unplanted (O163, O170) | 88.15 | GPT-6.2 Astra (max effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=gpt-6.2-astra].fixedOf105 + models[modelId=gpt-6.2-astra].extras` |
@@ -74,39 +63,6 @@ Every input behind the published scores, with the artifact and locator that hold
 | GPT-6.2 Astra (max) | HLE-Diamond | 0.722 | fraction | 72.20 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra].model.hleDiamond` |
 | GPT-6.2 Astra (max) | Terminal-Bench-Science 0.1 | 0.780952380952381 | fraction | 78.10 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra].model.terminalBenchScience` |
 | GPT-6.2 Astra (max) | CritPt v2 (hard subset) | 0.715 | fraction | 71.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra].model.critptAgenticHard` |
-| GPT-6 Astra (max) | FrontierCode 2.0 | 0.42374797979798 | fraction | 42.37 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra].model.frontierCode20` |
-| GPT-6 Astra (max) | Terminal-Bench 4.1 (AA run) | 59.09090909090911 | percent | 59.09 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra].model.terminalBench41` |
-| GPT-6 Astra (max) | Bug Hunt Bench | 100 | bugs fixed, planted plus unplanted (O163, O170) | 71.84 | GPT-6 Astra (max effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=gpt-6-astra].fixedOf105 + models[modelId=gpt-6-astra].extras` |
-| GPT-6 Astra (max) | Vibe Code Bench v1.1 (Vals) | 77.535 | percent | 77.53 | openai/gpt-6-astra | `data/swe_tracks.json` `records[modelId=gpt-6-astra, leaf=vibeCode].value` |
-| GPT-6 Astra (max) | LiveBench 2.0 Overall | 84.25 | percent | 84.25 | gpt-6-astra | `data/swe_tracks.json` `records[modelId=gpt-6-astra, leaf=livebench2Overall].value` |
-| GPT-6 Astra (max) | GDP.pdf (AA) | 0.31 | fraction | 31.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra].model.gdpPdfAllPass` |
-| GPT-6 Astra (max) | AutomationBench-AA | 0.6849174806688876 | fraction | 68.49 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra].model.automationBenchPartialScore` |
-| GPT-6 Astra (max) | AA-Omniscience v1.1 | 42.43333333333333 | AA Omniscience Index | 71.22 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra].model.omniscience` |
-| GPT-6 Astra (max) | HLE-Diamond | 0.638 | fraction | 63.80 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra].model.hleDiamond` |
-| GPT-6 Astra (max) | Terminal-Bench-Science 0.1 | 0.633333333333333 | fraction | 63.33 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra].model.terminalBenchScience` |
-| GPT-6 Astra (max) | CritPt v2 (hard subset) | 0.705 | fraction | 70.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra].model.critptAgenticHard` |
-| GPT-6 Luna (max) | FrontierCode 2.0 | 0.251747727272727 | fraction | 25.17 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-luna].model.frontierCode20` |
-| GPT-6 Luna (max) | Terminal-Bench 4.1 (AA run) | 12.6262626262626 | percent | 12.63 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-luna].model.terminalBench41` |
-| GPT-6 Luna (max) | Bug Hunt Bench | 41.0 | bugs fixed, planted plus unplanted (O163, O170) | 29.45 | GPT-6 Luna (max effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=gpt-6-luna].fixedOf105 + models[modelId=gpt-6-luna].extras` |
-| GPT-6 Luna (max) | Vibe Code Bench v1.1 (Vals) | 65.315 | percent | 65.31 | openai/gpt-6-luna | `data/swe_tracks.json` `records[modelId=gpt-6-luna, leaf=vibeCode].value` |
-| GPT-6 Luna (max) | LiveBench 2.0 Overall | 60.42 | percent | 60.42 | gpt-6-luna | `data/swe_tracks.json` `records[modelId=gpt-6-luna, leaf=livebench2Overall].value` |
-| GPT-6 Luna (max) | GDP.pdf (AA) | 0.228 | fraction | 22.80 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-luna].model.gdpPdfAllPass` |
-| GPT-6 Luna (max) | AutomationBench-AA | 0.5316814034483175 | fraction | 53.17 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-luna].model.automationBenchPartialScore` |
-| GPT-6 Luna (max) | AA-Omniscience v1.1 | -8.266666666666667 | AA Omniscience Index | 45.87 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-luna].model.omniscience` |
-| GPT-6 Luna (max) | HLE-Diamond | 0.222 | fraction | 22.20 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-luna].model.hleDiamond` |
-| GPT-6 Luna (max) | Terminal-Bench-Science 0.1 | 0.0857142857142857 | fraction | 8.57 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-luna].model.terminalBenchScience` |
-| GPT-6 Luna (max) | CritPt v2 (hard subset) | 0.425 | fraction | 42.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-luna].model.critptAgenticHard` |
-| Gemini 4 Neon (xhigh) | FrontierCode 2.0 | 0.444105303030303 | fraction | 44.41 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon].model.frontierCode20` |
-| Gemini 4 Neon (xhigh) | Terminal-Bench 4.1 (AA run) | 65.1515151515151 | percent | 65.15 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon].model.terminalBench41` |
-| Gemini 4 Neon (xhigh) | Bug Hunt Bench | 103 | bugs fixed, planted plus unplanted (O163, O170) | 73.99 | Gemini 4 Neon (xhigh effort, Antigravity CLI 1.5.16) - mean of 3 | `data/bug_hunt.json` `models[modelId=gemini-4-neon].fixedOf105 + models[modelId=gemini-4-neon].extras` |
-| Gemini 4 Neon (xhigh) | Vibe Code Bench v1.1 (Vals) | 80.228 | percent | 80.23 | google/cobalt-c-high-1p00 | `data/swe_tracks.json` `records[modelId=gemini-4-neon, leaf=vibeCode].value` |
-| Gemini 4 Neon (xhigh) | LiveBench 2.0 Overall | 87.44 | percent | 87.44 | gemini-4-neon | `data/swe_tracks.json` `records[modelId=gemini-4-neon, leaf=livebench2Overall].value` |
-| Gemini 4 Neon (xhigh) | GDP.pdf (AA) | 0.28 | fraction | 28.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon].model.gdpPdfAllPass` |
-| Gemini 4 Neon (xhigh) | AutomationBench-AA | 0.7933804374911678 | fraction | 79.34 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon].model.automationBenchPartialScore` |
-| Gemini 4 Neon (xhigh) | AA-Omniscience v1.1 | 54.766666666666666 | AA Omniscience Index | 77.38 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon].model.omniscience` |
-| Gemini 4 Neon (xhigh) | HLE-Diamond | 0.713 | fraction | 71.30 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon].model.hleDiamond` |
-| Gemini 4 Neon (xhigh) | Terminal-Bench-Science 0.1 | 0.7 | fraction | 70.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon].model.terminalBenchScience` |
-| Gemini 4 Neon (xhigh) | CritPt v2 (hard subset) | 0.605 | fraction | 60.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon].model.critptAgenticHard` |
 | Gemini 4 Carbon (high) | FrontierCode 2.0 | 0.405606060606061 | fraction | 40.56 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-carbon].model.frontierCode20` |
 | Gemini 4 Carbon (high) | Terminal-Bench 4.1 (AA run) | 66.1616161616162 | percent | 66.16 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-carbon].model.terminalBench41` |
 | Gemini 4 Carbon (high) | Bug Hunt Bench | 82.3 | bugs fixed, planted plus unplanted (O163, O170) | 59.12 | Gemini 4 Carbon (high effort, Antigravity CLI) - mean of 3 | `data/bug_hunt.json` `models[modelId=gemini-4-carbon].fixedOf105 + models[modelId=gemini-4-carbon].extras` |
@@ -138,16 +94,6 @@ Every input behind the published scores, with the artifact and locator that hold
 | GPT-6.2 Sol (high) | HLE-Diamond | 0.583 | fraction | 58.30 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-sol-high].model.hleDiamond` |
 | GPT-6.2 Sol (high) | Terminal-Bench-Science 0.1 | 0.676190476190476 | fraction | 67.62 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-sol-high].model.terminalBenchScience` |
 | GPT-6.2 Sol (high) | CritPt v2 (hard subset) | 0.615 | fraction | 61.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-sol-high].model.critptAgenticHard` |
-| GPT-6.2 Astra (high) | FrontierCode 2.0 | 0.471319444444444 | fraction | 47.13 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-high].model.frontierCode20` |
-| GPT-6.2 Astra (high) | Terminal-Bench 4.1 (AA run) | 62.121212121212096 | percent | 62.12 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-high].model.terminalBench41` |
-| GPT-6.2 Astra (high) | Bug Hunt Bench | 135.8 | bugs fixed, planted plus unplanted (O163, O170) | 97.56 | GPT-6.2 Astra (high effort) - mean of 5 | `data/bug_hunt.json` `models[modelId=gpt-6.2-astra-high].fixedOf105 + models[modelId=gpt-6.2-astra-high].extras` |
-| GPT-6.2 Astra (high) | AI Coding Daily (excl. bug finding) | 76.33 | points of 80 | 95.41 | GPT-6.2-Astra (High) | `data/swe_tracks.json` `records[modelId=gpt-6.2-astra-high, leaf=aiCodingDaily].value` |
-| GPT-6.2 Astra (high) | GDP.pdf (AA) | 0.286 | fraction | 28.60 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-high].model.gdpPdfAllPass` |
-| GPT-6.2 Astra (high) | AutomationBench-AA | 0.7601806664137661 | fraction | 76.02 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-high].model.automationBenchPartialScore` |
-| GPT-6.2 Astra (high) | AA-Omniscience v1.1 | 46.766666666666666 | AA Omniscience Index | 73.38 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-high].model.omniscience` |
-| GPT-6.2 Astra (high) | HLE-Diamond | 0.659 | fraction | 65.90 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-high].model.hleDiamond` |
-| GPT-6.2 Astra (high) | Terminal-Bench-Science 0.1 | 0.752380952380952 | fraction | 75.24 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-high].model.terminalBenchScience` |
-| GPT-6.2 Astra (high) | CritPt v2 (hard subset) | 0.715 | fraction | 71.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-high].model.critptAgenticHard` |
 | GPT-6.2 Sol (low) | FrontierCode 2.0 | 0.313682323232323 | fraction | 31.37 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-sol-low].model.frontierCode20` |
 | GPT-6.2 Sol (low) | Terminal-Bench 4.1 (AA run) | 37.878787878787904 | percent | 37.88 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-sol-low].model.terminalBench41` |
 | GPT-6.2 Sol (low) | Bug Hunt Bench | 64.7 | bugs fixed, planted plus unplanted (O163, O170) | 46.48 | GPT-6.2 Sol (low effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=gpt-6.2-sol-low].fixedOf105 + models[modelId=gpt-6.2-sol-low].extras` |
@@ -158,26 +104,36 @@ Every input behind the published scores, with the artifact and locator that hold
 | GPT-6.2 Sol (low) | HLE-Diamond | 0.345 | fraction | 34.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-sol-low].model.hleDiamond` |
 | GPT-6.2 Sol (low) | Terminal-Bench-Science 0.1 | 0.371428571428571 | fraction | 37.14 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-sol-low].model.terminalBenchScience` |
 | GPT-6.2 Sol (low) | CritPt v2 (hard subset) | 0.58 | fraction | 58.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-sol-low].model.critptAgenticHard` |
-| GPT-6.1 Sol (high) | FrontierCode 2.0 | 0.36737297979798 | fraction | 36.74 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-high].model.frontierCode20` |
-| GPT-6.1 Sol (high) | Terminal-Bench 4.1 (AA run) | 51.010101010101 | percent | 51.01 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-high].model.terminalBench41` |
-| GPT-6.1 Sol (high) | Bug Hunt Bench | 76.5 | bugs fixed, planted plus unplanted (O163, O170) | 54.96 | GPT-6.1 Sol (high effort) - mean of 2 | `data/bug_hunt.json` `models[modelId=gpt-6.1-sol-high].fixedOf105 + models[modelId=gpt-6.1-sol-high].extras` |
-| GPT-6.1 Sol (high) | AI Coding Daily (excl. bug finding) | 74.83 | points of 80 | 93.54 | GPT-6.1-Sol (High) | `data/swe_tracks.json` `records[modelId=gpt-6.1-sol-high, leaf=aiCodingDaily].value` |
-| GPT-6.1 Sol (high) | GDP.pdf (AA) | 0.32 | fraction | 32.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-high].model.gdpPdfAllPass` |
-| GPT-6.1 Sol (high) | AutomationBench-AA | 0.6449523732184466 | fraction | 64.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-high].model.automationBenchPartialScore` |
-| GPT-6.1 Sol (high) | AA-Omniscience v1.1 | 41 | AA Omniscience Index | 70.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-high].model.omniscience` |
-| GPT-6.1 Sol (high) | HLE-Diamond | 0.519 | fraction | 51.90 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-high].model.hleDiamond` |
-| GPT-6.1 Sol (high) | Terminal-Bench-Science 0.1 | 0.461904761904762 | fraction | 46.19 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-high].model.terminalBenchScience` |
-| GPT-6.1 Sol (high) | CritPt v2 (hard subset) | 0.685 | fraction | 68.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-high].model.critptAgenticHard` |
-| GPT-6.2 Astra (medium) | FrontierCode 2.0 | 0.46559797979798 | fraction | 46.56 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-medium].model.frontierCode20` |
-| GPT-6.2 Astra (medium) | Terminal-Bench 4.1 (AA run) | 59.09090909090911 | percent | 59.09 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-medium].model.terminalBench41` |
-| GPT-6.2 Astra (medium) | Bug Hunt Bench | 113.0 | bugs fixed, planted plus unplanted (O163, O170) | 81.18 | GPT-6.2 Astra (medium effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=gpt-6.2-astra-medium].fixedOf105 + models[modelId=gpt-6.2-astra-medium].extras` |
-| GPT-6.2 Astra (medium) | AI Coding Daily (excl. bug finding) | 75.82 | points of 80 | 94.77 | GPT-6.2-Astra (Medium) | `data/swe_tracks.json` `records[modelId=gpt-6.2-astra-medium, leaf=aiCodingDaily].value` |
-| GPT-6.2 Astra (medium) | GDP.pdf (AA) | 0.284 | fraction | 28.40 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-medium].model.gdpPdfAllPass` |
-| GPT-6.2 Astra (medium) | AutomationBench-AA | 0.7283488043087559 | fraction | 72.83 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-medium].model.automationBenchPartialScore` |
-| GPT-6.2 Astra (medium) | AA-Omniscience v1.1 | 44.766666666666666 | AA Omniscience Index | 72.38 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-medium].model.omniscience` |
-| GPT-6.2 Astra (medium) | HLE-Diamond | 0.56 | fraction | 56.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-medium].model.hleDiamond` |
-| GPT-6.2 Astra (medium) | Terminal-Bench-Science 0.1 | 0.747619047619048 | fraction | 74.76 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-medium].model.terminalBenchScience` |
-| GPT-6.2 Astra (medium) | CritPt v2 (hard subset) | 0.675 | fraction | 67.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-medium].model.critptAgenticHard` |
+| Gemini 4 Neon (high) | FrontierCode 2.0 | 0.432772727272727 | fraction | 43.28 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.frontierCode20` |
+| Gemini 4 Neon (high) | Terminal-Bench 4.1 (AA run) | 63.636363636363605 | percent | 63.64 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.terminalBench41` |
+| Gemini 4 Neon (high) | Bug Hunt Bench | 100.80000000000001 | bugs fixed, planted plus unplanted (O163, O170) | 72.41 | Gemini 4 Neon (high effort, Antigravity CLI 1.5.20) - mean of 5 | `data/bug_hunt.json` `models[modelId=gemini-4-neon-high].fixedOf105 + models[modelId=gemini-4-neon-high].extras` |
+| Gemini 4 Neon (high) | AI Coding Daily (excl. bug finding) | 69.85 | points of 80 | 87.31 | Gemini 4 Neon (High) | `data/swe_tracks.json` `records[modelId=gemini-4-neon-high, leaf=aiCodingDaily].value` |
+| Gemini 4 Neon (high) | GDP.pdf (AA) | 0.334 | fraction | 33.40 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.gdpPdfAllPass` |
+| Gemini 4 Neon (high) | AutomationBench-AA | 0.792440904479822 | fraction | 79.24 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.automationBenchPartialScore` |
+| Gemini 4 Neon (high) | AA-Omniscience v1.1 | 53.766666666666666 | AA Omniscience Index | 76.88 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.omniscience` |
+| Gemini 4 Neon (high) | HLE-Diamond | 0.684 | fraction | 68.40 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.hleDiamond` |
+| Gemini 4 Neon (high) | Terminal-Bench-Science 0.1 | 0.657142857142857 | fraction | 65.71 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.terminalBenchScience` |
+| Gemini 4 Neon (high) | CritPt v2 (hard subset) | 0.59 | fraction | 59.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.critptAgenticHard` |
+| Gemini 4 Neon (medium) | FrontierCode 2.0 | 0.369268434343434 | fraction | 36.93 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.frontierCode20` |
+| Gemini 4 Neon (medium) | Terminal-Bench 4.1 (AA run) | 55.050505050505 | percent | 55.05 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.terminalBench41` |
+| Gemini 4 Neon (medium) | Bug Hunt Bench | 68.3 | bugs fixed, planted plus unplanted (O163, O170) | 49.07 | Gemini 4 Neon (medium effort, Antigravity CLI 1.5.20) - mean of 3 | `data/bug_hunt.json` `models[modelId=gemini-4-neon-medium].fixedOf105 + models[modelId=gemini-4-neon-medium].extras` |
+| Gemini 4 Neon (medium) | AI Coding Daily (excl. bug finding) | 69.32 | points of 80 | 86.65 | Gemini 4 Neon (Medium) | `data/swe_tracks.json` `records[modelId=gemini-4-neon-medium, leaf=aiCodingDaily].value` |
+| Gemini 4 Neon (medium) | GDP.pdf (AA) | 0.328 | fraction | 32.80 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.gdpPdfAllPass` |
+| Gemini 4 Neon (medium) | AutomationBench-AA | 0.7780512672067629 | fraction | 77.81 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.automationBenchPartialScore` |
+| Gemini 4 Neon (medium) | AA-Omniscience v1.1 | 51.1 | AA Omniscience Index | 75.55 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.omniscience` |
+| Gemini 4 Neon (medium) | HLE-Diamond | 0.636 | fraction | 63.60 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.hleDiamond` |
+| Gemini 4 Neon (medium) | Terminal-Bench-Science 0.1 | 0.547619047619048 | fraction | 54.76 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.terminalBenchScience` |
+| Gemini 4 Neon (medium) | CritPt v2 (hard subset) | 0.615 | fraction | 61.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.critptAgenticHard` |
+| GPT-6.2 Astra (high) | FrontierCode 2.0 | 0.471319444444444 | fraction | 47.13 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-high].model.frontierCode20` |
+| GPT-6.2 Astra (high) | Terminal-Bench 4.1 (AA run) | 62.121212121212096 | percent | 62.12 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-high].model.terminalBench41` |
+| GPT-6.2 Astra (high) | Bug Hunt Bench | 135.8 | bugs fixed, planted plus unplanted (O163, O170) | 97.56 | GPT-6.2 Astra (high effort) - mean of 5 | `data/bug_hunt.json` `models[modelId=gpt-6.2-astra-high].fixedOf105 + models[modelId=gpt-6.2-astra-high].extras` |
+| GPT-6.2 Astra (high) | AI Coding Daily (excl. bug finding) | 76.33 | points of 80 | 95.41 | GPT-6.2-Astra (High) | `data/swe_tracks.json` `records[modelId=gpt-6.2-astra-high, leaf=aiCodingDaily].value` |
+| GPT-6.2 Astra (high) | GDP.pdf (AA) | 0.286 | fraction | 28.60 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-high].model.gdpPdfAllPass` |
+| GPT-6.2 Astra (high) | AutomationBench-AA | 0.7601806664137661 | fraction | 76.02 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-high].model.automationBenchPartialScore` |
+| GPT-6.2 Astra (high) | AA-Omniscience v1.1 | 46.766666666666666 | AA Omniscience Index | 73.38 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-high].model.omniscience` |
+| GPT-6.2 Astra (high) | HLE-Diamond | 0.659 | fraction | 65.90 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-high].model.hleDiamond` |
+| GPT-6.2 Astra (high) | Terminal-Bench-Science 0.1 | 0.752380952380952 | fraction | 75.24 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-high].model.terminalBenchScience` |
+| GPT-6.2 Astra (high) | CritPt v2 (hard subset) | 0.715 | fraction | 71.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-high].model.critptAgenticHard` |
 | GPT-6.1 Sol (medium) | FrontierCode 2.0 | 0.333875757575758 | fraction | 33.39 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-medium].model.frontierCode20` |
 | GPT-6.1 Sol (medium) | Terminal-Bench 4.1 (AA run) | 47.979797979798 | percent | 47.98 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-medium].model.terminalBench41` |
 | GPT-6.1 Sol (medium) | Bug Hunt Bench | 59.5 | bugs fixed, planted plus unplanted (O163, O170) | 42.74 | GPT-6.1 Sol (medium effort) - mean of 2 | `data/bug_hunt.json` `models[modelId=gpt-6.1-sol-medium].fixedOf105 + models[modelId=gpt-6.1-sol-medium].extras` |
@@ -188,17 +144,17 @@ Every input behind the published scores, with the artifact and locator that hold
 | GPT-6.1 Sol (medium) | HLE-Diamond | 0.46 | fraction | 46.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-medium].model.hleDiamond` |
 | GPT-6.1 Sol (medium) | Terminal-Bench-Science 0.1 | 0.371428571428571 | fraction | 37.14 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-medium].model.terminalBenchScience` |
 | GPT-6.1 Sol (medium) | CritPt v2 (hard subset) | 0.67 | fraction | 67.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-medium].model.critptAgenticHard` |
-| Claude Opus 5.5 (high) | FrontierCode 2.0 | 0.359278535353535 | fraction | 35.93 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5-high].model.frontierCode20` |
-| Claude Opus 5.5 (high) | Terminal-Bench 4.1 (AA run) | 56.0606060606061 | percent | 56.06 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5-high].model.terminalBench41` |
-| Claude Opus 5.5 (high) | Bug Hunt Bench | 42.4 | bugs fixed, planted plus unplanted (O163, O170) | 30.46 | Opus 5.5 (high effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=claude-opus-5-5-high].fixedOf105 + models[modelId=claude-opus-5-5-high].extras` |
-| Claude Opus 5.5 (high) | AI Coding Daily (excl. bug finding) | 75.85 | points of 80 | 94.81 | Opus 5.5 (High) | `data/swe_tracks.json` `records[modelId=claude-opus-5-5-high, leaf=aiCodingDaily].value` |
-| Claude Opus 5.5 (high) | GDP.pdf (AA) | 0.288 | fraction | 28.80 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5-high].model.gdpPdfAllPass` |
-| Claude Opus 5.5 (high) | AutomationBench-AA | 0.6320677483186213 | fraction | 63.21 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5-high].model.automationBenchPartialScore` |
-| Claude Opus 5.5 (high) | AA-Omniscience v1.1 | 42.36666666666667 | AA Omniscience Index | 71.18 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5-high].model.omniscience` |
-| Claude Opus 5.5 (high) | HLE-Diamond | 0.556 | fraction | 55.60 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5-high].model.hleDiamond` |
-| Claude Opus 5.5 (high) | Terminal-Bench-Science 0.1 | 0.49047619047619 | fraction | 49.05 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5-high].model.terminalBenchScience` |
-| Claude Opus 5.5 (high) | CritPt v2 (hard subset) | 0.595 | fraction | 59.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5-high].model.critptAgenticHard` |
-| GPT-6.1 Terra (max) | AI Coding Daily (excl. bug finding) | 69.19 | points of 80 | 86.49 | GPT-6.1-Terra (Max) | `data/swe_tracks.json` `records[modelId=gpt-6.1-terra, leaf=aiCodingDaily].value` |
+| GPT-6.2 Astra (medium) | FrontierCode 2.0 | 0.46559797979798 | fraction | 46.56 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-medium].model.frontierCode20` |
+| GPT-6.2 Astra (medium) | Terminal-Bench 4.1 (AA run) | 59.09090909090911 | percent | 59.09 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-medium].model.terminalBench41` |
+| GPT-6.2 Astra (medium) | Bug Hunt Bench | 113.0 | bugs fixed, planted plus unplanted (O163, O170) | 81.18 | GPT-6.2 Astra (medium effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=gpt-6.2-astra-medium].fixedOf105 + models[modelId=gpt-6.2-astra-medium].extras` |
+| GPT-6.2 Astra (medium) | AI Coding Daily (excl. bug finding) | 75.82 | points of 80 | 94.77 | GPT-6.2-Astra (Medium) | `data/swe_tracks.json` `records[modelId=gpt-6.2-astra-medium, leaf=aiCodingDaily].value` |
+| GPT-6.2 Astra (medium) | GDP.pdf (AA) | 0.284 | fraction | 28.40 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-medium].model.gdpPdfAllPass` |
+| GPT-6.2 Astra (medium) | AutomationBench-AA | 0.7283488043087559 | fraction | 72.83 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-medium].model.automationBenchPartialScore` |
+| GPT-6.2 Astra (medium) | AA-Omniscience v1.1 | 44.766666666666666 | AA Omniscience Index | 72.38 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-medium].model.omniscience` |
+| GPT-6.2 Astra (medium) | HLE-Diamond | 0.56 | fraction | 56.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-medium].model.hleDiamond` |
+| GPT-6.2 Astra (medium) | Terminal-Bench-Science 0.1 | 0.747619047619048 | fraction | 74.76 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-medium].model.terminalBenchScience` |
+| GPT-6.2 Astra (medium) | CritPt v2 (hard subset) | 0.675 | fraction | 67.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-medium].model.critptAgenticHard` |
+| Gemini 4 Neon (xhigh) | AI Coding Daily (excl. bug finding) | 70.13 | points of 80 | 87.66 | Gemini 4 Neon (Xhigh) | `data/swe_tracks.json` `records[modelId=gemini-4-neon, leaf=aiCodingDaily].value` |
 | GPT-6.1 Terra (high) | FrontierCode 2.0 | 0.37457904040404 | fraction | 37.46 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-terra-high].model.frontierCode20` |
 | GPT-6.1 Terra (high) | Terminal-Bench 4.1 (AA run) | 42.9292929292929 | percent | 42.93 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-terra-high].model.terminalBench41` |
 | GPT-6.1 Terra (high) | Bug Hunt Bench | 16.4 | bugs fixed, planted plus unplanted (O163, O170) | 11.78 | GPT-6.1 Terra (high effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=gpt-6.1-terra-high].fixedOf105 + models[modelId=gpt-6.1-terra-high].extras` |
@@ -229,37 +185,6 @@ Every input behind the published scores, with the artifact and locator that hold
 | GPT-6.1 Terra (xhigh) | HLE-Diamond | 0.423 | fraction | 42.30 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-terra-xhigh].model.hleDiamond` |
 | GPT-6.1 Terra (xhigh) | Terminal-Bench-Science 0.1 | 0.419047619047619 | fraction | 41.90 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-terra-xhigh].model.terminalBenchScience` |
 | GPT-6.1 Terra (xhigh) | CritPt v2 (hard subset) | 0.605 | fraction | 60.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-terra-xhigh].model.critptAgenticHard` |
-| GPT-6.1 Sol (low) | FrontierCode 2.0 | 0.201560858585859 | fraction | 20.16 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-low].model.frontierCode20` |
-| GPT-6.1 Sol (low) | Terminal-Bench 4.1 (AA run) | 30.808080808080803 | percent | 30.81 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-low].model.terminalBench41` |
-| GPT-6.1 Sol (low) | Bug Hunt Bench | 46.5 | bugs fixed, planted plus unplanted (O163, O170) | 33.41 | GPT-6.1 Sol (low effort) - mean of 2 | `data/bug_hunt.json` `models[modelId=gpt-6.1-sol-low].fixedOf105 + models[modelId=gpt-6.1-sol-low].extras` |
-| GPT-6.1 Sol (low) | AI Coding Daily (excl. bug finding) | 70.8 | points of 80 | 88.50 | GPT-6.1-Sol (Low) | `data/swe_tracks.json` `records[modelId=gpt-6.1-sol-low, leaf=aiCodingDaily].value` |
-| GPT-6.1 Sol (low) | GDP.pdf (AA) | 0.27 | fraction | 27.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-low].model.gdpPdfAllPass` |
-| GPT-6.1 Sol (low) | AutomationBench-AA | 0.5257088964747538 | fraction | 52.57 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-low].model.automationBenchPartialScore` |
-| GPT-6.1 Sol (low) | AA-Omniscience v1.1 | 38 | AA Omniscience Index | 69.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-low].model.omniscience` |
-| GPT-6.1 Sol (low) | HLE-Diamond | 0.382 | fraction | 38.20 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-low].model.hleDiamond` |
-| GPT-6.1 Sol (low) | Terminal-Bench-Science 0.1 | 0.10952380952381 | fraction | 10.95 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-low].model.terminalBenchScience` |
-| GPT-6.1 Sol (low) | CritPt v2 (hard subset) | 0.625 | fraction | 62.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-low].model.critptAgenticHard` |
-| GPT-6 Luna (max) | AI Coding Daily (excl. bug finding) | 68.02 | points of 80 | 85.03 | GPT-6-Luna (Max) | `data/swe_tracks.json` `records[modelId=gpt-6-luna, leaf=aiCodingDaily].value` |
-| Claude Haiku 5.5 (high) | FrontierCode 2.0 | 0.232000505050505 | fraction | 23.20 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-high].model.frontierCode20` |
-| Claude Haiku 5.5 (high) | Terminal-Bench 4.1 (AA run) | 22.727272727272698 | percent | 22.73 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-high].model.terminalBench41` |
-| Claude Haiku 5.5 (high) | Bug Hunt Bench | 20 | bugs fixed, planted plus unplanted (O163, O170) | 14.37 | Haiku 5.5 (high effort) - mean of 2 | `data/bug_hunt.json` `models[modelId=claude-haiku-5-5-high].fixedOf105 + models[modelId=claude-haiku-5-5-high].extras` |
-| Claude Haiku 5.5 (high) | AI Coding Daily (excl. bug finding) | 69.78 | points of 80 | 87.22 | Haiku 5.5 (High) | `data/swe_tracks.json` `records[modelId=claude-haiku-5-5-high, leaf=aiCodingDaily].value` |
-| Claude Haiku 5.5 (high) | GDP.pdf (AA) | 0.172 | fraction | 17.20 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-high].model.gdpPdfAllPass` |
-| Claude Haiku 5.5 (high) | AutomationBench-AA | 0.3372685311767238 | fraction | 33.73 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-high].model.automationBenchPartialScore` |
-| Claude Haiku 5.5 (high) | AA-Omniscience v1.1 | 5.3 | AA Omniscience Index | 52.65 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-high].model.omniscience` |
-| Claude Haiku 5.5 (high) | HLE-Diamond | 0.237 | fraction | 23.70 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-high].model.hleDiamond` |
-| Claude Haiku 5.5 (high) | Terminal-Bench-Science 0.1 | 0.1 | fraction | 10.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-high].model.terminalBenchScience` |
-| Claude Haiku 5.5 (high) | CritPt v2 (hard subset) | 0.45 | fraction | 45.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-high].model.critptAgenticHard` |
-| GPT-6 Astra (high) | FrontierCode 2.0 | 0.401351515151515 | fraction | 40.14 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra-high].model.frontierCode20` |
-| GPT-6 Astra (high) | Terminal-Bench 4.1 (AA run) | 54.5454545454545 | percent | 54.55 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra-high].model.terminalBench41` |
-| GPT-6 Astra (high) | Bug Hunt Bench | 75.0 | bugs fixed, planted plus unplanted (O163, O170) | 53.88 | GPT-6 Astra (high effort) | `data/bug_hunt.json` `models[modelId=gpt-6-astra-high].fixedOf105 + models[modelId=gpt-6-astra-high].extras` |
-| GPT-6 Astra (high) | AI Coding Daily (excl. bug finding) | 75.24 | points of 80 | 94.05 | GPT-6-Astra (High) | `data/swe_tracks.json` `records[modelId=gpt-6-astra-high, leaf=aiCodingDaily].value` |
-| GPT-6 Astra (high) | GDP.pdf (AA) | 0.31 | fraction | 31.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra-high].model.gdpPdfAllPass` |
-| GPT-6 Astra (high) | AutomationBench-AA | 0.666122174975011 | fraction | 66.61 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra-high].model.automationBenchPartialScore` |
-| GPT-6 Astra (high) | AA-Omniscience v1.1 | 44.56666666666667 | AA Omniscience Index | 72.28 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra-high].model.omniscience` |
-| GPT-6 Astra (high) | HLE-Diamond | 0.593 | fraction | 59.30 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra-high].model.hleDiamond` |
-| GPT-6 Astra (high) | Terminal-Bench-Science 0.1 | 0.595238095238095 | fraction | 59.52 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra-high].model.terminalBenchScience` |
-| GPT-6 Astra (high) | CritPt v2 (hard subset) | 0.715 | fraction | 71.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra-high].model.critptAgenticHard` |
 | GPT-6 Luna (xhigh) | FrontierCode 2.0 | 0.184238888888889 | fraction | 18.42 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-luna-xhigh].model.frontierCode20` |
 | GPT-6 Luna (xhigh) | Terminal-Bench 4.1 (AA run) | 8.08080808080808 | percent | 8.08 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-luna-xhigh].model.terminalBench41` |
 | GPT-6 Luna (xhigh) | Bug Hunt Bench | 26.0 | bugs fixed, planted plus unplanted (O163, O170) | 18.68 | GPT-6 Luna (xhigh effort) | `data/bug_hunt.json` `models[modelId=gpt-6-luna-xhigh].fixedOf105 + models[modelId=gpt-6-luna-xhigh].extras` |
@@ -300,27 +225,6 @@ Every input behind the published scores, with the artifact and locator that hold
 | GPT-6 Luna (medium) | HLE-Diamond | 0.151 | fraction | 15.10 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-luna-medium].model.hleDiamond` |
 | GPT-6 Luna (medium) | Terminal-Bench-Science 0.1 | 0.0142857142857143 | fraction | 1.43 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-luna-medium].model.terminalBenchScience` |
 | GPT-6 Luna (medium) | CritPt v2 (hard subset) | 0.275 | fraction | 27.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-luna-medium].model.critptAgenticHard` |
-| Gemini 4 Neon (high) | FrontierCode 2.0 | 0.432772727272727 | fraction | 43.28 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.frontierCode20` |
-| Gemini 4 Neon (high) | Terminal-Bench 4.1 (AA run) | 63.636363636363605 | percent | 63.64 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.terminalBench41` |
-| Gemini 4 Neon (high) | Bug Hunt Bench | 92.3 | bugs fixed, planted plus unplanted (O163, O170) | 66.31 | Gemini 4 Neon (high effort, Antigravity CLI 1.5.16) - mean of 3 | `data/bug_hunt.json` `models[modelId=gemini-4-neon-high].fixedOf105 + models[modelId=gemini-4-neon-high].extras` |
-| Gemini 4 Neon (high) | AI Coding Daily (excl. bug finding) | 69.85 | points of 80 | 87.31 | Gemini 4 Neon (High) | `data/swe_tracks.json` `records[modelId=gemini-4-neon-high, leaf=aiCodingDaily].value` |
-| Gemini 4 Neon (high) | GDP.pdf (AA) | 0.334 | fraction | 33.40 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.gdpPdfAllPass` |
-| Gemini 4 Neon (high) | AutomationBench-AA | 0.792440904479822 | fraction | 79.24 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.automationBenchPartialScore` |
-| Gemini 4 Neon (high) | AA-Omniscience v1.1 | 53.766666666666666 | AA Omniscience Index | 76.88 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.omniscience` |
-| Gemini 4 Neon (high) | HLE-Diamond | 0.684 | fraction | 68.40 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.hleDiamond` |
-| Gemini 4 Neon (high) | Terminal-Bench-Science 0.1 | 0.657142857142857 | fraction | 65.71 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.terminalBenchScience` |
-| Gemini 4 Neon (high) | CritPt v2 (hard subset) | 0.59 | fraction | 59.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.critptAgenticHard` |
-| Gemini 4 Neon (xhigh) | AI Coding Daily (excl. bug finding) | 70.13 | points of 80 | 87.66 | Gemini 4 Neon (Xhigh) | `data/swe_tracks.json` `records[modelId=gemini-4-neon, leaf=aiCodingDaily].value` |
-| Gemini 4 Neon (medium) | FrontierCode 2.0 | 0.369268434343434 | fraction | 36.93 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.frontierCode20` |
-| Gemini 4 Neon (medium) | Terminal-Bench 4.1 (AA run) | 55.050505050505 | percent | 55.05 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.terminalBench41` |
-| Gemini 4 Neon (medium) | Bug Hunt Bench | 69.0 | bugs fixed, planted plus unplanted (O163, O170) | 49.57 | Gemini 4 Neon (medium effort, Antigravity CLI 1.5.16) - mean of 3 | `data/bug_hunt.json` `models[modelId=gemini-4-neon-medium].fixedOf105 + models[modelId=gemini-4-neon-medium].extras` |
-| Gemini 4 Neon (medium) | AI Coding Daily (excl. bug finding) | 69.32 | points of 80 | 86.65 | Gemini 4 Neon (Medium) | `data/swe_tracks.json` `records[modelId=gemini-4-neon-medium, leaf=aiCodingDaily].value` |
-| Gemini 4 Neon (medium) | GDP.pdf (AA) | 0.328 | fraction | 32.80 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.gdpPdfAllPass` |
-| Gemini 4 Neon (medium) | AutomationBench-AA | 0.7780512672067629 | fraction | 77.81 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.automationBenchPartialScore` |
-| Gemini 4 Neon (medium) | AA-Omniscience v1.1 | 51.1 | AA Omniscience Index | 75.55 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.omniscience` |
-| Gemini 4 Neon (medium) | HLE-Diamond | 0.636 | fraction | 63.60 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.hleDiamond` |
-| Gemini 4 Neon (medium) | Terminal-Bench-Science 0.1 | 0.547619047619048 | fraction | 54.76 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.terminalBenchScience` |
-| Gemini 4 Neon (medium) | CritPt v2 (hard subset) | 0.615 | fraction | 61.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.critptAgenticHard` |
 | GPT-6.2 Sol (xhigh) | FrontierCode 2.0 | 0.427523484848485 | fraction | 42.75 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-sol-xhigh].model.frontierCode20` |
 | GPT-6.2 Sol (xhigh) | Terminal-Bench 4.1 (AA run) | 55.050505050505 | percent | 55.05 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-sol-xhigh].model.terminalBench41` |
 | GPT-6.2 Sol (xhigh) | Bug Hunt Bench | 101.3 | bugs fixed, planted plus unplanted (O163, O170) | 72.77 | GPT-6.2 Sol (xhigh effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=gpt-6.2-sol-xhigh].fixedOf105 + models[modelId=gpt-6.2-sol-xhigh].extras` |
@@ -339,15 +243,6 @@ Every input behind the published scores, with the artifact and locator that hold
 | GPT-6.2 Astra (xhigh) | HLE-Diamond | 0.673 | fraction | 67.30 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-xhigh].model.hleDiamond` |
 | GPT-6.2 Astra (xhigh) | Terminal-Bench-Science 0.1 | 0.785714285714286 | fraction | 78.57 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-xhigh].model.terminalBenchScience` |
 | GPT-6.2 Astra (xhigh) | CritPt v2 (hard subset) | 0.705 | fraction | 70.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra-xhigh].model.critptAgenticHard` |
-| GPT-6.1 Sol (xhigh) | FrontierCode 2.0 | 0.385190909090909 | fraction | 38.52 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-xhigh].model.frontierCode20` |
-| GPT-6.1 Sol (xhigh) | Terminal-Bench 4.1 (AA run) | 53.5353535353535 | percent | 53.54 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-xhigh].model.terminalBench41` |
-| GPT-6.1 Sol (xhigh) | Bug Hunt Bench | 99.4 | bugs fixed, planted plus unplanted (O163, O170) | 71.41 | GPT-6.1 Sol (xhigh effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=gpt-6.1-sol-xhigh].fixedOf105 + models[modelId=gpt-6.1-sol-xhigh].extras` |
-| GPT-6.1 Sol (xhigh) | GDP.pdf (AA) | 0.318 | fraction | 31.80 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-xhigh].model.gdpPdfAllPass` |
-| GPT-6.1 Sol (xhigh) | AutomationBench-AA | 0.6657372141364344 | fraction | 66.57 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-xhigh].model.automationBenchPartialScore` |
-| GPT-6.1 Sol (xhigh) | AA-Omniscience v1.1 | 42.36666666666667 | AA Omniscience Index | 71.18 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-xhigh].model.omniscience` |
-| GPT-6.1 Sol (xhigh) | HLE-Diamond | 0.558 | fraction | 55.80 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-xhigh].model.hleDiamond` |
-| GPT-6.1 Sol (xhigh) | Terminal-Bench-Science 0.1 | 0.504761904761905 | fraction | 50.48 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-xhigh].model.terminalBenchScience` |
-| GPT-6.1 Sol (xhigh) | CritPt v2 (hard subset) | 0.695 | fraction | 69.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol-xhigh].model.critptAgenticHard` |
 | Claude Fable 5.2 (high) | FrontierCode 2.0 | 0.491275757575758 | fraction | 49.13 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-high].model.frontierCode20` |
 | Claude Fable 5.2 (high) | Terminal-Bench 4.1 (AA run) | 60.1010101010101 | percent | 60.10 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-high].model.terminalBench41` |
 | Claude Fable 5.2 (high) | Bug Hunt Bench | 59.5 | bugs fixed, planted plus unplanted (O163, O170) | 42.74 | Fable 5.2 (high effort) - mean of 2 | `data/bug_hunt.json` `models[modelId=claude-fable-5-2-high].fixedOf105 + models[modelId=claude-fable-5-2-high].extras` |
@@ -357,15 +252,15 @@ Every input behind the published scores, with the artifact and locator that hold
 | Claude Fable 5.2 (high) | HLE-Diamond | 0.738 | fraction | 73.80 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-high].model.hleDiamond` |
 | Claude Fable 5.2 (high) | Terminal-Bench-Science 0.1 | 0.7 | fraction | 70.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-high].model.terminalBenchScience` |
 | Claude Fable 5.2 (high) | CritPt v2 (hard subset) | 0.73 | fraction | 73.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-high].model.critptAgenticHard` |
-| Claude Opus 5.5 (xhigh) | FrontierCode 2.0 | 0.442261111111111 | fraction | 44.23 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5-xhigh].model.frontierCode20` |
-| Claude Opus 5.5 (xhigh) | Terminal-Bench 4.1 (AA run) | 59.5959595959596 | percent | 59.60 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5-xhigh].model.terminalBench41` |
-| Claude Opus 5.5 (xhigh) | Bug Hunt Bench | 49.3 | bugs fixed, planted plus unplanted (O163, O170) | 35.42 | Opus 5.5 (xhigh effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=claude-opus-5-5-xhigh].fixedOf105 + models[modelId=claude-opus-5-5-xhigh].extras` |
-| Claude Opus 5.5 (xhigh) | GDP.pdf (AA) | 0.266 | fraction | 26.60 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5-xhigh].model.gdpPdfAllPass` |
-| Claude Opus 5.5 (xhigh) | AutomationBench-AA | 0.6495283516401527 | fraction | 64.95 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5-xhigh].model.automationBenchPartialScore` |
-| Claude Opus 5.5 (xhigh) | AA-Omniscience v1.1 | 43.13333333333333 | AA Omniscience Index | 71.57 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5-xhigh].model.omniscience` |
-| Claude Opus 5.5 (xhigh) | HLE-Diamond | 0.64 | fraction | 64.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5-xhigh].model.hleDiamond` |
-| Claude Opus 5.5 (xhigh) | Terminal-Bench-Science 0.1 | 0.619047619047619 | fraction | 61.90 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5-xhigh].model.terminalBenchScience` |
-| Claude Opus 5.5 (xhigh) | CritPt v2 (hard subset) | 0.675 | fraction | 67.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5-xhigh].model.critptAgenticHard` |
+| Claude Haiku 5.5 (xhigh) | FrontierCode 2.0 | 0.299334090909091 | fraction | 29.93 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-xhigh].model.frontierCode20` |
+| Claude Haiku 5.5 (xhigh) | Terminal-Bench 4.1 (AA run) | 28.7878787878788 | percent | 28.79 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-xhigh].model.terminalBench41` |
+| Claude Haiku 5.5 (xhigh) | Bug Hunt Bench | 25.0 | bugs fixed, planted plus unplanted (O163, O170) | 17.96 | Haiku 5.5 (xhigh effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=claude-haiku-5-5].fixedOf105 + models[modelId=claude-haiku-5-5].extras` |
+| Claude Haiku 5.5 (xhigh) | GDP.pdf (AA) | 0.182 | fraction | 18.20 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-xhigh].model.gdpPdfAllPass` |
+| Claude Haiku 5.5 (xhigh) | AutomationBench-AA | 0.35953889773428194 | fraction | 35.95 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-xhigh].model.automationBenchPartialScore` |
+| Claude Haiku 5.5 (xhigh) | AA-Omniscience v1.1 | 7.833333333333333 | AA Omniscience Index | 53.92 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-xhigh].model.omniscience` |
+| Claude Haiku 5.5 (xhigh) | HLE-Diamond | 0.288 | fraction | 28.80 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-xhigh].model.hleDiamond` |
+| Claude Haiku 5.5 (xhigh) | Terminal-Bench-Science 0.1 | 0.180952380952381 | fraction | 18.10 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-xhigh].model.terminalBenchScience` |
+| Claude Haiku 5.5 (xhigh) | CritPt v2 (hard subset) | 0.475 | fraction | 47.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-xhigh].model.critptAgenticHard` |
 | Claude Fable 5.2 (xhigh) | FrontierCode 2.0 | 0.475810858585859 | fraction | 47.58 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-xhigh].model.frontierCode20` |
 | Claude Fable 5.2 (xhigh) | Terminal-Bench 4.1 (AA run) | 61.616161616161605 | percent | 61.62 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-xhigh].model.terminalBench41` |
 | Claude Fable 5.2 (xhigh) | Bug Hunt Bench | 65.7 | bugs fixed, planted plus unplanted (O163, O170) | 47.20 | Fable 5.2 (xhigh effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=claude-fable-5-2-xhigh].fixedOf105 + models[modelId=claude-fable-5-2-xhigh].extras` |
@@ -384,33 +279,6 @@ Every input behind the published scores, with the artifact and locator that hold
 | Claude Fable 5.2 (max) | HLE-Diamond | 0.802 | fraction | 80.20 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2].model.hleDiamond` |
 | Claude Fable 5.2 (max) | Terminal-Bench-Science 0.1 | 0.733333333333333 | fraction | 73.33 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2].model.terminalBenchScience` |
 | Claude Fable 5.2 (max) | CritPt v2 (hard subset) | 0.765 | fraction | 76.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2].model.critptAgenticHard` |
-| GPT-6 Astra (xhigh) | FrontierCode 2.0 | 0.414029545454545 | fraction | 41.40 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra-xhigh].model.frontierCode20` |
-| GPT-6 Astra (xhigh) | Terminal-Bench 4.1 (AA run) | 60.1010101010101 | percent | 60.10 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra-xhigh].model.terminalBench41` |
-| GPT-6 Astra (xhigh) | Bug Hunt Bench | 96.0 | bugs fixed, planted plus unplanted (O163, O170) | 68.97 | GPT-6 Astra (xhigh effort) | `data/bug_hunt.json` `models[modelId=gpt-6-astra-xhigh].fixedOf105 + models[modelId=gpt-6-astra-xhigh].extras` |
-| GPT-6 Astra (xhigh) | GDP.pdf (AA) | 0.322 | fraction | 32.20 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra-xhigh].model.gdpPdfAllPass` |
-| GPT-6 Astra (xhigh) | AutomationBench-AA | 0.6717778020215392 | fraction | 67.18 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra-xhigh].model.automationBenchPartialScore` |
-| GPT-6 Astra (xhigh) | AA-Omniscience v1.1 | 43.666666666666664 | AA Omniscience Index | 71.83 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra-xhigh].model.omniscience` |
-| GPT-6 Astra (xhigh) | HLE-Diamond | 0.615 | fraction | 61.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra-xhigh].model.hleDiamond` |
-| GPT-6 Astra (xhigh) | Terminal-Bench-Science 0.1 | 0.547619047619048 | fraction | 54.76 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra-xhigh].model.terminalBenchScience` |
-| GPT-6 Astra (xhigh) | CritPt v2 (hard subset) | 0.71 | fraction | 71.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra-xhigh].model.critptAgenticHard` |
-| Claude Haiku 5.5 (xhigh) | FrontierCode 2.0 | 0.299334090909091 | fraction | 29.93 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-xhigh].model.frontierCode20` |
-| Claude Haiku 5.5 (xhigh) | Terminal-Bench 4.1 (AA run) | 28.7878787878788 | percent | 28.79 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-xhigh].model.terminalBench41` |
-| Claude Haiku 5.5 (xhigh) | Bug Hunt Bench | 25.0 | bugs fixed, planted plus unplanted (O163, O170) | 17.96 | Haiku 5.5 (xhigh effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=claude-haiku-5-5].fixedOf105 + models[modelId=claude-haiku-5-5].extras` |
-| Claude Haiku 5.5 (xhigh) | GDP.pdf (AA) | 0.182 | fraction | 18.20 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-xhigh].model.gdpPdfAllPass` |
-| Claude Haiku 5.5 (xhigh) | AutomationBench-AA | 0.35953889773428194 | fraction | 35.95 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-xhigh].model.automationBenchPartialScore` |
-| Claude Haiku 5.5 (xhigh) | AA-Omniscience v1.1 | 7.833333333333333 | AA Omniscience Index | 53.92 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-xhigh].model.omniscience` |
-| Claude Haiku 5.5 (xhigh) | HLE-Diamond | 0.288 | fraction | 28.80 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-xhigh].model.hleDiamond` |
-| Claude Haiku 5.5 (xhigh) | Terminal-Bench-Science 0.1 | 0.180952380952381 | fraction | 18.10 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-xhigh].model.terminalBenchScience` |
-| Claude Haiku 5.5 (xhigh) | CritPt v2 (hard subset) | 0.475 | fraction | 47.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-xhigh].model.critptAgenticHard` |
-| GPT-6.1 Terra (low) | FrontierCode 2.0 | 0.244852272727273 | fraction | 24.49 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-terra-low].model.frontierCode20` |
-| GPT-6.1 Terra (low) | Terminal-Bench 4.1 (AA run) | 15.151515151515198 | percent | 15.15 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-terra-low].model.terminalBench41` |
-| GPT-6.1 Terra (low) | Bug Hunt Bench | 11 | bugs fixed, planted plus unplanted (O163, O170) | 7.90 | GPT-6.1 Terra (low effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=gpt-6.1-terra-low].fixedOf105 + models[modelId=gpt-6.1-terra-low].extras` |
-| GPT-6.1 Terra (low) | GDP.pdf (AA) | 0.256 | fraction | 25.60 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-terra-low].model.gdpPdfAllPass` |
-| GPT-6.1 Terra (low) | AutomationBench-AA | 0.5624828754079192 | fraction | 56.25 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-terra-low].model.automationBenchPartialScore` |
-| GPT-6.1 Terra (low) | AA-Omniscience v1.1 | 22.933333333333334 | AA Omniscience Index | 61.47 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-terra-low].model.omniscience` |
-| GPT-6.1 Terra (low) | HLE-Diamond | 0.249 | fraction | 24.90 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-terra-low].model.hleDiamond` |
-| GPT-6.1 Terra (low) | Terminal-Bench-Science 0.1 | 0.0761904761904762 | fraction | 7.62 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-terra-low].model.terminalBenchScience` |
-| GPT-6.1 Terra (low) | CritPt v2 (hard subset) | 0.505 | fraction | 50.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-terra-low].model.critptAgenticHard` |
 | Claude Haiku 5.5 (low) | FrontierCode 2.0 | 0.0803666666666667 | fraction | 8.04 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-low].model.frontierCode20` |
 | Claude Haiku 5.5 (low) | Terminal-Bench 4.1 (AA run) | 12.6262626262626 | percent | 12.63 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-low].model.terminalBench41` |
 | Claude Haiku 5.5 (low) | Bug Hunt Bench | 13.0 | bugs fixed, planted plus unplanted (O163, O170) | 9.34 | Haiku 5.5 (low effort) | `data/bug_hunt.json` `models[modelId=claude-haiku-5-5-low].fixedOf105 + models[modelId=claude-haiku-5-5-low].extras` |
@@ -443,7 +311,7 @@ Exhaustive searches for the leaves a cohort configuration still lacks (each with
 |---|---|---|---|---:|---|---|
 | Muse Ember (xhigh) | Bug Hunt Bench | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | No Muse Ember row, and no mention of the name, in benchmark.json, the combined scoreboard, runs, coverage or run notes at 3be9acd. The board's Meta rows are Muse Spark 1.2/1.3 and Muse Wonder (Full) 1.0, other models; none is transferred (O36). |
 | Muse Ember (max) | Bug Hunt Bench | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | No Muse Ember row, and no mention of the name, in benchmark.json, the combined scoreboard, runs, coverage or run notes at 3be9acd. The board's Meta rows are Muse Spark 1.2/1.3 and Muse Wonder (Full) 1.0, other models; none is transferred (O36). |
-| MiMo-V2.6-Flash | Bug Hunt Bench | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 1 candidates (0 registered, 1 rejected) | Owner decision O135 (2026-10-30): AA plots MiMo-V2.6-Flash without an effort; Xiaomi's API documents a single thinking mode (thinking.type enabled/disabled, default enabled; on the Responses API every reasoning.effort other than none enables the same, undifferentiated reasoning), so the configuration is thinking enabled, the default (../../2026-10-30-v5-recapture/third-party/mimo-flash-effort.md; Xiaomi docs last read 2026-11-01, ../../2026-11-01-recapture/third-party/mimo/; not re-read on 2026-11-26). Bug Hunt ran the provider default through OpenRouter without asserting a reasoning state ('effort is `default` ... for this model the dial is untested rather than known-inert', run notes). The board does not show that this route's default is Xiaomi's documented default (thinking enabled), so the run stays unmatched (owner decision O140, 2026-10-30). |
+| mimo-v2-6-flash | Bug Hunt Bench | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 1 candidates (0 registered, 1 rejected) | Owner decision O135 (2026-10-30): AA plots MiMo-V2.6-Flash without an effort; Xiaomi's API documents a single thinking mode (thinking.type enabled/disabled, default enabled; on the Responses API every reasoning.effort other than none enables the same, undifferentiated reasoning), so the configuration is thinking enabled, the default (../../2026-10-30-v5-recapture/third-party/mimo-flash-effort.md; Xiaomi docs last read 2026-11-01, ../../2026-11-01-recapture/third-party/mimo/; not re-read on 2026-11-26). Bug Hunt ran the provider default through OpenRouter without asserting a reasoning state ('effort is `default` ... for this model the dial is untested rather than known-inert', run notes). The board does not show that this route's default is Xiaomi's documented default (thinking enabled), so the run stays unmatched (owner decision O140, 2026-10-30). |
 | GPT-6 Luna (low) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (65.315), not low; not transferred. |
 | GPT-6 Luna (medium) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (65.315), not medium; not transferred. |
 | Claude Haiku 5.5 (low) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (76.586), not low; not transferred. |
@@ -467,15 +335,15 @@ Exhaustive searches for the leaves a cohort configuration still lacks (each with
 | GPT-6.1 Terra (xhigh) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.52), not xhigh; not transferred. |
 | Claude Haiku 5.5 (xhigh) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (76.586), not xhigh; not transferred. |
 | GPT-6 Luna (xhigh) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (65.315), not xhigh; not transferred. |
-| GPT-6.1 Terra (low) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.52), not low; not transferred. |
-| Claude Haiku 5.5 (high) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (76.586), not high; not transferred. |
-| GPT-6.1 Sol (high) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.101), not high; not transferred. |
-| GPT-6.1 Sol (xhigh) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.101), not xhigh; not transferred. |
-| GPT-6 Astra (high) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (77.535), not high; not transferred. |
-| GPT-6 Astra (xhigh) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (77.535), not xhigh; not transferred. |
-| Claude Opus 5.5 (xhigh) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (78.49), not xhigh; not transferred. |
-| GPT-6.1 Sol (low) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.101), not low; not transferred. |
-| Claude Opus 5.5 (high) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (78.49), not high; not transferred. |
+| gpt-6.1-terra-low | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.52), not low; not transferred. |
+| claude-haiku-5-5-high | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (76.586), not high; not transferred. |
+| gpt-6.1-sol-high | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.101), not high; not transferred. |
+| gpt-6.1-sol-xhigh | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.101), not xhigh; not transferred. |
+| gpt-6-astra-high | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (77.535), not high; not transferred. |
+| gpt-6-astra-xhigh | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (77.535), not xhigh; not transferred. |
+| claude-opus-5-5-xhigh | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (78.49), not xhigh; not transferred. |
+| gpt-6.1-sol-low | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.101), not low; not transferred. |
+| claude-opus-5-5-high | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (78.49), not high; not transferred. |
 | GPT-6 Luna (low) | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (46.669), not low; not transferred. |
 | GPT-6 Luna (medium) | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (46.669), not medium; not transferred. |
 | Claude Haiku 5.5 (low) | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (52.36), not low; not transferred. |
@@ -504,16 +372,16 @@ Exhaustive searches for the leaves a cohort configuration still lacks (each with
 | GPT-6.1 Terra (xhigh) | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | No openai/gpt-6.1-terra row on this board. |
 | Claude Haiku 5.5 (xhigh) | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (52.36), not xhigh; not transferred. |
 | GPT-6 Luna (xhigh) | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (46.669), not xhigh; not transferred. |
-| GPT-6.1 Terra (low) | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | No openai/gpt-6.1-terra row on this board. |
-| Claude Haiku 5.5 (high) | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (52.36), not high; not transferred. |
-| GPT-6.1 Sol (high) | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (77.324), not high; not transferred. |
-| GPT-6.1 Sol (xhigh) | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (77.324), not xhigh; not transferred. |
-| GPT-6 Astra (high) | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (80.579), not high; not transferred. |
-| GPT-6 Astra (xhigh) | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (80.579), not xhigh; not transferred. |
-| Claude Opus 5.5 (xhigh) | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (81.012), not xhigh; not transferred. |
-| GPT-6.1 Sol (low) | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (77.324), not low; not transferred. |
-| GPT-6.1 Terra (max) | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | No openai/gpt-6.1-terra row on this board. |
-| Claude Opus 5.5 (high) | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (81.012), not high; not transferred. |
+| gpt-6.1-terra-low | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | No openai/gpt-6.1-terra row on this board. |
+| claude-haiku-5-5-high | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (52.36), not high; not transferred. |
+| gpt-6.1-sol-high | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (77.324), not high; not transferred. |
+| gpt-6.1-sol-xhigh | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (77.324), not xhigh; not transferred. |
+| gpt-6-astra-high | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (80.579), not high; not transferred. |
+| gpt-6-astra-xhigh | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (80.579), not xhigh; not transferred. |
+| claude-opus-5-5-xhigh | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (81.012), not xhigh; not transferred. |
+| gpt-6.1-sol-low | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (77.324), not low; not transferred. |
+| gpt-6.1-terra | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | No openai/gpt-6.1-terra row on this board. |
+| claude-opus-5-5-high | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (81.012), not high; not transferred. |
 | GPT-6 Luna (low) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has gpt-6-luna at max only (Overall 60.42); not transferred. |
 | GPT-6 Luna (medium) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has gpt-6-luna at max only (Overall 60.42); not transferred. |
 | Claude Haiku 5.5 (low) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has claude-haiku-5.5 at max only (Overall 68.94); not transferred. |
@@ -538,16 +406,16 @@ Exhaustive searches for the leaves a cohort configuration still lacks (each with
 | GPT-6.1 Terra (xhigh) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has gpt-6.1-terra at max only (Overall 78.57); not transferred. |
 | Claude Haiku 5.5 (xhigh) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has claude-haiku-5.5 at max only (Overall 68.94); not transferred. |
 | GPT-6 Luna (xhigh) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has gpt-6-luna at max only (Overall 60.42); not transferred. |
-| MiMo-V2.6-Flash | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | No mimo-v2.6-flash row in release 20261106 (nor in the site's model metadata). |
-| GPT-6.1 Terra (low) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has gpt-6.1-terra at max only (Overall 78.57); not transferred. |
-| Claude Haiku 5.5 (high) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has claude-haiku-5.5 at max only (Overall 68.94); not transferred. |
-| GPT-6.1 Sol (high) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has gpt-6.1-sol at max only (Overall 81.17); not transferred. |
-| GPT-6.1 Sol (xhigh) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has gpt-6.1-sol at max only (Overall 81.17); not transferred. |
-| GPT-6 Astra (high) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has gpt-6-astra at max only (Overall 84.25); not transferred. |
-| GPT-6 Astra (xhigh) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has gpt-6-astra at max only (Overall 84.25); not transferred. |
-| Claude Opus 5.5 (xhigh) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has claude-opus-5.5 at max only (Overall 83.44); not transferred. |
-| GPT-6.1 Sol (low) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has gpt-6.1-sol at max only (Overall 81.17); not transferred. |
-| Claude Opus 5.5 (high) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has claude-opus-5.5 at max only (Overall 83.44); not transferred. |
+| mimo-v2-6-flash | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | No mimo-v2.6-flash row in release 20261106 (nor in the site's model metadata). |
+| gpt-6.1-terra-low | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has gpt-6.1-terra at max only (Overall 78.57); not transferred. |
+| claude-haiku-5-5-high | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has claude-haiku-5.5 at max only (Overall 68.94); not transferred. |
+| gpt-6.1-sol-high | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has gpt-6.1-sol at max only (Overall 81.17); not transferred. |
+| gpt-6.1-sol-xhigh | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has gpt-6.1-sol at max only (Overall 81.17); not transferred. |
+| gpt-6-astra-high | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has gpt-6-astra at max only (Overall 84.25); not transferred. |
+| gpt-6-astra-xhigh | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has gpt-6-astra at max only (Overall 84.25); not transferred. |
+| claude-opus-5-5-xhigh | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has claude-opus-5.5 at max only (Overall 83.44); not transferred. |
+| gpt-6.1-sol-low | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has gpt-6.1-sol at max only (Overall 81.17); not transferred. |
+| claude-opus-5-5-high | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has claude-opus-5.5 at max only (Overall 83.44); not transferred. |
 | GPT-6 Luna (low) | AI Coding Daily (excl. bug finding) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Non-matching rows at other efforts: GPT-6-Luna (Max) [Codex CLI, 2026-11-14] = 73.06; GPT-6-Luna (Xhigh) [Codex CLI, 2026-11-14] = 70.75; GPT-6-Luna (High) [Codex CLI, 2026-11-14] = 67.33; GPT-6-Luna (Medium) [Codex CLI, 2026-11-14] = 56.7. |
 | Claude Haiku 5.5 (low) | AI Coding Daily (excl. bug finding) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Non-matching rows at other efforts: Haiku 5.5 (High) [Claude Code, 2026-11-13] = 76.3; Haiku 5.5 (Medium) [Claude Code, 2026-11-14] = 75.84. |
 | Muse Ember (xhigh) | AI Coding Daily (excl. bug finding) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Non-matching rows at other efforts: Muse Ember 1.0 (Max) [OpenCode, 2026-11-14] = 64.52. |
@@ -559,44 +427,44 @@ Exhaustive searches for the leaves a cohort configuration still lacks (each with
 | Claude Fable 5.2 (max) | AI Coding Daily (excl. bug finding) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Non-matching rows at other efforts: Fable 5.2 (Medium) [Claude Code, 2026-11-13] = 84.7. |
 | Claude Fable 5.2 (high) | AI Coding Daily (excl. bug finding) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Non-matching rows at other efforts: Fable 5.2 (Medium) [Claude Code, 2026-11-13] = 84.7. |
 | Gemini 4 Carbon | AI Coding Daily (excl. bug finding) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Non-matching rows at other efforts: Gemini 4 Carbon (Medium) [Antigravity, 2026-11-25] = 80.49. |
-| Claude Opus 5.5 (max) | AI Coding Daily (excl. bug finding) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Non-matching rows at other efforts: Opus 5.5 (High) [Claude Code, 2026-11-13] = 84.95; Opus 5.5 (Medium) [Claude Code, 2026-11-13] = 83.15; Opus 5.5 (Low) [Claude Code, 2026-11-13] = 78.19. |
+| Claude Opus 5.5 | AI Coding Daily (excl. bug finding) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Non-matching rows at other efforts: Opus 5.5 (High) [Claude Code, 2026-11-13] = 84.95; Opus 5.5 (Medium) [Claude Code, 2026-11-13] = 83.15; Opus 5.5 (Low) [Claude Code, 2026-11-13] = 78.19. |
 | GPT-6.1 Sol (max) | AI Coding Daily (excl. bug finding) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Non-matching rows at other efforts: GPT-6.1-Sol (High) [Codex CLI, 2026-11-13] = 83.86; GPT-6.1-Sol (Medium) [Codex CLI, 2026-11-13] = 83.04; GPT-6.1-Sol (Low) [Codex CLI, 2026-11-13] = 78.8. |
 | Claude Haiku 5.5 (xhigh) | AI Coding Daily (excl. bug finding) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Non-matching rows at other efforts: Haiku 5.5 (High) [Claude Code, 2026-11-13] = 76.3; Haiku 5.5 (Medium) [Claude Code, 2026-11-14] = 75.84. |
-| GPT-6.1 Terra (low) | AI Coding Daily (excl. bug finding) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Non-matching rows at other efforts: GPT-6.1-Terra (Max) [Codex CLI, 2026-11-13] = 77.67; GPT-6.1-Terra (Xhigh) [Codex CLI, 2026-11-13] = 71.99; GPT-6.1-Terra (High) [Codex CLI, 2026-11-13] = 69.31; GPT-6.1-Terra (Medium) [Codex CLI, 2026-11-14] = 68.22. |
-| GPT-6.1 Sol (xhigh) | AI Coding Daily (excl. bug finding) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Non-matching rows at other efforts: GPT-6.1-Sol (High) [Codex CLI, 2026-11-13] = 83.86; GPT-6.1-Sol (Medium) [Codex CLI, 2026-11-13] = 83.04; GPT-6.1-Sol (Low) [Codex CLI, 2026-11-13] = 78.8. |
-| GPT-6 Astra (xhigh) | AI Coding Daily (excl. bug finding) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Non-matching rows at other efforts: GPT-6-Astra (High) [Codex CLI, 2026-11-13] = 84.25; GPT-6-Astra (Medium) [Codex CLI, 2026-11-13] = 83.89. |
-| Claude Opus 5.5 (xhigh) | AI Coding Daily (excl. bug finding) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Non-matching rows at other efforts: Opus 5.5 (High) [Claude Code, 2026-11-13] = 84.95; Opus 5.5 (Medium) [Claude Code, 2026-11-13] = 83.15; Opus 5.5 (Low) [Claude Code, 2026-11-13] = 78.19. |
-| GPT-6 Astra (max) | AI Coding Daily (excl. bug finding) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Non-matching rows at other efforts: GPT-6-Astra (High) [Codex CLI, 2026-11-13] = 84.25; GPT-6-Astra (Medium) [Codex CLI, 2026-11-13] = 83.89. |
-| Claude Sonnet 5.5 | AI Coding Daily (excl. bug finding) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Non-matching rows at other efforts: Sonnet 5.5 (High) [Claude Code, 2026-11-13] = 80.58; Sonnet 5.5 (Medium) [Claude Code, 2026-11-13] = 75.44. |
+| gpt-6.1-terra-low | AI Coding Daily (excl. bug finding) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Non-matching rows at other efforts: GPT-6.1-Terra (Max) [Codex CLI, 2026-11-13] = 77.67; GPT-6.1-Terra (Xhigh) [Codex CLI, 2026-11-13] = 71.99; GPT-6.1-Terra (High) [Codex CLI, 2026-11-13] = 69.31; GPT-6.1-Terra (Medium) [Codex CLI, 2026-11-14] = 68.22. |
+| gpt-6.1-sol-xhigh | AI Coding Daily (excl. bug finding) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Non-matching rows at other efforts: GPT-6.1-Sol (High) [Codex CLI, 2026-11-13] = 83.86; GPT-6.1-Sol (Medium) [Codex CLI, 2026-11-13] = 83.04; GPT-6.1-Sol (Low) [Codex CLI, 2026-11-13] = 78.8. |
+| gpt-6-astra-xhigh | AI Coding Daily (excl. bug finding) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Non-matching rows at other efforts: GPT-6-Astra (High) [Codex CLI, 2026-11-13] = 84.25; GPT-6-Astra (Medium) [Codex CLI, 2026-11-13] = 83.89. |
+| claude-opus-5-5-xhigh | AI Coding Daily (excl. bug finding) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Non-matching rows at other efforts: Opus 5.5 (High) [Claude Code, 2026-11-13] = 84.95; Opus 5.5 (Medium) [Claude Code, 2026-11-13] = 83.15; Opus 5.5 (Low) [Claude Code, 2026-11-13] = 78.19. |
+| gpt-6-astra | AI Coding Daily (excl. bug finding) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Non-matching rows at other efforts: GPT-6-Astra (High) [Codex CLI, 2026-11-13] = 84.25; GPT-6-Astra (Medium) [Codex CLI, 2026-11-13] = 83.89. |
+| claude-sonnet-5-5 | AI Coding Daily (excl. bug finding) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Non-matching rows at other efforts: Sonnet 5.5 (High) [Claude Code, 2026-11-13] = 80.58; Sonnet 5.5 (Medium) [Claude Code, 2026-11-13] = 75.44. |
 | Muse Ember (xhigh) | AA-LCR v1.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
-| Muse Ember (xhigh) | GDPval-AA v2.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
 | Muse Ember (max) | AA-LCR v1.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
-| Muse Ember (max) | GDPval-AA v2.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
 | GPT-6.2 Sol (low) | AA-LCR v1.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
-| GPT-6.2 Sol (low) | GDPval-AA v2.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
 | GPT-6.2 Sol (medium) | AA-LCR v1.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
-| GPT-6.2 Sol (medium) | GDPval-AA v2.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
 | GPT-6.2 Sol (high) | AA-LCR v1.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
-| GPT-6.2 Sol (high) | GDPval-AA v2.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
 | GPT-6.2 Sol (xhigh) | AA-LCR v1.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
-| GPT-6.2 Sol (xhigh) | GDPval-AA v2.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
 | GPT-6.2 Sol (max) | AA-LCR v1.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
-| GPT-6.2 Sol (max) | GDPval-AA v2.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
 | GPT-6.2 Astra (high) | AA-LCR v1.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
-| GPT-6.2 Astra (high) | GDPval-AA v2.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
 | GPT-6.2 Astra (xhigh) | AA-LCR v1.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
-| GPT-6.2 Astra (xhigh) | GDPval-AA v2.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
 | GPT-6.2 Astra (max) | AA-LCR v1.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
-| GPT-6.2 Astra (max) | GDPval-AA v2.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
 | Gemini 4 Neon (xhigh) | AA-LCR v1.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
-| Gemini 4 Neon (xhigh) | GDPval-AA v2.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
 | Gemini 4 Carbon | AA-LCR v1.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
 | Gemini 4 Neon (high) | AA-LCR v1.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
-| Gemini 4 Neon (high) | GDPval-AA v2.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
 | GPT-6.2 Astra (medium) | AA-LCR v1.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
-| GPT-6.2 Astra (medium) | GDPval-AA v2.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
 | Gemini 4 Neon (medium) | AA-LCR v1.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
-| Gemini 4 Neon (medium) | GDPval-AA v2.1 (excluded, O220) | 2026-11-26 | not found | 1 | 2026-11-26: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
+| Muse Ember (xhigh) | GDPval-AA v2.1 (excluded, O220) | 2026-12-03 | not found | 1 | 2026-12-03: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
+| Muse Ember (max) | GDPval-AA v2.1 (excluded, O220) | 2026-12-03 | not found | 1 | 2026-12-03: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
+| GPT-6.2 Sol (low) | GDPval-AA v2.1 (excluded, O220) | 2026-12-03 | not found | 1 | 2026-12-03: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
+| GPT-6.2 Sol (medium) | GDPval-AA v2.1 (excluded, O220) | 2026-12-03 | not found | 1 | 2026-12-03: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
+| GPT-6.2 Sol (high) | GDPval-AA v2.1 (excluded, O220) | 2026-12-03 | not found | 1 | 2026-12-03: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
+| GPT-6.2 Sol (xhigh) | GDPval-AA v2.1 (excluded, O220) | 2026-12-03 | not found | 1 | 2026-12-03: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
+| GPT-6.2 Sol (max) | GDPval-AA v2.1 (excluded, O220) | 2026-12-03 | not found | 1 | 2026-12-03: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
+| GPT-6.2 Astra (high) | GDPval-AA v2.1 (excluded, O220) | 2026-12-03 | not found | 1 | 2026-12-03: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
+| GPT-6.2 Astra (xhigh) | GDPval-AA v2.1 (excluded, O220) | 2026-12-03 | not found | 1 | 2026-12-03: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
+| GPT-6.2 Astra (max) | GDPval-AA v2.1 (excluded, O220) | 2026-12-03 | not found | 1 | 2026-12-03: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
+| Gemini 4 Neon (xhigh) | GDPval-AA v2.1 (excluded, O220) | 2026-12-03 | not found | 1 | 2026-12-03: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
+| Gemini 4 Neon (high) | GDPval-AA v2.1 (excluded, O220) | 2026-12-03 | not found | 1 | 2026-12-03: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
+| GPT-6.2 Astra (medium) | GDPval-AA v2.1 (excluded, O220) | 2026-12-03 | not found | 1 | 2026-12-03: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
+| Gemini 4 Neon (medium) | GDPval-AA v2.1 (excluded, O220) | 2026-12-03 | not found | 1 | 2026-12-03: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
 
 ## Basket cost components
 
@@ -616,13 +484,13 @@ Exhaustive searches for the leaves a cohort configuration still lacks (each with
 | GPT-6.1 Sol (max) | FrontierCode 2.0 | $149.21 | confirmed-complete | 132 | $1.1304 | AA Intelligence Index evaluation cost (cost per task x task count) |
 | GPT-6.1 Sol (max) | Terminal-Bench-Science | $233.73 | confirmed-complete | 70 | $3.3389 | AA Intelligence Index evaluation cost (cost per task x task count) |
 | GPT-6.1 Sol (max) | Coding Agent Index | $485.12 | confirmed-complete | — | — | AA Coding Agent Index v2.1 cost to run (mean API cost per task) x 322 tasks |
-| GPT-6.1 Terra (max) | AA-Briefcase | $73.51 | confirmed-complete | 91 | $0.8078 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| GPT-6.1 Terra (max) | GDP.pdf | $23.52 | confirmed-complete | 100 | $0.2352 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| GPT-6.1 Terra (max) | AutomationBench-AA | $121.73 | confirmed-complete | 657 | $0.1853 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| GPT-6.1 Terra (max) | Terminal-Bench 4.1 (AA Index run) | $98.03 | confirmed-complete | 66 | $1.4853 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| GPT-6.1 Terra (max) | FrontierCode 2.0 | $170.61 | confirmed-complete | 132 | $1.2925 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| GPT-6.1 Terra (max) | Terminal-Bench-Science | $200.87 | confirmed-complete | 70 | $2.8695 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| GPT-6.1 Terra (max) | Coding Agent Index | $492.93 | confirmed-complete | — | — | AA Coding Agent Index v2.1 cost to run (mean API cost per task) x 322 tasks |
+| Gemini 4 Neon (xhigh) | AA-Briefcase | $608.91 | confirmed-complete | 91 | $6.6913 | AA Intelligence Index evaluation cost (cost per task x task count) |
+| Gemini 4 Neon (xhigh) | GDP.pdf | $87.50 | confirmed-complete | 100 | $0.8750 | AA Intelligence Index evaluation cost (cost per task x task count) |
+| Gemini 4 Neon (xhigh) | AutomationBench-AA | $952.12 | confirmed-complete | 657 | $1.4492 | AA Intelligence Index evaluation cost (cost per task x task count) |
+| Gemini 4 Neon (xhigh) | Terminal-Bench 4.1 (AA Index run) | $441.97 | confirmed-complete | 66 | $6.6965 | AA Intelligence Index evaluation cost (cost per task x task count) |
+| Gemini 4 Neon (xhigh) | FrontierCode 2.0 | $1,141.55 | confirmed-complete | 132 | $8.6481 | AA Intelligence Index evaluation cost (cost per task x task count) |
+| Gemini 4 Neon (xhigh) | Terminal-Bench-Science | $1,286.94 | confirmed-complete | 70 | $18.3848 | AA Intelligence Index evaluation cost (cost per task x task count) |
+| Gemini 4 Neon (xhigh) | Coding Agent Index | $2,209.03 | confirmed-complete | — | — | AA Coding Agent Index v2.1 cost to run (mean API cost per task) x 322 tasks |
 | Claude Opus 5.5 (max) | AA-Briefcase | $1,915.18 | confirmed-complete | 91 | $21.0460 | AA Intelligence Index evaluation cost (cost per task x task count) |
 | Claude Opus 5.5 (max) | GDP.pdf | $155.23 | confirmed-complete | 100 | $1.5523 | AA Intelligence Index evaluation cost (cost per task x task count) |
 | Claude Opus 5.5 (max) | AutomationBench-AA | $938.69 | confirmed-complete | 657 | $1.4288 | AA Intelligence Index evaluation cost (cost per task x task count) |
@@ -631,13 +499,6 @@ Exhaustive searches for the leaves a cohort configuration still lacks (each with
 | Claude Opus 5.5 (max) | Terminal-Bench-Science | $1,397.97 | confirmed-complete | 70 | $19.9710 | AA Intelligence Index evaluation cost (cost per task x task count) |
 | Claude Opus 5.5 (max) | Coding Agent Index | $4,061.44 | confirmed-complete | — | — | AA Coding Agent Index v2.1 cost to run (mean API cost per task) x 322 tasks |
 | Claude Opus 5.5 (max) | ITBench-AA | $146.00 | confirmed-complete | — | — | AA ITBench-AA total cost chart (labels rounded to USD 1) |
-| Claude Sonnet 5.5 (max) | AA-Briefcase | $1,863.13 | confirmed-complete | 91 | $20.4739 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| Claude Sonnet 5.5 (max) | GDP.pdf | $79.43 | confirmed-complete | 100 | $0.7943 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| Claude Sonnet 5.5 (max) | AutomationBench-AA | $678.32 | confirmed-complete | 657 | $1.0324 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| Claude Sonnet 5.5 (max) | Terminal-Bench 4.1 (AA Index run) | $834.67 | confirmed-complete | 66 | $12.6464 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| Claude Sonnet 5.5 (max) | FrontierCode 2.0 | $1,525.59 | confirmed-complete | 132 | $11.5575 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| Claude Sonnet 5.5 (max) | Terminal-Bench-Science | $1,663.25 | confirmed-complete | 70 | $23.7607 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| Claude Sonnet 5.5 (max) | Coding Agent Index | $3,670.34 | confirmed-complete | — | — | AA Coding Agent Index v2.1 cost to run (mean API cost per task) x 322 tasks |
 | GPT-6.2 Astra (max) | AA-Briefcase | $499.50 | confirmed-complete | 91 | $5.4890 | AA Intelligence Index evaluation cost (cost per task x task count) |
 | GPT-6.2 Astra (max) | GDP.pdf | $167.16 | confirmed-complete | 100 | $1.6716 | AA Intelligence Index evaluation cost (cost per task x task count) |
 | GPT-6.2 Astra (max) | AutomationBench-AA | $623.10 | confirmed-complete | 657 | $0.9484 | AA Intelligence Index evaluation cost (cost per task x task count) |
@@ -645,28 +506,6 @@ Exhaustive searches for the leaves a cohort configuration still lacks (each with
 | GPT-6.2 Astra (max) | FrontierCode 2.0 | $774.27 | confirmed-complete | 132 | $5.8657 | AA Intelligence Index evaluation cost (cost per task x task count) |
 | GPT-6.2 Astra (max) | Terminal-Bench-Science | $684.29 | confirmed-complete | 70 | $9.7756 | AA Intelligence Index evaluation cost (cost per task x task count) |
 | GPT-6.2 Astra (max) | Coding Agent Index | $1,647.65 | confirmed-complete | — | — | AA Coding Agent Index v2.1 cost to run (mean API cost per task) x 322 tasks |
-| GPT-6 Astra (max) | AA-Briefcase | $864.69 | confirmed-complete | 91 | $9.5021 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| GPT-6 Astra (max) | GDP.pdf | $207.58 | confirmed-complete | 100 | $2.0758 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| GPT-6 Astra (max) | AutomationBench-AA | $1,048.30 | confirmed-complete | 657 | $1.5956 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| GPT-6 Astra (max) | Terminal-Bench 4.1 (AA Index run) | $560.88 | confirmed-complete | 66 | $8.4981 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| GPT-6 Astra (max) | FrontierCode 2.0 | $863.12 | confirmed-complete | 132 | $6.5388 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| GPT-6 Astra (max) | Terminal-Bench-Science | $1,223.34 | confirmed-complete | 70 | $17.4762 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| GPT-6 Astra (max) | Coding Agent Index | $2,455.41 | confirmed-complete | — | — | AA Coding Agent Index v2.1 cost to run (mean API cost per task) x 322 tasks |
-| GPT-6 Astra (max) | ITBench-AA | $133.00 | confirmed-complete | — | — | AA ITBench-AA total cost chart (labels rounded to USD 1) |
-| GPT-6 Luna (max) | AA-Briefcase | $15.47 | confirmed-complete | 91 | $0.1700 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| GPT-6 Luna (max) | GDP.pdf | $2.85 | confirmed-complete | 100 | $0.0285 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| GPT-6 Luna (max) | AutomationBench-AA | $23.91 | confirmed-complete | 657 | $0.0364 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| GPT-6 Luna (max) | Terminal-Bench 4.1 (AA Index run) | $15.59 | confirmed-complete | 66 | $0.2362 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| GPT-6 Luna (max) | FrontierCode 2.0 | $23.22 | confirmed-complete | 132 | $0.1759 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| GPT-6 Luna (max) | Terminal-Bench-Science | $31.79 | confirmed-complete | 70 | $0.4541 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| GPT-6 Luna (max) | Coding Agent Index | $61.88 | confirmed-complete | — | — | AA Coding Agent Index v2.1 cost to run (mean API cost per task) x 322 tasks |
-| Gemini 4 Neon (xhigh) | AA-Briefcase | $608.91 | confirmed-complete | 91 | $6.6913 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| Gemini 4 Neon (xhigh) | GDP.pdf | $87.50 | confirmed-complete | 100 | $0.8750 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| Gemini 4 Neon (xhigh) | AutomationBench-AA | $952.12 | confirmed-complete | 657 | $1.4492 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| Gemini 4 Neon (xhigh) | Terminal-Bench 4.1 (AA Index run) | $441.97 | confirmed-complete | 66 | $6.6965 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| Gemini 4 Neon (xhigh) | FrontierCode 2.0 | $1,141.55 | confirmed-complete | 132 | $8.6481 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| Gemini 4 Neon (xhigh) | Terminal-Bench-Science | $1,286.94 | confirmed-complete | 70 | $18.3848 | AA Intelligence Index evaluation cost (cost per task x task count) |
-| Gemini 4 Neon (xhigh) | Coding Agent Index | $2,209.03 | confirmed-complete | — | — | AA Coding Agent Index v2.1 cost to run (mean API cost per task) x 322 tasks |
 | Gemini 4 Carbon (high) | AA-Briefcase | $742.68 | confirmed-complete | 91 | $8.1613 | AA Intelligence Index evaluation cost (cost per task x task count) |
 | Gemini 4 Carbon (high) | GDP.pdf | $84.70 | confirmed-complete | 100 | $0.8470 | AA Intelligence Index evaluation cost (cost per task x task count) |
 | Gemini 4 Carbon (high) | AutomationBench-AA | $1,241.41 | confirmed-complete | 657 | $1.8895 | AA Intelligence Index evaluation cost (cost per task x task count) |
@@ -683,13 +522,9 @@ The seven Index components plus AA's residual reproduce AA's published Intellige
 |---|---:|---:|---:|---:|---|
 | GPT-6.2 Sol (max) | — | $319.94 | $1,108.28 | $1,108.28 | yes |
 | GPT-6.1 Sol (max) | — | $173.29 | $1,123.97 | $1,123.97 | yes |
-| GPT-6.1 Terra (max) | — | $284.07 | $972.34 | $972.34 | yes |
-| Claude Opus 5.5 (max) | — | $1,863.54 | $8,911.91 | $8,909.67 | yes |
-| Claude Sonnet 5.5 (max) | — | $1,336.25 | $7,980.63 | $7,980.63 | yes |
-| GPT-6.2 Astra (max) | — | $1,474.73 | $4,530.46 | $4,530.46 | yes |
-| GPT-6 Astra (max) | — | $893.27 | $5,661.18 | $5,661.18 | yes |
-| GPT-6 Luna (max) | — | $23.22 | $136.06 | $136.06 | yes |
 | Gemini 4 Neon (xhigh) | — | $3,268.91 | $7,787.91 | $7,787.91 | yes |
+| Claude Opus 5.5 (max) | — | $1,863.54 | $8,911.91 | $8,909.67 | yes |
+| GPT-6.2 Astra (max) | — | $1,474.73 | $4,530.46 | $4,530.46 | yes |
 | Gemini 4 Carbon (high) | — | $2,522.82 | $8,239.69 | $8,239.69 | yes |
 
 ## DeepSWE v1.1 AA chart configurations (withdrawn by AA, not scored)
@@ -743,7 +578,7 @@ AA withdrew DeepSWE v1.1 from its Coding Agent Index (v2.0, October 2026) and th
 
 ## Terminal-Bench 4.1 official rows
 
-54 official rows (12 of 45 cohort matches), observed 2026-11-26T13:24:53Z. The published ± is the source's 95% confidence interval (used by stream S1M). Since O37 the Terminal-Bench leaf is AA's own run; these rows cross-check it and fill a gap. Matched agents for cohort rows, in the registered preference order (E225): Claude Code 2, Codex 3.
+55 official rows (8 of 31 cohort matches), observed 2026-12-03T05:05:57Z. The published ± is the source's 95% confidence interval (used by stream S1M). Since O37 the Terminal-Bench leaf is AA's own run; these rows cross-check it and fill a gap. Matched agents for cohort rows, in the registered preference order (E225): Claude Code 1, Codex 1.
 
 | Rank | Base model | Agent | Resolution rate | Tokens | Cost |
 |---|---|---|---:|---|---:|
@@ -765,46 +600,47 @@ AA withdrew DeepSWE v1.1 from its Coding Agent Index (v2.0, October 2026) and th
 | 15 | GPT-6.1 Terra | Codex | 53.3% ± 3.1% | 8.5B | $900 |
 | 17 | GPT-6 Sol | Codex | 50.3% ± 3.2% | 5.0B | $1,500 |
 | 18 | Muse Wonder | Muse Code | 47.0% ± 3.8% | 5.5B | $2,500 |
-| 19 | Fable 5 | Claude Code | 44.8% ± 3.8% | 3.8B | $7,300 |
-| 20 | GLM-5.3 | Claude Code | 41.2% ± 3.3% | 8.7B | $2,700 |
-| 21 | Haiku 5.5 | Claude Code | 40.0% ± 3.6% | 12.1B | $1,000 |
-| 22 | Grok 4.7 | Grok Build | 38.8% ± 3.6% | 5.5B | $3,700 |
-| 23 | GPT-5.6 Sol | Codex | 38.5% ± 3.8% | 4.4B | $2,500 |
-| 23 | DeepSeek V4.1 Flash 1017 | Claude Code | 38.5% ± 3.8% | 8.2B | $200 |
-| 25 | Hy4 | Claude Code | 37.9% ± 3.5% | 5.3B | $300 |
-| 26 | GLM-5.3-Flash | Claude Code | 37.0% ± 3.6% | 8.2B | $400 |
-| 27 | Muse Ember | Muse Code | 30.6% ± 3.8% | 8.1B | $200 |
-| 28 | Mistral Large 4 | Claude Code | 27.6% ± 3.9% | 5.8B | $700 |
-| 29 | Qwen3.8-Max-0902 | Claude Code | 27.0% ± 3.9% | 3.0B | $4,600 |
-| 29 | MiMo V2.6 Pro | mini-swe-agent | 27.0% ± 3.6% | 7.8B | $300 |
-| 31 | Opus 4.8 | Claude Code | 23.6% ± 3.6% | 6.4B | $6,500 |
-| 32 | Kimi K3 | Claude Code | 23.0% ± 3.7% | 4.9B | $1,900 |
-| 33 | Ember-1 | mini-swe-agent | 21.8% ± 3.5% | 11.9B | $4,700 |
-| 34 | GPT-5.6 Terra | Codex | 21.5% ± 3.3% | 5.7B | $1,700 |
-| 35 | Grok 4.6 | Grok Build | 19.7% ± 3.1% | 4.0B | $3,600 |
-| 36 | Hy4 Preview | Claude Code | 19.1% ± 3.1% | 6.0B | $700 |
-| 37 | Gemini 3.8 Flash | mini-SWE-agent | 18.2% ± 3.4% | 17.2B | $1,800 |
-| 38 | GPT-5.6 Luna | Codex | 17.6% ± 2.9% | 11.6B | $300 |
-| 39 | MiMo V2.6 Flash | mini-swe-agent | 16.1% ± 3.4% | 9.9B | $200 |
-| 40 | GPT-6 Luna | Codex | 15.2% ± 2.7% | 3.9B | $100 |
-| 41 | Muse Spark 1.3 | Muse Code | 14.8% ± 3.0% | 9.0B | — |
-| 42 | Inkling Small 2 | mini-swe-agent | 13.0% ± 2.8% | 27.5B | $1,000 |
-| 43 | Gemini 3.7 Flash | mini-SWE-agent | 12.4% ± 2.5% | 11.1B | $1,300 |
-| 43 | Grok 4.5 | Grok Build | 12.4% ± 2.6% | 3.4B | $2,100 |
-| 45 | Sonnet 5 | Claude Code | 12.1% ± 3.0% | 21.6B | $9,600 |
-| 46 | Hy4 Flash | mini-swe-agent | 11.8% ± 2.8% | 4.5B | $0 |
-| 47 | MiniMax M3 | mini-swe-agent | 7.6% ± 2.8% | 16.5B | $1,100 |
-| 48 | DeepSeek V4 Pro 0813 | Claude Code | 6.7% ± 2.5% | 3.8B | $700 |
-| 49 | Beam 1.0 | mini-swe-agent | 6.4% ± 1.7% | 4.1B | $200 |
-| 50 | Gemini 3.1 Pro | Antigravity CLI | 2.7% ± 1.7% | 7.9B | $3,700 |
-| 51 | GPT-5.4 Mini | Codex | 1.8% ± 1.3% | 4.2B | $700 |
-| 52 | Inkling Small | mini-swe-agent | 0.9% ± 0.9% | 0.4B | $0 |
-| 53 | Nemotron 3.5 Super VL | mini-swe-agent | 0.3% ± 0.6% | 3.3B | $200 |
-| 54 | Inkling | mini-swe-agent | 0.0% ± 0.0% | 1.4B | $1,000 |
+| 19 | Qwen4 Max | mini-swe-agent | 45.2% ± 3.5% | 11.6B | $1,300 |
+| 20 | Fable 5 | Claude Code | 44.8% ± 3.8% | 3.8B | $7,300 |
+| 21 | GLM-5.3 | Claude Code | 41.2% ± 3.3% | 8.7B | $2,700 |
+| 22 | Haiku 5.5 | Claude Code | 40.0% ± 3.6% | 12.1B | $1,000 |
+| 23 | Grok 4.7 | Grok Build | 38.8% ± 3.6% | 5.5B | $3,700 |
+| 24 | GPT-5.6 Sol | Codex | 38.5% ± 3.8% | 4.4B | $2,500 |
+| 24 | DeepSeek V4.1 Flash 1017 | Claude Code | 38.5% ± 3.8% | 8.2B | $200 |
+| 26 | Hy4 | Claude Code | 37.9% ± 3.5% | 5.3B | $300 |
+| 27 | GLM-5.3-Flash | Claude Code | 37.0% ± 3.6% | 8.2B | $400 |
+| 28 | Muse Ember | Muse Code | 30.6% ± 3.8% | 8.1B | $200 |
+| 29 | Mistral Large 4 | Claude Code | 27.6% ± 3.9% | 5.8B | $700 |
+| 30 | Qwen3.8-Max-0902 | Claude Code | 27.0% ± 3.9% | 3.0B | $4,600 |
+| 30 | MiMo V2.6 Pro | mini-swe-agent | 27.0% ± 3.6% | 7.8B | $300 |
+| 32 | Opus 4.8 | Claude Code | 23.6% ± 3.6% | 6.4B | $6,500 |
+| 33 | Kimi K3 | Claude Code | 23.0% ± 3.7% | 4.9B | $1,900 |
+| 34 | Ember-1 | mini-swe-agent | 21.8% ± 3.5% | 11.9B | $4,700 |
+| 35 | GPT-5.6 Terra | Codex | 21.5% ± 3.3% | 5.7B | $1,700 |
+| 36 | Grok 4.6 | Grok Build | 19.7% ± 3.1% | 4.0B | $3,600 |
+| 37 | Hy4 Preview | Claude Code | 19.1% ± 3.1% | 6.0B | $700 |
+| 38 | Gemini 3.8 Flash | mini-SWE-agent | 18.2% ± 3.4% | 17.2B | $1,800 |
+| 39 | GPT-5.6 Luna | Codex | 17.6% ± 2.9% | 11.6B | $300 |
+| 40 | MiMo V2.6 Flash | mini-swe-agent | 16.1% ± 3.4% | 9.9B | $200 |
+| 41 | GPT-6 Luna | Codex | 15.2% ± 2.7% | 3.9B | $100 |
+| 42 | Muse Spark 1.3 | Muse Code | 14.8% ± 3.0% | 9.0B | — |
+| 43 | Inkling Small 2 | mini-swe-agent | 13.0% ± 2.8% | 27.5B | $1,000 |
+| 44 | Gemini 3.7 Flash | mini-SWE-agent | 12.4% ± 2.5% | 11.1B | $1,300 |
+| 44 | Grok 4.5 | Grok Build | 12.4% ± 2.6% | 3.4B | $2,100 |
+| 46 | Sonnet 5 | Claude Code | 12.1% ± 3.0% | 21.6B | $9,600 |
+| 47 | Hy4 Flash | mini-swe-agent | 11.8% ± 2.8% | 4.5B | $0 |
+| 48 | MiniMax M3 | mini-swe-agent | 7.6% ± 2.8% | 16.5B | $1,100 |
+| 49 | DeepSeek V4 Pro 0813 | Claude Code | 6.7% ± 2.5% | 3.8B | $700 |
+| 50 | Beam 1.0 | mini-swe-agent | 6.4% ± 1.7% | 4.1B | $200 |
+| 51 | Gemini 3.1 Pro | Antigravity CLI | 2.7% ± 1.7% | 7.9B | $3,700 |
+| 52 | GPT-5.4 Mini | Codex | 1.8% ± 1.3% | 4.2B | $700 |
+| 53 | Inkling Small | mini-swe-agent | 0.9% ± 0.9% | 0.4B | $0 |
+| 54 | Nemotron 3.5 Super VL | mini-swe-agent | 0.3% ± 0.6% | 3.3B | $200 |
+| 55 | Inkling | mini-swe-agent | 0.0% ± 0.0% | 1.4B | $1,000 |
 
 ## Bug Hunt Bench matched runs
 
-Owner-published runs at commit `3be9acdb221b8127e181fa20f0c5a87647d7550e`; the record is the owner's largest-sample mean for the exact model and effort, and the leaf (owner decisions O163 and O170) is its planted bugs fixed (of 105, the board's own score) plus the genuine unplanted bugs it fixed, as a percentage of the live board's largest planted plus largest unplanted counts over every run, recomputed at every release, with the harness that result was run on (E206). No ranked configuration has Bug Hunt results on two harnesses at the same effort (E224).
+Owner-published runs at commit `d13ba73c108df1183a120223249d247a200639d3`; the record is the owner's largest-sample mean for the exact model and effort, and the leaf (owner decisions O163 and O170) is its planted bugs fixed (of 105, the board's own score) plus the genuine unplanted bugs it fixed, as a percentage of the live board's largest planted plus largest unplanted counts over every run, recomputed at every release, with the harness that result was run on (E206). No ranked configuration has Bug Hunt results on two harnesses at the same effort (E224).
 
 | Model | Evaluated model | Planted bugs fixed of 105 | Unplanted bugs fixed | Leaf (sum, O163) | Runs | Effort | Harness |
 |---|---|---:|---:|---:|---:|---|---|
@@ -827,29 +663,16 @@ Owner-published runs at commit `3be9acdb221b8127e181fa20f0c5a87647d7550e`; the r
 | Claude Fable 5.2 (xhigh) | Fable 5.2 (xhigh effort) - mean of 3 | 49.0 | 16.7 | 65.7 | 3 | xhigh | Claude Code |
 | Claude Fable 5.2 (max) | Fable 5.2 (max effort) - mean of 3 | 58.0 | 24.7 | 82.7 | 3 | max | Claude Code |
 | Claude Fable 5.2 (high) | Fable 5.2 (high effort) - mean of 2 | 43.0 | 16.5 | 59.5 | 2 | high | Claude Code |
-| Gemini 4 Neon (xhigh) | Gemini 4 Neon (xhigh effort, Antigravity CLI 1.5.16) - mean of 3 | 61.0 | 42.0 | 103.0 | 3 | xhigh | Antigravity CLI |
+| Gemini 4 Neon (xhigh) | Gemini 4 Neon (xhigh effort, Antigravity CLI 1.5.20) - mean of 5 | 60.4 | 48.6 | 109.0 | 5 | xhigh | Antigravity CLI |
 | Gemini 4 Carbon | Gemini 4 Carbon (high effort, Antigravity CLI) - mean of 3 | 57.3 | 25.0 | 82.3 | 3 | high | Antigravity CLI |
-| Gemini 4 Neon (high) | Gemini 4 Neon (high effort, Antigravity CLI 1.5.16) - mean of 3 | 56.0 | 36.3 | 92.3 | 3 | high | Antigravity CLI |
-| Claude Opus 5.5 (max) | Opus 5.5 (max effort) - mean of 3 | 41.7 | 9.0 | 50.7 | 3 | max | Claude Code |
+| Gemini 4 Neon (high) | Gemini 4 Neon (high effort, Antigravity CLI 1.5.20) - mean of 5 | 57.6 | 43.2 | 100.8 | 5 | high | Antigravity CLI |
+| Claude Opus 5.5 | Opus 5.5 (max effort) - mean of 3 | 41.7 | 9.0 | 50.7 | 3 | max | Claude Code |
 | GPT-6.2 Astra (medium) | GPT-6.2 Astra (medium effort) - mean of 3 | 50.3 | 62.7 | 113.0 | 3 | medium | Codex CLI |
-| Gemini 4 Neon (medium) | Gemini 4 Neon (medium effort, Antigravity CLI 1.5.16) - mean of 3 | 48.3 | 20.7 | 69.0 | 3 | medium | Antigravity CLI |
+| Gemini 4 Neon (medium) | Gemini 4 Neon (medium effort, Antigravity CLI 1.5.20) - mean of 3 | 44.0 | 24.3 | 68.3 | 3 | medium | Antigravity CLI |
 | GPT-6.1 Sol (max) | GPT-6.1 Sol (max effort) - mean of 3 | 44.3 | 65.3 | 109.6 | 3 | max | Codex CLI |
 | GPT-6.1 Terra (xhigh) | GPT-6.1 Terra (xhigh effort) - mean of 3 | 11.3 | 17.0 | 28.3 | 3 | xhigh | Codex CLI |
 | Claude Haiku 5.5 (xhigh) | Haiku 5.5 (xhigh effort) - mean of 3 | 18.3 | 6.7 | 25.0 | 3 | xhigh | Claude Code |
 | GPT-6 Luna (xhigh) | GPT-6 Luna (xhigh effort) | 14.0 | 12.0 | 26.0 | 1 | xhigh | Codex CLI |
-| GPT-6.1 Terra (low) | GPT-6.1 Terra (low effort) - mean of 3 | 6.0 | 5.0 | 11.0 | 3 | low | Codex CLI |
-| Claude Haiku 5.5 (high) | Haiku 5.5 (high effort) - mean of 2 | 16.0 | 4.0 | 20.0 | 2 | high | Claude Code |
-| GPT-6.1 Sol (high) | GPT-6.1 Sol (high effort) - mean of 2 | 36.5 | 40.0 | 76.5 | 2 | high | Codex CLI |
-| GPT-6.1 Sol (xhigh) | GPT-6.1 Sol (xhigh effort) - mean of 3 | 42.7 | 56.7 | 99.4 | 3 | xhigh | Codex CLI |
-| GPT-6 Astra (high) | GPT-6 Astra (high effort) | 35.0 | 40.0 | 75.0 | 1 | high | Codex CLI |
-| GPT-6 Astra (xhigh) | GPT-6 Astra (xhigh effort) | 43.0 | 53.0 | 96.0 | 1 | xhigh | Codex CLI |
-| Claude Opus 5.5 (xhigh) | Opus 5.5 (xhigh effort) - mean of 3 | 36.0 | 13.3 | 49.3 | 3 | xhigh | Claude Code |
-| GPT-6 Luna (max) | GPT-6 Luna (max effort) - mean of 3 | 18.3 | 22.7 | 41.0 | 3 | max | Codex CLI |
-| GPT-6.1 Sol (low) | GPT-6.1 Sol (low effort) - mean of 2 | 22.5 | 24.0 | 46.5 | 2 | low | Codex CLI |
-| GPT-6.1 Terra (max) | GPT-6.1 Terra (max effort) - mean of 3 | 40.7 | 48.0 | 88.7 | 3 | max | Codex CLI |
-| Claude Opus 5.5 (high) | Opus 5.5 (high effort) - mean of 3 | 31.7 | 10.7 | 42.4 | 3 | high | Claude Code |
-| GPT-6 Astra (max) | GPT-6 Astra (max effort) - mean of 3 | 45.0 | 55.0 | 100.0 | 3 | max | Codex CLI |
-| Claude Sonnet 5.5 | Sonnet 5.5 (max effort) - mean of 3 | 51.3 | 26.3 | 77.6 | 3 | max | Claude Code |
 
 ## Plan routes
 
@@ -858,70 +681,70 @@ Route evidence as of 2026-11-26. Full allocation regimes, workloads and notes ar
 | Plan | Eligible configurations | Monthly fee | Value Multiple | Evidence | Source model | Source date | Source |
 |---|---|---:|---:|---|---|---|---|
 | ChatGPT Plus $20 · GPT-6.1 Sol | GPT-6.1 Sol (max) | $20.00 | 10.55× | Controlled account measurement / workload projection | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Plus $20 · GPT-6 Astra | GPT-6 Astra (max) | $20.00 | 8.1× | Controlled account measurement / workload projection | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Plus $20 · GPT-6 Astra | gpt-6-astra | $20.00 | 8.1× | Controlled account measurement / workload projection | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Plus $20 · common GPT assumption | gpt-5.6-sol | $20.00 | 8.1× | Provisional assumption | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Plus $20 · common GPT assumption | gpt-5.6-luna | $20.00 | 8.1× | Provisional assumption | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Plus $20 · common GPT assumption | gpt-5.5 | $20.00 | 8.1× | Provisional assumption | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Plus $20 · common GPT assumption | gpt-6-sol | $20.00 | 8.1× | Provisional assumption | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Plus $20 · common GPT assumption | GPT-6 Luna (max) | $20.00 | 8.1× | Provisional assumption | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Plus $20 · same-model measurement, another effort (O88, O90) | GPT-6.1 Sol (xhigh) | $20.00 | 10.55× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Plus $20 · same-model measurement, another effort (O88, O90) | GPT-6.1 Sol (high) | $20.00 | 10.55× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Plus $20 · common GPT assumption | gpt-6-luna | $20.00 | 8.1× | Provisional assumption | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Plus $20 · same-model measurement, another effort (O88, O90) | gpt-6.1-sol-xhigh | $20.00 | 10.55× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Plus $20 · same-model measurement, another effort (O88, O90) | gpt-6.1-sol-high | $20.00 | 10.55× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Plus $20 · same-model measurement, another effort (O88, O90) | GPT-6.1 Sol (medium) | $20.00 | 10.55× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Plus $20 · same-model measurement, another effort (O88, O90) | GPT-6.1 Sol (low) | $20.00 | 10.55× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Plus $20 · same-model measurement, another effort (O88, O90) | gpt-6.1-sol-low | $20.00 | 10.55× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 100 $100 · GPT-6.1 Sol | GPT-6.1 Sol (max) | $100.00 | 10.55× | Controlled account measurement / workload projection | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 100 $100 · GPT-6 Astra | GPT-6 Astra (max) | $100.00 | 13.22× | Controlled account measurement / workload projection | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 100 $100 · GPT-6 Astra | gpt-6-astra | $100.00 | 13.22× | Controlled account measurement / workload projection | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 100 $100 · common GPT assumption | gpt-5.6-sol | $100.00 | 10.55× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 100 $100 · common GPT assumption | gpt-5.6-luna | $100.00 | 10.55× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 100 $100 · common GPT assumption | gpt-5.5 | $100.00 | 10.55× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 100 $100 · common GPT assumption | gpt-6-sol | $100.00 | 10.55× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 100 $100 · common GPT assumption | GPT-6 Luna (max) | $100.00 | 10.55× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 100 $100 · same-model measurement, another effort (O88, O90) | GPT-6.1 Sol (xhigh) | $100.00 | 10.55× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 100 $100 · same-model measurement, another effort (O88, O90) | GPT-6.1 Sol (high) | $100.00 | 10.55× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 100 $100 · common GPT assumption | gpt-6-luna | $100.00 | 10.55× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 100 $100 · same-model measurement, another effort (O88, O90) | gpt-6.1-sol-xhigh | $100.00 | 10.55× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 100 $100 · same-model measurement, another effort (O88, O90) | gpt-6.1-sol-high | $100.00 | 10.55× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 100 $100 · same-model measurement, another effort (O88, O90) | GPT-6.1 Sol (medium) | $100.00 | 10.55× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 100 $100 · same-model measurement, another effort (O88, O90) | GPT-6.1 Sol (low) | $100.00 | 10.55× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 100 $100 · same-model measurement, another effort (O88, O90) | gpt-6.1-sol-low | $100.00 | 10.55× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 200 $200 · GPT-6.1 Sol | GPT-6.1 Sol (max) | $200.00 | 10.42× | Controlled account measurement / workload projection | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 200 $200 · GPT-6 Astra | GPT-6 Astra (max) | $200.00 | 14.485× | Controlled account measurement / workload projection | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 200 $200 · GPT-6 Astra | gpt-6-astra | $200.00 | 14.485× | Controlled account measurement / workload projection | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 200 $200 · common GPT assumption | gpt-5.6-sol | $200.00 | 10.42× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 200 $200 · common GPT assumption | gpt-5.6-luna | $200.00 | 10.42× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 200 $200 · common GPT assumption | gpt-5.5 | $200.00 | 10.42× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 200 $200 · common GPT assumption | gpt-6-sol | $200.00 | 10.42× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 200 $200 · common GPT assumption | GPT-6 Luna (max) | $200.00 | 10.42× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 200 $200 · same-model measurement, another effort (O88, O90) | GPT-6.1 Sol (xhigh) | $200.00 | 10.42× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 200 $200 · same-model measurement, another effort (O88, O90) | GPT-6.1 Sol (high) | $200.00 | 10.42× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 200 $200 · common GPT assumption | gpt-6-luna | $200.00 | 10.42× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 200 $200 · same-model measurement, another effort (O88, O90) | gpt-6.1-sol-xhigh | $200.00 | 10.42× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 200 $200 · same-model measurement, another effort (O88, O90) | gpt-6.1-sol-high | $200.00 | 10.42× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 200 $200 · same-model measurement, another effort (O88, O90) | GPT-6.1 Sol (medium) | $200.00 | 10.42× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 200 $200 · same-model measurement, another effort (O88, O90) | GPT-6.1 Sol (low) | $200.00 | 10.42× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 200 $200 · same-model measurement, another effort (O88, O90) | gpt-6.1-sol-low | $200.00 | 10.42× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 500 $500 · GPT-6.1 Sol | GPT-6.1 Sol (max) | $500.00 | 10.772× | Controlled account measurement / workload projection | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 500 $500 · GPT-6 Astra | GPT-6 Astra (max) | $500.00 | 13.91× | Controlled account measurement / workload projection | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 500 $500 · GPT-6 Astra | gpt-6-astra | $500.00 | 13.91× | Controlled account measurement / workload projection | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 500 $500 · common GPT assumption | gpt-5.6-sol | $500.00 | 10.772× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 500 $500 · common GPT assumption | gpt-5.6-luna | $500.00 | 10.772× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 500 $500 · common GPT assumption | gpt-5.5 | $500.00 | 10.772× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 500 $500 · common GPT assumption | gpt-6-sol | $500.00 | 10.772× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 500 $500 · common GPT assumption | GPT-6 Luna (max) | $500.00 | 10.772× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 500 $500 · same-model measurement, another effort (O88, O90) | GPT-6.1 Sol (xhigh) | $500.00 | 10.772× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 500 $500 · same-model measurement, another effort (O88, O90) | GPT-6.1 Sol (high) | $500.00 | 10.772× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 500 $500 · common GPT assumption | gpt-6-luna | $500.00 | 10.772× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 500 $500 · same-model measurement, another effort (O88, O90) | gpt-6.1-sol-xhigh | $500.00 | 10.772× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 500 $500 · same-model measurement, another effort (O88, O90) | gpt-6.1-sol-high | $500.00 | 10.772× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 500 $500 · same-model measurement, another effort (O88, O90) | GPT-6.1 Sol (medium) | $500.00 | 10.772× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 500 $500 · same-model measurement, another effort (O88, O90) | GPT-6.1 Sol (low) | $500.00 | 10.772× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| Claude Pro $20 · Opus 5.5 | Claude Opus 5.5 (max) | $20.00 | 58.9× | Controlled account measurement / workload projection | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| Claude Max $100 · Opus 5.5 | Claude Opus 5.5 (max) | $100.00 | 57.25× | Controlled account measurement / workload projection | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| Claude Max $200 · Opus 5.5 | Claude Opus 5.5 (max) | $200.00 | 58.63× | Controlled account measurement / workload projection | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 500 $500 · same-model measurement, another effort (O88, O90) | gpt-6.1-sol-low | $500.00 | 10.772× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| Claude Pro $20 · Opus 5.5 | Claude Opus 5.5 | $20.00 | 58.9× | Controlled account measurement / workload projection | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| Claude Max $100 · Opus 5.5 | Claude Opus 5.5 | $100.00 | 57.25× | Controlled account measurement / workload projection | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| Claude Max $200 · Opus 5.5 | Claude Opus 5.5 | $200.00 | 58.63× | Controlled account measurement / workload projection | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Max $100 · Fable 5.1 | claude-fable-5-1 | $100.00 | 12.73× | Controlled account measurement / workload projection | Fable 5.1 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Max $200 · Fable 5.1 | claude-fable-5-1 | $200.00 | 12.425× | Controlled account measurement / workload projection | Fable 5.1 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | MiMo Token Plan Lite $6 · quota ceiling (provider-derived) | mimo-v2-6-pro | $6.00 | 0.984× | Provider quota ceiling (owner decision O46; not a measurement) | — | 2026-10-21 | [Source](https://mimo.mi.com/docs/en-US/price/token-plan) |
 | MiMo Token Plan Standard $16 · quota ceiling (provider-derived) | mimo-v2-6-pro | $16.00 | 0.99× | Provider quota ceiling (owner decision O46; not a measurement) | — | 2026-10-21 | [Source](https://mimo.mi.com/docs/en-US/price/token-plan) |
 | MiMo Token Plan Pro $50 · quota ceiling (provider-derived) | mimo-v2-6-pro | $50.00 | 1.0944× | Provider quota ceiling (owner decision O46; not a measurement) | — | 2026-10-21 | [Source](https://mimo.mi.com/docs/en-US/price/token-plan) |
 | MiMo Token Plan Max $100 · quota ceiling (provider-derived) | mimo-v2-6-pro | $100.00 | 1.1808× | Provider quota ceiling (owner decision O46; not a measurement) | — | 2026-10-21 | [Source](https://mimo.mi.com/docs/en-US/price/token-plan) |
-| MiMo Token Plan Lite $6 · quota ceiling (provider-derived) | MiMo-V2.6-Flash | $6.00 | 0.9567× | Provider quota ceiling (owner decision O46; not a measurement) | — | 2026-10-21 | [Source](https://mimo.mi.com/docs/en-US/price/token-plan) |
-| MiMo Token Plan Standard $16 · quota ceiling (provider-derived) | MiMo-V2.6-Flash | $16.00 | 0.9625× | Provider quota ceiling (owner decision O46; not a measurement) | — | 2026-10-21 | [Source](https://mimo.mi.com/docs/en-US/price/token-plan) |
-| MiMo Token Plan Pro $50 · quota ceiling (provider-derived) | MiMo-V2.6-Flash | $50.00 | 1.064× | Provider quota ceiling (owner decision O46; not a measurement) | — | 2026-10-21 | [Source](https://mimo.mi.com/docs/en-US/price/token-plan) |
-| MiMo Token Plan Max $100 · quota ceiling (provider-derived) | MiMo-V2.6-Flash | $100.00 | 1.148× | Provider quota ceiling (owner decision O46; not a measurement) | — | 2026-10-21 | [Source](https://mimo.mi.com/docs/en-US/price/token-plan) |
+| MiMo Token Plan Lite $6 · quota ceiling (provider-derived) | mimo-v2-6-flash | $6.00 | 0.9567× | Provider quota ceiling (owner decision O46; not a measurement) | — | 2026-10-21 | [Source](https://mimo.mi.com/docs/en-US/price/token-plan) |
+| MiMo Token Plan Standard $16 · quota ceiling (provider-derived) | mimo-v2-6-flash | $16.00 | 0.9625× | Provider quota ceiling (owner decision O46; not a measurement) | — | 2026-10-21 | [Source](https://mimo.mi.com/docs/en-US/price/token-plan) |
+| MiMo Token Plan Pro $50 · quota ceiling (provider-derived) | mimo-v2-6-flash | $50.00 | 1.064× | Provider quota ceiling (owner decision O46; not a measurement) | — | 2026-10-21 | [Source](https://mimo.mi.com/docs/en-US/price/token-plan) |
+| MiMo Token Plan Max $100 · quota ceiling (provider-derived) | mimo-v2-6-flash | $100.00 | 1.148× | Provider quota ceiling (owner decision O46; not a measurement) | — | 2026-10-21 | [Source](https://mimo.mi.com/docs/en-US/price/token-plan) |
 | Claude Pro $20 · common Claude assumption | claude-opus-5 | $20.00 | 58.9× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Pro $20 · common Claude assumption | claude-fable-5 | $20.00 | 58.9× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Pro $20 · common Claude assumption | claude-opus-4.8 | $20.00 | 58.9× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Pro $20 · common Claude assumption | claude-sonnet-5 | $20.00 | 58.9× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Pro $20 · common Claude assumption | Claude Haiku 5.5 (xhigh) | $20.00 | 58.9× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| Claude Pro $20 · common Claude assumption | Claude Sonnet 5.5 | $20.00 | 58.9× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| Claude Pro $20 · common Claude assumption | claude-sonnet-5-5 | $20.00 | 58.9× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Pro $20 · common Claude assumption | claude-haiku-5-5-max | $20.00 | 58.9× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| Claude Pro $20 · common Claude assumption | Claude Haiku 5.5 (high) | $20.00 | 58.9× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| Claude Pro $20 · common Claude assumption | claude-haiku-5-5-high | $20.00 | 58.9× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Pro $20 · common Claude assumption | Claude Haiku 5.5 (medium) | $20.00 | 58.9× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Pro $20 · common Claude assumption | Claude Haiku 5.5 (low) | $20.00 | 58.9× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Pro $20 · common Claude assumption | claude-sonnet-5-5-xhigh | $20.00 | 58.9× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
@@ -933,9 +756,9 @@ Route evidence as of 2026-11-26. Full allocation regimes, workloads and notes ar
 | Claude Max 5x $100 · common Claude assumption | claude-opus-4.8 | $100.00 | 57.25× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Max 5x $100 · common Claude assumption | claude-sonnet-5 | $100.00 | 57.25× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Max 5x $100 · common Claude assumption | Claude Haiku 5.5 (xhigh) | $100.00 | 57.25× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| Claude Max 5x $100 · common Claude assumption | Claude Sonnet 5.5 | $100.00 | 57.25× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| Claude Max 5x $100 · common Claude assumption | claude-sonnet-5-5 | $100.00 | 57.25× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Max 5x $100 · common Claude assumption | claude-haiku-5-5-max | $100.00 | 57.25× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| Claude Max 5x $100 · common Claude assumption | Claude Haiku 5.5 (high) | $100.00 | 57.25× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| Claude Max 5x $100 · common Claude assumption | claude-haiku-5-5-high | $100.00 | 57.25× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Max 5x $100 · common Claude assumption | Claude Haiku 5.5 (medium) | $100.00 | 57.25× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Max 5x $100 · common Claude assumption | Claude Haiku 5.5 (low) | $100.00 | 57.25× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Max 5x $100 · common Claude assumption | claude-sonnet-5-5-xhigh | $100.00 | 57.25× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
@@ -947,21 +770,21 @@ Route evidence as of 2026-11-26. Full allocation regimes, workloads and notes ar
 | Claude Max 20x $200 · common Claude assumption | claude-opus-4.8 | $200.00 | 58.63× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Max 20x $200 · common Claude assumption | claude-sonnet-5 | $200.00 | 58.63× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Max 20x $200 · common Claude assumption | Claude Haiku 5.5 (xhigh) | $200.00 | 58.63× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| Claude Max 20x $200 · common Claude assumption | Claude Sonnet 5.5 | $200.00 | 58.63× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| Claude Max 20x $200 · common Claude assumption | claude-sonnet-5-5 | $200.00 | 58.63× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Max 20x $200 · common Claude assumption | claude-haiku-5-5-max | $200.00 | 58.63× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| Claude Max 20x $200 · common Claude assumption | Claude Haiku 5.5 (high) | $200.00 | 58.63× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| Claude Max 20x $200 · common Claude assumption | claude-haiku-5-5-high | $200.00 | 58.63× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Max 20x $200 · common Claude assumption | Claude Haiku 5.5 (medium) | $200.00 | 58.63× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Max 20x $200 · common Claude assumption | Claude Haiku 5.5 (low) | $200.00 | 58.63× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Max 20x $200 · common Claude assumption | claude-sonnet-5-5-xhigh | $200.00 | 58.63× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Max 20x $200 · common Claude assumption | claude-sonnet-5-5-high | $200.00 | 58.63× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Max 20x $200 · common Claude assumption | claude-sonnet-5-5-medium | $200.00 | 58.63× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Max 20x $200 · common Claude assumption | claude-sonnet-5-5-low | $200.00 | 58.63× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| Claude Pro $20 · same-model measurement, another effort (O88, O90) | Claude Opus 5.5 (high) | $20.00 | 58.9× | Same-model measurement from another effort (owner decisions O88, O90) | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| Claude Max 5x $100 · same-model measurement, another effort (O88, O90) | Claude Opus 5.5 (high) | $100.00 | 57.25× | Same-model measurement from another effort (owner decisions O88, O90) | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| Claude Max 20x $200 · same-model measurement, another effort (O88, O90) | Claude Opus 5.5 (high) | $200.00 | 58.63× | Same-model measurement from another effort (owner decisions O88, O90) | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| Claude Pro $20 · same-model measurement, another effort (O88, O90) | Claude Opus 5.5 (xhigh) | $20.00 | 58.9× | Same-model measurement from another effort (owner decisions O88, O90) | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| Claude Max 5x $100 · same-model measurement, another effort (O88, O90) | Claude Opus 5.5 (xhigh) | $100.00 | 57.25× | Same-model measurement from another effort (owner decisions O88, O90) | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| Claude Max 20x $200 · same-model measurement, another effort (O88, O90) | Claude Opus 5.5 (xhigh) | $200.00 | 58.63× | Same-model measurement from another effort (owner decisions O88, O90) | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| Claude Pro $20 · same-model measurement, another effort (O88, O90) | claude-opus-5-5-high | $20.00 | 58.9× | Same-model measurement from another effort (owner decisions O88, O90) | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| Claude Max 5x $100 · same-model measurement, another effort (O88, O90) | claude-opus-5-5-high | $100.00 | 57.25× | Same-model measurement from another effort (owner decisions O88, O90) | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| Claude Max 20x $200 · same-model measurement, another effort (O88, O90) | claude-opus-5-5-high | $200.00 | 58.63× | Same-model measurement from another effort (owner decisions O88, O90) | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| Claude Pro $20 · same-model measurement, another effort (O88, O90) | claude-opus-5-5-xhigh | $20.00 | 58.9× | Same-model measurement from another effort (owner decisions O88, O90) | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| Claude Max 5x $100 · same-model measurement, another effort (O88, O90) | claude-opus-5-5-xhigh | $100.00 | 57.25× | Same-model measurement from another effort (owner decisions O88, O90) | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| Claude Max 20x $200 · same-model measurement, another effort (O88, O90) | claude-opus-5-5-xhigh | $200.00 | 58.63× | Same-model measurement from another effort (owner decisions O88, O90) | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Pro $20 · same-model measurement, another effort (O88, O90) | claude-opus-5-5-medium | $20.00 | 58.9× | Same-model measurement from another effort (owner decisions O88, O90) | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Max 5x $100 · same-model measurement, another effort (O88, O90) | claude-opus-5-5-medium | $100.00 | 57.25× | Same-model measurement from another effort (owner decisions O88, O90) | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Max 20x $200 · same-model measurement, another effort (O88, O90) | claude-opus-5-5-medium | $200.00 | 58.63× | Same-model measurement from another effort (owner decisions O88, O90) | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
@@ -977,10 +800,10 @@ Route evidence as of 2026-11-26. Full allocation regimes, workloads and notes ar
 | ChatGPT Pro 100 $100 · common GPT assumption | GPT-6 Luna (high) | $100.00 | 10.55× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 200 $200 · common GPT assumption | GPT-6 Luna (high) | $200.00 | 10.42× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 500 $500 · common GPT assumption | GPT-6 Luna (high) | $500.00 | 10.772× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Plus $20 · common GPT assumption | GPT-6.1 Terra (low) | $20.00 | 8.1× | Provisional assumption | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 100 $100 · common GPT assumption | GPT-6.1 Terra (low) | $100.00 | 10.55× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 200 $200 · common GPT assumption | GPT-6.1 Terra (low) | $200.00 | 10.42× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 500 $500 · common GPT assumption | GPT-6.1 Terra (low) | $500.00 | 10.772× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Plus $20 · common GPT assumption | gpt-6.1-terra-low | $20.00 | 8.1× | Provisional assumption | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 100 $100 · common GPT assumption | gpt-6.1-terra-low | $100.00 | 10.55× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 200 $200 · common GPT assumption | gpt-6.1-terra-low | $200.00 | 10.42× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 500 $500 · common GPT assumption | gpt-6.1-terra-low | $500.00 | 10.772× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Plus $20 · common GPT assumption | GPT-6.1 Terra (medium) | $20.00 | 8.1× | Provisional assumption | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 100 $100 · common GPT assumption | GPT-6.1 Terra (medium) | $100.00 | 10.55× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 200 $200 · common GPT assumption | GPT-6.1 Terra (medium) | $200.00 | 10.42× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
@@ -993,22 +816,22 @@ Route evidence as of 2026-11-26. Full allocation regimes, workloads and notes ar
 | ChatGPT Pro 100 $100 · common GPT assumption | GPT-6.1 Terra (xhigh) | $100.00 | 10.55× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 200 $200 · common GPT assumption | GPT-6.1 Terra (xhigh) | $200.00 | 10.42× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 500 $500 · common GPT assumption | GPT-6.1 Terra (xhigh) | $500.00 | 10.772× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Plus $20 · common GPT assumption | GPT-6.1 Terra (max) | $20.00 | 8.1× | Provisional assumption | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 100 $100 · common GPT assumption | GPT-6.1 Terra (max) | $100.00 | 10.55× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 200 $200 · common GPT assumption | GPT-6.1 Terra (max) | $200.00 | 10.42× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 500 $500 · common GPT assumption | GPT-6.1 Terra (max) | $500.00 | 10.772× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Plus $20 · common GPT assumption | gpt-6.1-terra | $20.00 | 8.1× | Provisional assumption | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 100 $100 · common GPT assumption | gpt-6.1-terra | $100.00 | 10.55× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 200 $200 · common GPT assumption | gpt-6.1-terra | $200.00 | 10.42× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 500 $500 · common GPT assumption | gpt-6.1-terra | $500.00 | 10.772× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Plus $20 · common GPT assumption | GPT-6 Luna (xhigh) | $20.00 | 8.1× | Provisional assumption | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 100 $100 · common GPT assumption | GPT-6 Luna (xhigh) | $100.00 | 10.55× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 200 $200 · common GPT assumption | GPT-6 Luna (xhigh) | $200.00 | 10.42× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 500 $500 · common GPT assumption | GPT-6 Luna (xhigh) | $500.00 | 10.772× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Plus $20 · same-model measurement, another effort (O88, O90) | GPT-6 Astra (high) | $20.00 | 8.1× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 100 $100 · same-model measurement, another effort (O88, O90) | GPT-6 Astra (high) | $100.00 | 13.22× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 200 $200 · same-model measurement, another effort (O88, O90) | GPT-6 Astra (high) | $200.00 | 14.485× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 500 $500 · same-model measurement, another effort (O88, O90) | GPT-6 Astra (high) | $500.00 | 13.91× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Plus $20 · same-model measurement, another effort (O88, O90) | GPT-6 Astra (xhigh) | $20.00 | 8.1× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 100 $100 · same-model measurement, another effort (O88, O90) | GPT-6 Astra (xhigh) | $100.00 | 13.22× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 200 $200 · same-model measurement, another effort (O88, O90) | GPT-6 Astra (xhigh) | $200.00 | 14.485× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| ChatGPT Pro 500 $500 · same-model measurement, another effort (O88, O90) | GPT-6 Astra (xhigh) | $500.00 | 13.91× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Plus $20 · same-model measurement, another effort (O88, O90) | gpt-6-astra-high | $20.00 | 8.1× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 100 $100 · same-model measurement, another effort (O88, O90) | gpt-6-astra-high | $100.00 | 13.22× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 200 $200 · same-model measurement, another effort (O88, O90) | gpt-6-astra-high | $200.00 | 14.485× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 500 $500 · same-model measurement, another effort (O88, O90) | gpt-6-astra-high | $500.00 | 13.91× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Plus $20 · same-model measurement, another effort (O88, O90) | gpt-6-astra-xhigh | $20.00 | 8.1× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 100 $100 · same-model measurement, another effort (O88, O90) | gpt-6-astra-xhigh | $100.00 | 13.22× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 200 $200 · same-model measurement, another effort (O88, O90) | gpt-6-astra-xhigh | $200.00 | 14.485× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Pro 500 $500 · same-model measurement, another effort (O88, O90) | gpt-6-astra-xhigh | $500.00 | 13.91× | Same-model measurement from another effort (owner decisions O88, O90) | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Plus $20 · common GPT assumption | gpt-5.6-luna-low | $20.00 | 8.1× | Provisional assumption | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 100 $100 · common GPT assumption | gpt-5.6-luna-low | $100.00 | 10.55× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 200 $200 · common GPT assumption | gpt-5.6-luna-low | $200.00 | 10.42× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
@@ -1016,11 +839,11 @@ Route evidence as of 2026-11-26. Full allocation regimes, workloads and notes ar
 | OpenCode Go $10 · DeepSeek V4.1 Flash · published dollar limit ($100 a month) | deepseek-v4-1-flash-1017 | $10.00 | 10× | Published dollar limit (owner decisions O198 and O203; the plan's terms, read after the release cutoff, not a measurement) | — | 2026-11-11 | [Source](https://opencode.ai/docs/console/go/) |
 | OpenCode Go $10 · Gemini 4 Argon · published dollar limit ($30 a month) | gemini-4-argon | $10.00 | 3× | Published dollar limit (owner decisions O198 and O203; the plan's terms, read after the release cutoff, not a measurement) | — | 2026-11-11 | [Source](https://opencode.ai/docs/console/go/) |
 | OpenCode Go $10 · Claude Haiku 5.5 (xhigh) · published dollar limit ($15 a month) | Claude Haiku 5.5 (xhigh) | $10.00 | 1.5× | Published dollar limit (owner decisions O198 and O203; the plan's terms, read after the release cutoff, not a measurement) | — | 2026-11-11 | [Source](https://opencode.ai/docs/console/go/) |
-| OpenCode Go $10 · Claude Haiku 5.5 (high) · published dollar limit ($15 a month) | Claude Haiku 5.5 (high) | $10.00 | 1.5× | Published dollar limit (owner decisions O198 and O203; the plan's terms, read after the release cutoff, not a measurement) | — | 2026-11-11 | [Source](https://opencode.ai/docs/console/go/) |
+| OpenCode Go $10 · Claude Haiku 5.5 (high) · published dollar limit ($15 a month) | claude-haiku-5-5-high | $10.00 | 1.5× | Published dollar limit (owner decisions O198 and O203; the plan's terms, read after the release cutoff, not a measurement) | — | 2026-11-11 | [Source](https://opencode.ai/docs/console/go/) |
 | OpenCode Go $10 · Claude Haiku 5.5 (low) · published dollar limit ($15 a month) | Claude Haiku 5.5 (low) | $10.00 | 1.5× | Published dollar limit (owner decisions O198 and O203; the plan's terms, read after the release cutoff, not a measurement) | — | 2026-11-11 | [Source](https://opencode.ai/docs/console/go/) |
 | OpenCode Go $10 · Claude Haiku 5.5 (max) · published dollar limit ($15 a month) | claude-haiku-5-5-max | $10.00 | 1.5× | Published dollar limit (owner decisions O198 and O203; the plan's terms, read after the release cutoff, not a measurement) | — | 2026-11-11 | [Source](https://opencode.ai/docs/console/go/) |
 | OpenCode Go $10 · Claude Haiku 5.5 (medium) · published dollar limit ($15 a month) | Claude Haiku 5.5 (medium) | $10.00 | 1.5× | Published dollar limit (owner decisions O198 and O203; the plan's terms, read after the release cutoff, not a measurement) | — | 2026-11-11 | [Source](https://opencode.ai/docs/console/go/) |
-| OpenCode Go $10 · GPT-6 Luna (max) · published dollar limit ($15 a month) | GPT-6 Luna (max) | $10.00 | 1.5× | Published dollar limit (owner decisions O198 and O203; the plan's terms, read after the release cutoff, not a measurement) | — | 2026-11-11 | [Source](https://opencode.ai/docs/console/go/) |
+| OpenCode Go $10 · GPT-6 Luna (max) · published dollar limit ($15 a month) | gpt-6-luna | $10.00 | 1.5× | Published dollar limit (owner decisions O198 and O203; the plan's terms, read after the release cutoff, not a measurement) | — | 2026-11-11 | [Source](https://opencode.ai/docs/console/go/) |
 | OpenCode Go $10 · GPT-6 Luna (high) · published dollar limit ($15 a month) | GPT-6 Luna (high) | $10.00 | 1.5× | Published dollar limit (owner decisions O198 and O203; the plan's terms, read after the release cutoff, not a measurement) | — | 2026-11-11 | [Source](https://opencode.ai/docs/console/go/) |
 | OpenCode Go $10 · GPT-6 Luna (low) · published dollar limit ($15 a month) | GPT-6 Luna (low) | $10.00 | 1.5× | Published dollar limit (owner decisions O198 and O203; the plan's terms, read after the release cutoff, not a measurement) | — | 2026-11-11 | [Source](https://opencode.ai/docs/console/go/) |
 | OpenCode Go $10 · GPT-6 Luna (medium) · published dollar limit ($15 a month) | GPT-6 Luna (medium) | $10.00 | 1.5× | Published dollar limit (owner decisions O198 and O203; the plan's terms, read after the release cutoff, not a measurement) | — | 2026-11-11 | [Source](https://opencode.ai/docs/console/go/) |
@@ -1033,7 +856,7 @@ Route evidence as of 2026-11-26. Full allocation regimes, workloads and notes ar
 | Claude Max 20x $200 · common Claude assumption | Claude Fable 5.2 (max) | $200.00 | 58.63× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Max 20x $200 · common Claude assumption | Claude Fable 5.2 (high) | $200.00 | 58.63× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | Claude Max 20x $200 · common Claude assumption | Claude Fable 5.2 (xhigh) | $200.00 | 58.63× | Provisional assumption | Opus 5.5 | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
-| Claude Max $200 · Opus 5.5 · two end-user reports (O218) | Claude Opus 5.5 (max) | $200.00 | 54.21× | end user report | — | 2026-11-16 | [Source](https://www.reddit.com/r/ClaudeCode/comments/1xy4zwk/) |
+| Claude Max $200 · Opus 5.5 · two end-user reports (O218) | Claude Opus 5.5 | $200.00 | 54.21× | end user report | — | 2026-11-16 | [Source](https://www.reddit.com/r/ClaudeCode/comments/1xy4zwk/) |
 | ChatGPT Plus $20 · common GPT assumption | GPT-6.2 Sol (low) | $20.00 | 8.1× | Provisional assumption | GPT-6 Astra | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 100 $100 · common GPT assumption | GPT-6.2 Sol (low) | $100.00 | 10.55× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 200 $200 · common GPT assumption | GPT-6.2 Sol (low) | $200.00 | 10.42× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
@@ -1070,6 +893,9 @@ Route evidence as of 2026-11-26. Full allocation regimes, workloads and notes ar
 | ChatGPT Pro 100 $100 · common GPT assumption | GPT-6.2 Astra (max) | $100.00 | 10.55× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 200 $200 · common GPT assumption | GPT-6.2 Astra (max) | $200.00 | 10.42× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
 | ChatGPT Pro 500 $500 · common GPT assumption | GPT-6.2 Astra (max) | $500.00 | 10.772× | Provisional assumption | GPT-6.1 Sol | 2026-10-06 | [Source](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) |
+| ChatGPT Plus $20 · GPT-6.2 Sol · two end-user reports (O223, O218 precedent) | GPT-6.2 Sol (max), GPT-6.2 Sol (high), GPT-6.2 Sol (low), GPT-6.2 Sol (medium), GPT-6.2 Sol (xhigh) | $20.00 | 11.72× | end user report | — | 2026-11-27 | [Source](https://www.reddit.com/r/codex/comments/1y753sp/) |
+| ChatGPT Plus $20 · GPT-6.2 Astra · two end-user reports (O223, O218 precedent) | GPT-6.2 Astra (max), GPT-6.2 Astra (high), GPT-6.2 Astra (medium), GPT-6.2 Astra (xhigh) | $20.00 | 8.19× | end user report | — | 2026-11-29 | [Source](https://www.reddit.com/r/codex/comments/1y8h9ix/) |
+| Google AI Pro $19.99 · Gemini 4 Neon · two end-user reports (O223, O218 precedent) | Gemini 4 Neon (xhigh), Gemini 4 Neon (high), Gemini 4 Neon (medium) | $19.99 | 27.93× | end user report | — | 2026-11-30 | [Source](https://aicodingdaily.com/subscription-usage) |
 
 ### Plan amounts and their lineage
 
@@ -1078,48 +904,45 @@ Each routed row's amount with what it measures, how it was derived and which obj
 | Configuration | Amount (USD per fee period) | Measures | Derivation | Workload | Cash object | Measurement object |
 |---|---:|---|---|---|---|---|
 | GPT-6.2 Astra (max) | $5,386 | assumed consumption | authorised assumption: the donor's multiple times this route's cash | the route's measurement workload | chatgpt-pro500-gpt-6.2-astra-common-gpt-assumption:month cash | chatgpt-pro500-gpt-6.2-astra-common-gpt-assumption |
-| GPT-6.2 Sol (max) | $5,386 | assumed consumption | authorised assumption: the donor's multiple times this route's cash | the route's measurement workload | chatgpt-pro500-gpt-6.2-sol-common-gpt-assumption:month cash | chatgpt-pro500-gpt-6.2-sol-common-gpt-assumption |
+| Gemini 4 Neon (xhigh) | $558 | measured-workload consumption | measurement record: its recorded numerator U_obs = M_obs x F_obs (end user api priced usage) | the route's measurement workload | google-ai-pro-gemini-4-neon-user-reports#m1:month cash | google-ai-pro-gemini-4-neon-user-reports#m1 |
+| GPT-6.2 Sol (max) | $234 | measured-workload consumption | measurement record: its recorded numerator U_obs = M_obs x F_obs (end user api priced usage) | the route's measurement workload | chatgpt-plus-gpt-6.2-sol-user-reports#m1:month cash | chatgpt-plus-gpt-6.2-sol-user-reports#m1 |
 | GPT-6.1 Sol (max) | $5,386 | measured-workload capacity | measurement record: its recorded numerator U_obs = M_obs x F_obs (workload capacity projection) | the route's measurement workload | chatgpt-pro500-gpt61sol-semianalysis:month cash | chatgpt-pro500-gpt61sol-semianalysis |
 | Claude Opus 5.5 (max) | $1,178 | measured-workload capacity | measurement record: its recorded numerator U_obs = M_obs x F_obs (workload capacity projection) | the route's measurement workload | claude-pro-opus55-semianalysis:month cash | claude-pro-opus55-semianalysis |
-| GPT-6 Astra (max) | $2,897 | measured-workload capacity | measurement record: its recorded numerator U_obs = M_obs x F_obs (workload capacity projection) | the route's measurement workload | chatgpt-pro200-gpt6astra-semianalysis:month cash | chatgpt-pro200-gpt6astra-semianalysis |
-| Claude Sonnet 5.5 (max) | $1,178 | assumed consumption | authorised assumption: the donor's multiple times this route's cash | the route's measurement workload | claude-pro-claude-sonnet-5-5-common-opus55-assumption:month cash | claude-pro-claude-sonnet-5-5-common-opus55-assumption |
-| GPT-6.1 Terra (max) | $5,386 | assumed consumption | authorised assumption: the donor's multiple times this route's cash | the route's measurement workload | chatgpt-pro500-gpt-6.1-terra-common-gpt-assumption:month cash | chatgpt-pro500-gpt-6.1-terra-common-gpt-assumption |
-| GPT-6 Luna (max) | $5,386 | assumed consumption | authorised assumption: the donor's multiple times this route's cash | the route's measurement workload | chatgpt-pro500-gpt-6-luna-common-gpt-assumption:month cash | chatgpt-pro500-gpt-6-luna-common-gpt-assumption |
 
 ## Evidence bundle
 
-Bundle hash `a7b6cec4e2fdd27e7c43d072e2ec428a7d346371e5b760b490033ca2cfd0e021`: every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages.
+Bundle hash `d6eec976031464a71155b39e7de503ed38511790b21e7e5f15e0f0d15ab11f3f`: every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages.
 
 | Key | Artifact | SHA-256 | Captured | Extractor |
 |---|---|---|---|---|
-| snapshot | `data/aa/aa_v432_snapshot.json` | `2727a938d8c1e6fff241c49954f59354eaf31f854a41a64e5e4963b97eed5f82` | 2026-11-26T02:59:01Z | valuerank.capture_aa |
-| bugHunt | `data/bug_hunt.json` | `29ae7a755efbaa46903a0e173f463485b415f0e311536eb0551be7f2459287c6` | 2026-11-26 | editorial capture of the owner's published results (source commit recorded) |
-| tb4 | `data/tb4.json` | `34fb702147ad22d84904bcfc025f8d3565a71ad2669ae7c3065dc67d047c1b8a` | 2026-11-26T03:11:03.572Z | scripts/scrape-tb4.js, then valuerank.build_tb4 |
-| codingAgents | `data/aa/coding_agents_capture.json` | `cbb2125c7f9873951bd3df701ab953c322eaf1d61bd7354dbd267af4da6793a2` | 2026-11-26T03:00:03Z | valuerank.capture_coding_agents |
-| costCharts | `data/aa/cost_charts_capture.json` | `9eabf83e763820aa30a28abda408c557b95c120bfce34fe276bfbd3583e30ff4` | 2026-11-26T03:00:47.681Z | scripts/capture-aa-cost-charts.js |
-| configurationMap | `data/v3_configuration_map.json` | `33d4fc30f72ff340554750ba413d803775754c05e14b486baf20fa2f75b3d563` | 2026-11-26 | editorial pinning from the research capture |
-| codingAgentsManifest | `data/aa/coding_agents_manifest.json` | `f2bd40f9096ae1e79f033524cbe0feb07dfffb40c044e97a2c62e78515c4b242` | 2026-11-26 | editorial manifest of every AA Coding Agent Index row, reviewed at each capture (O64) |
-| frontierCapture | `data/aa_frontier_capture.json` | `69a062faea329e408166def17d8de4e2404f621a33c100f1d5e889b18935a705` | 2026-11-26T02:18:20Z | browser capture of AA's Intelligence Index vs cost chart from public tooltips (frontier membership, E195; unevaluated cheaper siblings, E201) |
-| roster | `data/aa_mapping.json` | `bbdddb3a6775ccd470c6cceb9c4eceab0f6a6779ca79c58cb95665fbc5f2d8e7` | 2026-11-26T02:18:20Z | editorial roster: every configuration AA plots on its rendered frontier or within 3 Index points of it (O51) |
-| bugHuntScoreboard | `data/bug_hunt_scoreboard.json` | `e319bcaf9437ee330bea87d378d358698737097e7849aae129257aa0f42c8737` | 2026-11-26T03:03:40Z | the owner's combined scoreboard at the pinned commit (O31 roster check) |
-| planRoutes | `data/plan_cost_routes.json` | `be74497f97e8523da2f46a4925ad434d49d214d285ec32c584cf4ada7417f5d9` | 2026-12-02 | editorial Plan evidence registry |
+| snapshot | `data/aa/aa_v432_snapshot.json` | `71306f6a2acb42e00d6441da67781e1fb09d986936e7ba454e2970a3322b6162` | 2026-12-03T04:51:13Z | valuerank.capture_aa |
+| bugHunt | `data/bug_hunt.json` | `4318311539d845218a8bed544f1b25b91f46754deff28f368d3be11b3318b604` | 2026-12-03 | editorial capture of the owner's published results (source commit recorded) |
+| tb4 | `data/tb4.json` | `370f994d30a607f5498ffa5e8589ba434bd2d6f81503cc2224da95928bb37874` | 2026-12-03T04:56:55.354Z | scripts/scrape-tb4.js, then valuerank.build_tb4 |
+| codingAgents | `data/aa/coding_agents_capture.json` | `65d7535e40bba197f16c8f0cdcd17f2d5320b5870cec95942fbf926ba8494190` | 2026-12-03T04:51:33Z | valuerank.capture_coding_agents |
+| costCharts | `data/aa/cost_charts_capture.json` | `affda9c5e7e1fbf0fa51bd57648c3014c02e78afc2113cee3244a731759fdcb0` | 2026-12-03T04:52:40.966Z | scripts/capture-aa-cost-charts.js |
+| configurationMap | `data/v3_configuration_map.json` | `0df7476ca87e44661de7fba9405574ac301df64134d987ddbed920ed743f828c` | 2026-12-03 | editorial pinning from the research capture |
+| codingAgentsManifest | `data/aa/coding_agents_manifest.json` | `99801280c6e25a804b3a8ae18a6cd2e0960693e2e286314378174d51dfe37603` | 2026-12-03 | editorial manifest of every AA Coding Agent Index row, reviewed at each capture (O64) |
+| frontierCapture | `data/aa_frontier_capture.json` | `85fea902ba196ce8e6bbca5e7ee98513549e2e21ca4bbcb4a518044b42429e4a` | 2026-12-03T02:59:02Z | browser capture of AA's Intelligence Index vs cost chart from public tooltips (frontier membership, E195; unevaluated cheaper siblings, E201) |
+| roster | `data/aa_mapping.json` | `3eb9a836aace30df39733cbd7c1a3676b6e16c6b72833c647be6ba4985339c4e` | 2026-12-03T02:59:02Z | editorial roster: every configuration AA plots on its rendered frontier or within 3 Index points of it (O51) |
+| bugHuntScoreboard | `data/bug_hunt_scoreboard.json` | `29469ada173aa45c51c6bded01d69124e104273bbeab51212338fbcb517e8734` | 2026-12-03T04:54:02Z | the owner's combined scoreboard at the pinned commit (O31 roster check) |
+| planRoutes | `data/plan_cost_routes.json` | `83f15a4325aa61fc917dc7036d994bec2bc0ca67f0bab70be32897c6690427a5` | 2026-12-03 | editorial Plan evidence registry |
 | priceRecords | `data/price_records.json` | `0c32e22ffec53a7ad9939927c8016a975c74e8b05d9ee05fe29f920cd1007ae5` | 2026-11-26T13:45:00Z | editorial E141 price-record registry (superseded and promotional tariffs) |
-| leafEvidence | `data/leaf_evidence.json` | `634150d417abddc730c879ef23fe06a47227752dada50d8cae9baccbd78e44f6` | 2026-11-26 | editorial supplementary leaf evidence and the exhaustive-search log (O36) |
-| cognitionFrontierCode | `data/cognition_frontiercode.json` | `b1901aef26f065b3df1eb95508c13f45e87b003f33f46dda9c11526534d2b5a8` | 2026-11-26 | Cognition's FrontierCode leaderboard data (https://cognition.com/data/frontiercode-leaderboard/data.json), captured unchanged (O37) |
-| sweTracks | `data/swe_tracks.json` | `4bce48b8ef0cb9dcd2e198fbd47e7f58b8d22019ce298ac02a977619ce502cae` | 2026-11-26T13:18:00Z | research/2026-10-23-swe-benchmarks/build_swe_tracks.py from the verified coverage captures (O53-O55) |
-| planReports | `data/plan_reports.json` | `184c0c553fcab94f4750472a7fba76d788dec829ba03b68ecc0f9cc3e14fbc90` | 2026-11-26 | editorial table of every O71 user report with the facts E270 needs; the build derives admission from it (O81) |
-| aaPreviousCapture | `data/aa/aa_previous_capture.json` | `e3f458870a662e0c7fff03c35cf0dda9f1c3f6728588ff1c836bd420fa726329` | 2026-11-01T05:57:26Z | valuerank.capture_aa: digest of the model-page capture this one replaced (I60) |
+| leafEvidence | `data/leaf_evidence.json` | `68d671ac6983122a3785d2423164e82aeb354631ec6d1afdd2930ad356f203a5` | 2026-12-03 | editorial supplementary leaf evidence and the exhaustive-search log (O36) |
+| cognitionFrontierCode | `data/cognition_frontiercode.json` | `3cdaa39685b20a177424eab2d4cf300a98d128b0355082e232a67fa3edebdaac` | 2026-12-03 | Cognition's FrontierCode leaderboard data (https://cognition.com/data/frontiercode-leaderboard/data.json), captured unchanged (O37) |
+| sweTracks | `data/swe_tracks.json` | `818b124e448e1f388ab3ac0eaad560bb636f00ce6bdf78ce08dc07859762b558` | 2026-12-03T04:55:23Z | research/2026-10-23-swe-benchmarks/build_swe_tracks.py from the verified coverage captures (O53-O55) |
+| planReports | `data/plan_reports.json` | `edb793c03b55f36ca4b1b6fe2019b806f46a563a29ba455a7223f5dee431ef66` | 2026-11-30 | editorial table of every O71 user report with the facts E270 needs; the build derives admission from it (O81) |
+| aaPreviousCapture | `data/aa/aa_previous_capture.json` | `26c0419faed1ec96b77b8e28b700425f0f5da1a093dcddabd6f0e12963df66d4` | 2026-11-26T02:59:01Z | valuerank.capture_aa: digest of the model-page capture this one replaced (I60) |
 | fallbackPrices | `data/fallback_prices.json` | `3ab915c9d8ad8a357d7dbcc326dd39a2af64e89b5ef312477d68ea3f3cf50ea9` | 2026-11-01T11:59:15Z | editorial capture of the list API prices of AA's named fallback models (O158 sensitivity only) |
 | sourceRereads | `data/source_rereads.json` | `c982efc6c6080bd7b224d5b0e4dd7c92efbd0f6bad9f3630799273b096b4ab95` | 2026-11-26 | editorial record of the O68 re-reads, each 'unchanged' result verified against the re-read file |
-| aaFootnotes | `data/aa/aa_footnote_register.json` | `ccc742e1cca305fa88b80b48d7f46e89392cee8225353f8daa88ec5e174d59a4` | 2026-11-26T02:18:20Z | editorial register of every AA note the captures record (the chart's footnotes, and from O103 the model pages, Coding Agent Index and cost charts), by exact text, each classified once (O100, O103) |
-| anchors | `data/v3_frozen.json` | `12841b1b110bab0ee544f02459f565ccc5ac94cf8af83242c01ecd741d4c24c4` | 2026-11-26 | valuerank.value_v3 freeze |
-| anchors:aicd | `data/v3_frozen_aicd.json` | `2382669d816f09124401dbaf9714aea99ac23ba971080eab14a1bb1ee86fdf3a` | 2026-11-26 | valuerank.value_v3 freeze |
-| anchors:common | `data/v3_frozen_common.json` | `300a6e4301a8d9001c898863b15b0ce8eb268e73101cb46546b3a4ce9bfc6a57` | 2026-11-26 | valuerank.value_v3 freeze |
+| aaFootnotes | `data/aa/aa_footnote_register.json` | `ccc742e1cca305fa88b80b48d7f46e89392cee8225353f8daa88ec5e174d59a4` | 2026-12-03T02:59:02Z | editorial register of every AA note the captures record (the chart's footnotes, and from O103 the model pages, Coding Agent Index and cost charts), by exact text, each classified once (O100, O103) |
+| anchors | `data/v3_frozen.json` | `1f3ab59dd8dd5f45e12d401f197c37205ab165106180e70f70e3e69fd52ff49f` | 2026-12-03 | valuerank.value_v3 freeze |
+| anchors:aicd | `data/v3_frozen_aicd.json` | `5ff77060e2df5b475cfbd07c75865cf0611ac52bda11c702bc49104862875ff8` | 2026-12-03 | valuerank.value_v3 freeze |
+| anchors:common | `data/v3_frozen_common.json` | `222ca009555d09ce1744d66b43ce27aa5e519664179e4aa5008fae4e7122ded5` | 2026-12-03 | valuerank.value_v3 freeze |
 
 
 ## AA intelligence and total-cost comparison
 
-Observed 2026-11-26T02:18:20Z; Artificial Analysis Intelligence Index v5.0. Scope: Complete displayed intelligence versus total evaluation cost Pareto line with all 155 catalog models selected; 136 eligible plotted points, every one read from its public tooltip. This is not ValueRank's composite-quality frontier.. Reconciliation: reconciled. This view compares AA intelligence index with AA total evaluation cost in USD. Primary composite-rank eligibility is shown separately. Membership is AA's directly observed displayed frontier; no frontier is recomputed from these rows. Source selected 155 models, plotted 136 eligible points, and displayed 20 frontier points. Public metric/export gaps are shown explicitly. All 8 distinct frontier model families are required in the main ranking using exact selected configurations; 6 are included. Other effort configurations remain separate comparison entries. 11 plotted configurations from 9 families lie within 3 Index points of the rendered frontier; 8 of those families are in the main ranking, 0 are deferred.
+Observed 2026-12-03T02:59:02Z; Artificial Analysis Intelligence Index v5.0. Scope: Complete displayed intelligence versus total evaluation cost Pareto line with all 161 catalog models selected; 141 eligible plotted points, every one read from its public tooltip. This is not ValueRank's composite-quality frontier.. Reconciliation: reconciled. This view compares AA intelligence index with AA total evaluation cost in USD. Primary composite-rank eligibility is shown separately. Membership is AA's directly observed displayed frontier; no frontier is recomputed from these rows. Source selected 161 models, plotted 141 eligible points, and displayed 20 frontier points. Public metric/export gaps are shown explicitly. All 8 distinct frontier model families are required in the main ranking using exact selected configurations; 6 are included. Other effort configurations remain separate comparison entries. 11 plotted configurations from 9 families lie within 3 Index points of the rendered frontier; 8 of those families are in the main ranking, 0 are deferred.
 
 | Exact AA model | AA ID | Intelligence index | Total evaluation cost (USD) | Observed comparison | Primary rank status | Primary evidence gaps |
 |---|---|---|---|---|---|---|

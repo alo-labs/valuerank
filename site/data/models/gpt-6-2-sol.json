@@ -11,8 +11,8 @@
       "plan": 1
     },
     "overall": {
-      "api": 61.704014457948645,
-      "plan": 68.86350207291673
+      "api": 68.6781975453427,
+      "plan": 65.78062438829883
     },
     "quality": 64.60474148432122,
     "qualityRank": 4,
@@ -42,7 +42,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -60,7 +60,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://livebench.ai/new"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": "gpt-6.2-sol / LiveBench's own, one run per model at its top effort",
       "note": null,
       "grade": "measured"
@@ -78,7 +78,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/automationbench-aa"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -96,7 +96,7 @@
         "name": "Artificial Analysis Terminal-Bench 4.1 run (mini-SWE-agent)",
         "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": "mini-SWE-agent",
       "note": null,
       "grade": "measured"
@@ -114,7 +114,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/omniscience"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -132,7 +132,7 @@
         "name": "Bug Hunt Bench published runs",
         "url": "https://bughunt.productcompass.pm/"
       },
-      "observedAt": "2026-11-25",
+      "observedAt": "2026-12-02",
       "evaluatedVariant": "GPT-6.2 Sol (max effort) - mean of 3 / Codex CLI",
       "note": null,
       "grade": "measured"
@@ -150,7 +150,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/gdp-pdf"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -168,7 +168,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://www.vals.ai/benchmarks/vibe-code"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": "openai/gpt-6.2-sol / OpenHands, the same for every model",
       "note": null,
       "grade": "measured"
@@ -186,7 +186,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/hle-diamond"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -204,7 +204,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/terminal-bench-science"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -222,7 +222,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/critpt-v2"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -230,33 +230,31 @@
   ],
   "cost": {
     "apiUsd": 1179.8095838206784,
-    "planUsd": 109.52558334763074,
+    "planUsd": 100.70510148110847,
     "notRanked": null,
     "route": {
-      "id": "chatgpt-pro500-gpt-6.2-sol-common-gpt-assumption",
-      "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
-      "planFeeUsd": 500,
-      "valueMultiple": 10.772,
-      "grade": "assumption",
-      "assumptionKind": "transfer",
-      "evidenceLabel": "Provisional assumption",
-      "sourceModel": "GPT-6.1 Sol",
-      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-      "sourceDate": "2026-10-06"
+      "id": "chatgpt-plus-gpt-6.2-sol-user-reports",
+      "planLabel": "ChatGPT Plus $20 · GPT-6.2 Sol · two end-user reports (O223, O218 precedent)",
+      "planFeeUsd": 20,
+      "valueMultiple": 11.72,
+      "grade": "estimate",
+      "assumptionKind": null,
+      "evidenceLabel": "end user report",
+      "sourceModel": null,
+      "sourceUrl": "https://www.reddit.com/r/codex/comments/1y753sp/",
+      "sourceDate": "2026-11-27"
     },
     "subset": false,
     "partialComponents": [],
     "workload": "2774ca1a24867d8c",
     "planFlags": [
       "workload-unmatched",
-      "owner-named transfer (assumption)",
-      "possibly-superseded",
-      "measured inside an acknowledged accounting-fault window (O91, O92)",
-      "valuation basis unverified"
+      "valuation basis unverified",
+      "observed-usage multiple; full utilisation not established"
     ],
     "costScore": {
-      "api": 53.00183337883089,
-      "plan": 81.63978383870325
+      "api": 80.89856572840712,
+      "plan": 69.30827310023163
     },
     "components": [
       {
@@ -324,28 +322,46 @@
       }
     ],
     "aaCostCaveat": null,
-    "selectionReason": "larger observed multiple (observed-workload multiple — target-workload ordering not identified)",
+    "selectionReason": "higher evidence grade",
     "planAmount": {
-      "amountKind": "assumed API-equivalent consumption (owner-named transfer)",
-      "amountTarget": "assumed consumption",
-      "amountUsd": 5386.0,
-      "derivation": "authorised assumption: the donor's multiple times this route's cash",
+      "amountKind": "observed eligible consumption (capacity not established)",
+      "amountTarget": "measured-workload consumption",
+      "amountUsd": 234.31,
+      "derivation": "measurement record: its recorded numerator U_obs = M_obs x F_obs (end user api priced usage)",
       "feePeriod": "month",
-      "subscriptionCashUsd": 500,
+      "subscriptionCashUsd": 20,
       "additionalCashUsd": 0.0,
-      "grossCashUsd": 500.0,
+      "grossCashUsd": 20.0,
       "workload": "the route's measurement workload",
-      "measurementObjectId": "chatgpt-pro500-gpt-6.2-sol-common-gpt-assumption",
+      "measurementObjectId": "chatgpt-plus-gpt-6.2-sol-user-reports#m1",
       "capacitySolutionId": null,
-      "cashObjectId": "chatgpt-pro500-gpt-6.2-sol-common-gpt-assumption:month cash",
+      "cashObjectId": "chatgpt-plus-gpt-6.2-sol-user-reports#m1:month cash",
       "purchasePolicyId": "subscription fee for the fee period, no additional cash declared",
-      "capacityStatus": "capacity established on the measurement workload",
+      "capacityStatus": "saturation unverified",
       "valuationStatus": "unverified",
-      "donorRouteId": "chatgpt-pro500-gpt61sol-semianalysis",
-      "interpretationLabel": "assumed API-equivalent consumption (owner-named transfer), API-priced USD per month"
+      "donorRouteId": null,
+      "interpretationLabel": "observed eligible consumption (capacity not established), API-priced USD per month"
     }
   },
   "plans": [
+    {
+      "id": "chatgpt-plus-gpt-6.2-sol-user-reports",
+      "planLabel": "ChatGPT Plus $20 · GPT-6.2 Sol · two end-user reports (O223, O218 precedent)",
+      "planFeeUsd": 20,
+      "valueMultiple": 11.72,
+      "grade": "assumption",
+      "assumptionKind": null,
+      "evidenceLabel": "end user report",
+      "sourceUrl": "https://www.reddit.com/r/codex/comments/1y753sp/",
+      "sourceDate": "2026-11-27",
+      "case": 3,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": 100.6663467423787,
+      "selected": true,
+      "planRank": 1,
+      "planValue": 65.78062438829883
+    },
     {
       "id": "chatgpt-pro500-gpt-6.2-sol-common-gpt-assumption",
       "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -360,9 +376,9 @@
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
       "usdPerRun": 109.52558334763074,
-      "selected": true,
-      "planRank": 1,
-      "planValue": 68.86350207291673
+      "selected": false,
+      "planRank": null,
+      "planValue": null
     },
     {
       "id": "chatgpt-pro100-gpt-6.2-sol-common-gpt-assumption",
@@ -472,8 +488,8 @@
         "kernel": "primary",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.9181,
-        "top3": 0.9987,
+        "top1": 0.9695,
+        "top3": 1.0,
         "frontier": 1.0
       },
       {
@@ -481,8 +497,8 @@
         "kernel": "recentred",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.9167,
-        "top3": 0.9989,
+        "top1": 0.9703,
+        "top3": 1.0,
         "frontier": 1.0
       }
     ],
@@ -500,55 +516,55 @@
         "stratum": "S1",
         "kernel": "primary",
         "targetProfile": "published-record reporting precision + conventional identification of missing leaves",
-        "unevaluable": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)",
-        "top1": null,
-        "top3": null,
-        "frontier": null
+        "unevaluable": null,
+        "top1": 1.0,
+        "top3": 1.0,
+        "frontier": 1.0
       },
       {
         "stratum": "S2",
         "kernel": "primary",
         "targetProfile": "published-record reporting precision + conventional identification of missing leaves + weight-specification stress",
-        "unevaluable": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)",
-        "top1": null,
-        "top3": null,
-        "frontier": null
+        "unevaluable": null,
+        "top1": 1.0,
+        "top3": 1.0,
+        "frontier": 1.0
       },
       {
         "stratum": "S1",
         "kernel": "endpoint-heavy",
         "targetProfile": "published-record reporting precision + conventional identification of missing leaves",
-        "unevaluable": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)",
-        "top1": null,
-        "top3": null,
-        "frontier": null
+        "unevaluable": null,
+        "top1": 1.0,
+        "top3": 1.0,
+        "frontier": 1.0
       },
       {
         "stratum": "S1M",
         "kernel": "primary",
         "targetProfile": "published-record reporting precision + conventional identification of missing leaves + conventional range sensitivity inside published 95% confidence intervals (no tail model)",
-        "unevaluable": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)",
-        "top1": null,
-        "top3": null,
-        "frontier": null
+        "unevaluable": null,
+        "top1": 1.0,
+        "top3": 1.0,
+        "frontier": 1.0
       },
       {
         "stratum": "S1T",
         "kernel": "primary",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
-        "unevaluable": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)",
-        "top1": null,
-        "top3": null,
-        "frontier": null
+        "unevaluable": null,
+        "top1": 0.9984,
+        "top3": 1.0,
+        "frontier": 1.0
       },
       {
         "stratum": "S1T",
         "kernel": "recentred",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
-        "unevaluable": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)",
-        "top1": null,
-        "top3": null,
-        "frontier": null
+        "unevaluable": null,
+        "top1": 0.9987,
+        "top3": 1.0,
+        "frontier": 1.0
       }
     ]
   },
@@ -581,6 +597,14 @@
       "date": "2026-12-03",
       "rank": {
         "api": 1,
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.7.0",
+      "date": "2026-12-03",
+      "rank": {
+        "api": 1,
         "plan": 1
       }
     }
@@ -605,8 +629,8 @@
         "plan": 1
       },
       "overall": {
-        "api": 61.704014457948645,
-        "plan": 68.86350207291673
+        "api": 68.6781975453427,
+        "plan": 65.78062438829883
       }
     },
     {
@@ -632,11 +656,11 @@
       "rankingEligible": true,
       "rank": {
         "api": 3,
-        "plan": 3
+        "plan": 4
       },
       "overall": {
         "api": 53.847482251798745,
-        "plan": 58.253338476167414
+        "plan": 56.074022220037705
       }
     }
   ]

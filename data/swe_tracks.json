@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-11-26T13:18:00Z",
+  "capturedAt": "2026-12-03T04:55:23Z",
   "rule": "Owner decisions O53-O55: leaves added by the max-effort and AI Coding Daily rankings; exact configuration only (O36), MiMo-V2.6-Pro matched at high by owner statement (O54, E252)",
   "sources": {
     "vibeCode": {
       "benchmark": "Vibe Code Bench v1.1.1",
       "publisher": "Vals AI",
-      "updated": "2026-11-21",
+      "updated": "2026-12-02",
       "url": "https://www.vals.ai/benchmarks/vibe-code",
       "harness": "OpenHands, the same for every model",
       "metric": "test-workflow pass rate (percent) under the v1.1.1 grader (O216), with Vals' published standard error",
@@ -14,7 +14,7 @@
       "sampling": {
         "kind": "publishedStandardError"
       },
-      "capturedAt": "2026-11-26T13:18:00Z"
+      "capturedAt": "2026-12-03T04:54:30Z"
     },
     "codeMigration": {
       "benchmark": "Code Migration v1.1",
@@ -28,7 +28,7 @@
         "kind": "publishedStandardError",
         "tasks": 130
       },
-      "capturedAt": "2026-11-26T13:18:00Z"
+      "capturedAt": "2026-12-03T04:54:31Z"
     },
     "livebench2Overall": {
       "benchmark": "LiveBench 2.0 Overall (release 2026-11-06)",
@@ -51,22 +51,22 @@
           "design": 25
         }
       },
-      "capturedAt": "2026-11-26T03:11:03.572Z"
+      "capturedAt": "2026-12-03T04:54:48Z"
     },
     "aiCodingDaily": {
       "benchmark": "AI Coding Daily LLM Coding Leaderboard (Laravel quality + React-TS quality + Python quality + edge-case testing, max 80; O215)",
       "publisher": "AI Coding Daily (Povilas Korop)",
-      "updated": "2026-11-25",
+      "updated": "2026-12-01",
       "url": "https://aicodingdaily.com/leaderboard",
       "harness": "varies by model: Claude Code, Codex CLI, OpenCode, Devin, DeepSeek's harness (named on each record)",
-      "metric": "judged points out of 80 (the 10-point bug-finding column and the consistency penalty are excluded: bug finding overlaps Bug Hunt, O215)",
+      "metric": "judged points out of 80 (the 10-point bug-finding column, the 10-point Improve-Speed column the board added by 2026-12-03 and the consistency penalty are excluded: bug finding overlaps Bug Hunt, O215)",
       "unit": "points of 80",
       "sampling": {
         "kind": "tasks",
         "tasks": 7,
         "unit": "graded projects (Laravel, React-TS, Python and 4 edge-case projects)"
       },
-      "capturedAt": "2026-11-26T03:11:03.572Z"
+      "capturedAt": "2026-12-03T04:55:23Z"
     }
   },
   "records": [
@@ -76,7 +76,7 @@
       "value": 63.962,
       "sourceLabel": "meta/muse-ember",
       "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/vals-catalogue-2026-11-26.json benchmarks[slug=vibe-code].coverage[muse-ember]",
+      "locator": "research/2026-12-03-recapture/third-party/vals-catalogue-2026-12-03.json benchmarks[slug=vibe-code].coverage[muse-ember]",
       "stderr": 4.164,
       "note": "Vals' Muse Ember page (vals/_models/meta_muse-ember.html) records 'Reasoning Effort: max'."
     },
@@ -86,7 +86,7 @@
       "value": 79.483,
       "sourceLabel": "openai/gpt-6.2-sol",
       "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/vals-catalogue-2026-11-26.json benchmarks[slug=vibe-code].coverage[gpt-6.2-sol]",
+      "locator": "research/2026-12-03-recapture/third-party/vals-catalogue-2026-12-03.json benchmarks[slug=vibe-code].coverage[gpt-6.2-sol]",
       "stderr": 3.658
     },
     {
@@ -95,7 +95,7 @@
       "value": 78.567,
       "sourceLabel": "openai/gpt-6.2-astra",
       "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/vals-catalogue-2026-11-26.json benchmarks[slug=vibe-code].coverage[gpt-6.2-astra]",
+      "locator": "research/2026-12-03-recapture/third-party/vals-catalogue-2026-12-03.json benchmarks[slug=vibe-code].coverage[gpt-6.2-astra]",
       "stderr": 3.47
     },
     {
@@ -104,7 +104,7 @@
       "value": 83.519,
       "sourceLabel": "anthropic/claude-fable-5-2",
       "effort": "high",
-      "locator": "research/2026-11-26-recapture/third-party/vals-catalogue-2026-11-26.json benchmarks[slug=vibe-code].coverage[claude-fable-5-2-high]",
+      "locator": "research/2026-12-03-recapture/third-party/vals-catalogue-2026-12-03.json benchmarks[slug=vibe-code].coverage[claude-fable-5-2-high]",
       "stderr": 3.25,
       "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort since 2026-11-26, and said 'with fallback' before); the source has no fallback qualifier (as on 2026-10-25 and 2026-11-01). Vals' Claude Fable 5.2 page (vals/_models/anthropic_claude-fable-5-2.html) records 'Compute Effort: high'; Vals evaluated this model at high only."
     },
@@ -114,7 +114,7 @@
       "value": 80.228,
       "sourceLabel": "google/cobalt-c-high-1p00",
       "effort": "xhigh",
-      "locator": "research/2026-11-26-recapture/third-party/vals-catalogue-2026-11-26.json benchmarks[slug=vibe-code].coverage[gemini-4-neon]",
+      "locator": "research/2026-12-03-recapture/third-party/vals-catalogue-2026-12-03.json benchmarks[slug=vibe-code].coverage[gemini-4-neon]",
       "stderr": 3.248,
       "note": "Vals' JSON names this row 'google/cobalt-c-high-1p00' (a pre-release codename); the benchmark page labels the same row 'Gemini 4 Neon' (link /models/google_gemini-4-neon) with identical score (80.23%) and cost ($6.76), and the Gemini 4 Neon model page (vals/_models/google_gemini-4-neon.html) records Reasoning Effort: xhigh, equal to the key's reasoning_effort."
     },
@@ -124,7 +124,7 @@
       "value": 75.772,
       "sourceLabel": "google/gemini-4-carbon",
       "effort": "high",
-      "locator": "research/2026-11-26-recapture/third-party/vals-catalogue-2026-11-26.json benchmarks[slug=vibe-code].coverage[gemini-4-carbon]",
+      "locator": "research/2026-12-03-recapture/third-party/vals-catalogue-2026-12-03.json benchmarks[slug=vibe-code].coverage[gemini-4-carbon]",
       "stderr": 3.601
     },
     {
@@ -133,7 +133,7 @@
       "value": 78.49,
       "sourceLabel": "anthropic/claude-opus-5-5",
       "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/vals-catalogue-2026-11-26.json benchmarks[slug=vibe-code].coverage[claude-opus-5-5]",
+      "locator": "research/2026-12-03-recapture/third-party/vals-catalogue-2026-12-03.json benchmarks[slug=vibe-code].coverage[claude-opus-5-5]",
       "stderr": 3.328,
       "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort since 2026-11-26, and said 'with fallback' before); the source has no fallback qualifier (as on 2026-10-25 and 2026-11-01)."
     },
@@ -143,55 +143,8 @@
       "value": 75.101,
       "sourceLabel": "openai/gpt-6.1-sol",
       "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/vals-catalogue-2026-11-26.json benchmarks[slug=vibe-code].coverage[gpt-6.1-sol]",
+      "locator": "research/2026-12-03-recapture/third-party/vals-catalogue-2026-12-03.json benchmarks[slug=vibe-code].coverage[gpt-6.1-sol]",
       "stderr": 3.466
-    },
-    {
-      "modelId": "mimo-v2-6-flash",
-      "leaf": "vibeCode",
-      "value": 56.569,
-      "sourceLabel": "xiaomi/mimo-v2.6-flash",
-      "effort": "enabled (O140)",
-      "locator": "research/2026-11-26-recapture/third-party/vals-catalogue-2026-11-26.json benchmarks[slug=vibe-code].coverage[mimo-v2-6-flash]",
-      "stderr": 4.699,
-      "note": "Owner decision O135 (2026-10-30): AA plots MiMo-V2.6-Flash without an effort; Xiaomi's API documents a single thinking mode (thinking.type enabled/disabled, default enabled; on the Responses API every reasoning.effort other than none enables the same, undifferentiated reasoning), so the configuration is thinking enabled, the default (../../2026-10-30-v5-recapture/third-party/mimo-flash-effort.md; Xiaomi docs last read 2026-11-01, ../../2026-11-01-recapture/third-party/mimo/; not re-read on 2026-11-26). Vals records reasoning, reasoning_effort and compute_effort as null; its MiMo-V2.6-Pro model page (vals/_models/xiaomi_mimo-v2.6-pro.html, re-read 2026-11-26), in its 2026-09-22 update covering both MiMo V2.6 models, still says 'We evaluated them with reasoning enabled' through the official Xiaomi API, so the record is the thinking-enabled configuration (owner decision O149, 2026-11-01). The v1.1.1 row has the same cost per test as the v1.1 row (v1.1.1 re-grades the v1.1 runs), so the setting the model page describes applies to it."
-    },
-    {
-      "modelId": "gpt-6-luna",
-      "leaf": "vibeCode",
-      "value": 65.315,
-      "sourceLabel": "openai/gpt-6-luna",
-      "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/vals-catalogue-2026-11-26.json benchmarks[slug=vibe-code].coverage[gpt-6-luna]",
-      "stderr": 4.632
-    },
-    {
-      "modelId": "gpt-6.1-terra",
-      "leaf": "vibeCode",
-      "value": 75.52,
-      "sourceLabel": "openai/gpt-6.1-terra",
-      "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/vals-catalogue-2026-11-26.json benchmarks[slug=vibe-code].coverage[gpt-6.1-terra]",
-      "stderr": 4.113
-    },
-    {
-      "modelId": "gpt-6-astra",
-      "leaf": "vibeCode",
-      "value": 77.535,
-      "sourceLabel": "openai/gpt-6-astra",
-      "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/vals-catalogue-2026-11-26.json benchmarks[slug=vibe-code].coverage[gpt-6-astra]",
-      "stderr": 3.808
-    },
-    {
-      "modelId": "claude-sonnet-5-5",
-      "leaf": "vibeCode",
-      "value": 80.88,
-      "sourceLabel": "anthropic/claude-sonnet-5-5",
-      "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/vals-catalogue-2026-11-26.json benchmarks[slug=vibe-code].coverage[claude-sonnet-5-5]",
-      "stderr": 3.27,
-      "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort since 2026-11-26, and said 'with fallback' before); the source has no fallback qualifier (as on 2026-10-25 and 2026-11-01)."
     },
     {
       "modelId": "claude-fable-5-2-high",
@@ -199,7 +152,7 @@
       "value": 83.265,
       "sourceLabel": "anthropic/claude-fable-5-2",
       "effort": "high",
-      "locator": "research/2026-11-26-recapture/third-party/vals-catalogue-2026-11-26.json benchmarks[slug=code-migration-v1-1].coverage[claude-fable-5-2-high]",
+      "locator": "research/2026-12-03-recapture/third-party/vals-catalogue-2026-12-03.json benchmarks[slug=code-migration-v1-1].coverage[claude-fable-5-2-high]",
       "stderr": 3.115,
       "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort since 2026-11-26, and said 'with fallback' before); the source has no fallback qualifier (as on 2026-10-25 and 2026-11-01). Vals' Claude Fable 5.2 page (vals/_models/anthropic_claude-fable-5-2.html) records 'Compute Effort: high'; Vals evaluated this model at high only."
     },
@@ -209,7 +162,7 @@
       "value": 81.012,
       "sourceLabel": "anthropic/claude-opus-5-5",
       "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/vals-catalogue-2026-11-26.json benchmarks[slug=code-migration-v1-1].coverage[claude-opus-5-5]",
+      "locator": "research/2026-12-03-recapture/third-party/vals-catalogue-2026-12-03.json benchmarks[slug=code-migration-v1-1].coverage[claude-opus-5-5]",
       "stderr": 3.207,
       "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort since 2026-11-26, and said 'with fallback' before); the source has no fallback qualifier (as on 2026-10-25 and 2026-11-01)."
     },
@@ -219,46 +172,8 @@
       "value": 77.324,
       "sourceLabel": "openai/gpt-6.1-sol",
       "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/vals-catalogue-2026-11-26.json benchmarks[slug=code-migration-v1-1].coverage[gpt-6.1-sol]",
+      "locator": "research/2026-12-03-recapture/third-party/vals-catalogue-2026-12-03.json benchmarks[slug=code-migration-v1-1].coverage[gpt-6.1-sol]",
       "stderr": 2.976
-    },
-    {
-      "modelId": "mimo-v2-6-flash",
-      "leaf": "codeMigration",
-      "value": 39.552,
-      "sourceLabel": "xiaomi/mimo-v2.6-flash",
-      "effort": "enabled (O140)",
-      "locator": "research/2026-11-26-recapture/third-party/vals-catalogue-2026-11-26.json benchmarks[slug=code-migration-v1-1].coverage[mimo-v2-6-flash]",
-      "stderr": 3.537,
-      "note": "Owner decision O135 (2026-10-30): AA plots MiMo-V2.6-Flash without an effort; Xiaomi's API documents a single thinking mode (thinking.type enabled/disabled, default enabled; on the Responses API every reasoning.effort other than none enables the same, undifferentiated reasoning), so the configuration is thinking enabled, the default (../../2026-10-30-v5-recapture/third-party/mimo-flash-effort.md; Xiaomi docs last read 2026-11-01, ../../2026-11-01-recapture/third-party/mimo/; not re-read on 2026-11-26). Vals records reasoning, reasoning_effort and compute_effort as null; its MiMo-V2.6-Pro model page (vals/_models/xiaomi_mimo-v2.6-pro.html, re-read 2026-11-26), in its 2026-09-22 update covering both MiMo V2.6 models, still says 'We evaluated them with reasoning enabled' through the official Xiaomi API, so the record is the thinking-enabled configuration (owner decision O149, 2026-11-01)."
-    },
-    {
-      "modelId": "gpt-6-luna",
-      "leaf": "codeMigration",
-      "value": 46.669,
-      "sourceLabel": "openai/gpt-6-luna",
-      "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/vals-catalogue-2026-11-26.json benchmarks[slug=code-migration-v1-1].coverage[gpt-6-luna]",
-      "stderr": 3.613
-    },
-    {
-      "modelId": "gpt-6-astra",
-      "leaf": "codeMigration",
-      "value": 80.579,
-      "sourceLabel": "openai/gpt-6-astra",
-      "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/vals-catalogue-2026-11-26.json benchmarks[slug=code-migration-v1-1].coverage[gpt-6-astra]",
-      "stderr": 2.336
-    },
-    {
-      "modelId": "claude-sonnet-5-5",
-      "leaf": "codeMigration",
-      "value": 86.875,
-      "sourceLabel": "anthropic/claude-sonnet-5-5",
-      "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/vals-catalogue-2026-11-26.json benchmarks[slug=code-migration-v1-1].coverage[claude-sonnet-5-5]",
-      "stderr": 1.521,
-      "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort since 2026-11-26, and said 'with fallback' before); the source has no fallback qualifier (as on 2026-10-25 and 2026-11-01)."
     },
     {
       "modelId": "gpt-6.2-sol",
@@ -266,7 +181,7 @@
       "value": 80.31,
       "sourceLabel": "gpt-6.2-sol",
       "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=livebench2-overall].coverage[gpt-6.2-sol]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=livebench2-overall].coverage[gpt-6.2-sol]",
       "categories": {
         "long_agentic": 63.6,
         "reasoning": 90.6,
@@ -292,7 +207,7 @@
       "value": 84.87,
       "sourceLabel": "gpt-6.2-astra",
       "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=livebench2-overall].coverage[gpt-6.2-astra]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=livebench2-overall].coverage[gpt-6.2-astra]",
       "categories": {
         "long_agentic": 70.8,
         "reasoning": 91.6,
@@ -318,7 +233,7 @@
       "value": 84.88,
       "sourceLabel": "claude-fable-5.2",
       "effort": "xhigh",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=livebench2-overall].coverage[claude-fable-5-2-xhigh]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=livebench2-overall].coverage[claude-fable-5-2-xhigh]",
       "categories": {
         "long_agentic": 82.9,
         "reasoning": 88.8,
@@ -345,7 +260,7 @@
       "value": 87.44,
       "sourceLabel": "gemini-4-neon",
       "effort": "xhigh",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=livebench2-overall].coverage[gemini-4-neon]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=livebench2-overall].coverage[gemini-4-neon]",
       "categories": {
         "long_agentic": 82.6,
         "reasoning": 89.6,
@@ -371,7 +286,7 @@
       "value": 83.33,
       "sourceLabel": "gemini-4-carbon",
       "effort": "high",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=livebench2-overall].coverage[gemini-4-carbon]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=livebench2-overall].coverage[gemini-4-carbon]",
       "categories": {
         "long_agentic": 71.8,
         "reasoning": 90.6,
@@ -397,7 +312,7 @@
       "value": 83.44,
       "sourceLabel": "claude-opus-5.5",
       "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=livebench2-overall].coverage[claude-opus-5-5]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=livebench2-overall].coverage[claude-opus-5-5]",
       "categories": {
         "long_agentic": 72.8,
         "reasoning": 92.2,
@@ -424,7 +339,7 @@
       "value": 81.17,
       "sourceLabel": "gpt-6.1-sol",
       "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=livebench2-overall].coverage[gpt-6.1-sol]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=livebench2-overall].coverage[gpt-6.1-sol]",
       "categories": {
         "long_agentic": 64.7,
         "reasoning": 92.6,
@@ -445,117 +360,12 @@
       }
     },
     {
-      "modelId": "gpt-6-luna",
-      "leaf": "livebench2Overall",
-      "value": 60.42,
-      "sourceLabel": "gpt-6-luna",
-      "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=livebench2-overall].coverage[gpt-6-luna]",
-      "categories": {
-        "long_agentic": 24.7,
-        "reasoning": 81.8,
-        "coding": 70.8,
-        "browser": 70.3,
-        "data_analysis": 73.4,
-        "research": 48.5,
-        "design": 76.1
-      },
-      "weights": {
-        "long_agentic": 2.0,
-        "reasoning": 1.0,
-        "coding": 1.5,
-        "browser": 1.0,
-        "data_analysis": 1.0,
-        "research": 1.0,
-        "design": 1.5
-      }
-    },
-    {
-      "modelId": "gpt-6.1-terra",
-      "leaf": "livebench2Overall",
-      "value": 78.57,
-      "sourceLabel": "gpt-6.1-terra",
-      "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=livebench2-overall].coverage[gpt-6.1-terra]",
-      "categories": {
-        "long_agentic": 55.3,
-        "reasoning": 88.7,
-        "coding": 89.2,
-        "browser": 93.1,
-        "data_analysis": 82.3,
-        "research": 79.1,
-        "design": 79.7
-      },
-      "weights": {
-        "long_agentic": 2.0,
-        "reasoning": 1.0,
-        "coding": 1.5,
-        "browser": 1.0,
-        "data_analysis": 1.0,
-        "research": 1.0,
-        "design": 1.5
-      }
-    },
-    {
-      "modelId": "gpt-6-astra",
-      "leaf": "livebench2Overall",
-      "value": 84.25,
-      "sourceLabel": "gpt-6-astra",
-      "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=livebench2-overall].coverage[gpt-6-astra]",
-      "categories": {
-        "long_agentic": 74.7,
-        "reasoning": 92.7,
-        "coding": 87.5,
-        "browser": 91.3,
-        "data_analysis": 83.0,
-        "research": 90.6,
-        "design": 80.0
-      },
-      "weights": {
-        "long_agentic": 2.0,
-        "reasoning": 1.0,
-        "coding": 1.5,
-        "browser": 1.0,
-        "data_analysis": 1.0,
-        "research": 1.0,
-        "design": 1.5
-      }
-    },
-    {
-      "modelId": "claude-sonnet-5-5",
-      "leaf": "livebench2Overall",
-      "value": 76.79,
-      "sourceLabel": "claude-sonnet-5.5",
-      "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=livebench2-overall].coverage[claude-sonnet-5-5]",
-      "categories": {
-        "long_agentic": 62.5,
-        "reasoning": 91.6,
-        "coding": 77.2,
-        "browser": 89.3,
-        "data_analysis": 59.5,
-        "research": 88.0,
-        "design": 81.3
-      },
-      "weights": {
-        "long_agentic": 2.0,
-        "reasoning": 1.0,
-        "coding": 1.5,
-        "browser": 1.0,
-        "data_analysis": 1.0,
-        "research": 1.0,
-        "design": 1.5
-      },
-      "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort since 2026-11-26, and said 'with fallback' before); the source has no fallback qualifier (as on 2026-10-25 and 2026-11-01)."
-    },
-    {
       "modelId": "gpt-6-luna-medium",
       "leaf": "aiCodingDaily",
       "value": 55.03,
       "sourceLabel": "GPT-6-Luna (Medium)",
       "effort": "medium",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[gpt-6-luna-medium]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6-luna-medium]",
       "harness": "Codex CLI",
       "tested": "2026-11-14"
     },
@@ -565,9 +375,9 @@
       "value": 63.26,
       "sourceLabel": "GPT-6-Luna (High)",
       "effort": "high",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[gpt-6-luna-high]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6-luna-high]",
       "harness": "Codex CLI",
-      "tested": "2026-11-14"
+      "tested": "2026-12-01"
     },
     {
       "modelId": "claude-haiku-5-5-medium",
@@ -575,9 +385,9 @@
       "value": 68.75,
       "sourceLabel": "Haiku 5.5 (Medium)",
       "effort": "medium",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[claude-haiku-5-5-medium]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[claude-haiku-5-5-medium]",
       "harness": "Claude Code",
-      "tested": "2026-11-14"
+      "tested": "2026-11-30"
     },
     {
       "modelId": "muse-ember",
@@ -585,7 +395,7 @@
       "value": 61.65,
       "sourceLabel": "Muse Ember 1.0 (Max)",
       "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[muse-ember]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[muse-ember]",
       "note": "The board names the model 'Muse Ember 1.0'; AA, Vals and tbench.ai name it 'Muse Ember' (no version), and the board's own video title is 'I Tested NEW Muse Ember on Coding' (aicd/model-pages/muse-ember-1-0.html). No other Muse Ember version appears on any board, so '1.0' is read as the model's release name, not a second version. Flag for the owner (O36 asks for the same model version).",
       "harness": "OpenCode",
       "tested": "2026-11-14"
@@ -596,9 +406,9 @@
       "value": 62.57,
       "sourceLabel": "GPT-6.1-Terra (Medium)",
       "effort": "medium",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[gpt-6.1-terra-medium]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6.1-terra-medium]",
       "harness": "Codex CLI",
-      "tested": "2026-11-14"
+      "tested": "2026-12-01"
     },
     {
       "modelId": "gpt-6.2-sol-low",
@@ -606,9 +416,9 @@
       "value": 74.56,
       "sourceLabel": "GPT-6.2-Sol (Low)",
       "effort": "low",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[gpt-6.2-sol-low]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6.2-sol-low]",
       "harness": "Codex CLI",
-      "tested": "2026-11-18"
+      "tested": "2026-11-30"
     },
     {
       "modelId": "gpt-6.1-terra-high",
@@ -616,9 +426,9 @@
       "value": 61.46,
       "sourceLabel": "GPT-6.1-Terra (High)",
       "effort": "high",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[gpt-6.1-terra-high]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6.1-terra-high]",
       "harness": "Codex CLI",
-      "tested": "2026-11-13"
+      "tested": "2026-12-01"
     },
     {
       "modelId": "gpt-6.1-sol-medium",
@@ -626,7 +436,7 @@
       "value": 73.94,
       "sourceLabel": "GPT-6.1-Sol (Medium)",
       "effort": "medium",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[gpt-6.1-sol-medium]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6.1-sol-medium]",
       "harness": "Codex CLI",
       "tested": "2026-11-13"
     },
@@ -636,9 +446,9 @@
       "value": 74.99,
       "sourceLabel": "GPT-6.2-Sol (Medium)",
       "effort": "medium",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[gpt-6.2-sol-medium]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6.2-sol-medium]",
       "harness": "Codex CLI",
-      "tested": "2026-11-18"
+      "tested": "2026-11-29"
     },
     {
       "modelId": "gpt-6.2-sol-high",
@@ -646,9 +456,9 @@
       "value": 74.61,
       "sourceLabel": "GPT-6.2-Sol (High)",
       "effort": "high",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[gpt-6.2-sol-high]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6.2-sol-high]",
       "harness": "Codex CLI",
-      "tested": "2026-11-20"
+      "tested": "2026-11-29"
     },
     {
       "modelId": "gpt-6.2-astra-high",
@@ -656,9 +466,9 @@
       "value": 76.33,
       "sourceLabel": "GPT-6.2-Astra (High)",
       "effort": "high",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[gpt-6.2-astra-high]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6.2-astra-high]",
       "harness": "Codex CLI",
-      "tested": "2026-11-18"
+      "tested": "2026-11-29"
     },
     {
       "modelId": "gemini-4-neon",
@@ -666,9 +476,9 @@
       "value": 70.13,
       "sourceLabel": "Gemini 4 Neon (Xhigh)",
       "effort": "xhigh",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[gemini-4-neon]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gemini-4-neon]",
       "harness": "Antigravity",
-      "tested": "2026-11-20"
+      "tested": "2026-11-29"
     },
     {
       "modelId": "gemini-4-neon-high",
@@ -676,9 +486,9 @@
       "value": 69.85,
       "sourceLabel": "Gemini 4 Neon (High)",
       "effort": "high",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[gemini-4-neon-high]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gemini-4-neon-high]",
       "harness": "Antigravity",
-      "tested": "2026-11-22"
+      "tested": "2026-11-30"
     },
     {
       "modelId": "gpt-6.2-astra-medium",
@@ -686,9 +496,9 @@
       "value": 75.82,
       "sourceLabel": "GPT-6.2-Astra (Medium)",
       "effort": "medium",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[gpt-6.2-astra-medium]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6.2-astra-medium]",
       "harness": "Codex CLI",
-      "tested": "2026-11-18"
+      "tested": "2026-11-29"
     },
     {
       "modelId": "gemini-4-neon-medium",
@@ -696,9 +506,9 @@
       "value": 69.32,
       "sourceLabel": "Gemini 4 Neon (Medium)",
       "effort": "medium",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[gemini-4-neon-medium]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gemini-4-neon-medium]",
       "harness": "Antigravity",
-      "tested": "2026-11-19"
+      "tested": "2026-11-30"
     },
     {
       "modelId": "gpt-6.1-terra-xhigh",
@@ -706,9 +516,9 @@
       "value": 63.7,
       "sourceLabel": "GPT-6.1-Terra (Xhigh)",
       "effort": "xhigh",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[gpt-6.1-terra-xhigh]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6.1-terra-xhigh]",
       "harness": "Codex CLI",
-      "tested": "2026-11-13"
+      "tested": "2026-12-01"
     },
     {
       "modelId": "gpt-6-luna-xhigh",
@@ -716,91 +526,9 @@
       "value": 65.94,
       "sourceLabel": "GPT-6-Luna (Xhigh)",
       "effort": "xhigh",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[gpt-6-luna-xhigh]",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6-luna-xhigh]",
       "harness": "Codex CLI",
-      "tested": "2026-11-14"
-    },
-    {
-      "modelId": "mimo-v2-6-flash",
-      "leaf": "aiCodingDaily",
-      "value": 59.58,
-      "sourceLabel": "MiMo-V2.6 Flash (High)",
-      "effort": "high",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[mimo-v2-6-flash]",
-      "note": "Owner decision O135 (2026-10-30): AA plots MiMo-V2.6-Flash without an effort; Xiaomi's API documents a single thinking mode (thinking.type enabled/disabled, default enabled; on the Responses API every reasoning.effort other than none enables the same, undifferentiated reasoning), so the configuration is thinking enabled, the default (../../2026-10-30-v5-recapture/third-party/mimo-flash-effort.md; Xiaomi docs last read 2026-11-01, ../../2026-11-01-recapture/third-party/mimo/; not re-read on 2026-11-26). The board's only MiMo-V2.6-Flash row is labelled High; Xiaomi documents every enabled level as the same reasoning ('Values xhigh, max and ultra are mapped to high'), so the High row is the documented default configuration (thinking enabled). The row does not name the provider route behind OpenCode.",
-      "harness": "OpenCode",
-      "tested": "2026-11-14"
-    },
-    {
-      "modelId": "claude-haiku-5-5-high",
-      "leaf": "aiCodingDaily",
-      "value": 69.78,
-      "sourceLabel": "Haiku 5.5 (High)",
-      "effort": "high",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[claude-haiku-5-5-high]",
-      "harness": "Claude Code",
-      "tested": "2026-11-13"
-    },
-    {
-      "modelId": "gpt-6.1-sol-high",
-      "leaf": "aiCodingDaily",
-      "value": 74.83,
-      "sourceLabel": "GPT-6.1-Sol (High)",
-      "effort": "high",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[gpt-6.1-sol-high]",
-      "harness": "Codex CLI",
-      "tested": "2026-11-13"
-    },
-    {
-      "modelId": "gpt-6-astra-high",
-      "leaf": "aiCodingDaily",
-      "value": 75.24,
-      "sourceLabel": "GPT-6-Astra (High)",
-      "effort": "high",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[gpt-6-astra-high]",
-      "harness": "Codex CLI",
-      "tested": "2026-11-13"
-    },
-    {
-      "modelId": "gpt-6-luna",
-      "leaf": "aiCodingDaily",
-      "value": 68.02,
-      "sourceLabel": "GPT-6-Luna (Max)",
-      "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[gpt-6-luna]",
-      "harness": "Codex CLI",
-      "tested": "2026-11-14"
-    },
-    {
-      "modelId": "gpt-6.1-sol-low",
-      "leaf": "aiCodingDaily",
-      "value": 70.8,
-      "sourceLabel": "GPT-6.1-Sol (Low)",
-      "effort": "low",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[gpt-6.1-sol-low]",
-      "harness": "Codex CLI",
-      "tested": "2026-11-13"
-    },
-    {
-      "modelId": "gpt-6.1-terra",
-      "leaf": "aiCodingDaily",
-      "value": 69.19,
-      "sourceLabel": "GPT-6.1-Terra (Max)",
-      "effort": "max",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[gpt-6.1-terra]",
-      "harness": "Codex CLI",
-      "tested": "2026-11-13"
-    },
-    {
-      "modelId": "claude-opus-5-5-high",
-      "leaf": "aiCodingDaily",
-      "value": 75.85,
-      "sourceLabel": "Opus 5.5 (High)",
-      "effort": "high",
-      "locator": "research/2026-11-26-recapture/third-party/coverage-2026-11-26.json benchmarks[key=aicd].coverage[claude-opus-5-5-high]",
-      "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort since 2026-11-26, and said 'with fallback' before); the source has no fallback qualifier (as on 2026-10-25 and 2026-11-01).",
-      "harness": "Claude Code",
-      "tested": "2026-11-13"
+      "tested": "2026-12-01"
     }
   ]
 }

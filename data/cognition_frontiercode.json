@@ -6245,9 +6245,9 @@
    "effort": "xhigh",
    "harness": "Claude Code"
   },
-  "claude-haiku-5-5-high": {
+  "claude-haiku-5-5": {
    "model": "Claude Haiku 5.5",
-   "effort": "high",
+   "effort": "xhigh",
    "harness": "Claude Code"
   },
   "claude-haiku-5-5-low": {
@@ -6260,28 +6260,8 @@
    "effort": "medium",
    "harness": "Claude Code"
   },
-  "claude-haiku-5-5-xhigh": {
-   "model": "Claude Haiku 5.5",
-   "effort": "xhigh",
-   "harness": "Claude Code"
-  },
   "claude-opus-5-5": {
    "model": "Claude Opus 5.5",
-   "effort": "max",
-   "harness": "Claude Code"
-  },
-  "claude-opus-5-5-high": {
-   "model": "Claude Opus 5.5",
-   "effort": "high",
-   "harness": "Claude Code"
-  },
-  "claude-opus-5-5-xhigh": {
-   "model": "Claude Opus 5.5",
-   "effort": "xhigh",
-   "harness": "Claude Code"
-  },
-  "claude-sonnet-5-5": {
-   "model": "Claude Sonnet 5.5",
    "effort": "max",
    "harness": "Claude Code"
   },
@@ -6305,104 +6285,6 @@
    "effort": "medium",
    "harness": "Antigravity CLI"
   },
-  "gpt-6-1-sol": {
-   "model": "GPT-6.1 Sol",
-   "effort": "max",
-   "harness": "Codex",
-   "caveat": "Cognition's board JS lists this model under another model's lineage (shown in the lineage animation on hover, excluded from the default list); its row is in data.json."
-  },
-  "gpt-6-1-sol-high": {
-   "model": "GPT-6.1 Sol",
-   "effort": "high",
-   "harness": "Codex",
-   "caveat": "Cognition's board JS lists this model under another model's lineage (shown in the lineage animation on hover, excluded from the default list); its row is in data.json."
-  },
-  "gpt-6-1-sol-low": {
-   "model": "GPT-6.1 Sol",
-   "effort": "low",
-   "harness": "Codex",
-   "caveat": "Cognition's board JS lists this model under another model's lineage (shown in the lineage animation on hover, excluded from the default list); its row is in data.json."
-  },
-  "gpt-6-1-sol-medium": {
-   "model": "GPT-6.1 Sol",
-   "effort": "medium",
-   "harness": "Codex",
-   "caveat": "Cognition's board JS lists this model under another model's lineage (shown in the lineage animation on hover, excluded from the default list); its row is in data.json."
-  },
-  "gpt-6-1-sol-xhigh": {
-   "model": "GPT-6.1 Sol",
-   "effort": "xhigh",
-   "harness": "Codex",
-   "caveat": "Cognition's board JS lists this model under another model's lineage (shown in the lineage animation on hover, excluded from the default list); its row is in data.json."
-  },
-  "gpt-6-2-astra": {
-   "model": "GPT-6.2 Astra",
-   "effort": "max",
-   "harness": "Codex"
-  },
-  "gpt-6-2-astra-high": {
-   "model": "GPT-6.2 Astra",
-   "effort": "high",
-   "harness": "Codex"
-  },
-  "gpt-6-2-astra-medium": {
-   "model": "GPT-6.2 Astra",
-   "effort": "medium",
-   "harness": "Codex"
-  },
-  "gpt-6-2-astra-xhigh": {
-   "model": "GPT-6.2 Astra",
-   "effort": "xhigh",
-   "harness": "Codex"
-  },
-  "gpt-6-2-sol": {
-   "model": "GPT-6.2 Sol",
-   "effort": "max",
-   "harness": "Codex"
-  },
-  "gpt-6-2-sol-high": {
-   "model": "GPT-6.2 Sol",
-   "effort": "high",
-   "harness": "Codex"
-  },
-  "gpt-6-2-sol-low": {
-   "model": "GPT-6.2 Sol",
-   "effort": "low",
-   "harness": "Codex"
-  },
-  "gpt-6-2-sol-medium": {
-   "model": "GPT-6.2 Sol",
-   "effort": "medium",
-   "harness": "Codex"
-  },
-  "gpt-6-2-sol-xhigh": {
-   "model": "GPT-6.2 Sol",
-   "effort": "xhigh",
-   "harness": "Codex"
-  },
-  "gpt-6-astra": {
-   "model": "GPT-6 Astra",
-   "effort": "max",
-   "harness": "Codex",
-   "caveat": "Cognition's board JS lists this model under another model's lineage (shown in the lineage animation on hover, excluded from the default list); its row is in data.json."
-  },
-  "gpt-6-astra-high": {
-   "model": "GPT-6 Astra",
-   "effort": "high",
-   "harness": "Codex",
-   "caveat": "Cognition's board JS lists this model under another model's lineage (shown in the lineage animation on hover, excluded from the default list); its row is in data.json."
-  },
-  "gpt-6-astra-xhigh": {
-   "model": "GPT-6 Astra",
-   "effort": "xhigh",
-   "harness": "Codex",
-   "caveat": "Cognition's board JS lists this model under another model's lineage (shown in the lineage animation on hover, excluded from the default list); its row is in data.json."
-  },
-  "gpt-6-luna": {
-   "model": "GPT-6 Luna",
-   "effort": "max",
-   "harness": "Codex"
-  },
   "gpt-6-luna-high": {
    "model": "GPT-6 Luna",
    "effort": "high",
@@ -6420,6 +6302,63 @@
   },
   "gpt-6-luna-xhigh": {
    "model": "GPT-6 Luna",
+   "effort": "xhigh",
+   "harness": "Codex"
+  },
+  "gpt-6.1-sol": {
+   "model": "GPT-6.1 Sol",
+   "effort": "max",
+   "harness": "Codex",
+   "caveat": "Cognition's board JS lists this model under another model's lineage (shown in the lineage animation on hover, excluded from the default list); its row is in data.json."
+  },
+  "gpt-6.1-sol-medium": {
+   "model": "GPT-6.1 Sol",
+   "effort": "medium",
+   "harness": "Codex",
+   "caveat": "Cognition's board JS lists this model under another model's lineage (shown in the lineage animation on hover, excluded from the default list); its row is in data.json."
+  },
+  "gpt-6.2-astra": {
+   "model": "GPT-6.2 Astra",
+   "effort": "max",
+   "harness": "Codex"
+  },
+  "gpt-6.2-astra-high": {
+   "model": "GPT-6.2 Astra",
+   "effort": "high",
+   "harness": "Codex"
+  },
+  "gpt-6.2-astra-medium": {
+   "model": "GPT-6.2 Astra",
+   "effort": "medium",
+   "harness": "Codex"
+  },
+  "gpt-6.2-astra-xhigh": {
+   "model": "GPT-6.2 Astra",
+   "effort": "xhigh",
+   "harness": "Codex"
+  },
+  "gpt-6.2-sol": {
+   "model": "GPT-6.2 Sol",
+   "effort": "max",
+   "harness": "Codex"
+  },
+  "gpt-6.2-sol-high": {
+   "model": "GPT-6.2 Sol",
+   "effort": "high",
+   "harness": "Codex"
+  },
+  "gpt-6.2-sol-low": {
+   "model": "GPT-6.2 Sol",
+   "effort": "low",
+   "harness": "Codex"
+  },
+  "gpt-6.2-sol-medium": {
+   "model": "GPT-6.2 Sol",
+   "effort": "medium",
+   "harness": "Codex"
+  },
+  "gpt-6.2-sol-xhigh": {
+   "model": "GPT-6.2 Sol",
    "effort": "xhigh",
    "harness": "Codex"
   }

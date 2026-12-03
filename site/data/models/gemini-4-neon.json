@@ -7,14 +7,14 @@
   "selectedPage": "https://artificialanalysis.ai/models/gemini-4-neon",
   "summary": {
     "rank": {
-      "api": 5,
-      "plan": null
+      "api": 4,
+      "plan": 3
     },
     "overall": {
-      "api": 56.30434499621512,
-      "plan": null
+      "api": 59.42994753078885,
+      "plan": 58.87216445669807
     },
-    "quality": 67.88250187988919,
+    "quality": 68.2656436423413,
     "qualityRank": 2,
     "coverage": {
       "pct": 100.0,
@@ -42,7 +42,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -60,7 +60,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://livebench.ai/new"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": "gemini-4-neon / LiveBench's own, one run per model at its top effort",
       "note": null,
       "grade": "measured"
@@ -78,7 +78,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/automationbench-aa"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -96,7 +96,7 @@
         "name": "Artificial Analysis Terminal-Bench 4.1 run (mini-SWE-agent)",
         "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": "mini-SWE-agent",
       "note": null,
       "grade": "measured"
@@ -114,7 +114,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/omniscience"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -124,16 +124,16 @@
       "label": "Bug Hunt Bench",
       "category": "Software engineering",
       "weightPct": 6.6667,
-      "value": 103,
+      "value": 109.0,
       "decimals": 1,
       "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": 73.99425287356323,
+      "normalized": 78.30459770114943,
       "source": {
         "name": "Bug Hunt Bench published runs",
         "url": "https://bughunt.productcompass.pm/"
       },
-      "observedAt": "2026-11-25",
-      "evaluatedVariant": "Gemini 4 Neon (xhigh effort, Antigravity CLI 1.5.16) - mean of 3 / Antigravity CLI",
+      "observedAt": "2026-12-02",
+      "evaluatedVariant": "Gemini 4 Neon (xhigh effort, Antigravity CLI 1.5.20) - mean of 5 / Antigravity CLI",
       "note": null,
       "grade": "measured"
     },
@@ -150,7 +150,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/gdp-pdf"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -168,7 +168,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://www.vals.ai/benchmarks/vibe-code"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": "google/cobalt-c-high-1p00 / OpenHands, the same for every model",
       "note": null,
       "grade": "measured"
@@ -186,7 +186,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/hle-diamond"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -204,7 +204,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/terminal-bench-science"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -222,7 +222,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/critpt-v2"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -230,16 +230,31 @@
   ],
   "cost": {
     "apiUsd": 6728.022472739971,
-    "planUsd": null,
-    "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
-    "route": null,
+    "planUsd": 240.88487112728012,
+    "notRanked": null,
+    "route": {
+      "id": "google-ai-pro-gemini-4-neon-user-reports",
+      "planLabel": "Google AI Pro $19.99 · Gemini 4 Neon · two end-user reports (O223, O218 precedent)",
+      "planFeeUsd": 19.99,
+      "valueMultiple": 27.93,
+      "grade": "estimate",
+      "assumptionKind": null,
+      "evidenceLabel": "end user report",
+      "sourceModel": null,
+      "sourceUrl": "https://aicodingdaily.com/subscription-usage",
+      "sourceDate": "2026-11-30"
+    },
     "subset": false,
     "partialComponents": [],
     "workload": "2774ca1a24867d8c",
-    "planFlags": [],
+    "planFlags": [
+      "workload-unmatched",
+      "valuation basis unverified",
+      "observed-usage multiple; full utilisation not established"
+    ],
     "costScore": {
-      "api": 21.56987434519293,
-      "plan": null
+      "api": 32.922859196131505,
+      "plan": 30.691726899768394
     },
     "components": [
       {
@@ -307,10 +322,47 @@
       }
     ],
     "aaCostCaveat": null,
-    "selectionReason": "no eligible route",
-    "planAmount": null
+    "selectionReason": "only remaining eligible route",
+    "planAmount": {
+      "amountKind": "observed eligible consumption (capacity not established)",
+      "amountTarget": "measured-workload consumption",
+      "amountUsd": 558.33,
+      "derivation": "measurement record: its recorded numerator U_obs = M_obs x F_obs (end user api priced usage)",
+      "feePeriod": "month",
+      "subscriptionCashUsd": 19.99,
+      "additionalCashUsd": 0.0,
+      "grossCashUsd": 19.99,
+      "workload": "the route's measurement workload",
+      "measurementObjectId": "google-ai-pro-gemini-4-neon-user-reports#m1",
+      "capacitySolutionId": null,
+      "cashObjectId": "google-ai-pro-gemini-4-neon-user-reports#m1:month cash",
+      "purchasePolicyId": "subscription fee for the fee period, no additional cash declared",
+      "capacityStatus": "saturation unverified",
+      "valuationStatus": "unverified",
+      "donorRouteId": null,
+      "interpretationLabel": "observed eligible consumption (capacity not established), API-priced USD per month"
+    }
   },
-  "plans": [],
+  "plans": [
+    {
+      "id": "google-ai-pro-gemini-4-neon-user-reports",
+      "planLabel": "Google AI Pro $19.99 · Gemini 4 Neon · two end-user reports (O223, O218 precedent)",
+      "planFeeUsd": 19.99,
+      "valueMultiple": 27.93,
+      "grade": "assumption",
+      "assumptionKind": null,
+      "evidenceLabel": "end user report",
+      "sourceUrl": "https://aicodingdaily.com/subscription-usage",
+      "sourceDate": "2026-11-30",
+      "case": 3,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": 240.88873873039637,
+      "selected": true,
+      "planRank": 3,
+      "planValue": 58.87216445669807
+    }
+  ],
   "scenarios": {
     "status": "current",
     "api": [
@@ -339,7 +391,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.008
+        "frontier": 0.0274
       },
       {
         "stratum": "S1",
@@ -364,9 +416,9 @@
         "kernel": "primary",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.0001,
-        "top3": 0.0477,
-        "frontier": 0.3016
+        "top1": 0.0,
+        "top3": 0.0267,
+        "frontier": 0.3644
       },
       {
         "stratum": "S1T",
@@ -374,11 +426,75 @@
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
         "top1": 0.0,
-        "top3": 0.0499,
-        "frontier": 0.298
+        "top3": 0.0292,
+        "frontier": 0.3563
       }
     ],
-    "plan": []
+    "plan": [
+      {
+        "stratum": "S0",
+        "kernel": "primary",
+        "targetProfile": "published-record reporting precision",
+        "unevaluable": null,
+        "top1": 0.0,
+        "top3": 1.0,
+        "frontier": 1.0
+      },
+      {
+        "stratum": "S1",
+        "kernel": "primary",
+        "targetProfile": "published-record reporting precision + conventional identification of missing leaves",
+        "unevaluable": null,
+        "top1": 0.0,
+        "top3": 1.0,
+        "frontier": 1.0
+      },
+      {
+        "stratum": "S2",
+        "kernel": "primary",
+        "targetProfile": "published-record reporting precision + conventional identification of missing leaves + weight-specification stress",
+        "unevaluable": null,
+        "top1": 0.0,
+        "top3": 0.9996,
+        "frontier": 1.0
+      },
+      {
+        "stratum": "S1",
+        "kernel": "endpoint-heavy",
+        "targetProfile": "published-record reporting precision + conventional identification of missing leaves",
+        "unevaluable": null,
+        "top1": 0.0,
+        "top3": 1.0,
+        "frontier": 1.0
+      },
+      {
+        "stratum": "S1M",
+        "kernel": "primary",
+        "targetProfile": "published-record reporting precision + conventional identification of missing leaves + conventional range sensitivity inside published 95% confidence intervals (no tail model)",
+        "unevaluable": null,
+        "top1": 0.0,
+        "top3": 1.0,
+        "frontier": 1.0
+      },
+      {
+        "stratum": "S1T",
+        "kernel": "primary",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "unevaluable": null,
+        "top1": 0.0001,
+        "top3": 0.9385,
+        "frontier": 0.9586
+      },
+      {
+        "stratum": "S1T",
+        "kernel": "recentred",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "unevaluable": null,
+        "top1": 0.0,
+        "top3": 0.9407,
+        "frontier": 0.9562
+      }
+    ]
   },
   "intervals": {
     "api": {
@@ -411,6 +527,14 @@
         "api": 5,
         "plan": null
       }
+    },
+    {
+      "version": "v3.7.0",
+      "date": "2026-12-03",
+      "rank": {
+        "api": 4,
+        "plan": 3
+      }
     }
   ],
   "frontier": {
@@ -429,12 +553,12 @@
       "shown": true,
       "rankingEligible": true,
       "rank": {
-        "api": 5,
-        "plan": null
+        "api": 4,
+        "plan": 3
       },
       "overall": {
-        "api": 56.30434499621512,
-        "plan": null
+        "api": 59.42994753078885,
+        "plan": 58.87216445669807
       }
     },
     {
@@ -444,12 +568,12 @@
       "shown": false,
       "rankingEligible": true,
       "rank": {
-        "api": 10,
-        "plan": null
+        "api": 7,
+        "plan": 9
       },
       "overall": {
-        "api": 51.51117056156002,
-        "plan": null
+        "api": 51.89910159604277,
+        "plan": 53.981680598677684
       }
     },
     {
@@ -459,12 +583,12 @@
       "shown": false,
       "rankingEligible": true,
       "rank": {
-        "api": 12,
-        "plan": null
+        "api": 11,
+        "plan": 12
       },
       "overall": {
-        "api": 50.08608950546578,
-        "plan": null
+        "api": 50.57100329856922,
+        "plan": 51.96707154695355
       }
     }
   ]

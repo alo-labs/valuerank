@@ -995,7 +995,9 @@ def assemble(configurations: list[dict], documents: dict, *, release_day: date, 
     policy = documents["planRoutes"].get("evidencePolicy") or {}
     searched = policy.get("searchCutoff")
     # I51 L6, I52 L1: the search cutoff is the date of the latest all-provider search in the log, never a free-standing date.
-    all_provider_dates = [entry["searchedOn"] for entry in policy.get("searchLog") or [] if all_provider(entry)]
+    # An O167 freshness check looks for limit, price and metering changes, not end-user reports, so it never sets it.
+    all_provider_dates = [entry["searchedOn"] for entry in policy.get("searchLog") or [] if all_provider(entry)
+                          and not entry.get("freshnessCheck")]
     if searched and searched != max(all_provider_dates, default=None):
         raise ValueError(f"the search cutoff {searched} is not the date of the latest all-provider search in the search log (E218)")
     # I77 L5: the registry's "as of" date is the evidence search cutoff it was last brought up to, never a stale stamp.
@@ -1654,7 +1656,7 @@ def bar_levels(assembled: dict) -> tuple[list[str], list[dict]]:
 # E160: the registered rule that selects each workload's anchor references (separate from workload admission).
 ANCHOR_POLICY = {
     "policyId": "complete-evidence-panel",
-    "version": 9,  # a9: re-frozen for O224 (no API-cost fallback: a configuration without an eligible Plan route has no Plan row; the Plan rule text changes, its reference population does not); a8: re-frozen for O222 (GPT-6.2 Sol and Astra gain their O45 ChatGPT routes, so their Plan rows leave the API-cost fallback); a7: re-frozen for O221 (Code Migration leaves the max-effort ranking, whose ranked population grows); a6: re-frozen for O220 (GDPval-AA and AA-LCR leave every ranking, so the ranked populations grow); a5: re-frozen for O219 (the Plan anchors over one row per configuration, on its most favorable plan); a4: O170's 0-100 Bug Hunt scale
+    "version": 10,  # a10: re-frozen for O223 (the 2026-12-03 re-capture: the cohort moves to the new cutoff and O145 drops the 14 retained configurations, so every ranked population changes); a9: re-frozen for O224 (no API-cost fallback: a configuration without an eligible Plan route has no Plan row; the Plan rule text changes, its reference population does not); a8: re-frozen for O222 (GPT-6.2 Sol and Astra gain their O45 ChatGPT routes, so their Plan rows leave the API-cost fallback); a7: re-frozen for O221 (Code Migration leaves the max-effort ranking, whose ranked population grows); a6: re-frozen for O220 (GDPval-AA and AA-LCR leave every ranking, so the ranked populations grow); a5: re-frozen for O219 (the Plan anchors over one row per configuration, on its most favorable plan); a4: O170's 0-100 Bug Hunt scale
     "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
     "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions are scored on these anchors and flagged, and are outside the Plan clip gate; a configuration without an eligible route has no Plan row (O224)",
     "minimumReferences": 2,
