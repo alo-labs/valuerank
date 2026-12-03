@@ -121,6 +121,22 @@ def fmt(value, spec: str | None, names: dict) -> str:
     raise FigureError(f"unknown format {spec!r}")
 
 
+def subset_pooled_routes(routes: list[dict], cells: list[dict]) -> str:
+    """O223 confirmation review: a report route that pools only one comparability group of its cell's admitting reports (E102)
+    publishes a multiple other than the cell's own; each is named with both multiples."""
+
+    named = []
+    for route in routes:
+        observers = sorted(str(item.get("observer") or "") for item in route.get("independentReports") or [])
+        for cell in cells:
+            if (observers and cell.get("status") == "passes" and cell.get("plan") == route.get("plan") and cell.get("admittingObservers") == observers
+                    and set(cell.get("configurations") or []) & set(route.get("modelIds") or [])
+                    and cell.get("multiple") is not None and round(cell["multiple"], 2) != round(route["valueMultiple"], 2)):
+                named.append(f"{cell['modelId']} on {cell['plan']}: the route's {route['valueMultiple']:.2f}× against the cell's "
+                             f"{cell['multiple']:.2f}× over all {len(observers)} admitting reports")
+    return "; ".join(named) or "none"
+
+
 def named_figures(scores: dict, data: Path = DATA) -> dict:
     """The figures manifest: named figures for both rankings and the external facts the draft states (E265)."""
 
@@ -156,6 +172,8 @@ def named_figures(scores: dict, data: Path = DATA) -> dict:
             for index in sorted({item["intelligence_index_display"] for item in capture["frontier"]})
             if sum(1 for item in capture["frontier"] if item["intelligence_index_display"] == index) > 1) or "none",
     }
+    routes = json.loads((data / "plan_cost_routes.json").read_text())["routes"]
+    figures["evidence.subsetPooledRoutes"] = subset_pooled_routes(routes, scores["v3"].get("planAllowanceCells", []))
     for track in q.TRACKS:
         section = scores["v3"] if track == q.DEFAULT_TRACK else scores["v3Tracks"][track]
         with q.active_track(track):
@@ -173,6 +191,10 @@ def named_figures(scores: dict, data: Path = DATA) -> dict:
         not_ranked = [row for row in section["rows"] if row["id"] not in planned]
         figures[f"{track}.planRows"] = len(section["planRows"])
         figures[f"{track}.planNotRankedRows"] = len(not_ranked)
+        # O223 review M2: plan rows whose selected report route rests partly on AI Coding Daily, the AI Coding Daily
+        # ranking's own quality source.
+        aicd_routes = {route["id"] for route in routes if any(item.get("observer") == "AI Coding Daily" for item in route.get("independentReports") or [])}
+        figures[f"{track}.planAicdRows"] = sum(str(row.get("routeId") or "").split("#")[0] in aicd_routes for row in section["planRows"])
         # I64 L5: plan rows whose selected route carries a lifecycle flag, or whose valuation basis is unverified.
         figures[f"{track}.planFlaggedRows"] = sum(bool({"possibly-superseded", "expired"} & set(row.get("flags", []))) for row in section["planRows"])
         # I78 L4: plan rows resting on a measurement in an acknowledged fault window (O91, O92).
@@ -339,12 +361,21 @@ def registry_figures(capture: dict, plan_document: dict, release: str) -> dict:
     # O99: metering-only announcements are logged but split nothing.
     figures["evidence.meteringAnnouncements"] = series([f"{item['provider']} at {item['date']}" for item in records if item.get("type") == "metering"]) or "none"
     # I61 L3: the stages and providers of the search that sets the cutoff, from its log entry.
-    latest = max((entry for entry in policy.get("searchLog") or [] if entry.get("searchedOn") == cutoff and not entry.get("singleProvider")),
-                 key=lambda entry: len(entry.get("stages") or []), default={})
+    # O223 review H1: when the cutoff is set by a freshness check (O167), which runs no stages and searches no reports, the
+    # stage figures come from the latest staged all-provider search, and the freshness check is named separately.
+    log = policy.get("searchLog") or []
+    staged = [entry for entry in log if entry.get("searchedOn") and value_v3.staged(entry) and value_v3.all_provider(entry)]
+    latest = max(staged, key=lambda entry: entry["searchedOn"], default=None) or max(
+        (entry for entry in log if entry.get("searchedOn") == cutoff and not entry.get("singleProvider")),
+        key=lambda entry: len(entry.get("stages") or []), default={})
+    fresh = max((entry["searchedOn"] for entry in log if entry.get("freshnessCheck")), default=None)
+    figures["evidence.stagedSearch"] = latest.get("searchedOn") or cutoff
+    figures["evidence.cutoffSetBy"] = (f"the freshness check of {fresh}, which re-read limits, prices and metering and searched no "
+                                       f"reports (O167)") if fresh and fresh == cutoff and fresh > figures["evidence.stagedSearch"] else "that search"
     # Reviewer (r241 L1): a stage run by a stand-in names it.
     stages = [f"{stage['stage']}, run as {stage['actualStage'].split(' (')[0]}" if stage.get("actualStage") not in (None, stage["stage"]) else stage["stage"] for stage in latest.get("stages") or []]
-    figures.update({"evidence.searchStageCount": len(stages) or 1, "evidence.searchStages": series(stages) or "plain web search",
-                    "evidence.searchProviders": series([name for name in latest.get("providers") or [] if name != "DeepSeek"]) or "the providers logged"})
+    figures.update({"evidence.searchStageCount": len(stages) or 1, "evidence.searchStages": series(stages) if stages else "plain web search",
+                    "evidence.searchProviders": series(providers) if (providers := [name for name in latest.get("providers") or [] if name != "DeepSeek"]) else "the providers logged"})
     reports = [route for route in plan_document["routes"] if route.get("valueMultipleKind") in pr.REPORT_KINDS]
     figures["evidence.reportDates"] = series([route.get("reportDate") or route["sourcePublicationDate"] for route in reports]) or "none"
     figures["evidence.reportRoutes"] = series([f"{route['plan']}, dated {route.get('reportDate') or route['sourcePublicationDate']}" for route in reports]) or "none"
@@ -636,11 +667,15 @@ REGISTRY_FACTS = (
 )
 
 
+DECISION_DATE = re.compile(r"\b(O\d+), \d{4}-\d{2}-\d{2}\b")
+
+
 def registry_problems(text: str, manifest: dict) -> list[str]:
     problems = []
     for line_number, line in enumerate(text.split(HISTORY_HEADING)[0].splitlines(), 1):
         for sentence in _SENTENCE.split(line):
-            typed = PLACEHOLDER.sub("", sentence)
+            # A decision's own date stamp ("owner decision O178, 2026-11-03") is history, never a registry value.
+            typed = DECISION_DATE.sub(r"\1", PLACEHOLDER.sub("", sentence))
             found = [key for key, context, pattern in REGISTRY_FACTS
                      if re.search(context, typed) and re.search(pattern.replace("{v}", re.escape(manifest[key])), typed)]
             if found:

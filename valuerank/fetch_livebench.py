@@ -49,21 +49,17 @@ CATEGORY_LABELS = {
 }
 
 COHORT_MAP = {
-    # O132 (2026-10-30): the AA Intelligence Index v5 cohort. Two configurations keep their verified exact rows in the
-    # pinned release; every other one is unmatched there (released after it, or no exact effort row verified).
-    "gpt-6-astra": "gpt-6-astra-max",
-    "gpt-6-luna": "gpt-6-luna-max",
+    # O132 (2026-10-30): the AA Intelligence Index v5 cohort. O223/O145 (2026-12-03): the two configurations that kept
+    # verified exact rows in the pinned release (GPT-6 Astra and GPT-6 Luna at max) left the cohort, so every cohort
+    # configuration is unmatched in the pinned legacy release (released after it, or no exact effort row verified).
     **{model_id: None for model_id in (
-        # O145/2026-11-26: every other cohort configuration is unmatched in the pinned legacy release (released after it).
         "gpt-6-luna-low", "gpt-6-luna-medium", "claude-haiku-5-5-low", "gpt-6-luna-high", "claude-haiku-5-5-medium",
         "muse-ember-xhigh", "muse-ember", "gpt-6.1-terra-medium", "gpt-6.2-sol-low", "gpt-6.1-terra-high",
         "gpt-6.1-sol-medium", "gpt-6.2-sol-medium", "gpt-6.2-sol-high", "gpt-6.2-sol-xhigh", "gpt-6.2-sol",
         "gpt-6.2-astra-high", "gpt-6.2-astra-xhigh", "gpt-6.2-astra", "claude-fable-5-2-xhigh", "claude-fable-5-2",
         "claude-fable-5-2-high", "gemini-4-neon", "gemini-4-carbon", "gemini-4-neon-high", "claude-opus-5-5",
         "gpt-6.2-astra-medium", "gemini-4-neon-medium", "gpt-6.1-sol", "gpt-6.1-terra-xhigh", "claude-haiku-5-5",
-        "gpt-6-luna-xhigh", "mimo-v2-6-flash", "gpt-6.1-terra-low", "claude-haiku-5-5-high", "gpt-6.1-sol-high",
-        "gpt-6.1-sol-xhigh", "gpt-6-astra-high", "gpt-6-astra-xhigh", "claude-opus-5-5-xhigh", "gpt-6.1-sol-low",
-        "gpt-6.1-terra", "claude-opus-5-5-high", "claude-sonnet-5-5",
+        "gpt-6-luna-xhigh",
     )},
 }
 

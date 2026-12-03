@@ -1,11 +1,53 @@
 {
   "versions": [
     {
+      "version": "v3.7.0",
+      "date": "December 3, 2026",
+      "models": 6,
+      "dimensions": 12,
+      "summary": "6 models ranked on 12 dimensions; GPT-6.2 Sol (max) is first on the API basis.",
+      "rankChanges": [
+        {
+          "slug": "gemini-4-neon",
+          "name": "Gemini 4 Neon (xhigh)",
+          "from": 5,
+          "to": 4
+        },
+        {
+          "slug": "gemini-4-carbon",
+          "name": "Gemini 4 Carbon",
+          "from": 7,
+          "to": 5
+        },
+        {
+          "slug": "claude-opus-5-5",
+          "name": "Claude Opus 5.5",
+          "from": 9,
+          "to": 6
+        }
+      ],
+      "ranks": {
+        "claude-opus-5-5": 6,
+        "gemini-4-carbon": 5,
+        "gemini-4-neon": 4,
+        "gpt-6-1-sol": 2,
+        "gpt-6-2-astra": 3,
+        "gpt-6-2-sol": 1
+      },
+      "added": [],
+      "removed": [
+        "claude-sonnet-5-5",
+        "gpt-6-1-terra",
+        "gpt-6-astra",
+        "gpt-6-luna"
+      ]
+    },
+    {
       "version": "v3.6.0",
       "date": "December 3, 2026",
       "models": 10,
-      "dimensions": 12,
-      "summary": "10 models ranked on 12 dimensions; GPT-6.2 Sol (max) is first on the API basis.",
+      "dimensions": null,
+      "summary": "10 models ranked; GPT-6.2 Sol (max) first.",
       "rankChanges": [],
       "ranks": {
         "claude-opus-5-5": 9,
@@ -59,25 +101,25 @@
         },
         {
           "slug": "gpt-6-astra",
-          "name": "GPT-6 Astra (max)",
+          "name": "gpt-6-astra",
           "from": 2,
           "to": 6
         },
         {
           "slug": "gpt-6-luna",
-          "name": "GPT-6 Luna (max)",
+          "name": "gpt-6-luna",
           "from": 3,
           "to": 8
         },
         {
           "slug": "claude-opus-5-5",
-          "name": "Claude Opus 5.5 (max)",
+          "name": "Claude Opus 5.5",
           "from": 4,
           "to": 9
         },
         {
           "slug": "claude-sonnet-5-5",
-          "name": "Claude Sonnet 5.5",
+          "name": "claude-sonnet-5-5",
           "from": 5,
           "to": 10
         }
@@ -112,13 +154,13 @@
       "rankChanges": [
         {
           "slug": "claude-opus-5-5",
-          "name": "Claude Opus 5.5 (max)",
+          "name": "Claude Opus 5.5",
           "from": 5,
           "to": 4
         },
         {
           "slug": "claude-sonnet-5-5",
-          "name": "Claude Sonnet 5.5",
+          "name": "claude-sonnet-5-5",
           "from": 4,
           "to": 5
         }
@@ -159,19 +201,19 @@
       "rankChanges": [
         {
           "slug": "gpt-6-astra",
-          "name": "GPT-6 Astra (max)",
+          "name": "gpt-6-astra",
           "from": 3,
           "to": 2
         },
         {
           "slug": "gpt-6-luna",
-          "name": "GPT-6 Luna (max)",
+          "name": "gpt-6-luna",
           "from": 4,
           "to": 3
         },
         {
           "slug": "claude-sonnet-5-5",
-          "name": "Claude Sonnet 5.5",
+          "name": "claude-sonnet-5-5",
           "from": 6,
           "to": 4
         }
@@ -205,19 +247,19 @@
         },
         {
           "slug": "gpt-6-astra",
-          "name": "GPT-6 Astra (max)",
+          "name": "gpt-6-astra",
           "from": 4,
           "to": 3
         },
         {
           "slug": "gpt-6-luna",
-          "name": "GPT-6 Luna (max)",
+          "name": "gpt-6-luna",
           "from": 11,
           "to": 4
         },
         {
           "slug": "claude-sonnet-5-5",
-          "name": "Claude Sonnet 5.5",
+          "name": "claude-sonnet-5-5",
           "from": 3,
           "to": 6
         },
@@ -267,7 +309,7 @@
       "rankChanges": [
         {
           "slug": "claude-opus-5-5",
-          "name": "Claude Opus 5.5 (max)",
+          "name": "Claude Opus 5.5",
           "from": 6,
           "to": 5
         },
@@ -303,13 +345,13 @@
         },
         {
           "slug": "gpt-6-luna",
-          "name": "GPT-6 Luna (max)",
+          "name": "gpt-6-luna",
           "from": 13,
           "to": 11
         },
         {
           "slug": "mimo-v2-6-flash",
-          "name": "MiMo-V2.6-Flash",
+          "name": "mimo-v2-6-flash",
           "from": 10,
           "to": 12
         },
@@ -408,7 +450,7 @@
         },
         {
           "slug": "gpt-6-astra",
-          "name": "GPT-6 Astra (max)",
+          "name": "gpt-6-astra",
           "from": 3,
           "to": 4
         },
@@ -420,7 +462,7 @@
         },
         {
           "slug": "claude-opus-5-5",
-          "name": "Claude Opus 5.5 (max)",
+          "name": "Claude Opus 5.5",
           "from": 5,
           "to": 6
         },
@@ -444,13 +486,13 @@
         },
         {
           "slug": "mimo-v2-6-flash",
-          "name": "MiMo-V2.6-Flash",
+          "name": "mimo-v2-6-flash",
           "from": 8,
           "to": 10
         },
         {
           "slug": "gpt-6-luna",
-          "name": "GPT-6 Luna (max)",
+          "name": "gpt-6-luna",
           "from": 14,
           "to": 13
         },
@@ -521,7 +563,7 @@
         },
         {
           "slug": "claude-opus-5-5",
-          "name": "Claude Opus 5.5 (max)",
+          "name": "Claude Opus 5.5",
           "from": 4,
           "to": 5
         },
@@ -563,7 +605,7 @@
         },
         {
           "slug": "gpt-6-luna",
-          "name": "GPT-6 Luna (max)",
+          "name": "gpt-6-luna",
           "from": 11,
           "to": 14
         },
@@ -670,13 +712,13 @@
         },
         {
           "slug": "gpt-6-astra",
-          "name": "GPT-6 Astra (max)",
+          "name": "gpt-6-astra",
           "from": 2,
           "to": 3
         },
         {
           "slug": "claude-opus-5-5",
-          "name": "Claude Opus 5.5 (max)",
+          "name": "Claude Opus 5.5",
           "from": 3,
           "to": 4
         },
@@ -843,7 +885,7 @@
         },
         {
           "slug": "gpt-6-astra",
-          "name": "GPT-6 Astra (max)",
+          "name": "gpt-6-astra",
           "from": 4,
           "to": 2
         },

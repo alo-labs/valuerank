@@ -1,25 +1,25 @@
 {
-  "version": "v3.6.0",
+  "version": "v3.7.0",
   "publishDate": "December 3, 2026",
-  "observedAt": "2026-11-26T14:00:00Z",
-  "cohortN": 45,
-  "scoredN": 30,
-  "otherPlottedEffortN": 34,
+  "observedAt": "2026-12-03T06:46:36Z",
+  "cohortN": 31,
+  "scoredN": 21,
+  "otherPlottedEffortN": 20,
   "frontierRequiredModelN": 8,
   "frontierSelection": {
     "sourceUrl": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index?eval-cost=intelligence-vs-total-cost",
     "captureArtifact": "data/aa_frontier_capture.json",
-    "capturedAt": "2026-11-26T02:18:20Z",
+    "capturedAt": "2026-12-03T02:59:02Z",
     "indexVersion": "5.0.2",
     "chartTitle": "Intelligence Index vs. Cost to Run Artificial Analysis Intelligence Index",
     "costUnit": "USD to run all Intelligence Index evaluations",
     "completeness": {
       "status": "complete",
-      "note": "All 155 catalog models selected; all 136 plotted points and all 20 Pareto path vertices captured from public tooltips (rounded integer Intelligence Index, two-decimal USD total cost) with Playwright on 2026-11-26. Every hover returned a distinct tooltip, so no overlapped-circle resolution was needed. No hidden state or paid export used."
+      "note": "All 161 catalog models selected; all 141 plotted points and all 20 Pareto path vertices captured from public tooltips (rounded integer Intelligence Index, two-decimal USD total cost) with Playwright on 2026-12-03. Every hover returned a distinct tooltip, so no overlapped-circle resolution was needed. No hidden state or paid export used."
     },
     "sourceUniverse": {
-      "selectedModelN": 155,
-      "plottedPointN": 136,
+      "selectedModelN": 161,
+      "plottedPointN": 141,
       "observedFrontierPointN": 20,
       "nearFrontierPointN": 11
     },
@@ -215,7 +215,7 @@
       }
     ]
   },
-  "sourceCohortN": 45,
+  "sourceCohortN": 31,
   "rankingExcludedModels": [],
   "rankingExclusions": [],
   "deepsweSource": {
@@ -234,24 +234,166 @@
   "deepsweBenchmarkVersion": "DeepSWE v1.1",
   "deepsweConfigurationsN": 42,
   "aaBenchmarkVersion": "Artificial Analysis Intelligence Index v5.0",
-  "retainedDimensionN": 14,
+  "retainedDimensionN": 12,
   "retainedDimensions": [
     "Cost",
     "Non-Hallucination",
     "Terminal-Bench 4.1",
-    "Instruction Following (LiveBench)",
     "GDPval-AA v2.1",
     "AutomationBench-AA",
     "AA-LCR v1.1",
     "AA-Omniscience Accuracy",
     "HLE-Diamond",
-    "GPQA Diamond (legacy)",
     "Terminal-Bench-Science",
     "CritPt v2 (hard subset)",
     "AA Intelligence Index",
     "Bug Hunt Bench"
   ],
   "droppedDimensions": [
+    {
+      "key": "livebenchInstructionFollowing",
+      "label": "Instruction Following (LiveBench)",
+      "missing": [
+        "GPT-6 Luna (low)",
+        "GPT-6 Luna (medium)",
+        "Claude Haiku 5.5 (low)",
+        "GPT-6 Luna (high)",
+        "Claude Haiku 5.5 (medium)",
+        "Muse Ember (xhigh)",
+        "Muse Ember (max)",
+        "GPT-6.1 Terra (medium)",
+        "GPT-6.2 Sol (low)",
+        "GPT-6.1 Terra (high)",
+        "GPT-6.1 Sol (medium)",
+        "GPT-6.2 Sol (medium)",
+        "GPT-6.2 Sol (high)",
+        "GPT-6.2 Sol (xhigh)",
+        "GPT-6.2 Sol (max)",
+        "GPT-6.2 Astra (high)",
+        "GPT-6.2 Astra (xhigh)",
+        "GPT-6.2 Astra (max)",
+        "Claude Fable 5.2 (xhigh)",
+        "Claude Fable 5.2 (max)",
+        "Claude Fable 5.2 (high)",
+        "Gemini 4 Neon (xhigh)",
+        "Gemini 4 Carbon",
+        "Gemini 4 Neon (high)",
+        "Claude Opus 5.5",
+        "GPT-6.2 Astra (medium)",
+        "Gemini 4 Neon (medium)",
+        "GPT-6.1 Sol (max)",
+        "GPT-6.1 Terra (xhigh)",
+        "Claude Haiku 5.5 (xhigh)",
+        "GPT-6 Luna (xhigh)"
+      ],
+      "sourceMissing": [
+        "GPT-6 Luna (low)",
+        "GPT-6 Luna (medium)",
+        "Claude Haiku 5.5 (low)",
+        "GPT-6 Luna (high)",
+        "Claude Haiku 5.5 (medium)",
+        "Muse Ember (xhigh)",
+        "Muse Ember (max)",
+        "GPT-6.1 Terra (medium)",
+        "GPT-6.2 Sol (low)",
+        "GPT-6.1 Terra (high)",
+        "GPT-6.1 Sol (medium)",
+        "GPT-6.2 Sol (medium)",
+        "GPT-6.2 Sol (high)",
+        "GPT-6.2 Sol (xhigh)",
+        "GPT-6.2 Sol (max)",
+        "GPT-6.2 Astra (high)",
+        "GPT-6.2 Astra (xhigh)",
+        "GPT-6.2 Astra (max)",
+        "Claude Fable 5.2 (xhigh)",
+        "Claude Fable 5.2 (max)",
+        "Claude Fable 5.2 (high)",
+        "Gemini 4 Neon (xhigh)",
+        "Gemini 4 Carbon",
+        "Gemini 4 Neon (high)",
+        "Claude Opus 5.5",
+        "GPT-6.2 Astra (medium)",
+        "Gemini 4 Neon (medium)",
+        "GPT-6.1 Sol (max)",
+        "GPT-6.1 Terra (xhigh)",
+        "Claude Haiku 5.5 (xhigh)",
+        "GPT-6 Luna (xhigh)"
+      ],
+      "availableN": 0,
+      "reason": "fewer than two primary models have observed values; no comparative percentile is assigned"
+    },
+    {
+      "key": "gpqaDiamond",
+      "label": "GPQA Diamond (legacy)",
+      "missing": [
+        "GPT-6 Luna (low)",
+        "GPT-6 Luna (medium)",
+        "Claude Haiku 5.5 (low)",
+        "GPT-6 Luna (high)",
+        "Claude Haiku 5.5 (medium)",
+        "Muse Ember (xhigh)",
+        "Muse Ember (max)",
+        "GPT-6.1 Terra (medium)",
+        "GPT-6.2 Sol (low)",
+        "GPT-6.1 Terra (high)",
+        "GPT-6.1 Sol (medium)",
+        "GPT-6.2 Sol (medium)",
+        "GPT-6.2 Sol (high)",
+        "GPT-6.2 Sol (xhigh)",
+        "GPT-6.2 Sol (max)",
+        "GPT-6.2 Astra (high)",
+        "GPT-6.2 Astra (xhigh)",
+        "GPT-6.2 Astra (max)",
+        "Claude Fable 5.2 (xhigh)",
+        "Claude Fable 5.2 (max)",
+        "Claude Fable 5.2 (high)",
+        "Gemini 4 Neon (xhigh)",
+        "Gemini 4 Carbon",
+        "Gemini 4 Neon (high)",
+        "Claude Opus 5.5",
+        "GPT-6.2 Astra (medium)",
+        "Gemini 4 Neon (medium)",
+        "GPT-6.1 Sol (max)",
+        "GPT-6.1 Terra (xhigh)",
+        "Claude Haiku 5.5 (xhigh)",
+        "GPT-6 Luna (xhigh)"
+      ],
+      "sourceMissing": [
+        "GPT-6 Luna (low)",
+        "GPT-6 Luna (medium)",
+        "Claude Haiku 5.5 (low)",
+        "GPT-6 Luna (high)",
+        "Claude Haiku 5.5 (medium)",
+        "Muse Ember (xhigh)",
+        "Muse Ember (max)",
+        "GPT-6.1 Terra (medium)",
+        "GPT-6.2 Sol (low)",
+        "GPT-6.1 Terra (high)",
+        "GPT-6.1 Sol (medium)",
+        "GPT-6.2 Sol (medium)",
+        "GPT-6.2 Sol (high)",
+        "GPT-6.2 Sol (xhigh)",
+        "GPT-6.2 Sol (max)",
+        "GPT-6.2 Astra (high)",
+        "GPT-6.2 Astra (xhigh)",
+        "GPT-6.2 Astra (max)",
+        "Claude Fable 5.2 (xhigh)",
+        "Claude Fable 5.2 (max)",
+        "Claude Fable 5.2 (high)",
+        "Gemini 4 Neon (xhigh)",
+        "Gemini 4 Carbon",
+        "Gemini 4 Neon (high)",
+        "Claude Opus 5.5",
+        "GPT-6.2 Astra (medium)",
+        "Gemini 4 Neon (medium)",
+        "GPT-6.1 Sol (max)",
+        "GPT-6.1 Terra (xhigh)",
+        "Claude Haiku 5.5 (xhigh)",
+        "GPT-6 Luna (xhigh)"
+      ],
+      "availableN": 0,
+      "reason": "fewer than two primary models have observed values; no comparative percentile is assigned"
+    },
     {
       "key": "speed",
       "label": "Speed",
@@ -280,27 +422,13 @@
         "Gemini 4 Neon (xhigh)",
         "Gemini 4 Carbon",
         "Gemini 4 Neon (high)",
-        "Claude Opus 5.5 (max)",
+        "Claude Opus 5.5",
         "GPT-6.2 Astra (medium)",
         "Gemini 4 Neon (medium)",
         "GPT-6.1 Sol (max)",
         "GPT-6.1 Terra (xhigh)",
         "Claude Haiku 5.5 (xhigh)",
-        "GPT-6 Luna (xhigh)",
-        "MiMo-V2.6-Flash",
-        "GPT-6.1 Terra (low)",
-        "Claude Haiku 5.5 (high)",
-        "GPT-6.1 Sol (high)",
-        "GPT-6.1 Sol (xhigh)",
-        "GPT-6 Astra (high)",
-        "GPT-6 Astra (xhigh)",
-        "Claude Opus 5.5 (xhigh)",
-        "GPT-6 Luna (max)",
-        "GPT-6.1 Sol (low)",
-        "GPT-6.1 Terra (max)",
-        "Claude Opus 5.5 (high)",
-        "GPT-6 Astra (max)",
-        "Claude Sonnet 5.5"
+        "GPT-6 Luna (xhigh)"
       ],
       "sourceMissing": [
         "GPT-6 Luna (low)",
@@ -327,27 +455,13 @@
         "Gemini 4 Neon (xhigh)",
         "Gemini 4 Carbon",
         "Gemini 4 Neon (high)",
-        "Claude Opus 5.5 (max)",
+        "Claude Opus 5.5",
         "GPT-6.2 Astra (medium)",
         "Gemini 4 Neon (medium)",
         "GPT-6.1 Sol (max)",
         "GPT-6.1 Terra (xhigh)",
         "Claude Haiku 5.5 (xhigh)",
-        "GPT-6 Luna (xhigh)",
-        "MiMo-V2.6-Flash",
-        "GPT-6.1 Terra (low)",
-        "Claude Haiku 5.5 (high)",
-        "GPT-6.1 Sol (high)",
-        "GPT-6.1 Sol (xhigh)",
-        "GPT-6 Astra (high)",
-        "GPT-6 Astra (xhigh)",
-        "Claude Opus 5.5 (xhigh)",
-        "GPT-6 Luna (max)",
-        "GPT-6.1 Sol (low)",
-        "GPT-6.1 Terra (max)",
-        "Claude Opus 5.5 (high)",
-        "GPT-6 Astra (max)",
-        "Claude Sonnet 5.5"
+        "GPT-6 Luna (xhigh)"
       ],
       "availableN": 0,
       "reason": "fewer than two primary models have observed values; no comparative percentile is assigned"
@@ -356,10 +470,10 @@
   "zeroGap": false,
   "costMode": "aa-per-index-point",
   "costCoverage": {
-    "availableN": 45,
-    "cohortN": 45,
-    "sourceAvailableN": 45,
-    "sourceCohortN": 45,
+    "availableN": 31,
+    "cohortN": 31,
+    "sourceAvailableN": 31,
+    "sourceCohortN": 31,
     "missingModels": [],
     "sourceMissingModels": [],
     "selectiveSubstitution": false
@@ -375,85 +489,84 @@
     "GPT-6.2 Astra (high)",
     "GPT-6.2 Astra (max)",
     "GPT-6.2 Astra (medium)",
-    "GPT-6 Luna (xhigh)",
-    "Claude Haiku 5.5 (high)"
+    "GPT-6 Luna (xhigh)"
   ],
   "topFive": [
     {
       "rank": 1,
       "name": "GPT-6.2 Astra (high)",
-      "overallScore": 72.2,
-      "qualityScore": 84.5
+      "overallScore": 70.1,
+      "qualityScore": 81.7
     },
     {
       "rank": 2,
       "name": "GPT-6.2 Astra (max)",
-      "overallScore": 69.9,
-      "qualityScore": 87.5
+      "overallScore": 69.2,
+      "qualityScore": 86.5
     },
     {
       "rank": 3,
       "name": "Gemini 4 Neon (high)",
-      "overallScore": 67.4,
-      "qualityScore": 82.9
+      "overallScore": 65.6,
+      "qualityScore": 80.5
     },
     {
       "rank": 4,
-      "name": "GPT-6.2 Sol (max)",
-      "overallScore": 65.8,
-      "qualityScore": 71.7
+      "name": "Gemini 4 Neon (xhigh)",
+      "overallScore": 62.3,
+      "qualityScore": 81.7
     },
     {
       "rank": 5,
       "name": "Gemini 4 Carbon",
-      "overallScore": 65.8,
-      "qualityScore": 87.1
+      "overallScore": 61.9,
+      "qualityScore": 81.8
     }
   ],
   "bugHuntEmphasis": {
-    "matchedN": 30,
-    "cohortN": 45,
-    "benchmarkWeightPct": 25.8621,
-    "sourceCommit": "3be9acdb221b8127e181fa20f0c5a87647d7550e",
+    "matchedN": 21,
+    "cohortN": 31,
+    "benchmarkWeightPct": 28.8462,
+    "sourceCommit": "d13ba73c108df1183a120223249d247a200639d3",
     "topFive": [
       {
         "rank": 1,
         "name": "GPT-6.2 Astra (high)",
-        "score": 71.7,
+        "score": 68.8,
         "fixedOf105": 59.6
       },
       {
         "rank": 2,
         "name": "GPT-6.2 Astra (max)",
-        "score": 69.9,
+        "score": 68.5,
         "fixedOf105": 62.7
       },
       {
         "rank": 3,
         "name": "Gemini 4 Neon (high)",
-        "score": 66.4,
-        "fixedOf105": 56
+        "score": 63.6,
+        "fixedOf105": 57.6
       },
       {
         "rank": 4,
-        "name": "GPT-6.2 Sol (max)",
-        "score": 65.9,
-        "fixedOf105": 54.7
+        "name": "Gemini 4 Neon (xhigh)",
+        "score": 62.7,
+        "fixedOf105": 60.4
       },
       {
         "rank": 5,
-        "name": "Gemini 4 Neon (xhigh)",
-        "score": 65.4,
-        "fixedOf105": 61
+        "name": "GPT-6.2 Astra (medium)",
+        "score": 61.5,
+        "fixedOf105": 50.3
       }
     ]
   },
   "externalCoverage": {
-    "livebench": "2/45",
+    "livebench": "0/31",
     "livebenchPublishedN": 64,
     "livebenchSupplementalModels": [],
-    "bugHunt": "42/45 owner matches; 34 exact DeepSWE and Bug Hunt overlaps plus 8 selected AA frontier family models enter the primary cohort",
-    "terminalBenchV4": "12/45 including 0 provider claim"
+    "bugHunt": "29/31 owner matches; 20 exact DeepSWE and Bug Hunt overlaps plus 8 selected AA frontier family models enter the primary cohort",
+    "terminalBenchV4": "8/31 including 0 provider claim"
   },
   "weights": [
     {
@@ -468,109 +581,95 @@
       "label": "Non-Hallucination",
       "higherBetter": true,
       "priority": 6,
-      "weightPct": 5.8442
+      "weightPct": 6.6176
     },
     {
       "key": "terminalBenchV4",
       "label": "Terminal-Bench 4.1",
       "higherBetter": true,
       "priority": 6,
-      "weightPct": 5.8442
-    },
-    {
-      "key": "livebenchInstructionFollowing",
-      "label": "Instruction Following (LiveBench)",
-      "higherBetter": true,
-      "priority": 5,
-      "weightPct": 4.8701
+      "weightPct": 6.6176
     },
     {
       "key": "gdpvalV21",
       "label": "GDPval-AA v2.1",
       "higherBetter": true,
       "priority": 6,
-      "weightPct": 5.8442
+      "weightPct": 6.6176
     },
     {
       "key": "automationBenchAA",
       "label": "AutomationBench-AA",
       "higherBetter": true,
       "priority": 5,
-      "weightPct": 4.8701
+      "weightPct": 5.5147
     },
     {
       "key": "aaLcr",
       "label": "AA-LCR v1.1",
       "higherBetter": true,
       "priority": 4,
-      "weightPct": 3.8961
+      "weightPct": 4.4118
     },
     {
       "key": "omniAccuracy",
       "label": "AA-Omniscience Accuracy",
       "higherBetter": true,
       "priority": 4,
-      "weightPct": 3.8961
+      "weightPct": 4.4118
     },
     {
       "key": "hle",
       "label": "HLE-Diamond",
       "higherBetter": true,
       "priority": 4,
-      "weightPct": 3.8961
-    },
-    {
-      "key": "gpqaDiamond",
-      "label": "GPQA Diamond (legacy)",
-      "higherBetter": true,
-      "priority": 4,
-      "weightPct": 3.8961
+      "weightPct": 4.4118
     },
     {
       "key": "terminalBenchScience",
       "label": "Terminal-Bench-Science",
       "higherBetter": true,
       "priority": 4,
-      "weightPct": 3.8961
+      "weightPct": 4.4118
     },
     {
       "key": "critpt",
       "label": "CritPt v2 (hard subset)",
       "higherBetter": true,
       "priority": 3,
-      "weightPct": 2.9221
+      "weightPct": 3.3088
     },
     {
       "key": "intelligenceIndex",
       "label": "AA Intelligence Index",
       "higherBetter": true,
       "priority": 6,
-      "weightPct": 5.8442
+      "weightPct": 6.6176
     },
     {
       "key": "bugHuntFixedOf105",
       "label": "Bug Hunt Bench",
       "higherBetter": true,
       "priority": 20,
-      "weightPct": 19.4805
+      "weightPct": 22.0588
     }
   ],
   "bugHuntEmphasisRanking": {
     "benchmark": "Bug Hunt Bench",
     "benchmarkVersion": "105 planted bugs across two repositories; rolling public results snapshot",
-    "sourceCommit": "3be9acdb221b8127e181fa20f0c5a87647d7550e",
+    "sourceCommit": "d13ba73c108df1183a120223249d247a200639d3",
     "sources": {
       "homepage": "https://bughunt.productcompass.pm/",
       "scoreboard": "https://github.com/phuryn/bug-hunt-bench/blob/9089dc552a2b4eb94749c4da34d2cb872c7e0b43/results/combined-scoreboard.csv",
       "runNotes": "https://github.com/phuryn/bug-hunt-bench/blob/9089dc552a2b4eb94749c4da34d2cb872c7e0b43/results/run-notes.md"
     },
-    "matchedN": 30,
-    "cohortN": 45,
-    "coveragePct": 66.67,
-    "basePrioritySum": 57,
+    "matchedN": 21,
+    "cohortN": 31,
+    "coveragePct": 67.74,
+    "basePrioritySum": 48,
     "benchmarkPriority": 30,
-    "totalPriority": 87,
-    "benchmarkWeightPct": 25.8621,
+    "totalPriority": 78,
+    "benchmarkWeightPct": 28.8462,
     "weights": [
       {
         "key": "costComposite",
@@ -584,97 +683,82 @@
         "label": "Non-Hallucination",
         "higherBetter": true,
         "priority": 6,
-        "weightPct": 5.1724
+        "weightPct": 5.7692
       },
       {
         "key": "terminalBenchV4",
         "label": "Terminal-Bench 4.1",
         "higherBetter": true,
         "priority": 6,
-        "weightPct": 5.1724
-      },
-      {
-        "key": "livebenchInstructionFollowing",
-        "label": "Instruction Following (LiveBench)",
-        "higherBetter": true,
-        "priority": 5,
-        "weightPct": 4.3103
+        "weightPct": 5.7692
       },
       {
         "key": "gdpvalV21",
         "label": "GDPval-AA v2.1",
         "higherBetter": true,
         "priority": 6,
-        "weightPct": 5.1724
+        "weightPct": 5.7692
       },
       {
         "key": "automationBenchAA",
         "label": "AutomationBench-AA",
         "higherBetter": true,
         "priority": 5,
-        "weightPct": 4.3103
+        "weightPct": 4.8077
       },
       {
         "key": "aaLcr",
         "label": "AA-LCR v1.1",
         "higherBetter": true,
         "priority": 4,
-        "weightPct": 3.4483
+        "weightPct": 3.8462
       },
       {
         "key": "omniAccuracy",
         "label": "AA-Omniscience Accuracy",
         "higherBetter": true,
         "priority": 4,
-        "weightPct": 3.4483
+        "weightPct": 3.8462
       },
       {
         "key": "hle",
         "label": "HLE-Diamond",
         "higherBetter": true,
         "priority": 4,
-        "weightPct": 3.4483
-      },
-      {
-        "key": "gpqaDiamond",
-        "label": "GPQA Diamond (legacy)",
-        "higherBetter": true,
-        "priority": 4,
-        "weightPct": 3.4483
+        "weightPct": 3.8462
       },
       {
         "key": "terminalBenchScience",
         "label": "Terminal-Bench-Science",
         "higherBetter": true,
         "priority": 4,
-        "weightPct": 3.4483
+        "weightPct": 3.8462
       },
       {
         "key": "critpt",
         "label": "CritPt v2 (hard subset)",
         "higherBetter": true,
         "priority": 3,
-        "weightPct": 2.5862
+        "weightPct": 2.8846
       },
       {
         "key": "intelligenceIndex",
         "label": "AA Intelligence Index",
         "higherBetter": true,
         "priority": 6,
-        "weightPct": 5.1724
+        "weightPct": 5.7692
       },
       {
         "key": "bugHuntFixedOf105",
         "label": "Bug Hunt Bench",
         "higherBetter": true,
         "priority": 30,
-        "weightPct": 25.8621
+        "weightPct": 28.8462
       }
     ],
     "missingModels": [
       "Muse Ember (xhigh)",
-      "Muse Ember (max)",
-      "MiMo-V2.6-Flash"
+      "Muse Ember (max)"
     ],
     "excludedResults": [
       {
@@ -950,7 +1034,7 @@
         "modelId": "gpt-6.2-astra-high",
         "name": "GPT-6.2 Astra (high)",
         "fixedOf105": 59.6,
-        "emphasisScore": 71.7,
+        "emphasisScore": 68.8,
         "primaryRank": 1
       },
       {
@@ -958,39 +1042,39 @@
         "modelId": "gpt-6.2-astra",
         "name": "GPT-6.2 Astra (max)",
         "fixedOf105": 62.7,
-        "emphasisScore": 69.9,
+        "emphasisScore": 68.5,
         "primaryRank": 2
       },
       {
         "rank": 3,
         "modelId": "gemini-4-neon-high",
         "name": "Gemini 4 Neon (high)",
-        "fixedOf105": 56,
-        "emphasisScore": 66.4,
+        "fixedOf105": 57.6,
+        "emphasisScore": 63.6,
         "primaryRank": 3
       },
       {
         "rank": 4,
-        "modelId": "gpt-6.2-sol",
-        "name": "GPT-6.2 Sol (max)",
-        "fixedOf105": 54.7,
-        "emphasisScore": 65.9,
+        "modelId": "gemini-4-neon",
+        "name": "Gemini 4 Neon (xhigh)",
+        "fixedOf105": 60.4,
+        "emphasisScore": 62.7,
         "primaryRank": 4
       },
       {
         "rank": 5,
-        "modelId": "gemini-4-neon",
-        "name": "Gemini 4 Neon (xhigh)",
-        "fixedOf105": 61,
-        "emphasisScore": 65.4,
+        "modelId": "gpt-6.2-astra-medium",
+        "name": "GPT-6.2 Astra (medium)",
+        "fixedOf105": 50.3,
+        "emphasisScore": 61.5,
         "primaryRank": 6
       },
       {
         "rank": 6,
-        "modelId": "gpt-6.2-astra-medium",
-        "name": "GPT-6.2 Astra (medium)",
-        "fixedOf105": 50.3,
-        "emphasisScore": 64.9,
+        "modelId": "gpt-6.2-sol",
+        "name": "GPT-6.2 Sol (max)",
+        "fixedOf105": 54.7,
+        "emphasisScore": 60.7,
         "primaryRank": 7
       },
       {
@@ -998,7 +1082,7 @@
         "modelId": "gpt-6.2-sol-high",
         "name": "GPT-6.2 Sol (high)",
         "fixedOf105": 49.7,
-        "emphasisScore": 64.6,
+        "emphasisScore": 59.7,
         "primaryRank": 8
       },
       {
@@ -1006,7 +1090,7 @@
         "modelId": "gemini-4-carbon",
         "name": "Gemini 4 Carbon",
         "fixedOf105": 57.3,
-        "emphasisScore": 63.4,
+        "emphasisScore": 58.5,
         "primaryRank": 5
       },
       {
@@ -1014,176 +1098,104 @@
         "modelId": "gpt-6.2-sol-medium",
         "name": "GPT-6.2 Sol (medium)",
         "fixedOf105": 45.7,
-        "emphasisScore": 59.5,
-        "primaryRank": 10
-      },
-      {
-        "rank": 10,
-        "modelId": "gemini-4-neon-medium",
-        "name": "Gemini 4 Neon (medium)",
-        "fixedOf105": 48.3,
-        "emphasisScore": 59.2,
+        "emphasisScore": 54.9,
         "primaryRank": 9
       },
       {
-        "rank": 11,
+        "rank": 10,
         "modelId": "gpt-6.1-sol",
         "name": "GPT-6.1 Sol (max)",
         "fixedOf105": 44.3,
-        "emphasisScore": 55.8,
-        "primaryRank": 11
+        "emphasisScore": 51.1,
+        "primaryRank": 10
+      },
+      {
+        "rank": 11,
+        "modelId": "gemini-4-neon-medium",
+        "name": "Gemini 4 Neon (medium)",
+        "fixedOf105": 44,
+        "emphasisScore": 51.0,
+        "primaryRank": 12
       },
       {
         "rank": 12,
-        "modelId": "claude-sonnet-5-5",
-        "name": "Claude Sonnet 5.5",
-        "fixedOf105": 51.3,
-        "emphasisScore": 52.1,
-        "primaryRank": 15
+        "modelId": "gpt-6.1-sol-medium",
+        "name": "GPT-6.1 Sol (medium)",
+        "fixedOf105": 29,
+        "emphasisScore": 50.9,
+        "primaryRank": 11
       },
       {
         "rank": 13,
-        "modelId": "gpt-6.1-sol-high",
-        "name": "GPT-6.1 Sol (high)",
-        "fixedOf105": 36.5,
-        "emphasisScore": 51.3,
+        "modelId": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "fixedOf105": 41.7,
+        "emphasisScore": 46.8,
         "primaryRank": 13
       },
       {
         "rank": 14,
-        "modelId": "claude-opus-5-5",
-        "name": "Claude Opus 5.5 (max)",
-        "fixedOf105": 41.7,
-        "emphasisScore": 50.6,
-        "primaryRank": 12
+        "modelId": "gpt-6.2-sol-low",
+        "name": "GPT-6.2 Sol (low)",
+        "fixedOf105": 36,
+        "emphasisScore": 45.0,
+        "primaryRank": 15
       },
       {
         "rank": 15,
-        "modelId": "gpt-6-astra",
-        "name": "GPT-6 Astra (max)",
-        "fixedOf105": 45,
-        "emphasisScore": 49.2,
+        "modelId": "gpt-6.1-terra-xhigh",
+        "name": "GPT-6.1 Terra (xhigh)",
+        "fixedOf105": 11.3,
+        "emphasisScore": 43.6,
         "primaryRank": 14
       },
       {
         "rank": 16,
-        "modelId": "gpt-6.1-sol-medium",
-        "name": "GPT-6.1 Sol (medium)",
-        "fixedOf105": 29,
-        "emphasisScore": 48.6,
+        "modelId": "gpt-6.1-terra-high",
+        "name": "GPT-6.1 Terra (high)",
+        "fixedOf105": 9.7,
+        "emphasisScore": 41.7,
         "primaryRank": 16
       },
       {
         "rank": 17,
-        "modelId": "gpt-6.1-terra",
-        "name": "GPT-6.1 Terra (max)",
-        "fixedOf105": 40.7,
-        "emphasisScore": 48.0,
-        "primaryRank": 17
-      },
-      {
-        "rank": 18,
-        "modelId": "gpt-6.2-sol-low",
-        "name": "GPT-6.2 Sol (low)",
-        "fixedOf105": 36,
-        "emphasisScore": 46.1,
-        "primaryRank": 18
-      },
-      {
-        "rank": 19,
-        "modelId": "gpt-6.1-sol-low",
-        "name": "GPT-6.1 Sol (low)",
-        "fixedOf105": 22.5,
-        "emphasisScore": 44.4,
-        "primaryRank": 20
-      },
-      {
-        "rank": 20,
-        "modelId": "gpt-6-astra-high",
-        "name": "GPT-6 Astra (high)",
-        "fixedOf105": 35.0,
-        "emphasisScore": 42.0,
-        "primaryRank": 19
-      },
-      {
-        "rank": 21,
-        "modelId": "gpt-6.1-terra-xhigh",
-        "name": "GPT-6.1 Terra (xhigh)",
-        "fixedOf105": 11.3,
-        "emphasisScore": 41.0,
-        "primaryRank": 22
-      },
-      {
-        "rank": 22,
-        "modelId": "claude-haiku-5-5-high",
-        "name": "Claude Haiku 5.5 (high)",
-        "fixedOf105": 16,
-        "emphasisScore": 40.7,
-        "primaryRank": 24
-      },
-      {
-        "rank": 23,
-        "modelId": "gpt-6.1-terra-high",
-        "name": "GPT-6.1 Terra (high)",
-        "fixedOf105": 9.7,
-        "emphasisScore": 40.2,
-        "primaryRank": 23
-      },
-      {
-        "rank": 24,
-        "modelId": "claude-opus-5-5-high",
-        "name": "Claude Opus 5.5 (high)",
-        "fixedOf105": 31.7,
-        "emphasisScore": 39.3,
-        "primaryRank": 21
-      },
-      {
-        "rank": 25,
-        "modelId": "gpt-6-luna",
-        "name": "GPT-6 Luna (max)",
-        "fixedOf105": 18.3,
-        "emphasisScore": 37.6,
-        "primaryRank": 25
-      },
-      {
-        "rank": 26,
         "modelId": "claude-haiku-5-5-medium",
         "name": "Claude Haiku 5.5 (medium)",
         "fixedOf105": 12.0,
-        "emphasisScore": 37.4,
-        "primaryRank": 27
+        "emphasisScore": 40.4,
+        "primaryRank": 18
       },
       {
-        "rank": 27,
-        "modelId": "gpt-6.1-terra-medium",
-        "name": "GPT-6.1 Terra (medium)",
-        "fixedOf105": 7.3,
-        "emphasisScore": 37.3,
-        "primaryRank": 26
-      },
-      {
-        "rank": 28,
+        "rank": 18,
         "modelId": "gpt-6-luna-xhigh",
         "name": "GPT-6 Luna (xhigh)",
         "fixedOf105": 14.0,
-        "emphasisScore": 35.6,
-        "primaryRank": 28
+        "emphasisScore": 40.2,
+        "primaryRank": 17
       },
       {
-        "rank": 29,
+        "rank": 19,
+        "modelId": "gpt-6.1-terra-medium",
+        "name": "GPT-6.1 Terra (medium)",
+        "fixedOf105": 7.3,
+        "emphasisScore": 37.4,
+        "primaryRank": 19
+      },
+      {
+        "rank": 20,
         "modelId": "gpt-6-luna-high",
         "name": "GPT-6 Luna (high)",
         "fixedOf105": 9.0,
-        "emphasisScore": 31.8,
-        "primaryRank": 29
+        "emphasisScore": 34.1,
+        "primaryRank": 20
       },
       {
-        "rank": 30,
+        "rank": 21,
         "modelId": "gpt-6-luna-medium",
         "name": "GPT-6 Luna (medium)",
         "fixedOf105": 4.0,
-        "emphasisScore": 28.5,
-        "primaryRank": 30
+        "emphasisScore": 29.7,
+        "primaryRank": 21
       }
     ]
   },
@@ -1211,17 +1223,7 @@
       "Gemini 4 Neon (medium)",
       "GPT-6.1 Terra (xhigh)",
       "Claude Haiku 5.5 (xhigh)",
-      "GPT-6 Luna (xhigh)",
-      "MiMo-V2.6-Flash",
-      "GPT-6.1 Terra (low)",
-      "Claude Haiku 5.5 (high)",
-      "GPT-6.1 Sol (high)",
-      "GPT-6.1 Sol (xhigh)",
-      "GPT-6 Astra (high)",
-      "GPT-6 Astra (xhigh)",
-      "Claude Opus 5.5 (xhigh)",
-      "GPT-6.1 Sol (low)",
-      "Claude Opus 5.5 (high)"
+      "GPT-6 Luna (xhigh)"
     ],
     "livebenchInstructionFollowing": [
       "GPT-6 Luna (low)",
@@ -1248,25 +1250,13 @@
       "Gemini 4 Neon (xhigh)",
       "Gemini 4 Carbon",
       "Gemini 4 Neon (high)",
-      "Claude Opus 5.5 (max)",
+      "Claude Opus 5.5",
       "GPT-6.2 Astra (medium)",
       "Gemini 4 Neon (medium)",
       "GPT-6.1 Sol (max)",
       "GPT-6.1 Terra (xhigh)",
       "Claude Haiku 5.5 (xhigh)",
-      "GPT-6 Luna (xhigh)",
-      "MiMo-V2.6-Flash",
-      "GPT-6.1 Terra (low)",
-      "Claude Haiku 5.5 (high)",
-      "GPT-6.1 Sol (high)",
-      "GPT-6.1 Sol (xhigh)",
-      "GPT-6 Astra (high)",
-      "GPT-6 Astra (xhigh)",
-      "Claude Opus 5.5 (xhigh)",
-      "GPT-6.1 Sol (low)",
-      "GPT-6.1 Terra (max)",
-      "Claude Opus 5.5 (high)",
-      "Claude Sonnet 5.5"
+      "GPT-6 Luna (xhigh)"
     ],
     "gdpvalV21": [
       "Muse Ember (xhigh)",
@@ -1326,24 +1316,13 @@
       "Gemini 4 Neon (xhigh)",
       "Gemini 4 Carbon",
       "Gemini 4 Neon (high)",
-      "Claude Opus 5.5 (max)",
+      "Claude Opus 5.5",
       "GPT-6.2 Astra (medium)",
       "Gemini 4 Neon (medium)",
       "GPT-6.1 Sol (max)",
       "GPT-6.1 Terra (xhigh)",
       "Claude Haiku 5.5 (xhigh)",
-      "GPT-6 Luna (xhigh)",
-      "MiMo-V2.6-Flash",
-      "GPT-6.1 Terra (low)",
-      "Claude Haiku 5.5 (high)",
-      "GPT-6.1 Sol (high)",
-      "GPT-6.1 Sol (xhigh)",
-      "Claude Opus 5.5 (xhigh)",
-      "GPT-6 Luna (max)",
-      "GPT-6.1 Sol (low)",
-      "GPT-6.1 Terra (max)",
-      "Claude Opus 5.5 (high)",
-      "Claude Sonnet 5.5"
+      "GPT-6 Luna (xhigh)"
     ],
     "speed": [
       "GPT-6 Luna (low)",
@@ -1370,27 +1349,13 @@
       "Gemini 4 Neon (xhigh)",
       "Gemini 4 Carbon",
       "Gemini 4 Neon (high)",
-      "Claude Opus 5.5 (max)",
+      "Claude Opus 5.5",
       "GPT-6.2 Astra (medium)",
       "Gemini 4 Neon (medium)",
       "GPT-6.1 Sol (max)",
       "GPT-6.1 Terra (xhigh)",
       "Claude Haiku 5.5 (xhigh)",
-      "GPT-6 Luna (xhigh)",
-      "MiMo-V2.6-Flash",
-      "GPT-6.1 Terra (low)",
-      "Claude Haiku 5.5 (high)",
-      "GPT-6.1 Sol (high)",
-      "GPT-6.1 Sol (xhigh)",
-      "GPT-6 Astra (high)",
-      "GPT-6 Astra (xhigh)",
-      "Claude Opus 5.5 (xhigh)",
-      "GPT-6 Luna (max)",
-      "GPT-6.1 Sol (low)",
-      "GPT-6.1 Terra (max)",
-      "Claude Opus 5.5 (high)",
-      "GPT-6 Astra (max)",
-      "Claude Sonnet 5.5"
+      "GPT-6 Luna (xhigh)"
     ]
   },
   "providerClaimsUsed": []

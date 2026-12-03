@@ -63,7 +63,7 @@ def test_a_row_without_observed_leaves_grades_as_missing_and_saturated_leaves_ca
         row = v3_row(scores, "gpt-6.1-sol")
         row["quality"]["leaves"] = {}
         row["quality"]["clipAudit"] = []
-        other = v3_row(scores, "gpt-6-luna")
+        other = v3_row(scores, "gpt-6.2-sol")
         other["quality"]["clipAudit"][0]["anchorPosition"] = "at or above the upper anchor"
         other["quality"]["leaves"][other["quality"]["clipAudit"][0]["leaf"]].pop("configuration", None)
     edit(data, "scores.json", change)
@@ -71,7 +71,7 @@ def test_a_row_without_observed_leaves_grades_as_missing_and_saturated_leaves_ca
     sol = next(m for m in bundle.rankings["models"] if m["slug"] == "gpt-6-1-sol")
     assert sol["grade"] == "missing" and all(value is None for key, value in sol["dims"].items())
     assert all(leaf["grade"] == "missing" and leaf["source"] is None for leaf in bundle.models["gpt-6-1-sol"]["dimensions"])
-    saturated = [leaf for leaf in bundle.models["gpt-6-luna"]["dimensions"] if leaf["note"]]
+    saturated = [leaf for leaf in bundle.models["gpt-6-2-sol"]["dimensions"] if leaf["note"]]
     assert len(saturated) == 1 and saturated[0]["note"] == "Saturates the scoring anchor (at or above the upper anchor)."
 
 
@@ -81,11 +81,11 @@ def test_route_costs_need_an_api_cost_and_a_positive_multiple(data):
             if route["id"] == "chatgpt-plus-gpt61sol-semianalysis":
                 route["valueMultiple"] = 0.0
     edit(data, "plan_cost_routes.json", change)
-    edit(data, "scores.json", lambda scores: v3_row(scores, "gpt-6-luna")["api"].__setitem__("costUsd", None))
+    edit(data, "scores.json", lambda scores: v3_row(scores, "gpt-6.2-sol")["api"].__setitem__("costUsd", None))
     bundle = viewmodel.build_bundle(data)
     plus = next(plan for plan in bundle.models["gpt-6-1-sol"]["plans"] if plan["id"] == "chatgpt-plus-gpt61sol-semianalysis")
     assert plus["usdPerRun"] is None
-    assert all(plan["usdPerRun"] is None for plan in bundle.models["gpt-6-luna"]["plans"])
+    assert bundle.models["gpt-6-2-sol"]["plans"] and all(plan["usdPerRun"] is None for plan in bundle.models["gpt-6-2-sol"]["plans"])
 
 
 def test_the_plans_worked_example_needs_routed_models(data):
@@ -96,14 +96,14 @@ def test_the_plans_worked_example_needs_routed_models(data):
 
 
 def test_terminal_bench_mapping_marks_models_without_rows_or_claims_missing(data):
-    assert viewmodel.build_bundle(data).tb4["cohortMapping"]["gpt-6-astra"]["status"] == "official"
+    assert viewmodel.build_bundle(data).tb4["cohortMapping"]["gpt-6-2-astra"]["status"] == "official"
 
     def change(tb4):
-        tb4["rows"] = [r for r in tb4["rows"] if r.get("cohortModelId") != "gpt-6-astra"]
-        tb4["cohortRows"].pop("gpt-6-astra")
+        tb4["rows"] = [r for r in tb4["rows"] if r.get("cohortModelId") != "gpt-6.2-astra"]
+        tb4["cohortRows"].pop("gpt-6.2-astra")
     edit(data, "tb4.json", change)
     bundle = viewmodel.build_bundle(data)
-    assert bundle.tb4["cohortMapping"]["gpt-6-astra"] == {"status": "missing", "rank": None, "resolutionRatePct": None, "evaluatedModel": None}
+    assert bundle.tb4["cohortMapping"]["gpt-6-2-astra"] == {"status": "missing", "rank": None, "resolutionRatePct": None, "evaluatedModel": None}
 
 
 def test_history_with_an_empty_version_is_summarised_as_no_model(data):

@@ -8,11 +8,11 @@
   "summary": {
     "rank": {
       "api": 1,
-      "plan": 3
+      "plan": 6
     },
     "overall": {
       "api": 57.7038761748623,
-      "plan": 57.108609559018134
+      "plan": 55.90298280363133
     },
     "quality": 68.17513967245024,
     "qualityRank": 1,
@@ -42,7 +42,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -60,7 +60,7 @@
         "name": "Artificial Analysis Terminal-Bench 4.1 run (mini-SWE-agent)",
         "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": "mini-SWE-agent",
       "note": null,
       "grade": "measured"
@@ -78,7 +78,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/automationbench-aa"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -96,7 +96,7 @@
         "name": "Bug Hunt Bench published runs",
         "url": "https://bughunt.productcompass.pm/"
       },
-      "observedAt": "2026-11-25",
+      "observedAt": "2026-12-02",
       "evaluatedVariant": "GPT-6.2 Astra (high effort) - mean of 5 / Codex CLI",
       "note": null,
       "grade": "measured"
@@ -114,7 +114,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://aicodingdaily.com/leaderboard"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": "GPT-6.2-Astra (High) / Codex CLI",
       "note": null,
       "grade": "measured"
@@ -132,7 +132,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/omniscience"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -150,7 +150,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/gdp-pdf"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -168,7 +168,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/hle-diamond"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -186,7 +186,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/terminal-bench-science"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -204,7 +204,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/critpt-v2"
       },
-      "observedAt": "2026-11-26",
+      "observedAt": "2026-12-03",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -238,7 +238,7 @@
     ],
     "costScore": {
       "api": 26.29008568209849,
-      "plan": 23.90901921872181
+      "plan": 19.086512197174603
     },
     "components": [
       {
@@ -306,7 +306,7 @@
       }
     ],
     "aaCostCaveat": null,
-    "selectionReason": "larger observed multiple (observed-workload multiple — target-workload ordering not identified)",
+    "selectionReason": "most favorable plan (O219): the plan whose selected route gives the lowest Plan cost",
     "planAmount": {
       "amountKind": "assumed API-equivalent consumption (owner-named transfer)",
       "amountTarget": "assumed consumption",
@@ -343,8 +343,8 @@
       "planIntervalEligible": false,
       "usdPerRun": 164.2027404959839,
       "selected": true,
-      "planRank": 3,
-      "planValue": 57.108609559018134
+      "planRank": 6,
+      "planValue": 55.90298280363133
     },
     {
       "id": "chatgpt-pro100-gpt-6.2-astra-high-common-gpt-assumption",
@@ -378,6 +378,24 @@
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
       "usdPerRun": 169.74970447435112,
+      "selected": false,
+      "planRank": null,
+      "planValue": null
+    },
+    {
+      "id": "chatgpt-plus-gpt-6.2-astra-user-reports",
+      "planLabel": "ChatGPT Plus $20 · GPT-6.2 Astra · two end-user reports (O223, O218 precedent)",
+      "planFeeUsd": 20,
+      "valueMultiple": 8.19,
+      "grade": "assumption",
+      "assumptionKind": null,
+      "evidenceLabel": "end user report",
+      "sourceUrl": "https://www.reddit.com/r/codex/comments/1y8h9ix/",
+      "sourceDate": "2026-11-29",
+      "case": 3,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": 215.96970947774588,
       "selected": false,
       "planRank": null,
       "planValue": null
@@ -427,7 +445,7 @@
         "kernel": "primary",
         "targetProfile": "published-record reporting precision + conventional identification of missing leaves + weight-specification stress",
         "unevaluable": null,
-        "top1": 0.6587,
+        "top1": 0.666,
         "top3": 1.0,
         "frontier": 1.0
       },
@@ -454,18 +472,18 @@
         "kernel": "primary",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.3318,
-        "top3": 0.8613,
-        "frontier": 0.8971
+        "top1": 0.3394,
+        "top3": 0.8654,
+        "frontier": 0.8972
       },
       {
         "stratum": "S1T",
         "kernel": "recentred",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.343,
-        "top3": 0.8701,
-        "frontier": 0.9075
+        "top1": 0.341,
+        "top3": 0.8745,
+        "frontier": 0.906
       }
     ],
     "plan": [
@@ -475,7 +493,7 @@
         "targetProfile": "published-record reporting precision",
         "unevaluable": null,
         "top1": 0.0,
-        "top3": 1.0,
+        "top3": 0.0,
         "frontier": 1.0
       },
       {
@@ -543,11 +561,11 @@
   },
   "history": [
     {
-      "version": "v3.6.0",
+      "version": "v3.7.0",
       "date": "2026-12-03",
       "rank": {
         "api": 1,
-        "plan": 3
+        "plan": 6
       }
     }
   ],
@@ -583,11 +601,11 @@
       "rankingEligible": true,
       "rank": {
         "api": 1,
-        "plan": 3
+        "plan": 6
       },
       "overall": {
         "api": 57.7038761748623,
-        "plan": 57.108609559018134
+        "plan": 55.90298280363133
       }
     },
     {
@@ -598,11 +616,11 @@
       "rankingEligible": true,
       "rank": {
         "api": 2,
-        "plan": 5
+        "plan": 6
       },
       "overall": {
         "api": 55.33044974543108,
-        "plan": 57.34246910430844
+        "plan": 53.753774013140216
       }
     }
   ]

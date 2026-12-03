@@ -1,6 +1,6 @@
 {
   "schemaVersion": "valuerank-plan-routes/v1",
-  "asOf": "2026-11-26",
+  "asOf": "2026-12-03",
   "currency": "USD",
   "costMix": {
     "id": "valuerank-billed-3",
@@ -72,8 +72,8 @@
       ]
     },
     "reportingWindow": {
-      "start": "2026-10-27",
-      "end": "2026-11-26"
+      "start": "2026-11-03",
+      "end": "2026-12-03"
     },
     "planAliases": {
       "Claude Max 5x": {
@@ -87,7 +87,7 @@
         "source": "Anthropic announcement, 2026-10-30"
       }
     },
-    "searchCutoff": "2026-11-26",
+    "searchCutoff": "2026-12-03",
     "searchLog": [
       {
         "searchedOn": "2026-10-08",
@@ -412,6 +412,30 @@
             "actualStage": "HyperResearch",
             "record": "research/2026-12-02-plan-allowances/stage4/final_report.md",
             "outcome": "hyperresearch 0.13.3, full tier, 16 steps, run verify passed; about 230 sources, 316 archived pages; agrees with stages 1-3 on every cell"
+          }
+        ]
+      },
+      {
+        "searchedOn": "2026-12-03",
+        "freshnessCheck": true,
+        "scope": "O167 all-provider freshness check for the O223 re-capture: limit, price and metering changes on every cohort provider's first-party plans (Anthropic, OpenAI, Google, Meta, OpenCode Go)",
+        "record": "research/2026-12-03-recapture/plan/freshness/README.md",
+        "providers": [
+          "Anthropic",
+          "OpenAI",
+          "Google",
+          "Meta",
+          "OpenCode Go (O198)"
+        ],
+        "changesFound": [],
+        "logged": [
+          {
+            "provider": "OpenAI",
+            "item": "shared ChatGPT and Codex token allowance still announced for December, no day or sizes (help article 20001625 updated 2026-12-03); not in force, flags nothing (O77)"
+          },
+          {
+            "provider": "Google",
+            "item": "reported one-time global reset of Antigravity Gemini quotas on 2026-12-01 about 06:19 UTC and removal of Gemini 3.8 Flash and Gemini 4 Argon (neither in the cohort); not a limit, price or metering change (O83, O99); no tabulated reading spans it (O112)"
           }
         ]
       }
@@ -976,6 +1000,13 @@
           "file": "research/2026-11-26-plan-allowances/semianalysis/anthropic-subscriptions-offer-5x.html",
           "sha256": "0fbe882b6a9c3f728ef04bc1954a1769103b236b0fb313502bc2560adc1c30f5",
           "fetchedAt": "2026-11-26T13:40:00Z"
+        },
+        {
+          "readOn": "2026-12-03",
+          "result": "the article page was fetched again (public part) for the O223 re-capture; the two figures it states in text, $2,485 of Fable 5.1 on Max 20x and $2,897 of GPT-6 Astra on Pro 200, equal the transcription; the other transcribed figures sit in chart images that this read cannot decode, so they are not re-verified; the page still shows the publication date Oct 05, 2026 and dateModified equals datePublished (2026-10-05T20:01:09Z), so no revision note",
+          "file": "research/2026-12-03-recapture/plan/semianalysis/anthropic-subscriptions-offer-5x.html",
+          "sha256": "b46c423e8feaa049eb1567773bd96c69b8cce19b597fc6d1a3899739b63e1965",
+          "fetchedAt": "2026-12-03T04:54:03Z"
         }
       ],
       "evidenceClass": "controlled_account_workload_projection",
@@ -8381,6 +8412,282 @@
       "notes": "Common GPT assumption for gpt-6.2-astra: the lower of the two SemiAnalysis model-conditional figures on ChatGPT Pro 500 (GPT-6.1 Sol's 10.772x). The owner authorises the shared ChatGPT multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure gpt-6.2-astra. GPT-6.2 Astra joined the cohort with the 2026-11-26 re-capture and is offered on ChatGPT Pro 500 in Codex and ChatGPT Work since 2026-11-17; its routes were added on 2026-12-02, when the omission was found. Original figures and workload are retained in sourceEvidence.semianalysis.",
       "donorRouteId": "chatgpt-pro500-gpt61sol-semianalysis",
       "donorRule": "lower-of"
+    },
+    {
+      "id": "chatgpt-plus-gpt-6.2-sol-user-reports",
+      "provider": "OpenAI",
+      "plan": "ChatGPT Plus",
+      "planLabel": "ChatGPT Plus $20 · GPT-6.2 Sol · two end-user reports (O223, O218 precedent)",
+      "planPriceUsd": 20,
+      "apiEquivalentUsd": 234.31,
+      "valueMultiple": 11.72,
+      "valueMultipleKind": "end_user_report",
+      "evidenceClass": "end_user_report",
+      "confidence": "provisional",
+      "provisional": true,
+      "numeratorKind": "end_user_api_priced_usage",
+      "validFrom": "2026-11-27",
+      "checkedOn": "2026-12-03",
+      "sourcePublicationDate": "2026-11-27",
+      "measurementWindow": {
+        "start": "2026-11-26",
+        "end": "2026-11-27"
+      },
+      "sourceModel": null,
+      "sourceEvidenceId": "reports-2026-12-03",
+      "sourcePolicyException": null,
+      "sourceUrl": "https://www.reddit.com/r/codex/comments/1y753sp/",
+      "sourceUrls": [
+        "https://aicodingdaily.com/subscription-usage",
+        "https://www.reddit.com/r/codex/comments/1y753sp/"
+      ],
+      "modelIds": [
+        "gpt-6.2-sol",
+        "gpt-6.2-sol-high",
+        "gpt-6.2-sol-low",
+        "gpt-6.2-sol-medium",
+        "gpt-6.2-sol-xhigh"
+      ],
+      "allocationRegime": "Codex weekly bar, end-user reported",
+      "independentReports": [
+        {
+          "id": "searchinformed-plus-sol62-wk",
+          "observer": "FinalEditor5344 (SearchInformed benchmark)",
+          "multiple": 11.7,
+          "weeklyValueLowerUsd": 48.0,
+          "weeklyValueUpperUsd": 60.0,
+          "sourceUrl": "https://www.reddit.com/r/codex/comments/1y753sp/",
+          "reportDate": "2026-11-27",
+          "measurementWindow": {
+            "start": "2026-11-26",
+            "end": "2026-11-27"
+          },
+          "comparability": {
+            "feePeriod": "month (subscription fee), weekly meter",
+            "grossCashAccounting": "subscription fee only, no extra cash",
+            "limitSchema": "ChatGPT Plus weekly Codex meter",
+            "eligibleConsumption": "GPT-6.2 Sol usage on the plan at API list prices",
+            "valuationBasis": "API list prices of the report date",
+            "measurementWorkload": "controlled fixed-task coding run on the plan's own meter (a set task, by a benchmark site or an individual tester, with the meter read before and after; not the observer's ongoing work)",
+            "workloadDetail": "SearchInformed's benchmark: 2 runs of a fixed 135-task set (Codex CLI, medium), meter read per run"
+          }
+        },
+        {
+          "id": "aicodingdaily-plus-sol62-wk",
+          "observer": "AI Coding Daily",
+          "multiple": 11.731,
+          "weeklyValueLowerUsd": 47.45,
+          "weeklyValueUpperUsd": 60.84,
+          "sourceUrl": "https://aicodingdaily.com/subscription-usage",
+          "reportDate": "2026-11-27",
+          "measurementWindow": {
+            "start": "2026-11-27",
+            "end": "2026-11-27"
+          },
+          "comparability": {
+            "feePeriod": "month (subscription fee), weekly meter",
+            "grossCashAccounting": "subscription fee only, no extra cash",
+            "limitSchema": "ChatGPT Plus weekly Codex meter",
+            "eligibleConsumption": "GPT-6.2 Sol usage on the plan at API list prices",
+            "valuationBasis": "API list prices of the report date",
+            "measurementWorkload": "controlled fixed-task coding run on the plan's own meter (a set task, by a benchmark site or an individual tester, with the meter read before and after; not the observer's ongoing work)",
+            "workloadDetail": "AI Coding Daily's fixed 20-prompt coding run at Low, Medium and High effort, meters read before and after (a controlled benchmark site, not an individual user's workload)"
+          }
+        }
+      ],
+      "notes": "O223 (2026-12-03): the passing O71 cell GPT-6.2 Sol x ChatGPT Plus x week (FinalEditor5344 (SearchInformed benchmark), AI Coding Daily; archived with SHA-256 under research/2026-12-02-plan-allowances/) as a report route under the O218 precedent. Each multiple is the report's weekly API-priced value midpoint x 52/12 / $20; the route's multiple is the geometric mean of the comparable group aicodingdaily-plus-sol62-wk, searchinformed-plus-sol62-wk (E102, E33). The reports were published after the 2026-11-26 cutoff and queued, and are admitted at the 2026-12-03 re-capture. An allowance is effort-invariant (O87), so the route covers every cohort configuration of the model."
+    },
+    {
+      "id": "chatgpt-plus-gpt-6.2-astra-user-reports",
+      "provider": "OpenAI",
+      "plan": "ChatGPT Plus",
+      "planLabel": "ChatGPT Plus $20 · GPT-6.2 Astra · two end-user reports (O223, O218 precedent)",
+      "planPriceUsd": 20,
+      "apiEquivalentUsd": 163.82,
+      "valueMultiple": 8.19,
+      "valueMultipleKind": "end_user_report",
+      "evidenceClass": "end_user_report",
+      "confidence": "provisional",
+      "provisional": true,
+      "numeratorKind": "end_user_api_priced_usage",
+      "validFrom": "2026-11-29",
+      "checkedOn": "2026-12-03",
+      "sourcePublicationDate": "2026-11-29",
+      "measurementWindow": {
+        "start": "2026-11-27",
+        "end": "2026-11-29"
+      },
+      "sourceModel": null,
+      "sourceEvidenceId": "reports-2026-12-03",
+      "sourcePolicyException": null,
+      "sourceUrl": "https://www.reddit.com/r/codex/comments/1y8h9ix/",
+      "sourceUrls": [
+        "https://aicodingdaily.com/subscription-usage",
+        "https://www.reddit.com/r/codex/comments/1y8h9ix/"
+      ],
+      "modelIds": [
+        "gpt-6.2-astra",
+        "gpt-6.2-astra-high",
+        "gpt-6.2-astra-medium",
+        "gpt-6.2-astra-xhigh"
+      ],
+      "allocationRegime": "Codex weekly bar, end-user reported",
+      "independentReports": [
+        {
+          "id": "searchinformed-plus-astra62-wk",
+          "observer": "FinalEditor5344 (SearchInformed benchmark)",
+          "multiple": 8.45,
+          "weeklyValueLowerUsd": 35.0,
+          "weeklyValueUpperUsd": 43.0,
+          "sourceUrl": "https://www.reddit.com/r/codex/comments/1y8h9ix/",
+          "reportDate": "2026-11-29",
+          "measurementWindow": {
+            "start": "2026-11-28",
+            "end": "2026-11-29"
+          },
+          "comparability": {
+            "feePeriod": "month (subscription fee), weekly meter",
+            "grossCashAccounting": "subscription fee only, no extra cash",
+            "limitSchema": "ChatGPT Plus weekly Codex meter",
+            "eligibleConsumption": "GPT-6.2 Astra usage on the plan at API list prices",
+            "valuationBasis": "API list prices of the report date",
+            "measurementWorkload": "controlled fixed-task coding run on the plan's own meter (a set task, by a benchmark site or an individual tester, with the meter read before and after; not the observer's ongoing work)",
+            "workloadDetail": "SearchInformed's benchmark: 3 runs of a fixed 63-task set (Codex CLI, medium), meter read per run"
+          }
+        },
+        {
+          "id": "aicodingdaily-plus-astra62-wk",
+          "observer": "AI Coding Daily",
+          "multiple": 7.94,
+          "weeklyValueLowerUsd": 35.41,
+          "weeklyValueUpperUsd": 37.88,
+          "sourceUrl": "https://aicodingdaily.com/subscription-usage",
+          "reportDate": "2026-11-27",
+          "measurementWindow": {
+            "start": "2026-11-27",
+            "end": "2026-11-27"
+          },
+          "comparability": {
+            "feePeriod": "month (subscription fee), weekly meter",
+            "grossCashAccounting": "subscription fee only, no extra cash",
+            "limitSchema": "ChatGPT Plus weekly Codex meter",
+            "eligibleConsumption": "GPT-6.2 Astra usage on the plan at API list prices",
+            "valuationBasis": "API list prices of the report date",
+            "measurementWorkload": "controlled fixed-task coding run on the plan's own meter (a set task, by a benchmark site or an individual tester, with the meter read before and after; not the observer's ongoing work)",
+            "workloadDetail": "AI Coding Daily's fixed 20-prompt coding run at Medium and High effort, meters read before and after (a controlled benchmark site, not an individual user's workload)"
+          }
+        }
+      ],
+      "notes": "O223 (2026-12-03): the passing O71 cell GPT-6.2 Astra x ChatGPT Plus x week (FinalEditor5344 (SearchInformed benchmark), AI Coding Daily; archived with SHA-256 under research/2026-12-02-plan-allowances/) as a report route under the O218 precedent. Each multiple is the report's weekly API-priced value midpoint x 52/12 / $20; the route's multiple is the geometric mean of the comparable group aicodingdaily-plus-astra62-wk, searchinformed-plus-astra62-wk (E102, E33). The reports were published after the 2026-11-26 cutoff and queued, and are admitted at the 2026-12-03 re-capture. An allowance is effort-invariant (O87), so the route covers every cohort configuration of the model."
+    },
+    {
+      "id": "google-ai-pro-gemini-4-neon-user-reports",
+      "provider": "Google",
+      "plan": "Google AI Pro",
+      "planLabel": "Google AI Pro $19.99 · Gemini 4 Neon · end-user reports (O223, O218 precedent)",
+      "planPriceUsd": 19.99,
+      "apiEquivalentUsd": 558.33,
+      "valueMultiple": 27.93,
+      "valueMultipleKind": "end_user_report",
+      "evidenceClass": "end_user_report",
+      "confidence": "provisional",
+      "provisional": true,
+      "numeratorKind": "end_user_api_priced_usage",
+      "validFrom": "2026-11-30",
+      "checkedOn": "2026-12-03",
+      "sourcePublicationDate": "2026-11-30",
+      "measurementWindow": {
+        "start": "2026-11-26",
+        "end": "2026-11-30"
+      },
+      "sourceModel": null,
+      "sourceEvidenceId": "reports-2026-12-03",
+      "sourcePolicyException": null,
+      "sourceUrl": "https://aicodingdaily.com/subscription-usage",
+      "sourceUrls": [
+        "https://aicodingdaily.com/subscription-usage",
+        "https://discuss.ai.google.dev/t/206231",
+        "https://discuss.ai.google.dev/t/paid-google-ai-pro-student-discount-antigravity-gemini-quota-about-3-6x-smaller-since-26-nov-2026s-reset/206181"
+      ],
+      "modelIds": [
+        "gemini-4-neon",
+        "gemini-4-neon-high",
+        "gemini-4-neon-medium"
+      ],
+      "allocationRegime": "Antigravity weekly bar after the 2026-11-23 Google AI Pro split, end-user reported",
+      "independentReports": [
+        {
+          "id": "aicodingdaily-aipro-neon-wk",
+          "observer": "AI Coding Daily",
+          "multiple": 30.01,
+          "weeklyValueLowerUsd": 115.76,
+          "weeklyValueUpperUsd": 161.12,
+          "sourceUrl": "https://aicodingdaily.com/subscription-usage",
+          "reportDate": "2026-11-26",
+          "measurementWindow": {
+            "start": "2026-11-26",
+            "end": "2026-11-26"
+          },
+          "comparability": {
+            "feePeriod": "month (subscription fee), weekly meter",
+            "grossCashAccounting": "subscription fee only, no extra cash",
+            "limitSchema": "Google AI Pro weekly Antigravity meter",
+            "eligibleConsumption": "Gemini 4 Neon usage on the plan at API list prices",
+            "valuationBasis": "API list prices of the report date",
+            "measurementWorkload": "controlled fixed-task coding run on the plan's own meter (a set task, by a benchmark site or an individual tester, with the meter read before and after; not the observer's ongoing work)",
+            "workloadDetail": "AI Coding Daily's fixed 20-prompt coding run at Medium, High and Xhigh effort, meters read before and after (a controlled benchmark site, not an individual user's workload)"
+          }
+        },
+        {
+          "id": "kevin13-aipro-neon-wk",
+          "observer": "Kevin13",
+          "multiple": 25.995,
+          "weeklyValueLowerUsd": 119.83,
+          "weeklyValueUpperUsd": 120.0,
+          "sourceUrl": "https://discuss.ai.google.dev/t/206231",
+          "reportDate": "2026-11-30",
+          "measurementWindow": {
+            "start": "2026-11-27",
+            "end": "2026-11-30"
+          },
+          "comparability": {
+            "feePeriod": "month (subscription fee), weekly meter",
+            "grossCashAccounting": "subscription fee only, no extra cash",
+            "limitSchema": "Google AI Pro weekly Antigravity meter",
+            "eligibleConsumption": "Gemini 4 Neon usage on the plan at API list prices",
+            "valuationBasis": "API list prices of the report date",
+            "measurementWorkload": "controlled fixed-task coding run on the plan's own meter (a set task, by a benchmark site or an individual tester, with the meter read before and after; not the observer's ongoing work)",
+            "workloadDetail": "Kevin13's controlled A/B meter test: two fresh conversations with identical messages (read two ~120 KB files, write a long review, one follow-up), default agent against custom agent, agy CLI 1.5.18, Neon High, /usage read before and after each turn; repeated 2026-11-30"
+          },
+          "planVariant": "paid, student discount",
+          "feeNote": "subscription fee only, no extra cash; the observer pays a discounted student fee for paid AI Pro, and the multiple divides by the $19.99 list fee, on the assumption that the student plan carries the standard AI Pro allowance (Google sells it as AI Pro; not confirmed by Google)"
+        },
+        {
+          "id": "12hcl-aipro-neon-wk-1125",
+          "observer": "12HCL",
+          "multiple": 24.916,
+          "weeklyValueLowerUsd": 114.94,
+          "weeklyValueUpperUsd": 114.94,
+          "sourceUrl": "https://discuss.ai.google.dev/t/paid-google-ai-pro-student-discount-antigravity-gemini-quota-about-3-6x-smaller-since-26-nov-2026s-reset/206181",
+          "reportDate": "2026-11-27",
+          "measurementWindow": {
+            "start": "2026-11-25",
+            "end": "2026-11-25"
+          },
+          "comparability": {
+            "feePeriod": "month (subscription fee), weekly meter",
+            "grossCashAccounting": "subscription fee only, no extra cash",
+            "limitSchema": "Google AI Pro weekly Antigravity meter",
+            "eligibleConsumption": "Gemini 4 Neon usage on the plan at API list prices",
+            "valuationBasis": "API list prices of the report date",
+            "measurementWorkload": "observer's own coding workload (Antigravity CLI)",
+            "workloadDetail": "12HCL's own day of work (Neon High, agy CLI through a custom agent before the 1.5.17 custom-agent rate)"
+          },
+          "planVariant": "paid, student discount",
+          "feeNote": "subscription fee only, no extra cash; the observer pays a discounted student fee for paid AI Pro, and the multiple divides by the $19.99 list fee, on the assumption that the student plan carries the standard AI Pro allowance (Google sells it as AI Pro; not confirmed by Google)"
+        }
+      ],
+      "notes": "O223 (2026-12-03): the passing O71 cell Gemini 4 Neon x Google AI Pro x week (AI Coding Daily, Kevin13, 12HCL; archived with SHA-256 under research/2026-12-02-plan-allowances/) as a report route under the O218 precedent. Each multiple is the report's weekly API-priced value midpoint x 52/12 / $19.99; the route's multiple is the geometric mean of the comparable group aicodingdaily-aipro-neon-wk, kevin13-aipro-neon-wk (E102, E33). The reports were published after the 2026-11-26 cutoff and queued, and are admitted at the 2026-12-03 re-capture. An allowance is effort-invariant (O87), so the route covers every cohort configuration of the model. E102: 12hcl-aipro-neon-wk-1125 has another comparability record (its measurement workload differs), so it stays a separate object and does not enter the pooled multiple; the passing cell's own multiple pools every admitting report and so differs (named in the draft, evidence.subsetPooledRoutes). 12hcl-aipro-neon-wk-1125 is in the same forum thread as Kevin13's reading (correlated, not independent of it on a strict reading)."
     }
   ],
   "providerLevelEvidence": [

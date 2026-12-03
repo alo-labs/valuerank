@@ -502,7 +502,8 @@ def evaluate(document: dict, profile: dict, release_day: date, families: dict | 
 
 def check_routes(routes: list[dict], cells: list[dict], cohort: set[str], report_kinds: set[str], families: dict | None = None) -> None:
     """O81, I65 L3: a report-based route for a cohort model must rest on a passing cell for its plan and model, and its
-    pooled reports must be that cell's admitting reports (the same observers), so the two paths cannot disagree."""
+    reports must be that cell's admitting reports (the same observers). When E102 splits those reports into comparability
+    groups, the route pools one group and its multiple can differ from the cell's (O223 confirmation review; disclosed)."""
 
     passing: dict[tuple, list[dict]] = {}
     for cell in cells:

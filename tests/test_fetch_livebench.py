@@ -13,6 +13,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 import math
 import re
 import runpy
@@ -433,7 +434,7 @@ def test_main_writes_the_release_document_with_the_pinned_observation_instant(sm
     document = read_document(small_world)
     assert document["schemaVersion"] == "valuerank-livebench-v1"
     assert document["release"] == "2026_06_25"
-    assert document["observedAt"] == "2026-11-26T14:00:00Z"
+    assert document["observedAt"] == os.environ["VALUERANK_NOW"]
     assert document["categories"]["Instruction Following"] == ["ifeval"]
     assert "IF" not in document["categories"]
     assert document["cohortN"] == 4
@@ -663,7 +664,8 @@ def test_module_entrypoint_writes_the_release_and_exits_zero(monkeypatch, tmp_pa
     document = read_document(data)
     assert document["release"] == "2026_06_25"
     assert document["cohortN"] == len(stage.COHORT_MAP)
-    # O132: of the v5 cohort, only GPT-6 Astra's verified row is in the fixture release.
-    assert document["matchedN"] == 1
+    # O223/O145 (2026-12-03): GPT-6 Astra (max), the only cohort configuration with a verified row in the fixture release,
+    # left the cohort, so the real map matches nothing there (the matched path is covered by the small-world tests).
+    assert document["matchedN"] == 0
     assert document["supplementalN"] == 0
     assert real_document.read_bytes() == before
