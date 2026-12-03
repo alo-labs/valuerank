@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import runpy
 import shutil
@@ -185,7 +186,7 @@ def test_main_normalises_rows_matches_the_cohort_and_records_capture_provenance(
     document = read_document(output)
     assert document["schemaVersion"] == "valuerank-terminal-bench-v1"
     assert document["version"] == "4.1"
-    assert document["observedAt"] == "2026-11-26T14:00:00Z"
+    assert document["observedAt"] == os.environ["VALUERANK_NOW"]
     assert document["source"] == {
         "publisher": "Terminal-Bench / Harbor",
         "targetUrl": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
