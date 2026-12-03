@@ -3133,3 +3133,12 @@ Asked on I64 Q1 whether future O71 admissions should be executed by the build fr
   - routes serving no cohort model, which the registry keeps by design;
   - `openCodeGoApplication`.
 - L8 is not changed: `sourceEvidenceId` "reports-2026-12-03" follows the O218 route's "reports-2026-11-26" convention.
+
+## O223 confirmation review (Fable 5.2, medium effort) and its fixes (2026-12-03)
+- A second review of the fixed change set raised N1–N11. Each was verified first.
+- N1 (Kevin13's reading is a controlled run, not an individual's own work): Kevin13 ran a fixed A/B task on both plans, so his report is classed as a controlled run. The Gemini 4 Neon pair (AI Coding Daily, Kevin13) agrees on every E102 field and pools again. This supersedes M2's Neon outcome above: Gemini 4 Neon is ranked on the Plan basis on its report route at 27.93×. The owner question on pooling a controlled run with an individual's own work is moot for this release.
+- N2 (12HCL's 25 Nov reading was dropped as a partition split): 12HCL's single-day reading ($18.39 for 16% of the week, so $114.94 per week) is window-resolved, so it is tabulated as its own row (`12hcl-aipro-neon-wk-1125`). The Neon cell's admitting reports are now 12HCL, AI Coding Daily and Kevin13 (O81). 12HCL's own coding workload differs on E102's `measurementWorkload`, so it is a separate comparable group. The route pools the concordant group with the higher multiple (`pooled_reports`) and names the separate report in its note, with a same-thread correlation note. The arithmetic is in the plan-allowances README addendum. 12HCL is also on a student plan (disclosed).
+- N3: the draft's report-search line names the staged dates, the cells searched later, and how many tabulated cells have no dated search of their own.
+- N4 (the site could show a pooled multiple for a route that pools nothing): moot, since all three report routes pool.
+- N5–N11: the stale counts, present-tense sentences and the coverage line in the draft were fixed. `planAicdRows` (rows supported by AI Coding Daily) is now 2 of 5 (max), 6 of 16 (AICD) and 8 of 28 (common). The regeneration script now pins every later step to the build clock, so `aa_reconciliation` and the site no longer stamp wall-clock instants (the reproducibility test caught this).
+- The a10 anchors were re-frozen on the final routes and the three dual runs were re-run. L8 stays unchanged.

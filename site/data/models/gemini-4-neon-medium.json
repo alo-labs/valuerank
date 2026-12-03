@@ -8,11 +8,11 @@
   "summary": {
     "rank": {
       "api": 9,
-      "plan": null
+      "plan": 5
     },
     "overall": {
       "api": 50.6039843638041,
-      "plan": null
+      "plan": 56.02565308854054
     },
     "quality": 57.77723440243439,
     "qualityRank": 7,
@@ -212,16 +212,31 @@
   ],
   "cost": {
     "apiUsd": 1487.2619569008632,
-    "planUsd": null,
-    "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
-    "route": null,
+    "planUsd": 53.2487675646349,
+    "notRanked": null,
+    "route": {
+      "id": "google-ai-pro-gemini-4-neon-user-reports",
+      "planLabel": "Google AI Pro $19.99 · Gemini 4 Neon · end-user reports (O223, O218 precedent)",
+      "planFeeUsd": 19.99,
+      "valueMultiple": 27.93,
+      "grade": "estimate",
+      "assumptionKind": null,
+      "evidenceLabel": "end user report",
+      "sourceModel": null,
+      "sourceUrl": "https://aicodingdaily.com/subscription-usage",
+      "sourceDate": "2026-11-30"
+    },
     "subset": false,
     "partialComponents": [],
     "workload": "9c122a3ecb672aae",
-    "planFlags": [],
+    "planFlags": [
+      "workload-unmatched",
+      "valuation basis unverified",
+      "observed-usage multiple; full utilisation not established"
+    ],
     "costScore": {
       "api": 29.084234247913237,
-      "plan": null
+      "plan": 50.77090914685896
     },
     "components": [
       {
@@ -280,13 +295,31 @@
       }
     ],
     "aaCostCaveat": null,
-    "selectionReason": "no eligible route",
-    "planAmount": null
+    "selectionReason": "only remaining eligible route",
+    "planAmount": {
+      "amountKind": "observed eligible consumption (capacity not established)",
+      "amountTarget": "measured-workload consumption",
+      "amountUsd": 558.33,
+      "derivation": "measurement record: its recorded numerator U_obs = M_obs x F_obs (end user api priced usage)",
+      "feePeriod": "month",
+      "subscriptionCashUsd": 19.99,
+      "additionalCashUsd": 0.0,
+      "grossCashUsd": 19.99,
+      "workload": "the route's measurement workload",
+      "measurementObjectId": "google-ai-pro-gemini-4-neon-user-reports#m1",
+      "capacitySolutionId": null,
+      "cashObjectId": "google-ai-pro-gemini-4-neon-user-reports#m1:month cash",
+      "purchasePolicyId": "subscription fee for the fee period, no additional cash declared",
+      "capacityStatus": "saturation unverified",
+      "valuationStatus": "unverified",
+      "donorRouteId": null,
+      "interpretationLabel": "observed eligible consumption (capacity not established), API-priced USD per month"
+    }
   },
   "plans": [
     {
       "id": "google-ai-pro-gemini-4-neon-user-reports",
-      "planLabel": "Google AI Pro $19.99 · Gemini 4 Neon · two end-user reports (O223, O218 precedent)",
+      "planLabel": "Google AI Pro $19.99 · Gemini 4 Neon · end-user reports (O223, O218 precedent)",
       "planFeeUsd": 19.99,
       "valueMultiple": 27.93,
       "grade": "assumption",
@@ -294,13 +327,13 @@
       "evidenceLabel": "end user report",
       "sourceUrl": "https://aicodingdaily.com/subscription-usage",
       "sourceDate": "2026-11-30",
-      "case": 5,
-      "officialDisplayEligible": false,
+      "case": 3,
+      "officialDisplayEligible": true,
       "planIntervalEligible": false,
       "usdPerRun": 53.24962251703771,
-      "selected": false,
-      "planRank": null,
-      "planValue": null
+      "selected": true,
+      "planRank": 5,
+      "planValue": 56.02565308854054
     }
   ],
   "scenarios": {
@@ -370,7 +403,71 @@
         "frontier": 0.0033
       }
     ],
-    "plan": []
+    "plan": [
+      {
+        "stratum": "S0",
+        "kernel": "primary",
+        "targetProfile": "published-record reporting precision",
+        "unevaluable": null,
+        "top1": 0.0,
+        "top3": 0.0,
+        "frontier": 0.0
+      },
+      {
+        "stratum": "S1",
+        "kernel": "primary",
+        "targetProfile": "published-record reporting precision + conventional identification of missing leaves",
+        "unevaluable": null,
+        "top1": 0.0,
+        "top3": 0.0,
+        "frontier": 0.0
+      },
+      {
+        "stratum": "S2",
+        "kernel": "primary",
+        "targetProfile": "published-record reporting precision + conventional identification of missing leaves + weight-specification stress",
+        "unevaluable": null,
+        "top1": 0.0,
+        "top3": 0.0147,
+        "frontier": 0.0001
+      },
+      {
+        "stratum": "S1",
+        "kernel": "endpoint-heavy",
+        "targetProfile": "published-record reporting precision + conventional identification of missing leaves",
+        "unevaluable": null,
+        "top1": 0.0,
+        "top3": 0.0,
+        "frontier": 0.0
+      },
+      {
+        "stratum": "S1M",
+        "kernel": "primary",
+        "targetProfile": "published-record reporting precision + conventional identification of missing leaves + conventional range sensitivity inside published 95% confidence intervals (no tail model)",
+        "unevaluable": null,
+        "top1": 0.0,
+        "top3": 0.0,
+        "frontier": 0.0
+      },
+      {
+        "stratum": "S1T",
+        "kernel": "primary",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "unevaluable": null,
+        "top1": 0.002,
+        "top3": 0.2163,
+        "frontier": 0.0843
+      },
+      {
+        "stratum": "S1T",
+        "kernel": "recentred",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "unevaluable": null,
+        "top1": 0.0016,
+        "top3": 0.2204,
+        "frontier": 0.0854
+      }
+    ]
   },
   "intervals": {
     "api": {
@@ -385,7 +482,7 @@
       "date": "2026-12-03",
       "rank": {
         "api": 9,
-        "plan": null
+        "plan": 5
       }
     }
   ],
@@ -421,11 +518,11 @@
       "rankingEligible": true,
       "rank": {
         "api": 9,
-        "plan": null
+        "plan": 5
       },
       "overall": {
         "api": 50.6039843638041,
-        "plan": null
+        "plan": 56.02565308854054
       }
     },
     {
@@ -436,11 +533,11 @@
       "rankingEligible": true,
       "rank": {
         "api": 12,
-        "plan": null
+        "plan": 8
       },
       "overall": {
         "api": 47.16312456551874,
-        "plan": null
+        "plan": 52.977331824172715
       }
     }
   ]

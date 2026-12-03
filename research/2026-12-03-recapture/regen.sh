@@ -6,6 +6,9 @@ cd "$(dirname "$0")/../.."
 python3 -m valuerank.build_scores >/dev/null
 python3 -m valuerank.value_v3 scenarios >/dev/null
 python3 -m valuerank.build_scores >/dev/null
+# Every later step reads the publication clock the build stamped, as npm run verify:docs does (confirmation-round fix:
+# the reconciliation report had carried the wall-clock instant a few seconds after the build).
+export VALUERANK_NOW="$(python3 -c 'import json;print(json.load(open("data/ranking_summary.json"))["observedAt"])')"
 python3 -m valuerank.aa_reconciliation >/dev/null
 npm run -s build:docs >/dev/null
 npm run -s generate:og >/dev/null 2>&1 || true

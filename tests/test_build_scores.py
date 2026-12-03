@@ -95,12 +95,12 @@ OFF_COHORT_ID = "claude-sonnet-5-5-high"
 
 def add_off_cohort(root: Path, *, model_id: str = OFF_COHORT_ID, display: str = "Claude Sonnet 5.5 (high)",
                    family: str = "Claude Sonnet 5.5", slug: str = "claude-sonnet-5-5-high", variant: str = "high",
-                   source_id: str = "claude-sonnet-5-5") -> str:
+                   source_id: str = "claude-haiku-5-5") -> str:
     """Roster a synthetic configuration AA does not plot on or near its rendered frontier (O51).
 
     Since the v5 re-capture (O132) the roster is exactly the plotted cohort, so an off-frontier roster entry exists only
-    as a fixture: by default a synthetic Claude Sonnet 5.5 (high), with no Bug Hunt owner result. (Claude Sonnet 5.5
-    (xhigh), the former fixture, left the cohort with v5 but is a retained "left cohort" roster row under O145.)"""
+    as a fixture: by default a synthetic Claude Sonnet 5.5 (high), copied from Claude Haiku 5.5 (xhigh), with no Bug Hunt
+    owner result. (Claude Sonnet 5.5 left the roster with the O223 re-capture, which retains no configuration under O145.)"""
 
     source_slug = json.loads((root / FILES["aa"]).read_text())["models"][source_id]["aaSlug"]
     def aa(document):
@@ -452,7 +452,7 @@ def test_manifest_and_outputs_list_expected_relative_paths(world, capsys):
     manifest = json.loads((world / "data/run_manifest.json").read_text())
     scoring = manifest["scoring"]
     assert scoring["weights"] == json.loads((world / "data/scores.json").read_text())["weights"]
-    assert scoring["observedAt"] == "2026-11-26T14:00:00Z"
+    assert scoring["observedAt"] == "2026-12-03T06:09:02Z"  # the build clock (pinned_clock)
     # O51: DeepSeek V4 Flash is off the frontier, so no committed claim targets a cohort configuration.
     assert scoring["providerClaimsUsed"] == []
     assert scoring["primaryMissingFields"]
@@ -692,7 +692,7 @@ def test_a_fallback_in_the_inventory_must_be_named_by_the_catalog_identity(world
 
 
 def test_cohort_files_must_cover_the_exact_aa_roster(world):
-    edit(world, "livebench", lambda d: d["models"].pop("gpt-6.1-sol-low"))
+    edit(world, "livebench", lambda d: d["models"].pop("gpt-6.1-sol-medium"))
     with pytest.raises(ValueError, match="LiveBench snapshot must contain exactly"):
         run_main(world)
 
@@ -729,7 +729,7 @@ def test_bug_hunt_score_must_be_numeric(world):
 
 
 def test_unknown_display_name_is_rejected(world):
-    edit(world, "aa", aa_edit("gpt-6.1-sol-low", displayName="Mystery Model"))
+    edit(world, "aa", aa_edit("gpt-6.1-sol-medium", displayName="Mystery Model"))
     with pytest.raises(ValueError, match="identity mapping missing: Mystery Model"):
         run_main(world)
 
@@ -834,25 +834,25 @@ def test_provider_claim_for_primary_model_is_recorded(world):
     def fn(document):
         # The release carries no provider claim, so the record is written out in full.
         document["providerClaims"].append({
-            "claimId": "mimo-claim", "benchmark": "Terminal-Bench", "benchmarkVersion": "4.1", "component": "resolutionRate",
-            "cohortModelId": "mimo-v2-6-flash", "evaluatedModel": "MiMo-V2.6-Flash", "value": 0.312, "valuePct": 31.2,
-            "sourceType": "model_provider_claim", "publisher": "Xiaomi", "publishedOn": "2026-11-01", "sourceUrl": "https://example.invalid/claim",
-            "eligibleForRanking": True, "eligibilityScope": "current API alias", "alias": "mimo-v2.6-flash", "aliasStatus": "current", "caveat": "fixture",
+            "claimId": "muse-claim", "benchmark": "Terminal-Bench", "benchmarkVersion": "4.1", "component": "resolutionRate",
+            "cohortModelId": "muse-ember", "evaluatedModel": "Muse Ember (max)", "value": 0.312, "valuePct": 31.2,
+            "sourceType": "model_provider_claim", "publisher": "fixture provider", "publishedOn": "2026-11-01", "sourceUrl": "https://example.invalid/claim",
+            "eligibleForRanking": True, "eligibilityScope": "current API alias", "alias": "muse-ember", "aliasStatus": "current", "caveat": "fixture",
         })
     edit(world, "tb4", fn)
     run_main(world)
     out = outputs(world)
-    row = next(m for m in out["scores.json"]["models"] if m["id"] == "mimo-v2-6-flash")
+    row = next(m for m in out["scores.json"]["models"] if m["id"] == "muse-ember")
     assert row["terminalBenchV4SourceType"] == "model_provider_claim"
     assert row["terminalBenchV4"] == 0.312
     assert out["run_manifest.json"]["scoring"]["providerClaimsUsed"] == [
-        {"model": "MiMo-V2.6-Flash", "benchmark": "Terminal-Bench 4.1", "sourceUrl": "https://example.invalid/claim"}
+        {"model": "Muse Ember (max)", "benchmark": "Terminal-Bench 4.1", "sourceUrl": "https://example.invalid/claim"}
     ]
 
 
 def test_official_terminal_bench_row_beats_provider_claim(world):
     run_main(world)
-    row = next(m for m in outputs(world)["scores.json"]["models"] if m["id"] == "gpt-6-astra")
+    row = next(m for m in outputs(world)["scores.json"]["models"] if m["id"] == "gpt-6.2-astra")
     assert row["terminalBenchV4SourceType"] == "benchmark_owner"
     assert row["terminalBenchV4Claim"] is None
 
@@ -1311,7 +1311,7 @@ def test_frontier_selection_summarises_near_families(world):
 def test_near_family_without_overlap_coverage_still_ranks(world):
     # A synthetic single-configuration family (GPT-5.5, as before v5) rostered but not plotted on or near the frontier.
     add_off_cohort(world, model_id="gpt-5.5", display="GPT-5.5", family="GPT-5.5", slug="gpt-5-5", variant="medium",
-                   source_id="gpt-6.1-sol-low")
+                   source_id="gpt-6.1-sol-medium")
     run_main(world)
     base = outputs(world)
     # gpt-5.5 is not plotted on or near the frontier: excluded until it becomes a near family (O51).
@@ -1382,7 +1382,7 @@ def test_a_near_family_must_rank_its_smallest_gap_near_point(world):
 
     # A synthetic GPT-5.5 family whose rostered configuration (gpt-5-5) is not the family's near point (synthetic-gpt-5-5).
     add_off_cohort(world, model_id="gpt-5.5", display="GPT-5.5", family="GPT-5.5", slug="gpt-5-5", variant="medium",
-                   source_id="gpt-6.1-sol-low")
+                   source_id="gpt-6.1-sol-medium")
     add_near_family(world, family="GPT-5.5", model_id="gpt-5.5", slug="synthetic-gpt-5-5")
     with pytest.raises(ValueError, match=r"must rank its smallest-gap near point as its primary configuration \(E193, O51\): GPT-5.5"):
         run_main(world)
@@ -1433,7 +1433,7 @@ def test_the_cohort_is_every_plotted_frontier_and_near_configuration(world):
 
 
 def test_roster_display_names_must_be_unique(world):
-    edit(world, "aa", lambda d: d["models"]["gpt-6.1-sol-low"].update(displayName="GPT-6.1 Sol (high)"))
+    edit(world, "aa", lambda d: d["models"]["gpt-6.1-sol-medium"].update(displayName="GPT-6.1 Sol (max)"))
     with pytest.raises(ValueError, match=r"display names must be unique"):
         run_main(world)
 
@@ -1546,22 +1546,23 @@ def test_frontier_family_diagnostics_use_only_frontier_and_near_frontier_rows():
 
 
 def test_the_legacy_composite_takes_terminal_bench_only_at_the_configurations_effort(world):
-    """AGENTS.md: tbench.ai lists Opus 5.5 at max only, so Claude Opus 5.5 (xhigh) gets no legacy value from that row.
+    """AGENTS.md: tbench.ai lists Fable 5.2 at max only, so Claude Fable 5.2 (xhigh) gets no legacy value from that row.
 
-    Since O132 no cohort row carries a Terminal-Bench row at another effort, so tbench.ai's own Opus 5.5 (max) row is
-    attached to both Opus 5.5 configurations: the max configuration takes it, the xhigh one does not."""
+    Since O132 no cohort row carries a Terminal-Bench row at another effort, so tbench.ai's own Fable 5.2 (max) row is
+    attached to both Fable 5.2 configurations: the max configuration takes it, the xhigh one does not. (Claude Opus 5.5,
+    the former fixture, has one configuration since the O223 re-capture.)"""
 
     def fn(document):
-        opus_max = next(row for row in document["rows"] if row["model"] == "Opus 5.5 (max)")
-        for model_id in ("claude-opus-5-5", "claude-opus-5-5-xhigh"):
-            document["cohortRows"][model_id] = {**opus_max, "cohortModelId": model_id}
+        fable_max = next(row for row in document["rows"] if row["model"] == "Fable 5.2 (max)")
+        for model_id in ("claude-fable-5-2", "claude-fable-5-2-xhigh"):
+            document["cohortRows"][model_id] = {**fable_max, "cohortModelId": model_id}
     edit(world, "tb4", fn)
     run_main(world)
     rows = model_rows(world)
-    assert rows["claude-opus-5-5-xhigh"]["terminalBenchV4"] is None and rows["claude-opus-5-5-xhigh"]["terminalBenchV4Effort"] is None
-    assert rows["claude-opus-5-5"]["terminalBenchV4"] == pytest.approx(0.658)  # Opus 5.5 (max) is exact
-    assert rows["claude-opus-5-5"]["terminalBenchV4Effort"] == "Opus 5.5 (max)"
-    assert rows["gpt-6-astra"]["terminalBenchV4"] == pytest.approx(0.603)  # GPT-6 Astra (max) is exact
+    assert rows["claude-fable-5-2-xhigh"]["terminalBenchV4"] is None and rows["claude-fable-5-2-xhigh"]["terminalBenchV4Effort"] is None
+    assert rows["claude-fable-5-2"]["terminalBenchV4"] == pytest.approx(0.658)  # Fable 5.2 (max) is exact
+    assert rows["claude-fable-5-2"]["terminalBenchV4Effort"] == "Fable 5.2 (max)"
+    assert rows["gpt-6.2-astra"]["terminalBenchV4"] == pytest.approx(0.621)  # GPT-6.2 Astra (max) is exact
 
 
 def test_bug_hunt_version_suffixes_match_only_registered_aliases():

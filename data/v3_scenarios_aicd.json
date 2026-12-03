@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "inputHash": "41da2f3da1ffe75be14b5896dc51f42967c3e850dc9807548a8ff05a4d2ea038",
+  "inputHash": "d68ceb48cb734de6eb7a809d37f039bda859ce678da05a41f004c9a74666e0f4",
   "seed": 20261203,
   "scenarios": 10000,
   "generator": {
@@ -3182,6 +3182,9 @@
         "alternative": false,
         "panel": [
           "claude-haiku-5-5-medium@claude-pro",
+          "gemini-4-neon-high@google-ai-pro",
+          "gemini-4-neon-medium@google-ai-pro",
+          "gemini-4-neon@google-ai-pro",
           "gpt-6-luna-high@chatgpt-pro-500",
           "gpt-6-luna-medium@chatgpt-pro-500",
           "gpt-6-luna-xhigh@chatgpt-pro-500",
@@ -3195,7 +3198,7 @@
           "gpt-6.2-sol-low@chatgpt-plus",
           "gpt-6.2-sol-medium@chatgpt-plus"
         ],
-        "panelSize": 13,
+        "panelSize": 16,
         "rows": {
           "gpt-6.2-astra-high@chatgpt-pro-500": {
             "top3": {
@@ -3215,10 +3218,60 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 3.493124718676112e-06,
-              "valueSd": 0.0018689902938956403,
+              "valueVariance": 3.4807404962758332e-06,
+              "valueSd": 0.001865674273895589,
               "costTerm": 0.0,
-              "qualityTerm": 3.493124718676112e-06,
+              "qualityTerm": 3.4807404962758332e-06,
+              "covarianceTerm": 0.0
+            }
+          },
+          "gemini-4-neon-high@google-ai-pro": {
+            "top3": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "top1": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "frontier": {
+              "share": 1.0,
+              "monteCarloSe": 0.0
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 3.4415348202669192e-06,
+              "valueSd": 0.0018551374127721426,
+              "costTerm": 0.0,
+              "qualityTerm": 3.4415348202669192e-06,
+              "covarianceTerm": 0.0
+            }
+          },
+          "gemini-4-neon@google-ai-pro": {
+            "top3": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "top1": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "frontier": {
+              "share": 1.0,
+              "monteCarloSe": 0.0
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 3.499475510099697e-06,
+              "valueSd": 0.0018706885123129658,
+              "costTerm": 0.0,
+              "qualityTerm": 3.499475510099697e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -3240,10 +3293,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 3.468391143315621e-06,
-              "valueSd": 0.0018623617111924366,
+              "valueVariance": 3.493258815861567e-06,
+              "valueSd": 0.0018690261677840594,
               "costTerm": 0.0,
-              "qualityTerm": 3.468391143315621e-06,
+              "qualityTerm": 3.493258815861567e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -3265,10 +3318,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 3.436648992811714e-06,
-              "valueSd": 0.001853820107996381,
+              "valueVariance": 3.51244393438179e-06,
+              "valueSd": 0.001874151523858674,
               "costTerm": 0.0,
-              "qualityTerm": 3.436648992811714e-06,
+              "qualityTerm": 3.51244393438179e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -3290,10 +3343,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 3.4795048603189453e-06,
-              "valueSd": 0.001865343094532195,
+              "valueVariance": 3.4485155427424294e-06,
+              "valueSd": 0.0018570179166455098,
               "costTerm": 0.0,
-              "qualityTerm": 3.4795048603189453e-06,
+              "qualityTerm": 3.4485155427424294e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -3315,10 +3368,35 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 3.4759389797207176e-06,
-              "valueSd": 0.0018643870251964095,
+              "valueVariance": 3.4489956220920716e-06,
+              "valueSd": 0.0018571471729758177,
               "costTerm": 0.0,
-              "qualityTerm": 3.4759389797207176e-06,
+              "qualityTerm": 3.4489956220920716e-06,
+              "covarianceTerm": 0.0
+            }
+          },
+          "gemini-4-neon-medium@google-ai-pro": {
+            "top3": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "top1": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "frontier": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 3.4520375880849457e-06,
+              "valueSd": 0.0018579659814121855,
+              "costTerm": 0.0,
+              "qualityTerm": 3.4520375880849457e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -3340,10 +3418,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 3.462513722607629e-06,
-              "valueSd": 0.0018607830939170824,
+              "valueVariance": 3.430606881492524e-06,
+              "valueSd": 0.0018521897531010487,
               "costTerm": 0.0,
-              "qualityTerm": 3.462513722607629e-06,
+              "qualityTerm": 3.430606881492524e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -3365,10 +3443,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 3.4036241026013255e-06,
-              "valueSd": 0.001844891352519526,
+              "valueVariance": 3.5233487380553347e-06,
+              "valueSd": 0.001877058533465415,
               "costTerm": 0.0,
-              "qualityTerm": 3.4036241026013255e-06,
+              "qualityTerm": 3.5233487380553347e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -3390,10 +3468,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 3.4903693181050507e-06,
-              "valueSd": 0.0018682530123366723,
+              "valueVariance": 3.4779624111086283e-06,
+              "valueSd": 0.0018649295995046644,
               "costTerm": 0.0,
-              "qualityTerm": 3.4903693181050507e-06,
+              "qualityTerm": 3.4779624111086283e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -3415,10 +3493,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 3.5078019992586973e-06,
-              "valueSd": 0.0018729127046551576,
+              "valueVariance": 3.4601761991291468e-06,
+              "valueSd": 0.0018601548857901985,
               "costTerm": 0.0,
-              "qualityTerm": 3.5078019992586973e-06,
+              "qualityTerm": 3.4601761991291468e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -3440,10 +3518,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 3.4706758205737835e-06,
-              "valueSd": 0.0018629749919346164,
+              "valueVariance": 3.4596239930608106e-06,
+              "valueSd": 0.001860006449736347,
               "costTerm": 0.0,
-              "qualityTerm": 3.4706758205737835e-06,
+              "qualityTerm": 3.4596239930608106e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -3465,10 +3543,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 3.448514418498111e-06,
-              "valueSd": 0.001857017613943958,
+              "valueVariance": 3.480654831596102e-06,
+              "valueSd": 0.001865651315652553,
               "costTerm": 0.0,
-              "qualityTerm": 3.448514418498111e-06,
+              "qualityTerm": 3.480654831596102e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -3490,10 +3568,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 3.4418290779956438e-06,
-              "valueSd": 0.0018552167199536672,
+              "valueVariance": 3.47379081125997e-06,
+              "valueSd": 0.0018638108303312248,
               "costTerm": 0.0,
-              "qualityTerm": 3.4418290779956438e-06,
+              "qualityTerm": 3.47379081125997e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -3515,10 +3593,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 3.51760192853433e-06,
-              "valueSd": 0.001875527106851386,
+              "valueVariance": 3.453356394067164e-06,
+              "valueSd": 0.0018583208533692894,
               "costTerm": 0.0,
-              "qualityTerm": 3.51760192853433e-06,
+              "qualityTerm": 3.453356394067164e-06,
               "covarianceTerm": 0.0
             }
           }
@@ -3549,13 +3627,66 @@
         "seed": 20261204,
         "alternative": false,
         "panel": [
+          "gemini-4-neon-high@google-ai-pro",
+          "gemini-4-neon-medium@google-ai-pro",
+          "gemini-4-neon@google-ai-pro",
           "gpt-6.1-sol-medium@chatgpt-pro-500",
           "gpt-6.2-sol-high@chatgpt-plus",
           "gpt-6.2-sol-low@chatgpt-plus",
           "gpt-6.2-sol-medium@chatgpt-plus"
         ],
-        "panelSize": 4,
+        "panelSize": 7,
         "rows": {
+          "gemini-4-neon-high@google-ai-pro": {
+            "top3": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "top1": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "frontier": {
+              "share": 1.0,
+              "monteCarloSe": 0.0
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 3.4852776568933916e-06,
+              "valueSd": 0.0018668898352322215,
+              "costTerm": 0.0,
+              "qualityTerm": 3.4852776568933916e-06,
+              "covarianceTerm": 0.0
+            }
+          },
+          "gemini-4-neon@google-ai-pro": {
+            "top3": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "top1": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "frontier": {
+              "share": 1.0,
+              "monteCarloSe": 0.0
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 3.4870809459841878e-06,
+              "valueSd": 0.001867372738899277,
+              "costTerm": 0.0,
+              "qualityTerm": 3.4870809459841878e-06,
+              "covarianceTerm": 0.0
+            }
+          },
           "gpt-6.2-sol-high@chatgpt-plus": {
             "top3": {
               "share": 1.0,
@@ -3574,10 +3705,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 3.485104472910482e-06,
-              "valueSd": 0.0018668434516344648,
+              "valueVariance": 3.5446125258628648e-06,
+              "valueSd": 0.0018827141381162634,
               "costTerm": 0.0,
-              "qualityTerm": 3.485104472910482e-06,
+              "qualityTerm": 3.5446125258628648e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -3599,10 +3730,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 3.541019717021375e-06,
-              "valueSd": 0.001881759739451712,
+              "valueVariance": 3.4720836726426513e-06,
+              "valueSd": 0.001863352804125577,
               "costTerm": 0.0,
-              "qualityTerm": 3.541019717021375e-06,
+              "qualityTerm": 3.4720836726426513e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -3624,10 +3755,35 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 3.47708934049379e-06,
-              "valueSd": 0.0018646955087879068,
+              "valueVariance": 3.5353793968471256e-06,
+              "valueSd": 0.0018802604598424988,
               "costTerm": 0.0,
-              "qualityTerm": 3.47708934049379e-06,
+              "qualityTerm": 3.5353793968471256e-06,
+              "covarianceTerm": 0.0
+            }
+          },
+          "gemini-4-neon-medium@google-ai-pro": {
+            "top3": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "top1": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "frontier": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 3.483218187607942e-06,
+              "valueSd": 0.001866338176110627,
+              "costTerm": 0.0,
+              "qualityTerm": 3.483218187607942e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -3649,10 +3805,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 3.4631461666965744e-06,
-              "valueSd": 0.0018609530264615962,
+              "valueVariance": 3.4713307326384043e-06,
+              "valueSd": 0.0018631507541362305,
               "costTerm": 0.0,
-              "qualityTerm": 3.4631461666965744e-06,
+              "qualityTerm": 3.4713307326384043e-06,
               "covarianceTerm": 0.0
             }
           }
@@ -3722,16 +3878,44 @@
         "seed": 20261205,
         "alternative": false,
         "panel": [
+          "gemini-4-neon-high@google-ai-pro",
+          "gemini-4-neon-medium@google-ai-pro",
+          "gemini-4-neon@google-ai-pro",
           "gpt-6.1-sol-medium@chatgpt-pro-500",
           "gpt-6.2-sol-high@chatgpt-plus",
           "gpt-6.2-sol-low@chatgpt-plus",
           "gpt-6.2-sol-medium@chatgpt-plus"
         ],
-        "panelSize": 4,
+        "panelSize": 7,
         "rows": {
-          "gpt-6.2-sol-high@chatgpt-plus": {
+          "gemini-4-neon-high@google-ai-pro": {
             "top3": {
+              "share": 0.4265,
+              "monteCarloSe": 0.00494568246049016
+            },
+            "top1": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "frontier": {
               "share": 1.0,
+              "monteCarloSe": 0.0
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 1.3134449492739935,
+              "valueSd": 1.1460562592098145,
+              "costTerm": 0.0,
+              "qualityTerm": 1.3134449492739935,
+              "covarianceTerm": 0.0
+            }
+          },
+          "gemini-4-neon@google-ai-pro": {
+            "top3": {
+              "share": 0.0,
               "monteCarloSe": 0.0
             },
             "top1": {
@@ -3747,21 +3931,21 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.6340632548259217,
-              "valueSd": 1.2783048364243648,
+              "valueVariance": 1.4307221060282667,
+              "valueSd": 1.1961279639019675,
               "costTerm": 0.0,
-              "qualityTerm": 1.6340632548259217,
+              "qualityTerm": 1.4307221060282667,
               "covarianceTerm": 0.0
             }
           },
-          "gpt-6.2-sol-medium@chatgpt-plus": {
+          "gpt-6.2-sol-high@chatgpt-plus": {
             "top3": {
               "share": 1.0,
               "monteCarloSe": 0.0
             },
             "top1": {
-              "share": 0.9986,
-              "monteCarloSe": 0.0003739037309254826
+              "share": 0.0068,
+              "monteCarloSe": 0.0008218126307133518
             },
             "frontier": {
               "share": 1.0,
@@ -3772,10 +3956,35 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.5205254259743248,
-              "valueSd": 1.2330958705527826,
+              "valueVariance": 1.6390269690121038,
+              "valueSd": 1.2802448863448366,
               "costTerm": 0.0,
-              "qualityTerm": 1.5205254259743248,
+              "qualityTerm": 1.6390269690121038,
+              "covarianceTerm": 0.0
+            }
+          },
+          "gpt-6.2-sol-medium@chatgpt-plus": {
+            "top3": {
+              "share": 1.0,
+              "monteCarloSe": 0.0
+            },
+            "top1": {
+              "share": 0.9932,
+              "monteCarloSe": 0.0008218126307133535
+            },
+            "frontier": {
+              "share": 1.0,
+              "monteCarloSe": 0.0
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 1.5250485409214791,
+              "valueSd": 1.2349285570110844,
+              "costTerm": 0.0,
+              "qualityTerm": 1.5250485409214791,
               "covarianceTerm": 0.0
             }
           },
@@ -3797,21 +4006,46 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.9130265138693066,
-              "valueSd": 1.3831220169852356,
+              "valueVariance": 1.9304799124903442,
+              "valueSd": 1.3894171124937047,
               "costTerm": 0.0,
-              "qualityTerm": 1.9130265138693066,
+              "qualityTerm": 1.9304799124903442,
+              "covarianceTerm": 0.0
+            }
+          },
+          "gemini-4-neon-medium@google-ai-pro": {
+            "top3": {
+              "share": 0.0147,
+              "monteCarloSe": 0.001203491171550502
+            },
+            "top1": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "frontier": {
+              "share": 0.0001,
+              "monteCarloSe": 9.999499987499375e-05
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 1.615710170516869,
+              "valueSd": 1.271105884856517,
+              "costTerm": 0.0,
+              "qualityTerm": 1.615710170516869,
               "covarianceTerm": 0.0
             }
           },
           "gpt-6.2-sol-low@chatgpt-plus": {
             "top3": {
-              "share": 1.0,
-              "monteCarloSe": 0.0
+              "share": 0.5588,
+              "monteCarloSe": 0.004965305227274553
             },
             "top1": {
-              "share": 0.0014,
-              "monteCarloSe": 0.0003739037309254884
+              "share": 0.0,
+              "monteCarloSe": 0.0
             },
             "frontier": {
               "share": 1.0,
@@ -3822,10 +4056,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 2.0806060138642284,
-              "valueSd": 1.442430592390576,
+              "valueVariance": 2.1007872951141353,
+              "valueSd": 1.4494092917854968,
               "costTerm": 0.0,
-              "qualityTerm": 2.0806060138642284,
+              "qualityTerm": 2.1007872951141353,
               "covarianceTerm": 0.0
             }
           }
@@ -3893,13 +4127,66 @@
         "seed": 20261206,
         "alternative": true,
         "panel": [
+          "gemini-4-neon-high@google-ai-pro",
+          "gemini-4-neon-medium@google-ai-pro",
+          "gemini-4-neon@google-ai-pro",
           "gpt-6.1-sol-medium@chatgpt-pro-500",
           "gpt-6.2-sol-high@chatgpt-plus",
           "gpt-6.2-sol-low@chatgpt-plus",
           "gpt-6.2-sol-medium@chatgpt-plus"
         ],
-        "panelSize": 4,
+        "panelSize": 7,
         "rows": {
+          "gemini-4-neon-high@google-ai-pro": {
+            "top3": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "top1": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "frontier": {
+              "share": 1.0,
+              "monteCarloSe": 0.0
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 5.2184387962460135e-06,
+              "valueSd": 0.0022843902460494823,
+              "costTerm": 0.0,
+              "qualityTerm": 5.2184387962460135e-06,
+              "covarianceTerm": 0.0
+            }
+          },
+          "gemini-4-neon@google-ai-pro": {
+            "top3": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "top1": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "frontier": {
+              "share": 1.0,
+              "monteCarloSe": 0.0
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 5.158977125537232e-06,
+              "valueSd": 0.002271338179474213,
+              "costTerm": 0.0,
+              "qualityTerm": 5.158977125537232e-06,
+              "covarianceTerm": 0.0
+            }
+          },
           "gpt-6.2-sol-high@chatgpt-plus": {
             "top3": {
               "share": 1.0,
@@ -3918,10 +4205,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.18558323140147e-06,
-              "valueSd": 0.002277187570535521,
+              "valueVariance": 5.252417563693599e-06,
+              "valueSd": 0.002291815342407324,
               "costTerm": 0.0,
-              "qualityTerm": 5.18558323140147e-06,
+              "qualityTerm": 5.252417563693599e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -3943,10 +4230,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.2302183426611975e-06,
-              "valueSd": 0.002286967061997439,
+              "valueVariance": 5.226615238394827e-06,
+              "valueSd": 0.002286179178978504,
               "costTerm": 0.0,
-              "qualityTerm": 5.2302183426611975e-06,
+              "qualityTerm": 5.226615238394827e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -3968,10 +4255,35 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.227756097771107e-06,
-              "valueSd": 0.0022864286776042475,
+              "valueVariance": 5.1303358851299606e-06,
+              "valueSd": 0.002265024477821368,
               "costTerm": 0.0,
-              "qualityTerm": 5.227756097771107e-06,
+              "qualityTerm": 5.1303358851299606e-06,
+              "covarianceTerm": 0.0
+            }
+          },
+          "gemini-4-neon-medium@google-ai-pro": {
+            "top3": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "top1": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "frontier": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 5.238310993748864e-06,
+              "valueSd": 0.0022887356758151136,
+              "costTerm": 0.0,
+              "qualityTerm": 5.238310993748864e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -3993,10 +4305,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.250553736911605e-06,
-              "valueSd": 0.002291408679592448,
+              "valueVariance": 5.207745160464597e-06,
+              "valueSd": 0.0022820484570807422,
               "costTerm": 0.0,
-              "qualityTerm": 5.250553736911605e-06,
+              "qualityTerm": 5.207745160464597e-06,
               "covarianceTerm": 0.0
             }
           }
@@ -4065,13 +4377,66 @@
         "seed": 20261207,
         "alternative": false,
         "panel": [
+          "gemini-4-neon-high@google-ai-pro",
+          "gemini-4-neon-medium@google-ai-pro",
+          "gemini-4-neon@google-ai-pro",
           "gpt-6.1-sol-medium@chatgpt-pro-500",
           "gpt-6.2-sol-high@chatgpt-plus",
           "gpt-6.2-sol-low@chatgpt-plus",
           "gpt-6.2-sol-medium@chatgpt-plus"
         ],
-        "panelSize": 4,
+        "panelSize": 7,
         "rows": {
+          "gemini-4-neon-high@google-ai-pro": {
+            "top3": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "top1": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "frontier": {
+              "share": 1.0,
+              "monteCarloSe": 0.0
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 3.5017747324791897e-06,
+              "valueSd": 0.0018713029504810784,
+              "costTerm": 0.0,
+              "qualityTerm": 3.5017747324791897e-06,
+              "covarianceTerm": 0.0
+            }
+          },
+          "gemini-4-neon@google-ai-pro": {
+            "top3": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "top1": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "frontier": {
+              "share": 1.0,
+              "monteCarloSe": 0.0
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 3.456236197332599e-06,
+              "valueSd": 0.0018590955320619215,
+              "costTerm": 0.0,
+              "qualityTerm": 3.456236197332599e-06,
+              "covarianceTerm": 0.0
+            }
+          },
           "gpt-6.2-sol-high@chatgpt-plus": {
             "top3": {
               "share": 1.0,
@@ -4090,10 +4455,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 3.518170253104811e-06,
-              "valueSd": 0.0018756786113577164,
+              "valueVariance": 3.53486403086051e-06,
+              "valueSd": 0.0018801234084124664,
               "costTerm": 0.0,
-              "qualityTerm": 3.518170253104811e-06,
+              "qualityTerm": 3.53486403086051e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -4115,10 +4480,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 3.4356225992904867e-06,
-              "valueSd": 0.0018535432553060333,
+              "valueVariance": 3.479341409174204e-06,
+              "valueSd": 0.0018652992813954022,
               "costTerm": 0.0,
-              "qualityTerm": 3.4356225992904867e-06,
+              "qualityTerm": 3.479341409174204e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -4140,10 +4505,35 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 3.4892991021515428e-06,
-              "valueSd": 0.0018679665687992232,
+              "valueVariance": 3.504418051888095e-06,
+              "valueSd": 0.0018720090950334872,
               "costTerm": 0.0,
-              "qualityTerm": 3.4892991021515428e-06,
+              "qualityTerm": 3.504418051888095e-06,
+              "covarianceTerm": 0.0
+            }
+          },
+          "gemini-4-neon-medium@google-ai-pro": {
+            "top3": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "top1": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "frontier": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 3.4877927007110224e-06,
+              "valueSd": 0.0018675633056769515,
+              "costTerm": 0.0,
+              "qualityTerm": 3.4877927007110224e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -4165,10 +4555,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 3.5358071870698565e-06,
-              "valueSd": 0.001880374214636506,
+              "valueVariance": 3.484644409047153e-06,
+              "valueSd": 0.0018667202278453922,
               "costTerm": 0.0,
-              "qualityTerm": 3.5358071870698565e-06,
+              "qualityTerm": 3.484644409047153e-06,
               "covarianceTerm": 0.0
             }
           }
@@ -4237,96 +4627,99 @@
         "seed": 20261208,
         "alternative": false,
         "panel": [
+          "gemini-4-neon-high@google-ai-pro",
+          "gemini-4-neon-medium@google-ai-pro",
+          "gemini-4-neon@google-ai-pro",
           "gpt-6.1-sol-medium@chatgpt-pro-500",
           "gpt-6.2-sol-high@chatgpt-plus",
           "gpt-6.2-sol-low@chatgpt-plus",
           "gpt-6.2-sol-medium@chatgpt-plus"
         ],
-        "panelSize": 4,
+        "panelSize": 7,
         "rows": {
-          "gpt-6.2-sol-high@chatgpt-plus": {
+          "gemini-4-neon-high@google-ai-pro": {
             "top3": {
-              "share": 0.9819,
-              "monteCarloSe": 0.0013331312763565336
+              "share": 0.3571,
+              "monteCarloSe": 0.004791446441316025
             },
             "top1": {
-              "share": 0.1549,
-              "monteCarloSe": 0.0036180932823795466
+              "share": 0.0056,
+              "monteCarloSe": 0.0007462332075162562
             },
             "frontier": {
-              "share": 0.7279,
-              "monteCarloSe": 0.0044504111046059554
+              "share": 0.8669,
+              "monteCarloSe": 0.003396827784860457
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 2.147931825881729,
-              "valueSd": 1.4655824186587834,
+              "valueVariance": 2.328561123125525,
+              "valueSd": 1.5259623596686536,
               "costTerm": 0.0,
-              "qualityTerm": 2.147931825881729,
+              "qualityTerm": 2.328561123125525,
               "covarianceTerm": 0.0
             }
           },
-          "gpt-6.2-sol-medium@chatgpt-plus": {
+          "gemini-4-neon@google-ai-pro": {
             "top3": {
-              "share": 0.9979,
-              "monteCarloSe": 0.0004577761461675336
-            },
-            "top1": {
-              "share": 0.6593,
-              "monteCarloSe": 0.004739446275673984
-            },
-            "frontier": {
-              "share": 1.0,
-              "monteCarloSe": 0.0
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 2.143219644789195,
-              "valueSd": 1.4639739221684227,
-              "costTerm": 0.0,
-              "qualityTerm": 2.143219644789195,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gpt-6.1-sol-medium@chatgpt-pro-500": {
-            "top3": {
-              "share": 0.032,
-              "monteCarloSe": 0.00176
+              "share": 0.0167,
+              "monteCarloSe": 0.0012814487894566838
             },
             "top1": {
               "share": 0.0,
               "monteCarloSe": 0.0
             },
             "frontier": {
-              "share": 0.004,
-              "monteCarloSe": 0.00063118935352238
+              "share": 0.6573,
+              "monteCarloSe": 0.0047461216798560905
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 2.121529917813148,
-              "valueSd": 1.4565472590386994,
+              "valueVariance": 2.304200292246896,
+              "valueSd": 1.5179592524988594,
               "costTerm": 0.0,
-              "qualityTerm": 2.121529917813148,
+              "qualityTerm": 2.304200292246896,
               "covarianceTerm": 0.0
             }
           },
-          "gpt-6.2-sol-low@chatgpt-plus": {
+          "gpt-6.2-sol-high@chatgpt-plus": {
             "top3": {
-              "share": 0.9882,
-              "monteCarloSe": 0.001079849989581888
+              "share": 0.9748,
+              "monteCarloSe": 0.001567321281677755
             },
             "top1": {
-              "share": 0.1858,
-              "monteCarloSe": 0.003889451889405498
+              "share": 0.3972,
+              "monteCarloSe": 0.00489318056073961
+            },
+            "frontier": {
+              "share": 0.7257,
+              "monteCarloSe": 0.004461608566425342
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 2.194037677780955,
+              "valueSd": 1.481228435380902,
+              "costTerm": 0.0,
+              "qualityTerm": 2.194037677780955,
+              "covarianceTerm": 0.0
+            }
+          },
+          "gpt-6.2-sol-medium@chatgpt-plus": {
+            "top3": {
+              "share": 0.9871,
+              "monteCarloSe": 0.0011284320980900898
+            },
+            "top1": {
+              "share": 0.5889,
+              "monteCarloSe": 0.0049203332204231865
             },
             "frontier": {
               "share": 1.0,
@@ -4337,10 +4730,85 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.950387488509573,
-              "valueSd": 1.3965627406277075,
+              "valueVariance": 2.16077189431917,
+              "valueSd": 1.469956425993359,
               "costTerm": 0.0,
-              "qualityTerm": 1.950387488509573,
+              "qualityTerm": 2.16077189431917,
+              "covarianceTerm": 0.0
+            }
+          },
+          "gpt-6.1-sol-medium@chatgpt-pro-500": {
+            "top3": {
+              "share": 0.0484,
+              "monteCarloSe": 0.002146099718093267
+            },
+            "top1": {
+              "share": 0.0005,
+              "monteCarloSe": 0.0002235508890610816
+            },
+            "frontier": {
+              "share": 0.0048,
+              "monteCarloSe": 0.0006911555541265655
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 2.098009985544685,
+              "valueSd": 1.4484508916579413,
+              "costTerm": 0.0,
+              "qualityTerm": 2.098009985544685,
+              "covarianceTerm": 0.0
+            }
+          },
+          "gemini-4-neon-medium@google-ai-pro": {
+            "top3": {
+              "share": 0.2163,
+              "monteCarloSe": 0.004117211556381333
+            },
+            "top1": {
+              "share": 0.002,
+              "monteCarloSe": 0.0004467661580737735
+            },
+            "frontier": {
+              "share": 0.0843,
+              "monteCarloSe": 0.0027783720053297396
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 2.2783367837059916,
+              "valueSd": 1.5094160406282926,
+              "costTerm": 0.0,
+              "qualityTerm": 2.2783367837059916,
+              "covarianceTerm": 0.0
+            }
+          },
+          "gpt-6.2-sol-low@chatgpt-plus": {
+            "top3": {
+              "share": 0.3996,
+              "monteCarloSe": 0.004898161287667037
+            },
+            "top1": {
+              "share": 0.0058,
+              "monteCarloSe": 0.0007593655246322419
+            },
+            "frontier": {
+              "share": 1.0,
+              "monteCarloSe": 0.0
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 1.9778352548917435,
+              "valueSd": 1.4063553089072987,
+              "costTerm": 0.0,
+              "qualityTerm": 1.9778352548917435,
               "covarianceTerm": 0.0
             }
           }
@@ -4409,96 +4877,174 @@
         "seed": 20261209,
         "alternative": true,
         "panel": [
+          "gemini-4-neon-high@google-ai-pro",
+          "gemini-4-neon-medium@google-ai-pro",
+          "gemini-4-neon@google-ai-pro",
           "gpt-6.1-sol-medium@chatgpt-pro-500",
           "gpt-6.2-sol-high@chatgpt-plus",
           "gpt-6.2-sol-low@chatgpt-plus",
           "gpt-6.2-sol-medium@chatgpt-plus"
         ],
-        "panelSize": 4,
+        "panelSize": 7,
         "rows": {
-          "gpt-6.2-sol-high@chatgpt-plus": {
+          "gemini-4-neon-high@google-ai-pro": {
             "top3": {
-              "share": 0.9857,
-              "monteCarloSe": 0.001187245130543814
+              "share": 0.3826,
+              "monteCarloSe": 0.004860218513606153
             },
             "top1": {
-              "share": 0.1579,
-              "monteCarloSe": 0.003646472130703867
+              "share": 0.0061,
+              "monteCarloSe": 0.0007786391975748459
             },
             "frontier": {
-              "share": 0.732,
-              "monteCarloSe": 0.004429175995600085
+              "share": 0.8838,
+              "monteCarloSe": 0.0032046460022910482
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 2.0600847330408634,
-              "valueSd": 1.4352995272906848,
+              "valueVariance": 2.283628820085167,
+              "valueSd": 1.5111680317175742,
               "costTerm": 0.0,
-              "qualityTerm": 2.0600847330408634,
+              "qualityTerm": 2.283628820085167,
               "covarianceTerm": 0.0
             }
           },
-          "gpt-6.2-sol-medium@chatgpt-plus": {
+          "gemini-4-neon@google-ai-pro": {
             "top3": {
-              "share": 0.9976,
-              "monteCarloSe": 0.0004893097178679326
-            },
-            "top1": {
-              "share": 0.6759,
-              "monteCarloSe": 0.0046803759464384915
-            },
-            "frontier": {
-              "share": 0.9998,
-              "monteCarloSe": 0.0001414072133945005
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 2.042085841380724,
-              "valueSd": 1.429015689690188,
-              "costTerm": 0.0,
-              "qualityTerm": 2.042085841380724,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gpt-6.1-sol-medium@chatgpt-pro-500": {
-            "top3": {
-              "share": 0.0269,
-              "monteCarloSe": 0.001617911925909442
+              "share": 0.0152,
+              "monteCarloSe": 0.0012234770124526246
             },
             "top1": {
               "share": 0.0,
               "monteCarloSe": 0.0
             },
             "frontier": {
-              "share": 0.0042,
-              "monteCarloSe": 0.0006467116822819887
+              "share": 0.6574,
+              "monteCarloSe": 0.004745790134424404
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.9602789460982308,
-              "valueSd": 1.4000996200621694,
+              "valueVariance": 2.2869459812206827,
+              "valueSd": 1.5122651821756272,
               "costTerm": 0.0,
-              "qualityTerm": 1.9602789460982308,
+              "qualityTerm": 2.2869459812206827,
+              "covarianceTerm": 0.0
+            }
+          },
+          "gpt-6.2-sol-high@chatgpt-plus": {
+            "top3": {
+              "share": 0.978,
+              "monteCarloSe": 0.001466833323864713
+            },
+            "top1": {
+              "share": 0.3808,
+              "monteCarloSe": 0.004855835252559543
+            },
+            "frontier": {
+              "share": 0.7283,
+              "monteCarloSe": 0.004448360484493135
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 2.025612560146705,
+              "valueSd": 1.4232401624977793,
+              "costTerm": 0.0,
+              "qualityTerm": 2.025612560146705,
+              "covarianceTerm": 0.0
+            }
+          },
+          "gpt-6.2-sol-medium@chatgpt-plus": {
+            "top3": {
+              "share": 0.9863,
+              "monteCarloSe": 0.0011624246212120614
+            },
+            "top1": {
+              "share": 0.6062,
+              "monteCarloSe": 0.0048859140393584495
+            },
+            "frontier": {
+              "share": 0.9999,
+              "monteCarloSe": 9.999499987498824e-05
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 2.0322381127943236,
+              "valueSd": 1.425565892126465,
+              "costTerm": 0.0,
+              "qualityTerm": 2.0322381127943236,
+              "covarianceTerm": 0.0
+            }
+          },
+          "gpt-6.1-sol-medium@chatgpt-pro-500": {
+            "top3": {
+              "share": 0.0418,
+              "monteCarloSe": 0.0020013185653463567
+            },
+            "top1": {
+              "share": 0.0,
+              "monteCarloSe": 0.0
+            },
+            "frontier": {
+              "share": 0.0039,
+              "monteCarloSe": 0.0006232808355789547
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 1.9742319853900174,
+              "valueSd": 1.4050736583503434,
+              "costTerm": 0.0,
+              "qualityTerm": 1.9742319853900174,
+              "covarianceTerm": 0.0
+            }
+          },
+          "gemini-4-neon-medium@google-ai-pro": {
+            "top3": {
+              "share": 0.2204,
+              "monteCarloSe": 0.004145163929207143
+            },
+            "top1": {
+              "share": 0.0016,
+              "monteCarloSe": 0.0003996798718974975
+            },
+            "frontier": {
+              "share": 0.0854,
+              "monteCarloSe": 0.002794760097038742
+            },
+            "qualifies": {},
+            "dispersion": {
+              "status": "defined",
+              "label": "scenario dispersion under the declared kernels",
+              "scenarios": 10000,
+              "valueVariance": 2.2271073362766467,
+              "valueSd": 1.4923496025652456,
+              "costTerm": 0.0,
+              "qualityTerm": 2.2271073362766467,
               "covarianceTerm": 0.0
             }
           },
           "gpt-6.2-sol-low@chatgpt-plus": {
             "top3": {
-              "share": 0.9898,
-              "monteCarloSe": 0.0010047865444958938
+              "share": 0.3757,
+              "monteCarloSe": 0.004843031178920904
             },
             "top1": {
-              "share": 0.1662,
-              "monteCarloSe": 0.003722600703809099
+              "share": 0.0053,
+              "monteCarloSe": 0.0007260791967822794
             },
             "frontier": {
               "share": 1.0,
@@ -4509,10 +5055,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.8781455010227122,
-              "valueSd": 1.3704544870307485,
+              "valueVariance": 1.9191019572059984,
+              "valueSd": 1.385316554873289,
               "costTerm": 0.0,
-              "qualityTerm": 1.8781455010227122,
+              "qualityTerm": 1.9191019572059984,
               "covarianceTerm": 0.0
             }
           }

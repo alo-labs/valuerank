@@ -518,13 +518,17 @@ def report_search_text(v3):
     if not staged or not fresh or fresh <= staged:
         return ""
     later: dict[str, set] = {}
-    for cell in v3.get("planAllowanceCells") or []:
+    cells = v3.get("planAllowanceCells") or []
+    for cell in cells:
         if (cell.get("searchedThrough") or "") > staged:
             later.setdefault(cell["searchedThrough"], set()).add(cell["modelId"])
     named = "".join(f"on {day} for the {', '.join(sorted(models))} cells, " for day, models in sorted(later.items(), reverse=True))
-    other = "every other listed cell" if named else "every listed cell"
-    return (f"; end-user reports were last searched {named}on {staged} for {other}, and each cell's report window ends at its own "
-            f"latest staged search (O161); the {fresh} freshness check re-read limits, prices and metering and searched no reports (O167)")
+    other = "every other cell with a dated search" if named else "every cell with a dated search"
+    # Confirmation review N5: a cell no logged search dates (an unlisted plan, an unstated model) is counted, not implied searched.
+    undated = sum(1 for cell in cells if not cell.get("searchedThrough"))
+    tail = f" ({undated} tabulated cells have no dated search of their own)" if undated else ""
+    return (f"; end-user reports were last searched {named}on {staged} for {other}{tail}, and each cell's report window ends at its "
+            f"own latest staged search (O161); the {fresh} freshness check re-read limits, prices and metering and searched no reports (O167)")
 
 
 def sampling_counts_text():

@@ -926,11 +926,11 @@
     "claudeApplication": "User authorizes (2026-10-18, Option 2) applying Opus 5.5's measured SemiAnalysis Claude plan multiples to every other Claude model. Opus 5.5 keeps its exact measured routes; the shared routes are labelled user assumptions, carry the recorded caution that allowances are model-specific (Fable 5.1 measured 12.4-12.7x on the same plans), and are superseded by any exact measurement for the listed model. Claude Fable 5.1 (retained 2026-10-21, owner decision O31) has exact SemiAnalysis measurements on Max 5x (12.73x) and Max 20x (12.425x), which replace the shared routes for it; it has no Pro route, because the source records Fable as unavailable on Pro, so there is no Pro allowance to measure or assume. Owner decision O33 (2026-10-21) ranks Claude Haiku 5.5 (max, high, medium, low) and Claude Sonnet 5.5 (xhigh, high, medium, low) as their own rows; as other Claude models in the roster they take the shared assumption routes. Owner decision O88 (2026-10-28): Opus 5.5's other efforts (xhigh, high, medium) take its figure as a same-model measurement from another effort (measured evidence under O90), not as the shared assumption; the multiple is the same."
   },
   "identificationYield": {
-    "rows": 4,
+    "rows": 5,
     "pointIdentified": 0,
     "setIdentified": 0,
-    "unidentified": 4,
-    "configurations": 4,
+    "unidentified": 5,
+    "configurations": 5,
     "configurationBalancedYield": 0.0,
     "exploratory": true
   },
@@ -4575,7 +4575,7 @@
         "gpt-6-2-sol-medium",
         "gpt-6-2-sol-xhigh"
       ],
-      "notes": "O223 (2026-12-03): the passing O71 cell GPT-6.2 Sol x ChatGPT Plus x week (FinalEditor5344 (SearchInformed benchmark), AI Coding Daily; archived with SHA-256 under research/2026-12-02-plan-allowances/) as a report route under the O218 precedent. Each multiple is the report's weekly API-priced value midpoint x 52/12 / $20; the pooled multiple is their geometric mean. The pair was measured after the 2026-11-26 cutoff and queued, and is admitted at the 2026-12-03 re-capture. An allowance is effort-invariant (O87), so the route covers every cohort configuration of the model."
+      "notes": "O223 (2026-12-03): the passing O71 cell GPT-6.2 Sol x ChatGPT Plus x week (FinalEditor5344 (SearchInformed benchmark), AI Coding Daily; archived with SHA-256 under research/2026-12-02-plan-allowances/) as a report route under the O218 precedent. Each multiple is the report's weekly API-priced value midpoint x 52/12 / $20; the route's multiple is the geometric mean of the comparable group aicodingdaily-plus-sol62-wk, searchinformed-plus-sol62-wk (E102, E33). The reports were measured after the 2026-11-26 cutoff and queued, and are admitted at the 2026-12-03 re-capture. An allowance is effort-invariant (O87), so the route covers every cohort configuration of the model."
     },
     {
       "id": "chatgpt-plus-gpt-6.2-astra-user-reports",
@@ -4595,12 +4595,12 @@
         "gpt-6-2-astra-medium",
         "gpt-6-2-astra-xhigh"
       ],
-      "notes": "O223 (2026-12-03): the passing O71 cell GPT-6.2 Astra x ChatGPT Plus x week (FinalEditor5344 (SearchInformed benchmark), AI Coding Daily; archived with SHA-256 under research/2026-12-02-plan-allowances/) as a report route under the O218 precedent. Each multiple is the report's weekly API-priced value midpoint x 52/12 / $20; the pooled multiple is their geometric mean. The pair was measured after the 2026-11-26 cutoff and queued, and is admitted at the 2026-12-03 re-capture. An allowance is effort-invariant (O87), so the route covers every cohort configuration of the model."
+      "notes": "O223 (2026-12-03): the passing O71 cell GPT-6.2 Astra x ChatGPT Plus x week (FinalEditor5344 (SearchInformed benchmark), AI Coding Daily; archived with SHA-256 under research/2026-12-02-plan-allowances/) as a report route under the O218 precedent. Each multiple is the report's weekly API-priced value midpoint x 52/12 / $20; the route's multiple is the geometric mean of the comparable group aicodingdaily-plus-astra62-wk, searchinformed-plus-astra62-wk (E102, E33). The reports were measured after the 2026-11-26 cutoff and queued, and are admitted at the 2026-12-03 re-capture. An allowance is effort-invariant (O87), so the route covers every cohort configuration of the model."
     },
     {
       "id": "google-ai-pro-gemini-4-neon-user-reports",
       "provider": "Google",
-      "planLabel": "Google AI Pro $19.99 · Gemini 4 Neon · two end-user reports (O223, O218 precedent)",
+      "planLabel": "Google AI Pro $19.99 · Gemini 4 Neon · end-user reports (O223, O218 precedent)",
       "planFeeUsd": 19.99,
       "valueMultiple": 27.93,
       "apiEquivalentUsd": 558.33,
@@ -4614,7 +4614,7 @@
         "gemini-4-neon-high",
         "gemini-4-neon-medium"
       ],
-      "notes": "O223 (2026-12-03): the passing O71 cell Gemini 4 Neon x Google AI Pro x week (AI Coding Daily, Kevin13; archived with SHA-256 under research/2026-12-02-plan-allowances/) as a report route under the O218 precedent. Each multiple is the report's weekly API-priced value midpoint x 52/12 / $19.99; the pooled multiple is their geometric mean. The pair was measured after the 2026-11-26 cutoff and queued, and is admitted at the 2026-12-03 re-capture. An allowance is effort-invariant (O87), so the route covers every cohort configuration of the model. E102: the reports' workload classes differ (a controlled fixed-task run and the observer's own work), so they stay separate objects and the route pools nothing; the cell's O11 pass does not make the route eligible, and the model stays not ranked on the Plan basis (O224) until a second report of one class exists."
+      "notes": "O223 (2026-12-03): the passing O71 cell Gemini 4 Neon x Google AI Pro x week (AI Coding Daily, Kevin13, 12HCL; archived with SHA-256 under research/2026-12-02-plan-allowances/) as a report route under the O218 precedent. Each multiple is the report's weekly API-priced value midpoint x 52/12 / $19.99; the route's multiple is the geometric mean of the comparable group aicodingdaily-aipro-neon-wk, kevin13-aipro-neon-wk (E102, E33). The reports were measured after the 2026-11-26 cutoff and queued, and are admitted at the 2026-12-03 re-capture. An allowance is effort-invariant (O87), so the route covers every cohort configuration of the model. E102: 12hcl-aipro-neon-wk-1125 has another comparability record (the observer's own work, not a controlled fixed-prompt run), so it stays a separate object and does not enter the pooled multiple. It is in the same forum thread as Kevin13's reading (correlated, not independent of it on a strict reading)."
     }
   ],
   "candidates": [
@@ -4623,7 +4623,7 @@
       "name": "Claude Opus 5.5",
       "rank": {
         "api": 6,
-        "plan": 3
+        "plan": 4
       },
       "apiUsd": 11109.815873733918,
       "planUsd": 188.62166169327534,
@@ -4640,9 +4640,9 @@
         "crossEffort": false,
         "faultWindow": null,
         "costUsd": 188.62166169327534,
-        "costScore": 34.41915914947198,
-        "value": 54.704956912744876,
-        "rank": 3
+        "costScore": 41.521254238064216,
+        "value": 56.48048068489293,
+        "rank": 4
       }
     },
     {
@@ -4666,15 +4666,26 @@
       "name": "Gemini 4 Neon (xhigh)",
       "rank": {
         "api": 4,
-        "plan": null
+        "plan": 3
       },
       "apiUsd": 6728.022472739971,
-      "planUsd": null,
-      "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
-      "routeId": null,
-      "flags": [],
+      "planUsd": 240.88487112728012,
+      "notRanked": null,
+      "routeId": "google-ai-pro-gemini-4-neon-user-reports",
+      "flags": [
+        "workload-unmatched",
+        "valuation basis unverified",
+        "observed-usage multiple; full utilisation not established"
+      ],
       "measuredOnly": {
-        "status": "no measured route"
+        "status": "measured, target-workload unmatched",
+        "routeId": "google-ai-pro-gemini-4-neon-user-reports#m1",
+        "crossEffort": false,
+        "faultWindow": null,
+        "costUsd": 240.88487112728012,
+        "costScore": 30.691726899768394,
+        "value": 58.87216445669807,
+        "rank": 3
       }
     },
     {
@@ -4700,8 +4711,8 @@
         "crossEffort": false,
         "faultWindow": "OpenAI support e-mail quoted by Vanja Petreski: Pro 200 → Pro 500 upgrades kept the previous plan's allowance until corrected on 2026-10-16",
         "costUsd": 133.29026979156993,
-        "costScore": 51.66053859274377,
-        "value": 59.72608213192594,
+        "costScore": 56.89547378102757,
+        "value": 61.03481592899689,
         "rank": 2
       }
     },
@@ -4710,7 +4721,7 @@
       "name": "GPT-6.2 Astra (max)",
       "rank": {
         "api": 3,
-        "plan": 4
+        "plan": 5
       },
       "apiUsd": 4703.387123478778,
       "planUsd": 436.6308135424042,
@@ -4731,7 +4742,7 @@
         "costUsd": 574.2118095280791,
         "costScore": 0.0,
         "value": 51.74197906011735,
-        "rank": 4
+        "rank": 5
       }
     },
     {
@@ -4756,8 +4767,8 @@
         "crossEffort": false,
         "faultWindow": null,
         "costUsd": 100.70510148110847,
-        "costScore": 65.580840850528,
-        "value": 64.84876632587293,
+        "costScore": 69.30827310023163,
+        "value": 65.78062438829883,
         "rank": 1
       }
     }

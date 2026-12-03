@@ -26,11 +26,34 @@ def bundle(data):
     return viewmodel.build_bundle(data)
 
 
+def _matched_livebench(source: dict) -> dict:
+    """A copy of the pinned LiveBench document with three rows matched, so the row and flag logic runs on real shapes."""
+
+    document = json.loads(json.dumps(source))
+    template = next(iter(document["models"].values()))
+    document["models"] = {
+        "gpt-6-luna": {**template, "modelId": "gpt-6-luna", "name": "GPT-6 Luna", "livebenchModel": "gpt-6-luna", "matched": True,
+                       "overallScore": 71.2, "instructionFollowingScore": 80.0, "costPerSuccessfulTaskUsd": 0.42},
+        "gpt-6-astra": {**template, "modelId": "gpt-6-astra", "name": "GPT-6 Astra", "livebenchModel": "gpt-6-astra", "matched": True,
+                        "overallScore": 74.5, "instructionFollowingScore": None, "costPerSuccessfulTaskUsd": 0.18},
+        "gpt-6-1-sol": {**template, "modelId": "gpt-6-1-sol", "name": "GPT-6.1 Sol", "livebenchModel": None, "matched": False},
+        "claude-opus-5-5": {**template, "modelId": "claude-opus-5-5", "name": "Claude Opus 5.5", "livebenchModel": "claude-opus-5-5", "matched": True,
+                            "overallScore": 69.0, "instructionFollowingScore": 77.0, "costPerSuccessfulTaskUsd": None},
+    }
+    return document
+
+
 def test_livebench_document_lists_matched_rows_with_frontier_flags(bundle, data):
     source = json.loads((data / "livebench.json").read_text())
     doc = bundle.livebench
     assert doc["release"] == source["release"] and doc["observedAt"] == source["observedAt"]
-    rows = doc["rows"]
+    # The pinned snapshot has no exact match for any cohort configuration, so the published document lists no rows and imputes none.
+    sources = {**source["models"], **source.get("supplementalModels", {})}
+    assert source["matchedN"] == sum(1 for item in sources.values() if item["matched"]) == 0
+    assert doc["rows"] == []
+    # The row and flag logic, on a copy of the same document with three matched rows and one unmatched.
+    synthetic = viewmodel._livebench({"livebench": _matched_livebench(source)})
+    rows = synthetic["rows"]
     assert {"id", "name", "livebenchModel", "overallScore", "instructionFollowingScore", "costPerSuccessfulTaskUsd", "pareto"} <= set(rows[0])
     assert all(row["overallScore"] is not None for row in rows)
     # A matched row is flagged exactly when LiveBench's published Pareto list names it (the list also names models outside the cohort).
@@ -39,12 +62,20 @@ def test_livebench_document_lists_matched_rows_with_frontier_flags(bundle, data)
     assert {row["id"] for row in rows if row["pareto"]} == {"gpt-6-luna", "gpt-6-astra"}
     assert "gpt-6-1-sol" not in {row["id"] for row in rows}
     assert rows == sorted(rows, key=lambda row: (row["costPerSuccessfulTaskUsd"] is None, row["costPerSuccessfulTaskUsd"] or 0, row["id"]))
+    assert [row["id"] for row in rows] == ["gpt-6-astra", "gpt-6-luna", "claude-opus-5-5"]
 
 
 def test_export_writes_livebench_json(data, tmp_path):
     written = export.export_public_data(data, tmp_path / "out")
     assert tmp_path / "out" / "livebench.json" in written
-    assert json.loads((tmp_path / "out" / "livebench.json").read_text())["rows"]
+    assert json.loads((tmp_path / "out" / "livebench.json").read_text())["rows"] == []
+    # With matched rows in the source, the export carries them.
+    matched = tmp_path / "matched"
+    shutil.copytree(data, matched)
+    source = json.loads((data / "livebench.json").read_text())
+    (matched / "livebench.json").write_text(json.dumps(_matched_livebench(source)))
+    export.export_public_data(matched, tmp_path / "out2")
+    assert [row["id"] for row in json.loads((tmp_path / "out2" / "livebench.json").read_text())["rows"]] == ["gpt-6-astra", "gpt-6-luna", "claude-opus-5-5"]
 
 
 def test_export_writes_frontier_tier_fields_and_model_inclusion(data, tmp_path):
@@ -59,33 +90,34 @@ def test_export_writes_frontier_tier_fields_and_model_inclusion(data, tmp_path):
 def test_models_index_lists_every_roster_model_ranked_first(bundle, tmp_path):
     page = viewmodel.models_page(bundle)
     models = page["models"]
-    # 45 configurations, 10 ranked in the max-effort ranking since O221 (data/scores.json v3.rows).
-    assert len(models) == 45
+    # 31 configurations, 6 ranked in the max-effort ranking since O223 (data/scores.json v3.rows).
+    assert len(models) == 31
     assert {"slug", "name", "developer", "rank", "overall", "grade", "rankingEligible", "coveragePct"} <= set(models[0])
     ranked = [m for m in models if m["rank"]["plan"] is not None]
     plan_ranks = [m["rank"]["plan"] for m in ranked]
-    assert plan_ranks == sorted(plan_ranks) and plan_ranks[0] == 1 and len(ranked) == 8
+    assert plan_ranks == sorted(plan_ranks) and plan_ranks[0] == 1 and len(ranked) == 4
     # O224: the two Gemini families are ranked on the API basis only and follow the Plan-ranked rows.
-    assert models[:8] == ranked and all(m["rank"]["plan"] is None for m in models[8:])
-    assert [m["slug"] for m in models[8:10]] == ["gemini-4-neon", "gemini-4-carbon"] and all(m["rank"]["api"] for m in models[8:10])
+    assert models[:4] == ranked and all(m["rank"]["plan"] is None for m in models[4:])
+    assert [m["slug"] for m in models[4:6]] == ["gemini-4-neon", "gemini-4-carbon"] and all(m["rank"]["api"] for m in models[4:6])
     # O51: every configuration with the max-effort ranking's full set has a cost and a rank there.
-    assert [m["slug"] for m in models[10:] if m["rankingEligible"]] == []
-    assert page["rankedCount"] == 10 and page["unrankedCount"] == 35
+    assert [m["slug"] for m in models[6:] if m["rankingEligible"]] == []
+    assert len(models) == 31 and page["rankedCount"] == 6 and page["unrankedCount"] == 25
     # O184: a subset-workload row, ranked only within its workload, follows the ranked rows. This release has no subset row,
-    # so a copy of the data gives GPT-6 Luna (max) the engine's outcome for one.
+    # so a copy of the data gives GPT-6.2 Astra (max) the engine's outcome for one.
     copy = tmp_path / "data"
     copy.mkdir()
     for source in DATA.glob("*.json"):
         shutil.copy2(source, copy / source.name)
     scores = json.loads((copy / "scores.json").read_text())
-    luna = next(row for row in scores["v3"]["rows"] if row["id"] == "gpt-6-luna")
-    luna["cost"].update({"subset": True, "workload": "subset-gpt-6-luna"})
-    luna["api"].update({"rank": None, "rankWithinWorkload": 1, "rankNote": "O184: ranked only within its own subset workload"})
-    luna["planScore"].update({"rank": None, "rankWithinWorkload": 1})
+    astra = next(row for row in scores["v3"]["rows"] if row["id"] == "gpt-6.2-astra")
+    astra["cost"].update({"subset": True, "workload": "subset-gpt-6.2-astra"})
+    astra["api"].update({"rank": None, "rankWithinWorkload": 1, "rankNote": "O184: ranked only within its own subset workload"})
+    astra["planScore"].update({"rank": None, "rankWithinWorkload": 1})
     (copy / "scores.json").write_text(json.dumps(scores))
     moved = viewmodel.models_page(viewmodel.build_bundle(copy))["models"]
-    # O184 then O224: the 7 Plan-ranked rows, GPT-6 Luna (max) with its own-workload rank, then the two API-only Gemini rows.
-    assert [m["rank"]["plan"] is not None for m in moved[:10]] == [True] * 7 + [False] * 3 and moved[7]["slug"] == "gpt-6-luna"
+    # O184 then O224: the 3 Plan-ranked rows, GPT-6.2 Astra (max) with its own-workload rank, then the two API-only Gemini rows.
+    assert [m["rank"]["plan"] is not None for m in moved[:6]] == [True] * 3 + [False] * 3 and moved[3]["slug"] == "gpt-6-2-astra"
+    assert [m["slug"] for m in moved[4:6]] == ["gemini-4-neon", "gemini-4-carbon"]
 
 
 def test_index_models_carry_the_coverage_object(bundle):

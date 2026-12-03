@@ -10,6 +10,7 @@ multiple) or the absence of a route (Gemini 4 Neon, not ranked on the Plan basis
 """
 
 import json
+from valuerank.plan_routes import COMPARABILITY_FIELDS, pooled_reports
 import math
 from pathlib import Path
 
@@ -21,8 +22,8 @@ CELLS = [
     ("ChatGPT Plus", "OpenAI", "GPT-6.2 Astra", ("searchinformed-plus-astra62-wk", "aicodingdaily-plus-astra62-wk"),
      "chatgpt-plus-gpt-6.2-astra-user-reports", "ChatGPT Plus $20 · GPT-6.2 Astra · two end-user reports (O223, O218 precedent)",
      "Codex weekly bar, end-user reported", "ChatGPT Plus weekly Codex meter", None),
-    ("Google AI Pro", "Google", "Gemini 4 Neon", ("aicodingdaily-aipro-neon-wk", "kevin13-aipro-neon-wk"),
-     "google-ai-pro-gemini-4-neon-user-reports", "Google AI Pro $19.99 · Gemini 4 Neon · two end-user reports (O223, O218 precedent)",
+    ("Google AI Pro", "Google", "Gemini 4 Neon", ("aicodingdaily-aipro-neon-wk", "kevin13-aipro-neon-wk", "12hcl-aipro-neon-wk-1125"),
+     "google-ai-pro-gemini-4-neon-user-reports", "Google AI Pro $19.99 · Gemini 4 Neon · end-user reports (O223, O218 precedent)",
      "Antigravity weekly bar after the 2026-11-23 Google AI Pro split, end-user reported", "Google AI Pro weekly Antigravity meter",
      None),
 ]
@@ -34,17 +35,21 @@ WORKLOAD = {
     "aicodingdaily-plus-sol62-wk": "AI Coding Daily's fixed 20-prompt coding run at Low, Medium and High effort, meters read before and after (a controlled benchmark site, not an individual user's workload)",
     "aicodingdaily-plus-astra62-wk": "AI Coding Daily's fixed 20-prompt coding run at Medium and High effort, meters read before and after (a controlled benchmark site, not an individual user's workload)",
     "aicodingdaily-aipro-neon-wk": "AI Coding Daily's fixed 20-prompt coding run at Medium, High and Xhigh effort, meters read before and after (a controlled benchmark site, not an individual user's workload)",
-    "kevin13-aipro-neon-wk": "the observer's own Antigravity CLI tasks with the default agent (Neon High)",
+    "kevin13-aipro-neon-wk": ("Kevin13's controlled A/B meter test: two fresh conversations with identical messages (read two ~120 KB files, "
+                              "write a long review, one follow-up), default agent against custom agent, agy CLI 1.5.18, Neon High, "
+                              "/usage read before and after each turn; repeated 2026-11-30"),
+    "12hcl-aipro-neon-wk-1125": "12HCL's own day of work (Neon High, agy CLI through a custom agent before the 1.5.17 custom-agent rate)",
 }
 # E102 compares the workload class (as the O218 route's "observer's own agentic coding workload (Claude Code)" does); the
 # report's own task set is kept beside it as workloadDetail, which E102 does not read.
 CONTROLLED = ("controlled fixed-task coding run on the plan's own meter (a benchmark site's task set, meters read before and "
               "after; not an individual user's workload)")
 WORKLOAD_CLASS = {report_id: CONTROLLED for report_id in WORKLOAD}
-WORKLOAD_CLASS["kevin13-aipro-neon-wk"] = "observer's own coding workload (Antigravity CLI, default agent)"
+# Confirmation review N1: Kevin13's reading is a controlled identical-prompt test (forum 206231), the controlled class.
+WORKLOAD_CLASS["12hcl-aipro-neon-wk-1125"] = "observer's own coding workload (Antigravity CLI)"
 # O223 review M1: a report on a discounted variant of the plan says so; the multiple still divides by the list fee.
 FEE_NOTE = {
-    "kevin13-aipro-neon-wk": ("subscription fee only, no extra cash; the observer pays a discounted student fee for paid AI Pro, and the "
+    "student": ("subscription fee only, no extra cash; the observer pays a discounted student fee for paid AI Pro, and the "
                               "multiple divides by the $19.99 list fee, on the assumption that the student plan carries the standard AI "
                               "Pro allowance (Google sells it as AI Pro; not confirmed by Google)"),
 }
@@ -70,13 +75,16 @@ def main() -> None:
                 "weeklyValueLowerUsd": report["valueLower"], "weeklyValueUpperUsd": report["valueUpper"], "sourceUrl": report["url"],
                 "reportDate": report["reportDate"], "measurementWindow": {"start": report["windowStart"], "end": report["windowEnd"]},
                 "comparability": {
-                    "feePeriod": "month (subscription fee), weekly meter", "grossCashAccounting": FEE_NOTE.get(report_id, "subscription fee only, no extra cash"),
+                    "feePeriod": "month (subscription fee), weekly meter", "grossCashAccounting": "subscription fee only, no extra cash",
                     "limitSchema": schema, "eligibleConsumption": f"{family} usage on the plan at API list prices",
                     "valuationBasis": "API list prices of the report date", "measurementWorkload": WORKLOAD_CLASS[report_id], "workloadDetail": WORKLOAD[report_id],
                 },
-                **({"planVariant": report["planVariant"]} if report.get("planVariant") else {}),
+                # Confirmation review N3: the variant and fee note sit outside E102's compared fields.
+                **({"planVariant": report["planVariant"], "feeNote": FEE_NOTE.get(report_id) or FEE_NOTE["student"]} if report.get("planVariant") else {}),
             })
-        pooled = math.exp(sum(math.log(item["multiple"]) for item in independent) / len(independent))
+        # E102/E33: the concordant comparability group with the highest pooled multiple (plan_routes.pooled_reports).
+        best = pooled_reports(independent)
+        pooled = best["multiple"]
         start = min(item["measurementWindow"]["start"] for item in independent)
         end = max(item["measurementWindow"]["end"] for item in independent)
         published = max(item["reportDate"] for item in independent)
@@ -91,16 +99,17 @@ def main() -> None:
             "allocationRegime": regime, "independentReports": independent,
             "notes": (f"O223 (2026-12-03): the passing O71 cell {family} x {plan} x week ({', '.join(item['observer'] for item in independent)}; "
                       "archived with SHA-256 under research/2026-12-02-plan-allowances/) as a report route under the O218 precedent. Each "
-                      f"multiple is the report's weekly API-priced value midpoint x 52/12 / ${fee}; the pooled multiple is their geometric "
-                      "mean. The pair was measured after the 2026-11-26 cutoff and queued, and is admitted at the 2026-12-03 re-capture. "
+                      f"multiple is the report's weekly API-priced value midpoint x 52/12 / ${fee}; the route's multiple is the geometric mean "
+                      f"of the comparable group {', '.join(best['reportIds'])} (E102, E33). The reports were measured after the 2026-11-26 "
+                      "cutoff and queued, and are admitted at the 2026-12-03 re-capture. "
                       "An allowance is effort-invariant (O87), so the route covers every cohort configuration of the model."),
         }
-        if len({item["comparability"]["measurementWorkload"] for item in independent}) > 1:
+        if len({tuple(item["comparability"][field] for field in COMPARABILITY_FIELDS) for item in independent}) > 1:
             # O223 review M2: E102 pools reports only when their comparability records agree, the workload class included.
-            route["notes"] += (" E102: the reports' workload classes differ (a controlled fixed-task run and the observer's own work), "
-                               "so they stay separate objects and the route pools nothing; the cell's O11 pass does not make the "
-                               "route eligible, and the model stays not ranked on the Plan basis (O224) until a second report of one "
-                               "class exists.")
+            separate = sorted(item["id"] for item in independent if item["id"] not in best["reportIds"])
+            route["notes"] += (f" E102: {', '.join(separate)} has another comparability record (the observer's own work, not a "
+                               "controlled fixed-prompt run), so it stays a separate object and does not enter the pooled multiple. "
+                               "It is in the same forum thread as Kevin13's reading (correlated, not independent of it on a strict reading).")
         document["routes"] = [item for item in document["routes"] if item["id"] != route_id] + [route]
         added.append({"id": route_id, "multiple": route["valueMultiple"], "models": route["modelIds"]})
     path.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n")

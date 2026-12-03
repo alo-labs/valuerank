@@ -357,8 +357,8 @@ def registry_figures(capture: dict, plan_document: dict, release: str) -> dict:
                                        f"reports (O167)") if fresh and fresh == cutoff and fresh > figures["evidence.stagedSearch"] else "that search"
     # Reviewer (r241 L1): a stage run by a stand-in names it.
     stages = [f"{stage['stage']}, run as {stage['actualStage'].split(' (')[0]}" if stage.get("actualStage") not in (None, stage["stage"]) else stage["stage"] for stage in latest.get("stages") or []]
-    figures.update({"evidence.searchStageCount": len(stages) or 1, "evidence.searchStages": series(stages) or "plain web search",
-                    "evidence.searchProviders": series([name for name in latest.get("providers") or [] if name != "DeepSeek"]) or "the providers logged"})
+    figures.update({"evidence.searchStageCount": len(stages) or 1, "evidence.searchStages": series(stages) if stages else "plain web search",
+                    "evidence.searchProviders": series(providers) if (providers := [name for name in latest.get("providers") or [] if name != "DeepSeek"]) else "the providers logged"})
     reports = [route for route in plan_document["routes"] if route.get("valueMultipleKind") in pr.REPORT_KINDS]
     figures["evidence.reportDates"] = series([route.get("reportDate") or route["sourcePublicationDate"] for route in reports]) or "none"
     figures["evidence.reportRoutes"] = series([f"{route['plan']}, dated {route.get('reportDate') or route['sourcePublicationDate']}" for route in reports]) or "none"
