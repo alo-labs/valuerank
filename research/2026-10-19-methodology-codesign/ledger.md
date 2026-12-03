@@ -3109,3 +3109,27 @@ Asked on I64 Q1 whether future O71 admissions should be executed by the build fr
 - Plan: the three queued pairs pass their O71 cells and are report routes under the O218 precedent (`research/2026-12-03-recapture/add_report_routes.py`), each covering every cohort configuration of its model (O87): GPT-6.2 Sol × ChatGPT Plus 11.72, GPT-6.2 Astra × ChatGPT Plus 8.19, Gemini 4 Neon × Google AI Pro 27.93. GPT-6.2 Sol and Gemini 4 Neon rank on them; GPT-6.2 Astra's most favorable plan stays a ChatGPT Pro tier on the O45 assumption (O219). Gemini 4 Carbon still has no route and stays off the Plan ranking (O224). The report window is 2026-11-03 to 2026-12-03 (E213); the registry's search cutoff and as-of date are the 2026-12-03 freshness check, which meets E218's gate (O167; an exclusion tried during the build was reverted as contrary to O167).
 - Anchors re-frozen as policy a10 (`v3-2026-12-03-a10`, `-aicd`, `-common`) with the a9-to-a10 dual run; the a9 objects are in `research/2026-12-03-recapture/previous-anchors/`. With only GPT-6.1 Sol (medium) measured on its Plan basis before the routes, the AI Coding Daily freeze lacked a second measured Plan reference; the report routes supply them.
 - Rankings: max-effort 6 on API, 5 on Plan (labels withheld under O187: the like-for-like check cannot be computed on 6 rows); AI Coding Daily 16 and 16; common-leaf 29 and 28.
+
+## O223 review (Fable 5.2, medium effort) and its fixes (2026-12-03)
+- Review of the O223 change set (HEAD 435a645d): 3 High, 6 Medium, 8 Low. Each finding was verified first. All are fixed except where noted.
+- H3 (the report table held only the admitting pairs): every reading the 2026-12-02 search found for GPT-6.2 Sol × ChatGPT Plus, GPT-6.2 Astra × ChatGPT Plus and Gemini 4 Neon × Google AI Pro is now handled (`research/2026-12-03-recapture/add_cell_readings.py`):
+  - 12 are tabulated in `data/plan_reports.json` with their E270 flags and hashed archive copies.
+  - 15 are listed in `notTabulated` with reasons: tokens only, mixed models, an aggregator, an unarchived page, or a resale listing.
+  - The engine excludes each new row with its reason. Zachattackrandom and daichiyukine are timing-unresolved (O194), and 12HCL and FinalEditor5344's launch figure span a partition split. No cell's admission changed.
+- M1: Kevin13's AI Pro is the paid student variant. It is recorded as `planVariant` on the report and in the route's comparability record. The multiple divides by the list fee, on the assumption that the student plan carries the standard allowance; Google has not confirmed this. Disclosed in the draft.
+- M2 (the comparability record gave every report "observer's own coding workload"): five of the six reports are controlled fixed-task runs. AI Coding Daily runs a 20-prompt set; SearchInformed runs 135-task and 63-task sets.
+  - Each report now states its workload class (`measurementWorkload`, read by E102) and its task set (`workloadDetail`).
+  - Applied as written, E102 pools reports only when the records agree. The GPT-6.2 Sol and Astra pairs, both controlled runs, still pool (11.72, 8.19).
+  - The Gemini 4 Neon pair is AI Coding Daily's controlled run plus Kevin13's own work. It does not pool, so its route pools nothing and Gemini 4 Neon stays not ranked on the Plan basis (O224), although its O71 cell passes O11. This corrects the first O223 entry above, which had Neon ranked on its route at 27.93.
+  - The a10 anchors were re-frozen on the corrected routes, with the dual runs re-run. AI Coding Daily's reports now support 3 of that ranking's 13 Plan rows (disclosed).
+  - Open for the owner: whether a controlled run and an individual's own work may pool under E102.
+- H1, H2: the 2026-12-03 freshness check sets the search cutoff (O167). The draft and methodology now name the latest staged all-provider search (2026-11-26, three stages) and the targeted search (2026-12-02, its cells) separately from the freshness check, which searched no reports.
+- M3: the third-party README took the chart capture (02:59:02Z) as the cutoff. It now carries a correction: the release cutoff is the build instant, after every read, so its LiveBench owner question is moot.
+- M4: O166 coverage compares against v3.6.0's published shares (`data/previous_ranking_coverage.json`). It flags the max-effort drop (6 of 31 against 10 of 45) and notes the cohort change. The E177 swing gate now says "not evaluated: no cross-release replay bridge is built".
+- M5, L1–L6: present-tense MiMo-V2.6-Flash, GPT-6 Luna (max) and Sonnet mentions are dated or replaced. The O222 paragraph's Neon sentence is dated. The re-freeze clause is rewritten. The floor is cited as E41's eight configurations. The board change reads "one board, three cells". The SemiAnalysis re-read states that only its two text figures were re-verified.
+- M6: the O223 paragraph discloses OpenAI's "Starting in December" shared ChatGPT/Codex allowance. The page gives no day, the 2026-12-03 freshness check found no change in force, and the Plus pairs (11-26 to 11-29) predate it.
+- L7: fixed the methodology's MiMo-V2.6-Pro/Kimi sentence (dated) and the README scope line ("ranked configurations of a 31-configuration roster"). Not changed:
+  - the 2026-11-26 `mimo-v2-6-flash` search row, a dated log entry;
+  - routes serving no cohort model, which the registry keeps by design;
+  - `openCodeGoApplication`.
+- L8 is not changed: `sourceEvidenceId` "reports-2026-12-03" follows the O218 route's "reports-2026-11-26" convention.
