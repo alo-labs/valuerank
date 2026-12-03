@@ -46,7 +46,7 @@ def test_configuration_and_model_labels():
 
 
 def entry_with(**cost):
-    base = {"subset": False, "partialComponents": [], "fallback": None, "route": None, "apiUsd": 100.0}
+    base = {"subset": False, "partialComponents": [], "notRanked": None, "route": None, "apiUsd": 100.0}
     return {"cost": {**base, **cost}, "coverage": {"provisional": False}}
 
 
@@ -55,13 +55,13 @@ UNVERIFIED = {"valuationGate": {"outcome": "valuation basis unverified"}}
 
 def test_short_flags_name_every_condition():
     assert ed.short_flags(entry_with(), {}) == "—"
-    everything = entry_with(subset=True, partialComponents=["gdp-pdf"], fallback="api")
+    everything = entry_with(subset=True, partialComponents=["gdp-pdf"], notRanked="not ranked on the Plan basis")
     everything["coverage"]["provisional"] = True
     claimed = {"quality": {"leaves": {"deepswe": {"sourceType": "model_provider_claim"}, "hle": {}}}}
     flags = ed.short_flags(everything, {"aaCostCaveat": "note", **UNVERIFIED, **claimed}).split(", ")
-    assert sorted(flags) == sorted(["subset cost", "provider-claimed leaf", "provisional quality", "partial component", "valuation basis unverified", "AA cost caveat", "API-cost fallback"])
+    assert sorted(flags) == sorted(["subset cost", "provider-claimed leaf", "provisional quality", "partial component", "valuation basis unverified", "AA cost caveat", "not ranked on Plan"])
     assert [word for word, _text in ed.FLAG_LEGEND] == [
-        "subset cost", "provider-claimed leaf", "provisional quality", "partial component", "valuation basis unverified", "no cost", "AA cost caveat", "API-cost fallback",
+        "subset cost", "provider-claimed leaf", "provisional quality", "partial component", "valuation basis unverified", "no cost", "AA cost caveat", "not ranked on Plan",
         "route possibly superseded", "fault window",
     ]
     # I78 L5: the selected Plan route's own lifecycle flags.
@@ -82,7 +82,7 @@ def test_a_row_without_a_cost_is_flagged_no_cost_and_nothing_cost_derived():
 
 
 def test_short_flags_follow_the_legend_order():
-    everything = entry_with(subset=True, partialComponents=["gdp-pdf"], fallback="api")
+    everything = entry_with(subset=True, partialComponents=["gdp-pdf"], notRanked="not ranked on the Plan basis")
     everything["coverage"]["provisional"] = True
     flags = ed.short_flags(everything, {"aaCostCaveat": "note", **UNVERIFIED}).split(", ")
     legend = [word for word, _text in ed.FLAG_LEGEND]
@@ -442,17 +442,28 @@ def test_open_web_plan_row_and_costed_ladder_texts():
     class Facts:
         v3 = {"planRows": [
             {"id": "x@pro", "configurationId": "x", "plan": "Pro", "multiple": 2.5, "costUsd": 4.0, "value": 61.0, "quality": 70.0, "grade": "controlled", "rank": 1},
-            {"id": "y@api", "configurationId": "y", "plan": None, "multiple": None, "costUsd": 9.0, "value": 50.0, "quality": 60.0, "grade": None, "rank": 2},
-            {"id": "z@api", "configurationId": "z", "plan": None, "multiple": None, "costUsd": None, "value": None, "quality": 60.0, "grade": None, "rank": None},
+            {"id": "y@plus", "configurationId": "y", "plan": "Plus", "multiple": 2.0, "costUsd": 9.0, "value": 50.0, "quality": 60.0, "grade": "assumption", "rank": 2},
+            {"id": "z@plus", "configurationId": "z", "plan": "Plus", "multiple": 2.0, "costUsd": None, "value": None, "quality": 60.0, "grade": "assumption", "rank": None},
         ], "diagnostics": {"rankSeparability": {"plan": {"bands": {"x@pro": [1, 2]}}, "planAssumedRouteRows": ["x@pro"]}}}
+        # O224: w is ranked on the API basis but has no Plan route; v has neither.
+        ranked = [{"slug": "w", "cost": {"notRanked": "no route"}, "rank": {"api": 3}}, {"slug": "v", "cost": {"notRanked": "no route"}, "rank": {"api": None}},
+                  {"slug": "x", "cost": {"notRanked": None}, "rank": {"api": 1}}]
 
         @staticmethod
         def label(model_id):
             return model_id.upper()
 
+        @staticmethod
+        def source_id(entry):
+            return entry["slug"]
+
     table = ed.plan_rows_table(Facts)
     assert "| 1 | X | Pro | 2.5× | $4.00 | 61.0 | 70.0 | controlled | 1–2† |" in table
-    assert "| 2 | Y | API-cost fallback (no admitted plan) | — | $9.00 | 50.0 | 60.0 | fallback | — |" in table and "| Z |" not in table
+    assert "| 2 | Y | Plus | 2× | $9.00 | 50.0 | 60.0 | assumption | — |" in table and "| Z |" not in table
+    assert table.endswith("Not ranked on the Plan basis (no admitted plan route, owner decision O224; every cell searched in four stages, O222): W. "
+                          "They stay ranked on the API basis.")
+    Facts.ranked = Facts.ranked[2:]
+    assert ed.plan_rows_table(Facts).endswith("Every configuration ranked on the API basis has an admitted plan route.")
 
     class Labels:
         @staticmethod
@@ -576,9 +587,9 @@ def test_plan_evidence_line_counts_ranked_rows_by_route_state():
     from valuerank import plan_routes
 
     rows = [{"rank": 1, "flags": []}, {"rank": 2, "flags": ["possibly-superseded", "expired"]}, {"rank": 3, "flags": [plan_routes.FAULT_FLAG]},
-            {"rank": 4, "flags": [], "fallback": "api"}, {"rank": None, "flags": ["expired"]}]
-    assert ed.plan_evidence_line(rows) == ("Route evidence over its 4 ranked rows: 1 on a current route; 1 possibly superseded, 1 expired and 1 in a fault "
-                                           "window (a row can carry several flags); 1 on the API-cost fallback.")
+            {"rank": 4, "flags": []}, {"rank": None, "flags": ["expired"]}]
+    assert ed.plan_evidence_line(rows) == ("Route evidence over its 4 ranked rows: 2 on a current route; 1 possibly superseded, 1 expired and 1 in a fault "
+                                           "window (a row can carry several flags).")
 
 
 def test_diagnostic_note_states_its_noise_margin():

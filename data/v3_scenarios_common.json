@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "inputHash": "146f66b6c1fc675a95bb38fb99fc6a2933f9bd94d6bc78b3c6cfbdfbe32fcaac",
+  "inputHash": "ab9e19fbcc6fea5bb199baf5ca0e5c56921bcec5437172d43deee3fc344b5cfd",
   "seed": 20261126,
   "scenarios": 10000,
   "generator": {
@@ -7924,10 +7924,6 @@
           "claude-opus-5-5-xhigh@claude-pro",
           "claude-opus-5-5@claude-pro",
           "claude-sonnet-5-5@claude-pro",
-          "gemini-4-carbon@api",
-          "gemini-4-neon-high@api",
-          "gemini-4-neon-medium@api",
-          "gemini-4-neon@api",
           "gpt-6-astra-high@chatgpt-pro-200",
           "gpt-6-astra-xhigh@chatgpt-pro-200",
           "gpt-6-astra@chatgpt-pro-200",
@@ -7956,7 +7952,7 @@
           "gpt-6.2-sol-xhigh@chatgpt-pro-500",
           "gpt-6.2-sol@chatgpt-pro-500"
         ],
-        "panelSize": 42,
+        "panelSize": 38,
         "rows": {
           "gpt-6.2-astra-high@chatgpt-pro-500": {
             "top3": {
@@ -7976,10 +7972,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.446389549395478e-06,
-              "valueSd": 0.002333750104316115,
+              "valueVariance": 5.466655397415734e-06,
+              "valueSd": 0.0023380879789725055,
               "costTerm": 0.0,
-              "qualityTerm": 5.446389549395478e-06,
+              "qualityTerm": 5.466655397415734e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8001,42 +7997,17 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.434333743305321e-06,
-              "valueSd": 0.0023311657477119298,
+              "valueVariance": 5.441902325036746e-06,
+              "valueSd": 0.002332788529857935,
               "costTerm": 0.0,
-              "qualityTerm": 5.434333743305321e-06,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gemini-4-neon-high@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 5.485649301618736e-06,
-              "valueSd": 0.0023421463023514857,
-              "costTerm": 0.0,
-              "qualityTerm": 5.485649301618736e-06,
+              "qualityTerm": 5.441902325036746e-06,
               "covarianceTerm": 0.0
             }
           },
           "gpt-6.2-sol@chatgpt-pro-500": {
             "top3": {
-              "share": 0.9999,
-              "monteCarloSe": 9.999499987498824e-05
+              "share": 1.0,
+              "monteCarloSe": 0.0
             },
             "top1": {
               "share": 0.0,
@@ -8051,60 +8022,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.3662876778171605e-06,
-              "valueSd": 0.0023165249141369406,
+              "valueVariance": 5.474988169664346e-06,
+              "valueSd": 0.002339869263370145,
               "costTerm": 0.0,
-              "qualityTerm": 5.3662876778171605e-06,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gemini-4-carbon@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 5.470295004045089e-06,
-              "valueSd": 0.0023388661791656847,
-              "costTerm": 0.0,
-              "qualityTerm": 5.470295004045089e-06,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gemini-4-neon@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 5.402859469706495e-06,
-              "valueSd": 0.002324405186215711,
-              "costTerm": 0.0,
-              "qualityTerm": 5.402859469706495e-06,
+              "qualityTerm": 5.474988169664346e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8126,10 +8047,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.435873408788589e-06,
-              "valueSd": 0.0023314959594193142,
+              "valueVariance": 5.369217723790919e-06,
+              "valueSd": 0.0023171572505531254,
               "costTerm": 0.0,
-              "qualityTerm": 5.435873408788589e-06,
+              "qualityTerm": 5.369217723790919e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8151,35 +8072,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.365190951864206e-06,
-              "valueSd": 0.0023162881841135843,
+              "valueVariance": 5.43684480309542e-06,
+              "valueSd": 0.0023317042700770224,
               "costTerm": 0.0,
-              "qualityTerm": 5.365190951864206e-06,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gemini-4-neon-medium@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 5.547337446567473e-06,
-              "valueSd": 0.002355278634592407,
-              "costTerm": 0.0,
-              "qualityTerm": 5.547337446567473e-06,
+              "qualityTerm": 5.43684480309542e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8201,10 +8097,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.359755107703533e-06,
-              "valueSd": 0.0023151144912732786,
+              "valueVariance": 5.326929645744179e-06,
+              "valueSd": 0.002308014221304578,
               "costTerm": 0.0,
-              "qualityTerm": 5.359755107703533e-06,
+              "qualityTerm": 5.326929645744179e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8226,10 +8122,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.495247773483348e-06,
-              "valueSd": 0.0023441944828625776,
+              "valueVariance": 5.427086285902109e-06,
+              "valueSd": 0.002329610758453461,
               "costTerm": 0.0,
-              "qualityTerm": 5.495247773483348e-06,
+              "qualityTerm": 5.427086285902109e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8251,10 +8147,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.466269140970644e-06,
-              "valueSd": 0.002338005376591475,
+              "valueVariance": 5.466320416766993e-06,
+              "valueSd": 0.00233801634227971,
               "costTerm": 0.0,
-              "qualityTerm": 5.466269140970644e-06,
+              "qualityTerm": 5.466320416766993e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8276,10 +8172,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.3929294552316486e-06,
-              "valueSd": 0.0023222681703954106,
+              "valueVariance": 5.399979592231352e-06,
+              "valueSd": 0.002323785616667629,
               "costTerm": 0.0,
-              "qualityTerm": 5.3929294552316486e-06,
+              "qualityTerm": 5.399979592231352e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8301,10 +8197,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.477546037424312e-06,
-              "valueSd": 0.002340415783023246,
+              "valueVariance": 5.474675174254534e-06,
+              "valueSd": 0.002339802379316367,
               "costTerm": 0.0,
-              "qualityTerm": 5.477546037424312e-06,
+              "qualityTerm": 5.474675174254534e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8326,10 +8222,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.383215295686922e-06,
-              "valueSd": 0.0023201757036239567,
+              "valueVariance": 5.4230925114366e-06,
+              "valueSd": 0.0023287534243531666,
               "costTerm": 0.0,
-              "qualityTerm": 5.383215295686922e-06,
+              "qualityTerm": 5.4230925114366e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8351,10 +8247,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.430581511119803e-06,
-              "valueSd": 0.0023303608113594346,
+              "valueVariance": 5.478398964674581e-06,
+              "valueSd": 0.002340597992965597,
               "costTerm": 0.0,
-              "qualityTerm": 5.430581511119803e-06,
+              "qualityTerm": 5.478398964674581e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8376,10 +8272,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.4184432145133815e-06,
-              "valueSd": 0.0023277549730401997,
+              "valueVariance": 5.476792310507573e-06,
+              "valueSd": 0.002340254753335109,
               "costTerm": 0.0,
-              "qualityTerm": 5.4184432145133815e-06,
+              "qualityTerm": 5.476792310507573e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8401,10 +8297,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.502506641215898e-06,
-              "valueSd": 0.002345742236737851,
+              "valueVariance": 5.4352058863511685e-06,
+              "valueSd": 0.002331352801776507,
               "costTerm": 0.0,
-              "qualityTerm": 5.502506641215898e-06,
+              "qualityTerm": 5.4352058863511685e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8426,10 +8322,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.4452411569647745e-06,
-              "valueSd": 0.0023335040511995634,
+              "valueVariance": 5.480708627785973e-06,
+              "valueSd": 0.002341091332645092,
               "costTerm": 0.0,
-              "qualityTerm": 5.4452411569647745e-06,
+              "qualityTerm": 5.480708627785973e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8451,10 +8347,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.470193868454273e-06,
-              "valueSd": 0.002338844558420733,
+              "valueVariance": 5.498300330945547e-06,
+              "valueSd": 0.002344845481251493,
               "costTerm": 0.0,
-              "qualityTerm": 5.470193868454273e-06,
+              "qualityTerm": 5.498300330945547e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8476,10 +8372,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.462757361996465e-06,
-              "valueSd": 0.0023372542356355813,
+              "valueVariance": 5.340327244026273e-06,
+              "valueSd": 0.002310914806743484,
               "costTerm": 0.0,
-              "qualityTerm": 5.462757361996465e-06,
+              "qualityTerm": 5.340327244026273e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8501,10 +8397,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.462092205629161e-06,
-              "valueSd": 0.0023371119369061384,
+              "valueVariance": 5.383279921941551e-06,
+              "valueSd": 0.002320189630599523,
               "costTerm": 0.0,
-              "qualityTerm": 5.462092205629161e-06,
+              "qualityTerm": 5.383279921941551e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8526,10 +8422,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.4983133318094e-06,
-              "valueSd": 0.002344848253471725,
+              "valueVariance": 5.4667243608563266e-06,
+              "valueSd": 0.0023381027267543927,
               "costTerm": 0.0,
-              "qualityTerm": 5.4983133318094e-06,
+              "qualityTerm": 5.4667243608563266e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8551,10 +8447,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.440755962754894e-06,
-              "valueSd": 0.0023325428104870646,
+              "valueVariance": 5.468634158777691e-06,
+              "valueSd": 0.0023385110987074,
               "costTerm": 0.0,
-              "qualityTerm": 5.440755962754894e-06,
+              "qualityTerm": 5.468634158777691e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8576,10 +8472,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.418255805237096e-06,
-              "valueSd": 0.0023277147173219265,
+              "valueVariance": 5.411163505361869e-06,
+              "valueSd": 0.002326190771489275,
               "costTerm": 0.0,
-              "qualityTerm": 5.418255805237096e-06,
+              "qualityTerm": 5.411163505361869e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8601,10 +8497,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.43396988965734e-06,
-              "valueSd": 0.002331087705269225,
+              "valueVariance": 5.468719576058455e-06,
+              "valueSd": 0.0023385293618123455,
               "costTerm": 0.0,
-              "qualityTerm": 5.43396988965734e-06,
+              "qualityTerm": 5.468719576058455e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8626,10 +8522,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.488219094580743e-06,
-              "valueSd": 0.0023426948359913935,
+              "valueVariance": 5.441358530880546e-06,
+              "valueSd": 0.002332671972412869,
               "costTerm": 0.0,
-              "qualityTerm": 5.488219094580743e-06,
+              "qualityTerm": 5.441358530880546e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8651,10 +8547,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.368293147054321e-06,
-              "valueSd": 0.0023169577352757905,
+              "valueVariance": 5.4358912722888006e-06,
+              "valueSd": 0.0023314997903257037,
               "costTerm": 0.0,
-              "qualityTerm": 5.368293147054321e-06,
+              "qualityTerm": 5.4358912722888006e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8676,10 +8572,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.431021730260037e-06,
-              "valueSd": 0.002330455262445524,
+              "valueVariance": 5.4346364753639886e-06,
+              "valueSd": 0.0023312306782821792,
               "costTerm": 0.0,
-              "qualityTerm": 5.431021730260037e-06,
+              "qualityTerm": 5.4346364753639886e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8701,10 +8597,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.616152166266282e-06,
-              "valueSd": 0.0023698422239183522,
+              "valueVariance": 5.438520504879702e-06,
+              "valueSd": 0.0023320635722208992,
               "costTerm": 0.0,
-              "qualityTerm": 5.616152166266282e-06,
+              "qualityTerm": 5.438520504879702e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8726,10 +8622,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.477093083349367e-06,
-              "valueSd": 0.002340319013158114,
+              "valueVariance": 5.36922564810151e-06,
+              "valueSd": 0.002317158960473258,
               "costTerm": 0.0,
-              "qualityTerm": 5.477093083349367e-06,
+              "qualityTerm": 5.36922564810151e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8751,10 +8647,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.498627021120861e-06,
-              "valueSd": 0.002344915141560748,
+              "valueVariance": 5.527613810711868e-06,
+              "valueSd": 0.002351087793067683,
               "costTerm": 0.0,
-              "qualityTerm": 5.498627021120861e-06,
+              "qualityTerm": 5.527613810711868e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8776,10 +8672,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.4054885693002585e-06,
-              "valueSd": 0.002324970659879444,
+              "valueVariance": 5.474788393590723e-06,
+              "valueSd": 0.002339826573400414,
               "costTerm": 0.0,
-              "qualityTerm": 5.4054885693002585e-06,
+              "qualityTerm": 5.474788393590723e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8801,10 +8697,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.42322437779497e-06,
-              "valueSd": 0.0023287817368304333,
+              "valueVariance": 5.430784135026928e-06,
+              "valueSd": 0.0023304042857467734,
               "costTerm": 0.0,
-              "qualityTerm": 5.42322437779497e-06,
+              "qualityTerm": 5.430784135026928e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8826,10 +8722,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.378441526458665e-06,
-              "valueSd": 0.002319146723788442,
+              "valueVariance": 5.471069877440268e-06,
+              "valueSd": 0.0023390318248027895,
               "costTerm": 0.0,
-              "qualityTerm": 5.378441526458665e-06,
+              "qualityTerm": 5.471069877440268e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8851,10 +8747,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.487206604484177e-06,
-              "valueSd": 0.002342478730849904,
+              "valueVariance": 5.396585679787874e-06,
+              "valueSd": 0.00232305524682214,
               "costTerm": 0.0,
-              "qualityTerm": 5.487206604484177e-06,
+              "qualityTerm": 5.396585679787874e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8876,10 +8772,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.369173152215822e-06,
-              "valueSd": 0.002317147632805433,
+              "valueVariance": 5.470012052154758e-06,
+              "valueSd": 0.002338805689268512,
               "costTerm": 0.0,
-              "qualityTerm": 5.369173152215822e-06,
+              "qualityTerm": 5.470012052154758e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8901,10 +8797,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.485364607019871e-06,
-              "valueSd": 0.002342085525129232,
+              "valueVariance": 5.525832385885179e-06,
+              "valueSd": 0.002350708911346783,
               "costTerm": 0.0,
-              "qualityTerm": 5.485364607019871e-06,
+              "qualityTerm": 5.525832385885179e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8926,10 +8822,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.498615228172919e-06,
-              "valueSd": 0.00234491262698057,
+              "valueVariance": 5.422086744698029e-06,
+              "valueSd": 0.002328537469034593,
               "costTerm": 0.0,
-              "qualityTerm": 5.498615228172919e-06,
+              "qualityTerm": 5.422086744698029e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8951,10 +8847,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.4649808670358925e-06,
-              "valueSd": 0.0023377298533055293,
+              "valueVariance": 5.493833702899514e-06,
+              "valueSd": 0.002343892852265119,
               "costTerm": 0.0,
-              "qualityTerm": 5.4649808670358925e-06,
+              "qualityTerm": 5.493833702899514e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -8976,17 +8872,17 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.41761760126484e-06,
-              "valueSd": 0.0023275776251856437,
+              "valueVariance": 5.5116266153289905e-06,
+              "valueSd": 0.0023476853740075545,
               "costTerm": 0.0,
-              "qualityTerm": 5.41761760126484e-06,
+              "qualityTerm": 5.5116266153289905e-06,
               "covarianceTerm": 0.0
             }
           },
           "gpt-6.2-sol-xhigh@chatgpt-pro-500": {
             "top3": {
-              "share": 0.0001,
-              "monteCarloSe": 9.999499987499375e-05
+              "share": 0.0,
+              "monteCarloSe": 0.0
             },
             "top1": {
               "share": 0.0,
@@ -9001,10 +8897,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.5333187957163575e-06,
-              "valueSd": 0.002352300745167666,
+              "valueVariance": 5.470807173794987e-06,
+              "valueSd": 0.0023389756676363664,
               "costTerm": 0.0,
-              "qualityTerm": 5.5333187957163575e-06,
+              "qualityTerm": 5.470807173794987e-06,
               "covarianceTerm": 0.0
             }
           }
@@ -9038,10 +8934,6 @@
           "claude-opus-5-5-high@claude-pro",
           "claude-opus-5-5-xhigh@claude-pro",
           "claude-opus-5-5@claude-pro",
-          "gemini-4-carbon@api",
-          "gemini-4-neon-high@api",
-          "gemini-4-neon-medium@api",
-          "gemini-4-neon@api",
           "gpt-6-astra-high@chatgpt-pro-200",
           "gpt-6-astra-xhigh@chatgpt-pro-200",
           "gpt-6-astra@chatgpt-pro-200",
@@ -9051,108 +8943,8 @@
           "gpt-6.1-sol-xhigh@chatgpt-pro-500",
           "gpt-6.1-sol@chatgpt-pro-500"
         ],
-        "panelSize": 15,
+        "panelSize": 11,
         "rows": {
-          "gemini-4-neon-high@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 1.0,
-              "monteCarloSe": 0.0
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 5.4631790161022375e-06,
-              "valueSd": 0.0023373444367705497,
-              "costTerm": 0.0,
-              "qualityTerm": 5.4631790161022375e-06,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gemini-4-carbon@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 5.5023848888172685e-06,
-              "valueSd": 0.002345716284808815,
-              "costTerm": 0.0,
-              "qualityTerm": 5.5023848888172685e-06,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gemini-4-neon@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 1.0,
-              "monteCarloSe": 0.0
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 5.311931335749949e-06,
-              "valueSd": 0.0023047627504257243,
-              "costTerm": 0.0,
-              "qualityTerm": 5.311931335749949e-06,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gemini-4-neon-medium@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 5.485790455648013e-06,
-              "valueSd": 0.0023421764356358838,
-              "costTerm": 0.0,
-              "qualityTerm": 5.485790455648013e-06,
-              "covarianceTerm": 0.0
-            }
-          },
           "gpt-6.1-sol@chatgpt-pro-500": {
             "top3": {
               "share": 1.0,
@@ -9171,10 +8963,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.52943060831654e-06,
-              "valueSd": 0.0023514741351578885,
+              "valueVariance": 5.460870504037007e-06,
+              "valueSd": 0.00233685055235396,
               "costTerm": 0.0,
-              "qualityTerm": 5.52943060831654e-06,
+              "qualityTerm": 5.460870504037007e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -9196,10 +8988,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.42166863185956e-06,
-              "valueSd": 0.0023284476871640383,
+              "valueVariance": 5.415684667907309e-06,
+              "valueSd": 0.002327162363890261,
               "costTerm": 0.0,
-              "qualityTerm": 5.42166863185956e-06,
+              "qualityTerm": 5.415684667907309e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -9221,10 +9013,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.460190408072936e-06,
-              "valueSd": 0.0023367050323207113,
+              "valueVariance": 5.454495908954605e-06,
+              "valueSd": 0.002335486225383187,
               "costTerm": 0.0,
-              "qualityTerm": 5.460190408072936e-06,
+              "qualityTerm": 5.454495908954605e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -9246,10 +9038,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.4063941281330895e-06,
-              "valueSd": 0.00232516539801647,
+              "valueVariance": 5.4615560825283225e-06,
+              "valueSd": 0.002336997236311657,
               "costTerm": 0.0,
-              "qualityTerm": 5.4063941281330895e-06,
+              "qualityTerm": 5.4615560825283225e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -9271,10 +9063,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.433233250985246e-06,
-              "valueSd": 0.0023309296967058543,
+              "valueVariance": 5.4246454974966034e-06,
+              "valueSd": 0.002329086837689098,
               "costTerm": 0.0,
-              "qualityTerm": 5.433233250985246e-06,
+              "qualityTerm": 5.4246454974966034e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -9296,10 +9088,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.410859511656446e-06,
-              "valueSd": 0.0023261254290464317,
+              "valueVariance": 5.423378788020304e-06,
+              "valueSd": 0.002328814889170091,
               "costTerm": 0.0,
-              "qualityTerm": 5.410859511656446e-06,
+              "qualityTerm": 5.423378788020304e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -9321,10 +9113,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.483048010206249e-06,
-              "valueSd": 0.0023415909143584945,
+              "valueVariance": 5.353897852923349e-06,
+              "valueSd": 0.002313849142213759,
               "costTerm": 0.0,
-              "qualityTerm": 5.483048010206249e-06,
+              "qualityTerm": 5.353897852923349e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -9346,10 +9138,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.418248739616546e-06,
-              "valueSd": 0.0023277131996052576,
+              "valueVariance": 5.4179682966115195e-06,
+              "valueSd": 0.002327652958800242,
               "costTerm": 0.0,
-              "qualityTerm": 5.418248739616546e-06,
+              "qualityTerm": 5.4179682966115195e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -9371,10 +9163,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.4417934660320474e-06,
-              "valueSd": 0.0023327651973638597,
+              "valueVariance": 5.408524766547255e-06,
+              "valueSd": 0.0023256235221005258,
               "costTerm": 0.0,
-              "qualityTerm": 5.4417934660320474e-06,
+              "qualityTerm": 5.408524766547255e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -9396,10 +9188,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.389728487002541e-06,
-              "valueSd": 0.0023215788780488467,
+              "valueVariance": 5.442426875364206e-06,
+              "valueSd": 0.0023329009570412984,
               "costTerm": 0.0,
-              "qualityTerm": 5.389728487002541e-06,
+              "qualityTerm": 5.442426875364206e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -9421,10 +9213,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.345709399917997e-06,
-              "valueSd": 0.002312079021123196,
+              "valueVariance": 5.4378696043518544e-06,
+              "valueSd": 0.0023319240134172157,
               "costTerm": 0.0,
-              "qualityTerm": 5.345709399917997e-06,
+              "qualityTerm": 5.4378696043518544e-06,
               "covarianceTerm": 0.0
             }
           }
@@ -9569,10 +9361,6 @@
           "claude-opus-5-5-high@claude-pro",
           "claude-opus-5-5-xhigh@claude-pro",
           "claude-opus-5-5@claude-pro",
-          "gemini-4-carbon@api",
-          "gemini-4-neon-high@api",
-          "gemini-4-neon-medium@api",
-          "gemini-4-neon@api",
           "gpt-6-astra-high@chatgpt-pro-200",
           "gpt-6-astra-xhigh@chatgpt-pro-200",
           "gpt-6-astra@chatgpt-pro-200",
@@ -9582,116 +9370,16 @@
           "gpt-6.1-sol-xhigh@chatgpt-pro-500",
           "gpt-6.1-sol@chatgpt-pro-500"
         ],
-        "panelSize": 15,
+        "panelSize": 11,
         "rows": {
-          "gemini-4-neon-high@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 0.9998,
-              "monteCarloSe": 0.0001414072133945005
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 0.9178076840661157,
-              "valueSd": 0.9580227993456709,
-              "costTerm": 0.0,
-              "qualityTerm": 0.9178076840661157,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gemini-4-carbon@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 1.1016292136929393,
-              "valueSd": 1.0495852579437934,
-              "costTerm": 0.0,
-              "qualityTerm": 1.1016292136929393,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gemini-4-neon@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 1.0,
-              "monteCarloSe": 0.0
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 1.0852890579121177,
-              "valueSd": 1.041772075797829,
-              "costTerm": 0.0,
-              "qualityTerm": 1.0852890579121177,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gemini-4-neon-medium@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 1.0446509181064734,
-              "valueSd": 1.0220816592163628,
-              "costTerm": 0.0,
-              "qualityTerm": 1.0446509181064734,
-              "covarianceTerm": 0.0
-            }
-          },
           "gpt-6.1-sol@chatgpt-pro-500": {
             "top3": {
-              "share": 0.9871,
-              "monteCarloSe": 0.0011284320980900898
+              "share": 0.9887,
+              "monteCarloSe": 0.00105699148530156
             },
             "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
+              "share": 0.0001,
+              "monteCarloSe": 9.999499987499375e-05
             },
             "frontier": {
               "share": 1.0,
@@ -9702,10 +9390,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.1677334333423868,
-              "valueSd": 1.0806171539182536,
+              "valueVariance": 1.1747419228124993,
+              "valueSd": 1.083855120766839,
               "costTerm": 0.0,
-              "qualityTerm": 1.1677334333423868,
+              "qualityTerm": 1.1747419228124993,
               "covarianceTerm": 0.0
             }
           },
@@ -9719,25 +9407,25 @@
               "monteCarloSe": 0.0
             },
             "frontier": {
-              "share": 0.0155,
-              "monteCarloSe": 0.0012353036064061337
+              "share": 0.0128,
+              "monteCarloSe": 0.001124106756496019
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 0.8919038297163688,
-              "valueSd": 0.9444066019021515,
+              "valueVariance": 0.8755806465677172,
+              "valueSd": 0.9357246638663091,
               "costTerm": 0.0,
-              "qualityTerm": 0.8919038297163688,
+              "qualityTerm": 0.8755806465677172,
               "covarianceTerm": 0.0
             }
           },
           "gpt-6.1-sol-high@chatgpt-pro-500": {
             "top3": {
-              "share": 0.9828,
-              "monteCarloSe": 0.0013001599901550577
+              "share": 0.9861,
+              "monteCarloSe": 0.0011707600095664365
             },
             "top1": {
               "share": 0.0,
@@ -9752,10 +9440,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 0.6930554246288279,
-              "valueSd": 0.8324995042814307,
+              "valueVariance": 0.6866200668745436,
+              "valueSd": 0.8286254080551377,
               "costTerm": 0.0,
-              "qualityTerm": 0.6930554246288279,
+              "qualityTerm": 0.6866200668745436,
               "covarianceTerm": 0.0
             }
           },
@@ -9769,25 +9457,25 @@
               "monteCarloSe": 0.0
             },
             "frontier": {
-              "share": 0.9806,
-              "monteCarloSe": 0.0013792621215708047
+              "share": 0.9778,
+              "monteCarloSe": 0.0014733349924575874
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 0.8766690195398306,
-              "valueSd": 0.9363060501459074,
+              "valueVariance": 0.8783054386669988,
+              "valueSd": 0.9371795125092092,
               "costTerm": 0.0,
-              "qualityTerm": 0.8766690195398306,
+              "qualityTerm": 0.8783054386669988,
               "covarianceTerm": 0.0
             }
           },
           "gpt-6.1-sol-medium@chatgpt-pro-500": {
             "top3": {
-              "share": 0.001,
-              "monteCarloSe": 0.0003160696125855822
+              "share": 0.0003,
+              "monteCarloSe": 0.00017317909804592468
             },
             "top1": {
               "share": 0.0,
@@ -9802,10 +9490,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 0.7618326657601078,
-              "valueSd": 0.8728302617119251,
+              "valueVariance": 0.7500959730172699,
+              "valueSd": 0.8660808120592847,
               "costTerm": 0.0,
-              "qualityTerm": 0.7618326657601078,
+              "qualityTerm": 0.7500959730172699,
               "covarianceTerm": 0.0
             }
           },
@@ -9827,10 +9515,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 0.6754828800310227,
-              "valueSd": 0.8218776551476642,
+              "valueVariance": 0.6645405841379759,
+              "valueSd": 0.8151935869092543,
               "costTerm": 0.0,
-              "qualityTerm": 0.6754828800310227,
+              "qualityTerm": 0.6645405841379759,
               "covarianceTerm": 0.0
             }
           },
@@ -9852,60 +9540,60 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.2104962342773278,
-              "valueSd": 1.100225537913626,
+              "valueVariance": 1.199965060667605,
+              "valueSd": 1.0954291673438339,
               "costTerm": 0.0,
-              "qualityTerm": 1.2104962342773278,
+              "qualityTerm": 1.199965060667605,
               "covarianceTerm": 0.0
             }
           },
           "claude-opus-5-5-high@claude-pro": {
             "top3": {
-              "share": 0.0033,
-              "monteCarloSe": 0.0005735076285456019
+              "share": 0.0043,
+              "monteCarloSe": 0.0006543324842921984
             },
             "top1": {
               "share": 0.0,
               "monteCarloSe": 0.0
             },
             "frontier": {
-              "share": 0.927,
-              "monteCarloSe": 0.002601365026289082
+              "share": 0.9172,
+              "monteCarloSe": 0.002755796799475607
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.073784469302196,
-              "valueSd": 1.0362357209159487,
+              "valueVariance": 1.054189965898555,
+              "valueSd": 1.026737535058768,
               "costTerm": 0.0,
-              "qualityTerm": 1.073784469302196,
+              "qualityTerm": 1.054189965898555,
               "covarianceTerm": 0.0
             }
           },
           "claude-opus-5-5-xhigh@claude-pro": {
             "top3": {
-              "share": 0.0258,
-              "monteCarloSe": 0.001585381972901168
+              "share": 0.0206,
+              "monteCarloSe": 0.0014204098000225147
             },
             "top1": {
               "share": 0.0,
               "monteCarloSe": 0.0
             },
             "frontier": {
-              "share": 0.0298,
-              "monteCarloSe": 0.0017003517283197614
+              "share": 0.0261,
+              "monteCarloSe": 0.0015943271307984443
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 0.8855879399306894,
-              "valueSd": 0.9410568207768802,
+              "valueVariance": 0.871258472565027,
+              "valueSd": 0.9334122736310183,
               "costTerm": 0.0,
-              "qualityTerm": 0.8855879399306894,
+              "qualityTerm": 0.871258472565027,
               "covarianceTerm": 0.0
             }
           },
@@ -9919,18 +9607,18 @@
               "monteCarloSe": 0.0
             },
             "frontier": {
-              "share": 0.4726,
-              "monteCarloSe": 0.00499248675511513
+              "share": 0.4672,
+              "monteCarloSe": 0.004989230000711532
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 0.8319107280006252,
-              "valueSd": 0.9120914033147255,
+              "valueVariance": 0.8318695485374041,
+              "valueSd": 0.9120688288377167,
               "costTerm": 0.0,
-              "qualityTerm": 0.8319107280006252,
+              "qualityTerm": 0.8318695485374041,
               "covarianceTerm": 0.0
             }
           },
@@ -9940,8 +9628,8 @@
               "monteCarloSe": 0.0
             },
             "top1": {
-              "share": 1.0,
-              "monteCarloSe": 0.0
+              "share": 0.9999,
+              "monteCarloSe": 9.999499987498824e-05
             },
             "frontier": {
               "share": 1.0,
@@ -9952,10 +9640,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 0.996604702273119,
-              "valueSd": 0.9983009076792022,
+              "valueVariance": 1.0015849947056188,
+              "valueSd": 1.0007921835754008,
               "costTerm": 0.0,
-              "qualityTerm": 0.996604702273119,
+              "qualityTerm": 1.0015849947056188,
               "covarianceTerm": 0.0
             }
           }
@@ -10098,10 +9786,6 @@
           "claude-opus-5-5-high@claude-pro",
           "claude-opus-5-5-xhigh@claude-pro",
           "claude-opus-5-5@claude-pro",
-          "gemini-4-carbon@api",
-          "gemini-4-neon-high@api",
-          "gemini-4-neon-medium@api",
-          "gemini-4-neon@api",
           "gpt-6-astra-high@chatgpt-pro-200",
           "gpt-6-astra-xhigh@chatgpt-pro-200",
           "gpt-6-astra@chatgpt-pro-200",
@@ -10111,108 +9795,8 @@
           "gpt-6.1-sol-xhigh@chatgpt-pro-500",
           "gpt-6.1-sol@chatgpt-pro-500"
         ],
-        "panelSize": 15,
+        "panelSize": 11,
         "rows": {
-          "gemini-4-neon-high@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 1.0,
-              "monteCarloSe": 0.0
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 8.102083659521977e-06,
-              "valueSd": 0.002846415932277287,
-              "costTerm": 0.0,
-              "qualityTerm": 8.102083659521977e-06,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gemini-4-carbon@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 8.251179556243422e-06,
-              "valueSd": 0.002872486650315963,
-              "costTerm": 0.0,
-              "qualityTerm": 8.251179556243422e-06,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gemini-4-neon@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 1.0,
-              "monteCarloSe": 0.0
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 8.207444433437961e-06,
-              "valueSd": 0.0028648637722303587,
-              "costTerm": 0.0,
-              "qualityTerm": 8.207444433437961e-06,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gemini-4-neon-medium@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 8.218678534888021e-06,
-              "valueSd": 0.002866823771159996,
-              "costTerm": 0.0,
-              "qualityTerm": 8.218678534888021e-06,
-              "covarianceTerm": 0.0
-            }
-          },
           "gpt-6.1-sol@chatgpt-pro-500": {
             "top3": {
               "share": 1.0,
@@ -10231,10 +9815,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 8.130211671543766e-06,
-              "valueSd": 0.0028513526038608,
+              "valueVariance": 8.127734917779722e-06,
+              "valueSd": 0.0028509182586983657,
               "costTerm": 0.0,
-              "qualityTerm": 8.130211671543766e-06,
+              "qualityTerm": 8.127734917779722e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -10256,10 +9840,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 8.142681631647663e-06,
-              "valueSd": 0.002853538440541438,
+              "valueVariance": 8.165042599129467e-06,
+              "valueSd": 0.002857453866491893,
               "costTerm": 0.0,
-              "qualityTerm": 8.142681631647663e-06,
+              "qualityTerm": 8.165042599129467e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -10281,10 +9865,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 8.178954887469763e-06,
-              "valueSd": 0.0028598872158652976,
+              "valueVariance": 8.099317027376351e-06,
+              "valueSd": 0.0028459299055627408,
               "costTerm": 0.0,
-              "qualityTerm": 8.178954887469763e-06,
+              "qualityTerm": 8.099317027376351e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -10306,10 +9890,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 8.170757909063498e-06,
-              "valueSd": 0.0028584537619250547,
+              "valueVariance": 8.104702104690893e-06,
+              "valueSd": 0.0028468758498906995,
               "costTerm": 0.0,
-              "qualityTerm": 8.170757909063498e-06,
+              "qualityTerm": 8.104702104690893e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -10331,10 +9915,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 8.217685436329839e-06,
-              "valueSd": 0.0028666505605549203,
+              "valueVariance": 8.1053141582126e-06,
+              "valueSd": 0.002846983343508107,
               "costTerm": 0.0,
-              "qualityTerm": 8.217685436329839e-06,
+              "qualityTerm": 8.1053141582126e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -10356,10 +9940,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 8.112387314073701e-06,
-              "valueSd": 0.0028482252920149593,
+              "valueVariance": 8.145952489088137e-06,
+              "valueSd": 0.0028541115060712217,
               "costTerm": 0.0,
-              "qualityTerm": 8.112387314073701e-06,
+              "qualityTerm": 8.145952489088137e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -10381,10 +9965,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 8.166771792832522e-06,
-              "valueSd": 0.0028577564264353466,
+              "valueVariance": 8.236641798019063e-06,
+              "valueSd": 0.0028699550167239664,
               "costTerm": 0.0,
-              "qualityTerm": 8.166771792832522e-06,
+              "qualityTerm": 8.236641798019063e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -10406,10 +9990,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 8.153482987077351e-06,
-              "valueSd": 0.00285543043814367,
+              "valueVariance": 8.146742573780933e-06,
+              "valueSd": 0.002854249914387479,
               "costTerm": 0.0,
-              "qualityTerm": 8.153482987077351e-06,
+              "qualityTerm": 8.146742573780933e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -10431,10 +10015,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 8.13965467557559e-06,
-              "valueSd": 0.002853008004821506,
+              "valueVariance": 8.289394091551201e-06,
+              "valueSd": 0.0028791307875036176,
               "costTerm": 0.0,
-              "qualityTerm": 8.13965467557559e-06,
+              "qualityTerm": 8.289394091551201e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -10456,10 +10040,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 8.173991120360919e-06,
-              "valueSd": 0.0028590192584802433,
+              "valueVariance": 8.211248324661896e-06,
+              "valueSd": 0.0028655275822546005,
               "costTerm": 0.0,
-              "qualityTerm": 8.173991120360919e-06,
+              "qualityTerm": 8.211248324661896e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -10481,10 +10065,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 8.19134476212892e-06,
-              "valueSd": 0.0028620525435653554,
+              "valueVariance": 8.200123130490915e-06,
+              "valueSd": 0.0028635857120908595,
               "costTerm": 0.0,
-              "qualityTerm": 8.19134476212892e-06,
+              "qualityTerm": 8.200123130490915e-06,
               "covarianceTerm": 0.0
             }
           }
@@ -10628,10 +10212,6 @@
           "claude-opus-5-5-high@claude-pro",
           "claude-opus-5-5-xhigh@claude-pro",
           "claude-opus-5-5@claude-pro",
-          "gemini-4-carbon@api",
-          "gemini-4-neon-high@api",
-          "gemini-4-neon-medium@api",
-          "gemini-4-neon@api",
           "gpt-6-astra-high@chatgpt-pro-200",
           "gpt-6-astra-xhigh@chatgpt-pro-200",
           "gpt-6-astra@chatgpt-pro-200",
@@ -10641,108 +10221,8 @@
           "gpt-6.1-sol-xhigh@chatgpt-pro-500",
           "gpt-6.1-sol@chatgpt-pro-500"
         ],
-        "panelSize": 15,
+        "panelSize": 11,
         "rows": {
-          "gemini-4-neon-high@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 1.0,
-              "monteCarloSe": 0.0
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 5.485768179112452e-06,
-              "valueSd": 0.0023421716801106727,
-              "costTerm": 0.0,
-              "qualityTerm": 5.485768179112452e-06,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gemini-4-carbon@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 5.411440779174641e-06,
-              "valueSd": 0.002326250368978937,
-              "costTerm": 0.0,
-              "qualityTerm": 5.411440779174641e-06,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gemini-4-neon@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 1.0,
-              "monteCarloSe": 0.0
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 5.440169324953424e-06,
-              "valueSd": 0.0023324170563930936,
-              "costTerm": 0.0,
-              "qualityTerm": 5.440169324953424e-06,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gemini-4-neon-medium@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 5.487682183678386e-06,
-              "valueSd": 0.002342580240606154,
-              "costTerm": 0.0,
-              "qualityTerm": 5.487682183678386e-06,
-              "covarianceTerm": 0.0
-            }
-          },
           "gpt-6.1-sol@chatgpt-pro-500": {
             "top3": {
               "share": 1.0,
@@ -10761,10 +10241,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.457659775922019e-06,
-              "valueSd": 0.002336163473715403,
+              "valueVariance": 5.497427846233444e-06,
+              "valueSd": 0.002344659430756084,
               "costTerm": 0.0,
-              "qualityTerm": 5.457659775922019e-06,
+              "qualityTerm": 5.497427846233444e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -10786,10 +10266,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.385201676591279e-06,
-              "valueSd": 0.0023206037310560543,
+              "valueVariance": 5.453498335515892e-06,
+              "valueSd": 0.002335272646933521,
               "costTerm": 0.0,
-              "qualityTerm": 5.385201676591279e-06,
+              "qualityTerm": 5.453498335515892e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -10811,10 +10291,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.4542889959633005e-06,
-              "valueSd": 0.0023354419273369444,
+              "valueVariance": 5.469108751572209e-06,
+              "valueSd": 0.0023386125697883796,
               "costTerm": 0.0,
-              "qualityTerm": 5.4542889959633005e-06,
+              "qualityTerm": 5.469108751572209e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -10836,10 +10316,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.457142365393146e-06,
-              "valueSd": 0.0023360527317235684,
+              "valueVariance": 5.380308549247749e-06,
+              "valueSd": 0.002319549212508273,
               "costTerm": 0.0,
-              "qualityTerm": 5.457142365393146e-06,
+              "qualityTerm": 5.380308549247749e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -10861,10 +10341,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.444357129358462e-06,
-              "valueSd": 0.0023333146228827484,
+              "valueVariance": 5.337185539526729e-06,
+              "valueSd": 0.0023102349533168113,
               "costTerm": 0.0,
-              "qualityTerm": 5.444357129358462e-06,
+              "qualityTerm": 5.337185539526729e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -10886,10 +10366,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.495969554058804e-06,
-              "valueSd": 0.0023443484284676637,
+              "valueVariance": 5.476575433523944e-06,
+              "valueSd": 0.002340208416685134,
               "costTerm": 0.0,
-              "qualityTerm": 5.495969554058804e-06,
+              "qualityTerm": 5.476575433523944e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -10911,10 +10391,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.436290914143524e-06,
-              "valueSd": 0.002331585493638079,
+              "valueVariance": 5.478451856381122e-06,
+              "valueSd": 0.0023406092916975958,
               "costTerm": 0.0,
-              "qualityTerm": 5.436290914143524e-06,
+              "qualityTerm": 5.478451856381122e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -10936,10 +10416,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.415513721614183e-06,
-              "valueSd": 0.0023271256351160294,
+              "valueVariance": 5.403197709443891e-06,
+              "valueSd": 0.0023244779434195306,
               "costTerm": 0.0,
-              "qualityTerm": 5.415513721614183e-06,
+              "qualityTerm": 5.403197709443891e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -10961,10 +10441,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.491367858646457e-06,
-              "valueSd": 0.00234336677851472,
+              "valueVariance": 5.439566650862301e-06,
+              "valueSd": 0.002332287857632994,
               "costTerm": 0.0,
-              "qualityTerm": 5.491367858646457e-06,
+              "qualityTerm": 5.439566650862301e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -10986,10 +10466,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.468908183507212e-06,
-              "valueSd": 0.0023385696875456185,
+              "valueVariance": 5.451832258406086e-06,
+              "valueSd": 0.002334915899643087,
               "costTerm": 0.0,
-              "qualityTerm": 5.468908183507212e-06,
+              "qualityTerm": 5.451832258406086e-06,
               "covarianceTerm": 0.0
             }
           },
@@ -11011,10 +10491,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 5.476597536725973e-06,
-              "valueSd": 0.0023402131391661684,
+              "valueVariance": 5.5636101658376155e-06,
+              "valueSd": 0.002358730625959144,
               "costTerm": 0.0,
-              "qualityTerm": 5.476597536725973e-06,
+              "qualityTerm": 5.5636101658376155e-06,
               "covarianceTerm": 0.0
             }
           }
@@ -11158,10 +10638,6 @@
           "claude-opus-5-5-high@claude-pro",
           "claude-opus-5-5-xhigh@claude-pro",
           "claude-opus-5-5@claude-pro",
-          "gemini-4-carbon@api",
-          "gemini-4-neon-high@api",
-          "gemini-4-neon-medium@api",
-          "gemini-4-neon@api",
           "gpt-6-astra-high@chatgpt-pro-200",
           "gpt-6-astra-xhigh@chatgpt-pro-200",
           "gpt-6-astra@chatgpt-pro-200",
@@ -11171,180 +10647,80 @@
           "gpt-6.1-sol-xhigh@chatgpt-pro-500",
           "gpt-6.1-sol@chatgpt-pro-500"
         ],
-        "panelSize": 15,
+        "panelSize": 11,
         "rows": {
-          "gemini-4-neon-high@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 0.6932,
-              "monteCarloSe": 0.004611656535346057
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 1.9107077415283031,
-              "valueSd": 1.3822835242917073,
-              "costTerm": 0.0,
-              "qualityTerm": 1.9107077415283031,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gemini-4-carbon@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 0.0591,
-              "monteCarloSe": 0.0023581176815417842
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 1.8665999555192685,
-              "valueSd": 1.3662356881297124,
-              "costTerm": 0.0,
-              "qualityTerm": 1.8665999555192685,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gemini-4-neon@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 0.7011,
-              "monteCarloSe": 0.004577759167977276
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 1.99643832528318,
-              "valueSd": 1.4129537590746486,
-              "costTerm": 0.0,
-              "qualityTerm": 1.99643832528318,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gemini-4-neon-medium@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 0.0083,
-              "monteCarloSe": 0.000907254650029417
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 1.8822611369381754,
-              "valueSd": 1.3719552241010549,
-              "costTerm": 0.0,
-              "qualityTerm": 1.8822611369381754,
-              "covarianceTerm": 0.0
-            }
-          },
           "gpt-6.1-sol@chatgpt-pro-500": {
             "top3": {
-              "share": 0.8432,
-              "monteCarloSe": 0.0036361210100875362
+              "share": 0.8382,
+              "monteCarloSe": 0.0036826723992231516
             },
             "top1": {
-              "share": 0.2902,
-              "monteCarloSe": 0.004538545582011929
+              "share": 0.2802,
+              "monteCarloSe": 0.0044909682697609875
             },
             "frontier": {
-              "share": 0.7809,
-              "monteCarloSe": 0.004136365433566043
+              "share": 0.7816,
+              "monteCarloSe": 0.00413160307870928
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 2.0754548180089194,
-              "valueSd": 1.4406438900744762,
+              "valueVariance": 2.16714701754571,
+              "valueSd": 1.4721233024260265,
               "costTerm": 0.0,
-              "qualityTerm": 2.0754548180089194,
+              "qualityTerm": 2.16714701754571,
               "covarianceTerm": 0.0
             }
           },
           "claude-opus-5-5@claude-pro": {
             "top3": {
-              "share": 0.0138,
-              "monteCarloSe": 0.0011666001885821894
+              "share": 0.0131,
+              "monteCarloSe": 0.0011370307823449636
             },
             "top1": {
-              "share": 0.0001,
-              "monteCarloSe": 9.999499987499375e-05
+              "share": 0.0005,
+              "monteCarloSe": 0.0002235508890610816
             },
             "frontier": {
-              "share": 0.0646,
-              "monteCarloSe": 0.002458187136895806
+              "share": 0.0654,
+              "monteCarloSe": 0.002472303379441932
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.8281660405844682,
-              "valueSd": 1.352096905027324,
+              "valueVariance": 1.8464465640008678,
+              "valueSd": 1.3588401539551545,
               "costTerm": 0.0,
-              "qualityTerm": 1.8281660405844682,
+              "qualityTerm": 1.8464465640008678,
               "covarianceTerm": 0.0
             }
           },
           "gpt-6.1-sol-high@chatgpt-pro-500": {
             "top3": {
-              "share": 0.6207,
-              "monteCarloSe": 0.004852128502008165
+              "share": 0.623,
+              "monteCarloSe": 0.0048463491413640435
             },
             "top1": {
-              "share": 0.1012,
-              "monteCarloSe": 0.0030159336862736223
+              "share": 0.1031,
+              "monteCarloSe": 0.003040894440785474
             },
             "frontier": {
-              "share": 0.8651,
-              "monteCarloSe": 0.00341616729684013
+              "share": 0.8597,
+              "monteCarloSe": 0.003472980132393504
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.9507486277712716,
-              "valueSd": 1.3966920303958463,
+              "valueVariance": 2.0082103187580076,
+              "valueSd": 1.417113375407207,
               "costTerm": 0.0,
-              "qualityTerm": 1.9507486277712716,
+              "qualityTerm": 2.0082103187580076,
               "covarianceTerm": 0.0
             }
           },
@@ -11358,29 +10734,29 @@
               "monteCarloSe": 0.0
             },
             "frontier": {
-              "share": 0.4255,
-              "monteCarloSe": 0.004944185979511693
+              "share": 0.4337,
+              "monteCarloSe": 0.004955848161515846
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 2.0587780508857705,
-              "valueSd": 1.4348442601501288,
+              "valueVariance": 2.1120321513824267,
+              "valueSd": 1.453283231645651,
               "costTerm": 0.0,
-              "qualityTerm": 2.0587780508857705,
+              "qualityTerm": 2.1120321513824267,
               "covarianceTerm": 0.0
             }
           },
           "gpt-6.1-sol-medium@chatgpt-pro-500": {
             "top3": {
-              "share": 0.2699,
-              "monteCarloSe": 0.004439076367894565
+              "share": 0.27,
+              "monteCarloSe": 0.0044395945760846225
             },
             "top1": {
-              "share": 0.0233,
-              "monteCarloSe": 0.001508545988692423
+              "share": 0.0227,
+              "monteCarloSe": 0.0014894532553927297
             },
             "frontier": {
               "share": 1.0,
@@ -11391,10 +10767,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.8773338902409453,
-              "valueSd": 1.3701583449517598,
+              "valueVariance": 1.8561244700408834,
+              "valueSd": 1.3623965905861932,
               "costTerm": 0.0,
-              "qualityTerm": 1.8773338902409453,
+              "qualityTerm": 1.8561244700408834,
               "covarianceTerm": 0.0
             }
           },
@@ -11408,18 +10784,18 @@
               "monteCarloSe": 0.0
             },
             "frontier": {
-              "share": 0.0419,
-              "monteCarloSe": 0.0020036064982925164
+              "share": 0.0469,
+              "monteCarloSe": 0.002114246674349992
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.9837021617249981,
-              "valueSd": 1.408439619481431,
+              "valueVariance": 1.9983198875407522,
+              "valueSd": 1.4136194281137877,
               "costTerm": 0.0,
-              "qualityTerm": 1.9837021617249981,
+              "qualityTerm": 1.9983198875407522,
               "covarianceTerm": 0.0
             }
           },
@@ -11441,110 +10817,110 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.538908343614307,
-              "valueSd": 1.2405274457319786,
+              "valueVariance": 1.5477346377100647,
+              "valueSd": 1.2440798357461087,
               "costTerm": 0.0,
-              "qualityTerm": 1.538908343614307,
+              "qualityTerm": 1.5477346377100647,
               "covarianceTerm": 0.0
             }
           },
           "claude-opus-5-5-high@claude-pro": {
             "top3": {
-              "share": 0.1371,
-              "monteCarloSe": 0.0034395288921595063
+              "share": 0.136,
+              "monteCarloSe": 0.0034278856457005684
             },
             "top1": {
-              "share": 0.0084,
-              "monteCarloSe": 0.0009126576576131929
+              "share": 0.0077,
+              "monteCarloSe": 0.0008741115489455566
             },
             "frontier": {
-              "share": 0.6485,
-              "monteCarloSe": 0.00477438739525816
+              "share": 0.6504,
+              "monteCarloSe": 0.0047684362216559
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.7853759651811918,
-              "valueSd": 1.3361796156135566,
+              "valueVariance": 1.7416983642557622,
+              "valueSd": 1.3197342021239589,
               "costTerm": 0.0,
-              "qualityTerm": 1.7853759651811918,
+              "qualityTerm": 1.7416983642557622,
               "covarianceTerm": 0.0
             }
           },
           "claude-opus-5-5-xhigh@claude-pro": {
             "top3": {
-              "share": 0.1735,
-              "monteCarloSe": 0.0037867895373257807
+              "share": 0.1732,
+              "monteCarloSe": 0.003784200840336041
             },
             "top1": {
-              "share": 0.012,
-              "monteCarloSe": 0.001088852607105296
+              "share": 0.0094,
+              "monteCarloSe": 0.0009649683932647743
             },
             "frontier": {
-              "share": 0.1416,
-              "monteCarloSe": 0.0034863941257408065
+              "share": 0.1389,
+              "monteCarloSe": 0.003458421460724531
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.833059105688705,
-              "valueSd": 1.3539051317166595,
+              "valueVariance": 1.814854987902773,
+              "valueSd": 1.3471655384186358,
               "costTerm": 0.0,
-              "qualityTerm": 1.833059105688705,
+              "qualityTerm": 1.814854987902773,
               "covarianceTerm": 0.0
             }
           },
           "gpt-6-astra-xhigh@chatgpt-pro-200": {
             "top3": {
-              "share": 0.0017,
-              "monteCarloSe": 0.00041195994950965806
+              "share": 0.0016,
+              "monteCarloSe": 0.0003996798718974975
             },
             "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
+              "share": 0.0001,
+              "monteCarloSe": 9.999499987499375e-05
             },
             "frontier": {
-              "share": 0.418,
-              "monteCarloSe": 0.004932301693935601
+              "share": 0.4255,
+              "monteCarloSe": 0.004944185979511693
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 2.0781031510050916,
-              "valueSd": 1.441562746121407,
+              "valueVariance": 2.0742093426041284,
+              "valueSd": 1.4402115617519977,
               "costTerm": 0.0,
-              "qualityTerm": 2.0781031510050916,
+              "qualityTerm": 2.0742093426041284,
               "covarianceTerm": 0.0
             }
           },
           "gpt-6.1-sol-xhigh@chatgpt-pro-500": {
             "top3": {
-              "share": 0.9401,
-              "monteCarloSe": 0.0023730147492166996
+              "share": 0.9449,
+              "monteCarloSe": 0.0022817534923825584
             },
             "top1": {
-              "share": 0.5648,
-              "monteCarloSe": 0.0049578317841572645
+              "share": 0.5763,
+              "monteCarloSe": 0.004941440174685918
             },
             "frontier": {
-              "share": 0.9278,
-              "monteCarloSe": 0.0025881877829863897
+              "share": 0.9316,
+              "monteCarloSe": 0.0025243105989556833
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 2.174758368224188,
-              "valueSd": 1.4747061972556392,
+              "valueVariance": 2.0639376822418276,
+              "valueSd": 1.4366411111484412,
               "costTerm": 0.0,
-              "qualityTerm": 2.174758368224188,
+              "qualityTerm": 2.0639376822418276,
               "covarianceTerm": 0.0
             }
           }
@@ -11688,10 +11064,6 @@
           "claude-opus-5-5-high@claude-pro",
           "claude-opus-5-5-xhigh@claude-pro",
           "claude-opus-5-5@claude-pro",
-          "gemini-4-carbon@api",
-          "gemini-4-neon-high@api",
-          "gemini-4-neon-medium@api",
-          "gemini-4-neon@api",
           "gpt-6-astra-high@chatgpt-pro-200",
           "gpt-6-astra-xhigh@chatgpt-pro-200",
           "gpt-6-astra@chatgpt-pro-200",
@@ -11701,216 +11073,116 @@
           "gpt-6.1-sol-xhigh@chatgpt-pro-500",
           "gpt-6.1-sol@chatgpt-pro-500"
         ],
-        "panelSize": 15,
+        "panelSize": 11,
         "rows": {
-          "gemini-4-neon-high@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 0.6839,
-              "monteCarloSe": 0.004649524599354218
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 1.908691359327946,
-              "valueSd": 1.381553965405603,
-              "costTerm": 0.0,
-              "qualityTerm": 1.908691359327946,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gemini-4-carbon@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 0.063,
-              "monteCarloSe": 0.002429629601400181
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 1.7906618130324299,
-              "valueSd": 1.3381561243115205,
-              "costTerm": 0.0,
-              "qualityTerm": 1.7906618130324299,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gemini-4-neon@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 0.7002,
-              "monteCarloSe": 0.004581702303729477
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 1.9925471393579242,
-              "valueSd": 1.411576118867815,
-              "costTerm": 0.0,
-              "qualityTerm": 1.9925471393579242,
-              "covarianceTerm": 0.0
-            }
-          },
-          "gemini-4-neon-medium@api": {
-            "top3": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "top1": {
-              "share": 0.0,
-              "monteCarloSe": 0.0
-            },
-            "frontier": {
-              "share": 0.0062,
-              "monteCarloSe": 0.0007849560497250785
-            },
-            "qualifies": {},
-            "dispersion": {
-              "status": "defined",
-              "label": "scenario dispersion under the declared kernels",
-              "scenarios": 10000,
-              "valueVariance": 1.827964277985381,
-              "valueSd": 1.3520222919705802,
-              "costTerm": 0.0,
-              "qualityTerm": 1.827964277985381,
-              "covarianceTerm": 0.0
-            }
-          },
           "gpt-6.1-sol@chatgpt-pro-500": {
             "top3": {
-              "share": 0.8416,
-              "monteCarloSe": 0.00365115652910143
+              "share": 0.8433,
+              "monteCarloSe": 0.0036351768870303953
             },
             "top1": {
-              "share": 0.2855,
-              "monteCarloSe": 0.00451652244542192
+              "share": 0.2769,
+              "monteCarloSe": 0.004474666356277303
             },
             "frontier": {
-              "share": 0.7857,
-              "monteCarloSe": 0.004103358502495243
+              "share": 0.7886,
+              "monteCarloSe": 0.004083014082757982
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 2.159178997120871,
-              "valueSd": 1.4694145082722134,
+              "valueVariance": 2.171781819917879,
+              "valueSd": 1.4736966512542122,
               "costTerm": 0.0,
-              "qualityTerm": 2.159178997120871,
+              "qualityTerm": 2.171781819917879,
               "covarianceTerm": 0.0
             }
           },
           "claude-opus-5-5@claude-pro": {
             "top3": {
-              "share": 0.013,
-              "monteCarloSe": 0.0011327400407860578
+              "share": 0.0121,
+              "monteCarloSe": 0.001093324745901235
             },
             "top1": {
-              "share": 0.0003,
-              "monteCarloSe": 0.00017317909804592468
+              "share": 0.0002,
+              "monteCarloSe": 0.00014140721339450828
             },
             "frontier": {
-              "share": 0.0636,
-              "monteCarloSe": 0.0024403901327451722
+              "share": 0.0614,
+              "monteCarloSe": 0.002400625751757237
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.8591836890445432,
-              "valueSd": 1.363518862738812,
+              "valueVariance": 1.7730741648600858,
+              "valueSd": 1.3315683102492661,
               "costTerm": 0.0,
-              "qualityTerm": 1.8591836890445432,
+              "qualityTerm": 1.7730741648600858,
               "covarianceTerm": 0.0
             }
           },
           "gpt-6.1-sol-high@chatgpt-pro-500": {
             "top3": {
-              "share": 0.6195,
-              "monteCarloSe": 0.0048550978362953716
+              "share": 0.614,
+              "monteCarloSe": 0.004868305660083392
             },
             "top1": {
-              "share": 0.0952,
-              "monteCarloSe": 0.002934909879365975
+              "share": 0.0955,
+              "monteCarloSe": 0.002939043211659196
             },
             "frontier": {
-              "share": 0.8609,
-              "monteCarloSe": 0.0034605084886472973
+              "share": 0.8628,
+              "monteCarloSe": 0.0034405836714139068
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.9522977885291641,
-              "valueSd": 1.3972465024215177,
+              "valueVariance": 1.9998635885879747,
+              "valueSd": 1.4141653328334614,
               "costTerm": 0.0,
-              "qualityTerm": 1.9522977885291641,
+              "qualityTerm": 1.9998635885879747,
               "covarianceTerm": 0.0
             }
           },
           "gpt-6-astra@chatgpt-pro-200": {
             "top3": {
-              "share": 0.0001,
-              "monteCarloSe": 9.999499987499375e-05
+              "share": 0.0,
+              "monteCarloSe": 0.0
             },
             "top1": {
               "share": 0.0,
               "monteCarloSe": 0.0
             },
             "frontier": {
-              "share": 0.4428,
-              "monteCarloSe": 0.004967173844350528
+              "share": 0.4426,
+              "monteCarloSe": 0.004966943124296875
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 2.127572651509035,
-              "valueSd": 1.458620118985418,
+              "valueVariance": 2.1489670936737517,
+              "valueSd": 1.4659355694142058,
               "costTerm": 0.0,
-              "qualityTerm": 2.127572651509035,
+              "qualityTerm": 2.1489670936737517,
               "covarianceTerm": 0.0
             }
           },
           "gpt-6.1-sol-medium@chatgpt-pro-500": {
             "top3": {
-              "share": 0.2671,
-              "monteCarloSe": 0.004424450135327553
+              "share": 0.2682,
+              "monteCarloSe": 0.004430223019216978
             },
             "top1": {
-              "share": 0.0223,
-              "monteCarloSe": 0.0014765740753514536
+              "share": 0.0208,
+              "monteCarloSe": 0.0014271425997425763
             },
             "frontier": {
               "share": 1.0,
@@ -11921,35 +11193,35 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.877602447391247,
-              "valueSd": 1.3702563436785276,
+              "valueVariance": 1.859802316919445,
+              "valueSd": 1.3637456936391936,
               "costTerm": 0.0,
-              "qualityTerm": 1.877602447391247,
+              "qualityTerm": 1.859802316919445,
               "covarianceTerm": 0.0
             }
           },
           "gpt-6-astra-high@chatgpt-pro-200": {
             "top3": {
-              "share": 0.0001,
-              "monteCarloSe": 9.999499987499375e-05
+              "share": 0.0,
+              "monteCarloSe": 0.0
             },
             "top1": {
               "share": 0.0,
               "monteCarloSe": 0.0
             },
             "frontier": {
-              "share": 0.0452,
-              "monteCarloSe": 0.002077425329584676
+              "share": 0.0449,
+              "monteCarloSe": 0.0020708449966137014
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.9945217183051613,
-              "valueSd": 1.4122753691490768,
+              "valueVariance": 1.9578941002202241,
+              "valueSd": 1.3992476908039635,
               "costTerm": 0.0,
-              "qualityTerm": 1.9945217183051613,
+              "qualityTerm": 1.9578941002202241,
               "covarianceTerm": 0.0
             }
           },
@@ -11971,110 +11243,110 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.5374521440226776,
-              "valueSd": 1.239940379220984,
+              "valueVariance": 1.5515658087335327,
+              "valueSd": 1.245618644984705,
               "costTerm": 0.0,
-              "qualityTerm": 1.5374521440226776,
+              "qualityTerm": 1.5515658087335327,
               "covarianceTerm": 0.0
             }
           },
           "claude-opus-5-5-high@claude-pro": {
             "top3": {
-              "share": 0.1351,
-              "monteCarloSe": 0.0034183035266049737
+              "share": 0.1313,
+              "monteCarloSe": 0.0033772815991563393
             },
             "top1": {
-              "share": 0.0076,
-              "monteCarloSe": 0.0008684607072285999
+              "share": 0.0061,
+              "monteCarloSe": 0.0007786391975748459
             },
             "frontier": {
-              "share": 0.654,
-              "monteCarloSe": 0.004756931784249171
+              "share": 0.6493,
+              "monteCarloSe": 0.004771891763231853
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.7389016291739265,
-              "valueSd": 1.3186741937165247,
+              "valueVariance": 1.8126637575707478,
+              "valueSd": 1.346352018444934,
               "costTerm": 0.0,
-              "qualityTerm": 1.7389016291739265,
+              "qualityTerm": 1.8126637575707478,
               "covarianceTerm": 0.0
             }
           },
           "claude-opus-5-5-xhigh@claude-pro": {
             "top3": {
-              "share": 0.1802,
-              "monteCarloSe": 0.0038435395145620657
+              "share": 0.1842,
+              "monteCarloSe": 0.003876472107470915
             },
             "top1": {
-              "share": 0.0111,
-              "monteCarloSe": 0.0010477017705435073
+              "share": 0.009,
+              "monteCarloSe": 0.0009444045743218317
             },
             "frontier": {
-              "share": 0.1398,
-              "monteCarloSe": 0.0034677941115354586
+              "share": 0.1385,
+              "monteCarloSe": 0.0034542401479920296
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.8115662911462933,
-              "valueSd": 1.3459443863497085,
+              "valueVariance": 1.8383149367862923,
+              "valueSd": 1.3558447318134523,
               "costTerm": 0.0,
-              "qualityTerm": 1.8115662911462933,
+              "qualityTerm": 1.8383149367862923,
               "covarianceTerm": 0.0
             }
           },
           "gpt-6-astra-xhigh@chatgpt-pro-200": {
             "top3": {
-              "share": 0.0021,
-              "monteCarloSe": 0.0004577761461675346
+              "share": 0.0022,
+              "monteCarloSe": 0.0004685253461660319
             },
             "top1": {
-              "share": 0.0001,
-              "monteCarloSe": 9.999499987499375e-05
+              "share": 0.0,
+              "monteCarloSe": 0.0
             },
             "frontier": {
-              "share": 0.4319,
-              "monteCarloSe": 0.004953406807440714
+              "share": 0.426,
+              "monteCarloSe": 0.004944936804449578
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 2.1173714978342777,
-              "valueSd": 1.4551190665489466,
+              "valueVariance": 2.013358427056522,
+              "valueSd": 1.418928619436694,
               "costTerm": 0.0,
-              "qualityTerm": 2.1173714978342777,
+              "qualityTerm": 2.013358427056522,
               "covarianceTerm": 0.0
             }
           },
           "gpt-6.1-sol-xhigh@chatgpt-pro-500": {
             "top3": {
-              "share": 0.9412,
-              "monteCarloSe": 0.002352499946865036
+              "share": 0.9447,
+              "monteCarloSe": 0.002285648923172586
             },
             "top1": {
-              "share": 0.5779,
-              "monteCarloSe": 0.004938943105564185
+              "share": 0.5915,
+              "monteCarloSe": 0.004915564565744203
             },
             "frontier": {
-              "share": 0.9297,
-              "monteCarloSe": 0.002556519313441618
+              "share": 0.9337,
+              "monteCarloSe": 0.002488057676180358
             },
             "qualifies": {},
             "dispersion": {
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 2.1000844072256504,
-              "valueSd": 1.4491667975859956,
+              "valueVariance": 2.0924398996391296,
+              "valueSd": 1.4465268402760902,
               "costTerm": 0.0,
-              "qualityTerm": 2.1000844072256504,
+              "qualityTerm": 2.0924398996391296,
               "covarianceTerm": 0.0
             }
           }

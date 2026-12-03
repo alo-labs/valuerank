@@ -38,9 +38,9 @@ describe('print', () => {
         assert.equal(await visible(page, hidden), 0, `${hidden} should not print`);
       }
       assert.equal(await visible(page, '#answer-table'), 1);
-      assert.equal(await visible(page, '#answer-table tbody tr'), 10); // O219: one row per ranked configuration (10 since O221)
+      assert.equal(await visible(page, '#answer-table tbody tr'), 8); // O219/O224: one row per configuration ranked on the Plan basis (8 of 10)
       assert.equal(await visible(page, '#answer-table thead th'), 6); // no Evidence column: evidence is footnoted
-      assert.equal(await visible(page, '#index-evidence li'), 10);
+      assert.equal(await visible(page, '#index-evidence li'), 8);
       assert.equal(await visible(page, '.fn-back'), 0); // back-links are screen-only
       assert.equal(await page.locator('.table-wrap').first().evaluate((node) => getComputedStyle(node).overflowX), 'visible');
       const ink = await page.evaluate(() => ({ background: getComputedStyle(document.body).backgroundColor, color: getComputedStyle(document.body).color }));

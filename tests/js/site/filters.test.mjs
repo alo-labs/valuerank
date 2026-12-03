@@ -15,9 +15,9 @@ test('provider and grade filter by membership', () => {
   assert.deepEqual(slugs(applyFilters(models, { ...none, grade: ['estimate', 'claim'] })), ['beta', 'delta']);
 });
 
-test('route filter separates models with an admitted subscription route from API-fallback models', () => {
+test('route filter separates models with an admitted subscription route from models not ranked on the Plan basis', () => {
   assert.deepEqual(slugs(applyFilters(models, { ...none, route: 'eligible' })), ['alpha', 'gamma']);
-  assert.deepEqual(slugs(applyFilters(models, { ...none, route: 'fallback' })), ['beta']);
+  assert.deepEqual(slugs(applyFilters(models, { ...none, route: 'unranked' })), ['beta']);
 });
 
 test('minimum coverage excludes lower and unknown coverage', () => {

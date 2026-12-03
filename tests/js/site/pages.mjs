@@ -25,7 +25,7 @@ export function rankingsPage(opts = {}) {
   const form = add(body, 'form', { id: 'filters' });
   parts.q = add(form, 'input', { name: 'q', type: 'search' });
   parts.cov = add(form, 'input', { name: 'cov', type: 'number' });
-  parts.routes = ['all', 'eligible', 'fallback'].map((v) => add(form, 'input', { name: 'route', type: 'radio', value: v }));
+  parts.routes = ['all', 'eligible', 'unranked'].map((v) => add(form, 'input', { name: 'route', type: 'radio', value: v }));
   parts.routes[0].checked = true;
   parts.covOut = add(form, 'output', { id: 'filter-cov-value' });
   parts.providers = ['Acme', 'Bolt AI', 'Delta Labs'].map((v) => add(form, 'input', { name: 'provider', type: 'checkbox', value: v }));

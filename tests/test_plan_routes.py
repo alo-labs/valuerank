@@ -271,11 +271,11 @@ def test_dominance_filter_sets_aside_certifiably_dearer_routes():
     assert pr.dominance_filter([point_low, shared_pool])[1] == {}
 
 
-def test_plan_cost_routes_fallbacks_and_flags():
-    assert pr.plan_cost(None, None) == {"costUsd": None, "fallback": None, "flags": []}
-    fallback = pr.plan_cost(1000.0, None)
-    assert fallback["costUsd"] == 1000.0 and fallback["fallback"] == "api"
-    assert "cross-estimand ordering not identified" in fallback["flags"]
+def test_plan_cost_routes_unranked_rows_and_flags():
+    assert pr.plan_cost(None, None) == {"costUsd": None, "notRanked": None, "flags": []}
+    # O224: no eligible route means no Plan cost and no Plan row, never an API-cost fallback.
+    unranked = pr.plan_cost(1000.0, None)
+    assert unranked == {"costUsd": None, "notRanked": pr.NOT_RANKED_NO_ROUTE, "flags": []}
     selected = candidate("r", 50.0, "assumption", expiry="possibly-superseded")
     result = pr.plan_cost(1000.0, selected)
     assert result["costUsd"] == 20.0 and result["multiple"] == 50.0
@@ -461,8 +461,8 @@ def test_measurement_capacity_status():
     assert pr.CROSS_EFFORT_FLAG in same["flags"] and "owner-named transfer (assumption)" not in same["flags"]
 
 
-def test_expired_routes_leave_selection_before_any_fallback():
-    """E142: expiry first, then reselection among survivors; API fallback only when nothing survives."""
+def test_expired_routes_leave_selection_before_the_row_leaves_the_plan_ranking():
+    """E142: expiry first, then reselection among survivors; when nothing survives the row is not ranked on Plan (O224)."""
 
     fresh = route("fresh", 8.0, models=("m",))
     stale = route("stale", 50.0, models=("m",), checked="2026-04-01")  # past expiry and grace: demoted
@@ -471,7 +471,7 @@ def test_expired_routes_leave_selection_before_any_fallback():
     transfer_only = route("transfer", 9.0, kind="user_assumption", models=("m", "donor"), source="GPT-6.1 Sol", source_kind="controlled_account_workload_projection")
     assert pr.select_route(pr.route_candidates("m", "max", [stale, transfer_only], TODAY))["route"]["id"] == "transfer"
     nothing = pr.route_candidates("m", "max", [stale], TODAY)
-    assert pr.select_route(nothing) is None and pr.plan_cost(100.0, None)["fallback"] == "api"
+    assert pr.select_route(nothing) is None and pr.plan_cost(100.0, None)["notRanked"] == pr.NOT_RANKED_NO_ROUTE
 
 
 def test_report_window_admits_only_reports_dated_inside_it():

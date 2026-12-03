@@ -44,7 +44,7 @@ Every value that reaches a page carries a grade. One enum, rendered by one compo
       "raw": {"deepswePassAt1": 70.0, "bugHuntFixedOf105": 44.3},
       "coverage": {"pct": 89.49, "costAvailable": true, "availablePriority": 92, "totalPriority": 107, "missing": ["Terminal-Bench 4.0"]},
       "cost": {
-        "apiUsd": 1081.55, "apiUsdPerPoint": 20.87, "planUsdPerRun": 100.40, "planUsdPerPoint": 1.931, "planComparableUsdPerPoint": 1.931, "fallback": null,
+        "apiUsd": 1081.55, "apiUsdPerPoint": 20.87, "planUsdPerRun": 100.40, "planUsdPerPoint": 1.931, "planComparableUsdPerPoint": 1.931, "notRanked": null,
         "route": {"id": "chatgpt-pro500-common-semianalysis-assumption", "planLabel": "ChatGPT Pro $500 · common GPT assumption", "planFeeUsd": 500, "valueMultiple": 10.772, "grade": "assumption", "evidenceLabel": "Provisional assumption", "sourceModel": "GPT-6.1 Sol", "sourceUrl": "https://…", "sourceDate": "2026-10-06"}
       },
       "intelligenceIndex": {"value": 52.0, "status": "measured"},
@@ -156,7 +156,7 @@ Query parameters, all optional, parsed on load (the URL wins over any default), 
 | `cols` | rankings | comma-separated column keys |
 | `provider` | rankings | comma-separated developers |
 | `grade` | rankings | comma-separated grades |
-| `route` | rankings | `all`, `eligible`, `fallback` |
+| `route` | rankings | `all`, `eligible`, `unranked` (no eligible plan route, so not ranked on the plan basis, O224) |
 | `cov` | rankings | minimum coverage percent |
 | `q` | rankings | search text |
 | `compare` | rankings | comma-separated slugs (2–4) |

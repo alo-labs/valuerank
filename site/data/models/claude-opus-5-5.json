@@ -231,7 +231,7 @@
   "cost": {
     "apiUsd": 11109.815873733918,
     "planUsd": 188.62166169327534,
-    "fallback": null,
+    "notRanked": null,
     "route": {
       "id": "claude-pro-opus55-semianalysis",
       "planLabel": "Claude Pro $20 · Opus 5.5",
@@ -519,7 +519,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 1.0,
-        "frontier": 0.2758
+        "frontier": 0.2717
       },
       {
         "stratum": "S1",
@@ -544,18 +544,18 @@
         "kernel": "primary",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.0068,
+        "top1": 0.0052,
         "top3": 1.0,
-        "frontier": 0.3209
+        "frontier": 0.3156
       },
       {
         "stratum": "S1T",
         "kernel": "recentred",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.0053,
+        "top1": 0.0061,
         "top3": 1.0,
-        "frontier": 0.3244
+        "frontier": 0.3262
       }
     ]
   },
@@ -682,6 +682,14 @@
     {
       "version": "v3.5.0",
       "date": "2026-12-02",
+      "rank": {
+        "api": 9,
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.6.0",
+      "date": "2026-12-03",
       "rank": {
         "api": 9,
         "plan": 4

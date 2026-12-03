@@ -231,7 +231,7 @@
   "cost": {
     "apiUsd": 7223.31220571871,
     "planUsd": 498.67533349801244,
-    "fallback": null,
+    "notRanked": null,
     "route": {
       "id": "chatgpt-pro200-gpt6astra-semianalysis",
       "planLabel": "ChatGPT Pro 200 $200 · GPT-6 Astra",
@@ -519,7 +519,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 1.0,
-        "frontier": 0.9969
+        "frontier": 0.9974
       },
       {
         "stratum": "S1",
@@ -545,8 +545,8 @@
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
         "top1": 0.0,
-        "top3": 0.9865,
-        "frontier": 0.7073
+        "top3": 1.0,
+        "frontier": 0.7015
       },
       {
         "stratum": "S1T",
@@ -554,8 +554,8 @@
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
         "top1": 0.0,
-        "top3": 0.9867,
-        "frontier": 0.7124
+        "top3": 1.0,
+        "frontier": 0.7015
       }
     ]
   },
@@ -698,6 +698,14 @@
     {
       "version": "v3.5.0",
       "date": "2026-12-02",
+      "rank": {
+        "api": 6,
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.6.0",
+      "date": "2026-12-03",
       "rank": {
         "api": 6,
         "plan": 7

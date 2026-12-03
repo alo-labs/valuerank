@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Methodology · ValueRank v3.5.0</title>
+  <title>Methodology · ValueRank v3.6.0</title>
   <meta name="description" content="How ValueRank scores models: dimensions, weights, renormalisation, evidence grades and limitations, with a worked example.">
   <link rel="canonical" href="https://valuerank.alolabs.dev/methodology/">
   <meta name="theme-color" content="#4f46e5">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ValueRank">
-  <meta property="og:title" content="Methodology · ValueRank v3.5.0">
+  <meta property="og:title" content="Methodology · ValueRank v3.6.0">
   <meta property="og:description" content="How ValueRank scores models: dimensions, weights, renormalisation, evidence grades and limitations, with a worked example.">
   <meta property="og:url" content="https://valuerank.alolabs.dev/methodology/">
   <meta property="og:image" content="https://valuerank.alolabs.dev/og/methodology.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Methodology · ValueRank v3.5.0">
+  <meta name="twitter:title" content="Methodology · ValueRank v3.6.0">
   <meta name="twitter:description" content="How ValueRank scores models: dimensions, weights, renormalisation, evidence grades and limitations, with a worked example.">
   <meta name="twitter:image" content="https://valuerank.alolabs.dev/og/methodology.png">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -50,9 +50,9 @@
   </header>
   <main id="main" class="wrap main" tabindex="-1">
 <header class="page-head">
-  <p class="eyebrow">Methodology 3.5.0</p>
+  <p class="eyebrow">Methodology 3.6.0</p>
   <h1 id="page-title">How ValueRank scores a model</h1>
-  <p class="lead">A configuration's score is its value: a cost score carries a fixed 25% and benchmark quality the other 75%. That weight is nominal: on the current panel, cost accounts for 34% of the spread in API value and 89% in Plan value, because cost scores vary more across configurations than quality scores do. Cost is what it costs to run the SDLC basket once, scored on a log scale so cost ratios keep their size. Quality is the weighted mean of the benchmark leaves observed for that exact configuration: a missing leaf is left out and never filled in, and a configuration without a cost gets no value score.</p>
+  <p class="lead">A configuration's score is its value: a cost score carries a fixed 25% and benchmark quality the other 75%. That weight is nominal: on the current panel, cost accounts for 34% of the spread in API value and 35% in Plan value, because cost scores vary more across configurations than quality scores do. Cost is what it costs to run the SDLC basket once, scored on a log scale so cost ratios keep their size. Quality is the weighted mean of the benchmark leaves observed for that exact configuration: a missing leaf is left out and never filled in, and a configuration without a cost gets no value score.</p>
 </header>
 
 <nav class="toc" aria-label="On this page">
@@ -69,8 +69,8 @@
 </nav><section class="block" id="cost" aria-labelledby="cost-title">
   <h2 id="cost-title" class="section-title">Cost: the SDLC basket</h2>
   <p>The cost figure is the <strong>contestant-model API token cost for the SDLC basket (not total agent or workflow operating cost)</strong>: Artificial Analysis' published cost of running Coding Agent Index, AA-Briefcase, GDP.pdf, AutomationBench-AA, Terminal-Bench 4.1 (AA Index run), FrontierCode 2.0, Terminal-Bench-Science once at API rates (SDLC basket v1). Pending capture: ITBench-AA. A configuration missing a component is scored on its own subset of the basket, flagged, and never compared as if it had run the whole basket.</p>
-  <p>The cost score is 100 &times; (ln c<sub>H</sub> &minus; ln c) / (ln c<sub>H</sub> &minus; ln c<sub>L</sub>), clipped to 0&ndash;100, against anchors frozen with anchor version <span class="mono">v3-2026-11-26-a8</span>: API anchors $87.36 to $22,219.63 per basket run. At these anchors, doubling the cost costs 3.13 value points, which 4.17 quality points offset.</p>
-  <p>On the Plan basis the basket's API cost is divided by the selected subscription route's Value Multiple at full utilisation; a configuration without an admitted route falls back to its API cost, flagged. No Value Multiple is yet identified on the basket itself, so the Plan ranking is labelled exploratory.</p>
+  <p>The cost score is 100 &times; (ln c<sub>H</sub> &minus; ln c) / (ln c<sub>H</sub> &minus; ln c<sub>L</sub>), clipped to 0&ndash;100, against anchors frozen with anchor version <span class="mono">v3-2026-11-26-a9</span>: API anchors $87.36 to $22,219.63 per basket run. At these anchors, doubling the cost costs 3.13 value points, which 4.17 quality points offset.</p>
+  <p>On the Plan basis the basket's API cost is divided by the selected subscription route's Value Multiple at full utilisation; a configuration without an eligible route has no Plan cost and is not ranked on the Plan basis (owner decision O224). No Value Multiple is yet identified on the basket itself, so the Plan ranking is labelled exploratory.</p>
 </section>
 
 <section class="block" id="weights" aria-labelledby="weights-title">
@@ -185,7 +185,7 @@
     <p>ValueRank publishes two rankings, each over the configurations with its full benchmark set: the max-effort ranking (one configuration per family at its top effort, adding LiveBench 2.0 and Vals AI&#39;s Vibe Code Bench) and the AI Coding Daily ranking (mostly high and medium efforts, adding AI Coding Daily). Within a ranking every model is scored on the same benchmarks. A result Artificial Analysis has not run comes from another party&#39;s run of the same benchmark on the exact configuration, then from the model provider&#39;s published result. A configuration still missing one after a logged exhaustive search is listed with the gap, not ranked. A configuration without a cost gets no value score.</p>
   </details>  <details class="faq">
     <summary>What is the difference between the API ranking and the Plan ranking?</summary>
-    <p>Both price the same SDLC basket. The API ranking uses Artificial Analysis&#39; cost at API rates. The Plan ranking divides it by a subscription route&#39;s Value Multiple, the API-priced usage a plan delivers per dollar of fee at full utilisation, and lists one row per configuration and plan; a model without an admitted route falls back to API cost, flagged.</p>
+    <p>Both price the same SDLC basket. The API ranking uses Artificial Analysis&#39; cost at API rates. The Plan ranking divides it by a subscription route&#39;s Value Multiple, the API-priced usage a plan delivers per dollar of fee at full utilisation, and lists one row per configuration, on its most favorable plan; a configuration without an eligible route is not ranked on the Plan basis and stays ranked on the API basis (owner decision O224).</p>
   </details>  <details class="faq">
     <summary>What do the evidence grades mean?</summary>
     <p>Measured values come from the benchmark owner or a controlled account measurement. Estimates are concordant end-user reports, and assumptions are owner-authorised transfers of one model&#39;s measured multiple to another.</p>
@@ -197,8 +197,8 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <p class="footer-brand">ValueRank <span class="mono">v3.5.0</span></p>
-      <p class="muted">Published December 2, 2026. Data observed 2026-11-26. Every score is traceable to a source, a date and an evidence grade.</p>
+      <p class="footer-brand">ValueRank <span class="mono">v3.6.0</span></p>
+      <p class="muted">Published December 3, 2026. Data observed 2026-11-26. Every score is traceable to a source, a date and an evidence grade.</p>
     </div>
     <nav aria-label="Footer">
       <ul class="footer-links">        <li><a href="/rankings/">Rankings</a></li>        <li><a href="/models/">Models</a></li>        <li><a href="/plans/">Plans</a></li>        <li><a href="/benchmarks/">Benchmarks</a></li>        <li><a href="/methodology/">Methodology</a></li>        <li><a href="/changelog/">Changelog</a></li>        <li><a href="/data/">Data</a></li>        <li><a href="/archive/coding-agents-v0.3/">Archive</a></li>

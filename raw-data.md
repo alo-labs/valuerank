@@ -1,6 +1,6 @@
-# ValueRank v3.5.0 Raw Data
+# ValueRank v3.6.0 Raw Data
 
-**Updated:** December 2, 2026 · methodology 3.5.0
+**Updated:** December 3, 2026 · methodology 3.6.0
 
 Every input behind the published scores, with the artifact and locator that holds it. Generated from the committed snapshots in [data/](data/); nothing here is edited by hand.
 
@@ -250,7 +250,6 @@ Every input behind the published scores, with the artifact and locator that hold
 | Claude Haiku 5.5 (high) | HLE-Diamond | 0.237 | fraction | 23.70 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-high].model.hleDiamond` |
 | Claude Haiku 5.5 (high) | Terminal-Bench-Science 0.1 | 0.1 | fraction | 10.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-high].model.terminalBenchScience` |
 | Claude Haiku 5.5 (high) | CritPt v2 (hard subset) | 0.45 | fraction | 45.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-high].model.critptAgenticHard` |
-| Gemini 4 Neon (xhigh) | AI Coding Daily (excl. bug finding) | 70.13 | points of 80 | 87.66 | Gemini 4 Neon (Xhigh) | `data/swe_tracks.json` `records[modelId=gemini-4-neon, leaf=aiCodingDaily].value` |
 | GPT-6 Astra (high) | FrontierCode 2.0 | 0.401351515151515 | fraction | 40.14 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra-high].model.frontierCode20` |
 | GPT-6 Astra (high) | Terminal-Bench 4.1 (AA run) | 54.5454545454545 | percent | 54.55 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra-high].model.terminalBench41` |
 | GPT-6 Astra (high) | Bug Hunt Bench | 75.0 | bugs fixed, planted plus unplanted (O163, O170) | 53.88 | GPT-6 Astra (high effort) | `data/bug_hunt.json` `models[modelId=gpt-6-astra-high].fixedOf105 + models[modelId=gpt-6-astra-high].extras` |
@@ -261,16 +260,6 @@ Every input behind the published scores, with the artifact and locator that hold
 | GPT-6 Astra (high) | HLE-Diamond | 0.593 | fraction | 59.30 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra-high].model.hleDiamond` |
 | GPT-6 Astra (high) | Terminal-Bench-Science 0.1 | 0.595238095238095 | fraction | 59.52 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra-high].model.terminalBenchScience` |
 | GPT-6 Astra (high) | CritPt v2 (hard subset) | 0.715 | fraction | 71.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-astra-high].model.critptAgenticHard` |
-| Gemini 4 Neon (high) | FrontierCode 2.0 | 0.432772727272727 | fraction | 43.28 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.frontierCode20` |
-| Gemini 4 Neon (high) | Terminal-Bench 4.1 (AA run) | 63.636363636363605 | percent | 63.64 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.terminalBench41` |
-| Gemini 4 Neon (high) | Bug Hunt Bench | 92.3 | bugs fixed, planted plus unplanted (O163, O170) | 66.31 | Gemini 4 Neon (high effort, Antigravity CLI 1.5.16) - mean of 3 | `data/bug_hunt.json` `models[modelId=gemini-4-neon-high].fixedOf105 + models[modelId=gemini-4-neon-high].extras` |
-| Gemini 4 Neon (high) | AI Coding Daily (excl. bug finding) | 69.85 | points of 80 | 87.31 | Gemini 4 Neon (High) | `data/swe_tracks.json` `records[modelId=gemini-4-neon-high, leaf=aiCodingDaily].value` |
-| Gemini 4 Neon (high) | GDP.pdf (AA) | 0.334 | fraction | 33.40 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.gdpPdfAllPass` |
-| Gemini 4 Neon (high) | AutomationBench-AA | 0.792440904479822 | fraction | 79.24 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.automationBenchPartialScore` |
-| Gemini 4 Neon (high) | AA-Omniscience v1.1 | 53.766666666666666 | AA Omniscience Index | 76.88 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.omniscience` |
-| Gemini 4 Neon (high) | HLE-Diamond | 0.684 | fraction | 68.40 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.hleDiamond` |
-| Gemini 4 Neon (high) | Terminal-Bench-Science 0.1 | 0.657142857142857 | fraction | 65.71 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.terminalBenchScience` |
-| Gemini 4 Neon (high) | CritPt v2 (hard subset) | 0.59 | fraction | 59.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.critptAgenticHard` |
 | GPT-6 Luna (xhigh) | FrontierCode 2.0 | 0.184238888888889 | fraction | 18.42 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-luna-xhigh].model.frontierCode20` |
 | GPT-6 Luna (xhigh) | Terminal-Bench 4.1 (AA run) | 8.08080808080808 | percent | 8.08 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-luna-xhigh].model.terminalBench41` |
 | GPT-6 Luna (xhigh) | Bug Hunt Bench | 26.0 | bugs fixed, planted plus unplanted (O163, O170) | 18.68 | GPT-6 Luna (xhigh effort) | `data/bug_hunt.json` `models[modelId=gpt-6-luna-xhigh].fixedOf105 + models[modelId=gpt-6-luna-xhigh].extras` |
@@ -301,16 +290,6 @@ Every input behind the published scores, with the artifact and locator that hold
 | Claude Haiku 5.5 (medium) | HLE-Diamond | 0.168 | fraction | 16.80 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-medium].model.hleDiamond` |
 | Claude Haiku 5.5 (medium) | Terminal-Bench-Science 0.1 | 0.0714285714285714 | fraction | 7.14 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-medium].model.terminalBenchScience` |
 | Claude Haiku 5.5 (medium) | CritPt v2 (hard subset) | 0.305 | fraction | 30.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-medium].model.critptAgenticHard` |
-| Gemini 4 Neon (medium) | FrontierCode 2.0 | 0.369268434343434 | fraction | 36.93 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.frontierCode20` |
-| Gemini 4 Neon (medium) | Terminal-Bench 4.1 (AA run) | 55.050505050505 | percent | 55.05 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.terminalBench41` |
-| Gemini 4 Neon (medium) | Bug Hunt Bench | 69.0 | bugs fixed, planted plus unplanted (O163, O170) | 49.57 | Gemini 4 Neon (medium effort, Antigravity CLI 1.5.16) - mean of 3 | `data/bug_hunt.json` `models[modelId=gemini-4-neon-medium].fixedOf105 + models[modelId=gemini-4-neon-medium].extras` |
-| Gemini 4 Neon (medium) | AI Coding Daily (excl. bug finding) | 69.32 | points of 80 | 86.65 | Gemini 4 Neon (Medium) | `data/swe_tracks.json` `records[modelId=gemini-4-neon-medium, leaf=aiCodingDaily].value` |
-| Gemini 4 Neon (medium) | GDP.pdf (AA) | 0.328 | fraction | 32.80 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.gdpPdfAllPass` |
-| Gemini 4 Neon (medium) | AutomationBench-AA | 0.7780512672067629 | fraction | 77.81 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.automationBenchPartialScore` |
-| Gemini 4 Neon (medium) | AA-Omniscience v1.1 | 51.1 | AA Omniscience Index | 75.55 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.omniscience` |
-| Gemini 4 Neon (medium) | HLE-Diamond | 0.636 | fraction | 63.60 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.hleDiamond` |
-| Gemini 4 Neon (medium) | Terminal-Bench-Science 0.1 | 0.547619047619048 | fraction | 54.76 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.terminalBenchScience` |
-| Gemini 4 Neon (medium) | CritPt v2 (hard subset) | 0.615 | fraction | 61.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.critptAgenticHard` |
 | GPT-6 Luna (medium) | FrontierCode 2.0 | 0.127693181818182 | fraction | 12.77 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-luna-medium].model.frontierCode20` |
 | GPT-6 Luna (medium) | Terminal-Bench 4.1 (AA run) | 2.52525252525253 | percent | 2.53 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-luna-medium].model.terminalBench41` |
 | GPT-6 Luna (medium) | Bug Hunt Bench | 4.0 | bugs fixed, planted plus unplanted (O163, O170) | 2.87 | GPT-6 Luna (medium effort) | `data/bug_hunt.json` `models[modelId=gpt-6-luna-medium].fixedOf105 + models[modelId=gpt-6-luna-medium].extras` |
@@ -321,6 +300,27 @@ Every input behind the published scores, with the artifact and locator that hold
 | GPT-6 Luna (medium) | HLE-Diamond | 0.151 | fraction | 15.10 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-luna-medium].model.hleDiamond` |
 | GPT-6 Luna (medium) | Terminal-Bench-Science 0.1 | 0.0142857142857143 | fraction | 1.43 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-luna-medium].model.terminalBenchScience` |
 | GPT-6 Luna (medium) | CritPt v2 (hard subset) | 0.275 | fraction | 27.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-luna-medium].model.critptAgenticHard` |
+| Gemini 4 Neon (high) | FrontierCode 2.0 | 0.432772727272727 | fraction | 43.28 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.frontierCode20` |
+| Gemini 4 Neon (high) | Terminal-Bench 4.1 (AA run) | 63.636363636363605 | percent | 63.64 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.terminalBench41` |
+| Gemini 4 Neon (high) | Bug Hunt Bench | 92.3 | bugs fixed, planted plus unplanted (O163, O170) | 66.31 | Gemini 4 Neon (high effort, Antigravity CLI 1.5.16) - mean of 3 | `data/bug_hunt.json` `models[modelId=gemini-4-neon-high].fixedOf105 + models[modelId=gemini-4-neon-high].extras` |
+| Gemini 4 Neon (high) | AI Coding Daily (excl. bug finding) | 69.85 | points of 80 | 87.31 | Gemini 4 Neon (High) | `data/swe_tracks.json` `records[modelId=gemini-4-neon-high, leaf=aiCodingDaily].value` |
+| Gemini 4 Neon (high) | GDP.pdf (AA) | 0.334 | fraction | 33.40 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.gdpPdfAllPass` |
+| Gemini 4 Neon (high) | AutomationBench-AA | 0.792440904479822 | fraction | 79.24 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.automationBenchPartialScore` |
+| Gemini 4 Neon (high) | AA-Omniscience v1.1 | 53.766666666666666 | AA Omniscience Index | 76.88 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.omniscience` |
+| Gemini 4 Neon (high) | HLE-Diamond | 0.684 | fraction | 68.40 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.hleDiamond` |
+| Gemini 4 Neon (high) | Terminal-Bench-Science 0.1 | 0.657142857142857 | fraction | 65.71 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.terminalBenchScience` |
+| Gemini 4 Neon (high) | CritPt v2 (hard subset) | 0.59 | fraction | 59.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-high].model.critptAgenticHard` |
+| Gemini 4 Neon (xhigh) | AI Coding Daily (excl. bug finding) | 70.13 | points of 80 | 87.66 | Gemini 4 Neon (Xhigh) | `data/swe_tracks.json` `records[modelId=gemini-4-neon, leaf=aiCodingDaily].value` |
+| Gemini 4 Neon (medium) | FrontierCode 2.0 | 0.369268434343434 | fraction | 36.93 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.frontierCode20` |
+| Gemini 4 Neon (medium) | Terminal-Bench 4.1 (AA run) | 55.050505050505 | percent | 55.05 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.terminalBench41` |
+| Gemini 4 Neon (medium) | Bug Hunt Bench | 69.0 | bugs fixed, planted plus unplanted (O163, O170) | 49.57 | Gemini 4 Neon (medium effort, Antigravity CLI 1.5.16) - mean of 3 | `data/bug_hunt.json` `models[modelId=gemini-4-neon-medium].fixedOf105 + models[modelId=gemini-4-neon-medium].extras` |
+| Gemini 4 Neon (medium) | AI Coding Daily (excl. bug finding) | 69.32 | points of 80 | 86.65 | Gemini 4 Neon (Medium) | `data/swe_tracks.json` `records[modelId=gemini-4-neon-medium, leaf=aiCodingDaily].value` |
+| Gemini 4 Neon (medium) | GDP.pdf (AA) | 0.328 | fraction | 32.80 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.gdpPdfAllPass` |
+| Gemini 4 Neon (medium) | AutomationBench-AA | 0.7780512672067629 | fraction | 77.81 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.automationBenchPartialScore` |
+| Gemini 4 Neon (medium) | AA-Omniscience v1.1 | 51.1 | AA Omniscience Index | 75.55 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.omniscience` |
+| Gemini 4 Neon (medium) | HLE-Diamond | 0.636 | fraction | 63.60 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.hleDiamond` |
+| Gemini 4 Neon (medium) | Terminal-Bench-Science 0.1 | 0.547619047619048 | fraction | 54.76 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.terminalBenchScience` |
+| Gemini 4 Neon (medium) | CritPt v2 (hard subset) | 0.615 | fraction | 61.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon-medium].model.critptAgenticHard` |
 | GPT-6.2 Sol (xhigh) | FrontierCode 2.0 | 0.427523484848485 | fraction | 42.75 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-sol-xhigh].model.frontierCode20` |
 | GPT-6.2 Sol (xhigh) | Terminal-Bench 4.1 (AA run) | 55.050505050505 | percent | 55.05 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-sol-xhigh].model.terminalBench41` |
 | GPT-6.2 Sol (xhigh) | Bug Hunt Bench | 101.3 | bugs fixed, planted plus unplanted (O163, O170) | 72.77 | GPT-6.2 Sol (xhigh effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=gpt-6.2-sol-xhigh].fixedOf105 + models[modelId=gpt-6.2-sol-xhigh].extras` |
@@ -1073,7 +1073,7 @@ Route evidence as of 2026-11-26. Full allocation regimes, workloads and notes ar
 
 ### Plan amounts and their lineage
 
-Each routed row's amount with what it measures, how it was derived and which objects it comes from (E166, E168); API-fallback rows have none.
+Each routed row's amount with what it measures, how it was derived and which objects it comes from (E166, E168); a configuration without an eligible route has no Plan row and none (O224).
 
 | Configuration | Amount (USD per fee period) | Measures | Derivation | Workload | Cash object | Measurement object |
 |---|---:|---|---|---|---|---|
@@ -1088,7 +1088,7 @@ Each routed row's amount with what it measures, how it was derived and which obj
 
 ## Evidence bundle
 
-Bundle hash `9f5cba388ced9fa95499ca3dcac7b1ef2a0533070d1eeb9fa6bc4642a6ced14e`: every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages.
+Bundle hash `a7b6cec4e2fdd27e7c43d072e2ec428a7d346371e5b760b490033ca2cfd0e021`: every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages.
 
 | Key | Artifact | SHA-256 | Captured | Extractor |
 |---|---|---|---|---|
@@ -1102,7 +1102,7 @@ Bundle hash `9f5cba388ced9fa95499ca3dcac7b1ef2a0533070d1eeb9fa6bc4642a6ced14e`: 
 | frontierCapture | `data/aa_frontier_capture.json` | `69a062faea329e408166def17d8de4e2404f621a33c100f1d5e889b18935a705` | 2026-11-26T02:18:20Z | browser capture of AA's Intelligence Index vs cost chart from public tooltips (frontier membership, E195; unevaluated cheaper siblings, E201) |
 | roster | `data/aa_mapping.json` | `bbdddb3a6775ccd470c6cceb9c4eceab0f6a6779ca79c58cb95665fbc5f2d8e7` | 2026-11-26T02:18:20Z | editorial roster: every configuration AA plots on its rendered frontier or within 3 Index points of it (O51) |
 | bugHuntScoreboard | `data/bug_hunt_scoreboard.json` | `e319bcaf9437ee330bea87d378d358698737097e7849aae129257aa0f42c8737` | 2026-11-26T03:03:40Z | the owner's combined scoreboard at the pinned commit (O31 roster check) |
-| planRoutes | `data/plan_cost_routes.json` | `4ff65f45954852f98dca0afd24b9dfd99e0ee951b52f3b3eec88a3fd5d4d142b` | 2026-12-02 | editorial Plan evidence registry |
+| planRoutes | `data/plan_cost_routes.json` | `be74497f97e8523da2f46a4925ad434d49d214d285ec32c584cf4ada7417f5d9` | 2026-12-02 | editorial Plan evidence registry |
 | priceRecords | `data/price_records.json` | `0c32e22ffec53a7ad9939927c8016a975c74e8b05d9ee05fe29f920cd1007ae5` | 2026-11-26T13:45:00Z | editorial E141 price-record registry (superseded and promotional tariffs) |
 | leafEvidence | `data/leaf_evidence.json` | `634150d417abddc730c879ef23fe06a47227752dada50d8cae9baccbd78e44f6` | 2026-11-26 | editorial supplementary leaf evidence and the exhaustive-search log (O36) |
 | cognitionFrontierCode | `data/cognition_frontiercode.json` | `b1901aef26f065b3df1eb95508c13f45e87b003f33f46dda9c11526534d2b5a8` | 2026-11-26 | Cognition's FrontierCode leaderboard data (https://cognition.com/data/frontiercode-leaderboard/data.json), captured unchanged (O37) |
@@ -1112,9 +1112,9 @@ Bundle hash `9f5cba388ced9fa95499ca3dcac7b1ef2a0533070d1eeb9fa6bc4642a6ced14e`: 
 | fallbackPrices | `data/fallback_prices.json` | `3ab915c9d8ad8a357d7dbcc326dd39a2af64e89b5ef312477d68ea3f3cf50ea9` | 2026-11-01T11:59:15Z | editorial capture of the list API prices of AA's named fallback models (O158 sensitivity only) |
 | sourceRereads | `data/source_rereads.json` | `c982efc6c6080bd7b224d5b0e4dd7c92efbd0f6bad9f3630799273b096b4ab95` | 2026-11-26 | editorial record of the O68 re-reads, each 'unchanged' result verified against the re-read file |
 | aaFootnotes | `data/aa/aa_footnote_register.json` | `ccc742e1cca305fa88b80b48d7f46e89392cee8225353f8daa88ec5e174d59a4` | 2026-11-26T02:18:20Z | editorial register of every AA note the captures record (the chart's footnotes, and from O103 the model pages, Coding Agent Index and cost charts), by exact text, each classified once (O100, O103) |
-| anchors | `data/v3_frozen.json` | `5d8ab4e64b7eb6ce4de92e12b8564194b6d528458e5bb77bbcc3e046db5805c6` | 2026-11-26 | valuerank.value_v3 freeze |
-| anchors:aicd | `data/v3_frozen_aicd.json` | `417738a3460ac0cb88b98f8089331e3420e5f7baf9e64a81f33e07651ca4469c` | 2026-11-26 | valuerank.value_v3 freeze |
-| anchors:common | `data/v3_frozen_common.json` | `4b1632c02251547a7a62e51d58c99eb8703f543c6b9be58502ccb11a56775975` | 2026-11-26 | valuerank.value_v3 freeze |
+| anchors | `data/v3_frozen.json` | `12841b1b110bab0ee544f02459f565ccc5ac94cf8af83242c01ecd741d4c24c4` | 2026-11-26 | valuerank.value_v3 freeze |
+| anchors:aicd | `data/v3_frozen_aicd.json` | `2382669d816f09124401dbaf9714aea99ac23ba971080eab14a1bb1ee86fdf3a` | 2026-11-26 | valuerank.value_v3 freeze |
+| anchors:common | `data/v3_frozen_common.json` | `300a6e4301a8d9001c898863b15b0ce8eb268e73101cb46546b3a4ce9bfc6a57` | 2026-11-26 | valuerank.value_v3 freeze |
 
 
 ## AA intelligence and total-cost comparison

@@ -4,10 +4,10 @@
     "label": "Common-leaf ranking (diagnostic)",
     "href": "/rankings/common-leaves/"
   },
-  "version": "v3.5.0",
-  "publishDate": "December 2, 2026",
+  "version": "v3.6.0",
+  "publishDate": "December 3, 2026",
   "observedAt": "2026-11-26T14:00:00Z",
-  "methodologyVersion": "3.5.0",
+  "methodologyVersion": "3.6.0",
   "basketVersion": "SDLC basket v1",
   "bases": {
     "api": {
@@ -22,7 +22,7 @@
       "label": "Plan ranking",
       "costLabel": "Plan cost",
       "costUnit": "USD per basket run",
-      "description": "The basket's API cost divided by a subscription route's Value Multiple at full utilisation, one row per configuration and plan (O48); API cost when no route is admitted.",
+      "description": "The basket's API cost divided by a subscription route's Value Multiple at full utilisation, one row per configuration, on its most favorable plan (O48, O219); a configuration with no eligible route is not ranked on this basis (O224).",
       "pickLabel": "Best on a subscription",
       "pickPhrase": "on a subscription"
     }
@@ -322,7 +322,7 @@
       "cost": {
         "apiUsd": 376.6791553650894,
         "planUsd": 34.96835827748695,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.2-sol-medium-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -449,7 +449,7 @@
       "cost": {
         "apiUsd": 484.8461404075612,
         "planUsd": 45.00985336126636,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.2-sol-high-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -576,7 +576,7 @@
       "cost": {
         "apiUsd": 788.3446489345478,
         "planUsd": 73.18461278634865,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.2-sol-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -705,7 +705,7 @@
       "cost": {
         "apiUsd": 555.0905560635667,
         "planUsd": 51.5308722673196,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.2-sol-xhigh-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -832,7 +832,7 @@
       "cost": {
         "apiUsd": 1768.7919206227386,
         "planUsd": 164.2027404959839,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.2-astra-high-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -961,7 +961,7 @@
       "cost": {
         "apiUsd": 2085.107456220534,
         "planUsd": 193.56734647424193,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.2-astra-xhigh-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -1090,7 +1090,7 @@
       "cost": {
         "apiUsd": 617.2043334069097,
         "planUsd": 57.2970974198765,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.1-sol-xhigh-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · same-model measurement, another effort (O88, O90)",
@@ -1221,7 +1221,7 @@
       "cost": {
         "apiUsd": 1385.559975207443,
         "planUsd": 128.62606528104743,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.2-astra-medium-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -1348,7 +1348,7 @@
       "cost": {
         "apiUsd": 950.68180227189,
         "planUsd": 88.25490180763924,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt61sol-semianalysis",
           "planLabel": "ChatGPT Pro 500 $500 · GPT-6.1 Sol",
@@ -1478,7 +1478,7 @@
       "cost": {
         "apiUsd": 688.2678341354039,
         "planUsd": 63.894154672800205,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.1-terra-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -1605,7 +1605,7 @@
       "cost": {
         "apiUsd": 509.6484719267551,
         "planUsd": 47.31233493564381,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.1-sol-high-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · same-model measurement, another effort (O88, O90)",
@@ -1736,7 +1736,7 @@
       "cost": {
         "apiUsd": 3055.7388997811263,
         "planUsd": 283.6742387468554,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.2-astra-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -1863,7 +1863,7 @@
       "cost": {
         "apiUsd": 216.877518411701,
         "planUsd": 20.133449536919883,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.2-sol-low-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -1992,7 +1992,7 @@
       "cost": {
         "apiUsd": 6545.301907403579,
         "planUsd": 114.32841759656907,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-max5x-claude-fable-5-2-high-common-opus55-assumption",
           "planLabel": "Claude Max 5x $100 · common Claude assumption",
@@ -2118,7 +2118,7 @@
       "cost": {
         "apiUsd": 360.71064938634055,
         "planUsd": 33.48594962739886,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.1-sol-medium-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · same-model measurement, another effort (O88, O90)",
@@ -2251,7 +2251,7 @@
       "cost": {
         "apiUsd": 4214.225428780345,
         "planUsd": 71.54881882479364,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-pro-claude-opus-5-5-xhigh-common-opus55-assumption",
           "planLabel": "Claude Pro $20 · same-model measurement, another effort (O88, O90)",
@@ -2381,7 +2381,7 @@
       "cost": {
         "apiUsd": 2480.1275531297215,
         "planUsd": 42.10742874583568,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-pro-claude-opus-5-5-high-common-opus55-assumption",
           "planLabel": "Claude Pro $20 · same-model measurement, another effort (O88, O90)",
@@ -2511,7 +2511,7 @@
       "cost": {
         "apiUsd": 6644.38086168003,
         "planUsd": 112.80782447674075,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-pro-claude-sonnet-5-5-common-opus55-assumption",
           "planLabel": "Claude Pro $20 · common Claude assumption",
@@ -2639,7 +2639,7 @@
       "cost": {
         "apiUsd": 10674.123268420837,
         "planUsd": 186.44756800735087,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-max5x-claude-fable-5-2-xhigh-common-opus55-assumption",
           "planLabel": "Claude Max 5x $100 · common Claude assumption",
@@ -2765,7 +2765,7 @@
       "cost": {
         "apiUsd": 7048.371103550178,
         "planUsd": 119.66674199575854,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-pro-opus55-semianalysis",
           "planLabel": "Claude Pro $20 · Opus 5.5",
@@ -2894,7 +2894,7 @@
       "cost": {
         "apiUsd": 236.92003656268736,
         "planUsd": 21.99406206486143,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.1-terra-high-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -3021,7 +3021,7 @@
       "cost": {
         "apiUsd": 330.42122570274984,
         "planUsd": 30.67408333668305,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.1-terra-xhigh-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -3150,7 +3150,7 @@
       "cost": {
         "apiUsd": 19550.041512272903,
         "planUsd": 341.48544126240876,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-max5x-claude-fable-5-2-common-opus55-assumption",
           "planLabel": "Claude Max 5x $100 · common Claude assumption",
@@ -3201,7 +3201,7 @@
         ],
         "plan": [
           23,
-          31
+          30
         ]
       },
       "bandExcludesTransfer": true
@@ -3278,7 +3278,7 @@
       "cost": {
         "apiUsd": 3186.48452284256,
         "planUsd": 219.98512411753956,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro200-gpt-6-astra-xhigh-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 200 $200 · same-model measurement, another effort (O88, O90)",
@@ -3333,7 +3333,7 @@
         ],
         "plan": [
           23,
-          31
+          30
         ]
       },
       "bandExcludesTransfer": false
@@ -3408,7 +3408,7 @@
       "cost": {
         "apiUsd": 174.91112841117481,
         "planUsd": 16.23757226245589,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.1-terra-medium-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -3460,7 +3460,7 @@
         ],
         "plan": [
           23,
-          31
+          30
         ]
       },
       "bandExcludesTransfer": true
@@ -3537,7 +3537,7 @@
       "cost": {
         "apiUsd": 164.0139821886185,
         "planUsd": 2.7846176942040497,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-pro-claude-haiku-5-5-common-opus55-assumption",
           "planLabel": "Claude Pro $20 · common Claude assumption",
@@ -3590,7 +3590,7 @@
         ],
         "plan": [
           23,
-          31
+          30
         ]
       },
       "bandExcludesTransfer": true
@@ -3665,7 +3665,7 @@
       "cost": {
         "apiUsd": 4767.904669232116,
         "planUsd": 329.1615235921378,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro200-gpt6astra-semianalysis",
           "planLabel": "ChatGPT Pro 200 $200 · GPT-6 Astra",
@@ -3719,7 +3719,7 @@
         ],
         "plan": [
           23,
-          31
+          30
         ]
       },
       "bandExcludesTransfer": false
@@ -3794,7 +3794,7 @@
       "cost": {
         "apiUsd": 223.06427722070973,
         "planUsd": 20.707786596798154,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.1-sol-low-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · same-model measurement, another effort (O88, O90)",
@@ -3850,7 +3850,7 @@
         ],
         "plan": [
           23,
-          31
+          30
         ]
       },
       "bandExcludesTransfer": false
@@ -3925,7 +3925,7 @@
       "cost": {
         "apiUsd": 2834.1008457247967,
         "planUsd": 195.65763518983755,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro200-gpt-6-astra-high-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 200 $200 · same-model measurement, another effort (O88, O90)",
@@ -3980,124 +3980,7 @@
         ],
         "plan": [
           23,
-          31
-        ]
-      },
-      "bandExcludesTransfer": false
-    },
-    {
-      "slug": "gemini-4-neon",
-      "name": "Gemini 4 Neon (xhigh)",
-      "shortName": "Gem 4 Neon (xhigh)",
-      "developer": "Google DeepMind",
-      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-neon",
-      "aaVariant": "xhigh",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 61.5497642907825,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "near",
-      "aaFrontierConfiguration": "Gemini 4 Neon (xhigh)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 12,
-        "plan": 30
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 50.08608950546578,
-        "plan": 46.60660952773299
-      },
-      "quality": 62.14214603697732,
-      "qualityRank": 4,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 44.4105303030303,
-        "terminalBench": 65.1515151515151,
-        "bugHunt": 73.99425287356323,
-        "gdpPdf": 28.000000000000004,
-        "automationBench": 79.33804374911678,
-        "omniscience": 77.38333333333333,
-        "hle": 71.3,
-        "tbScience": 70.0,
-        "critpt": 60.5
-      },
-      "costDims": {
-        "api": 13.917919910931149,
-        "plan": 0.0
-      },
-      "raw": {
-        "frontierCode": 0.444105303030303,
-        "terminalBench": 65.1515151515151,
-        "bugHunt": 103,
-        "gdpPdf": 0.28,
-        "automationBench": 0.7933804374911678,
-        "omniscience": 54.766666666666666,
-        "hle": 0.713,
-        "tbScience": 0.7,
-        "critpt": 0.605
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 4518.996313753299,
-        "planUsd": 4518.996313753299,
-        "fallback": "api",
-        "route": null,
-        "subset": false,
-        "partialComponents": [],
-        "workload": "9c122a3ecb672aae",
-        "planFlags": [
-          "API-cost fallback: no admitted Plan route",
-          "cross-estimand ordering not identified"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": {
-          "withheld": "diagnostic ranking (O121): computed like the leading rankings for comparison, but it earns no interval or scenario label and its gates never hold the release"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 0.0
-        },
-        "plan": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 1.0
-        }
-      },
-      "flags": [],
-      "tier": "Expensive",
-      "band": {
-        "api": [
-          9,
-          15
-        ],
-        "plan": [
-          23,
-          31
+          30
         ]
       },
       "bandExcludesTransfer": false
@@ -4122,7 +4005,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 34,
-        "plan": 31
+        "plan": 30
       },
       "rankWithinWorkload": {
         "api": null,
@@ -4172,7 +4055,7 @@
       "cost": {
         "apiUsd": 112.83624696325522,
         "planUsd": 10.474957943116898,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6-luna-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -4224,7 +4107,7 @@
         ],
         "plan": [
           23,
-          31
+          30
         ]
       },
       "bandExcludesTransfer": true
@@ -4251,7 +4134,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 35,
-        "plan": 32
+        "plan": 31
       },
       "rankWithinWorkload": {
         "api": null,
@@ -4301,7 +4184,7 @@
       "cost": {
         "apiUsd": 104.94518085323462,
         "planUsd": 9.742404460938973,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.1-terra-low-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -4352,128 +4235,11 @@
           35
         ],
         "plan": [
-          32,
-          35
+          31,
+          32
         ]
       },
       "bandExcludesTransfer": true
-    },
-    {
-      "slug": "gemini-4-neon-high",
-      "name": "Gemini 4 Neon (high)",
-      "shortName": "Gem 4 Neon (high)",
-      "developer": "Google DeepMind",
-      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-neon-high",
-      "aaVariant": "high",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 59.8209643895434,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "near",
-      "aaFrontierConfiguration": "Gemini 4 Neon (high)",
-      "aaFrontierIntelligenceGap": 2,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 11,
-        "plan": 33
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 50.32967411245799,
-        "plan": 45.30804988671491
-      },
-      "quality": 60.41073318228655,
-      "qualityRank": 7,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 43.277272727272695,
-        "terminalBench": 63.636363636363605,
-        "bugHunt": 66.30747126436782,
-        "gdpPdf": 33.4,
-        "automationBench": 79.2440904479822,
-        "omniscience": 76.88333333333333,
-        "hle": 68.4,
-        "tbScience": 65.71428571428571,
-        "critpt": 59.0
-      },
-      "costDims": {
-        "api": 20.086496902972307,
-        "plan": 0.0
-      },
-      "raw": {
-        "frontierCode": 0.432772727272727,
-        "terminalBench": 63.636363636363605,
-        "bugHunt": 92.3,
-        "gdpPdf": 0.334,
-        "automationBench": 0.792440904479822,
-        "omniscience": 53.766666666666666,
-        "hle": 0.684,
-        "tbScience": 0.657142857142857,
-        "critpt": 0.59
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 2729.365288133566,
-        "planUsd": 2729.365288133566,
-        "fallback": "api",
-        "route": null,
-        "subset": false,
-        "partialComponents": [],
-        "workload": "9c122a3ecb672aae",
-        "planFlags": [
-          "API-cost fallback: no admitted Plan route",
-          "cross-estimand ordering not identified"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": {
-          "withheld": "diagnostic ranking (O121): computed like the leading rankings for comparison, but it earns no interval or scenario label and its gates never hold the release"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 0.0
-        },
-        "plan": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 1.0
-        }
-      },
-      "flags": [],
-      "tier": "Expensive",
-      "band": {
-        "api": [
-          9,
-          15
-        ],
-        "plan": [
-          32,
-          35
-        ]
-      },
-      "bandExcludesTransfer": false
     },
     {
       "slug": "claude-haiku-5-5-high",
@@ -4495,7 +4261,7 @@
       "aaFrontierFootnote": "Claude Haiku 5.5 has 5x higher pricing on longer-context inputs which are not currently reflected; we are working to include this in cost figures across Artificial Analysis.",
       "rank": {
         "api": 36,
-        "plan": 34
+        "plan": 32
       },
       "rankWithinWorkload": {
         "api": null,
@@ -4545,7 +4311,7 @@
       "cost": {
         "apiUsd": 107.7975806000822,
         "planUsd": 1.8301796366737215,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-pro-claude-haiku-5-5-high-common-opus55-assumption",
           "planLabel": "Claude Pro $20 · common Claude assumption",
@@ -4597,128 +4363,11 @@
           39
         ],
         "plan": [
-          32,
-          35
+          31,
+          32
         ]
       },
       "bandExcludesTransfer": true
-    },
-    {
-      "slug": "gemini-4-carbon",
-      "name": "Gemini 4 Carbon",
-      "shortName": "Gem 4 Carbon",
-      "developer": "Google DeepMind",
-      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-carbon",
-      "aaVariant": "high",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 60.1267489305361,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "near",
-      "aaFrontierConfiguration": "Gemini 4 Carbon (high)",
-      "aaFrontierIntelligenceGap": 2,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 17,
-        "plan": 35
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 46.970554911400725,
-        "plan": 44.210215114346724
-      },
-      "quality": 58.94695348579563,
-      "qualityRank": 9,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 40.560606060606105,
-        "terminalBench": 66.1616161616162,
-        "bugHunt": 59.12356321839081,
-        "gdpPdf": 28.4,
-        "automationBench": 77.81660572624064,
-        "omniscience": 76.75,
-        "hle": 69.1,
-        "tbScience": 64.7619047619048,
-        "critpt": 69.0
-      },
-      "costDims": {
-        "api": 11.041359188216015,
-        "plan": 0.0
-      },
-      "raw": {
-        "frontierCode": 0.405606060606061,
-        "terminalBench": 66.1616161616162,
-        "bugHunt": 82.3,
-        "gdpPdf": 0.284,
-        "automationBench": 0.7781660572624064,
-        "omniscience": 53.5,
-        "hle": 0.691,
-        "tbScience": 0.647619047619048,
-        "critpt": 0.69
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 5716.86521089418,
-        "planUsd": 5716.86521089418,
-        "fallback": "api",
-        "route": null,
-        "subset": false,
-        "partialComponents": [],
-        "workload": "9c122a3ecb672aae",
-        "planFlags": [
-          "API-cost fallback: no admitted Plan route",
-          "cross-estimand ordering not identified"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": {
-          "withheld": "diagnostic ranking (O121): computed like the leading rankings for comparison, but it earns no interval or scenario label and its gates never hold the release"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 0.0
-        },
-        "plan": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 0.0
-        }
-      },
-      "flags": [],
-      "tier": "Expensive",
-      "band": {
-        "api": [
-          16,
-          25
-        ],
-        "plan": [
-          32,
-          35
-        ]
-      },
-      "bandExcludesTransfer": false
     },
     {
       "slug": "gpt-6-luna-xhigh",
@@ -4740,7 +4389,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 37,
-        "plan": 36
+        "plan": 33
       },
       "rankWithinWorkload": {
         "api": null,
@@ -4790,7 +4439,7 @@
       "cost": {
         "apiUsd": 76.37626014369526,
         "planUsd": 7.090258089834316,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6-luna-xhigh-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -4841,8 +4490,8 @@
           39
         ],
         "plan": [
-          36,
-          39
+          33,
+          35
         ]
       },
       "bandExcludesTransfer": true
@@ -4867,7 +4516,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 38,
-        "plan": 37
+        "plan": 34
       },
       "rankWithinWorkload": {
         "api": null,
@@ -4917,7 +4566,7 @@
       "cost": {
         "apiUsd": 56.84404666658542,
         "planUsd": 5.277018814202137,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6-luna-high-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -4968,8 +4617,8 @@
           39
         ],
         "plan": [
-          36,
-          39
+          33,
+          35
         ]
       },
       "bandExcludesTransfer": true
@@ -4994,7 +4643,7 @@
       "aaFrontierFootnote": "Claude Haiku 5.5 has 5x higher pricing on longer-context inputs which are not currently reflected; we are working to include this in cost figures across Artificial Analysis.",
       "rank": {
         "api": 39,
-        "plan": 38
+        "plan": 35
       },
       "rankWithinWorkload": {
         "api": null,
@@ -5044,7 +4693,7 @@
       "cost": {
         "apiUsd": 66.7894574896352,
         "planUsd": 1.1339466466831103,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-pro-claude-haiku-5-5-medium-common-opus55-assumption",
           "planLabel": "Claude Pro $20 · common Claude assumption",
@@ -5096,128 +4745,11 @@
           39
         ],
         "plan": [
-          36,
-          39
+          33,
+          35
         ]
       },
       "bandExcludesTransfer": true
-    },
-    {
-      "slug": "gemini-4-neon-medium",
-      "name": "Gemini 4 Neon (medium)",
-      "shortName": "Gem 4 Neon (medium)",
-      "developer": "Google DeepMind",
-      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-neon-medium",
-      "aaVariant": "medium",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 54.91279955124,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "near",
-      "aaFrontierConfiguration": "Gemini 4 Neon (medium)",
-      "aaFrontierIntelligenceGap": 2,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 16,
-        "plan": 39
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 47.21969784138081,
-        "plan": 40.34117781332004
-      },
-      "quality": 53.78823708442672,
-      "qualityRank": 21,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 36.9268434343434,
-        "terminalBench": 55.050505050505,
-        "bugHunt": 49.56896551724138,
-        "gdpPdf": 32.800000000000004,
-        "automationBench": 77.80512672067628,
-        "omniscience": 75.55,
-        "hle": 63.6,
-        "tbScience": 54.7619047619048,
-        "critpt": 61.5
-      },
-      "costDims": {
-        "api": 27.514080112243068,
-        "plan": 0.0
-      },
-      "raw": {
-        "frontierCode": 0.369268434343434,
-        "terminalBench": 55.050505050505,
-        "bugHunt": 69.0,
-        "gdpPdf": 0.328,
-        "automationBench": 0.7780512672067629,
-        "omniscience": 51.1,
-        "hle": 0.636,
-        "tbScience": 0.547619047619048,
-        "critpt": 0.615
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 1487.2619569008632,
-        "planUsd": 1487.2619569008632,
-        "fallback": "api",
-        "route": null,
-        "subset": false,
-        "partialComponents": [],
-        "workload": "9c122a3ecb672aae",
-        "planFlags": [
-          "API-cost fallback: no admitted Plan route",
-          "cross-estimand ordering not identified"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": {
-          "withheld": "diagnostic ranking (O121): computed like the leading rankings for comparison, but it earns no interval or scenario label and its gates never hold the release"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 0.0
-        },
-        "plan": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 0.0
-        }
-      },
-      "flags": [],
-      "tier": "Expensive",
-      "band": {
-        "api": [
-          16,
-          25
-        ],
-        "plan": [
-          36,
-          39
-        ]
-      },
-      "bandExcludesTransfer": false
     },
     {
       "slug": "gpt-6-luna-medium",
@@ -5239,7 +4771,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 40,
-        "plan": 40
+        "plan": 36
       },
       "rankWithinWorkload": {
         "api": null,
@@ -5289,7 +4821,7 @@
       "cost": {
         "apiUsd": 36.523148430601616,
         "planUsd": 3.3905633522652816,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6-luna-medium-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -5340,8 +4872,8 @@
           42
         ],
         "plan": [
-          40,
-          41
+          36,
+          37
         ]
       },
       "bandExcludesTransfer": true
@@ -5368,7 +4900,7 @@
       "aaFrontierFootnote": "Claude Haiku 5.5 has 5x higher pricing on longer-context inputs which are not currently reflected; we are working to include this in cost figures across Artificial Analysis.",
       "rank": {
         "api": 41,
-        "plan": 41
+        "plan": 37
       },
       "rankWithinWorkload": {
         "api": null,
@@ -5418,7 +4950,7 @@
       "cost": {
         "apiUsd": 36.78961556316905,
         "planUsd": 0.6246114696633116,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-pro-claude-haiku-5-5-low-common-opus55-assumption",
           "planLabel": "Claude Pro $20 · common Claude assumption",
@@ -5470,8 +5002,8 @@
           42
         ],
         "plan": [
-          40,
-          41
+          36,
+          37
         ]
       },
       "bandExcludesTransfer": true
@@ -5498,7 +5030,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 42,
-        "plan": 42
+        "plan": 38
       },
       "rankWithinWorkload": {
         "api": null,
@@ -5548,7 +5080,7 @@
       "cost": {
         "apiUsd": 7.947237521762254,
         "planUsd": 0.7377680580915572,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6-luna-low-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -5599,11 +5131,439 @@
           42
         ],
         "plan": [
-          42,
-          42
+          38,
+          38
         ]
       },
       "bandExcludesTransfer": true
+    },
+    {
+      "slug": "gemini-4-neon-high",
+      "name": "Gemini 4 Neon (high)",
+      "shortName": "Gem 4 Neon (high)",
+      "developer": "Google DeepMind",
+      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-neon-high",
+      "aaVariant": "high",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 59.8209643895434,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "near",
+      "aaFrontierConfiguration": "Gemini 4 Neon (high)",
+      "aaFrontierIntelligenceGap": 2,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 11,
+        "plan": null
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 50.32967411245799,
+        "plan": null
+      },
+      "quality": 60.41073318228655,
+      "qualityRank": 7,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 43.277272727272695,
+        "terminalBench": 63.636363636363605,
+        "bugHunt": 66.30747126436782,
+        "gdpPdf": 33.4,
+        "automationBench": 79.2440904479822,
+        "omniscience": 76.88333333333333,
+        "hle": 68.4,
+        "tbScience": 65.71428571428571,
+        "critpt": 59.0
+      },
+      "costDims": {
+        "api": 20.086496902972307,
+        "plan": null
+      },
+      "raw": {
+        "frontierCode": 0.432772727272727,
+        "terminalBench": 63.636363636363605,
+        "bugHunt": 92.3,
+        "gdpPdf": 0.334,
+        "automationBench": 0.792440904479822,
+        "omniscience": 53.766666666666666,
+        "hle": 0.684,
+        "tbScience": 0.657142857142857,
+        "critpt": 0.59
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 2729.365288133566,
+        "planUsd": null,
+        "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
+        "route": null,
+        "subset": false,
+        "partialComponents": [],
+        "workload": "9c122a3ecb672aae",
+        "planFlags": []
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": false,
+        "plan": false
+      },
+      "frontierStatus": {
+        "api": {
+          "withheld": "diagnostic ranking (O121): computed like the leading rankings for comparison, but it earns no interval or scenario label and its gates never hold the release"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": null,
+      "band": {
+        "api": [
+          9,
+          15
+        ],
+        "plan": null
+      },
+      "bandExcludesTransfer": false
+    },
+    {
+      "slug": "gemini-4-neon",
+      "name": "Gemini 4 Neon (xhigh)",
+      "shortName": "Gem 4 Neon (xhigh)",
+      "developer": "Google DeepMind",
+      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-neon",
+      "aaVariant": "xhigh",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 61.5497642907825,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "near",
+      "aaFrontierConfiguration": "Gemini 4 Neon (xhigh)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 12,
+        "plan": null
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 50.08608950546578,
+        "plan": null
+      },
+      "quality": 62.14214603697732,
+      "qualityRank": 4,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 44.4105303030303,
+        "terminalBench": 65.1515151515151,
+        "bugHunt": 73.99425287356323,
+        "gdpPdf": 28.000000000000004,
+        "automationBench": 79.33804374911678,
+        "omniscience": 77.38333333333333,
+        "hle": 71.3,
+        "tbScience": 70.0,
+        "critpt": 60.5
+      },
+      "costDims": {
+        "api": 13.917919910931149,
+        "plan": null
+      },
+      "raw": {
+        "frontierCode": 0.444105303030303,
+        "terminalBench": 65.1515151515151,
+        "bugHunt": 103,
+        "gdpPdf": 0.28,
+        "automationBench": 0.7933804374911678,
+        "omniscience": 54.766666666666666,
+        "hle": 0.713,
+        "tbScience": 0.7,
+        "critpt": 0.605
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 4518.996313753299,
+        "planUsd": null,
+        "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
+        "route": null,
+        "subset": false,
+        "partialComponents": [],
+        "workload": "9c122a3ecb672aae",
+        "planFlags": []
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": false,
+        "plan": false
+      },
+      "frontierStatus": {
+        "api": {
+          "withheld": "diagnostic ranking (O121): computed like the leading rankings for comparison, but it earns no interval or scenario label and its gates never hold the release"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": null,
+      "band": {
+        "api": [
+          9,
+          15
+        ],
+        "plan": null
+      },
+      "bandExcludesTransfer": false
+    },
+    {
+      "slug": "gemini-4-neon-medium",
+      "name": "Gemini 4 Neon (medium)",
+      "shortName": "Gem 4 Neon (medium)",
+      "developer": "Google DeepMind",
+      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-neon-medium",
+      "aaVariant": "medium",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 54.91279955124,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "near",
+      "aaFrontierConfiguration": "Gemini 4 Neon (medium)",
+      "aaFrontierIntelligenceGap": 2,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 16,
+        "plan": null
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 47.21969784138081,
+        "plan": null
+      },
+      "quality": 53.78823708442672,
+      "qualityRank": 21,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 36.9268434343434,
+        "terminalBench": 55.050505050505,
+        "bugHunt": 49.56896551724138,
+        "gdpPdf": 32.800000000000004,
+        "automationBench": 77.80512672067628,
+        "omniscience": 75.55,
+        "hle": 63.6,
+        "tbScience": 54.7619047619048,
+        "critpt": 61.5
+      },
+      "costDims": {
+        "api": 27.514080112243068,
+        "plan": null
+      },
+      "raw": {
+        "frontierCode": 0.369268434343434,
+        "terminalBench": 55.050505050505,
+        "bugHunt": 69.0,
+        "gdpPdf": 0.328,
+        "automationBench": 0.7780512672067629,
+        "omniscience": 51.1,
+        "hle": 0.636,
+        "tbScience": 0.547619047619048,
+        "critpt": 0.615
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 1487.2619569008632,
+        "planUsd": null,
+        "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
+        "route": null,
+        "subset": false,
+        "partialComponents": [],
+        "workload": "9c122a3ecb672aae",
+        "planFlags": []
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": false,
+        "plan": false
+      },
+      "frontierStatus": {
+        "api": {
+          "withheld": "diagnostic ranking (O121): computed like the leading rankings for comparison, but it earns no interval or scenario label and its gates never hold the release"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": null,
+      "band": {
+        "api": [
+          16,
+          25
+        ],
+        "plan": null
+      },
+      "bandExcludesTransfer": false
+    },
+    {
+      "slug": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "shortName": "Gem 4 Carbon",
+      "developer": "Google DeepMind",
+      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-carbon",
+      "aaVariant": "high",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 60.1267489305361,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "near",
+      "aaFrontierConfiguration": "Gemini 4 Carbon (high)",
+      "aaFrontierIntelligenceGap": 2,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 17,
+        "plan": null
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 46.970554911400725,
+        "plan": null
+      },
+      "quality": 58.94695348579563,
+      "qualityRank": 9,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 40.560606060606105,
+        "terminalBench": 66.1616161616162,
+        "bugHunt": 59.12356321839081,
+        "gdpPdf": 28.4,
+        "automationBench": 77.81660572624064,
+        "omniscience": 76.75,
+        "hle": 69.1,
+        "tbScience": 64.7619047619048,
+        "critpt": 69.0
+      },
+      "costDims": {
+        "api": 11.041359188216015,
+        "plan": null
+      },
+      "raw": {
+        "frontierCode": 0.405606060606061,
+        "terminalBench": 66.1616161616162,
+        "bugHunt": 82.3,
+        "gdpPdf": 0.284,
+        "automationBench": 0.7781660572624064,
+        "omniscience": 53.5,
+        "hle": 0.691,
+        "tbScience": 0.647619047619048,
+        "critpt": 0.69
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 5716.86521089418,
+        "planUsd": null,
+        "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
+        "route": null,
+        "subset": false,
+        "partialComponents": [],
+        "workload": "9c122a3ecb672aae",
+        "planFlags": []
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": false,
+        "plan": false
+      },
+      "frontierStatus": {
+        "api": {
+          "withheld": "diagnostic ranking (O121): computed like the leading rankings for comparison, but it earns no interval or scenario label and its gates never hold the release"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": null,
+      "band": {
+        "api": [
+          16,
+          25
+        ],
+        "plan": null
+      },
+      "bandExcludesTransfer": false
     },
     {
       "slug": "mimo-v2-6-flash",
@@ -5682,7 +5642,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -5787,7 +5747,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -5892,7 +5852,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -5992,7 +5952,7 @@
       "cost": {
         "apiUsd": 376.6791553650894,
         "planUsd": 34.96835827748695,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.2-sol-medium-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -6126,7 +6086,7 @@
       "cost": {
         "apiUsd": 484.8461404075612,
         "planUsd": 45.00985336126636,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.2-sol-high-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -6260,7 +6220,7 @@
       "cost": {
         "apiUsd": 788.3446489345478,
         "planUsd": 73.18461278634865,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.2-sol-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -6396,7 +6356,7 @@
       "cost": {
         "apiUsd": 555.0905560635667,
         "planUsd": 51.5308722673196,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.2-sol-xhigh-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -6530,7 +6490,7 @@
       "cost": {
         "apiUsd": 1768.7919206227386,
         "planUsd": 164.2027404959839,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.2-astra-high-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -6666,7 +6626,7 @@
       "cost": {
         "apiUsd": 2085.107456220534,
         "planUsd": 193.56734647424193,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.2-astra-xhigh-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -6802,7 +6762,7 @@
       "cost": {
         "apiUsd": 617.2043334069097,
         "planUsd": 57.2970974198765,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.1-sol-xhigh-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · same-model measurement, another effort (O88, O90)",
@@ -6940,7 +6900,7 @@
       "cost": {
         "apiUsd": 1385.559975207443,
         "planUsd": 128.62606528104743,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.2-astra-medium-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -7074,7 +7034,7 @@
       "cost": {
         "apiUsd": 950.68180227189,
         "planUsd": 88.25490180763924,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt61sol-semianalysis",
           "planLabel": "ChatGPT Pro 500 $500 · GPT-6.1 Sol",
@@ -7211,7 +7171,7 @@
       "cost": {
         "apiUsd": 688.2678341354039,
         "planUsd": 63.894154672800205,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.1-terra-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -7345,7 +7305,7 @@
       "cost": {
         "apiUsd": 509.6484719267551,
         "planUsd": 47.31233493564381,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.1-sol-high-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · same-model measurement, another effort (O88, O90)",
@@ -7483,7 +7443,7 @@
       "cost": {
         "apiUsd": 3055.7388997811263,
         "planUsd": 283.6742387468554,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.2-astra-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -7617,7 +7577,7 @@
       "cost": {
         "apiUsd": 216.877518411701,
         "planUsd": 20.133449536919883,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.2-sol-low-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -7753,7 +7713,7 @@
       "cost": {
         "apiUsd": 6545.301907403579,
         "planUsd": 114.32841759656907,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-max5x-claude-fable-5-2-high-common-opus55-assumption",
           "planLabel": "Claude Max 5x $100 · common Claude assumption",
@@ -7886,7 +7846,7 @@
       "cost": {
         "apiUsd": 360.71064938634055,
         "planUsd": 33.48594962739886,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.1-sol-medium-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · same-model measurement, another effort (O88, O90)",
@@ -8026,7 +7986,7 @@
       "cost": {
         "apiUsd": 4214.225428780345,
         "planUsd": 71.54881882479364,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-pro-claude-opus-5-5-xhigh-common-opus55-assumption",
           "planLabel": "Claude Pro $20 · same-model measurement, another effort (O88, O90)",
@@ -8163,7 +8123,7 @@
       "cost": {
         "apiUsd": 2480.1275531297215,
         "planUsd": 42.10742874583568,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-pro-claude-opus-5-5-high-common-opus55-assumption",
           "planLabel": "Claude Pro $20 · same-model measurement, another effort (O88, O90)",
@@ -8300,7 +8260,7 @@
       "cost": {
         "apiUsd": 6644.38086168003,
         "planUsd": 112.80782447674075,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-pro-claude-sonnet-5-5-common-opus55-assumption",
           "planLabel": "Claude Pro $20 · common Claude assumption",
@@ -8435,7 +8395,7 @@
       "cost": {
         "apiUsd": 10674.123268420837,
         "planUsd": 186.44756800735087,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-max5x-claude-fable-5-2-xhigh-common-opus55-assumption",
           "planLabel": "Claude Max 5x $100 · common Claude assumption",
@@ -8568,7 +8528,7 @@
       "cost": {
         "apiUsd": 7048.371103550178,
         "planUsd": 119.66674199575854,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-pro-opus55-semianalysis",
           "planLabel": "Claude Pro $20 · Opus 5.5",
@@ -8704,7 +8664,7 @@
       "cost": {
         "apiUsd": 236.92003656268736,
         "planUsd": 21.99406206486143,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.1-terra-high-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -8838,7 +8798,7 @@
       "cost": {
         "apiUsd": 330.42122570274984,
         "planUsd": 30.67408333668305,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.1-terra-xhigh-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -8974,7 +8934,7 @@
       "cost": {
         "apiUsd": 19550.041512272903,
         "planUsd": 341.48544126240876,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-max5x-claude-fable-5-2-common-opus55-assumption",
           "planLabel": "Claude Max 5x $100 · common Claude assumption",
@@ -9025,7 +8985,7 @@
         ],
         "plan": [
           23,
-          31
+          30
         ]
       },
       "bandExcludesTransfer": true,
@@ -9109,7 +9069,7 @@
       "cost": {
         "apiUsd": 3186.48452284256,
         "planUsd": 219.98512411753956,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro200-gpt-6-astra-xhigh-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 200 $200 · same-model measurement, another effort (O88, O90)",
@@ -9164,7 +9124,7 @@
         ],
         "plan": [
           23,
-          31
+          30
         ]
       },
       "bandExcludesTransfer": false,
@@ -9246,7 +9206,7 @@
       "cost": {
         "apiUsd": 174.91112841117481,
         "planUsd": 16.23757226245589,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.1-terra-medium-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -9298,7 +9258,7 @@
         ],
         "plan": [
           23,
-          31
+          30
         ]
       },
       "bandExcludesTransfer": true,
@@ -9382,7 +9342,7 @@
       "cost": {
         "apiUsd": 164.0139821886185,
         "planUsd": 2.7846176942040497,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-pro-claude-haiku-5-5-common-opus55-assumption",
           "planLabel": "Claude Pro $20 · common Claude assumption",
@@ -9435,7 +9395,7 @@
         ],
         "plan": [
           23,
-          31
+          30
         ]
       },
       "bandExcludesTransfer": true,
@@ -9517,7 +9477,7 @@
       "cost": {
         "apiUsd": 4767.904669232116,
         "planUsd": 329.1615235921378,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro200-gpt6astra-semianalysis",
           "planLabel": "ChatGPT Pro 200 $200 · GPT-6 Astra",
@@ -9571,7 +9531,7 @@
         ],
         "plan": [
           23,
-          31
+          30
         ]
       },
       "bandExcludesTransfer": false,
@@ -9653,7 +9613,7 @@
       "cost": {
         "apiUsd": 223.06427722070973,
         "planUsd": 20.707786596798154,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.1-sol-low-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · same-model measurement, another effort (O88, O90)",
@@ -9709,7 +9669,7 @@
         ],
         "plan": [
           23,
-          31
+          30
         ]
       },
       "bandExcludesTransfer": false,
@@ -9791,7 +9751,7 @@
       "cost": {
         "apiUsd": 2834.1008457247967,
         "planUsd": 195.65763518983755,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro200-gpt-6-astra-high-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 200 $200 · same-model measurement, another effort (O88, O90)",
@@ -9846,7 +9806,7 @@
         ],
         "plan": [
           23,
-          31
+          30
         ]
       },
       "bandExcludesTransfer": false,
@@ -9855,130 +9815,6 @@
         "plan": "ChatGPT Pro 200",
         "routeId": "chatgpt-pro200-gpt-6-astra-high-common-gpt-assumption",
         "multiple": 14.485,
-        "representative": true
-      }
-    },
-    {
-      "slug": "gemini-4-neon",
-      "name": "Gemini 4 Neon (xhigh) · API-cost fallback",
-      "shortName": "Gem 4 Neon (xhigh)",
-      "developer": "Google DeepMind",
-      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-neon",
-      "aaVariant": "xhigh",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 61.5497642907825,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "near",
-      "aaFrontierConfiguration": "Gemini 4 Neon (xhigh)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 12,
-        "plan": 30
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 50.08608950546578,
-        "plan": 46.60660952773299
-      },
-      "quality": 62.14214603697732,
-      "qualityRank": 4,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 44.4105303030303,
-        "terminalBench": 65.1515151515151,
-        "bugHunt": 73.99425287356323,
-        "gdpPdf": 28.000000000000004,
-        "automationBench": 79.33804374911678,
-        "omniscience": 77.38333333333333,
-        "hle": 71.3,
-        "tbScience": 70.0,
-        "critpt": 60.5
-      },
-      "costDims": {
-        "api": 13.917919910931149,
-        "plan": 0.0
-      },
-      "raw": {
-        "frontierCode": 0.444105303030303,
-        "terminalBench": 65.1515151515151,
-        "bugHunt": 103,
-        "gdpPdf": 0.28,
-        "automationBench": 0.7933804374911678,
-        "omniscience": 54.766666666666666,
-        "hle": 0.713,
-        "tbScience": 0.7,
-        "critpt": 0.605
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 4518.996313753299,
-        "planUsd": 4518.996313753299,
-        "fallback": "api",
-        "route": null,
-        "subset": false,
-        "partialComponents": [],
-        "workload": "9c122a3ecb672aae",
-        "planFlags": [
-          "API-cost fallback: no admitted Plan route",
-          "cross-estimand ordering not identified"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": {
-          "withheld": "diagnostic ranking (O121): computed like the leading rankings for comparison, but it earns no interval or scenario label and its gates never hold the release"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 0.0
-        },
-        "plan": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 1.0
-        }
-      },
-      "flags": [],
-      "tier": "Expensive",
-      "band": {
-        "api": [
-          9,
-          15
-        ],
-        "plan": [
-          23,
-          31
-        ]
-      },
-      "bandExcludesTransfer": false,
-      "key": "gemini-4-neon--api",
-      "planRow": {
-        "plan": null,
-        "routeId": null,
-        "multiple": null,
         "representative": true
       }
     },
@@ -10002,7 +9838,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 34,
-        "plan": 31
+        "plan": 30
       },
       "rankWithinWorkload": {
         "api": null,
@@ -10052,7 +9888,7 @@
       "cost": {
         "apiUsd": 112.83624696325522,
         "planUsd": 10.474957943116898,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6-luna-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -10104,7 +9940,7 @@
         ],
         "plan": [
           23,
-          31
+          30
         ]
       },
       "bandExcludesTransfer": true,
@@ -10138,7 +9974,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 35,
-        "plan": 32
+        "plan": 31
       },
       "rankWithinWorkload": {
         "api": null,
@@ -10188,7 +10024,7 @@
       "cost": {
         "apiUsd": 104.94518085323462,
         "planUsd": 9.742404460938973,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.1-terra-low-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -10239,8 +10075,8 @@
           35
         ],
         "plan": [
-          32,
-          35
+          31,
+          32
         ]
       },
       "bandExcludesTransfer": true,
@@ -10249,130 +10085,6 @@
         "plan": "ChatGPT Pro 500",
         "routeId": "chatgpt-pro500-gpt-6.1-terra-low-common-gpt-assumption",
         "multiple": 10.772,
-        "representative": true
-      }
-    },
-    {
-      "slug": "gemini-4-neon-high",
-      "name": "Gemini 4 Neon (high) · API-cost fallback",
-      "shortName": "Gem 4 Neon (high)",
-      "developer": "Google DeepMind",
-      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-neon-high",
-      "aaVariant": "high",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 59.8209643895434,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "near",
-      "aaFrontierConfiguration": "Gemini 4 Neon (high)",
-      "aaFrontierIntelligenceGap": 2,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 11,
-        "plan": 33
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 50.32967411245799,
-        "plan": 45.30804988671491
-      },
-      "quality": 60.41073318228655,
-      "qualityRank": 7,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 43.277272727272695,
-        "terminalBench": 63.636363636363605,
-        "bugHunt": 66.30747126436782,
-        "gdpPdf": 33.4,
-        "automationBench": 79.2440904479822,
-        "omniscience": 76.88333333333333,
-        "hle": 68.4,
-        "tbScience": 65.71428571428571,
-        "critpt": 59.0
-      },
-      "costDims": {
-        "api": 20.086496902972307,
-        "plan": 0.0
-      },
-      "raw": {
-        "frontierCode": 0.432772727272727,
-        "terminalBench": 63.636363636363605,
-        "bugHunt": 92.3,
-        "gdpPdf": 0.334,
-        "automationBench": 0.792440904479822,
-        "omniscience": 53.766666666666666,
-        "hle": 0.684,
-        "tbScience": 0.657142857142857,
-        "critpt": 0.59
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 2729.365288133566,
-        "planUsd": 2729.365288133566,
-        "fallback": "api",
-        "route": null,
-        "subset": false,
-        "partialComponents": [],
-        "workload": "9c122a3ecb672aae",
-        "planFlags": [
-          "API-cost fallback: no admitted Plan route",
-          "cross-estimand ordering not identified"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": {
-          "withheld": "diagnostic ranking (O121): computed like the leading rankings for comparison, but it earns no interval or scenario label and its gates never hold the release"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 0.0
-        },
-        "plan": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 1.0
-        }
-      },
-      "flags": [],
-      "tier": "Expensive",
-      "band": {
-        "api": [
-          9,
-          15
-        ],
-        "plan": [
-          32,
-          35
-        ]
-      },
-      "bandExcludesTransfer": false,
-      "key": "gemini-4-neon-high--api",
-      "planRow": {
-        "plan": null,
-        "routeId": null,
-        "multiple": null,
         "representative": true
       }
     },
@@ -10396,7 +10108,7 @@
       "aaFrontierFootnote": "Claude Haiku 5.5 has 5x higher pricing on longer-context inputs which are not currently reflected; we are working to include this in cost figures across Artificial Analysis.",
       "rank": {
         "api": 36,
-        "plan": 34
+        "plan": 32
       },
       "rankWithinWorkload": {
         "api": null,
@@ -10446,7 +10158,7 @@
       "cost": {
         "apiUsd": 107.7975806000822,
         "planUsd": 1.8301796366737215,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-pro-claude-haiku-5-5-high-common-opus55-assumption",
           "planLabel": "Claude Pro $20 · common Claude assumption",
@@ -10498,8 +10210,8 @@
           39
         ],
         "plan": [
-          32,
-          35
+          31,
+          32
         ]
       },
       "bandExcludesTransfer": true,
@@ -10508,130 +10220,6 @@
         "plan": "Claude Pro",
         "routeId": "claude-pro-claude-haiku-5-5-high-common-opus55-assumption",
         "multiple": 58.9,
-        "representative": true
-      }
-    },
-    {
-      "slug": "gemini-4-carbon",
-      "name": "Gemini 4 Carbon · API-cost fallback",
-      "shortName": "Gem 4 Carbon",
-      "developer": "Google DeepMind",
-      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-carbon",
-      "aaVariant": "high",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 60.1267489305361,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "near",
-      "aaFrontierConfiguration": "Gemini 4 Carbon (high)",
-      "aaFrontierIntelligenceGap": 2,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 17,
-        "plan": 35
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 46.970554911400725,
-        "plan": 44.210215114346724
-      },
-      "quality": 58.94695348579563,
-      "qualityRank": 9,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 40.560606060606105,
-        "terminalBench": 66.1616161616162,
-        "bugHunt": 59.12356321839081,
-        "gdpPdf": 28.4,
-        "automationBench": 77.81660572624064,
-        "omniscience": 76.75,
-        "hle": 69.1,
-        "tbScience": 64.7619047619048,
-        "critpt": 69.0
-      },
-      "costDims": {
-        "api": 11.041359188216015,
-        "plan": 0.0
-      },
-      "raw": {
-        "frontierCode": 0.405606060606061,
-        "terminalBench": 66.1616161616162,
-        "bugHunt": 82.3,
-        "gdpPdf": 0.284,
-        "automationBench": 0.7781660572624064,
-        "omniscience": 53.5,
-        "hle": 0.691,
-        "tbScience": 0.647619047619048,
-        "critpt": 0.69
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 5716.86521089418,
-        "planUsd": 5716.86521089418,
-        "fallback": "api",
-        "route": null,
-        "subset": false,
-        "partialComponents": [],
-        "workload": "9c122a3ecb672aae",
-        "planFlags": [
-          "API-cost fallback: no admitted Plan route",
-          "cross-estimand ordering not identified"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": {
-          "withheld": "diagnostic ranking (O121): computed like the leading rankings for comparison, but it earns no interval or scenario label and its gates never hold the release"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 0.0
-        },
-        "plan": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 0.0
-        }
-      },
-      "flags": [],
-      "tier": "Expensive",
-      "band": {
-        "api": [
-          16,
-          25
-        ],
-        "plan": [
-          32,
-          35
-        ]
-      },
-      "bandExcludesTransfer": false,
-      "key": "gemini-4-carbon--api",
-      "planRow": {
-        "plan": null,
-        "routeId": null,
-        "multiple": null,
         "representative": true
       }
     },
@@ -10655,7 +10243,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 37,
-        "plan": 36
+        "plan": 33
       },
       "rankWithinWorkload": {
         "api": null,
@@ -10705,7 +10293,7 @@
       "cost": {
         "apiUsd": 76.37626014369526,
         "planUsd": 7.090258089834316,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6-luna-xhigh-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -10756,8 +10344,8 @@
           39
         ],
         "plan": [
-          36,
-          39
+          33,
+          35
         ]
       },
       "bandExcludesTransfer": true,
@@ -10789,7 +10377,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 38,
-        "plan": 37
+        "plan": 34
       },
       "rankWithinWorkload": {
         "api": null,
@@ -10839,7 +10427,7 @@
       "cost": {
         "apiUsd": 56.84404666658542,
         "planUsd": 5.277018814202137,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6-luna-high-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -10890,8 +10478,8 @@
           39
         ],
         "plan": [
-          36,
-          39
+          33,
+          35
         ]
       },
       "bandExcludesTransfer": true,
@@ -10923,7 +10511,7 @@
       "aaFrontierFootnote": "Claude Haiku 5.5 has 5x higher pricing on longer-context inputs which are not currently reflected; we are working to include this in cost figures across Artificial Analysis.",
       "rank": {
         "api": 39,
-        "plan": 38
+        "plan": 35
       },
       "rankWithinWorkload": {
         "api": null,
@@ -10973,7 +10561,7 @@
       "cost": {
         "apiUsd": 66.7894574896352,
         "planUsd": 1.1339466466831103,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-pro-claude-haiku-5-5-medium-common-opus55-assumption",
           "planLabel": "Claude Pro $20 · common Claude assumption",
@@ -11025,8 +10613,8 @@
           39
         ],
         "plan": [
-          36,
-          39
+          33,
+          35
         ]
       },
       "bandExcludesTransfer": true,
@@ -11035,130 +10623,6 @@
         "plan": "Claude Pro",
         "routeId": "claude-pro-claude-haiku-5-5-medium-common-opus55-assumption",
         "multiple": 58.9,
-        "representative": true
-      }
-    },
-    {
-      "slug": "gemini-4-neon-medium",
-      "name": "Gemini 4 Neon (medium) · API-cost fallback",
-      "shortName": "Gem 4 Neon (medium)",
-      "developer": "Google DeepMind",
-      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-neon-medium",
-      "aaVariant": "medium",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 54.91279955124,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "near",
-      "aaFrontierConfiguration": "Gemini 4 Neon (medium)",
-      "aaFrontierIntelligenceGap": 2,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 16,
-        "plan": 39
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 47.21969784138081,
-        "plan": 40.34117781332004
-      },
-      "quality": 53.78823708442672,
-      "qualityRank": 21,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 36.9268434343434,
-        "terminalBench": 55.050505050505,
-        "bugHunt": 49.56896551724138,
-        "gdpPdf": 32.800000000000004,
-        "automationBench": 77.80512672067628,
-        "omniscience": 75.55,
-        "hle": 63.6,
-        "tbScience": 54.7619047619048,
-        "critpt": 61.5
-      },
-      "costDims": {
-        "api": 27.514080112243068,
-        "plan": 0.0
-      },
-      "raw": {
-        "frontierCode": 0.369268434343434,
-        "terminalBench": 55.050505050505,
-        "bugHunt": 69.0,
-        "gdpPdf": 0.328,
-        "automationBench": 0.7780512672067629,
-        "omniscience": 51.1,
-        "hle": 0.636,
-        "tbScience": 0.547619047619048,
-        "critpt": 0.615
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 1487.2619569008632,
-        "planUsd": 1487.2619569008632,
-        "fallback": "api",
-        "route": null,
-        "subset": false,
-        "partialComponents": [],
-        "workload": "9c122a3ecb672aae",
-        "planFlags": [
-          "API-cost fallback: no admitted Plan route",
-          "cross-estimand ordering not identified"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": {
-          "withheld": "diagnostic ranking (O121): computed like the leading rankings for comparison, but it earns no interval or scenario label and its gates never hold the release"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 0.0
-        },
-        "plan": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 0.0
-        }
-      },
-      "flags": [],
-      "tier": "Expensive",
-      "band": {
-        "api": [
-          16,
-          25
-        ],
-        "plan": [
-          36,
-          39
-        ]
-      },
-      "bandExcludesTransfer": false,
-      "key": "gemini-4-neon-medium--api",
-      "planRow": {
-        "plan": null,
-        "routeId": null,
-        "multiple": null,
         "representative": true
       }
     },
@@ -11182,7 +10646,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 40,
-        "plan": 40
+        "plan": 36
       },
       "rankWithinWorkload": {
         "api": null,
@@ -11232,7 +10696,7 @@
       "cost": {
         "apiUsd": 36.523148430601616,
         "planUsd": 3.3905633522652816,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6-luna-medium-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -11283,8 +10747,8 @@
           42
         ],
         "plan": [
-          40,
-          41
+          36,
+          37
         ]
       },
       "bandExcludesTransfer": true,
@@ -11318,7 +10782,7 @@
       "aaFrontierFootnote": "Claude Haiku 5.5 has 5x higher pricing on longer-context inputs which are not currently reflected; we are working to include this in cost figures across Artificial Analysis.",
       "rank": {
         "api": 41,
-        "plan": 41
+        "plan": 37
       },
       "rankWithinWorkload": {
         "api": null,
@@ -11368,7 +10832,7 @@
       "cost": {
         "apiUsd": 36.78961556316905,
         "planUsd": 0.6246114696633116,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-pro-claude-haiku-5-5-low-common-opus55-assumption",
           "planLabel": "Claude Pro $20 · common Claude assumption",
@@ -11420,8 +10884,8 @@
           42
         ],
         "plan": [
-          40,
-          41
+          36,
+          37
         ]
       },
       "bandExcludesTransfer": true,
@@ -11455,7 +10919,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 42,
-        "plan": 42
+        "plan": 38
       },
       "rankWithinWorkload": {
         "api": null,
@@ -11505,7 +10969,7 @@
       "cost": {
         "apiUsd": 7.947237521762254,
         "planUsd": 0.7377680580915572,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6-luna-low-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -11556,8 +11020,8 @@
           42
         ],
         "plan": [
-          42,
-          42
+          38,
+          38
         ]
       },
       "bandExcludesTransfer": true,
@@ -11568,6 +11032,434 @@
         "multiple": 10.772,
         "representative": true
       }
+    },
+    {
+      "slug": "gemini-4-neon-high",
+      "name": "Gemini 4 Neon (high)",
+      "shortName": "Gem 4 Neon (high)",
+      "developer": "Google DeepMind",
+      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-neon-high",
+      "aaVariant": "high",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 59.8209643895434,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "near",
+      "aaFrontierConfiguration": "Gemini 4 Neon (high)",
+      "aaFrontierIntelligenceGap": 2,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 11,
+        "plan": null
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 50.32967411245799,
+        "plan": null
+      },
+      "quality": 60.41073318228655,
+      "qualityRank": 7,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 43.277272727272695,
+        "terminalBench": 63.636363636363605,
+        "bugHunt": 66.30747126436782,
+        "gdpPdf": 33.4,
+        "automationBench": 79.2440904479822,
+        "omniscience": 76.88333333333333,
+        "hle": 68.4,
+        "tbScience": 65.71428571428571,
+        "critpt": 59.0
+      },
+      "costDims": {
+        "api": 20.086496902972307,
+        "plan": null
+      },
+      "raw": {
+        "frontierCode": 0.432772727272727,
+        "terminalBench": 63.636363636363605,
+        "bugHunt": 92.3,
+        "gdpPdf": 0.334,
+        "automationBench": 0.792440904479822,
+        "omniscience": 53.766666666666666,
+        "hle": 0.684,
+        "tbScience": 0.657142857142857,
+        "critpt": 0.59
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 2729.365288133566,
+        "planUsd": null,
+        "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
+        "route": null,
+        "subset": false,
+        "partialComponents": [],
+        "workload": "9c122a3ecb672aae",
+        "planFlags": []
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": false,
+        "plan": false
+      },
+      "frontierStatus": {
+        "api": {
+          "withheld": "diagnostic ranking (O121): computed like the leading rankings for comparison, but it earns no interval or scenario label and its gates never hold the release"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": null,
+      "band": {
+        "api": [
+          9,
+          15
+        ],
+        "plan": null
+      },
+      "bandExcludesTransfer": false
+    },
+    {
+      "slug": "gemini-4-neon",
+      "name": "Gemini 4 Neon (xhigh)",
+      "shortName": "Gem 4 Neon (xhigh)",
+      "developer": "Google DeepMind",
+      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-neon",
+      "aaVariant": "xhigh",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 61.5497642907825,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "near",
+      "aaFrontierConfiguration": "Gemini 4 Neon (xhigh)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 12,
+        "plan": null
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 50.08608950546578,
+        "plan": null
+      },
+      "quality": 62.14214603697732,
+      "qualityRank": 4,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 44.4105303030303,
+        "terminalBench": 65.1515151515151,
+        "bugHunt": 73.99425287356323,
+        "gdpPdf": 28.000000000000004,
+        "automationBench": 79.33804374911678,
+        "omniscience": 77.38333333333333,
+        "hle": 71.3,
+        "tbScience": 70.0,
+        "critpt": 60.5
+      },
+      "costDims": {
+        "api": 13.917919910931149,
+        "plan": null
+      },
+      "raw": {
+        "frontierCode": 0.444105303030303,
+        "terminalBench": 65.1515151515151,
+        "bugHunt": 103,
+        "gdpPdf": 0.28,
+        "automationBench": 0.7933804374911678,
+        "omniscience": 54.766666666666666,
+        "hle": 0.713,
+        "tbScience": 0.7,
+        "critpt": 0.605
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 4518.996313753299,
+        "planUsd": null,
+        "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
+        "route": null,
+        "subset": false,
+        "partialComponents": [],
+        "workload": "9c122a3ecb672aae",
+        "planFlags": []
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": false,
+        "plan": false
+      },
+      "frontierStatus": {
+        "api": {
+          "withheld": "diagnostic ranking (O121): computed like the leading rankings for comparison, but it earns no interval or scenario label and its gates never hold the release"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": null,
+      "band": {
+        "api": [
+          9,
+          15
+        ],
+        "plan": null
+      },
+      "bandExcludesTransfer": false
+    },
+    {
+      "slug": "gemini-4-neon-medium",
+      "name": "Gemini 4 Neon (medium)",
+      "shortName": "Gem 4 Neon (medium)",
+      "developer": "Google DeepMind",
+      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-neon-medium",
+      "aaVariant": "medium",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 54.91279955124,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "near",
+      "aaFrontierConfiguration": "Gemini 4 Neon (medium)",
+      "aaFrontierIntelligenceGap": 2,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 16,
+        "plan": null
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 47.21969784138081,
+        "plan": null
+      },
+      "quality": 53.78823708442672,
+      "qualityRank": 21,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 36.9268434343434,
+        "terminalBench": 55.050505050505,
+        "bugHunt": 49.56896551724138,
+        "gdpPdf": 32.800000000000004,
+        "automationBench": 77.80512672067628,
+        "omniscience": 75.55,
+        "hle": 63.6,
+        "tbScience": 54.7619047619048,
+        "critpt": 61.5
+      },
+      "costDims": {
+        "api": 27.514080112243068,
+        "plan": null
+      },
+      "raw": {
+        "frontierCode": 0.369268434343434,
+        "terminalBench": 55.050505050505,
+        "bugHunt": 69.0,
+        "gdpPdf": 0.328,
+        "automationBench": 0.7780512672067629,
+        "omniscience": 51.1,
+        "hle": 0.636,
+        "tbScience": 0.547619047619048,
+        "critpt": 0.615
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 1487.2619569008632,
+        "planUsd": null,
+        "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
+        "route": null,
+        "subset": false,
+        "partialComponents": [],
+        "workload": "9c122a3ecb672aae",
+        "planFlags": []
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": false,
+        "plan": false
+      },
+      "frontierStatus": {
+        "api": {
+          "withheld": "diagnostic ranking (O121): computed like the leading rankings for comparison, but it earns no interval or scenario label and its gates never hold the release"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": null,
+      "band": {
+        "api": [
+          16,
+          25
+        ],
+        "plan": null
+      },
+      "bandExcludesTransfer": false
+    },
+    {
+      "slug": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "shortName": "Gem 4 Carbon",
+      "developer": "Google DeepMind",
+      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-carbon",
+      "aaVariant": "high",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 60.1267489305361,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "near",
+      "aaFrontierConfiguration": "Gemini 4 Carbon (high)",
+      "aaFrontierIntelligenceGap": 2,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 17,
+        "plan": null
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 46.970554911400725,
+        "plan": null
+      },
+      "quality": 58.94695348579563,
+      "qualityRank": 9,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 40.560606060606105,
+        "terminalBench": 66.1616161616162,
+        "bugHunt": 59.12356321839081,
+        "gdpPdf": 28.4,
+        "automationBench": 77.81660572624064,
+        "omniscience": 76.75,
+        "hle": 69.1,
+        "tbScience": 64.7619047619048,
+        "critpt": 69.0
+      },
+      "costDims": {
+        "api": 11.041359188216015,
+        "plan": null
+      },
+      "raw": {
+        "frontierCode": 0.405606060606061,
+        "terminalBench": 66.1616161616162,
+        "bugHunt": 82.3,
+        "gdpPdf": 0.284,
+        "automationBench": 0.7781660572624064,
+        "omniscience": 53.5,
+        "hle": 0.691,
+        "tbScience": 0.647619047619048,
+        "critpt": 0.69
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 5716.86521089418,
+        "planUsd": null,
+        "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
+        "route": null,
+        "subset": false,
+        "partialComponents": [],
+        "workload": "9c122a3ecb672aae",
+        "planFlags": []
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": false,
+        "plan": false
+      },
+      "frontierStatus": {
+        "api": {
+          "withheld": "diagnostic ranking (O121): computed like the leading rankings for comparison, but it earns no interval or scenario label and its gates never hold the release"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": null,
+      "band": {
+        "api": [
+          16,
+          25
+        ],
+        "plan": null
+      },
+      "bandExcludesTransfer": false
     },
     {
       "slug": "mimo-v2-6-flash",
@@ -11646,7 +11538,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -11751,7 +11643,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -11856,7 +11748,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
