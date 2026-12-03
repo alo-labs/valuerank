@@ -1575,3 +1575,19 @@ def test_bug_hunt_version_suffixes_match_only_registered_aliases():
     assert build_scores.scoreboard_matches(["opus 5.5"], [{"model": "Opus 5.5 - notes"}]) == []
     with pytest.raises(ValueError, match="without a registered alias"):
         build_scores.scoreboard_matches(["muse spark"], [{"model": "Muse Spark 1.3 (high effort)"}])
+
+
+def test_a_retained_configuration_is_a_left_cohort_row(world):
+    """O145: a previous-release cohort configuration that left the frontier and near gap stays a cohort row for one more
+    release, flagged "left cohort". O223 applied O145, so no current row is retained and the fixture rosters one."""
+
+    add_off_cohort(world)
+    url = AA_URL + "claude-sonnet-5-5-high"
+    edit(world, "inventory", lambda document: document.setdefault("retainedRows", []).append(
+        {"id": OFF_COHORT_ID, "sourceUrl": url, "displayName": "Claude Sonnet 5.5 (high)", "rule": "O145",
+         "reason": "in the previous release's cohort; kept one more release, flagged 'left cohort'", "sourceFootnote": None}))
+    edit(world, "leaves", log_searches(OFF_COHORT_ID))
+    run_main(world)
+    row = model_rows(world)[OFF_COHORT_ID]
+    assert row["aaFrontierTier"] == "left cohort" and row["aaFrontierConfiguration"] == "Claude Sonnet 5.5 (high)"
+    assert row["rankingInclusionReasons"][0].startswith("Left AA's rendered frontier and near gap at this release")

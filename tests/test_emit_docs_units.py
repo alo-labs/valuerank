@@ -461,7 +461,7 @@ def test_open_web_plan_row_and_costed_ladder_texts():
     assert "| 1 | X | Pro | 2.5× | $4.00 | 61.0 | 70.0 | controlled | 1–2† |" in table
     assert "| 2 | Y | Plus | 2× | $9.00 | 50.0 | 60.0 | assumption | — |" in table and "| Z |" not in table
     assert table.endswith("Not ranked on the Plan basis (no admitted plan route, owner decision O224; every cell searched in four stages, O222): W. "
-                          "They stay ranked on the API basis.")
+                          "It stays ranked on the API basis.")
     Facts.ranked = Facts.ranked[2:]
     assert ed.plan_rows_table(Facts).endswith("Every configuration ranked on the API basis has an admitted plan route.")
 
