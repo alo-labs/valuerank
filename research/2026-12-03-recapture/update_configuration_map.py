@@ -1,8 +1,8 @@
-"""Update data/v3_configuration_map.json for the 2026-11-26 cohort: one row per cohort id, chart labels checked against the 2026-11-26
+"""Update data/v3_configuration_map.json for the 2026-12-03 cohort: one row per cohort id, chart labels checked against the 2026-12-03
 cost-chart capture (AA dropped " with fallback" from its Claude labels), and a Coding Agent Index pin only where several exact
 records exist (the configuration's own vendor agent, O123).
 
-    PYTHONPATH=. python3 research/2026-11-26-recapture/update_configuration_map.py
+    PYTHONPATH=. python3 research/2026-12-03-recapture/update_configuration_map.py
 """
 
 import json
@@ -33,7 +33,7 @@ def main() -> None:
             candidates += [item["displayName"]]
             found = next((name for name in candidates if name in charts[chart]), None)
             if label and found != label:
-                cleared.append({"id": item["id"], "chart": chart, "label": label, "reason": "2026-11-26: AA's chart no longer holds this label" + (f" (now {found!r})" if found else "")})
+                cleared.append({"id": item["id"], "chart": chart, "label": label, "reason": "2026-12-03: AA's chart no longer holds this label" + (f" (now {found!r})" if found else "")})
             row[chart] = found
         configuration = {"id": item["id"], "name": item["displayName"], "family": item["family"], "effort": item["aaVariant"]}
         exact = v.exact_agent_records(configuration, agent_labels)
@@ -46,7 +46,7 @@ def main() -> None:
         else:
             row["coding-agent-index"] = None
     document["unheldLabels"]["cleared"] = cleared
-    document["observedAt"] = "2026-11-26"
+    document["observedAt"] = "2026-12-03"
     path.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps({"rows": len(rows), "pins": {k: v["coding-agent-index"] for k, v in rows.items() if v["coding-agent-index"]}, "itbench": {k: v["itbench-aa"] for k, v in rows.items() if v["itbench-aa"] and k in {m["id"] for m in mapping}}}, indent=1))
 

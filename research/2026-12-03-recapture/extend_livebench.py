@@ -1,9 +1,9 @@
-"""Extend data/livebench.json (the legacy LiveBench snapshot, release 2026-06-25, pinned since 2026-10-17) with the ten
-configurations retained under owner decision O145. Its source repository commit no longer serves the release files (404 on
+"""Re-align data/livebench.json (the legacy LiveBench snapshot, release 2026-06-25, pinned since 2026-10-17) with the
+2026-12-03 cohort (O223, O145): rows of configurations that left are dropped and every cohort configuration is unmatched. Its source repository commit no longer serves the release files (404 on
 2026-11-01), so the snapshot is extended, not re-fetched: every retained configuration postdates the release, so each gets the
 unmatched row valuerank.fetch_livebench writes for a configuration with no verified exact mapping (COHORT_MAP None).
 
-    PYTHONPATH=. python3 research/2026-11-26-recapture/extend_livebench.py
+    PYTHONPATH=. python3 research/2026-12-03-recapture/extend_livebench.py
 """
 
 import json
