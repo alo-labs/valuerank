@@ -729,7 +729,7 @@ def test_bug_hunt_score_must_be_numeric(world):
 
 
 def test_unknown_display_name_is_rejected(world):
-    edit(world, "aa", aa_edit("gpt-6.1-sol-medium", displayName="Mystery Model"))
+    edit(world, "aa", aa_edit("claude-haiku-5-5-low", displayName="Mystery Model"))
     with pytest.raises(ValueError, match="identity mapping missing: Mystery Model"):
         run_main(world)
 
@@ -1259,10 +1259,10 @@ def test_every_model_row_reports_its_aa_frontier_tier(world):
         assert got == want, family
         seen_tiers.add(want[0])
         assert "frontierSelection" in model  # existing field untouched
-    assert seen_tiers == {"frontier", "near", "left cohort", None}
+    assert seen_tiers == {"frontier", "near", None}  # O145 applied at O223: nothing is retained
     # e.g. GPT-6.1 Sol (xhigh) and (low), Claude Opus 5.5 (xhigh) (retained, O145). The synthetic Claude Sonnet 5.5 (high) is no
     # sibling of a plotted family here (Sonnet 5.5 is retained only), so no sibling reports the unplotted tier; it is checked below.
-    assert sibling_tiers == {"frontier", "near", "left cohort"}
+    assert sibling_tiers == {"frontier", "near"}
     rows = model_rows(world)
     # O51: a plotted sibling enters the cohort on its own point; an unplotted one (the synthetic Claude Sonnet 5.5 (high)) does not.
     assert rows["claude-haiku-5-5-low"]["rankingInclusionReasons"] == ["Plotted on or within the near gap of AA's rendered frontier (O51)"]
@@ -1417,17 +1417,17 @@ def test_the_cohort_is_every_plotted_frontier_and_near_configuration(world):
     plotted = {row["sourceUrl"] for row in inventory["rows"] + inventory["nearFrontierRows"]}
     # O145: a configuration that left the frontier and near gap at this release stays a cohort row for one more release.
     retained = {row["sourceUrl"] for row in inventory["retainedRows"]}
-    assert len(retained) == 14 and not retained & plotted
+    assert not retained and not retained & plotted  # O145 applied at O223: no configuration is retained
     for model in model_rows(world).values():
         assert bool(model["rankingInclusionReasons"]) is (model["aaUrl"] in plotted | retained), model["id"]
         if model["aaUrl"] in retained:
             assert model["aaFrontierTier"] == "left cohort", model["id"]
             assert model["rankingInclusionReasons"][0].startswith("Left AA's rendered frontier and near gap at this release"), model["id"]
     rows = model_rows(world)
-    assert len([m for m in rows.values() if m["rankingInclusionReasons"]]) == 45
+    assert len([m for m in rows.values() if m["rankingInclusionReasons"]]) == 31
     assert rows[OFF_COHORT_ID]["rankingStatus"] == "excluded_from_primary_cohort"
     # O53: a cohort row is ranked in each ranking whose full set it has, and listed when it has none.
-    assert rows["claude-opus-5-5-high"]["rankingEligible"] is True and rows["claude-opus-5-5-high"]["rankings"] == {"max": False, "aicd": True, "common": True}
+    assert rows["gpt-6.2-astra-high"]["rankingEligible"] is True and rows["gpt-6.2-astra-high"]["rankings"] == {"max": False, "aicd": True, "common": True}
     assert rows["gpt-6.1-sol"]["rankings"] == {"max": True, "aicd": False, "common": True}
     assert rows["gpt-6-luna-low"]["rankingInclusionReasons"] and rows["gpt-6-luna-low"]["rankingStatus"] == "excluded_incomplete_benchmarks"
 

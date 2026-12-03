@@ -131,22 +131,22 @@ def test_roster_has_31_models_with_the_6_max_effort_rows_ranked_first(bundle, v3
     assert len(models) == 31 and sum(m["rankingEligible"] for m in models) == len(v3_rows) == 6
     leading, trailing = models[:6], models[6:]
     assert all(m["rankingEligible"] and m["rank"]["api"] is not None and not m["rankNote"] for m in leading)
-    plan_ranks = [m["rank"]["plan"] for m in leading[:4]]
+    plan_ranks = [m["rank"]["plan"] for m in leading[:5]]
     assert plan_ranks == sorted(plan_ranks) and plan_ranks[0] == 1 and None not in plan_ranks
-    # O224: the two Gemini families have no eligible Plan route (Neon's report pair does not pool under E102), so they
-    # follow the Plan-ranked rows, by API rank, with no Plan rank.
-    unrouted = leading[4:]
-    assert [m["slug"] for m in unrouted] == ["gemini-4-neon", "gemini-4-carbon"]
+    # O224: Gemini 4 Carbon has no eligible Plan route, so it follows the Plan-ranked rows with no Plan rank. O223 (confirmation
+    # review N1): Gemini 4 Neon's controlled report pair pools, so it is Plan-ranked.
+    unrouted = leading[5:]
+    assert [m["slug"] for m in unrouted] == ["gemini-4-carbon"]
     assert all(m["rank"]["plan"] is None and m["cost"]["notRanked"] and m["cost"]["planUsd"] is None for m in unrouted)
     # O184: a subset-workload row is ranked only within its workload and follows the ranked rows. This release has no
     # subset-workload row, so the synthetic copy makes GPT-6.2 Astra (max) one.
-    # The synthetic copy also leaves Claude Opus 5.5 without a Plan route, so 2 rows keep a Plan rank, then GPT-6.2 Astra
-    # (max) with its own-workload rank, then the three rows ranked on the API basis only (O224).
+    # The synthetic copy also leaves Claude Opus 5.5 without a Plan route, so 3 rows keep a Plan rank, then GPT-6.2 Astra
+    # (max) with its own-workload rank, then the two rows ranked on the API basis only (O224).
     moved = synthetic.rankings["models"]
-    assert moved[2]["slug"] == "gpt-6-2-astra" and moved[2]["rank"]["plan"] is None
-    assert moved[2]["rankNote"] and moved[2]["rankWithinWorkload"]["api"] == 1
-    assert all(m["rank"]["plan"] is not None for m in moved[:2])
-    assert {m["slug"] for m in moved[3:6]} == {"gemini-4-neon", "gemini-4-carbon", "claude-opus-5-5"} and all(m["rank"]["api"] for m in moved[3:6])
+    assert moved[3]["slug"] == "gpt-6-2-astra" and moved[3]["rank"]["plan"] is None
+    assert moved[3]["rankNote"] and moved[3]["rankWithinWorkload"]["api"] == 1
+    assert all(m["rank"]["plan"] is not None for m in moved[:3])
+    assert {m["slug"] for m in moved[4:6]} == {"gemini-4-carbon", "claude-opus-5-5"} and all(m["rank"]["api"] for m in moved[4:6])
     for model in trailing:
         assert model["rank"] == {"api": None, "plan": None} and model["overall"] == {"api": None, "plan": None}
         assert model["costDims"] == {"api": None, "plan": None} and model["pareto"] == {"api": False, "plan": False}
@@ -193,7 +193,7 @@ def test_value_is_the_fixed_cost_share_rule_on_unrounded_inputs(bundle):
 def test_ranks_are_competition_ranks_on_unrounded_values(bundle, synthetic):
     # O184: competition ranks run over the main-workload rows; a subset-workload row takes none (none in this release).
     ranked = [m for m in bundle.rankings["models"] if m["rankingEligible"] and m["overall"]["plan"] is not None and not m["rankNote"]]
-    assert len(ranked) == 4  # O224: the two Gemini families have no eligible Plan route
+    assert len(ranked) == 5  # O224: Gemini 4 Carbon has no eligible Plan route
     api_ranked = [m for m in bundle.rankings["models"] if m["rankingEligible"] and m["overall"]["api"] is not None and not m["rankNote"]]
     assert len(api_ranked) == 6  # the API basis still ranks them
     for model in api_ranked:
@@ -205,7 +205,7 @@ def test_ranks_are_competition_ranks_on_unrounded_values(bundle, synthetic):
     # O184: subset-workload plan rows take no rank among the main-workload plan rows. Every plan row of this release is on
     # the main workload; the synthetic copy's GPT-6.2 Astra (max) plan rows are the unranked, noted ones.
     main_rows = [row for row in plan_rows if row["rank"]["plan"] is not None]
-    assert len(main_rows) == len(plan_rows) == 4  # O224: no Plan row without a route
+    assert len(main_rows) == len(plan_rows) == 5  # O224: no Plan row without a route
     moved = [m for m in synthetic.rankings["planModels"] if m["rankingEligible"] and m["overall"]["plan"] is not None]
     unranked = [row for row in moved if row["rank"]["plan"] is None]
     assert unranked and {row["slug"] for row in unranked} == {"gpt-6-2-astra"} and all(row["rankNote"] for row in unranked)
@@ -373,9 +373,10 @@ def test_plans_document(bundle, v3, synthetic):
     astra = next(c for c in plans["candidates"] if c["slug"] == "gpt-6-2-astra")
     assert astra["routeId"] == "chatgpt-pro500-gpt-6.2-astra-common-gpt-assumption"
     assert astra["measuredOnly"]["routeId"] == "chatgpt-plus-gpt-6.2-astra-user-reports#m1"
-    # A row with no eligible route has no measured route either (O224): Gemini 4 Neon's report pair does not pool (E102).
+    # O223 (confirmation review N1, N2): Gemini 4 Neon takes its pooled Google AI Pro report route, in the measured-only view too.
     neon = next(c for c in plans["candidates"] if c["slug"] == "gemini-4-neon")
-    assert neon["routeId"] is None and neon["notRanked"] and neon["measuredOnly"] == {"status": "no measured route"}
+    assert neon["routeId"] == "google-ai-pro-gemini-4-neon-user-reports" and not neon.get("notRanked") and neon["rank"]["plan"] == 3
+    assert neon["measuredOnly"]["routeId"] == "google-ai-pro-gemini-4-neon-user-reports#m1"
     # A row no route names is not ranked on the Plan basis (O224; the synthetic copy removes Opus's routes).
     unrouted = next(c for c in synthetic.plans["candidates"] if c["slug"] == "claude-opus-5-5")
     assert unrouted["notRanked"] and unrouted["routeId"] is None and unrouted["planUsd"] is None and unrouted["rank"]["plan"] is None
@@ -431,11 +432,11 @@ def test_index_page(bundle):
     page = viewmodel.index_page(bundle)
     assert page["headline"]["api"] == "GPT-6.2 Sol (max) leads the API ranking at 68.7; GPT-6.2 Astra (max) leads on quality."
     # O223: GPT-6.2 Sol (max) leads the Plan ranking on its ChatGPT Plus report route, no longer on an owner-named transfer.
-    assert page["headline"]["plan"] == "GPT-6.2 Sol (max) leads the Plan ranking at 64.8; GPT-6.2 Astra (max) leads on quality."
+    assert page["headline"]["plan"] == "GPT-6.2 Sol (max) leads the Plan ranking at 65.8; GPT-6.2 Astra (max) leads on quality."
     assert page["picks"] == bundle.rankings["picks"] and page["rankingsJson"] is bundle.rankings
     assert len(page["models"]) == 6 and page["dimensions"] == bundle.rankings["dimensions"]
     # A row without a cost has no point, and since O224 neither has a row without a Plan route on the Plan chart.
-    assert len(page["chart"]["api"]) == 6 and len(page["chart"]["plan"]) == 4
+    assert len(page["chart"]["api"]) == 6 and len(page["chart"]["plan"]) == 5
     assert set(page["chart"]["plan"][0]) == {"slug", "name", "x", "y", "pareto", "costLabel"}
     assert page["chart"]["api"][0]["costLabel"].endswith("per basket run")
 

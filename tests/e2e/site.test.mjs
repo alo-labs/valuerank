@@ -42,9 +42,9 @@ describe('answer page', () => {
     assert.equal(await page.locator('h1 [data-basis-only="api"]').isVisible(), false);
     assert.equal(await page.evaluate(() => document.documentElement.dataset.basis), 'plan');
     assert.equal(await page.locator('[data-pick]:visible').count(), 3);
-    // O219/O224: one row per configuration ranked on the Plan basis (4 of the 6 ranked since O223/O145; Gemini 4 Neon and
-    // Gemini 4 Carbon have no eligible plan route), and all 6 on the API basis.
-    assert.equal(await page.locator('#index-body tr').count(), 4);
+    // O219/O224: one row per configuration ranked on the Plan basis (5 of the 6 ranked since O223/O145; Gemini 4 Carbon
+    // has no eligible plan route), and all 6 on the API basis.
+    assert.equal(await page.locator('#index-body tr').count(), 5);
     assert.equal(await query(page), '');
     await page.locator('#basis-toggle [data-basis="api"]').click();
     assert.equal(await page.locator('#index-body tr').count(), 6);
@@ -102,7 +102,7 @@ describe('evidence footnotes', () => {
   test('the answer page has no Evidence column and its notes follow the basis', async () => {
     const { page, context, errors } = await open('/');
     assert.equal(await page.locator('#answer-table thead th', { hasText: 'Evidence' }).count(), 0);
-    assert.equal(await page.locator('#index-evidence li').count(), 4); // O224: Plan basis
+    assert.equal(await page.locator('#index-evidence li').count(), 5); // O224: Plan basis (Gemini 4 Carbon has no Plan row)
     assert.equal(await notesMatchRows(page, '#index-body', '#index-evidence'), true);
     await page.locator('#basis-toggle [data-basis="api"]').click();
     assert.equal(await notesMatchRows(page, '#index-body', '#index-evidence'), true);
@@ -157,8 +157,8 @@ describe('evidence footnotes', () => {
 describe('rankings instrument', () => {
   test('filters, sorting, columns and comparison all live in the URL', async () => {
     const { page, context, errors } = await open('/rankings/');
-    // O53/O219/O224: the max-effort ranking's Plan basis has one row per configuration ranked on it, on its most favorable plan (4), then
-    // the configurations ranked only on the API basis (Gemini 4 Neon and Gemini 4 Carbon, no eligible plan route), then every roster
+    // O53/O219/O224: the max-effort ranking's Plan basis has one row per configuration ranked on it, on its most favorable plan (5), then
+    // the configuration ranked only on the API basis (Gemini 4 Carbon, no eligible plan route), then every roster
     // model it does not rank (25, of the 31-configuration cohort since O223/O145).
     assert.equal(await page.locator('#rankings-body tr').count(), 31);
 

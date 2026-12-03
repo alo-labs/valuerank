@@ -95,10 +95,10 @@ def test_models_index_lists_every_roster_model_ranked_first(bundle, tmp_path):
     assert {"slug", "name", "developer", "rank", "overall", "grade", "rankingEligible", "coveragePct"} <= set(models[0])
     ranked = [m for m in models if m["rank"]["plan"] is not None]
     plan_ranks = [m["rank"]["plan"] for m in ranked]
-    assert plan_ranks == sorted(plan_ranks) and plan_ranks[0] == 1 and len(ranked) == 4
-    # O224: the two Gemini families are ranked on the API basis only and follow the Plan-ranked rows.
-    assert models[:4] == ranked and all(m["rank"]["plan"] is None for m in models[4:])
-    assert [m["slug"] for m in models[4:6]] == ["gemini-4-neon", "gemini-4-carbon"] and all(m["rank"]["api"] for m in models[4:6])
+    assert plan_ranks == sorted(plan_ranks) and plan_ranks[0] == 1 and len(ranked) == 5
+    # O224: Gemini 4 Carbon is ranked on the API basis only and follows the Plan-ranked rows.
+    assert models[:5] == ranked and all(m["rank"]["plan"] is None for m in models[5:])
+    assert [m["slug"] for m in models[5:6]] == ["gemini-4-carbon"] and all(m["rank"]["api"] for m in models[5:6])
     # O51: every configuration with the max-effort ranking's full set has a cost and a rank there.
     assert [m["slug"] for m in models[6:] if m["rankingEligible"]] == []
     assert len(models) == 31 and page["rankedCount"] == 6 and page["unrankedCount"] == 25
@@ -115,9 +115,9 @@ def test_models_index_lists_every_roster_model_ranked_first(bundle, tmp_path):
     astra["planScore"].update({"rank": None, "rankWithinWorkload": 1})
     (copy / "scores.json").write_text(json.dumps(scores))
     moved = viewmodel.models_page(viewmodel.build_bundle(copy))["models"]
-    # O184 then O224: the 3 Plan-ranked rows, GPT-6.2 Astra (max) with its own-workload rank, then the two API-only Gemini rows.
-    assert [m["rank"]["plan"] is not None for m in moved[:6]] == [True] * 3 + [False] * 3 and moved[3]["slug"] == "gpt-6-2-astra"
-    assert [m["slug"] for m in moved[4:6]] == ["gemini-4-neon", "gemini-4-carbon"]
+    # O184 then O224: the 4 Plan-ranked rows, GPT-6.2 Astra (max) with its own-workload rank, then the API-only Gemini 4 Carbon.
+    assert [m["rank"]["plan"] is not None for m in moved[:6]] == [True] * 4 + [False] * 2 and moved[4]["slug"] == "gpt-6-2-astra"
+    assert [m["slug"] for m in moved[5:6]] == ["gemini-4-carbon"]
 
 
 def test_index_models_carry_the_coverage_object(bundle):

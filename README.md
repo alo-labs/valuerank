@@ -35,7 +35,7 @@ The Plan ranking has one row per configuration, on its most favorable plan (owne
 | 4 | Claude Opus 5.5 (max) | Claude Pro | 58.9× | $188.62 | 56.5 | 61.5 | controlled | 4 |
 | 5 | GPT-6.2 Astra (max) | ChatGPT Pro 500 | 10.772× | $436.63 | 52.8 | 69.0 | assumption | 5† |
 
-Not ranked on the Plan basis (no admitted plan route, owner decision O224; every cell searched in four stages, O222): Gemini 4 Carbon (high). They stay ranked on the API basis.
+Not ranked on the Plan basis (no admitted plan route, owner decision O224; every cell searched in four stages, O222): Gemini 4 Carbon (high). It stays ranked on the API basis.
 
 - **subset cost**: scored on the workload of the components it has, against that workload's own anchors; its ordering against main-workload rows is not identified (O17).
 - **provider-claimed leaf**: a quality leaf comes from the model provider's own published result (O36's last source); the row competes but earns no interval label (E233).

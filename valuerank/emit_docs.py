@@ -822,7 +822,7 @@ def not_ranked_on_plan_line(facts):
     if not missing:
         return "Every configuration ranked on the API basis has an admitted plan route."
     return (f"Not ranked on the Plan basis (no admitted plan route, owner decision O224; every cell searched in four stages, O222): "
-            f"{series(missing)}. They stay ranked on the API basis.")
+            f"{series(missing)}. {'It stays' if len(missing) == 1 else 'They stay'} ranked on the API basis.")
 
 
 def plan_evidence_line(plan_rows):
