@@ -911,7 +911,7 @@ Each routed row's amount with what it measures, how it was derived and which obj
 
 ## Evidence bundle
 
-Bundle hash `eafdb9d4dc1bba954015e97d2eea65a1268f3cdfefb6c50aa920541466ca55ff`: every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages.
+Bundle hash `a3fd18b450223b126bd7c99a6a4f84c8524862142372b2e9611404ca8c5396b0`: every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages.
 
 | Key | Artifact | SHA-256 | Captured | Extractor |
 |---|---|---|---|---|
@@ -925,12 +925,12 @@ Bundle hash `eafdb9d4dc1bba954015e97d2eea65a1268f3cdfefb6c50aa920541466ca55ff`: 
 | frontierCapture | `data/aa_frontier_capture.json` | `85fea902ba196ce8e6bbca5e7ee98513549e2e21ca4bbcb4a518044b42429e4a` | 2026-12-03T02:59:02Z | browser capture of AA's Intelligence Index vs cost chart from public tooltips (frontier membership, E195; unevaluated cheaper siblings, E201) |
 | roster | `data/aa_mapping.json` | `3eb9a836aace30df39733cbd7c1a3676b6e16c6b72833c647be6ba4985339c4e` | 2026-12-03T02:59:02Z | editorial roster: every configuration AA plots on its rendered frontier or within 3 Index points of it (O51) |
 | bugHuntScoreboard | `data/bug_hunt_scoreboard.json` | `29469ada173aa45c51c6bded01d69124e104273bbeab51212338fbcb517e8734` | 2026-12-03T04:54:02Z | the owner's combined scoreboard at the pinned commit (O31 roster check) |
-| planRoutes | `data/plan_cost_routes.json` | `86967f369a397195f9a1be22b630416e3e662e7d649a832bae57a6fea7461b96` | 2026-12-03 | editorial Plan evidence registry |
+| planRoutes | `data/plan_cost_routes.json` | `0496d1de47bf79d41edb644573ecbf940c7cee0c97deed241715b06a44e1848a` | 2026-12-03 | editorial Plan evidence registry |
 | priceRecords | `data/price_records.json` | `0c32e22ffec53a7ad9939927c8016a975c74e8b05d9ee05fe29f920cd1007ae5` | 2026-11-26T13:45:00Z | editorial E141 price-record registry (superseded and promotional tariffs) |
 | leafEvidence | `data/leaf_evidence.json` | `68d671ac6983122a3785d2423164e82aeb354631ec6d1afdd2930ad356f203a5` | 2026-12-03 | editorial supplementary leaf evidence and the exhaustive-search log (O36) |
 | cognitionFrontierCode | `data/cognition_frontiercode.json` | `3cdaa39685b20a177424eab2d4cf300a98d128b0355082e232a67fa3edebdaac` | 2026-12-03 | Cognition's FrontierCode leaderboard data (https://cognition.com/data/frontiercode-leaderboard/data.json), captured unchanged (O37) |
 | sweTracks | `data/swe_tracks.json` | `818b124e448e1f388ab3ac0eaad560bb636f00ce6bdf78ce08dc07859762b558` | 2026-12-03T04:55:23Z | research/2026-10-23-swe-benchmarks/build_swe_tracks.py from the verified coverage captures (O53-O55) |
-| planReports | `data/plan_reports.json` | `11d556dc9aa41cf815dd8c11eef60172a321724ee3d81fb1d8ebe4029f8122ab` | 2026-11-30 | editorial table of every O71 user report with the facts E270 needs; the build derives admission from it (O81) |
+| planReports | `data/plan_reports.json` | `ba54f85cff4528b0c50b9c1d67f384fb71af0fa3db4ec5954fc745ff6d47ef3e` | 2026-11-30 | editorial table of every O71 user report with the facts E270 needs; the build derives admission from it (O81) |
 | aaPreviousCapture | `data/aa/aa_previous_capture.json` | `26c0419faed1ec96b77b8e28b700425f0f5da1a093dcddabd6f0e12963df66d4` | 2026-11-26T02:59:01Z | valuerank.capture_aa: digest of the model-page capture this one replaced (I60) |
 | fallbackPrices | `data/fallback_prices.json` | `3ab915c9d8ad8a357d7dbcc326dd39a2af64e89b5ef312477d68ea3f3cf50ea9` | 2026-11-01T11:59:15Z | editorial capture of the list API prices of AA's named fallback models (O158 sensitivity only) |
 | sourceRereads | `data/source_rereads.json` | `c982efc6c6080bd7b224d5b0e4dd7c92efbd0f6bad9f3630799273b096b4ab95` | 2026-11-26 | editorial record of the O68 re-reads, each 'unchanged' result verified against the re-read file |

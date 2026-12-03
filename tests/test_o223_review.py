@@ -236,3 +236,25 @@ def test_build_compares_against_nothing_when_the_record_or_its_ranking_is_absent
     assert "previousRankingCoverage" not in documents_seen(monkeypatch, data)
     path.unlink()
     assert "previousRankingCoverage" not in documents_seen(monkeypatch, data)
+
+
+def test_report_search_text_counts_a_single_undated_cell_in_the_singular():
+    v3 = {"planResearchClocks": {"threeStage": "2026-11-26", "freshnessCheck": "2026-12-03"},
+          "planAllowanceCells": [{"modelId": "a", "searchedThrough": "2026-11-26"}, {"modelId": "b"}]}
+    assert "(1 tabulated cell has no dated search of its own)" in emit_docs.report_search_text(v3)
+
+
+def test_subset_pooled_routes_names_a_route_whose_multiple_differs_from_its_cell():
+    """O223 confirmation review: a route pooling one E102 group of its cell's admitting reports shows both multiples."""
+
+    from valuerank import draft_figures
+    route = {"plan": "P", "modelIds": ["m-high", "m"], "valueMultiple": 27.93,
+             "independentReports": [{"observer": "B"}, {"observer": "A"}, {"observer": "C"}]}
+    cell = {"status": "passes", "plan": "P", "modelId": "M", "configurations": ["m"], "admittingObservers": ["A", "B", "C"], "multiple": 26.854}
+    assert draft_figures.subset_pooled_routes([route], [cell]) == (
+        "M on P: the route's 27.93× against the cell's 26.85× over all 3 admitting reports")
+    # The same multiple, another plan, another model, other observers, a failing cell or no multiple: nothing to name.
+    for change in ({"multiple": 27.931}, {"plan": "Q"}, {"configurations": ["x"]}, {"admittingObservers": ["A", "B"]},
+                   {"status": "fails"}, {"multiple": None}):
+        assert draft_figures.subset_pooled_routes([route], [{**cell, **change}]) == "none"
+    assert draft_figures.subset_pooled_routes([{**route, "independentReports": []}], [cell]) == "none"

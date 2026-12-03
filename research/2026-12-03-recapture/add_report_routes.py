@@ -3,10 +3,12 @@ GPT-6.2 Astra on ChatGPT Plus and Gemini 4 Neon on Google AI Pro, each on its we
 
     PYTHONPATH=. python3 research/2026-12-03-recapture/add_report_routes.py
 
-Each report's multiple is its weekly API-priced value midpoint x 52/12 / the plan fee; the route's multiple is their
-geometric mean, which is the passing cell's pooled multiple. Under O87 an allowance is effort-invariant, so a route covers
-every cohort configuration of its model. Two concordant reports replace only an assumption route (the O45 shared ChatGPT
-multiple) or the absence of a route (Gemini 4 Neon, not ranked on the Plan basis under O224 at v3.6.0).
+Each report's multiple is its weekly API-priced value midpoint x 52/12 / the plan fee; the route's multiple is the geometric
+mean of the E102 comparability group with the highest concordant pooled multiple (plan_routes.pooled_reports). When the
+cell's admitting reports form more than one group, that multiple differs from the cell's own pooled value, and the draft names
+both (evidence.subsetPooledRoutes). Under O87 an allowance is effort-invariant, so a route covers every cohort configuration
+of its model. Concordant reports replace only an assumption route (the O45 shared ChatGPT multiple) or the absence of a route
+(Gemini 4 Neon had none at v3.6.0, so it was not ranked on the Plan basis under O224).
 """
 
 import json
@@ -42,11 +44,14 @@ WORKLOAD = {
 }
 # E102 compares the workload class (as the O218 route's "observer's own agentic coding workload (Claude Code)" does); the
 # report's own task set is kept beside it as workloadDetail, which E102 does not read.
-CONTROLLED = ("controlled fixed-task coding run on the plan's own meter (a benchmark site's task set, meters read before and "
-              "after; not an individual user's workload)")
+CONTROLLED = ("controlled fixed-task coding run on the plan's own meter (a set task, by a benchmark site or an individual "
+              "tester, with the meter read before and after; not the observer's ongoing work)")
 WORKLOAD_CLASS = {report_id: CONTROLLED for report_id in WORKLOAD}
 # Confirmation review N1: Kevin13's reading is a controlled identical-prompt test (forum 206231), the controlled class.
 WORKLOAD_CLASS["12hcl-aipro-neon-wk-1125"] = "observer's own coding workload (Antigravity CLI)"
+# A separate report posted in the thread of a pooled one is correlated with it on a strict reading.
+SAME_THREAD = {"12hcl-aipro-neon-wk-1125": "12hcl-aipro-neon-wk-1125 is in the same forum thread as Kevin13's reading (correlated, "
+                                           "not independent of it on a strict reading)."}
 # O223 review M1: a report on a discounted variant of the plan says so; the multiple still divides by the list fee.
 FEE_NOTE = {
     "student": ("subscription fee only, no extra cash; the observer pays a discounted student fee for paid AI Pro, and the "
@@ -84,9 +89,13 @@ def main() -> None:
             })
         # E102/E33: the concordant comparability group with the highest pooled multiple (plan_routes.pooled_reports).
         best = pooled_reports(independent)
+        if best is None:
+            raise SystemExit(f"{route_id}: no comparability group of its reports pools (E102, E33); add no route")
         pooled = best["multiple"]
-        start = min(item["measurementWindow"]["start"] for item in independent)
-        end = max(item["measurementWindow"]["end"] for item in independent)
+        # Confirmation review 2, finding 4: the route's window is its pooled group's.
+        group = [item for item in independent if item["id"] in best["reportIds"]]
+        start = min(item["measurementWindow"]["start"] for item in group)
+        end = max(item["measurementWindow"]["end"] for item in group)
         published = max(item["reportDate"] for item in independent)
         route = {
             "id": route_id, "provider": provider, "plan": plan, "planLabel": label, "planPriceUsd": fee,
@@ -100,16 +109,17 @@ def main() -> None:
             "notes": (f"O223 (2026-12-03): the passing O71 cell {family} x {plan} x week ({', '.join(item['observer'] for item in independent)}; "
                       "archived with SHA-256 under research/2026-12-02-plan-allowances/) as a report route under the O218 precedent. Each "
                       f"multiple is the report's weekly API-priced value midpoint x 52/12 / ${fee}; the route's multiple is the geometric mean "
-                      f"of the comparable group {', '.join(best['reportIds'])} (E102, E33). The reports were measured after the 2026-11-26 "
+                      f"of the comparable group {', '.join(best['reportIds'])} (E102, E33). The reports were published after the 2026-11-26 "
                       "cutoff and queued, and are admitted at the 2026-12-03 re-capture. "
                       "An allowance is effort-invariant (O87), so the route covers every cohort configuration of the model."),
         }
         if len({tuple(item["comparability"][field] for field in COMPARABILITY_FIELDS) for item in independent}) > 1:
             # O223 review M2: E102 pools reports only when their comparability records agree, the workload class included.
             separate = sorted(item["id"] for item in independent if item["id"] not in best["reportIds"])
-            route["notes"] += (f" E102: {', '.join(separate)} has another comparability record (the observer's own work, not a "
-                               "controlled fixed-prompt run), so it stays a separate object and does not enter the pooled multiple. "
-                               "It is in the same forum thread as Kevin13's reading (correlated, not independent of it on a strict reading).")
+            route["notes"] += (f" E102: {', '.join(separate)} has another comparability record (its measurement workload "
+                               "differs), so it stays a separate object and does not enter the pooled multiple; the passing cell's own "
+                               "multiple pools every admitting report and so differs (named in the draft, evidence.subsetPooledRoutes).")
+            route["notes"] += "".join(f" {SAME_THREAD[item]}" for item in separate if item in SAME_THREAD)
         document["routes"] = [item for item in document["routes"] if item["id"] != route_id] + [route]
         added.append({"id": route_id, "multiple": route["valueMultiple"], "models": route["modelIds"]})
     path.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n")

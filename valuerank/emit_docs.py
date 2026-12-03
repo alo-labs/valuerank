@@ -526,7 +526,8 @@ def report_search_text(v3):
     other = "every other cell with a dated search" if named else "every cell with a dated search"
     # Confirmation review N5: a cell no logged search dates (an unlisted plan, an unstated model) is counted, not implied searched.
     undated = sum(1 for cell in cells if not cell.get("searchedThrough"))
-    tail = f" ({undated} tabulated cells have no dated search of their own)" if undated else ""
+    tail = (f" ({undated} tabulated cells have no dated search of their own)" if undated > 1
+            else " (1 tabulated cell has no dated search of its own)" if undated else "")
     return (f"; end-user reports were last searched {named}on {staged} for {other}{tail}, and each cell's report window ends at its "
             f"own latest staged search (O161); the {fresh} freshness check re-read limits, prices and metering and searched no reports (O167)")
 

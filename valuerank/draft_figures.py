@@ -121,6 +121,22 @@ def fmt(value, spec: str | None, names: dict) -> str:
     raise FigureError(f"unknown format {spec!r}")
 
 
+def subset_pooled_routes(routes: list[dict], cells: list[dict]) -> str:
+    """O223 confirmation review: a report route that pools only one comparability group of its cell's admitting reports (E102)
+    publishes a multiple other than the cell's own; each is named with both multiples."""
+
+    named = []
+    for route in routes:
+        observers = sorted(str(item.get("observer") or "") for item in route.get("independentReports") or [])
+        for cell in cells:
+            if (observers and cell.get("status") == "passes" and cell.get("plan") == route.get("plan") and cell.get("admittingObservers") == observers
+                    and set(cell.get("configurations") or []) & set(route.get("modelIds") or [])
+                    and cell.get("multiple") is not None and round(cell["multiple"], 2) != round(route["valueMultiple"], 2)):
+                named.append(f"{cell['modelId']} on {cell['plan']}: the route's {route['valueMultiple']:.2f}× against the cell's "
+                             f"{cell['multiple']:.2f}× over all {len(observers)} admitting reports")
+    return "; ".join(named) or "none"
+
+
 def named_figures(scores: dict, data: Path = DATA) -> dict:
     """The figures manifest: named figures for both rankings and the external facts the draft states (E265)."""
 
@@ -157,6 +173,7 @@ def named_figures(scores: dict, data: Path = DATA) -> dict:
             if sum(1 for item in capture["frontier"] if item["intelligence_index_display"] == index) > 1) or "none",
     }
     routes = json.loads((data / "plan_cost_routes.json").read_text())["routes"]
+    figures["evidence.subsetPooledRoutes"] = subset_pooled_routes(routes, scores["v3"].get("planAllowanceCells", []))
     for track in q.TRACKS:
         section = scores["v3"] if track == q.DEFAULT_TRACK else scores["v3Tracks"][track]
         with q.active_track(track):
