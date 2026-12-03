@@ -636,11 +636,15 @@ REGISTRY_FACTS = (
 )
 
 
+DECISION_DATE = re.compile(r"\b(O\d+), \d{4}-\d{2}-\d{2}\b")
+
+
 def registry_problems(text: str, manifest: dict) -> list[str]:
     problems = []
     for line_number, line in enumerate(text.split(HISTORY_HEADING)[0].splitlines(), 1):
         for sentence in _SENTENCE.split(line):
-            typed = PLACEHOLDER.sub("", sentence)
+            # A decision's own date stamp ("owner decision O178, 2026-11-03") is history, never a registry value.
+            typed = DECISION_DATE.sub(r"\1", PLACEHOLDER.sub("", sentence))
             found = [key for key, context, pattern in REGISTRY_FACTS
                      if re.search(context, typed) and re.search(pattern.replace("{v}", re.escape(manifest[key])), typed)]
             if found:
