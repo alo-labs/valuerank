@@ -26,7 +26,7 @@ async function open(path, options) {
 
 const PAGES = [
   '/', '/rankings/', '/models/', '/plans/', '/benchmarks/', '/benchmarks/terminal-bench-4/', '/methodology/', '/changelog/', '/data/',
-  '/models/gpt-6-1-sol/', '/models/mimo-v2-6-flash/',
+  '/models/gpt-6-1-sol/', '/models/gemini-4-carbon/',
 ];
 
 function query(page) {
@@ -42,12 +42,12 @@ describe('answer page', () => {
     assert.equal(await page.locator('h1 [data-basis-only="api"]').isVisible(), false);
     assert.equal(await page.evaluate(() => document.documentElement.dataset.basis), 'plan');
     assert.equal(await page.locator('[data-pick]:visible').count(), 3);
-    // O219/O224: one row per configuration ranked on the Plan basis (8 of the 10 ranked; the two Gemini 4 configurations have
-    // no admitted plan route), and all 10 on the API basis.
-    assert.equal(await page.locator('#index-body tr').count(), 8);
+    // O219/O224: one row per configuration ranked on the Plan basis (5 of the 6 ranked since O223/O145; Gemini 4 Carbon has
+    // no admitted plan route), and all 6 on the API basis.
+    assert.equal(await page.locator('#index-body tr').count(), 5);
     assert.equal(await query(page), '');
     await page.locator('#basis-toggle [data-basis="api"]').click();
-    assert.equal(await page.locator('#index-body tr').count(), 10);
+    assert.equal(await page.locator('#index-body tr').count(), 6);
     assert.deepEqual(errors, []);
     await context.close();
   });
@@ -102,7 +102,7 @@ describe('evidence footnotes', () => {
   test('the answer page has no Evidence column and its notes follow the basis', async () => {
     const { page, context, errors } = await open('/');
     assert.equal(await page.locator('#answer-table thead th', { hasText: 'Evidence' }).count(), 0);
-    assert.equal(await page.locator('#index-evidence li').count(), 8); // O224: Plan basis
+    assert.equal(await page.locator('#index-evidence li').count(), 5); // O224: Plan basis
     assert.equal(await notesMatchRows(page, '#index-body', '#index-evidence'), true);
     await page.locator('#basis-toggle [data-basis="api"]').click();
     assert.equal(await notesMatchRows(page, '#index-body', '#index-evidence'), true);
@@ -157,10 +157,10 @@ describe('evidence footnotes', () => {
 describe('rankings instrument', () => {
   test('filters, sorting, columns and comparison all live in the URL', async () => {
     const { page, context, errors } = await open('/rankings/');
-    // O53/O219/O224: the max-effort ranking's Plan basis has one row per configuration ranked on it, on its most favorable plan (8), then
-    // the 2 configurations ranked only on the API basis (no admitted plan route), then every roster model it does not rank (35, of
-    // the 45-configuration cohort).
-    assert.equal(await page.locator('#rankings-body tr').count(), 45);
+    // O53/O219/O224: the max-effort ranking's Plan basis has one row per configuration ranked on it, on its most favorable plan (5), then
+    // the configuration ranked only on the API basis (Gemini 4 Carbon, no admitted plan route), then every roster model it does not
+    // rank (25, of the 31-configuration cohort since O223/O145).
+    assert.equal(await page.locator('#rankings-body tr').count(), 31);
 
     await page.locator('#filters input[name="provider"][value="OpenAI"]').check();
     assert.match(await query(page), /provider=OpenAI/);
@@ -278,20 +278,20 @@ describe('charts, model, plans and listing pages', () => {
   test('the AI Coding Daily ranking has its own page, linked from the leading one (O53)', async () => {
     const { page, context, errors } = await open('/rankings/ai-coding-daily/');
     assert.equal(await page.locator('h1').innerText(), 'AI Coding Daily ranking');
-    assert.ok(await page.locator('#rankings-body tr[data-slug="claude-opus-5-5-high"]').count() > 0);
+    assert.ok(await page.locator('#rankings-body tr[data-slug="gpt-6-2-sol-high"]').count() > 0);
     await page.locator('a[href="/rankings/"]', { hasText: 'Max-effort ranking' }).click();
     await page.waitForURL(/\/rankings\/$/);
     assert.equal(await page.locator('h1').innerText(), 'Rankings');
-    assert.equal(await page.locator('#rankings-body tr[data-slug="claude-opus-5-5-high"].is-unranked').count(), 1);
+    assert.equal(await page.locator('#rankings-body tr[data-slug="gpt-6-2-sol-high"].is-unranked').count(), 1);
     assert.deepEqual(errors, []);
     await context.close();
   });
 
-  test('the models index lists all 45 models and links to their pages', async () => {
+  test('the models index lists all 31 models and links to their pages', async () => {
     const { page, context } = await open('/models/');
-    assert.equal(await page.locator('#models-table tbody tr').count(), 45);
+    assert.equal(await page.locator('#models-table tbody tr').count(), 31);
     // O33: each ranked effort of a family has its own row and page.
-    assert.equal(await page.locator('#models-table a.model-name[href$="/models/gpt-6-1-sol-xhigh/"]').innerText(), 'GPT-6.1 Sol (xhigh)');
+    assert.equal(await page.locator('#models-table a.model-name[href$="/models/gpt-6-2-sol-xhigh/"]').innerText(), 'GPT-6.2 Sol (xhigh)');
     await page.locator('#models-table a.model-name', { hasText: /^GPT-6\.1 Sol \(max\)$/ }).click();
     await page.waitForURL(/\/models\/gpt-6-1-sol\/$/);
     assert.equal(await page.locator('h1').innerText(), 'GPT-6.1 Sol (max)');
@@ -311,7 +311,7 @@ describe('charts, model, plans and listing pages', () => {
 
   test('legacy benchmarks pages keep working: Terminal-Bench shows its table and a chart placeholder', async () => {
     const { page, context } = await open('/benchmarks/terminal-bench-4/');
-    assert.equal(await page.locator('#official-rows tbody tr').count(), 54); // the Terminal-Bench 4.1 leaderboard's rows (data/tb4.json rowN)
+    assert.equal(await page.locator('#official-rows tbody tr').count(), 55); // the Terminal-Bench 4.1 leaderboard's rows (data/tb4.json rowN)
     await page.locator('[data-chart="tb4"]').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector('[data-chart="tb4"]').dataset.chartStatus === 'error');
     await context.close();

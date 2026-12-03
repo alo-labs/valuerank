@@ -995,9 +995,7 @@ def assemble(configurations: list[dict], documents: dict, *, release_day: date, 
     policy = documents["planRoutes"].get("evidencePolicy") or {}
     searched = policy.get("searchCutoff")
     # I51 L6, I52 L1: the search cutoff is the date of the latest all-provider search in the log, never a free-standing date.
-    # An O167 freshness check looks for limit, price and metering changes, not end-user reports, so it never sets it.
-    all_provider_dates = [entry["searchedOn"] for entry in policy.get("searchLog") or [] if all_provider(entry)
-                          and not entry.get("freshnessCheck")]
+    all_provider_dates = [entry["searchedOn"] for entry in policy.get("searchLog") or [] if all_provider(entry)]
     if searched and searched != max(all_provider_dates, default=None):
         raise ValueError(f"the search cutoff {searched} is not the date of the latest all-provider search in the search log (E218)")
     # I77 L5: the registry's "as of" date is the evidence search cutoff it was last brought up to, never a stale stamp.

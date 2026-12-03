@@ -676,7 +676,7 @@ Owner-published runs at commit `d13ba73c108df1183a120223249d247a200639d3`; the r
 
 ## Plan routes
 
-Route evidence as of 2026-11-26. Full allocation regimes, workloads and notes are in [data/plan_cost_routes.json](data/plan_cost_routes.json).
+Route evidence as of 2026-12-03. Full allocation regimes, workloads and notes are in [data/plan_cost_routes.json](data/plan_cost_routes.json).
 
 | Plan | Eligible configurations | Monthly fee | Value Multiple | Evidence | Source model | Source date | Source |
 |---|---|---:|---:|---|---|---|---|
@@ -911,7 +911,7 @@ Each routed row's amount with what it measures, how it was derived and which obj
 
 ## Evidence bundle
 
-Bundle hash `d6eec976031464a71155b39e7de503ed38511790b21e7e5f15e0f0d15ab11f3f`: every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages.
+Bundle hash `de63cf13a6027f7a988767c8aa73a00a967fa84dce20b46dc79968cd827fbf6b`: every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages.
 
 | Key | Artifact | SHA-256 | Captured | Extractor |
 |---|---|---|---|---|
@@ -925,7 +925,7 @@ Bundle hash `d6eec976031464a71155b39e7de503ed38511790b21e7e5f15e0f0d15ab11f3f`: 
 | frontierCapture | `data/aa_frontier_capture.json` | `85fea902ba196ce8e6bbca5e7ee98513549e2e21ca4bbcb4a518044b42429e4a` | 2026-12-03T02:59:02Z | browser capture of AA's Intelligence Index vs cost chart from public tooltips (frontier membership, E195; unevaluated cheaper siblings, E201) |
 | roster | `data/aa_mapping.json` | `3eb9a836aace30df39733cbd7c1a3676b6e16c6b72833c647be6ba4985339c4e` | 2026-12-03T02:59:02Z | editorial roster: every configuration AA plots on its rendered frontier or within 3 Index points of it (O51) |
 | bugHuntScoreboard | `data/bug_hunt_scoreboard.json` | `29469ada173aa45c51c6bded01d69124e104273bbeab51212338fbcb517e8734` | 2026-12-03T04:54:02Z | the owner's combined scoreboard at the pinned commit (O31 roster check) |
-| planRoutes | `data/plan_cost_routes.json` | `83f15a4325aa61fc917dc7036d994bec2bc0ca67f0bab70be32897c6690427a5` | 2026-12-03 | editorial Plan evidence registry |
+| planRoutes | `data/plan_cost_routes.json` | `e61f04436d38a8167599e00d47e0a11ab940045b6b53dcbf25b105c70ab05976` | 2026-12-03 | editorial Plan evidence registry |
 | priceRecords | `data/price_records.json` | `0c32e22ffec53a7ad9939927c8016a975c74e8b05d9ee05fe29f920cd1007ae5` | 2026-11-26T13:45:00Z | editorial E141 price-record registry (superseded and promotional tariffs) |
 | leafEvidence | `data/leaf_evidence.json` | `68d671ac6983122a3785d2423164e82aeb354631ec6d1afdd2930ad356f203a5` | 2026-12-03 | editorial supplementary leaf evidence and the exhaustive-search log (O36) |
 | cognitionFrontierCode | `data/cognition_frontiercode.json` | `3cdaa39685b20a177424eab2d4cf300a98d128b0355082e232a67fa3edebdaac` | 2026-12-03 | Cognition's FrontierCode leaderboard data (https://cognition.com/data/frontiercode-leaderboard/data.json), captured unchanged (O37) |

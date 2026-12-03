@@ -177,6 +177,8 @@ def test_registry_facts_are_figures_and_typed_values_fail_even_in_dated_sentence
         f"Today all {{{{fig:aa.vertices}}}} vertices matched; the window is {{{{fig:evidence.windowStart}}}} to now.",
         f"AA's chart was captured {manifest['aa.capturedAt']}, previously {manifest['aa.previousCapture']}.",
         f"The report window opened on {manifest['evidence.windowStart']}; on 2026-09-01 it was expired from {manifest['semianalysis.expiredFrom']}.",
+        # An owner decision's own date stamp is history, not the registry value it happens to equal.
+        f"The window rule follows owner decision O178, {manifest['evidence.windowStart']}.",
         "## Revision history",
         f"r1 typed {manifest['aa.vertices']} vertices.",
     ])
