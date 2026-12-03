@@ -65,7 +65,7 @@ def synthetic(tmp_path_factory):
     GPT-6 Luna (max), a main-workload row, is moved onto a subset workload (O17), left out of the scenario streams as the
     scenario engine leaves such a row, and given the engine's O184 outcome for such a row (no cross-workload rank, a
     within-workload rank and a rank note; the 2026-11-26 release has no subset-workload row, MiMo-V2.6-Pro having left the
-    cohort); Claude Sonnet 5.5 has no plan route and falls back to API cost; GPT-6 Astra (max) carries an AA cost caveat;
+    cohort); Claude Sonnet 5.5 has no plan route and is not ranked on the Plan basis (O224); GPT-6 Astra (max) carries an AA cost caveat;
     MiMo-V2.6-Flash has a provider-claimed Terminal-Bench 4.1 result and no official row (data/tb4.json has no provider
     claims in this release, so the claim record is written here in full).
     """

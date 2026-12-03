@@ -3077,3 +3077,21 @@ Asked on I64 Q1 whether future O71 admissions should be executed by the build fr
 - Applied to the Plan basis, the only place the fallback exists: the API ranking values every configuration at its API cost by definition, so it has no fallback and is unchanged. A configuration with no eligible Plan route (none admitted, or every route demoted to diagnostic-only after hard expiry) has no Plan row: it is not ranked, scored or counted on the Plan basis, and it is listed below the Plan ranking as "not ranked: no admitted plan route", with the cells searched. Amends O13 (an expired route's configuration leaves the Plan ranking instead of falling back), O72 (providers without an authorised route are not ranked on the Plan basis), O219's last clause (no API-cost row) and E36 (no fallback rows to label).
 - O222's search duty carries over: a configuration is never left out of the Plan ranking for lack of a route without a completed four-stage search of its cells.
 - O157 already kept fallback rows out of the Plan anchors and the clip gate, so the Plan anchors' reference population is unchanged; ranks below each excluded row move up.
+
+## Targeted check on r242 (O209), Fable 5.2 at medium effort (2026-12-03)
+- First round (the r241-to-r242 diff): HAS FEEDBACK, no Critical; five High, one Medium and the rest Low. All folded:
+  - (High) Leftover fallback rules in the normative text are rewritten to O224:
+    - the lifecycle rule and the tariff clause (an expired route's configuration falling back to API cost);
+    - the Plan-row rule in two places (a configuration with no eligible route keeping an API-cost row);
+    - the report-attrition sentence and the "Report out of window" table row ("next eligible candidate or API cost");
+    - the runner-up text ("none: the row would fall back to API cost").
+  - (High) Three sentences rendered the live a9 for O222. They now name a8 for O222 and a9 for O224 (rule text only), and the dual-run sentence names the a8 objects against the O224 re-freeze.
+  - (Medium) The GPT-6.2 a8 sentence was broken. It now says those configurations left the API-cost rows they then held (before O224).
+  - (Low) The comparison clause now reads "a Plan rank is not comparable with the same configuration's API rank". Gemini 4 Carbon "shows no indicative Plan figure" beside the AI Coding Daily ranking. "rows of providers" is now "configurations of providers". The exploratory list in the headline sentence is re-punctuated.
+- Outside the draft, two published leftovers are fixed:
+  - the methodology page's Plan-row rule now gives one row per configuration on its most favorable plan (O219) and no API cost for a configuration without a route (O224);
+  - the route policy's O72 application text in `data/plan_cost_routes.json` no longer says providers "stay on API fallback".
+- A confirmation round (Fable 5.2 at medium effort) verified every fix. It found the same rule still published outside the draft, and all of it is now fixed:
+  - (High) The README's opening paragraph said the Plan ranking had "one row per configuration and plan (O48)" and "uses the API cost, flagged, when no route is admitted". The site's Plan-basis description, its FAQ answer and the methodology page said the same, as did AGENTS.md, a scoring.js comment and the `plan_routes` docstring. All now give O219's one row on the most favorable plan and O224's "not ranked on the Plan basis".
+  - (Medium) The route policy's O72 text had come to say reports replace "only an assumption-based route". It now reads "an assumption-based route or the absence of one".
+  - (Low) Two present-tense claims are now dated: the provider list "at O72" and Carbon's former API-cost fallback in the 2026-11 search record. The O209 check of r242 is complete.

@@ -36,7 +36,7 @@ export function recompute(models, basis, costWeightPct) {
   return scored;
 }
 
-/** USD per basket run on the basis (the Plan cost is the API cost when no route is admitted). */
+/** USD per basket run on the basis (the Plan cost is null when no route is admitted: not ranked on the Plan basis, O224). */
 export function costValue(model, basis) {
   return basis === 'api' ? model.cost.apiUsd : model.cost.planUsd;
 }

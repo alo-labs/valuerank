@@ -14,8 +14,8 @@ route's evidence is classified:
   does not admit; shown, never in the official Plan ranking.
 
 Routes past the 90-day hard expiry plus a 30-day grace are demoted to
-diagnostic; the model then falls back to API cost, flagged and labelled
-"cross-estimand ordering not identified". Age runs from the evidence's own
+diagnostic; a configuration left without an eligible route then has no Plan
+row and is not ranked on the Plan basis (O224). Age runs from the evidence's own
 observation date, never from a record's check or edit date, and an owner-named
 transfer that names its donor measurement inherits that donor's date, expiry
 stage, change flags and diagnostic status (E144). Routes certifiably dearer than another
