@@ -509,6 +509,24 @@ def search_gap_text(policy):
     return f"; end-user reports were last searched on {searched}, so reports dated in the {gap} days after it were not searched"
 
 
+def report_search_text(v3):
+    """O223 review H2: when the latest all-provider search is a freshness check (O167), the report searches that set each
+    cell's window (O161) are older; name them, so "as of" never reads as a report search."""
+
+    clocks = v3.get("planResearchClocks") or {}
+    staged, fresh = clocks.get("threeStage"), clocks.get("freshnessCheck")
+    if not staged or not fresh or fresh <= staged:
+        return ""
+    later: dict[str, set] = {}
+    for cell in v3.get("planAllowanceCells") or []:
+        if (cell.get("searchedThrough") or "") > staged:
+            later.setdefault(cell["searchedThrough"], set()).add(cell["modelId"])
+    named = "".join(f"on {day} for the {', '.join(sorted(models))} cells, " for day, models in sorted(later.items(), reverse=True))
+    other = "every other listed cell" if named else "every listed cell"
+    return (f"; end-user reports were last searched {named}on {staged} for {other}, and each cell's report window ends at its own "
+            f"latest staged search (O161); the {fresh} freshness check re-read limits, prices and metering and searched no reports (O167)")
+
+
 def sampling_counts_text():
     """O39, O142: each binomial leaf's published task count, from the engine's table (never restated by hand)."""
 
@@ -953,7 +971,7 @@ def readme(facts):
 **Version:** {VERSION}
 **Updated:** {DATE}
 **Methodology:** {v3['methodologyVersion']} · {v3['basketVersion']} · anchor version {v3['anchorVersion']}
-**Scope:** {len(facts.ranked)} cohort configurations ({sum(1 for entry in facts.ranked if entry['overall']['api'] is not None)} with a value score) from a {len(facts.scores['models'])}-model AA-mapped roster; value is a {facts.cost_pct:.0f}% cost score (nominal weight{influence_text(v3, short=True)}) plus {facts.quality_pct:.0f}% quality over {len(q.LEAVES)} benchmark leaves
+**Scope:** {len(facts.ranked)} ranked configurations ({sum(1 for entry in facts.ranked if entry['overall']['api'] is not None)} with a value score) of a {len(facts.scores['models'])}-configuration AA-mapped roster; value is a {facts.cost_pct:.0f}% cost score (nominal weight{influence_text(v3, short=True)}) plus {facts.quality_pct:.0f}% quality over {len(q.LEAVES)} benchmark leaves
 
 ## Current result
 
@@ -1138,7 +1156,7 @@ Cost score S_C = 100 × (ln c_H − ln c) / (ln c_H − ln c_L), clipped to 0–
 
 Quality is the weighted mean of the leaves observed for the exact configuration, each placed on fixed 0–100 anchors from its raw value (clipped, with saturation disclosed). Group shares of quality: {', '.join(f"{q.GROUP_LABELS[group]} {share_value:.0f}%" for group, share_value in q.GROUPS.items())}.
 
-**Two leading rankings and a diagnostic one (owner decisions O52–O55, O61, O121).** ValueRank picks each ranking's benchmark set and ranks the configurations that have all of it, balancing the number of benchmarks against the number of configurations ranked. Outside AA, independent software-engineering benchmarks run few efforts per model, so no single set covers the cohort: LiveBench 2.0 and Vals AI run each model once at its top effort, and AI Coding Daily mostly at high and medium effort. The **{q.TRACK_NAMES['max']}** (leading, O54) adds LiveBench 2.0 Overall, LiveBench's weighted mean of its seven categories (Long Agentic, Reasoning, Coding, Browser, Data Analysis, Research, Design; release 2026-10-23, O67; O61: all are needed in the SDLC, and as an uncontaminated benchmark it carries no less weight than any single AA leaf), and Vals Vibe Code Bench v1.1 (Vals Code Migration v1.1 left it by owner decision O221, 2026-12-02); the **{q.TRACK_NAMES['aicd']}** adds AI Coding Daily (its bug-finding column excluded because it overlaps Bug Hunt). Each ranking has its own frozen anchors, quality bars, scenario run and diagnostics, so values are comparable within a ranking, not across. A third, the **{q.TRACK_NAMES['common']}** (owner decision O121), scores every configuration with AA's leaves and Bug Hunt, at any effort, on the {len(q.TRACKS['common'])} leaves the two leading rankings share, at the O55 weights ({leaf_set_text(q.TRACKS['common'])}); it has its own anchors, bars and scenario run but earns no label and never holds a release, and its bar answers are printed beside the leading rankings' so that a cheap effort they cannot rank is still compared. Surge's Complex Constraints (instruction following, IFBench's successor) is dropped for now and CursorBench 4.0 and Surge sudo L7 are excluded by the owner; Epoch MirrorCode, SWE-bench-Live and SWE-PolyBench each cover too few cohort configurations at their exact effort (O53, O54; [research record](research/2026-10-23-swe-benchmarks/reports/SWE%20benchmark%20candidates.md)). MiMo-V2.6-Pro's results are taken at high, its AA configuration (O54); Vals records its run without a level, read as the same single reasoning mode (E252). Kimi K3.1 Pro's results are taken at max, its maximum and default effort (O66).
+**Two leading rankings and a diagnostic one (owner decisions O52–O55, O61, O121).** ValueRank picks each ranking's benchmark set and ranks the configurations that have all of it, balancing the number of benchmarks against the number of configurations ranked. Outside AA, independent software-engineering benchmarks run few efforts per model, so no single set covers the cohort: LiveBench 2.0 and Vals AI run each model once at its top effort, and AI Coding Daily mostly at high and medium effort. The **{q.TRACK_NAMES['max']}** (leading, O54) adds LiveBench 2.0 Overall, LiveBench's weighted mean of its seven categories (Long Agentic, Reasoning, Coding, Browser, Data Analysis, Research, Design; release 2026-10-23, O67; O61: all are needed in the SDLC, and as an uncontaminated benchmark it carries no less weight than any single AA leaf), and Vals Vibe Code Bench v1.1 (Vals Code Migration v1.1 left it by owner decision O221, 2026-12-02); the **{q.TRACK_NAMES['aicd']}** adds AI Coding Daily (its bug-finding column excluded because it overlaps Bug Hunt). Each ranking has its own frozen anchors, quality bars, scenario run and diagnostics, so values are comparable within a ranking, not across. A third, the **{q.TRACK_NAMES['common']}** (owner decision O121), scores every configuration with AA's leaves and Bug Hunt, at any effort, on the {len(q.TRACKS['common'])} leaves the two leading rankings share, at the O55 weights ({leaf_set_text(q.TRACKS['common'])}); it has its own anchors, bars and scenario run but earns no label and never holds a release, and its bar answers are printed beside the leading rankings' so that a cheap effort they cannot rank is still compared. Surge's Complex Constraints (instruction following, IFBench's successor) is dropped for now and CursorBench 4.0 and Surge sudo L7 are excluded by the owner; Epoch MirrorCode, SWE-bench-Live and SWE-PolyBench each cover too few cohort configurations at their exact effort (O53, O54; [research record](research/2026-10-23-swe-benchmarks/reports/SWE%20benchmark%20candidates.md)). While they were in the cohort (until 2026-11-26), MiMo-V2.6-Pro's results were taken at high, its AA configuration (O54), with Vals' level-less run read as the same single reasoning mode (E252), and Kimi K3.1 Pro's at max, its maximum and default effort (O66).
 
 {markdown_table(['Leaf', 'Group'] + [f"Weight, {q.TRACK_NAMES[track]}" for track in q.TRACKS] + ['Raw unit', 'Score', 'Run by'], leaf_rows, numeric={2, 3})}
 
@@ -1154,7 +1172,7 @@ Plan cost = basket API cost ÷ a subscription route's Value Multiple, at full ut
 
 **Identification (E61).** A multiple is measured on its own workload; it identifies the basket's multiple only when the workloads match. Today {yield_['pointIdentified']} of {yield_['rows']} Plan rows are point-identified and {yield_['setIdentified']} set-identified, so the Plan ranking is {'labelled exploratory' if yield_['exploratory'] else 'not labelled exploratory'}. A measured-only Plan view (`{measured['id']}`) re-runs the selection over {measured['admission']}, without owner assumptions. Because the official Plan rows include owner assumptions, a calibration diagnostic rescores the measured-only rows on anchors built from measured evidence alone (E164), so an assumption's effect through the exchange rate is visible.
 
-**Subscription evidence policy** (as of {facts.routes_document['asOf']}; reporting window {routes_policy['reportingWindow']['start']} to {routes_policy['reportingWindow']['end']}{search_gap_text(routes_policy)}):
+**Subscription evidence policy** (as of {facts.routes_document['asOf']}; reporting window {routes_policy['reportingWindow']['start']} to {routes_policy['reportingWindow']['end']}{search_gap_text(routes_policy)}{report_search_text(facts.v3)}):
 
 - Default numerator: {routes_policy['defaultNumerator']}
 - Selected source for {', '.join(exception['providers'])}: [SemiAnalysis]({exception['sourceUrl']}) ({exception['publicationDate']}, owner-selected {exception['authorizedOn']}): {exception['evidenceType']}

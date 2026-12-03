@@ -6,8 +6,12 @@ frontier, 11 near and 0 retained (sha256 `13307022eb527b77081586a92a68da01706077
 tracked in git and unchanged from HEAD). It is the 2026-11-26 cohort less the 14 retained configurations, which left under
 O145. The ids are those of the 2026-11-26 coverage file, so every cell has a 2026-11-26 counterpart.
 
-The cutoff is the new chart capture, **2026-12-03T02:59:02Z** (`../chart-capture.json` `capturedAt`, the later re-run of
-the 02:50Z capture; sha256 `9cdc884e…5d5e`). The build reads that instant from the file, and stops if it is not 02:59:02Z.
+**Correction (review of 2026-12-03, M3).** This read was written when the cutoff was taken to be the chart capture,
+2026-12-03T02:59:02Z (`../chart-capture.json` `capturedAt`, the later re-run of the 02:50Z capture; sha256 `9cdc884e…5d5e`).
+That is the chart's capture instant only. The release cutoff is the publication build's instant (O65:
+`data/ranking_summary.json` `observedAt`, after 05:00Z on 2026-12-03), which is after every read below. So every board was
+read before the cutoff, O60's after-cutoff test does not apply, and owner question 1 below is moot. The passages that
+follow are kept as written, with "the cutoff" meaning 02:59:02Z.
 
 The methods are those of `../../2026-11-26-recapture/third-party/` and the reads before it:
 
@@ -245,7 +249,7 @@ Each non-match is recorded in the JSON cell's `note`. Nothing is filled across e
 
 ## Owner questions and flags
 
-1. **LiveBench and O60.** Release 20261106 was edited in place at 2026-12-03T02:36:29Z, on the cutoff's day but before the
+1. **LiveBench and O60 (moot: the release cutoff is after this read; see the correction at the top).** Release 20261106 was edited in place at 2026-12-03T02:36:29Z, on the cutoff's day but before the
    cutoff instant, adding two non-cohort rows. A strict reading of O60 ("last update dated before the cutoff's day") fails
    the board. The edit precedes the cutoff instant, changes no cohort value, and the captured state equals the state at the
    cutoff. Decide whether the capture stands, or whether a pre-cutoff capture or a moved cutoff is needed. The pin was not

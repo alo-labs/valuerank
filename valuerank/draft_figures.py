@@ -156,6 +156,7 @@ def named_figures(scores: dict, data: Path = DATA) -> dict:
             for index in sorted({item["intelligence_index_display"] for item in capture["frontier"]})
             if sum(1 for item in capture["frontier"] if item["intelligence_index_display"] == index) > 1) or "none",
     }
+    routes = json.loads((data / "plan_cost_routes.json").read_text())["routes"]
     for track in q.TRACKS:
         section = scores["v3"] if track == q.DEFAULT_TRACK else scores["v3Tracks"][track]
         with q.active_track(track):
@@ -173,6 +174,10 @@ def named_figures(scores: dict, data: Path = DATA) -> dict:
         not_ranked = [row for row in section["rows"] if row["id"] not in planned]
         figures[f"{track}.planRows"] = len(section["planRows"])
         figures[f"{track}.planNotRankedRows"] = len(not_ranked)
+        # O223 review M2: plan rows whose selected report route rests partly on AI Coding Daily, the AI Coding Daily
+        # ranking's own quality source.
+        aicd_routes = {route["id"] for route in routes if any(item.get("observer") == "AI Coding Daily" for item in route.get("independentReports") or [])}
+        figures[f"{track}.planAicdRows"] = sum(str(row.get("routeId") or "").split("#")[0] in aicd_routes for row in section["planRows"])
         # I64 L5: plan rows whose selected route carries a lifecycle flag, or whose valuation basis is unverified.
         figures[f"{track}.planFlaggedRows"] = sum(bool({"possibly-superseded", "expired"} & set(row.get("flags", []))) for row in section["planRows"])
         # I78 L4: plan rows resting on a measurement in an acknowledged fault window (O91, O92).
@@ -339,8 +344,17 @@ def registry_figures(capture: dict, plan_document: dict, release: str) -> dict:
     # O99: metering-only announcements are logged but split nothing.
     figures["evidence.meteringAnnouncements"] = series([f"{item['provider']} at {item['date']}" for item in records if item.get("type") == "metering"]) or "none"
     # I61 L3: the stages and providers of the search that sets the cutoff, from its log entry.
-    latest = max((entry for entry in policy.get("searchLog") or [] if entry.get("searchedOn") == cutoff and not entry.get("singleProvider")),
-                 key=lambda entry: len(entry.get("stages") or []), default={})
+    # O223 review H1: when the cutoff is set by a freshness check (O167), which runs no stages and searches no reports, the
+    # stage figures come from the latest staged all-provider search, and the freshness check is named separately.
+    log = policy.get("searchLog") or []
+    staged = [entry for entry in log if entry.get("searchedOn") and value_v3.staged(entry) and value_v3.all_provider(entry)]
+    latest = max(staged, key=lambda entry: entry["searchedOn"], default=None) or max(
+        (entry for entry in log if entry.get("searchedOn") == cutoff and not entry.get("singleProvider")),
+        key=lambda entry: len(entry.get("stages") or []), default={})
+    fresh = max((entry["searchedOn"] for entry in log if entry.get("freshnessCheck")), default=None)
+    figures["evidence.stagedSearch"] = latest.get("searchedOn") or cutoff
+    figures["evidence.cutoffSetBy"] = (f"the freshness check of {fresh}, which re-read limits, prices and metering and searched no "
+                                       f"reports (O167)") if fresh and fresh == cutoff and fresh > figures["evidence.stagedSearch"] else "that search"
     # Reviewer (r241 L1): a stage run by a stand-in names it.
     stages = [f"{stage['stage']}, run as {stage['actualStage'].split(' (')[0]}" if stage.get("actualStage") not in (None, stage["stage"]) else stage["stage"] for stage in latest.get("stages") or []]
     figures.update({"evidence.searchStageCount": len(stages) or 1, "evidence.searchStages": series(stages) or "plain web search",

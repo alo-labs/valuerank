@@ -2695,6 +2695,7 @@ def required_missing_scores(assembled: dict, frozen: dict) -> dict:
 # is flagged (informational, never a hold), so a benchmark withdrawal cannot shrink a ranking without a rule noticing.
 COVERAGE_DROP_FLAG = "ranks a smaller share of its cohort than the previous release (O166; informational, no hold)"
 NO_PREVIOUS_COVERAGE = "first v3 release: no previous v3 release to compare"
+PREVIOUS_COVERAGE_FILE = "previous_ranking_coverage.json"
 
 
 def ranking_coverage(ranked: int, listed: int, previous: dict | None) -> dict:
@@ -2704,8 +2705,26 @@ def ranking_coverage(ranked: int, listed: int, previous: dict | None) -> dict:
     share = ranked / cohort if cohort else None
     before = (previous or {}).get("share")
     flag = COVERAGE_DROP_FLAG if before is not None and share is not None and share < before else None
-    return {"ranked": ranked, "cohort": cohort, "share": share, "previousShare": before, "flag": flag,
-            "status": NO_PREVIOUS_COVERAGE if before is None else "dropped" if flag else "held or rose"}
+    out = {"ranked": ranked, "cohort": cohort, "share": share, "previousShare": before, "flag": flag,
+           "status": NO_PREVIOUS_COVERAGE if before is None else "dropped" if flag else "held or rose"}
+    if before is not None:
+        out.update({"previousRanked": previous.get("ranked"), "previousCohort": previous.get("cohort"), "previousVersion": previous.get("version")})
+        if previous.get("cohort") not in (None, cohort):
+            out["status"] += f" (the cohort changed from {previous['cohort']} to {cohort} configurations, so the shares are of different cohorts)"
+    return out
+
+
+def coverage_text(coverage: dict) -> str:
+    """O166's release-manifest line: this release's share against the previous release's, and why they differ in kind."""
+
+    text = f"ranks {coverage['ranked']} of {coverage['cohort']} cohort configurations"
+    if coverage["previousShare"] is None:
+        return f"{text}; {NO_PREVIOUS_COVERAGE}"
+    text += (f" ({coverage['share']:.0%}) against {coverage['previousRanked']} of {coverage['previousCohort']} "
+             f"({coverage['previousShare']:.0%}) at {coverage['previousVersion']}")
+    if coverage.get("previousCohort") not in (None, coverage["cohort"]):
+        text += "; the cohort changed, so the shares are of different cohorts"
+    return f"{text}; {coverage['flag']}" if coverage["flag"] else text
 
 
 # E207: the frozen ladder's standing in the current population, so a bar most rows have outgrown is flagged, not silent.
@@ -3096,10 +3115,9 @@ def score(assembled: dict, frozen: dict) -> dict:
               "the Coding Agent Index manifest (O64), the Terminal-Bench agent list (E225), cutoff-day row dates (O69), the three-stage all-provider plan search (O71, O75), "
               "the typed change records behind every route flag and partition split, which also produce each route's label and blocking dates within its launch- and schedule-bounded span (O99, O101, O105, O107, O110, O111), the register of AA notes covering every captured one, with the chart's inventory and duplicate-entry checks, the post-O103 capture notes, the basket-chart labels and chart-level notes' named rows (O100, O103, O106, O108) "
               "and the frontier path checks (E195, E204) hold; the build stops otherwise"),
-        _rule("score swing gate (E177)", "vacuous", "first v3 release: no previous v3 release to compare"),
+        _rule("score swing gate (E177)", "vacuous", "not evaluated: no cross-release replay bridge is built (E177)"),
         _rule("ranking coverage (O166)", "fired" if coverage["flag"] else "vacuous" if coverage["previousShare"] is None else "passed",
-              f"ranks {coverage['ranked']} of {coverage['cohort']} cohort configurations" + (f"; {coverage['flag']}" if coverage["flag"] else
-              f"; {NO_PREVIOUS_COVERAGE}" if coverage["previousShare"] is None else f", previous share {coverage['previousShare']:.0%}")),
+              coverage_text(coverage)),
         _rule("anchor migration (E184)", "fired" if assembled.get("deferred") else "vacuous",
               "deferred: " + ", ".join(item["component"] for item in assembled["deferred"]) if assembled.get("deferred") else "no main-workload migration deferred"),
         _rule("frozen admission (O169)", "fired" if assembled.get("frozenBelowThreshold") else "vacuous",
@@ -4549,7 +4567,14 @@ def build(configurations: list[dict], data: Path, *, release_day: date) -> dict:
 
     track = q.TRACK
     frozen = json.loads((data / track_file(FROZEN_FILE, track)).read_text())
-    assembled = assemble_for_release(configurations, load_documents(data), frozen, release_day=release_day)
+    documents = load_documents(data)
+    # O166 (review M4): the previous release's published coverage of this ranking, when the release records it.
+    previous = data / PREVIOUS_COVERAGE_FILE
+    if previous.exists():
+        record = json.loads(previous.read_text())
+        if record["tracks"].get(track):
+            documents["previousRankingCoverage"] = {**record["tracks"][track], "version": record["version"]}
+    assembled = assemble_for_release(configurations, documents, frozen, release_day=release_day)
     scored = score(assembled, frozen)
     scored["evidenceBundle"] = evidence_bundle(data)
     scored["track"] = track_summary(track)

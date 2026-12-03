@@ -6,7 +6,7 @@
   },
   "version": "v3.7.0",
   "publishDate": "December 3, 2026",
-  "observedAt": "2026-12-03T05:23:35Z",
+  "observedAt": "2026-12-03T05:52:46Z",
   "methodologyVersion": "3.7.0",
   "basketVersion": "SDLC basket v1",
   "bases": {
@@ -36,9 +36,9 @@
       "anchorRatio": 37.66647101731807
     },
     "plan": {
-      "valuePointsPerCostDoubling": 7.672931724942097,
-      "qualityPointsPerCostDoubling": 10.230575633256128,
-      "anchorRatio": 9.56793122034511
+      "valuePointsPerCostDoubling": 8.604789787368004,
+      "qualityPointsPerCostDoubling": 11.473053049824005,
+      "anchorRatio": 7.492039982846722
     }
   },
   "planExploratory": true,
@@ -300,7 +300,7 @@
       "rankNote": null,
       "overall": {
         "api": 68.6781975453427,
-        "plan": 65.78062438829883
+        "plan": 64.84876632587293
       },
       "quality": 64.60474148432122,
       "qualityRank": 4,
@@ -320,7 +320,7 @@
       },
       "costDims": {
         "api": 80.89856572840712,
-        "plan": 69.30827310023163
+        "plan": 65.580840850528
       },
       "raw": {
         "frontierCode": 0.443797727272727,
@@ -434,7 +434,7 @@
       "rankNote": null,
       "overall": {
         "api": 65.68271279189858,
-        "plan": 61.03481592899689
+        "plan": 59.72608213192594
       },
       "quality": 62.414596644986666,
       "qualityRank": 5,
@@ -454,7 +454,7 @@
       },
       "costDims": {
         "api": 75.4870612326343,
-        "plan": 56.89547378102757
+        "plan": 51.66053859274377
       },
       "raw": {
         "frontierCode": 0.406262878787879,
@@ -535,141 +535,7 @@
         ],
         "plan": [
           2,
-          3
-        ]
-      },
-      "bandExcludesTransfer": false
-    },
-    {
-      "slug": "gemini-4-neon",
-      "name": "Gemini 4 Neon (xhigh)",
-      "shortName": "Gem 4 Neon (xhigh)",
-      "developer": "Google DeepMind",
-      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-neon",
-      "aaVariant": "xhigh",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 61.5497642907825,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "near",
-      "aaFrontierConfiguration": "Gemini 4 Neon (xhigh)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 4,
-        "plan": 3
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 59.42994753078885,
-        "plan": 58.87216445669807
-      },
-      "quality": 68.2656436423413,
-      "qualityRank": 2,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 44.4105303030303,
-        "terminalBench": 65.1515151515151,
-        "bugHunt": 78.30459770114943,
-        "vibeCode": 80.228,
-        "livebench2Overall": 87.44,
-        "gdpPdf": 28.000000000000004,
-        "automationBench": 79.33804374911678,
-        "omniscience": 77.38333333333333,
-        "hle": 71.3,
-        "tbScience": 70.0,
-        "critpt": 60.5
-      },
-      "costDims": {
-        "api": 32.922859196131505,
-        "plan": 30.691726899768394
-      },
-      "raw": {
-        "frontierCode": 0.444105303030303,
-        "terminalBench": 65.1515151515151,
-        "bugHunt": 109.0,
-        "vibeCode": 80.228,
-        "livebench2Overall": 87.44,
-        "gdpPdf": 0.28,
-        "automationBench": 0.7933804374911678,
-        "omniscience": 54.766666666666666,
-        "hle": 0.713,
-        "tbScience": 0.7,
-        "critpt": 0.605
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 6728.022472739971,
-        "planUsd": 240.88487112728012,
-        "notRanked": null,
-        "route": {
-          "id": "google-ai-pro-gemini-4-neon-user-reports",
-          "planLabel": "Google AI Pro $19.99 · Gemini 4 Neon · two end-user reports (O223, O218 precedent)",
-          "planFeeUsd": 19.99,
-          "valueMultiple": 27.93,
-          "grade": "estimate",
-          "assumptionKind": null,
-          "evidenceLabel": "end user report",
-          "sourceModel": null,
-          "sourceUrl": "https://aicodingdaily.com/subscription-usage",
-          "sourceDate": "2026-11-30"
-        },
-        "subset": false,
-        "partialComponents": [],
-        "workload": "2774ca1a24867d8c",
-        "planFlags": [
-          "workload-unmatched",
-          "valuation basis unverified",
-          "observed-usage multiple; full utilisation not established"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": false,
-        "plan": true
-      },
-      "frontierStatus": {
-        "api": {
-          "definite": "disproved",
-          "possible": "disproved"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 0.0
-        },
-        "plan": {
-          "top1": 0.0,
-          "top3": 1.0,
-          "frontier": 1.0
-        }
-      },
-      "flags": [],
-      "tier": "Expensive",
-      "band": {
-        "api": [
-          3,
-          4
-        ],
-        "plan": [
-          2,
-          3
+          2
         ]
       },
       "bandExcludesTransfer": false
@@ -694,7 +560,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 6,
-        "plan": 4
+        "plan": 3
       },
       "rankWithinWorkload": {
         "api": null,
@@ -703,7 +569,7 @@
       "rankNote": null,
       "overall": {
         "api": 50.87552569327511,
-        "plan": 56.48048068489293
+        "plan": 54.704956912744876
       },
       "quality": 61.4668895005025,
       "qualityRank": 6,
@@ -723,7 +589,7 @@
       },
       "costDims": {
         "api": 19.10143427159291,
-        "plan": 41.521254238064216
+        "plan": 34.41915914947198
       },
       "raw": {
         "frontierCode": 0.468989141414141,
@@ -790,7 +656,7 @@
         },
         "plan": {
           "top1": 0.0,
-          "top3": 0.0,
+          "top3": 1.0,
           "frontier": 0.0
         }
       },
@@ -802,7 +668,7 @@
           6
         ],
         "plan": [
-          4,
+          3,
           4
         ]
       },
@@ -828,7 +694,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 3,
-        "plan": 5
+        "plan": 4
       },
       "rankWithinWorkload": {
         "api": null,
@@ -837,7 +703,7 @@
       "rankNote": null,
       "overall": {
         "api": 62.4390827180879,
-        "plan": 52.830997038218285
+        "plan": 51.74197906011735
       },
       "quality": 68.9893054134898,
       "qualityRank": 1,
@@ -857,7 +723,7 @@
       },
       "costDims": {
         "api": 42.7884146318822,
-        "plan": 4.356071912403726
+        "plan": 0.0
       },
       "raw": {
         "frontierCode": 0.453801767676768,
@@ -934,11 +800,123 @@
           4
         ],
         "plan": [
-          5,
-          5
+          3,
+          4
         ]
       },
       "bandExcludesTransfer": true
+    },
+    {
+      "slug": "gemini-4-neon",
+      "name": "Gemini 4 Neon (xhigh)",
+      "shortName": "Gem 4 Neon (xhigh)",
+      "developer": "Google DeepMind",
+      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-neon",
+      "aaVariant": "xhigh",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 61.5497642907825,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "near",
+      "aaFrontierConfiguration": "Gemini 4 Neon (xhigh)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 4,
+        "plan": null
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 59.42994753078885,
+        "plan": null
+      },
+      "quality": 68.2656436423413,
+      "qualityRank": 2,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 44.4105303030303,
+        "terminalBench": 65.1515151515151,
+        "bugHunt": 78.30459770114943,
+        "vibeCode": 80.228,
+        "livebench2Overall": 87.44,
+        "gdpPdf": 28.000000000000004,
+        "automationBench": 79.33804374911678,
+        "omniscience": 77.38333333333333,
+        "hle": 71.3,
+        "tbScience": 70.0,
+        "critpt": 60.5
+      },
+      "costDims": {
+        "api": 32.922859196131505,
+        "plan": null
+      },
+      "raw": {
+        "frontierCode": 0.444105303030303,
+        "terminalBench": 65.1515151515151,
+        "bugHunt": 109.0,
+        "vibeCode": 80.228,
+        "livebench2Overall": 87.44,
+        "gdpPdf": 0.28,
+        "automationBench": 0.7933804374911678,
+        "omniscience": 54.766666666666666,
+        "hle": 0.713,
+        "tbScience": 0.7,
+        "critpt": 0.605
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 6728.022472739971,
+        "planUsd": null,
+        "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
+        "route": null,
+        "subset": false,
+        "partialComponents": [],
+        "workload": "2774ca1a24867d8c",
+        "planFlags": []
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": false,
+        "plan": false
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "disproved",
+          "possible": "disproved"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": null,
+      "band": {
+        "api": [
+          3,
+          4
+        ],
+        "plan": null
+      },
+      "bandExcludesTransfer": false
     },
     {
       "slug": "gemini-4-carbon",
@@ -3858,7 +3836,7 @@
       "rankNote": null,
       "overall": {
         "api": 68.6781975453427,
-        "plan": 65.78062438829883
+        "plan": 64.84876632587293
       },
       "quality": 64.60474148432122,
       "qualityRank": 4,
@@ -3878,7 +3856,7 @@
       },
       "costDims": {
         "api": 80.89856572840712,
-        "plan": 69.30827310023163
+        "plan": 65.580840850528
       },
       "raw": {
         "frontierCode": 0.443797727272727,
@@ -3988,7 +3966,7 @@
       "rankNote": null,
       "overall": {
         "api": 65.68271279189858,
-        "plan": 61.03481592899689
+        "plan": 59.72608213192594
       },
       "quality": 62.414596644986666,
       "qualityRank": 5,
@@ -4008,7 +3986,7 @@
       },
       "costDims": {
         "api": 75.4870612326343,
-        "plan": 56.89547378102757
+        "plan": 51.66053859274377
       },
       "raw": {
         "frontierCode": 0.406262878787879,
@@ -4089,7 +4067,7 @@
         ],
         "plan": [
           2,
-          3
+          2
         ]
       },
       "bandExcludesTransfer": false,
@@ -4098,136 +4076,6 @@
         "plan": "ChatGPT Pro 500",
         "routeId": "chatgpt-pro500-gpt61sol-semianalysis",
         "multiple": 10.772,
-        "representative": true
-      }
-    },
-    {
-      "slug": "gemini-4-neon",
-      "name": "Gemini 4 Neon (xhigh) · Google AI Pro",
-      "shortName": "Gem 4 Neon (xhigh)",
-      "developer": "Google DeepMind",
-      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-neon",
-      "aaVariant": "xhigh",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 61.5497642907825,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "near",
-      "aaFrontierConfiguration": "Gemini 4 Neon (xhigh)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 4,
-        "plan": 3
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 59.42994753078885,
-        "plan": 58.87216445669807
-      },
-      "quality": 68.2656436423413,
-      "qualityRank": 2,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 44.4105303030303,
-        "terminalBench": 65.1515151515151,
-        "bugHunt": 78.30459770114943,
-        "vibeCode": 80.228,
-        "livebench2Overall": 87.44,
-        "gdpPdf": 28.000000000000004,
-        "automationBench": 79.33804374911678,
-        "omniscience": 77.38333333333333,
-        "hle": 71.3,
-        "tbScience": 70.0,
-        "critpt": 60.5
-      },
-      "costDims": {
-        "api": 32.922859196131505,
-        "plan": 30.691726899768394
-      },
-      "raw": {
-        "frontierCode": 0.444105303030303,
-        "terminalBench": 65.1515151515151,
-        "bugHunt": 109.0,
-        "vibeCode": 80.228,
-        "livebench2Overall": 87.44,
-        "gdpPdf": 0.28,
-        "automationBench": 0.7933804374911678,
-        "omniscience": 54.766666666666666,
-        "hle": 0.713,
-        "tbScience": 0.7,
-        "critpt": 0.605
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 6728.022472739971,
-        "planUsd": 240.88487112728012,
-        "notRanked": null,
-        "route": null,
-        "subset": false,
-        "partialComponents": [],
-        "workload": "2774ca1a24867d8c",
-        "planFlags": [
-          "workload-unmatched",
-          "valuation basis unverified",
-          "observed-usage multiple; full utilisation not established"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": false,
-        "plan": true
-      },
-      "frontierStatus": {
-        "api": {
-          "definite": "disproved",
-          "possible": "disproved"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 0.0
-        },
-        "plan": {
-          "top1": 0.0,
-          "top3": 1.0,
-          "frontier": 1.0
-        }
-      },
-      "flags": [],
-      "tier": "Expensive",
-      "band": {
-        "api": [
-          3,
-          4
-        ],
-        "plan": [
-          2,
-          3
-        ]
-      },
-      "bandExcludesTransfer": false,
-      "key": "gemini-4-neon--google-ai-pro",
-      "planRow": {
-        "plan": "Google AI Pro",
-        "routeId": "google-ai-pro-gemini-4-neon-user-reports#m1",
-        "multiple": 27.93044843893488,
         "representative": true
       }
     },
@@ -4251,7 +4099,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 6,
-        "plan": 4
+        "plan": 3
       },
       "rankWithinWorkload": {
         "api": null,
@@ -4260,7 +4108,7 @@
       "rankNote": null,
       "overall": {
         "api": 50.87552569327511,
-        "plan": 56.48048068489293
+        "plan": 54.704956912744876
       },
       "quality": 61.4668895005025,
       "qualityRank": 6,
@@ -4280,7 +4128,7 @@
       },
       "costDims": {
         "api": 19.10143427159291,
-        "plan": 41.521254238064216
+        "plan": 34.41915914947198
       },
       "raw": {
         "frontierCode": 0.468989141414141,
@@ -4347,7 +4195,7 @@
         },
         "plan": {
           "top1": 0.0,
-          "top3": 0.0,
+          "top3": 1.0,
           "frontier": 0.0
         }
       },
@@ -4359,7 +4207,7 @@
           6
         ],
         "plan": [
-          4,
+          3,
           4
         ]
       },
@@ -4392,7 +4240,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 3,
-        "plan": 5
+        "plan": 4
       },
       "rankWithinWorkload": {
         "api": null,
@@ -4401,7 +4249,7 @@
       "rankNote": null,
       "overall": {
         "api": 62.4390827180879,
-        "plan": 52.830997038218285
+        "plan": 51.74197906011735
       },
       "quality": 68.9893054134898,
       "qualityRank": 1,
@@ -4421,7 +4269,7 @@
       },
       "costDims": {
         "api": 42.7884146318822,
-        "plan": 4.356071912403726
+        "plan": 0.0
       },
       "raw": {
         "frontierCode": 0.453801767676768,
@@ -4498,8 +4346,8 @@
           4
         ],
         "plan": [
-          5,
-          5
+          3,
+          4
         ]
       },
       "bandExcludesTransfer": true,
@@ -4510,6 +4358,118 @@
         "multiple": 10.772,
         "representative": true
       }
+    },
+    {
+      "slug": "gemini-4-neon",
+      "name": "Gemini 4 Neon (xhigh)",
+      "shortName": "Gem 4 Neon (xhigh)",
+      "developer": "Google DeepMind",
+      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-neon",
+      "aaVariant": "xhigh",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 61.5497642907825,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "near",
+      "aaFrontierConfiguration": "Gemini 4 Neon (xhigh)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 4,
+        "plan": null
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 59.42994753078885,
+        "plan": null
+      },
+      "quality": 68.2656436423413,
+      "qualityRank": 2,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 44.4105303030303,
+        "terminalBench": 65.1515151515151,
+        "bugHunt": 78.30459770114943,
+        "vibeCode": 80.228,
+        "livebench2Overall": 87.44,
+        "gdpPdf": 28.000000000000004,
+        "automationBench": 79.33804374911678,
+        "omniscience": 77.38333333333333,
+        "hle": 71.3,
+        "tbScience": 70.0,
+        "critpt": 60.5
+      },
+      "costDims": {
+        "api": 32.922859196131505,
+        "plan": null
+      },
+      "raw": {
+        "frontierCode": 0.444105303030303,
+        "terminalBench": 65.1515151515151,
+        "bugHunt": 109.0,
+        "vibeCode": 80.228,
+        "livebench2Overall": 87.44,
+        "gdpPdf": 0.28,
+        "automationBench": 0.7933804374911678,
+        "omniscience": 54.766666666666666,
+        "hle": 0.713,
+        "tbScience": 0.7,
+        "critpt": 0.605
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 6728.022472739971,
+        "planUsd": null,
+        "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
+        "route": null,
+        "subset": false,
+        "partialComponents": [],
+        "workload": "2774ca1a24867d8c",
+        "planFlags": []
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": false,
+        "plan": false
+      },
+      "frontierStatus": {
+        "api": {
+          "definite": "disproved",
+          "possible": "disproved"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": null,
+      "band": {
+        "api": [
+          3,
+          4
+        ],
+        "plan": null
+      },
+      "bandExcludesTransfer": false
     },
     {
       "slug": "gemini-4-carbon",
@@ -7427,22 +7387,22 @@
       "value": {
         "slug": "gpt-6-2-sol",
         "label": "Best overall value",
-        "reason": "GPT-6.2 Sol (max) has the highest overall score in the Plan ranking at 65.8, costing $100.71 per basket run.",
-        "score": 65.78062438829883,
+        "reason": "GPT-6.2 Sol (max) has the highest overall score in the Plan ranking at 64.8, costing $100.71 per basket run.",
+        "score": 64.84876632587293,
         "unit": "overall"
       },
       "other": {
         "slug": "gpt-6-2-astra",
         "label": "Best quality, any cost",
-        "reason": "GPT-6.2 Astra (max) has the best quality score (69.0) before cost; it ranks #5 in the Plan ranking.",
+        "reason": "GPT-6.2 Astra (max) has the best quality score (69.0) before cost; it ranks #4 in the Plan ranking.",
         "score": 68.9893054134898,
         "unit": "quality"
       },
       "budget": {
         "slug": "gpt-6-1-sol",
         "label": "Best on a budget",
-        "reason": "GPT-6.1 Sol (max) scores best overall (61.0) among the cheapest third, at $133.29 per basket run.",
-        "score": 61.03481592899689,
+        "reason": "GPT-6.1 Sol (max) scores best overall (59.7) among the cheapest third, at $133.29 per basket run.",
+        "score": 59.72608213192594,
         "unit": "overall"
       }
     }

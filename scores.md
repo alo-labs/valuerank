@@ -8,11 +8,11 @@ Value = 25% × cost score + 75% × quality. Costs are USD per basket run; the co
 
 | Configuration | Plan rank | Plan value | Plan cost score | API rank | API value | API cost score | Quality | Quality coverage | Workload |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| [GPT-6.2 Sol (max)](https://valuerank.alolabs.dev/models/gpt-6-2-sol/) | 1 | 65.78 | 69.31 | 1 | 68.68 | 80.90 | 64.60 | 100% | main |
-| [GPT-6.1 Sol (max)](https://valuerank.alolabs.dev/models/gpt-6-1-sol/) | 2 | 61.03 | 56.90 | 2 | 65.68 | 75.49 | 62.41 | 100% | main |
-| [Gemini 4 Neon (xhigh)](https://valuerank.alolabs.dev/models/gemini-4-neon/) | 3 | 58.87 | 30.69 | 4 | 59.43 | 32.92 | 68.27 | 100% | main |
-| [Claude Opus 5.5 (max)](https://valuerank.alolabs.dev/models/claude-opus-5-5/) | 4 | 56.48 | 41.52 | 6 | 50.88 | 19.10 | 61.47 | 100% | main |
-| [GPT-6.2 Astra (max)](https://valuerank.alolabs.dev/models/gpt-6-2-astra/) | 5 | 52.83 | 4.36 | 3 | 62.44 | 42.79 | 68.99 | 100% | main |
+| [GPT-6.2 Sol (max)](https://valuerank.alolabs.dev/models/gpt-6-2-sol/) | 1 | 64.85 | 65.58 | 1 | 68.68 | 80.90 | 64.60 | 100% | main |
+| [GPT-6.1 Sol (max)](https://valuerank.alolabs.dev/models/gpt-6-1-sol/) | 2 | 59.73 | 51.66 | 2 | 65.68 | 75.49 | 62.41 | 100% | main |
+| [Claude Opus 5.5 (max)](https://valuerank.alolabs.dev/models/claude-opus-5-5/) | 3 | 54.70 | 34.42 | 6 | 50.88 | 19.10 | 61.47 | 100% | main |
+| [GPT-6.2 Astra (max)](https://valuerank.alolabs.dev/models/gpt-6-2-astra/) | 4 | 51.74 | 0.00 | 3 | 62.44 | 42.79 | 68.99 | 100% | main |
+| [Gemini 4 Neon (xhigh)](https://valuerank.alolabs.dev/models/gemini-4-neon/) | — | — | — | 4 | 59.43 | 32.92 | 68.27 | 100% | main |
 | [Gemini 4 Carbon (high)](https://valuerank.alolabs.dev/models/gemini-4-carbon/) | — | — | — | 5 | 55.02 | 25.35 | 64.91 | 100% | main |
 
 ## Not ranked
@@ -53,9 +53,9 @@ Each leaf's score z on its fixed 0–100 anchors; "—" marks a leaf with no eli
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | GPT-6.2 Sol (max) | 44.4 | 60.1 | 79.5 | 79.5 | 80.3 | 30.0 | 71.3 | 70.2 | 64.0 | 67.6 | 62.5 | 64.60 | no |
 | GPT-6.1 Sol (max) | 40.6 | 56.6 | 78.7 | 75.1 | 81.2 | 31.0 | 64.9 | 71.0 | 58.8 | 58.1 | 69.5 | 62.41 | no |
-| Gemini 4 Neon (xhigh) | 44.4 | 65.2 | 78.3 | 80.2 | 87.4 | 28.0 | 79.3 | 77.4 | 71.3 | 70.0 | 60.5 | 68.27 | no |
 | Claude Opus 5.5 (max) | 46.9 | 59.1 | 36.4 | 78.5 | 83.4 | 26.2 | 69.5 | 74.1 | 67.9 | 59.0 | 68.0 | 61.47 | no |
 | GPT-6.2 Astra (max) | 45.4 | 64.6 | 88.1 | 78.6 | 84.9 | 29.8 | 77.2 | 75.0 | 72.2 | 78.1 | 71.5 | 68.99 | no |
+| Gemini 4 Neon (xhigh) | 44.4 | 65.2 | 78.3 | 80.2 | 87.4 | 28.0 | 79.3 | 77.4 | 71.3 | 70.0 | 60.5 | 68.27 | no |
 | Gemini 4 Carbon (high) | 40.6 | 66.2 | 59.1 | 75.8 | 83.3 | 28.4 | 77.8 | 76.8 | 69.1 | 64.8 | 69.0 | 64.91 | no |
 
 ## AI Coding Daily ranking
@@ -64,43 +64,43 @@ The configurations AI Coding Daily has tested, mostly at high and medium effort,
 
 | Configuration | Plan rank | Plan value | Plan cost score | API rank | API value | API cost score | Quality | Quality coverage | Workload |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| [GPT-6.2 Sol (medium)](https://valuerank.alolabs.dev/models/gpt-6-2-sol-medium/) | 1 | 60.66 | 64.97 | 3 | 57.22 | 51.22 | 59.22 | 100% | main |
-| [GPT-6.2 Sol (high)](https://valuerank.alolabs.dev/models/gpt-6-2-sol-high/) | 2 | 60.12 | 57.86 | 2 | 57.44 | 47.15 | 60.87 | 100% | main |
-| [GPT-6.2 Sol (low)](https://valuerank.alolabs.dev/models/gpt-6-2-sol-low/) | 3 | 56.74 | 80.50 | 8 | 51.65 | 60.12 | 48.82 | 100% | main |
-| [Gemini 4 Neon (high)](https://valuerank.alolabs.dev/models/gemini-4-neon-high/) | 4 | 56.61 | 33.69 | 5 | 53.01 | 19.30 | 64.25 | 100% | main |
-| [Gemini 4 Neon (medium)](https://valuerank.alolabs.dev/models/gemini-4-neon-medium/) | 5 | 56.03 | 50.77 | 9 | 50.60 | 29.08 | 57.78 | 100% | main |
-| [GPT-6.2 Astra (high)](https://valuerank.alolabs.dev/models/gpt-6-2-astra-high/) | 6 | 55.90 | 19.09 | 1 | 57.70 | 26.29 | 68.18 | 100% | main |
-| [GPT-6.1 Sol (medium)](https://valuerank.alolabs.dev/models/gpt-6-1-sol-medium/) | 7 | 54.88 | 63.82 | 6 | 51.90 | 51.92 | 51.90 | 100% | main |
-| [GPT-6.2 Astra (medium)](https://valuerank.alolabs.dev/models/gpt-6-2-astra-medium/) | 8 | 54.86 | 25.96 | 4 | 55.93 | 30.23 | 64.49 | 100% | main |
-| [Gemini 4 Neon (xhigh)](https://valuerank.alolabs.dev/models/gemini-4-neon/) | 9 | 53.98 | 19.50 | 7 | 51.90 | 11.17 | 65.47 | 100% | main |
-| [GPT-6.1 Terra (high)](https://valuerank.alolabs.dev/models/gpt-6-1-terra-high/) | 10 | 52.40 | 75.65 | 11 | 48.16 | 58.69 | 44.65 | 100% | main |
-| [GPT-6.1 Terra (medium)](https://valuerank.alolabs.dev/models/gpt-6-1-terra-medium/) | 11 | 52.11 | 84.19 | 12 | 46.96 | 63.58 | 41.42 | 100% | main |
-| [GPT-6.1 Terra (xhigh)](https://valuerank.alolabs.dev/models/gpt-6-1-terra-xhigh/) | 12 | 51.88 | 66.29 | 10 | 48.64 | 53.33 | 47.08 | 100% | main |
-| [GPT-6 Luna (xhigh)](https://valuerank.alolabs.dev/models/gpt-6-luna-xhigh/) | 13 | 47.30 | 100.00 | 13 | 41.53 | 76.94 | 29.73 | 100% | main |
-| [GPT-6 Luna (high)](https://valuerank.alolabs.dev/models/gpt-6-luna-high/) | 14 | 45.87 | 100.00 | 14 | 41.29 | 81.70 | 27.82 | 100% | main |
-| [Claude Haiku 5.5 (medium)](https://valuerank.alolabs.dev/models/claude-haiku-5-5-medium/) | 15 | 45.83 | 100.00 | 15 | 40.61 | 79.10 | 27.78 | 100% | main |
-| [GPT-6 Luna (medium)](https://valuerank.alolabs.dev/models/gpt-6-luna-medium/) | 16 | 41.83 | 100.00 | 16 | 39.04 | 88.83 | 22.44 | 100% | main |
+| [GPT-6.2 Sol (medium)](https://valuerank.alolabs.dev/models/gpt-6-2-sol-medium/) | 1 | 55.21 | 43.16 | 3 | 57.22 | 51.22 | 59.22 | 100% | main |
+| [GPT-6.2 Sol (low)](https://valuerank.alolabs.dev/models/gpt-6-2-sol-low/) | 2 | 53.71 | 68.36 | 8 | 51.65 | 60.12 | 48.82 | 100% | main |
+| [GPT-6.2 Sol (high)](https://valuerank.alolabs.dev/models/gpt-6-2-sol-high/) | 3 | 53.56 | 31.64 | 2 | 57.44 | 47.15 | 60.87 | 100% | main |
+| [GPT-6.2 Astra (high)](https://valuerank.alolabs.dev/models/gpt-6-2-astra-high/) | 4 | 51.13 | 0.00 | 1 | 57.70 | 26.29 | 68.18 | 100% | main |
+| [GPT-6.1 Terra (medium)](https://valuerank.alolabs.dev/models/gpt-6-1-terra-medium/) | 5 | 49.65 | 74.34 | 12 | 46.96 | 63.58 | 41.42 | 100% | main |
+| [GPT-6.1 Sol (medium)](https://valuerank.alolabs.dev/models/gpt-6-1-sol-medium/) | 6 | 49.25 | 41.31 | 6 | 51.90 | 51.92 | 51.90 | 100% | main |
+| [GPT-6.1 Terra (high)](https://valuerank.alolabs.dev/models/gpt-6-1-terra-high/) | 7 | 48.61 | 60.49 | 11 | 48.16 | 58.69 | 44.65 | 100% | main |
+| [GPT-6.2 Astra (medium)](https://valuerank.alolabs.dev/models/gpt-6-2-astra-medium/) | 8 | 48.37 | 0.00 | 4 | 55.93 | 30.23 | 64.49 | 100% | main |
+| [GPT-6 Luna (xhigh)](https://valuerank.alolabs.dev/models/gpt-6-luna-xhigh/) | 9 | 47.30 | 100.00 | 13 | 41.53 | 76.94 | 29.73 | 100% | main |
+| [GPT-6.1 Terra (xhigh)](https://valuerank.alolabs.dev/models/gpt-6-1-terra-xhigh/) | 10 | 46.63 | 45.31 | 10 | 48.64 | 53.33 | 47.08 | 100% | main |
+| [GPT-6 Luna (high)](https://valuerank.alolabs.dev/models/gpt-6-luna-high/) | 11 | 45.87 | 100.00 | 14 | 41.29 | 81.70 | 27.82 | 100% | main |
+| [Claude Haiku 5.5 (medium)](https://valuerank.alolabs.dev/models/claude-haiku-5-5-medium/) | 12 | 45.83 | 100.00 | 15 | 40.61 | 79.10 | 27.78 | 100% | main |
+| [GPT-6 Luna (medium)](https://valuerank.alolabs.dev/models/gpt-6-luna-medium/) | 13 | 41.83 | 100.00 | 16 | 39.04 | 88.83 | 22.44 | 100% | main |
+| [Gemini 4 Neon (high)](https://valuerank.alolabs.dev/models/gemini-4-neon-high/) | — | — | — | 5 | 53.01 | 19.30 | 64.25 | 100% | main |
+| [Gemini 4 Neon (xhigh)](https://valuerank.alolabs.dev/models/gemini-4-neon/) | — | — | — | 7 | 51.90 | 11.17 | 65.47 | 100% | main |
+| [Gemini 4 Neon (medium)](https://valuerank.alolabs.dev/models/gemini-4-neon-medium/) | — | — | — | 9 | 50.60 | 29.08 | 57.78 | 100% | main |
 
 ### AI Coding Daily ranking: quality leaf scores
 
 | Configuration | FrontierCode 2.0 | Terminal-Bench 4.1 (AA run) | Bug Hunt Bench | AI Coding Daily (excl. bug finding) | GDP.pdf (AA) | AutomationBench-AA | AA-Omniscience v1.1 | HLE-Diamond | Terminal-Bench-Science 0.1 | CritPt v2 (hard subset) | Quality | Provisional |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | GPT-6.2 Sol (medium) | 41.4 | 53.5 | 68.2 | 93.7 | 29.2 | 70.3 | 67.1 | 50.7 | 60.5 | 64.0 | 59.22 | no |
-| GPT-6.2 Sol (high) | 40.2 | 58.1 | 73.6 | 93.3 | 28.8 | 69.9 | 69.2 | 58.3 | 67.6 | 61.5 | 60.87 | no |
 | GPT-6.2 Sol (low) | 31.4 | 37.9 | 46.5 | 93.2 | 28.6 | 63.2 | 62.4 | 34.5 | 37.1 | 58.0 | 48.82 | no |
-| Gemini 4 Neon (high) | 43.3 | 63.6 | 72.4 | 87.3 | 33.4 | 79.2 | 76.9 | 68.4 | 65.7 | 59.0 | 64.25 | no |
-| Gemini 4 Neon (medium) | 36.9 | 55.1 | 49.1 | 86.6 | 32.8 | 77.8 | 75.5 | 63.6 | 54.8 | 61.5 | 57.78 | no |
+| GPT-6.2 Sol (high) | 40.2 | 58.1 | 73.6 | 93.3 | 28.8 | 69.9 | 69.2 | 58.3 | 67.6 | 61.5 | 60.87 | no |
 | GPT-6.2 Astra (high) | 47.1 | 62.1 | 97.6 | 95.4 | 28.6 | 76.0 | 73.4 | 65.9 | 75.2 | 71.5 | 68.18 | no |
-| GPT-6.1 Sol (medium) | 33.4 | 48.0 | 42.7 | 92.4 | 30.0 | 62.6 | 70.1 | 46.0 | 37.1 | 67.0 | 51.90 | no |
-| GPT-6.2 Astra (medium) | 46.6 | 59.1 | 81.2 | 94.8 | 28.4 | 72.8 | 72.4 | 56.0 | 74.8 | 67.5 | 64.49 | no |
-| Gemini 4 Neon (xhigh) | 44.4 | 65.2 | 78.3 | 87.7 | 28.0 | 79.3 | 77.4 | 71.3 | 70.0 | 60.5 | 65.47 | no |
-| GPT-6.1 Terra (high) | 37.5 | 42.9 | 11.8 | 76.8 | 28.0 | 58.5 | 63.9 | 35.4 | 33.3 | 61.5 | 44.65 | no |
 | GPT-6.1 Terra (medium) | 34.5 | 31.8 | 10.5 | 78.2 | 28.4 | 57.8 | 63.3 | 31.3 | 24.8 | 56.5 | 41.42 | no |
-| GPT-6.1 Terra (xhigh) | 36.9 | 46.5 | 20.3 | 79.6 | 26.6 | 59.9 | 64.5 | 42.3 | 41.9 | 60.5 | 47.08 | no |
+| GPT-6.1 Sol (medium) | 33.4 | 48.0 | 42.7 | 92.4 | 30.0 | 62.6 | 70.1 | 46.0 | 37.1 | 67.0 | 51.90 | no |
+| GPT-6.1 Terra (high) | 37.5 | 42.9 | 11.8 | 76.8 | 28.0 | 58.5 | 63.9 | 35.4 | 33.3 | 61.5 | 44.65 | no |
+| GPT-6.2 Astra (medium) | 46.6 | 59.1 | 81.2 | 94.8 | 28.4 | 72.8 | 72.4 | 56.0 | 74.8 | 67.5 | 64.49 | no |
 | GPT-6 Luna (xhigh) | 18.4 | 8.1 | 18.7 | 82.4 | 18.6 | 47.8 | 43.5 | 18.9 | 5.2 | 37.0 | 29.73 | no |
+| GPT-6.1 Terra (xhigh) | 36.9 | 46.5 | 20.3 | 79.6 | 26.6 | 59.9 | 64.5 | 42.3 | 41.9 | 60.5 | 47.08 | no |
 | GPT-6 Luna (high) | 18.6 | 5.1 | 12.9 | 79.1 | 18.2 | 47.8 | 43.6 | 15.6 | 2.9 | 31.0 | 27.82 | no |
 | Claude Haiku 5.5 (medium) | 16.1 | 15.2 | 11.5 | 85.9 | 15.2 | 28.6 | 52.1 | 16.8 | 7.1 | 30.5 | 27.78 | no |
 | GPT-6 Luna (medium) | 12.8 | 2.5 | 2.9 | 68.8 | 13.8 | 40.5 | 43.2 | 15.1 | 1.4 | 27.5 | 22.44 | no |
+| Gemini 4 Neon (high) | 43.3 | 63.6 | 72.4 | 87.3 | 33.4 | 79.2 | 76.9 | 68.4 | 65.7 | 59.0 | 64.25 | no |
+| Gemini 4 Neon (xhigh) | 44.4 | 65.2 | 78.3 | 87.7 | 28.0 | 79.3 | 77.4 | 71.3 | 70.0 | 60.5 | 65.47 | no |
+| Gemini 4 Neon (medium) | 36.9 | 55.1 | 49.1 | 86.6 | 32.8 | 77.8 | 75.5 | 63.6 | 54.8 | 61.5 | 57.78 | no |
 
 ### AI Coding Daily ranking: displayed record and noise
 
@@ -109,7 +109,7 @@ The configurations AI Coding Daily has tested, mostly at high and medium effort,
 - API basis, common-leaf diagnostic ranking at the same bar positions (O172; its own bar levels; no label by owner policy, O121, not for want of evidence; not a claim): cheapest at or above quality 55.2: GPT-6.2 Sol (medium); at or above quality 36.3: GPT-6.1 Terra (medium); at or above quality 60.0: GPT-6.2 Sol (max).
 - API basis, pointwise noise-margin screen (O171; Δ = (Q − H)/√(σ² + σ_H²) at correlation 0 with the bar setter, 1.96 per comparison; separate comparisons, not a simultaneous confidence statement, E337): at or above quality 48.8: rounding-stable only, 5 cheaper rows compared; at or above quality 29.7: rounding-stable only (contested by Claude Haiku 5.5 (medium), GPT-6 Luna (high)), 3 cheaper rows compared; at or above quality 60.9: rounding-stable only (contested by GPT-6.2 Sol (medium)), 10 cheaper rows compared.
 - API basis, noise-margin companion (O44; each bar plus 5.7 quality points, so the bar's own configuration cannot decide it): cheapest at or above quality 54.5: GPT-6.2 Sol (medium) ($376.68 per basket run); at or above quality 35.4: GPT-6.1 Terra (medium) ($174.91 per basket run); at or above quality 66.5: GPT-6.2 Astra (high) ($1,768.79 per basket run).
-- Plan basis, displayed record (not a claim; E203): cheapest at or above quality 48.8: GPT-6.2 Sol (low) on ChatGPT Plus ($18.51 per basket run; 9 reach it); at or above quality 29.7: GPT-6 Luna (xhigh) on ChatGPT Pro 500 ($7.09 per basket run; 13 reach it); at or above quality 60.9: GPT-6.2 Sol (high) on ChatGPT Plus ($41.39 per basket run; 5 reach it).
+- Plan basis, displayed record (not a claim; E203): cheapest at or above quality 48.8: GPT-6.2 Sol (low) on ChatGPT Plus ($18.51 per basket run; 6 reach it); at or above quality 29.7: GPT-6 Luna (xhigh) on ChatGPT Pro 500 ($7.09 per basket run; 10 reach it); at or above quality 60.9: GPT-6.2 Sol (high) on ChatGPT Plus ($41.39 per basket run; 3 reach it).
 - Plan basis, cheaper same-family efforts on AA's chart that this ranking could not evaluate (O143, E201c): below GPT-6 Luna (xhigh): GPT-6 Luna (low), GPT-6 Luna (non-reasoning).
 - Plan basis, common-leaf diagnostic ranking at the same bar positions (O172; its own bar levels; no label by owner policy, O121, not for want of evidence; not a claim): cheapest at or above quality 55.2: GPT-6.2 Sol (medium) on ChatGPT Plus; at or above quality 36.3: GPT-6.1 Terra (medium) on ChatGPT Pro 500; at or above quality 60.0: GPT-6.2 Sol (max) on ChatGPT Plus.
 - Plan basis, pointwise noise-margin screen (O171; Δ = (Q − H)/√(σ² + σ_H²) at correlation 0 with the bar setter, 1.96 per comparison; separate comparisons, not a simultaneous confidence statement, E337): at or above quality 48.8: rounding-stable only, 5 cheaper rows compared; at or above quality 29.7: rounding-stable only (contested by Claude Haiku 5.5 (medium) on Claude Pro, GPT-6 Luna (high) on ChatGPT Pro 500), 3 cheaper rows compared; at or above quality 60.9: rounding-stable only (contested by GPT-6.2 Sol (medium) on ChatGPT Plus), 10 cheaper rows compared.
@@ -118,26 +118,26 @@ The configurations AI Coding Daily has tested, mostly at high and medium effort,
 - Plan route flags on these bars' cheapest plan rows: GPT-6 Luna (xhigh) on ChatGPT Pro 500 (possibly-superseded, measured inside an acknowledged accounting-fault window (O91, O92)); GPT-6.1 Terra (medium) on ChatGPT Pro 500 (possibly-superseded, measured inside an acknowledged accounting-fault window (O91, O92)); GPT-6.2 Astra (high) on ChatGPT Pro 500 (possibly-superseded, measured inside an acknowledged accounting-fault window (O91, O92)).
 - These outputs compare ranked configurations only; listed families shown with an indicative value (O41) are outside them (O43): GPT-6.2 Astra (max), Gemini 4 Carbon, GPT-6.2 Sol (max), GPT-6.1 Sol (max), Claude Opus 5.5, Claude Fable 5.2 (high), Claude Fable 5.2 (max), Claude Fable 5.2 (xhigh), Claude Haiku 5.5 (low), Claude Haiku 5.5 (xhigh), GPT-6 Luna (low), GPT-6.2 Astra (xhigh), GPT-6.2 Sol (xhigh), Muse Ember (max), Muse Ember (xhigh).
 
-Benchmark sampling noise (O39, an independent-task approximation): two values must differ by about 4.3 value points (median, 95%) to separate, and 1 of 15 adjacent API ranks and 1 of 15 adjacent Plan ranks of different configurations do (0 more adjacent Plan pairs are one configuration on two plans, ordered by the plans' multiples alone; E258). Its net direction is not established: every configuration is scored on the same tasks, which correlates their errors and narrows the true threshold (API 1 at correlation 0.3, 2 at correlation 0.6; Plan 2 at correlation 0.3, 3 at correlation 0.6), while sources it leaves out widen it (run-to-run and harness variance, AA's single cost run and, for the 9 Plan rows on an owner assumption (9 owner-named transfers), that assumption's error). The noise band column groups each row with the band's first row it cannot be told apart from (O42); a Plan band marked † rests on an owner assumption (an owner-named transfer, an O46 provider quota ceiling or an O198 published dollar limit) and excludes its error: an assumed multiple can be wrong by a factor of about 1.8 before the row's value moves by the median threshold (a tolerance, not an estimate of the assumption's error). The S1T scenario shares in [scores.md](scores.md) show each row's rank-1 and top-3 frequencies under that noise. AI Coding Daily's noise treats its seven graded projects as seven trials of the share of 80 points (n = 7, the wide reading, E263); read as 80 trials, the median threshold would be 3.3 (API) and 3.4 (Plan), with 1 and 2 adjacent ranks separable.
+Benchmark sampling noise (O39, an independent-task approximation): two values must differ by about 4.3 value points (median, 95%) to separate, and 1 of 15 adjacent API ranks and 0 of 12 adjacent Plan ranks of different configurations do (0 more adjacent Plan pairs are one configuration on two plans, ordered by the plans' multiples alone; E258). Its net direction is not established: every configuration is scored on the same tasks, which correlates their errors and narrows the true threshold (API 1 at correlation 0.3, 2 at correlation 0.6; Plan 1 at correlation 0.3, 1 at correlation 0.6), while sources it leaves out widen it (run-to-run and harness variance, AA's single cost run and, for the 9 Plan rows on an owner assumption (9 owner-named transfers), that assumption's error). The noise band column groups each row with the band's first row it cannot be told apart from (O42); a Plan band marked † rests on an owner assumption (an owner-named transfer, an O46 provider quota ceiling or an O198 published dollar limit) and excludes its error: an assumed multiple can be wrong by a factor of about 1.5 before the row's value moves by the median threshold (a tolerance, not an estimate of the assumption's error). The S1T scenario shares in [scores.md](scores.md) show each row's rank-1 and top-3 frequencies under that noise. AI Coding Daily's noise treats its seven graded projects as seven trials of the share of 80 points (n = 7, the wide reading, E263); read as 80 trials, the median threshold would be 3.3 (API) and 3.3 (Plan), with 1 and 1 adjacent ranks separable.
 
 
 **Listed frontier families: indicative value, not ranked and not comparable (O41).** Quality is the mean over the leaves the configuration has, renormalised, with no imputation, so these values cannot be compared with the ranking above.
 
 | Configuration | Missing | Quality (remaining leaves) | Quality coverage | Plan value (indicative) | API value (indicative) | API cost (USD per basket run) | Plan cost (USD per basket run) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| GPT-6.2 Astra (max) | AI Coding Daily (excl. bug finding) | 64.8 | 90% | 49.5 | 52.9 | $3,055.74 | $283.67 |
+| GPT-6.2 Astra (max) | AI Coding Daily (excl. bug finding) | 64.8 | 90% | 48.6 | 52.9 | $3,055.74 | $283.67 |
 | Gemini 4 Carbon | AI Coding Daily (excl. bug finding) | 59.5 | 90% | — | 46.5 | $5,716.87 | — |
-| GPT-6.2 Sol (max) | AI Coding Daily (excl. bug finding) | 60.1 | 90% | 56.1 | 54.9 | $788.34 | $67.29 |
-| GPT-6.1 Sol (max) | AI Coding Daily (excl. bug finding) | 57.4 | 90% | 52.2 | 52.1 | $950.68 | $88.25 |
-| Claude Opus 5.5 | AI Coding Daily (excl. bug finding) | 54.7 | 90% | 48.0 | 42.0 | $7,048.37 | $119.67 |
-| Claude Fable 5.2 (high) | AI Coding Daily (excl. bug finding) | 57.8 | 90% | 50.7 | 44.7 | $6,545.30 | $114.33 |
+| GPT-6.2 Sol (max) | AI Coding Daily (excl. bug finding) | 60.1 | 90% | 47.4 | 54.9 | $788.34 | $67.29 |
+| GPT-6.1 Sol (max) | AI Coding Daily (excl. bug finding) | 57.4 | 90% | 43.0 | 52.1 | $950.68 | $88.25 |
+| Claude Opus 5.5 | AI Coding Daily (excl. bug finding) | 54.7 | 90% | 41.0 | 42.0 | $7,048.37 | $119.67 |
+| Claude Fable 5.2 (high) | AI Coding Daily (excl. bug finding) | 57.8 | 90% | 43.4 | 44.7 | $6,545.30 | $114.33 |
 | Claude Fable 5.2 (max) | AI Coding Daily (excl. bug finding) | 61.8 | 90% | 46.4 | 46.4 | $19,550.04 | $341.49 |
-| Claude Fable 5.2 (xhigh) | AI Coding Daily (excl. bug finding) | 58.8 | 90% | 48.0 | 44.1 | $10,674.12 | $186.45 |
+| Claude Fable 5.2 (xhigh) | AI Coding Daily (excl. bug finding) | 58.8 | 90% | 44.1 | 44.1 | $10,674.12 | $186.45 |
 | Claude Haiku 5.5 (low) | AI Coding Daily (excl. bug finding) | 16.8 | 90% | 37.6 | 34.8 | $36.79 | $0.62 |
 | Claude Haiku 5.5 (xhigh) | AI Coding Daily (excl. bug finding) | 31.0 | 90% | 48.2 | 39.4 | $164.01 | $2.78 |
 | GPT-6 Luna (low) | AI Coding Daily (excl. bug finding) | 9.5 | 90% | 32.1 | 32.1 | $7.95 | $0.74 |
-| GPT-6.2 Astra (xhigh) | AI Coding Daily (excl. bug finding) | 66.2 | 90% | 53.2 | 55.5 | $2,085.11 | $193.57 |
-| GPT-6.2 Sol (xhigh) | AI Coding Daily (excl. bug finding) | 57.4 | 90% | 56.6 | 54.3 | $555.09 | $47.38 |
+| GPT-6.2 Astra (xhigh) | AI Coding Daily (excl. bug finding) | 66.2 | 90% | 49.6 | 55.5 | $2,085.11 | $193.57 |
+| GPT-6.2 Sol (xhigh) | AI Coding Daily (excl. bug finding) | 57.4 | 90% | 49.4 | 54.3 | $555.09 | $47.38 |
 | Muse Ember (max) | Bug Hunt Bench | 44.6 | 88% | — | 52.2 | $86.22 | — |
 | Muse Ember (xhigh) | Bug Hunt Bench, AI Coding Daily (excl. bug finding) | 37.4 | 78% | — | 47.4 | $74.03 | — |
 
@@ -147,21 +147,18 @@ Benchmark sampling noise (O39, an independent-task approximation): two values mu
 
 References: each workload's measured-only rows with complete cost evidence are the references: c_L = cheapest / 2, c_H = dearest x 2 (diagnostic only; the official anchors are unchanged). Status: evaluated.
 
-- Workload `9c122a3ecb672aae`: measured anchors $9.26 to $431.89 from Gemini 4 Neon (xhigh), Gemini 4 Neon (high), Gemini 4 Neon (medium), GPT-6.1 Sol (medium), GPT-6.2 Astra (high), GPT-6.2 Astra (medium), GPT-6.2 Sol (high), GPT-6.2 Sol (low), GPT-6.2 Sol (medium); anchor ratio 46.7 against the official 35.0. Official Plan anchors are set by GPT-6.2 Sol (low) on ChatGPT Plus (concordant reports) at the low end and Gemini 4 Neon (xhigh) on Google AI Pro (concordant reports) at the high end.
+- Workload `9c122a3ecb672aae`: measured anchors $9.26 to $431.89 from GPT-6.1 Sol (medium), GPT-6.2 Astra (high), GPT-6.2 Astra (medium), GPT-6.2 Sol (high), GPT-6.2 Sol (low), GPT-6.2 Sol (medium); anchor ratio 46.7 against the official 8.9. Official Plan anchors are set by GPT-6.2 Sol (low) on ChatGPT Plus (concordant reports) at the low end and GPT-6.2 Sol (high) on ChatGPT Plus (concordant reports) at the high end.
 
 | Configuration | Value on official Plan anchors | Value on measured anchors | Rank change |
 |---|---:|---:|---:|
-| GPT-6.1 Sol (medium) ‡ | 54.88 | 55.56 | 1 |
-| GPT-6.2 Astra (high) | 53.98 | 55.64 | -2 |
-| GPT-6.2 Astra (medium) | 52.93 | 54.47 | 0 |
-| GPT-6.2 Sol (high) | 60.12 | 60.91 | 0 |
-| GPT-6.2 Sol (low) | 56.74 | 57.11 | 1 |
-| GPT-6.2 Sol (medium) | 60.66 | 61.32 | 0 |
-| Gemini 4 Neon (high) | 56.61 | 57.85 | -1 |
-| Gemini 4 Neon (medium) | 56.03 | 56.95 | 0 |
-| Gemini 4 Neon (xhigh) | 53.98 | 55.49 | 1 |
+| GPT-6.1 Sol (medium) ‡ | 49.25 | 55.56 | 0 |
+| GPT-6.2 Astra (high) | 51.13 | 55.64 | 0 |
+| GPT-6.2 Astra (medium) | 48.37 | 54.47 | 0 |
+| GPT-6.2 Sol (high) | 53.56 | 60.91 | -1 |
+| GPT-6.2 Sol (low) | 53.71 | 57.11 | 1 |
+| GPT-6.2 Sol (medium) | 55.21 | 61.32 | 0 |
 
-Pairwise reversals: Gemini 4 Neon (xhigh) and GPT-6.2 Astra (high); Gemini 4 Neon (high) and GPT-6.2 Sol (low); GPT-6.1 Sol (medium) and GPT-6.2 Astra (high). Largest value change: 1.66 points.
+Pairwise reversals: GPT-6.2 Sol (high) and GPT-6.2 Sol (low). Largest value change: 7.35 points.
 
 ‡ measured on the same model at another effort (an O88 route; measured evidence under O90).
 
@@ -361,18 +358,15 @@ Plan streams S1, S2, S1 endpoint-heavy, S1M, S1T and S1T recentred run with owne
 | GPT-6 Luna (high) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6 Luna (medium) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6 Luna (xhigh) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
-| GPT-6.1 Sol (medium) on ChatGPT Pro 500 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.1% | 0.0% |
+| GPT-6.1 Sol (medium) on ChatGPT Pro 500 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
 | GPT-6.1 Terra (high) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6.1 Terra (medium) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6.1 Terra (xhigh) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6.2 Astra (high) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6.2 Astra (medium) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
-| GPT-6.2 Sol (high) on ChatGPT Plus | 0.0% | 0.0% | 0.7% | 0.0% | 0.0% | 39.7% | 38.1% |
-| GPT-6.2 Sol (low) on ChatGPT Plus | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.6% | 0.5% |
-| GPT-6.2 Sol (medium) on ChatGPT Plus | 100.0% | 100.0% | 99.3% | 100.0% | 100.0% | 58.9% | 60.6% |
-| Gemini 4 Neon (high) on Google AI Pro | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.6% | 0.6% |
-| Gemini 4 Neon (medium) on Google AI Pro | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.2% | 0.2% |
-| Gemini 4 Neon (xhigh) on Google AI Pro | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| GPT-6.2 Sol (high) on ChatGPT Plus | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 15.5% | 15.8% |
+| GPT-6.2 Sol (low) on ChatGPT Plus | 0.0% | 0.0% | 0.1% | 0.0% | 0.0% | 18.6% | 16.6% |
+| GPT-6.2 Sol (medium) on ChatGPT Plus | 100.0% | 100.0% | 99.9% | 100.0% | 100.0% | 65.9% | 67.6% |
 
 ### Plan basis: rank 3 or better
 
@@ -382,18 +376,15 @@ Plan streams S1, S2, S1 endpoint-heavy, S1M, S1T and S1T recentred run with owne
 | GPT-6 Luna (high) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6 Luna (medium) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6 Luna (xhigh) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
-| GPT-6.1 Sol (medium) on ChatGPT Pro 500 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 4.8% | 4.2% |
+| GPT-6.1 Sol (medium) on ChatGPT Pro 500 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 3.2% | 2.7% |
 | GPT-6.1 Terra (high) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6.1 Terra (medium) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6.1 Terra (xhigh) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6.2 Astra (high) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6.2 Astra (medium) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
-| GPT-6.2 Sol (high) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 97.5% | 97.8% |
-| GPT-6.2 Sol (low) on ChatGPT Plus | 100.0% | 100.0% | 55.9% | 100.0% | 100.0% | 40.0% | 37.6% |
-| GPT-6.2 Sol (medium) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 98.7% | 98.6% |
-| Gemini 4 Neon (high) on Google AI Pro | 0.0% | 0.0% | 42.6% | 0.0% | 0.0% | 35.7% | 38.3% |
-| Gemini 4 Neon (medium) on Google AI Pro | 0.0% | 0.0% | 1.5% | 0.0% | 0.0% | 21.6% | 22.0% |
-| Gemini 4 Neon (xhigh) on Google AI Pro | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 1.7% | 1.5% |
+| GPT-6.2 Sol (high) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 98.2% | 98.6% |
+| GPT-6.2 Sol (low) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 98.8% | 99.0% |
+| GPT-6.2 Sol (medium) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 99.8% | 99.8% |
 
 ### Plan basis: on the frontier
 
@@ -403,18 +394,15 @@ Plan streams S1, S2, S1 endpoint-heavy, S1M, S1T and S1T recentred run with owne
 | GPT-6 Luna (high) on ChatGPT Pro 500 | 100.0% | — | — | — | — | — | — |
 | GPT-6 Luna (medium) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6 Luna (xhigh) on ChatGPT Pro 500 | 100.0% | — | — | — | — | — | — |
-| GPT-6.1 Sol (medium) on ChatGPT Pro 500 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.5% | 0.4% |
+| GPT-6.1 Sol (medium) on ChatGPT Pro 500 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.4% | 0.4% |
 | GPT-6.1 Terra (high) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6.1 Terra (medium) on ChatGPT Pro 500 | 100.0% | — | — | — | — | — | — |
 | GPT-6.1 Terra (xhigh) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6.2 Astra (high) on ChatGPT Pro 500 | 100.0% | — | — | — | — | — | — |
 | GPT-6.2 Astra (medium) on ChatGPT Pro 500 | 100.0% | — | — | — | — | — | — |
-| GPT-6.2 Sol (high) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 72.6% | 72.8% |
+| GPT-6.2 Sol (high) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 72.8% | 73.2% |
 | GPT-6.2 Sol (low) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
 | GPT-6.2 Sol (medium) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
-| Gemini 4 Neon (high) on Google AI Pro | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 86.7% | 88.4% |
-| Gemini 4 Neon (medium) on Google AI Pro | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 8.4% | 8.5% |
-| Gemini 4 Neon (xhigh) on Google AI Pro | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 65.7% | 65.7% |
 
 ### Plan basis: value-score dispersion (SD; covariance term)
 
@@ -424,18 +412,15 @@ Plan streams S1, S2, S1 endpoint-heavy, S1M, S1T and S1T recentred run with owne
 | GPT-6 Luna (high) on ChatGPT Pro 500 | 0.00 (+0.00) | — | — | — | — | — | — |
 | GPT-6 Luna (medium) on ChatGPT Pro 500 | 0.00 (+0.00) | — | — | — | — | — | — |
 | GPT-6 Luna (xhigh) on ChatGPT Pro 500 | 0.00 (+0.00) | — | — | — | — | — | — |
-| GPT-6.1 Sol (medium) on ChatGPT Pro 500 | 0.00 (+0.00) | 0.00 (+0.00) | 1.39 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.45 (+0.00) | 1.41 (+0.00) |
+| GPT-6.1 Sol (medium) on ChatGPT Pro 500 | 0.00 (+0.00) | 0.00 (+0.00) | 1.38 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.46 (+0.00) | 1.40 (+0.00) |
 | GPT-6.1 Terra (high) on ChatGPT Pro 500 | 0.00 (+0.00) | — | — | — | — | — | — |
 | GPT-6.1 Terra (medium) on ChatGPT Pro 500 | 0.00 (+0.00) | — | — | — | — | — | — |
 | GPT-6.1 Terra (xhigh) on ChatGPT Pro 500 | 0.00 (+0.00) | — | — | — | — | — | — |
 | GPT-6.2 Astra (high) on ChatGPT Pro 500 | 0.00 (+0.00) | — | — | — | — | — | — |
 | GPT-6.2 Astra (medium) on ChatGPT Pro 500 | 0.00 (+0.00) | — | — | — | — | — | — |
-| GPT-6.2 Sol (high) on ChatGPT Plus | 0.00 (+0.00) | 0.00 (+0.00) | 1.28 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.48 (+0.00) | 1.42 (+0.00) |
-| GPT-6.2 Sol (low) on ChatGPT Plus | 0.00 (+0.00) | 0.00 (+0.00) | 1.45 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.41 (+0.00) | 1.39 (+0.00) |
-| GPT-6.2 Sol (medium) on ChatGPT Plus | 0.00 (+0.00) | 0.00 (+0.00) | 1.23 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.47 (+0.00) | 1.43 (+0.00) |
-| Gemini 4 Neon (high) on Google AI Pro | 0.00 (+0.00) | 0.00 (+0.00) | 1.15 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.53 (+0.00) | 1.51 (+0.00) |
-| Gemini 4 Neon (medium) on Google AI Pro | 0.00 (+0.00) | 0.00 (+0.00) | 1.27 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.51 (+0.00) | 1.49 (+0.00) |
-| Gemini 4 Neon (xhigh) on Google AI Pro | 0.00 (+0.00) | 0.00 (+0.00) | 1.20 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.52 (+0.00) | 1.51 (+0.00) |
+| GPT-6.2 Sol (high) on ChatGPT Plus | 0.00 (+0.00) | 0.00 (+0.00) | 1.28 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.47 (+0.00) | 1.44 (+0.00) |
+| GPT-6.2 Sol (low) on ChatGPT Plus | 0.00 (+0.00) | 0.00 (+0.00) | 1.44 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.40 (+0.00) | 1.37 (+0.00) |
+| GPT-6.2 Sol (medium) on ChatGPT Plus | 0.00 (+0.00) | 0.00 (+0.00) | 1.23 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.46 (+0.00) | 1.43 (+0.00) |
 
 ### Named S2 specification branches
 
@@ -460,14 +445,14 @@ The 90% rule's error bound holds per published event (candidate and kernel assig
 
 - **Terminal-Bench cross-source agreement (AA's mini-SWE-agent run against tbench.ai):** undefined (panel too small); 0 rows take the leaf from tbench.ai (gap fill).
 - **Workload cross-check (E41, mandatory diagnostic):** Terminal-Bench 4.1 cost per solved task on AA's own execution against basket cost: τ_b 0.43 (interval -0.05 to 0.82), low agreement; panel (16): Claude Haiku 5.5 (medium), Gemini 4 Neon (xhigh), Gemini 4 Neon (high), Gemini 4 Neon (medium), GPT-6 Luna (high), GPT-6 Luna (medium), GPT-6 Luna (xhigh), GPT-6.1 Sol (medium), GPT-6.1 Terra (high), GPT-6.1 Terra (medium), GPT-6.1 Terra (xhigh), GPT-6.2 Astra (high), GPT-6.2 Astra (medium), GPT-6.2 Sol (high), GPT-6.2 Sol (low), GPT-6.2 Sol (medium).
-- **Rank separability (O39, independent-task approximation):** median separation 4.29 value points (API) and 4.31 (Plan); separable adjacent ranks: API 1 of 15, Plan 1 of 15. Assumptions: tasks are independent and each leaf's score is a mean over its published task count (a binomial leaf drawn from its Jeffreys posterior Beta(k + 1/2, n - k + 1/2), O142; plug-in SDs with the proportion (k + 1/2) / (n + 1), I28); attempts averaged within a task and tasks shared across models are ignored, so the noise is approximate; AA-Omniscience: each of 3,000 questions scores +1, 0 or -1, with the shares from AA's accuracy and hallucination rate; Vals Vibe Code Bench: Vals' published standard error per record, read as the leaf's SD; AI Coding Daily: judged points over its seven graded projects read as a binomial share of 80 points (an assumption; the board publishes no error).
+- **Rank separability (O39, independent-task approximation):** median separation 4.29 value points (API) and 4.29 (Plan); separable adjacent ranks: API 1 of 15, Plan 0 of 12. Assumptions: tasks are independent and each leaf's score is a mean over its published task count (a binomial leaf drawn from its Jeffreys posterior Beta(k + 1/2, n - k + 1/2), O142; plug-in SDs with the proportion (k + 1/2) / (n + 1), I28); attempts averaged within a task and tasks shared across models are ignored, so the noise is approximate; AA-Omniscience: each of 3,000 questions scores +1, 0 or -1, with the shares from AA's accuracy and hallucination rate; Vals Vibe Code Bench: Vals' published standard error per record, read as the leaf's SD; AI Coding Daily: judged points over its seven graded projects read as a binomial share of 80 points (an assumption; the board publishes no error).
 - **FrontierCode against Cognition:** FrontierCode 2.0 cross-source agreement (AA against Cognition, exact model and effort; E234, O153): Kendall tau 0.80 (interval 0.63 to 0.90) on 26 rows. Cognition minus AA: mean -0.8 points, largest 7.0.
 - **Gap-fill removal (E234, diagnostic):** no ranked row has a leaf from another party or the provider.
 - **Bar results without the gap fills (E234, sensitivity; labels unchanged):** cheapest displayed row as published, with fills removed, and with third-party fills third-party fills minus the signed mean offset -0.8 points (third party minus AA) — API quality 48.8: GPT-6.2 Sol (low) in all three; API quality 29.7: GPT-6 Luna (xhigh) in all three; API quality 60.9: GPT-6.2 Sol (high) in all three; Plan quality 48.8: GPT-6.2 Sol (low) in all three; Plan quality 29.7: GPT-6 Luna (xhigh) in all three; Plan quality 60.9: GPT-6.2 Sol (high) in all three.
 - **Harness cost (O123, S2 stress):** agent effects on log cost (Claude Code -0.12, Codex -0.08, DeepSeek Harness +0.31, Devin CLI -0.20, GitHub Copilot -0.30, Grok Build +0.10, Kimi Code CLI +0.17, Mistral Vibe -0.22, Muse Code +0.65, OpenCode -0.15, Pi -0.53, Qwen Code -0.19, ZCode +0.69, mini-swe-agent -0.13); API ranks with each agent's effect removed: GPT-6.2 Astra (high) 1; GPT-6.2 Sol (high) 2; GPT-6.2 Sol (medium) 3; GPT-6.2 Astra (medium) 4; Gemini 4 Neon (high) 5; GPT-6.1 Sol (medium) 6; Gemini 4 Neon (xhigh) 7; GPT-6.2 Sol (low) 8; Gemini 4 Neon (medium) 9; GPT-6.1 Terra (xhigh) 10; GPT-6.1 Terra (high) 11; GPT-6.1 Terra (medium) 12; GPT-6 Luna (xhigh) 13; GPT-6 Luna (high) 14; Claude Haiku 5.5 (medium) 15; GPT-6 Luna (medium) 16. Coding Agent Index agents (each part of its costed configuration; none is the run behind the FrontierCode or Terminal-Bench leaf): GPT-6.2 Astra (high): Codex; Gemini 4 Neon (xhigh): Antigravity CLI; GPT-6.2 Astra (medium): Codex; GPT-6.2 Sol (high): Codex; GPT-6.2 Sol (medium): Codex; GPT-6.2 Sol (low): Codex.
 - **Quality agreement:** quality agreement (matched-panel sensitivity): Kendall tau 0.75 (interval 0.52 to 0.91) on 16 rows.
 - **Quality-substitution value agreement (API):** quality-substitution value agreement, api basis (matched-panel sensitivity): Kendall tau 0.72 (interval 0.44 to 0.93) on 16 rows.
-- **Quality-substitution value agreement (Plan):** quality-substitution value agreement, plan basis (matched-panel sensitivity): Kendall tau 0.60 (interval 0.36 to 0.81) on 16 rows.
+- **Quality-substitution value agreement (Plan):** quality-substitution value agreement, plan basis (matched-panel sensitivity): Kendall tau 0.41 (interval 0.03 to 0.71) on 13 rows.
 - **Disjoint-evidence agreement:** disjoint-evidence agreement (restricted evidence comparison, not an eligible ranking): Kendall tau 0.65 (interval 0.42 to 0.84) on 16 rows.
 - **Quality source shares:** AA-run 78%, independent 22%.
 - **Non-discriminating leaves:** none.
@@ -478,12 +463,12 @@ The 90% rule's error bound holds per published event (candidate and kernel assig
 - **Basket readiness (E22):** priced leaves cover 61% of nominal quality weight (AutomationBench-AA, FrontierCode 2.0, GDP.pdf (AA), Terminal-Bench-Science 0.1, Terminal-Bench 4.1 (AA run)); pending components: Coding Agent Index, ITBench-AA.
 - **SWE cost companion (O14, diagnostic):** 6 rows evaluated; flagged far from the median ratio: none.
 - **Matched-cost diagnostic (E55):** evaluated at 78% priced quality weight; basket/matched cost-order reversals with separated intervals: 1; rank-gap warnings: 0.
-- **Frontier-families anchors (E187, diagnostic):** anchors rebuilt from the 16 frontier and near-frontier references move API no rank changes (value points per cost doubling 2.79 vs 2.79 frozen); Plan no rank changes (value points per cost doubling 4.88 vs 4.88 frozen).
+- **Frontier-families anchors (E187, diagnostic):** anchors rebuilt from the 16 frontier and near-frontier references move API no rank changes (value points per cost doubling 2.79 vs 2.79 frozen); Plan no rank changes (value points per cost doubling 7.91 vs 7.91 frozen).
 - **Frontier-families bar (E199, sensitivity; the frozen bar stays primary):** quality 48.8 over 16 configurations; cheapest at or above it on the API main workload: not unique; possibly GPT-6.1 Sol (medium), GPT-6.2 Sol (low) (compares 9 configurations that can qualify).
-- **One row per family (E205, diagnostic; the frozen ladder and anchors stay primary):** with each family's primary configuration only (5 rows in the one-row-per-family bar population), the ladder (headline, lower quartile, upper quartile) would be 44.7 / 27.8 / 51.9 against 48.8 / 29.7 / 60.9 frozen; anchors rebuilt from its 5 references move API 4 rows move; largest move 1 (Gemini 4 Neon (xhigh), GPT-6.2 Astra (high), GPT-6.2 Sol (high), GPT-6.2 Sol (low)) (value points per cost doubling 3.01 vs 2.79 frozen); Plan 9 rows move; largest move 3 (Gemini 4 Neon (xhigh)) (value points per cost doubling 5.85 vs 4.88 frozen).
+- **One row per family (E205, diagnostic; the frozen ladder and anchors stay primary):** with each family's primary configuration only (5 rows in the one-row-per-family bar population), the ladder (headline, lower quartile, upper quartile) would be 44.7 / 27.8 / 51.9 against 48.8 / 29.7 / 60.9 frozen; anchors rebuilt from its 5 references move API 4 rows move; largest move 1 (Gemini 4 Neon (xhigh), GPT-6.2 Astra (high), GPT-6.2 Sol (high), GPT-6.2 Sol (low)) (value points per cost doubling 3.01 vs 2.79 frozen); Plan anchors unavailable: fewer than 2 measured references (O157).
 - **Ladder over scored rows (I28, sensitivity; the frozen ladder stays primary):** the bar population keeps full-benchmark rows that have no cost; today every such row has a cost, so the ladder is unchanged.
 - **Bar currency (E207, informational):** rows reaching each frozen bar: quality 48.8: 9 of 16; quality 29.7: 13 of 16; quality 60.9: 5 of 16; the current population would freeze 48.8 / 29.7 / 60.9; lifetime until the next anchor re-freeze or methodology version, whichever comes first; no staleness flag.
-- **Token mix (E208):** 6 selected routes: mix not reported: the measurement publishes no token-category shares; 10 selected routes: mix unidentified: the basket's token-category shares are set-identified only (E124), so the L1 test (above 0.30 flags mix-unmatched) is not computed.
+- **Token mix (E208):** 3 selected routes: mix not reported: the measurement publishes no token-category shares; 10 selected routes: mix unidentified: the basket's token-category shares are set-identified only (E124), so the L1 test (above 0.30 flags mix-unmatched) is not computed.
 - **Observed-range sensitivity (E219, not evidence; no label changes):** with each missing leaf inside the cohort's observed range for that leaf, quality 48.8: 9 can qualify, 8 confirmed; possibly cheapest GPT-6.1 Sol (medium), GPT-6.2 Sol (low); quality 29.7: 13 can qualify, 12 confirmed; possibly cheapest GPT-6 Luna (xhigh), GPT-6.1 Terra (medium); quality 60.9: 5 can qualify, 4 confirmed; possibly cheapest GPT-6.2 Astra (medium), GPT-6.2 Sol (high).
 - **What would settle the headline bar (E221, not a claim):** rows that can but need not reach quality 48.8, with the mean score their missing leaves would need: GPT-6.2 Sol (low) (no missing leaf; reporting precision only).
 - **Common leaf set (E226, diagnostic; scores unchanged):** without the leaves fewer than 90% of the ranking's ranked rows have (none), API no rank changes; Plan no rank changes; rows reaching each bar: quality 48.8: 9 → 9; quality 29.7: 13 → 13; quality 60.9: 5 → 5; rows whose displayed quality differs from common-leaf quality by more than one cost doubling's worth: none.
@@ -496,12 +481,12 @@ Each admitted basket unit removed in turn, scored on anchors rebuilt by the free
 
 | Removed component | API rank changes | Plan rank changes | API value points per cost doubling |
 |---|---|---|---:|
-| AA-Briefcase | no rank changes | 2 rows move; largest move 1 (Gemini 4 Neon (high), GPT-6.2 Sol (low)) | 2.82 |
-| GDP.pdf | 3 rows move; largest move 2 (GPT-6.2 Sol (low)) | 4 rows move; largest move 1 (Gemini 4 Neon (medium), GPT-6.1 Sol (medium), GPT-6.2 Astra (high), GPT-6.2 Astra (medium)) | 2.78 |
-| AutomationBench-AA | 2 rows move; largest move 1 (Gemini 4 Neon (xhigh), GPT-6.2 Sol (low)) | 4 rows move; largest move 1 (Gemini 4 Neon (medium), GPT-6.1 Terra (high), GPT-6.1 Terra (medium), GPT-6.2 Astra (high)) | 2.74 |
+| AA-Briefcase | no rank changes | 2 rows move; largest move 1 (GPT-6.2 Sol (high), GPT-6.2 Sol (low)) | 2.82 |
+| GDP.pdf | 3 rows move; largest move 2 (GPT-6.2 Sol (low)) | 2 rows move; largest move 1 (GPT-6.1 Terra (high), GPT-6.2 Astra (medium)) | 2.78 |
+| AutomationBench-AA | 2 rows move; largest move 1 (Gemini 4 Neon (xhigh), GPT-6.2 Sol (low)) | 7 rows move; largest move 2 (GPT-6.1 Terra (xhigh)) | 2.74 |
 | Terminal-Bench 4.1 (AA Index run) | no rank changes | no rank changes | 2.78 |
-| FrontierCode 2.0 | 2 rows move; largest move 1 (Gemini 4 Neon (xhigh), GPT-6.1 Sol (medium)) | 2 rows move; largest move 1 (Gemini 4 Neon (high), GPT-6.2 Sol (low)) | 2.83 |
-| Terminal-Bench-Science | 2 rows move; largest move 1 (Gemini 4 Neon (xhigh), GPT-6.1 Sol (medium)) | 6 rows move; largest move 1 (Gemini 4 Neon (high), GPT-6.1 Sol (medium), GPT-6.1 Terra (medium), GPT-6.1 Terra (xhigh), GPT-6.2 Astra (medium), GPT-6.2 Sol (low)) | 2.81 |
+| FrontierCode 2.0 | 2 rows move; largest move 1 (Gemini 4 Neon (xhigh), GPT-6.1 Sol (medium)) | 6 rows move; largest move 1 (GPT-6 Luna (xhigh), GPT-6.1 Sol (medium), GPT-6.1 Terra (high), GPT-6.1 Terra (xhigh), GPT-6.2 Sol (high), GPT-6.2 Sol (low)) | 2.83 |
+| Terminal-Bench-Science | 2 rows move; largest move 1 (Gemini 4 Neon (xhigh), GPT-6.1 Sol (medium)) | 2 rows move; largest move 1 (GPT-6.2 Sol (high), GPT-6.2 Sol (low)) | 2.81 |
 
 ### Subset rows: paired bridge and missing spend (E10, E173)
 
@@ -511,18 +496,18 @@ No row is scored on a subset workload.
 
 | Branch | Retained nominal weight | Status | API rank changes | Plan rank changes |
 |---|---:|---|---|---|
-| leave-out:frontierCode | 79% | evaluated | 2 rows move; largest move 1 (Gemini 4 Neon (xhigh), GPT-6.1 Sol (medium)) | 9 rows move; largest move 2 (GPT-6.1 Terra (xhigh)) |
-| leave-out:terminalBench | 83% | evaluated | 8 rows move; largest move 3 (GPT-6.2 Sol (low)) | 7 rows move; largest move 2 (GPT-6.2 Astra (high)) |
-| leave-out:bugHunt | 88% | evaluated | 9 rows move; largest move 4 (Gemini 4 Neon (xhigh)) | 11 rows move; largest move 5 (GPT-6.2 Astra (high)) |
-| leave-out:aiCodingDaily | 90% | evaluated | 4 rows move; largest move 1 (Gemini 4 Neon (xhigh), Gemini 4 Neon (medium), GPT-6.1 Sol (medium), GPT-6.2 Sol (low)) | 8 rows move; largest move 3 (GPT-6.2 Sol (low)) |
-| leave-out:gdpPdf | 93% | evaluated | 2 rows move; largest move 1 (Gemini 4 Neon (xhigh), GPT-6.1 Sol (medium)) | 10 rows move; largest move 2 (GPT-6.2 Astra (high), GPT-6.2 Sol (low)) |
-| leave-out:automationBench | 87% | evaluated | 3 rows move; largest move 2 (Claude Haiku 5.5 (medium)) | 10 rows move; largest move 2 (Claude Haiku 5.5 (medium), Gemini 4 Neon (medium), GPT-6.2 Astra (high), GPT-6.2 Astra (medium)) |
-| leave-out:omniscience | 90% | evaluated | 3 rows move; largest move 2 (GPT-6.1 Sol (medium)) | 6 rows move; largest move 1 (Gemini 4 Neon (medium), GPT-6.1 Sol (medium), GPT-6.1 Terra (medium), GPT-6.1 Terra (xhigh), GPT-6.2 Astra (high), GPT-6.2 Astra (medium)) |
-| leave-out:hle | 97% | evaluated | 2 rows move; largest move 1 (Gemini 4 Neon (xhigh), GPT-6.2 Sol (low)) | 4 rows move; largest move 1 (Gemini 4 Neon (medium), GPT-6.1 Sol (medium), GPT-6.2 Astra (high), GPT-6.2 Astra (medium)) |
+| leave-out:frontierCode | 79% | evaluated | 2 rows move; largest move 1 (Gemini 4 Neon (xhigh), GPT-6.1 Sol (medium)) | 8 rows move; largest move 2 (GPT-6.1 Terra (medium), GPT-6.2 Astra (medium)) |
+| leave-out:terminalBench | 83% | evaluated | 8 rows move; largest move 3 (GPT-6.2 Sol (low)) | 7 rows move; largest move 3 (GPT-6 Luna (high), GPT-6 Luna (xhigh), GPT-6.1 Terra (high)) |
+| leave-out:bugHunt | 88% | evaluated | 9 rows move; largest move 4 (Gemini 4 Neon (xhigh)) | 8 rows move; largest move 5 (GPT-6.2 Astra (high)) |
+| leave-out:aiCodingDaily | 90% | evaluated | 4 rows move; largest move 1 (Gemini 4 Neon (xhigh), Gemini 4 Neon (medium), GPT-6.1 Sol (medium), GPT-6.2 Sol (low)) | 6 rows move; largest move 1 (GPT-6 Luna (xhigh), GPT-6.1 Sol (medium), GPT-6.1 Terra (high), GPT-6.1 Terra (xhigh), GPT-6.2 Sol (high), GPT-6.2 Sol (low)) |
+| leave-out:gdpPdf | 93% | evaluated | 2 rows move; largest move 1 (Gemini 4 Neon (xhigh), GPT-6.1 Sol (medium)) | 8 rows move; largest move 1 (Claude Haiku 5.5 (medium), GPT-6 Luna (high), GPT-6.1 Sol (medium), GPT-6.1 Terra (high), GPT-6.1 Terra (medium), GPT-6.2 Astra (medium), GPT-6.2 Sol (high), GPT-6.2 Sol (low)) |
+| leave-out:automationBench | 87% | evaluated | 3 rows move; largest move 2 (Claude Haiku 5.5 (medium)) | 10 rows move; largest move 3 (Claude Haiku 5.5 (medium)) |
+| leave-out:omniscience | 90% | evaluated | 3 rows move; largest move 2 (GPT-6.1 Sol (medium)) | 4 rows move; largest move 1 (GPT-6.1 Terra (high), GPT-6.2 Astra (medium), GPT-6.2 Sol (high), GPT-6.2 Sol (low)) |
+| leave-out:hle | 97% | evaluated | 2 rows move; largest move 1 (Gemini 4 Neon (xhigh), GPT-6.2 Sol (low)) | no rank changes |
 | leave-out:tbScience | 97% | evaluated | 2 rows move; largest move 1 (Gemini 4 Neon (xhigh), GPT-6.2 Sol (low)) | no rank changes |
-| leave-out:critpt | 97% | evaluated | 2 rows move; largest move 1 (Gemini 4 Neon (xhigh), GPT-6.1 Sol (medium)) | 4 rows move; largest move 1 (Gemini 4 Neon (high), GPT-6.1 Sol (medium), GPT-6.2 Astra (medium), GPT-6.2 Sol (low)) |
+| leave-out:critpt | 97% | evaluated | 2 rows move; largest move 1 (Gemini 4 Neon (xhigh), GPT-6.1 Sol (medium)) | 4 rows move; largest move 1 (GPT-6.1 Terra (high), GPT-6.2 Astra (medium), GPT-6.2 Sol (high), GPT-6.2 Sol (low)) |
 | leave-source-out:Artificial Analysis | 22% | not identifiable under the coverage rule | — | — |
-| basket-scope | 83% | evaluated | 3 rows move; largest move 2 (GPT-6.1 Sol (medium)) | 6 rows move; largest move 2 (Gemini 4 Neon (medium), GPT-6.2 Astra (medium)) |
+| basket-scope | 83% | evaluated | 3 rows move; largest move 2 (GPT-6.1 Sol (medium)) | 6 rows move; largest move 3 (GPT-6.2 Astra (medium)) |
 
 ### Cost-component removal (Terminal-Bench 4.1 (AA Index run): evaluated)
 
@@ -530,7 +515,7 @@ No row is scored on a subset workload.
 |---|---|---|
 | api | cost-component removal, original anchors | no rank changes |
 | api | alternative workload, recalibrated anchors | no rank changes |
-| plan | cost-component removal, original anchors; fixed-multiple arithmetic stress (not identified Plan economics for the altered workload) | no rank changes |
+| plan | cost-component removal, original anchors; fixed-multiple arithmetic stress (not identified Plan economics for the altered workload) | 2 rows move; largest move 1 (GPT-6 Luna (xhigh), GPT-6.1 Terra (xhigh)) |
 | plan | alternative workload, recalibrated anchors; fixed-multiple arithmetic stress (not identified Plan economics for the altered workload) | no rank changes |
 
 ### AI Coding Daily ranking: release gates
@@ -539,20 +524,20 @@ No row is scored on a subset workload.
 |---|---|---|
 | clip gate (E20) | passed | no basis exceeds the clipping allowance |
 | cost influence flag (E91) | passed | cost not discriminating (< 10%); informational only; beta never changes (O2) |
-| realised influence (E272) | fired | API: cost term offsetting (-73% of value variance); Plan: cost term offsetting (-90% of value variance); informational only, beta never changes (O2) |
+| realised influence (E272) | fired | API: cost term offsetting (-73% of value variance); Plan: cost term offsetting (-128% of value variance); informational only, beta never changes (O2) |
 | quality influence flag (E126) | passed | quality not discriminating (cost share > 90%); informational only |
 | subset scoring (O17) | vacuous | subset rows scored on their own workload and anchors |
 | partial component flag (E37) | vacuous | AA declined- or missing-task markers, or an Index reconstruction that misses AA's total (E209) |
 | route dominance filter (E88) | vacuous | certifiably dearer routes set aside |
 | Plan exploratory label (E61) | fired | fewer than half of Plan rows have an identified M_W |
-| Plan evidence lifecycle and change detection (E18, E151, E269, O77, O79) | fired | 10 of 16 plan rows carry a possibly-superseded or expired route: claude-haiku-5-5-medium@claude-pro, gpt-6-luna-high@chatgpt-pro-500, gpt-6-luna-medium@chatgpt-pro-500, gpt-6-luna-xhigh@chatgpt-pro-500, gpt-6.1-sol-medium@chatgpt-pro-500, gpt-6.1-terra-high@chatgpt-pro-500, gpt-6.1-terra-medium@chatgpt-pro-500, gpt-6.1-terra-xhigh@chatgpt-pro-500, gpt-6.2-astra-high@chatgpt-pro-500, gpt-6.2-astra-medium@chatgpt-pro-500 |
-| acknowledged accounting-fault windows (O91, O92, O93, O95, O96) | fired | 9 of 16 plan rows rest on a measurement inside an acknowledged fault window; they stay selected and yield to two concordant user reports for their own model and plan, and the transfers resting on them follow: gpt-6-luna-high@chatgpt-pro-500, gpt-6-luna-medium@chatgpt-pro-500, gpt-6-luna-xhigh@chatgpt-pro-500, gpt-6.1-sol-medium@chatgpt-pro-500, gpt-6.1-terra-high@chatgpt-pro-500, gpt-6.1-terra-medium@chatgpt-pro-500, gpt-6.1-terra-xhigh@chatgpt-pro-500, gpt-6.2-astra-high@chatgpt-pro-500, gpt-6.2-astra-medium@chatgpt-pro-500 |
+| Plan evidence lifecycle and change detection (E18, E151, E269, O77, O79) | fired | 10 of 13 plan rows carry a possibly-superseded or expired route: claude-haiku-5-5-medium@claude-pro, gpt-6-luna-high@chatgpt-pro-500, gpt-6-luna-medium@chatgpt-pro-500, gpt-6-luna-xhigh@chatgpt-pro-500, gpt-6.1-sol-medium@chatgpt-pro-500, gpt-6.1-terra-high@chatgpt-pro-500, gpt-6.1-terra-medium@chatgpt-pro-500, gpt-6.1-terra-xhigh@chatgpt-pro-500, gpt-6.2-astra-high@chatgpt-pro-500, gpt-6.2-astra-medium@chatgpt-pro-500 |
+| acknowledged accounting-fault windows (O91, O92, O93, O95, O96) | fired | 9 of 13 plan rows rest on a measurement inside an acknowledged fault window; they stay selected and yield to two concordant user reports for their own model and plan, and the transfers resting on them follow: gpt-6-luna-high@chatgpt-pro-500, gpt-6-luna-medium@chatgpt-pro-500, gpt-6-luna-xhigh@chatgpt-pro-500, gpt-6.1-sol-medium@chatgpt-pro-500, gpt-6.1-terra-high@chatgpt-pro-500, gpt-6.1-terra-medium@chatgpt-pro-500, gpt-6.1-terra-xhigh@chatgpt-pro-500, gpt-6.2-astra-high@chatgpt-pro-500, gpt-6.2-astra-medium@chatgpt-pro-500 |
 | AA cost omits a pricing term (O94, O98, O100, O106, O108, O109, O114) | fired | ranked at the published cost; compete in interval outputs and the scenario labels' BlockerSafe test over [C, factor × C] ([C, ∞) without a stated factor, O98) without a label (scenario frequencies draw them at the published cost, O114), and leave the anchor population at the next freeze: claude-haiku-5-5-medium (up to 5×) |
 | valuation-basis gate (E170) | passed | every ranked row is compatible as captured or after evidenced revaluation |
 | source clocks and evidence freshness (O59, O60, O65, E211, E216, E217, E218) | passed | every capture is within its age gate and none after the cutoff unless its source predates the cutoff's day; the build stops otherwise |
 | build-stopping evidence gates (O64, O69, O71, O75, O99, O100, O101, O103, O105-O111, E195, E204, E225) | passed | the Coding Agent Index manifest (O64), the Terminal-Bench agent list (E225), cutoff-day row dates (O69), the three-stage all-provider plan search (O71, O75), the typed change records behind every route flag and partition split, which also produce each route's label and blocking dates within its launch- and schedule-bounded span (O99, O101, O105, O107, O110, O111), the register of AA notes covering every captured one, with the chart's inventory and duplicate-entry checks, the post-O103 capture notes, the basket-chart labels and chart-level notes' named rows (O100, O103, O106, O108) and the frontier path checks (E195, E204) hold; the build stops otherwise |
-| score swing gate (E177) | vacuous | first v3 release: no previous v3 release to compare |
-| ranking coverage (O166) | vacuous | ranks 16 of 31 cohort configurations; first v3 release: no previous v3 release to compare |
+| score swing gate (E177) | vacuous | not evaluated: no cross-release replay bridge is built (E177) |
+| ranking coverage (O166) | passed | ranks 16 of 31 cohort configurations (52%) against 23 of 45 (51%) at v3.6.0; the cohort changed, so the shares are of different cohorts |
 | anchor migration (E184) | vacuous | no main-workload migration deferred |
 | frozen admission (O169) | vacuous | every frozen component still meets the admission threshold |
 | configuration map coverage | passed | every cohort row has a configuration-map entry |
@@ -576,38 +561,38 @@ Diagnostic only (O121): every configuration with AA's leaves and Bug Hunt, at an
 | API | upper quartile | GPT-6.2 Sol (max) | GPT-6.2 Astra (max) (differs) | GPT-6.2 Sol (high) (differs) |
 | Plan | median | GPT-6.2 Sol (medium) on ChatGPT Plus | GPT-6.2 Sol (max) on ChatGPT Plus (differs) | GPT-6.2 Sol (low) on ChatGPT Plus (differs) |
 | Plan | lower quartile | GPT-6.1 Terra (medium) on ChatGPT Pro 500 | GPT-6.2 Sol (max) on ChatGPT Plus (differs) | GPT-6 Luna (xhigh) on ChatGPT Pro 500 (differs) |
-| Plan | upper quartile | GPT-6.2 Sol (max) on ChatGPT Plus | Gemini 4 Neon (xhigh) on Google AI Pro (differs) | GPT-6.2 Sol (high) on ChatGPT Plus (differs) |
+| Plan | upper quartile | GPT-6.2 Sol (max) on ChatGPT Plus | GPT-6.2 Astra (max) on ChatGPT Pro 500 (differs) | GPT-6.2 Sol (high) on ChatGPT Plus (differs) |
 
 | Configuration | Plan rank | Plan value | Plan cost score | API rank | API value | API cost score | Quality | Quality coverage | Workload |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| [GPT-6.2 Sol (medium)](https://valuerank.alolabs.dev/models/gpt-6-2-sol-medium/) | 1 | 57.61 | 64.97 | 8 | 52.45 | 44.31 | 55.16 | 100% | main |
-| [GPT-6.2 Sol (high)](https://valuerank.alolabs.dev/models/gpt-6-2-sol-high/) | 2 | 57.29 | 57.86 | 5 | 53.13 | 41.23 | 57.10 | 100% | main |
-| [GPT-6.2 Sol (xhigh)](https://valuerank.alolabs.dev/models/gpt-6-2-sol-xhigh/) | 3 | 56.42 | 54.06 | 7 | 52.80 | 39.57 | 57.21 | 100% | main |
-| [GPT-6.2 Sol (max)](https://valuerank.alolabs.dev/models/gpt-6-2-sol/) | 4 | 56.07 | 44.19 | 3 | 53.85 | 35.28 | 60.04 | 100% | main |
-| [Gemini 4 Neon (high)](https://valuerank.alolabs.dev/models/gemini-4-neon-high/) | 5 | 54.42 | 33.69 | 10 | 51.02 | 20.09 | 61.33 | 100% | main |
-| [GPT-6.2 Astra (high)](https://valuerank.alolabs.dev/models/gpt-6-2-astra-high/) | 6 | 53.75 | 19.09 | 2 | 55.33 | 25.39 | 65.31 | 100% | main |
-| [GPT-6.2 Astra (xhigh)](https://valuerank.alolabs.dev/models/gpt-6-2-astra-xhigh/) | 7 | 53.38 | 14.46 | 1 | 55.61 | 23.38 | 66.35 | 100% | main |
-| [Gemini 4 Neon (medium)](https://valuerank.alolabs.dev/models/gemini-4-neon-medium/) | 8 | 52.98 | 50.77 | 12 | 47.16 | 27.51 | 53.71 | 100% | main |
-| [GPT-6.2 Sol (low)](https://valuerank.alolabs.dev/models/gpt-6-2-sol-low/) | 9 | 52.59 | 80.50 | 16 | 45.23 | 51.07 | 43.29 | 100% | main |
-| [GPT-6.2 Astra (medium)](https://valuerank.alolabs.dev/models/gpt-6-2-astra-medium/) | 10 | 52.30 | 25.96 | 6 | 52.91 | 28.38 | 61.09 | 100% | main |
-| [GPT-6.1 Sol (max)](https://valuerank.alolabs.dev/models/gpt-6-1-sol/) | 11 | 52.12 | 36.56 | 9 | 51.23 | 32.99 | 57.31 | 100% | main |
-| [Gemini 4 Neon (xhigh)](https://valuerank.alolabs.dev/models/gemini-4-neon/) | 12 | 51.97 | 19.50 | 11 | 50.57 | 13.92 | 62.79 | 100% | main |
-| [GPT-6.1 Sol (medium)](https://valuerank.alolabs.dev/models/gpt-6-1-sol-medium/) | 13 | 50.99 | 63.82 | 14 | 46.24 | 44.84 | 46.71 | 100% | main |
-| [Claude Fable 5.2 (high)](https://valuerank.alolabs.dev/models/claude-fable-5-2-high/) | 14 | 50.15 | 29.27 | 17 | 45.18 | 9.39 | 57.11 | 100% | main |
-| [GPT-6.2 Astra (max)](https://valuerank.alolabs.dev/models/gpt-6-2-astra/) | 15 | 49.43 | 3.70 | 4 | 53.18 | 18.70 | 64.68 | 100% | main |
-| [GPT-6.1 Terra (high)](https://valuerank.alolabs.dev/models/gpt-6-1-terra-high/) | 16 | 48.99 | 75.65 | 20 | 42.58 | 49.99 | 40.11 | 100% | main |
-| [GPT-6.1 Terra (xhigh)](https://valuerank.alolabs.dev/models/gpt-6-1-terra-xhigh/) | 17 | 48.52 | 66.29 | 19 | 43.42 | 45.92 | 42.59 | 100% | main |
-| [GPT-6.1 Terra (medium)](https://valuerank.alolabs.dev/models/gpt-6-1-terra-medium/) | 18 | 48.24 | 84.19 | 22 | 40.61 | 53.70 | 36.25 | 100% | main |
-| [Claude Haiku 5.5 (xhigh)](https://valuerank.alolabs.dev/models/claude-haiku-5-5/) | 19 | 47.86 | 100.00 | 23 | 36.48 | 54.49 | 30.48 | 100% | main |
-| [Claude Opus 5.5 (max)](https://valuerank.alolabs.dev/models/claude-opus-5-5/) | 20 | 47.44 | 27.99 | 21 | 42.57 | 8.48 | 53.93 | 100% | main |
-| [Claude Fable 5.2 (xhigh)](https://valuerank.alolabs.dev/models/claude-fable-5-2-xhigh/) | 21 | 47.44 | 15.51 | 18 | 44.41 | 3.40 | 58.08 | 100% | main |
-| [Claude Fable 5.2 (max)](https://valuerank.alolabs.dev/models/claude-fable-5-2/) | 22 | 45.93 | 0.00 | 15 | 45.93 | 0.00 | 61.23 | 100% | main |
-| [GPT-6 Luna (xhigh)](https://valuerank.alolabs.dev/models/gpt-6-luna-xhigh/) | 23 | 42.27 | 100.00 | 24 | 33.23 | 63.84 | 23.03 | 100% | main |
-| [GPT-6 Luna (high)](https://valuerank.alolabs.dev/models/gpt-6-luna-high/) | 24 | 40.90 | 100.00 | 25 | 32.76 | 67.45 | 21.20 | 100% | main |
-| [Claude Haiku 5.5 (medium)](https://valuerank.alolabs.dev/models/claude-haiku-5-5-medium/) | 25 | 40.47 | 100.00 | 26 | 31.84 | 65.48 | 20.63 | 100% | main |
-| [GPT-6 Luna (medium)](https://valuerank.alolabs.dev/models/gpt-6-luna-medium/) | 26 | 37.17 | 100.00 | 27 | 30.39 | 72.86 | 16.23 | 100% | main |
-| [Claude Haiku 5.5 (low)](https://valuerank.alolabs.dev/models/claude-haiku-5-5-low/) | 27 | 37.07 | 100.00 | 28 | 30.26 | 72.77 | 16.10 | 100% | main |
-| [GPT-6 Luna (low)](https://valuerank.alolabs.dev/models/gpt-6-luna-low/) | 28 | 31.70 | 100.00 | 29 | 29.58 | 91.52 | 8.94 | 100% | main |
+| [GPT-6.2 Sol (medium)](https://valuerank.alolabs.dev/models/gpt-6-2-sol-medium/) | 1 | 56.80 | 61.72 | 8 | 52.45 | 44.31 | 55.16 | 100% | main |
+| [GPT-6.2 Sol (high)](https://valuerank.alolabs.dev/models/gpt-6-2-sol-high/) | 2 | 56.32 | 53.96 | 5 | 53.13 | 41.23 | 57.10 | 100% | main |
+| [GPT-6.2 Sol (xhigh)](https://valuerank.alolabs.dev/models/gpt-6-2-sol-xhigh/) | 3 | 55.36 | 49.80 | 7 | 52.80 | 39.57 | 57.21 | 100% | main |
+| [GPT-6.2 Sol (max)](https://valuerank.alolabs.dev/models/gpt-6-2-sol/) | 4 | 54.78 | 39.01 | 3 | 53.85 | 35.28 | 60.04 | 100% | main |
+| [GPT-6.2 Sol (low)](https://valuerank.alolabs.dev/models/gpt-6-2-sol-low/) | 5 | 52.14 | 78.69 | 16 | 45.23 | 51.07 | 43.29 | 100% | main |
+| [GPT-6.2 Astra (high)](https://valuerank.alolabs.dev/models/gpt-6-2-astra-high/) | 6 | 51.88 | 11.58 | 2 | 55.33 | 25.39 | 65.31 | 100% | main |
+| [GPT-6.2 Astra (xhigh)](https://valuerank.alolabs.dev/models/gpt-6-2-astra-xhigh/) | 7 | 51.39 | 6.53 | 1 | 55.61 | 23.38 | 66.35 | 100% | main |
+| [GPT-6.1 Sol (max)](https://valuerank.alolabs.dev/models/gpt-6-1-sol/) | 8 | 50.65 | 30.67 | 9 | 51.23 | 32.99 | 57.31 | 100% | main |
+| [GPT-6.2 Astra (medium)](https://valuerank.alolabs.dev/models/gpt-6-2-astra-medium/) | 9 | 50.59 | 19.09 | 6 | 52.91 | 28.38 | 61.09 | 100% | main |
+| [GPT-6.1 Sol (medium)](https://valuerank.alolabs.dev/models/gpt-6-1-sol-medium/) | 10 | 50.15 | 60.47 | 14 | 46.24 | 44.84 | 46.71 | 100% | main |
+| [Claude Fable 5.2 (high)](https://valuerank.alolabs.dev/models/claude-fable-5-2-high/) | 11 | 48.51 | 22.71 | 17 | 45.18 | 9.39 | 57.11 | 100% | main |
+| [GPT-6.2 Astra (max)](https://valuerank.alolabs.dev/models/gpt-6-2-astra/) | 12 | 48.51 | 0.00 | 4 | 53.18 | 18.70 | 64.68 | 100% | main |
+| [GPT-6.1 Terra (high)](https://valuerank.alolabs.dev/models/gpt-6-1-terra-high/) | 13 | 48.43 | 73.39 | 20 | 42.58 | 49.99 | 40.11 | 100% | main |
+| [GPT-6.1 Terra (medium)](https://valuerank.alolabs.dev/models/gpt-6-1-terra-medium/) | 14 | 47.87 | 82.72 | 22 | 40.61 | 53.70 | 36.25 | 100% | main |
+| [Claude Haiku 5.5 (xhigh)](https://valuerank.alolabs.dev/models/claude-haiku-5-5/) | 15 | 47.86 | 100.00 | 23 | 36.48 | 54.49 | 30.48 | 100% | main |
+| [GPT-6.1 Terra (xhigh)](https://valuerank.alolabs.dev/models/gpt-6-1-terra-xhigh/) | 16 | 47.73 | 63.16 | 19 | 43.42 | 45.92 | 42.59 | 100% | main |
+| [Claude Fable 5.2 (max)](https://valuerank.alolabs.dev/models/claude-fable-5-2/) | 17 | 45.93 | 0.00 | 15 | 45.93 | 0.00 | 61.23 | 100% | main |
+| [Claude Opus 5.5 (max)](https://valuerank.alolabs.dev/models/claude-opus-5-5/) | 18 | 45.77 | 21.31 | 21 | 42.57 | 8.48 | 53.93 | 100% | main |
+| [Claude Fable 5.2 (xhigh)](https://valuerank.alolabs.dev/models/claude-fable-5-2-xhigh/) | 19 | 45.48 | 7.68 | 18 | 44.41 | 3.40 | 58.08 | 100% | main |
+| [GPT-6 Luna (xhigh)](https://valuerank.alolabs.dev/models/gpt-6-luna-xhigh/) | 20 | 42.27 | 100.00 | 24 | 33.23 | 63.84 | 23.03 | 100% | main |
+| [GPT-6 Luna (high)](https://valuerank.alolabs.dev/models/gpt-6-luna-high/) | 21 | 40.90 | 100.00 | 25 | 32.76 | 67.45 | 21.20 | 100% | main |
+| [Claude Haiku 5.5 (medium)](https://valuerank.alolabs.dev/models/claude-haiku-5-5-medium/) | 22 | 40.47 | 100.00 | 26 | 31.84 | 65.48 | 20.63 | 100% | main |
+| [GPT-6 Luna (medium)](https://valuerank.alolabs.dev/models/gpt-6-luna-medium/) | 23 | 37.17 | 100.00 | 27 | 30.39 | 72.86 | 16.23 | 100% | main |
+| [Claude Haiku 5.5 (low)](https://valuerank.alolabs.dev/models/claude-haiku-5-5-low/) | 24 | 37.07 | 100.00 | 28 | 30.26 | 72.77 | 16.10 | 100% | main |
+| [GPT-6 Luna (low)](https://valuerank.alolabs.dev/models/gpt-6-luna-low/) | 25 | 31.70 | 100.00 | 29 | 29.58 | 91.52 | 8.94 | 100% | main |
+| [Gemini 4 Neon (high)](https://valuerank.alolabs.dev/models/gemini-4-neon-high/) | — | — | — | 10 | 51.02 | 20.09 | 61.33 | 100% | main |
+| [Gemini 4 Neon (xhigh)](https://valuerank.alolabs.dev/models/gemini-4-neon/) | — | — | — | 11 | 50.57 | 13.92 | 62.79 | 100% | main |
+| [Gemini 4 Neon (medium)](https://valuerank.alolabs.dev/models/gemini-4-neon-medium/) | — | — | — | 12 | 47.16 | 27.51 | 53.71 | 100% | main |
 | [Gemini 4 Carbon (high)](https://valuerank.alolabs.dev/models/gemini-4-carbon/) | — | — | — | 13 | 46.97 | 11.04 | 58.95 | 100% | main |
 
 ### Common-leaf ranking (diagnostic): quality leaf scores
@@ -618,30 +603,30 @@ Diagnostic only (O121): every configuration with AA's leaves and Bug Hunt, at an
 | GPT-6.2 Sol (high) | 40.2 | 58.1 | 73.6 | 28.8 | 69.9 | 69.2 | 58.3 | 67.6 | 61.5 | 57.10 | no |
 | GPT-6.2 Sol (xhigh) | 42.8 | 55.1 | 72.8 | 28.4 | 70.6 | 69.3 | 61.8 | 66.7 | 62.5 | 57.21 | no |
 | GPT-6.2 Sol (max) | 44.4 | 60.1 | 79.5 | 30.0 | 71.3 | 70.2 | 64.0 | 67.6 | 62.5 | 60.04 | no |
-| Gemini 4 Neon (high) | 43.3 | 63.6 | 72.4 | 33.4 | 79.2 | 76.9 | 68.4 | 65.7 | 59.0 | 61.33 | no |
+| GPT-6.2 Sol (low) | 31.4 | 37.9 | 46.5 | 28.6 | 63.2 | 62.4 | 34.5 | 37.1 | 58.0 | 43.29 | no |
 | GPT-6.2 Astra (high) | 47.1 | 62.1 | 97.6 | 28.6 | 76.0 | 73.4 | 65.9 | 75.2 | 71.5 | 65.31 | no |
 | GPT-6.2 Astra (xhigh) | 49.0 | 66.2 | 95.0 | 28.0 | 76.1 | 74.1 | 67.3 | 78.6 | 70.5 | 66.35 | no |
-| Gemini 4 Neon (medium) | 36.9 | 55.1 | 49.1 | 32.8 | 77.8 | 75.5 | 63.6 | 54.8 | 61.5 | 53.71 | no |
-| GPT-6.2 Sol (low) | 31.4 | 37.9 | 46.5 | 28.6 | 63.2 | 62.4 | 34.5 | 37.1 | 58.0 | 43.29 | no |
-| GPT-6.2 Astra (medium) | 46.6 | 59.1 | 81.2 | 28.4 | 72.8 | 72.4 | 56.0 | 74.8 | 67.5 | 61.09 | no |
 | GPT-6.1 Sol (max) | 40.6 | 56.6 | 78.7 | 31.0 | 64.9 | 71.0 | 58.8 | 58.1 | 69.5 | 57.31 | no |
-| Gemini 4 Neon (xhigh) | 44.4 | 65.2 | 78.3 | 28.0 | 79.3 | 77.4 | 71.3 | 70.0 | 60.5 | 62.79 | no |
+| GPT-6.2 Astra (medium) | 46.6 | 59.1 | 81.2 | 28.4 | 72.8 | 72.4 | 56.0 | 74.8 | 67.5 | 61.09 | no |
 | GPT-6.1 Sol (medium) | 33.4 | 48.0 | 42.7 | 30.0 | 62.6 | 70.1 | 46.0 | 37.1 | 67.0 | 46.71 | no |
 | Claude Fable 5.2 (high) | 49.1 | 60.1 | 42.7 | 21.8 | 71.4 | 82.0 | 73.8 | 70.0 | 73.0 | 57.11 | no |
 | GPT-6.2 Astra (max) | 45.4 | 64.6 | 88.1 | 29.8 | 77.2 | 75.0 | 72.2 | 78.1 | 71.5 | 64.68 | no |
 | GPT-6.1 Terra (high) | 37.5 | 42.9 | 11.8 | 28.0 | 58.5 | 63.9 | 35.4 | 33.3 | 61.5 | 40.11 | no |
-| GPT-6.1 Terra (xhigh) | 36.9 | 46.5 | 20.3 | 26.6 | 59.9 | 64.5 | 42.3 | 41.9 | 60.5 | 42.59 | no |
 | GPT-6.1 Terra (medium) | 34.5 | 31.8 | 10.5 | 28.4 | 57.8 | 63.3 | 31.3 | 24.8 | 56.5 | 36.25 | no |
 | Claude Haiku 5.5 (xhigh) | 29.9 | 28.8 | 18.0 | 18.2 | 36.0 | 53.9 | 28.8 | 18.1 | 47.5 | 30.48 | no |
+| GPT-6.1 Terra (xhigh) | 36.9 | 46.5 | 20.3 | 26.6 | 59.9 | 64.5 | 42.3 | 41.9 | 60.5 | 42.59 | no |
+| Claude Fable 5.2 (max) | 48.8 | 61.6 | 59.4 | 24.2 | 76.4 | 83.4 | 80.2 | 73.3 | 76.5 | 61.23 | no |
 | Claude Opus 5.5 (max) | 46.9 | 59.1 | 36.4 | 26.2 | 69.5 | 74.1 | 67.9 | 59.0 | 68.0 | 53.93 | no |
 | Claude Fable 5.2 (xhigh) | 47.6 | 61.6 | 47.2 | 21.4 | 74.2 | 82.4 | 75.8 | 67.6 | 73.5 | 58.08 | no |
-| Claude Fable 5.2 (max) | 48.8 | 61.6 | 59.4 | 24.2 | 76.4 | 83.4 | 80.2 | 73.3 | 76.5 | 61.23 | no |
 | GPT-6 Luna (xhigh) | 18.4 | 8.1 | 18.7 | 18.6 | 47.8 | 43.5 | 18.9 | 5.2 | 37.0 | 23.03 | no |
 | GPT-6 Luna (high) | 18.6 | 5.1 | 12.9 | 18.2 | 47.8 | 43.6 | 15.6 | 2.9 | 31.0 | 21.20 | no |
 | Claude Haiku 5.5 (medium) | 16.1 | 15.2 | 11.5 | 15.2 | 28.6 | 52.1 | 16.8 | 7.1 | 30.5 | 20.63 | no |
 | GPT-6 Luna (medium) | 12.8 | 2.5 | 2.9 | 13.8 | 40.5 | 43.2 | 15.1 | 1.4 | 27.5 | 16.23 | no |
 | Claude Haiku 5.5 (low) | 8.0 | 12.6 | 9.3 | 11.2 | 22.9 | 51.1 | 14.1 | 1.9 | 21.5 | 16.10 | no |
 | GPT-6 Luna (low) | 2.2 | 0.0 | 9.3 | 9.0 | 12.0 | 41.0 | 10.2 | 1.0 | 9.5 | 8.94 | no |
+| Gemini 4 Neon (high) | 43.3 | 63.6 | 72.4 | 33.4 | 79.2 | 76.9 | 68.4 | 65.7 | 59.0 | 61.33 | no |
+| Gemini 4 Neon (xhigh) | 44.4 | 65.2 | 78.3 | 28.0 | 79.3 | 77.4 | 71.3 | 70.0 | 60.5 | 62.79 | no |
+| Gemini 4 Neon (medium) | 36.9 | 55.1 | 49.1 | 32.8 | 77.8 | 75.5 | 63.6 | 54.8 | 61.5 | 53.71 | no |
 | Gemini 4 Carbon (high) | 40.6 | 66.2 | 59.1 | 28.4 | 77.8 | 76.8 | 69.1 | 64.8 | 69.0 | 58.95 | no |
 
 ### Common-leaf ranking (diagnostic): displayed record and noise
@@ -650,15 +635,15 @@ Diagnostic only (O121): every configuration with AA's leaves and Bug Hunt, at an
 - API basis, cheaper same-family efforts on AA's chart that this ranking could not evaluate (O143, E201c): below GPT-6.1 Terra (medium): GPT-6.1 Terra (low).
 - API basis, pointwise noise-margin screen (O171; Δ = (Q − H)/√(σ² + σ_H²) at correlation 0 with the bar setter, 1.96 per comparison; separate comparisons, not a simultaneous confidence statement, E337): at or above quality 55.2: rounding-stable only, 12 cheaper rows compared; at or above quality 36.3: rounding-stable only, 7 cheaper rows compared; at or above quality 60.0: rounding-stable only (contested by GPT-6.2 Sol (high), GPT-6.2 Sol (medium), GPT-6.2 Sol (xhigh)), 15 cheaper rows compared.
 - API basis, noise-margin companion (O44; each bar plus 5.1 quality points, so the bar's own configuration cannot decide it): cheapest at or above quality 60.2: GPT-6.2 Astra (medium) ($1,385.56 per basket run); at or above quality 41.3: GPT-6.2 Sol (low) ($216.88 per basket run); at or above quality 65.1: GPT-6.2 Astra (high) ($1,768.79 per basket run).
-- Plan basis, displayed record (not a claim; E203): cheapest at or above quality 55.2: GPT-6.2 Sol (medium) on ChatGPT Plus ($32.15 per basket run; 14 reach it); at or above quality 36.3: GPT-6.1 Terra (medium) on ChatGPT Pro 500 ($16.24 per basket run; 21 reach it); at or above quality 60.0: GPT-6.2 Sol (max) on ChatGPT Plus ($67.29 per basket run; 8 reach it).
+- Plan basis, displayed record (not a claim; E203): cheapest at or above quality 55.2: GPT-6.2 Sol (medium) on ChatGPT Plus ($32.15 per basket run; 12 reach it); at or above quality 36.3: GPT-6.1 Terra (medium) on ChatGPT Pro 500 ($16.24 per basket run; 18 reach it); at or above quality 60.0: GPT-6.2 Sol (max) on ChatGPT Plus ($67.29 per basket run; 6 reach it).
 - Plan basis, cheaper same-family efforts on AA's chart that this ranking could not evaluate (O143, E201c): below GPT-6.1 Terra (medium): GPT-6.1 Terra (low).
-- Plan basis, pointwise noise-margin screen (O171; Δ = (Q − H)/√(σ² + σ_H²) at correlation 0 with the bar setter, 1.96 per comparison; separate comparisons, not a simultaneous confidence statement, E337): at or above quality 55.2: rounding-stable only, 11 cheaper rows compared; at or above quality 36.3: rounding-stable only, 7 cheaper rows compared; at or above quality 60.0: rounding-stable only (contested by GPT-6.2 Sol (high) on ChatGPT Plus, GPT-6.2 Sol (medium) on ChatGPT Plus, GPT-6.2 Sol (xhigh) on ChatGPT Plus), 16 cheaper rows compared.
-- Plan basis, noise-margin companion (O44; each bar plus 5.1 quality points, so the bar's own configuration cannot decide it): cheapest at or above quality 60.2: Gemini 4 Neon (high) on Google AI Pro ($97.72 per basket run); at or above quality 41.3: GPT-6.2 Sol (low) on ChatGPT Plus ($18.51 per basket run); at or above quality 65.1: GPT-6.2 Astra (high) on ChatGPT Pro 500 ($164.20 per basket run).
+- Plan basis, pointwise noise-margin screen (O171; Δ = (Q − H)/√(σ² + σ_H²) at correlation 0 with the bar setter, 1.96 per comparison; separate comparisons, not a simultaneous confidence statement, E337): at or above quality 55.2: rounding-stable only, 11 cheaper rows compared; at or above quality 36.3: rounding-stable only, 7 cheaper rows compared; at or above quality 60.0: rounding-stable only (contested by GPT-6.2 Sol (high) on ChatGPT Plus, GPT-6.2 Sol (medium) on ChatGPT Plus, GPT-6.2 Sol (xhigh) on ChatGPT Plus), 15 cheaper rows compared.
+- Plan basis, noise-margin companion (O44; each bar plus 5.1 quality points, so the bar's own configuration cannot decide it): cheapest at or above quality 60.2: GPT-6.2 Astra (medium) on ChatGPT Pro 500 ($128.63 per basket run); at or above quality 41.3: GPT-6.2 Sol (low) on ChatGPT Plus ($18.51 per basket run); at or above quality 65.1: GPT-6.2 Astra (high) on ChatGPT Pro 500 ($164.20 per basket run).
 - Safety-refusal flags (O63; costs and scores unchanged) on these bars' cheapest rows: GPT-6.2 Astra (high) (6 blocked and 0 fallback attempts of 966); GPT-6.2 Astra (medium) (6 blocked and 0 fallback attempts of 966); GPT-6.2 Sol (max) (25 blocked and 0 fallback attempts of 966); GPT-6.2 Sol (low) (6 blocked and 0 fallback attempts of 966); GPT-6.2 Sol (medium) (13 blocked and 0 fallback attempts of 966).
-- Plan route flags on these bars' cheapest plan rows: GPT-6.1 Terra (medium) on ChatGPT Pro 500 (possibly-superseded, measured inside an acknowledged accounting-fault window (O91, O92)); GPT-6.2 Astra (high) on ChatGPT Pro 500 (possibly-superseded, measured inside an acknowledged accounting-fault window (O91, O92)).
+- Plan route flags on these bars' cheapest plan rows: GPT-6.1 Terra (medium) on ChatGPT Pro 500 (possibly-superseded, measured inside an acknowledged accounting-fault window (O91, O92)); GPT-6.2 Astra (high) on ChatGPT Pro 500 (possibly-superseded, measured inside an acknowledged accounting-fault window (O91, O92)); GPT-6.2 Astra (medium) on ChatGPT Pro 500 (possibly-superseded, measured inside an acknowledged accounting-fault window (O91, O92)).
 - These outputs compare ranked configurations only; listed families shown with an indicative value (O41) are outside them (O43): Muse Ember (max), Muse Ember (xhigh).
 
-Benchmark sampling noise (O39, an independent-task approximation): two values must differ by about 3.8 value points (median, 95%) to separate, and 2 of 28 adjacent API ranks and 3 of 27 adjacent Plan ranks of different configurations do (0 more adjacent Plan pairs are one configuration on two plans, ordered by the plans' multiples alone; E258). Its net direction is not established: every configuration is scored on the same tasks, which correlates their errors and narrows the true threshold (API 3 at correlation 0.3, 3 at correlation 0.6; Plan 3 at correlation 0.3, 3 at correlation 0.6), while sources it leaves out widen it (run-to-run and harness variance, AA's single cost run and, for the 17 Plan rows on an owner assumption (17 owner-named transfers), that assumption's error). The noise band column groups each row with the band's first row it cannot be told apart from (O42); a Plan band marked † rests on an owner assumption (an owner-named transfer, an O46 provider quota ceiling or an O198 published dollar limit) and excludes its error: an assumed multiple can be wrong by a factor of about 1.7 before the row's value moves by the median threshold (a tolerance, not an estimate of the assumption's error). The S1T scenario shares in [scores.md](scores.md) show each row's rank-1 and top-3 frequencies under that noise.
+Benchmark sampling noise (O39, an independent-task approximation): two values must differ by about 3.8 value points (median, 95%) to separate, and 2 of 28 adjacent API ranks and 2 of 24 adjacent Plan ranks of different configurations do (0 more adjacent Plan pairs are one configuration on two plans, ordered by the plans' multiples alone; E258). Its net direction is not established: every configuration is scored on the same tasks, which correlates their errors and narrows the true threshold (API 3 at correlation 0.3, 3 at correlation 0.6; Plan 3 at correlation 0.3, 4 at correlation 0.6), while sources it leaves out widen it (run-to-run and harness variance, AA's single cost run and, for the 17 Plan rows on an owner assumption (17 owner-named transfers), that assumption's error). The noise band column groups each row with the band's first row it cannot be told apart from (O42); a Plan band marked † rests on an owner assumption (an owner-named transfer, an O46 provider quota ceiling or an O198 published dollar limit) and excludes its error: an assumed multiple can be wrong by a factor of about 1.6 before the row's value moves by the median threshold (a tolerance, not an estimate of the assumption's error). The S1T scenario shares in [scores.md](scores.md) show each row's rank-1 and top-3 frequencies under that noise.
 
 
 **Listed frontier families: indicative value, not ranked and not comparable (O41).** Quality is the mean over the leaves the configuration has, renormalised, with no imputation, so these values cannot be compared with the ranking above.
@@ -674,27 +659,24 @@ Benchmark sampling noise (O39, an independent-task approximation): two values mu
 
 References: each workload's measured-only rows with complete cost evidence are the references: c_L = cheapest / 2, c_H = dearest x 2 (diagnostic only; the official anchors are unchanged). Status: evaluated.
 
-- Workload `9c122a3ecb672aae`: measured anchors $9.26 to $746.12 from Claude Opus 5.5 (max), Gemini 4 Neon (xhigh), Gemini 4 Neon (high), Gemini 4 Neon (medium), GPT-6.1 Sol (max), GPT-6.1 Sol (medium), GPT-6.2 Astra (max), GPT-6.2 Astra (high), GPT-6.2 Astra (medium), GPT-6.2 Astra (xhigh), GPT-6.2 Sol (max), GPT-6.2 Sol (high), GPT-6.2 Sol (low), GPT-6.2 Sol (medium), GPT-6.2 Sol (xhigh); anchor ratio 80.6 against the official 35.0. Official Plan anchors are set by GPT-6.2 Sol (low) on ChatGPT Plus (concordant reports) at the low end and Gemini 4 Neon (xhigh) on Google AI Pro (concordant reports) at the high end.
+- Workload `9c122a3ecb672aae`: measured anchors $9.26 to $746.12 from Claude Opus 5.5 (max), GPT-6.1 Sol (max), GPT-6.1 Sol (medium), GPT-6.2 Astra (max), GPT-6.2 Astra (high), GPT-6.2 Astra (medium), GPT-6.2 Astra (xhigh), GPT-6.2 Sol (max), GPT-6.2 Sol (high), GPT-6.2 Sol (low), GPT-6.2 Sol (medium), GPT-6.2 Sol (xhigh); anchor ratio 80.6 against the official 25.9. Official Plan anchors are set by GPT-6.2 Sol (low) on ChatGPT Plus (concordant reports) at the low end and Claude Opus 5.5 (max) on Claude Pro (controlled measurement) at the high end.
 
 | Configuration | Value on official Plan anchors | Value on measured anchors | Rank change |
 |---|---:|---:|---:|
-| Claude Opus 5.5 (max) | 47.44 | 50.87 | 0 |
-| GPT-6.1 Sol (max) | 52.12 | 55.14 | 2 |
-| GPT-6.1 Sol (medium) ‡ | 50.99 | 52.71 | 1 |
-| GPT-6.2 Astra (high) | 51.83 | 56.04 | -4 |
-| GPT-6.2 Astra (max) | 48.51 | 52.45 | 0 |
-| GPT-6.2 Astra (medium) | 50.38 | 54.27 | -2 |
-| GPT-6.2 Astra (xhigh) | 51.45 | 55.89 | -4 |
-| GPT-6.2 Sol (high) | 57.29 | 59.30 | -1 |
-| GPT-6.2 Sol (low) | 52.59 | 53.52 | 5 |
-| GPT-6.2 Sol (max) | 56.07 | 58.73 | -1 |
-| GPT-6.2 Sol (medium) | 57.61 | 59.28 | 1 |
-| GPT-6.2 Sol (xhigh) | 56.42 | 58.61 | 1 |
-| Gemini 4 Neon (high) | 54.42 | 57.57 | 0 |
-| Gemini 4 Neon (medium) | 52.98 | 55.32 | 3 |
-| Gemini 4 Neon (xhigh) | 51.97 | 55.80 | -1 |
+| Claude Opus 5.5 (max) | 45.77 | 50.87 | 0 |
+| GPT-6.1 Sol (max) | 50.65 | 55.14 | 1 |
+| GPT-6.1 Sol (medium) ‡ | 50.15 | 52.71 | 3 |
+| GPT-6.2 Astra (high) | 49.77 | 56.04 | -3 |
+| GPT-6.2 Astra (max) | 48.51 | 52.45 | 1 |
+| GPT-6.2 Astra (medium) | 48.48 | 54.27 | -3 |
+| GPT-6.2 Astra (xhigh) | 49.76 | 55.89 | -3 |
+| GPT-6.2 Sol (high) | 56.32 | 59.30 | -1 |
+| GPT-6.2 Sol (low) | 52.14 | 53.52 | 4 |
+| GPT-6.2 Sol (max) | 54.78 | 58.73 | -1 |
+| GPT-6.2 Sol (medium) | 56.80 | 59.28 | 1 |
+| GPT-6.2 Sol (xhigh) | 55.36 | 58.61 | 1 |
 
-Pairwise reversals: Gemini 4 Neon (xhigh) and Gemini 4 Neon (medium); Gemini 4 Neon (xhigh) and GPT-6.1 Sol (max); Gemini 4 Neon (xhigh) and GPT-6.2 Astra (high); Gemini 4 Neon (xhigh) and GPT-6.2 Astra (xhigh); Gemini 4 Neon (xhigh) and GPT-6.2 Sol (low); Gemini 4 Neon (medium) and GPT-6.2 Astra (high); Gemini 4 Neon (medium) and GPT-6.2 Astra (xhigh); GPT-6.1 Sol (max) and GPT-6.2 Astra (high); GPT-6.1 Sol (max) and GPT-6.2 Astra (xhigh); GPT-6.1 Sol (max) and GPT-6.2 Sol (low); GPT-6.1 Sol (medium) and GPT-6.2 Astra (medium); GPT-6.2 Astra (high) and GPT-6.2 Sol (low); GPT-6.2 Astra (medium) and GPT-6.2 Sol (low); GPT-6.2 Astra (xhigh) and GPT-6.2 Sol (low); GPT-6.2 Sol (max) and GPT-6.2 Sol (xhigh); GPT-6.2 Sol (high) and GPT-6.2 Sol (medium). Largest value change: 4.44 points.
+Pairwise reversals: GPT-6.1 Sol (max) and GPT-6.2 Astra (high); GPT-6.1 Sol (max) and GPT-6.2 Astra (xhigh); GPT-6.1 Sol (max) and GPT-6.2 Sol (low); GPT-6.1 Sol (medium) and GPT-6.2 Astra (high); GPT-6.1 Sol (medium) and GPT-6.2 Astra (medium); GPT-6.1 Sol (medium) and GPT-6.2 Astra (xhigh); GPT-6.2 Astra (max) and GPT-6.2 Astra (medium); GPT-6.2 Astra (high) and GPT-6.2 Sol (low); GPT-6.2 Astra (medium) and GPT-6.2 Sol (low); GPT-6.2 Astra (xhigh) and GPT-6.2 Sol (low); GPT-6.2 Sol (max) and GPT-6.2 Sol (xhigh); GPT-6.2 Sol (high) and GPT-6.2 Sol (medium). Largest value change: 6.27 points.
 
 ‡ measured on the same model at another effort (an O88 route; measured evidence under O90).
 
@@ -994,14 +976,11 @@ Plan streams S1, S2, S1 endpoint-heavy, S1M, S1T and S1T recentred run with owne
 | GPT-6.2 Astra (max) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6.2 Astra (medium) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6.2 Astra (xhigh) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
-| GPT-6.2 Sol (high) on ChatGPT Plus | 0.0% | 0.0% | 7.4% | 0.0% | 0.0% | 32.5% | 32.9% |
-| GPT-6.2 Sol (low) on ChatGPT Plus | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| GPT-6.2 Sol (max) on ChatGPT Plus | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 9.1% | 9.6% |
-| GPT-6.2 Sol (medium) on ChatGPT Plus | 100.0% | 100.0% | 92.6% | 100.0% | 100.0% | 42.7% | 42.8% |
-| GPT-6.2 Sol (xhigh) on ChatGPT Plus | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 14.6% | 13.8% |
-| Gemini 4 Neon (high) on Google AI Pro | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 1.0% | 0.9% |
-| Gemini 4 Neon (medium) on Google AI Pro | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.1% | 0.0% |
-| Gemini 4 Neon (xhigh) on Google AI Pro | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| GPT-6.2 Sol (high) on ChatGPT Plus | 0.0% | 0.0% | 1.5% | 0.0% | 0.0% | 31.3% | 31.8% |
+| GPT-6.2 Sol (low) on ChatGPT Plus | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.1% | 0.1% |
+| GPT-6.2 Sol (max) on ChatGPT Plus | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 6.4% | 6.7% |
+| GPT-6.2 Sol (medium) on ChatGPT Plus | 100.0% | 100.0% | 98.5% | 100.0% | 100.0% | 48.9% | 48.6% |
+| GPT-6.2 Sol (xhigh) on ChatGPT Plus | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 13.3% | 12.8% |
 
 ### Plan basis: rank 3 or better
 
@@ -1018,8 +997,8 @@ Plan streams S1, S2, S1 endpoint-heavy, S1M, S1T and S1T recentred run with owne
 | GPT-6 Luna (low) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6 Luna (medium) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6 Luna (xhigh) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
-| GPT-6.1 Sol (max) on ChatGPT Pro 500 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.6% | 0.4% |
-| GPT-6.1 Sol (medium) on ChatGPT Pro 500 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.1% |
+| GPT-6.1 Sol (max) on ChatGPT Pro 500 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.3% | 0.3% |
+| GPT-6.1 Sol (medium) on ChatGPT Pro 500 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.1% | 0.1% |
 | GPT-6.1 Terra (high) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6.1 Terra (medium) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6.1 Terra (xhigh) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
@@ -1027,14 +1006,11 @@ Plan streams S1, S2, S1 endpoint-heavy, S1M, S1T and S1T recentred run with owne
 | GPT-6.2 Astra (max) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6.2 Astra (medium) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6.2 Astra (xhigh) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
-| GPT-6.2 Sol (high) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 82.9% | 83.0% |
-| GPT-6.2 Sol (low) on ChatGPT Plus | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 1.0% | 0.7% |
-| GPT-6.2 Sol (max) on ChatGPT Plus | 0.0% | 0.0% | 2.8% | 0.0% | 0.0% | 51.3% | 52.2% |
-| GPT-6.2 Sol (medium) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 87.6% | 88.3% |
-| GPT-6.2 Sol (xhigh) on ChatGPT Plus | 100.0% | 100.0% | 97.2% | 100.0% | 100.0% | 63.0% | 61.9% |
-| Gemini 4 Neon (high) on Google AI Pro | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 11.7% | 11.6% |
-| Gemini 4 Neon (medium) on Google AI Pro | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 1.7% | 1.4% |
-| Gemini 4 Neon (xhigh) on Google AI Pro | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.3% | 0.3% |
+| GPT-6.2 Sol (high) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 87.4% | 87.5% |
+| GPT-6.2 Sol (low) on ChatGPT Plus | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 3.2% | 2.9% |
+| GPT-6.2 Sol (max) on ChatGPT Plus | 0.0% | 0.0% | 0.1% | 0.0% | 0.0% | 49.0% | 48.6% |
+| GPT-6.2 Sol (medium) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 92.6% | 92.4% |
+| GPT-6.2 Sol (xhigh) on ChatGPT Plus | 100.0% | 100.0% | 99.9% | 100.0% | 100.0% | 67.5% | 68.1% |
 
 ### Plan basis: on the frontier
 
@@ -1046,28 +1022,25 @@ Plan streams S1, S2, S1 endpoint-heavy, S1M, S1T and S1T recentred run with owne
 | Claude Haiku 5.5 (low) on Claude Pro | 100.0% | — | — | — | — | — | — |
 | Claude Haiku 5.5 (medium) on Claude Pro | 100.0% | — | — | — | — | — | — |
 | Claude Haiku 5.5 (xhigh) on Claude Pro | 100.0% | — | — | — | — | — | — |
-| Claude Opus 5.5 (max) on Claude Pro | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Claude Opus 5.5 (max) on Claude Pro | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.2% | 0.1% |
 | GPT-6 Luna (high) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6 Luna (low) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6 Luna (medium) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6 Luna (xhigh) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
-| GPT-6.1 Sol (max) on ChatGPT Pro 500 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 11.2% | 11.3% |
+| GPT-6.1 Sol (max) on ChatGPT Pro 500 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 11.2% | 11.6% |
 | GPT-6.1 Sol (medium) on ChatGPT Pro 500 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.1% | 0.1% |
 | GPT-6.1 Terra (high) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6.1 Terra (medium) on ChatGPT Pro 500 | 100.0% | — | — | — | — | — | — |
 | GPT-6.1 Terra (xhigh) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6.2 Astra (high) on ChatGPT Pro 500 | 100.0% | — | — | — | — | — | — |
 | GPT-6.2 Astra (max) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
-| GPT-6.2 Astra (medium) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
+| GPT-6.2 Astra (medium) on ChatGPT Pro 500 | 100.0% | — | — | — | — | — | — |
 | GPT-6.2 Astra (xhigh) on ChatGPT Pro 500 | 100.0% | — | — | — | — | — | — |
-| GPT-6.2 Sol (high) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 75.8% | 76.4% |
+| GPT-6.2 Sol (high) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 76.0% | 76.2% |
 | GPT-6.2 Sol (low) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
-| GPT-6.2 Sol (max) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 74.6% | 75.2% |
+| GPT-6.2 Sol (max) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 74.3% | 75.5% |
 | GPT-6.2 Sol (medium) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
-| GPT-6.2 Sol (xhigh) on ChatGPT Plus | 100.0% | 100.0% | 69.6% | 100.0% | 100.0% | 46.3% | 45.2% |
-| Gemini 4 Neon (high) on Google AI Pro | 100.0% | 100.0% | 99.4% | 100.0% | 100.0% | 63.1% | 63.0% |
-| Gemini 4 Neon (medium) on Google AI Pro | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 2.4% | 2.0% |
-| Gemini 4 Neon (xhigh) on Google AI Pro | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 63.8% | 63.7% |
+| GPT-6.2 Sol (xhigh) on ChatGPT Plus | 100.0% | 100.0% | 69.8% | 100.0% | 100.0% | 46.6% | 45.5% |
 
 ### Plan basis: value-score dispersion (SD; covariance term)
 
@@ -1079,13 +1052,13 @@ Plan streams S1, S2, S1 endpoint-heavy, S1M, S1T and S1T recentred run with owne
 | Claude Haiku 5.5 (low) on Claude Pro | 0.00 (+0.00) | — | — | — | — | — | — |
 | Claude Haiku 5.5 (medium) on Claude Pro | 0.00 (+0.00) | — | — | — | — | — | — |
 | Claude Haiku 5.5 (xhigh) on Claude Pro | 0.00 (+0.00) | — | — | — | — | — | — |
-| Claude Opus 5.5 (max) on Claude Pro | 0.00 (+0.00) | 0.00 (+0.00) | 0.94 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.35 (+0.00) | 1.34 (+0.00) |
+| Claude Opus 5.5 (max) on Claude Pro | 0.00 (+0.00) | 0.00 (+0.00) | 0.95 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.35 (+0.00) | 1.34 (+0.00) |
 | GPT-6 Luna (high) on ChatGPT Pro 500 | 0.00 (+0.00) | — | — | — | — | — | — |
 | GPT-6 Luna (low) on ChatGPT Pro 500 | 0.00 (+0.00) | — | — | — | — | — | — |
 | GPT-6 Luna (medium) on ChatGPT Pro 500 | 0.00 (+0.00) | — | — | — | — | — | — |
 | GPT-6 Luna (xhigh) on ChatGPT Pro 500 | 0.00 (+0.00) | — | — | — | — | — | — |
-| GPT-6.1 Sol (max) on ChatGPT Pro 500 | 0.00 (+0.00) | 0.00 (+0.00) | 1.07 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.49 (+0.00) | 1.48 (+0.00) |
-| GPT-6.1 Sol (medium) on ChatGPT Pro 500 | 0.00 (+0.00) | 0.00 (+0.00) | 0.87 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.37 (+0.00) | 1.38 (+0.00) |
+| GPT-6.1 Sol (max) on ChatGPT Pro 500 | 0.00 (+0.00) | 0.00 (+0.00) | 1.08 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.47 (+0.00) | 1.47 (+0.00) |
+| GPT-6.1 Sol (medium) on ChatGPT Pro 500 | 0.00 (+0.00) | 0.00 (+0.00) | 0.86 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.39 (+0.00) | 1.37 (+0.00) |
 | GPT-6.1 Terra (high) on ChatGPT Pro 500 | 0.00 (+0.00) | — | — | — | — | — | — |
 | GPT-6.1 Terra (medium) on ChatGPT Pro 500 | 0.00 (+0.00) | — | — | — | — | — | — |
 | GPT-6.1 Terra (xhigh) on ChatGPT Pro 500 | 0.00 (+0.00) | — | — | — | — | — | — |
@@ -1093,14 +1066,11 @@ Plan streams S1, S2, S1 endpoint-heavy, S1M, S1T and S1T recentred run with owne
 | GPT-6.2 Astra (max) on ChatGPT Pro 500 | 0.00 (+0.00) | — | — | — | — | — | — |
 | GPT-6.2 Astra (medium) on ChatGPT Pro 500 | 0.00 (+0.00) | — | — | — | — | — | — |
 | GPT-6.2 Astra (xhigh) on ChatGPT Pro 500 | 0.00 (+0.00) | — | — | — | — | — | — |
-| GPT-6.2 Sol (high) on ChatGPT Plus | 0.00 (+0.00) | 0.00 (+0.00) | 1.00 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.45 (+0.00) | 1.45 (+0.00) |
-| GPT-6.2 Sol (low) on ChatGPT Plus | 0.00 (+0.00) | 0.00 (+0.00) | 0.82 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.35 (+0.00) | 1.36 (+0.00) |
-| GPT-6.2 Sol (max) on ChatGPT Plus | 0.00 (+0.00) | 0.00 (+0.00) | 1.01 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.46 (+0.00) | 1.47 (+0.00) |
-| GPT-6.2 Sol (medium) on ChatGPT Plus | 0.00 (+0.00) | 0.00 (+0.00) | 0.86 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.46 (+0.00) | 1.45 (+0.00) |
-| GPT-6.2 Sol (xhigh) on ChatGPT Plus | 0.00 (+0.00) | 0.00 (+0.00) | 0.93 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.46 (+0.00) | 1.46 (+0.00) |
-| Gemini 4 Neon (high) on Google AI Pro | 0.00 (+0.00) | 0.00 (+0.00) | 1.01 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.41 (+0.00) | 1.40 (+0.00) |
-| Gemini 4 Neon (medium) on Google AI Pro | 0.00 (+0.00) | 0.00 (+0.00) | 1.02 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.38 (+0.00) | 1.38 (+0.00) |
-| Gemini 4 Neon (xhigh) on Google AI Pro | 0.00 (+0.00) | 0.00 (+0.00) | 1.09 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.40 (+0.00) | 1.45 (+0.00) |
+| GPT-6.2 Sol (high) on ChatGPT Plus | 0.00 (+0.00) | 0.00 (+0.00) | 1.00 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.44 (+0.00) | 1.44 (+0.00) |
+| GPT-6.2 Sol (low) on ChatGPT Plus | 0.00 (+0.00) | 0.00 (+0.00) | 0.82 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.34 (+0.00) | 1.36 (+0.00) |
+| GPT-6.2 Sol (max) on ChatGPT Plus | 0.00 (+0.00) | 0.00 (+0.00) | 1.01 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.46 (+0.00) | 1.45 (+0.00) |
+| GPT-6.2 Sol (medium) on ChatGPT Plus | 0.00 (+0.00) | 0.00 (+0.00) | 0.86 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.46 (+0.00) | 1.46 (+0.00) |
+| GPT-6.2 Sol (xhigh) on ChatGPT Plus | 0.00 (+0.00) | 0.00 (+0.00) | 0.93 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.47 (+0.00) | 1.44 (+0.00) |
 
 ### Named S2 specification branches
 
@@ -1112,14 +1082,14 @@ Plan streams S1, S2, S1 endpoint-heavy, S1M, S1T and S1T recentred run with owne
 
 - **Terminal-Bench cross-source agreement (AA's mini-SWE-agent run against tbench.ai):** undefined (panel too small); 0 rows take the leaf from tbench.ai (gap fill).
 - **Workload cross-check (E41, mandatory diagnostic):** Terminal-Bench 4.1 cost per solved task on AA's own execution against basket cost: τ_b 0.58 (interval 0.24 to 0.83), uncertain agreement; panel (29): Claude Fable 5.2 (max), Claude Fable 5.2 (high), Claude Fable 5.2 (xhigh), Claude Haiku 5.5 (xhigh), Claude Haiku 5.5 (low), Claude Haiku 5.5 (medium), Claude Opus 5.5 (max), Gemini 4 Carbon (high), Gemini 4 Neon (xhigh), Gemini 4 Neon (high), Gemini 4 Neon (medium), GPT-6 Luna (high), GPT-6 Luna (low), GPT-6 Luna (medium), GPT-6 Luna (xhigh), GPT-6.1 Sol (max), GPT-6.1 Sol (medium), GPT-6.1 Terra (high), GPT-6.1 Terra (medium), GPT-6.1 Terra (xhigh), GPT-6.2 Astra (max), GPT-6.2 Astra (high), GPT-6.2 Astra (medium), GPT-6.2 Astra (xhigh), GPT-6.2 Sol (max), GPT-6.2 Sol (high), GPT-6.2 Sol (low), GPT-6.2 Sol (medium), GPT-6.2 Sol (xhigh).
-- **Rank separability (O39, independent-task approximation):** median separation 3.82 value points (API) and 3.83 (Plan); separable adjacent ranks: API 2 of 28, Plan 3 of 27. Assumptions: tasks are independent and each leaf's score is a mean over its published task count (a binomial leaf drawn from its Jeffreys posterior Beta(k + 1/2, n - k + 1/2), O142; plug-in SDs with the proportion (k + 1/2) / (n + 1), I28); attempts averaged within a task and tasks shared across models are ignored, so the noise is approximate; AA-Omniscience: each of 3,000 questions scores +1, 0 or -1, with the shares from AA's accuracy and hallucination rate; Vals Vibe Code Bench: Vals' published standard error per record, read as the leaf's SD; AI Coding Daily: judged points over its seven graded projects read as a binomial share of 80 points (an assumption; the board publishes no error).
+- **Rank separability (O39, independent-task approximation):** median separation 3.82 value points (API) and 3.82 (Plan); separable adjacent ranks: API 2 of 28, Plan 2 of 24. Assumptions: tasks are independent and each leaf's score is a mean over its published task count (a binomial leaf drawn from its Jeffreys posterior Beta(k + 1/2, n - k + 1/2), O142; plug-in SDs with the proportion (k + 1/2) / (n + 1), I28); attempts averaged within a task and tasks shared across models are ignored, so the noise is approximate; AA-Omniscience: each of 3,000 questions scores +1, 0 or -1, with the shares from AA's accuracy and hallucination rate; Vals Vibe Code Bench: Vals' published standard error per record, read as the leaf's SD; AI Coding Daily: judged points over its seven graded projects read as a binomial share of 80 points (an assumption; the board publishes no error).
 - **FrontierCode against Cognition:** FrontierCode 2.0 cross-source agreement (AA against Cognition, exact model and effort; E234, O153): Kendall tau 0.80 (interval 0.63 to 0.90) on 26 rows. Cognition minus AA: mean -0.8 points, largest 7.0.
 - **Gap-fill removal (E234, diagnostic):** no ranked row has a leaf from another party or the provider.
 - **Bar results without the gap fills (E234, sensitivity; labels unchanged):** cheapest displayed row as published, with fills removed, and with third-party fills third-party fills minus the signed mean offset -0.8 points (third party minus AA) — API quality 55.2: GPT-6.2 Sol (medium) in all three; API quality 36.3: GPT-6.1 Terra (medium) in all three; API quality 60.0: GPT-6.2 Sol (max) in all three; Plan quality 55.2: GPT-6.2 Sol (medium) in all three; Plan quality 36.3: GPT-6.1 Terra (medium) in all three; Plan quality 60.0: GPT-6.2 Sol (max) in all three.
 - **Harness cost (O123, S2 stress):** agent effects on log cost (Claude Code -0.12, Codex -0.08, DeepSeek Harness +0.31, Devin CLI -0.20, GitHub Copilot -0.30, Grok Build +0.10, Kimi Code CLI +0.17, Mistral Vibe -0.22, Muse Code +0.65, OpenCode -0.15, Pi -0.53, Qwen Code -0.19, ZCode +0.69, mini-swe-agent -0.13); API ranks with each agent's effect removed: GPT-6.2 Astra (xhigh) 1; GPT-6.2 Astra (high) 2; GPT-6.2 Sol (max) 3; GPT-6.2 Astra (max) 4; GPT-6.2 Sol (high) 5; GPT-6.2 Astra (medium) 6; GPT-6.2 Sol (xhigh) 7; GPT-6.2 Sol (medium) 8; GPT-6.1 Sol (max) 9; Gemini 4 Neon (high) 10; Gemini 4 Neon (xhigh) 11; Gemini 4 Neon (medium) 12; Gemini 4 Carbon (high) 13; GPT-6.1 Sol (medium) 14; Claude Fable 5.2 (max) 15; GPT-6.2 Sol (low) 16; Claude Fable 5.2 (high) 17; Claude Fable 5.2 (xhigh) 18; GPT-6.1 Terra (xhigh) 19; GPT-6.1 Terra (high) 20; Claude Opus 5.5 (max) 21; GPT-6.1 Terra (medium) 22; Claude Haiku 5.5 (xhigh) 23; GPT-6 Luna (xhigh) 24; GPT-6 Luna (high) 25; Claude Haiku 5.5 (medium) 26; GPT-6 Luna (medium) 27; Claude Haiku 5.5 (low) 28; GPT-6 Luna (low) 29. Coding Agent Index agents (each part of its costed configuration; none is the run behind the FrontierCode or Terminal-Bench leaf): GPT-6.2 Astra (high): Codex; GPT-6.2 Astra (max): Codex; Gemini 4 Neon (xhigh): Antigravity CLI; Gemini 4 Carbon (high): Antigravity CLI; GPT-6.2 Astra (medium): Codex; GPT-6.2 Sol (max): Codex; GPT-6.2 Sol (high): Codex; GPT-6.2 Sol (medium): Codex; GPT-6.1 Sol (max): Codex; Claude Opus 5.5 (max): Claude Code; GPT-6.2 Sol (low): Codex; Claude Fable 5.2 (high): Claude Code; Claude Fable 5.2 (max): Claude Code; Claude Fable 5.2 (xhigh): Claude Code; GPT-6.2 Astra (xhigh): Codex; GPT-6.2 Sol (xhigh): Codex.
 - **Quality agreement:** quality agreement (matched-panel sensitivity): Kendall tau 0.79 (interval 0.67 to 0.88) on 29 rows.
 - **Quality-substitution value agreement (API):** quality-substitution value agreement, api basis (matched-panel sensitivity): Kendall tau 0.79 (interval 0.64 to 0.89) on 29 rows.
-- **Quality-substitution value agreement (Plan):** quality-substitution value agreement, plan basis (matched-panel sensitivity): Kendall tau 0.61 (interval 0.44 to 0.74) on 28 rows.
+- **Quality-substitution value agreement (Plan):** quality-substitution value agreement, plan basis (matched-panel sensitivity): Kendall tau 0.58 (interval 0.37 to 0.74) on 25 rows.
 - **Disjoint-evidence agreement:** disjoint-evidence agreement (restricted evidence comparison, not an eligible ranking): Kendall tau 0.62 (interval 0.41 to 0.77) on 29 rows.
 - **Quality source shares:** AA-run 85%, independent 15%.
 - **Non-discriminating leaves:** none.
@@ -1130,12 +1100,12 @@ Plan streams S1, S2, S1 endpoint-heavy, S1M, S1T and S1T recentred run with owne
 - **Basket readiness (E22):** priced leaves cover 68% of nominal quality weight (AutomationBench-AA, FrontierCode 2.0, GDP.pdf (AA), Terminal-Bench-Science 0.1, Terminal-Bench 4.1 (AA run)); pending components: Coding Agent Index, ITBench-AA.
 - **SWE cost companion (O14, diagnostic):** 16 rows evaluated; flagged far from the median ratio: none.
 - **Matched-cost diagnostic (E55):** evaluated at 85% priced quality weight; basket/matched cost-order reversals with separated intervals: 6; rank-gap warnings: 0.
-- **Frontier-families anchors (E187, diagnostic):** anchors rebuilt from the 26 frontier and near-frontier references move API no rank changes (value points per cost doubling 2.12 vs 2.12 frozen); Plan no rank changes (value points per cost doubling 4.88 vs 4.88 frozen).
+- **Frontier-families anchors (E187, diagnostic):** anchors rebuilt from the 26 frontier and near-frontier references move API no rank changes (value points per cost doubling 2.12 vs 2.12 frozen); Plan no rank changes (value points per cost doubling 5.33 vs 5.33 frozen).
 - **Frontier-families bar (E199, sensitivity; the frozen bar stays primary):** quality 55.2 over 29 configurations; cheapest at or above it on the API main workload: not unique; possibly GPT-6.2 Sol (high), GPT-6.2 Sol (medium) (compares 12 configurations that can qualify and 3 blocker(s) that can qualify but earn no label (E315)).
-- **One row per family (E205, diagnostic; the frozen ladder and anchors stay primary):** with each family's primary configuration only (10 rows in the one-row-per-family bar population), the ladder (headline, lower quartile, upper quartile) would be 53.9 / 40.1 / 60.0 against 55.2 / 36.3 / 60.0 frozen; anchors rebuilt from its 9 references move API 16 rows move; largest move 4 (GPT-6.2 Astra (max)) (value points per cost doubling 2.79 vs 2.12 frozen); Plan 16 rows move; largest move 4 (GPT-6.1 Sol (medium), GPT-6.2 Sol (low)) (value points per cost doubling 5.85 vs 4.88 frozen).
+- **One row per family (E205, diagnostic; the frozen ladder and anchors stay primary):** with each family's primary configuration only (10 rows in the one-row-per-family bar population), the ladder (headline, lower quartile, upper quartile) would be 53.9 / 40.1 / 60.0 against 55.2 / 36.3 / 60.0 frozen; anchors rebuilt from its 9 references move API 16 rows move; largest move 4 (GPT-6.2 Astra (max)) (value points per cost doubling 2.79 vs 2.12 frozen); Plan 13 rows move; largest move 5 (GPT-6.1 Terra (high)) (value points per cost doubling 6.51 vs 5.33 frozen).
 - **Ladder over scored rows (I28, sensitivity; the frozen ladder stays primary):** the bar population keeps full-benchmark rows that have no cost; today every such row has a cost, so the ladder is unchanged.
 - **Bar currency (E207, informational):** rows reaching each frozen bar: quality 55.2: 15 of 29; quality 36.3: 22 of 29; quality 60.0: 8 of 29; the current population would freeze 55.2 / 36.3 / 60.0; lifetime until the next anchor re-freeze or methodology version, whichever comes first; no staleness flag. Spacing flag: adjacent bars 4.9 quality points apart at the closest, under the 5.1-point noise margin (O44): the ladder's levels are not statistically distinct, so read the noise-margin companions.
-- **Token mix (E208):** 8 selected routes: mix not reported: the measurement publishes no token-category shares; 20 selected routes: mix unidentified: the basket's token-category shares are set-identified only (E124), so the L1 test (above 0.30 flags mix-unmatched) is not computed.
+- **Token mix (E208):** 5 selected routes: mix not reported: the measurement publishes no token-category shares; 20 selected routes: mix unidentified: the basket's token-category shares are set-identified only (E124), so the L1 test (above 0.30 flags mix-unmatched) is not computed.
 - **Observed-range sensitivity (E219, not evidence; no label changes):** with each missing leaf inside the cohort's observed range for that leaf, quality 55.2: 12 can qualify, 11 confirmed; possibly cheapest GPT-6.2 Sol (high), GPT-6.2 Sol (medium); quality 36.3: 19 can qualify, 18 confirmed; possibly cheapest GPT-6.2 Sol (low), GPT-6.1 Terra (medium); quality 60.0: 7 can qualify, 6 confirmed; possibly cheapest GPT-6.2 Astra (medium), GPT-6.2 Sol (max).
 - **What would settle the headline bar (E221, not a claim):** rows that can but need not reach quality 55.2, with the mean score their missing leaves would need: GPT-6.2 Sol (medium) (no missing leaf; reporting precision only).
 - **Common leaf set (E226, diagnostic; scores unchanged):** without the leaves fewer than 90% of the ranking's ranked rows have (none), API no rank changes; Plan no rank changes; rows reaching each bar: quality 55.2: 15 → 15; quality 36.3: 22 → 22; quality 60.0: 8 → 8; rows whose displayed quality differs from common-leaf quality by more than one cost doubling's worth: none.
@@ -1148,12 +1118,12 @@ Each admitted basket unit removed in turn, scored on anchors rebuilt by the free
 
 | Removed component | API rank changes | Plan rank changes | API value points per cost doubling |
 |---|---|---|---:|
-| AA-Briefcase | 8 rows move; largest move 1 (Claude Fable 5.2 (high), Claude Opus 5.5 (max), GPT-6.1 Terra (high), GPT-6.2 Astra (max), GPT-6.2 Astra (medium), GPT-6.2 Sol (high), GPT-6.2 Sol (low), GPT-6.2 Sol (xhigh)) | 9 rows move; largest move 3 (Claude Opus 5.5 (max)) | 2.19 |
-| GDP.pdf | 2 rows move; largest move 1 (Claude Opus 5.5 (max), GPT-6.1 Terra (high)) | 5 rows move; largest move 2 (Gemini 4 Neon (medium)) | 2.07 |
-| AutomationBench-AA | 4 rows move; largest move 1 (Claude Haiku 5.5 (low), Gemini 4 Neon (high), GPT-6 Luna (low), GPT-6.1 Sol (max)) | 11 rows move; largest move 2 (GPT-6.1 Terra (xhigh)) | 1.99 |
-| Terminal-Bench 4.1 (AA Index run) | 6 rows move; largest move 1 (Claude Haiku 5.5 (low), GPT-6 Luna (medium), GPT-6.2 Astra (max), GPT-6.2 Astra (medium), GPT-6.2 Sol (high), GPT-6.2 Sol (xhigh)) | 4 rows move; largest move 1 (Claude Fable 5.2 (xhigh), Claude Opus 5.5 (max), GPT-6.1 Sol (max), GPT-6.2 Astra (medium)) | 2.14 |
-| FrontierCode 2.0 | 2 rows move; largest move 1 (Gemini 4 Neon (high), GPT-6.1 Sol (max)) | 3 rows move; largest move 2 (Gemini 4 Neon (xhigh)) | 2.16 |
-| Terminal-Bench-Science | 4 rows move; largest move 2 (GPT-6.2 Astra (max), GPT-6.2 Astra (medium)) | 6 rows move; largest move 1 (Gemini 4 Neon (medium), GPT-6.1 Terra (high), GPT-6.2 Astra (max), GPT-6.2 Astra (medium), GPT-6.2 Astra (xhigh), GPT-6.2 Sol (low)) | 2.16 |
+| AA-Briefcase | 8 rows move; largest move 1 (Claude Fable 5.2 (high), Claude Opus 5.5 (max), GPT-6.1 Terra (high), GPT-6.2 Astra (max), GPT-6.2 Astra (medium), GPT-6.2 Sol (high), GPT-6.2 Sol (low), GPT-6.2 Sol (xhigh)) | 10 rows move; largest move 1 (Claude Fable 5.2 (max), Claude Fable 5.2 (high), Claude Haiku 5.5 (xhigh), Claude Opus 5.5 (max), GPT-6.1 Sol (max), GPT-6.1 Sol (medium), GPT-6.1 Terra (medium), GPT-6.2 Astra (max), GPT-6.2 Astra (medium), GPT-6.2 Astra (xhigh)) | 2.19 |
+| GDP.pdf | 2 rows move; largest move 1 (Claude Opus 5.5 (max), GPT-6.1 Terra (high)) | 6 rows move; largest move 1 (Claude Fable 5.2 (high), Claude Haiku 5.5 (xhigh), GPT-6.1 Sol (max), GPT-6.1 Terra (medium), GPT-6.2 Astra (max), GPT-6.2 Astra (medium)) | 2.07 |
+| AutomationBench-AA | 4 rows move; largest move 1 (Claude Haiku 5.5 (low), Gemini 4 Neon (high), GPT-6 Luna (low), GPT-6.1 Sol (max)) | 7 rows move; largest move 2 (GPT-6.1 Sol (max)) | 1.99 |
+| Terminal-Bench 4.1 (AA Index run) | 6 rows move; largest move 1 (Claude Haiku 5.5 (low), GPT-6 Luna (medium), GPT-6.2 Astra (max), GPT-6.2 Astra (medium), GPT-6.2 Sol (high), GPT-6.2 Sol (xhigh)) | 4 rows move; largest move 2 (GPT-6.1 Terra (medium), GPT-6.1 Terra (xhigh)) | 2.14 |
+| FrontierCode 2.0 | 2 rows move; largest move 1 (Gemini 4 Neon (high), GPT-6.1 Sol (max)) | 9 rows move; largest move 4 (Claude Fable 5.2 (high)) | 2.16 |
+| Terminal-Bench-Science | 4 rows move; largest move 2 (GPT-6.2 Astra (max), GPT-6.2 Astra (medium)) | 10 rows move; largest move 2 (GPT-6.1 Terra (xhigh), GPT-6.2 Astra (medium)) | 2.16 |
 
 ### Subset rows: paired bridge and missing spend (E10, E173)
 
@@ -1163,17 +1133,17 @@ No row is scored on a subset workload.
 
 | Branch | Retained nominal weight | Status | API rank changes | Plan rank changes |
 |---|---:|---|---|---|
-| leave-out:frontierCode | 75% | evaluated | 11 rows move; largest move 2 (GPT-6 Luna (medium)) | 18 rows move; largest move 5 (Claude Fable 5.2 (xhigh)) |
-| leave-out:terminalBench | 80% | evaluated | 12 rows move; largest move 3 (Gemini 4 Carbon (high), GPT-6.2 Sol (low)) | 11 rows move; largest move 2 (GPT-6.1 Terra (medium), GPT-6.1 Terra (xhigh), GPT-6.2 Sol (low)) |
-| leave-out:bugHunt | 85% | evaluated | 21 rows move; largest move 5 (GPT-6.2 Sol (low)) | 18 rows move; largest move 12 (GPT-6.2 Astra (high)) |
-| leave-out:gdpPdf | 93% | evaluated | 13 rows move; largest move 2 (GPT-6.2 Sol (low)) | 12 rows move; largest move 4 (Claude Fable 5.2 (xhigh)) |
-| leave-out:automationBench | 87% | evaluated | 13 rows move; largest move 2 (Claude Haiku 5.5 (medium), Gemini 4 Neon (medium), GPT-6 Luna (medium)) | 15 rows move; largest move 3 (Claude Haiku 5.5 (xhigh), Gemini 4 Neon (medium), GPT-6.1 Sol (max)) |
-| leave-out:omniscience | 90% | evaluated | 4 rows move; largest move 1 (Claude Opus 5.5 (max), Gemini 4 Carbon (high), Gemini 4 Neon (medium), GPT-6.1 Terra (high)) | 5 rows move; largest move 2 (GPT-6.2 Astra (medium)) |
-| leave-out:hle | 97% | evaluated | 5 rows move; largest move 2 (GPT-6.2 Astra (max)) | 2 rows move; largest move 1 (Gemini 4 Neon (medium), GPT-6.2 Sol (low)) |
-| leave-out:tbScience | 97% | evaluated | 2 rows move; largest move 1 (GPT-6.2 Astra (max), GPT-6.2 Sol (high)) | 6 rows move; largest move 1 (GPT-6.1 Sol (max), GPT-6.1 Terra (high), GPT-6.1 Terra (medium), GPT-6.1 Terra (xhigh), GPT-6.2 Astra (max), GPT-6.2 Astra (medium)) |
-| leave-out:critpt | 97% | evaluated | 8 rows move; largest move 1 (Claude Haiku 5.5 (low), Claude Opus 5.5 (max), Gemini 4 Neon (high), GPT-6 Luna (medium), GPT-6.1 Sol (max), GPT-6.1 Terra (high), GPT-6.2 Astra (max), GPT-6.2 Sol (high)) | 4 rows move; largest move 1 (Claude Haiku 5.5 (low), Gemini 4 Neon (xhigh), GPT-6 Luna (medium), GPT-6.1 Sol (max)) |
+| leave-out:frontierCode | 75% | evaluated | 11 rows move; largest move 2 (GPT-6 Luna (medium)) | 18 rows move; largest move 3 (Claude Haiku 5.5 (xhigh), GPT-6.1 Terra (xhigh)) |
+| leave-out:terminalBench | 80% | evaluated | 12 rows move; largest move 3 (Gemini 4 Carbon (high), GPT-6.2 Sol (low)) | 8 rows move; largest move 3 (Claude Fable 5.2 (high), GPT-6.1 Terra (medium)) |
+| leave-out:bugHunt | 85% | evaluated | 21 rows move; largest move 5 (GPT-6.2 Sol (low)) | 15 rows move; largest move 9 (GPT-6.2 Astra (high), GPT-6.2 Astra (xhigh)) |
+| leave-out:gdpPdf | 93% | evaluated | 13 rows move; largest move 2 (GPT-6.2 Sol (low)) | 11 rows move; largest move 2 (GPT-6.1 Terra (medium), GPT-6.1 Terra (xhigh), GPT-6.2 Sol (low)) |
+| leave-out:automationBench | 87% | evaluated | 13 rows move; largest move 2 (Claude Haiku 5.5 (medium), Gemini 4 Neon (medium), GPT-6 Luna (medium)) | 13 rows move; largest move 4 (Claude Haiku 5.5 (xhigh)) |
+| leave-out:omniscience | 90% | evaluated | 4 rows move; largest move 1 (Claude Opus 5.5 (max), Gemini 4 Carbon (high), Gemini 4 Neon (medium), GPT-6.1 Terra (high)) | 12 rows move; largest move 2 (Claude Fable 5.2 (high), GPT-6.1 Terra (medium), GPT-6.1 Terra (xhigh), GPT-6.2 Sol (low)) |
+| leave-out:hle | 97% | evaluated | 5 rows move; largest move 2 (GPT-6.2 Astra (max)) | 4 rows move; largest move 2 (Claude Fable 5.2 (high), GPT-6.1 Terra (high)) |
+| leave-out:tbScience | 97% | evaluated | 2 rows move; largest move 1 (GPT-6.2 Astra (max), GPT-6.2 Sol (high)) | 8 rows move; largest move 3 (Claude Haiku 5.5 (xhigh), GPT-6.2 Astra (max)) |
+| leave-out:critpt | 97% | evaluated | 8 rows move; largest move 1 (Claude Haiku 5.5 (low), Claude Opus 5.5 (max), Gemini 4 Neon (high), GPT-6 Luna (medium), GPT-6.1 Sol (max), GPT-6.1 Terra (high), GPT-6.2 Astra (max), GPT-6.2 Sol (high)) | 8 rows move; largest move 1 (Claude Fable 5.2 (high), Claude Haiku 5.5 (xhigh), Claude Haiku 5.5 (low), GPT-6 Luna (medium), GPT-6.1 Sol (max), GPT-6.1 Terra (medium), GPT-6.2 Astra (max), GPT-6.2 Astra (medium)) |
 | leave-source-out:Artificial Analysis | 15% | not identifiable under the coverage rule | — | — |
-| basket-scope | 83% | evaluated | 7 rows move; largest move 2 (GPT-6.2 Astra (max)) | 4 rows move; largest move 2 (Gemini 4 Neon (medium), GPT-6.2 Astra (medium)) |
+| basket-scope | 83% | evaluated | 7 rows move; largest move 2 (GPT-6.2 Astra (max)) | 13 rows move; largest move 2 (Claude Fable 5.2 (high), GPT-6.1 Terra (medium), GPT-6.2 Sol (low)) |
 
 ### Cost-component removal (Terminal-Bench 4.1 (AA Index run): evaluated)
 
@@ -1181,8 +1151,8 @@ No row is scored on a subset workload.
 |---|---|---|
 | api | cost-component removal, original anchors | 4 rows move; largest move 1 (Claude Fable 5.2 (high), Claude Haiku 5.5 (low), GPT-6 Luna (medium), GPT-6.2 Sol (low)) |
 | api | alternative workload, recalibrated anchors | 6 rows move; largest move 1 (Claude Haiku 5.5 (low), GPT-6 Luna (medium), GPT-6.2 Astra (max), GPT-6.2 Astra (medium), GPT-6.2 Sol (high), GPT-6.2 Sol (xhigh)) |
-| plan | cost-component removal, original anchors; fixed-multiple arithmetic stress (not identified Plan economics for the altered workload) | 4 rows move; largest move 2 (Claude Fable 5.2 (xhigh), Claude Haiku 5.5 (xhigh)) |
-| plan | alternative workload, recalibrated anchors; fixed-multiple arithmetic stress (not identified Plan economics for the altered workload) | 4 rows move; largest move 1 (Claude Fable 5.2 (xhigh), Claude Opus 5.5 (max), GPT-6.1 Sol (max), GPT-6.2 Astra (medium)) |
+| plan | cost-component removal, original anchors; fixed-multiple arithmetic stress (not identified Plan economics for the altered workload) | 7 rows move; largest move 3 (GPT-6.1 Terra (xhigh), GPT-6.2 Astra (max)) |
+| plan | alternative workload, recalibrated anchors; fixed-multiple arithmetic stress (not identified Plan economics for the altered workload) | 4 rows move; largest move 2 (GPT-6.1 Terra (medium), GPT-6.1 Terra (xhigh)) |
 
 ### Common-leaf ranking (diagnostic): release gates
 
@@ -1190,20 +1160,20 @@ No row is scored on a subset workload.
 |---|---|---|
 | clip gate (E20) | passed | no basis exceeds the clipping allowance |
 | cost influence flag (E91) | passed | cost not discriminating (< 10%); informational only; beta never changes (O2) |
-| realised influence (E272) | fired | API: cost term offsetting (-49% of value variance); Plan: cost term offsetting (-72% of value variance); informational only, beta never changes (O2) |
+| realised influence (E272) | fired | API: cost term offsetting (-49% of value variance); Plan: cost term offsetting (-74% of value variance); informational only, beta never changes (O2) |
 | quality influence flag (E126) | passed | quality not discriminating (cost share > 90%); informational only |
 | subset scoring (O17) | vacuous | subset rows scored on their own workload and anchors |
 | partial component flag (E37) | vacuous | AA declined- or missing-task markers, or an Index reconstruction that misses AA's total (E209) |
 | route dominance filter (E88) | vacuous | certifiably dearer routes set aside |
 | Plan exploratory label (E61) | fired | fewer than half of Plan rows have an identified M_W |
-| Plan evidence lifecycle and change detection (E18, E151, E269, O77, O79) | fired | 20 of 28 plan rows carry a possibly-superseded or expired route: claude-fable-5-2-high@claude-max-5x, claude-fable-5-2-xhigh@claude-max-5x, claude-fable-5-2@claude-max-5x, claude-haiku-5-5-low@claude-pro, claude-haiku-5-5-medium@claude-pro, claude-haiku-5-5@claude-pro, claude-opus-5-5@claude-pro, gpt-6-luna-high@chatgpt-pro-500, gpt-6-luna-low@chatgpt-pro-500, gpt-6-luna-medium@chatgpt-pro-500, gpt-6-luna-xhigh@chatgpt-pro-500, gpt-6.1-sol-medium@chatgpt-pro-500, gpt-6.1-sol@chatgpt-pro-500, gpt-6.1-terra-high@chatgpt-pro-500, gpt-6.1-terra-medium@chatgpt-pro-500, gpt-6.1-terra-xhigh@chatgpt-pro-500, gpt-6.2-astra-high@chatgpt-pro-500, gpt-6.2-astra-medium@chatgpt-pro-500, gpt-6.2-astra-xhigh@chatgpt-pro-500, gpt-6.2-astra@chatgpt-pro-500 |
-| acknowledged accounting-fault windows (O91, O92, O93, O95, O96) | fired | 13 of 28 plan rows rest on a measurement inside an acknowledged fault window; they stay selected and yield to two concordant user reports for their own model and plan, and the transfers resting on them follow: gpt-6-luna-high@chatgpt-pro-500, gpt-6-luna-low@chatgpt-pro-500, gpt-6-luna-medium@chatgpt-pro-500, gpt-6-luna-xhigh@chatgpt-pro-500, gpt-6.1-sol-medium@chatgpt-pro-500, gpt-6.1-sol@chatgpt-pro-500, gpt-6.1-terra-high@chatgpt-pro-500, gpt-6.1-terra-medium@chatgpt-pro-500, gpt-6.1-terra-xhigh@chatgpt-pro-500, gpt-6.2-astra-high@chatgpt-pro-500, gpt-6.2-astra-medium@chatgpt-pro-500, gpt-6.2-astra-xhigh@chatgpt-pro-500, gpt-6.2-astra@chatgpt-pro-500 |
+| Plan evidence lifecycle and change detection (E18, E151, E269, O77, O79) | fired | 20 of 25 plan rows carry a possibly-superseded or expired route: claude-fable-5-2-high@claude-max-5x, claude-fable-5-2-xhigh@claude-max-5x, claude-fable-5-2@claude-max-5x, claude-haiku-5-5-low@claude-pro, claude-haiku-5-5-medium@claude-pro, claude-haiku-5-5@claude-pro, claude-opus-5-5@claude-pro, gpt-6-luna-high@chatgpt-pro-500, gpt-6-luna-low@chatgpt-pro-500, gpt-6-luna-medium@chatgpt-pro-500, gpt-6-luna-xhigh@chatgpt-pro-500, gpt-6.1-sol-medium@chatgpt-pro-500, gpt-6.1-sol@chatgpt-pro-500, gpt-6.1-terra-high@chatgpt-pro-500, gpt-6.1-terra-medium@chatgpt-pro-500, gpt-6.1-terra-xhigh@chatgpt-pro-500, gpt-6.2-astra-high@chatgpt-pro-500, gpt-6.2-astra-medium@chatgpt-pro-500, gpt-6.2-astra-xhigh@chatgpt-pro-500, gpt-6.2-astra@chatgpt-pro-500 |
+| acknowledged accounting-fault windows (O91, O92, O93, O95, O96) | fired | 13 of 25 plan rows rest on a measurement inside an acknowledged fault window; they stay selected and yield to two concordant user reports for their own model and plan, and the transfers resting on them follow: gpt-6-luna-high@chatgpt-pro-500, gpt-6-luna-low@chatgpt-pro-500, gpt-6-luna-medium@chatgpt-pro-500, gpt-6-luna-xhigh@chatgpt-pro-500, gpt-6.1-sol-medium@chatgpt-pro-500, gpt-6.1-sol@chatgpt-pro-500, gpt-6.1-terra-high@chatgpt-pro-500, gpt-6.1-terra-medium@chatgpt-pro-500, gpt-6.1-terra-xhigh@chatgpt-pro-500, gpt-6.2-astra-high@chatgpt-pro-500, gpt-6.2-astra-medium@chatgpt-pro-500, gpt-6.2-astra-xhigh@chatgpt-pro-500, gpt-6.2-astra@chatgpt-pro-500 |
 | AA cost omits a pricing term (O94, O98, O100, O106, O108, O109, O114) | fired | ranked at the published cost; compete in interval outputs and the scenario labels' BlockerSafe test over [C, factor × C] ([C, ∞) without a stated factor, O98) without a label (scenario frequencies draw them at the published cost, O114), and leave the anchor population at the next freeze: claude-haiku-5-5 (up to 5×), claude-haiku-5-5-low (up to 5×), claude-haiku-5-5-medium (up to 5×) |
 | valuation-basis gate (E170) | fired | rows outside the scored valuation outcomes: claude-fable-5-2, claude-fable-5-2-high, claude-fable-5-2-xhigh |
 | source clocks and evidence freshness (O59, O60, O65, E211, E216, E217, E218) | passed | every capture is within its age gate and none after the cutoff unless its source predates the cutoff's day; the build stops otherwise |
 | build-stopping evidence gates (O64, O69, O71, O75, O99, O100, O101, O103, O105-O111, E195, E204, E225) | passed | the Coding Agent Index manifest (O64), the Terminal-Bench agent list (E225), cutoff-day row dates (O69), the three-stage all-provider plan search (O71, O75), the typed change records behind every route flag and partition split, which also produce each route's label and blocking dates within its launch- and schedule-bounded span (O99, O101, O105, O107, O110, O111), the register of AA notes covering every captured one, with the chart's inventory and duplicate-entry checks, the post-O103 capture notes, the basket-chart labels and chart-level notes' named rows (O100, O103, O106, O108) and the frontier path checks (E195, E204) hold; the build stops otherwise |
-| score swing gate (E177) | vacuous | first v3 release: no previous v3 release to compare |
-| ranking coverage (O166) | vacuous | ranks 29 of 31 cohort configurations; first v3 release: no previous v3 release to compare |
+| score swing gate (E177) | vacuous | not evaluated: no cross-release replay bridge is built (E177) |
+| ranking coverage (O166) | passed | ranks 29 of 31 cohort configurations (94%) against 42 of 45 (93%) at v3.6.0; the cohort changed, so the shares are of different cohorts |
 | anchor migration (E184) | vacuous | no main-workload migration deferred |
 | frozen admission (O169) | vacuous | every frozen component still meets the admission threshold |
 | configuration map coverage | passed | every cohort row has a configuration-map entry |
@@ -1224,9 +1194,9 @@ USD at API rates for the exact configuration; "—" marks a component without an
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | GPT-6.2 Sol (max) | $391.46 | — | $142.46 | $39.64 | $177.83 | $85.37 | $171.30 | $171.73 | $1,179.81 | none |
 | GPT-6.1 Sol (max) | $485.12 | — | $210.45 | $41.99 | $195.01 | $120.30 | $149.21 | $233.73 | $1,435.80 | none |
-| Gemini 4 Neon (xhigh) | $2,209.03 | — | $608.91 | $87.50 | $952.12 | $441.97 | $1,141.55 | $1,286.94 | $6,728.02 | none |
 | Claude Opus 5.5 (max) | $4,061.44 | $146.00 | $1,915.18 | $155.23 | $938.69 | $865.21 | $1,776.08 | $1,397.97 | $11,109.82 | none |
 | GPT-6.2 Astra (max) | $1,647.65 | — | $499.50 | $167.16 | $623.10 | $307.43 | $774.27 | $684.29 | $4,703.39 | none |
+| Gemini 4 Neon (xhigh) | $2,209.03 | — | $608.91 | $87.50 | $952.12 | $441.97 | $1,141.55 | $1,286.94 | $6,728.02 | none |
 | Gemini 4 Carbon (high) | $3,139.52 | — | $742.68 | $84.70 | $1,241.41 | $663.50 | $1,586.41 | $1,398.17 | $8,856.38 | none |
 
 ### Valuation basis
@@ -1241,21 +1211,20 @@ The Plan amount is the selected multiple times the cash paid for the fee period 
 |---|---|---|---|---|---:|---|---|
 | GPT-6.2 Sol (max) | ChatGPT Plus $20 · GPT-6.2 Sol · two end-user reports (O223, O218 precedent) (11.72×, estimate) | $234 per month: observed eligible consumption (capacity not established) | 0.20 per month | unidentified | $100.71 | workload-unmatched; valuation basis unverified; observed-usage multiple; full utilisation not established | higher evidence grade |
 | GPT-6.1 Sol (max) | ChatGPT Pro 500 $500 · GPT-6.1 Sol (10.772×, measured) | $5,386 per month: measured-workload capacity | 3.75 per month | unidentified | $133.29 | workload-unmatched; possibly-superseded; measured inside an acknowledged accounting-fault window (O91, O92); valuation basis unverified | larger observed multiple (observed-workload multiple — target-workload ordering not identified) |
-| Gemini 4 Neon (xhigh) | Google AI Pro $19.99 · Gemini 4 Neon · two end-user reports (O223, O218 precedent) (27.93×, estimate) | $558 per month: observed eligible consumption (capacity not established) | 0.08 per month | unidentified | $240.88 | workload-unmatched; valuation basis unverified; observed-usage multiple; full utilisation not established | only remaining eligible route |
 | Claude Opus 5.5 (max) | Claude Pro $20 · Opus 5.5 (58.9×, measured) | $1,178 per month: measured-workload capacity | 0.11 per month | unidentified | $188.62 | workload-unmatched; possibly-superseded; valuation basis unverified | larger observed multiple (observed-workload multiple — target-workload ordering not identified) |
 | GPT-6.2 Astra (max) | ChatGPT Pro 500 $500 · common GPT assumption (10.772×, assumption) | $5,386 per month: assumed API-equivalent consumption (owner-named transfer) from chatgpt-pro500-gpt61sol-semianalysis | 1.15 per month | unidentified | $436.63 | workload-unmatched; owner-named transfer (assumption); possibly-superseded; measured inside an acknowledged accounting-fault window (O91, O92); valuation basis unverified | most favorable plan (O219): the plan whose selected route gives the lowest Plan cost |
+| Gemini 4 Neon (xhigh) | — | — | — | — | — | — | no eligible route |
 | Gemini 4 Carbon (high) | — | — | — | — | — | — | no eligible route |
 
 ### Route alternatives
 
-Every admissible route-measurement pair in comparator order (E171) and the comparator's pick with the selected pair removed (E179). A larger displayed multiple is arithmetic on the measured workload, never a claim that the route is cheaper on the scored workload. Workday-feasible multiple (E15), for the 5 routed rows: not evaluated: no evidenced quota schema for this route.
+Every admissible route-measurement pair in comparator order (E171) and the comparator's pick with the selected pair removed (E179). A larger displayed multiple is arithmetic on the measured workload, never a claim that the route is cheaper on the scored workload. Workday-feasible multiple (E15), for the 4 routed rows: not evaluated: no evidenced quota schema for this route.
 
 | Configuration | Admissible pairs | Unidentified | Pairs (multiple, status) | Leave-selected-out choice |
 |---|---:|---:|---|---|
-| GPT-6.2 Sol (max) | 5 | 5 | chatgpt-plus-gpt-6.2-sol-user-reports#m1 (11.7155×, selected); chatgpt-pro500-gpt-6.2-sol-common-gpt-assumption (10.772×, not selected by the comparator); chatgpt-pro100-gpt-6.2-sol-common-gpt-assumption (10.55×, not selected by the comparator); chatgpt-pro200-gpt-6.2-sol-common-gpt-assumption (10.42×, not selected by the comparator); chatgpt-plus-gpt-6.2-sol-common-gpt-assumption (8.1×, not selected by the comparator) | chatgpt-pro500-gpt-6.2-sol-common-gpt-assumption (10.772×, value 64.85) |
-| GPT-6.1 Sol (max) | 4 | 4 | chatgpt-pro500-gpt61sol-semianalysis (10.772×, selected); chatgpt-plus-gpt61sol-semianalysis (10.55×, not selected by the comparator); chatgpt-pro100-gpt61sol-semianalysis (10.55×, not selected by the comparator); chatgpt-pro200-gpt61sol-semianalysis (10.42×, not selected by the comparator) | chatgpt-plus-gpt61sol-semianalysis (10.55×, value 60.80) |
-| Gemini 4 Neon (xhigh) | 1 | 1 | google-ai-pro-gemini-4-neon-user-reports#m1 (27.9304×, selected) | none: the configuration would leave the Plan ranking (O224) |
-| Claude Opus 5.5 (max) | 4 | 4 | claude-pro-opus55-semianalysis (58.9×, selected); claude-max20x-opus55-semianalysis (58.63×, not selected by the comparator); claude-max5x-opus55-semianalysis (57.25×, not selected by the comparator); claude-max20x-opus55-user-reports#m1 (54.2148×, not selected by the comparator) | claude-max5x-opus55-semianalysis (57.25×, value 56.17) |
+| GPT-6.2 Sol (max) | 5 | 5 | chatgpt-plus-gpt-6.2-sol-user-reports#m1 (11.7155×, selected); chatgpt-pro500-gpt-6.2-sol-common-gpt-assumption (10.772×, not selected by the comparator); chatgpt-pro100-gpt-6.2-sol-common-gpt-assumption (10.55×, not selected by the comparator); chatgpt-pro200-gpt-6.2-sol-common-gpt-assumption (10.42×, not selected by the comparator); chatgpt-plus-gpt-6.2-sol-common-gpt-assumption (8.1×, not selected by the comparator) | chatgpt-pro500-gpt-6.2-sol-common-gpt-assumption (10.772×, value 63.81) |
+| GPT-6.1 Sol (max) | 4 | 4 | chatgpt-pro500-gpt61sol-semianalysis (10.772×, selected); chatgpt-plus-gpt61sol-semianalysis (10.55×, not selected by the comparator); chatgpt-pro100-gpt61sol-semianalysis (10.55×, not selected by the comparator); chatgpt-pro200-gpt61sol-semianalysis (10.42×, not selected by the comparator) | chatgpt-plus-gpt61sol-semianalysis (10.55×, value 59.47) |
+| Claude Opus 5.5 (max) | 4 | 4 | claude-pro-opus55-semianalysis (58.9×, selected); claude-max20x-opus55-semianalysis (58.63×, not selected by the comparator); claude-max5x-opus55-semianalysis (57.25×, not selected by the comparator); claude-max20x-opus55-user-reports#m1 (54.2148×, not selected by the comparator) | claude-max5x-opus55-semianalysis (57.25×, value 54.35) |
 | GPT-6.2 Astra (max) | 5 | 5 | chatgpt-plus-gpt-6.2-astra-user-reports#m1 (8.19103×, not selected by the comparator); chatgpt-pro500-gpt-6.2-astra-common-gpt-assumption (10.772×, selected); chatgpt-pro100-gpt-6.2-astra-common-gpt-assumption (10.55×, not selected by the comparator); chatgpt-pro200-gpt-6.2-astra-common-gpt-assumption (10.42×, not selected by the comparator); chatgpt-plus-gpt-6.2-astra-common-gpt-assumption (8.1×, not selected by the comparator) | chatgpt-plus-gpt-6.2-astra-user-reports#m1 (8.19103×, value 51.74) |
 
 ### Route brackets (O144, O146)
@@ -1266,7 +1235,7 @@ No Plan row rests on such a route.
 
 ### Plan allowance report cells (O71, O81)
 
-74 cells; 4 pass. A cell on a plan the Plan ranking does not list is evidence only (O85).
+76 cells; 4 pass. A cell on a plan the Plan ranking does not list is evidence only (O85).
 
 | Provider | Plan | Model | Unit | Region | Eligible reports | Verdict |
 |---|---|---|---|---|---|---|
@@ -1295,7 +1264,7 @@ No Plan row rests on such a route.
 | Anthropic | Claude Pro | — | week | global | 0 of 1 | fails: 0 non-provisional report(s) in the current partition |
 | Anthropic | Claude Team Premium (not listed) | Claude Opus 5.5 | week | global | 0 of 1 | fails: 0 non-provisional report(s) in the current partition |
 | Google | Google AI (tier unstated) (not listed) | gemini-4-argon | week | global | 0 of 1 | fails: 0 non-provisional report(s) in the current partition |
-| Google | Google AI Pro | Gemini 4 Neon | week | global | 2 of 2 | passes |
+| Google | Google AI Pro | Gemini 4 Neon | week | global | 2 of 4 | passes |
 | Google | Google AI Pro | gemini-4-argon | week | global | 0 of 3 | fails: 0 non-provisional report(s) in the current partition |
 | Google | Google AI Pro | gemini-4-hydrogen | 5h | global | 0 of 1 | fails: a 5-hour figure never converts to a billing period (O82) |
 | Google | Google AI Ultra 20x | Gemini 4 Carbon | 5h | global | 0 of 1 | fails: a 5-hour figure never converts to a billing period (O82) |
@@ -1326,9 +1295,11 @@ No Plan row rests on such a route.
 | OpenAI | ChatGPT (legacy account, tier unstated) (not listed) | GPT-6.1 Sol | week | global | 0 of 1 | fails: 0 non-provisional report(s) in the current partition |
 | OpenAI | ChatGPT Plus | GPT-6.1 Sol | 5h | global | 0 of 4 | fails: a 5-hour figure never converts to a billing period (O82) |
 | OpenAI | ChatGPT Plus | GPT-6.1 Sol | week | global | 0 of 3 | fails: 0 non-provisional report(s) in the current partition |
-| OpenAI | ChatGPT Plus | GPT-6.2 Astra | week | global | 2 of 2 | passes |
-| OpenAI | ChatGPT Plus | GPT-6.2 Sol | 5h | global | 1 of 2 | fails: a 5-hour figure never converts to a billing period (O82) |
-| OpenAI | ChatGPT Plus | GPT-6.2 Sol | week | global | 2 of 2 | passes |
+| OpenAI | ChatGPT Plus | GPT-6.2 Astra | 5h | global | 1 of 2 | fails: a 5-hour figure never converts to a billing period (O82) |
+| OpenAI | ChatGPT Plus | GPT-6.2 Astra | week | global | 2 of 4 | passes |
+| OpenAI | ChatGPT Plus | GPT-6.2 Sol | 5h | global | 2 of 5 | fails: a 5-hour figure never converts to a billing period (O82) |
+| OpenAI | ChatGPT Plus | GPT-6.2 Sol | week | global | 2 of 3 | passes |
+| OpenAI | ChatGPT Plus | — | week | global | 0 of 2 | fails: 0 non-provisional report(s) in the current partition |
 | OpenAI | ChatGPT Plus | gpt-5.6-luna-low | 5h | global | 0 of 1 | fails: a 5-hour figure never converts to a billing period (O82) |
 | OpenAI | ChatGPT Plus | gpt-5.6-luna-low | week | global | 0 of 1 | fails: 0 non-provisional report(s) in the current partition |
 | OpenAI | ChatGPT Plus | gpt-6-astra | 5h | global | 0 of 2 | fails: a 5-hour figure never converts to a billing period (O82) |
@@ -1351,28 +1322,27 @@ Admission: measurement candidates of grade controlled (exact effort, or the same
 
 | Configuration | Status | Route | Plan cost | Value | Rank |
 |---|---|---|---:|---:|---:|
-| GPT-6.2 Sol (max) | measured, target-workload unmatched | chatgpt-plus-gpt-6.2-sol-user-reports#m1 | $100.71 | 65.78 | 1 |
-| GPT-6.1 Sol (max) | measured, target-workload unmatched | chatgpt-pro500-gpt61sol-semianalysis | $133.29 | 61.03 | 2 |
-| Gemini 4 Neon (xhigh) | measured, target-workload unmatched | google-ai-pro-gemini-4-neon-user-reports#m1 | $240.88 | 58.87 | 3 |
-| Claude Opus 5.5 (max) | measured, target-workload unmatched | claude-pro-opus55-semianalysis | $188.62 | 56.48 | 4 |
-| GPT-6.2 Astra (max) | measured, target-workload unmatched | chatgpt-plus-gpt-6.2-astra-user-reports#m1 | $574.21 | 51.74 | 5 |
+| GPT-6.2 Sol (max) | measured, target-workload unmatched | chatgpt-plus-gpt-6.2-sol-user-reports#m1 | $100.71 | 64.85 | 1 |
+| GPT-6.1 Sol (max) | measured, target-workload unmatched | chatgpt-pro500-gpt61sol-semianalysis | $133.29 | 59.73 | 2 |
+| Claude Opus 5.5 (max) | measured, target-workload unmatched | claude-pro-opus55-semianalysis | $188.62 | 54.70 | 3 |
+| GPT-6.2 Astra (max) | measured, target-workload unmatched | chatgpt-plus-gpt-6.2-astra-user-reports#m1 | $574.21 | 51.74 | 4 |
 | Gemini 4 Carbon (high) | no measured route | — | — | — | — |
+| Gemini 4 Neon (xhigh) | no measured route | — | — | — | — |
 
 #### Measured-evidence calibration (diagnostic)
 
 References: each workload's measured-only rows with complete cost evidence are the references: c_L = cheapest / 2, c_H = dearest x 2 (diagnostic only; the official anchors are unchanged). Status: evaluated.
 
-- Workload `2774ca1a24867d8c`: measured anchors $50.35 to $1,148.42 from Claude Opus 5.5 (max), Gemini 4 Neon (xhigh), GPT-6.1 Sol (max), GPT-6.2 Astra (max), GPT-6.2 Sol (max); anchor ratio 22.8 against the official 9.6. Official Plan anchors are set by GPT-6.2 Sol (max) on ChatGPT Plus (concordant reports) at the low end and Gemini 4 Neon (xhigh) on Google AI Pro (concordant reports) at the high end.
+- Workload `2774ca1a24867d8c`: measured anchors $50.35 to $1,148.42 from Claude Opus 5.5 (max), GPT-6.1 Sol (max), GPT-6.2 Astra (max), GPT-6.2 Sol (max); anchor ratio 22.8 against the official 7.5. Official Plan anchors are set by GPT-6.2 Sol (max) on ChatGPT Plus (concordant reports) at the low end and Claude Opus 5.5 (max) on Claude Pro (controlled measurement) at the high end.
 
 | Configuration | Value on official Plan anchors | Value on measured anchors | Rank change |
 |---|---:|---:|---:|
-| Claude Opus 5.5 (max) | 56.48 | 60.54 | 0 |
-| GPT-6.1 Sol (max) | 61.03 | 64.03 | 0 |
+| Claude Opus 5.5 (max) | 54.70 | 60.54 | 0 |
+| GPT-6.1 Sol (max) | 59.73 | 64.03 | 0 |
 | GPT-6.2 Astra (max) | 51.74 | 57.28 | 0 |
-| GPT-6.2 Sol (max) | 65.78 | 67.91 | 0 |
-| Gemini 4 Neon (xhigh) | 58.87 | 63.69 | 0 |
+| GPT-6.2 Sol (max) | 64.85 | 67.91 | 0 |
 
-Pairwise reversals: none. Largest value change: 5.54 points.
+Pairwise reversals: none. Largest value change: 5.84 points.
 
 ## Interval outputs
 
@@ -1454,38 +1424,34 @@ Plan streams S1, S2, S1 endpoint-heavy, S1M, S1T and S1T recentred run with owne
 | Claude Opus 5.5 (max) on Claude Pro | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
 | GPT-6.1 Sol (max) on ChatGPT Pro 500 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.1% | 0.1% |
 | GPT-6.2 Astra (max) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
-| GPT-6.2 Sol (max) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 99.8% | 99.9% |
-| Gemini 4 Neon (xhigh) on Google AI Pro | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| GPT-6.2 Sol (max) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 99.9% | 99.9% |
 
 ### Plan basis: rank 3 or better
 
 | Configuration | S0 | S1 | S2 | S1 endpoint-heavy | S1M | S1T | S1T recentred |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Claude Opus 5.5 (max) on Claude Pro | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 6.3% | 6.0% |
-| GPT-6.1 Sol (max) on ChatGPT Pro 500 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 99.9% | 99.9% |
+| Claude Opus 5.5 (max) on Claude Pro | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| GPT-6.1 Sol (max) on ChatGPT Pro 500 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
 | GPT-6.2 Astra (max) on ChatGPT Pro 500 | 0.0% | — | — | — | — | — | — |
 | GPT-6.2 Sol (max) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
-| Gemini 4 Neon (xhigh) on Google AI Pro | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 93.8% | 94.1% |
 
 ### Plan basis: on the frontier
 
 | Configuration | S0 | S1 | S2 | S1 endpoint-heavy | S1M | S1T | S1T recentred |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Claude Opus 5.5 (max) on Claude Pro | 0.0% | 0.0% | 0.1% | 0.0% | 0.0% | 4.9% | 4.6% |
-| GPT-6.1 Sol (max) on ChatGPT Pro 500 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 15.6% | 15.4% |
+| Claude Opus 5.5 (max) on Claude Pro | 0.0% | 0.0% | 0.1% | 0.0% | 0.0% | 4.8% | 5.0% |
+| GPT-6.1 Sol (max) on ChatGPT Pro 500 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 15.0% | 15.9% |
 | GPT-6.2 Astra (max) on ChatGPT Pro 500 | 100.0% | — | — | — | — | — | — |
 | GPT-6.2 Sol (max) on ChatGPT Plus | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
-| Gemini 4 Neon (xhigh) on Google AI Pro | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 95.9% | 95.6% |
 
 ### Plan basis: value-score dispersion (SD; covariance term)
 
 | Configuration | S0 | S1 | S2 | S1 endpoint-heavy | S1M | S1T | S1T recentred |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Claude Opus 5.5 (max) on Claude Pro | 0.00 (+0.00) | 0.00 (+0.00) | 1.27 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.09 (+0.00) | 1.08 (+0.00) |
-| GPT-6.1 Sol (max) on ChatGPT Pro 500 | 0.00 (+0.00) | 0.00 (+0.00) | 1.20 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.14 (+0.00) | 1.14 (+0.00) |
+| Claude Opus 5.5 (max) on Claude Pro | 0.00 (+0.00) | 0.00 (+0.00) | 1.26 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.09 (+0.00) | 1.08 (+0.00) |
+| GPT-6.1 Sol (max) on ChatGPT Pro 500 | 0.00 (+0.00) | 0.00 (+0.00) | 1.17 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.15 (+0.00) | 1.15 (+0.00) |
 | GPT-6.2 Astra (max) on ChatGPT Pro 500 | 0.00 (+0.00) | — | — | — | — | — | — |
-| GPT-6.2 Sol (max) on ChatGPT Plus | 0.00 (+0.00) | 0.00 (+0.00) | 1.11 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.14 (+0.00) | 1.14 (+0.00) |
-| Gemini 4 Neon (xhigh) on Google AI Pro | 0.00 (+0.00) | 0.00 (+0.00) | 1.24 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.10 (+0.00) | 1.09 (+0.00) |
+| GPT-6.2 Sol (max) on ChatGPT Plus | 0.00 (+0.00) | 0.00 (+0.00) | 1.08 (+0.00) | 0.00 (+0.00) | 0.00 (+0.00) | 1.13 (+0.00) | 1.14 (+0.00) |
 
 ### Named S2 specification branches
 
@@ -1508,14 +1474,14 @@ The 90% rule's error bound holds per published event (candidate and kernel assig
 
 - **Terminal-Bench cross-source agreement (AA's mini-SWE-agent run against tbench.ai):** undefined (panel too small); 0 rows take the leaf from tbench.ai (gap fill).
 - **Workload cross-check (E41, mandatory diagnostic):** Terminal-Bench 4.1 cost per solved task on AA's own execution against basket cost: suppressed: 6 rows, below the 8-row floor; panel (6): Claude Opus 5.5 (max), Gemini 4 Carbon (high), Gemini 4 Neon (xhigh), GPT-6.1 Sol (max), GPT-6.2 Astra (max), GPT-6.2 Sol (max).
-- **Rank separability (O39, independent-task approximation):** median separation 3.08 value points (API) and 3.10 (Plan); separable adjacent ranks: API 3 of 5, Plan 2 of 4. Assumptions: tasks are independent and each leaf's score is a mean over its published task count (a binomial leaf drawn from its Jeffreys posterior Beta(k + 1/2, n - k + 1/2), O142; plug-in SDs with the proportion (k + 1/2) / (n + 1), I28); attempts averaged within a task and tasks shared across models are ignored, so the noise is approximate; AA-Omniscience: each of 3,000 questions scores +1, 0 or -1, with the shares from AA's accuracy and hallucination rate; Vals Vibe Code Bench: Vals' published standard error per record, read as the leaf's SD; AI Coding Daily: judged points over its seven graded projects read as a binomial share of 80 points (an assumption; the board publishes no error).
+- **Rank separability (O39, independent-task approximation):** median separation 3.08 value points (API) and 3.11 (Plan); separable adjacent ranks: API 3 of 5, Plan 2 of 3. Assumptions: tasks are independent and each leaf's score is a mean over its published task count (a binomial leaf drawn from its Jeffreys posterior Beta(k + 1/2, n - k + 1/2), O142; plug-in SDs with the proportion (k + 1/2) / (n + 1), I28); attempts averaged within a task and tasks shared across models are ignored, so the noise is approximate; AA-Omniscience: each of 3,000 questions scores +1, 0 or -1, with the shares from AA's accuracy and hallucination rate; Vals Vibe Code Bench: Vals' published standard error per record, read as the leaf's SD; AI Coding Daily: judged points over its seven graded projects read as a binomial share of 80 points (an assumption; the board publishes no error).
 - **FrontierCode against Cognition:** FrontierCode 2.0 cross-source agreement (AA against Cognition, exact model and effort; E234, O153): Kendall tau 0.80 (interval 0.63 to 0.90) on 26 rows. Cognition minus AA: mean -0.8 points, largest 7.0.
 - **Gap-fill removal (E234, diagnostic):** no ranked row has a leaf from another party or the provider.
-- **Bar results without the gap fills (E234, sensitivity; labels unchanged):** cheapest displayed row as published, with fills removed, and with third-party fills third-party fills minus the signed mean offset -0.8 points (third party minus AA) — API quality 64.6: GPT-6.2 Sol (max) in all three; API quality 62.4: GPT-6.2 Sol (max) in all three; API quality 64.9: GPT-6.2 Astra (max) in all three; Plan quality 64.6: GPT-6.2 Sol (max) in all three; Plan quality 62.4: GPT-6.2 Sol (max) in all three; Plan quality 64.9: Gemini 4 Neon (xhigh) in all three.
+- **Bar results without the gap fills (E234, sensitivity; labels unchanged):** cheapest displayed row as published, with fills removed, and with third-party fills third-party fills minus the signed mean offset -0.8 points (third party minus AA) — API quality 64.6: GPT-6.2 Sol (max) in all three; API quality 62.4: GPT-6.2 Sol (max) in all three; API quality 64.9: GPT-6.2 Astra (max) in all three; Plan quality 64.6: GPT-6.2 Sol (max) in all three; Plan quality 62.4: GPT-6.2 Sol (max) in all three; Plan quality 64.9: GPT-6.2 Astra (max) in all three.
 - **Harness cost (O123, S2 stress):** agent effects on log cost (Claude Code -0.12, Codex -0.08, DeepSeek Harness +0.31, Devin CLI -0.20, GitHub Copilot -0.30, Grok Build +0.10, Kimi Code CLI +0.17, Mistral Vibe -0.22, Muse Code +0.65, OpenCode -0.15, Pi -0.53, Qwen Code -0.19, ZCode +0.69, mini-swe-agent -0.13); API ranks with each agent's effect removed: GPT-6.2 Sol (max) 1; GPT-6.1 Sol (max) 2; GPT-6.2 Astra (max) 3; Gemini 4 Neon (xhigh) 4; Gemini 4 Carbon (high) 5; Claude Opus 5.5 (max) 6. Coding Agent Index agents (each part of its costed configuration; none is the run behind the FrontierCode or Terminal-Bench leaf): GPT-6.2 Astra (max): Codex; Gemini 4 Neon (xhigh): Antigravity CLI; Gemini 4 Carbon (high): Antigravity CLI; GPT-6.2 Sol (max): Codex; GPT-6.1 Sol (max): Codex; Claude Opus 5.5 (max): Claude Code.
 - **Quality agreement:** quality agreement (matched-panel sensitivity): Kendall tau 0.73 (interval -0.09 to 1.00) on 6 rows.
 - **Quality-substitution value agreement (API):** quality-substitution value agreement, api basis (matched-panel sensitivity): Kendall tau 1.00 (interval 1.00 to 1.00) on 6 rows.
-- **Quality-substitution value agreement (Plan):** quality-substitution value agreement, plan basis (matched-panel sensitivity): Kendall tau 0.80 (interval 0.00 to 1.00) on 5 rows.
+- **Quality-substitution value agreement (Plan):** quality-substitution value agreement, plan basis (matched-panel sensitivity): Kendall tau 0.67 (interval -1.00 to 1.00) on 4 rows.
 - **Disjoint-evidence agreement:** disjoint-evidence agreement (restricted evidence comparison, not an eligible ranking): Kendall tau 0.47 (interval -0.45 to 1.00) on 6 rows.
 - **Quality source shares:** AA-run 69%, independent 31%.
 - **Non-discriminating leaves:** frontierCode, gdpPdf, livebench2Overall, omniscience, vibeCode.
@@ -1526,12 +1492,12 @@ The 90% rule's error bound holds per published event (candidate and kernel assig
 - **Basket readiness (E22):** priced leaves cover 52% of nominal quality weight (AutomationBench-AA, FrontierCode 2.0, GDP.pdf (AA), Terminal-Bench-Science 0.1, Terminal-Bench 4.1 (AA run)); pending components: ITBench-AA.
 - **SWE cost companion (O14, diagnostic):** 6 rows evaluated; flagged far from the median ratio: none.
 - **Matched-cost diagnostic (E55):** evaluated at 69% priced quality weight; basket/matched cost-order reversals with separated intervals: 2; rank-gap warnings: 0.
-- **Frontier-families anchors (E187, diagnostic):** anchors rebuilt from the 6 frontier and near-frontier references move API no rank changes (value points per cost doubling 4.78 vs 4.78 frozen); Plan no rank changes (value points per cost doubling 7.67 vs 7.67 frozen).
+- **Frontier-families anchors (E187, diagnostic):** anchors rebuilt from the 6 frontier and near-frontier references move API no rank changes (value points per cost doubling 4.78 vs 4.78 frozen); Plan no rank changes (value points per cost doubling 8.60 vs 8.60 frozen).
 - **Frontier-families bar (E199, sensitivity; the frozen bar stays primary):** quality 64.6 over 6 configurations; cheapest at or above it on the API main workload: not unique; possibly GPT-6.2 Astra (max), GPT-6.2 Sol (max) (compares 4 configurations that can qualify).
-- **One row per family (E205, diagnostic; the frozen ladder and anchors stay primary):** with each family's primary configuration only (5 rows in the one-row-per-family bar population), the ladder (headline, lower quartile, upper quartile) would be 64.9 / 64.6 / 68.3 against 64.6 / 62.4 / 64.9 frozen; anchors rebuilt from its 5 references move API no rank changes (value points per cost doubling 4.78 vs 4.78 frozen); Plan no rank changes (value points per cost doubling 7.67 vs 7.67 frozen).
+- **One row per family (E205, diagnostic; the frozen ladder and anchors stay primary):** with each family's primary configuration only (5 rows in the one-row-per-family bar population), the ladder (headline, lower quartile, upper quartile) would be 64.9 / 64.6 / 68.3 against 64.6 / 62.4 / 64.9 frozen; anchors rebuilt from its 5 references move API no rank changes (value points per cost doubling 4.78 vs 4.78 frozen); Plan no rank changes (value points per cost doubling 8.60 vs 8.60 frozen).
 - **Ladder over scored rows (I28, sensitivity; the frozen ladder stays primary):** the bar population keeps full-benchmark rows that have no cost; today every such row has a cost, so the ladder is unchanged.
 - **Bar currency (E207, informational):** rows reaching each frozen bar: quality 64.6: 4 of 6; quality 62.4: 5 of 6; quality 64.9: 3 of 6; the current population would freeze 64.6 / 62.4 / 64.9; lifetime until the next anchor re-freeze or methodology version, whichever comes first; no staleness flag. Spacing flag: adjacent bars 0.3 quality points apart at the closest, under the 4.1-point noise margin (O44): the ladder's levels are not statistically distinct, so read the noise-margin companions.
-- **Token mix (E208):** 2 selected routes: mix not reported: the measurement publishes no token-category shares; 3 selected routes: mix unidentified: the basket's token-category shares are set-identified only (E124), so the L1 test (above 0.30 flags mix-unmatched) is not computed.
+- **Token mix (E208):** 1 selected routes: mix not reported: the measurement publishes no token-category shares; 3 selected routes: mix unidentified: the basket's token-category shares are set-identified only (E124), so the L1 test (above 0.30 flags mix-unmatched) is not computed.
 - **Observed-range sensitivity (E219, not evidence; no label changes):** with each missing leaf inside the cohort's observed range for that leaf, quality 64.6: 4 can qualify, 3 confirmed; possibly cheapest GPT-6.2 Astra (max), GPT-6.2 Sol (max); quality 62.4: 5 can qualify, 4 confirmed; GPT-6.2 Sol (max) confirmed cheapest; quality 64.9: 3 can qualify, 2 confirmed; GPT-6.2 Astra (max) confirmed cheapest.
 - **What would settle the headline bar (E221, not a claim):** rows that can but need not reach quality 64.6, with the mean score their missing leaves would need: GPT-6.2 Sol (max) (no missing leaf; reporting precision only).
 - **Common leaf set (E226, diagnostic; scores unchanged):** without the leaves fewer than 90% of the ranking's ranked rows have (none), API no rank changes; Plan no rank changes; rows reaching each bar: quality 64.6: 4 → 4; quality 62.4: 5 → 5; quality 64.9: 3 → 3; rows whose displayed quality differs from common-leaf quality by more than one cost doubling's worth: none.
@@ -1562,7 +1528,7 @@ No row is scored on a subset workload.
 |---|---:|---|---|---|
 | leave-out:frontierCode | 83% | evaluated | no rank changes | no rank changes |
 | leave-out:terminalBench | 88% | evaluated | no rank changes | no rank changes |
-| leave-out:bugHunt | 91% | evaluated | no rank changes | 2 rows move; largest move 1 (Claude Opus 5.5 (max), Gemini 4 Neon (xhigh)) |
+| leave-out:bugHunt | 91% | evaluated | no rank changes | no rank changes |
 | leave-out:vibeCode | 94% | evaluated | no rank changes | no rank changes |
 | leave-out:livebench2Overall | 83% | evaluated | no rank changes | no rank changes |
 | leave-out:gdpPdf | 93% | evaluated | no rank changes | no rank changes |
@@ -1589,20 +1555,20 @@ No row is scored on a subset workload.
 |---|---|---|
 | clip gate (E20) | passed | no basis exceeds the clipping allowance |
 | cost influence flag (E91) | passed | cost not discriminating (< 10%); informational only; beta never changes (O2) |
-| realised influence (E272) | fired | Plan: quality term offsetting (cost 119% of value variance); informational only, beta never changes (O2) |
+| realised influence (E272) | fired | Plan: quality term offsetting (cost 116% of value variance); informational only, beta never changes (O2) |
 | quality influence flag (E126) | passed | quality not discriminating (cost share > 90%); informational only |
 | subset scoring (O17) | vacuous | subset rows scored on their own workload and anchors |
 | partial component flag (E37) | vacuous | AA declined- or missing-task markers, or an Index reconstruction that misses AA's total (E209) |
 | route dominance filter (E88) | vacuous | certifiably dearer routes set aside |
 | Plan exploratory label (E61) | fired | fewer than half of Plan rows have an identified M_W |
-| Plan evidence lifecycle and change detection (E18, E151, E269, O77, O79) | fired | 3 of 5 plan rows carry a possibly-superseded or expired route: claude-opus-5-5@claude-pro, gpt-6.1-sol@chatgpt-pro-500, gpt-6.2-astra@chatgpt-pro-500 |
-| acknowledged accounting-fault windows (O91, O92, O93, O95, O96) | fired | 2 of 5 plan rows rest on a measurement inside an acknowledged fault window; they stay selected and yield to two concordant user reports for their own model and plan, and the transfers resting on them follow: gpt-6.1-sol@chatgpt-pro-500, gpt-6.2-astra@chatgpt-pro-500 |
+| Plan evidence lifecycle and change detection (E18, E151, E269, O77, O79) | fired | 3 of 4 plan rows carry a possibly-superseded or expired route: claude-opus-5-5@claude-pro, gpt-6.1-sol@chatgpt-pro-500, gpt-6.2-astra@chatgpt-pro-500 |
+| acknowledged accounting-fault windows (O91, O92, O93, O95, O96) | fired | 2 of 4 plan rows rest on a measurement inside an acknowledged fault window; they stay selected and yield to two concordant user reports for their own model and plan, and the transfers resting on them follow: gpt-6.1-sol@chatgpt-pro-500, gpt-6.2-astra@chatgpt-pro-500 |
 | AA cost omits a pricing term (O94, O98, O100, O106, O108, O109, O114) | passed | no AA cost note names an omitted pricing term |
 | valuation-basis gate (E170) | passed | every ranked row is compatible as captured or after evidenced revaluation |
 | source clocks and evidence freshness (O59, O60, O65, E211, E216, E217, E218) | passed | every capture is within its age gate and none after the cutoff unless its source predates the cutoff's day; the build stops otherwise |
 | build-stopping evidence gates (O64, O69, O71, O75, O99, O100, O101, O103, O105-O111, E195, E204, E225) | passed | the Coding Agent Index manifest (O64), the Terminal-Bench agent list (E225), cutoff-day row dates (O69), the three-stage all-provider plan search (O71, O75), the typed change records behind every route flag and partition split, which also produce each route's label and blocking dates within its launch- and schedule-bounded span (O99, O101, O105, O107, O110, O111), the register of AA notes covering every captured one, with the chart's inventory and duplicate-entry checks, the post-O103 capture notes, the basket-chart labels and chart-level notes' named rows (O100, O103, O106, O108) and the frontier path checks (E195, E204) hold; the build stops otherwise |
-| score swing gate (E177) | vacuous | first v3 release: no previous v3 release to compare |
-| ranking coverage (O166) | vacuous | ranks 6 of 31 cohort configurations; first v3 release: no previous v3 release to compare |
+| score swing gate (E177) | vacuous | not evaluated: no cross-release replay bridge is built (E177) |
+| ranking coverage (O166) | fired | ranks 6 of 31 cohort configurations (19%) against 10 of 45 (22%) at v3.6.0; the cohort changed, so the shares are of different cohorts; ranks a smaller share of its cohort than the previous release (O166; informational, no hold) |
 | anchor migration (E184) | vacuous | no main-workload migration deferred |
 | frozen admission (O169) | vacuous | every frozen component still meets the admission threshold |
 | configuration map coverage | passed | every cohort row has a configuration-map entry |

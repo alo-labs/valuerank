@@ -8468,7 +8468,8 @@
             "limitSchema": "ChatGPT Plus weekly Codex meter",
             "eligibleConsumption": "GPT-6.2 Sol usage on the plan at API list prices",
             "valuationBasis": "API list prices of the report date",
-            "measurementWorkload": "observer's own coding workload (Codex CLI)"
+            "measurementWorkload": "controlled fixed-task coding run on the plan's own meter (a benchmark site's task set, meters read before and after; not an individual user's workload)",
+            "workloadDetail": "SearchInformed's benchmark: 2 runs of a fixed 135-task set (Codex CLI, medium), meter read per run"
           }
         },
         {
@@ -8489,7 +8490,8 @@
             "limitSchema": "ChatGPT Plus weekly Codex meter",
             "eligibleConsumption": "GPT-6.2 Sol usage on the plan at API list prices",
             "valuationBasis": "API list prices of the report date",
-            "measurementWorkload": "observer's own coding workload (Codex CLI)"
+            "measurementWorkload": "controlled fixed-task coding run on the plan's own meter (a benchmark site's task set, meters read before and after; not an individual user's workload)",
+            "workloadDetail": "AI Coding Daily's fixed 20-prompt coding run at Low, Medium and High effort, meters read before and after (a controlled benchmark site, not an individual user's workload)"
           }
         }
       ],
@@ -8549,7 +8551,8 @@
             "limitSchema": "ChatGPT Plus weekly Codex meter",
             "eligibleConsumption": "GPT-6.2 Astra usage on the plan at API list prices",
             "valuationBasis": "API list prices of the report date",
-            "measurementWorkload": "observer's own coding workload (Codex CLI)"
+            "measurementWorkload": "controlled fixed-task coding run on the plan's own meter (a benchmark site's task set, meters read before and after; not an individual user's workload)",
+            "workloadDetail": "SearchInformed's benchmark: 3 runs of a fixed 63-task set (Codex CLI, medium), meter read per run"
           }
         },
         {
@@ -8570,7 +8573,8 @@
             "limitSchema": "ChatGPT Plus weekly Codex meter",
             "eligibleConsumption": "GPT-6.2 Astra usage on the plan at API list prices",
             "valuationBasis": "API list prices of the report date",
-            "measurementWorkload": "observer's own coding workload (Codex CLI)"
+            "measurementWorkload": "controlled fixed-task coding run on the plan's own meter (a benchmark site's task set, meters read before and after; not an individual user's workload)",
+            "workloadDetail": "AI Coding Daily's fixed 20-prompt coding run at Medium and High effort, meters read before and after (a controlled benchmark site, not an individual user's workload)"
           }
         }
       ],
@@ -8629,7 +8633,8 @@
             "limitSchema": "Google AI Pro weekly Antigravity meter",
             "eligibleConsumption": "Gemini 4 Neon usage on the plan at API list prices",
             "valuationBasis": "API list prices of the report date",
-            "measurementWorkload": "observer's own coding workload (Antigravity)"
+            "measurementWorkload": "controlled fixed-task coding run on the plan's own meter (a benchmark site's task set, meters read before and after; not an individual user's workload)",
+            "workloadDetail": "AI Coding Daily's fixed 20-prompt coding run at Medium, High and Xhigh effort, meters read before and after (a controlled benchmark site, not an individual user's workload)"
           }
         },
         {
@@ -8646,15 +8651,17 @@
           },
           "comparability": {
             "feePeriod": "month (subscription fee), weekly meter",
-            "grossCashAccounting": "subscription fee only, no extra cash",
+            "grossCashAccounting": "subscription fee only, no extra cash; the observer pays a discounted student fee for paid AI Pro, and the multiple divides by the $19.99 list fee, on the assumption that the student plan carries the standard AI Pro allowance (Google sells it as AI Pro; not confirmed by Google)",
             "limitSchema": "Google AI Pro weekly Antigravity meter",
             "eligibleConsumption": "Gemini 4 Neon usage on the plan at API list prices",
             "valuationBasis": "API list prices of the report date",
-            "measurementWorkload": "observer's own coding workload (Antigravity)"
-          }
+            "measurementWorkload": "observer's own coding workload (Antigravity CLI, default agent)",
+            "workloadDetail": "the observer's own Antigravity CLI tasks with the default agent (Neon High)"
+          },
+          "planVariant": "paid, student discount"
         }
       ],
-      "notes": "O223 (2026-12-03): the passing O71 cell Gemini 4 Neon x Google AI Pro x week (AI Coding Daily, Kevin13; archived with SHA-256 under research/2026-12-02-plan-allowances/) as a report route under the O218 precedent. Each multiple is the report's weekly API-priced value midpoint x 52/12 / $19.99; the pooled multiple is their geometric mean. The pair was measured after the 2026-11-26 cutoff and queued, and is admitted at the 2026-12-03 re-capture. An allowance is effort-invariant (O87), so the route covers every cohort configuration of the model."
+      "notes": "O223 (2026-12-03): the passing O71 cell Gemini 4 Neon x Google AI Pro x week (AI Coding Daily, Kevin13; archived with SHA-256 under research/2026-12-02-plan-allowances/) as a report route under the O218 precedent. Each multiple is the report's weekly API-priced value midpoint x 52/12 / $19.99; the pooled multiple is their geometric mean. The pair was measured after the 2026-11-26 cutoff and queued, and is admitted at the 2026-12-03 re-capture. An allowance is effort-invariant (O87), so the route covers every cohort configuration of the model. E102: the reports' workload classes differ (a controlled fixed-task run and the observer's own work), so they stay separate objects and the route pools nothing; the cell's O11 pass does not make the route eligible, and the model stays not ranked on the Plan basis (O224) until a second report of one class exists."
     }
   ],
   "providerLevelEvidence": [

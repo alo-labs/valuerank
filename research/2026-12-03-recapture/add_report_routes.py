@@ -17,15 +17,37 @@ ROOT = Path(__file__).resolve().parents[2]
 CELLS = [
     ("ChatGPT Plus", "OpenAI", "GPT-6.2 Sol", ("searchinformed-plus-sol62-wk", "aicodingdaily-plus-sol62-wk"),
      "chatgpt-plus-gpt-6.2-sol-user-reports", "ChatGPT Plus $20 · GPT-6.2 Sol · two end-user reports (O223, O218 precedent)",
-     "Codex weekly bar, end-user reported", "ChatGPT Plus weekly Codex meter", "observer's own coding workload (Codex CLI)"),
+     "Codex weekly bar, end-user reported", "ChatGPT Plus weekly Codex meter", None),
     ("ChatGPT Plus", "OpenAI", "GPT-6.2 Astra", ("searchinformed-plus-astra62-wk", "aicodingdaily-plus-astra62-wk"),
      "chatgpt-plus-gpt-6.2-astra-user-reports", "ChatGPT Plus $20 · GPT-6.2 Astra · two end-user reports (O223, O218 precedent)",
-     "Codex weekly bar, end-user reported", "ChatGPT Plus weekly Codex meter", "observer's own coding workload (Codex CLI)"),
+     "Codex weekly bar, end-user reported", "ChatGPT Plus weekly Codex meter", None),
     ("Google AI Pro", "Google", "Gemini 4 Neon", ("aicodingdaily-aipro-neon-wk", "kevin13-aipro-neon-wk"),
      "google-ai-pro-gemini-4-neon-user-reports", "Google AI Pro $19.99 · Gemini 4 Neon · two end-user reports (O223, O218 precedent)",
      "Antigravity weekly bar after the 2026-11-23 Google AI Pro split, end-user reported", "Google AI Pro weekly Antigravity meter",
-     "observer's own coding workload (Antigravity)"),
+     None),
 ]
+
+# O223 review M2: each report's own measurement workload, from its quoted method (research/2026-12-02-plan-allowances/reports.json).
+WORKLOAD = {
+    "searchinformed-plus-sol62-wk": "SearchInformed's benchmark: 2 runs of a fixed 135-task set (Codex CLI, medium), meter read per run",
+    "searchinformed-plus-astra62-wk": "SearchInformed's benchmark: 3 runs of a fixed 63-task set (Codex CLI, medium), meter read per run",
+    "aicodingdaily-plus-sol62-wk": "AI Coding Daily's fixed 20-prompt coding run at Low, Medium and High effort, meters read before and after (a controlled benchmark site, not an individual user's workload)",
+    "aicodingdaily-plus-astra62-wk": "AI Coding Daily's fixed 20-prompt coding run at Medium and High effort, meters read before and after (a controlled benchmark site, not an individual user's workload)",
+    "aicodingdaily-aipro-neon-wk": "AI Coding Daily's fixed 20-prompt coding run at Medium, High and Xhigh effort, meters read before and after (a controlled benchmark site, not an individual user's workload)",
+    "kevin13-aipro-neon-wk": "the observer's own Antigravity CLI tasks with the default agent (Neon High)",
+}
+# E102 compares the workload class (as the O218 route's "observer's own agentic coding workload (Claude Code)" does); the
+# report's own task set is kept beside it as workloadDetail, which E102 does not read.
+CONTROLLED = ("controlled fixed-task coding run on the plan's own meter (a benchmark site's task set, meters read before and "
+              "after; not an individual user's workload)")
+WORKLOAD_CLASS = {report_id: CONTROLLED for report_id in WORKLOAD}
+WORKLOAD_CLASS["kevin13-aipro-neon-wk"] = "observer's own coding workload (Antigravity CLI, default agent)"
+# O223 review M1: a report on a discounted variant of the plan says so; the multiple still divides by the list fee.
+FEE_NOTE = {
+    "kevin13-aipro-neon-wk": ("subscription fee only, no extra cash; the observer pays a discounted student fee for paid AI Pro, and the "
+                              "multiple divides by the $19.99 list fee, on the assumption that the student plan carries the standard AI "
+                              "Pro allowance (Google sells it as AI Pro; not confirmed by Google)"),
+}
 
 
 def main() -> None:
@@ -48,10 +70,11 @@ def main() -> None:
                 "weeklyValueLowerUsd": report["valueLower"], "weeklyValueUpperUsd": report["valueUpper"], "sourceUrl": report["url"],
                 "reportDate": report["reportDate"], "measurementWindow": {"start": report["windowStart"], "end": report["windowEnd"]},
                 "comparability": {
-                    "feePeriod": "month (subscription fee), weekly meter", "grossCashAccounting": "subscription fee only, no extra cash",
+                    "feePeriod": "month (subscription fee), weekly meter", "grossCashAccounting": FEE_NOTE.get(report_id, "subscription fee only, no extra cash"),
                     "limitSchema": schema, "eligibleConsumption": f"{family} usage on the plan at API list prices",
-                    "valuationBasis": "API list prices of the report date", "measurementWorkload": workload,
+                    "valuationBasis": "API list prices of the report date", "measurementWorkload": WORKLOAD_CLASS[report_id], "workloadDetail": WORKLOAD[report_id],
                 },
+                **({"planVariant": report["planVariant"]} if report.get("planVariant") else {}),
             })
         pooled = math.exp(sum(math.log(item["multiple"]) for item in independent) / len(independent))
         start = min(item["measurementWindow"]["start"] for item in independent)
@@ -72,6 +95,12 @@ def main() -> None:
                       "mean. The pair was measured after the 2026-11-26 cutoff and queued, and is admitted at the 2026-12-03 re-capture. "
                       "An allowance is effort-invariant (O87), so the route covers every cohort configuration of the model."),
         }
+        if len({item["comparability"]["measurementWorkload"] for item in independent}) > 1:
+            # O223 review M2: E102 pools reports only when their comparability records agree, the workload class included.
+            route["notes"] += (" E102: the reports' workload classes differ (a controlled fixed-task run and the observer's own work), "
+                               "so they stay separate objects and the route pools nothing; the cell's O11 pass does not make the "
+                               "route eligible, and the model stays not ranked on the Plan basis (O224) until a second report of one "
+                               "class exists.")
         document["routes"] = [item for item in document["routes"] if item["id"] != route_id] + [route]
         added.append({"id": route_id, "multiple": route["valueMultiple"], "models": route["modelIds"]})
     path.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n")
