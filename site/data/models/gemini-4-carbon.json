@@ -8,11 +8,11 @@
   "summary": {
     "rank": {
       "api": 7,
-      "plan": 10
+      "plan": null
     },
     "overall": {
       "api": 52.831188680170435,
-      "plan": 48.679336311954984
+      "plan": null
     },
     "quality": 64.90578174927332,
     "qualityRank": 3,
@@ -230,19 +230,16 @@
   ],
   "cost": {
     "apiUsd": 8856.381725810556,
-    "planUsd": 8856.381725810556,
-    "fallback": "api",
+    "planUsd": null,
+    "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
     "route": null,
     "subset": false,
     "partialComponents": [],
     "workload": "2774ca1a24867d8c",
-    "planFlags": [
-      "API-cost fallback: no admitted Plan route",
-      "cross-estimand ordering not identified"
-    ],
+    "planFlags": [],
     "costScore": {
       "api": 16.607409472861807,
-      "plan": 0.0
+      "plan": null
     },
     "components": [
       {
@@ -381,71 +378,7 @@
         "frontier": 0.0078
       }
     ],
-    "plan": [
-      {
-        "stratum": "S0",
-        "kernel": "primary",
-        "targetProfile": "published-record reporting precision",
-        "unevaluable": null,
-        "top1": 0.0,
-        "top3": 0.0,
-        "frontier": 0.0
-      },
-      {
-        "stratum": "S1",
-        "kernel": "primary",
-        "targetProfile": "published-record reporting precision + conventional identification of missing leaves",
-        "unevaluable": null,
-        "top1": 0.0,
-        "top3": 0.0,
-        "frontier": 0.0
-      },
-      {
-        "stratum": "S2",
-        "kernel": "primary",
-        "targetProfile": "published-record reporting precision + conventional identification of missing leaves + weight-specification stress",
-        "unevaluable": null,
-        "top1": 0.0,
-        "top3": 0.0,
-        "frontier": 0.0
-      },
-      {
-        "stratum": "S1",
-        "kernel": "endpoint-heavy",
-        "targetProfile": "published-record reporting precision + conventional identification of missing leaves",
-        "unevaluable": null,
-        "top1": 0.0,
-        "top3": 0.0,
-        "frontier": 0.0
-      },
-      {
-        "stratum": "S1M",
-        "kernel": "primary",
-        "targetProfile": "published-record reporting precision + conventional identification of missing leaves + conventional range sensitivity inside published 95% confidence intervals (no tail model)",
-        "unevaluable": null,
-        "top1": 0.0,
-        "top3": 0.0,
-        "frontier": 0.0
-      },
-      {
-        "stratum": "S1T",
-        "kernel": "primary",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
-        "unevaluable": null,
-        "top1": 0.0,
-        "top3": 0.0002,
-        "frontier": 0.0646
-      },
-      {
-        "stratum": "S1T",
-        "kernel": "recentred",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
-        "unevaluable": null,
-        "top1": 0.0,
-        "top3": 0.0,
-        "frontier": 0.0661
-      }
-    ]
+    "plan": []
   },
   "intervals": {
     "api": {
@@ -468,7 +401,15 @@
       "date": "2026-12-02",
       "rank": {
         "api": 7,
-        "plan": 10
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.6.0",
+      "date": "2026-12-03",
+      "rank": {
+        "api": 7,
+        "plan": null
       }
     }
   ],
@@ -489,11 +430,11 @@
       "rankingEligible": true,
       "rank": {
         "api": 7,
-        "plan": 10
+        "plan": null
       },
       "overall": {
         "api": 52.831188680170435,
-        "plan": 48.679336311954984
+        "plan": null
       }
     },
     {
@@ -519,11 +460,11 @@
       "rankingEligible": true,
       "rank": {
         "api": 17,
-        "plan": 35
+        "plan": null
       },
       "overall": {
         "api": 46.970554911400725,
-        "plan": 44.210215114346724
+        "plan": null
       }
     }
   ]

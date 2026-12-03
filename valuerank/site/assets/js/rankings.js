@@ -24,7 +24,7 @@ function costHeader(data, basis) {
 function costTitle(model, basis) {
   if (basis !== 'plan') return null;
   if (model.cost.route) return model.cost.route.planLabel;
-  return model.cost.fallback ? 'API-cost fallback: no admitted Plan route' : null;
+  return model.cost.notRanked ? 'Not ranked on the Plan basis: no eligible Plan route' : null;
 }
 
 function coverageCell(doc, model, expanded) {
@@ -119,8 +119,8 @@ function cellChildren(doc, key, model, ctx) {
 function buildCell(doc, column, model, ctx) {
   const key = column.key;
   const title = key === 'cost' ? costTitle(model, ctx.basis) : null;
-  const fallback = key === 'cost' && Boolean(model.cost.fallback);
-  const cls = [LEFT_ALIGNED.includes(key) ? '' : 'num', key === 'name' ? 'cell-model' : '', fallback ? 'is-fallback' : ''].join(' ').trim();
+  const unranked = key === 'cost' && ctx.basis === 'plan' && Boolean(model.cost.notRanked);
+  const cls = [LEFT_ALIGNED.includes(key) ? '' : 'num', key === 'name' ? 'cell-model' : '', unranked ? 'is-unranked' : ''].join(' ').trim();
   const attrs = { 'data-col': key, 'data-label': column.label, class: cls || null, title };
   if (key === 'name') return h(doc, 'th', { ...attrs, scope: 'row' }, ...cellChildren(doc, key, model, ctx));
   return h(doc, 'td', attrs, ...cellChildren(doc, key, model, ctx));

@@ -12,7 +12,7 @@ const base = (o) => ({
   pareto: { api: false, plan: false }, tier: 'Mid-Range', speed: null,
   coverage: { pct: 100, costAvailable: true, missing: [], provisional: false, provisionalReasons: [] },
   intelligenceIndex: { value: 50, status: 'measured' },
-  cost: { apiUsd: 100, planUsd: 0.5, fallback: null, route: { planLabel: 'Plan X' }, subset: false, partialComponents: [], planFlags: [] },
+  cost: { apiUsd: 100, planUsd: 0.5, notRanked: null, route: { planLabel: 'Plan X' }, subset: false, partialComponents: [], planFlags: [] },
   flags: [],
   ...o,
 });
@@ -28,7 +28,7 @@ export const models = [
     rank: { api: 1, plan: 2 }, overall: { api: 75.3, plan: 69.4 }, quality: 84, qualityRank: 1,
     dims: { a: 84, b: null }, costDims: { api: 40.5, plan: 11 },
     coverage: { pct: 68, costAvailable: true, missing: ['Beta bench'], provisional: true, provisionalReasons: ['coverage 68% below 70%'] },
-    cost: { apiUsd: 2500, planUsd: 2500, fallback: 'api', route: null, subset: false, partialComponents: [], planFlags: ['API-cost fallback: no admitted Plan route'] },
+    cost: { apiUsd: 2500, planUsd: 2500, notRanked: 'not ranked on the Plan basis: no eligible Plan route (O224)', route: null, subset: false, partialComponents: [], planFlags: ['not ranked on Plan'] },
     speed: 80,
   }),
   base({
@@ -41,14 +41,14 @@ export const models = [
     exclusionReasons: ['no quality metrics'],
     rank: { api: null, plan: null }, overall: { api: null, plan: null }, quality: null, qualityRank: null,
     dims: { a: null, b: null }, costDims: { api: 60, plan: 60 },
-    coverage: null, cost: { apiUsd: null, planUsd: null, fallback: null, route: null, subset: null, partialComponents: [], planFlags: [] },
+    coverage: null, cost: { apiUsd: null, planUsd: null, notRanked: null, route: null, subset: null, partialComponents: [], planFlags: [] },
   }),
   base({
     slug: 'eps', name: 'Eps', shortName: 'Eps', developer: 'Delta Labs', grade: 'missing',
     rank: { api: null, plan: null }, overall: { api: null, plan: null }, quality: null, qualityRank: null,
     dims: { a: null, b: null }, costDims: { api: null, plan: null },
     coverage: { pct: 0, costAvailable: false, missing: ['all'], provisional: null, provisionalReasons: [] },
-    cost: { apiUsd: null, planUsd: null, fallback: null, route: null, subset: null, partialComponents: [], planFlags: [] },
+    cost: { apiUsd: null, planUsd: null, notRanked: null, route: null, subset: null, partialComponents: [], planFlags: [] },
   }),
 ];
 

@@ -230,7 +230,7 @@ def test_rankings_instrument(pages):
             names.setdefault(n.attrs.get("name"), []).append(n)
     assert len(names["provider"]) == 3 and len(names["grade"]) == 5
     assert not any("checked" in n.attrs for n in names["provider"] + names["grade"])  # none selected = no filter
-    assert {r.attrs["value"] for r in names["route"]} == {"all", "eligible", "fallback"}
+    assert {r.attrs["value"] for r in names["route"]} == {"all", "eligible", "unranked"}
     assert names["cov"][0].attrs["type"] == "range" and names["q"]
     assert dom.one("output", id="filter-cov-value")
     picker = dom.one("fieldset", id="column-picker")

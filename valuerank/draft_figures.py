@@ -168,17 +168,18 @@ def named_figures(scores: dict, data: Path = DATA) -> dict:
         figures.update(plan_band_figures(track, section, display_names(scores)))
         figures[f"{track}.ranked"] = len(section["rows"])
         figures[f"{track}.codingShare"] = f"{q.coding_specific_share(q.TRACKS[track]):.0f}"  # O122
-        # I61 L7, O72: plan rows priced at API cost because their provider has no authorised or admitted route.
-        fallback = [row for row in section["planRows"] if row["id"].endswith("@api")]
+        # O224 (amending O72, I61 L7): ranked configurations with no eligible Plan route have no Plan row.
+        planned = {row["configurationId"] for row in section["planRows"]}
+        not_ranked = [row for row in section["rows"] if row["id"] not in planned]
         figures[f"{track}.planRows"] = len(section["planRows"])
-        figures[f"{track}.planFallbackRows"] = len(fallback)
+        figures[f"{track}.planNotRankedRows"] = len(not_ranked)
         # I64 L5: plan rows whose selected route carries a lifecycle flag, or whose valuation basis is unverified.
         figures[f"{track}.planFlaggedRows"] = sum(bool({"possibly-superseded", "expired"} & set(row.get("flags", []))) for row in section["planRows"])
         # I78 L4: plan rows resting on a measurement in an acknowledged fault window (O91, O92).
         figures[f"{track}.planFaultRows"] = sum(pr.FAULT_FLAG in row.get("flags", []) for row in section["planRows"])
         figures[f"{track}.planUnverifiedRows"] = sum("valuation basis unverified" in row.get("flags", []) for row in section["planRows"])
         # Reviewer 78: the joint count the marginal counts cannot give: plan rows on a measured route with no flag at all.
-        measured = [row for row in section["planRows"] if not row.get("fallback") and row.get("grade") in ("controlled", "reports")]
+        measured = [row for row in section["planRows"] if row.get("grade") in ("controlled", "reports")]
         figures[f"{track}.planMeasuredRows"] = len(measured)
         figures[f"{track}.planCleanRows"] = sum(not row.get("flags") for row in measured)
         # Reviewer 78 (O123): the Coding Agent Index's share of each ranked row's basket cost, as a range.
@@ -191,7 +192,7 @@ def named_figures(scores: dict, data: Path = DATA) -> dict:
         figures[f"{track}.planAssumedRows"] = sum(kinds.values())
         figures[f"{track}.planAssumedKinds"] = pr.assumption_counts_text(kinds)
         names_of = display_names(scores)
-        figures[f"{track}.planFallbackNames"] = series([names_of.get(row["id"].split("@")[0], row["id"].split("@")[0]) for row in fallback]) or "none"
+        figures[f"{track}.planNotRankedNames"] = series([names_of.get(row["id"], row["id"]) for row in not_ranked]) or "none"
         figures[f"{track}.listed"] = len(section["listedIndicative"])
         figures[f"{track}.planRows"] = len(section["planRows"])
     # O91, O92: the controlled measurements an acknowledged fault window flags, named.

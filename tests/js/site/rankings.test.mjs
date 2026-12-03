@@ -139,12 +139,12 @@ test('unranked models are marked and show dashes for rank, overall and missing c
   assert.equal(rows(p)[0].classList.contains('is-unranked'), false);
 });
 
-test('fallback cost routes are flagged and plan routes expose their label', () => {
+test('plan costs without an eligible route are marked not ranked and plan routes expose their label', () => {
   const p = mount();
   assert.equal(cell(rows(p)[0], 'cost').getAttribute('title'), 'Plan X');
   const beta = rows(p)[1];
-  assert.equal(cell(beta, 'cost').classList.contains('is-fallback'), true);
-  assert.match(cell(beta, 'cost').getAttribute('title'), /fallback/i);
+  assert.equal(cell(beta, 'cost').classList.contains('is-unranked'), true);
+  assert.match(cell(beta, 'cost').getAttribute('title'), /Not ranked on the Plan basis/);
   p.toggle.api.click();
   assert.equal(cell(rows(p)[0], 'cost').getAttribute('title'), null);
 });

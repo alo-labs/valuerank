@@ -959,6 +959,9 @@ def measured_only_selection(candidates: list[dict]) -> dict:
     return favorable_selection([candidate for candidate in candidates if candidate["grade"] in MEASURED_GRADES])
 
 
+NOT_RANKED_NO_ROUTE = "not ranked on the Plan basis: no eligible Plan route (O224)"
+
+
 def select_route(candidates: list[dict]) -> dict | None:
     """The official route: after the E88 filter, the greatest comparator tuple; on a complete tie, the first route ID."""
 
@@ -966,16 +969,13 @@ def select_route(candidates: list[dict]) -> dict | None:
 
 
 def plan_cost(api_cost: float | None, selected: dict | None) -> dict:
-    """Plan cost for one row: API basket cost / M, or an API fallback with its flags."""
+    """Plan cost for one row: API basket cost / M; a row with no eligible route has no Plan cost and is not ranked on
+    the Plan basis (O224: never an API-cost fallback)."""
 
     if api_cost is None:
-        return {"costUsd": None, "fallback": None, "flags": []}
+        return {"costUsd": None, "notRanked": None, "flags": []}
     if selected is None:
-        return {
-            "costUsd": api_cost,
-            "fallback": "api",
-            "flags": ["API-cost fallback: no admitted Plan route", "cross-estimand ordering not identified"],
-        }
+        return {"costUsd": None, "notRanked": NOT_RANKED_NO_ROUTE, "flags": []}
     route = selected["route"]
     flags = []
     if selected["identification"] not in {"point-identified", "set-identified"}:
@@ -1006,7 +1006,7 @@ def plan_cost(api_cost: float | None, selected: dict | None) -> dict:
         flags.append("observed-usage multiple; full utilisation not established")
     return {
         "costUsd": api_cost / comparison_multiple(route),
-        "fallback": None,
+        "notRanked": None,
         "routeId": route["id"],
         "multiple": comparison_multiple(route),
         "grade": selected["grade"],

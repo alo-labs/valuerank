@@ -87,8 +87,11 @@ def synthetic(tmp_path_factory):
                 run["rows"].pop(key, None)
                 run["excluded"] = [item for item in run.get("excluded", []) if item["row"] != key]
         sonnet = rows["claude-sonnet-5-5"]
-        sonnet["plan"].update({"fallback": "api", "routeId": None, "admission": [], "amount": None})
-        sonnet["planScore"]["costUsd"] = sonnet["api"]["costUsd"]
+        # O224: without a route Sonnet has no Plan cost, rank or row.
+        sonnet["plan"].update({"notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)", "costUsd": None, "routeId": None,
+                               "admission": [], "amount": None, "grade": None})
+        sonnet["planScore"].update({"costUsd": None, "costScore": None, "value": None, "rank": None})
+        scores["v3"]["planRows"] = [item for item in scores["v3"]["planRows"] if item["configurationId"] != "claude-sonnet-5-5"]
         rows["gpt-6-astra"]["aaCostCaveat"] = "long-context pricing applies above 200K input tokens"
 
     _edit(data, "scores.json", change_scores)
@@ -107,7 +110,7 @@ def test_rankings_header_and_bases(bundle, scores, v3):
     rankings = bundle.rankings
     assert rankings["version"] == VERSION and rankings["publishDate"] == DATE
     assert rankings["observedAt"] == scores["observedAt"] and rankings["defaultBasis"] == "plan"
-    assert rankings["methodologyVersion"] == v3["methodologyVersion"] == "3.5.0" and rankings["basketVersion"] == "SDLC basket v1"
+    assert rankings["methodologyVersion"] == v3["methodologyVersion"] == "3.6.0" and rankings["basketVersion"] == "SDLC basket v1"
     assert {basis: rankings["bases"][basis]["costUnit"] for basis in ("api", "plan")} == {"api": "USD per basket run", "plan": "USD per basket run"}
     assert rankings["costWeightPct"] == 25.0
     assert set(rankings["categories"]) == {"cost", "code", "prod", "rely", "intel"}
@@ -127,15 +130,22 @@ def test_roster_has_45_models_with_the_10_max_effort_rows_ranked_first(bundle, v
     models = bundle.rankings["models"]
     assert len(models) == 45 and sum(m["rankingEligible"] for m in models) == len(v3_rows) == 10
     leading, trailing = models[:10], models[10:]
-    assert all(m["rankingEligible"] and m["rank"]["plan"] is not None and not m["rankNote"] for m in leading)
-    plan_ranks = [m["rank"]["plan"] for m in leading]
-    assert plan_ranks == sorted(plan_ranks) and plan_ranks[0] == 1 and len(plan_ranks) == 10
+    assert all(m["rankingEligible"] and m["rank"]["api"] is not None and not m["rankNote"] for m in leading)
+    plan_ranks = [m["rank"]["plan"] for m in leading[:8]]
+    assert plan_ranks == sorted(plan_ranks) and plan_ranks[0] == 1 and None not in plan_ranks
+    # O224: the two Gemini families have no Plan route, so they follow the Plan-ranked rows, by API rank, with no Plan rank.
+    unrouted = leading[8:]
+    assert [m["slug"] for m in unrouted] == ["gemini-4-neon", "gemini-4-carbon"]
+    assert all(m["rank"]["plan"] is None and m["cost"]["notRanked"] and m["cost"]["planUsd"] is None for m in unrouted)
     # O184: a subset-workload row is ranked only within its workload and follows the ranked rows. This release has no
     # subset-workload row, so the synthetic copy makes GPT-6 Luna (max) one.
+    # The synthetic copy also leaves Claude Sonnet 5.5 without a Plan route, so 6 rows keep a Plan rank, then GPT-6 Luna
+    # (max) with its own-workload rank, then the three rows ranked on the API basis only (O224).
     moved = synthetic.rankings["models"]
-    assert [m["slug"] for m in moved[:10]][-1] == "gpt-6-luna" and moved[9]["rank"]["plan"] is None
-    assert moved[9]["rankNote"] and moved[9]["rankWithinWorkload"]["api"] == 1
-    assert all(m["rank"]["plan"] is not None for m in moved[:9])
+    assert moved[6]["slug"] == "gpt-6-luna" and moved[6]["rank"]["plan"] is None
+    assert moved[6]["rankNote"] and moved[6]["rankWithinWorkload"]["api"] == 1
+    assert all(m["rank"]["plan"] is not None for m in moved[:6])
+    assert {m["slug"] for m in moved[7:10]} == {"gemini-4-neon", "gemini-4-carbon", "claude-sonnet-5-5"} and all(m["rank"]["api"] for m in moved[7:10])
     for model in trailing:
         assert model["rank"] == {"api": None, "plan": None} and model["overall"] == {"api": None, "plan": None}
         assert model["costDims"] == {"api": None, "plan": None} and model["pareto"] == {"api": False, "plan": False}
@@ -182,9 +192,11 @@ def test_value_is_the_fixed_cost_share_rule_on_unrounded_inputs(bundle):
 def test_ranks_are_competition_ranks_on_unrounded_values(bundle, synthetic):
     # O184: competition ranks run over the main-workload rows; a subset-workload row takes none (none in this release).
     ranked = [m for m in bundle.rankings["models"] if m["rankingEligible"] and m["overall"]["plan"] is not None and not m["rankNote"]]
-    assert len(ranked) == 10
-    for model in ranked:
-        assert model["rank"]["api"] == 1 + sum(1 for other in ranked if other["overall"]["api"] > model["overall"]["api"])
+    assert len(ranked) == 8  # O224: the two Gemini families have no Plan route
+    api_ranked = [m for m in bundle.rankings["models"] if m["rankingEligible"] and m["overall"]["api"] is not None and not m["rankNote"]]
+    assert len(api_ranked) == 10  # the API basis still ranks them
+    for model in api_ranked:
+        assert model["rank"]["api"] == 1 + sum(1 for other in api_ranked if other["overall"]["api"] > model["overall"]["api"])
     # O219: the Plan basis ranks one plan row per configuration (its most favorable plan), so there are as many plan rows as
     # ranked configurations, each a different configuration.
     plan_rows = [m for m in bundle.rankings["planModels"] if m["rankingEligible"] and m["overall"]["plan"] is not None]
@@ -192,7 +204,7 @@ def test_ranks_are_competition_ranks_on_unrounded_values(bundle, synthetic):
     # O184: subset-workload plan rows take no rank among the main-workload plan rows. Every plan row of this release is on
     # the main workload; the synthetic copy's GPT-6 Luna (max) plan rows are the unranked, noted ones.
     main_rows = [row for row in plan_rows if row["rank"]["plan"] is not None]
-    assert len(main_rows) == len(plan_rows) == 10
+    assert len(main_rows) == len(plan_rows) == 8  # O224: no Plan row without a route
     moved = [m for m in synthetic.rankings["planModels"] if m["rankingEligible"] and m["overall"]["plan"] is not None]
     unranked = [row for row in moved if row["rank"]["plan"] is None]
     assert unranked and {row["slug"] for row in unranked} == {"gpt-6-luna"} and all(row["rankNote"] for row in unranked)
@@ -200,16 +212,16 @@ def test_ranks_are_competition_ranks_on_unrounded_values(bundle, synthetic):
         assert row["rank"]["plan"] == 1 + sum(1 for other in main_rows if other["overall"]["plan"] > row["overall"]["plan"])
 
 
-def test_plan_cost_is_api_cost_over_the_selected_multiple_or_the_api_fallback(bundle, data):
+def test_plan_cost_is_api_cost_over_the_selected_multiple_or_absent_without_a_route(bundle, data):
     routes = {route["id"]: route for route in json.loads((data / "plan_cost_routes.json").read_text())["routes"]}
     for model in bundle.rankings["models"]:
         if not model["rankingEligible"]:
             continue
         cost = model["cost"]
-        if cost["apiUsd"] is None:  # no cost: no Plan cost either, and no fallback
-            assert cost["planUsd"] is None and cost["route"] is None and cost["fallback"] is None
-        elif cost["route"] is None:
-            assert cost["fallback"] == "api" and cost["planUsd"] == cost["apiUsd"]
+        if cost["apiUsd"] is None:  # no cost: no Plan cost either
+            assert cost["planUsd"] is None and cost["route"] is None and cost["notRanked"] is None
+        elif cost["route"] is None:  # O224: no route, no Plan cost or rank (never an API-cost fallback)
+            assert cost["notRanked"] and cost["planUsd"] is None and model["rank"]["plan"] is None
         else:
             multiple = plan_routes.comparison_multiple(routes[cost["route"]["id"]])
             assert cost["planUsd"] == pytest.approx(cost["apiUsd"] / multiple)
@@ -303,10 +315,10 @@ def test_unranked_and_subset_documents(bundle, synthetic, v3_rows):
     luna = synthetic.models["gpt-6-luna"]
     assert luna["scenarios"]["status"] == "current" and luna["scenarios"]["api"] == [] and luna["scenarios"]["plan"] == []
     assert len(bundle.models["gpt-6-luna"]["scenarios"]["api"]) == 7
-    # GPT-6.2 Sol and Astra, Gemini 4 Neon and Carbon have no subscription route and fall back to API cost (O72); the synthetic
+    # Gemini 4 Neon and Carbon have no subscription route, so they are not ranked on the Plan basis (O224); the synthetic
     # copy leaves Claude Sonnet 5.5 without one too.
     sonnet = synthetic.models["claude-sonnet-5-5"]
-    assert sonnet["plans"] == [] and sonnet["cost"]["fallback"] == "api" and sonnet["cost"]["planUsd"] == sonnet["cost"]["apiUsd"]
+    assert sonnet["plans"] == [] and sonnet["cost"]["notRanked"] and sonnet["cost"]["planUsd"] is None
     assert sonnet["cost"]["route"] is None and sonnet["cost"]["planAmount"] is None and unranked["cost"]["planAmount"] is None
 
 
@@ -351,12 +363,12 @@ def test_plans_document(bundle, v3, synthetic):
     assert plans["identificationYield"] == v3["identificationYield"]
     route = next(r for r in plans["routes"] if r["id"] == "claude-pro-opus55-semianalysis")
     assert route["grade"] == "measured" and route["modelSlugs"] == ["claude-opus-5-5"] and route["valueMultiple"] == 58.9
-    # An owner-named transfer is no measured route (no API fallback in the measured-only view).
+    # An owner-named transfer is no measured route (no API-cost row in the measured-only view, O224).
     sonnet = next(c for c in plans["candidates"] if c["slug"] == "claude-sonnet-5-5")
     assert sonnet["routeId"] == "claude-pro-claude-sonnet-5-5-common-opus55-assumption" and sonnet["measuredOnly"] == {"status": "no measured route"}
-    # A row no route names falls back to API cost (no v5 row does; the synthetic copy removes Sonnet's routes).
-    fallback = next(c for c in synthetic.plans["candidates"] if c["slug"] == "claude-sonnet-5-5")
-    assert fallback["fallback"] == "api" and fallback["routeId"] is None and fallback["planUsd"] == fallback["apiUsd"]
+    # A row no route names is not ranked on the Plan basis (O224; the synthetic copy removes Sonnet's routes).
+    unrouted = next(c for c in synthetic.plans["candidates"] if c["slug"] == "claude-sonnet-5-5")
+    assert unrouted["notRanked"] and unrouted["routeId"] is None and unrouted["planUsd"] is None and unrouted["rank"]["plan"] is None
     opus = next(c for c in plans["candidates"] if c["slug"] == "claude-opus-5-5")
     assert opus["measuredOnly"]["status"] == "measured, target-workload unmatched" and "workload-unmatched" in opus["flags"]
     assert plans["workedExample"] == {"slugs": ["claude-opus-5-5", "gpt-6-1-sol"]}
@@ -411,7 +423,9 @@ def test_index_page(bundle):
     assert page["headline"]["plan"] == "GPT-6.2 Sol (max) leads the Plan ranking at 68.9 (owner-named transfer); GPT-6.2 Astra (max) leads on quality."
     assert page["picks"] == bundle.rankings["picks"] and page["rankingsJson"] is bundle.rankings
     assert len(page["models"]) == 10 and page["dimensions"] == bundle.rankings["dimensions"]
-    assert len(page["chart"]["api"]) == len(page["chart"]["plan"]) == 10  # a row without a cost has no point and set(page["chart"]["plan"][0]) == {"slug", "name", "x", "y", "pareto", "costLabel"}
+    # A row without a cost has no point, and since O224 neither has a row without a Plan route on the Plan chart.
+    assert len(page["chart"]["api"]) == 10 and len(page["chart"]["plan"]) == 8
+    assert set(page["chart"]["plan"][0]) == {"slug", "name", "x", "y", "pareto", "costLabel"}
     assert page["chart"]["api"][0]["costLabel"].endswith("per basket run")
 
 

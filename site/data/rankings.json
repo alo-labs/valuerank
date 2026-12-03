@@ -4,10 +4,10 @@
     "label": "Max-effort ranking",
     "href": "/rankings/"
   },
-  "version": "v3.5.0",
-  "publishDate": "December 2, 2026",
+  "version": "v3.6.0",
+  "publishDate": "December 3, 2026",
   "observedAt": "2026-11-26T14:00:00Z",
-  "methodologyVersion": "3.5.0",
+  "methodologyVersion": "3.6.0",
   "basketVersion": "SDLC basket v1",
   "bases": {
     "api": {
@@ -346,7 +346,7 @@
       "cost": {
         "apiUsd": 1179.8095838206784,
         "planUsd": 109.52558334763074,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.2-sol-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -478,7 +478,7 @@
       "cost": {
         "apiUsd": 1435.8027861947912,
         "planUsd": 133.29026979156993,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt61sol-semianalysis",
           "planLabel": "ChatGPT Pro 500 $500 · GPT-6.1 Sol",
@@ -613,7 +613,7 @@
       "cost": {
         "apiUsd": 1181.2006319706009,
         "planUsd": 109.65471889812484,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.1-terra-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -745,7 +745,7 @@
       "cost": {
         "apiUsd": 11109.815873733918,
         "planUsd": 188.62166169327534,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-pro-opus55-semianalysis",
           "planLabel": "Claude Pro $20 · Opus 5.5",
@@ -879,7 +879,7 @@
       "cost": {
         "apiUsd": 10314.721013086955,
         "planUsd": 175.1225978452794,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-pro-claude-sonnet-5-5-common-opus55-assumption",
           "planLabel": "Claude Pro $20 · common Claude assumption",
@@ -1010,7 +1010,7 @@
       "cost": {
         "apiUsd": 4703.387123478778,
         "planUsd": 436.6308135424042,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.2-astra-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -1142,7 +1142,7 @@
       "cost": {
         "apiUsd": 7223.31220571871,
         "planUsd": 498.67533349801244,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro200-gpt6astra-semianalysis",
           "planLabel": "ChatGPT Pro 200 $200 · GPT-6 Astra",
@@ -1276,7 +1276,7 @@
       "cost": {
         "apiUsd": 174.71545036374937,
         "planUsd": 16.219406829163514,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6-luna-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -1354,7 +1354,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 5,
-        "plan": 9
+        "plan": null
       },
       "rankWithinWorkload": {
         "api": null,
@@ -1363,7 +1363,7 @@
       "rankNote": null,
       "overall": {
         "api": 56.30434499621512,
-        "plan": 50.91187640991689
+        "plan": null
       },
       "quality": 67.88250187988919,
       "qualityRank": 2,
@@ -1383,7 +1383,7 @@
       },
       "costDims": {
         "api": 21.56987434519293,
-        "plan": 0.0
+        "plan": null
       },
       "raw": {
         "frontierCode": 0.444105303030303,
@@ -1407,16 +1407,13 @@
       },
       "cost": {
         "apiUsd": 6728.022472739971,
-        "planUsd": 6728.022472739971,
-        "fallback": "api",
+        "planUsd": null,
+        "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
         "route": null,
         "subset": false,
         "partialComponents": [],
         "workload": "2774ca1a24867d8c",
-        "planFlags": [
-          "API-cost fallback: no admitted Plan route",
-          "cross-estimand ordering not identified"
-        ]
+        "planFlags": []
       },
       "grade": "measured",
       "pareto": {
@@ -1436,23 +1433,16 @@
           "top3": 0.0,
           "frontier": 0.0
         },
-        "plan": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 1.0
-        }
+        "plan": null
       },
       "flags": [],
-      "tier": "Expensive",
+      "tier": null,
       "band": {
         "api": [
           4,
           5
         ],
-        "plan": [
-          9,
-          10
-        ]
+        "plan": null
       },
       "bandExcludesTransfer": false
     },
@@ -1476,7 +1466,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 7,
-        "plan": 10
+        "plan": null
       },
       "rankWithinWorkload": {
         "api": null,
@@ -1485,7 +1475,7 @@
       "rankNote": null,
       "overall": {
         "api": 52.831188680170435,
-        "plan": 48.679336311954984
+        "plan": null
       },
       "quality": 64.90578174927332,
       "qualityRank": 3,
@@ -1505,7 +1495,7 @@
       },
       "costDims": {
         "api": 16.607409472861807,
-        "plan": 0.0
+        "plan": null
       },
       "raw": {
         "frontierCode": 0.405606060606061,
@@ -1529,16 +1519,13 @@
       },
       "cost": {
         "apiUsd": 8856.381725810556,
-        "planUsd": 8856.381725810556,
-        "fallback": "api",
+        "planUsd": null,
+        "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
         "route": null,
         "subset": false,
         "partialComponents": [],
         "workload": "2774ca1a24867d8c",
-        "planFlags": [
-          "API-cost fallback: no admitted Plan route",
-          "cross-estimand ordering not identified"
-        ]
+        "planFlags": []
       },
       "grade": "measured",
       "pareto": {
@@ -1558,23 +1545,16 @@
           "top3": 0.0,
           "frontier": 0.0
         },
-        "plan": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 0.0
-        }
+        "plan": null
       },
       "flags": [],
-      "tier": "Expensive",
+      "tier": null,
       "band": {
         "api": [
           6,
           8
         ],
-        "plan": [
-          9,
-          10
-        ]
+        "plan": null
       },
       "bandExcludesTransfer": false
     },
@@ -1661,7 +1641,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -1772,7 +1752,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -1883,7 +1863,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -1994,7 +1974,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -2105,7 +2085,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -2216,7 +2196,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -2327,7 +2307,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -2438,7 +2418,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -2549,7 +2529,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -2660,7 +2640,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -2771,7 +2751,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -2882,7 +2862,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -2993,7 +2973,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -3104,7 +3084,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -3215,7 +3195,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -3326,7 +3306,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -3437,7 +3417,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -3548,7 +3528,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -3659,7 +3639,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -3770,7 +3750,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -3881,7 +3861,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -3992,7 +3972,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -4103,7 +4083,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -4214,7 +4194,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -4325,7 +4305,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -4436,7 +4416,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -4547,7 +4527,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -4658,7 +4638,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -4769,7 +4749,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -4880,7 +4860,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -4991,7 +4971,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -5102,7 +5082,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -5213,7 +5193,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -5324,7 +5304,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -5435,7 +5415,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -5539,7 +5519,7 @@
       "cost": {
         "apiUsd": 1179.8095838206784,
         "planUsd": 109.52558334763074,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.2-sol-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -5678,7 +5658,7 @@
       "cost": {
         "apiUsd": 1435.8027861947912,
         "planUsd": 133.29026979156993,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt61sol-semianalysis",
           "planLabel": "ChatGPT Pro 500 $500 · GPT-6.1 Sol",
@@ -5820,7 +5800,7 @@
       "cost": {
         "apiUsd": 1181.2006319706009,
         "planUsd": 109.65471889812484,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.1-terra-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -5959,7 +5939,7 @@
       "cost": {
         "apiUsd": 11109.815873733918,
         "planUsd": 188.62166169327534,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-pro-opus55-semianalysis",
           "planLabel": "Claude Pro $20 · Opus 5.5",
@@ -6100,7 +6080,7 @@
       "cost": {
         "apiUsd": 10314.721013086955,
         "planUsd": 175.1225978452794,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "claude-pro-claude-sonnet-5-5-common-opus55-assumption",
           "planLabel": "Claude Pro $20 · common Claude assumption",
@@ -6238,7 +6218,7 @@
       "cost": {
         "apiUsd": 4703.387123478778,
         "planUsd": 436.6308135424042,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6.2-astra-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -6377,7 +6357,7 @@
       "cost": {
         "apiUsd": 7223.31220571871,
         "planUsd": 498.67533349801244,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro200-gpt6astra-semianalysis",
           "planLabel": "ChatGPT Pro 200 $200 · GPT-6 Astra",
@@ -6518,7 +6498,7 @@
       "cost": {
         "apiUsd": 174.71545036374937,
         "planUsd": 16.219406829163514,
-        "fallback": null,
+        "notRanked": null,
         "route": {
           "id": "chatgpt-pro500-gpt-6-luna-common-gpt-assumption",
           "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
@@ -6585,7 +6565,7 @@
     },
     {
       "slug": "gemini-4-neon",
-      "name": "Gemini 4 Neon (xhigh) · API-cost fallback",
+      "name": "Gemini 4 Neon (xhigh)",
       "shortName": "Gem 4 Neon (xhigh)",
       "developer": "Google DeepMind",
       "aaUrl": "https://artificialanalysis.ai/models/gemini-4-neon",
@@ -6603,7 +6583,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 5,
-        "plan": 9
+        "plan": null
       },
       "rankWithinWorkload": {
         "api": null,
@@ -6612,7 +6592,7 @@
       "rankNote": null,
       "overall": {
         "api": 56.30434499621512,
-        "plan": 50.91187640991689
+        "plan": null
       },
       "quality": 67.88250187988919,
       "qualityRank": 2,
@@ -6632,7 +6612,7 @@
       },
       "costDims": {
         "api": 21.56987434519293,
-        "plan": 0.0
+        "plan": null
       },
       "raw": {
         "frontierCode": 0.444105303030303,
@@ -6656,16 +6636,13 @@
       },
       "cost": {
         "apiUsd": 6728.022472739971,
-        "planUsd": 6728.022472739971,
-        "fallback": "api",
+        "planUsd": null,
+        "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
         "route": null,
         "subset": false,
         "partialComponents": [],
         "workload": "2774ca1a24867d8c",
-        "planFlags": [
-          "API-cost fallback: no admitted Plan route",
-          "cross-estimand ordering not identified"
-        ]
+        "planFlags": []
       },
       "grade": "measured",
       "pareto": {
@@ -6685,36 +6662,22 @@
           "top3": 0.0,
           "frontier": 0.0
         },
-        "plan": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 1.0
-        }
+        "plan": null
       },
       "flags": [],
-      "tier": "Expensive",
+      "tier": null,
       "band": {
         "api": [
           4,
           5
         ],
-        "plan": [
-          9,
-          10
-        ]
+        "plan": null
       },
-      "bandExcludesTransfer": false,
-      "key": "gemini-4-neon--api",
-      "planRow": {
-        "plan": null,
-        "routeId": null,
-        "multiple": null,
-        "representative": true
-      }
+      "bandExcludesTransfer": false
     },
     {
       "slug": "gemini-4-carbon",
-      "name": "Gemini 4 Carbon · API-cost fallback",
+      "name": "Gemini 4 Carbon",
       "shortName": "Gem 4 Carbon",
       "developer": "Google DeepMind",
       "aaUrl": "https://artificialanalysis.ai/models/gemini-4-carbon",
@@ -6732,7 +6695,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 7,
-        "plan": 10
+        "plan": null
       },
       "rankWithinWorkload": {
         "api": null,
@@ -6741,7 +6704,7 @@
       "rankNote": null,
       "overall": {
         "api": 52.831188680170435,
-        "plan": 48.679336311954984
+        "plan": null
       },
       "quality": 64.90578174927332,
       "qualityRank": 3,
@@ -6761,7 +6724,7 @@
       },
       "costDims": {
         "api": 16.607409472861807,
-        "plan": 0.0
+        "plan": null
       },
       "raw": {
         "frontierCode": 0.405606060606061,
@@ -6785,16 +6748,13 @@
       },
       "cost": {
         "apiUsd": 8856.381725810556,
-        "planUsd": 8856.381725810556,
-        "fallback": "api",
+        "planUsd": null,
+        "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
         "route": null,
         "subset": false,
         "partialComponents": [],
         "workload": "2774ca1a24867d8c",
-        "planFlags": [
-          "API-cost fallback: no admitted Plan route",
-          "cross-estimand ordering not identified"
-        ]
+        "planFlags": []
       },
       "grade": "measured",
       "pareto": {
@@ -6814,32 +6774,18 @@
           "top3": 0.0,
           "frontier": 0.0
         },
-        "plan": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 0.0
-        }
+        "plan": null
       },
       "flags": [],
-      "tier": "Expensive",
+      "tier": null,
       "band": {
         "api": [
           6,
           8
         ],
-        "plan": [
-          9,
-          10
-        ]
+        "plan": null
       },
-      "bandExcludesTransfer": false,
-      "key": "gemini-4-carbon--api",
-      "planRow": {
-        "plan": null,
-        "routeId": null,
-        "multiple": null,
-        "representative": true
-      }
+      "bandExcludesTransfer": false
     },
     {
       "slug": "claude-fable-5-2-high",
@@ -6924,7 +6870,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -7035,7 +6981,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -7146,7 +7092,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -7257,7 +7203,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -7368,7 +7314,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -7479,7 +7425,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -7590,7 +7536,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -7701,7 +7647,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -7812,7 +7758,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -7923,7 +7869,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -8034,7 +7980,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -8145,7 +8091,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -8256,7 +8202,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -8367,7 +8313,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -8478,7 +8424,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -8589,7 +8535,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -8700,7 +8646,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -8811,7 +8757,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -8922,7 +8868,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -9033,7 +8979,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -9144,7 +9090,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -9255,7 +9201,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -9366,7 +9312,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -9477,7 +9423,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -9588,7 +9534,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -9699,7 +9645,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -9810,7 +9756,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -9921,7 +9867,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -10032,7 +9978,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -10143,7 +10089,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -10254,7 +10200,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -10365,7 +10311,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -10476,7 +10422,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -10587,7 +10533,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -10698,7 +10644,7 @@
       "cost": {
         "apiUsd": null,
         "planUsd": null,
-        "fallback": null,
+        "notRanked": null,
         "route": null,
         "subset": null,
         "partialComponents": [],
@@ -10767,10 +10713,10 @@
         "unit": "quality"
       },
       "budget": {
-        "slug": "gpt-6-1-sol",
+        "slug": "gpt-6-1-terra",
         "label": "Best on a budget",
-        "reason": "GPT-6.1 Sol (max) scores best overall (65.4) among the cheapest third, at $133.29 per basket run.",
-        "score": 65.40648690650818,
+        "reason": "GPT-6.1 Terra (max) scores best overall (64.7) among the cheapest third, at $109.65 per basket run.",
+        "score": 64.68812066472715,
         "unit": "overall"
       }
     }

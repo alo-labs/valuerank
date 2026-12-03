@@ -47,7 +47,7 @@ from valuerank.clock import utcnow
 from valuerank.paths import DATA, ROOT
 from valuerank.plan_costs import COST_WEIGHT_PCT
 
-METHODOLOGY_VERSION = "3.5.0"
+METHODOLOGY_VERSION = "3.6.0"
 BASKET_VERSION = "SDLC basket v1"
 BETA = COST_WEIGHT_PCT / 100.0
 BASES = ("api", "plan")
@@ -772,9 +772,10 @@ def check_o71_coverage(policy: dict, configurations: list[dict], listed_plans) -
     return coverage
 
 
-def check_o222_fallbacks(policy: dict, configurations: list[dict], routes: list[dict], listed_plans) -> list[tuple]:
-    """O222 (2026-12-02): a cohort configuration with no route record goes to the API-cost fallback, and from O222_FROM on
-    every such model's cell on each of its seller's listed plans must be named by a four-stage search. Returns the cells."""
+def check_o222_unrouted(policy: dict, configurations: list[dict], routes: list[dict], listed_plans) -> list[tuple]:
+    """O222 (2026-12-02), as amended by O224: a cohort configuration with no route record is not ranked on the Plan basis,
+    and from O222_FROM on every such model's cell on each of its seller's listed plans must be named by a four-stage
+    search. Returns the cells."""
 
     if not any((entry.get("searchedOn") or "") >= O222_FROM for entry in policy.get("searchLog") or []):
         return []
@@ -794,7 +795,7 @@ def check_o222_fallbacks(policy: dict, configurations: list[dict], routes: list[
                        and plan in (entry.get("plans") or plans) for entry in entries):
                 uncovered.append((model, plan))
     if uncovered:
-        raise ValueError("these API-cost fallback cells have no four-stage search (O222): " + "; ".join(f"{model} on {plan}" for model, plan in uncovered))
+        raise ValueError("these cells of configurations left out of the Plan ranking for lack of a route have no four-stage search (O222, O224): " + "; ".join(f"{model} on {plan}" for model, plan in uncovered))
     return cells
 
 
@@ -1005,7 +1006,7 @@ def assemble(configurations: list[dict], documents: dict, *, release_day: date, 
     research_coverage = None
     if any((entry.get("searchedOn") or "") >= O71_FROM for entry in policy.get("searchLog") or []):
         research_coverage = check_o71_coverage(policy, configurations, (documents.get("planReports") or {}).get("listedPlans") or {})
-    check_o222_fallbacks(policy, configurations, documents["planRoutes"]["routes"], (documents.get("planReports") or {}).get("listedPlans") or {})
+    check_o222_unrouted(policy, configurations, documents["planRoutes"]["routes"], (documents.get("planReports") or {}).get("listedPlans") or {})
     # O81: the build decides every O71 cell's admission from the report table, and refuses an unsupported report route.
     # O87: cells are keyed by the model (the configuration's AA family), so reports at any effort pool.
     families = {item["id"]: configuration_family(item) for item in configurations}
@@ -1209,9 +1210,8 @@ def workload_catalog(assembled: dict) -> dict:
 PLAN_ROW_RULE = ("O219 (amending O48): the Plan basis ranks each configuration once, on its most favorable plan: of the plans on which "
                  "it has an eligible (non-diagnostic) route, each plan's route chosen by the official comparator among that plan's "
                  "candidates (E85, E88), the plan whose route gives the lowest Plan cost (a tie keeps the comparator's choice, then the "
-                 "plan name); its other plans are disclosed as alternatives, never ranked; a configuration with no eligible route keeps "
-                 "one API-cost fallback row (O13)")
-API_FALLBACK_PLAN = "api"
+                 "plan name); its other plans are disclosed as alternatives, never ranked; a configuration with no eligible route has "
+                 "no Plan row and is listed as not ranked on the Plan basis (O224, amending O13 and O219)")
 
 
 def plan_slug(plan: str) -> str:
@@ -1227,9 +1227,11 @@ def plan_variants(assembled: dict) -> dict:
     for row in assembled["rows"]:
         selection = row["routeSelection"]
         plan = selection.get("plan")
+        if selection["selected"] is None:
+            continue  # O224: no eligible route, no Plan row (never an API-cost fallback)
         rows.append({
             **row,
-            "id": f"{row['id']}@{plan_slug(plan) if plan else API_FALLBACK_PLAN}",
+            "id": f"{row['id']}@{plan_slug(plan)}",
             "configurationId": row["id"],
             "planName": plan,
             "plan": plan_routes.plan_cost(row["cost"]["costUsd"], selection["selected"]),
@@ -1240,7 +1242,7 @@ def plan_variants(assembled: dict) -> dict:
 
 def basis_cost_on(row: dict, workload_components: list[str], basis: str) -> float | None:
     """E152: a row's cost on a workload, typed by basis: the API sum A, or P = A / m with the row's selected
-    displayed multiple m (an API-fallback row's Plan cost is A, as on the primary workload)."""
+    displayed multiple m (a configuration without a selected route has no Plan cost, O224)."""
 
     return restricted_cost(row["components"], workload_components) if basis == "api" else _plan_cost_on(row, workload_components)
 
@@ -1250,7 +1252,7 @@ def _plan_cost_on(row: dict, workload_components: list[str]) -> float | None:
     if cost is None:
         return None
     selected = row["routeSelection"]["selected"]
-    return cost if selected is None else cost / plan_routes.comparison_multiple(selected["route"])
+    return None if selected is None else cost / plan_routes.comparison_multiple(selected["route"])
 
 
 # --------------------------------------------------------------------------
@@ -1652,9 +1654,9 @@ def bar_levels(assembled: dict) -> tuple[list[str], list[dict]]:
 # E160: the registered rule that selects each workload's anchor references (separate from workload admission).
 ANCHOR_POLICY = {
     "policyId": "complete-evidence-panel",
-    "version": 8,  # a8: re-frozen for O222 (GPT-6.2 Sol and Astra gain their O45 ChatGPT routes, so their Plan rows leave the API-cost fallback); a7: re-frozen for O221 (Code Migration leaves the max-effort ranking, whose ranked population grows); a6: re-frozen for O220 (GDPval-AA and AA-LCR leave every ranking, so the ranked populations grow); a5: re-frozen for O219 (the Plan anchors over one row per configuration, on its most favorable plan); a4: O170's 0-100 Bug Hunt scale
+    "version": 9,  # a9: re-frozen for O224 (no API-cost fallback: a configuration without an eligible Plan route has no Plan row; the Plan rule text changes, its reference population does not); a8: re-frozen for O222 (GPT-6.2 Sol and Astra gain their O45 ChatGPT routes, so their Plan rows leave the API-cost fallback); a7: re-frozen for O221 (Code Migration leaves the max-effort ranking, whose ranked population grows); a6: re-frozen for O220 (GDPval-AA and AA-LCR leave every ranking, so the ranked populations grow); a5: re-frozen for O219 (the Plan anchors over one row per configuration, on its most favorable plan); a4: O170's 0-100 Bug Hunt scale
     "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
-    "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions and API-cost fallbacks are scored on these anchors and flagged, and are outside the Plan clip gate",
+    "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions are scored on these anchors and flagged, and are outside the Plan clip gate; a configuration without an eligible route has no Plan row (O224)",
     "minimumReferences": 2,
     "belowMinimum": "anchors unavailable: configurations on that workload get no cost score (the main workload must meet the minimum)",
     "lifetime": "reference IDs and costs are frozen; a population or rule change is a new anchor version with an old/new bridge, and evidence lost after freezing never rebuilds an anchor",
@@ -1664,9 +1666,9 @@ MIN_ANCHOR_REFERENCES = 2
 
 def plan_measured(row: dict) -> bool:
     """O157: a plan row whose displayed Plan cost is measured (a controlled measurement or concordant reports), not an
-    owner assumption or an API-cost fallback."""
+    owner assumption; a configuration without an eligible route has no Plan row (O224)."""
 
-    return not row["plan"]["fallback"] and row["plan"]["grade"] in {"controlled", "reports"}
+    return not row["plan"].get("notRanked") and row["plan"].get("grade") in {"controlled", "reports"}
 
 
 def anchor_eligibility(assembled: dict, components: list[str]) -> list[dict]:
@@ -2448,13 +2450,13 @@ def route_alternatives(row: dict, anchors: dict | None) -> dict:
             "comparisonWithSelected": ALTERNATIVE_IDENTIFIED if candidate["identification"] in plan_routes.IDENTIFIED else ALTERNATIVE_ARITHMETIC,
         })
     # E179: the comparator's pick with the selected pair removed shows what choosing the largest observed multiple gained.
-    fallback = plan_routes.route_selection([item for item in row["routeCandidates"] if item is not selected])["selected"] if selected else None
+    runner_up = plan_routes.route_selection([item for item in row["routeCandidates"] if item is not selected])["selected"] if selected else None
     by_route = {item["routeId"]: item for item in table}
     return {
         "pairs": table,
         "admissiblePairs": len(table),
         "unidentifiedPairs": sum(1 for item in table if item["identification"] not in plan_routes.IDENTIFIED),
-        "leaveSelectedOut": None if fallback is None else {key: by_route[fallback["route"]["id"]][key] for key in ("routeId", "displayedMultiple", "displayedPlanValue")},
+        "leaveSelectedOut": None if runner_up is None else {key: by_route[runner_up["route"]["id"]][key] for key in ("routeId", "displayedMultiple", "displayedPlanValue")},
     }
 
 
@@ -3023,7 +3025,7 @@ def score(assembled: dict, frozen: dict) -> dict:
         basis_rows, scores_of = (rows, per_row) if basis == "api" else (plan_rows, per_plan)
         clip = []
         for workload in frozen["workloads"]:
-            # O157: assumed and fallback plan rows are scored and flagged but outside the Plan clip-gate population.
+            # O157: assumed plan rows are scored and flagged but outside the Plan clip-gate population.
             members = [row for row in basis_rows if row["cost"]["workload"] == workload]
             costs = {row["id"]: _basis_cost(row, basis) for row in members if basis == "api" or plan_measured(row)}
             anchors = frozen["workloads"][workload]["anchors"][basis]
@@ -3218,7 +3220,7 @@ MEASURED_VIEW_SPEC = {
     "admission": "measurement candidates of grade controlled (exact effort, or the same model at another effort, O90) or concordant reports (no owner assumption of any kind, no diagnostics)",
     "selection": "the official selector (E111, E88, E85, then the most favorable plan, O219) rerun among the admitted candidates",
     "anchors": "the official Plan anchor object of the row's workload",
-    "panel": "rows with an admitted measured candidate; others listed as 'no measured route' (no API fallback)",
+    "panel": "rows with an admitted measured candidate; others listed as 'no measured route' (O224: no API-cost row)",
 }
 
 
@@ -3263,12 +3265,13 @@ MEASURED_CALIBRATION_RULE = (
 
 
 def _plan_evidence(row: dict | None) -> str:
-    """How a row's displayed Plan cost is supported: measured route, an owner assumption (by kind) or API-cost fallback."""
+    """How a row's displayed Plan cost is supported: measured route or an owner assumption (by kind); a configuration
+    without an eligible route is not ranked on the Plan basis (O224)."""
 
     if row is None:
         return "not in the current table"
-    if row["plan"]["fallback"]:
-        return "API-cost fallback"
+    if row["plan"].get("notRanked"):
+        return "not ranked (no eligible Plan route)"
     if row["plan"]["grade"] == "assumption":
         return plan_routes.OWNER_ASSUMPTIONS[row["plan"].get("assumptionKind") or "transfer"][0]
     # I75 L3: an O88 route is a controlled measurement of the same model at another effort, named as such.
@@ -3292,7 +3295,7 @@ def _reversals(baseline: dict, branch: dict) -> list[list[str]]:
 def _measured_calibration(rows: list[dict], frozen: dict, entries: dict, plan_rows: list[dict] = ()) -> dict:
     """E164: the measured-only rows rescored on anchors built from measured evidence alone.
 
-    The official Plan anchors include owner assumptions of every kind and API-cost fallbacks (E160), so an
+    The official Plan anchors include owner assumptions of every kind (E160, O157), so an
     assumption can move measured-only ranks through the exchange rate even though no assumed route
     is in the view. Holding rows, routes, costs and quality fixed, this reports what calibration alone does.
     """
@@ -3504,7 +3507,7 @@ def workday_status(selected: dict | None) -> dict:
 
 
 # E166: what the selected measurement's API-priced amount measures, so a displayed amount never reads as capacity it
-# does not establish. API-fallback rows publish no Plan amount.
+# does not establish. A configuration without an eligible route has no Plan row and no Plan amount (O224).
 AMOUNT_KINDS = {
     "transfer": "assumed API-equivalent consumption (owner-named transfer)",
     "identified": "identified target-workload capacity",
@@ -3737,7 +3740,7 @@ def _plan_row_json(row: dict, scores: dict, rank: int | None) -> dict:
         "id": row["id"], "configurationId": row["configurationId"], "name": row["name"], "plan": row["planName"],
         "representative": row["representative"], "routeId": selected["route"]["id"] if selected else None,
         "planLabel": selected["route"].get("planLabel") if selected else None, "grade": row["plan"].get("grade"),
-        "assumptionKind": row["plan"].get("assumptionKind"), "multiple": row["plan"].get("multiple"), "fallback": row["plan"].get("fallback"), "flags": row["plan"].get("flags", []),
+        "assumptionKind": row["plan"].get("assumptionKind"), "multiple": row["plan"].get("multiple"), "flags": row["plan"].get("flags", []),
         "selectionReason": row["routeSelection"]["reason"], "quality": row["summary"].displayed, **scores, "rank": rank,
     }
 
@@ -4074,7 +4077,7 @@ def transfers_on(stratum: str) -> bool:
 
 
 def transfer_dependent(row: dict) -> bool:
-    """A row whose selected Plan route is an owner assumption of any kind (API-fallback rows carry no grade)."""
+    """A row whose selected Plan route is an owner assumption of any kind (a configuration without an eligible route has no grade and no Plan row, O224)."""
 
     return row["plan"].get("grade") == "assumption"
 

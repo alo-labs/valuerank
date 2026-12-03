@@ -26,7 +26,7 @@ test('serializeState writes only changed keys with a leading ? and comma lists',
 test('state round-trips through serialize and parse', () => {
   const state = {
     basis: 'api', w: 40.5, sort: 'overall', dir: 'desc', cols: ['rank', 'cost'],
-    provider: ['Anthropic'], grade: ['measured', 'claim'], route: 'fallback', cov: 75.5,
+    provider: ['Anthropic'], grade: ['measured', 'claim'], route: 'unranked', cov: 75.5,
     q: 'claude opus', compare: ['a', 'b', 'c'], chart: 'pareto',
   };
   assert.deepEqual(parseState(serializeState(state, defaults), defaults), state);

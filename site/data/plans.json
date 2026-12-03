@@ -898,15 +898,15 @@
     },
     "openCodeGoApplication": "Owner decisions O198 and O199 (2026-11-11), an explicit exception to the end-user numerator rule: OpenCode's published monthly dollar limit per model on the single-member Go plan ($10 a month) is the plan's actual limit, a hard cap on usage metered at OpenCode's listed token prices, so each cohort model it lists takes limit / fee as its Value Multiple at full use of the limit, labelled a published dollar limit (the plan's terms, not a measurement and not a ceiling), and needs no staged end-user-report search. Go Plus and Go Teams are not Plan-basis plans. Evidence: research/2026-11-11-opencode-go/ (page archived with its SHA-256). Owner decision O203 (2026-11-14): the page was read on 2026-11-11 and read again on 2026-11-12 with identical tables, both after the 2026-11-01 release cutoff, and the routes are admitted at this release on that reading; the plan's terms at the cutoff itself were not observed. The page was read again on 2026-11-26T03:10:58Z (SHA-256 40c238db6cfc8ae3dcb3ecef1c309af1e1a376bebd2ca12cf7b85228a971379c, research/2026-11-26-plan-allowances/opencode-go/): no cohort model's monthly dollar limit or fee changed and none was added or removed. The page was read again on 2026-11-26T03:10:58Z (SHA-256 40c238db6cfc8ae3dcb3ecef1c309af1e1a376bebd2ca12cf7b85228a971379c, research/2026-11-26-plan-allowances/opencode-go/): no cohort model's monthly dollar limit or fee changed and none was added or removed. The page was read again on 2026-11-26T03:10:58Z (SHA-256 40c238db6cfc8ae3dcb3ecef1c309af1e1a376bebd2ca12cf7b85228a971379c, research/2026-11-26-plan-allowances/opencode-go/): no cohort model's monthly dollar limit or fee changed and none was added or removed. The page was read again on 2026-11-26T03:10:58Z (SHA-256 40c238db6cfc8ae3dcb3ecef1c309af1e1a376bebd2ca12cf7b85228a971379c, research/2026-11-26-plan-allowances/opencode-go/): no cohort model's monthly dollar limit or fee changed and none was added or removed.",
     "mimoApplication": "Owner decision O46 (2026-10-23), an explicit exception to the end-user numerator rule: each MiMo-V2.6 model takes, per Token Plan tier, the quota-implied ceiling (the tier's monthly credits valued at Xiaomi's pay-as-you-go rate for that model, divided by the list fee), labelled provider-derived. It replaces the 2026-10-08 provisional 1.5x assumption. End-user measurements for the exact model and tier replace the ceiling once they meet the admission rule of any other provider's route (O11); one report alone does not (owner decision O62).",
-    "unsupportedModels": "Use API fallback; do not transfer evidence across model versions or variants except for the explicit common GPT, Claude and MiMo assumptions; across thinking effort, plan-allowance evidence for a model serves its other efforts (O87 for user reports, O88 for SemiAnalysis measurements, labelled and counted as measured evidence under O90).",
+    "unsupportedModels": "Not ranked on the Plan basis (owner decision O224): a configuration with no admitted plan route has no Plan cost, rank or value and stays ranked on the API basis; do not transfer evidence across model versions or variants except for the explicit common GPT, Claude and MiMo assumptions; across thinking effort, plan-allowance evidence for a model serves its other efforts (O87 for user reports, O88 for SemiAnalysis measurements, labelled and counted as measured evidence under O90).",
     "claudeApplication": "User authorizes (2026-10-18, Option 2) applying Opus 5.5's measured SemiAnalysis Claude plan multiples to every other Claude model. Opus 5.5 keeps its exact measured routes; the shared routes are labelled user assumptions, carry the recorded caution that allowances are model-specific (Fable 5.1 measured 12.4-12.7x on the same plans), and are superseded by any exact measurement for the listed model. Claude Fable 5.1 (retained 2026-10-21, owner decision O31) has exact SemiAnalysis measurements on Max 5x (12.73x) and Max 20x (12.425x), which replace the shared routes for it; it has no Pro route, because the source records Fable as unavailable on Pro, so there is no Pro allowance to measure or assume. Owner decision O33 (2026-10-21) ranks Claude Haiku 5.5 (max, high, medium, low) and Claude Sonnet 5.5 (xhigh, high, medium, low) as their own rows; as other Claude models in the roster they take the shared assumption routes. Owner decision O88 (2026-10-28): Opus 5.5's other efforts (xhigh, high, medium) take its figure as a same-model measurement from another effort (measured evidence under O90), not as the shared assumption; the multiple is the same."
   },
   "identificationYield": {
-    "rows": 10,
+    "rows": 8,
     "pointIdentified": 0,
     "setIdentified": 0,
-    "unidentified": 10,
-    "configurations": 10,
+    "unidentified": 8,
+    "configurations": 8,
     "configurationBalancedYield": 0.0,
     "exploratory": true
   },
@@ -4543,7 +4543,7 @@
       },
       "apiUsd": 11109.815873733918,
       "planUsd": 188.62166169327534,
-      "fallback": null,
+      "notRanked": null,
       "routeId": "claude-pro-opus55-semianalysis",
       "flags": [
         "workload-unmatched",
@@ -4570,7 +4570,7 @@
       },
       "apiUsd": 10314.721013086955,
       "planUsd": 175.1225978452794,
-      "fallback": null,
+      "notRanked": null,
       "routeId": "claude-pro-claude-sonnet-5-5-common-opus55-assumption",
       "flags": [
         "workload-unmatched",
@@ -4587,16 +4587,13 @@
       "name": "Gemini 4 Carbon",
       "rank": {
         "api": 7,
-        "plan": 10
+        "plan": null
       },
       "apiUsd": 8856.381725810556,
-      "planUsd": 8856.381725810556,
-      "fallback": "api",
+      "planUsd": null,
+      "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
       "routeId": null,
-      "flags": [
-        "API-cost fallback: no admitted Plan route",
-        "cross-estimand ordering not identified"
-      ],
+      "flags": [],
       "measuredOnly": {
         "status": "no measured route"
       }
@@ -4606,16 +4603,13 @@
       "name": "Gemini 4 Neon (xhigh)",
       "rank": {
         "api": 5,
-        "plan": 9
+        "plan": null
       },
       "apiUsd": 6728.022472739971,
-      "planUsd": 6728.022472739971,
-      "fallback": "api",
+      "planUsd": null,
+      "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
       "routeId": null,
-      "flags": [
-        "API-cost fallback: no admitted Plan route",
-        "cross-estimand ordering not identified"
-      ],
+      "flags": [],
       "measuredOnly": {
         "status": "no measured route"
       }
@@ -4629,7 +4623,7 @@
       },
       "apiUsd": 1435.8027861947912,
       "planUsd": 133.29026979156993,
-      "fallback": null,
+      "notRanked": null,
       "routeId": "chatgpt-pro500-gpt61sol-semianalysis",
       "flags": [
         "workload-unmatched",
@@ -4657,7 +4651,7 @@
       },
       "apiUsd": 1181.2006319706009,
       "planUsd": 109.65471889812484,
-      "fallback": null,
+      "notRanked": null,
       "routeId": "chatgpt-pro500-gpt-6.1-terra-common-gpt-assumption",
       "flags": [
         "workload-unmatched",
@@ -4679,7 +4673,7 @@
       },
       "apiUsd": 4703.387123478778,
       "planUsd": 436.6308135424042,
-      "fallback": null,
+      "notRanked": null,
       "routeId": "chatgpt-pro500-gpt-6.2-astra-common-gpt-assumption",
       "flags": [
         "workload-unmatched",
@@ -4701,7 +4695,7 @@
       },
       "apiUsd": 1179.8095838206784,
       "planUsd": 109.52558334763074,
-      "fallback": null,
+      "notRanked": null,
       "routeId": "chatgpt-pro500-gpt-6.2-sol-common-gpt-assumption",
       "flags": [
         "workload-unmatched",
@@ -4723,7 +4717,7 @@
       },
       "apiUsd": 7223.31220571871,
       "planUsd": 498.67533349801244,
-      "fallback": null,
+      "notRanked": null,
       "routeId": "chatgpt-pro200-gpt6astra-semianalysis",
       "flags": [
         "workload-unmatched",
@@ -4750,7 +4744,7 @@
       },
       "apiUsd": 174.71545036374937,
       "planUsd": 16.219406829163514,
-      "fallback": null,
+      "notRanked": null,
       "routeId": "chatgpt-pro500-gpt-6-luna-common-gpt-assumption",
       "flags": [
         "workload-unmatched",

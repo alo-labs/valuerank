@@ -64,8 +64,10 @@ def test_models_index_lists_every_roster_model_ranked_first(bundle, tmp_path):
     assert {"slug", "name", "developer", "rank", "overall", "grade", "rankingEligible", "coveragePct"} <= set(models[0])
     ranked = [m for m in models if m["rank"]["plan"] is not None]
     plan_ranks = [m["rank"]["plan"] for m in ranked]
-    assert plan_ranks == sorted(plan_ranks) and plan_ranks[0] == 1 and len(ranked) == 10
-    assert models[:10] == ranked and all(m["rank"]["plan"] is None for m in models[10:])
+    assert plan_ranks == sorted(plan_ranks) and plan_ranks[0] == 1 and len(ranked) == 8
+    # O224: the two Gemini families are ranked on the API basis only and follow the Plan-ranked rows.
+    assert models[:8] == ranked and all(m["rank"]["plan"] is None for m in models[8:])
+    assert [m["slug"] for m in models[8:10]] == ["gemini-4-neon", "gemini-4-carbon"] and all(m["rank"]["api"] for m in models[8:10])
     # O51: every configuration with the max-effort ranking's full set has a cost and a rank there.
     assert [m["slug"] for m in models[10:] if m["rankingEligible"]] == []
     assert page["rankedCount"] == 10 and page["unrankedCount"] == 35
@@ -82,7 +84,8 @@ def test_models_index_lists_every_roster_model_ranked_first(bundle, tmp_path):
     luna["planScore"].update({"rank": None, "rankWithinWorkload": 1})
     (copy / "scores.json").write_text(json.dumps(scores))
     moved = viewmodel.models_page(viewmodel.build_bundle(copy))["models"]
-    assert [m["rank"]["plan"] is not None for m in moved[:10]] == [True] * 9 + [False] and moved[9]["slug"] == "gpt-6-luna"
+    # O184 then O224: the 7 Plan-ranked rows, GPT-6 Luna (max) with its own-workload rank, then the two API-only Gemini rows.
+    assert [m["rank"]["plan"] is not None for m in moved[:10]] == [True] * 7 + [False] * 3 and moved[7]["slug"] == "gpt-6-luna"
 
 
 def test_index_models_carry_the_coverage_object(bundle):

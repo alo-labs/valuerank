@@ -37,7 +37,7 @@ def test_public_models_carry_basket_run_plan_costs(repo_copy, tmp_path):
     # O92: Sol's Pro 500 measurement is kept (flagged) until two user reports for Pro 500 replace it.
     assert sol["planUsd"] == pytest.approx(rows["gpt-6.1-sol"]["api"]["costUsd"] / 10.772)
     assert opus["planUsd"] > sol["planUsd"]
-    assert sol["fallback"] is None and sol["route"]["id"] == "chatgpt-pro500-gpt61sol-semianalysis"  # O45: Sol keeps its own figure
+    assert sol["notRanked"] is None and sol["route"]["id"] == "chatgpt-pro500-gpt61sol-semianalysis"  # O45: Sol keeps its own figure
 
 
 def test_readme_prices_each_configuration_per_basket_run_on_both_bases(repo_copy, pinned_clock):

@@ -101,7 +101,7 @@ def test_scenario_view_reads_the_s1_core_stream_only_when_current():
     assert view["api"] == {"a": {"top1": 0.5, "top3": 1.0, "frontier": 0.25}} and view["plan"] == view["api"]
 
 
-def _model(slug, name, api, plan, quality_rank, cost_api, cost_plan, fallback=None):
+def _model(slug, name, api, plan, quality_rank, cost_api, cost_plan):
     return {
         "slug": slug,
         "name": name,
@@ -110,7 +110,7 @@ def _model(slug, name, api, plan, quality_rank, cost_api, cost_plan, fallback=No
         "quality": 70.0,
         "qualityRank": quality_rank,
         "costDims": {"api": cost_api, "plan": cost_plan},
-        "cost": {"apiUsd": 1081.5, "planUsd": 101.5, "fallback": fallback, "subset": False},
+        "cost": {"apiUsd": 1081.5, "planUsd": 101.5, "notRanked": None, "subset": False},
     }
 
 
@@ -127,7 +127,7 @@ def _slugs(result):
 def test_picks_show_the_leader_the_other_basis_leader_and_a_budget_model():
     models = [
         _model("big", "Big", 1, 3, 1, 0.0, 10.0),
-        _model("mid", "Mid", 2, 1, 2, 50.0, 20.0, fallback="api"),
+        _model("mid", "Mid", 2, 1, 2, 50.0, 20.0),
         _model("cheap", "Cheap", 3, 2, 3, 100.0, 90.0),
         _model("dead", "Dead", None, None, None, None, None),
     ]
@@ -139,8 +139,9 @@ def test_picks_show_the_leader_the_other_basis_leader_and_a_budget_model():
     plan = picks.build_picks(models, "plan", BASES)
     assert _slugs(plan) == ("mid", "big", "cheap")
     assert plan["other"]["label"] == "Best at API rates"
-    assert "API fallback" in plan["value"]["reason"] and "$101.50 per basket run" in plan["value"]["reason"]
-    assert "$1,081.50 per basket run" in api["value"]["reason"] and "API fallback" not in api["other"]["reason"]
+    # O224: no pick reason mentions an API-cost fallback; the Plan basis prices the basket at the plan cost.
+    assert plan["value"]["reason"].endswith("costing $101.50 per basket run.")
+    assert "$1,081.50 per basket run" in api["value"]["reason"] and "fallback" not in " ".join(pick["reason"] for pick in (*api.values(), *plan.values()))
     for pick in (*api.values(), *plan.values()):
         assert len(pick["reason"].split()) < 25
 
@@ -283,7 +284,7 @@ def test_model_history_omits_versions_without_a_record_and_never_infers_ranks():
 
 def test_picks_say_so_when_a_pick_has_no_cost_data():
     models = [_model("only", "Only", 1, 1, 1, 50.0, 50.0)]
-    models[0]["cost"] = {"apiUsd": None, "planUsd": None, "fallback": None, "subset": False}
+    models[0]["cost"] = {"apiUsd": None, "planUsd": None, "notRanked": None, "subset": False}
     assert "no cost data" in picks.build_picks(models, "api", BASES)["value"]["reason"]
     assert "no cost data" in picks.build_picks(models, "plan", BASES)["value"]["reason"]
 

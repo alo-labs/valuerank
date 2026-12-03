@@ -21,14 +21,14 @@ import math
 
 
 def _cost_text(model: dict, basis: str) -> str:
-    """The basis' cost of one run of the SDLC basket (methodology v3); the Plan basis notes an API fallback."""
+    """The basis' cost of one run of the SDLC basket (methodology v3); a configuration without an eligible Plan route has
+    no Plan cost (O224)."""
 
     cost = model["cost"]
     value = cost["apiUsd"] if basis == "api" else cost["planUsd"]
     if value is None:
         return "with no cost data"
-    suffix = " (API fallback)" if basis == "plan" and cost["fallback"] else ""
-    return f"${value:,.2f} per basket run{suffix}"
+    return f"${value:,.2f} per basket run"
 
 
 def _pick(model: dict, label: str, reason: str, score: float, unit: str) -> dict:

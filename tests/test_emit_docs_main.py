@@ -57,7 +57,10 @@ def test_readme_ranks_configurations_in_plan_order(emitted):
     # Every cohort configuration has an AA cost today, so no row is unranked for want of one; since the 2026-11-26 release no
     # ranked row is on a subset workload either (MiMo-V2.6-Pro left the cohort), so nothing follows the ranked rows. The O184
     # placement of a subset-workload row is rebuilt synthetically in test_readme_places_a_subset_workload_row_after_the_ranked_rows.
-    assert unranked == []
+    # O224: the rows after them have no Plan rank: the two Gemini families have no admitted plan route, so they are ranked on
+    # the API basis only and marked not ranked on Plan (never an API-cost fallback).
+    assert [row[2].split("]")[0] for row in unranked] == ["[Gemini 4 Neon (xhigh)", "[Gemini 4 Carbon (high)"]  # by API rank
+    assert all(row[0] == "—" and row[1].isdigit() and row[10] == "not ranked on Plan" for row in unranked)
     assert "- **no cost**: AA publishes no cost for the configuration, so it has no value score and no rank (AGENTS.md); its quality is shown." in readme
     assert readme.startswith("# ValueRank\n")
     scored = sum(1 for row in v3["rows"] if row["api"]["value"] is not None)
@@ -74,6 +77,7 @@ def test_readme_places_a_subset_workload_row_after_the_ranked_rows(repo_copy, pi
         row = next(row for row in document["v3"]["rows"] if row["id"] == "gpt-6-luna")
         for basis in ("api", "planScore"):
             row[basis].update(rank=None, rankWithinWorkload=1)
+        row["api"]["rankNote"] = "O184: ranked only within its own subset workload"
         row["cost"]["subset"] = True
         for plan_row in document["v3"]["planRows"]:
             if plan_row["configurationId"] == "gpt-6-luna":
@@ -82,11 +86,12 @@ def test_readme_places_a_subset_workload_row_after_the_ranked_rows(repo_copy, pi
     edit_json(repo_copy, "scores.json", subset_row)
     assert emit(repo_copy) == 0
     rows = [cells(row) for row in table_rows((repo_copy / "README.md").read_text(), "| Plan rank | API rank | Configuration")]
-    assert [row[2].split("]")[0] for row in rows[:-1]] == ["[GPT-6.2 Sol (max)", "[GPT-6.1 Sol (max)", "[GPT-6.1 Terra (max)", "[Claude Opus 5.5 (max)",
-                                                        "[Claude Sonnet 5.5 (max)", "[GPT-6.2 Astra (max)", "[GPT-6 Astra (max)", "[Gemini 4 Neon (xhigh)",
-                                                        "[Gemini 4 Carbon (high)"]
-    assert (rows[-1][0], rows[-1][1], rows[-1][2].split("]")[0]) == ("1 (own workload, O184)", "1 (own workload, O184)", "[GPT-6 Luna (max)")
-    assert rows[-1][10].startswith("subset cost")
+    # O224: the subset-workload row keeps its own-workload Plan rank, so it precedes the rows not ranked on Plan.
+    assert [row[2].split("]")[0] for row in rows] == ["[GPT-6.2 Sol (max)", "[GPT-6.1 Sol (max)", "[GPT-6.1 Terra (max)", "[Claude Opus 5.5 (max)",
+                                                  "[Claude Sonnet 5.5 (max)", "[GPT-6.2 Astra (max)", "[GPT-6 Astra (max)", "[GPT-6 Luna (max)",
+                                                  "[Gemini 4 Neon (xhigh)", "[Gemini 4 Carbon (high)"]
+    luna = rows[7]
+    assert (luna[0], luna[1]) == ("1 (own workload, O184)", "1 (own workload, O184)") and luna[10].startswith("subset cost")
 
 
 def ranking_rows(text, heading=None):
@@ -97,7 +102,7 @@ def ranking_rows(text, heading=None):
     return {cells(row)[2].split("](")[0].lstrip("["): cells(row) for row in table_rows(text, "| Plan rank | API rank | Configuration")}
 
 
-def test_readme_flags_fallback_and_subset_rows(emitted):
+def test_readme_flags_unranked_plan_and_subset_rows(emitted):
     readme = (emitted / "README.md").read_text()
     rows = ranking_rows(readme)
     # E37: AA marks tasks of one of Claude Opus 5.5 (max)'s basket components missing or declined.
@@ -112,43 +117,48 @@ def test_readme_flags_fallback_and_subset_rows(emitted):
     # AA states its published cost for Claude Haiku 5.5 omits a pricing term (ranked in the AI Coding Daily ranking).
     aicd = ranking_rows(readme, "### AI Coding Daily ranking")
     assert aicd["Claude Haiku 5.5 (high)"][10] == "AA cost caveat, route possibly superseded"
-    # O13/O17: rows without an admitted Plan route are flagged API-cost fallback and show no route; a row scored on a
-    # subset workload is flagged subset cost. Since O222 GPT-6.2 Sol and Astra take their O45 routes, so only the two Gemini
-    # families with no plan route fall back to API cost;
+    # O224/O17: rows without an admitted Plan route are not ranked on Plan (no Plan rank, value, cost or route; never an
+    # API-cost fallback); a row scored on a subset workload is flagged subset cost. Since O222 GPT-6.2 Sol and Astra take
+    # their O45 routes, so only the two Gemini families have no plan route;
     # no ranked row is on a subset workload (that case is rebuilt synthetically in
-    # test_readme_flags_an_api_cost_fallback_row_and_a_subset_cost_row).
-    fallback = {label for label, row in rows.items() if "API-cost fallback" in row[10]}
+    # test_readme_marks_a_row_without_a_plan_route_and_a_subset_cost_row).
+    unranked = {label for label, row in rows.items() if "not ranked on Plan" in row[10]}
     subset = {label for label, row in rows.items() if "subset cost" in row[10]}
-    assert fallback == {"Gemini 4 Neon (xhigh)", "Gemini 4 Carbon (high)"}
+    assert unranked == {"Gemini 4 Neon (xhigh)", "Gemini 4 Carbon (high)"}
+    assert all(rows[label][0] == rows[label][3] == rows[label][8] == rows[label][9] == "—" for label in unranked)
+    assert "API-cost fallback" not in readme
+    assert ("Not ranked on the Plan basis (no admitted plan route, owner decision O224; every cell searched in four stages, O222): "
+            "Gemini 4 Carbon (high) and Gemini 4 Neon (xhigh). They stay ranked on the API basis.") in readme
     assert rows["GPT-6.2 Sol (max)"][9] == "ChatGPT Pro 500 $500 · common GPT assumption (10.772×, assumption)"
     assert subset == set()
     # O219: each configuration has one Plan row, on its most favorable plan; GPT-6 Luna (max)'s OpenCode Go route (O198, 1.5x) is
     # a disclosed alternative, and its ranked row is ChatGPT Pro 500, the plan with the largest multiple.
     plans = [cells(row) for row in table_rows(readme, "| Plan rank | Configuration | Plan | Value Multiple")]
     configurations = [row[1] for row in plans]
-    assert len(configurations) == len(set(configurations)) == 10
+    assert len(configurations) == len(set(configurations)) == 8
     assert next(row for row in plans if row[1] == "GPT-6 Luna (max)")[2] == "ChatGPT Pro 500" and "OpenCode Go" not in [row[2] for row in plans]
 
 
-def test_readme_flags_an_api_cost_fallback_row_and_a_subset_cost_row(repo_copy, pinned_clock):
-    """O13/O17: a row without an admitted Plan route is flagged API-cost fallback and shows no route; a row scored on a
+def test_readme_marks_a_row_without_a_plan_route_and_a_subset_cost_row(repo_copy, pinned_clock):
+    """O224/O17: a row without an admitted Plan route is marked not ranked on Plan and shows no route; a row scored on a
     subset workload is flagged subset cost (no current row is either, so both are set on scores.json)."""
 
-    def fallback_and_subset(document):
+    def unrouted_and_subset(document):
         rows = {row["id"]: row for row in document["v3"]["rows"]}
         plan = rows["gpt-6-luna"]["plan"]
-        plan.update(fallback="api", routeId=None, amount=None, selectedIdentification=None, grade=None, flags=[], selectionReason=None)
+        plan.update(notRanked="not ranked on the Plan basis: no eligible Plan route (O224)", costUsd=None, routeId=None, amount=None,
+                    selectedIdentification=None, grade=None, flags=[], selectionReason=None)
         rows["claude-sonnet-5-5"]["cost"]["subset"] = True
 
-    edit_json(repo_copy, "scores.json", fallback_and_subset)
+    edit_json(repo_copy, "scores.json", unrouted_and_subset)
     assert emit(repo_copy) == 0
     rows = ranking_rows((repo_copy / "README.md").read_text())
-    assert rows["GPT-6 Luna (max)"][9] == "—" and rows["GPT-6 Luna (max)"][10] == "API-cost fallback"
+    assert rows["GPT-6 Luna (max)"][9] == "—" and rows["GPT-6 Luna (max)"][10] == "not ranked on Plan"
     assert rows["Claude Sonnet 5.5 (max)"][10] == "subset cost, route possibly superseded"
     scores = {cells(row)[0].split("](")[0].lstrip("["): cells(row)
               for row in table_rows((repo_copy / "scores.md").read_text(), "| Configuration | Plan rank | Plan value")}
     assert scores["Claude Sonnet 5.5 (max)"][-1] == "subset" and scores["GPT-6 Luna (max)"][-1] == "main"
-    # E166: an API-fallback row publishes no route, amount or identification.
+    # E166, O224: a row without a route publishes no route, amount or identification.
     assert "| GPT-6 Luna (max) | — | — | — | — |" in (repo_copy / "scores.md").read_text()
 
 
@@ -169,10 +179,10 @@ def test_readme_states_what_the_interval_outputs_support(emitted):
     assert "Cheapest at or above quality 64.6: not unique; possibly GPT-6.2 Astra (max), GPT-6.2 Sol (max)." in api_sentence
     assert "labels withheld" not in api_sentence
     # E196: the nominal cost weight is printed with cost's covariance allocation of value variance (costInfluence.{api,plan}.
-    # commonWorkload.varianceAllocation.cost = 0.34 and 0.89 since O222).
-    assert "value is a 25% cost score (nominal weight; 34% of API and 89% of Plan value variance)" in readme
-    assert ("That weight is nominal: on the current panel cost accounts for 34% of the variance in API value and 89% in Plan value, "
-            "because cost scores spread more than quality scores on the Plan basis and less on the other") in readme
+    # commonWorkload.varianceAllocation.cost = 0.34 and 0.35 since O224: the Gemini rows' API costs no longer stretch the Plan panel).
+    assert "value is a 25% cost score (nominal weight; 34% of API and 35% of Plan value variance)" in readme
+    assert ("That weight is nominal: on the current panel cost accounts for 34% of the variance in API value and 35% in Plan value, "
+            "because quality scores spread more than cost scores") in readme
     assert "Plan basis: interval outputs not evaluated (no row has FullCost and an identified M_W (E61/E67))." in readme
     assert "so the Plan ranking is labelled exploratory" in readme
     assert "GPT-6.2 Sol (max) leads the Plan ranking at 68.9 (owner-named transfer); GPT-6.2 Sol (max) leads the API ranking at 61.7" in readme
@@ -238,8 +248,9 @@ def test_scores_md_ranking_matches_scores_json(emitted):
     text = (emitted / "scores.md").read_text()
     assert text.startswith(f"# ValueRank {emit_docs.VERSION} Scores")
     rows = [cells(row) for row in table_rows(text, "| Configuration | Plan rank | Plan value")]
-    by_plan = sorted(v3["rows"], key=lambda row: (row["planScore"]["rank"] is None, row["planScore"]["rank"] or 0))
-    assert [row[2] for row in rows] == [f"{row['planScore']['value']:.2f}" for row in by_plan]
+    # O224: rows without a Plan rank follow by API rank.
+    by_plan = sorted(v3["rows"], key=lambda row: (row["planScore"]["rank"] is None, row["api"]["rank"] is None, row["planScore"]["rank"] or 0, row["api"]["rank"] or 0))
+    assert [row[2] for row in rows] == ["—" if row["planScore"]["value"] is None else f"{row['planScore']['value']:.2f}" for row in by_plan]
     assert [row[6] for row in rows] == [f"{row['api']['costScore']:.2f}" for row in by_plan]
     # 35 cohort rows without the max-effort ranking's set (O36, O53; v3.incompleteEvidence has 35 entries, 45 - 10 ranked); the
     # v5 cohort is the whole roster, so none is outside it (O51).

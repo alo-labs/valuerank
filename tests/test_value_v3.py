@@ -228,7 +228,8 @@ def test_assemble_admission_subset_rows_and_plan_costs():
     # FrontierCode carries AA's declined-task marker for A and is pending (one row of three).
     assert "itbench-aa" in rows["a"]["components"] and result["admission"]["components"]["itbench-aa"]["admitted"] is False
     assert rows["a"]["plan"]["costUsd"] == pytest.approx(rows["a"]["cost"]["costUsd"] / 10.0)
-    assert rows["c"]["plan"]["fallback"] == "api"
+    # O224: no route, no Plan cost (never an API-cost fallback).
+    assert rows["c"]["plan"] == {"costUsd": None, "notRanked": pr.NOT_RANKED_NO_ROUTE, "flags": []}
     catalog = v.workload_catalog(result)
     assert [entry["role"] for entry in catalog.values()] == ["main", "subset"]
     with pytest.raises(ValueError, match="missing from the pinned snapshot"):
@@ -329,7 +330,8 @@ def test_score_ranks_gates_disclosures_and_intervals():
     assert output["intervals"]["plan"]["universe"] == ["b@plan-b"] and output["intervals"]["plan"]["adverseHulls"] == {}
     assert output["costInfluence"]["api"]["commonWorkload"]["panel"] == ["a", "b"]
     manifest = {item["rule"]: item["status"] for item in output["manifest"]}
-    assert manifest["subset scoring (O17)"] == "fired" and manifest["Plan exploratory label (E61)"] == "fired"
+    # O224: c has no route and no Plan row, so one of the two Plan rows (b) is identified and the E61 label does not fire.
+    assert manifest["subset scoring (O17)"] == "fired" and manifest["Plan exploratory label (E61)"] == "passed"
     assert output["measuredOnlyPlanView"]["rows"]["b"]["status"] == "measured, target-workload identified"
     assert output["measuredOnlyPlanView"]["rows"]["c"]["status"] == "no measured route"
     # O36: every fixture row is complete, so both panel statistics are estimable.
@@ -922,8 +924,8 @@ def test_cost_removal_is_typed_by_basis():
     full, removed = ["scicode", "terminalbench-4-1"], ["scicode"]
     assert v.basis_cost_on(row, full, "plan") == 25.0 and v.basis_cost_on(row, removed, "plan") == 20.0  # never 25 - 20 = 5
     assert v.basis_cost_on(row, removed, "api") == 80.0  # scored only against API anchors
-    fallback = dict(row, routeSelection={"selected": None})
-    assert v.basis_cost_on(fallback, removed, "plan") == 80.0
+    unrouted = dict(row, routeSelection={"selected": None})
+    assert v.basis_cost_on(unrouted, removed, "plan") is None  # O224: no route, no Plan cost
 
 
 def test_cost_kernels_derive_the_basket_cost_from_component_draws():
@@ -1015,11 +1017,11 @@ def test_measurement_stream_draws_the_published_confidence_interval():
     assert interpretation["permittedLabel"] == "conventional CI-range sensitivity (endpoint-conditioned; no tail model)"
 
 
-def calibration_row(row_id, workload, quality, *, partial=(), fallback=None, grade="controlled", gate=None):
+def calibration_row(row_id, workload, quality, *, partial=(), not_ranked=None, grade="controlled", gate=None):
     return {
         "id": row_id,
         "cost": {"workload": workload, "partialComponents": list(partial)},
-        "plan": {"fallback": fallback, "grade": grade},
+        "plan": {"notRanked": not_ranked, "grade": grade},
         "summary": SimpleNamespace(displayed=quality),
         "valuationGate": {"outcome": gate or v.GATE_COMPATIBLE},
     }
@@ -1036,7 +1038,7 @@ def test_measured_calibration_rescores_measured_rows_on_measured_anchors():
         calibration_row("p", "w1", 65.0, partial=["gdp-pdf"]),
         calibration_row("q", "w1", None),
         calibration_row("cheap", "w1", 40.0, grade="assumption"),
-        calibration_row("dear", "w1", 50.0, fallback="api"),
+        calibration_row("dear", "w1", 50.0, not_ranked=pr.NOT_RANKED_NO_ROUTE),
         calibration_row("lone", "w2", 55.0),
     ]
     entries = {}
@@ -1051,7 +1053,7 @@ def test_measured_calibration_rescores_measured_rows_on_measured_anchors():
     assert result["status"] == "evaluated" and w1["status"] == "evaluated"
     assert w1["references"] == ["q", "x", "y"] and w1["rows"] == ["p", "q", "x", "y"]
     assert w1["anchors"]["low"] == pytest.approx(5.0) and w1["anchors"]["high"] == pytest.approx(80.0)
-    assert w1["officialAnchorProvenance"] == {"low": {"row": "cheap", "evidence": "owner-named transfer"}, "high": {"row": "dear", "evidence": "API-cost fallback"}}
+    assert w1["officialAnchorProvenance"] == {"low": {"row": "cheap", "evidence": "owner-named transfer"}, "high": {"row": "dear", "evidence": "not ranked (no eligible Plan route)"}}
     assert w1["exchangeRate"]["anchorRatio"] == pytest.approx(16.0) and w1["officialExchangeRate"]["anchorRatio"] == pytest.approx(3200.0)
     assert w2 == {"rows": ["lone"], "references": ["lone"], "officialAnchorProvenance": None, "status": "measured-evidence calibration unavailable (fewer than two measured references)"}
     assert result["values"]["q"] is None and set(result["values"]) == {"p", "q", "x", "y"}
@@ -1126,11 +1128,11 @@ def test_plan_anchors_freeze_over_measured_plan_rows_only():
     """O157: the Plan anchors use measured plan rows only; a non-main workload with fewer than two gets no Plan anchors
     (and no Plan clip gate), while the main workload must meet the minimum; the anchor version names the policy."""
 
-    assert v.plan_measured({"plan": {"fallback": None, "grade": "controlled"}}) and v.plan_measured({"plan": {"fallback": None, "grade": "reports"}})
-    assert not v.plan_measured({"plan": {"fallback": None, "grade": "assumption"}}) and not v.plan_measured({"plan": {"fallback": "api", "grade": None}})
+    assert v.plan_measured({"plan": {"notRanked": None, "grade": "controlled"}}) and v.plan_measured({"plan": {"notRanked": None, "grade": "reports"}})
+    assert not v.plan_measured({"plan": {"notRanked": None, "grade": "assumption"}}) and not v.plan_measured({"plan": {"notRanked": pr.NOT_RANKED_NO_ROUTE}})
     result, frozen = scored()
-    assert frozen["anchorVersion"] == f"v3-2026-10-19-a{v.ANCHOR_POLICY['version']}" == "v3-2026-10-19-a8"
-    # A non-main workload whose references are b (measured) and c (API-cost fallback): one measured Plan reference.
+    assert frozen["anchorVersion"] == f"v3-2026-10-19-a{v.ANCHOR_POLICY['version']}" == "v3-2026-10-19-a9"
+    # A non-main workload whose references are b (measured) and c (no route): one measured Plan reference.
     rows = {row["id"]: row for row in result["rows"]}
     for row_id in ("b", "c"):
         rows[row_id]["components"]["itbench-aa"] = dict(rows["b"]["components"]["aa-briefcase"])
@@ -1480,9 +1482,9 @@ def test_family_primary_diagnostic_rebuilds_ladder_and_anchors_on_primary_rows()
     per_row = {row["id"]: {basis: {"value": 1.0} for basis in v.BASES} for row in narrow["rows"]}
     lone = v.family_primary_diagnostic(narrow, frozen, per_row)
     assert lone["status"].startswith("unavailable") and "b" not in lone["population"] and "bases" not in lone
-    # O157: rebuilt Plan anchors use measured references only, so a fallback reference leaves the Plan rebuild unavailable.
+    # O157: rebuilt Plan anchors use measured references only, so a reference without a route leaves the Plan rebuild unavailable.
     rows = {row["id"]: row for row in result["rows"]}
-    rows["b"]["plan"] = {**rows["b"]["plan"], "fallback": "api"}
+    rows["b"]["plan"] = {**rows["b"]["plan"], "notRanked": pr.NOT_RANKED_NO_ROUTE}
     per_row = {row_id: {basis: {"value": 1.0} for basis in v.BASES} for row_id in rows}
     rebuilt = v._rebuilt_anchor_bases(result, frozen, per_row, ["a", "b"])
     assert "rankChanges" in rebuilt["api"] and rebuilt["plan"] == {"status": "unavailable: fewer than 2 measured references (O157)"}
@@ -2042,8 +2044,8 @@ def test_a_configuration_has_one_plan_row_on_its_most_favorable_plan(monkeypatch
                              "modelIds": ["a"], "planPriceUsd": 20, "checkedOn": "2026-10-10", "allocationRegime": "single-model allocation"})
     result, frozen = scored(planRoutes=routes)
     variants = {row["id"]: row for row in v.plan_variants(result)["rows"]}
-    assert set(variants) == {"a@plan-one", "b@plan-b", "c@api"} and all(row["representative"] for row in variants.values())
-    assert variants["c@api"]["plan"]["fallback"] in (None, "api")
+    # O224: c has no route, so it has no Plan row.
+    assert set(variants) == {"a@plan-one", "b@plan-b"} and all(row["representative"] for row in variants.values())
     output = v.score(result, frozen)
     plan_rows = {row["id"]: row for row in output["planRows"]}
     rows = {row["id"]: row for row in output["rows"]}
@@ -2064,7 +2066,8 @@ def test_a_configuration_has_one_plan_row_on_its_most_favorable_plan(monkeypatch
     assert v.rank_bands([(60.0, "a@1"), (50.0, "b@1")], sd, of) == {"a@1": [1, 1], "b@1": [2, 2]}
     separability = output["diagnostics"]["rankSeparability"]["plan"]
     assert set(separability["bands"]) <= set(plan_rows) and separability["sameConfigurationAdjacentPairs"] == 0
-    assert separability["crossWorkloadAdjacentPairs"] >= 1
+    # O224: the subset-workload row c has no route, so no Plan row and no cross-workload Plan pair.
+    assert separability["crossWorkloadAdjacentPairs"] == 0
 
 
 def test_costed_bar_ladder_drops_rows_without_a_cost():
@@ -2360,22 +2363,23 @@ def test_o222_requires_four_stages_and_a_search_of_every_fallback_cell():
                       {"id": "gemini-4-neon", "family": "Gemini 4 Neon", "developer": "Google DeepMind"},
                       {"id": "gpt-6.2-sol-low", "family": "GPT-6.2 Sol", "developer": "OpenAI"}, {"id": "x", "name": "No developer"}]
     routes = [{"modelIds": ["gpt-6.2-sol"]}, {}]
-    assert v.check_o222_fallbacks({"searchLog": [{"searchedOn": "2026-11-26", "stages": three}]}, configurations, routes, plans) == []
+    assert v.check_o222_unrouted({"searchLog": [{"searchedOn": "2026-11-26", "stages": three}]}, configurations, routes, plans) == []
     targeted = {"searchedOn": "2026-12-02", "targetedCells": True, "providers": ["Google"], "models": ["Gemini 4 Neon"], "stages": four}
-    assert v.check_o222_fallbacks({"searchLog": [targeted]}, configurations, routes, plans) == [("Gemini 4 Neon", "Google AI Pro"), ("Gemini 4 Neon", "Google AI Ultra 5x")]
+    assert v.check_o222_unrouted({"searchLog": [targeted]}, configurations, routes, plans) == [("Gemini 4 Neon", "Google AI Pro"), ("Gemini 4 Neon", "Google AI Ultra 5x")]
     with pytest.raises(ValueError, match="no four-stage search .*Gemini 4 Neon on Google AI Ultra 5x"):
-        v.check_o222_fallbacks({"searchLog": [{**targeted, "plans": ["Google AI Pro"]}]}, configurations, routes, plans)
+        v.check_o222_unrouted({"searchLog": [{**targeted, "plans": ["Google AI Pro"]}]}, configurations, routes, plans)
     with pytest.raises(ValueError, match="no four-stage search"):
-        v.check_o222_fallbacks({"searchLog": [{**targeted, "stages": three}]}, configurations, routes, plans)
+        v.check_o222_unrouted({"searchLog": [{**targeted, "stages": three}]}, configurations, routes, plans)
 
 
 def test_plan_evidence_names_a_same_model_measurement():
     """I75 L3: an anchor setter on an O88 route is named a same-model measurement from another effort."""
 
     from valuerank import plan_routes
-    row = {"plan": {"fallback": None, "grade": "controlled", "flags": [plan_routes.CROSS_EFFORT_FLAG]}}
+    row = {"plan": {"notRanked": None, "grade": "controlled", "flags": [plan_routes.CROSS_EFFORT_FLAG]}}
     assert v._plan_evidence(row) == "same-model measurement from another effort"
-    assert v._plan_evidence({"plan": {"fallback": None, "grade": "controlled", "flags": []}}) == "controlled measurement"
+    assert v._plan_evidence({"plan": {"notRanked": None, "grade": "controlled", "flags": []}}) == "controlled measurement"
+    assert v._plan_evidence({"plan": {"notRanked": plan_routes.NOT_RANKED_NO_ROUTE}}) == "not ranked (no eligible Plan route)"
 
 
 def caveat(row: dict, note: str, factor: float | None, kind: str = "pricing omission") -> dict:

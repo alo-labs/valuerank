@@ -295,7 +295,7 @@ def _entry(source: dict, row: dict | None, quality_ranks: dict, frontier: dict, 
             "costDims": {"api": None, "plan": None},
             "raw": {leaf.key: None for leaf in q.LEAVES},
             "coverage": {"pct": 0.0, "costAvailable": False, "missing": [leaf.label for leaf in q.LEAVES], "provisional": None, "provisionalReasons": []},
-            "cost": {"apiUsd": None, "planUsd": None, "fallback": None, "route": None, "subset": None, "partialComponents": [], "workload": None, "planFlags": []},
+            "cost": {"apiUsd": None, "planUsd": None, "notRanked": None, "route": None, "subset": None, "partialComponents": [], "workload": None, "planFlags": []},
             "grade": "missing",
             "pareto": {"api": False, "plan": False},
             "frontierStatus": {"api": None, "plan": None},
@@ -331,7 +331,7 @@ def _entry(source: dict, row: dict | None, quality_ranks: dict, frontier: dict, 
         "cost": {
             "apiUsd": row["api"]["costUsd"],
             "planUsd": row["planScore"]["costUsd"],
-            "fallback": plan.get("fallback"),
+            "notRanked": plan.get("notRanked"),
             "route": _route_view(route, plan.get("grade")),
             "subset": row["cost"]["subset"],
             "partialComponents": row["cost"]["partialComponents"],
@@ -427,8 +427,10 @@ def _track_bundle(data: Path, track: str) -> Bundle:
         entries[slugify(source["id"])]["band"] = {"api": bands["api"].get(source["id"]), "plan": bands["plan"].get(plan_row)}
         # I28: a Plan band on an owner-named transfer excludes the transfer's error.
         entries[slugify(source["id"])]["bandExcludesTransfer"] = plan_row in transferred
-    # O184: ranked rows first, then a ranking's subset-workload rows (ranked only within their workload), then the rest.
-    ordered = sorted(entries.values(), key=lambda entry: (entry["rank"]["plan"] is None, not entry.get("rankNote"), entry["rank"]["plan"] or 0, entry["name"]))
+    # O184: ranked rows first, then a ranking's subset-workload rows (ranked only within their workload), then rows ranked on the
+    # API basis only because they have no Plan route (O224, by API rank), then the rest.
+    ordered = sorted(entries.values(), key=lambda entry: (entry["rank"]["plan"] is None, not entry.get("rankNote"), entry["rank"]["api"] is None,
+                                                          entry["rank"]["plan"] or 0, entry["rank"]["api"] or 0, entry["name"]))
     plan_models = _plan_models(v3, entries, routes, shares, bands, transferred)
     rankings = {
         "track": {"key": track, "label": q.TRACK_LABELS[track], "href": TRACK_PATHS[track]},
@@ -486,12 +488,12 @@ def _plan_models(v3: dict, entries: dict, routes: dict, shares: dict, bands: dic
             **entry,
             # A DOM id and CSS selector token: the plan row id's "@" becomes "--".
             "key": slugify(item["id"]).replace("@", "--"),
-            "name": f"{entry['name']} · {item['plan'] or 'API-cost fallback'}",
+            "name": f"{entry['name']} · {item['plan']}",
             "planRow": {"plan": item["plan"], "routeId": item["routeId"], "multiple": item["multiple"], "representative": item["representative"]},
             "rank": {**entry["rank"], "plan": item["rank"]},
             "overall": {**entry["overall"], "plan": item["value"]},
             "costDims": {**entry["costDims"], "plan": item["costScore"]},
-            "cost": {**entry["cost"], "planUsd": item["costUsd"], "fallback": item["fallback"], "route": _route_view(routes.get(item["routeId"] or ""), item["grade"]),
+            "cost": {**entry["cost"], "planUsd": item["costUsd"], "notRanked": None, "route": _route_view(routes.get(item["routeId"] or ""), item["grade"]),
                      "planFlags": item["flags"]},
             "band": {**entry["band"], "plan": bands["plan"].get(item["id"])},
             "bandExcludesTransfer": item["id"] in transferred,
@@ -500,7 +502,8 @@ def _plan_models(v3: dict, entries: dict, routes: dict, shares: dict, bands: dic
         })
     ranked = {item["configurationId"] for item in v3["planRows"]}
     result += [entry for entry in entries.values() if entry["slug"] not in {slugify(row_id) for row_id in ranked}]
-    return sorted(result, key=lambda entry: (entry["rank"]["plan"] is None, entry["rank"]["plan"] or 0, entry["name"]))
+    return sorted(result, key=lambda entry: (entry["rank"]["plan"] is None, entry["rank"]["api"] is None, entry["rank"]["plan"] or 0,
+                                             entry["rank"]["api"] or 0, entry["name"]))
 
 
 def _method_summary(v3: dict, names: dict) -> dict:
@@ -735,7 +738,7 @@ def _plans(inputs: dict, entries: dict, v3: dict) -> dict:
                 "rank": entry["rank"],
                 "apiUsd": entry["cost"]["apiUsd"],
                 "planUsd": entry["cost"]["planUsd"],
-                "fallback": entry["cost"]["fallback"],
+                "notRanked": entry["cost"]["notRanked"],
                 "routeId": entry["cost"]["route"]["id"] if entry["cost"]["route"] else None,
                 "flags": entry["cost"]["planFlags"],
                 "measuredOnly": measured.get(slug),

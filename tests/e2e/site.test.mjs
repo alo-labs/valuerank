@@ -42,8 +42,12 @@ describe('answer page', () => {
     assert.equal(await page.locator('h1 [data-basis-only="api"]').isVisible(), false);
     assert.equal(await page.evaluate(() => document.documentElement.dataset.basis), 'plan');
     assert.equal(await page.locator('[data-pick]:visible').count(), 3);
-    assert.equal(await page.locator('#index-body tr').count(), 10); // O219: one row per ranked configuration (10 since O221)
+    // O219/O224: one row per configuration ranked on the Plan basis (8 of the 10 ranked; the two Gemini 4 configurations have
+    // no admitted plan route), and all 10 on the API basis.
+    assert.equal(await page.locator('#index-body tr').count(), 8);
     assert.equal(await query(page), '');
+    await page.locator('#basis-toggle [data-basis="api"]').click();
+    assert.equal(await page.locator('#index-body tr').count(), 10);
     assert.deepEqual(errors, []);
     await context.close();
   });
@@ -98,7 +102,7 @@ describe('evidence footnotes', () => {
   test('the answer page has no Evidence column and its notes follow the basis', async () => {
     const { page, context, errors } = await open('/');
     assert.equal(await page.locator('#answer-table thead th', { hasText: 'Evidence' }).count(), 0);
-    assert.equal(await page.locator('#index-evidence li').count(), 10);
+    assert.equal(await page.locator('#index-evidence li').count(), 8); // O224: Plan basis
     assert.equal(await notesMatchRows(page, '#index-body', '#index-evidence'), true);
     await page.locator('#basis-toggle [data-basis="api"]').click();
     assert.equal(await notesMatchRows(page, '#index-body', '#index-evidence'), true);
@@ -153,8 +157,9 @@ describe('evidence footnotes', () => {
 describe('rankings instrument', () => {
   test('filters, sorting, columns and comparison all live in the URL', async () => {
     const { page, context, errors } = await open('/rankings/');
-    // O53/O219: the max-effort ranking's Plan basis has one row per ranked configuration, on its most favorable plan (10 since O221), then
-    // every roster model it does not rank (35, of the 45-configuration cohort).
+    // O53/O219/O224: the max-effort ranking's Plan basis has one row per configuration ranked on it, on its most favorable plan (8), then
+    // the 2 configurations ranked only on the API basis (no admitted plan route), then every roster model it does not rank (35, of
+    // the 45-configuration cohort).
     assert.equal(await page.locator('#rankings-body tr').count(), 45);
 
     await page.locator('#filters input[name="provider"][value="OpenAI"]').check();

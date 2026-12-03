@@ -5,6 +5,6 @@ pyproject.toml, the ranking history) that must be bumped together; the test
 suite checks that they agree with these constants.
 """
 
-VERSION = "v3.5.0"
-DATE = "December 2, 2026"
-SHORT_DATE = "Dec 2"
+VERSION = "v3.6.0"
+DATE = "December 3, 2026"
+SHORT_DATE = "Dec 3"
