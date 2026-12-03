@@ -1,6 +1,6 @@
-"""Build the cohort inputs for the 2026-11-26 release (owner decisions O51, O132, O145) from the 2026-11-26 chart capture.
+"""Build the cohort inputs for the 2026-12-03 release (O223) (owner decisions O51, O132, O145) from the 2026-12-03 chart capture.
 
-    python3 research/2026-11-26-recapture/build_inputs.py
+    python3 research/2026-12-03-recapture/build_inputs.py
 
 O145 (2026-11-01): a configuration of the previous release's cohort that has left AA's rendered frontier and near gap stays a
 cohort row for one more release, flagged "left cohort"; cohort.json lists them with chartTier "retained". They are recorded
@@ -67,7 +67,7 @@ def catalog_url(point: dict, names: dict) -> str | None:
 
 
 def comparison(frontier: list[dict]) -> dict:
-    """The rendered frontier against the previous release's capture (2026-10-30, Intelligence Index v5.0), by vertex name."""
+    """The rendered frontier against the previous release's capture (2026-11-26, Intelligence Index v5.0.2), by vertex name."""
 
     previous = json.loads((HERE / "previous-frontier-capture.json").read_text())
     before = [item["model_name"] for item in previous["frontier"]]
@@ -76,8 +76,8 @@ def comparison(frontier: list[dict]) -> dict:
             "previous_capture_date": previous["captured_at"][:10], "previous_vertex_count": len(before), "current_vertex_count": len(now),
             "frontier_membership_changed": before != now,
             "added": [name for name in now if name not in before], "removed": [name for name in before if name not in now],
-            "basis": "Both captures are Intelligence Index v5.0; vertices are compared by name (the previous release's capture is "
-                     "previous-frontier-capture.json; the cutoff moved under O65 for O145)."}
+            "basis": "Both captures are Intelligence Index v5.0.2; vertices are compared by name (the previous release's capture is "
+                     "previous-frontier-capture.json; the cutoff moved under O65 for O223)."}
 
 
 def main() -> None:
@@ -138,7 +138,7 @@ def main() -> None:
                      "selection_evidence": f"The chart's model selector displayed '{capture['selectorAfter']}' after Select all (it showed '{capture['selectorBefore']}' before). "
                                            f"The chart SVG held {len(points)} circles and one dotted Pareto path (stroke-dasharray '{capture['paretoPaths'][0]['dash']}') with "
                                            f"{len(frontier)} M/L coordinate pairs, each matching a circle centre exactly."},
-        "method": "research/2026-11-26-recapture/capture_chart.mjs: Playwright (headless Chromium 1600 x 1200; no sign-in; optional cookies declined). The chart's "
+        "method": "research/2026-12-03-recapture/capture_chart.mjs: Playwright (headless Chromium 1600 x 1200; no sign-in; optional cookies declined). The chart's "
                   "model selector set to Select all; every circle centre and the dotted Pareto path read from the chart SVG; each circle hovered at its on-screen "
                   "centre from a neutral point and its public tooltip recorded verbatim. No embedded payload, API, export or paid data was used for the chart values; "
                   "owner URLs come from AA's own model pages (each family page embeds its variants' {slug, name, shortName}).",
@@ -210,7 +210,7 @@ def main() -> None:
     (DATA / "aa_reconciliation_inventory.json").write_text(json.dumps(inventory, indent=2, ensure_ascii=False) + "\n")
     point_by_url = {point["url"]: point for point in cohort_points}
     extract = [{"id": item["id"], "displayName": item["displayName"], "url": item["url"], "variant": item["url"].rsplit("/", 1)[1],
-                "note": (f"AA Intelligence Index v5 cohort (O51, O132): {item['chartTier']} point on the 2026-11-26 chart." if item["chartTier"] != "retained" else
+                "note": (f"AA Intelligence Index v5 cohort (O51, O132): {item['chartTier']} point on the 2026-12-03 chart." if item["chartTier"] != "retained" else
                          "Retained one release under owner decision O145: in the 2026-10-25 cohort, left the frontier and near gap at the v5 re-capture.")} for item in everyone]
     (DATA / "aa" / "aa_extract.json").write_text(json.dumps(extract, indent=2, ensure_ascii=False) + "\n")
     def family_effort(item: dict) -> tuple[str, str | None]:
