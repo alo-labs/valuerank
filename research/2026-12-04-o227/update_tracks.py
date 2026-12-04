@@ -43,7 +43,7 @@ def main() -> None:
         "effort": "max", "provenance": "siteNote", "url": "https://livebench.ai/data/20261106/notes.json",
         "locator": f"{PARTY}/coverage-2026-12-03.json benchmarks[key=livebench2-overall].coverage[{NOTE_MODEL}].siteNoteOverallAtMax",
         "note": ("O227: LiveBench's notes.json states 84.2 Overall for the max-effort run (84.9 at xhigh); the release table has no row "
-                 "and no category scores for it, so this is a site note, flagged "site-note leaf" in every table. Its sampling SD reads the Overall "
+                 "and no category scores for it, so this is a site note, flagged "site-note leaf" in the ranking tables' Flags column and marked in leaf tables. Its sampling SD reads the Overall "
                  "in every category (E361)."),
     })
     document["records"] = records

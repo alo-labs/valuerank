@@ -114,12 +114,13 @@ def test_a_note_sourced_livebench_overall_reads_the_overall_as_every_category():
 @pytest.mark.parametrize("change, message", [
     ({"provenance": "rumour"}, "unknown record provenance"),
     ({"modelId": "other"}, "needs its own owner decision"),
+    ({"value": 85.0}, "needs its own owner decision"),
     ({"categories": {"Coding": 80.0}}, "a site note has none"),
     ({"provenance": None}, "a LiveBench board row needs category scores"),
 ])
 def test_only_an_admitted_category_free_site_note_passes(change, message):
     """E361 guard: a site note must be owner-admitted (O227) and category-free, and a LiveBench board row must have categories."""
 
-    record = {"modelId": "claude-fable-5-2", "leaf": "livebench2Overall", "value": 84.2, "provenance": "siteNote", **change}
+    record = {"modelId": "claude-fable-5-2", "leaf": "livebench2Overall", "value": 84.2, "effort": "max", "provenance": "siteNote", **change}
     with pytest.raises(ValueError, match=message):
         v.track_records({"sweTracks": {"sources": {"livebench2Overall": {}}, "records": [record]}})

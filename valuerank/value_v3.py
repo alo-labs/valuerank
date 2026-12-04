@@ -169,7 +169,7 @@ def leaf_supplements(documents: dict) -> dict:
 
 SITE_NOTE = "siteNote"
 # O227: the site notes the owner has admitted, each by its own decision.
-SITE_NOTES_ADMITTED = frozenset({("claude-fable-5-2", "livebench2Overall")})
+SITE_NOTES_ADMITTED = {("claude-fable-5-2", "livebench2Overall"): {"value": 84.2, "effort": "max"}}
 
 
 def track_records(documents: dict) -> dict:
@@ -184,7 +184,8 @@ def track_records(documents: dict) -> dict:
         note = record.get("provenance") == SITE_NOTE
         if record.get("provenance") not in (None, SITE_NOTE):
             raise ValueError(f"{record['modelId']}: unknown record provenance {record['provenance']!r}")
-        if note and (record["modelId"], record["leaf"]) not in SITE_NOTES_ADMITTED:
+        admitted = SITE_NOTES_ADMITTED.get((record["modelId"], record["leaf"]))
+        if note and (admitted is None or any(record.get(field) != value for field, value in admitted.items())):
             raise ValueError(f"{record['modelId']}: a {record['leaf']} site note needs its own owner decision (O227)")
         if record["leaf"] == q.LIVEBENCH and note == bool(record.get("categories")):
             raise ValueError(f"{record['modelId']}: a LiveBench board row needs category scores and a site note has none (E361)")

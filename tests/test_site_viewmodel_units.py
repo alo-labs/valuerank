@@ -78,6 +78,13 @@ def test_row_flags_name_subset_provisional_partial_and_caveat_in_order():
     claimed = _v3_row("a", 1.0, 50.0)
     claimed["quality"]["leaves"] = {"frontierCode": {"sourceType": "model_provider_claim"}, "hle": {"sourceType": None}}
     assert viewmodel._row_flags(claimed) == ["Provider-claimed leaf: FrontierCode 2.0 is the model provider's own result; competes but earns no interval label"]
+    # O227, E361: a leaf read from a benchmark owner's note is named on the row.
+    noted = _v3_row("a", 1.0, 50.0)
+    noted["quality"]["leaves"] = {"livebench2Overall": {"recordType": "siteNote"}}
+    from valuerank import quality as q
+    with q.active_track("max"):
+        flagged = viewmodel._row_flags(noted)
+    assert flagged == ["Site-note leaf: LiveBench 2.0 Overall is a value the benchmark's owner published in a note, with no board row or category scores (O227, E361)"]
     # A row without a cost says so instead of claiming a subset workload (AGENTS.md: no cost, no value score).
     assert viewmodel._row_flags(_v3_row("a", None, 50.0, subset=True))[0].startswith("No cost: AA publishes no cost")
 
@@ -341,3 +348,13 @@ def test_measurement_grades_follow_the_research_evidence_class():
     assert evidence.measurement_grade("single_seat_measurement") == "estimate"
     assert evidence.measurement_grade("hearsay") == "assumption"
     assert evidence.measurement_grade(None) == "assumption"
+
+
+def test_a_release_note_keeps_rank_changes_comparable(monkeypatch):
+    """O227, O228: a release note (RELEASE_NOTES) is shown without resetting the comparison, unlike a ranking change (O226)."""
+
+    plain = changelog.build_changelog(HISTORY, _current(), NAMES)["versions"][0]
+    monkeypatch.setitem(changelog.RELEASE_NOTES, "v1.9.6", "Two owner decisions.")
+    latest = changelog.build_changelog(HISTORY, _current(), NAMES)["versions"][0]
+    assert latest["note"] == "Two owner decisions." and plain["note"] is None
+    assert latest["rankChanges"] == plain["rankChanges"] != [] and latest["removed"] == plain["removed"]

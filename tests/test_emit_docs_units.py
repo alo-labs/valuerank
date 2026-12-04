@@ -762,3 +762,11 @@ def test_allowance_range_lines_name_exact_measurements_and_say_when_no_route_is_
     ranked_lines = emitter.allowance_range_lines(allowances, routes, {"m"}).splitlines()
     assert ranked_lines[0].endswith("34.50×. 1 ranked Plan row is priced on this plan.")
     assert emitter.allowance_range_lines(allowances, routes, {"m", "t"}).splitlines()[0].endswith("2 ranked Plan rows are priced on this plan.")
+
+
+def test_a_site_note_leaf_is_marked_in_the_leaf_cell():
+    """O227, E361: the leaf tables mark a value read from a benchmark owner's note."""
+
+    assert ed.leaf_cell({"z": 84.2, "recordType": "siteNote"}) == "84.2 (site note)"
+    assert ed.leaf_cell({"z": 84.9}) == "84.9"
+    assert ed.SITE_NOTE_FOOTNOTE.startswith(ed.SITE_NOTE_MARK.strip())
