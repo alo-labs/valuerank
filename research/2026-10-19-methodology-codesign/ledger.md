@@ -3173,3 +3173,7 @@ Asked on I64 Q1 whether future O71 admissions should be executed by the build fr
 - The changelog does not compare v3.9.0 ranks with v3.8.0's, because the headline ranking changed leaf sets; the v3.8.0 max-effort ranks are kept in the ranking history (v380).
 - Home page: a hero with the plan and API headline and a count per ranking, the three picks, a tabbed leaderboard (top 10 of each ranking with links to the full tables), the quality-cost chart for the selected tab, a three-step "How ValueRank works" and the evidence legend.
 - ValueRank ranking after O226: 29 ranked on 9 leaves. Plan: GPT-6.2 Sol (medium) 1st, GPT-6.2 Sol (high) 2nd; API: GPT-6.2 Astra (xhigh) 1st. Frontier Leaders 7, AI Coding Daily 16 (unchanged from v3.8.0).
+
+## O227: accept LiveBench's published note for Claude Fable 5.2 (max) (2026-12-04; approved, not yet implemented)
+- Owner, 2026-12-04, answering the open question "Should we accept LiveBench's published note of 84.2 for Fable 5.2 (max)?": "Yes".
+- LiveBench's `notes.json` states 84.2 Overall for Fable 5.2's max run, with no board row or category scores. Fable 5.2 (max) gets LiveBench 2.0 Overall = 84.2, sourced from that note and graded below a board row; it then has the full Frontier Leaders set and is ranked there. Implementation (anchor re-freeze a12 with the O12 dual run, draft r246) is planned as release v3.10.0; see the handoff, §6.
