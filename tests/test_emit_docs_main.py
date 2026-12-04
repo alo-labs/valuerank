@@ -565,16 +565,17 @@ def test_plan_basis_caveats_and_allowance_ranges_are_published(emitted):
     methodology = (emitted / "methodology.md").read_text()
     scores = json.loads(committed("data/scores.json"))
     note = positioning.aa_dependence_note(scores["frontierSelection"]["indexVersion"], scores["observedAt"][:10])
-    assert "v5.0.2" in note and "Coding Agent Index v2.1" in note and "2026-12-03" in note
+    assert "v5.0.2" in note and "Coding Agent Index" not in note and "2026-12-03" in note
     for text in (readme, methodology):
         assert positioning.PLAN_UNIT_CLAIM in text and positioning.FAILURE_RATE_CAVEAT in text and note in text
     assert positioning.MAXIMUM_RULE in methodology
     measurements = json.loads(committed("data/plan_allowance_measurements.json"))["plans"]
-    assert "### Independent allowance measurements" in readme
+    assert "### Allowance measurements by measurer" in readme
     rows = table_rows(readme, "| Plan | Measurer |")
     assert len(rows) == sum(len(plan["measurements"]) for plan in measurements)
-    assert rows[0].startswith("| Claude Max 20x | Wokey | Controlled account measurement (research source grade C2) | about $1,751 per week | $1,751 | 35.0× | 2026-10-05 to 2026-10-12 (reported 2026-10-12) |")
-    assert "- Claude Max 20x: $1,751 to $2,930 per week (35.0× to 58.6× the $200 fee) across 4 measurers, 2026-03-26 to 2026-10-12." in readme
+    assert rows[0].startswith("| Claude Max 20x | Wokey | Controlled account measurement (research source grade C2) | about $1,751 per week | $1,751 | 35.0× | 2026-10-05 to 2026-10-12 |")
+    assert "- Claude Max 20x: $1,751 to $2,930 per week (35.0× to 58.6× the $200 fee) across 3 measurers, 2026-09-25 to 2026-10-12; 1 further figure is listed but not in the range (past ValueRank's 90-day evidence expiry and 30-day grace). All four were measured before Anthropic's 2026-10-30 change to Max 20x." in readme
     assert "measured on the exact model: Claude Max $200 · Opus 5.5 at 58.63×" in readme
-    assert readme.index("### Independent allowance measurements") > readme.index("- **fault window**")
-    assert "- ChatGPT Pro 200: $480 to $670 per week (10.4× to 13.4× the $200 fee) across 2 measurers, 2026-10-04 to 2026-10-06; 2 earlier figures" in readme
+    assert readme.index("### Allowance measurements by measurer") > readme.index("- **fault window**")
+    assert "- ChatGPT Pro 200: $480 to $670 per week (10.4× to 13.4× the $200 fee) across 2 measurers, 2026-10-04 to 2026-10-06; 2 further figures are listed but not in the range (measured before the September 29 allocation change)" in readme
+    assert readme.count("No ranked Plan row is priced on this plan") == 2

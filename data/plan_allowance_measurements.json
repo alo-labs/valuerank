@@ -2,7 +2,7 @@
   "schemaVersion": "valuerank-plan-allowance-measurements/v1",
   "asOf": "2026-10-17",
   "source": "research/2026-10-17-value-ranking-sites-landscape/research_report.md, Tables 3 and 3b (F4), with the analyst's arithmetic for weekly equivalents and implied multiples.",
-  "note": "Independent measurements of what a subscription allowance is worth at API list rates, shown as dated ranges by measurer beside the plan routes. They are shown for comparison: the SemiAnalysis rows are the figures ValueRank's routes use; the others never enter a route. Weekly equivalents and implied monthly multiples are the research analyst's arithmetic (a month is 4 or 4.33 weeks; implied monthly multiple is the weekly figure times four divided by the fee). Measurements use different methods, dates and priced models, so none replicates another. SemiAnalysis dates follow data/plan_cost_routes.json (publication 2026-10-06); the research bibliography lists 2026-10-05. A row marked supersededBy was measured under an allocation that has since changed; it is listed but left out of the plan's range. A window's report date is its end where the research gives only the window.",
+  "note": "Independent measurements of what a subscription allowance is worth at API list rates, shown as dated ranges by measurer beside the plan routes. They are shown for comparison: the SemiAnalysis rows are the figures ValueRank's routes use; the others never enter a route. Weekly equivalents and implied monthly multiples are the research analyst's arithmetic (a month is 4 or 4.33 weeks; implied monthly multiple is the weekly figure times four divided by the fee). Measurements use different methods, dates and priced models, so none replicates another. SemiAnalysis dates follow data/plan_cost_routes.json (publication 2026-10-06); the research bibliography lists 2026-10-05. A row marked supersededBy (measured under an allocation that has since changed, or past ValueRank's evidence expiry) is listed but left out of the plan's range. A window's report date is its end where the research gives only the window.",
   "evidenceClasses": {
     "controlled_account_measurement": "Controlled, account-based measurement (research class 1): meter movement on real subscription accounts priced at API rates.",
     "single_seat_measurement": "Single-seat or single-author measurement (research class 2): one person's own account, logs or recollection.",
@@ -57,7 +57,8 @@
             "high": 39.0
           },
           "sourceUrl": "https://news.ycombinator.com/item?id=47536655",
-          "note": "Six months older than the other measurements, and past ValueRank's 90-day evidence expiry and 30-day grace; limits move without notice."
+          "note": "Six months older than the other measurements, and past ValueRank's 90-day evidence expiry and 30-day grace; limits move without notice.",
+          "supersededBy": "past ValueRank's 90-day evidence expiry and 30-day grace"
         },
         {
           "measurer": "RemakeBench",
@@ -71,7 +72,7 @@
             "start": "2026-09-24",
             "end": "2026-10-01"
           },
-          "reportDate": "2026-10-01",
+          "reportDate": "2026-09-25",
           "weeklyEquivalentUsd": {
             "low": 2136,
             "high": 2174
@@ -104,7 +105,8 @@
           "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
           "note": "The primary article is partly paywalled. This is the measurement ValueRank's Claude routes use."
         }
-      ]
+      ],
+      "changeNote": "All four were measured before Anthropic's 2026-10-30 change to Max 20x."
     },
     {
       "plan": "ChatGPT Pro 200",
@@ -130,8 +132,8 @@
             "high": 44.0
           },
           "sourceUrl": "https://news.ycombinator.com/item?id=48963639",
-          "note": "Method not given. Predates the September 29 allocation change, when the plan was labelled 20x, and is past ValueRank's 90-day evidence expiry and 30-day grace.",
-          "supersededBy": "the September 29 allocation change"
+          "note": "Predates the September 29 allocation change, when the plan was labelled 20x, and is past ValueRank's 90-day evidence expiry and 30-day grace.",
+          "supersededBy": "measured before the September 29 allocation change"
         },
         {
           "measurer": "RemakeBench",
@@ -153,7 +155,7 @@
           },
           "sourceUrl": "https://remakebench.com/capacity",
           "note": "Measured under the 20x label before the September 29 allocation change.",
-          "supersededBy": "the September 29 allocation change"
+          "supersededBy": "measured before the September 29 allocation change"
         },
         {
           "measurer": "Inventive HQ",
@@ -195,10 +197,10 @@
             "high": 10.42
           },
           "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-          "note": "Current post-September 29 allocation, measured inside an acknowledged accounting-fault window (O91, O92). This is the measurement ValueRank's GPT-6.1 Sol route on this plan uses."
+          "note": "Current post-September 29 allocation. This is the measurement ValueRank's GPT-6.1 Sol route on this plan uses; the same source's Pro 500 figure, which the ranked GPT rows use, falls inside an acknowledged accounting-fault window (O91, O92)."
         }
       ]
     }
   ],
-  "asOfNote": "Snapshot of 2026-10-17, before Anthropic's 2026-10-30 change to Max 20x; not refreshed since."
+  "asOfNote": "Snapshot of 2026-10-17; not refreshed since."
 }

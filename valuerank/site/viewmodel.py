@@ -42,7 +42,7 @@ from valuerank import positioning
 from valuerank import quality as q
 from valuerank import value_v3
 from valuerank.paths import DATA
-from valuerank.plan_allowances import allowance_range, class_label, load_allowance_measurements, route_ids_for_plan
+from valuerank.plan_allowances import allowance_range, class_label, load_allowance_measurements, ranked_route_ids, ranked_rows_sentence, route_ids_for_plan
 from valuerank.plan_costs import COST_WEIGHT_PCT
 from valuerank.publication import AA_METHODOLOGY_URL, BENCHMARK_URLS, model_inclusion, plan_evidence_label
 from valuerank.release import DATE, VERSION
@@ -712,6 +712,7 @@ def _allowance_evidence(inputs: dict) -> list[dict]:
     ids of the routes priced on that plan. Shown for comparison: only the SemiAnalysis rows are route figures."""
 
     routes = {route["id"]: route for route in inputs["routes"]["routes"]}
+    ranked = ranked_route_ids(inputs["scores"])
     return [
         {
             "plan": plan["plan"],
@@ -726,6 +727,8 @@ def _allowance_evidence(inputs: dict) -> list[dict]:
             ],
             "range": allowance_range(plan),
             "asOfNote": inputs["allowances"].get("asOfNote"),
+            "changeNote": plan.get("changeNote"),
+            "rankedRows": ranked_rows_sentence(plan, inputs["routes"], ranked),
             "measurements": [
                 {
                     "measurer": m["measurer"],

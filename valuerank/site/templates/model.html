@@ -115,7 +115,7 @@
   {%- else %}
   <p class="state-box">No subscription route names this model.</p>
   {%- endif %}
-  <p class="note">{{ page.basisNotes.unitClaim }} Costs and Index values come from {{ page.basisNotes.aaIndexVersion }}, snapshot observed {{ page.basisNotes.observedAt }}.</p>
+  <p class="note">{{ page.basisNotes.unitClaim }} {{ page.basisNotes.aaDependence }}</p>
   {%- if page.allowanceEvidence %}
   {%- for entry in page.allowanceEvidence %}
   {{ allowance_range(entry, routes_by_id) }}

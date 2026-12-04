@@ -96,6 +96,22 @@ def route_ids_for_plan(plan: dict, route_document: dict) -> list[str]:
     return [route["id"] for route in route_document["routes"] if route.get("plan") == plan["plan"]]
 
 
+def ranked_route_ids(scores: dict) -> set[str]:
+    """The selected route of every ranked Plan row, across the ValueRank ranking and the other rankings in scores.json."""
+
+    rankings = [scores.get("v3") or {}, *(scores.get("v3Tracks") or {}).values()]
+    return {(row.get("plan") or {}).get("routeId") for ranking in rankings for row in ranking.get("rows", [])} - {None}
+
+
+def ranked_rows_sentence(plan: dict, route_document: dict, ranked: set[str]) -> str:
+    """How many ranked Plan rows are priced on this plan; with none, the range bounds no ranked route."""
+
+    count = len(set(route_ids_for_plan(plan, route_document)) & ranked)
+    if count == 0:
+        return "No ranked Plan row is priced on this plan, so the range shows how far measurements differ, not a range for a ranked route."
+    return f"{count} ranked Plan row{'' if count == 1 else 's'} {'is' if count == 1 else 'are'} priced on this plan."
+
+
 def _span(low, high, fmt) -> str:
     return fmt(low) if low == high else f"{fmt(low)} to {fmt(high)}"
 
@@ -119,5 +135,6 @@ def range_sentence(plan: dict) -> str:
     earlier = ""
     if span["supersededCount"]:
         count = span["supersededCount"]
-        earlier = f"; {count} earlier figure{'' if count == 1 else 's'}, from before {span['supersededBy']}, {'is' if count == 1 else 'are'} listed but not in the range"
-    return f"{plan['plan']}: {weekly} per week ({multiple} the ${plan['planFeeUsd']:,.0f} fee) {measurers}, {dates}{earlier}"
+        earlier = f"; {count} further figure{'' if count == 1 else 's'} {'is' if count == 1 else 'are'} listed but not in the range ({span['supersededBy']})"
+    change = f". {plan['changeNote']}" if plan.get("changeNote") else ""
+    return f"{plan['plan']}: {weekly} per week ({multiple} the ${plan['planFeeUsd']:,.0f} fee) {measurers}, {dates}{earlier}{change}"

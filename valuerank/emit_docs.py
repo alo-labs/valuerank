@@ -21,7 +21,7 @@ from valuerank import scenarios
 from valuerank import value_v3
 from valuerank.aa_reconciliation import publication as aa_reconciliation_publication, reconcile as reconcile_aa
 from valuerank.paths import DATA, ROOT
-from valuerank.plan_allowances import class_label, format_span, load_allowance_measurements, range_sentence, route_ids_for_plan
+from valuerank.plan_allowances import class_label, format_span, load_allowance_measurements, range_sentence, ranked_route_ids, ranked_rows_sentence, route_ids_for_plan
 from valuerank.publication import (
     AA_CODING_AGENTS_URL,
     AA_DEEPSWE_URL,
@@ -816,14 +816,14 @@ def allowance_rows(allowance_document):
                 (m.get("reportedFigure") or DASH) + (f" ({m['note']})" if m.get("note") else ""),
                 format_span(m["weeklyEquivalentUsd"], money=True),
                 format_span(m["impliedMonthlyMultiple"]),
-                f"{window['start']} to {window['end']} (reported {m['reportDate']})" if window else m["reportDate"],
+                f"{window['start']} to {window['end']}" if window else m["reportDate"],
                 f"{m.get('method') or DASH}; priced model: {m.get('pricedModel') or 'not stated'}",
                 f"[Source]({m['sourceUrl']})" if m.get("sourceUrl") else "Not linked",
             ])
     return rows
 
 
-def allowance_range_lines(allowance_document, route_document):
+def allowance_range_lines(allowance_document, route_document, ranked=frozenset()):
     """One line per plan: the measured range, then how many routes ValueRank prices on that plan and which are measured."""
 
     lines = []
@@ -837,7 +837,7 @@ def allowance_range_lines(allowance_document, route_document):
             tail += "."
         else:
             tail = " No ValueRank route is priced on this plan."
-        lines.append(f"- {range_sentence(plan)}.{tail}")
+        lines.append(f"- {range_sentence(plan)}.{tail} {ranked_rows_sentence(plan, route_document, ranked)}")
     return "\n".join(lines)
 
 
@@ -846,13 +846,13 @@ def allowance_markdown(facts):
 
     document = facts.allowances
     return (
-        f"\n\n### Independent allowance measurements\n\n{document.get('asOfNote') or 'Snapshot of ' + document.get('asOf', 'an unrecorded date') + '.'} "
+        f"\n\n### Allowance measurements by measurer\n\n{document.get('asOfNote') or 'Snapshot of ' + document.get('asOf', 'an unrecorded date') + '.'} "
         "Other parties' measurements of what a plan's allowance is worth at API list rates, shown for comparison as dated ranges by measurer with "
         "an evidence class. The SemiAnalysis rows are the figures ValueRank's routes use; the others never enter a route. Allowances are "
         "model-specific, so a range measured on Opus 5.5 or an unstated model does not bound a route on another model. Weekly equivalents and "
         "implied multiples are the research analyst's arithmetic. "
         "The snapshot is `data/plan_allowance_measurements.json`.\n\n"
-        + allowance_range_lines(document, facts.routes_document) + "\n\n"
+        + allowance_range_lines(document, facts.routes_document, ranked_route_ids(facts.scores)) + "\n\n"
         + markdown_table(ALLOWANCE_HEADERS, allowance_rows(document), numeric={4, 5})
     )
 
@@ -1245,7 +1245,7 @@ Coverage is the observed share of quality weight. A row is **provisional** when 
 
 Plan cost = basket API cost ÷ a subscription route's Value Multiple, at full utilisation. **The Plan ranking has one row per configuration, on its most favorable plan (owner decisions O48 and O219)**: among the plans on which the configuration has an eligible route, each plan's route chosen by the comparator below among that plan's candidates, the plan whose route gives the lowest Plan cost; its other plans are disclosed beside it and never ranked, and a configuration's own Plan figures (the main table, model pages and the Plan diagnostics) are those of that row. Every route record names one model and one plan (O45). A Value Multiple is the API-priced usage a subscription delivers per dollar of fee. Route evidence is graded: **controlled** measurements of the exact model (or, ranked just below them, of the same model at another effort: an O88 route, measured evidence under O90), **reports** (at least two independent, comparable end-user reports concordant within 20%), owner **assumptions** (a measured multiple transferred to another model, or an O46 quota ceiling, labelled), and **diagnostic** evidence, which is shown but never ranked. Two owner-authorised classes sit beside them: GPT-6.1 Sol and GPT-6 Astra keep their own SemiAnalysis figure on every ChatGPT plan (a figure that names a model without an effort binds to its unsuffixed, max row), and every other GPT row takes the lower of the two figures per plan as a labelled assumption (O45); each MiMo-V2.6 model takes, per Token Plan tier, the quota-implied ceiling — the tier's monthly credits valued at Xiaomi's API rate for that model over the list fee — labelled provider-derived and not a measurement (O46), because Xiaomi prices credits at parity with its API and no end-user measurement of a V2.6 billing period exists. Routes certifiably dearer than another identified route of at least equal grade are set aside (E88); the official route is then chosen by identification class, evidence grade, the comparison multiple, lower gross cash and route ID (E85). Evidence past its 90-day expiry and 30-day grace is demoted to diagnostic. A configuration without an eligible route has no Plan row: it is not ranked on the Plan basis and stays ranked on the API basis (owner decision O224). Each Plan row publishes its fee period, the cash paid and the selected multiple's amount (multiple × gross cash), typed by what the measurement establishes (E166): measured-workload capacity, observed eligible consumption with capacity not established, assumed API-equivalent consumption for an owner-named transfer (with its donor), consumption measured on the same model at another effort (an O88 route, with its donor), the full quota at API rates for an O46 ceiling, or identified target-workload capacity.
 
-**What the plan unit claims.** {notes['unitClaim']} {notes['failureRate']} {notes['aaDependence']} {notes['maximumRule']} Those measurements are listed by measurer, with dates and evidence classes, in [README.md](README.md#independent-allowance-measurements) and on the [plans page]({SITE_URL}/plans/#allowance-evidence); the snapshot is `data/plan_allowance_measurements.json`.
+**What the plan unit claims.** {notes['unitClaim']} {notes['failureRate']} {notes['aaDependence']} {notes['maximumRule']} Those measurements are listed by measurer, with dates and evidence classes, in [README.md](README.md#allowance-measurements-by-measurer) and on the [plans page]({SITE_URL}/plans/#allowance-evidence); the snapshot is `data/plan_allowance_measurements.json`.
 
 **Identification (E61).** A multiple is measured on its own workload; it identifies the basket's multiple only when the workloads match. Today {yield_['pointIdentified']} of {yield_['rows']} Plan rows are point-identified and {yield_['setIdentified']} set-identified, so the Plan ranking is {'labelled exploratory' if yield_['exploratory'] else 'not labelled exploratory'}. A measured-only Plan view (`{measured['id']}`) re-runs the selection over {measured['admission']}, without owner assumptions. Because the official Plan rows include owner assumptions, a calibration diagnostic rescores the measured-only rows on anchors built from measured evidence alone (E164), so an assumption's effect through the exchange rate is visible.
 

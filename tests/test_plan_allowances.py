@@ -56,9 +56,13 @@ def test_superseded_measurements_are_listed_but_left_out_of_the_range():
     span = pa.allowance_range(plan)
     assert span["weeklyUsd"] == {"low": 1000, "high": 1800} and span["earliest"] == "2029-12-01"
     assert span["supersededCount"] == 1 and span["supersededBy"] == "the 2029-06 change"
-    assert pa.range_sentence(plan).endswith("2029-12-01 to 2030-01-05; 1 earlier figure, from before the 2029-06 change, is listed but not in the range")
+    assert pa.range_sentence(plan).endswith("2029-12-01 to 2030-01-05; 1 further figure is listed but not in the range (the 2029-06 change)")
     two = {**ENTRY, "measurements": [*ENTRY["measurements"], old, {**old, "measurer": "Older"}]}
-    assert pa.range_sentence(two).endswith("; 2 earlier figures, from before the 2029-06 change, are listed but not in the range")
+    assert pa.range_sentence(two).endswith("; 2 further figures are listed but not in the range (the 2029-06 change)")
+    assert pa.range_sentence({**ENTRY, "changeNote": "Before X."}).endswith("2030-01-05. Before X.")
+    scores = {"v3": {"rows": [{"plan": {"routeId": "a"}}, {"plan": None}]}, "v3Tracks": {"max": {"rows": [{"plan": {"routeId": "c"}}]}}}
+    assert pa.ranked_route_ids(scores) == {"a", "c"}
+    assert pa.ranked_route_ids({}) == set()
     every = {**ENTRY, "measurements": [old]}
     assert pa.allowance_range(every)["supersededCount"] == 0 and pa.allowance_range(every)["measurerCount"] == 1
     assert pa.class_label("unverified_report") == "Unverified report (method not given)"

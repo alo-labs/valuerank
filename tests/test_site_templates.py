@@ -575,7 +575,7 @@ def test_model_page_plan_section_carries_the_caveats_and_the_allowance_range(env
     section = dom.one("section", id="plan-routes")
     text = section.all_text()
     notes = page["basisNotes"]
-    assert notes["failureRate"] in text and notes["unitClaim"] in text and notes["aaIndexVersion"] in text
+    assert notes["failureRate"] in text and notes["unitClaim"] in text and notes["aaDependence"] in text and "Costs and Index values come from" not in text
     summary = dom.one(**{"data-allowance-range": "Alpha Pro"}).all_text()
     assert "$1,000" in summary and "$1,700" in summary and "2 measurers" in summary and "prices 1 route on this plan" in summary
     assert any(n.tag == "a" and n.attrs.get("href") == "/plans/#allowance-evidence" for n in section.walk())

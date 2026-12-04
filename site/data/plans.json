@@ -5392,13 +5392,15 @@
           "low": 35.0,
           "high": 58.6
         },
-        "measurerCount": 4,
-        "earliest": "2026-03-26",
+        "measurerCount": 3,
+        "earliest": "2026-09-25",
         "latest": "2026-10-12",
-        "supersededCount": 0,
-        "supersededBy": null
+        "supersededCount": 1,
+        "supersededBy": "past ValueRank's 90-day evidence expiry and 30-day grace"
       },
-      "asOfNote": "Snapshot of 2026-10-17, before Anthropic's 2026-10-30 change to Max 20x; not refreshed since.",
+      "asOfNote": "Snapshot of 2026-10-17; not refreshed since.",
+      "changeNote": "All four were measured before Anthropic's 2026-10-30 change to Max 20x.",
+      "rankedRows": "No ranked Plan row is priced on this plan, so the range shows how far measurements differ, not a range for a ranked route.",
       "measurements": [
         {
           "measurer": "Wokey",
@@ -5449,7 +5451,7 @@
           },
           "sourceUrl": "https://news.ycombinator.com/item?id=47536655",
           "note": "Six months older than the other measurements, and past ValueRank's 90-day evidence expiry and 30-day grace; limits move without notice.",
-          "supersededBy": null
+          "supersededBy": "past ValueRank's 90-day evidence expiry and 30-day grace"
         },
         {
           "measurer": "RemakeBench",
@@ -5465,7 +5467,7 @@
             "start": "2026-09-24",
             "end": "2026-10-01"
           },
-          "reportDate": "2026-10-01",
+          "reportDate": "2026-09-25",
           "weeklyEquivalentUsd": {
             "low": 2136,
             "high": 2174
@@ -5567,9 +5569,11 @@
         "earliest": "2026-10-04",
         "latest": "2026-10-06",
         "supersededCount": 2,
-        "supersededBy": "the September 29 allocation change"
+        "supersededBy": "measured before the September 29 allocation change"
       },
-      "asOfNote": "Snapshot of 2026-10-17, before Anthropic's 2026-10-30 change to Max 20x; not refreshed since.",
+      "asOfNote": "Snapshot of 2026-10-17; not refreshed since.",
+      "changeNote": null,
+      "rankedRows": "No ranked Plan row is priced on this plan, so the range shows how far measurements differ, not a range for a ranked route.",
       "measurements": [
         {
           "measurer": "Hacker News comment (Tiberium)",
@@ -5592,8 +5596,8 @@
             "high": 44.0
           },
           "sourceUrl": "https://news.ycombinator.com/item?id=48963639",
-          "note": "Method not given. Predates the September 29 allocation change, when the plan was labelled 20x, and is past ValueRank's 90-day evidence expiry and 30-day grace.",
-          "supersededBy": "the September 29 allocation change"
+          "note": "Predates the September 29 allocation change, when the plan was labelled 20x, and is past ValueRank's 90-day evidence expiry and 30-day grace.",
+          "supersededBy": "measured before the September 29 allocation change"
         },
         {
           "measurer": "RemakeBench",
@@ -5617,7 +5621,7 @@
           },
           "sourceUrl": "https://remakebench.com/capacity",
           "note": "Measured under the 20x label before the September 29 allocation change.",
-          "supersededBy": "the September 29 allocation change"
+          "supersededBy": "measured before the September 29 allocation change"
         },
         {
           "measurer": "Inventive HQ",
@@ -5664,7 +5668,7 @@
             "high": 10.42
           },
           "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-          "note": "Current post-September 29 allocation, measured inside an acknowledged accounting-fault window (O91, O92). This is the measurement ValueRank's GPT-6.1 Sol route on this plan uses.",
+          "note": "Current post-September 29 allocation. This is the measurement ValueRank's GPT-6.1 Sol route on this plan uses; the same source's Pro 500 figure, which the ranked GPT rows use, falls inside an acknowledged accounting-fault window (O91, O92).",
           "supersededBy": null
         }
       ]

@@ -585,10 +585,12 @@ def test_plans_document_carries_upstream_and_allowance_evidence(bundle, scores):
     assert len(claude["routeIds"]) == sum(1 for route in routes if route.get("plan") == "Claude Max 20x")
     assert claude["range"] == {
         "weeklyUsd": {"low": 1751, "high": 2930}, "monthlyMultiple": {"low": 35.0, "high": 58.6},
-        "measurerCount": 4, "earliest": "2026-03-26", "latest": "2026-10-12", "supersededCount": 0, "supersededBy": None,
+        "measurerCount": 3, "earliest": "2026-09-25", "latest": "2026-10-12", "supersededCount": 1,
+        "supersededBy": "past ValueRank's 90-day evidence expiry and 30-day grace",
     }
     assert gpt["range"]["supersededCount"] == 2 and gpt["range"]["monthlyMultiple"] == {"low": 10.42, "high": 13.4}
-    assert claude["asOfNote"].startswith("Snapshot of 2026-10-17, before Anthropic's 2026-10-30 change")
+    assert claude["asOfNote"] == "Snapshot of 2026-10-17; not refreshed since." and "2026-10-30" in claude["changeNote"]
+    assert claude["rankedRows"].startswith("No ranked Plan row") and gpt["changeNote"] is None
     grades = {m["measurer"]: m["grade"] for m in claude["measurements"]}
     assert grades["Wokey"] == "measured" and grades["Hacker News post (aray07)"] == "estimate"
     for entry in entries:

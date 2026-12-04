@@ -47,7 +47,7 @@ NEIGHBOURS = (
 VALUERANK_CONTRAST = (
     "ValueRank prices the same measured SDLC basket at API rates and on each subscription plan's measured or stated allowance, "
     "pins every benchmark value to the exact configuration and date, labels every plan multiple that is transferred from another "
-    "model or effort, and shows the evidence grade beside each figure."
+    "model, and shows the evidence grade beside each figure."
 )
 HOW_VALUERANK_DIFFERS = "; ".join(f"{item['sites']} {item['difference']}" for item in NEIGHBOURS) + ". " + VALUERANK_CONTRAST
 
@@ -63,18 +63,20 @@ FAILURE_RATE_CAVEAT = (
 )
 MAXIMUM_RULE = (
     "Each configuration is ranked once, on the plan whose selected route gives the lowest Plan cost (owner decision O219). Taking "
-    "the lowest of several plan costs favours the configuration when the multiples are uncertain; the tiers of one provider differ "
-    "by a few percent, less than measurements of one plan disagree, so the choice of tier is not established by the evidence. The "
-    "other plans are published beside the row. Other parties' measurements exist for two plans, Claude Max 20x and ChatGPT Pro 200; "
-    "no ranked Plan row is currently priced on either, so they show how far such measurements differ, not a range for any ranked "
-    "route."
+    "the lowest of several plan costs favors the configuration when the multiples are uncertain. For Claude models and GPT-6.1 Sol "
+    "the tiers of one provider differ by a few percent, less than measurements of one plan disagree; for the other GPT models "
+    "ChatGPT Plus differs from the Pro tiers by up to a third, on transferred or end-user-reported multiples. Either way the choice "
+    "of tier is not established by the evidence. The other plans are published beside the row. Other parties' measurements exist "
+    "for only some plans, and each plan's range says how many ranked Plan rows are priced on it."
 )
 LICENSING_STATUS = (
     "ValueRank's owner states that ValueRank is a non-commercial endeavour for public benefit and complies with Artificial "
     "Analysis' terms (owner statement of 2026-10-18, not independently verified). Artificial Analysis' Website Terms of Use, "
     "revised 2026-09-15, grant a personal, noncommercial licence to site content, bar scraping and commercial exploitation, and "
-    "require attribution for the free API; LiveBench states no data licence. ValueRank reads Artificial Analysis' figures from "
-    "its public pages (chart tooltips and page data, captured with a browser) and links each value to its source. This is a "
+    "require attribution for the free API; LiveBench states no data licence. A script requests Artificial Analysis' model pages "
+    "and coding-agents page and reads the data embedded in them, and a browser automation reads the frontier chart's tooltips and the "
+    "cost charts; no paid export or signed-in state is used, and each value links to its source. ValueRank also uses LiveBench 2.0 "
+    "Overall as a quality leaf in the Frontier Leaders ranking. This is a "
     "statement of status, not legal advice."
 )
 
@@ -91,7 +93,7 @@ def aa_dependence_note(index_version: str, observed_at: str) -> str:
 
     return (
         f"The basket's API cost, 8 of the ValueRank ranking's 9 quality leaves and the cohort itself come from one upstream, "
-        f"Artificial Analysis (Intelligence Index v{index_version}, Coding Agent Index v2.1), observed {observed_at}. Five of the "
+        f"Artificial Analysis (Intelligence Index v{index_version}), observed {observed_at}. Five of the "
         f"twelve tabled price-performance aggregators surveyed on {RESEARCH_DATE} inherit the same upstream, so agreement with them "
         "is not independent confirmation."
     )

@@ -27,7 +27,7 @@
 {%- macro allowance_range(entry, routes_by_id) -%}
 {%- set on_plan = entry.routeIds | select("in", routes_by_id) | list -%}
 {%- set measured = entry.measuredRoutes | selectattr("id", "in", routes_by_id) | list -%}
-<p class="note" data-allowance-range="{{ entry.plan }}"><strong>{{ entry.plan }}</strong> ({{ entry.provider }}, {{ usd(entry.planFeeUsd, 0) }} fee): independent measurements put the allowance at {{ span(entry.range.weeklyUsd, true) }} per week, {{ span(entry.range.monthlyMultiple) }} the fee, from {{ entry.range.measurerCount }} measurer{{ "" if entry.range.measurerCount == 1 else "s" }} dated {{ entry.range.earliest }}{% if entry.range.earliest != entry.range.latest %} to {{ entry.range.latest }}{% endif %}{% if entry.range.get("supersededCount") %}; {{ entry.range.supersededCount }} earlier figure{{ "" if entry.range.supersededCount == 1 else "s" }}, from before {{ entry.range.supersededBy }}, {{ "is" if entry.range.supersededCount == 1 else "are" }} listed but not in the range{% endif %}.{% if entry.get("asOfNote") %} {{ entry.asOfNote }}{% endif %}
+<p class="note" data-allowance-range="{{ entry.plan }}"><strong>{{ entry.plan }}</strong> ({{ entry.provider }}, {{ usd(entry.planFeeUsd, 0) }} fee): other parties' measurements put the allowance at {{ span(entry.range.weeklyUsd, true) }} per week, {{ span(entry.range.monthlyMultiple) }} the fee, from {{ entry.range.measurerCount }} measurer{{ "" if entry.range.measurerCount == 1 else "s" }} dated {{ entry.range.earliest }}{% if entry.range.earliest != entry.range.latest %} to {{ entry.range.latest }}{% endif %}{% if entry.range.get("supersededCount") %}; {{ entry.range.supersededCount }} further figure{{ "" if entry.range.supersededCount == 1 else "s" }} {{ "is" if entry.range.supersededCount == 1 else "are" }} listed but not in the range ({{ entry.range.supersededBy }}){% endif %}.{% if entry.get("changeNote") %} {{ entry.changeNote }}{% endif %}{% if entry.get("asOfNote") %} {{ entry.asOfNote }}{% endif %}{% if entry.get("rankedRows") %} {{ entry.rankedRows }}{% endif %}
   {%- if on_plan %} ValueRank prices {{ on_plan | length }} route{{ "" if on_plan | length == 1 else "s" }} on this plan{% if measured %}; measured on the exact model: {% for r in measured %}{{ r.planLabel }} at {{ num(r.valueMultiple, 2) }}&times;{{ ", " if not loop.last else "" }}{% endfor %}{% endif %}.{% else %} No ValueRank route is priced on this plan.{% endif %}</p>
 {%- endmacro -%}
 {#- One table per plan; footnote numbers continue from ``start`` and the ids are allow-<plan index>-<row>. -#}
@@ -40,10 +40,10 @@
       {%- for m in entry.measurements %}
       <tr>
         <th scope="row" class="cell-model"><span class="model-id">{% call fn_name("allow-" ~ plan_index ~ "-" ~ loop.index, start + loop.index, m.measurer) %}{% if m.sourceUrl %}<a class="model-name" href="{{ m.sourceUrl }}" rel="noopener">{{ m.measurer }}</a>{% else %}<span class="model-name">{{ m.measurer }}</span>{% endif %}{% endcall %}<span class="model-dev">{{ m.planLabelAsReported }}</span></span></th>
-        <td>{{ m.reportedFigure }}{% if m.get("supersededBy") %}<br><span class="muted small">Not in the range: from before {{ m.supersededBy }}.</span>{% endif %}{% if m.note %}<br><span class="muted small">{{ m.note }}</span>{% endif %}</td>
+        <td>{{ m.reportedFigure }}{% if m.get("supersededBy") %}<br><span class="muted small">Not in the range: {{ m.supersededBy }}.</span>{% endif %}{% if m.note %}<br><span class="muted small">{{ m.note }}</span>{% endif %}</td>
         <td class="cell-num">{{ span(m.weeklyEquivalentUsd, true) }}</td>
         <td class="cell-num">{{ span(m.impliedMonthlyMultiple) }}</td>
-        <td>{% if m.window %}{{ m.window.start }} to {{ m.window.end }}<br><span class="muted small">reported {{ m.reportDate }}</span>{% else %}{{ m.reportDate }}{% endif %}</td>
+        <td>{% if m.window %}{{ m.window.start }} to {{ m.window.end }}{% else %}{{ m.reportDate }}{% endif %}</td>
         <td>{{ m.method }}<br><span class="muted small">Priced model: {{ m.pricedModel }}</span></td>
       </tr>
       {%- endfor %}

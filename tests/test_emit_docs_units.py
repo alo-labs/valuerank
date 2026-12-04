@@ -755,7 +755,10 @@ def test_allowance_range_lines_name_exact_measurements_and_say_when_no_route_is_
         {"id": "t", "plan": "P", "planLabel": "P · transfer", "valueMultiple": 34.5, "evidenceClass": "user_assumption"},
     ]}
     lines = emitter.allowance_range_lines(allowances, routes).splitlines()
-    assert lines[0] == "- P: $1,700 per week (34.0× the $200 fee) from 1 measurer, 2030-01-05. ValueRank prices 2 routes on this plan; measured on the exact model: P · exact at 34.50×."
-    assert lines[1] == "- Orphan: $4 per week (1.6× the $10 fee) from 1 measurer, 2030-01-01. No ValueRank route is priced on this plan."
+    assert lines[0] == "- P: $1,700 per week (34.0× the $200 fee) from 1 measurer, 2030-01-05. ValueRank prices 2 routes on this plan; measured on the exact model: P · exact at 34.50×. No ranked Plan row is priced on this plan, so the range shows how far measurements differ, not a range for a ranked route."
+    assert lines[1] == "- Orphan: $4 per week (1.6× the $10 fee) from 1 measurer, 2030-01-01. No ValueRank route is priced on this plan. No ranked Plan row is priced on this plan, so the range shows how far measurements differ, not a range for a ranked route."
     only_transfer = {"routes": routes["routes"][1:]}
-    assert emitter.allowance_range_lines(allowances, only_transfer).splitlines()[0].endswith("ValueRank prices 1 route on this plan.")
+    assert emitter.allowance_range_lines(allowances, only_transfer).splitlines()[0].endswith("ValueRank prices 1 route on this plan. No ranked Plan row is priced on this plan, so the range shows how far measurements differ, not a range for a ranked route.")
+    ranked_lines = emitter.allowance_range_lines(allowances, routes, {"m"}).splitlines()
+    assert ranked_lines[0].endswith("34.50×. 1 ranked Plan row is priced on this plan.")
+    assert emitter.allowance_range_lines(allowances, routes, {"m", "t"}).splitlines()[0].endswith("2 ranked Plan rows are priced on this plan.")
