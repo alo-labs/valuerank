@@ -1,0 +1,11 @@
+- https://llm-stats.com/
+- https://benchlm.ai/coding
+- https://benchlm.ai/benchmarks/frontiercode-2
+- https://arxiv.org/html/2607.07946 (DeepSWE)
+- https://arxiv.org/html/2609.26777 (SWE-Serve)
+- https://snorkel.ai/leaderboard/senior-swe-bench/
+- https://swe-rebench.com/
+- https://swe-bench-live.github.io/
+- https://www.vals.ai/benchmarks/swebench
+- https://decodethefuture.org/en/ai-agent-benchmarks-2026/
+- research/2026-10-23-swe-benchmarks/reports/SWE benchmark candidates.md (October baseline in this repository)

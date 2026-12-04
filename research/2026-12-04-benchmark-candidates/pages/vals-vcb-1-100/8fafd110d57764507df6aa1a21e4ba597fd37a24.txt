@@ -1,0 +1,23 @@
+https://www.vals.ai/benchmarks/vcb-1-100-v1-1
+2026-12-04T09:39:58Z
+rendered: true
+Title: Vibe Code Bench 1-100 Leaderboard and Methodology | Vals AI
+Vibe Code Bench 1-100
+UPDATED 11/18/2026
+VERSION 1.1
+Can models extend a working web application across future user requests?
+As of November 18, 2026, GPT-6.2 Astra ranks first on Vibe Code Bench 1-100 with 55.16%, followed by Gemini 4 Carbon (49.73%) and Gemini 4 Neon (42.30%).
+Rank Model Accuracy Cost / Test Tokens / Test Duration / Test
+1 GPT-6.2 Astra 55.16% $45.66 23.06m 2h48m
+2 Gemini 4 Carbon 49.73% $57.92 46.75m 4h07m
+3 Gemini 4 Neon 42.30% $44.11 48.63m 2h10m
+4 GPT-6.2 Sol 40.94% $12.74 22.63m 2h31m
+5 Claude Opus 5.5 30.95% $115.10 80.03m 6h46m
+6 GLM 5.3 29.75% $13.44 32.19m 1h42m
+7 MiMo V2.6 Pro 26.41% $1.32 22.65m 3h04m
+8 Grok 4.7 26.35% $41.71 47.71m 3h38m
+9 DeepSeek V4.1 Flash 1017 26.15% $2.68 64.82m 1h40m
+10 MiMo V2.6 Flash 24.50% $0.44 22.89m 2h34m
+11 MiniMax-M3.1-Flash 19.83% $3.72 100.16m 4h41m
+All models use the same modified OpenHands V1 environment, with terminal access and preconfigured Supabase, Stripe test services, and MailHog. Each task has one ten-hour generation budget shared across its iterations. Evaluation time is excluded.
+A task's score is the number of consecutive passing iterations divided by its number of planned iterations. The leaderboard score is the mean of those fractions across all 50 test scenarios, expressed as a percentage.
