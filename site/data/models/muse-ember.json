@@ -23,7 +23,6 @@
         "FrontierCode 2.0",
         "Terminal-Bench 4.1 (AA run)",
         "Bug Hunt Bench",
-        "LiveBench 2.0 Overall",
         "GDP.pdf (AA)",
         "AutomationBench-AA",
         "AA-Omniscience v1.1",
@@ -37,7 +36,7 @@
     "grade": "missing",
     "rankingEligible": false,
     "exclusionReasons": [
-      "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench"
+      "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no Bug Hunt Bench; Frontier Leaders ranking: no Bug Hunt Bench, LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench"
     ],
     "flags": []
   },
@@ -46,7 +45,7 @@
       "key": "frontierCode",
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
-      "weightPct": 13.7755,
+      "weightPct": 18.75,
       "value": null,
       "decimals": 3,
       "unit": "AA score (0-1)",
@@ -58,13 +57,13 @@
       "grade": "missing"
     },
     {
-      "key": "livebench2Overall",
-      "label": "LiveBench 2.0 Overall",
+      "key": "terminalBench",
+      "label": "Terminal-Bench 4.1 (AA run)",
       "category": "Software engineering",
-      "weightPct": 13.7755,
+      "weightPct": 15.0,
       "value": null,
       "decimals": 1,
-      "unit": "LiveBench's weighted Overall of seven category scores (0-100)",
+      "unit": "% resolved",
       "normalized": null,
       "source": null,
       "observedAt": null,
@@ -73,13 +72,13 @@
       "grade": "missing"
     },
     {
-      "key": "terminalBench",
-      "label": "Terminal-Bench 4.1 (AA run)",
+      "key": "bugHunt",
+      "label": "Bug Hunt Bench",
       "category": "Software engineering",
-      "weightPct": 10.102,
+      "weightPct": 11.25,
       "value": null,
       "decimals": 1,
-      "unit": "% resolved",
+      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
       "normalized": null,
       "source": null,
       "observedAt": null,
@@ -110,21 +109,6 @@
       "value": null,
       "decimals": 1,
       "unit": "AA Omniscience Index (-100 to 100)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
-      "evaluatedVariant": null,
-      "note": null,
-      "grade": "missing"
-    },
-    {
-      "key": "bugHunt",
-      "label": "Bug Hunt Bench",
-      "category": "Software engineering",
-      "weightPct": 7.3469,
-      "value": null,
-      "decimals": 1,
-      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
       "normalized": null,
       "source": null,
       "observedAt": null,
@@ -232,10 +216,25 @@
   },
   "rankings": [
     {
-      "track": "max",
-      "label": "Max-effort ranking",
+      "track": "common",
+      "label": "ValueRank ranking",
       "href": "/rankings/",
       "shown": true,
+      "rankingEligible": false,
+      "rank": {
+        "api": null,
+        "plan": null
+      },
+      "overall": {
+        "api": null,
+        "plan": null
+      }
+    },
+    {
+      "track": "max",
+      "label": "Frontier Leaders ranking",
+      "href": "/rankings/frontier-leaders/",
+      "shown": false,
       "rankingEligible": false,
       "rank": {
         "api": null,
@@ -250,21 +249,6 @@
       "track": "aicd",
       "label": "AI Coding Daily ranking",
       "href": "/rankings/ai-coding-daily/",
-      "shown": false,
-      "rankingEligible": false,
-      "rank": {
-        "api": null,
-        "plan": null
-      },
-      "overall": {
-        "api": null,
-        "plan": null
-      }
-    },
-    {
-      "track": "common",
-      "label": "Common-leaf ranking (diagnostic)",
-      "href": "/rankings/common-leaves/",
       "shown": false,
       "rankingEligible": false,
       "rank": {

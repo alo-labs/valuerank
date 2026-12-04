@@ -7,15 +7,15 @@
   "selectedPage": "https://artificialanalysis.ai/models/gpt-6-1-terra-high",
   "summary": {
     "rank": {
-      "api": 11,
-      "plan": 10
+      "api": 20,
+      "plan": 16
     },
     "overall": {
-      "api": 48.1614158648085,
-      "plan": 52.4006101754276
+      "api": 42.578160710637,
+      "plan": 48.99346759444536
     },
-    "quality": 44.651290040976455,
-    "qualityRank": 11,
+    "quality": 40.10843326633348,
+    "qualityRank": 21,
     "coverage": {
       "pct": 100.0,
       "costAvailable": true,
@@ -33,7 +33,7 @@
       "key": "frontierCode",
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
-      "weightPct": 15.75,
+      "weightPct": 18.75,
       "value": 0.37457904040404,
       "decimals": 3,
       "unit": "AA score (0-1)",
@@ -51,7 +51,7 @@
       "key": "terminalBench",
       "label": "Terminal-Bench 4.1 (AA run)",
       "category": "Software engineering",
-      "weightPct": 12.75,
+      "weightPct": 15.0,
       "value": 42.9292929292929,
       "decimals": 1,
       "unit": "% resolved",
@@ -62,6 +62,24 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": "mini-SWE-agent",
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "bugHunt",
+      "label": "Bug Hunt Bench",
+      "category": "Software engineering",
+      "weightPct": 11.25,
+      "value": 16.4,
+      "decimals": 1,
+      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
+      "normalized": 11.781609195402298,
+      "source": {
+        "name": "Bug Hunt Bench published runs",
+        "url": "https://bughunt.productcompass.pm/"
+      },
+      "observedAt": "2026-12-02",
+      "evaluatedVariant": "GPT-6.1 Terra (high effort) - mean of 3 / Codex CLI",
       "note": null,
       "grade": "measured"
     },
@@ -80,42 +98,6 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": null,
-      "note": null,
-      "grade": "measured"
-    },
-    {
-      "key": "bugHunt",
-      "label": "Bug Hunt Bench",
-      "category": "Software engineering",
-      "weightPct": 9.0,
-      "value": 16.4,
-      "decimals": 1,
-      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": 11.781609195402298,
-      "source": {
-        "name": "Bug Hunt Bench published runs",
-        "url": "https://bughunt.productcompass.pm/"
-      },
-      "observedAt": "2026-12-02",
-      "evaluatedVariant": "GPT-6.1 Terra (high effort) - mean of 3 / Codex CLI",
-      "note": null,
-      "grade": "measured"
-    },
-    {
-      "key": "aiCodingDaily",
-      "label": "AI Coding Daily (excl. bug finding)",
-      "category": "Software engineering",
-      "weightPct": 7.5,
-      "value": 61.46,
-      "decimals": 1,
-      "unit": "points of 80",
-      "normalized": 76.825,
-      "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
-        "url": "https://aicodingdaily.com/leaderboard"
-      },
-      "observedAt": "2026-12-03",
-      "evaluatedVariant": "GPT-6.1-Terra (High) / Codex CLI",
       "note": null,
       "grade": "measured"
     },
@@ -237,7 +219,7 @@
       "valuation basis unverified"
     ],
     "costScore": {
-      "api": 58.69179333630462,
+      "api": 49.987343043547575,
       "plan": 75.64857057878102
     },
     "components": [
@@ -334,8 +316,8 @@
       "planIntervalEligible": false,
       "usdPerRun": 21.99406206486143,
       "selected": true,
-      "planRank": 10,
-      "planValue": 52.4006101754276
+      "planRank": 16,
+      "planValue": 48.99346759444536
     },
     {
       "id": "chatgpt-pro100-gpt-6.1-terra-high-common-gpt-assumption",
@@ -420,7 +402,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0003
+        "frontier": 0.0069
       },
       {
         "stratum": "S1",
@@ -447,7 +429,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0756
+        "frontier": 0.1009
       },
       {
         "stratum": "S1T",
@@ -456,7 +438,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0674
+        "frontier": 0.0981
       }
     ],
     "plan": [
@@ -534,11 +516,11 @@
   },
   "history": [
     {
-      "version": "v3.8.0",
+      "version": "v3.9.0",
       "date": "2026-12-04",
       "rank": {
-        "api": 11,
-        "plan": 10
+        "api": 20,
+        "plan": 16
       }
     }
   ],
@@ -552,9 +534,24 @@
   },
   "rankings": [
     {
-      "track": "max",
-      "label": "Max-effort ranking",
+      "track": "common",
+      "label": "ValueRank ranking",
       "href": "/rankings/",
+      "shown": true,
+      "rankingEligible": true,
+      "rank": {
+        "api": 20,
+        "plan": 16
+      },
+      "overall": {
+        "api": 42.578160710637,
+        "plan": 48.99346759444536
+      }
+    },
+    {
+      "track": "max",
+      "label": "Frontier Leaders ranking",
+      "href": "/rankings/frontier-leaders/",
       "shown": false,
       "rankingEligible": false,
       "rank": {
@@ -570,7 +567,7 @@
       "track": "aicd",
       "label": "AI Coding Daily ranking",
       "href": "/rankings/ai-coding-daily/",
-      "shown": true,
+      "shown": false,
       "rankingEligible": true,
       "rank": {
         "api": 11,
@@ -579,21 +576,6 @@
       "overall": {
         "api": 48.1614158648085,
         "plan": 52.4006101754276
-      }
-    },
-    {
-      "track": "common",
-      "label": "Common-leaf ranking (diagnostic)",
-      "href": "/rankings/common-leaves/",
-      "shown": false,
-      "rankingEligible": true,
-      "rank": {
-        "api": 20,
-        "plan": 16
-      },
-      "overall": {
-        "api": 42.578160710637,
-        "plan": 48.99346759444536
       }
     }
   ]

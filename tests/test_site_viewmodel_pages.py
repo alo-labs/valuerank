@@ -90,18 +90,18 @@ def test_export_writes_frontier_tier_fields_and_model_inclusion(data, tmp_path):
 def test_models_index_lists_every_roster_model_ranked_first(bundle, tmp_path):
     page = viewmodel.models_page(bundle)
     models = page["models"]
-    # 31 configurations, 7 ranked in the max-effort ranking since O225 (data/scores.json v3.rows).
+    # 31 configurations, 29 ranked in the ValueRank (common-leaf) ranking since O226 (data/scores.json v3.rows).
     assert len(models) == 31
     assert {"slug", "name", "developer", "rank", "overall", "grade", "rankingEligible", "coveragePct"} <= set(models[0])
     ranked = [m for m in models if m["rank"]["plan"] is not None]
     plan_ranks = [m["rank"]["plan"] for m in ranked]
-    assert plan_ranks == sorted(plan_ranks) and plan_ranks[0] == 1 and len(ranked) == 6
+    assert plan_ranks == sorted(plan_ranks) and plan_ranks[0] == 1 and len(ranked) == 28
     # O224: Gemini 4 Carbon is ranked on the API basis only and follows the Plan-ranked rows.
-    assert models[:6] == ranked and all(m["rank"]["plan"] is None for m in models[6:])
-    assert [m["slug"] for m in models[6:7]] == ["gemini-4-carbon"] and all(m["rank"]["api"] for m in models[6:7])
-    # O51: every configuration with the max-effort ranking's full set has a cost and a rank there.
-    assert [m["slug"] for m in models[7:] if m["rankingEligible"]] == []
-    assert len(models) == 31 and page["rankedCount"] == 7 and page["unrankedCount"] == 24
+    assert models[:28] == ranked and all(m["rank"]["plan"] is None for m in models[28:])
+    assert [m["slug"] for m in models[28:29]] == ["gemini-4-carbon"] and all(m["rank"]["api"] for m in models[28:29])
+    # O51: every configuration with the ValueRank ranking's full set has a cost and a rank there.
+    assert [m["slug"] for m in models[29:] if m["rankingEligible"]] == []
+    assert len(models) == 31 and page["rankedCount"] == 29 and page["unrankedCount"] == 2
     # O184: a subset-workload row, ranked only within its workload, follows the ranked rows. This release has no subset row,
     # so a copy of the data gives GPT-6.2 Astra (max) the engine's outcome for one.
     copy = tmp_path / "data"
@@ -115,9 +115,9 @@ def test_models_index_lists_every_roster_model_ranked_first(bundle, tmp_path):
     astra["planScore"].update({"rank": None, "rankWithinWorkload": 1})
     (copy / "scores.json").write_text(json.dumps(scores))
     moved = viewmodel.models_page(viewmodel.build_bundle(copy))["models"]
-    # O184 then O224: the 5 Plan-ranked rows, GPT-6.2 Astra (max) with its own-workload rank, then the API-only Gemini 4 Carbon.
-    assert [m["rank"]["plan"] is not None for m in moved[:7]] == [True] * 5 + [False] * 2 and moved[5]["slug"] == "gpt-6-2-astra"
-    assert [m["slug"] for m in moved[6:7]] == ["gemini-4-carbon"]
+    # O184 then O224: the 27 other Plan-ranked rows, GPT-6.2 Astra (max) with its own-workload rank, then the API-only Gemini 4 Carbon.
+    assert [m["rank"]["plan"] is not None for m in moved[:29]] == [True] * 27 + [False] * 2 and moved[27]["slug"] == "gpt-6-2-astra"
+    assert [m["slug"] for m in moved[28:29]] == ["gemini-4-carbon"]
 
 
 def test_index_models_carry_the_coverage_object(bundle):
@@ -155,7 +155,7 @@ def test_methodology_worked_example_lists_steps_and_priorities(bundle):
 def test_data_page_links_are_absolute_and_include_livebench(bundle):
     paths = [f["path"] for f in viewmodel.data_page(bundle)["files"]]
     assert paths == [
-        "/data/rankings.json", "/data/rankings-aicd.json", "/data/rankings-common.json", "/data/models/<slug>.json", "/data/plans.json", "/data/benchmarks.json",
+        "/data/rankings.json", "/data/rankings-max.json", "/data/rankings-aicd.json", "/data/models/<slug>.json", "/data/plans.json", "/data/benchmarks.json",
         "/data/benchmarks/terminal-bench-4.json", "/data/changelog.json", "/data/livebench.json",
     ]
 

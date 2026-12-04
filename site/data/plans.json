@@ -930,11 +930,11 @@
     "claudeApplication": "User authorizes (2026-10-18, Option 2) applying Opus 5.5's measured SemiAnalysis Claude plan multiples to every other Claude model. Opus 5.5 keeps its exact measured routes; the shared routes are labelled user assumptions, carry the recorded caution that allowances are model-specific (Fable 5.1 measured 12.4-12.7x on the same plans), and are superseded by any exact measurement for the listed model. Claude Fable 5.1 (retained 2026-10-21, owner decision O31) has exact SemiAnalysis measurements on Max 5x (12.73x) and Max 20x (12.425x), which replace the shared routes for it; it has no Pro route, because the source records Fable as unavailable on Pro, so there is no Pro allowance to measure or assume. Owner decision O33 (2026-10-21) ranks Claude Haiku 5.5 (max, high, medium, low) and Claude Sonnet 5.5 (xhigh, high, medium, low) as their own rows; as other Claude models in the roster they take the shared assumption routes. Owner decision O88 (2026-10-28): Opus 5.5's other efforts (xhigh, high, medium) take its figure as a same-model measurement from another effort (measured evidence under O90), not as the shared assumption; the multiple is the same."
   },
   "identificationYield": {
-    "rows": 6,
+    "rows": 28,
     "pointIdentified": 0,
     "setIdentified": 0,
-    "unidentified": 6,
-    "configurations": 6,
+    "unidentified": 28,
+    "configurations": 28,
     "configurationBalancedYield": 0.0,
     "exploratory": true
   },
@@ -4623,16 +4623,121 @@
   ],
   "candidates": [
     {
+      "slug": "claude-fable-5-2",
+      "name": "Claude Fable 5.2 (max)",
+      "rank": {
+        "api": 15,
+        "plan": 22
+      },
+      "apiUsd": 19550.041512272903,
+      "planUsd": 341.48544126240876,
+      "notRanked": null,
+      "routeId": "claude-max5x-claude-fable-5-2-common-opus55-assumption",
+      "flags": [
+        "workload-unmatched",
+        "owner-named transfer (assumption)",
+        "possibly-superseded",
+        "valuation basis unverified"
+      ],
+      "measuredOnly": {
+        "status": "no measured route"
+      }
+    },
+    {
+      "slug": "claude-fable-5-2-high",
+      "name": "Claude Fable 5.2 (high)",
+      "rank": {
+        "api": 17,
+        "plan": 14
+      },
+      "apiUsd": 6545.301907403579,
+      "planUsd": 114.32841759656907,
+      "notRanked": null,
+      "routeId": "claude-max5x-claude-fable-5-2-high-common-opus55-assumption",
+      "flags": [
+        "workload-unmatched",
+        "owner-named transfer (assumption)",
+        "possibly-superseded",
+        "valuation basis unverified"
+      ],
+      "measuredOnly": {
+        "status": "no measured route"
+      }
+    },
+    {
       "slug": "claude-fable-5-2-xhigh",
       "name": "Claude Fable 5.2 (xhigh)",
       "rank": {
-        "api": 6,
-        "plan": 5
+        "api": 18,
+        "plan": 21
       },
-      "apiUsd": 15655.237756438804,
-      "planUsd": 273.4539346102848,
+      "apiUsd": 10674.123268420837,
+      "planUsd": 186.44756800735087,
       "notRanked": null,
       "routeId": "claude-max5x-claude-fable-5-2-xhigh-common-opus55-assumption",
+      "flags": [
+        "workload-unmatched",
+        "owner-named transfer (assumption)",
+        "possibly-superseded",
+        "valuation basis unverified"
+      ],
+      "measuredOnly": {
+        "status": "no measured route"
+      }
+    },
+    {
+      "slug": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5 (xhigh)",
+      "rank": {
+        "api": 23,
+        "plan": 19
+      },
+      "apiUsd": 164.0139821886185,
+      "planUsd": 2.7846176942040497,
+      "notRanked": null,
+      "routeId": "claude-pro-claude-haiku-5-5-common-opus55-assumption",
+      "flags": [
+        "workload-unmatched",
+        "owner-named transfer (assumption)",
+        "possibly-superseded",
+        "valuation basis unverified"
+      ],
+      "measuredOnly": {
+        "status": "no measured route"
+      }
+    },
+    {
+      "slug": "claude-haiku-5-5-low",
+      "name": "Claude Haiku 5.5 (low)",
+      "rank": {
+        "api": 28,
+        "plan": 27
+      },
+      "apiUsd": 36.78961556316905,
+      "planUsd": 0.6246114696633116,
+      "notRanked": null,
+      "routeId": "claude-pro-claude-haiku-5-5-low-common-opus55-assumption",
+      "flags": [
+        "workload-unmatched",
+        "owner-named transfer (assumption)",
+        "possibly-superseded",
+        "valuation basis unverified"
+      ],
+      "measuredOnly": {
+        "status": "no measured route"
+      }
+    },
+    {
+      "slug": "claude-haiku-5-5-medium",
+      "name": "Claude Haiku 5.5 (medium)",
+      "rank": {
+        "api": 26,
+        "plan": 25
+      },
+      "apiUsd": 66.7894574896352,
+      "planUsd": 1.1339466466831103,
+      "notRanked": null,
+      "routeId": "claude-pro-claude-haiku-5-5-medium-common-opus55-assumption",
       "flags": [
         "workload-unmatched",
         "owner-named transfer (assumption)",
@@ -4647,11 +4752,11 @@
       "slug": "claude-opus-5-5",
       "name": "Claude Opus 5.5",
       "rank": {
-        "api": 7,
-        "plan": 4
+        "api": 21,
+        "plan": 20
       },
-      "apiUsd": 11109.815873733918,
-      "planUsd": 188.62166169327534,
+      "apiUsd": 7048.371103550178,
+      "planUsd": 119.66674199575854,
       "notRanked": null,
       "routeId": "claude-pro-opus55-semianalysis",
       "flags": [
@@ -4664,20 +4769,20 @@
         "routeId": "claude-pro-opus55-semianalysis",
         "crossEffort": false,
         "faultWindow": null,
-        "costUsd": 188.62166169327534,
-        "costScore": 41.521254238064216,
-        "value": 55.67304277882664,
-        "rank": 4
+        "costUsd": 119.66674199575854,
+        "costScore": 27.988404264219298,
+        "value": 47.44436398775702,
+        "rank": 15
       }
     },
     {
       "slug": "gemini-4-carbon",
       "name": "Gemini 4 Carbon",
       "rank": {
-        "api": 5,
+        "api": 13,
         "plan": null
       },
-      "apiUsd": 8856.381725810556,
+      "apiUsd": 5716.86521089418,
       "planUsd": null,
       "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
       "routeId": null,
@@ -4690,11 +4795,11 @@
       "slug": "gemini-4-neon",
       "name": "Gemini 4 Neon (xhigh)",
       "rank": {
-        "api": 4,
-        "plan": 3
+        "api": 11,
+        "plan": 12
       },
-      "apiUsd": 6728.022472739971,
-      "planUsd": 240.88487112728012,
+      "apiUsd": 4518.996313753299,
+      "planUsd": 161.79462079290658,
       "notRanked": null,
       "routeId": "google-ai-pro-gemini-4-neon-user-reports",
       "flags": [
@@ -4707,21 +4812,75 @@
         "routeId": "google-ai-pro-gemini-4-neon-user-reports#m1",
         "crossEffort": false,
         "faultWindow": null,
-        "costUsd": 240.88487112728012,
-        "costScore": 30.691726899768394,
-        "value": 58.3531928604577,
-        "rank": 3
+        "costUsd": 161.79462079290658,
+        "costScore": 19.502192904468473,
+        "value": 51.96707154695355,
+        "rank": 9
+      }
+    },
+    {
+      "slug": "gemini-4-neon-high",
+      "name": "Gemini 4 Neon (high)",
+      "rank": {
+        "api": 10,
+        "plan": 5
+      },
+      "apiUsd": 2729.365288133566,
+      "planUsd": 97.72006683318578,
+      "notRanked": null,
+      "routeId": "google-ai-pro-gemini-4-neon-user-reports",
+      "flags": [
+        "workload-unmatched",
+        "valuation basis unverified",
+        "observed-usage multiple; full utilisation not established"
+      ],
+      "measuredOnly": {
+        "status": "measured, target-workload unmatched",
+        "routeId": "google-ai-pro-gemini-4-neon-user-reports#m1",
+        "crossEffort": false,
+        "faultWindow": null,
+        "costUsd": 97.72006683318578,
+        "costScore": 33.68880741382545,
+        "value": 54.41721294706783,
+        "rank": 5
+      }
+    },
+    {
+      "slug": "gemini-4-neon-medium",
+      "name": "Gemini 4 Neon (medium)",
+      "rank": {
+        "api": 12,
+        "plan": 8
+      },
+      "apiUsd": 1487.2619569008632,
+      "planUsd": 53.2487675646349,
+      "notRanked": null,
+      "routeId": "google-ai-pro-gemini-4-neon-user-reports",
+      "flags": [
+        "workload-unmatched",
+        "valuation basis unverified",
+        "observed-usage multiple; full utilisation not established"
+      ],
+      "measuredOnly": {
+        "status": "measured, target-workload unmatched",
+        "routeId": "google-ai-pro-gemini-4-neon-user-reports#m1",
+        "crossEffort": false,
+        "faultWindow": null,
+        "costUsd": 53.2487675646349,
+        "costScore": 50.77090914685896,
+        "value": 52.977331824172715,
+        "rank": 6
       }
     },
     {
       "slug": "gpt-6-1-sol",
       "name": "GPT-6.1 Sol (max)",
       "rank": {
-        "api": 2,
-        "plan": 2
+        "api": 9,
+        "plan": 11
       },
-      "apiUsd": 1435.8027861947912,
-      "planUsd": 133.29026979156993,
+      "apiUsd": 950.68180227189,
+      "planUsd": 88.25490180763924,
       "notRanked": null,
       "routeId": "chatgpt-pro500-gpt61sol-semianalysis",
       "flags": [
@@ -4735,21 +4894,116 @@
         "routeId": "chatgpt-pro500-gpt61sol-semianalysis",
         "crossEffort": false,
         "faultWindow": "OpenAI support e-mail quoted by Vanja Petreski: Pro 200 → Pro 500 upgrades kept the previous plan's allowance until corrected on 2026-10-16",
-        "costUsd": 133.29026979156993,
-        "costScore": 56.89547378102757,
-        "value": 60.52384875031944,
-        "rank": 2
+        "costUsd": 88.25490180763924,
+        "costScore": 36.555209308911394,
+        "value": 52.12181424481785,
+        "rank": 8
+      }
+    },
+    {
+      "slug": "gpt-6-1-sol-medium",
+      "name": "GPT-6.1 Sol (medium)",
+      "rank": {
+        "api": 14,
+        "plan": 13
+      },
+      "apiUsd": 360.71064938634055,
+      "planUsd": 33.48594962739886,
+      "notRanked": null,
+      "routeId": "chatgpt-pro500-gpt-6.1-sol-medium-common-gpt-assumption",
+      "flags": [
+        "workload-unmatched",
+        "same-model measurement from another effort (O88, O90)",
+        "possibly-superseded",
+        "measured inside an acknowledged accounting-fault window (O91, O92)",
+        "valuation basis unverified"
+      ],
+      "measuredOnly": {
+        "status": "measured, target-workload unmatched",
+        "routeId": "chatgpt-pro500-gpt-6.1-sol-medium-common-gpt-assumption",
+        "crossEffort": true,
+        "faultWindow": "OpenAI support e-mail quoted by Vanja Petreski: Pro 200 → Pro 500 upgrades kept the previous plan's allowance until corrected on 2026-10-16",
+        "costUsd": 33.48594962739886,
+        "costScore": 63.821625550293234,
+        "value": 50.98844738637145,
+        "rank": 12
+      }
+    },
+    {
+      "slug": "gpt-6-1-terra-high",
+      "name": "GPT-6.1 Terra (high)",
+      "rank": {
+        "api": 20,
+        "plan": 16
+      },
+      "apiUsd": 236.92003656268736,
+      "planUsd": 21.99406206486143,
+      "notRanked": null,
+      "routeId": "chatgpt-pro500-gpt-6.1-terra-high-common-gpt-assumption",
+      "flags": [
+        "workload-unmatched",
+        "owner-named transfer (assumption)",
+        "possibly-superseded",
+        "measured inside an acknowledged accounting-fault window (O91, O92)",
+        "valuation basis unverified"
+      ],
+      "measuredOnly": {
+        "status": "no measured route"
+      }
+    },
+    {
+      "slug": "gpt-6-1-terra-medium",
+      "name": "GPT-6.1 Terra (medium)",
+      "rank": {
+        "api": 22,
+        "plan": 18
+      },
+      "apiUsd": 174.91112841117481,
+      "planUsd": 16.23757226245589,
+      "notRanked": null,
+      "routeId": "chatgpt-pro500-gpt-6.1-terra-medium-common-gpt-assumption",
+      "flags": [
+        "workload-unmatched",
+        "owner-named transfer (assumption)",
+        "possibly-superseded",
+        "measured inside an acknowledged accounting-fault window (O91, O92)",
+        "valuation basis unverified"
+      ],
+      "measuredOnly": {
+        "status": "no measured route"
+      }
+    },
+    {
+      "slug": "gpt-6-1-terra-xhigh",
+      "name": "GPT-6.1 Terra (xhigh)",
+      "rank": {
+        "api": 19,
+        "plan": 17
+      },
+      "apiUsd": 330.42122570274984,
+      "planUsd": 30.67408333668305,
+      "notRanked": null,
+      "routeId": "chatgpt-pro500-gpt-6.1-terra-xhigh-common-gpt-assumption",
+      "flags": [
+        "workload-unmatched",
+        "owner-named transfer (assumption)",
+        "possibly-superseded",
+        "measured inside an acknowledged accounting-fault window (O91, O92)",
+        "valuation basis unverified"
+      ],
+      "measuredOnly": {
+        "status": "no measured route"
       }
     },
     {
       "slug": "gpt-6-2-astra",
       "name": "GPT-6.2 Astra (max)",
       "rank": {
-        "api": 3,
-        "plan": 6
+        "api": 4,
+        "plan": 15
       },
-      "apiUsd": 4703.387123478778,
-      "planUsd": 436.6308135424042,
+      "apiUsd": 3055.7388997811263,
+      "planUsd": 283.6742387468554,
       "notRanked": null,
       "routeId": "chatgpt-pro500-gpt-6.2-astra-common-gpt-assumption",
       "flags": [
@@ -4764,21 +5018,108 @@
         "routeId": "chatgpt-plus-gpt-6.2-astra-user-reports#m1",
         "crossEffort": false,
         "faultWindow": null,
-        "costUsd": 574.2118095280791,
+        "costUsd": 373.0590991180994,
         "costScore": 0.0,
-        "value": 51.33403108088213,
-        "rank": 5
+        "value": 48.506959166497246,
+        "rank": 14
+      }
+    },
+    {
+      "slug": "gpt-6-2-astra-high",
+      "name": "GPT-6.2 Astra (high)",
+      "rank": {
+        "api": 2,
+        "plan": 6
+      },
+      "apiUsd": 1768.7919206227386,
+      "planUsd": 164.2027404959839,
+      "notRanked": null,
+      "routeId": "chatgpt-pro500-gpt-6.2-astra-high-common-gpt-assumption",
+      "flags": [
+        "workload-unmatched",
+        "owner-named transfer (assumption)",
+        "possibly-superseded",
+        "measured inside an acknowledged accounting-fault window (O91, O92)",
+        "valuation basis unverified"
+      ],
+      "measuredOnly": {
+        "status": "measured, target-workload unmatched",
+        "routeId": "chatgpt-plus-gpt-6.2-astra-user-reports#m1",
+        "crossEffort": false,
+        "faultWindow": null,
+        "costUsd": 215.94250754937076,
+        "costScore": 11.37984904775499,
+        "value": 51.82710822578531,
+        "rank": 10
+      }
+    },
+    {
+      "slug": "gpt-6-2-astra-medium",
+      "name": "GPT-6.2 Astra (medium)",
+      "rank": {
+        "api": 6,
+        "plan": 10
+      },
+      "apiUsd": 1385.559975207443,
+      "planUsd": 128.62606528104743,
+      "notRanked": null,
+      "routeId": "chatgpt-pro500-gpt-6.2-astra-medium-common-gpt-assumption",
+      "flags": [
+        "workload-unmatched",
+        "owner-named transfer (assumption)",
+        "possibly-superseded",
+        "measured inside an acknowledged accounting-fault window (O91, O92)",
+        "valuation basis unverified"
+      ],
+      "measuredOnly": {
+        "status": "measured, target-workload unmatched",
+        "routeId": "chatgpt-plus-gpt-6.2-astra-user-reports#m1",
+        "crossEffort": false,
+        "faultWindow": null,
+        "costUsd": 169.1557338756949,
+        "costScore": 18.250377605645646,
+        "value": 50.37752165184335,
+        "rank": 13
+      }
+    },
+    {
+      "slug": "gpt-6-2-astra-xhigh",
+      "name": "GPT-6.2 Astra (xhigh)",
+      "rank": {
+        "api": 1,
+        "plan": 7
+      },
+      "apiUsd": 2085.107456220534,
+      "planUsd": 193.56734647424193,
+      "notRanked": null,
+      "routeId": "chatgpt-pro500-gpt-6.2-astra-xhigh-common-gpt-assumption",
+      "flags": [
+        "workload-unmatched",
+        "owner-named transfer (assumption)",
+        "possibly-superseded",
+        "measured inside an acknowledged accounting-fault window (O91, O92)",
+        "valuation basis unverified"
+      ],
+      "measuredOnly": {
+        "status": "measured, target-workload unmatched",
+        "routeId": "chatgpt-plus-gpt-6.2-astra-user-reports#m1",
+        "crossEffort": false,
+        "faultWindow": null,
+        "costUsd": 254.55980850909117,
+        "costScore": 6.750859351178735,
+        "value": 51.44954604766377,
+        "rank": 11
       }
     },
     {
       "slug": "gpt-6-2-sol",
       "name": "GPT-6.2 Sol (max)",
       "rank": {
-        "api": 1,
-        "plan": 1
+        "api": 3,
+        "plan": 4
       },
-      "apiUsd": 1179.8095838206784,
-      "planUsd": 100.70510148110847,
+      "apiUsd": 788.3446489345478,
+      "planUsd": 67.29079756747353,
       "notRanked": null,
       "routeId": "chatgpt-plus-gpt-6.2-sol-user-reports",
       "flags": [
@@ -4791,10 +5132,206 @@
         "routeId": "chatgpt-plus-gpt-6.2-sol-user-reports#m1",
         "crossEffort": false,
         "faultWindow": null,
-        "costUsd": 100.70510148110847,
-        "costScore": 69.30827310023163,
-        "value": 65.1624250673566,
+        "costUsd": 67.29079756747353,
+        "costScore": 44.18577750915624,
+        "value": 56.074022220037705,
+        "rank": 4
+      }
+    },
+    {
+      "slug": "gpt-6-2-sol-high",
+      "name": "GPT-6.2 Sol (high)",
+      "rank": {
+        "api": 5,
+        "plan": 2
+      },
+      "apiUsd": 484.8461404075612,
+      "planUsd": 41.38505097945403,
+      "notRanked": null,
+      "routeId": "chatgpt-plus-gpt-6.2-sol-user-reports",
+      "flags": [
+        "workload-unmatched",
+        "valuation basis unverified",
+        "observed-usage multiple; full utilisation not established"
+      ],
+      "measuredOnly": {
+        "status": "measured, target-workload unmatched",
+        "routeId": "chatgpt-plus-gpt-6.2-sol-user-reports#m1",
+        "crossEffort": false,
+        "faultWindow": null,
+        "costUsd": 41.38505097945403,
+        "costScore": 57.8626553745517,
+        "value": 57.29287254920273,
+        "rank": 2
+      }
+    },
+    {
+      "slug": "gpt-6-2-sol-low",
+      "name": "GPT-6.2 Sol (low)",
+      "rank": {
+        "api": 16,
+        "plan": 9
+      },
+      "apiUsd": 216.877518411701,
+      "planUsd": 18.512031772019345,
+      "notRanked": null,
+      "routeId": "chatgpt-plus-gpt-6.2-sol-user-reports",
+      "flags": [
+        "workload-unmatched",
+        "valuation basis unverified",
+        "observed-usage multiple; full utilisation not established"
+      ],
+      "measuredOnly": {
+        "status": "measured, target-workload unmatched",
+        "routeId": "chatgpt-plus-gpt-6.2-sol-user-reports#m1",
+        "crossEffort": false,
+        "faultWindow": null,
+        "costUsd": 18.512031772019345,
+        "costScore": 80.49780709553153,
+        "value": 52.59003338098441,
+        "rank": 7
+      }
+    },
+    {
+      "slug": "gpt-6-2-sol-medium",
+      "name": "GPT-6.2 Sol (medium)",
+      "rank": {
+        "api": 8,
+        "plan": 1
+      },
+      "apiUsd": 376.6791553650894,
+      "planUsd": 32.1522329425535,
+      "notRanked": null,
+      "routeId": "chatgpt-plus-gpt-6.2-sol-user-reports",
+      "flags": [
+        "workload-unmatched",
+        "valuation basis unverified",
+        "observed-usage multiple; full utilisation not established"
+      ],
+      "measuredOnly": {
+        "status": "measured, target-workload unmatched",
+        "routeId": "chatgpt-plus-gpt-6.2-sol-user-reports#m1",
+        "crossEffort": false,
+        "faultWindow": null,
+        "costUsd": 32.1522329425535,
+        "costScore": 64.96517460465057,
+        "value": 57.611658823348506,
         "rank": 1
+      }
+    },
+    {
+      "slug": "gpt-6-2-sol-xhigh",
+      "name": "GPT-6.2 Sol (xhigh)",
+      "rank": {
+        "api": 7,
+        "plan": 3
+      },
+      "apiUsd": 555.0905560635667,
+      "planUsd": 47.380909212958926,
+      "notRanked": null,
+      "routeId": "chatgpt-plus-gpt-6.2-sol-user-reports",
+      "flags": [
+        "workload-unmatched",
+        "valuation basis unverified",
+        "observed-usage multiple; full utilisation not established"
+      ],
+      "measuredOnly": {
+        "status": "measured, target-workload unmatched",
+        "routeId": "chatgpt-plus-gpt-6.2-sol-user-reports#m1",
+        "crossEffort": false,
+        "faultWindow": null,
+        "costUsd": 47.380909212958926,
+        "costScore": 54.05590242689773,
+        "value": 56.42149193969556,
+        "rank": 3
+      }
+    },
+    {
+      "slug": "gpt-6-luna-high",
+      "name": "GPT-6 Luna (high)",
+      "rank": {
+        "api": 25,
+        "plan": 24
+      },
+      "apiUsd": 56.84404666658542,
+      "planUsd": 5.277018814202137,
+      "notRanked": null,
+      "routeId": "chatgpt-pro500-gpt-6-luna-high-common-gpt-assumption",
+      "flags": [
+        "workload-unmatched",
+        "owner-named transfer (assumption)",
+        "possibly-superseded",
+        "measured inside an acknowledged accounting-fault window (O91, O92)",
+        "valuation basis unverified"
+      ],
+      "measuredOnly": {
+        "status": "no measured route"
+      }
+    },
+    {
+      "slug": "gpt-6-luna-low",
+      "name": "GPT-6 Luna (low)",
+      "rank": {
+        "api": 29,
+        "plan": 28
+      },
+      "apiUsd": 7.947237521762254,
+      "planUsd": 0.7377680580915572,
+      "notRanked": null,
+      "routeId": "chatgpt-pro500-gpt-6-luna-low-common-gpt-assumption",
+      "flags": [
+        "workload-unmatched",
+        "owner-named transfer (assumption)",
+        "possibly-superseded",
+        "measured inside an acknowledged accounting-fault window (O91, O92)",
+        "valuation basis unverified"
+      ],
+      "measuredOnly": {
+        "status": "no measured route"
+      }
+    },
+    {
+      "slug": "gpt-6-luna-medium",
+      "name": "GPT-6 Luna (medium)",
+      "rank": {
+        "api": 27,
+        "plan": 26
+      },
+      "apiUsd": 36.523148430601616,
+      "planUsd": 3.3905633522652816,
+      "notRanked": null,
+      "routeId": "chatgpt-pro500-gpt-6-luna-medium-common-gpt-assumption",
+      "flags": [
+        "workload-unmatched",
+        "owner-named transfer (assumption)",
+        "possibly-superseded",
+        "measured inside an acknowledged accounting-fault window (O91, O92)",
+        "valuation basis unverified"
+      ],
+      "measuredOnly": {
+        "status": "no measured route"
+      }
+    },
+    {
+      "slug": "gpt-6-luna-xhigh",
+      "name": "GPT-6 Luna (xhigh)",
+      "rank": {
+        "api": 24,
+        "plan": 23
+      },
+      "apiUsd": 76.37626014369526,
+      "planUsd": 7.090258089834316,
+      "notRanked": null,
+      "routeId": "chatgpt-pro500-gpt-6-luna-xhigh-common-gpt-assumption",
+      "flags": [
+        "workload-unmatched",
+        "owner-named transfer (assumption)",
+        "possibly-superseded",
+        "measured inside an acknowledged accounting-fault window (O91, O92)",
+        "valuation basis unverified"
+      ],
+      "measuredOnly": {
+        "status": "no measured route"
       }
     }
   ],

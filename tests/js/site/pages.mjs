@@ -55,8 +55,19 @@ export function indexPage(opts = {}) {
   const win = createWindow({ pathname: '/', ...opts });
   const { body } = win.document;
   const parts = shared(win);
-  parts.body = add(add(body, 'table'), 'tbody', { id: 'index-body' });
-  parts.notes = add(body, 'ol', { id: 'index-evidence' });
+  // O226: one tab, panel and body per ranking; the ValueRank ranking's (common) uses the page's rankings-data.
+  const list = add(body, 'div', { role: 'tablist' });
+  parts.tabs = {};
+  parts.panels = {};
+  parts.bodies = {};
+  for (const [key, selected] of [['common', true], ['max', false]]) {
+    parts.tabs[key] = add(list, 'button', { role: 'tab', 'data-track-tab': key, 'aria-controls': `track-panel-${key}`, 'aria-selected': String(selected) });
+    parts.panels[key] = add(body, 'div', { id: `track-panel-${key}`, 'data-track-panel': key });
+    parts.bodies[key] = add(add(parts.panels[key], 'table'), 'tbody', key === 'common' ? { id: 'index-body', 'data-track-body': key } : { 'data-track-body': key });
+  }
+  parts.body = parts.bodies.common;
+  const frontier = { ...data, models: data.models.map((m) => (m.slug === 'gamma' ? { ...m, rank: { api: 1, plan: 1 } } : { ...m, rankingEligible: false, rank: { api: null, plan: null } })) };
+  parts.trackData = add(body, 'script', { type: 'application/json', 'data-track-data': 'max' }, JSON.stringify(frontier));
   parts.picks = {};
   for (const kind of ['value', 'other', 'budget']) {
     const box = add(body, 'article', { 'data-pick': kind });

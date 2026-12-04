@@ -20,8 +20,15 @@ from __future__ import annotations
 import datetime as dt
 import re
 
-# Release dates that are stated in the repository (the v1.5.0 page header; valuerank/release.py at v2.0.0, v3.0.0, v3.1.0, v3.2.0, v3.3.0, v3.4.0, v3.5.0, v3.6.0 and v3.7.0); all others are unknown.
-VERSION_DATES = {"v1.5.0": "2026-09-06", "v2.0.0": "2026-10-19", "v3.0.0": "2026-10-19", "v3.1.0": "2026-11-26", "v3.2.0": "2026-11-27", "v3.3.0": "2026-12-01", "v3.4.0": "2026-12-02", "v3.5.0": "2026-12-02", "v3.6.0": "2026-12-03", "v3.7.0": "2026-12-03"}
+# Release dates that are stated in the repository (the v1.5.0 page header; valuerank/release.py at v2.0.0, v3.0.0, v3.1.0, v3.2.0, v3.3.0, v3.4.0, v3.5.0, v3.6.0, v3.7.0 and v3.8.0); all others are unknown.
+VERSION_DATES = {"v1.5.0": "2026-09-06", "v2.0.0": "2026-10-19", "v3.0.0": "2026-10-19", "v3.1.0": "2026-11-26", "v3.2.0": "2026-11-27", "v3.3.0": "2026-12-01", "v3.4.0": "2026-12-02", "v3.5.0": "2026-12-02", "v3.6.0": "2026-12-03", "v3.7.0": "2026-12-03", "v3.8.0": "2026-12-04"}
+
+# O226: a release whose headline ranking differs from the previous release's; its ranks are not compared with that release's.
+RANKING_CHANGES = {"v3.9.0": ("The headline ranking changed (owner decision O226): from v3.9.0 it is the ValueRank ranking (the common-leaf ranking "
+                              "until then), and the ranks recorded up to v3.8.0 are the max-effort ranking's (now the Frontier Leaders ranking), "
+                              "so this release's ranks are not compared with v3.8.0's. "
+                             "The data file /data/rankings.json now holds the ValueRank ranking; the Frontier Leaders ranking is /data/rankings-max.json, "
+                             "and /data/rankings-common.json is withdrawn.")}
 
 _KEY = re.compile(r"^v(\d)(\d)(\d)$")
 
@@ -84,6 +91,9 @@ def build_changelog(history: dict, current: dict, names: dict) -> dict:
     previous: dict[str, int] = {}
     for snapshot in snapshots:
         ranks = snapshot["ranks"]
+        note = RANKING_CHANGES.get(snapshot["version"])
+        if note:
+            previous = {}
         changes = sorted(
             (
                 {"slug": slugify(model_id), "name": names.get(model_id, model_id), "from": previous[model_id], "to": rank}
@@ -101,6 +111,7 @@ def build_changelog(history: dict, current: dict, names: dict) -> dict:
                 "summary": _summary(snapshot, names),
                 "rankChanges": changes,
                 "ranks": {slugify(model_id): rank for model_id, rank in sorted(ranks.items())},
+                "note": note,
                 "added": sorted(slugify(model_id) for model_id in set(ranks) - set(previous)) if previous else [],
                 "removed": sorted(slugify(model_id) for model_id in set(previous) - set(ranks)),
             }

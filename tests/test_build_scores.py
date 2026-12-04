@@ -381,16 +381,17 @@ def test_ranked_order_and_exclusions(world):
     # O36: a cohort configuration without the full benchmark set after the logged search is listed, not ranked.
     # O53: it is excluded only when it lacks every ranking's set; each ranking lists the configurations it cannot rank.
     incomplete = [m for m in scores["models"] if m["rankingStatus"] == "excluded_incomplete_benchmarks"]
-    # O121: the diagnostic ranking never makes a configuration ranked.
+    # O226: every ranking (the ValueRank ranking first) can make a configuration ranked.
     listed = [{item["id"] for item in section["incompleteEvidence"]} for section in [scores["v3"], *(scores["v3Tracks"][track] for track in quality.LEADING_TRACKS if track != quality.DEFAULT_TRACK)]]
     # E262: a hold in either ranking holds the release.
     assert scores["releaseHold"]["hold"] is bool(scores["releaseHold"]["heldRankings"])
     assert {m["id"] for m in incomplete} == set.intersection(*listed)
     for m in incomplete:
         assert not m["rankingEligible"] and m["rank"] is None and m["overallScore"] is None and m["costComposite"] is None
-        assert not any(m["rankings"][track] for track in quality.LEADING_TRACKS)  # O121: the diagnostic ranking never ranks
+        assert not any(m["rankings"][track] for track in quality.LEADING_TRACKS)
         assert m["rankingInclusionReasons"] and m["rankingExclusionReasons"][-1].startswith(
-            "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no ")
+            "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no ")  # O226
+        assert "; Frontier Leaders ranking: no " in m["rankingExclusionReasons"][-1]
         assert "; AI Coding Daily ranking: no " in m["rankingExclusionReasons"][-1]
     ranked_somewhere = [m for m in scores["models"] if m.get("rankings") and any(m["rankings"][track] for track in quality.LEADING_TRACKS)]
     assert ranked_somewhere and all(m["rankingEligible"] for m in ranked_somewhere)
@@ -1340,8 +1341,8 @@ def test_near_family_without_overlap_coverage_still_ranks(world):
         "Near-frontier AA family (within 3 Index points of the rendered frontier)"]
     # O136: FrontierCode 2.0 is read from the AA page (cloned for the fixture), so only the non-AA leaves are missing.
     assert model["rankingExclusionReasons"] == [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, "
-        "LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench, "
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no Bug Hunt Bench; "
+        "Frontier Leaders ranking: no Bug Hunt Bench, LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench, "
         "AI Coding Daily (excl. bug finding)"]
     assert (model["aaFrontierTier"], model["aaFrontierConfiguration"], model["aaFrontierIntelligenceGap"]) == ("near", "GPT-5.5 (medium)", 1)
     assert model["aaFrontierFootnote"] == "note for gpt-5-5"
@@ -1429,7 +1430,9 @@ def test_the_cohort_is_every_plotted_frontier_and_near_configuration(world):
     # O53: a cohort row is ranked in each ranking whose full set it has, and listed when it has none.
     assert rows["gpt-6.2-astra-high"]["rankingEligible"] is True and rows["gpt-6.2-astra-high"]["rankings"] == {"max": False, "aicd": True, "common": True}
     assert rows["gpt-6.1-sol"]["rankings"] == {"max": True, "aicd": False, "common": True}
-    assert rows["gpt-6-luna-low"]["rankingInclusionReasons"] and rows["gpt-6-luna-low"]["rankingStatus"] == "excluded_incomplete_benchmarks"
+    # O226: a configuration only the ValueRank ranking ranks is ranked; one no ranking ranks is listed.
+    assert rows["gpt-6-luna-low"]["rankingStatus"] == "ranked" and rows["gpt-6-luna-low"]["rankings"] == {"max": False, "aicd": False, "common": True}
+    assert rows["muse-ember-xhigh"]["rankingInclusionReasons"] and rows["muse-ember-xhigh"]["rankingStatus"] == "excluded_incomplete_benchmarks"
 
 
 def test_roster_display_names_must_be_unique(world):

@@ -421,36 +421,73 @@ test('answer page renders the compact table of ranked models only, in rank order
   assert.equal(cell(rows(p)[0], 'overall').textContent, '71.6');
   assert.equal(p.sliderOut.textContent, '20.0%');
   assert.equal(cell(rows(p)[0], 'quality').textContent, '72.0');
-  assert.equal(cell(rows(p)[1], 'coverage').getAttribute('data-label'), 'Coverage');
-  assert.equal(cell(rows(p)[0], 'grade'), null);
+  assert.equal(cell(rows(p)[1], 'cost').getAttribute('data-label'), 'Cost');
+  assert.equal(cell(rows(p)[0], 'grade').querySelector('.badge').getAttribute('class'), 'badge badge-measured');
+  assert.equal(cell(rows(p)[0], 'coverage'), null);
+  assert.equal(rows(p)[0].querySelector('.fn-ref'), null);
 });
 
-test('answer page evidence notes match the rows after a basis switch and a weight change', () => {
-  const p = mountIndex();
-  const check = () => {
-    const slugs = slugsInOrder(p);
-    assert.deepEqual([...p.notes.children].map((li) => li.getAttribute('id')), slugs.map((s) => `ev-${s}`));
-    assert.deepEqual(rows(p).map((r) => r.querySelector('.fn-ref a').textContent), slugs.map((_, i) => String(i + 1)));
-    assert.deepEqual(rows(p).map((r) => r.querySelector('.fn-ref a').getAttribute('href')), slugs.map((s) => `#ev-${s}`));
-  };
-  check();
-  p.toggle.api.click();
-  assert.deepEqual(slugsInOrder(p), ['beta', 'alpha', 'gamma']);
-  check();
-  p.slider.value = '100';
-  p.slider.fire('input');
-  check();
-  assert.equal(p.notes.children[0].querySelector('.badge').textContent, 'Assumption');
+test('each ranking tab has its own top rows, and the chart follows the selected tab', () => {
+  const page = indexPage();
+  const seen = [];
+  page.win.document.addEventListener('vr:statechange', (e) => seen.push(e.detail));
+  initIndex(page.win);
+  const slugs = (key) => [...page.bodies[key].children].map((r) => r.getAttribute('data-slug'));
+  assert.deepEqual(slugs('common'), ['alpha', 'beta', 'gamma']);
+  assert.deepEqual(slugs('max'), ['gamma']);
+  assert.equal(page.panels.max.hidden, true);
+  assert.equal(page.panels.common.hidden, false);
+  assert.equal(seen.at(-1).track, 'common');
+  page.tabs.max.click();
+  assert.equal(page.panels.max.hidden, false);
+  assert.equal(page.panels.common.hidden, true);
+  assert.equal(page.tabs.max.getAttribute('aria-selected'), 'true');
+  assert.equal(page.tabs.common.getAttribute('tabindex'), '-1');
+  assert.equal(seen.at(-1).track, 'max');
+  assert.deepEqual(seen.at(-1).models.filter((m) => m.rank.plan !== null).map((m) => m.slug), ['gamma']);
+  // The picks stay the ValueRank ranking's whichever tab is shown.
+  assert.equal(page.picks.value.name.textContent, 'Alpha');
+  page.toggle.api.click();
+  assert.equal(seen.at(-1).track, 'max');
+  assert.deepEqual(slugs('common'), ['beta', 'alpha', 'gamma']);
 });
 
-test('answer page lists at most 16 models', () => {
+test('ranking tabs follow the arrow, Home and End keys and ignore other keys', () => {
+  const page = mountIndex();
+  const key = (tab, name) => tab.fire('keydown', { key: name });
+  const event = key(page.tabs.common, 'ArrowRight');
+  assert.equal(event.defaultPrevented, true);
+  assert.equal(page.tabs.max.getAttribute('aria-selected'), 'true');
+  assert.equal(page.win.document.activeElement, page.tabs.max);
+  key(page.tabs.max, 'ArrowRight');
+  assert.equal(page.tabs.common.getAttribute('aria-selected'), 'true');
+  key(page.tabs.common, 'ArrowLeft');
+  assert.equal(page.tabs.max.getAttribute('aria-selected'), 'true');
+  key(page.tabs.max, 'Home');
+  assert.equal(page.tabs.common.getAttribute('aria-selected'), 'true');
+  key(page.tabs.common, 'End');
+  assert.equal(page.tabs.max.getAttribute('aria-selected'), 'true');
+  const ignored = key(page.tabs.max, 'Enter');
+  assert.notEqual(ignored.defaultPrevented, true);
+  assert.equal(page.tabs.max.getAttribute('aria-selected'), 'true');
+});
+
+test('with no tab marked selected, the first ranking tab opens', () => {
+  const page = indexPage();
+  page.tabs.common.setAttribute('aria-selected', 'false');
+  initIndex(page.win);
+  assert.equal(page.tabs.common.getAttribute('aria-selected'), 'true');
+  assert.equal(page.panels.max.hidden, true);
+});
+
+test('answer page lists at most 10 models per ranking', () => {
   const many = Array.from({ length: 20 }, (_, i) => ({
     ...data.models[0], slug: `m${i}`, name: `M${i}`, rank: { api: i + 1, plan: i + 1 }, overall: { api: 50, plan: 50 },
   }));
   const page = indexPage();
   page.win.document.getElementById('rankings-data').replaceChildren(JSON.stringify({ ...data, models: many, picks: { plan: { value: null, other: null, budget: null }, api: {} } }));
   initIndex(page.win);
-  assert.equal(slugsInOrder(page).length, 16);
+  assert.equal(slugsInOrder(page).length, 10);
 });
 
 test('committed picks are shown at the default weight and update with the basis', () => {

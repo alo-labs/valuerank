@@ -50,7 +50,7 @@ def test_each_ranking_keeps_its_own_files_and_summary():
     summary = v.track_summary("aicd")
     assert summary["key"] == "aicd" and summary["default"] is False and summary["label"] == "AI Coding Daily ranking"
     assert sum(leaf["weight"] for leaf in summary["leaves"]) == pytest.approx(100.0)
-    assert v.track_summary("max")["default"] is True
+    assert v.track_summary("max")["default"] is False and v.track_summary("common")["default"] is True  # O226
     with q.active_track("aicd"):
         assert {leaf.key for leaf in v.aa_leaves()} | {leaf.key for leaf in v.independent_leaves()} == set(q.LEAF_BY_KEY)
         assert "aiCodingDaily" in {leaf.key for leaf in v.independent_leaves()}
@@ -61,7 +61,8 @@ def test_a_publisher_of_one_leaf_is_its_own_source_branch():
     """E258: Bug Hunt and LiveBench 2.0 Overall (O61) are single-leaf sources whose leave-one-out branch carries both labels
     (Vals AI was one from O221 until O225 dropped its last leaf); Artificial Analysis keeps its multi-leaf source branch."""
 
-    branches = {branch["id"]: branch for branch in v.deletion_branches()}
+    with q.active_track("max"):  # the Frontier Leaders ranking; O226 made the common-leaf ranking the default
+        branches = {branch["id"]: branch for branch in v.deletion_branches()}
     assert "leave-source-out:Vals AI" not in branches and "leave-source-out:LiveBench" not in branches
     assert branches["leave-source-out:Artificial Analysis"]["labels"] == ["leave-one-source-out"]
     assert branches["leave-out:livebench2Overall"]["labels"] == ["leave-one-benchmark-out", "leave-one-source-out"]

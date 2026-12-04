@@ -317,13 +317,13 @@ def test_displayed_cheapest_sentences_name_the_row_or_none():
     assert sentences[1] == ("API basis, noise-margin companion (O44; each bar plus 4.5 quality points, so the bar's own configuration cannot decide it): "
                             "cheapest at or above quality 54.5: b ($20.00 per basket run); at or above quality 74.5: none.")
     assert sentences[-2].endswith("at API quality 50.0.") and sentences[-1].endswith("(O43): Listed X.")
-    # O171 noise companion and O172 common-leaf answer, when present.
+    # O171 noise companion and O172 ValueRank answer (O226), when present.
     Facts.v3["displayedCheapest"]["api"]["bars"][0]["noise"] = {"status": "contested: x", "delta": 2.5, "contestedBy": ["c"]}
     Facts.v3["displayedCheapest"]["api"]["bars"][1]["noise"] = None
     Facts.v3["displayedCheapest"]["plan"]["bars"][0]["noise"] = {"status": "screen passed: y", "delta": 4.0, "contestedBy": [], "cheaperCompared": 3}
     Facts.v3["commonAnswer"] = {"bases": {"api": [{"level": 48.0, "cheapest": ["low"]}, {"level": 66.0, "cheapest": []}]}}
     added = ed.displayed_cheapest_sentences(Facts)
-    assert "API basis, common-leaf diagnostic ranking at the same bar positions (O172; its own bar levels; no label by owner policy, O121, not for want of evidence; not a claim): cheapest at or above quality 48.0: low; at or above quality 66.0: none." in added
+    assert "API basis, ValueRank ranking at the same bar positions (O172, O226; its own bar levels; a displayed record, not a claim): cheapest at or above quality 48.0: low; at or above quality 66.0: none." in added
     assert any(item.startswith("API basis, pointwise noise-margin screen (O171") and item.endswith("at or above quality 50.0: contested (contested by c).") for item in added)
     assert any(item.endswith("at or above quality 50.0: screen passed, 3 cheaper rows compared.") for item in added)
     assert ed.basket_runs_text({"amountUsd": 1178.0, "feePeriod": "month"}, 9373.65) == "0.13 per month"
@@ -517,7 +517,7 @@ def test_listed_beyond_text_names_each_ranking_and_a_frontier_point():
     other = SimpleNamespace(track="aicd", v3={"gates": {"listedBeyondAnchors": [plan]}})
     facts = SimpleNamespace(track="max", v3={"gates": {"listedBeyondAnchors": [item]}}, tracks={"aicd": other})
     assert ed.listed_beyond_text(facts) == (
-        "Max-effort ranking, listed beyond the API anchors: Z (low) (below the low anchor, by a factor of 4.8, a point on AA's rendered frontier). "
+        "Frontier Leaders ranking, listed beyond the API anchors: Z (low) (below the low anchor, by a factor of 4.8, a point on AA's rendered frontier). "
         "AI Coding Daily ranking: no listed configuration lies beyond the API anchors.")
 
 
@@ -590,17 +590,6 @@ def test_plan_evidence_line_counts_ranked_rows_by_route_state():
             {"rank": 4, "flags": []}, {"rank": None, "flags": ["expired"]}]
     assert ed.plan_evidence_line(rows) == ("Route evidence over its 4 ranked rows: 2 on a current route; 1 possibly superseded, 1 expired and 1 in a fault "
                                            "window (a row can carry several flags).")
-
-
-def test_diagnostic_note_states_its_noise_margin():
-    """O121, reviewer 72: the diagnostic ranking's bar answers are displayed records read against its own noise margin."""
-
-    from types import SimpleNamespace
-
-    assert ed.diagnostic_note(SimpleNamespace(v3={}), None) == ""
-    v3 = {"diagnosticRanking": {"gateWouldHold": False}, "leadingComparison": {}, "diagnostics": {"rankSeparability": {"qualityMargin": 5.21}}}
-    note = ed.diagnostic_note(SimpleNamespace(v3=v3), None)
-    assert "passes on its own" in note and "quality noise margin (5.2 points, O44) is not evidence" in note
 
 
 def test_research_coverage_text_states_the_covered_cells_only_when_recorded():
@@ -724,9 +713,12 @@ def test_workload_cross_check_is_printed_suppressed_or_absent_and_shared_costs_n
     computed = dict(suppressed, panel=["a"], n=9, tau=0.4, interval=None, warning="low agreement")
     assert "τ_b 0.40, low agreement; panel (9): a." in ed.workload_cross_check_text(Labels, computed)
     assert ed.crosscheck_warning({}) == "" and "below the pre-registered 0.5" in ed.crosscheck_warning({"diagnostics": {"workloadCrossCheck": computed}})
-    facts = SimpleNamespace(v3={"rows": [{"id": "x", "cost": {"costUsd": 1.0}}]})
-    other = SimpleNamespace(v3={"rows": [{"id": "y", "cost": {"costUsd": 2.0}}]})
+    facts = SimpleNamespace(v3={"rows": [{"id": "x", "cost": {"costUsd": 1.0}}], "mainWorkload": "w1"})
+    other = SimpleNamespace(v3={"rows": [{"id": "y", "cost": {"costUsd": 2.0}}], "mainWorkload": "w2"})
     assert ed.cross_ranking_costs(facts, "aicd", other) == "" and ed.cross_ranking_costs(facts, "common", other) == ""
+    # O226 review M5: a ranking on the ValueRank ranking's own basket has nothing to set beside it.
+    same = SimpleNamespace(v3={"rows": [{"id": "y", "cost": {"costUsd": 2.0}}], "mainWorkload": "w1"})
+    assert ed.cross_ranking_costs(SimpleNamespace(v3={**facts.v3, "rows": same.v3["rows"]}), "aicd", same) == ""
 
 
 def test_cost_removal_rows_state_an_unavailable_recalibration():
