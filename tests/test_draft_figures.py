@@ -271,6 +271,12 @@ def test_subset_strata_and_excluded_missing_leaves_render_from_the_build(tmp_pat
     figures = f.named_figures(empty, data)
     assert figures["cohort.size"] == figures["rankedAny"] == "29" and figures["excluded"] == "0"
     assert figures["subsetStrata"] == "no ranking has a subset stratum" and figures["excluded.missingCore"] == "none"
+    # O226: an excluded configuration whose only missing leaves are another ranking's added leaves is not listed.
+    added = json.loads(json.dumps(SCORES))
+    for item in added["v3Tracks"]["max"]["incompleteEvidence"]:
+        if item["id"] == "muse-ember-xhigh":
+            item["missing"] = ["livebench2Overall"]
+    assert f.named_figures(added)["excluded.missingCore"] == "Muse Ember (max) lacks Bug Hunt Bench"
 
 
 def test_excluded_configurations_partition_into_five_classes():

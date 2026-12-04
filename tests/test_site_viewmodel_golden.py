@@ -548,3 +548,18 @@ def test_the_ai_coding_daily_ranking_is_a_bundle_of_its_own(bundle, scores):
     assert page["heading"] == "AI Coding Daily ranking" and page["action"] == "/rankings/ai-coding-daily/"
     assert [link["current"] for link in page["trackLinks"]] == [False, False, True]
     assert viewmodel.rankings_page(bundle)["heading"] == "Rankings"
+
+
+def test_a_configuration_the_valuerank_ranking_leaves_out_takes_its_page_from_another_ranking(tmp_path):
+    # O53/O226: no configuration in this release is ranked elsewhere but not in the ValueRank ranking, so a copy drops
+    # GPT-6.2 Sol (max), ranked in the Frontier Leaders ranking, from the ValueRank ranking.
+    data = _copy_data(tmp_path / "data")
+
+    def drop(scores):
+        scores["v3"]["rows"] = [row for row in scores["v3"]["rows"] if row["id"] != "gpt-6.2-sol"]
+        scores["v3"]["incompleteEvidence"].append({"id": "gpt-6.2-sol", "missing": ["bugHunt"]})
+
+    _edit(data, "scores.json", drop)
+    sol = viewmodel.build_bundle(data).models["gpt-6-2-sol"]
+    assert sol["summary"]["rankingEligible"] is True
+    assert [(r["track"], r["shown"], r["rankingEligible"]) for r in sol["rankings"]] == [("common", False, False), ("max", True, True), ("aicd", False, False)]
