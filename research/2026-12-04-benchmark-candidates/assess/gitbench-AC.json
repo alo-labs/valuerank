@@ -1,0 +1,692 @@
+{
+ "product": "GitBench (GitKraken)",
+ "slug": "gitbench",
+ "repo": "https://github.com/gitkraken/gitbench",
+ "licence": "MIT (repository, including result files); board itself states no terms",
+ "edition_note": "Current public board gitbench.gitkraken.com, suite 0.3.1, repo main at 2b5f6332093a0a3441ac5d0d6d46f956af687db6",
+ "version_or_commit": "2b5f6332093a0a3441ac5d0d6d46f956af687db6",
+ "range": "AC",
+ "calibration": [],
+ "items": [
+  {
+   "id": "A1",
+   "level": "native",
+   "addon": false,
+   "note": "Every row is a base model plus a reasoning level (none..max); repo result files carry the level in the model id, e.g. 'anthropic/claude-opus-5.5:max'.",
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "Three levels: Provider → Base Model → Reasoning Level.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A2",
+   "level": "native",
+   "addon": false,
+   "note": "Public board with a footer date; every run is also a dated JSON file in the public repository (gitbench-results/).",
+   "url": "https://gitbench.gitkraken.com/methodology",
+   "quote": "GitBench - Automated Git Task Benchmark 2026-09-29.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A3",
+   "level": "native",
+   "addon": false,
+   "note": "Pass rate 0-1 (shown as percent); source: result file header.",
+   "url": "https://github.com/gitkraken/gitbench/blob/main/gitbench-results/20260923T020729Z/2026-09-23T09-30-17_anthropic_claude-opus-5.5-max_text_v0.3.1.json",
+   "quote": "\"overall_pass_at_k\": 0.9755",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A4",
+   "level": "native",
+   "addon": false,
+   "note": "GitBench's own single-turn harness via OpenRouter; each row records profile and output mode (Text Output or JSON Schema); source: result file header.",
+   "url": "https://github.com/gitkraken/gitbench/blob/main/gitbench-results/20260923T020729Z/2026-09-23T09-01-43_openai_gpt-6-luna-high_text_v0.3.1.json",
+   "quote": "\"profile\": \"openrouter-new-09-21-2026\"",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A5",
+   "level": "native",
+   "addon": false,
+   "note": "All rows run by GitKraken (a Git tool vendor, not a model vendor) through OpenRouter.",
+   "url": "https://gitkraken.com/blog/introducing-gitbench",
+   "quote": "We ran these benchmarks against 43 (and counting) different models with all of their supported effort/reasoning levels.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A6",
+   "level": "native",
+   "addon": false,
+   "note": "Judgement call: Git operations (rebase, merge conflicts, bisect, commit messages) are operating and fixing code repositories, so SDLC work; but narrow and single-turn, not agentic coding.",
+   "url": "https://github.com/gitkraken/gitbench/blob/main/README.md",
+   "quote": "A benchmark suite for evaluating language models' Git competency. GitBench runs synthetic Git scenarios against models and scores their responses against known-good solutions.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A7",
+   "level": "none",
+   "addon": false,
+   "note": "Latest result folder 20260923T020729Z (runs 2026-09-23); last main commit and site footer 2026-09-29; nothing on or after 2026-11-04. Searched models page, footer, repo history and result folders.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A8",
+   "level": "none",
+   "addon": false,
+   "note": "Saturated near ceiling: cohort rows 95.6-97.6%; many models at 97-98% (e.g. inkling-small 98, gemini-3.5-flash-lite 98). Top frontier models are not separated.",
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "claude-opus-5.5: TO low 97.1, medium 97.1, high 97.1, xhigh 97.1, max 97.6",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A9",
+   "level": "native",
+   "addon": false,
+   "note": "GitKraken's own benchmark; not an Artificial Analysis evaluation (it only offers an AA-compatible export format).",
+   "url": "https://gitkraken.com/blog/introducing-gitbench",
+   "quote": "GitBench is our attempt to see how well LLMs handle git-specific tasks.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B1",
+   "level": "none",
+   "addon": false,
+   "note": "No row for GPT-6.2 Astra. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'gpt-6.2': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B2",
+   "level": "none",
+   "addon": false,
+   "note": "No row for GPT-6.2 Astra. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'gpt-6.2': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B3",
+   "level": "none",
+   "addon": false,
+   "note": "No row for GPT-6.2 Astra. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'gpt-6.2': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B4",
+   "level": "none",
+   "addon": false,
+   "note": "No row for GPT-6.2 Astra. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'gpt-6.2': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B5",
+   "level": "none",
+   "addon": false,
+   "note": "No row for GPT-6.2 Sol. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'gpt-6.2': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B6",
+   "level": "none",
+   "addon": false,
+   "note": "No row for GPT-6.2 Sol. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'gpt-6.2': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B7",
+   "level": "none",
+   "addon": false,
+   "note": "No row for GPT-6.2 Sol. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'gpt-6.2': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B8",
+   "level": "none",
+   "addon": false,
+   "note": "No row for GPT-6.2 Sol. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'gpt-6.2': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B9",
+   "level": "none",
+   "addon": false,
+   "note": "No row for GPT-6.2 Sol. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'gpt-6.2': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B10",
+   "level": "none",
+   "addon": false,
+   "note": "No row for GPT-6.1 Sol. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'gpt-6.1': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B11",
+   "level": "none",
+   "addon": false,
+   "note": "No row for GPT-6.1 Sol. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'gpt-6.1': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B12",
+   "level": "none",
+   "addon": false,
+   "note": "No row for GPT-6.1 Terra. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'gpt-6.1': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B13",
+   "level": "none",
+   "addon": false,
+   "note": "No row for GPT-6.1 Terra. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'gpt-6.1': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B14",
+   "level": "none",
+   "addon": false,
+   "note": "No row for GPT-6.1 Terra. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'gpt-6.1': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B15",
+   "level": "native",
+   "addon": false,
+   "note": "Row gpt-6-luna at xhigh (Text Output; JSON Schema row also present). Repo file openai/gpt-6-luna:xhigh confirms.",
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "gpt-6-luna: TO low 96.1, medium 96.6, high 95.6, xhigh 96.1, max 96.1",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B16",
+   "level": "native",
+   "addon": false,
+   "note": "Row gpt-6-luna at high (Text Output; JSON Schema row also present). Repo file openai/gpt-6-luna:high confirms.",
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "gpt-6-luna: TO low 96.1, medium 96.6, high 95.6, xhigh 96.1, max 96.1",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B17",
+   "level": "native",
+   "addon": false,
+   "note": "Row gpt-6-luna at medium (Text Output; JSON Schema row also present). Repo file openai/gpt-6-luna:medium confirms.",
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "gpt-6-luna: TO low 96.1, medium 96.6, high 95.6, xhigh 96.1, max 96.1",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B18",
+   "level": "native",
+   "addon": false,
+   "note": "Row gpt-6-luna at low (Text Output; JSON Schema row also present). Repo file openai/gpt-6-luna:low confirms.",
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "gpt-6-luna: TO low 96.1, medium 96.6, high 95.6, xhigh 96.1, max 96.1",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B19",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Gemini 4 Neon. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'gemini-4': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B20",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Gemini 4 Neon. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'gemini-4': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B21",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Gemini 4 Neon. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'gemini-4': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B22",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Gemini 4 Carbon. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'gemini-4': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B23",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Claude Fable 5.2. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'fable-5.2': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B24",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Claude Fable 5.2. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'fable-5.2': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B25",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Claude Fable 5.2. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'fable-5.2': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B26",
+   "level": "native",
+   "addon": false,
+   "note": "Row claude-opus-5.5 at max = 97.6 (Text Output); repo file anthropic/claude-opus-5.5:max overall_pass_at_k 0.9755.",
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "claude-opus-5.5: TO low 97.1, medium 97.1, high 97.1, xhigh 97.1, max 97.6",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B27",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Claude Haiku 5.5. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'haiku-5.5': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B28",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Claude Haiku 5.5. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'haiku-5.5': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B29",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Claude Haiku 5.5. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'haiku-5.5': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B30",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Muse Ember. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'muse-ember': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B31",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Muse Ember. Searched the Models page (all providers; nearest: gpt-6-astra, gpt-6-sol, gemini-3.8-flash, claude-fable-5.1, claude-haiku-4.5, muse-spark-1.3) and repo result filenames, .gitbench.json and web/data/model-catalog.json for 'muse-ember': 0 hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C1",
+   "level": "none",
+   "addon": false,
+   "note": "README calls the scenarios synthetic; fixtures are hand-written YAML Git repos, not real repositories or developer sessions. Searched README, CONTRIBUTING, methodology, blog.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C2",
+   "level": "native",
+   "addon": false,
+   "note": "204 fixtures, 12 per category.",
+   "url": "https://github.com/gitkraken/gitbench/blob/main/README.md",
+   "quote": "Each benchmark has 12 fixtures — 204 total — for meaningful pass@1 scoring.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C3",
+   "level": "none",
+   "addon": false,
+   "note": "Fixtures and expected answers are public in the repo; no memorization screen or private split. Searched README/CONTRIBUTING/docs for 'contamin', 'private', 'held-out': no hits; methodology summary lists contamination as not covered.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C4",
+   "level": "native",
+   "addon": false,
+   "note": "Task set versioned as benchmark_suite_version 0.x, bumped on fixture changes (0.1.0 to 0.3.1 seen). No calendar schedule, but 'or as new versions' is met.",
+   "url": "https://github.com/gitkraken/gitbench/blob/main/README.md",
+   "quote": "bump `benchmark_suite_version` whenever fixtures, benchmark definitions, prompts, expected answers, or scoring rules change in a way that affects comparability.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C5",
+   "level": "none",
+   "addon": false,
+   "note": "No CHANGELOG file (find for '*changelog*': none), no release notes or tags; only git history. Methodology says thresholds may change. Searched repo and site.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C6",
+   "level": "partial",
+   "addon": false,
+   "note": "Version rule and comparability stated in README and stamped in result files; board itself shows only a footer date, no version label or within-version warning seen on the fetched pages.",
+   "url": "https://github.com/gitkraken/gitbench/blob/main/README.md",
+   "quote": "During the pre-1.0 period, bump `benchmark_suite_version` whenever fixtures, benchmark definitions, prompts, expected answers, or scoring rules change in a way that affects comparability.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C7",
+   "level": "native",
+   "addon": false,
+   "note": "Scoring types documented per category in README; LLM judge used only for commit_messages, judge models named in blog and config (granite-4.1-8b, gemma-4-26b-a4b-it, gpt-oss-120b:xhigh).",
+   "url": "https://github.com/gitkraken/gitbench/blob/main/.gitbench.json",
+   "quote": "\"openai/gpt-oss-120b:xhigh\"",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C8",
+   "level": "native",
+   "addon": false,
+   "note": "Three judge models score each commit message and the average is used; named, effort-pinned judge ids in config.",
+   "url": "https://github.com/gitkraken/gitbench/blob/main/README.md",
+   "quote": "Every model in the judge profile receives the git diff and the model's generated commit message.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C9",
+   "level": "partial",
+   "addon": false,
+   "note": "Method states three trials by default and a mean one-attempt rate, but the 2026-09-23 result files are single runs ('campaign': null) and legacy rows are one-trial.",
+   "url": "https://gitbench.gitkraken.com/methodology",
+   "quote": "Results created before repeated runs are imported as one-trial legacy campaigns",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C10",
+   "level": "none",
+   "addon": false,
+   "note": "No confidence interval or meaningful-difference statement; whiskers on Model Summary are ranges across benchmarks/effort, not uncertainty. Methodology only says pass rates are estimates. Searched site pages and README for 'interval', 'confidence', 'stderr'.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C11",
+   "level": "partial",
+   "addon": false,
+   "note": "Errors and transport failures/timeouts handled (schema/parse failures count as failures; transport failures excluded, run incomplete); refusals not addressed.",
+   "url": "https://gitbench.gitkraken.com/methodology",
+   "quote": "Transport failures, exhausted retries, invalid hashes, and unavailable judge results are excluded from quality denominators and make a run incomplete.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C12",
+   "level": "none",
+   "addon": false,
+   "note": "No reward-hacking or tampering check; the 'result safety' review only redacts NSFW text. Searched README/docs for 'reward', 'hack', 'tamper', 'cheat'.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C13",
+   "level": "native",
+   "addon": false,
+   "note": "Reasoning level per row and model profiles (OpenRouter base URL, timeouts, retries) are in the public .gitbench.json and each result file.",
+   "url": "https://github.com/gitkraken/gitbench/blob/main/README.md",
+   "quote": "Valid levels: `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max` (model-dependent).",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C14",
+   "level": "none",
+   "addon": false,
+   "note": "One harness for all rows; the two row types (Text Output, JSON Schema) are output modes of the same harness, not different agent harnesses. Judgement call.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C15",
+   "level": "native",
+   "addon": false,
+   "note": "Cost per full run shown per model, from OpenRouter's billed USD cost field (pricing method stated). Dashboard values not seen rendered (Loading... in fetch).",
+   "url": "https://gitbench.gitkraken.com/methodology",
+   "quote": "OpenRouter responses supply a USD cost field.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C16",
+   "level": "native",
+   "addon": false,
+   "note": "Token Usage section per model from provider telemetry; values not seen rendered in fetch. Source: Overview page component (web/src/pages/index.astro).",
+   "url": "https://github.com/gitkraken/gitbench/blob/main/web/src/pages/index.astro",
+   "quote": "Source token counts come from provider-reported usage; GitBench",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C17",
+   "level": "native",
+   "addon": false,
+   "note": "API Time per model (latency of fixture calls); wall-clock tracked separately. Source: Overview page component (web/src/pages/index.astro).",
+   "url": "https://github.com/gitkraken/gitbench/blob/main/web/src/pages/index.astro",
+   "quote": "API call latency across successful fixture calls. It excludes fixture",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C18",
+   "level": "none",
+   "addon": false,
+   "note": "No refusal rate. Searched site and README for 'refus': no hits.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C19",
+   "level": "none",
+   "addon": false,
+   "note": "Costs are as billed at run time by OpenRouter; no restatement on price changes. Searched methodology and README.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C20",
+   "level": "partial",
+   "addon": false,
+   "note": "17 Git categories (log, branch, rebase, merge conflicts, bisect, commit messages...), all within version control; no editing, refactoring or testing of application code.",
+   "url": "https://github.com/gitkraken/gitbench/blob/main/README.md",
+   "quote": "`merge_conflicts` | Resolve merge conflicts producing the correct final tree",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C21",
+   "level": "native",
+   "addon": false,
+   "note": "Benchmark Matrix shows per-category results per model beside the combined score; result files carry per-benchmark scores. Source: Overview page component (web/src/pages/index.astro).",
+   "url": "https://github.com/gitkraken/gitbench/blob/main/web/src/pages/index.astro",
+   "quote": "Rows are Git task categories, columns are models. Green cells show where",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C22",
+   "level": "native",
+   "addon": false,
+   "note": "All result JSON files are in the public repo, and a read-only agent API is documented; free.",
+   "url": "https://github.com/gitkraken/gitbench/blob/main/README.md",
+   "quote": "reads from the versioned, read-only agent API at `https://gitbench.gitkraken.com/api/agent/v1/`",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C23",
+   "level": "native",
+   "addon": false,
+   "note": "Fixtures, harness and scorers are in the MIT repo; methodology page and README write up the method.",
+   "url": "https://github.com/gitkraken/gitbench/blob/main/README.md",
+   "quote": "GitBench runs synthetic Git scenarios against models and scores their responses against known-good solutions.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C24",
+   "level": "native",
+   "addon": false,
+   "note": "Judgement call: MIT LICENSE applies to all repository files, which include the result JSON under gitbench-results/; republishing with the copyright notice is permitted. No separate data terms on the site; MIT is a software licence applied to data.",
+   "url": "https://github.com/gitkraken/gitbench/blob/main/LICENSE",
+   "quote": "The following license applies to all files in this repository,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C25",
+   "level": "partial",
+   "addon": false,
+   "note": "A stated, discretionary rule only: the team picks which new models to test; no request route or intake criteria.",
+   "url": "https://gitkraken.com/blog/introducing-gitbench",
+   "quote": "we pick and choose which new models we test beyond our initial baseline.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C26",
+   "level": "none",
+   "addon": false,
+   "note": "No outside validation of the ranking. Searched methodology, blog, README, docs.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://api.github.com/repos/gitkraken/gitbench",
+   "reason": "GitHub API refused for this session (403, repository not enabled); repo read by git clone and raw files instead. Stars from the repo web page via web-fetch."
+  },
+  {
+   "url": "https://github.com/gitkraken/gitbench/commits/main",
+   "reason": "web-fetch robots_disallowed; history read from the clone."
+  },
+  {
+   "url": "https://gitbench.gitkraken.com",
+   "reason": "curl refused by proxy (403); site pages read via web-fetch summariser; dashboard charts show 'Loading...' in fetch, so cost/token/time values were not seen as rendered numbers."
+  }
+ ],
+ "security_notes": [
+  {
+   "url": "https://github.com/gitkraken/gitbench/blob/main/README.md",
+   "note": "README invites agents to install a skill: 'npx skills add gitkraken/gitbench --skill gitbench-analyze-models'. Not acted on."
+  }
+ ]
+}

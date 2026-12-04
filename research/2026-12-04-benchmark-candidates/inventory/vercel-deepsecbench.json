@@ -1,0 +1,97 @@
+{
+ "product": "Vercel DeepsecBench",
+ "slug": "vercel-deepsecbench",
+ "repo": null,
+ "version_pin": {
+  "edition": "DeepsecBench board on Vercel AI Gateway leaderboards (no version label shown)",
+  "board_last_updated": null,
+  "launch_post": "2026-07-27",
+  "read_on": "2026-12-04",
+  "rows": 63,
+  "note": "The board shows no version and no last-updated date."
+ },
+ "licence": {
+  "code": "not applicable (a results board)",
+  "reuse_terms": "No terms on the DeepsecBench page. Vercel's leaderboard docs say: 'The data is published under [Creative Commons Attribution 4.0 (CC BY 4.0)]' (https://vercel.com/docs/ai-gateway/leaderboards), but that page lists only the models, labs, apps and providers usage boards and its export datasets, not DeepsecBench. Vercel Terms (https://vercel.com/legal/terms, updated 2026-10-19): 'Any rights not expressly granted herein are reserved'. The harness deepsec is Apache-2.0 (https://github.com/vercel-labs/deepsec)."
+ },
+ "enterprise_map": [],
+ "entitlement_map": [],
+ "docs_toc": [
+  {
+   "title": "DeepsecBench board",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench"
+  },
+  {
+   "title": "Blog: DeepsecBench: evaluating model performance in finding cybersecurity vulnerabilities (27 Jul 2026)",
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities"
+  },
+  {
+   "title": "About this data (usage leaderboards; does not mention DeepsecBench)",
+   "url": "https://vercel.com/ai-gateway/leaderboards/about"
+  },
+  {
+   "title": "AI Gateway Leaderboards docs (open data, CC BY 4.0, export endpoint; usage boards)",
+   "url": "https://vercel.com/docs/ai-gateway/leaderboards"
+  },
+  {
+   "title": "deepsec harness (OSS page)",
+   "url": "https://vercel.com/oss/deepsec"
+  },
+  {
+   "title": "deepsec repository",
+   "url": "https://github.com/vercel-labs/deepsec"
+  },
+  {
+   "title": "deepsec site",
+   "url": "https://deepsec.sh/"
+  },
+  {
+   "title": "Vercel Terms of Service",
+   "url": "https://vercel.com/legal/terms"
+  }
+ ],
+ "release_notes": [
+  {
+   "title": "Launch blog post",
+   "date": "2026-07-27",
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities"
+  }
+ ],
+ "official_modules": [
+  {
+   "name": "deepsec (scanning harness, Apache-2.0)",
+   "url": "https://github.com/vercel-labs/deepsec",
+   "ships": "public, open source"
+  }
+ ],
+ "tree": [
+  {
+   "path": "Board columns",
+   "purpose": "#, Model, Score, Recall, Precision, FP, Cost, Total time, Tokens (K), Harness"
+  },
+  {
+   "path": "Charts",
+   "purpose": "score vs cost and score vs total time, with Pareto frontiers"
+  },
+  {
+   "path": "Harnesses",
+   "purpose": "Codex (OpenAI models), Claude Code (Anthropic models), Pi (all others)"
+  },
+  {
+   "path": "deepsec repo top level (harness, not the board)",
+   "purpose": ".agents/skills/technical-writer, .deepsec, .github, docs, e2e, fixtures/vulnerable-app, packages, prompt-samples, samples"
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://api.github.com/repos/vercel-labs/deepsec",
+   "reason": "gh API: repository access not enabled for this session (403); used web-fetch of the repository page instead"
+  },
+  {
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "reason": "curl blocked by the cloud proxy; read with web-fetch (model extraction, not raw text)"
+  }
+ ],
+ "security_notes": [],
+ "notes": "No public repository for the board or its dataset: the blog says 'The construction of the benchmark stays secret.' Maturity facts are about the board: created_at is the launch post date; stars, releases and contributors are null or empty because the board has no repository. The deepsec harness repo shows 8.3k stars, Apache-2.0, 105 commits on main (web-fetch); its release and contributor data could not be read (gh API blocked). No paid tier, login or paid export for this board."
+}

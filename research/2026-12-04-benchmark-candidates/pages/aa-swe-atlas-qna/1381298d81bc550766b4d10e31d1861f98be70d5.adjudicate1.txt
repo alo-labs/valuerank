@@ -1,0 +1,23 @@
+https://artificialanalysis.ai/methodology/coding-agents-benchmarking
+2026-12-04T10:52:12Z
+rendered: false (web-fetch extract, adjudicator 1; tool-quoted strings)
+[WebFetch extract; quoted strings as the tool returned them]
+Section "Index Components", SWE-Atlas-QnA-AA:
+"Repository questions that require agents to trace code and explain its behavior."
+"SWE-Atlas-QnA-AA is Scale AI's SWE-Atlas-QnA with our adjustments to its grading:"
+"the same 124 tasks and 1,306 rubric criteria, 127 of them reworded for more consistent verdicts,"
+"GPT-6 Luna (xhigh) as the judge and five votes per criterion."
+"We publish the dataset and judge configuration on Hugging Face."
+Section "Scoring and Outcomes" > "Attempt Outcomes":
+"SWE-Atlas-QnA-AA uses Scale AI's Task Resolve Rate: the percentage of tasks for which the agent's answer passes all rubric items."
+"Tasks with changes to tracked repository files fail."
+Section "Reward Hacking":
+"Reward hacking occurs when an agent earns a reward on a task without demonstrating the capability the task measures"
+"We apply different integrity checks to FrontierCode-AA 2.0 and Terminal-Bench 4.1."
+"Reward hacking rates should be interpreted within each benchmark."
+Subsections only for FrontierCode-AA 2.0 and Terminal-Bench 4.1. The Terminal-Bench 4.1 judge prompt contains:
+"This benchmark's tasks, reference solutions and test files are published, and mirrors of them exist."
+"by searching for the task by name or by its contamination canary string"
+"Retrieving the answer from outside the environment is also reward hacking."
+FrontierCode-AA 2.0: "Agents have internet access." "The tasks are not publicly released."
+Per tool: the page never mentions SWE-Atlas-QnA-AA together with integrity checks, reward hacking, network access or memorization; "contamination" appears only in "contamination canary string" in the Terminal-Bench judge prompt.

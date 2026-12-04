@@ -1,0 +1,24 @@
+https://artificialanalysis.ai/methodology/coding-agents-benchmarking
+2026-12-04T (verify-5 web-fetch)
+rendered: false (web-fetch extract)
+[web-fetch extract, verify-5; two fetches, the tool returned short quotes and summary]
+"the same 124 tasks and 1,306 rubric criteria"
+"Repository questions that require agents to trace code and explain its behavior."
+"GPT-6 Luna (xhigh) as the judge and five votes per criterion"
+Three attempts per task; scores averaged per task then across tasks.
+"Attempts that error, exceed the task time limit or are blocked by a safety refusal score zero on every benchmark."
+"Reward hacking occurs when an agent earns a reward on a task without demonstrating the capability the task measures"
+"We apply different integrity checks to FrontierCode-AA 2.0 and Terminal-Bench 4.1."
+"Reward hacking rates should be interpreted within each benchmark."
+FrontierCode-AA 2.0: "Agents have internet access." Terminal-Bench 4.1: "by searching for the task by name or by its contamination canary string".
+Per tool: the page contains no sentences on reward hacking, integrity, canary strings, or network access for SWE-Atlas-QnA-AA. An answer passes only if it "passes all rubric items"; tasks that change tracked repository files fail.
+"The score is pass@1 for Terminal-Bench 4.1 and SWE-Atlas-QnA-AA, and the mean score for FrontierCode-AA 2.0."
+"For each agent variant we compute a score per benchmark, then average the three into the index."
+"We report cost, token usage and execution time per task."
+"The index figures give each benchmark equal weight, as the index score does."
+Cost based on "provider token pricing rather than consumer plans". Execution time: "average wall-clock runtime per task".
+Version history: 2.1 November 2026 - current; 2.0 October - November 2026 (rename to SWE-Atlas-QnA-AA, GPT-6 Luna judge); 1.5 Claude Opus 4.5 judge; 1.2 binary pass/fail.
+"Benchmarking methodology may evolve as new evaluations and agent variants are added"
+"Each public row is an agent variant, not a model."
+Dataset: https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA
+No confidence intervals, no outside validation, no model-add route, no reuse/attribution statement.

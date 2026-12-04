@@ -1,0 +1,44 @@
+https://github.com/harbor-framework/terminal-bench/blob/main/LICENSE
+2026-12-04T10:58:55Z
+rendered: false (git clone, adjudicator 1)
+[git clone --depth 1, HEAD b96400ff726b52456e01faff34bede711924d41f; LICENSE head and tail verbatim; repository root has a single LICENSE file and no other licence or NOTICE file]
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+...
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+[Repository tree: leaderboard/submissions/ holds 77 submission JSON files with the published metrics (accuracy, CI, n_trials, total_tokens, total_cost_usd); leaderboard/leaderboard.yaml defines the Harbor Hub leaderboard ('description: The official leaderboard for Terminal-Bench 4.0.')]
+[leaderboard/SUBMIT.md excerpt:]
+
+### Promotion (automatic, on green)
+
+CI clones your trials into leaderboard-owned copies (so the record can't be
+mutated or deleted later), opens a repo-owned **bot PR** from branch
+`submission/pr-<N>` carrying the promoted JSON — with the computed metrics
+(accuracy, pass@k, token/cost totals, and average trial duration) — and
+**closes your PR**. This
+is normal — review and merge continue on the bot PR, and your PR stays
+closed. To amend metadata afterwards, open a new PR into `submission/pr-<N>`;

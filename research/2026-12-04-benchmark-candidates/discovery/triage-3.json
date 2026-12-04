@@ -1,0 +1,294 @@
+{
+ "rows": [
+  {
+   "slug": "scale-swe-bench-pro-v2",
+   "owner_url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard",
+   "effort_per_row": "yes",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low"
+   ],
+   "last_update": "2026-09-22",
+   "runner": "owner-published (Scale Labs, co-developed with Reflection; runner not stated per row)",
+   "sdlc_fit": "yes (repository issue resolution)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard",
+    "note": "Effort label on every row, but the only cohort model version is Haiku 5.5 at high (not a cohort effort). Opus 5, Fable 5.1, GPT-6 Astra, Gemini 4 Argon are not cohort versions. 0 exact cohort rows (<5).",
+    "quote": "Haiku 5.5 (mini-swe-agent) high NEW | 52.94±13.01"
+   }
+  },
+  {
+   "slug": "evaligo-swe-pair",
+   "owner_url": "https://labs.evaligo.com/swe-pair",
+   "effort_per_row": "yes",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low"
+   ],
+   "last_update": "2026-11-07",
+   "runner": "owner (Evaligo Labs; same agent for every entry, operator not named)",
+   "sdlc_fit": "yes (paired real bug fixes, hidden tests)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://huggingface.co/datasets/evaligo/swe-pair",
+    "note": "Owner board rows render client-side; the owner dataset card lists all 5 entries. Only cohort model is GPT-6 Luna at max, which is not a cohort effort. 0 exact (<5). SWE-Race sibling board not checked separately.",
+    "quote": "| GPT-6 Luna - max | 78.3% | n/a (sets the tier) | 79.0% | 77.8% | $0.229 |"
+   }
+  },
+  {
+   "slug": "sonar-llm-leaderboard",
+   "owner_url": "https://www.sonarsource.com/the-coding-personalities-of-leading-llms/leaderboard/",
+   "effort_per_row": "unknown",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "2026-11-18",
+   "runner": "owner (Sonar, tool vendor; \"Independent analysis\" of models)",
+   "sdlc_fit": "partial (static-analysis quality of generated code on function-level tasks)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.sonarsource.com/the-coding-personalities-of-leading-llms/leaderboard/",
+    "note": "Rows render client-side; fetch returned headers only, so no cohort row could be verified at any effort. Recheck with a rendering browser if the lead wants certainty; disposition here rests on unverifiable coverage.",
+    "quote": "Code bugs, vulnerabilities, and code smells"
+   }
+  },
+  {
+   "slug": "swe-bench-cli",
+   "owner_url": "https://snorkel.ai/leaderboard/swe-bench-cli/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-opus-5-5",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium"
+   ],
+   "last_update": "2026-10-23",
+   "runner": "owner (Snorkel AI, evaluated with Harbor)",
+   "sdlc_fit": "yes (repository-level SWE tasks)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://snorkel.ai/leaderboard/swe-bench-cli/",
+    "note": "16 rows, none name an effort. Cohort versions present: Opus 5.5, GPT-6.1 Sol (partial only). Gemini 4 Argon, Fable 5.1, Opus 5, GPT-6 Astra are not cohort versions. No effort labels, 0 exact.",
+    "quote": "| 1 | Opus 5.5 | 16.6% | 29.7% | $3.17 | $15.87 |"
+   }
+  },
+  {
+   "slug": "swe-bench-pro",
+   "owner_url": "https://labs.scale.com/leaderboard/swe_bench_pro",
+   "effort_per_row": "some",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "unknown (no date shown; newest rows are 2026 Muse Spark 1.1, gpt-5.4)",
+   "runner": "owner-published (Scale Labs)",
+   "sdlc_fit": "yes (repository issue resolution)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://labs.scale.com/leaderboard/swe_bench_pro",
+    "note": "25 rows, no cohort model version at any effort; effort only sometimes in the name. Superseded by the V2 board (separate ledger row; a version change is a different benchmark).",
+    "quote": "| 2 | gpt-5.4 (xHigh)* | 59.10±3.56 |"
+   }
+  },
+  {
+   "slug": "vals-skillsbench",
+   "owner_url": "https://huggingface.co/datasets/benchflow/skillsbench-leaderboard",
+   "effort_per_row": "some",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "Vals board 2026-11-19; BenchFlow official export 2026-06-16 (v1.1)",
+   "runner": "Vals AI runs its own copy (independent); owner board by BenchFlow combines reviewed submissions",
+   "sdlc_fit": "partial (software tasks with/without agent skills; diverse tasks)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.vals.ai/benchmarks/skillsbench",
+    "note": "36 Vals rows; only GPT 5.4 carries an effort label; no cohort model version (Fable 5.1, Opus 5, GPT-5.6 are not cohort). Owner BenchFlow board rows are in a CSV that did not render. 0 exact.",
+    "quote": "| 6 | Claude Fable 5.1 | OpenHands | 61.55% |"
+   }
+  },
+  {
+   "slug": "epoch-swe-bench-verified",
+   "owner_url": "https://epoch.ai/benchmarks/swe-bench-verified",
+   "effort_per_row": "unknown",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "method changelog 2026-03-06 (v2.0.3); dashboard says Updated Dec. 3, 2026",
+   "runner": "Epoch AI (independent, own infrastructure)",
+   "sdlc_fit": "yes (issue resolution)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://epoch.ai/benchmarks/swe-bench-verified",
+    "note": "No result rows in fetch extract of the benchmark page or the dashboard (charts client-side), so no cohort row and no effort label could be verified. Needs a rendered check (or Epoch data download) before final exclusion.",
+    "quote": "We tidied the logic for providing tools to post-GPT-5.1 OpenAI models"
+   }
+  },
+  {
+   "slug": "swe-bench-live",
+   "owner_url": "https://swe-bench-live.github.io",
+   "effort_per_row": "unknown",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "2026-08 (latest news item)",
+   "runner": "submitters via PR, verified by maintainers",
+   "sdlc_fit": "yes (fresh GitHub issue resolution)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://swe-bench-live.github.io",
+    "note": "Leaderboard JS failed to load in fetch; submissions repo listing showed no folders. Only example path label gpt-5.5-medium. No cohort row verifiable; last update Aug 2026 predates several cohort models.",
+    "quote": "Error loading data. Please try again later."
+   }
+  },
+  {
+   "slug": "kernelbench",
+   "owner_url": "https://scalingintelligence.stanford.edu/KernelBenchLeaderboard/",
+   "effort_per_row": "unknown",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "unknown (no date on page)",
+   "runner": "unknown",
+   "sdlc_fit": "adjacent (GPU kernel optimization, not SDLC work)",
+   "recommended": "excluded:out-of-category",
+   "evidence": {
+    "url": "https://scalingintelligence.stanford.edu/KernelBenchLeaderboard/",
+    "note": "Page is a per-problem top-solutions table with no rows rendered, no date, no evaluator; task is CUDA kernel performance, outside the SDLC scope.",
+    "quote": "KernelBench Top Solutions Per Problem (Nvidia L40S GPU)"
+   }
+  },
+  {
+   "slug": "reviewbench",
+   "owner_url": "https://review-bench.ai/",
+   "effort_per_row": "some",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-opus-5-5"
+   ],
+   "last_update": "2026-10-26 (latest row date; no page date)",
+   "runner": "mixed: tool vendors run their own reviewers (\"Run the open benchmark with your own reviewer\"); owner GitHub includes its own Copilot",
+   "sdlc_fit": "yes (code review on real PRs)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://review-bench.ai/",
+    "note": "24 rows, mostly review products. Codex rows name effort but only GPT-5.6 Sol. Opus 5.5 appears only inside third-party tools without a cohort effort label. 0 exact; largely vendor self-run.",
+    "quote": "| 9 | Klaussy · claude-opus-5-5 · 1 | 69.3% | 93.3% | 55.2% | 2026-10-22 |"
+   }
+  },
+  {
+   "slug": "multi-swe-bench",
+   "owner_url": "https://multi-swe-bench.github.io/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "unknown on owner board (did not render); llm-stats mirror 2026-10-24",
+   "runner": "vendor self-report (llm-stats: 7 self-reported, 0 verified)",
+   "sdlc_fit": "yes (multilingual issue resolution)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://llm-stats.com/benchmarks/multi-swe-bench",
+    "note": "Owner board rendered metadata only. Mirror lists 7 self-reported rows (MiniMax, Seed, Kimi, Qwen), no cohort model, no effort labels.",
+    "quote": "MiniMax M2.7 | MiniMax | 0.527"
+   }
+  },
+  {
+   "slug": "otelbench",
+   "owner_url": "https://quesma.com/benchmarks/otel/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "2026-01-16",
+   "runner": "owner-published (Quesma); runner not stated",
+   "sdlc_fit": "yes (adding OpenTelemetry instrumentation to services)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://quesma.com/benchmarks/otel/",
+    "note": "14 rows from launch (Jan 2026), no effort labels, no cohort model; not updated in ~11 months (could also be coded abandoned).",
+    "quote": "| 1 | Anthropic | claude-opus-4.5 | 29% |"
+   }
+  },
+  {
+   "slug": "security-coding-evals",
+   "owner_url": "https://llm-stats.com/benchmarks/category/code",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "gemini-4-neon",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "gemini-4-carbon",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium"
+   ],
+   "last_update": "unknown",
+   "runner": "vendor self-report (aggregator flags SEC-bench Pro, CWE-Bench, ExploitBench rows as self-reported)",
+   "sdlc_fit": "adjacent (security vulnerability/exploit tasks)",
+   "recommended": "excluded:out-of-category",
+   "evidence": {
+    "url": "https://llm-stats.com/benchmarks/category/code",
+    "note": "Four security benchmarks bundled; no owner boards linked; cohort models appear only as unlabelled vendor self-reports. Security/exploitation is adjacent, and vendor self-reports fail the independence rules anyway.",
+    "quote": "\"GPT-6.2 Astra\" (0.8675, rank 4 of 11)"
+   }
+  },
+  {
+   "slug": "benchlm-misc-coding",
+   "owner_url": "https://vulcanbench.com/leaderboard.html",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-medium",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low",
+    "gemini-4-neon",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "claude-fable-5-2",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "claude-opus-5-5",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low"
+   ],
+   "cohort_partial": [],
+   "last_update": "2026-11-24",
+   "runner": "owner (independent individual operator runs every model x effort sweep in vendor harnesses; code quality 33% LLM-judged)",
+   "sdlc_fit": "yes (23 hard coding tasks graded by hidden tests plus lint/security/code-quality)",
+   "recommended": "screen",
+   "evidence": {
+    "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+    "note": "VulcanBench Frontier v4 (one of four leads bundled in this row). Board CSV has an effort column on all 100 rows; 28 of 31 cohort configs at exact effort (extra-high mapped to xhigh). Missing: gemini-4-carbon, muse-ember, muse-ember-xhigh. Other bundled leads: EEBench (eebench.org, electrical-engineering design, no effort field: out-of-category); PostTrainBench and InferenceBench (ML post-training / inference optimisation: adjacent, not checked further).",
+    "quote": "30,GPT-6.2 Sol,OpenAI,Codex,extra-high,True,23,89.0059"
+   }
+  }
+ ],
+ "blocked": [
+  "https://www.sonarsource.com/the-coding-personalities-of-leading-llms/leaderboard/ - rows render client-side; WebFetch returned headers only",
+  "https://labs.evaligo.com/swe-pair - rows render client-side (used owner HF dataset card instead)",
+  "https://swe-bench-live.github.io - leaderboard JS: \"Error loading data\"",
+  "https://epoch.ai/benchmarks/swe-bench-verified and https://epoch.ai/data/ai-benchmarking-dashboard - no rows in extract (charts client-side)",
+  "https://multi-swe-bench.github.io/ - metadata only in extract",
+  "https://scalingintelligence.stanford.edu/KernelBenchLeaderboard/ - empty table in extract",
+  "https://huggingface.co/datasets/benchflow/skillsbench-leaderboard - rows only in CSV; viewer SplitsNotFoundError; CSV not fetched",
+  "https://vulcanbench.com/leaderboard.html - chart needs JavaScript; rows taken from the linked CSV instead"
+ ],
+ "security_notes": [
+  "No steering or instruction-like text observed in fetched pages."
+ ]
+}

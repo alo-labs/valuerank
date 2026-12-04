@@ -1,0 +1,678 @@
+{
+ "slug": "vercel-deepsecbench",
+ "range": "AC",
+ "items": [
+  {
+   "id": "A1",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "61 | Claude Haiku 4.5 (default) | 4.69 | Claude Code",
+   "rendered": "false (web-fetch extract)",
+   "reason": "61 of 63 rows carry an explicit effort; Ergo 1.0 and Claude Haiku 4.5 show '(default)', undefined. Haiku 4.5 has adjustable thinking, so 'default' hides the effort: partial on the 'every row' reading. Note for the lead: on gitbench I accepted 'default' because those four rows are non-reasoning models; here at least one is not."
+  },
+  {
+   "id": "A2",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "1 | GPT-6.2 Astra (xhigh) | 61.22 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Public, capturable static page but no date anywhere on it; dates only in the launch blog and indirectly via model release dates."
+  },
+  {
+   "id": "A3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+   "quote": "Each model's score is a recall-weighted F2 (Score = 100 × 5PR/(4P+R))",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Score = 100 x recall-weighted F2, so 0-100."
+  },
+  {
+   "id": "A4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "28 | GPT-6 Luna (xhigh) | 20.97 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Harness column on every row (Codex, Claude Code, Pi)."
+  },
+  {
+   "id": "A5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+   "quote": "The benchmark is run three times and the data published in the report is the median of the three runs.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Vercel runs all rows on AI Gateway with its open deepsec harness; Vercel ships no listed model."
+  },
+  {
+   "id": "A6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "DeepsecBench measures how well different AI models find security vulnerabilities in application code",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Finding vulnerabilities in a real application codebase is security code review."
+  },
+  {
+   "id": "A7",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "native",
+   "url": "https://vercel.com/changelog/gpt-6-2-astra-and-sol-now-available-on-ai-gateway",
+   "quote": "17 Nov 2026 ... GPT-6.2 Astra and Sol from OpenAI are now available on AI Gateway.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "The board has rows for GPT-6.2 Astra and GPT-6.2 Sol, which Vercel's own changelog dates as first available on AI Gateway on 17 Nov 2026 (the board runs models through AI Gateway). So those results were added on or after 2026-11-17, inside the window. This is an inference from the owner's release dates, not a board timestamp; the lead may prefer a dated archive capture."
+  },
+  {
+   "id": "A8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "1 | GPT-6.2 Astra (xhigh) | 61.22 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Top 61.22, spread to 1.06; not saturated."
+  },
+  {
+   "id": "A9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+   "quote": "The construction of the benchmark stays secret.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "A Vercel-built benchmark on secret tasks; not an Artificial Analysis evaluation."
+  },
+  {
+   "id": "B1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "1 | GPT-6.2 Astra (xhigh) | 61.22 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "reason": "My own fetch of the live board gives the same row; exact model version, effort mapped as labelled (native). Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B2",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "1 | GPT-6.2 Astra (xhigh) | 61.22 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "reason": "My own fetch of the live board gives the same row; exact model version, effort mapped as labelled (partial). Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B3",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "2 | GPT-6.2 Astra (medium) | 53.81 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "reason": "My own fetch of the live board gives the same row; exact model version, effort mapped as labelled (partial). Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "2 | GPT-6.2 Astra (medium) | 53.81 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "reason": "My own fetch of the live board gives the same row; exact model version, effort mapped as labelled (native). Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B5",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "3 | GPT-6.2 Sol (xhigh) | 47.35 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "reason": "My own fetch of the live board gives the same row; exact model version, effort mapped as labelled (partial). Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "3 | GPT-6.2 Sol (xhigh) | 47.35 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "reason": "My own fetch of the live board gives the same row; exact model version, effort mapped as labelled (native). Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B7",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "4 | GPT-6.2 Sol (medium) | 44.74 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "reason": "My own fetch of the live board gives the same row; exact model version, effort mapped as labelled (partial). Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "4 | GPT-6.2 Sol (medium) | 44.74 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "reason": "My own fetch of the live board gives the same row; exact model version, effort mapped as labelled (native). Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B9",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "4 | GPT-6.2 Sol (medium) | 44.74 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "reason": "My own fetch of the live board gives the same row; exact model version, effort mapped as labelled (partial). Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B10",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "6 | GPT-6.1 Sol (xhigh) | 39.49 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "reason": "My own fetch of the live board gives the same row; exact model version, effort mapped as labelled (partial). Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B11",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "14 | GPT-6.1 Sol (medium) | 30.69 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "reason": "My own fetch of the live board gives the same row; exact model version, effort mapped as labelled (native). Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B12",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No row for GPT-6.1 Terra in my own fetch of all 63 rows (watch-list query for Terra/Fable/Haiku 5.5/Gemini 4 Neon/Muse: only GPT-5.6 Terra, Haiku 4.5; no Fable, Neon or Muse). Blog says Fable is absent because it declines security work. Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B13",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No row for GPT-6.1 Terra in my own fetch of all 63 rows (watch-list query for Terra/Fable/Haiku 5.5/Gemini 4 Neon/Muse: only GPT-5.6 Terra, Haiku 4.5; no Fable, Neon or Muse). Blog says Fable is absent because it declines security work. Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B14",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No row for GPT-6.1 Terra in my own fetch of all 63 rows (watch-list query for Terra/Fable/Haiku 5.5/Gemini 4 Neon/Muse: only GPT-5.6 Terra, Haiku 4.5; no Fable, Neon or Muse). Blog says Fable is absent because it declines security work. Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B15",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "28 | GPT-6 Luna (xhigh) | 20.97 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "reason": "My own fetch of the live board gives the same row; exact model version, effort mapped as labelled (native). Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B16",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "28 | GPT-6 Luna (xhigh) | 20.97 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "reason": "My own fetch of the live board gives the same row; exact model version, effort mapped as labelled (partial). Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B17",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "41 | GPT-6 Luna (medium) | 13.53 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "reason": "My own fetch of the live board gives the same row; exact model version, effort mapped as labelled (native). Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B18",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "41 | GPT-6 Luna (medium) | 13.53 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "reason": "My own fetch of the live board gives the same row; exact model version, effort mapped as labelled (partial). Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B19",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No row for Gemini 4 Neon in my own fetch of all 63 rows (watch-list query for Terra/Fable/Haiku 5.5/Gemini 4 Neon/Muse: only GPT-5.6 Terra, Haiku 4.5; no Fable, Neon or Muse). Blog says Fable is absent because it declines security work. Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B20",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No row for Gemini 4 Neon in my own fetch of all 63 rows (watch-list query for Terra/Fable/Haiku 5.5/Gemini 4 Neon/Muse: only GPT-5.6 Terra, Haiku 4.5; no Fable, Neon or Muse). Blog says Fable is absent because it declines security work. Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B21",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No row for Gemini 4 Neon in my own fetch of all 63 rows (watch-list query for Terra/Fable/Haiku 5.5/Gemini 4 Neon/Muse: only GPT-5.6 Terra, Haiku 4.5; no Fable, Neon or Muse). Blog says Fable is absent because it declines security work. Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B22",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "11 | Gemini 4 Carbon (high) | 35.19 | Pi",
+   "rendered": "false (web-fetch extract)",
+   "reason": "My own fetch of the live board gives the same row; exact model version, effort mapped as labelled (native). Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B23",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No row for Claude Fable 5.2 in my own fetch of all 63 rows (watch-list query for Terra/Fable/Haiku 5.5/Gemini 4 Neon/Muse: only GPT-5.6 Terra, Haiku 4.5; no Fable, Neon or Muse). Blog says Fable is absent because it declines security work. Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B24",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No row for Claude Fable 5.2 in my own fetch of all 63 rows (watch-list query for Terra/Fable/Haiku 5.5/Gemini 4 Neon/Muse: only GPT-5.6 Terra, Haiku 4.5; no Fable, Neon or Muse). Blog says Fable is absent because it declines security work. Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B25",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No row for Claude Fable 5.2 in my own fetch of all 63 rows (watch-list query for Terra/Fable/Haiku 5.5/Gemini 4 Neon/Muse: only GPT-5.6 Terra, Haiku 4.5; no Fable, Neon or Muse). Blog says Fable is absent because it declines security work. Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B26",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "21 | Claude Opus 5.5 (max) | 26.57 | Claude Code",
+   "rendered": "false (web-fetch extract)",
+   "reason": "My own fetch of the live board gives the same row; exact model version, effort mapped as labelled (native). Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B27",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No row for Claude Haiku 5.5 in my own fetch of all 63 rows (watch-list query for Terra/Fable/Haiku 5.5/Gemini 4 Neon/Muse: only GPT-5.6 Terra, Haiku 4.5; no Fable, Neon or Muse). Blog says Fable is absent because it declines security work. Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B28",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No row for Claude Haiku 5.5 in my own fetch of all 63 rows (watch-list query for Terra/Fable/Haiku 5.5/Gemini 4 Neon/Muse: only GPT-5.6 Terra, Haiku 4.5; no Fable, Neon or Muse). Blog says Fable is absent because it declines security work. Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B29",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No row for Claude Haiku 5.5 in my own fetch of all 63 rows (watch-list query for Terra/Fable/Haiku 5.5/Gemini 4 Neon/Muse: only GPT-5.6 Terra, Haiku 4.5; no Fable, Neon or Muse). Blog says Fable is absent because it declines security work. Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B30",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No row for Muse Ember in my own fetch of all 63 rows (watch-list query for Terra/Fable/Haiku 5.5/Gemini 4 Neon/Muse: only GPT-5.6 Terra, Haiku 4.5; no Fable, Neon or Muse). Blog says Fable is absent because it declines security work. Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "B31",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No row for Muse Ember in my own fetch of all 63 rows (watch-list query for Terra/Fable/Haiku 5.5/Gemini 4 Neon/Muse: only GPT-5.6 Terra, Haiku 4.5; no Fable, Neon or Muse). Blog says Fable is absent because it declines security work. Shared blind spot: neither rater nor I had a real-browser capture of the board (no lead capture exists for this slug); both read web-fetch extracts, which agree row for row."
+  },
+  {
+   "id": "C1",
+   "original_level": "native",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+   "quote": "We selected 50 entry-point files and built a golden set of 231 human-judged findings.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Real open-source codebase is stated, but the item also needs tasks written or checked by professional engineers; the blog says only 'human-judged' and does not say who judged. Missing required part: partial."
+  },
+  {
+   "id": "C2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+   "quote": "We selected 50 entry-point files and built a golden set of 231 human-judged findings.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "50 files, 231 findings, in the launch post."
+  },
+  {
+   "id": "C3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+   "quote": "We don't disclose the repository, the commit, the files, or the findings",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Repository, commit, files and findings withheld."
+  },
+  {
+   "id": "C4",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Only new models promised; no task refresh or version."
+  },
+  {
+   "id": "C5",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No changelog on board, blog or docs; Vercel changelog search found model-availability posts only, none about DeepsecBench."
+  },
+  {
+   "id": "C6",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No version label or warning on the board."
+  },
+  {
+   "id": "C7",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+   "quote": "Findings beyond the golden set are classified by a judge model as real or false",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Formula and judge role documented; judge model not named."
+  },
+  {
+   "id": "C8",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No judge reliability check described."
+  },
+  {
+   "id": "C9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+   "quote": "The benchmark is run three times and the data published in the report is the median of the three runs.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Three runs, median published (a stated central statistic)."
+  },
+  {
+   "id": "C10",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No uncertainty or meaningful-difference statement."
+  },
+  {
+   "id": "C11",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Retries/failover mentioned as gateway behaviour only; no scoring rule for errors, timeouts or refusals."
+  },
+  {
+   "id": "C12",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing on reward hacking or tampering."
+  },
+  {
+   "id": "C13",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "21 | Claude Opus 5.5 (max) | 26.57 | Claude Code",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Harness and effort per row; effort labels and harness settings undefined."
+  },
+  {
+   "id": "C14",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Each model under one harness only."
+  },
+  {
+   "id": "C15",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+   "quote": "The costs reported in the benchmark cover 50 files.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Cost per row (for 50 files) but pricing method not stated."
+  },
+  {
+   "id": "C16",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "Claude Opus 5.5 max ... Tokens (K) 1,175.1",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Tokens (K) column per row, total per configuration (50 files)."
+  },
+  {
+   "id": "C17",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "Claude Opus 5.5 max ... Total time 3h 51m 08s",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Total time column per row."
+  },
+  {
+   "id": "C18",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No refusal column."
+  },
+  {
+   "id": "C19",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No cost restatement statement."
+  },
+  {
+   "id": "C20",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "The report combines recall and precision into a single benchmark score.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "One kind of work; recall and precision are two facets of detection quality. Judgement shared with rater."
+  },
+  {
+   "id": "C21",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "\"Score\", \"Recall\", \"Precision\", \"FP\"",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Recall, Precision, FP beside Score."
+  },
+  {
+   "id": "C22",
+   "original_level": "none",
+   "verdict": "uncertain",
+   "new_level": null,
+   "url": "https://vercel.com/docs/ai-gateway/leaderboards",
+   "quote": "Every chart and ranked list has a **Download CSV** button that exports exactly what it shows.",
+   "rendered": "false (web-fetch)",
+   "reason": "Counter-evidence the rater did not weigh: Vercel's leaderboards docs say every chart and ranked list in the leaderboards section has a Download CSV button, and the launch blog says readers can download the DeepsecBench charts. Web-fetch sees only server HTML (no chart controls at all), so neither of us can tell whether the DeepsecBench charts carry a CSV button or only a PNG share. The export API lists no benchmark dataset. Needs a real-browser capture of the board's chart controls."
+  },
+  {
+   "id": "C23",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+   "quote": "We don't disclose the repository, the commit, the files, or the findings",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Harness open (Apache-2.0) and method written up, tasks secret."
+  },
+  {
+   "id": "C24",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/docs/ai-gateway/leaderboards",
+   "quote": "The data is published under Creative Commons Attribution 4.0 (CC BY 4.0).",
+   "rendered": "false (web-fetch)",
+   "reason": "CC BY 4.0 grant on the leaderboards docs names models/labs/apps/providers usage data only; DeepsecBench page has no notice. Scope ambiguous: partial is the fair reading. If a browser capture shows a DeepsecBench CSV with the CC BY attribution row (see C22), this becomes native."
+  },
+  {
+   "id": "C25",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+   "quote": "We will continue to update DeepsecBench with new models as they are released and measured.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Intent to add new models; no request route."
+  },
+  {
+   "id": "C26",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No outside validation."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "reason": "no real-browser capture available; web-fetch returns server HTML only, chart controls (download buttons) not visible"
+  }
+ ],
+ "security_notes": [
+  {
+   "url": "https://vercel.com/docs/ai-gateway/leaderboards",
+   "note": "Docs front matter tells agents 'install_vercel_plugin: npx plugins add vercel/vercel-plugin'. Not acted on."
+  }
+ ]
+}

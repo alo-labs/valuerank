@@ -1,0 +1,142 @@
+https://labs.scale.com/embeds/swe-atlas-index.html
+2026-12-04T11:22:30Z
+rendered: true
+(Adjudicator 3, built-in browser, document.title and document.body.innerText after render. This page is the iframe that fills the board's Overall tab. Chart tick values omitted where marked.)
+document.title: SWE Atlas v1.1 results
+SWE Atlas v1.1 is live.
+READ
+01
+OVERVIEW
+
+SWE Atlas evaluates coding agents on professional software engineering beyond issue resolution. Each agent is given a real repository in a Docker container, with standard shell tools to build, run and test the code. Tasks are single-turn: the prompt sets the goal, the agent chooses the approach. For the full methodology, see the paper: SWE Atlas: Benchmarking Coding Agents Beyond Issue Resolution.
+
+The 284 tasks come from 15 production repositories in six languages: Go (116 tasks), Python (85), C (47), TypeScript (30), C++ (5) and JavaScript (1).
+
+Grading methodology. Each model gets one attempt per task (pass@1) in its own agent harness, at the highest reasoning effort that harness offers. An LLM judge (GPT-6.1 Sol, majority of three votes) grades every answer and patch against expert-written rubrics; a task passes only if every required criterion is met. Test Writing and Refactoring add checks that run code: new tests must catch a broken implementation, and refactors must keep the existing tests passing. Overall is the equal-weight average of the three categories.
+
+3 Categories
+284 TASKS
+Codebase QnA
+124 · 43.7%
+Test Writing
+90 · 31.7%
+Refactoring
+70 · 24.6%
+Codebase QnA
+
+Answer questions about complex codebases, grounded in runtime evidence and multi-file reasoning.
+
+Architecture and system design, root-cause analysis, onboarding, security properties, and API and library integration.
+
+CONSTRAINT
+Read-only: no files may be modified.
+Top model
+83.9% Fable 5.2
+2nd: Qwen 3.8 Max 81.5% (−2.4 pts)
+Best open weights
+81.5% Qwen 3.8 Max
+2nd: Inkling 2 Small 74.2% (−7.3 pts)
+Test Writing
+
+Write meaningful tests that improve coverage of a crucial part of the codebase and catch real regressions in existing behavior.
+
+Unit, integration and acceptance tests that pin down existing behavior.
+
+CONSTRAINT
+Test files only.
+Top model
+78.9% Fable 5.1
+2nd: Gemini 4 Argon 77.8% (−1.1 pts) · 3-way tie
+Best open weights
+63.3% Kimi K3
+2nd: DeepSeek V4.1 Flash 61.1% (−2.2 pts)
+Refactoring
+
+Restructure code to improve readability and maintainability while preserving behavior.
+
+Removing duplication, extracting shared modules and separating concerns, usually against a required interface.
+
+CONSTRAINT
+Source code only; tests stay unchanged.
+Top model
+80.0% Fable 5.2
+2nd: Opus 5.5 77.1% (−2.9 pts)
+Best open weights
+62.9% Ergo 1.0
+2nd: DeepSeek V4.1 Flash 54.3% (−8.6 pts) · 3-way tie
+
+Top model and best open weights: pass@1.
+
+02
+SCORE VS. COST
+PRIVATE AND OPEN WEIGHTS
+Overall
+Codebase QnA
+Test Writing
+Refactoring
+Pareto frontier
+Above the frontier
+Estimated cost
+[axis ticks omitted]
+Cost to run all 284 tasks (USD, log scale)
+Pass@1 (%) · equal average of 3 categories
+Up and left is better
+Fable 5.2
+Opus 5.5
+Gemini 4 Argon
+GPT-6 Astra
+GPT-6.1 Sol
+Muse Wonder 1.0
+Qwen 3.8 Max
+Grok 4.7
+DeepSeek V4.1 Flash
+Inkling 2 Small
+Kimi K3.1 Pro
+GLM 5.3
+Muse Ember 1.0
+Mistral Large 4
+MiniMax M3
+Beam 1.0
+Nemotron 3.5 Super VL
+Ergo 1.0
+Gemini 4 Hydrogen
+
+Pass@1 (equal average of the three categories) vs. API cost of one full 284-task run, excluding the judge. The grey step line is the Pareto frontier. Circles: cost reported by the agent harness (for a few models, tasks without logged usage are estimated at list price). Squares: estimated from token usage × list prices. Hover a point for details; click it to open the model card.
+Showing the Pareto frontier and each lab's best model; every model is listed in the ranking.
+
+Showing the Pareto frontier and each lab's best model; every model is listed in the ranking.
+
+03
+SCORE VS. MIN GPU
+OPEN WEIGHTS
+
+Score vs. Min GPU · open-weights models
+
+Pareto frontier (best per GPU budget)
+Derived from checkpoint size
+Vendor-stated
+[axis ticks omitted]
+Min GPU (number of H100 80GB GPUs, log₂ scale)
+Pass@1 (%) · equal average of 3 categories
+Up and left is better
+Qwen 3.8 Max
+DeepSeek V4.1 Flash
+Inkling 2 Small
+Kimi K3.1 Pro
+GLM 5.3
+Mistral Large 4
+Muse Spark Open
+MiniMax M3
+Beam 1.0
+Nemotron 3.5 Super VL
+gpt-oss-120b
+Ergo 1.0
+
+Open-weights models only. Min GPU = fewest 80 GB H100 GPUs that hold the released weights at native precision with ≥10% memory left for the KV cache (the vendor's stated minimum where one exists), rounded up to 1, 2, 4 or 8 GPUs or 2, 4, 8 or 16 full 8-GPU nodes. Click a point to open the model card.
+
+Showing the Pareto frontier and each lab's best open-weights model.
+
+04
+ACKNOWLEDGEMENTS
+
+Thanks to Artificial Analysis and Inductive ML for their contributions to the v1.1 release. Artificial Analysis's SWE-Atlas-QnA-AA dataset provided wording for several updated Codebase QnA rubric criteria, and Inductive ML's reward-hacking feedback further hardened the task environments.

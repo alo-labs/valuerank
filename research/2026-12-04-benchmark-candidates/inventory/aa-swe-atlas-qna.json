@@ -1,0 +1,116 @@
+{
+ "product": "SWE-Atlas-QnA-AA (component of Artificial Analysis Coding Agent Index)",
+ "slug": "aa-swe-atlas-qna",
+ "repo": null,
+ "version_pin": {
+  "edition": "Coding Agent Index v2.1, SWE-Atlas-QnA-AA component (124 tasks, 1,306 rubric criteria)",
+  "version_period": "v2.1: November 2026 - current",
+  "last_updated_shown": null,
+  "rows_source": "ValueRank repository capture data/aa/coding_agents_capture.json of https://artificialanalysis.ai/agents/coding-agents, capturedAt 2026-12-03T04:51:33Z (68 rows)",
+  "read_on": "2026-12-04"
+ },
+ "licence": {
+  "code": "not applicable (a results board)",
+  "reuse_terms": "Terms of Use (last revised April 28 2024): \"solely for your own personal, noncommercial use.\" and \"no part of the Site may be copied, reproduced, distributed, republished, downloaded, displayed, posted or transmitted\". Free API: \"Attribution is required for all use of our free API.\"; Data API free tier \"Internal use only with attribution\". https://artificialanalysis.ai/docs/legal/Terms-of-Use.pdf ; https://artificialanalysis.ai/api-reference ; https://artificialanalysis.ai/data-api"
+ },
+ "enterprise_map": [
+  {
+   "path_or_feature": "Coding agents API endpoint /api/v2/language/agents/coding",
+   "licence_or_status": "paid (Pro+ only)",
+   "url": "https://artificialanalysis.ai/data-api/docs/reference",
+   "quote": "Pro+ only. Free tier requests return a `403` subscription error."
+  },
+  {
+   "path_or_feature": "Commercial redistribution of data",
+   "licence_or_status": "paid commercial licence",
+   "url": "https://artificialanalysis.ai/data-api",
+   "quote": "Commercial licenses can cover redistribution in customer-facing products, reports, and data feeds."
+  },
+  {
+   "path_or_feature": "Commercial API (fuller data)",
+   "licence_or_status": "paid, partners",
+   "url": "https://artificialanalysis.ai/api-reference",
+   "quote": "Commercial API documentation is available to partners separately."
+  }
+ ],
+ "entitlement_map": [
+  {
+   "feature": "Coding agents rows via API",
+   "path": "/api/v2/language/agents/coding",
+   "check": "subscription tier (Pro+)",
+   "default_behaviour": "free tier gets 403",
+   "url": "https://artificialanalysis.ai/data-api/docs/reference"
+  }
+ ],
+ "docs_toc": [
+  {
+   "title": "Coding Agents leaderboard (board)",
+   "url": "https://artificialanalysis.ai/agents/coding-agents"
+  },
+  {
+   "title": "Coding agents benchmarking methodology (incl. version history)",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
+  },
+  {
+   "title": "API reference (free API)",
+   "url": "https://artificialanalysis.ai/api-reference"
+  },
+  {
+   "title": "Data API (plans)",
+   "url": "https://artificialanalysis.ai/data-api"
+  },
+  {
+   "title": "Data API reference",
+   "url": "https://artificialanalysis.ai/data-api/docs/reference"
+  },
+  {
+   "title": "Terms of Use",
+   "url": "https://artificialanalysis.ai/docs/legal/Terms-of-Use.pdf"
+  },
+  {
+   "title": "FAQ",
+   "url": "https://artificialanalysis.ai/faq"
+  },
+  {
+   "title": "About",
+   "url": "https://artificialanalysis.ai/about"
+  },
+  {
+   "title": "Source benchmark: Scale Labs SWE Atlas QnA",
+   "url": "https://labs.scale.com/leaderboard/sweatlas-qna"
+  },
+  {
+   "title": "Dataset and judge configuration on Hugging Face (linked from methodology; URL not captured)",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
+  }
+ ],
+ "release_notes": [
+  {
+   "title": "Methodology version history v1.0 (May-Jun 2026) to v2.1 (November 2026 - current)",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
+  }
+ ],
+ "official_modules": [],
+ "tree": [
+  {
+   "path": "Coding Agent Index v2.1",
+   "purpose": "equal-weight FrontierCode-AA 2.0, Terminal-Bench 4.1, SWE-Atlas-QnA-AA"
+  },
+  {
+   "path": "SWE-Atlas-QnA-AA (Technical Q&A, 124 tasks)",
+   "purpose": "the rated component: repository questions graded by rubric, binary pass/fail"
+  },
+  {
+   "path": "Charts",
+   "purpose": "cost per task, tokens per task, agent wall time, refusal/fallback rate, integrity-violation rate, harness comparison"
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "reason": "curl blocked by the cloud proxy; WebFetch gave quotes only. Rows taken from the ValueRank repository capture (rendered: false)."
+  }
+ ],
+ "security_notes": [],
+ "notes": "Hosted board, no public repository. Rows from data/aa/coding_agents_capture.json (2026-12-03) and its git history (2026-11-01: 34 rows; 2026-11-26: 66 rows incl. GPT-6.2 rows). Maturity: created_at = Index v1.0 (May 2026, day unknown, recorded as 2026-05-01); repository facts null."
+}

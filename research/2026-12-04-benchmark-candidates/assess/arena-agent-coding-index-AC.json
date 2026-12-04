@@ -1,0 +1,694 @@
+{
+ "product": "Arena Coding Index (Agent Arena, Agent Mode / code)",
+ "slug": "arena-agent-coding-index",
+ "repo": null,
+ "licence": {
+  "code": "not applicable (a results board)",
+  "reuse_terms": "Arena Terms of Use (Last Updated Date: 2026-02-23) grant no open licence: \"your use of the Service must be limited solely to personal or internal business use\"; s5(i) forbids users to \"license, sell, rent, lease, transfer, assign, reproduce, mirror, distribute, host, otherwise commercially exploit\"; s5(vii) forbids automated software to \"scrape\", extract, or download data. URL: https://help.arena.ai/articles/5629909088-terms-of-use"
+ },
+ "edition_note": "Current public live board (Agent Mode coding index). No paid tier.",
+ "version_or_commit": "ranking updated 2026-11-18; board header 2026-11-22; read 2026-12-04",
+ "range": "AC",
+ "calibration": [],
+ "items": [
+  {
+   "id": "A1",
+   "level": "partial",
+   "addon": false,
+   "note": "Most rows carry an effort suffix and model pages a 'Reasoning effort' field, but some rows have no effort label (Hy4, MiMo-V2.6-Flash, Step 5 Preview, Inkling); no fixed effort documented.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "11 GPT-6.2 Sol (Max) 1,258 $1.73 14.4 min",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "A2",
+   "level": "partial",
+   "addon": false,
+   "note": "Public dated board (Nov 22, 2026 header; model pages 'Ranking updated Nov 18, 2026') but no CSV/JSON; client-rendered rows beyond the top 15 were not capturable by fetch, and a bot check was served to a browser earlier today.",
+   "url": "https://arena.ai/leaderboard/agent/code/models/gpt-6.2-sol-max-i7fj",
+   "quote": "Ranking updated Nov 18, 2026",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "A3",
+   "level": "none",
+   "addon": false,
+   "note": "Relative index from causal tracing, anchored to established models; not a fixed 0-100 scale. Searched board, methodology, index post.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "A4",
+   "level": "partial",
+   "addon": false,
+   "note": "All rows come from Arena's own Agent Mode; methodology says orchestrator model only is evaluated, but the harness is not named per row.",
+   "url": "https://arena.ai/blog/agent-arena-methodology/",
+   "quote": "The current leaderboards evaluate orchestrators and no other components",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "A5",
+   "level": "native",
+   "addon": false,
+   "note": "Arena runs it from its own platform's sessions; no vendor-reported rows.",
+   "url": "https://arena.ai/blog/agent-arena-methodology/",
+   "quote": "Agent Arena collects and analyzes millions of in-the-wild interactions from people using Agent Mode",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "A6",
+   "level": "native",
+   "addon": false,
+   "note": "Coding tasks in real agent sessions; note the score is user-feedback and trace signals, not test-graded success.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "Which agents are best at real coding work?",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "A7",
+   "level": "native",
+   "addon": false,
+   "note": "Changelog entries Nov 19, Nov 22, Dec 2, Dec 3 2026; ranking updated Nov 18.",
+   "url": "https://arena.ai/leaderboard/agent/code/models/gpt-6.2-sol-max-i7fj",
+   "quote": "Ranking updated Nov 18, 2026",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "A8",
+   "level": "native",
+   "addon": false,
+   "note": "Relative index; top two rows 107 points apart, far from any ceiling.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "1 Claude Fable 5.2 (Max) 1,487 $33.11 1 h",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "A9",
+   "level": "native",
+   "addon": false,
+   "note": "Arena (Arena Intelligence Inc.) board, not an Artificial Analysis evaluation.",
+   "url": "https://arena.ai/blog/introducing-the-agent-arena-index",
+   "quote": "© 2026 Arena Intelligence Inc.",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B1",
+   "level": "partial",
+   "addon": false,
+   "note": "Only GPT-6.2 Astra (Max) row; no xHigh. Rows 16-69 were not all readable; the changelog lists no other effort for this model since Sept 2026.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "6 GPT-6.2 Astra (Max) 1,313 $5.53 19.1 min",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B2",
+   "level": "native",
+   "addon": false,
+   "note": "Exact effort row.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "6 GPT-6.2 Astra (Max) 1,313 $5.53 19.1 min",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B3",
+   "level": "partial",
+   "addon": false,
+   "note": "Only Max row. Rows 16-69 were not all readable; the changelog lists no other effort for this model since Sept 2026.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "6 GPT-6.2 Astra (Max) 1,313 $5.53 19.1 min",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B4",
+   "level": "partial",
+   "addon": false,
+   "note": "Only Max row. Rows 16-69 were not all readable; the changelog lists no other effort for this model since Sept 2026.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "6 GPT-6.2 Astra (Max) 1,313 $5.53 19.1 min",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B5",
+   "level": "native",
+   "addon": false,
+   "note": "Exact effort row (rank 11 on Nov 22 board; #9 of 68 on the model page).",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "11 GPT-6.2 Sol (Max) 1,258 $1.73 14.4 min",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B6",
+   "level": "partial",
+   "addon": false,
+   "note": "Only Max row. Rows 16-69 were not all readable; the changelog lists no other effort for this model since Sept 2026.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "11 GPT-6.2 Sol (Max) 1,258 $1.73 14.4 min",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B7",
+   "level": "partial",
+   "addon": false,
+   "note": "Only Max row. Rows 16-69 were not all readable; the changelog lists no other effort for this model since Sept 2026.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "11 GPT-6.2 Sol (Max) 1,258 $1.73 14.4 min",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B8",
+   "level": "partial",
+   "addon": false,
+   "note": "Only Max row. Rows 16-69 were not all readable; the changelog lists no other effort for this model since Sept 2026.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "11 GPT-6.2 Sol (Max) 1,258 $1.73 14.4 min",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B9",
+   "level": "partial",
+   "addon": false,
+   "note": "Only Max row. Rows 16-69 were not all readable; the changelog lists no other effort for this model since Sept 2026.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "11 GPT-6.2 Sol (Max) 1,258 $1.73 14.4 min",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B10",
+   "level": "native",
+   "addon": false,
+   "note": "Exact effort row.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "13 GPT-6.1 Sol (Max) 1,241 $2.13 20.8 min",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B11",
+   "level": "native",
+   "addon": false,
+   "note": "Exact effort row.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "14 GPT-6.1 Sol (Medium) 1,232 $0.80 6.5 min",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B12",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.1 Terra rows at Max and Medium only; no xHigh. Rows 16-69 were not all readable; the changelog lists no other effort for this model since Sept 2026.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "9 GPT-6.1 Terra (Max) 1,275 $1.65 22.5 min",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B13",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.1 Terra rows at Max and Medium only; no High. Rows 16-69 were not all readable; the changelog lists no other effort for this model since Sept 2026.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "9 GPT-6.1 Terra (Max) 1,275 $1.65 22.5 min",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B14",
+   "level": "native",
+   "addon": false,
+   "note": "Exact effort row, shown in the cost chart (rank outside top 15 not read); changelog Nov 12 lists GPT-6.1 Terra (Medium) added.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "GPT-6.1 Terra (Medium): 1,190 / $0.22",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B15",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6 Luna rows at Max and Low only. Rows 16-69 were not all readable; the changelog lists no other effort for this model since Sept 2026.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "GPT-6 Luna (Max): 1,122 / $0.13",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B16",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6 Luna rows at Max and Low only. Rows 16-69 were not all readable; the changelog lists no other effort for this model since Sept 2026.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "GPT-6 Luna (Max): 1,122 / $0.13",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B17",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6 Luna rows at Max and Low only. Rows 16-69 were not all readable; the changelog lists no other effort for this model since Sept 2026.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "GPT-6 Luna (Max): 1,122 / $0.13",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B18",
+   "level": "native",
+   "addon": false,
+   "note": "Exact effort row in the cost chart (rank not read).",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "GPT-6 Luna (Low): 1,034 / $0.01",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B19",
+   "level": "native",
+   "addon": false,
+   "note": "xHigh row, marked Preliminary; added Nov 22 per changelog. A published row, but preliminary.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "4 Gemini 4 Neon (xHigh) Preliminary 1,327 $4.55 13.2 min",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B20",
+   "level": "native",
+   "addon": false,
+   "note": "Model page shows a High row (#5 of 68, ranking updated Nov 18). The Nov 22 board extract shows xHigh at #4 and no High row in the top 15: the High row may have been replaced. Lead should confirm in a browser.",
+   "url": "https://arena.ai/leaderboard/agent/code/models/gemini-4-neon-high-m0ck",
+   "quote": "Gemini 4 Neon (High). Reasoning effort: High. Coding Index rank: #5 of 68. Score: 1,325 ± 44.",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B21",
+   "level": "partial",
+   "addon": false,
+   "note": "Gemini 4 Neon rows at xHigh and High only. Rows 16-69 were not all readable; the changelog lists no other effort for this model since Sept 2026.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "4 Gemini 4 Neon (xHigh) Preliminary 1,327 $4.55 13.2 min",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B22",
+   "level": "native",
+   "addon": false,
+   "note": "Exact effort row.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "7 Gemini 4 Carbon (High) 1,291 $2.17 17.1 min",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B23",
+   "level": "native",
+   "addon": false,
+   "note": "Exact effort row.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "1 Claude Fable 5.2 (Max) 1,487 $33.11 1 h",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B24",
+   "level": "partial",
+   "addon": false,
+   "note": "Only Max row. Rows 16-69 were not all readable; the changelog lists no other effort for this model since Sept 2026.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "1 Claude Fable 5.2 (Max) 1,487 $33.11 1 h",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B25",
+   "level": "partial",
+   "addon": false,
+   "note": "Only Max row. Rows 16-69 were not all readable; the changelog lists no other effort for this model since Sept 2026.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "1 Claude Fable 5.2 (Max) 1,487 $33.11 1 h",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B26",
+   "level": "native",
+   "addon": false,
+   "note": "Exact effort row (a High row also exists).",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "2 Claude Opus 5.5 (Max) 1,380 $8.60 26.4 min",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B27",
+   "level": "partial",
+   "addon": false,
+   "note": "Only a High row (model page, ranking updated Nov 13; changelog Oct 14 'Claude Haiku 5.5 (High)'). Rows 16-69 were not all readable; the changelog lists no other effort for this model since Sept 2026.",
+   "url": "https://arena.ai/leaderboard/agent/code/models/claude-haiku-5.5-high-p4jh",
+   "quote": "Model: \"Claude Haiku 5.5 (High)\". Reasoning effort field: \"High\". Coding Index rank: \"#24\" of 65 models.",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B28",
+   "level": "partial",
+   "addon": false,
+   "note": "Only a High row. Rows 16-69 were not all readable; the changelog lists no other effort for this model since Sept 2026.",
+   "url": "https://arena.ai/leaderboard/agent/code/models/claude-haiku-5.5-high-p4jh",
+   "quote": "Model: \"Claude Haiku 5.5 (High)\". Reasoning effort field: \"High\". Coding Index rank: \"#24\" of 65 models.",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B29",
+   "level": "partial",
+   "addon": false,
+   "note": "Only a High row. Rows 16-69 were not all readable; the changelog lists no other effort for this model since Sept 2026.",
+   "url": "https://arena.ai/leaderboard/agent/code/models/claude-haiku-5.5-high-p4jh",
+   "quote": "Model: \"Claude Haiku 5.5 (High)\". Reasoning effort field: \"High\". Coding Index rank: \"#24\" of 65 models.",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B30",
+   "level": "native",
+   "addon": false,
+   "note": "Judgement call: the board shows 'MetaMuse Ember (Max)'; the changelog (Nov 11) names the same entry 'Muse Ember (Max)', so taken as the same model version. Cost-chart row; rank not read.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "MetaMuse Ember (Max): 1,093 / $0.02",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B31",
+   "level": "partial",
+   "addon": false,
+   "note": "Only Max row (same naming judgement as B30). Rows 16-69 were not all readable; the changelog lists no other effort for this model since Sept 2026.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "MetaMuse Ember (Max): 1,093 / $0.02",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C1",
+   "level": "partial",
+   "addon": false,
+   "note": "Real developer sessions in Agent Mode, but tasks are not written or checked by professional engineers.",
+   "url": "https://arena.ai/blog/agent-arena-methodology/",
+   "quote": "Agent Arena collects and analyzes millions of in-the-wild interactions from people using Agent Mode",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C2",
+   "level": "native",
+   "addon": false,
+   "note": "Session count stated for the board and per model page (e.g. 1,287 sessions for GPT-6.2 Sol (Max)).",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "1,064,228 sessions",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C3",
+   "level": "none",
+   "addon": false,
+   "note": "Searched methodology, signals, index post, board: no contamination control documented (live tasks are fresh by nature, but not stated as a control).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C4",
+   "level": "partial",
+   "addon": false,
+   "note": "Continuous live intake with time-decaying weights; no stated refresh schedule or task-set versions.",
+   "url": "https://arena.ai/blog/agent-arena-methodology/",
+   "quote": "we use additional time-decaying weights to place more emphasis on the most recent data points",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C5",
+   "level": "partial",
+   "addon": false,
+   "note": "Dated leaderboard changelog records grading and scoring changes (signal renames, LLM failure detector, anchoring) and model additions; task-set and run-limit changes not recorded as such. The changelog entries were paraphrased by the fetch tool, so the quote is the methodology page's own dated update marker; changelog at https://arena.ai/company/leaderboard-changelog.",
+   "url": "https://arena.ai/blog/agent-arena-methodology/",
+   "quote": "11/18/26 methodology update",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C6",
+   "level": "none",
+   "addon": false,
+   "note": "No benchmark version shown on board, index post or model pages; no within-version warning. Searched board, index post, methodology.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C7",
+   "level": "partial",
+   "addon": false,
+   "note": "Grading method documented per signal; Bash Reliability uses an LLM-based failure detector (changelog Oct 12) but no judge model is named. Note: quote is from the changelog page saved as tool paraphrase plus verbatim fragments.",
+   "url": "https://arena.ai/resources/agent-arena-signals/",
+   "quote": "We score every bash call the agent makes as a success, a failure, or exempt.",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C8",
+   "level": "none",
+   "addon": false,
+   "note": "Changelog Nov 17 describes majority-vote multi-lab LLM judges for the Alignment Index only; nothing for the Coding Index signals. Searched signals page, methodology, changelog.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C9",
+   "level": "none",
+   "addon": false,
+   "note": "Each session is one live run; no repeated runs per task. Searched methodology and signals.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C10",
+   "level": "native",
+   "addon": false,
+   "note": "Model pages show +/- intervals; methodology reports 95% CIs.",
+   "url": "https://arena.ai/blog/agent-arena-methodology/",
+   "quote": "We report 95% confidence intervals",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C11",
+   "level": "partial",
+   "addon": false,
+   "note": "Environment errors exempt, model-caused errors failures, tasks without feedback excluded; refusals and timeouts not addressed.",
+   "url": "https://arena.ai/resources/agent-arena-signals/",
+   "quote": "Errors outside the agent's control, like a network outage, don't count for or against the model.",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C12",
+   "level": "partial",
+   "addon": false,
+   "note": "Arena flags deceptive completion and unauthorized actions per session, reported in the separate Alignment Index, not in the Coding Index; vote-gaming checks not documented.",
+   "url": "https://arena.ai/resources/agent-arena-signals/",
+   "quote": "We flag a session when the agent explicitly claims that an outcome is complete, but concrete evidence",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C13",
+   "level": "partial",
+   "addon": false,
+   "note": "Reasoning effort shown per row/model page; harness settings not documented per row.",
+   "url": "https://arena.ai/leaderboard/agent/code/models/gpt-6.2-sol-max-i7fj",
+   "quote": "Reasoning effort: Max.",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C14",
+   "level": "none",
+   "addon": false,
+   "note": "Only Arena's Agent Mode; no multi-harness rows. Searched board and methodology.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C15",
+   "level": "partial",
+   "addon": false,
+   "note": "Cost per task per row (median, last 14 days) and token prices on model pages; how cost is priced is not explicitly stated.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "Median cost per task (last 14 days)",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C16",
+   "level": "native",
+   "addon": false,
+   "note": "Output tokens per task shown on model pages.",
+   "url": "https://arena.ai/leaderboard/agent/code/models/gpt-6.2-sol-max-i7fj",
+   "quote": "Output tokens per task 67.3K versus median 88.9K.",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C17",
+   "level": "native",
+   "addon": false,
+   "note": "Time per task (P50) column on the board (some rows N/A).",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "2 Claude Opus 5.5 (Max) 1,380 $8.60 26.4 min",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C18",
+   "level": "none",
+   "addon": false,
+   "note": "No refusal rate on board or model pages. Searched board, model pages, signals.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C19",
+   "level": "none",
+   "addon": false,
+   "note": "No statement on restating costs after price changes. Searched board, methodology, changelog.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C20",
+   "level": "native",
+   "addon": false,
+   "note": "Four quality dimensions (task completion, praise vs complaint, steerability, bash reliability).",
+   "url": "https://arena.ai/resources/agent-arena-signals/",
+   "quote": "Steering effort contributes negatively, so a higher score means the model requires less steering from its users.",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C21",
+   "level": "native",
+   "addon": false,
+   "note": "Per-signal scores published beside the index.",
+   "url": "https://arena.ai/leaderboard/agent/code/models/gpt-6.2-sol-max-i7fj",
+   "quote": "Steerability 1,318 (#4 of 68); Bash Reliability 1,129 (#28 of 68).",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C22",
+   "level": "none",
+   "addon": false,
+   "note": "No CSV/JSON/API download on the board or methodology; terms forbid automated download. Searched board, methodology, changelog, terms.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C23",
+   "level": "none",
+   "addon": false,
+   "note": "Sessions and harness are not released; methodology written up but no data or code release (only a citation block).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C24",
+   "level": "none",
+   "addon": false,
+   "note": "Terms of Use grant no republication licence: use limited to personal or internal business use; reproduce/distribute/mirror forbidden. Not legal advice; flag for the owner.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C25",
+   "level": "native",
+   "addon": false,
+   "note": "Board marks new rows 'Preliminary' and the changelog dates each model addition; no public intake request route seen.",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "4 Gemini 4 Neon (xHigh) Preliminary 1,327 $4.55 13.2 min",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C26",
+   "level": "none",
+   "addon": false,
+   "note": "No validation against outside signals described. Searched methodology, index post, signals.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://arena.ai/leaderboard/agent/code/pareto",
+   "reason": "web-fetch client_error (not retried)"
+  },
+  {
+   "url": "https://arena.ai/leaderboard/agent/code?rankBy=labs",
+   "reason": "web-fetch client_error (not retried)"
+  },
+  {
+   "url": "https://arena.ai/company/policy/",
+   "reason": "client-rendered; static HTML has no text"
+  },
+  {
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "reason": "rows 16-69 render only in a browser; only top 15 plus cost-chart and not-plotted lists were in the extract; a bot check was served to a browser earlier today and was not attempted"
+  }
+ ],
+ "security_notes": []
+}

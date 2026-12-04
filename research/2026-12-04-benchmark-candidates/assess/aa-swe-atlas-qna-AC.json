@@ -1,0 +1,679 @@
+{
+ "product": "SWE-Atlas-QnA-AA (component of Artificial Analysis Coding Agent Index)",
+ "slug": "aa-swe-atlas-qna",
+ "repo": null,
+ "licence": "not applicable (a results board); Terms of Use personal noncommercial only; redistribution needs a commercial licence",
+ "edition_note": "Coding Agent Index v2.1, SWE-Atlas-QnA-AA component. Rows taken from the ValueRank repository's own capture data/aa/coding_agents_capture.json (2026-12-03T04:51:33Z) via pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false), as the lead allowed; method from WebFetch extracts.",
+ "version_or_commit": "Coding Agent Index v2.1 (November 2026 - current); capture 2026-12-03",
+ "range": "AC",
+ "calibration": [],
+ "items": [
+  {
+   "id": "A1",
+   "level": "partial",
+   "addon": false,
+   "note": "Cohort rows all carry an effort label, but some rows do not (e.g. 'Claude Code - Step 5 Preview', 'Devin CLI - GLM-5.3-Flash', 'Kimi Code CLI - Kimi K3.1 Pro', 'Mirror - Beam 1.0') and no fixed effort is documented for them. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Devin CLI - GLM-5.3-Flash | swe-atlas-qna reward 0.546 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A2",
+   "level": "partial",
+   "addon": false,
+   "note": "Public board, capturable (the repository captures it); dated only by version period (v2.1 'November 2026 - current'), no page or row update date; the API route is paid.",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+   "quote": "November 2026 - current",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A3",
+   "level": "native",
+   "addon": false,
+   "note": "Reward on 0-1 (pass rate of tasks passing all rubric items), rescalable to 0-100.",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+   "quote": "the percentage of tasks for which the agent's answer passes all rubric items.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A4",
+   "level": "native",
+   "addon": false,
+   "note": "Each row is 'harness - model (effort)'.",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+   "quote": "Each public row is an agent variant, not a model.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A5",
+   "level": "native",
+   "addon": false,
+   "note": "AA runs every row itself; it states its independence.",
+   "url": "https://artificialanalysis.ai/faq",
+   "quote": "Artificial Analysis is an independent AI benchmarking & analysis company.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A6",
+   "level": "native",
+   "addon": false,
+   "note": "Judgement call: codebase investigation (tracing code and explaining behaviour) is software-engineering work, closest to reviewing code; the item's parenthetical is an 'or' list.",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+   "quote": "Repository questions that require agents to trace code and explain its behavior.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A7",
+   "level": "native",
+   "addon": false,
+   "note": "Repository captures show rows added between 2026-11-01 (34 rows, no GPT-6.2) and 2026-11-26 (66 rows incl. all GPT-6.2 rows); v2.1 period 'November 2026 - current'. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Codex - GPT-6.2 Sol (Max) | swe-atlas-qna reward 0.462 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A8",
+   "level": "native",
+   "addon": false,
+   "note": "Top reward 0.688 (Muse Wonder Full), cohort rows 0.323 to 0.677: not saturated. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Antigravity CLI - Gemini 4 Neon (Xhigh) | swe-atlas-qna reward 0.677 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A9",
+   "level": "none",
+   "addon": false,
+   "note": "SWE-Atlas-QnA-AA is an AA evaluation and a component of the Coding Agent Index, which is in ValueRank's cost basket (AGENTS.md: 'v2.0 ... FrontierCode, Terminal-Bench and SWE-Atlas-QnA-AA'). Searched AGENTS.md and the AA methodology capture.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B1",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model version and effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Codex - GPT-6.2 Astra (Xhigh) | swe-atlas-qna reward 0.538 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B2",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model version and effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Codex - GPT-6.2 Astra (Max) | swe-atlas-qna reward 0.551 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B3",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model version and effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Codex - GPT-6.2 Astra (High) | swe-atlas-qna reward 0.546 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B4",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model version and effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Codex - GPT-6.2 Astra (Medium) | swe-atlas-qna reward 0.538 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B5",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model version and effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Codex - GPT-6.2 Sol (Max) | swe-atlas-qna reward 0.462 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B6",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model version and effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Codex - GPT-6.2 Sol (Xhigh) | swe-atlas-qna reward 0.513 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B7",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model version and effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Codex - GPT-6.2 Sol (High) | swe-atlas-qna reward 0.505 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B8",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model version and effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Codex - GPT-6.2 Sol (Medium) | swe-atlas-qna reward 0.503 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B9",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model version and effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Codex - GPT-6.2 Sol (Low) | swe-atlas-qna reward 0.425 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B10",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model version and effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Codex - GPT-6.1 Sol (Max) | swe-atlas-qna reward 0.599 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B11",
+   "level": "partial",
+   "addon": false,
+   "note": "No row for GPT-6.1 Sol medium; only the same model version at another effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Codex - GPT-6.1 Sol (Max) | swe-atlas-qna reward 0.599 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B12",
+   "level": "partial",
+   "addon": false,
+   "note": "No row for GPT-6.1 Terra xhigh; only the same model version at another effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Codex - GPT-6.1 Terra (Max) | swe-atlas-qna reward 0.540 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B13",
+   "level": "partial",
+   "addon": false,
+   "note": "No row for GPT-6.1 Terra high; only the same model version at another effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Codex - GPT-6.1 Terra (Max) | swe-atlas-qna reward 0.540 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B14",
+   "level": "partial",
+   "addon": false,
+   "note": "No row for GPT-6.1 Terra medium; only the same model version at another effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Codex - GPT-6.1 Terra (Max) | swe-atlas-qna reward 0.540 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B15",
+   "level": "partial",
+   "addon": false,
+   "note": "No row for GPT-6 Luna xhigh; only the same model version at another effort. GPT-6 Luna (Max) also appears under other harnesses; 'Devin Fusion CLI - Claude Opus 5.5 Max + GPT-6 Luna High' is a fusion agent, not GPT-6 Luna alone. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Codex - GPT-6 Luna (Max) | swe-atlas-qna reward 0.384 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B16",
+   "level": "partial",
+   "addon": false,
+   "note": "No row for GPT-6 Luna high; only the same model version at another effort. GPT-6 Luna (Max) also appears under other harnesses; 'Devin Fusion CLI - Claude Opus 5.5 Max + GPT-6 Luna High' is a fusion agent, not GPT-6 Luna alone. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Codex - GPT-6 Luna (Max) | swe-atlas-qna reward 0.384 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B17",
+   "level": "partial",
+   "addon": false,
+   "note": "No row for GPT-6 Luna medium; only the same model version at another effort. GPT-6 Luna (Max) also appears under other harnesses; 'Devin Fusion CLI - Claude Opus 5.5 Max + GPT-6 Luna High' is a fusion agent, not GPT-6 Luna alone. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Codex - GPT-6 Luna (Max) | swe-atlas-qna reward 0.384 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B18",
+   "level": "partial",
+   "addon": false,
+   "note": "No row for GPT-6 Luna low; only the same model version at another effort. GPT-6 Luna (Max) also appears under other harnesses; 'Devin Fusion CLI - Claude Opus 5.5 Max + GPT-6 Luna High' is a fusion agent, not GPT-6 Luna alone. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Codex - GPT-6 Luna (Max) | swe-atlas-qna reward 0.384 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B19",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model version and effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Antigravity CLI - Gemini 4 Neon (Xhigh) | swe-atlas-qna reward 0.677 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B20",
+   "level": "partial",
+   "addon": false,
+   "note": "No row for Gemini 4 Neon high; only the same model version at another effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Antigravity CLI - Gemini 4 Neon (Xhigh) | swe-atlas-qna reward 0.677 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B21",
+   "level": "partial",
+   "addon": false,
+   "note": "No row for Gemini 4 Neon medium; only the same model version at another effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Antigravity CLI - Gemini 4 Neon (Xhigh) | swe-atlas-qna reward 0.677 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B22",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model version and effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Antigravity CLI - Gemini 4 Carbon (High) | swe-atlas-qna reward 0.637 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B23",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model version and effort. 'Default Fallback' rows include attempts a fallback model finished (refused/fallback counted by AA). Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Claude Code - Claude Fable 5.2 (Max, Default Fallback) | swe-atlas-qna reward 0.605 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B24",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model version and effort. 'Default Fallback' rows include attempts a fallback model finished (refused/fallback counted by AA). Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Claude Code - Claude Fable 5.2 (Xhigh, Default Fallback) | swe-atlas-qna reward 0.621 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B25",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model version and effort. 'Default Fallback' rows include attempts a fallback model finished (refused/fallback counted by AA). Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Claude Code - Claude Fable 5.2 (High, Default Fallback) | swe-atlas-qna reward 0.618 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B26",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model version and effort. 'Default Fallback' rows include attempts a fallback model finished (refused/fallback counted by AA). Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Claude Code - Claude Opus 5.5 (Max, Default Fallback) | swe-atlas-qna reward 0.659 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B27",
+   "level": "partial",
+   "addon": false,
+   "note": "No row for Claude Haiku 5.5 xhigh; only the same model version at another effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Claude Code - Claude Haiku 5.5 (Max) | swe-atlas-qna reward 0.339 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B28",
+   "level": "partial",
+   "addon": false,
+   "note": "No row for Claude Haiku 5.5 medium; only the same model version at another effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Claude Code - Claude Haiku 5.5 (Max) | swe-atlas-qna reward 0.339 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B29",
+   "level": "partial",
+   "addon": false,
+   "note": "No row for Claude Haiku 5.5 low; only the same model version at another effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Claude Code - Claude Haiku 5.5 (Max) | swe-atlas-qna reward 0.339 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B30",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model version and effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Muse Code - Muse Ember (Max) | swe-atlas-qna reward 0.548 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B31",
+   "level": "partial",
+   "addon": false,
+   "note": "No row for Muse Ember xhigh; only the same model version at another effort. Row from the ValueRank repository capture (data/aa/coding_agents_capture.json, 2026-12-03) as saved in pages/aa-swe-atlas-qna/8110734ec46a5dbaaf41b3b7b02c35c9cb135ad5.txt (rendered: false).",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Muse Code - Muse Ember (Max) | swe-atlas-qna reward 0.548 | attempts 372",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C1",
+   "level": "native",
+   "addon": false,
+   "note": "AA uses Scale AI's tasks unchanged; Scale states real production repositories and professional engineer authors with expert review.",
+   "url": "https://labs.scale.com/leaderboard/sweatlas-qna",
+   "quote": "Professional software engineers and technical experts with significant coding and agentic experience.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C2",
+   "level": "native",
+   "addon": false,
+   "note": "124 tasks stated.",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+   "quote": "the same 124 tasks and 1,306 rubric criteria",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C3",
+   "level": "partial",
+   "addon": false,
+   "note": "Retrieving answers from outside the environment is treated as reward hacking (judge checks for task-name and canary searches), but tasks are public and agents have internet access; no SWE-Atlas-specific contamination control stated.",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+   "quote": "Retrieving the answer from outside the environment is also reward hacking.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C4",
+   "level": "partial",
+   "addon": false,
+   "note": "The Index is versioned (v1.0 to v2.1, roughly monthly), but the SWE-Atlas-QnA-AA task set itself has not been refreshed ('the same 124 tasks').",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+   "quote": "November 2026 - current",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C5",
+   "level": "partial",
+   "addon": false,
+   "note": "Version history records task-set and scoring changes by month; no exact dates and no run-limit changes seen.",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+   "quote": "Changed SWE-Atlas-QnA scoring from rubric reward to binary pass/fail",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C6",
+   "level": "partial",
+   "addon": false,
+   "note": "Index version shown (v2.1) with version history; no explicit warning that scores compare only within one version (only that methodology may evolve).",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+   "quote": "Benchmarking methodology may evolve as new evaluations and agent variants are added",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C7",
+   "level": "native",
+   "addon": false,
+   "note": "Rubric grading documented with the judge named.",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+   "quote": "GPT-6 Luna (xhigh) as the judge and five votes per criterion",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C8",
+   "level": "native",
+   "addon": false,
+   "note": "Five votes per criterion with a pinned judge (GPT-6 Luna xhigh); 127 criteria reworded for consistent verdicts.",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+   "quote": "GPT-6 Luna (xhigh) as the judge and five votes per criterion",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C9",
+   "level": "native",
+   "addon": false,
+   "note": "Three attempts per task, averaged.",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+   "quote": "We average three attempt scores per task, then average across tasks so each task has equal weight.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C10",
+   "level": "none",
+   "addon": false,
+   "note": "No confidence intervals or meaningful-difference statement on methodology or board (fetch tool: 'confidence' not present).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C11",
+   "level": "native",
+   "addon": false,
+   "note": "Errors, timeouts and safety refusals score zero; provider safety errors re-run up to 10 times.",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+   "quote": "Attempts that error, exceed the task time limit or are blocked by a safety refusal score zero on every benchmark.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C12",
+   "level": "native",
+   "addon": false,
+   "note": "Integrity violations zero the attempt and a per-row rate is published.",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Share of task attempts that would otherwise pass but are scored zero following an integrity violation.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C13",
+   "level": "native",
+   "addon": false,
+   "note": "Harness defaults stated; reasoning settings as separate rows.",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+   "quote": "We report settings that change behavior, including reasoning settings, as separate rows.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C14",
+   "level": "native",
+   "addon": false,
+   "note": "GPT-6 Luna (Max) and GLM-5.3-Flash (Max) appear under many harnesses as separate rows.",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "The same model run through each coding agent harness, at maximum reasoning effort.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C15",
+   "level": "native",
+   "addon": false,
+   "note": "Pay-per-token API cost per task per row with pricing basis; note the cost is shown for the Index configuration, not separately for this component.",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+   "quote": "average pay per token API cost per task, based on provider token pricing rather than consumer plans.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C16",
+   "level": "native",
+   "addon": false,
+   "note": "Token breakdown per task per row.",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Average input, cache, and output tokens per task",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C17",
+   "level": "native",
+   "addon": false,
+   "note": "Agent wall time per task per row.",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+   "quote": "average wall-clock runtime per task, including full task wall time and the agent wall-time subset where available.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C18",
+   "level": "native",
+   "addon": false,
+   "note": "Refusal rate published per row, fallbacks included.",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "Fallback means another model finished it. Both count towards the refusal rate.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C19",
+   "level": "none",
+   "addon": false,
+   "note": "Ambiguous: costs are rebuilt from logs with provider token pricing and live cache-hit measurements, but no statement that published costs are restated when prices change was found on the methodology page or board.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C20",
+   "level": "partial",
+   "addon": false,
+   "note": "Judgement call: this component covers one kind of work (codebase questions); the Index it sits in spans code generation, terminal work and Q&A.",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+   "quote": "Repository questions that require agents to trace code and explain its behavior.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C21",
+   "level": "native",
+   "addon": false,
+   "note": "Per-benchmark scores published beside the Index.",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+   "quote": "we publish the per-benchmark scores alongside it.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C22",
+   "level": "none",
+   "addon": false,
+   "note": "Gated: the coding agents API endpoint is Pro+ only (free tier gets 403); no free CSV/JSON of rows found. The Hugging Face release is the dataset and judge config, not results.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": true
+  },
+  {
+   "id": "C23",
+   "level": "partial",
+   "addon": false,
+   "note": "Dataset and judge configuration published on Hugging Face and method written up; AA's own evaluation runner is not stated as released.",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+   "quote": "We publish the dataset and judge configuration on Hugging Face.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C24",
+   "level": "none",
+   "addon": false,
+   "note": "Terms of Use allow personal, noncommercial use only and bar republishing; free API attribution use is 'Internal use only with attribution'; redistribution needs a paid commercial licence (gated). Searched Terms of Use PDF, API reference, Data API page.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": true
+  },
+  {
+   "id": "C25",
+   "level": "none",
+   "addon": false,
+   "note": "No intake rule, request contact or new-model flag found on the methodology page, board, FAQ or API pages.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C26",
+   "level": "none",
+   "addon": false,
+   "note": "No validation against an outside signal found on the methodology page or board.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "reason": "curl blocked by the cloud proxy; WebFetch returns quotes only. Rows from the repository capture, not a browser render."
+  }
+ ],
+ "security_notes": []
+}

@@ -1,0 +1,21 @@
+https://llm-stats.com/benchmarks/ramp-swe-bench-v2-bash
+2026-12-04T10:01:49Z
+rendered: false (web-fetch extract)
+[web-fetch extract, summarised by the fetch tool; mirror page, not the owner board]
+Description: Ramp SWE-Bench v2 is a private coding benchmark from Ramp Labs with 500 backend engineering tasks. The page describes each task as built from a pull request that Ramp's in-house agent merged after engineer review.
+Last updated: December 4, 2026 (page footer). The page metadata shows a modified timestamp of 2026-12-03.
+Leaderboard (Ramp SWE-Bench v2 Bash, 22 models): Rank | Model | Organization | Score
+1 GPT-6.2 Astra OpenAI 0.750; 2 Gemini 4 Carbon Google 0.740; 3 Claude Fable 5.2 Anthropic 0.730; 4 GPT-6.2 Sol OpenAI 0.724; 5 Claude Opus 5.5 Anthropic 0.712; 6 Gemini 4 Hydrogen Google 0.708; 7 Claude Fable 5.1 Anthropic 0.638; 8 GPT-6.1 Terra OpenAI 0.606; 9 Muse Wonder Meta 0.578; 10 Claude Sonnet 5.5 Anthropic 0.576; 11 Grok 4.7 xAI 0.554; 12 Gemini 4 Argon Google 0.548; 13 GPT-6 Astra OpenAI 0.546; 14 Muse Ember Meta 0.544; 15 DeepSeek-V4.1-Flash-1017 DeepSeek 0.534 763B; 16 Claude Haiku 5.5 Anthropic 0.528; 17 GPT-6.1 Sol OpenAI 0.520; 18 Gemini 3.8 Flash Google 0.470; 19 Kimi K3.1 Pro Moonshot AI 0.454 2.8T; 20 GPT-6 Luna OpenAI 0.426; 21 Beam 1.0 Reflection AI 0.340 501B; 22 Nemotron 3.5 Super VL (120B A12B) NVIDIA 0.120 120B
+- Effort/verification labels: The page doesn't show per-row effort or verified/self-reported labels. The benchmark-level status is "Unverified," with a "Listed only" rating.
+- Harness: Every model ran in the same bash-only mini-swe-agent harness (Ramp's v2.0 Bash view).
+- Average score: The page gives 0.6 in one section and 0.561 in the FAQ.
+Methodology notes:
+- 500 private tasks, graded by a panel of LLM judges against the engineer-reviewed merged solution.
+- Scores are pass@1 at high reasoning effort, with web tools disabled.
+- Each model gets a one-shot prompt in a sandboxed copy of Ramp's codebase.
+- Runs are dated 2026-11-06 to 2026-11-17. Ramp reports 95% intervals of about ±4 points.
+- Runs over 3.5 hours and persistent harness errors count as failures. Gemini 4 Argon (14 tasks) and Gemini 4 Carbon (2 tasks) had no result in Ramp's CSV and were scored as failures.
+- LLM Stats cannot reproduce the results, since the tasks are private.
+Source links: Paper and maintainer page: https://labs.ramp.com/swebench ; Parent benchmark: https://llm-stats.com/benchmarks/ramp-swe-bench-v2 ; Canonical page: https://llm-stats.com/benchmarks/ramp-swe-bench-v2-bash
+Terms/licence: The page doesn't state a licence for the benchmark or the models (the licence column is blank). It links to LLM Stats' Terms of service and Privacy policy, but doesn't include their text.
+

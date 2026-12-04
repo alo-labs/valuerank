@@ -1,0 +1,15 @@
+https://gitbench.gitkraken.com/methodology
+2026-12-04T10:01:49Z
+rendered: false (web-fetch extract)
+[web-fetch extract, summarised by the fetch tool]
+Benchmark design and fixtures: A fixture is one test case with a Git-task prompt, an expected output, and a scoring configuration. Fixtures are YAML files under fixtures/, grouped into benchmarks by Git domain. About 17 domains, including log, branch, commit, rebase, merge, bisect, and cherry-pick. Each fixture runs in its own isolated Git repository.
+Grading: Outputs are scored with Python's SequenceMatcher similarity, from 0% to 100%. A fixture passes when similarity exceeds its threshold. The page mentions LLM-judge decisions and judge caching but does not name the judge model.
+Runs and aggregation: Default is three trials per evaluation run; published evaluations may use more. Each run has a campaign ID, a configuration hash, and stored raw attempts. Headline metric is mean one-attempt success rate. pass_any_at_n is reported separately. Fixtures are classed as stable_pass, stable_fail, or flaky.
+Determinism: Git identities, timestamps, locale, and timezone are fixed. Hosted model inference is still non-deterministic. Pass rates are estimates of one-attempt reliability, not guarantees.
+Errors and exclusions: Schema or parse failures count as valid quality failures. Transport failures, exhausted retries, invalid hashes, and unavailable judge results are excluded from quality denominators and make a run incomplete. Incomplete runs are excluded from default rankings but remain inspectable.
+Harness and models: Cloud models are called through OpenRouter; local models through an Ollama server. Each run records profile, git_sha, benchmark_suite_version, timestamp, and optional reasoning_level. Quoted by tool: "Model names may include a `#level` suffix to specify a reasoning effort level." Only open-weight models available via OpenRouter or Ollama are tested (as summarised by the tool).
+Cost, tokens, and time: OpenRouter responses supply a USD cost field. Rankings use the mean per complete trial. Total-run cost, tokens, and API time are shown as context. Wall-clock time is tracked separately. Token counts come from provider telemetry, not retokenized.
+Legacy results: Results created before repeated runs are imported as one-trial legacy campaigns, without stability or pass_any_at_n evidence.
+Limitations: Measures output correctness only. The suite is under active development, and thresholds may change.
+Not covered: judge model identity, timeouts, refusals, contamination controls, versioning or changelog, how models are added, repository or data links, licence or terms. Footer: "GitBench - Automated Git Task Benchmark 2026-09-29."
+

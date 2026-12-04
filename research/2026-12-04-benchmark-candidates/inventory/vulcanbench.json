@@ -1,0 +1,166 @@
+{
+ "product": "VulcanBench Frontier v4",
+ "slug": "vulcanbench",
+ "repo": "https://github.com/morganlinton/VulcanBench",
+ "version_pin": {
+  "board_version": "VulcanBench Frontier v4 suite (cii-v4), 23 tasks",
+  "last_updated_shown": "2026-11-24",
+  "read_on": "2026-12-04",
+  "repo_branch": "main",
+  "latest_changelog_release": "0.10.0 (2026-10-30)",
+  "head_commit": null,
+  "note": "HEAD commit not readable (GitHub API blocked); GitHub Releases section is empty, versions come from CHANGELOG.md headings"
+ },
+ "licence": {
+  "code": "not applicable (a results board)",
+  "reuse_terms": "Repository licence Apache 2.0: 'Apache 2.0 (see LICENSE and NOTICE).' (https://raw.githubusercontent.com/morganlinton/VulcanBench/main/README.md). The leaderboard, methodology and support pages state no terms for reusing scores (web-fetch of https://vulcanbench.com/leaderboard.html)."
+ },
+ "enterprise_map": [
+  {
+   "path_or_feature": "Commissioned (paid) private evaluation runs for labs",
+   "licence_or_status": "paid service; results private unless the lab publishes",
+   "url": "https://vulcanbench.com/benchmark-your-model.html",
+   "quote": "A paid evaluation never appears on the public leaderboard unless you choose to publish it"
+  }
+ ],
+ "entitlement_map": [],
+ "docs_toc": [
+  {
+   "title": "Leaderboard (Frontier v4)",
+   "url": "https://vulcanbench.com/leaderboard.html"
+  },
+  {
+   "title": "Board CSV",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv"
+  },
+  {
+   "title": "Methodology",
+   "url": "https://vulcanbench.com/methodology.html"
+  },
+  {
+   "title": "Methodology notes (integrity incidents)",
+   "url": "https://vulcanbench.com/methodology-notes.html"
+  },
+  {
+   "title": "Reports",
+   "url": "https://vulcanbench.com/reports.html"
+  },
+  {
+   "title": "Benchmarks (per-model reports)",
+   "url": "https://vulcanbench.com/benchmarks.html"
+  },
+  {
+   "title": "GPT-6.2 Sol v4 report (example of 19 per-report pages)",
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-sol-v331.html"
+  },
+  {
+   "title": "Benchmark your model",
+   "url": "https://vulcanbench.com/benchmark-your-model.html"
+  },
+  {
+   "title": "Support",
+   "url": "https://vulcanbench.com/support.html"
+  },
+  {
+   "title": "Blog",
+   "url": "https://vulcanbench.com/blog.html"
+  },
+  {
+   "title": "Repository",
+   "url": "https://github.com/morganlinton/VulcanBench"
+  },
+  {
+   "title": "README",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/README.md"
+  },
+  {
+   "title": "CHANGELOG",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/CHANGELOG.md"
+  },
+  {
+   "title": "Frontier v4 task charter",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/CHARTER.md"
+  },
+  {
+   "title": "Published results index",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/results/README.md"
+  },
+  {
+   "title": "Metrics",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/METRICS.md"
+  },
+  {
+   "title": "Roadmap",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/ROADMAP.md"
+  },
+  {
+   "title": "LICENSE",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/LICENSE"
+  },
+  {
+   "title": "NOTICE",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/NOTICE"
+  }
+ ],
+ "release_notes": [
+  "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/CHANGELOG.md"
+ ],
+ "official_modules": [
+  {
+   "name": "VulcanBench harness CLI",
+   "path": "harness/",
+   "ships": true
+  },
+  {
+   "name": "Optional API backend and dashboard",
+   "path": "backend/, dashboard/",
+   "ships": true
+  }
+ ],
+ "tree": [
+  {
+   "path": "harness/",
+   "purpose": "CLI, agent loop, providers, harness adapters, sandbox, evaluator, pricing, reports, Code quality judging"
+  },
+  {
+   "path": "tasks/",
+   "purpose": "Task suites (cii-v4 Frontier v4, cii-v1, v1, vulcancyber-v1, voice-v1) with charters"
+  },
+  {
+   "path": "docs/",
+   "purpose": "Methodology, metrics, reproducibility, judging protocols, published results"
+  },
+  {
+   "path": "scripts/",
+   "purpose": "Task validation and mining, figures, board builders, gate tools"
+  },
+  {
+   "path": "sandbox/",
+   "purpose": "Docker images for execution and verification"
+  },
+  {
+   "path": "backend/, dashboard/",
+   "purpose": "Optional API and web dashboard"
+  },
+  {
+   "path": "tests/",
+   "purpose": "Harness test suite"
+  },
+  {
+   "path": "alembic/, exports/, logs/, desktop/",
+   "purpose": "Migrations, exports, logs, Mac app (per CHANGELOG)"
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://api.github.com/repos/morganlinton/VulcanBench",
+   "reason": "GitHub API not enabled for this session (HTTP 403)"
+  },
+  {
+   "url": "https://vulcanbench.com/",
+   "reason": "curl blocked by cloud proxy; web-fetch used"
+  }
+ ],
+ "security_notes": [],
+ "notes": "Board leaderboard and CSV captured by the lead in a browser. Maturity: stars 86 and 393 commits from a web-fetch of the repo page; created_at, last commit, contributors not readable (API blocked, contributors section empty). Releases listed from CHANGELOG.md headings, not GitHub releases (Releases section empty)."
+}
