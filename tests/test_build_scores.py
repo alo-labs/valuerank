@@ -1329,7 +1329,7 @@ def test_near_family_without_overlap_coverage_still_ranks(world):
         run_main(world)
     edit(world, "routes", lambda document: next(entry for entry in document["evidencePolicy"]["searchLog"] if entry["searchedOn"] == "2026-11-26")["models"].append("GPT-5.5"))
     # O36: without Bug Hunt the near family enters the cohort but is listed, not ranked, once its search is logged.
-    with pytest.raises(ValueError, match=r"gpt-5.5: no exhaustive search for (bugHunt|frontierCode|vibeCode|aiCodingDaily)"):
+    with pytest.raises(ValueError, match=r"gpt-5.5: no exhaustive search for (bugHunt|frontierCode|aiCodingDaily)"):
         run_main(world)
     edit(world, "leaves", log_searches("gpt-5.5"))
     run_main(world)
@@ -1340,7 +1340,7 @@ def test_near_family_without_overlap_coverage_still_ranks(world):
         "Near-frontier AA family (within 3 Index points of the rendered frontier)"]
     # O136: FrontierCode 2.0 is read from the AA page (cloned for the fixture), so only the non-AA leaves are missing.
     assert model["rankingExclusionReasons"] == [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, Vibe Code Bench v1.1 (Vals), "
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, "
         "LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench, "
         "AI Coding Daily (excl. bug finding)"]
     assert (model["aaFrontierTier"], model["aaFrontierConfiguration"], model["aaFrontierIntelligenceGap"]) == ("near", "GPT-5.5 (medium)", 1)

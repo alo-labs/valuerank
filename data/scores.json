@@ -7326,18 +7326,6 @@
     },
     "sourceClocks": [
       {
-        "source": "Vals AI: Vibe Code Bench v1.1.1",
-        "artifact": "data/swe_tracks.json",
-        "capturedAt": "2026-12-03T04:54:30Z",
-        "sourceUpdated": "2026-12-02"
-      },
-      {
-        "source": "Vals AI: Code Migration v1.1",
-        "artifact": "data/swe_tracks.json",
-        "capturedAt": "2026-12-03T04:54:31Z",
-        "sourceUpdated": "2026-11-19"
-      },
-      {
         "source": "LiveBench: LiveBench 2.0 Overall (release 2026-11-06)",
         "artifact": "data/swe_tracks.json",
         "capturedAt": "2026-12-03T04:54:48Z",
@@ -19167,12 +19155,12 @@
       "ranked": 7,
       "cohort": 31,
       "share": 0.22580645161290322,
-      "previousShare": 0.2222222222222222,
+      "previousShare": 0.1935483870967742,
       "flag": null,
-      "status": "held or rose (the cohort changed from 45 to 31 configurations, so the shares are of different cohorts)",
-      "previousRanked": 10,
-      "previousCohort": 45,
-      "previousVersion": "v3.6.0"
+      "status": "held or rose",
+      "previousRanked": 6,
+      "previousCohort": 31,
+      "previousVersion": "v3.7.0"
     },
     "listedIndicative": [
       {
@@ -24684,7 +24672,7 @@
       {
         "rule": "ranking coverage (O166)",
         "status": "passed",
-        "detail": "ranks 7 of 31 cohort configurations (23%) against 10 of 45 (22%) at v3.6.0; the cohort changed, so the shares are of different cohorts"
+        "detail": "ranks 7 of 31 cohort configurations (23%) against 6 of 31 (19%) at v3.7.0"
       },
       {
         "rule": "anchor migration (E184)",
@@ -24994,7 +24982,7 @@
         "S1": "published-record reporting precision + conventional identification of missing leaves",
         "S2": "published-record reporting precision + conventional identification of missing leaves + weight-specification stress",
         "S1M": "published-record reporting precision + conventional identification of missing leaves + conventional range sensitivity inside published 95% confidence intervals (no tail model)",
-        "S1T": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves"
+        "S1T": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves"
       },
       "notQuantified": [
         "benchmark repeatability beyond S1T's independent-task approximation (correlated tasks, harness and attempt effects): not quantified in v1 scenario shares"
@@ -26083,7 +26071,7 @@
           },
           {
             "stratum": "S1T",
-            "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+            "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
             "permittedTargets": [
               "identification convention",
               "reporting precision",
@@ -26294,7 +26282,7 @@
           },
           {
             "stratum": "S1T",
-            "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+            "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
             "permittedTargets": [
               "identification convention",
               "reporting precision",
@@ -27266,7 +27254,7 @@
           },
           {
             "stratum": "S1T",
-            "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+            "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
             "permittedTargets": [
               "identification convention",
               "reporting precision",
@@ -27410,7 +27398,7 @@
           },
           {
             "stratum": "S1T",
-            "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+            "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
             "permittedTargets": [
               "identification convention",
               "reporting precision",
@@ -29204,18 +29192,6 @@
         }
       },
       "sourceClocks": [
-        {
-          "source": "Vals AI: Vibe Code Bench v1.1.1",
-          "artifact": "data/swe_tracks.json",
-          "capturedAt": "2026-12-03T04:54:30Z",
-          "sourceUpdated": "2026-12-02"
-        },
-        {
-          "source": "Vals AI: Code Migration v1.1",
-          "artifact": "data/swe_tracks.json",
-          "capturedAt": "2026-12-03T04:54:31Z",
-          "sourceUpdated": "2026-11-19"
-        },
         {
           "source": "LiveBench: LiveBench 2.0 Overall (release 2026-11-06)",
           "artifact": "data/swe_tracks.json",
@@ -48135,12 +48111,12 @@
         "ranked": 16,
         "cohort": 31,
         "share": 0.5161290322580645,
-        "previousShare": 0.5111111111111111,
+        "previousShare": 0.5161290322580645,
         "flag": null,
-        "status": "held or rose (the cohort changed from 45 to 31 configurations, so the shares are of different cohorts)",
-        "previousRanked": 23,
-        "previousCohort": 45,
-        "previousVersion": "v3.6.0"
+        "status": "held or rose",
+        "previousRanked": 16,
+        "previousCohort": 31,
+        "previousVersion": "v3.7.0"
       },
       "listedIndicative": [
         {
@@ -55837,7 +55813,7 @@
         {
           "rule": "ranking coverage (O166)",
           "status": "passed",
-          "detail": "ranks 16 of 31 cohort configurations (52%) against 23 of 45 (51%) at v3.6.0; the cohort changed, so the shares are of different cohorts"
+          "detail": "ranks 16 of 31 cohort configurations (52%) against 16 of 31 (52%) at v3.7.0"
         },
         {
           "rule": "anchor migration (E184)",
@@ -56147,7 +56123,7 @@
           "S1": "published-record reporting precision + conventional identification of missing leaves",
           "S2": "published-record reporting precision + conventional identification of missing leaves + weight-specification stress",
           "S1M": "published-record reporting precision + conventional identification of missing leaves + conventional range sensitivity inside published 95% confidence intervals (no tail model)",
-          "S1T": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves"
+          "S1T": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves"
         },
         "notQuantified": [
           "benchmark repeatability beyond S1T's independent-task approximation (correlated tasks, harness and attempt effects): not quantified in v1 scenario shares"
@@ -58406,7 +58382,7 @@
             },
             {
               "stratum": "S1T",
-              "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+              "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
               "permittedTargets": [
                 "identification convention",
                 "reporting precision",
@@ -58851,7 +58827,7 @@
             },
             {
               "stratum": "S1T",
-              "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+              "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
               "permittedTargets": [
                 "identification convention",
                 "reporting precision",
@@ -60741,7 +60717,7 @@
             },
             {
               "stratum": "S1T",
-              "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+              "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
               "permittedTargets": [
                 "identification convention",
                 "reporting precision",
@@ -60991,7 +60967,7 @@
             },
             {
               "stratum": "S1T",
-              "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+              "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
               "permittedTargets": [
                 "identification convention",
                 "reporting precision",
@@ -64314,18 +64290,6 @@
         }
       },
       "sourceClocks": [
-        {
-          "source": "Vals AI: Vibe Code Bench v1.1.1",
-          "artifact": "data/swe_tracks.json",
-          "capturedAt": "2026-12-03T04:54:30Z",
-          "sourceUpdated": "2026-12-02"
-        },
-        {
-          "source": "Vals AI: Code Migration v1.1",
-          "artifact": "data/swe_tracks.json",
-          "capturedAt": "2026-12-03T04:54:31Z",
-          "sourceUpdated": "2026-11-19"
-        },
         {
           "source": "LiveBench: LiveBench 2.0 Overall (release 2026-11-06)",
           "artifact": "data/swe_tracks.json",
@@ -92462,12 +92426,12 @@
         "ranked": 29,
         "cohort": 31,
         "share": 0.9354838709677419,
-        "previousShare": 0.9333333333333333,
+        "previousShare": 0.9354838709677419,
         "flag": null,
-        "status": "held or rose (the cohort changed from 45 to 31 configurations, so the shares are of different cohorts)",
-        "previousRanked": 42,
-        "previousCohort": 45,
-        "previousVersion": "v3.6.0"
+        "status": "held or rose",
+        "previousRanked": 29,
+        "previousCohort": 31,
+        "previousVersion": "v3.7.0"
       },
       "listedIndicative": [
         {
@@ -103412,7 +103376,7 @@
         {
           "rule": "ranking coverage (O166)",
           "status": "passed",
-          "detail": "ranks 29 of 31 cohort configurations (94%) against 42 of 45 (93%) at v3.6.0; the cohort changed, so the shares are of different cohorts"
+          "detail": "ranks 29 of 31 cohort configurations (94%) against 29 of 31 (94%) at v3.7.0"
         },
         {
           "rule": "anchor migration (E184)",
@@ -103720,7 +103684,7 @@
           "S1": "published-record reporting precision + conventional identification of missing leaves",
           "S2": "published-record reporting precision + conventional identification of missing leaves + weight-specification stress",
           "S1M": "published-record reporting precision + conventional identification of missing leaves + conventional range sensitivity inside published 95% confidence intervals (no tail model)",
-          "S1T": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves"
+          "S1T": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves"
         },
         "notQuantified": [
           "benchmark repeatability beyond S1T's independent-task approximation (correlated tasks, harness and attempt effects): not quantified in v1 scenario shares"
@@ -107669,7 +107633,7 @@
             },
             {
               "stratum": "S1T",
-              "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+              "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
               "permittedTargets": [
                 "identification convention",
                 "reporting precision",
@@ -108452,7 +108416,7 @@
             },
             {
               "stratum": "S1T",
-              "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+              "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
               "permittedTargets": [
                 "identification convention",
                 "reporting precision",
@@ -111536,7 +111500,7 @@
             },
             {
               "stratum": "S1T",
-              "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+              "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
               "permittedTargets": [
                 "identification convention",
                 "reporting precision",
@@ -111922,7 +111886,7 @@
             },
             {
               "stratum": "S1T",
-              "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+              "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
               "permittedTargets": [
                 "identification convention",
                 "reporting precision",

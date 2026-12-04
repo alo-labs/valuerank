@@ -626,7 +626,8 @@ def source_clocks(documents: dict) -> list[dict]:
     tracks = documents.get("sweTracks") or {}
     clocks = [{"source": f"{source['publisher']}: {source['benchmark']}", "artifact": "data/swe_tracks.json",
                "capturedAt": source.get("capturedAt") or tracks.get("capturedAt"), "sourceUpdated": source.get("updated")}
-              for source in (tracks.get("sources") or {}).values()]
+              # O225: a board whose every leaf has left the rankings (Vals: O221, O225) is evidence, not a quality source.
+              for key, source in (tracks.get("sources") or {}).items() if key in q.ALL_LEAVES]
     scoreboard = documents.get("bugHuntScoreboard") or {}
     if scoreboard:
         clocks.append({"source": "Bug Hunt Bench scoreboard", "artifact": "data/bug_hunt_scoreboard.json", "capturedAt": scoreboard.get("capturedAt"),
