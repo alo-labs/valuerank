@@ -724,7 +724,8 @@ def test_command_line_freeze_scenarios_and_build(tmp_path, capsys, monkeypatch):
     data = write_world(tmp_path)
     monkeypatch.setenv("VALUERANK_NOW", "2026-10-19T12:00:00Z")
     assert v.main(["freeze"], data=data) == 0
-    assert json.loads(capsys.readouterr().out)["wrote"] == "data/v3_frozen.json"
+    # O226: the fixture's one ranking is the default (common-leaf) one, whose files keep their suffix (FILE_TRACK is max).
+    assert json.loads(capsys.readouterr().out)["wrote"] == "data/v3_frozen_common.json"
     configurations = v.configurations_from_scores(json.loads((data / "scores.json").read_text()))
     assert v.build(configurations, data, release_day=DAY)["scenarios"]["status"] == "missing"
     assert v.main(["scenarios", "--scenarios", "100"], data=data) == 0
@@ -752,10 +753,11 @@ def test_dual_run_scores_one_evidence_set_on_two_anchor_versions(tmp_path, capsy
     assert v.main(["freeze"], data=data) == 0
     capsys.readouterr()
     previous = tmp_path / "previous.json"
-    previous.write_text((data / v.FROZEN_FILE).read_text())
+    previous.write_text((data / v.track_file(v.FROZEN_FILE, q.DEFAULT_TRACK)).read_text())
     assert v.main(["dual-run", "--previous", str(previous)], data=data) == 0
-    assert json.loads(capsys.readouterr().out)["wrote"] == f"data/{v.DUAL_RUN_FILE}"
-    assert all(item["api"]["previous"] == item["api"]["current"] for item in json.loads((data / v.DUAL_RUN_FILE).read_text())["rows"])
+    dual = v.track_file(v.DUAL_RUN_FILE, q.DEFAULT_TRACK)  # O226: the default ranking's file carries its suffix
+    assert json.loads(capsys.readouterr().out)["wrote"] == f"data/{dual}"
+    assert all(item["api"]["previous"] == item["api"]["current"] for item in json.loads((data / dual).read_text())["rows"])
     with pytest.raises(SystemExit):
         v.main(["dual-run"], data=data)
 

@@ -46,7 +46,8 @@ def test_formats_cover_numbers_names_lists_and_ranges():
 def test_render_resolves_every_scope_and_names_its_failures():
     manifest = {"cohort.plotted": "29"}
     text = "{{fig:cohort.plotted}} / {{max:anchorVersion}} / {{aicd:anchorVersion}} / {{top:aaPlottedNames.noEffort|list}}"
-    assert f.render(text, SCORES, manifest).startswith(f"29 / {SCORES['v3']['anchorVersion']} / {SCORES['v3Tracks']['aicd']['anchorVersion']} / ")
+    # O226: "v3" is the ValueRank (common-leaf) section; the max scope reads v3Tracks.max.
+    assert f.render(text, SCORES, manifest).startswith(f"29 / {SCORES['v3Tracks']['max']['anchorVersion']} / {SCORES['v3Tracks']['aicd']['anchorVersion']} / ")
     with pytest.raises(f.FigureError, match="no named figure"):
         f.render("{{fig:missing}}", SCORES, manifest)
     with pytest.raises(f.FigureError, match="max:rows"):
@@ -238,7 +239,7 @@ def test_names_render_from_ids_and_names_in_undated_sentences_are_flagged():
 def test_gap_fill_bars_figure_names_a_changed_bar():
     changed = json.loads(json.dumps(SCORES))
     changed["v3"]["diagnostics"]["gapFillBars"]["bases"]["api"][0]["survives"] = False
-    assert f.named_figures(changed)["gapFillBars"].startswith("a bar's row changes at max api ")
+    assert f.named_figures(changed)["gapFillBars"].startswith("a bar's row changes at common api ")  # O226: "v3" is the ValueRank ranking
     assert f.named_figures(SCORES)["gapFillBars"] == "every bar of every ranking keeps its row in all three"
 
 
@@ -250,13 +251,14 @@ def test_subset_strata_and_excluded_missing_leaves_render_from_the_build(tmp_pat
               for item in section["costInfluence"][basis].get("subsetStrata", {}).values()]
     assert all(item["status"] in manifest["subsetStrata"] for item in strata) and manifest["excluded.missingCore"]
     empty = json.loads(json.dumps(SCORES))
-    excluded = {item["id"] for item in empty["v3"]["incompleteEvidence"]} & {item["id"] for item in empty["v3Tracks"]["aicd"]["incompleteEvidence"]}
+    # O226: excluded means ranked in none of the three rankings.
+    excluded = set.intersection(*({item["id"] for item in section["incompleteEvidence"]} for section in (empty["v3"], *empty["v3Tracks"].values())))
     for section in (empty["v3"], *empty["v3Tracks"].values()):
         section["costInfluence"]["api"]["subsetStrata"] = section["costInfluence"]["plan"]["subsetStrata"] = {}
         section["incompleteEvidence"] = []
     # Reviewer 78 H: with nothing in neither ranking, a consistent copy's cohort is the ranked rows alone, so the
     # configurations that were excluded leave the captured cohort too (or the coverage figures do not close).
-    with pytest.raises(f.FigureError, match=r"coverage does not close: 22 ranked \+ 0 in neither != cohort 31"):
+    with pytest.raises(f.FigureError, match=r"coverage does not close: 29 ranked \+ 0 in neither != cohort 31"):
         f.named_figures(empty)
     data = tmp_path / "data"
     shutil.copytree(DATA, data, ignore=shutil.ignore_patterns("site", "*.html"))
@@ -267,7 +269,7 @@ def test_subset_strata_and_excluded_missing_leaves_render_from_the_build(tmp_pat
     capture["retained"] = [item for item in capture["retained"] if item["sourceUrl"] not in urls]
     (data / "aa_frontier_capture.json").write_text(json.dumps(capture))
     figures = f.named_figures(empty, data)
-    assert figures["cohort.size"] == figures["rankedAny"] == "22" and figures["excluded"] == "0"
+    assert figures["cohort.size"] == figures["rankedAny"] == "29" and figures["excluded"] == "0"
     assert figures["subsetStrata"] == "no ranking has a subset stratum" and figures["excluded.missingCore"] == "none"
 
 
@@ -276,16 +278,15 @@ def test_excluded_configurations_partition_into_five_classes():
 
     names = f.display_names(SCORES)
     order = lambda ids: f.series([names[item] for item in sorted(ids)])
-    excluded = {item["id"] for item in SCORES["v3"]["incompleteEvidence"]} & {item["id"] for item in SCORES["v3Tracks"]["aicd"]["incompleteEvidence"]}
+    # O226: excluded means ranked in none of the three rankings; the ValueRank ranking ranks every other configuration.
+    excluded = set.intersection(*({item["id"] for item in section["incompleteEvidence"]} for section in (SCORES["v3"], *SCORES["v3Tracks"].values())))
     figures = f.family_figures(SCORES, excluded, order)
-    # O221: GPT-6.2 Astra (max) and GPT-6.2 Sol (max) are ranked in the max-effort ranking now.
-    assert figures["excluded.frontierPrimaries"] == "Claude Fable 5.2 (max) and Muse Ember (max)"
-    # O220: the GPT-6.2 and Gemini 4 Neon rows that lacked only GDPval-AA and AA-LCR are ranked in AI Coding Daily now.
-    # O225: Claude Fable 5.2 (xhigh) is ranked in the max-effort ranking now.
-    assert figures["excluded.frontierPoints"] == (
-        "Claude Haiku 5.5 (low), GPT-6 Luna (low), GPT-6.2 Astra (xhigh), GPT-6.2 Sol (xhigh) and Muse Ember (xhigh)")
+    # O226: Claude Fable 5.2 (max) is ranked in the ValueRank ranking.
+    assert figures["excluded.frontierPrimaries"] == "Muse Ember (max)"
+    # O226: every other frontier point is ranked in the ValueRank ranking.
+    assert figures["excluded.frontierPoints"] == "Muse Ember (xhigh)"
     assert figures["excluded.nearPrimaries"] == "none"  # O221: Gemini 4 Carbon (high) is ranked
-    assert figures["excluded.nearPoints"] == "Claude Fable 5.2 (high) and Claude Haiku 5.5 (xhigh)"
+    assert figures["excluded.nearPoints"] == "none"  # O226: both are ranked in the ValueRank ranking
     assert figures["excluded.nearFamilyPoints"] == "none"
     # O223/O145: the 14 configurations retained at 2026-11-26 left the cohort, so none is retained.
     assert figures["excluded.retainedPoints"] == "none"

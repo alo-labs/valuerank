@@ -317,13 +317,13 @@ def test_displayed_cheapest_sentences_name_the_row_or_none():
     assert sentences[1] == ("API basis, noise-margin companion (O44; each bar plus 4.5 quality points, so the bar's own configuration cannot decide it): "
                             "cheapest at or above quality 54.5: b ($20.00 per basket run); at or above quality 74.5: none.")
     assert sentences[-2].endswith("at API quality 50.0.") and sentences[-1].endswith("(O43): Listed X.")
-    # O171 noise companion and O172 common-leaf answer, when present.
+    # O171 noise companion and O172 ValueRank answer (O226), when present.
     Facts.v3["displayedCheapest"]["api"]["bars"][0]["noise"] = {"status": "contested: x", "delta": 2.5, "contestedBy": ["c"]}
     Facts.v3["displayedCheapest"]["api"]["bars"][1]["noise"] = None
     Facts.v3["displayedCheapest"]["plan"]["bars"][0]["noise"] = {"status": "screen passed: y", "delta": 4.0, "contestedBy": [], "cheaperCompared": 3}
     Facts.v3["commonAnswer"] = {"bases": {"api": [{"level": 48.0, "cheapest": ["low"]}, {"level": 66.0, "cheapest": []}]}}
     added = ed.displayed_cheapest_sentences(Facts)
-    assert "API basis, common-leaf diagnostic ranking at the same bar positions (O172; its own bar levels; no label by owner policy, O121, not for want of evidence; not a claim): cheapest at or above quality 48.0: low; at or above quality 66.0: none." in added
+    assert "API basis, ValueRank ranking at the same bar positions (O172, O226; its own bar levels; a displayed record, not a claim): cheapest at or above quality 48.0: low; at or above quality 66.0: none." in added
     assert any(item.startswith("API basis, pointwise noise-margin screen (O171") and item.endswith("at or above quality 50.0: contested (contested by c).") for item in added)
     assert any(item.endswith("at or above quality 50.0: screen passed, 3 cheaper rows compared.") for item in added)
     assert ed.basket_runs_text({"amountUsd": 1178.0, "feePeriod": "month"}, 9373.65) == "0.13 per month"
@@ -517,7 +517,7 @@ def test_listed_beyond_text_names_each_ranking_and_a_frontier_point():
     other = SimpleNamespace(track="aicd", v3={"gates": {"listedBeyondAnchors": [plan]}})
     facts = SimpleNamespace(track="max", v3={"gates": {"listedBeyondAnchors": [item]}}, tracks={"aicd": other})
     assert ed.listed_beyond_text(facts) == (
-        "Max-effort ranking, listed beyond the API anchors: Z (low) (below the low anchor, by a factor of 4.8, a point on AA's rendered frontier). "
+        "Frontier Leaders ranking, listed beyond the API anchors: Z (low) (below the low anchor, by a factor of 4.8, a point on AA's rendered frontier). "
         "AI Coding Daily ranking: no listed configuration lies beyond the API anchors.")
 
 

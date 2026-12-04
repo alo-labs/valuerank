@@ -16,7 +16,7 @@ CORE_CARD_KEYS = {
     "/": "index",
     "/rankings/": "rankings",
     "/rankings/ai-coding-daily/": "rankings",  # O53: every ranking's page shares the rankings card
-    "/rankings/common-leaves/": "rankings",  # O121: the diagnostic ranking's page too
+    "/rankings/frontier-leaders/": "rankings",  # O226: the Frontier Leaders (max-effort) ranking's page too
     "/models/": "models",
     "/plans/": "plans",
     "/benchmarks/": "benchmarks",

@@ -50,7 +50,8 @@ def test_index_diagnostics_divide_the_total_by_the_index():
 
 def test_basket_readiness_prices_leaves_by_family_and_reports_concentration():
     rows = [make_row("a"), make_row("b", cai=None), make_row("s", workload="w-subset"), make_row("z", cost=0.0)]
-    result = cd.basket_readiness(rows, admission(rows), MAIN)
+    with q.active_track("max"):  # the Frontier Leaders ranking's weights (O226 made the common-leaf ranking the default)
+        result = cd.basket_readiness(rows, admission(rows), MAIN)
     agents = result["components"][basket.CODING_AGENT_INDEX]
     assert agents["status"] == "admitted" and agents["tasks"] == 322 and agents["missingConfigurations"] == ["b"]
     # O50: Terminal-Bench (11%) runs inside the Coding Agent Index v2.0; its FrontierCode is version 1.1, not the leaf's 2.0 (O136).
@@ -83,7 +84,8 @@ def test_matched_cost_reversals_need_separated_basket_intervals_and_warnings_nee
     rows.append(make_row("gap", skip=("critpt-v2-hard",)))
     rows.append(make_row("subset", workload="w-subset"))
     rows.append(make_row("unsolved", index_cost=2.0, z=0.0))
-    result = cd.matched_cost(rows, MAIN)
+    with q.active_track("max"):  # the Frontier Leaders ranking's leaves (O226 made the common-leaf ranking the default)
+        result = cd.matched_cost(rows, MAIN)
     assert result["status"] == "evaluated" and result["pricedQualityWeight"] == pytest.approx(1 - (480 + 900) / 49 / 100)  # O225: all but Bug Hunt and LiveBench 2.0 Overall
     # O55, O61: LiveBench 2.0 Overall and Bug Hunt run outside every AA cost component (O220 removed GDPval-AA and AA-LCR; O225 the Vals leaf).
     assert set(result["unpricedLeaves"]) == {"bugHunt", "livebench2Overall"}
