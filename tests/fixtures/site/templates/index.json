@@ -1,9 +1,16 @@
 {
   "title": "Best value AI model today",
   "description": "Which model gives the most value.",
+  "cohort": 3,
   "canonical": "https://example.test/",
   "ogImage": "https://example.test/og.png",
-  "focus": {"swePct": 60.0, "sweLeaves": ["DeepSWE v1.1", "Bug Hunt Bench"]},
+  "focus": {
+    "swePct": 60.0,
+    "sweLeaves": [
+      "DeepSWE v1.1",
+      "Bug Hunt Bench"
+    ]
+  },
   "headline": {
     "plan": "On a subscription, Alpha One delivers the most.",
     "api": "At API rates, Beta Two does."
@@ -697,5 +704,184 @@
   "key": "index",
   "scripts": [
     "/assets/js/pages/index.js"
+  ],
+  "tracks": [
+    {
+      "key": "common",
+      "short": "ValueRank",
+      "label": "ValueRank ranking",
+      "lead": "The default ranking.",
+      "href": "/rankings/",
+      "default": true,
+      "ranked": 3,
+      "leaves": 9,
+      "models": [
+        {
+          "slug": "alpha-one",
+          "name": "Alpha <b>x</b> One",
+          "developer": "Alpha Labs",
+          "rank": {
+            "api": 2,
+            "plan": 1
+          },
+          "overall": {
+            "api": 74.3,
+            "plan": 75.7
+          },
+          "quality": 74.6,
+          "cost": {
+            "apiUsd": 1081.55,
+            "planUsd": 100.4,
+            "notRanked": null,
+            "route": {
+              "id": "r1",
+              "planLabel": "Pro $200",
+              "planFeeUsd": 200,
+              "valueMultiple": 10.7,
+              "grade": "assumption",
+              "evidenceLabel": "Provisional assumption",
+              "sourceModel": "Alpha <b>x</b> One",
+              "sourceUrl": "https://example.test/src",
+              "sourceDate": "2030-01-01"
+            },
+            "subset": false,
+            "partialComponents": [],
+            "workload": "abc123",
+            "planFlags": [
+              "workload-unmatched"
+            ]
+          },
+          "grade": "measured"
+        },
+        {
+          "slug": "beta-two",
+          "name": "Beta Two",
+          "developer": "Beta Corp",
+          "rank": {
+            "api": 1,
+            "plan": 2
+          },
+          "overall": {
+            "api": 76.0,
+            "plan": 70.1
+          },
+          "quality": 72.0,
+          "cost": {
+            "apiUsd": 900.0,
+            "planUsd": 100.4,
+            "notRanked": null,
+            "route": {
+              "id": "r1",
+              "planLabel": "Pro $200",
+              "planFeeUsd": 200,
+              "valueMultiple": 10.7,
+              "grade": "assumption",
+              "evidenceLabel": "Provisional assumption",
+              "sourceModel": "Beta Two",
+              "sourceUrl": "https://example.test/src",
+              "sourceDate": "2030-01-01"
+            },
+            "subset": false,
+            "partialComponents": [],
+            "workload": "abc123",
+            "planFlags": [
+              "workload-unmatched"
+            ]
+          },
+          "grade": "claim"
+        },
+        {
+          "slug": "gamma-three",
+          "name": "Gamma Three",
+          "developer": "Alpha Labs",
+          "rank": {
+            "api": 3,
+            "plan": 3
+          },
+          "overall": {
+            "api": 60.5,
+            "plan": 60.0
+          },
+          "quality": 61.0,
+          "cost": {
+            "apiUsd": 500.0,
+            "planUsd": 100.4,
+            "notRanked": null,
+            "route": {
+              "id": "r1",
+              "planLabel": "Pro $200",
+              "planFeeUsd": 200,
+              "valueMultiple": 10.7,
+              "grade": "assumption",
+              "evidenceLabel": "Provisional assumption",
+              "sourceModel": "Gamma Three",
+              "sourceUrl": "https://example.test/src",
+              "sourceDate": "2030-01-01"
+            },
+            "subset": false,
+            "partialComponents": [],
+            "workload": "abc123",
+            "planFlags": [
+              "workload-unmatched"
+            ]
+          },
+          "grade": "estimate"
+        }
+      ],
+      "json": null
+    },
+    {
+      "key": "max",
+      "short": "Frontier Leaders",
+      "label": "Frontier Leaders ranking",
+      "lead": "The frontier ranking.",
+      "href": "/rankings/frontier-leaders/",
+      "default": false,
+      "ranked": 1,
+      "leaves": 7,
+      "models": [
+        {
+          "slug": "alpha-one",
+          "name": "Alpha <b>x</b> One",
+          "developer": "Alpha Labs",
+          "rank": {
+            "api": 2,
+            "plan": 1
+          },
+          "overall": {
+            "api": 74.3,
+            "plan": 75.7
+          },
+          "quality": 74.6,
+          "cost": {
+            "apiUsd": 1081.55,
+            "planUsd": 100.4,
+            "notRanked": null,
+            "route": {
+              "id": "r1",
+              "planLabel": "Pro $200",
+              "planFeeUsd": 200,
+              "valueMultiple": 10.7,
+              "grade": "assumption",
+              "evidenceLabel": "Provisional assumption",
+              "sourceModel": "Alpha <b>x</b> One",
+              "sourceUrl": "https://example.test/src",
+              "sourceDate": "2030-01-01"
+            },
+            "subset": false,
+            "partialComponents": [],
+            "workload": "abc123",
+            "planFlags": [
+              "workload-unmatched"
+            ]
+          },
+          "grade": "measured"
+        }
+      ],
+      "json": {
+        "models": [],
+        "track": "max"
+      }
+    }
   ]
 }

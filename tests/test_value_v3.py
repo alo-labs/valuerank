@@ -972,7 +972,8 @@ def test_evidence_bundle_hashes_every_input_artifact(tmp_path, monkeypatch):
     monkeypatch.setenv("VALUERANK_NOW", "2026-10-19T12:00:00Z")
     assert v.main(["freeze"], data=data) == 0
     bundle = v.evidence_bundle(data)
-    assert [item["key"] for item in bundle["artifacts"]] == [*v.EVIDENCE_FILES, "anchors"]
+    # O226: the fixture's one ranking is the default common-leaf one, whose anchors keep their own key (FILE_TRACK is max).
+    assert [item["key"] for item in bundle["artifacts"]] == [*v.EVIDENCE_FILES, "anchors:common"]
     snapshot = bundle["artifacts"][0]
     import hashlib
     assert snapshot["sha256"] == hashlib.sha256((data / "aa/aa_v432_snapshot.json").read_bytes()).hexdigest()
@@ -1133,7 +1134,8 @@ def test_plan_anchors_freeze_over_measured_plan_rows_only():
     assert v.plan_measured({"plan": {"notRanked": None, "grade": "controlled"}}) and v.plan_measured({"plan": {"notRanked": None, "grade": "reports"}})
     assert not v.plan_measured({"plan": {"notRanked": None, "grade": "assumption"}}) and not v.plan_measured({"plan": {"notRanked": pr.NOT_RANKED_NO_ROUTE}})
     result, frozen = scored()
-    assert frozen["anchorVersion"] == f"v3-2026-10-19-a{v.ANCHOR_POLICY['version']}" == "v3-2026-10-19-a11"
+    # O226: the fixture's ranking is the default common-leaf one, whose version keeps its suffix (FILE_TRACK is max).
+    assert frozen["anchorVersion"] == f"v3-2026-10-19-a{v.ANCHOR_POLICY['version']}-common" == "v3-2026-10-19-a11-common"
     # A non-main workload whose references are b (measured) and c (no route): one measured Plan reference.
     rows = {row["id"]: row for row in result["rows"]}
     for row_id in ("b", "c"):
