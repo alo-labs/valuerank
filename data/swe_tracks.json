@@ -54,17 +54,17 @@
       "capturedAt": "2026-12-03T04:54:48Z"
     },
     "aiCodingDaily": {
-      "benchmark": "AI Coding Daily LLM Coding Leaderboard (Laravel quality + React-TS quality + Python quality + edge-case testing, max 80; O215)",
+      "benchmark": "AI Coding Daily LLM Coding Leaderboard (Laravel quality + React-TS quality + Python quality + edge-case testing + Improve-Speed, max 90; O228)",
       "publisher": "AI Coding Daily (Povilas Korop)",
       "updated": "2026-12-01",
       "url": "https://aicodingdaily.com/leaderboard",
       "harness": "varies by model: Claude Code, Codex CLI, OpenCode, Devin, DeepSeek's harness (named on each record)",
-      "metric": "judged points out of 80 (the 10-point bug-finding column, the 10-point Improve-Speed column the board added by 2026-12-03 and the consistency penalty are excluded: bug finding overlaps Bug Hunt, O215)",
-      "unit": "points of 80",
+      "metric": "judged points out of 90: the four quality columns (80) and the 10-point Improve-Speed column the board added by 2026-12-03 (O228); the 10-point bug-finding column and the consistency penalty are excluded (bug finding overlaps Bug Hunt, O215)",
+      "unit": "points of 90",
       "sampling": {
         "kind": "tasks",
-        "tasks": 7,
-        "unit": "graded projects (Laravel, React-TS, Python and 4 edge-case projects)"
+        "tasks": 8,
+        "unit": "graded projects (Laravel, React-TS, Python, 4 edge-case projects and Improve-Speed)"
       },
       "capturedAt": "2026-12-03T04:55:23Z"
     }
@@ -362,173 +362,286 @@
     {
       "modelId": "gpt-6-luna-medium",
       "leaf": "aiCodingDaily",
-      "value": 55.03,
+      "value": 57.87,
       "sourceLabel": "GPT-6-Luna (Medium)",
       "effort": "medium",
       "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6-luna-medium]",
       "harness": "Codex CLI",
-      "tested": "2026-11-14"
+      "tested": "2026-11-14",
+      "components": {
+        "laravel": 16.33,
+        "react": 14.17,
+        "python": 14.83,
+        "edge": 9.7,
+        "speed": 2.84
+      }
     },
     {
       "modelId": "gpt-6-luna-high",
       "leaf": "aiCodingDaily",
-      "value": 63.26,
+      "value": 68.15,
       "sourceLabel": "GPT-6-Luna (High)",
       "effort": "high",
       "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6-luna-high]",
       "harness": "Codex CLI",
-      "tested": "2026-12-01"
+      "tested": "2026-12-01",
+      "components": {
+        "laravel": 16.9,
+        "react": 15.83,
+        "python": 15.53,
+        "edge": 15.0,
+        "speed": 4.89
+      }
     },
     {
       "modelId": "claude-haiku-5-5-medium",
       "leaf": "aiCodingDaily",
-      "value": 68.75,
+      "value": 71.94,
       "sourceLabel": "Haiku 5.5 (Medium)",
       "effort": "medium",
       "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[claude-haiku-5-5-medium]",
       "harness": "Claude Code",
-      "tested": "2026-11-30"
+      "tested": "2026-11-30",
+      "components": {
+        "laravel": 17.32,
+        "react": 17.0,
+        "python": 17.43,
+        "edge": 17.0,
+        "speed": 3.19
+      }
     },
     {
       "modelId": "muse-ember",
       "leaf": "aiCodingDaily",
-      "value": 61.65,
+      "value": 65.53,
       "sourceLabel": "Muse Ember 1.0 (Max)",
       "effort": "max",
       "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[muse-ember]",
       "note": "The board names the model 'Muse Ember 1.0'; AA, Vals and tbench.ai name it 'Muse Ember' (no version), and the board's own video title is 'I Tested NEW Muse Ember on Coding' (aicd/model-pages/muse-ember-1-0.html). No other Muse Ember version appears on any board, so '1.0' is read as the model's release name, not a second version. Flag for the owner (O36 asks for the same model version).",
       "harness": "OpenCode",
-      "tested": "2026-11-14"
+      "tested": "2026-11-14",
+      "components": {
+        "laravel": 15.95,
+        "react": 16.67,
+        "python": 14.33,
+        "edge": 14.7,
+        "speed": 3.88
+      }
     },
     {
       "modelId": "gpt-6.1-terra-medium",
       "leaf": "aiCodingDaily",
-      "value": 62.57,
+      "value": 66.95,
       "sourceLabel": "GPT-6.1-Terra (Medium)",
       "effort": "medium",
       "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6.1-terra-medium]",
       "harness": "Codex CLI",
-      "tested": "2026-12-01"
+      "tested": "2026-12-01",
+      "components": {
+        "laravel": 16.28,
+        "react": 16.17,
+        "python": 15.67,
+        "edge": 14.45,
+        "speed": 4.38
+      }
     },
     {
       "modelId": "gpt-6.2-sol-low",
       "leaf": "aiCodingDaily",
-      "value": 74.56,
+      "value": 80.9,
       "sourceLabel": "GPT-6.2-Sol (Low)",
       "effort": "low",
       "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6.2-sol-low]",
       "harness": "Codex CLI",
-      "tested": "2026-11-30"
+      "tested": "2026-11-30",
+      "components": {
+        "laravel": 18.43,
+        "react": 18.83,
+        "python": 17.8,
+        "edge": 19.5,
+        "speed": 6.34
+      }
     },
     {
       "modelId": "gpt-6.1-terra-high",
       "leaf": "aiCodingDaily",
-      "value": 61.46,
+      "value": 65.27,
       "sourceLabel": "GPT-6.1-Terra (High)",
       "effort": "high",
       "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6.1-terra-high]",
       "harness": "Codex CLI",
-      "tested": "2026-12-01"
-    },
-    {
-      "modelId": "gpt-6.1-sol-medium",
-      "leaf": "aiCodingDaily",
-      "value": 73.94,
-      "sourceLabel": "GPT-6.1-Sol (Medium)",
-      "effort": "medium",
-      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6.1-sol-medium]",
-      "harness": "Codex CLI",
-      "tested": "2026-11-13"
+      "tested": "2026-12-01",
+      "components": {
+        "laravel": 16.12,
+        "react": 16.17,
+        "python": 14.77,
+        "edge": 14.4,
+        "speed": 3.81
+      }
     },
     {
       "modelId": "gpt-6.2-sol-medium",
       "leaf": "aiCodingDaily",
-      "value": 74.99,
+      "value": 81.82,
       "sourceLabel": "GPT-6.2-Sol (Medium)",
       "effort": "medium",
       "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6.2-sol-medium]",
       "harness": "Codex CLI",
-      "tested": "2026-11-29"
+      "tested": "2026-11-29",
+      "components": {
+        "laravel": 19.12,
+        "react": 19.17,
+        "python": 17.5,
+        "edge": 19.2,
+        "speed": 6.83
+      }
     },
     {
       "modelId": "gpt-6.2-sol-high",
       "leaf": "aiCodingDaily",
-      "value": 74.61,
+      "value": 81.82,
       "sourceLabel": "GPT-6.2-Sol (High)",
       "effort": "high",
       "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6.2-sol-high]",
       "harness": "Codex CLI",
-      "tested": "2026-11-29"
+      "tested": "2026-11-29",
+      "components": {
+        "laravel": 19.17,
+        "react": 19.17,
+        "python": 17.27,
+        "edge": 19.0,
+        "speed": 7.21
+      }
     },
     {
       "modelId": "gpt-6.2-astra-high",
       "leaf": "aiCodingDaily",
-      "value": 76.33,
+      "value": 83.59,
       "sourceLabel": "GPT-6.2-Astra (High)",
       "effort": "high",
       "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6.2-astra-high]",
       "harness": "Codex CLI",
-      "tested": "2026-11-29"
+      "tested": "2026-11-29",
+      "components": {
+        "laravel": 18.73,
+        "react": 19.83,
+        "python": 17.77,
+        "edge": 20.0,
+        "speed": 7.26
+      }
     },
     {
       "modelId": "gemini-4-neon",
       "leaf": "aiCodingDaily",
-      "value": 70.13,
+      "value": 77.3,
       "sourceLabel": "Gemini 4 Neon (Xhigh)",
       "effort": "xhigh",
       "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gemini-4-neon]",
       "harness": "Antigravity",
-      "tested": "2026-11-29"
+      "tested": "2026-11-29",
+      "components": {
+        "laravel": 18.08,
+        "react": 17.5,
+        "python": 15.8,
+        "edge": 18.75,
+        "speed": 7.17
+      }
     },
     {
       "modelId": "gemini-4-neon-high",
       "leaf": "aiCodingDaily",
-      "value": 69.85,
+      "value": 76.28,
       "sourceLabel": "Gemini 4 Neon (High)",
       "effort": "high",
       "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gemini-4-neon-high]",
       "harness": "Antigravity",
-      "tested": "2026-11-30"
+      "tested": "2026-11-30",
+      "components": {
+        "laravel": 17.8,
+        "react": 17.5,
+        "python": 15.8,
+        "edge": 18.75,
+        "speed": 6.43
+      }
     },
     {
       "modelId": "gpt-6.2-astra-medium",
       "leaf": "aiCodingDaily",
-      "value": 75.82,
+      "value": 82.82,
       "sourceLabel": "GPT-6.2-Astra (Medium)",
       "effort": "medium",
       "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6.2-astra-medium]",
       "harness": "Codex CLI",
-      "tested": "2026-11-29"
+      "tested": "2026-11-29",
+      "components": {
+        "laravel": 18.42,
+        "react": 19.17,
+        "python": 18.23,
+        "edge": 20.0,
+        "speed": 7.0
+      }
     },
     {
       "modelId": "gemini-4-neon-medium",
       "leaf": "aiCodingDaily",
-      "value": 69.32,
+      "value": 76.1,
       "sourceLabel": "Gemini 4 Neon (Medium)",
       "effort": "medium",
       "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gemini-4-neon-medium]",
       "harness": "Antigravity",
-      "tested": "2026-11-30"
+      "tested": "2026-11-30",
+      "components": {
+        "laravel": 16.95,
+        "react": 18.0,
+        "python": 16.87,
+        "edge": 17.5,
+        "speed": 6.78
+      }
     },
     {
       "modelId": "gpt-6.1-terra-xhigh",
       "leaf": "aiCodingDaily",
-      "value": 63.7,
+      "value": 68.93,
       "sourceLabel": "GPT-6.1-Terra (Xhigh)",
       "effort": "xhigh",
       "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6.1-terra-xhigh]",
       "harness": "Codex CLI",
-      "tested": "2026-12-01"
+      "tested": "2026-12-01",
+      "components": {
+        "laravel": 16.23,
+        "react": 17.5,
+        "python": 15.57,
+        "edge": 14.4,
+        "speed": 5.23
+      }
     },
     {
       "modelId": "gpt-6-luna-xhigh",
       "leaf": "aiCodingDaily",
-      "value": 65.94,
+      "value": 71.19,
       "sourceLabel": "GPT-6-Luna (Xhigh)",
       "effort": "xhigh",
       "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=aicd].coverage[gpt-6-luna-xhigh]",
       "harness": "Codex CLI",
-      "tested": "2026-12-01"
+      "tested": "2026-12-01",
+      "components": {
+        "laravel": 17.02,
+        "react": 17.17,
+        "python": 16.0,
+        "edge": 15.75,
+        "speed": 5.25
+      }
+    },
+    {
+      "modelId": "claude-fable-5-2",
+      "leaf": "livebench2Overall",
+      "value": 84.2,
+      "sourceLabel": "notes.json (Claude Fable 5.2, max)",
+      "effort": "max",
+      "provenance": "siteNote",
+      "url": "https://livebench.ai/data/20261106/notes.json",
+      "locator": "research/2026-12-03-recapture/third-party/coverage-2026-12-03.json benchmarks[key=livebench2-overall].coverage[claude-fable-5-2].siteNoteOverallAtMax",
+      "note": "O227: LiveBench's notes.json states 84.2 Overall for the max-effort run (84.9 at xhigh); the release table has no row and no category scores for it, so this is a site note, flagged \"site-note leaf\" in the ranking tables' Flags column and marked in leaf tables. Its sampling SD reads the Overall in every category (E361)."
     }
   ]
 }

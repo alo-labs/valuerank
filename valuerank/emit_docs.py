@@ -57,7 +57,7 @@ LEAF_TRANSFORMS = {
     "tbScience": "z = 100 × resolution rate",
     "critpt": "z = 100 × score",
     "livebench2Overall": "z = LiveBench's weighted Overall of the seven category scores (release 2026-11-06, O67, O211)",
-    "aiCodingDaily": "z = 100 × points / 80",
+    "aiCodingDaily": "z = 100 × points / 90",
 }
 SOURCE_LABELS = {"aa": "AA-run", "independent": "independent"}
 SOURCE_TYPE_LABELS = {"aa_recapture": "newer AA capture", "independent": "independent run", "model_provider_claim": "model-provider result"}
@@ -82,6 +82,7 @@ CHARGE_LABELS = {
 FLAG_LEGEND = (
     ("subset cost", "scored on the workload of the components it has, against that workload's own anchors; its ordering against main-workload rows is not identified (O17)"),
     ("provider-claimed leaf", "a quality leaf comes from the model provider's own published result (O36's last source); the row competes but earns no interval label (E233)"),
+    ("site-note leaf", "a quality leaf is a value the benchmark's owner published in a note, with no board row or category scores, admitted by owner decision (O227, E361)"),
     ("provisional quality", "observed leaves cover under 70% of quality weight, fewer than two software-engineering leaves or under 40% software-engineering weight are observed, or a leaf weighing 20% or more of its ranking's quality is missing; ranked and flagged, never floored (O8)"),
     ("partial component", "AA marks tasks of a basket component missing or declined (E37), or the component's cost cannot be reconciled with AA's prices (E170)"),
     ("valuation basis unverified", "AA's cost reconciles with neither its displayed prices nor a registered price record; ranked, but outside interval outputs and cost anchors (E170 outcome 4)"),
@@ -212,6 +213,7 @@ def short_flags(entry, row):
     present = {
         "subset cost": cost["subset"] and cost["apiUsd"] is not None,
         "provider-claimed leaf": any(leaf.get("sourceType") == "model_provider_claim" for leaf in (row.get("quality") or {}).get("leaves", {}).values()),
+        "site-note leaf": any(leaf.get("recordType") == "siteNote" for leaf in (row.get("quality") or {}).get("leaves", {}).values()),
         "provisional quality": entry["coverage"]["provisional"],
         "partial component": bool(cost["partialComponents"]),
         "valuation basis unverified": (row.get("valuationGate") or {}).get("outcome") == "valuation basis unverified" and cost["apiUsd"] is not None,
@@ -1264,7 +1266,7 @@ Plan cost = basket API cost ÷ a subscription route's Value Multiple, at full ut
 
 {streams}
 
-S1 also runs with the endpoint-heavy kernel. **S1T (owner decision O39, as amended by O142)** redraws every leaf with task-sampling noise from its published task count: a binomial leaf from its Jeffreys posterior Beta(k + ½, n − k + ½) on the 0–100 scale, which stays inside the score domain without clipping (O142), every other leaf from a normal with its plug-in SD (the proportion taken as (k + ½)/(n + 1), so a 0% or 100% score keeps a positive spread), clipped to 0–100 ({sampling_counts_text()}, AA-Omniscience's {value_v3.SAMPLING_TASKS['omniscience']:,} questions scored +1/0/−1, LiveBench 2.0 Overall as the weighted mean of its seven category shares, with the release's weights (O67) (Long Agentic 18, Reasoning 4, Coding 29, Browser 25, Data Analysis 3, Research 22, Design 25; Reasoning and Data Analysis publish only their parts, so their counts are the wide reading, E264), AI Coding Daily's 6 graded projects). Tasks are treated as independent, so it is an approximation; it never authorises a label or changes a score. From the same noise the ranking prints a **noise band** beside each rank (O42): rows in value order join the current band while their value is not separable from the band's first row (1.96 × √(SD_i² + SD_j²), with analytic quality-leaf SDs; cost is not drawn), otherwise they start a new one, so every row is inseparable from its band's first row and adjacent rows in different bands may also be inseparable. Shared tasks correlate two rows' errors and narrow the true threshold (separable adjacent ranks at correlations 0.3 and 0.6 are published), while omitted sources widen it (run-to-run and harness variance, AA's single cost run, owner-assumption error on the Plan basis); the net direction is not established. Each bar also has a **noise-margin companion** (O44): the cheapest configuration whose displayed quality clears the bar by at least the quality noise margin, 1.96 × √2 × the median row's quality SD. On the Plan basis the core streams (S1, S2, S1M and S1T) run with owner assumptions off (E167): a row whose selected route rests on any owner assumption is unevaluable there, never reselected or replaced by API cost, while S0 keeps the displayed record. {interval_notes}A cheapest-above-the-bar label is published only when the share clears a sequential threshold with its per-look error controlled. Not quantified in these shares:
+S1 also runs with the endpoint-heavy kernel. **S1T (owner decision O39, as amended by O142)** redraws every leaf with task-sampling noise from its published task count: a binomial leaf from its Jeffreys posterior Beta(k + ½, n − k + ½) on the 0–100 scale, which stays inside the score domain without clipping (O142), every other leaf from a normal with its plug-in SD (the proportion taken as (k + ½)/(n + 1), so a 0% or 100% score keeps a positive spread), clipped to 0–100 ({sampling_counts_text()}, AA-Omniscience's {value_v3.SAMPLING_TASKS['omniscience']:,} questions scored +1/0/−1, LiveBench 2.0 Overall as the weighted mean of its seven category shares, with the release's weights (O67) (Long Agentic 18, Reasoning 4, Coding 29, Browser 25, Data Analysis 3, Research 22, Design 25; Reasoning and Data Analysis publish only their parts, so their counts are the wide reading, E264), AI Coding Daily's {value_v3.SAMPLING_TASKS['aiCodingDaily']} graded projects). Tasks are treated as independent, so it is an approximation; it never authorises a label or changes a score. From the same noise the ranking prints a **noise band** beside each rank (O42): rows in value order join the current band while their value is not separable from the band's first row (1.96 × √(SD_i² + SD_j²), with analytic quality-leaf SDs; cost is not drawn), otherwise they start a new one, so every row is inseparable from its band's first row and adjacent rows in different bands may also be inseparable. Shared tasks correlate two rows' errors and narrow the true threshold (separable adjacent ranks at correlations 0.3 and 0.6 are published), while omitted sources widen it (run-to-run and harness variance, AA's single cost run, owner-assumption error on the Plan basis); the net direction is not established. Each bar also has a **noise-margin companion** (O44): the cheapest configuration whose displayed quality clears the bar by at least the quality noise margin, 1.96 × √2 × the median row's quality SD. On the Plan basis the core streams (S1, S2, S1M and S1T) run with owner assumptions off (E167): a row whose selected route rests on any owner assumption is unevaluable there, never reselected or replaced by API cost, while S0 keeps the displayed record. {interval_notes}A cheapest-above-the-bar label is published only when the share clears a sequential threshold with its per-look error controlled. Not quantified in these shares:
 
 {not_quantified}
 
@@ -1329,10 +1331,22 @@ def leaf_table(facts):
         leaves = row["quality"]["leaves"]
         leaf_rows.append(
             [configuration_label(row, facts.names)]
-            + [fnum(leaves[leaf.key]["z"], 1) if leaf.key in leaves else DASH for leaf in q.LEAVES]
+            + [leaf_cell(leaves[leaf.key]) if leaf.key in leaves else DASH for leaf in q.LEAVES]
             + [fnum(row["quality"]["displayed"], 2), "; ".join(row["quality"]["provisionalReasons"]) or "no"]
         )
-    return markdown_table(["Configuration"] + [leaf.label for leaf in q.LEAVES] + ["Quality", "Provisional"], leaf_rows, numeric=set(range(1, len(q.LEAVES) + 2)))
+    table = markdown_table(["Configuration"] + [leaf.label for leaf in q.LEAVES] + ["Quality", "Provisional"], leaf_rows, numeric=set(range(1, len(q.LEAVES) + 2)))
+    if any(SITE_NOTE_MARK in cell for cells in leaf_rows for cell in cells):
+        table += "\n\n" + SITE_NOTE_FOOTNOTE
+    return table
+
+
+# O227, E361: a leaf the benchmark's owner published in a note, not a board row, is marked in every leaf table.
+SITE_NOTE_MARK = " (site note)"
+SITE_NOTE_FOOTNOTE = "(site note): not a board row; the benchmark's owner published this value in a note, with no category scores (O227, E361)."
+
+
+def leaf_cell(leaf):
+    return fnum(leaf["z"], 1) + (SITE_NOTE_MARK if leaf.get("recordType") == "siteNote" else "")
 
 
 def track_scores_markdown(facts):
@@ -1762,12 +1776,12 @@ def separability_text(facts):
 
 
 def aicd_narrow_text(api, plan):
-    """E263: AI Coding Daily's noise is read as seven trials of the points share; the n = 80 reading is a sensitivity."""
+    """E263: AI Coding Daily's noise is read as eight trials of the points share; the n = 90 reading is a sensitivity (O228)."""
 
     if "aicdNarrow" not in api:
         return ""
-    return (" AI Coding Daily's noise treats its seven graded projects as seven trials of the share of 80 points (n = 7, the wide reading, E263); "
-            f"read as 80 trials, the median threshold would be {api['aicdNarrow']['medianSeparation']:.1f} (API) and "
+    return (" AI Coding Daily's noise treats its eight graded projects as eight trials of the share of 90 points (n = 8, the wide reading, E263, O228); "
+            f"read as 90 trials, the median threshold would be {api['aicdNarrow']['medianSeparation']:.1f} (API) and "
             f"{plan['aicdNarrow']['medianSeparation']:.1f} (Plan), with {api['aicdNarrow']['separableAdjacentPairs']} and "
             f"{plan['aicdNarrow']['separableAdjacentPairs']} adjacent ranks separable.")
 

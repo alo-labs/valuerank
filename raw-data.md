@@ -1,6 +1,6 @@
-# ValueRank v3.9.0 Raw Data
+# ValueRank v3.10.0 Raw Data
 
-**Updated:** December 4, 2026 · methodology 3.9.0
+**Updated:** December 4, 2026 · methodology 3.10.0
 
 Every input behind the published scores, with the artifact and locator that holds it. Generated from the committed snapshots in [data/](data/); nothing here is edited by hand.
 
@@ -275,23 +275,23 @@ Every input behind the published scores, with the artifact and locator that hold
 | Claude Opus 5.5 (max) | LiveBench 2.0 Overall | 83.44 | percent | 83.44 | claude-opus-5.5 | `data/swe_tracks.json` `records[modelId=claude-opus-5-5, leaf=livebench2Overall].value` |
 | Claude Fable 5.2 (xhigh) | LiveBench 2.0 Overall | 84.88 | percent | 84.88 | claude-fable-5.2 | `data/swe_tracks.json` `records[modelId=claude-fable-5-2-xhigh, leaf=livebench2Overall].value` |
 | GPT-6.2 Astra (max) | LiveBench 2.0 Overall | 84.87 | percent | 84.87 | gpt-6.2-astra | `data/swe_tracks.json` `records[modelId=gpt-6.2-astra, leaf=livebench2Overall].value` |
+| Claude Fable 5.2 (max) | LiveBench 2.0 Overall | 84.2 | percent | 84.20 | notes.json (Claude Fable 5.2, max) | `data/swe_tracks.json` `records[modelId=claude-fable-5-2, leaf=livebench2Overall].value` |
 | Gemini 4 Carbon (high) | LiveBench 2.0 Overall | 83.33 | percent | 83.33 | gemini-4-carbon | `data/swe_tracks.json` `records[modelId=gemini-4-carbon, leaf=livebench2Overall].value` |
-| GPT-6.2 Sol (medium) | AI Coding Daily (excl. bug finding) | 74.99 | points of 80 | 93.74 | GPT-6.2-Sol (Medium) | `data/swe_tracks.json` `records[modelId=gpt-6.2-sol-medium, leaf=aiCodingDaily].value` |
-| GPT-6.2 Sol (high) | AI Coding Daily (excl. bug finding) | 74.61 | points of 80 | 93.26 | GPT-6.2-Sol (High) | `data/swe_tracks.json` `records[modelId=gpt-6.2-sol-high, leaf=aiCodingDaily].value` |
-| GPT-6.2 Sol (low) | AI Coding Daily (excl. bug finding) | 74.56 | points of 80 | 93.20 | GPT-6.2-Sol (Low) | `data/swe_tracks.json` `records[modelId=gpt-6.2-sol-low, leaf=aiCodingDaily].value` |
-| Gemini 4 Neon (high) | AI Coding Daily (excl. bug finding) | 69.85 | points of 80 | 87.31 | Gemini 4 Neon (High) | `data/swe_tracks.json` `records[modelId=gemini-4-neon-high, leaf=aiCodingDaily].value` |
-| Gemini 4 Neon (medium) | AI Coding Daily (excl. bug finding) | 69.32 | points of 80 | 86.65 | Gemini 4 Neon (Medium) | `data/swe_tracks.json` `records[modelId=gemini-4-neon-medium, leaf=aiCodingDaily].value` |
-| GPT-6.2 Astra (high) | AI Coding Daily (excl. bug finding) | 76.33 | points of 80 | 95.41 | GPT-6.2-Astra (High) | `data/swe_tracks.json` `records[modelId=gpt-6.2-astra-high, leaf=aiCodingDaily].value` |
-| GPT-6.1 Sol (medium) | AI Coding Daily (excl. bug finding) | 73.94 | points of 80 | 92.42 | GPT-6.1-Sol (Medium) | `data/swe_tracks.json` `records[modelId=gpt-6.1-sol-medium, leaf=aiCodingDaily].value` |
-| GPT-6.2 Astra (medium) | AI Coding Daily (excl. bug finding) | 75.82 | points of 80 | 94.77 | GPT-6.2-Astra (Medium) | `data/swe_tracks.json` `records[modelId=gpt-6.2-astra-medium, leaf=aiCodingDaily].value` |
-| Gemini 4 Neon (xhigh) | AI Coding Daily (excl. bug finding) | 70.13 | points of 80 | 87.66 | Gemini 4 Neon (Xhigh) | `data/swe_tracks.json` `records[modelId=gemini-4-neon, leaf=aiCodingDaily].value` |
-| GPT-6.1 Terra (high) | AI Coding Daily (excl. bug finding) | 61.46 | points of 80 | 76.83 | GPT-6.1-Terra (High) | `data/swe_tracks.json` `records[modelId=gpt-6.1-terra-high, leaf=aiCodingDaily].value` |
-| GPT-6.1 Terra (medium) | AI Coding Daily (excl. bug finding) | 62.57 | points of 80 | 78.21 | GPT-6.1-Terra (Medium) | `data/swe_tracks.json` `records[modelId=gpt-6.1-terra-medium, leaf=aiCodingDaily].value` |
-| GPT-6.1 Terra (xhigh) | AI Coding Daily (excl. bug finding) | 63.7 | points of 80 | 79.62 | GPT-6.1-Terra (Xhigh) | `data/swe_tracks.json` `records[modelId=gpt-6.1-terra-xhigh, leaf=aiCodingDaily].value` |
-| GPT-6 Luna (xhigh) | AI Coding Daily (excl. bug finding) | 65.94 | points of 80 | 82.42 | GPT-6-Luna (Xhigh) | `data/swe_tracks.json` `records[modelId=gpt-6-luna-xhigh, leaf=aiCodingDaily].value` |
-| GPT-6 Luna (high) | AI Coding Daily (excl. bug finding) | 63.26 | points of 80 | 79.08 | GPT-6-Luna (High) | `data/swe_tracks.json` `records[modelId=gpt-6-luna-high, leaf=aiCodingDaily].value` |
-| Claude Haiku 5.5 (medium) | AI Coding Daily (excl. bug finding) | 68.75 | points of 80 | 85.94 | Haiku 5.5 (Medium) | `data/swe_tracks.json` `records[modelId=claude-haiku-5-5-medium, leaf=aiCodingDaily].value` |
-| GPT-6 Luna (medium) | AI Coding Daily (excl. bug finding) | 55.03 | points of 80 | 68.79 | GPT-6-Luna (Medium) | `data/swe_tracks.json` `records[modelId=gpt-6-luna-medium, leaf=aiCodingDaily].value` |
+| GPT-6.2 Sol (medium) | AI Coding Daily (excl. bug finding) | 81.82 | points of 90 | 90.91 | GPT-6.2-Sol (Medium) | `data/swe_tracks.json` `records[modelId=gpt-6.2-sol-medium, leaf=aiCodingDaily].value` |
+| GPT-6.2 Sol (high) | AI Coding Daily (excl. bug finding) | 81.82 | points of 90 | 90.91 | GPT-6.2-Sol (High) | `data/swe_tracks.json` `records[modelId=gpt-6.2-sol-high, leaf=aiCodingDaily].value` |
+| GPT-6.2 Sol (low) | AI Coding Daily (excl. bug finding) | 80.9 | points of 90 | 89.89 | GPT-6.2-Sol (Low) | `data/swe_tracks.json` `records[modelId=gpt-6.2-sol-low, leaf=aiCodingDaily].value` |
+| Gemini 4 Neon (high) | AI Coding Daily (excl. bug finding) | 76.28 | points of 90 | 84.76 | Gemini 4 Neon (High) | `data/swe_tracks.json` `records[modelId=gemini-4-neon-high, leaf=aiCodingDaily].value` |
+| Gemini 4 Neon (medium) | AI Coding Daily (excl. bug finding) | 76.1 | points of 90 | 84.56 | Gemini 4 Neon (Medium) | `data/swe_tracks.json` `records[modelId=gemini-4-neon-medium, leaf=aiCodingDaily].value` |
+| GPT-6.2 Astra (high) | AI Coding Daily (excl. bug finding) | 83.59 | points of 90 | 92.88 | GPT-6.2-Astra (High) | `data/swe_tracks.json` `records[modelId=gpt-6.2-astra-high, leaf=aiCodingDaily].value` |
+| GPT-6.2 Astra (medium) | AI Coding Daily (excl. bug finding) | 82.82 | points of 90 | 92.02 | GPT-6.2-Astra (Medium) | `data/swe_tracks.json` `records[modelId=gpt-6.2-astra-medium, leaf=aiCodingDaily].value` |
+| Gemini 4 Neon (xhigh) | AI Coding Daily (excl. bug finding) | 77.3 | points of 90 | 85.89 | Gemini 4 Neon (Xhigh) | `data/swe_tracks.json` `records[modelId=gemini-4-neon, leaf=aiCodingDaily].value` |
+| GPT-6.1 Terra (high) | AI Coding Daily (excl. bug finding) | 65.27 | points of 90 | 72.52 | GPT-6.1-Terra (High) | `data/swe_tracks.json` `records[modelId=gpt-6.1-terra-high, leaf=aiCodingDaily].value` |
+| GPT-6.1 Terra (medium) | AI Coding Daily (excl. bug finding) | 66.95 | points of 90 | 74.39 | GPT-6.1-Terra (Medium) | `data/swe_tracks.json` `records[modelId=gpt-6.1-terra-medium, leaf=aiCodingDaily].value` |
+| GPT-6.1 Terra (xhigh) | AI Coding Daily (excl. bug finding) | 68.93 | points of 90 | 76.59 | GPT-6.1-Terra (Xhigh) | `data/swe_tracks.json` `records[modelId=gpt-6.1-terra-xhigh, leaf=aiCodingDaily].value` |
+| GPT-6 Luna (xhigh) | AI Coding Daily (excl. bug finding) | 71.19 | points of 90 | 79.10 | GPT-6-Luna (Xhigh) | `data/swe_tracks.json` `records[modelId=gpt-6-luna-xhigh, leaf=aiCodingDaily].value` |
+| GPT-6 Luna (high) | AI Coding Daily (excl. bug finding) | 68.15 | points of 90 | 75.72 | GPT-6-Luna (High) | `data/swe_tracks.json` `records[modelId=gpt-6-luna-high, leaf=aiCodingDaily].value` |
+| Claude Haiku 5.5 (medium) | AI Coding Daily (excl. bug finding) | 71.94 | points of 90 | 79.93 | Haiku 5.5 (Medium) | `data/swe_tracks.json` `records[modelId=claude-haiku-5-5-medium, leaf=aiCodingDaily].value` |
+| GPT-6 Luna (medium) | AI Coding Daily (excl. bug finding) | 57.87 | points of 90 | 64.30 | GPT-6-Luna (Medium) | `data/swe_tracks.json` `records[modelId=gpt-6-luna-medium, leaf=aiCodingDaily].value` |
 
 ## Leaf gap fills and searches (O36)
 
@@ -393,7 +393,7 @@ Exhaustive searches for the leaves a cohort configuration still lacks (each with
 | GPT-6.2 Sol (xhigh) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has gpt-6.2-sol at max only (Overall 80.31); not transferred. |
 | GPT-6.2 Astra (high) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has gpt-6.2-astra at max only (Overall 84.87); not transferred. |
 | GPT-6.2 Astra (xhigh) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has gpt-6.2-astra at max only (Overall 84.87); not transferred. |
-| Claude Fable 5.2 (max) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench has Claude Fable 5.2 at xhigh only (Overall 84.88). Its notes.json states that the max-effort run scored 84.2 overall (against 84.9 at xhigh) but publishes no row or category scores for that run, so the weighted Overall cannot be rebuilt and no value is entered; the stated figure is carried as siteNoteOverallAtMax for the owner's decision (it is the same Overall metric at the same effort, but it is a note, not a table row). |
+| Claude Fable 5.2 (max) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench has Claude Fable 5.2 at xhigh only (Overall 84.88). Its notes.json states that the max-effort run scored 84.2 overall (against 84.9 at xhigh) but publishes no row or category scores for that run, so the weighted Overall cannot be rebuilt and no value is entered; the stated figure is carried as siteNoteOverallAtMax for the owner's decision (it is the same Overall metric at the same effort, but it is a note, not a table row). Superseded on 2026-12-04 by owner decision O227: the note's 84.2 is entered as a site note (E361; data/swe_tracks.json, provenance siteNote), so this search no longer leaves the leaf missing. |
 | Claude Fable 5.2 (high) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has claude-fable-5.2 at xhigh only (Overall 84.88); not transferred. |
 | Gemini 4 Neon (high) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has gemini-4-neon at xhigh only (Overall 87.44); not transferred. |
 | GPT-6.2 Astra (medium) | LiveBench 2.0 Overall | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | LiveBench 2.0 has gpt-6.2-astra at max only (Overall 84.87); not transferred. |
@@ -460,6 +460,7 @@ Exhaustive searches for the leaves a cohort configuration still lacks (each with
 | Gemini 4 Neon (high) | GDPval-AA v2.1 (excluded, O220) | 2026-12-03 | not found | 1 | 2026-12-03: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
 | GPT-6.2 Astra (medium) | GDPval-AA v2.1 (excluded, O220) | 2026-12-03 | not found | 1 | 2026-12-03: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
 | Gemini 4 Neon (medium) | GDPval-AA v2.1 (excluded, O220) | 2026-12-03 | not found | 1 | 2026-12-03: 4 queries, 3 candidates (0 registered, 3 rejected) | AA's Intelligence Index v5.0.2 no longer runs this evaluation; its page carries it only for models evaluated before the change. |
+| GPT-6.1 Sol (medium) | AI Coding Daily (excl. bug finding) | 2026-12-03 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | O228: the leaf is 90 points with Improve-Speed. GPT-6.1-Sol (Medium) [Codex CLI, 2026-11-13] has 80 quality points (73.94) and no Improve-Speed score (one of the board's 7 rows without it), so it has no 90-point value; nothing is imputed. No other GPT-6.1-Sol medium row exists. |
 
 ## Basket cost components
 
@@ -1100,7 +1101,7 @@ Each routed row's amount with what it measures, how it was derived and which obj
 
 ## Evidence bundle
 
-Bundle hash `d2ffc036e3149ebf0ad114533126d67e96da6c97a610264770bea31d36182511`: every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages.
+Bundle hash `7c265d42899226848dd78f976d33a9a3aedb01a4efbdb84089c1dbd547ff9dc2`: every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages.
 
 | Key | Artifact | SHA-256 | Captured | Extractor |
 |---|---|---|---|---|
@@ -1116,17 +1117,17 @@ Bundle hash `d2ffc036e3149ebf0ad114533126d67e96da6c97a610264770bea31d36182511`: 
 | bugHuntScoreboard | `data/bug_hunt_scoreboard.json` | `29469ada173aa45c51c6bded01d69124e104273bbeab51212338fbcb517e8734` | 2026-12-03T04:54:02Z | the owner's combined scoreboard at the pinned commit (O31 roster check) |
 | planRoutes | `data/plan_cost_routes.json` | `0496d1de47bf79d41edb644573ecbf940c7cee0c97deed241715b06a44e1848a` | 2026-12-03 | editorial Plan evidence registry |
 | priceRecords | `data/price_records.json` | `0c32e22ffec53a7ad9939927c8016a975c74e8b05d9ee05fe29f920cd1007ae5` | 2026-11-26T13:45:00Z | editorial E141 price-record registry (superseded and promotional tariffs) |
-| leafEvidence | `data/leaf_evidence.json` | `68d671ac6983122a3785d2423164e82aeb354631ec6d1afdd2930ad356f203a5` | 2026-12-03 | editorial supplementary leaf evidence and the exhaustive-search log (O36) |
+| leafEvidence | `data/leaf_evidence.json` | `24803bb429f1a84dde58953fa1e4917950049ea92d9b814cc425810104c33535` | 2026-12-03 | editorial supplementary leaf evidence and the exhaustive-search log (O36) |
 | cognitionFrontierCode | `data/cognition_frontiercode.json` | `3cdaa39685b20a177424eab2d4cf300a98d128b0355082e232a67fa3edebdaac` | 2026-12-03 | Cognition's FrontierCode leaderboard data (https://cognition.com/data/frontiercode-leaderboard/data.json), captured unchanged (O37) |
-| sweTracks | `data/swe_tracks.json` | `818b124e448e1f388ab3ac0eaad560bb636f00ce6bdf78ce08dc07859762b558` | 2026-12-03T04:55:23Z | research/2026-10-23-swe-benchmarks/build_swe_tracks.py from the verified coverage captures (O53-O55) |
+| sweTracks | `data/swe_tracks.json` | `158f759d6aea9917456b4c1d79cd6be99bce4f83b80da4a6472e120eb276a9c1` | 2026-12-03T04:55:23Z | research/2026-10-23-swe-benchmarks/build_swe_tracks.py from the verified coverage captures (O53-O55) |
 | planReports | `data/plan_reports.json` | `ba54f85cff4528b0c50b9c1d67f384fb71af0fa3db4ec5954fc745ff6d47ef3e` | 2026-11-30 | editorial table of every O71 user report with the facts E270 needs; the build derives admission from it (O81) |
 | aaPreviousCapture | `data/aa/aa_previous_capture.json` | `26c0419faed1ec96b77b8e28b700425f0f5da1a093dcddabd6f0e12963df66d4` | 2026-11-26T02:59:01Z | valuerank.capture_aa: digest of the model-page capture this one replaced (I60) |
 | fallbackPrices | `data/fallback_prices.json` | `3ab915c9d8ad8a357d7dbcc326dd39a2af64e89b5ef312477d68ea3f3cf50ea9` | 2026-11-01T11:59:15Z | editorial capture of the list API prices of AA's named fallback models (O158 sensitivity only) |
 | sourceRereads | `data/source_rereads.json` | `c982efc6c6080bd7b224d5b0e4dd7c92efbd0f6bad9f3630799273b096b4ab95` | 2026-11-26 | editorial record of the O68 re-reads, each 'unchanged' result verified against the re-read file |
 | aaFootnotes | `data/aa/aa_footnote_register.json` | `ccc742e1cca305fa88b80b48d7f46e89392cee8225353f8daa88ec5e174d59a4` | 2026-12-03T02:59:02Z | editorial register of every AA note the captures record (the chart's footnotes, and from O103 the model pages, Coding Agent Index and cost charts), by exact text, each classified once (O100, O103) |
-| anchors:common | `data/v3_frozen_common.json` | `dd0577b863026b85cdd47e0e11ab2e7e1266e37f2c27ed14c6c4b40ec7d7a28a` | 2026-12-03 | valuerank.value_v3 freeze |
-| anchors | `data/v3_frozen.json` | `6ef51cde9ce8d5e29afc2e19dc431779d6ef20de9a3b00367fd17e6d72d92a06` | 2026-12-03 | valuerank.value_v3 freeze |
-| anchors:aicd | `data/v3_frozen_aicd.json` | `eb2c358705421864b68e7a87f15d9b4b7527617d0aa91a0b89adc86b5f4fdbf7` | 2026-12-03 | valuerank.value_v3 freeze |
+| anchors:common | `data/v3_frozen_common.json` | `a8b65c53ad7ef53ab8e13fc509b3168c9c35b265905b7e1979014c529ba9a908` | 2026-12-03 | valuerank.value_v3 freeze |
+| anchors | `data/v3_frozen.json` | `a69e7135d5aee6ba41a03ed9c8f55a5e4d1eacf10ccaeb0dee08729775ba20c1` | 2026-12-03 | valuerank.value_v3 freeze |
+| anchors:aicd | `data/v3_frozen_aicd.json` | `bbe4672a8553a5d878722fa0471c6fd2d0db7f8a57ceb8ec6e3a8399f1755af1` | 2026-12-03 | valuerank.value_v3 freeze |
 
 
 ## AA intelligence and total-cost comparison

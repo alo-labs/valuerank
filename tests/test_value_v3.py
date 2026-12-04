@@ -1135,7 +1135,7 @@ def test_plan_anchors_freeze_over_measured_plan_rows_only():
     assert not v.plan_measured({"plan": {"notRanked": None, "grade": "assumption"}}) and not v.plan_measured({"plan": {"notRanked": pr.NOT_RANKED_NO_ROUTE}})
     result, frozen = scored()
     # O226: the fixture's ranking is the default common-leaf one, whose version keeps its suffix (FILE_TRACK is max).
-    assert frozen["anchorVersion"] == f"v3-2026-10-19-a{v.ANCHOR_POLICY['version']}-common" == "v3-2026-10-19-a11-common"
+    assert frozen["anchorVersion"] == f"v3-2026-10-19-a{v.ANCHOR_POLICY['version']}-common" == "v3-2026-10-19-a12-common"
     # A non-main workload whose references are b (measured) and c (no route): one measured Plan reference.
     rows = {row["id"]: row for row in result["rows"]}
     for row_id in ("b", "c"):
@@ -2600,7 +2600,7 @@ def test_harness_cost_stress_removes_each_agents_effect_and_reranks(monkeypatch)
 def test_livebench_records_must_carry_the_release_weights():
     """O122: the coding-specific share reads LiveBench's release weights, so a record on other weights stops the build."""
 
-    good = {"modelId": "m", "leaf": q.LIVEBENCH, "weights": dict(q.LIVEBENCH_CATEGORY_WEIGHTS)}
+    good = {"modelId": "m", "leaf": q.LIVEBENCH, "weights": dict(q.LIVEBENCH_CATEGORY_WEIGHTS), "categories": {name: 80.0 for name in q.LIVEBENCH_CATEGORY_WEIGHTS}}
     sources = {q.LIVEBENCH: {"publisher": "LiveBench"}}
     assert ("m", q.LIVEBENCH) in v.track_records({"sweTracks": {"sources": sources, "records": [good]}})
     with pytest.raises(ValueError, match="differ from the release"):

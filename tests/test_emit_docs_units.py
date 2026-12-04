@@ -57,11 +57,11 @@ def test_short_flags_name_every_condition():
     assert ed.short_flags(entry_with(), {}) == "—"
     everything = entry_with(subset=True, partialComponents=["gdp-pdf"], notRanked="not ranked on the Plan basis")
     everything["coverage"]["provisional"] = True
-    claimed = {"quality": {"leaves": {"deepswe": {"sourceType": "model_provider_claim"}, "hle": {}}}}
+    claimed = {"quality": {"leaves": {"deepswe": {"sourceType": "model_provider_claim"}, "hle": {}, "livebench2Overall": {"recordType": "siteNote"}}}}
     flags = ed.short_flags(everything, {"aaCostCaveat": "note", **UNVERIFIED, **claimed}).split(", ")
-    assert sorted(flags) == sorted(["subset cost", "provider-claimed leaf", "provisional quality", "partial component", "valuation basis unverified", "AA cost caveat", "not ranked on Plan"])
+    assert sorted(flags) == sorted(["subset cost", "provider-claimed leaf", "site-note leaf", "provisional quality", "partial component", "valuation basis unverified", "AA cost caveat", "not ranked on Plan"])
     assert [word for word, _text in ed.FLAG_LEGEND] == [
-        "subset cost", "provider-claimed leaf", "provisional quality", "partial component", "valuation basis unverified", "no cost", "AA cost caveat", "not ranked on Plan",
+        "subset cost", "provider-claimed leaf", "site-note leaf", "provisional quality", "partial component", "valuation basis unverified", "no cost", "AA cost caveat", "not ranked on Plan",
         "route possibly superseded", "fault window",
     ]
     # I78 L5: the selected Plan route's own lifecycle flags.
@@ -762,3 +762,11 @@ def test_allowance_range_lines_name_exact_measurements_and_say_when_no_route_is_
     ranked_lines = emitter.allowance_range_lines(allowances, routes, {"m"}).splitlines()
     assert ranked_lines[0].endswith("34.50×. 1 ranked Plan row is priced on this plan.")
     assert emitter.allowance_range_lines(allowances, routes, {"m", "t"}).splitlines()[0].endswith("2 ranked Plan rows are priced on this plan.")
+
+
+def test_a_site_note_leaf_is_marked_in_the_leaf_cell():
+    """O227, E361: the leaf tables mark a value read from a benchmark owner's note."""
+
+    assert ed.leaf_cell({"z": 84.2, "recordType": "siteNote"}) == "84.2 (site note)"
+    assert ed.leaf_cell({"z": 84.9}) == "84.9"
+    assert ed.SITE_NOTE_FOOTNOTE.startswith(ed.SITE_NOTE_MARK.strip())

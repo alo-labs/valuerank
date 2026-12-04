@@ -4,10 +4,10 @@
     "label": "Frontier Leaders ranking",
     "href": "/rankings/frontier-leaders/"
   },
-  "version": "v3.9.0",
+  "version": "v3.10.0",
   "publishDate": "December 4, 2026",
   "observedAt": "2026-12-03T06:46:36Z",
-  "methodologyVersion": "3.9.0",
+  "methodologyVersion": "3.10.0",
   "basketVersion": "SDLC basket v1",
   "bases": {
     "api": {
@@ -293,7 +293,7 @@
         "plan": 65.1624250673566
       },
       "quality": 63.78047572306491,
-      "qualityRank": 5,
+      "qualityRank": 6,
       "dims": {
         "costComposite": null,
         "frontierCode": 44.3797727272727,
@@ -425,7 +425,7 @@
         "plan": 60.52384875031944
       },
       "quality": 61.733307073416725,
-      "qualityRank": 6,
+      "qualityRank": 7,
       "dims": {
         "costComposite": null,
         "frontierCode": 40.6262878787879,
@@ -690,7 +690,7 @@
         "plan": 55.67304277882664
       },
       "quality": 60.390305625747445,
-      "qualityRank": 7,
+      "qualityRank": 8,
       "dims": {
         "costComposite": null,
         "frontierCode": 46.8989141414141,
@@ -781,7 +781,7 @@
       "band": {
         "api": [
           6,
-          7
+          8
         ],
         "plan": [
           4,
@@ -822,7 +822,7 @@
         "plan": 54.29646590066062
       },
       "quality": 64.03643730826738,
-      "qualityRank": 4,
+      "qualityRank": 5,
       "dims": {
         "costComposite": null,
         "frontierCode": 47.5810858585859,
@@ -909,7 +909,7 @@
       "band": {
         "api": [
           6,
-          7
+          8
         ],
         "plan": [
           4,
@@ -1049,6 +1049,136 @@
       "bandExcludesTransfer": true
     },
     {
+      "slug": "claude-fable-5-2",
+      "name": "Claude Fable 5.2 (max)",
+      "shortName": "Fable 5.2 (max)",
+      "developer": "Anthropic",
+      "aaUrl": "https://artificialanalysis.ai/models/claude-fable-5-2",
+      "aaVariant": "max",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 64.7656159586463,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "frontier",
+      "aaFrontierConfiguration": "Claude Fable 5.2 (max)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 8,
+        "plan": 7
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 49.76207094849266,
+        "plan": 49.76207094849266
+      },
+      "quality": 66.34942793132355,
+      "qualityRank": 3,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 48.7597222222222,
+        "terminalBench": 61.616161616161605,
+        "bugHunt": 59.41091954022989,
+        "livebench2Overall": 84.2,
+        "gdpPdf": 24.2,
+        "automationBench": 76.42233832611831,
+        "omniscience": 83.38333333333333,
+        "hle": 80.2,
+        "tbScience": 73.3333333333333,
+        "critpt": 76.5
+      },
+      "costDims": {
+        "api": 0.0,
+        "plan": 0.0
+      },
+      "raw": {
+        "frontierCode": 0.487597222222222,
+        "terminalBench": 61.616161616161605,
+        "bugHunt": 82.7,
+        "livebench2Overall": 84.2,
+        "gdpPdf": 0.242,
+        "automationBench": 0.7642233832611831,
+        "omniscience": 66.76666666666667,
+        "hle": 0.802,
+        "tbScience": 0.733333333333333,
+        "critpt": 0.765
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 33790.329950933854,
+        "planUsd": 590.2241039464428,
+        "notRanked": null,
+        "route": {
+          "id": "claude-max5x-claude-fable-5-2-common-opus55-assumption",
+          "planLabel": "Claude Max 5x $100 · common Claude assumption",
+          "planFeeUsd": 100,
+          "valueMultiple": 57.25,
+          "grade": "assumption",
+          "assumptionKind": "transfer",
+          "evidenceLabel": "Provisional assumption",
+          "sourceModel": "Opus 5.5",
+          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+          "sourceDate": "2026-10-06"
+        },
+        "subset": false,
+        "partialComponents": [],
+        "workload": "2774ca1a24867d8c",
+        "planFlags": [
+          "workload-unmatched",
+          "owner-named transfer (assumption)",
+          "possibly-superseded",
+          "valuation basis unverified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": false,
+        "plan": false
+      },
+      "frontierStatus": {
+        "api": {
+          "withheld": "no interval label: unverified valuation basis (E222), a provider-claimed leaf (E233), or a change-flagged (E228) Plan route; competes at its published record"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        },
+        "plan": null
+      },
+      "flags": [
+        "Site-note leaf: LiveBench 2.0 Overall is a value the benchmark's owner published in a note, with no board row or category scores (O227, E361)"
+      ],
+      "tier": "Expensive",
+      "band": {
+        "api": [
+          6,
+          8
+        ],
+        "plan": [
+          7,
+          7
+        ]
+      },
+      "bandExcludesTransfer": true
+    },
+    {
       "slug": "gemini-4-carbon",
       "name": "Gemini 4 Carbon",
       "shortName": "Gem 4 Carbon",
@@ -1080,7 +1210,7 @@
         "plan": null
       },
       "quality": 64.16462230985607,
-      "qualityRank": 3,
+      "qualityRank": 4,
       "dims": {
         "costComposite": null,
         "frontierCode": 40.560606060606105,
@@ -1176,114 +1306,6 @@
       "speed": null,
       "aaFrontierTier": "near",
       "aaFrontierConfiguration": "Claude Fable 5.2 (high)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": null,
-        "plan": null
-      },
-      "overall": {
-        "api": null,
-        "plan": null
-      },
-      "quality": null,
-      "qualityRank": null,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "costDims": {
-        "api": null,
-        "plan": null
-      },
-      "raw": {
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "coverage": {
-        "pct": 0.0,
-        "costAvailable": false,
-        "missing": [
-          "FrontierCode 2.0",
-          "Terminal-Bench 4.1 (AA run)",
-          "Bug Hunt Bench",
-          "LiveBench 2.0 Overall",
-          "GDP.pdf (AA)",
-          "AutomationBench-AA",
-          "AA-Omniscience v1.1",
-          "HLE-Diamond",
-          "Terminal-Bench-Science 0.1",
-          "CritPt v2 (hard subset)"
-        ],
-        "provisional": null,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": null,
-        "planUsd": null,
-        "notRanked": null,
-        "route": null,
-        "subset": null,
-        "partialComponents": [],
-        "workload": null,
-        "planFlags": []
-      },
-      "grade": "missing",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": null,
-        "plan": null
-      },
-      "scenario": {
-        "api": null,
-        "plan": null
-      },
-      "flags": [],
-      "tier": null,
-      "band": {
-        "api": null,
-        "plan": null
-      },
-      "bandExcludesTransfer": false
-    },
-    {
-      "slug": "claude-fable-5-2",
-      "name": "Claude Fable 5.2 (max)",
-      "shortName": "Fable 5.2 (max)",
-      "developer": "Anthropic",
-      "aaUrl": "https://artificialanalysis.ai/models/claude-fable-5-2",
-      "aaVariant": "max",
-      "rankingEligible": false,
-      "exclusionReasons": [
-        "Not in the Frontier Leaders ranking: no LiveBench 2.0 Overall; ranked in the ValueRank ranking"
-      ],
-      "intelligenceIndex": {
-        "value": 64.7656159586463,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "frontier",
-      "aaFrontierConfiguration": "Claude Fable 5.2 (max)",
       "aaFrontierIntelligenceGap": 0,
       "aaFrontierFootnote": null,
       "rank": {
@@ -2139,7 +2161,7 @@
       "aaVariant": "medium",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the Frontier Leaders ranking: no LiveBench 2.0 Overall; ranked in the ValueRank ranking, AI Coding Daily ranking"
+        "Not in the Frontier Leaders ranking: no LiveBench 2.0 Overall; ranked in the ValueRank ranking"
       ],
       "intelligenceIndex": {
         "value": 46.3468797067114,
@@ -3784,7 +3806,7 @@
         "plan": 65.1624250673566
       },
       "quality": 63.78047572306491,
-      "qualityRank": 5,
+      "qualityRank": 6,
       "dims": {
         "costComposite": null,
         "frontierCode": 44.3797727272727,
@@ -3912,7 +3934,7 @@
         "plan": 60.52384875031944
       },
       "quality": 61.733307073416725,
-      "qualityRank": 6,
+      "qualityRank": 7,
       "dims": {
         "costComposite": null,
         "frontierCode": 40.6262878787879,
@@ -4180,7 +4202,7 @@
         "plan": 55.67304277882664
       },
       "quality": 60.390305625747445,
-      "qualityRank": 7,
+      "qualityRank": 8,
       "dims": {
         "costComposite": null,
         "frontierCode": 46.8989141414141,
@@ -4271,7 +4293,7 @@
       "band": {
         "api": [
           6,
-          7
+          8
         ],
         "plan": [
           4,
@@ -4319,7 +4341,7 @@
         "plan": 54.29646590066062
       },
       "quality": 64.03643730826738,
-      "qualityRank": 4,
+      "qualityRank": 5,
       "dims": {
         "costComposite": null,
         "frontierCode": 47.5810858585859,
@@ -4406,7 +4428,7 @@
       "band": {
         "api": [
           6,
-          7
+          8
         ],
         "plan": [
           4,
@@ -4560,6 +4582,143 @@
       }
     },
     {
+      "slug": "claude-fable-5-2",
+      "name": "Claude Fable 5.2 (max) · Claude Max 5x",
+      "shortName": "Fable 5.2 (max)",
+      "developer": "Anthropic",
+      "aaUrl": "https://artificialanalysis.ai/models/claude-fable-5-2",
+      "aaVariant": "max",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 64.7656159586463,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "frontier",
+      "aaFrontierConfiguration": "Claude Fable 5.2 (max)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 8,
+        "plan": 7
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 49.76207094849266,
+        "plan": 49.76207094849266
+      },
+      "quality": 66.34942793132355,
+      "qualityRank": 3,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 48.7597222222222,
+        "terminalBench": 61.616161616161605,
+        "bugHunt": 59.41091954022989,
+        "livebench2Overall": 84.2,
+        "gdpPdf": 24.2,
+        "automationBench": 76.42233832611831,
+        "omniscience": 83.38333333333333,
+        "hle": 80.2,
+        "tbScience": 73.3333333333333,
+        "critpt": 76.5
+      },
+      "costDims": {
+        "api": 0.0,
+        "plan": 0.0
+      },
+      "raw": {
+        "frontierCode": 0.487597222222222,
+        "terminalBench": 61.616161616161605,
+        "bugHunt": 82.7,
+        "livebench2Overall": 84.2,
+        "gdpPdf": 0.242,
+        "automationBench": 0.7642233832611831,
+        "omniscience": 66.76666666666667,
+        "hle": 0.802,
+        "tbScience": 0.733333333333333,
+        "critpt": 0.765
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 33790.329950933854,
+        "planUsd": 590.2241039464428,
+        "notRanked": null,
+        "route": {
+          "id": "claude-max5x-claude-fable-5-2-common-opus55-assumption",
+          "planLabel": "Claude Max 5x $100 · common Claude assumption",
+          "planFeeUsd": 100,
+          "valueMultiple": 57.25,
+          "grade": "assumption",
+          "assumptionKind": "transfer",
+          "evidenceLabel": "Provisional assumption",
+          "sourceModel": "Opus 5.5",
+          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+          "sourceDate": "2026-10-06"
+        },
+        "subset": false,
+        "partialComponents": [],
+        "workload": "2774ca1a24867d8c",
+        "planFlags": [
+          "workload-unmatched",
+          "owner-named transfer (assumption)",
+          "possibly-superseded",
+          "valuation basis unverified"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": false,
+        "plan": false
+      },
+      "frontierStatus": {
+        "api": {
+          "withheld": "no interval label: unverified valuation basis (E222), a provider-claimed leaf (E233), or a change-flagged (E228) Plan route; competes at its published record"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        },
+        "plan": null
+      },
+      "flags": [
+        "Site-note leaf: LiveBench 2.0 Overall is a value the benchmark's owner published in a note, with no board row or category scores (O227, E361)"
+      ],
+      "tier": "Expensive",
+      "band": {
+        "api": [
+          6,
+          8
+        ],
+        "plan": [
+          7,
+          7
+        ]
+      },
+      "bandExcludesTransfer": true,
+      "key": "claude-fable-5-2--claude-max-5x",
+      "planRow": {
+        "plan": "Claude Max 5x",
+        "routeId": "claude-max5x-claude-fable-5-2-common-opus55-assumption",
+        "multiple": 57.25,
+        "representative": true
+      }
+    },
+    {
       "slug": "gemini-4-carbon",
       "name": "Gemini 4 Carbon",
       "shortName": "Gem 4 Carbon",
@@ -4591,7 +4750,7 @@
         "plan": null
       },
       "quality": 64.16462230985607,
-      "qualityRank": 3,
+      "qualityRank": 4,
       "dims": {
         "costComposite": null,
         "frontierCode": 40.560606060606105,
@@ -4687,114 +4846,6 @@
       "speed": null,
       "aaFrontierTier": "near",
       "aaFrontierConfiguration": "Claude Fable 5.2 (high)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": null,
-        "plan": null
-      },
-      "overall": {
-        "api": null,
-        "plan": null
-      },
-      "quality": null,
-      "qualityRank": null,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "costDims": {
-        "api": null,
-        "plan": null
-      },
-      "raw": {
-        "frontierCode": null,
-        "terminalBench": null,
-        "bugHunt": null,
-        "livebench2Overall": null,
-        "gdpPdf": null,
-        "automationBench": null,
-        "omniscience": null,
-        "hle": null,
-        "tbScience": null,
-        "critpt": null
-      },
-      "coverage": {
-        "pct": 0.0,
-        "costAvailable": false,
-        "missing": [
-          "FrontierCode 2.0",
-          "Terminal-Bench 4.1 (AA run)",
-          "Bug Hunt Bench",
-          "LiveBench 2.0 Overall",
-          "GDP.pdf (AA)",
-          "AutomationBench-AA",
-          "AA-Omniscience v1.1",
-          "HLE-Diamond",
-          "Terminal-Bench-Science 0.1",
-          "CritPt v2 (hard subset)"
-        ],
-        "provisional": null,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": null,
-        "planUsd": null,
-        "notRanked": null,
-        "route": null,
-        "subset": null,
-        "partialComponents": [],
-        "workload": null,
-        "planFlags": []
-      },
-      "grade": "missing",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": null,
-        "plan": null
-      },
-      "scenario": {
-        "api": null,
-        "plan": null
-      },
-      "flags": [],
-      "tier": null,
-      "band": {
-        "api": null,
-        "plan": null
-      },
-      "bandExcludesTransfer": false
-    },
-    {
-      "slug": "claude-fable-5-2",
-      "name": "Claude Fable 5.2 (max)",
-      "shortName": "Fable 5.2 (max)",
-      "developer": "Anthropic",
-      "aaUrl": "https://artificialanalysis.ai/models/claude-fable-5-2",
-      "aaVariant": "max",
-      "rankingEligible": false,
-      "exclusionReasons": [
-        "Not in the Frontier Leaders ranking: no LiveBench 2.0 Overall; ranked in the ValueRank ranking"
-      ],
-      "intelligenceIndex": {
-        "value": 64.7656159586463,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "frontier",
-      "aaFrontierConfiguration": "Claude Fable 5.2 (max)",
       "aaFrontierIntelligenceGap": 0,
       "aaFrontierFootnote": null,
       "rank": {
@@ -5650,7 +5701,7 @@
       "aaVariant": "medium",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Not in the Frontier Leaders ranking: no LiveBench 2.0 Overall; ranked in the ValueRank ranking, AI Coding Daily ranking"
+        "Not in the Frontier Leaders ranking: no LiveBench 2.0 Overall; ranked in the ValueRank ranking"
       ],
       "intelligenceIndex": {
         "value": 46.3468797067114,

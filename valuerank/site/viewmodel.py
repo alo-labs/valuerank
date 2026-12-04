@@ -97,7 +97,7 @@ LEAF_INFO = {
     "vibeCode": {"unit": "% of test workflows passed", "url": "https://www.vals.ai/benchmarks/vibe-code"},
     "codeMigration": {"unit": "% of hidden tests passed", "url": "https://www.vals.ai/benchmarks/code-migration-v1-1"},
     "livebench2Overall": {"unit": "LiveBench's weighted Overall of seven category scores (0-100)", "url": "https://livebench.ai/new"},
-    "aiCodingDaily": {"unit": "points of 80", "url": "https://aicodingdaily.com/leaderboard"},
+    "aiCodingDaily": {"unit": "points of 90", "url": "https://aicodingdaily.com/leaderboard"},
 }
 # Public source names (the engine's provenance strings are internal and stay in scores.json).
 AA_SOURCE = "Artificial Analysis model page (Intelligence Index v5.0.2)"
@@ -114,8 +114,8 @@ LEAF_NOTES = {
     "terminalBench": "AA's own run on one harness (mini-SWE-agent) since O37; tbench.ai rows fill a gap and are compared with it as a diagnostic.",
     "vibeCode": "Vals AI's run on one harness (OpenHands) at each vendor's top effort; Vals' published standard error is the sampling noise.",
     "codeMigration": "Vals AI's run on one harness (Pi) at each vendor's top effort; Vals' published standard error is the sampling noise.",
-    "livebench2Overall": "LiveBench 2.0's own run at each model's top effort (release 2026-10-25, served at livebench.ai/new); Overall is LiveBench's weighted mean of its seven categories (Long Agentic 2, Coding 1.5, Design 1.5, the others 1), as LiveBench computes it.",
-    "aiCodingDaily": "Laravel quality, React-TS quality and edge-case testing (max 60); the bug-finding column is left out because it overlaps Bug Hunt. The harness is chosen per model by AI Coding Daily.",
+    "livebench2Overall": "LiveBench 2.0's own run at each model's top effort (release 2026-11-06, O211); Overall is LiveBench's weighted mean of its seven categories (Long Agentic 2, Coding 1.5, Design 1.5, the others 1), as LiveBench computes it.",
+    "aiCodingDaily": "Laravel, React-TS and Python quality, edge-case testing and Improve-Speed (max 90); the bug-finding column is left out because it overlaps Bug Hunt. The harness is chosen per model by AI Coding Daily.",
 }
 # v3 Plan evidence grades shown with the site's grade vocabulary (controlled measurements are measured).
 ROUTE_GRADES = {"controlled": "measured", "reports": "estimate", "assumption": "assumption", "diagnostic": "assumption"}
@@ -212,6 +212,10 @@ def _route_view(route: dict | None, grade: str | None = None) -> dict | None:
     }
 
 
+# O227, E361: a leaf read from a benchmark owner's published note, not a board row, says so on the model page.
+SITE_NOTE_TEXT = "A site note, not a board row: the benchmark's owner published this value in a note, with no category scores (O227, E361)."
+
+
 def _row_flags(row: dict) -> list[str]:
     """Plain-language flags for one v3 row, in a fixed order."""
 
@@ -223,6 +227,9 @@ def _row_flags(row: dict) -> list[str]:
     claimed = [q.LEAF_BY_KEY[key].label for key, leaf in row["quality"].get("leaves", {}).items() if leaf.get("sourceType") == "model_provider_claim"]
     if claimed:
         flags.append("Provider-claimed leaf: " + ", ".join(claimed) + " is the model provider's own result; competes but earns no interval label")
+    noted = [q.LEAF_BY_KEY[key].label for key, leaf in row["quality"].get("leaves", {}).items() if leaf.get("recordType") == "siteNote"]
+    if noted:
+        flags.append("Site-note leaf: " + ", ".join(noted) + " is a value the benchmark's owner published in a note, with no board row or category scores (O227, E361)")
     if row["quality"]["provisional"]:
         flags.append("Provisional quality: " + "; ".join(row["quality"]["provisionalReasons"]))
     if row["cost"]["partialComponents"]:
@@ -360,7 +367,7 @@ TRACK_PATHS = {"common": "/rankings/", "max": "/rankings/frontier-leaders/", "ai
 TRACK_LEADS = {
     "common": ("Every configuration with Artificial Analysis' leaves and Bug Hunt, at any effort, scored on the benchmarks the other two"
                " rankings share, so cheap efforts are ranked beside top ones."),
-    "max": "The configurations LiveBench 2.0 has run, one per model family, normally at its top effort, scored on the shared benchmarks plus LiveBench 2.0 Overall.",
+    "max": "The configurations LiveBench 2.0 has run, normally one per model family at its top effort (Claude Fable 5.2 twice: its xhigh board row and its max-effort value from LiveBench's notes, O227), scored on the shared benchmarks plus LiveBench 2.0 Overall.",
     "aicd": "The configurations AI Coding Daily has tested, mostly at high and medium effort, scored on the shared benchmarks plus AI Coding Daily.",
 }
 
@@ -568,7 +575,8 @@ def _leaf_docs(row: dict | None, inputs: dict) -> list[dict]:
             "source": _leaf_source(leaf.key, detail) if present else None,
             "observedAt": (observed.get(leaf.key) or (inputs["scores"]["observedAt"] or "")[:10]) if present else None,
             "evaluatedVariant": variant,
-            "note": f"Saturates the scoring anchor ({audit[leaf.key]['anchorPosition']})." if present and audit[leaf.key]["anchorPosition"] != "inside" else None,
+            "note": (SITE_NOTE_TEXT if present and detail.get("recordType") == "siteNote"
+                     else f"Saturates the scoring anchor ({audit[leaf.key]['anchorPosition']})." if present and audit[leaf.key]["anchorPosition"] != "inside" else None),
             "grade": ("claim" if detail.get("sourceType") == "model_provider_claim" else "measured") if present else "missing",
         })
     return docs

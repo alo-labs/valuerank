@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "methodologyVersion": "3.8.0",
-  "anchorVersion": "v3-2026-12-03-a11-aicd",
+  "methodologyVersion": "3.10.0",
+  "anchorVersion": "v3-2026-12-03-a12-aicd",
   "frozenAt": "2026-12-03",
   "basketVersion": "SDLC basket v1",
   "mainWorkload": "9c122a3ecb672aae",
@@ -28,7 +28,6 @@
             "gpt-6-luna-high",
             "gpt-6-luna-medium",
             "gpt-6-luna-xhigh",
-            "gpt-6.1-sol-medium",
             "gpt-6.1-terra-high",
             "gpt-6.1-terra-medium",
             "gpt-6.1-terra-xhigh",
@@ -45,7 +44,6 @@
             "gpt-6-luna-high": 56.84404666658542,
             "gpt-6-luna-medium": 36.523148430601616,
             "gpt-6-luna-xhigh": 76.37626014369526,
-            "gpt-6.1-sol-medium": 360.71064938634055,
             "gpt-6.1-terra-high": 236.92003656268736,
             "gpt-6.1-terra-medium": 174.91112841117481,
             "gpt-6.1-terra-xhigh": 330.42122570274984,
@@ -67,7 +65,6 @@
             "gemini-4-neon-high@google-ai-pro",
             "gemini-4-neon-medium@google-ai-pro",
             "gemini-4-neon@google-ai-pro",
-            "gpt-6.1-sol-medium@chatgpt-pro-500",
             "gpt-6.2-sol-high@chatgpt-plus",
             "gpt-6.2-sol-low@chatgpt-plus",
             "gpt-6.2-sol-medium@chatgpt-plus"
@@ -76,7 +73,6 @@
             "gemini-4-neon-high@google-ai-pro": 97.72006683318578,
             "gemini-4-neon-medium@google-ai-pro": 53.2487675646349,
             "gemini-4-neon@google-ai-pro": 161.79462079290658,
-            "gpt-6.1-sol-medium@chatgpt-pro-500": 33.48594962739886,
             "gpt-6.2-sol-high@chatgpt-plus": 41.38505097945403,
             "gpt-6.2-sol-low@chatgpt-plus": 18.512031772019345,
             "gpt-6.2-sol-medium@chatgpt-plus": 32.1522329425535
@@ -92,29 +88,29 @@
   "barReferences": [
     {
       "id": "bar:median-quality",
-      "level": 48.82195266178496,
+      "level": 48.490841550673856,
       "levelConfiguration": "gpt-6.2-sol-low",
-      "levelSd": 1.9851832287742057,
+      "levelSd": 1.9910409144601298,
       "rule": "lower-median displayed quality of the non-provisional cohort configurations at freeze (E192; headline bar)"
     },
     {
       "id": "bar:lower-quartile-quality",
-      "level": 29.729661427694253,
+      "level": 29.397161427694254,
       "levelConfiguration": "gpt-6-luna-xhigh",
-      "levelSd": 1.9174079704014264,
+      "levelSd": 1.8824496690664907,
       "rule": "lower-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
     },
     {
       "id": "bar:upper-quartile-quality",
-      "level": 60.87087818700872,
+      "level": 60.63573929811982,
       "levelConfiguration": "gpt-6.2-sol-high",
-      "levelSd": 2.0589183785817804,
+      "levelSd": 2.0461600685263597,
       "rule": "upper-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
     }
   ],
   "anchorPolicy": {
     "policyId": "complete-evidence-panel",
-    "version": 11,
+    "version": 12,
     "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
     "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions are scored on these anchors and flagged, and are outside the Plan clip gate; a configuration without an eligible route has no Plan row (O224)",
     "minimumReferences": 2,
@@ -143,7 +139,6 @@
       "gpt-6-luna-high",
       "gpt-6-luna-medium",
       "gpt-6-luna-xhigh",
-      "gpt-6.1-sol-medium",
       "gpt-6.1-terra-high",
       "gpt-6.1-terra-medium",
       "gpt-6.1-terra-xhigh",
@@ -156,17 +151,17 @@
     "bars": [
       {
         "id": "bar:median-quality",
-        "level": 48.82195266178496,
+        "level": 48.490841550673856,
         "levelConfiguration": "gpt-6.2-sol-low"
       },
       {
         "id": "bar:lower-quartile-quality",
-        "level": 29.729661427694253,
+        "level": 29.397161427694254,
         "levelConfiguration": "gpt-6-luna-xhigh"
       },
       {
         "id": "bar:upper-quartile-quality",
-        "level": 60.87087818700872,
+        "level": 60.63573929811982,
         "levelConfiguration": "gpt-6.2-sol-high"
       }
     ]
