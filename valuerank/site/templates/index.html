@@ -5,7 +5,7 @@
 {%- from "partials/table.html" import head_cells, home_row -%}
 {%- from "partials/chart.html" import chart -%}
 {%- from "partials/badge.html" import legend -%}
-{%- from "partials/fmt.html" import num -%}
+{%- from "partials/fmt.html" import num, usd -%}
 {%- set cols = [{"key":"rank","label":"Rank"},{"key":"name","label":"Model"},{"key":"overall","label":"Value"},{"key":"quality","label":"Quality"},{"key":"cost","label":"Cost"},{"key":"grade","label":"Evidence"}] -%}
 {% block content %}
 <section class="hero home-hero" aria-labelledby="page-title">
@@ -20,6 +20,7 @@
     {%- for t in page.tracks %}
     <div class="stat"><dt>{{ t.short }}</dt><dd><span class="stat-num">{{ t.ranked }}</span> ranked on {{ t.leaves }} benchmarks</dd></div>
     {%- endfor %}
+    <div class="stat"><dt>{{ page.bugHunt.short }}</dt><dd><span class="stat-num">{{ page.bugHunt.liveRows }}</span> board rows ranked on bugs fixed</dd></div>
     <div class="stat"><dt>Cost bases</dt><dd><span class="stat-num">2</span> subscription plan and API</dd></div>
   </dl>
 </section>
@@ -29,11 +30,11 @@
 <section class="block leaderboard" aria-labelledby="table-title">
   <div class="block-head">
     <h2 id="table-title" class="section-title">Leaderboard</h2>
-    <div class="leaderboard-controls">
+    <div class="leaderboard-controls" data-value-only>
       {{ basis_toggle(site) }}
     </div>
   </div>
-  <p class="note basis-note">
+  <p class="note basis-note" data-value-only>
     <span data-basis-only="plan">{{ site.basis.plan.description }}</span>
     <span data-basis-only="api">{{ site.basis.api.description }}</span>
   </p>
@@ -41,6 +42,7 @@
     {%- for t in page.tracks %}
     <button type="button" role="tab" id="track-tab-{{ t.key }}" aria-controls="track-panel-{{ t.key }}" data-track-tab="{{ t.key }}" aria-selected="{{ 'true' if t.default else 'false' }}"{% if not t.default %} tabindex="-1"{% endif %}>{{ t.short }} <span class="tab-count">{{ t.ranked }}</span></button>
     {%- endfor %}
+    <button type="button" role="tab" id="track-tab-bughunt" aria-controls="track-panel-bughunt" data-track-tab="bughunt" aria-selected="false" tabindex="-1">{{ page.bugHunt.short }} <span class="tab-count">{{ page.bugHunt.liveRows }}</span></button>
   </div>
   {%- for t in page.tracks %}
   <div class="track-panel" role="tabpanel" id="track-panel-{{ t.key }}" aria-labelledby="track-tab-{{ t.key }}" data-track-panel="{{ t.key }}">
@@ -59,14 +61,47 @@
     <p class="track-more"><a class="btn btn-ghost" href="{{ t.href }}">All {{ t.ranked }} in the {{ t.label }}: filter, compare and export</a></p>
   </div>
   {%- endfor %}
-  <details class="panel slider-panel">
+  {%- set bh = page.bugHunt %}
+  {#- The Bug Hunt ranking ranks the board itself: no value score, basis or cost weight, so its tab hides those controls. #}
+  <div class="track-panel" role="tabpanel" id="track-panel-bughunt" aria-labelledby="track-tab-bughunt" data-track-panel="bughunt" hidden>
+    <p class="track-lead"><strong>{{ bh.label }}.</strong> {{ bh.lead }} Board updated {{ bh.boardUpdated }}, read {{ bh.readAt[:10] }} from <a href="{{ bh.source.url }}" rel="noopener">{{ bh.source.publisher }}</a>.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="{{ bh.label }}, top {{ bh.rows | length }}; scrolls sideways on small screens">
+      <table class="data-table table-cards home-table bughunt-table">
+        <caption class="sr-only">{{ bh.label }}: the configurations that fixed the most bugs, planted plus unplanted</caption>
+        <thead><tr><th scope="col" class="num" data-col="rank">Rank</th><th scope="col" data-col="name">Configuration</th><th scope="col" data-col="harness">Harness</th><th scope="col" class="num" data-col="planted">Planted</th><th scope="col" class="num" data-col="unplanted">Unplanted</th><th scope="col" class="num" data-col="total">Total</th><th scope="col" class="num" data-col="runCost">Cost per run</th></tr></thead>
+        <tbody>
+          {%- for r in bh.rows %}
+          <tr>
+            <td data-col="rank" data-label="Rank" class="num">{{ r.rank }}</td>
+            <th scope="row" data-col="name" data-label="Configuration" class="cell-model"><span class="model-id"><span class="model-name">{{ r.id }}</span><span class="model-dev">{{ r.vendor }}{% if r.frontier %} &middot; on the cost frontier{% endif %}</span></span></th>
+            <td data-col="harness" data-label="Harness">{{ r.harness }}</td>
+            <td data-col="planted" data-label="Planted" class="num">{{ num(r.planted) }}</td>
+            <td data-col="unplanted" data-label="Unplanted" class="num">{{ num(r.unplanted) }}</td>
+            <td data-col="total" data-label="Total" class="num"><strong>{{ num(r.total) }}</strong></td>
+            <td data-col="runCost" data-label="Cost per run" class="num" title="{{ bh.costKindLabels[r.costKind] }}">{% if (r.costUsd or 0) > 0 %}{{ usd(r.costUsd, 2) }}{% else %}<span class="na">{{ bh.costKindLabels[r.costKind] }}</span>{% endif %}</td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="chart-card">
+      <div class="chart-panel" tabindex="0">
+        <div class="chart" data-chart="bughunt" data-chart-summary-target="bughunt-summary" role="img" aria-label="Scatter chart of bugs fixed, planted plus unplanted, against cost per run for each live Bug Hunt Bench row">
+          <p class="chart-state" data-chart-state>Loading chart…</p>
+        </div>
+        <p class="chart-summary" id="bughunt-summary" data-chart-summary>Scatter chart of bugs fixed against cost per run. A text summary appears here when the chart loads.</p>
+      </div>
+    </div>
+    <p class="track-more"><a class="btn btn-ghost" href="{{ bh.href }}">All {{ bh.liveRows }} in the {{ bh.label }}, with planted ranks and the frontier</a></p>
+  </div>
+  <details class="panel slider-panel" data-value-only>
     <summary>Adjust how much cost matters</summary>
     <div class="panel-body">{{ cost_slider(site) }}</div>
   </details>
-  <p class="note">Rank, value and cost follow the selected basis. Values are comparable within a ranking, not across rankings: each has its own benchmarks and anchors. On the plan basis, a model with no admitted subscription route is not ranked and shows no plan cost (owner decision O224).</p>
+  <p class="note" data-value-only>Rank, value and cost follow the selected basis. Values are comparable within a ranking, not across rankings: each has its own benchmarks and anchors. On the plan basis, a model with no admitted subscription route is not ranked and shows no plan cost (owner decision O224).</p>
 </section>
 
-<section class="block" aria-labelledby="chart-title">
+<section class="block" aria-labelledby="chart-title" data-value-only>
   <h2 id="chart-title" class="section-title">Quality against cost</h2>
   <p class="muted">For the ranking selected in the leaderboard tabs. Models on the frontier give the most quality for their cost; nothing else is both cheaper and better.</p>
   {{ chart([["pareto", "Pareto frontier", "Scatter chart of quality score against cost for each ranked model, with the Pareto frontier highlighted"]]) }}
@@ -91,4 +126,5 @@
 {% block data %}<script type="application/json" id="rankings-data">{{ page.rankingsJson | tojson }}</script>
 {%- for t in page.tracks if t.json %}
 <script type="application/json" data-track-data="{{ t.key }}">{{ t.json | tojson }}</script>
-{%- endfor %}{% endblock %}
+{%- endfor %}
+<script type="application/json" id="bughunt-data">{{ page.bugHunt.json | tojson }}</script>{% endblock %}

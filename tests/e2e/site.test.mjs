@@ -26,7 +26,7 @@ async function open(path, options) {
 
 const PAGES = [
   '/', '/rankings/', '/models/', '/plans/', '/benchmarks/', '/benchmarks/terminal-bench-4/', '/methodology/', '/changelog/', '/data/',
-  '/models/gpt-6-1-sol/', '/models/gemini-4-carbon/',
+  '/models/gpt-6-1-sol/', '/models/gemini-4-carbon/', '/rankings/bug-hunt/',
 ];
 
 function query(page) {
@@ -100,7 +100,7 @@ function notesMatchRows(page, body, list) {
 describe('evidence footnotes', () => {
   test('the answer page shows each ranking as a tab, with an Evidence badge column and no footnotes (O226)', async () => {
     const { page, context, errors } = await open('/');
-    assert.equal(await page.locator('[data-track-tab]').count(), 3);
+    assert.equal(await page.locator('[data-track-tab]').count(), 4);
     assert.equal(await page.locator('#track-tab-common').getAttribute('aria-selected'), 'true');
     assert.equal(await page.locator('#answer-table thead th', { hasText: 'Evidence' }).count(), 1);
     assert.equal(await page.locator('#answer-table tbody tr').count(), 10); // O226: the ValueRank ranking's top 10
@@ -114,6 +114,29 @@ describe('evidence footnotes', () => {
     assert.equal(await page.locator('#track-panel-max tbody tr').count(), 8);
     await page.locator('#track-tab-max').press('ArrowRight');
     assert.equal(await page.locator('#track-tab-aicd').getAttribute('aria-selected'), 'true');
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  test('the Bug Hunt tab shows the rescored board, hides the value controls and links to its page', async () => {
+    const { page, context, errors } = await open('/');
+    assert.equal(await page.locator('#track-panel-bughunt').isVisible(), false);
+    await page.locator('#track-tab-aicd').click();
+    await page.locator('#track-tab-aicd').press('ArrowRight');
+    assert.equal(await page.locator('#track-tab-bughunt').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#track-panel-bughunt').isVisible(), true);
+    assert.equal(await page.locator('#track-panel-bughunt tbody tr').count(), 10);
+    assert.equal(await page.locator('#track-panel-bughunt [data-chart="bughunt"]').count(), 1);
+    assert.equal(await page.locator('#basis-toggle').isVisible(), false);
+    assert.equal(await page.locator('section[aria-labelledby="chart-title"]').isVisible(), false);
+    await page.locator('#track-tab-common').click();
+    assert.equal(await page.locator('#basis-toggle').isVisible(), true);
+    assert.equal(await page.locator('section[aria-labelledby="chart-title"]').isVisible(), true);
+    await page.locator('#track-tab-bughunt').click();
+    await page.locator('#track-panel-bughunt a[href="/rankings/bug-hunt/"]').click();
+    await page.waitForURL(/\/rankings\/bug-hunt\/$/);
+    assert.equal(await page.locator('h1').innerText(), 'Bug Hunt ranking');
+    assert.ok(await page.locator('#all-rows tbody tr').count() > 100);
     assert.deepEqual(errors, []);
     await context.close();
   });
@@ -247,6 +270,8 @@ describe('site chrome', () => {
     await page.goto(server.baseUrl + '/coding-agents/', { waitUntil: 'load' });
     await page.waitForURL(/\/archive\/coding-agents-v0\.3\/$/);
     assert.equal(await page.locator('.archive-banner').count(), 1);
+    await page.goto(server.baseUrl + '/bughunt/', { waitUntil: 'load' });
+    await page.waitForURL(/\/rankings\/bug-hunt\/$/);
     await context.close();
   });
 

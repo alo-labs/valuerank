@@ -442,7 +442,13 @@ export function initIndex(win) {
 
   const toggle = initBasisToggle($('basis-toggle'), state.basis, (basis) => update({ basis }));
   $('cost-weight').addEventListener('input', () => update({ w: Number($('cost-weight').value) }));
+  // A tab without a ranking body (the Bug Hunt ranking) ranks a benchmark board: the basis, the cost weight and the value
+  // chart do not apply to it, so they hide while it is selected and the last value ranking stays the chart's.
+  const valueOnly = [...doc.querySelectorAll('[data-value-only]')];
   initTrackTabs(doc, (key) => {
+    const ranked = tracks.some((track) => track.key === key);
+    valueOnly.forEach((el) => { el.hidden = !ranked; });
+    if (!ranked) return;
     active = key;
     render();
   });

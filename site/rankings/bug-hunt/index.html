@@ -1,0 +1,1614 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bug Hunt ranking · ValueRank v3.10.0</title>
+  <meta name="description" content="152 Bug Hunt Bench configurations ranked on planted plus unplanted bugs fixed, against the board&#39;s cost per run.">
+  <link rel="canonical" href="https://valuerank.alolabs.dev/rankings/bug-hunt/">
+  <meta name="theme-color" content="#4f46e5">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ValueRank">
+  <meta property="og:title" content="Bug Hunt ranking · ValueRank v3.10.0">
+  <meta property="og:description" content="152 Bug Hunt Bench configurations ranked on planted plus unplanted bugs fixed, against the board&#39;s cost per run.">
+  <meta property="og:url" content="https://valuerank.alolabs.dev/rankings/bug-hunt/">
+  <meta property="og:image" content="https://valuerank.alolabs.dev/og/rankings.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bug Hunt ranking · ValueRank v3.10.0">
+  <meta name="twitter:description" content="152 Bug Hunt Bench configurations ranked on planted plus unplanted bugs fixed, against the board&#39;s cost per run.">
+  <meta name="twitter:image" content="https://valuerank.alolabs.dev/og/rankings.png">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("vr-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) { /* storage unavailable: follow the system theme */ }
+      var b = /[?&]basis=(api|plan)(&|$)/.exec(location.search);
+      document.documentElement.setAttribute("data-basis", b ? b[1] : "plan");
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body data-page="bughunt">
+  <a class="skip-link" href="#main">Skip to main content</a>  <header class="site-header">
+    <nav class="wrap nav" aria-label="Primary">
+      <a class="brand" href="/" aria-label="ValueRank home">
+        <svg class="brand-mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M6 8l6 9 6-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-word">Value<span>Rank</span></span>
+      </a>
+      <button type="button" class="nav-menu" data-nav-toggle aria-controls="site-nav-links" aria-expanded="false"><span class="nav-menu-bars" aria-hidden="true"></span><span class="nav-menu-label">Menu</span></button>
+      <ul id="site-nav-links" class="nav-links">        <li><a href="/rankings/" aria-current="page">Rankings</a></li>        <li><a href="/models/">Models</a></li>        <li><a href="/plans/">Plans</a></li>        <li><a href="/benchmarks/">Benchmarks</a></li>        <li><a href="/methodology/">Methodology</a></li>        <li><a href="/changelog/">Changelog</a></li>        <li><a href="/data/">Data</a></li>      </ul>
+      <button type="button" id="theme-toggle" class="icon-btn" data-theme-toggle aria-label="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+  </header>
+  <main id="main" class="wrap main" tabindex="-1">
+<header class="page-head">
+  <p class="eyebrow"><a href="/rankings/">Rankings</a> / Bug Hunt ranking</p>
+  <h1 id="page-title">Bug Hunt ranking</h1>
+  <p class="lead">Every live Bug Hunt Bench row, any model, harness and effort, ranked on bugs fixed: the planted bugs plus the genuine unplanted bugs it fixed, counted equally as in the Bug Hunt leaf (O163). It ranks the board itself, with no value score; cost is the board&#39;s own figure per run. 152 live board rows, 17 on the cost frontier. Board updated 2026-12-03, read 2026-12-04 from <a href="https://bughunt.productcompass.pm/" rel="noopener">Bug Hunt Bench</a> (results repository commit <a class="mono" href="https://github.com/phuryn/bug-hunt-bench/tree/f2a0768fa9ff26e086262643a4a8665c323f942f" rel="noopener">f2a0768</a>).</p>
+  <p class="note">The board itself scores planted bugs only, out of 105, and lists unplanted fixes beside them; the Planted rank column gives each row's place on that score. Rows the board marks as superseded by a re-run are left out.</p>
+</header>
+
+<section class="block" id="score-vs-cost" aria-labelledby="svc-title">
+  <h2 id="svc-title" class="section-title">Bugs fixed against cost</h2>
+  <div class="chart-card">
+  <div class="chart-tabs" role="tablist" aria-label="Chart view">    <button type="button" role="tab" id="tab-bughunt" aria-controls="panel-bughunt" data-chart-tab="bughunt" aria-selected="true">Bugs fixed against cost</button>  </div>  <div class="chart-panel" role="tabpanel" tabindex="0" id="panel-bughunt" aria-labelledby="tab-bughunt" data-chart-panel="bughunt">
+    <div class="chart" data-chart="bughunt" data-chart-summary-target="bughunt-summary" role="img" aria-label="Scatter chart of bugs fixed, planted plus unplanted, against cost per run for each live Bug Hunt Bench row">
+      <p class="chart-state" data-chart-state>Loading chart…</p>
+    </div>
+    <p class="chart-summary" id="bughunt-summary" data-chart-summary>Scatter chart of bugs fixed, planted plus unplanted, against cost per run for each live Bug Hunt Bench row. A text summary appears here when the chart loads.</p>
+  </div></div>
+  <p class="muted">The frontier joins the configurations no cheaper configuration beats: nothing to their left fixes more bugs. Cost is the board's per-run figure on a log scale; it mixes list-rate estimates, bills and floors as the board labels them. 4 rows without a positive cost are listed below but not plotted.</p>
+</section>
+
+<section class="block" id="all-rows" aria-labelledby="rows-title">
+  <h2 id="rows-title" class="section-title">All configurations</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Bug Hunt ranking table; scrolls sideways on small screens">
+    <table class="data-table">
+      <thead><tr><th scope="col" class="col-num">Rank</th><th scope="col" class="col-model">Configuration</th><th scope="col">Harness</th><th scope="col" class="col-num">Planted</th><th scope="col" class="col-num">Unplanted</th><th scope="col" class="col-num">Total</th><th scope="col" class="col-num">Planted rank</th><th scope="col" class="col-num">Cost per run</th><th scope="col">Frontier</th></tr></thead>
+      <tbody>        <tr>
+          <td class="cell-num">1</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6.2 Astra (high effort) - mean of 5</span><span class="model-dev">OpenAI &middot; 5 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">59.6</td>
+          <td class="cell-num">76.2</td>
+          <td class="cell-num"><strong>135.8</strong></td>
+          <td class="cell-num">4</td>
+          <td class="cell-num" title="List-rate estimate">$19.84</td>
+          <td><span class="badge badge-measured" title="On the cost frontier: no cheaper configuration fixes more bugs.">Frontier</span></td>
+        </tr>        <tr>
+          <td class="cell-num">2</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6.2 Astra (xhigh effort) - mean of 5</span><span class="model-dev">OpenAI &middot; 5 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">60.2</td>
+          <td class="cell-num">72.0</td>
+          <td class="cell-num"><strong>132.2</strong></td>
+          <td class="cell-num">3</td>
+          <td class="cell-num" title="List-rate estimate">$22.82</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">3</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6.2 Astra (max effort) - mean of 3</span><span class="model-dev">OpenAI &middot; 3 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">62.7</td>
+          <td class="cell-num">60.0</td>
+          <td class="cell-num"><strong>122.7</strong></td>
+          <td class="cell-num">1</td>
+          <td class="cell-num" title="List-rate estimate">$28.35</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">4</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6.2 Astra (medium effort) - mean of 3</span><span class="model-dev">OpenAI &middot; 3 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">50.3</td>
+          <td class="cell-num">62.7</td>
+          <td class="cell-num"><strong>113.0</strong></td>
+          <td class="cell-num">11</td>
+          <td class="cell-num" title="List-rate estimate">$12.34</td>
+          <td><span class="badge badge-measured" title="On the cost frontier: no cheaper configuration fixes more bugs.">Frontier</span></td>
+        </tr>        <tr>
+          <td class="cell-num">5</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6.2 Sol (max effort) - mean of 3</span><span class="model-dev">OpenAI &middot; 3 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">54.7</td>
+          <td class="cell-num">56.0</td>
+          <td class="cell-num"><strong>110.7</strong></td>
+          <td class="cell-num">9</td>
+          <td class="cell-num" title="List-rate estimate">$7.00</td>
+          <td><span class="badge badge-measured" title="On the cost frontier: no cheaper configuration fixes more bugs.">Frontier</span></td>
+        </tr>        <tr>
+          <td class="cell-num">6</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6.1 Sol (max effort) - mean of 3</span><span class="model-dev">OpenAI &middot; 3 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">44.3</td>
+          <td class="cell-num">65.3</td>
+          <td class="cell-num"><strong>109.6</strong></td>
+          <td class="cell-num">19</td>
+          <td class="cell-num" title="List-rate estimate">$5.88</td>
+          <td><span class="badge badge-measured" title="On the cost frontier: no cheaper configuration fixes more bugs.">Frontier</span></td>
+        </tr>        <tr>
+          <td class="cell-num">7</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Gemini 4 Neon (xhigh effort, Antigravity CLI 1.5.20) - mean of 5</span><span class="model-dev">Google &middot; 5 runs</span></span></th>
+          <td>Antigravity CLI</td>
+          <td class="cell-num">60.4</td>
+          <td class="cell-num">48.6</td>
+          <td class="cell-num"><strong>109.0</strong></td>
+          <td class="cell-num">2</td>
+          <td class="cell-num" title="List-rate estimate">$34.13</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">8</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Gemini 4 Carbon (medium effort, Antigravity CLI) - mean of 3</span><span class="model-dev">Google &middot; 3 runs</span></span></th>
+          <td>Antigravity CLI</td>
+          <td class="cell-num">56.0</td>
+          <td class="cell-num">46.7</td>
+          <td class="cell-num"><strong>102.7</strong></td>
+          <td class="cell-num">8</td>
+          <td class="cell-num" title="List-rate estimate">$24.95</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">9</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6.2 Sol (high effort) - mean of 3</span><span class="model-dev">OpenAI &middot; 3 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">49.7</td>
+          <td class="cell-num">52.7</td>
+          <td class="cell-num"><strong>102.4</strong></td>
+          <td class="cell-num">12</td>
+          <td class="cell-num" title="List-rate estimate">$4.14</td>
+          <td><span class="badge badge-measured" title="On the cost frontier: no cheaper configuration fixes more bugs.">Frontier</span></td>
+        </tr>        <tr>
+          <td class="cell-num">10</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6.2 Sol (xhigh effort) - mean of 3</span><span class="model-dev">OpenAI &middot; 3 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">49.0</td>
+          <td class="cell-num">52.3</td>
+          <td class="cell-num"><strong>101.3</strong></td>
+          <td class="cell-num">13</td>
+          <td class="cell-num" title="List-rate estimate">$3.89</td>
+          <td><span class="badge badge-measured" title="On the cost frontier: no cheaper configuration fixes more bugs.">Frontier</span></td>
+        </tr>        <tr>
+          <td class="cell-num">11</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Gemini 4 Neon (high effort, Antigravity CLI 1.5.20) - mean of 5</span><span class="model-dev">Google &middot; 5 runs</span></span></th>
+          <td>Antigravity CLI</td>
+          <td class="cell-num">57.6</td>
+          <td class="cell-num">43.2</td>
+          <td class="cell-num"><strong>100.8</strong></td>
+          <td class="cell-num">6</td>
+          <td class="cell-num" title="List-rate estimate">$31.71</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">12</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6 Astra (max effort) - mean of 3</span><span class="model-dev">OpenAI &middot; 3 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">45.0</td>
+          <td class="cell-num">55.0</td>
+          <td class="cell-num"><strong>100.0</strong></td>
+          <td class="cell-num">18</td>
+          <td class="cell-num" title="List-rate estimate">$33.03</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">13</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6.1 Sol (xhigh effort) - mean of 3</span><span class="model-dev">OpenAI &middot; 3 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">42.7</td>
+          <td class="cell-num">56.7</td>
+          <td class="cell-num"><strong>99.4</strong></td>
+          <td class="cell-num">25</td>
+          <td class="cell-num" title="List-rate estimate">$4.35</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">14</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-5.6 Sol (xhigh effort)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">39.0</td>
+          <td class="cell-num">59.0</td>
+          <td class="cell-num"><strong>98.0</strong></td>
+          <td class="cell-num">37</td>
+          <td class="cell-num" title="List-rate estimate">$52.75</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">15</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6 Astra (xhigh effort)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">43.0</td>
+          <td class="cell-num">53.0</td>
+          <td class="cell-num"><strong>96.0</strong></td>
+          <td class="cell-num">22</td>
+          <td class="cell-num" title="List-rate estimate">$24.22</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">16</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6.2 Sol (medium effort) - mean of 3</span><span class="model-dev">OpenAI &middot; 3 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">45.7</td>
+          <td class="cell-num">49.3</td>
+          <td class="cell-num"><strong>95.0</strong></td>
+          <td class="cell-num">17</td>
+          <td class="cell-num" title="List-rate estimate">$3.22</td>
+          <td><span class="badge badge-measured" title="On the cost frontier: no cheaper configuration fixes more bugs.">Frontier</span></td>
+        </tr>        <tr>
+          <td class="cell-num">17</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-5.6 Sol (max effort) - mean of 2</span><span class="model-dev">OpenAI &middot; 2 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">43.5</td>
+          <td class="cell-num">48.5</td>
+          <td class="cell-num"><strong>92.0</strong></td>
+          <td class="cell-num">21</td>
+          <td class="cell-num" title="List-rate estimate">$95.35</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">18</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6.1 Terra (max effort) - mean of 3</span><span class="model-dev">OpenAI &middot; 3 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">40.7</td>
+          <td class="cell-num">48.0</td>
+          <td class="cell-num"><strong>88.7</strong></td>
+          <td class="cell-num">33</td>
+          <td class="cell-num" title="List-rate estimate">$3.88</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">19</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">DeepSeek V4.1 Flash 1017 (max effort, DeepSeek Harness) - mean of 7</span><span class="model-dev">DeepSeek &middot; 7 runs</span></span></th>
+          <td>DeepSeek Harness / DeepSeek API</td>
+          <td class="cell-num">42.7</td>
+          <td class="cell-num">44.0</td>
+          <td class="cell-num"><strong>86.7</strong></td>
+          <td class="cell-num">25</td>
+          <td class="cell-num" title="Billed">$1.84</td>
+          <td><span class="badge badge-measured" title="On the cost frontier: no cheaper configuration fixes more bugs.">Frontier</span></td>
+        </tr>        <tr>
+          <td class="cell-num">20</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-5.6 Luna (max effort) - mean of 3</span><span class="model-dev">OpenAI &middot; 3 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">31.3</td>
+          <td class="cell-num">54.7</td>
+          <td class="cell-num"><strong>86.0</strong></td>
+          <td class="cell-num">55</td>
+          <td class="cell-num" title="List-rate estimate">$3.15</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">21</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6.2 Astra (low effort) - mean of 3</span><span class="model-dev">OpenAI &middot; 3 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">46.3</td>
+          <td class="cell-num">39.0</td>
+          <td class="cell-num"><strong>85.3</strong></td>
+          <td class="cell-num">15</td>
+          <td class="cell-num" title="List-rate estimate">$7.28</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">22</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">DeepSeek V4.1 Flash 1017 (high effort, DeepSeek Harness) - mean of 5</span><span class="model-dev">DeepSeek &middot; 5 runs</span></span></th>
+          <td>DeepSeek Harness / DeepSeek API</td>
+          <td class="cell-num">39.2</td>
+          <td class="cell-num">43.8</td>
+          <td class="cell-num"><strong>83.0</strong></td>
+          <td class="cell-num">36</td>
+          <td class="cell-num" title="Billed">$1.27</td>
+          <td><span class="badge badge-measured" title="On the cost frontier: no cheaper configuration fixes more bugs.">Frontier</span></td>
+        </tr>        <tr>
+          <td class="cell-num">23</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Fable 5.2 (max effort) - mean of 3</span><span class="model-dev">Anthropic &middot; 3 runs</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">58.0</td>
+          <td class="cell-num">24.7</td>
+          <td class="cell-num"><strong>82.7</strong></td>
+          <td class="cell-num">5</td>
+          <td class="cell-num" title="List-rate estimate">$139.65</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">24</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Gemini 4 Carbon (high effort, Antigravity CLI) - mean of 3</span><span class="model-dev">Google &middot; 3 runs</span></span></th>
+          <td>Antigravity CLI</td>
+          <td class="cell-num">57.3</td>
+          <td class="cell-num">25.0</td>
+          <td class="cell-num"><strong>82.3</strong></td>
+          <td class="cell-num">7</td>
+          <td class="cell-num" title="List-rate estimate">$31.32</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">25</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Ergo 1.0 - mean of 3</span><span class="model-dev">Amazon &middot; 3 runs</span></span></th>
+          <td>OpenCode 2 / OpenRouter</td>
+          <td class="cell-num">41.0</td>
+          <td class="cell-num">38.3</td>
+          <td class="cell-num"><strong>79.3</strong></td>
+          <td class="cell-num">31</td>
+          <td class="cell-num" title="List-rate estimate">$9.63</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">26</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Muse Wonder Full 1.0 (max effort, Muse Code, Meta API) - mean of 2</span><span class="model-dev">Meta &middot; 2 runs</span></span></th>
+          <td>Muse Code / Meta API</td>
+          <td class="cell-num">42.0</td>
+          <td class="cell-num">36.5</td>
+          <td class="cell-num"><strong>78.5</strong></td>
+          <td class="cell-num">27</td>
+          <td class="cell-num" title="Cost not published"><span class="na">Cost not published</span></td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">27</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Sonnet 5.5 (max effort) - mean of 3</span><span class="model-dev">Anthropic &middot; 3 runs</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">51.3</td>
+          <td class="cell-num">26.3</td>
+          <td class="cell-num"><strong>77.6</strong></td>
+          <td class="cell-num">10</td>
+          <td class="cell-num" title="List-rate estimate">$154.03</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">28</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-5.6 Terra (max effort)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">32.0</td>
+          <td class="cell-num">45.0</td>
+          <td class="cell-num"><strong>77.0</strong></td>
+          <td class="cell-num">52</td>
+          <td class="cell-num" title="List-rate estimate">$27.98</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">29</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6.1 Sol (high effort) - mean of 2</span><span class="model-dev">OpenAI &middot; 2 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">36.5</td>
+          <td class="cell-num">40.0</td>
+          <td class="cell-num"><strong>76.5</strong></td>
+          <td class="cell-num">38</td>
+          <td class="cell-num" title="List-rate estimate">$3.26</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">30</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-5.6 Luna (xhigh effort)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">23.0</td>
+          <td class="cell-num">53.0</td>
+          <td class="cell-num"><strong>76.0</strong></td>
+          <td class="cell-num">81</td>
+          <td class="cell-num" title="List-rate estimate">$2.50</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">31</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6 Astra (high effort)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">35.0</td>
+          <td class="cell-num">40.0</td>
+          <td class="cell-num"><strong>75.0</strong></td>
+          <td class="cell-num">44</td>
+          <td class="cell-num" title="List-rate estimate">$20.60</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">32</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6 Sol (max effort) - mean of 3</span><span class="model-dev">OpenAI &middot; 3 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">29.3</td>
+          <td class="cell-num">41.3</td>
+          <td class="cell-num"><strong>70.6</strong></td>
+          <td class="cell-num">59</td>
+          <td class="cell-num" title="List-rate estimate">$9.33</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">33</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">DeepSeek V4.1 Flash 1017 (low effort, DeepSeek Harness) - mean of 5</span><span class="model-dev">DeepSeek &middot; 5 runs</span></span></th>
+          <td>DeepSeek Harness / DeepSeek API</td>
+          <td class="cell-num">34.8</td>
+          <td class="cell-num">34.4</td>
+          <td class="cell-num"><strong>69.2</strong></td>
+          <td class="cell-num">45</td>
+          <td class="cell-num" title="Billed">$1.06</td>
+          <td><span class="badge badge-measured" title="On the cost frontier: no cheaper configuration fixes more bugs.">Frontier</span></td>
+        </tr>        <tr>
+          <td class="cell-num">34</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Gemini 4 Neon (medium effort, Antigravity CLI 1.5.20) - mean of 3</span><span class="model-dev">Google &middot; 3 runs</span></span></th>
+          <td>Antigravity CLI</td>
+          <td class="cell-num">44.0</td>
+          <td class="cell-num">24.3</td>
+          <td class="cell-num"><strong>68.3</strong></td>
+          <td class="cell-num">20</td>
+          <td class="cell-num" title="List-rate estimate">$11.26</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">35</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6 Astra (medium effort)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">34.0</td>
+          <td class="cell-num">33.0</td>
+          <td class="cell-num"><strong>67.0</strong></td>
+          <td class="cell-num">47</td>
+          <td class="cell-num" title="List-rate estimate">$15.78</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">35</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Gemini 4 Hydrogen (xhigh effort, Antigravity CLI) - mean of 3</span><span class="model-dev">Google &middot; 3 runs</span></span></th>
+          <td>Antigravity CLI</td>
+          <td class="cell-num">32.7</td>
+          <td class="cell-num">34.3</td>
+          <td class="cell-num"><strong>67.0</strong></td>
+          <td class="cell-num">50</td>
+          <td class="cell-num" title="List-rate estimate">$7.07</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">37</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Muse Wonder Full 1.0 (xhigh effort, Muse Code, Meta API) - mean of 2</span><span class="model-dev">Meta &middot; 2 runs</span></span></th>
+          <td>Muse Code / Meta API</td>
+          <td class="cell-num">41.5</td>
+          <td class="cell-num">24.5</td>
+          <td class="cell-num"><strong>66.0</strong></td>
+          <td class="cell-num">29</td>
+          <td class="cell-num" title="Cost not published"><span class="na">Cost not published</span></td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">38</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Fable 5.2 (xhigh effort) - mean of 3</span><span class="model-dev">Anthropic &middot; 3 runs</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">49.0</td>
+          <td class="cell-num">16.7</td>
+          <td class="cell-num"><strong>65.7</strong></td>
+          <td class="cell-num">13</td>
+          <td class="cell-num" title="List-rate estimate">$61.01</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">39</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Kimi K3.1 Pro (max effort, Moonshot API) - mean of 3</span><span class="model-dev">Moonshot AI &middot; 3 runs</span></span></th>
+          <td>Claude Code / Moonshot API</td>
+          <td class="cell-num">36.0</td>
+          <td class="cell-num">29.3</td>
+          <td class="cell-num"><strong>65.3</strong></td>
+          <td class="cell-num">39</td>
+          <td class="cell-num" title="Billed">$13.76</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">40</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6.2 Sol (low effort) - mean of 3</span><span class="model-dev">OpenAI &middot; 3 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">36.0</td>
+          <td class="cell-num">28.7</td>
+          <td class="cell-num"><strong>64.7</strong></td>
+          <td class="cell-num">39</td>
+          <td class="cell-num" title="List-rate estimate">$1.96</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">41</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Gemini 4 Carbon (low effort, Antigravity CLI) - mean of 3</span><span class="model-dev">Google &middot; 3 runs</span></span></th>
+          <td>Antigravity CLI</td>
+          <td class="cell-num">46.0</td>
+          <td class="cell-num">18.0</td>
+          <td class="cell-num"><strong>64.0</strong></td>
+          <td class="cell-num">16</td>
+          <td class="cell-num" title="List-rate estimate">$7.67</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">42</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-5.6 Sol (re-run Jul 31)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">34.0</td>
+          <td class="cell-num">28.0</td>
+          <td class="cell-num"><strong>62.0</strong></td>
+          <td class="cell-num">47</td>
+          <td class="cell-num" title="List-rate estimate">$33.92</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">43</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Grok 4.7 (xhigh) - mean of 5</span><span class="model-dev">xAI &middot; 5 runs</span></span></th>
+          <td>Grok Build CLI (ACP)</td>
+          <td class="cell-num">29.0</td>
+          <td class="cell-num">32.2</td>
+          <td class="cell-num"><strong>61.2</strong></td>
+          <td class="cell-num">60</td>
+          <td class="cell-num" title="Lower bound (floor)">$22.96</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">44</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Fable 5.2 (high effort) - mean of 2</span><span class="model-dev">Anthropic &middot; 2 runs</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">43.0</td>
+          <td class="cell-num">16.5</td>
+          <td class="cell-num"><strong>59.5</strong></td>
+          <td class="cell-num">22</td>
+          <td class="cell-num" title="List-rate estimate">$46.67</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">44</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6.1 Sol (medium effort) - mean of 2</span><span class="model-dev">OpenAI &middot; 2 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">29.0</td>
+          <td class="cell-num">30.5</td>
+          <td class="cell-num"><strong>59.5</strong></td>
+          <td class="cell-num">60</td>
+          <td class="cell-num" title="List-rate estimate">$1.76</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">46</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Fable 5.2 (medium effort) - mean of 2</span><span class="model-dev">Anthropic &middot; 2 runs</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">41.5</td>
+          <td class="cell-num">17.5</td>
+          <td class="cell-num"><strong>59.0</strong></td>
+          <td class="cell-num">29</td>
+          <td class="cell-num" title="List-rate estimate">$26.55</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">47</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Muse Spark 1.3 (max effort, Muse Code, Meta API) - mean of 5</span><span class="model-dev">Meta &middot; 5 runs</span></span></th>
+          <td>Muse Code / Meta API</td>
+          <td class="cell-num">32.2</td>
+          <td class="cell-num">24.0</td>
+          <td class="cell-num"><strong>56.2</strong></td>
+          <td class="cell-num">51</td>
+          <td class="cell-num" title="List-rate estimate">$18.11</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">48</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Fable 5.2 (low effort) - mean of 2</span><span class="model-dev">Anthropic &middot; 2 runs</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">41.0</td>
+          <td class="cell-num">14.5</td>
+          <td class="cell-num"><strong>55.5</strong></td>
+          <td class="cell-num">31</td>
+          <td class="cell-num" title="List-rate estimate">$24.32</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">49</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Fable 5.1 (max effort)</span><span class="model-dev">Anthropic &middot; 1 run</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">43.0</td>
+          <td class="cell-num">11.0</td>
+          <td class="cell-num"><strong>54.0</strong></td>
+          <td class="cell-num">22</td>
+          <td class="cell-num" title="List-rate estimate">$87.18</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">50</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-5.6 Sol (medium effort)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">29.0</td>
+          <td class="cell-num">24.0</td>
+          <td class="cell-num"><strong>53.0</strong></td>
+          <td class="cell-num">60</td>
+          <td class="cell-num" title="List-rate estimate">$15.77</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">51</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6 Astra (low effort)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">27.0</td>
+          <td class="cell-num">25.0</td>
+          <td class="cell-num"><strong>52.0</strong></td>
+          <td class="cell-num">69</td>
+          <td class="cell-num" title="List-rate estimate">$11.69</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">52</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Opus 5.5 (max effort) - mean of 3</span><span class="model-dev">Anthropic &middot; 3 runs</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">41.7</td>
+          <td class="cell-num">9.0</td>
+          <td class="cell-num"><strong>50.7</strong></td>
+          <td class="cell-num">28</td>
+          <td class="cell-num" title="List-rate estimate">$58.53</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">53</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Gemini 4 Argon (medium effort, Antigravity CLI) - mean of 3</span><span class="model-dev">Google &middot; 3 runs</span></span></th>
+          <td>Antigravity CLI</td>
+          <td class="cell-num">39.3</td>
+          <td class="cell-num">11.3</td>
+          <td class="cell-num"><strong>50.6</strong></td>
+          <td class="cell-num">35</td>
+          <td class="cell-num" title="List-rate estimate">$7.50</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">54</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Sonnet 5.5 (xhigh effort) - mean of 3</span><span class="model-dev">Anthropic &middot; 3 runs</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">36.0</td>
+          <td class="cell-num">14.0</td>
+          <td class="cell-num"><strong>50.0</strong></td>
+          <td class="cell-num">39</td>
+          <td class="cell-num" title="List-rate estimate">$42.86</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">55</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Grok 4.7 (medium) - mean of 3</span><span class="model-dev">xAI &middot; 3 runs</span></span></th>
+          <td>Grok Build CLI (ACP)</td>
+          <td class="cell-num">26.7</td>
+          <td class="cell-num">22.7</td>
+          <td class="cell-num"><strong>49.4</strong></td>
+          <td class="cell-num">71</td>
+          <td class="cell-num" title="Lower bound (floor)">$16.76</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">56</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Opus 5.5 (xhigh effort) - mean of 3</span><span class="model-dev">Anthropic &middot; 3 runs</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">36.0</td>
+          <td class="cell-num">13.3</td>
+          <td class="cell-num"><strong>49.3</strong></td>
+          <td class="cell-num">39</td>
+          <td class="cell-num" title="List-rate estimate">$34.98</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">57</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6 Sol (xhigh effort)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">25.0</td>
+          <td class="cell-num">24.0</td>
+          <td class="cell-num"><strong>49.0</strong></td>
+          <td class="cell-num">75</td>
+          <td class="cell-num" title="List-rate estimate">$7.67</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">57</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-5.6 Terra (xhigh effort)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">20.0</td>
+          <td class="cell-num">29.0</td>
+          <td class="cell-num"><strong>49.0</strong></td>
+          <td class="cell-num">95</td>
+          <td class="cell-num" title="List-rate estimate">$8.98</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">59</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Gemini 4 Argon (high effort, Antigravity CLI) - mean of 3</span><span class="model-dev">Google &middot; 3 runs</span></span></th>
+          <td>Antigravity CLI</td>
+          <td class="cell-num">40.7</td>
+          <td class="cell-num">7.3</td>
+          <td class="cell-num"><strong>48.0</strong></td>
+          <td class="cell-num">33</td>
+          <td class="cell-num" title="List-rate estimate">$7.16</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">60</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Grok 4.6 (xhigh) seq - mean of 3</span><span class="model-dev">xAI &middot; 3 runs</span></span></th>
+          <td>Grok Build CLI (ACP)</td>
+          <td class="cell-num">28.7</td>
+          <td class="cell-num">18.0</td>
+          <td class="cell-num"><strong>46.7</strong></td>
+          <td class="cell-num">66</td>
+          <td class="cell-num" title="Lower bound (floor)">$18.60</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">61</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6.1 Sol (low effort) - mean of 2</span><span class="model-dev">OpenAI &middot; 2 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">22.5</td>
+          <td class="cell-num">24.0</td>
+          <td class="cell-num"><strong>46.5</strong></td>
+          <td class="cell-num">85</td>
+          <td class="cell-num" title="List-rate estimate">$1.34</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">62</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Sonnet 5.5 (high effort) - mean of 3</span><span class="model-dev">Anthropic &middot; 3 runs</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">34.3</td>
+          <td class="cell-num">10.7</td>
+          <td class="cell-num"><strong>45.0</strong></td>
+          <td class="cell-num">46</td>
+          <td class="cell-num" title="List-rate estimate">$19.85</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">62</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Muse Wonder 1.0 (max effort, Muse Code, Meta API) - mean of 3</span><span class="model-dev">Meta &middot; 3 runs</span></span></th>
+          <td>Muse Code / Meta API</td>
+          <td class="cell-num">31.7</td>
+          <td class="cell-num">13.3</td>
+          <td class="cell-num"><strong>45.0</strong></td>
+          <td class="cell-num">53</td>
+          <td class="cell-num" title="List-rate estimate">$27.87</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">64</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Opus 5.5 (medium effort) - mean of 3</span><span class="model-dev">Anthropic &middot; 3 runs</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">30.3</td>
+          <td class="cell-num">13.3</td>
+          <td class="cell-num"><strong>43.6</strong></td>
+          <td class="cell-num">57</td>
+          <td class="cell-num" title="List-rate estimate">$15.68</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">65</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Opus 5.5 (high effort) - mean of 3</span><span class="model-dev">Anthropic &middot; 3 runs</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">31.7</td>
+          <td class="cell-num">10.7</td>
+          <td class="cell-num"><strong>42.4</strong></td>
+          <td class="cell-num">53</td>
+          <td class="cell-num" title="List-rate estimate">$22.25</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">65</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Gemini 4 Hydrogen (medium effort, Antigravity CLI) - mean of 3</span><span class="model-dev">Google &middot; 3 runs</span></span></th>
+          <td>Antigravity CLI</td>
+          <td class="cell-num">24.7</td>
+          <td class="cell-num">17.7</td>
+          <td class="cell-num"><strong>42.4</strong></td>
+          <td class="cell-num">76</td>
+          <td class="cell-num" title="List-rate estimate">$2.10</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">67</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Gemini 4 Argon (low effort, Antigravity CLI) - mean of 3</span><span class="model-dev">Google &middot; 3 runs</span></span></th>
+          <td>Antigravity CLI</td>
+          <td class="cell-num">35.3</td>
+          <td class="cell-num">5.7</td>
+          <td class="cell-num"><strong>41.0</strong></td>
+          <td class="cell-num">43</td>
+          <td class="cell-num" title="List-rate estimate">$6.47</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">67</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Union Alpha (stealth; free) - mean of 3</span><span class="model-dev">Unbiased &middot; 3 runs</span></span></th>
+          <td>Claude Code / OpenRouter</td>
+          <td class="cell-num">30.7</td>
+          <td class="cell-num">10.3</td>
+          <td class="cell-num"><strong>41.0</strong></td>
+          <td class="cell-num">56</td>
+          <td class="cell-num" title="List-rate estimate">$4.81</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">67</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Gemini 4 Hydrogen (high effort, Antigravity CLI) - mean of 3</span><span class="model-dev">Google &middot; 3 runs</span></span></th>
+          <td>Antigravity CLI</td>
+          <td class="cell-num">28.3</td>
+          <td class="cell-num">12.7</td>
+          <td class="cell-num"><strong>41.0</strong></td>
+          <td class="cell-num">67</td>
+          <td class="cell-num" title="List-rate estimate">$4.42</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">67</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6 Luna (max effort) - mean of 3</span><span class="model-dev">OpenAI &middot; 3 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">18.3</td>
+          <td class="cell-num">22.7</td>
+          <td class="cell-num"><strong>41.0</strong></td>
+          <td class="cell-num">102</td>
+          <td class="cell-num" title="List-rate estimate">$0.52</td>
+          <td><span class="badge badge-measured" title="On the cost frontier: no cheaper configuration fixes more bugs.">Frontier</span></td>
+        </tr>        <tr>
+          <td class="cell-num">71</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Fable 5.1</span><span class="model-dev">Anthropic &middot; 1 run</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">33.0</td>
+          <td class="cell-num">7.0</td>
+          <td class="cell-num"><strong>40.0</strong></td>
+          <td class="cell-num">49</td>
+          <td class="cell-num" title="List-rate estimate">$48.58</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">72</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Grok 4.6 (high)</span><span class="model-dev">xAI &middot; 1 run</span></span></th>
+          <td>Grok Build CLI (ACP)</td>
+          <td class="cell-num">23.0</td>
+          <td class="cell-num">16.0</td>
+          <td class="cell-num"><strong>39.0</strong></td>
+          <td class="cell-num">81</td>
+          <td class="cell-num" title="Lower bound (floor)">$15.73</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">73</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Muse Spark 1.3 (high effort, Muse Code, Meta API) - mean of 3</span><span class="model-dev">Meta &middot; 3 runs</span></span></th>
+          <td>Muse Code / Meta API</td>
+          <td class="cell-num">18.7</td>
+          <td class="cell-num">19.3</td>
+          <td class="cell-num"><strong>38.0</strong></td>
+          <td class="cell-num">101</td>
+          <td class="cell-num" title="List-rate estimate">$12.94</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">74</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Fable 5.1 (low effort)</span><span class="model-dev">Anthropic &middot; 1 run</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">29.0</td>
+          <td class="cell-num">6.0</td>
+          <td class="cell-num"><strong>35.0</strong></td>
+          <td class="cell-num">60</td>
+          <td class="cell-num" title="List-rate estimate">$33.00</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">74</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6 Sol (high effort)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">20.0</td>
+          <td class="cell-num">15.0</td>
+          <td class="cell-num"><strong>35.0</strong></td>
+          <td class="cell-num">95</td>
+          <td class="cell-num" title="List-rate estimate">$4.16</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">74</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Grok 4.7 (high) - mean of 3</span><span class="model-dev">xAI &middot; 3 runs</span></span></th>
+          <td>Grok Build CLI (ACP)</td>
+          <td class="cell-num">19.3</td>
+          <td class="cell-num">15.7</td>
+          <td class="cell-num"><strong>35.0</strong></td>
+          <td class="cell-num">97</td>
+          <td class="cell-num" title="Lower bound (floor)">$12.29</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">74</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-5.6 Terra (high effort)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">18.0</td>
+          <td class="cell-num">17.0</td>
+          <td class="cell-num"><strong>35.0</strong></td>
+          <td class="cell-num">104</td>
+          <td class="cell-num" title="List-rate estimate">$5.89</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">74</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-5.6 Luna (high effort)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">13.0</td>
+          <td class="cell-num">22.0</td>
+          <td class="cell-num"><strong>35.0</strong></td>
+          <td class="cell-num">125</td>
+          <td class="cell-num" title="List-rate estimate">$0.57</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">79</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Gemini 4 Neon (low effort, Antigravity CLI 1.5.20) - mean of 3</span><span class="model-dev">Google &middot; 3 runs</span></span></th>
+          <td>Antigravity CLI</td>
+          <td class="cell-num">29.7</td>
+          <td class="cell-num">4.7</td>
+          <td class="cell-num"><strong>34.4</strong></td>
+          <td class="cell-num">58</td>
+          <td class="cell-num" title="List-rate estimate">$5.03</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">80</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Fable 5 (max effort)</span><span class="model-dev">Anthropic &middot; 1 run</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">29.0</td>
+          <td class="cell-num">5.0</td>
+          <td class="cell-num"><strong>34.0</strong></td>
+          <td class="cell-num">60</td>
+          <td class="cell-num" title="List-rate estimate">$112.40</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">80</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Grok 4.7 (low) - mean of 3</span><span class="model-dev">xAI &middot; 3 runs</span></span></th>
+          <td>Grok Build CLI (ACP)</td>
+          <td class="cell-num">15.7</td>
+          <td class="cell-num">18.3</td>
+          <td class="cell-num"><strong>34.0</strong></td>
+          <td class="cell-num">116</td>
+          <td class="cell-num" title="Lower bound (floor)">$9.36</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">82</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Muse Spark 1.3 (xhigh effort, Muse Code, Meta API) - mean of 3</span><span class="model-dev">Meta &middot; 3 runs</span></span></th>
+          <td>Muse Code / Meta API</td>
+          <td class="cell-num">20.3</td>
+          <td class="cell-num">13.3</td>
+          <td class="cell-num"><strong>33.6</strong></td>
+          <td class="cell-num">94</td>
+          <td class="cell-num" title="List-rate estimate">$13.71</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">83</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Fable 5.1 (xhigh effort)</span><span class="model-dev">Anthropic &middot; 1 run</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">29.0</td>
+          <td class="cell-num">4.0</td>
+          <td class="cell-num"><strong>33.0</strong></td>
+          <td class="cell-num">60</td>
+          <td class="cell-num" title="List-rate estimate">$53.61</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">83</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Qwen3.8-Flash (max effort)</span><span class="model-dev">Alibaba &middot; 1 run</span></span></th>
+          <td>Claude Code / Alibaba API</td>
+          <td class="cell-num">26.0</td>
+          <td class="cell-num">7.0</td>
+          <td class="cell-num"><strong>33.0</strong></td>
+          <td class="cell-num">72</td>
+          <td class="cell-num" title="List-rate estimate">$1.81</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">83</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Grok 4.6 (medium) seq</span><span class="model-dev">xAI &middot; 1 run</span></span></th>
+          <td>Grok Build CLI (ACP)</td>
+          <td class="cell-num">22.0</td>
+          <td class="cell-num">11.0</td>
+          <td class="cell-num"><strong>33.0</strong></td>
+          <td class="cell-num">87</td>
+          <td class="cell-num" title="Lower bound (floor)">$5.80</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">86</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Qwen3.8-Max (max effort, Alibaba API) - mean of 3</span><span class="model-dev">Alibaba &middot; 3 runs</span></span></th>
+          <td>Claude Code / Alibaba API</td>
+          <td class="cell-num">25.7</td>
+          <td class="cell-num">7.0</td>
+          <td class="cell-num"><strong>32.7</strong></td>
+          <td class="cell-num">74</td>
+          <td class="cell-num" title="List-rate estimate">$26.76</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">87</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Sonnet 5.5 (medium effort) - mean of 3</span><span class="model-dev">Anthropic &middot; 3 runs</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">23.3</td>
+          <td class="cell-num">8.7</td>
+          <td class="cell-num"><strong>32.0</strong></td>
+          <td class="cell-num">79</td>
+          <td class="cell-num" title="List-rate estimate">$11.11</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">87</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Opus 5.5 (low effort) - mean of 3</span><span class="model-dev">Anthropic &middot; 3 runs</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">22.3</td>
+          <td class="cell-num">9.7</td>
+          <td class="cell-num"><strong>32.0</strong></td>
+          <td class="cell-num">86</td>
+          <td class="cell-num" title="List-rate estimate">$8.34</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">89</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GLM-5.4 (max effort, Z.ai API)</span><span class="model-dev">Z.ai &middot; 1 run</span></span></th>
+          <td>Claude Code / Z.ai API</td>
+          <td class="cell-num">28.0</td>
+          <td class="cell-num">3.0</td>
+          <td class="cell-num"><strong>31.0</strong></td>
+          <td class="cell-num">68</td>
+          <td class="cell-num" title="Cost not published"><span class="na">Cost not published</span></td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">90</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">MiMo-V2.6-Flash - mean of 3</span><span class="model-dev">Xiaomi &middot; 3 runs</span></span></th>
+          <td>Claude Code / OpenRouter</td>
+          <td class="cell-num">23.3</td>
+          <td class="cell-num">7.3</td>
+          <td class="cell-num"><strong>30.6</strong></td>
+          <td class="cell-num">79</td>
+          <td class="cell-num" title="Billed">$0.49</td>
+          <td><span class="badge badge-measured" title="On the cost frontier: no cheaper configuration fixes more bugs.">Frontier</span></td>
+        </tr>        <tr>
+          <td class="cell-num">91</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Haiku 5.5 (max effort) - mean of 2</span><span class="model-dev">Anthropic &middot; 2 runs</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">21.5</td>
+          <td class="cell-num">9.0</td>
+          <td class="cell-num"><strong>30.5</strong></td>
+          <td class="cell-num">90</td>
+          <td class="cell-num" title="List-rate estimate">$5.83</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">92</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Muse Spark 1.3 (medium effort, Muse Code, Meta API) - mean of 3</span><span class="model-dev">Meta &middot; 3 runs</span></span></th>
+          <td>Muse Code / Meta API</td>
+          <td class="cell-num">13.0</td>
+          <td class="cell-num">17.3</td>
+          <td class="cell-num"><strong>30.3</strong></td>
+          <td class="cell-num">125</td>
+          <td class="cell-num" title="List-rate estimate">$9.24</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">93</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Qwen3.8-Flash (low effort)</span><span class="model-dev">Alibaba &middot; 1 run</span></span></th>
+          <td>Claude Code / Alibaba API</td>
+          <td class="cell-num">23.0</td>
+          <td class="cell-num">7.0</td>
+          <td class="cell-num"><strong>30.0</strong></td>
+          <td class="cell-num">81</td>
+          <td class="cell-num" title="List-rate estimate">$1.37</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">94</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Opus 5 (max effort)</span><span class="model-dev">Anthropic &middot; 1 run</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">27.0</td>
+          <td class="cell-num">2.0</td>
+          <td class="cell-num"><strong>29.0</strong></td>
+          <td class="cell-num">69</td>
+          <td class="cell-num" title="List-rate estimate">$54.94</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">94</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Opus 5 (xhigh effort)</span><span class="model-dev">Anthropic &middot; 1 run</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">26.0</td>
+          <td class="cell-num">3.0</td>
+          <td class="cell-num"><strong>29.0</strong></td>
+          <td class="cell-num">72</td>
+          <td class="cell-num" title="List-rate estimate">$63.25</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">94</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Muse Spark 1.2 (xhigh, Meta API)</span><span class="model-dev">Meta &middot; 1 run</span></span></th>
+          <td>Claude Code / Meta API</td>
+          <td class="cell-num">17.0</td>
+          <td class="cell-num">12.0</td>
+          <td class="cell-num"><strong>29.0</strong></td>
+          <td class="cell-num">109</td>
+          <td class="cell-num" title="List-rate estimate">$13.99</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">97</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">DeepSeek V4.1 Flash (max effort) - mean of 3</span><span class="model-dev">DeepSeek &middot; 3 runs</span></span></th>
+          <td>Claude Code / DeepSeek API</td>
+          <td class="cell-num">21.7</td>
+          <td class="cell-num">6.7</td>
+          <td class="cell-num"><strong>28.4</strong></td>
+          <td class="cell-num">89</td>
+          <td class="cell-num" title="Billed">$0.78</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">98</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6.1 Terra (xhigh effort) - mean of 3</span><span class="model-dev">OpenAI &middot; 3 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">11.3</td>
+          <td class="cell-num">17.0</td>
+          <td class="cell-num"><strong>28.3</strong></td>
+          <td class="cell-num">130</td>
+          <td class="cell-num" title="List-rate estimate">$0.75</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">99</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Opus 5 (medium effort)</span><span class="model-dev">Anthropic &middot; 1 run</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">24.0</td>
+          <td class="cell-num">4.0</td>
+          <td class="cell-num"><strong>28.0</strong></td>
+          <td class="cell-num">77</td>
+          <td class="cell-num" title="List-rate estimate">$37.40</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">99</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">MiMo-V2.6-Pro - mean of 3</span><span class="model-dev">Xiaomi &middot; 3 runs</span></span></th>
+          <td>Claude Code / OpenRouter</td>
+          <td class="cell-num">22.7</td>
+          <td class="cell-num">5.3</td>
+          <td class="cell-num"><strong>28.0</strong></td>
+          <td class="cell-num">84</td>
+          <td class="cell-num" title="Billed">$0.86</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">101</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Fable 5</span><span class="model-dev">Anthropic &middot; 1 run</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">24.0</td>
+          <td class="cell-num">3.0</td>
+          <td class="cell-num"><strong>27.0</strong></td>
+          <td class="cell-num">77</td>
+          <td class="cell-num" title="List-rate estimate">$74.52</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">101</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Kimi K3</span><span class="model-dev">Moonshot AI &middot; 1 run</span></span></th>
+          <td>Claude Code / OpenRouter</td>
+          <td class="cell-num">21.0</td>
+          <td class="cell-num">6.0</td>
+          <td class="cell-num"><strong>27.0</strong></td>
+          <td class="cell-num">91</td>
+          <td class="cell-num" title="List-rate estimate">$25.27</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">101</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Opus 5</span><span class="model-dev">Anthropic &middot; 1 run</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">21.0</td>
+          <td class="cell-num">6.0</td>
+          <td class="cell-num"><strong>27.0</strong></td>
+          <td class="cell-num">91</td>
+          <td class="cell-num" title="List-rate estimate">$41.51</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">101</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Sonnet 5.5 (low effort) - mean of 3</span><span class="model-dev">Anthropic &middot; 3 runs</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">19.0</td>
+          <td class="cell-num">8.0</td>
+          <td class="cell-num"><strong>27.0</strong></td>
+          <td class="cell-num">98</td>
+          <td class="cell-num" title="List-rate estimate">$5.73</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">101</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Grok 4.5 (re-run Aug 6)</span><span class="model-dev">xAI &middot; 1 run</span></span></th>
+          <td>Grok Build CLI (ACP)</td>
+          <td class="cell-num">17.0</td>
+          <td class="cell-num">10.0</td>
+          <td class="cell-num"><strong>27.0</strong></td>
+          <td class="cell-num">109</td>
+          <td class="cell-num" title="Lower bound (floor)">$8.50</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">101</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6 Sol (medium effort)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">14.0</td>
+          <td class="cell-num">13.0</td>
+          <td class="cell-num"><strong>27.0</strong></td>
+          <td class="cell-num">122</td>
+          <td class="cell-num" title="List-rate estimate">$2.39</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">107</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Gemini 3.7 Flash (high)</span><span class="model-dev">Google &middot; 1 run</span></span></th>
+          <td>Gemini CLI (retired) + model-pinning gateway</td>
+          <td class="cell-num">22.0</td>
+          <td class="cell-num">4.0</td>
+          <td class="cell-num"><strong>26.0</strong></td>
+          <td class="cell-num">87</td>
+          <td class="cell-num" title="List-rate estimate">$8.43</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">107</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6 Luna (xhigh effort)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">14.0</td>
+          <td class="cell-num">12.0</td>
+          <td class="cell-num"><strong>26.0</strong></td>
+          <td class="cell-num">122</td>
+          <td class="cell-num" title="List-rate estimate">$0.39</td>
+          <td><span class="badge badge-measured" title="On the cost frontier: no cheaper configuration fixes more bugs.">Frontier</span></td>
+        </tr>        <tr>
+          <td class="cell-num">109</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Haiku 5.5 (xhigh effort) - mean of 3</span><span class="model-dev">Anthropic &middot; 3 runs</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">18.3</td>
+          <td class="cell-num">6.7</td>
+          <td class="cell-num"><strong>25.0</strong></td>
+          <td class="cell-num">102</td>
+          <td class="cell-num" title="List-rate estimate">$4.80</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">110</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Fable 5.1 (medium effort)</span><span class="model-dev">Anthropic &middot; 1 run</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">21.0</td>
+          <td class="cell-num">3.0</td>
+          <td class="cell-num"><strong>24.0</strong></td>
+          <td class="cell-num">91</td>
+          <td class="cell-num" title="List-rate estimate">$23.73</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">110</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Grok 4.6 (low)</span><span class="model-dev">xAI &middot; 1 run</span></span></th>
+          <td>Grok Build CLI (ACP)</td>
+          <td class="cell-num">15.0</td>
+          <td class="cell-num">9.0</td>
+          <td class="cell-num"><strong>24.0</strong></td>
+          <td class="cell-num">117</td>
+          <td class="cell-num" title="Lower bound (floor)">$4.14</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">112</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">DeepSeek V4.1 Flash (high effort)</span><span class="model-dev">DeepSeek &middot; 1 run</span></span></th>
+          <td>Claude Code / DeepSeek API</td>
+          <td class="cell-num">19.0</td>
+          <td class="cell-num">4.0</td>
+          <td class="cell-num"><strong>23.0</strong></td>
+          <td class="cell-num">98</td>
+          <td class="cell-num" title="Billed">$0.31</td>
+          <td><span class="badge badge-measured" title="On the cost frontier: no cheaper configuration fixes more bugs.">Frontier</span></td>
+        </tr>        <tr>
+          <td class="cell-num">113</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">MiMo-V2.6-Pro (first-party)</span><span class="model-dev">Xiaomi &middot; 1 run</span></span></th>
+          <td>Claude Code / Xiaomi first-party</td>
+          <td class="cell-num">18.0</td>
+          <td class="cell-num">4.0</td>
+          <td class="cell-num"><strong>22.0</strong></td>
+          <td class="cell-num">104</td>
+          <td class="cell-num" title="List-rate estimate">$0.59</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">113</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Gemini 3.8 Flash - mean of 3</span><span class="model-dev">Google &middot; 3 runs</span></span></th>
+          <td>Antigravity CLI</td>
+          <td class="cell-num">18.0</td>
+          <td class="cell-num">4.0</td>
+          <td class="cell-num"><strong>22.0</strong></td>
+          <td class="cell-num">104</td>
+          <td class="cell-num" title="List-rate estimate">$11.03</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">115</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GLM-5.3 (max effort, Z.ai API)</span><span class="model-dev">Z.ai &middot; 1 run</span></span></th>
+          <td>Claude Code / Z.ai API</td>
+          <td class="cell-num">19.0</td>
+          <td class="cell-num">2.0</td>
+          <td class="cell-num"><strong>21.0</strong></td>
+          <td class="cell-num">98</td>
+          <td class="cell-num" title="List-rate estimate">$15.93</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">115</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GLM-5.3 Flash (max effort, Z.ai API) - mean of 3</span><span class="model-dev">Z.ai &middot; 3 runs</span></span></th>
+          <td>Claude Code / Z.ai API</td>
+          <td class="cell-num">17.7</td>
+          <td class="cell-num">3.3</td>
+          <td class="cell-num"><strong>21.0</strong></td>
+          <td class="cell-num">108</td>
+          <td class="cell-num" title="List-rate estimate">$1.03</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">115</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-5.6 Terra (medium effort)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">15.0</td>
+          <td class="cell-num">6.0</td>
+          <td class="cell-num"><strong>21.0</strong></td>
+          <td class="cell-num">117</td>
+          <td class="cell-num" title="List-rate estimate">$3.87</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">118</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Hy4 Preview</span><span class="model-dev">Tencent &middot; 1 run</span></span></th>
+          <td>Claude Code / OpenRouter</td>
+          <td class="cell-num">18.0</td>
+          <td class="cell-num">2.0</td>
+          <td class="cell-num"><strong>20.0</strong></td>
+          <td class="cell-num">104</td>
+          <td class="cell-num" title="Billed">$3.13</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">118</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GLM-5.3 Flash (high effort, Z.ai API)</span><span class="model-dev">Z.ai &middot; 1 run</span></span></th>
+          <td>Claude Code / Z.ai API</td>
+          <td class="cell-num">16.0</td>
+          <td class="cell-num">4.0</td>
+          <td class="cell-num"><strong>20.0</strong></td>
+          <td class="cell-num">111</td>
+          <td class="cell-num" title="List-rate estimate">$0.94</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">118</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">DeepSeek V4-Pro (max effort, DeepSeek API)</span><span class="model-dev">DeepSeek &middot; 1 run</span></span></th>
+          <td>Claude Code / DeepSeek API</td>
+          <td class="cell-num">16.0</td>
+          <td class="cell-num">4.0</td>
+          <td class="cell-num"><strong>20.0</strong></td>
+          <td class="cell-num">111</td>
+          <td class="cell-num" title="Billed">$1.89</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">118</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Haiku 5.5 (high effort) - mean of 2</span><span class="model-dev">Anthropic &middot; 2 runs</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">16.0</td>
+          <td class="cell-num">4.0</td>
+          <td class="cell-num"><strong>20.0</strong></td>
+          <td class="cell-num">111</td>
+          <td class="cell-num" title="List-rate estimate">$3.56</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">122</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Ox Alpha (stealth; free)</span><span class="model-dev">Z.ai &middot; 1 run</span></span></th>
+          <td>Claude Code / OpenRouter</td>
+          <td class="cell-num">16.0</td>
+          <td class="cell-num">3.0</td>
+          <td class="cell-num"><strong>19.0</strong></td>
+          <td class="cell-num">111</td>
+          <td class="cell-num" title="Served free"><span class="na">Served free</span></td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">123</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Mistral Large 4 - mean of 3</span><span class="model-dev">Mistral &middot; 3 runs</span></span></th>
+          <td>Claude Code / OpenRouter</td>
+          <td class="cell-num">15.0</td>
+          <td class="cell-num">3.3</td>
+          <td class="cell-num"><strong>18.3</strong></td>
+          <td class="cell-num">117</td>
+          <td class="cell-num" title="Billed">$11.95</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">124</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Gemini 3.7 Flash seq</span><span class="model-dev">Google &middot; 1 run</span></span></th>
+          <td>Antigravity CLI</td>
+          <td class="cell-num">16.0</td>
+          <td class="cell-num">2.0</td>
+          <td class="cell-num"><strong>18.0</strong></td>
+          <td class="cell-num">111</td>
+          <td class="cell-num" title="List-rate estimate">$6.36</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">124</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Opus 4.8 (max effort)</span><span class="model-dev">Anthropic &middot; 1 run</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">15.0</td>
+          <td class="cell-num">3.0</td>
+          <td class="cell-num"><strong>18.0</strong></td>
+          <td class="cell-num">117</td>
+          <td class="cell-num" title="List-rate estimate">$58.11</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">124</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6 Luna (high effort)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">9.0</td>
+          <td class="cell-num">9.0</td>
+          <td class="cell-num"><strong>18.0</strong></td>
+          <td class="cell-num">136</td>
+          <td class="cell-num" title="List-rate estimate">$0.13</td>
+          <td><span class="badge badge-measured" title="On the cost frontier: no cheaper configuration fixes more bugs.">Frontier</span></td>
+        </tr>        <tr>
+          <td class="cell-num">127</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Qwen3.8-27B (xhigh effort, Alibaba API) - mean of 3</span><span class="model-dev">Alibaba &middot; 3 runs</span></span></th>
+          <td>Claude Code / Alibaba API</td>
+          <td class="cell-num">15.0</td>
+          <td class="cell-num">2.3</td>
+          <td class="cell-num"><strong>17.3</strong></td>
+          <td class="cell-num">117</td>
+          <td class="cell-num" title="List-rate estimate">$5.55</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">128</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GLM-5.3 Flash</span><span class="model-dev">Z.ai &middot; 1 run</span></span></th>
+          <td>Claude Code / OpenRouter</td>
+          <td class="cell-num">13.0</td>
+          <td class="cell-num">4.0</td>
+          <td class="cell-num"><strong>17.0</strong></td>
+          <td class="cell-num">125</td>
+          <td class="cell-num" title="Billed">$0.79</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">129</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6.1 Terra (high effort) - mean of 3</span><span class="model-dev">OpenAI &middot; 3 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">9.7</td>
+          <td class="cell-num">6.7</td>
+          <td class="cell-num"><strong>16.4</strong></td>
+          <td class="cell-num">134</td>
+          <td class="cell-num" title="List-rate estimate">$0.56</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">129</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Muse Spark 1.3 (low effort, Muse Code, Meta API) - mean of 3</span><span class="model-dev">Meta &middot; 3 runs</span></span></th>
+          <td>Muse Code / Meta API</td>
+          <td class="cell-num">9.7</td>
+          <td class="cell-num">6.7</td>
+          <td class="cell-num"><strong>16.4</strong></td>
+          <td class="cell-num">134</td>
+          <td class="cell-num" title="List-rate estimate">$5.61</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">131</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Gemini 4 Hydrogen (low effort, Antigravity CLI) - mean of 3</span><span class="model-dev">Google &middot; 3 runs</span></span></th>
+          <td>Antigravity CLI</td>
+          <td class="cell-num">10.3</td>
+          <td class="cell-num">6.0</td>
+          <td class="cell-num"><strong>16.3</strong></td>
+          <td class="cell-num">133</td>
+          <td class="cell-num" title="List-rate estimate">$0.43</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">132</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Haiku 5.5 (medium effort)</span><span class="model-dev">Anthropic &middot; 1 run</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">12.0</td>
+          <td class="cell-num">4.0</td>
+          <td class="cell-num"><strong>16.0</strong></td>
+          <td class="cell-num">129</td>
+          <td class="cell-num" title="List-rate estimate">$2.66</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">133</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6.1 Terra (medium effort) - mean of 3</span><span class="model-dev">OpenAI &middot; 3 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">7.3</td>
+          <td class="cell-num">7.3</td>
+          <td class="cell-num"><strong>14.6</strong></td>
+          <td class="cell-num">142</td>
+          <td class="cell-num" title="List-rate estimate">$0.31</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">134</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">DeepSeek V4-Flash 0731</span><span class="model-dev">DeepSeek &middot; 1 run</span></span></th>
+          <td>Claude Code / OpenRouter</td>
+          <td class="cell-num">14.0</td>
+          <td class="cell-num">0.0</td>
+          <td class="cell-num"><strong>14.0</strong></td>
+          <td class="cell-num">122</td>
+          <td class="cell-num" title="Billed">$1.52</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">134</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">DeepSeek V4-Pro (high effort, DeepSeek API)</span><span class="model-dev">DeepSeek &middot; 1 run</span></span></th>
+          <td>Claude Code / DeepSeek API</td>
+          <td class="cell-num">13.0</td>
+          <td class="cell-num">1.0</td>
+          <td class="cell-num"><strong>14.0</strong></td>
+          <td class="cell-num">125</td>
+          <td class="cell-num" title="Billed">$1.08</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">134</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-5.6 Luna (medium effort)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">9.0</td>
+          <td class="cell-num">5.0</td>
+          <td class="cell-num"><strong>14.0</strong></td>
+          <td class="cell-num">136</td>
+          <td class="cell-num" title="List-rate estimate">$0.33</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">137</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Haiku 5.5 (low effort)</span><span class="model-dev">Anthropic &middot; 1 run</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">11.0</td>
+          <td class="cell-num">2.0</td>
+          <td class="cell-num"><strong>13.0</strong></td>
+          <td class="cell-num">131</td>
+          <td class="cell-num" title="List-rate estimate">$1.61</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">137</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GLM-5.3 Flash (low effort, Z.ai API)</span><span class="model-dev">Z.ai &middot; 1 run</span></span></th>
+          <td>Claude Code / Z.ai API</td>
+          <td class="cell-num">9.0</td>
+          <td class="cell-num">4.0</td>
+          <td class="cell-num"><strong>13.0</strong></td>
+          <td class="cell-num">136</td>
+          <td class="cell-num" title="List-rate estimate">$0.42</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">137</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Sonnet 5</span><span class="model-dev">Anthropic &middot; 1 run</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">9.0</td>
+          <td class="cell-num">4.0</td>
+          <td class="cell-num"><strong>13.0</strong></td>
+          <td class="cell-num">136</td>
+          <td class="cell-num" title="List-rate estimate">$11.38</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">137</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6 Luna (low effort)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">4.0</td>
+          <td class="cell-num">9.0</td>
+          <td class="cell-num"><strong>13.0</strong></td>
+          <td class="cell-num">145</td>
+          <td class="cell-num" title="List-rate estimate">$0.20</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">141</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Qwen3.8-27B 8-bit (OpenRouter/Parasail) - mean of 3</span><span class="model-dev">Alibaba &middot; 3 runs</span></span></th>
+          <td>Claude Code / OpenRouter</td>
+          <td class="cell-num">10.7</td>
+          <td class="cell-num">1.7</td>
+          <td class="cell-num"><strong>12.4</strong></td>
+          <td class="cell-num">132</td>
+          <td class="cell-num" title="Billed">$2.97</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">142</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Sonnet 5 (max effort)</span><span class="model-dev">Anthropic &middot; 1 run</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">9.0</td>
+          <td class="cell-num">3.0</td>
+          <td class="cell-num"><strong>12.0</strong></td>
+          <td class="cell-num">136</td>
+          <td class="cell-num" title="List-rate estimate">$17.96</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">143</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6.1 Terra (low effort) - mean of 3</span><span class="model-dev">OpenAI &middot; 3 runs</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">6.0</td>
+          <td class="cell-num">5.0</td>
+          <td class="cell-num"><strong>11.0</strong></td>
+          <td class="cell-num">143</td>
+          <td class="cell-num" title="List-rate estimate">$0.30</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">143</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6 Sol (low effort)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">6.0</td>
+          <td class="cell-num">5.0</td>
+          <td class="cell-num"><strong>11.0</strong></td>
+          <td class="cell-num">143</td>
+          <td class="cell-num" title="List-rate estimate">$1.08</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">145</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Opus 4.8</span><span class="model-dev">Anthropic &middot; 1 run</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">9.0</td>
+          <td class="cell-num">1.0</td>
+          <td class="cell-num"><strong>10.0</strong></td>
+          <td class="cell-num">136</td>
+          <td class="cell-num" title="List-rate estimate">$21.30</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">146</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Gemma 4 31B (OpenRouter/Crusoe)</span><span class="model-dev">Google &middot; 1 run</span></span></th>
+          <td>Claude Code / OpenRouter</td>
+          <td class="cell-num">4.0</td>
+          <td class="cell-num">2.0</td>
+          <td class="cell-num"><strong>6.0</strong></td>
+          <td class="cell-num">145</td>
+          <td class="cell-num" title="Billed">$8.61</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">147</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-5.6 Luna (low effort)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">4.0</td>
+          <td class="cell-num">1.0</td>
+          <td class="cell-num"><strong>5.0</strong></td>
+          <td class="cell-num">145</td>
+          <td class="cell-num" title="List-rate estimate">$0.10</td>
+          <td><span class="badge badge-measured" title="On the cost frontier: no cheaper configuration fixes more bugs.">Frontier</span></td>
+        </tr>        <tr>
+          <td class="cell-num">147</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Gemma 4 31B 4-bit (OpenRouter/CoreWeave)</span><span class="model-dev">Google &middot; 1 run</span></span></th>
+          <td>Claude Code / OpenRouter</td>
+          <td class="cell-num">3.0</td>
+          <td class="cell-num">2.0</td>
+          <td class="cell-num"><strong>5.0</strong></td>
+          <td class="cell-num">149</td>
+          <td class="cell-num" title="Billed">$0.56</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">149</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">GPT-6 Luna (medium effort)</span><span class="model-dev">OpenAI &middot; 1 run</span></span></th>
+          <td>Codex CLI</td>
+          <td class="cell-num">4.0</td>
+          <td class="cell-num">0.0</td>
+          <td class="cell-num"><strong>4.0</strong></td>
+          <td class="cell-num">145</td>
+          <td class="cell-num" title="List-rate estimate">$0.06</td>
+          <td><span class="badge badge-measured" title="On the cost frontier: no cheaper configuration fixes more bugs.">Frontier</span></td>
+        </tr>        <tr>
+          <td class="cell-num">149</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">Haiku 4.5 - mean of 2</span><span class="model-dev">Anthropic &middot; 2 runs</span></span></th>
+          <td>Claude Code</td>
+          <td class="cell-num">1.5</td>
+          <td class="cell-num">2.5</td>
+          <td class="cell-num"><strong>4.0</strong></td>
+          <td class="cell-num">150</td>
+          <td class="cell-num" title="List-rate estimate">$2.22</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">151</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">gpt-oss-120b - mean of 3</span><span class="model-dev">OpenAI &middot; 3 runs</span></span></th>
+          <td>Claude Code / OpenRouter</td>
+          <td class="cell-num">0.0</td>
+          <td class="cell-num">0.3</td>
+          <td class="cell-num"><strong>0.3</strong></td>
+          <td class="cell-num">151</td>
+          <td class="cell-num" title="Billed">$0.11</td>
+          <td></td>
+        </tr>        <tr>
+          <td class="cell-num">152</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">gpt-oss-20b - mean of 3</span><span class="model-dev">OpenAI &middot; 3 runs</span></span></th>
+          <td>Claude Code / OpenRouter</td>
+          <td class="cell-num">0.0</td>
+          <td class="cell-num">0.0</td>
+          <td class="cell-num"><strong>0.0</strong></td>
+          <td class="cell-num">151</td>
+          <td class="cell-num" title="Billed">$0.11</td>
+          <td></td>
+        </tr>      </tbody>
+    </table>
+  </div>
+  <p class="muted">Download: <a href="/data/rankings-bug-hunt.json">rankings-bug-hunt.json</a>. Source: <a href="https://bughunt.productcompass.pm/data/benchmark.json" rel="noopener">the board's published data</a>.</p>
+</section>
+  </main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">ValueRank <span class="mono">v3.10.0</span></p>
+      <p class="muted">Published December 4, 2026. Data observed 2026-12-03. Every score is traceable to a source, a date and an evidence grade.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-links">        <li><a href="/rankings/">Rankings</a></li>        <li><a href="/models/">Models</a></li>        <li><a href="/plans/">Plans</a></li>        <li><a href="/benchmarks/">Benchmarks</a></li>        <li><a href="/methodology/">Methodology</a></li>        <li><a href="/changelog/">Changelog</a></li>        <li><a href="/data/">Data</a></li>        <li><a href="/archive/coding-agents-v0.3/">Archive</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer><script type="application/json" id="page-data">{"rows": [{"costKind": "list", "costUsd": 19.84, "date": "2026-11-18", "effort": "high", "frontier": true, "harness": "Codex CLI", "id": "GPT-6.2 Astra (high effort) - mean of 5", "local": false, "model": "GPT-6.2 Astra", "nRuns": 5, "planted": 59.6, "plantedRank": 4, "rank": 1, "total": 135.8, "unplanted": 76.2, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 22.82, "date": "2026-11-18", "effort": "xhigh", "frontier": false, "harness": "Codex CLI", "id": "GPT-6.2 Astra (xhigh effort) - mean of 5", "local": false, "model": "GPT-6.2 Astra", "nRuns": 5, "planted": 60.2, "plantedRank": 3, "rank": 2, "total": 132.2, "unplanted": 72.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 28.35, "date": "2026-11-18", "effort": "max", "frontier": false, "harness": "Codex CLI", "id": "GPT-6.2 Astra (max effort) - mean of 3", "local": false, "model": "GPT-6.2 Astra", "nRuns": 3, "planted": 62.7, "plantedRank": 1, "rank": 3, "total": 122.7, "unplanted": 60.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 12.34, "date": "2026-11-18", "effort": "medium", "frontier": true, "harness": "Codex CLI", "id": "GPT-6.2 Astra (medium effort) - mean of 3", "local": false, "model": "GPT-6.2 Astra", "nRuns": 3, "planted": 50.3, "plantedRank": 11, "rank": 4, "total": 113.0, "unplanted": 62.7, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 7.0, "date": "2026-11-18", "effort": "max", "frontier": true, "harness": "Codex CLI", "id": "GPT-6.2 Sol (max effort) - mean of 3", "local": false, "model": "GPT-6.2 Sol", "nRuns": 3, "planted": 54.7, "plantedRank": 9, "rank": 5, "total": 110.7, "unplanted": 56.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 5.88, "date": "2026-09-30", "effort": "max", "frontier": true, "harness": "Codex CLI", "id": "GPT-6.1 Sol (max effort) - mean of 3", "local": false, "model": "GPT-6.1 Sol", "nRuns": 3, "planted": 44.3, "plantedRank": 19, "rank": 6, "total": 109.6, "unplanted": 65.3, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 34.13, "date": "2026-12-02", "effort": "xhigh", "frontier": false, "harness": "Antigravity CLI", "id": "Gemini 4 Neon (xhigh effort, Antigravity CLI 1.5.20) - mean of 5", "local": false, "model": "Gemini 4 Neon", "nRuns": 5, "planted": 60.4, "plantedRank": 2, "rank": 7, "total": 109.0, "unplanted": 48.6, "vendor": "Google"}, {"costKind": "list", "costUsd": 24.95, "date": "2026-11-10", "effort": "medium", "frontier": false, "harness": "Antigravity CLI", "id": "Gemini 4 Carbon (medium effort, Antigravity CLI) - mean of 3", "local": false, "model": "Gemini 4 Carbon", "nRuns": 3, "planted": 56.0, "plantedRank": 8, "rank": 8, "total": 102.7, "unplanted": 46.7, "vendor": "Google"}, {"costKind": "list", "costUsd": 4.14, "date": "2026-11-18", "effort": "high", "frontier": true, "harness": "Codex CLI", "id": "GPT-6.2 Sol (high effort) - mean of 3", "local": false, "model": "GPT-6.2 Sol", "nRuns": 3, "planted": 49.7, "plantedRank": 12, "rank": 9, "total": 102.4, "unplanted": 52.7, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 3.89, "date": "2026-11-18", "effort": "xhigh", "frontier": true, "harness": "Codex CLI", "id": "GPT-6.2 Sol (xhigh effort) - mean of 3", "local": false, "model": "GPT-6.2 Sol", "nRuns": 3, "planted": 49.0, "plantedRank": 13, "rank": 10, "total": 101.3, "unplanted": 52.3, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 31.71, "date": "2026-12-02", "effort": "high", "frontier": false, "harness": "Antigravity CLI", "id": "Gemini 4 Neon (high effort, Antigravity CLI 1.5.20) - mean of 5", "local": false, "model": "Gemini 4 Neon", "nRuns": 5, "planted": 57.6, "plantedRank": 6, "rank": 11, "total": 100.8, "unplanted": 43.2, "vendor": "Google"}, {"costKind": "list", "costUsd": 33.03, "date": "2026-09-14", "effort": "max", "frontier": false, "harness": "Codex CLI", "id": "GPT-6 Astra (max effort) - mean of 3", "local": false, "model": "GPT-6 Astra", "nRuns": 3, "planted": 45.0, "plantedRank": 18, "rank": 12, "total": 100.0, "unplanted": 55.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 4.35, "date": "2026-09-30", "effort": "xhigh", "frontier": false, "harness": "Codex CLI", "id": "GPT-6.1 Sol (xhigh effort) - mean of 3", "local": false, "model": "GPT-6.1 Sol", "nRuns": 3, "planted": 42.7, "plantedRank": 25, "rank": 13, "total": 99.4, "unplanted": 56.7, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 52.75, "date": "2026-08-28", "effort": "xhigh", "frontier": false, "harness": "Codex CLI", "id": "GPT-5.6 Sol (xhigh effort)", "local": false, "model": "GPT-5.6 Sol", "nRuns": 1, "planted": 39.0, "plantedRank": 37, "rank": 14, "total": 98.0, "unplanted": 59.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 24.22, "date": "2026-09-04", "effort": "xhigh", "frontier": false, "harness": "Codex CLI", "id": "GPT-6 Astra (xhigh effort)", "local": false, "model": "GPT-6 Astra", "nRuns": 1, "planted": 43.0, "plantedRank": 22, "rank": 15, "total": 96.0, "unplanted": 53.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 3.22, "date": "2026-11-18", "effort": "medium", "frontier": true, "harness": "Codex CLI", "id": "GPT-6.2 Sol (medium effort) - mean of 3", "local": false, "model": "GPT-6.2 Sol", "nRuns": 3, "planted": 45.7, "plantedRank": 17, "rank": 16, "total": 95.0, "unplanted": 49.3, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 95.35, "date": "2026-09-16", "effort": "max", "frontier": false, "harness": "Codex CLI", "id": "GPT-5.6 Sol (max effort) - mean of 2", "local": false, "model": "GPT-5.6 Sol", "nRuns": 2, "planted": 43.5, "plantedRank": 21, "rank": 17, "total": 92.0, "unplanted": 48.5, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 3.88, "date": "2026-10-26", "effort": "max", "frontier": false, "harness": "Codex CLI", "id": "GPT-6.1 Terra (max effort) - mean of 3", "local": false, "model": "GPT-6.1 Terra", "nRuns": 3, "planted": 40.7, "plantedRank": 33, "rank": 18, "total": 88.7, "unplanted": 48.0, "vendor": "OpenAI"}, {"costKind": "bill", "costUsd": 1.84, "date": "2026-10-18", "effort": "max", "frontier": true, "harness": "DeepSeek Harness / DeepSeek API", "id": "DeepSeek V4.1 Flash 1017 (max effort, DeepSeek Harness) - mean of 7", "local": false, "model": "DeepSeek V4.1 Flash 1017", "nRuns": 7, "planted": 42.7, "plantedRank": 25, "rank": 19, "total": 86.7, "unplanted": 44.0, "vendor": "DeepSeek"}, {"costKind": "list", "costUsd": 3.15, "date": "2026-09-22", "effort": "max", "frontier": false, "harness": "Codex CLI", "id": "GPT-5.6 Luna (max effort) - mean of 3", "local": false, "model": "GPT-5.6 Luna", "nRuns": 3, "planted": 31.3, "plantedRank": 55, "rank": 20, "total": 86.0, "unplanted": 54.7, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 7.28, "date": "2026-11-18", "effort": "low", "frontier": false, "harness": "Codex CLI", "id": "GPT-6.2 Astra (low effort) - mean of 3", "local": false, "model": "GPT-6.2 Astra", "nRuns": 3, "planted": 46.3, "plantedRank": 15, "rank": 21, "total": 85.3, "unplanted": 39.0, "vendor": "OpenAI"}, {"costKind": "bill", "costUsd": 1.27, "date": "2026-10-18", "effort": "high", "frontier": true, "harness": "DeepSeek Harness / DeepSeek API", "id": "DeepSeek V4.1 Flash 1017 (high effort, DeepSeek Harness) - mean of 5", "local": false, "model": "DeepSeek V4.1 Flash 1017", "nRuns": 5, "planted": 39.2, "plantedRank": 36, "rank": 22, "total": 83.0, "unplanted": 43.8, "vendor": "DeepSeek"}, {"costKind": "list", "costUsd": 139.65, "date": "2026-11-09", "effort": "max", "frontier": false, "harness": "Claude Code", "id": "Fable 5.2 (max effort) - mean of 3", "local": false, "model": "Fable 5.2", "nRuns": 3, "planted": 58.0, "plantedRank": 5, "rank": 23, "total": 82.7, "unplanted": 24.7, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 31.32, "date": "2026-11-10", "effort": "high", "frontier": false, "harness": "Antigravity CLI", "id": "Gemini 4 Carbon (high effort, Antigravity CLI) - mean of 3", "local": false, "model": "Gemini 4 Carbon", "nRuns": 3, "planted": 57.3, "plantedRank": 7, "rank": 24, "total": 82.3, "unplanted": 25.0, "vendor": "Google"}, {"costKind": "list", "costUsd": 9.63, "date": "2026-12-03", "effort": "default", "frontier": false, "harness": "OpenCode 2 / OpenRouter", "id": "Ergo 1.0 - mean of 3", "local": false, "model": "Ergo 1.0", "nRuns": 3, "planted": 41.0, "plantedRank": 31, "rank": 25, "total": 79.3, "unplanted": 38.3, "vendor": "Amazon"}, {"costKind": "list", "costUsd": 154.03, "date": "2026-09-29", "effort": "max", "frontier": false, "harness": "Claude Code", "id": "Sonnet 5.5 (max effort) - mean of 3", "local": false, "model": "Sonnet 5.5", "nRuns": 3, "planted": 51.3, "plantedRank": 10, "rank": 27, "total": 77.6, "unplanted": 26.3, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 27.98, "date": "2026-08-27", "effort": "max", "frontier": false, "harness": "Codex CLI", "id": "GPT-5.6 Terra (max effort)", "local": false, "model": "GPT-5.6 Terra", "nRuns": 1, "planted": 32.0, "plantedRank": 52, "rank": 28, "total": 77.0, "unplanted": 45.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 3.26, "date": "2026-09-30", "effort": "high", "frontier": false, "harness": "Codex CLI", "id": "GPT-6.1 Sol (high effort) - mean of 2", "local": false, "model": "GPT-6.1 Sol", "nRuns": 2, "planted": 36.5, "plantedRank": 38, "rank": 29, "total": 76.5, "unplanted": 40.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 2.5, "date": "2026-08-28", "effort": "xhigh", "frontier": false, "harness": "Codex CLI", "id": "GPT-5.6 Luna (xhigh effort)", "local": false, "model": "GPT-5.6 Luna", "nRuns": 1, "planted": 23.0, "plantedRank": 81, "rank": 30, "total": 76.0, "unplanted": 53.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 20.6, "date": "2026-09-04", "effort": "high", "frontier": false, "harness": "Codex CLI", "id": "GPT-6 Astra (high effort)", "local": false, "model": "GPT-6 Astra", "nRuns": 1, "planted": 35.0, "plantedRank": 44, "rank": 31, "total": 75.0, "unplanted": 40.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 9.33, "date": "2026-09-23", "effort": "max", "frontier": false, "harness": "Codex CLI", "id": "GPT-6 Sol (max effort) - mean of 3", "local": false, "model": "GPT-6 Sol", "nRuns": 3, "planted": 29.3, "plantedRank": 59, "rank": 32, "total": 70.6, "unplanted": 41.3, "vendor": "OpenAI"}, {"costKind": "bill", "costUsd": 1.06, "date": "2026-10-18", "effort": "low", "frontier": true, "harness": "DeepSeek Harness / DeepSeek API", "id": "DeepSeek V4.1 Flash 1017 (low effort, DeepSeek Harness) - mean of 5", "local": false, "model": "DeepSeek V4.1 Flash 1017", "nRuns": 5, "planted": 34.8, "plantedRank": 45, "rank": 33, "total": 69.2, "unplanted": 34.4, "vendor": "DeepSeek"}, {"costKind": "list", "costUsd": 11.26, "date": "2026-12-01", "effort": "medium", "frontier": false, "harness": "Antigravity CLI", "id": "Gemini 4 Neon (medium effort, Antigravity CLI 1.5.20) - mean of 3", "local": false, "model": "Gemini 4 Neon", "nRuns": 3, "planted": 44.0, "plantedRank": 20, "rank": 34, "total": 68.3, "unplanted": 24.3, "vendor": "Google"}, {"costKind": "list", "costUsd": 15.78, "date": "2026-09-05", "effort": "medium", "frontier": false, "harness": "Codex CLI", "id": "GPT-6 Astra (medium effort)", "local": false, "model": "GPT-6 Astra", "nRuns": 1, "planted": 34.0, "plantedRank": 47, "rank": 35, "total": 67.0, "unplanted": 33.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 7.07, "date": "2026-11-13", "effort": "xhigh", "frontier": false, "harness": "Antigravity CLI", "id": "Gemini 4 Hydrogen (xhigh effort, Antigravity CLI) - mean of 3", "local": false, "model": "Gemini 4 Hydrogen", "nRuns": 3, "planted": 32.7, "plantedRank": 50, "rank": 35, "total": 67.0, "unplanted": 34.3, "vendor": "Google"}, {"costKind": "list", "costUsd": 61.01, "date": "2026-11-10", "effort": "xhigh", "frontier": false, "harness": "Claude Code", "id": "Fable 5.2 (xhigh effort) - mean of 3", "local": false, "model": "Fable 5.2", "nRuns": 3, "planted": 49.0, "plantedRank": 13, "rank": 38, "total": 65.7, "unplanted": 16.7, "vendor": "Anthropic"}, {"costKind": "bill", "costUsd": 13.76, "date": "2026-10-23", "effort": "max", "frontier": false, "harness": "Claude Code / Moonshot API", "id": "Kimi K3.1 Pro (max effort, Moonshot API) - mean of 3", "local": false, "model": "Kimi K3.1 Pro", "nRuns": 3, "planted": 36.0, "plantedRank": 39, "rank": 39, "total": 65.3, "unplanted": 29.3, "vendor": "Moonshot AI"}, {"costKind": "list", "costUsd": 1.96, "date": "2026-11-18", "effort": "low", "frontier": false, "harness": "Codex CLI", "id": "GPT-6.2 Sol (low effort) - mean of 3", "local": false, "model": "GPT-6.2 Sol", "nRuns": 3, "planted": 36.0, "plantedRank": 39, "rank": 40, "total": 64.7, "unplanted": 28.7, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 7.67, "date": "2026-11-13", "effort": "low", "frontier": false, "harness": "Antigravity CLI", "id": "Gemini 4 Carbon (low effort, Antigravity CLI) - mean of 3", "local": false, "model": "Gemini 4 Carbon", "nRuns": 3, "planted": 46.0, "plantedRank": 16, "rank": 41, "total": 64.0, "unplanted": 18.0, "vendor": "Google"}, {"costKind": "list", "costUsd": 33.92, "date": "2026-07-31", "effort": "high", "frontier": false, "harness": "Codex CLI", "id": "GPT-5.6 Sol (re-run Jul 31)", "local": false, "model": "GPT-5.6 Sol", "nRuns": 1, "planted": 34.0, "plantedRank": 47, "rank": 42, "total": 62.0, "unplanted": 28.0, "vendor": "OpenAI"}, {"costKind": "floor", "costUsd": 22.96, "date": "2026-10-08", "effort": "xhigh", "frontier": false, "harness": "Grok Build CLI (ACP)", "id": "Grok 4.7 (xhigh) - mean of 5", "local": false, "model": "Grok 4.7", "nRuns": 5, "planted": 29.0, "plantedRank": 60, "rank": 43, "total": 61.2, "unplanted": 32.2, "vendor": "xAI"}, {"costKind": "list", "costUsd": 46.67, "date": "2026-11-10", "effort": "high", "frontier": false, "harness": "Claude Code", "id": "Fable 5.2 (high effort) - mean of 2", "local": false, "model": "Fable 5.2", "nRuns": 2, "planted": 43.0, "plantedRank": 22, "rank": 44, "total": 59.5, "unplanted": 16.5, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 1.76, "date": "2026-09-30", "effort": "medium", "frontier": false, "harness": "Codex CLI", "id": "GPT-6.1 Sol (medium effort) - mean of 2", "local": false, "model": "GPT-6.1 Sol", "nRuns": 2, "planted": 29.0, "plantedRank": 60, "rank": 44, "total": 59.5, "unplanted": 30.5, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 26.55, "date": "2026-11-10", "effort": "medium", "frontier": false, "harness": "Claude Code", "id": "Fable 5.2 (medium effort) - mean of 2", "local": false, "model": "Fable 5.2", "nRuns": 2, "planted": 41.5, "plantedRank": 29, "rank": 46, "total": 59.0, "unplanted": 17.5, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 18.11, "date": "2026-09-17", "effort": "max", "frontier": false, "harness": "Muse Code / Meta API", "id": "Muse Spark 1.3 (max effort, Muse Code, Meta API) - mean of 5", "local": false, "model": "Muse Spark 1.3", "nRuns": 5, "planted": 32.2, "plantedRank": 51, "rank": 47, "total": 56.2, "unplanted": 24.0, "vendor": "Meta"}, {"costKind": "list", "costUsd": 24.32, "date": "2026-11-10", "effort": "low", "frontier": false, "harness": "Claude Code", "id": "Fable 5.2 (low effort) - mean of 2", "local": false, "model": "Fable 5.2", "nRuns": 2, "planted": 41.0, "plantedRank": 31, "rank": 48, "total": 55.5, "unplanted": 14.5, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 87.18, "date": "2026-09-01", "effort": "max", "frontier": false, "harness": "Claude Code", "id": "Fable 5.1 (max effort)", "local": false, "model": "Fable 5.1", "nRuns": 1, "planted": 43.0, "plantedRank": 22, "rank": 49, "total": 54.0, "unplanted": 11.0, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 15.77, "date": "2026-09-06", "effort": "medium", "frontier": false, "harness": "Codex CLI", "id": "GPT-5.6 Sol (medium effort)", "local": false, "model": "GPT-5.6 Sol", "nRuns": 1, "planted": 29.0, "plantedRank": 60, "rank": 50, "total": 53.0, "unplanted": 24.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 11.69, "date": "2026-09-05", "effort": "low", "frontier": false, "harness": "Codex CLI", "id": "GPT-6 Astra (low effort)", "local": false, "model": "GPT-6 Astra", "nRuns": 1, "planted": 27.0, "plantedRank": 69, "rank": 51, "total": 52.0, "unplanted": 25.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 58.53, "date": "2026-09-23", "effort": "max", "frontier": false, "harness": "Claude Code", "id": "Opus 5.5 (max effort) - mean of 3", "local": false, "model": "Opus 5.5", "nRuns": 3, "planted": 41.7, "plantedRank": 28, "rank": 52, "total": 50.7, "unplanted": 9.0, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 7.5, "date": "2026-10-14", "effort": "medium", "frontier": false, "harness": "Antigravity CLI", "id": "Gemini 4 Argon (medium effort, Antigravity CLI) - mean of 3", "local": false, "model": "Gemini 4 Argon", "nRuns": 3, "planted": 39.3, "plantedRank": 35, "rank": 53, "total": 50.6, "unplanted": 11.3, "vendor": "Google"}, {"costKind": "list", "costUsd": 42.86, "date": "2026-09-29", "effort": "xhigh", "frontier": false, "harness": "Claude Code", "id": "Sonnet 5.5 (xhigh effort) - mean of 3", "local": false, "model": "Sonnet 5.5", "nRuns": 3, "planted": 36.0, "plantedRank": 39, "rank": 54, "total": 50.0, "unplanted": 14.0, "vendor": "Anthropic"}, {"costKind": "floor", "costUsd": 16.76, "date": "2026-09-21", "effort": "medium", "frontier": false, "harness": "Grok Build CLI (ACP)", "id": "Grok 4.7 (medium) - mean of 3", "local": false, "model": "Grok 4.7", "nRuns": 3, "planted": 26.7, "plantedRank": 71, "rank": 55, "total": 49.4, "unplanted": 22.7, "vendor": "xAI"}, {"costKind": "list", "costUsd": 34.98, "date": "2026-09-23", "effort": "xhigh", "frontier": false, "harness": "Claude Code", "id": "Opus 5.5 (xhigh effort) - mean of 3", "local": false, "model": "Opus 5.5", "nRuns": 3, "planted": 36.0, "plantedRank": 39, "rank": 56, "total": 49.3, "unplanted": 13.3, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 7.67, "date": "2026-09-23", "effort": "xhigh", "frontier": false, "harness": "Codex CLI", "id": "GPT-6 Sol (xhigh effort)", "local": false, "model": "GPT-6 Sol", "nRuns": 1, "planted": 25.0, "plantedRank": 75, "rank": 57, "total": 49.0, "unplanted": 24.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 8.98, "date": "2026-08-28", "effort": "xhigh", "frontier": false, "harness": "Codex CLI", "id": "GPT-5.6 Terra (xhigh effort)", "local": false, "model": "GPT-5.6 Terra", "nRuns": 1, "planted": 20.0, "plantedRank": 95, "rank": 57, "total": 49.0, "unplanted": 29.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 7.16, "date": "2026-10-14", "effort": "high", "frontier": false, "harness": "Antigravity CLI", "id": "Gemini 4 Argon (high effort, Antigravity CLI) - mean of 3", "local": false, "model": "Gemini 4 Argon", "nRuns": 3, "planted": 40.7, "plantedRank": 33, "rank": 59, "total": 48.0, "unplanted": 7.3, "vendor": "Google"}, {"costKind": "floor", "costUsd": 18.6, "date": "2026-09-14", "effort": "xhigh", "frontier": false, "harness": "Grok Build CLI (ACP)", "id": "Grok 4.6 (xhigh) seq - mean of 3", "local": false, "model": "Grok 4.6", "nRuns": 3, "planted": 28.7, "plantedRank": 66, "rank": 60, "total": 46.7, "unplanted": 18.0, "vendor": "xAI"}, {"costKind": "list", "costUsd": 1.34, "date": "2026-10-01", "effort": "low", "frontier": false, "harness": "Codex CLI", "id": "GPT-6.1 Sol (low effort) - mean of 2", "local": false, "model": "GPT-6.1 Sol", "nRuns": 2, "planted": 22.5, "plantedRank": 85, "rank": 61, "total": 46.5, "unplanted": 24.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 19.85, "date": "2026-09-29", "effort": "high", "frontier": false, "harness": "Claude Code", "id": "Sonnet 5.5 (high effort) - mean of 3", "local": false, "model": "Sonnet 5.5", "nRuns": 3, "planted": 34.3, "plantedRank": 46, "rank": 62, "total": 45.0, "unplanted": 10.7, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 27.87, "date": "2026-10-13", "effort": "max", "frontier": false, "harness": "Muse Code / Meta API", "id": "Muse Wonder 1.0 (max effort, Muse Code, Meta API) - mean of 3", "local": false, "model": "Muse Wonder 1.0", "nRuns": 3, "planted": 31.7, "plantedRank": 53, "rank": 62, "total": 45.0, "unplanted": 13.3, "vendor": "Meta"}, {"costKind": "list", "costUsd": 15.68, "date": "2026-09-23", "effort": "medium", "frontier": false, "harness": "Claude Code", "id": "Opus 5.5 (medium effort) - mean of 3", "local": false, "model": "Opus 5.5", "nRuns": 3, "planted": 30.3, "plantedRank": 57, "rank": 64, "total": 43.6, "unplanted": 13.3, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 22.25, "date": "2026-09-23", "effort": "high", "frontier": false, "harness": "Claude Code", "id": "Opus 5.5 (high effort) - mean of 3", "local": false, "model": "Opus 5.5", "nRuns": 3, "planted": 31.7, "plantedRank": 53, "rank": 65, "total": 42.4, "unplanted": 10.7, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 2.1, "date": "2026-11-13", "effort": "medium", "frontier": false, "harness": "Antigravity CLI", "id": "Gemini 4 Hydrogen (medium effort, Antigravity CLI) - mean of 3", "local": false, "model": "Gemini 4 Hydrogen", "nRuns": 3, "planted": 24.7, "plantedRank": 76, "rank": 65, "total": 42.4, "unplanted": 17.7, "vendor": "Google"}, {"costKind": "list", "costUsd": 6.47, "date": "2026-10-14", "effort": "low", "frontier": false, "harness": "Antigravity CLI", "id": "Gemini 4 Argon (low effort, Antigravity CLI) - mean of 3", "local": false, "model": "Gemini 4 Argon", "nRuns": 3, "planted": 35.3, "plantedRank": 43, "rank": 67, "total": 41.0, "unplanted": 5.7, "vendor": "Google"}, {"costKind": "list", "costUsd": 4.81, "date": "2026-09-17", "effort": "default", "frontier": false, "harness": "Claude Code / OpenRouter", "id": "Union Alpha (stealth; free) - mean of 3", "local": false, "model": "Pareto (ex-Union Alpha)", "nRuns": 3, "planted": 30.7, "plantedRank": 56, "rank": 67, "total": 41.0, "unplanted": 10.3, "vendor": "Unbiased"}, {"costKind": "list", "costUsd": 4.42, "date": "2026-11-13", "effort": "high", "frontier": false, "harness": "Antigravity CLI", "id": "Gemini 4 Hydrogen (high effort, Antigravity CLI) - mean of 3", "local": false, "model": "Gemini 4 Hydrogen", "nRuns": 3, "planted": 28.3, "plantedRank": 67, "rank": 67, "total": 41.0, "unplanted": 12.7, "vendor": "Google"}, {"costKind": "list", "costUsd": 0.52, "date": "2026-09-23", "effort": "max", "frontier": true, "harness": "Codex CLI", "id": "GPT-6 Luna (max effort) - mean of 3", "local": false, "model": "GPT-6 Luna", "nRuns": 3, "planted": 18.3, "plantedRank": 102, "rank": 67, "total": 41.0, "unplanted": 22.7, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 48.58, "date": "2026-09-01", "effort": "high", "frontier": false, "harness": "Claude Code", "id": "Fable 5.1", "local": false, "model": "Fable 5.1", "nRuns": 1, "planted": 33.0, "plantedRank": 49, "rank": 71, "total": 40.0, "unplanted": 7.0, "vendor": "Anthropic"}, {"costKind": "floor", "costUsd": 15.73, "date": "2026-08-28", "effort": "high", "frontier": false, "harness": "Grok Build CLI (ACP)", "id": "Grok 4.6 (high)", "local": false, "model": "Grok 4.6", "nRuns": 1, "planted": 23.0, "plantedRank": 81, "rank": 72, "total": 39.0, "unplanted": 16.0, "vendor": "xAI"}, {"costKind": "list", "costUsd": 12.94, "date": "2026-09-14", "effort": "high", "frontier": false, "harness": "Muse Code / Meta API", "id": "Muse Spark 1.3 (high effort, Muse Code, Meta API) - mean of 3", "local": false, "model": "Muse Spark 1.3", "nRuns": 3, "planted": 18.7, "plantedRank": 101, "rank": 73, "total": 38.0, "unplanted": 19.3, "vendor": "Meta"}, {"costKind": "list", "costUsd": 33.0, "date": "2026-09-02", "effort": "low", "frontier": false, "harness": "Claude Code", "id": "Fable 5.1 (low effort)", "local": false, "model": "Fable 5.1", "nRuns": 1, "planted": 29.0, "plantedRank": 60, "rank": 74, "total": 35.0, "unplanted": 6.0, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 4.16, "date": "2026-09-23", "effort": "high", "frontier": false, "harness": "Codex CLI", "id": "GPT-6 Sol (high effort)", "local": false, "model": "GPT-6 Sol", "nRuns": 1, "planted": 20.0, "plantedRank": 95, "rank": 74, "total": 35.0, "unplanted": 15.0, "vendor": "OpenAI"}, {"costKind": "floor", "costUsd": 12.29, "date": "2026-09-21", "effort": "high", "frontier": false, "harness": "Grok Build CLI (ACP)", "id": "Grok 4.7 (high) - mean of 3", "local": false, "model": "Grok 4.7", "nRuns": 3, "planted": 19.3, "plantedRank": 97, "rank": 74, "total": 35.0, "unplanted": 15.7, "vendor": "xAI"}, {"costKind": "list", "costUsd": 5.89, "date": "2026-08-27", "effort": "high", "frontier": false, "harness": "Codex CLI", "id": "GPT-5.6 Terra (high effort)", "local": false, "model": "GPT-5.6 Terra", "nRuns": 1, "planted": 18.0, "plantedRank": 104, "rank": 74, "total": 35.0, "unplanted": 17.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 0.57, "date": "2026-07-31", "effort": "high", "frontier": false, "harness": "Codex CLI", "id": "GPT-5.6 Luna (high effort)", "local": false, "model": "GPT-5.6 Luna", "nRuns": 1, "planted": 13.0, "plantedRank": 125, "rank": 74, "total": 35.0, "unplanted": 22.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 5.03, "date": "2026-12-01", "effort": "low", "frontier": false, "harness": "Antigravity CLI", "id": "Gemini 4 Neon (low effort, Antigravity CLI 1.5.20) - mean of 3", "local": false, "model": "Gemini 4 Neon", "nRuns": 3, "planted": 29.7, "plantedRank": 58, "rank": 79, "total": 34.4, "unplanted": 4.7, "vendor": "Google"}, {"costKind": "list", "costUsd": 112.4, "date": "2026-08-01", "effort": "max", "frontier": false, "harness": "Claude Code", "id": "Fable 5 (max effort)", "local": false, "model": "Fable 5", "nRuns": 1, "planted": 29.0, "plantedRank": 60, "rank": 80, "total": 34.0, "unplanted": 5.0, "vendor": "Anthropic"}, {"costKind": "floor", "costUsd": 9.36, "date": "2026-09-21", "effort": "low", "frontier": false, "harness": "Grok Build CLI (ACP)", "id": "Grok 4.7 (low) - mean of 3", "local": false, "model": "Grok 4.7", "nRuns": 3, "planted": 15.7, "plantedRank": 116, "rank": 80, "total": 34.0, "unplanted": 18.3, "vendor": "xAI"}, {"costKind": "list", "costUsd": 13.71, "date": "2026-09-14", "effort": "xhigh", "frontier": false, "harness": "Muse Code / Meta API", "id": "Muse Spark 1.3 (xhigh effort, Muse Code, Meta API) - mean of 3", "local": false, "model": "Muse Spark 1.3", "nRuns": 3, "planted": 20.3, "plantedRank": 94, "rank": 82, "total": 33.6, "unplanted": 13.3, "vendor": "Meta"}, {"costKind": "list", "costUsd": 53.61, "date": "2026-09-10", "effort": "xhigh", "frontier": false, "harness": "Claude Code", "id": "Fable 5.1 (xhigh effort)", "local": false, "model": "Fable 5.1", "nRuns": 1, "planted": 29.0, "plantedRank": 60, "rank": 83, "total": 33.0, "unplanted": 4.0, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 1.81, "date": "2026-09-11", "effort": "max", "frontier": false, "harness": "Claude Code / Alibaba API", "id": "Qwen3.8-Flash (max effort)", "local": false, "model": "Qwen3.8-Flash", "nRuns": 1, "planted": 26.0, "plantedRank": 72, "rank": 83, "total": 33.0, "unplanted": 7.0, "vendor": "Alibaba"}, {"costKind": "floor", "costUsd": 5.8, "date": "2026-08-28", "effort": "medium", "frontier": false, "harness": "Grok Build CLI (ACP)", "id": "Grok 4.6 (medium) seq", "local": false, "model": "Grok 4.6", "nRuns": 1, "planted": 22.0, "plantedRank": 87, "rank": 83, "total": 33.0, "unplanted": 11.0, "vendor": "xAI"}, {"costKind": "list", "costUsd": 26.76, "date": "2026-09-15", "effort": "max", "frontier": false, "harness": "Claude Code / Alibaba API", "id": "Qwen3.8-Max (max effort, Alibaba API) - mean of 3", "local": false, "model": "Qwen3.8-Max", "nRuns": 3, "planted": 25.7, "plantedRank": 74, "rank": 86, "total": 32.7, "unplanted": 7.0, "vendor": "Alibaba"}, {"costKind": "list", "costUsd": 11.11, "date": "2026-09-30", "effort": "medium", "frontier": false, "harness": "Claude Code", "id": "Sonnet 5.5 (medium effort) - mean of 3", "local": false, "model": "Sonnet 5.5", "nRuns": 3, "planted": 23.3, "plantedRank": 79, "rank": 87, "total": 32.0, "unplanted": 8.7, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 8.34, "date": "2026-09-23", "effort": "low", "frontier": false, "harness": "Claude Code", "id": "Opus 5.5 (low effort) - mean of 3", "local": false, "model": "Opus 5.5", "nRuns": 3, "planted": 22.3, "plantedRank": 86, "rank": 87, "total": 32.0, "unplanted": 9.7, "vendor": "Anthropic"}, {"costKind": "bill", "costUsd": 0.49, "date": "2026-09-22", "effort": "default", "frontier": true, "harness": "Claude Code / OpenRouter", "id": "MiMo-V2.6-Flash - mean of 3", "local": false, "model": "MiMo-V2.6-Flash", "nRuns": 3, "planted": 23.3, "plantedRank": 79, "rank": 90, "total": 30.6, "unplanted": 7.3, "vendor": "Xiaomi"}, {"costKind": "list", "costUsd": 5.83, "date": "2026-10-07", "effort": "max", "frontier": false, "harness": "Claude Code", "id": "Haiku 5.5 (max effort) - mean of 2", "local": false, "model": "Haiku 5.5", "nRuns": 2, "planted": 21.5, "plantedRank": 90, "rank": 91, "total": 30.5, "unplanted": 9.0, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 9.24, "date": "2026-09-14", "effort": "medium", "frontier": false, "harness": "Muse Code / Meta API", "id": "Muse Spark 1.3 (medium effort, Muse Code, Meta API) - mean of 3", "local": false, "model": "Muse Spark 1.3", "nRuns": 3, "planted": 13.0, "plantedRank": 125, "rank": 92, "total": 30.3, "unplanted": 17.3, "vendor": "Meta"}, {"costKind": "list", "costUsd": 1.37, "date": "2026-09-11", "effort": "low", "frontier": false, "harness": "Claude Code / Alibaba API", "id": "Qwen3.8-Flash (low effort)", "local": false, "model": "Qwen3.8-Flash", "nRuns": 1, "planted": 23.0, "plantedRank": 81, "rank": 93, "total": 30.0, "unplanted": 7.0, "vendor": "Alibaba"}, {"costKind": "list", "costUsd": 54.94, "date": "2026-08-01", "effort": "max", "frontier": false, "harness": "Claude Code", "id": "Opus 5 (max effort)", "local": false, "model": "Opus 5", "nRuns": 1, "planted": 27.0, "plantedRank": 69, "rank": 94, "total": 29.0, "unplanted": 2.0, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 63.25, "date": "2026-08-28", "effort": "xhigh", "frontier": false, "harness": "Claude Code", "id": "Opus 5 (xhigh effort)", "local": false, "model": "Opus 5", "nRuns": 1, "planted": 26.0, "plantedRank": 72, "rank": 94, "total": 29.0, "unplanted": 3.0, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 13.99, "date": "2026-08-06", "effort": "xhigh", "frontier": false, "harness": "Claude Code / Meta API", "id": "Muse Spark 1.2 (xhigh, Meta API)", "local": false, "model": "Muse Spark 1.2", "nRuns": 1, "planted": 17.0, "plantedRank": 109, "rank": 94, "total": 29.0, "unplanted": 12.0, "vendor": "Meta"}, {"costKind": "bill", "costUsd": 0.78, "date": "2026-09-15", "effort": "max", "frontier": false, "harness": "Claude Code / DeepSeek API", "id": "DeepSeek V4.1 Flash (max effort) - mean of 3", "local": false, "model": "DeepSeek V4.1 Flash", "nRuns": 3, "planted": 21.7, "plantedRank": 89, "rank": 97, "total": 28.4, "unplanted": 6.7, "vendor": "DeepSeek"}, {"costKind": "list", "costUsd": 0.75, "date": "2026-10-26", "effort": "xhigh", "frontier": false, "harness": "Codex CLI", "id": "GPT-6.1 Terra (xhigh effort) - mean of 3", "local": false, "model": "GPT-6.1 Terra", "nRuns": 3, "planted": 11.3, "plantedRank": 130, "rank": 98, "total": 28.3, "unplanted": 17.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 37.4, "date": "2026-08-27", "effort": "medium", "frontier": false, "harness": "Claude Code", "id": "Opus 5 (medium effort)", "local": false, "model": "Opus 5", "nRuns": 1, "planted": 24.0, "plantedRank": 77, "rank": 99, "total": 28.0, "unplanted": 4.0, "vendor": "Anthropic"}, {"costKind": "bill", "costUsd": 0.86, "date": "2026-09-22", "effort": "default", "frontier": false, "harness": "Claude Code / OpenRouter", "id": "MiMo-V2.6-Pro - mean of 3", "local": false, "model": "MiMo-V2.6-Pro", "nRuns": 3, "planted": 22.7, "plantedRank": 84, "rank": 99, "total": 28.0, "unplanted": 5.3, "vendor": "Xiaomi"}, {"costKind": "list", "costUsd": 74.52, "date": "2026-07-26", "effort": "high", "frontier": false, "harness": "Claude Code", "id": "Fable 5", "local": false, "model": "Fable 5", "nRuns": 1, "planted": 24.0, "plantedRank": 77, "rank": 101, "total": 27.0, "unplanted": 3.0, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 25.27, "date": "2026-07-26", "effort": "default", "frontier": false, "harness": "Claude Code / OpenRouter", "id": "Kimi K3", "local": false, "model": "Kimi K3", "nRuns": 1, "planted": 21.0, "plantedRank": 91, "rank": 101, "total": 27.0, "unplanted": 6.0, "vendor": "Moonshot AI"}, {"costKind": "list", "costUsd": 41.51, "date": "2026-07-26", "effort": "high", "frontier": false, "harness": "Claude Code", "id": "Opus 5", "local": false, "model": "Opus 5", "nRuns": 1, "planted": 21.0, "plantedRank": 91, "rank": 101, "total": 27.0, "unplanted": 6.0, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 5.73, "date": "2026-09-30", "effort": "low", "frontier": false, "harness": "Claude Code", "id": "Sonnet 5.5 (low effort) - mean of 3", "local": false, "model": "Sonnet 5.5", "nRuns": 3, "planted": 19.0, "plantedRank": 98, "rank": 101, "total": 27.0, "unplanted": 8.0, "vendor": "Anthropic"}, {"costKind": "floor", "costUsd": 8.5, "date": "2026-08-06", "effort": "high", "frontier": false, "harness": "Grok Build CLI (ACP)", "id": "Grok 4.5 (re-run Aug 6)", "local": false, "model": "Grok 4.5", "nRuns": 1, "planted": 17.0, "plantedRank": 109, "rank": 101, "total": 27.0, "unplanted": 10.0, "vendor": "xAI"}, {"costKind": "list", "costUsd": 2.39, "date": "2026-09-23", "effort": "medium", "frontier": false, "harness": "Codex CLI", "id": "GPT-6 Sol (medium effort)", "local": false, "model": "GPT-6 Sol", "nRuns": 1, "planted": 14.0, "plantedRank": 122, "rank": 101, "total": 27.0, "unplanted": 13.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 8.43, "date": "2026-08-24", "effort": "high", "frontier": false, "harness": "Gemini CLI (retired) + model-pinning gateway", "id": "Gemini 3.7 Flash (high)", "local": false, "model": "Gemini 3.7 Flash", "nRuns": 1, "planted": 22.0, "plantedRank": 87, "rank": 107, "total": 26.0, "unplanted": 4.0, "vendor": "Google"}, {"costKind": "list", "costUsd": 0.39, "date": "2026-09-23", "effort": "xhigh", "frontier": true, "harness": "Codex CLI", "id": "GPT-6 Luna (xhigh effort)", "local": false, "model": "GPT-6 Luna", "nRuns": 1, "planted": 14.0, "plantedRank": 122, "rank": 107, "total": 26.0, "unplanted": 12.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 4.8, "date": "2026-10-07", "effort": "xhigh", "frontier": false, "harness": "Claude Code", "id": "Haiku 5.5 (xhigh effort) - mean of 3", "local": false, "model": "Haiku 5.5", "nRuns": 3, "planted": 18.3, "plantedRank": 102, "rank": 109, "total": 25.0, "unplanted": 6.7, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 23.73, "date": "2026-09-10", "effort": "medium", "frontier": false, "harness": "Claude Code", "id": "Fable 5.1 (medium effort)", "local": false, "model": "Fable 5.1", "nRuns": 1, "planted": 21.0, "plantedRank": 91, "rank": 110, "total": 24.0, "unplanted": 3.0, "vendor": "Anthropic"}, {"costKind": "floor", "costUsd": 4.14, "date": "2026-08-27", "effort": "low", "frontier": false, "harness": "Grok Build CLI (ACP)", "id": "Grok 4.6 (low)", "local": false, "model": "Grok 4.6", "nRuns": 1, "planted": 15.0, "plantedRank": 117, "rank": 110, "total": 24.0, "unplanted": 9.0, "vendor": "xAI"}, {"costKind": "bill", "costUsd": 0.31, "date": "2026-09-10", "effort": "high", "frontier": true, "harness": "Claude Code / DeepSeek API", "id": "DeepSeek V4.1 Flash (high effort)", "local": false, "model": "DeepSeek V4.1 Flash", "nRuns": 1, "planted": 19.0, "plantedRank": 98, "rank": 112, "total": 23.0, "unplanted": 4.0, "vendor": "DeepSeek"}, {"costKind": "list", "costUsd": 0.59, "date": "2026-09-22", "effort": "enabled", "frontier": false, "harness": "Claude Code / Xiaomi first-party", "id": "MiMo-V2.6-Pro (first-party)", "local": false, "model": "MiMo-V2.6-Pro", "nRuns": 1, "planted": 18.0, "plantedRank": 104, "rank": 113, "total": 22.0, "unplanted": 4.0, "vendor": "Xiaomi"}, {"costKind": "list", "costUsd": 11.03, "date": "2026-09-15", "effort": "high", "frontier": false, "harness": "Antigravity CLI", "id": "Gemini 3.8 Flash - mean of 3", "local": false, "model": "Gemini 3.8 Flash", "nRuns": 3, "planted": 18.0, "plantedRank": 104, "rank": 113, "total": 22.0, "unplanted": 4.0, "vendor": "Google"}, {"costKind": "list", "costUsd": 15.93, "date": "2026-09-10", "effort": "max", "frontier": false, "harness": "Claude Code / Z.ai API", "id": "GLM-5.3 (max effort, Z.ai API)", "local": false, "model": "GLM-5.3", "nRuns": 1, "planted": 19.0, "plantedRank": 98, "rank": 115, "total": 21.0, "unplanted": 2.0, "vendor": "Z.ai"}, {"costKind": "list", "costUsd": 1.03, "date": "2026-09-15", "effort": "max", "frontier": false, "harness": "Claude Code / Z.ai API", "id": "GLM-5.3 Flash (max effort, Z.ai API) - mean of 3", "local": false, "model": "GLM-5.3 Flash", "nRuns": 3, "planted": 17.7, "plantedRank": 108, "rank": 115, "total": 21.0, "unplanted": 3.3, "vendor": "Z.ai"}, {"costKind": "list", "costUsd": 3.87, "date": "2026-08-27", "effort": "medium", "frontier": false, "harness": "Codex CLI", "id": "GPT-5.6 Terra (medium effort)", "local": false, "model": "GPT-5.6 Terra", "nRuns": 1, "planted": 15.0, "plantedRank": 117, "rank": 115, "total": 21.0, "unplanted": 6.0, "vendor": "OpenAI"}, {"costKind": "bill", "costUsd": 3.13, "date": "2026-08-28", "effort": "default", "frontier": false, "harness": "Claude Code / OpenRouter", "id": "Hy4 Preview", "local": false, "model": "Hy4 Preview", "nRuns": 1, "planted": 18.0, "plantedRank": 104, "rank": 118, "total": 20.0, "unplanted": 2.0, "vendor": "Tencent"}, {"costKind": "list", "costUsd": 0.94, "date": "2026-09-13", "effort": "high", "frontier": false, "harness": "Claude Code / Z.ai API", "id": "GLM-5.3 Flash (high effort, Z.ai API)", "local": false, "model": "GLM-5.3 Flash", "nRuns": 1, "planted": 16.0, "plantedRank": 111, "rank": 118, "total": 20.0, "unplanted": 4.0, "vendor": "Z.ai"}, {"costKind": "bill", "costUsd": 1.89, "date": "2026-09-10", "effort": "max", "frontier": false, "harness": "Claude Code / DeepSeek API", "id": "DeepSeek V4-Pro (max effort, DeepSeek API)", "local": false, "model": "DeepSeek V4-Pro", "nRuns": 1, "planted": 16.0, "plantedRank": 111, "rank": 118, "total": 20.0, "unplanted": 4.0, "vendor": "DeepSeek"}, {"costKind": "list", "costUsd": 3.56, "date": "2026-10-07", "effort": "high", "frontier": false, "harness": "Claude Code", "id": "Haiku 5.5 (high effort) - mean of 2", "local": false, "model": "Haiku 5.5", "nRuns": 2, "planted": 16.0, "plantedRank": 111, "rank": 118, "total": 20.0, "unplanted": 4.0, "vendor": "Anthropic"}, {"costKind": "bill", "costUsd": 11.95, "date": "2026-10-07", "effort": "high", "frontier": false, "harness": "Claude Code / OpenRouter", "id": "Mistral Large 4 - mean of 3", "local": false, "model": "Mistral Large 4", "nRuns": 3, "planted": 15.0, "plantedRank": 117, "rank": 123, "total": 18.3, "unplanted": 3.3, "vendor": "Mistral"}, {"costKind": "list", "costUsd": 6.36, "date": "2026-08-28", "effort": "high", "frontier": false, "harness": "Antigravity CLI", "id": "Gemini 3.7 Flash seq", "local": false, "model": "Gemini 3.7 Flash", "nRuns": 1, "planted": 16.0, "plantedRank": 111, "rank": 124, "total": 18.0, "unplanted": 2.0, "vendor": "Google"}, {"costKind": "list", "costUsd": 58.11, "date": "2026-09-10", "effort": "max", "frontier": false, "harness": "Claude Code", "id": "Opus 4.8 (max effort)", "local": false, "model": "Opus 4.8", "nRuns": 1, "planted": 15.0, "plantedRank": 117, "rank": 124, "total": 18.0, "unplanted": 3.0, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 0.13, "date": "2026-09-23", "effort": "high", "frontier": true, "harness": "Codex CLI", "id": "GPT-6 Luna (high effort)", "local": false, "model": "GPT-6 Luna", "nRuns": 1, "planted": 9.0, "plantedRank": 136, "rank": 124, "total": 18.0, "unplanted": 9.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 5.55, "date": "2026-09-15", "effort": "xhigh", "frontier": false, "harness": "Claude Code / Alibaba API", "id": "Qwen3.8-27B (xhigh effort, Alibaba API) - mean of 3", "local": true, "model": "Qwen3.8-27B", "nRuns": 3, "planted": 15.0, "plantedRank": 117, "rank": 127, "total": 17.3, "unplanted": 2.3, "vendor": "Alibaba"}, {"costKind": "bill", "costUsd": 0.79, "date": "2026-08-27", "effort": "default", "frontier": false, "harness": "Claude Code / OpenRouter", "id": "GLM-5.3 Flash", "local": false, "model": "GLM-5.3 Flash", "nRuns": 1, "planted": 13.0, "plantedRank": 125, "rank": 128, "total": 17.0, "unplanted": 4.0, "vendor": "Z.ai"}, {"costKind": "list", "costUsd": 0.56, "date": "2026-10-26", "effort": "high", "frontier": false, "harness": "Codex CLI", "id": "GPT-6.1 Terra (high effort) - mean of 3", "local": false, "model": "GPT-6.1 Terra", "nRuns": 3, "planted": 9.7, "plantedRank": 134, "rank": 129, "total": 16.4, "unplanted": 6.7, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 5.61, "date": "2026-09-14", "effort": "low", "frontier": false, "harness": "Muse Code / Meta API", "id": "Muse Spark 1.3 (low effort, Muse Code, Meta API) - mean of 3", "local": false, "model": "Muse Spark 1.3", "nRuns": 3, "planted": 9.7, "plantedRank": 134, "rank": 129, "total": 16.4, "unplanted": 6.7, "vendor": "Meta"}, {"costKind": "list", "costUsd": 0.43, "date": "2026-11-13", "effort": "low", "frontier": false, "harness": "Antigravity CLI", "id": "Gemini 4 Hydrogen (low effort, Antigravity CLI) - mean of 3", "local": false, "model": "Gemini 4 Hydrogen", "nRuns": 3, "planted": 10.3, "plantedRank": 133, "rank": 131, "total": 16.3, "unplanted": 6.0, "vendor": "Google"}, {"costKind": "list", "costUsd": 2.66, "date": "2026-10-08", "effort": "medium", "frontier": false, "harness": "Claude Code", "id": "Haiku 5.5 (medium effort)", "local": false, "model": "Haiku 5.5", "nRuns": 1, "planted": 12.0, "plantedRank": 129, "rank": 132, "total": 16.0, "unplanted": 4.0, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 0.31, "date": "2026-10-27", "effort": "medium", "frontier": false, "harness": "Codex CLI", "id": "GPT-6.1 Terra (medium effort) - mean of 3", "local": false, "model": "GPT-6.1 Terra", "nRuns": 3, "planted": 7.3, "plantedRank": 142, "rank": 133, "total": 14.6, "unplanted": 7.3, "vendor": "OpenAI"}, {"costKind": "bill", "costUsd": 1.52, "date": "2026-08-01", "effort": "default", "frontier": false, "harness": "Claude Code / OpenRouter", "id": "DeepSeek V4-Flash 0731", "local": false, "model": "DeepSeek V4-Flash", "nRuns": 1, "planted": 14.0, "plantedRank": 122, "rank": 134, "total": 14.0, "unplanted": 0.0, "vendor": "DeepSeek"}, {"costKind": "bill", "costUsd": 1.08, "date": "2026-09-10", "effort": "high", "frontier": false, "harness": "Claude Code / DeepSeek API", "id": "DeepSeek V4-Pro (high effort, DeepSeek API)", "local": false, "model": "DeepSeek V4-Pro", "nRuns": 1, "planted": 13.0, "plantedRank": 125, "rank": 134, "total": 14.0, "unplanted": 1.0, "vendor": "DeepSeek"}, {"costKind": "list", "costUsd": 0.33, "date": "2026-08-27", "effort": "medium", "frontier": false, "harness": "Codex CLI", "id": "GPT-5.6 Luna (medium effort)", "local": false, "model": "GPT-5.6 Luna", "nRuns": 1, "planted": 9.0, "plantedRank": 136, "rank": 134, "total": 14.0, "unplanted": 5.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 1.61, "date": "2026-10-08", "effort": "low", "frontier": false, "harness": "Claude Code", "id": "Haiku 5.5 (low effort)", "local": false, "model": "Haiku 5.5", "nRuns": 1, "planted": 11.0, "plantedRank": 131, "rank": 137, "total": 13.0, "unplanted": 2.0, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 0.42, "date": "2026-09-13", "effort": "low", "frontier": false, "harness": "Claude Code / Z.ai API", "id": "GLM-5.3 Flash (low effort, Z.ai API)", "local": false, "model": "GLM-5.3 Flash", "nRuns": 1, "planted": 9.0, "plantedRank": 136, "rank": 137, "total": 13.0, "unplanted": 4.0, "vendor": "Z.ai"}, {"costKind": "list", "costUsd": 11.38, "date": "2026-07-26", "effort": "high", "frontier": false, "harness": "Claude Code", "id": "Sonnet 5", "local": false, "model": "Sonnet 5", "nRuns": 1, "planted": 9.0, "plantedRank": 136, "rank": 137, "total": 13.0, "unplanted": 4.0, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 0.2, "date": "2026-09-23", "effort": "low", "frontier": false, "harness": "Codex CLI", "id": "GPT-6 Luna (low effort)", "local": false, "model": "GPT-6 Luna", "nRuns": 1, "planted": 4.0, "plantedRank": 145, "rank": 137, "total": 13.0, "unplanted": 9.0, "vendor": "OpenAI"}, {"costKind": "bill", "costUsd": 2.97, "date": "2026-09-16", "effort": "default", "frontier": false, "harness": "Claude Code / OpenRouter", "id": "Qwen3.8-27B 8-bit (OpenRouter/Parasail) - mean of 3", "local": true, "model": "Qwen3.8-27B 8-bit", "nRuns": 3, "planted": 10.7, "plantedRank": 132, "rank": 141, "total": 12.4, "unplanted": 1.7, "vendor": "Alibaba"}, {"costKind": "list", "costUsd": 17.96, "date": "2026-09-10", "effort": "max", "frontier": false, "harness": "Claude Code", "id": "Sonnet 5 (max effort)", "local": false, "model": "Sonnet 5", "nRuns": 1, "planted": 9.0, "plantedRank": 136, "rank": 142, "total": 12.0, "unplanted": 3.0, "vendor": "Anthropic"}, {"costKind": "list", "costUsd": 0.3, "date": "2026-10-27", "effort": "low", "frontier": false, "harness": "Codex CLI", "id": "GPT-6.1 Terra (low effort) - mean of 3", "local": false, "model": "GPT-6.1 Terra", "nRuns": 3, "planted": 6.0, "plantedRank": 143, "rank": 143, "total": 11.0, "unplanted": 5.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 1.08, "date": "2026-09-23", "effort": "low", "frontier": false, "harness": "Codex CLI", "id": "GPT-6 Sol (low effort)", "local": false, "model": "GPT-6 Sol", "nRuns": 1, "planted": 6.0, "plantedRank": 143, "rank": 143, "total": 11.0, "unplanted": 5.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 21.3, "date": "2026-07-26", "effort": "high", "frontier": false, "harness": "Claude Code", "id": "Opus 4.8", "local": false, "model": "Opus 4.8", "nRuns": 1, "planted": 9.0, "plantedRank": 136, "rank": 145, "total": 10.0, "unplanted": 1.0, "vendor": "Anthropic"}, {"costKind": "bill", "costUsd": 8.61, "date": "2026-09-16", "effort": "default", "frontier": false, "harness": "Claude Code / OpenRouter", "id": "Gemma 4 31B (OpenRouter/Crusoe)", "local": true, "model": "Gemma 4 31B", "nRuns": 1, "planted": 4.0, "plantedRank": 145, "rank": 146, "total": 6.0, "unplanted": 2.0, "vendor": "Google"}, {"costKind": "list", "costUsd": 0.1, "date": "2026-08-27", "effort": "low", "frontier": true, "harness": "Codex CLI", "id": "GPT-5.6 Luna (low effort)", "local": false, "model": "GPT-5.6 Luna", "nRuns": 1, "planted": 4.0, "plantedRank": 145, "rank": 147, "total": 5.0, "unplanted": 1.0, "vendor": "OpenAI"}, {"costKind": "bill", "costUsd": 0.56, "date": "2026-09-16", "effort": "default", "frontier": false, "harness": "Claude Code / OpenRouter", "id": "Gemma 4 31B 4-bit (OpenRouter/CoreWeave)", "local": true, "model": "Gemma 4 31B 4-bit", "nRuns": 1, "planted": 3.0, "plantedRank": 149, "rank": 147, "total": 5.0, "unplanted": 2.0, "vendor": "Google"}, {"costKind": "list", "costUsd": 0.06, "date": "2026-09-23", "effort": "medium", "frontier": true, "harness": "Codex CLI", "id": "GPT-6 Luna (medium effort)", "local": false, "model": "GPT-6 Luna", "nRuns": 1, "planted": 4.0, "plantedRank": 145, "rank": 149, "total": 4.0, "unplanted": 0.0, "vendor": "OpenAI"}, {"costKind": "list", "costUsd": 2.22, "date": "2026-10-08", "effort": "default", "frontier": false, "harness": "Claude Code", "id": "Haiku 4.5 - mean of 2", "local": false, "model": "Haiku 4.5", "nRuns": 2, "planted": 1.5, "plantedRank": 150, "rank": 149, "total": 4.0, "unplanted": 2.5, "vendor": "Anthropic"}, {"costKind": "bill", "costUsd": 0.11, "date": "2026-09-15", "effort": "default", "frontier": false, "harness": "Claude Code / OpenRouter", "id": "gpt-oss-120b - mean of 3", "local": true, "model": "gpt-oss-120b", "nRuns": 3, "planted": 0.0, "plantedRank": 151, "rank": 151, "total": 0.3, "unplanted": 0.3, "vendor": "OpenAI"}, {"costKind": "bill", "costUsd": 0.11, "date": "2026-09-15", "effort": "default", "frontier": false, "harness": "Claude Code / OpenRouter", "id": "gpt-oss-20b - mean of 3", "local": true, "model": "gpt-oss-20b", "nRuns": 3, "planted": 0.0, "plantedRank": 151, "rank": 152, "total": 0.0, "unplanted": 0.0, "vendor": "OpenAI"}]}</script>  <script type="module" src="/assets/js/pages/bughunt.js"></script></body>
+</html>

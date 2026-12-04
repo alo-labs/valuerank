@@ -111,6 +111,10 @@ The current `data/tb4.json` content plus `frontierCount` and the cohort mapping 
 
 `rows[].costUsd` may be `null` when the leaderboard publishes no cost for a row; `rowsWithoutCostN` counts such rows. They keep their rank and resolution rate, are listed last when ordered by cost, never count towards `frontierCount`, are left off the cost axis of the chart, and render as "Not published" in the table.
 
+### `site/data/rankings-bug-hunt.json`
+
+`data/bug_hunt_board.json` (written by `valuerank.build_bug_hunt_board`) plus the labels the page and the home tab use: `{ "schemaVersion", "benchmark", "scoring", "boardUpdated", "readAt", "sourceCommit", "source": {"publisher", "author", "url", "dataUrl", "repoUrl"}, "plantedTotal", "boardRows", "liveRows", "pricedRows", "frontierRows", "rows": [ {"id", "model", "vendor", "harness", "effort", "nRuns", "date", "local", "planted", "unplanted", "total", "costUsd", "costKind", "rank", "plantedRank", "frontier"} ], "short", "label", "lead", "href", "costKindLabels", "unpricedRows" }`. Rows are the board's live rows (a `superseded` row is left out), best `total` first; `rank` and `plantedRank` are competition ranks on `total` and `planted`. `frontier` marks the rows with a positive cost that no row as cheap or cheaper beats on `total`. A row without a positive cost (`costKind` `free` or `unknown`) is listed but not plotted.
+
 ### `site/data/changelog.json`
 
 `{ "versions": [ {"version": "v1.9.6", "date": "October 8, 2026", "models": 16, "dimensions": 16, "summary": "…", "ranks": {"gpt-6-1-sol": 1}, "rankChanges": [ {"slug", "name", "from": 3, "to": 1} ], "added": [slug], "removed": [slug]} ] }`, newest first, built from `data/ranking_history_v1.5.json` and the current ranking.
@@ -133,7 +137,8 @@ site = {"version", "publishDate", "observedAt", "nav": [{"label", "href", "key"}
 
 | Template | `page` keys |
 |---|---|
-| `index.html` | `headline` (one sentence per basis of at most 18 words, leading with the model name: `{"plan": "…", "api": "…"}`), `picks`, `models` (ranked 16, compact fields including `coverage`), `dimensions`, `chart`, `rankingsJson` (embedded as `rankings-data`) |
+| `ranking_bughunt.html` | `bugHunt` (the `rankings-bug-hunt.json` document), `bugHuntJson` (`{"rows": [priced rows]}`, embedded as `page-data` for the chart) |
+| `index.html` | `bugHunt` (the Bug Hunt tab: `short`, `label`, `lead`, `href`, `liveRows`, `frontierRows`, `boardUpdated`, `readAt`, `source`, `costKindLabels`, the first 10 `rows` and `json`, `{"rows": [priced points]}` embedded as `bughunt-data`), `headline` (one sentence per basis of at most 18 words, leading with the model name: `{"plan": "…", "api": "…"}`), `picks`, `models` (ranked 16, compact fields including `coverage`), `dimensions`, `chart`, `rankingsJson` (embedded as `rankings-data`) |
 | `rankings.html` | `rankingsJson`, `nearFrontierGap` (string, from `modelInclusion`), `providers` (sorted developers), `grades`, `columns` (`[{key, label, sortable, default}]`; keys are the script catalogue: `rank`, `name`, `overall`, `quality`, `cost`, `grade`, `coverage`, `developer`, `qualityRank`, `speed`, `ii`, then one per non-cost dimension; `grade` is data only: it stays in the view state, URL, sort and CSV/JSON export but is never drawn as a column or offered in the column picker) |
 | `models.html` | `models` (all 28 roster models, ranked first: `slug`, `name`, `developer`, `rank`, `overall`, `grade`, `rankingEligible`, `coveragePct`), `rankedCount`, `unrankedCount` |
 | `model.html` | the model JSON above plus `related` (same developer), `basisNotes` and `allowanceEvidence` (the `plans.json` entries whose `routeIds` intersect the model's `plans`) |
@@ -186,6 +191,7 @@ Query parameters, all optional, parsed on load (the URL wins over any default), 
 | `rankings` | `pages/rankings.js` | `initRankings`, charts from the embedded rankings |
 | `benchmarks` | `pages/benchmarks.js` | charts from fetched `rankings.json` + `livebench.json` (`livebench: rows`) |
 | `tb4` | `pages/tb4.js` | chart from the embedded Terminal-Bench document |
+| `bughunt` | `pages/bughunt.js` | chart from the embedded Bug Hunt rows |
 | `changelog` | `pages/changelog.js` | bump chart from the embedded versions + fetched `rankings.json`, API basis |
 | everything else (`models`, `model`, `plans`, `methodology`, `data`) | `pages/static.js` | theme, menu, FAQ |
 
@@ -200,7 +206,7 @@ Every boot calls `initApp` (theme, menu, FAQ).
 - Rankings: `form#filters` (`input[name=q|provider|grade|cov]`, radios `name=route`; no provider or grade selected means no filter), `[data-action="reset-filters"]` (any number), `#filter-cov-value`, `#column-picker-list` (filled by the script), `#rankings-head` and `#rankings-body` (filled by the script; the server renders a skeleton header and a `[data-state="loading"]` row), `#rankings-count`, `#rankings-empty`, `#rankings-error`, `#compare-drawer` / `#compare-body` / `#compare-clear`, `#export-csv` / `#export-json` (anchors; the script sets a blob `href` and `download` on click), `[data-share]`.
 - Table cells carry `data-col` (the column key; the model column is `name`, rendered as a row header) and `data-label`. Rows carry `data-slug`; compare checkboxes carry `data-compare="<slug>"`.
 - Evidence footnotes: no table has an Evidence column. A row whose evidence is described carries `sup.fn-ref > a` after its name (`href="#ev-<id>"`, `id="evref-<id>"`, text = the note number, numbered through the page). Every page with such tables ends with `section#evidence-notes` (heading "Evidence") holding `ol.footnotes` of `li.fn-item#ev-<id>` entries: the badge, the row's explanation or source, and an `a.fn-back` link to the marker. Ranked-model rows use the slug as `<id>`; the scripts refill `#index-evidence` (answer page) and `#rankings-evidence` (rankings) with the rows they draw, in the same order, on every render.
-- Charts: `[data-chart="<key>"]` containers inside `[data-chart-panel="<key>"]`, tabs `[data-chart-tab="<key>"]`, and a `[data-chart-summary]` element in the same panel. Keys: `pareto`, `decomposition`, `displacement`, `frontier2`, `bubble`, `heatmap` (rankings), `heatmapData`, `livebenchPareto` (benchmarks), `bump` (changelog), `tb4`. Panels hide through `hidden`; `data-chart-status` becomes `ready`, `empty` or `error`.
+- Charts: `[data-chart="<key>"]` containers inside `[data-chart-panel="<key>"]`, tabs `[data-chart-tab="<key>"]`, and a `[data-chart-summary]` element in the same panel. Keys: `pareto`, `decomposition`, `displacement`, `frontier2`, `bubble`, `heatmap` (rankings), `heatmapData`, `livebenchPareto` (benchmarks), `bump` (changelog), `tb4`, `bughunt` (the Bug Hunt ranking page, and the home page's Bug Hunt tab, where the container sits in the tab's panel without a chart tab of its own and reads the embedded `bughunt-data`). Panels hide through `hidden`; `data-chart-status` becomes `ready`, `empty` or `error`.
 
 ### Events
 

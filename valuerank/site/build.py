@@ -141,6 +141,8 @@ REDIRECTS = {
     "/coding-agents/": (ARCHIVE_PATH, "The coding-agents snapshot is archived"),
     # O226: the common-leaf ranking became the ValueRank ranking, at /rankings/.
     "/rankings/common-leaves/": ("/rankings/", "The common-leaf ranking is now the ValueRank ranking"),
+    # The one-off rescored Bug Hunt page became the Bug Hunt ranking, a home page tab with its own page (2026-12-04).
+    "/bughunt/": (viewmodel.BUG_HUNT_PATH, "The Bug Hunt page is now the Bug Hunt ranking"),
 }
 
 
@@ -167,9 +169,12 @@ SCRIPTS = {
     "rankings": ["/assets/js/pages/rankings.js"],
     "benchmarks": ["/assets/js/pages/benchmarks.js"],
     "tb4": ["/assets/js/pages/tb4.js"],
+    "bughunt": ["/assets/js/pages/bughunt.js"],
     "changelog": ["/assets/js/pages/changelog.js"],
 }
 STATIC_SCRIPTS = ["/assets/js/pages/static.js"]
+# Pages that share another page's share card instead of having their own.
+OG_CARDS = {"bughunt": "/og/rankings.png"}
 
 
 def page_meta(path: str, title: str, description: str, key: str, og_image: str | None = None) -> dict:
@@ -182,7 +187,7 @@ def page_meta(path: str, title: str, description: str, key: str, og_image: str |
         "title": title,
         "description": description,
         "canonical": BASE_URL + path,
-        "ogImage": BASE_URL + (og_image or f"/og/{key}.png"),
+        "ogImage": BASE_URL + (og_image or OG_CARDS.get(key) or f"/og/{key}.png"),
     }
 
 
@@ -225,6 +230,10 @@ def pages(bundle) -> list[tuple[str, str, dict]]:
         catalogue.append((viewmodel.TRACK_PATHS[track], "rankings.html", viewmodel.rankings_page(other), "rankings",
                           f"{other.rankings['track']['label']} · ValueRank {version}",
                           f"The {other.rankings['track']['label']}: {viewmodel.TRACK_LEADS[track]}"))
+    board = bundle.extras["bugHunt"]
+    catalogue.append((viewmodel.BUG_HUNT_PATH, "ranking_bughunt.html", viewmodel.bug_hunt_page(bundle), "bughunt",
+                      f"Bug Hunt ranking · ValueRank {version}",
+                      f"{board['liveRows']} Bug Hunt Bench configurations ranked on planted plus unplanted bugs fixed, against the board's cost per run."))
     result = []
     for path, template, page, key, title, description in catalogue:
         page = dict(page)

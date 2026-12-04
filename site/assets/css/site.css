@@ -380,6 +380,8 @@ a.chip:hover { border-color: var(--accent); }
 .track-tabs [aria-selected="true"] .tab-count { background: var(--accent-soft); color: var(--accent); }
 .track-panel { margin-top: var(--stack); }
 .track-panel[hidden] { display: none; }
+/* The Bug Hunt tab ranks the board itself, so the value controls, notes and chart hide while it is selected. */
+[data-value-only][hidden] { display: none !important; }
 .track-panel + .track-panel { margin-top: var(--stack-lg); }
 .track-lead { color: var(--text-muted); max-width: 72ch; margin: 0 0 var(--stack-sm); }
 .track-lead strong { color: var(--text); }
@@ -451,6 +453,13 @@ th[aria-sort="descending"] .sort-ind::after { content: "\25BC"; opacity: 1; colo
   .table-cards [data-col="cost"] { grid-column: 3; grid-row: 2; text-align: right; }
   .table-cards [data-col="coverage"] { grid-column: 2 / 4; grid-row: 3; justify-self: start; }
   .table-cards [data-col="quality"]::before, .table-cards [data-col="cost"]::before { content: attr(data-label); display: block; font: 400 var(--fs-xs)/1.4 var(--font-sans); color: var(--text-muted); }
+  /* The Bug Hunt tab's card: bugs fixed in place of value, then planted and unplanted, then harness and cost per run. */
+  .bughunt-table [data-col="total"] { grid-column: 3; grid-row: 1; text-align: right; font-size: var(--fs-md); }
+  .bughunt-table [data-col="planted"] { grid-column: 2; grid-row: 2; }
+  .bughunt-table [data-col="unplanted"] { grid-column: 3; grid-row: 2; text-align: right; }
+  .bughunt-table [data-col="harness"] { grid-column: 2; grid-row: 3; }
+  .bughunt-table [data-col="runCost"] { grid-column: 3; grid-row: 3; text-align: right; }
+  .bughunt-table td:not([data-col="rank"])::before { content: attr(data-label); display: block; font: 400 var(--fs-xs)/1.4 var(--font-sans); color: var(--text-muted); }
 }
 
 @media (max-width: 40rem) {
@@ -573,6 +582,7 @@ td[data-col="coverage"] { white-space: nowrap; }
   :root, :root[data-theme="dark"] { --bg: #fff; --surface: #fff; --surface-2: #f3f3f3; --text: #000; --text-muted: #333; --border: #bbb; --accent: #000; --link: #000; }
   .site-header, .skip-link, .filters, .toolbar, .compare-drawer, .chart-tabs, .track-tabs, .basis-toggle, .slider-panel, .nav-menu, .icon-btn { display: none !important; }
   .track-panel[hidden] { display: block !important; }
+  section[data-value-only][hidden], p[data-value-only][hidden] { display: block !important; }
   body { background: #fff; color: #000; font-size: 11pt; }
   .wrap { max-width: none; padding: 0; }
   .rank-layout { display: block; }

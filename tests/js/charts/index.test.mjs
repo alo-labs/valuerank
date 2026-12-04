@@ -8,6 +8,7 @@ import { models, dimensions, categories, bases, changelog, livebench, tb4Rows } 
 const data = {
   rankings: { defaultBasis: 'plan', costWeightPct: 20, dimensions, categories, bases, models },
   changelog, livebench, tb4: { rows: tb4Rows },
+  bughunt: { rows: [{ id: 'A (max effort)', vendor: 'V', harness: 'H', planted: 10, unplanted: 5, total: 15, costUsd: 2, costKind: 'list', frontier: true }] },
 };
 
 function setup({ keys = ['pareto', 'tb4'], tabs = false, plotly = createFakePlotly(), config = {} } = {}) {
@@ -25,11 +26,11 @@ function setup({ keys = ['pareto', 'tb4'], tabs = false, plotly = createFakePlot
 }
 
 test('registry exposes build, render and source for every chart', () => {
-  assert.deepEqual(Object.keys(REGISTRY).sort(), ['bubble', 'bump', 'decomposition', 'displacement', 'frontier2', 'heatmap', 'heatmapData', 'livebenchPareto', 'pareto', 'tb4']);
+  assert.deepEqual(Object.keys(REGISTRY).sort(), ['bubble', 'bughunt', 'bump', 'decomposition', 'displacement', 'frontier2', 'heatmap', 'heatmapData', 'livebenchPareto', 'pareto', 'tb4']);
   for (const entry of Object.values(REGISTRY)) {
     assert.equal(typeof entry.build, 'function');
     assert.equal(typeof entry.render, 'function');
-    assert.ok(['rankings', 'changelog', 'livebench', 'tb4'].includes(entry.source));
+    assert.ok(['rankings', 'changelog', 'livebench', 'tb4', 'bughunt'].includes(entry.source));
   }
   assert.equal(REGISTRY.heatmapData.options.height, 420);
 });
@@ -49,6 +50,24 @@ test('a chart renders only once its container becomes visible, with one Plotly l
   assert.match(t.containers.pareto.getAttribute('aria-label'), /4 models/);
   assert.equal(t.panels[0].querySelector('[data-chart-summary]').textContent.startsWith('Quality against Plan cost'), true);
   assert.deepEqual(mount.rendered().sort(), ['pareto', 'tb4']);
+});
+
+test('the Bug Hunt chart draws from its board rows, and from none when the page has no board', async () => {
+  const t = setup({ keys: ['bughunt'] });
+  const mount = t.mount();
+  t.observer.show(t.containers.bughunt);
+  await mount.idle();
+  assert.equal(t.containers.bughunt.getAttribute('data-chart-status'), 'ready');
+  assert.deepEqual(t.plotly.of('newPlot')[0].args[1][1].x, [2]);
+  const container = new FakeElement({ 'data-chart': 'bughunt' });
+  const observer = createObserverFactory();
+  const bare = mountCharts(new FakeElement({}, [new FakeElement({ 'data-chart-panel': 'bughunt' }, [container])]), { rankings: {} }, {
+    loadPlotly: async () => t.plotly, observer,
+  });
+  observer.show(container);
+  await bare.idle();
+  assert.equal(container.getAttribute('data-chart-status'), 'empty');
+  bare.destroy();
 });
 
 test('hidden containers do not render and unknown chart keys are ignored', async () => {

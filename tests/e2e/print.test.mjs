@@ -40,7 +40,7 @@ describe('print', () => {
       assert.equal(await visible(page, '#answer-table'), 1);
       assert.equal(await visible(page, '#answer-table tbody tr'), 10); // O226: the ValueRank ranking's top 10 on the Plan basis
       assert.equal(await visible(page, '#answer-table thead th'), 6); // the Evidence column is a badge since O226
-      assert.equal(await visible(page, '.track-panel'), 3); // every ranking tab's panel prints
+      assert.equal(await visible(page, '.track-panel'), 4); // every ranking tab's panel prints, the Bug Hunt ranking's too
       assert.equal(await visible(page, '.fn-back'), 0); // back-links are screen-only
       assert.equal(await page.locator('.table-wrap').first().evaluate((node) => getComputedStyle(node).overflowX), 'visible');
       const ink = await page.evaluate(() => ({ background: getComputedStyle(document.body).backgroundColor, color: getComputedStyle(document.body).color }));

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  bootStatic, bootIndex, bootRankings, bootBenchmarks, bootTb4, bootChangelog,
+  bootStatic, bootIndex, bootRankings, bootBenchmarks, bootTb4, bootBugHunt, bootChangelog,
 } from '../../../valuerank/site/assets/js/pages/boot.js';
 import { add } from '../helpers/fake-dom.mjs';
 import { createFakePlotly } from '../helpers/fake-plotly.mjs';
@@ -168,6 +168,32 @@ test('Terminal-Bench draws from its embedded rows and a single tab needs no URL 
   tabs[0].click();
 });
 
+const boardRow = { id: 'A (max effort)', vendor: 'V', harness: 'H', planted: 10, unplanted: 5, total: 15, costUsd: 2, costKind: 'list', frontier: true };
+
+test('the Bug Hunt ranking page draws its chart from its embedded rows', async () => {
+  const page = indexPage();
+  armed(page.win);
+  add(page.win.document.body, 'script', { id: 'page-data', type: 'application/json' }, JSON.stringify({ rows: [boardRow] }));
+  const { panels } = chartParts(page.win, ['bughunt']);
+  const charts = bootBugHunt(page.win);
+  lastObserver().show();
+  await charts.idle();
+  assert.equal(page.win.Plotly.of('newPlot').length, 1);
+  assert.equal(panels[0].chart.getAttribute('data-chart-status'), 'ready');
+});
+
+test("the home page's Bug Hunt tab chart reads the board points embedded in the page", async () => {
+  const page = indexPage();
+  armed(page.win);
+  add(page.win.document.body, 'script', { id: 'bughunt-data', type: 'application/json' }, JSON.stringify({ rows: [boardRow] }));
+  const { panels } = chartParts(page.win, ['pareto', 'bughunt']);
+  const charts = bootIndex(page.win);
+  lastObserver().show();
+  await charts.idle();
+  assert.equal(panels[1].chart.getAttribute('data-chart-status'), 'ready');
+  assert.deepEqual(page.win.Plotly.of('newPlot').map((call) => call.args[0]), [panels[0].chart, panels[1].chart]);
+});
+
 test('the changelog chart combines the embedded versions with the fetched rankings', async () => {
   const page = indexPage();
   armed(page.win, { fetch: answer(data) });
@@ -189,6 +215,12 @@ for (const [entry, build] of [
     const p = indexPage();
     add(p.win.document.body, 'script', { id: 'page-data', type: 'application/json' }, JSON.stringify({ rows: [] }));
     chartParts(p.win, ['tb4']);
+    return p;
+  }],
+  ['bughunt', () => {
+    const p = indexPage();
+    add(p.win.document.body, 'script', { id: 'page-data', type: 'application/json' }, JSON.stringify({ rows: [] }));
+    chartParts(p.win, ['bughunt']);
     return p;
   }],
   ['benchmarks', () => { const p = indexPage(); chartParts(p.win, ['heatmapData']); return p; }],

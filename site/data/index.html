@@ -85,6 +85,10 @@
       <p>Terminal-Bench 4.1 official rows, provider claims and cohort mapping.</p>
       <details class="evidence"><summary>Schema</summary><p class="small">{schemaVersion, version, observedAt, source, rowN, rowsWithoutCostN, cohortN, matchedN, missingModels, rankingAvailableN, rankingMissingModels, providerClaimN, providerClaims, providerClaimPolicy, rows, cohortRows, frontierCount, cohortMapping}</p></details>
     </li>    <li class="file">
+      <a class="file-path mono" href="/data/rankings-bug-hunt.json" download>/data/rankings-bug-hunt.json</a>
+      <p>The Bug Hunt ranking: every live Bug Hunt Bench row rescored as planted plus unplanted bugs fixed, with its rank, cost and frontier flag.</p>
+      <details class="evidence"><summary>Schema</summary><p class="small">{schemaVersion, benchmark, scoring, boardUpdated, readAt, sourceCommit, source, plantedTotal, boardRows, liveRows, pricedRows, frontierRows, rows, short, label, lead, href, costKindLabels, unpricedRows}</p></details>
+    </li>    <li class="file">
       <a class="file-path mono" href="/data/changelog.json" download>/data/changelog.json</a>
       <p>Versions, newest first, with recorded ranks and rank changes between consecutive releases.</p>
       <details class="evidence"><summary>Schema</summary><p class="small">{versions}</p></details>

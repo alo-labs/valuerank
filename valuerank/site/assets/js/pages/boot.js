@@ -78,7 +78,10 @@ function bootRanked(win, init) {
     if (charts) emit('vr:state', { basis: latest.state.basis, costWeightPct: latest.state.w, models: latest.models });
   });
   init(win);
-  charts = mount(win, { rankings: { ...rankings, models: latest.models } }, {
+  // The home page's Bug Hunt tab carries its board points for the chart in that tab.
+  const board = doc.getElementById('bughunt-data');
+  const extra = board ? { bughunt: JSON.parse(board.textContent) } : {};
+  charts = mount(win, { rankings: { ...rankings, models: latest.models }, ...extra }, {
     initialChart: urlState.chart,
     initialState: { basis: latest.state.basis, costWeightPct: latest.state.w },
     // The default tab keeps the URL clean; any other tab is written as ?chart=<key>.
@@ -106,6 +109,12 @@ export function bootTb4(win) {
   const emit = emitter(win);
   initApp(win, (dark) => emit('vr:theme', { dark }));
   return mount(win, { rankings: {}, tb4: embedded(win.document, 'page-data') });
+}
+
+export function bootBugHunt(win) {
+  const emit = emitter(win);
+  initApp(win, (dark) => emit('vr:theme', { dark }));
+  return mount(win, { rankings: {}, bughunt: embedded(win.document, 'page-data') });
 }
 
 export async function bootChangelog(win) {

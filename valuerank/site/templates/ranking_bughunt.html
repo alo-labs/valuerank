@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{%- from "partials/fmt.html" import num, usd -%}
+{%- from "partials/chart.html" import chart -%}
+{% block content %}
+{%- set b = page.bugHunt -%}
+<header class="page-head">
+  <p class="eyebrow"><a href="/rankings/">Rankings</a> / {{ b.label }}</p>
+  <h1 id="page-title">{{ b.label }}</h1>
+  <p class="lead">{{ b.lead }} {{ b.liveRows }} live board rows, {{ b.frontierRows }} on the cost frontier. Board updated {{ b.boardUpdated }}, read {{ b.readAt[:10] }} from <a href="{{ b.source.url }}" rel="noopener">{{ b.source.publisher }}</a> (results repository commit <a class="mono" href="{{ b.source.repoUrl }}/tree/{{ b.sourceCommit }}" rel="noopener">{{ b.sourceCommit[:7] }}</a>).</p>
+  <p class="note">The board itself scores planted bugs only, out of {{ b.plantedTotal }}, and lists unplanted fixes beside them; the Planted rank column gives each row's place on that score. Rows the board marks as superseded by a re-run are left out.</p>
+</header>
+
+<section class="block" id="score-vs-cost" aria-labelledby="svc-title">
+  <h2 id="svc-title" class="section-title">Bugs fixed against cost</h2>
+  {{ chart([["bughunt", "Bugs fixed against cost", "Scatter chart of bugs fixed, planted plus unplanted, against cost per run for each live Bug Hunt Bench row"]]) }}
+  <p class="muted">The frontier joins the configurations no cheaper configuration beats: nothing to their left fixes more bugs. Cost is the board's per-run figure on a log scale; it mixes list-rate estimates, bills and floors as the board labels them.{% if b.unpricedRows %} {{ b.unpricedRows | length }} {{ "row" if b.unpricedRows | length == 1 else "rows" }} without a positive cost {{ "is" if b.unpricedRows | length == 1 else "are" }} listed below but not plotted.{% endif %}</p>
+</section>
+
+<section class="block" id="all-rows" aria-labelledby="rows-title">
+  <h2 id="rows-title" class="section-title">All configurations</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Bug Hunt ranking table; scrolls sideways on small screens">
+    <table class="data-table">
+      <thead><tr><th scope="col" class="col-num">Rank</th><th scope="col" class="col-model">Configuration</th><th scope="col">Harness</th><th scope="col" class="col-num">Planted</th><th scope="col" class="col-num">Unplanted</th><th scope="col" class="col-num">Total</th><th scope="col" class="col-num">Planted rank</th><th scope="col" class="col-num">Cost per run</th><th scope="col">Frontier</th></tr></thead>
+      <tbody>
+        {%- for r in b.rows %}
+        <tr>
+          <td class="cell-num">{{ r.rank }}</td>
+          <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">{{ r.id }}</span><span class="model-dev">{{ r.vendor }} &middot; {{ r.nRuns }} {{ "run" if r.nRuns == 1 else "runs" }}</span></span></th>
+          <td>{{ r.harness }}</td>
+          <td class="cell-num">{{ num(r.planted) }}</td>
+          <td class="cell-num">{{ num(r.unplanted) }}</td>
+          <td class="cell-num"><strong>{{ num(r.total) }}</strong></td>
+          <td class="cell-num">{{ r.plantedRank }}</td>
+          <td class="cell-num" title="{{ b.costKindLabels[r.costKind] }}">{% if (r.costUsd or 0) > 0 %}{{ usd(r.costUsd, 2) }}{% else %}<span class="na">{{ b.costKindLabels[r.costKind] }}</span>{% endif %}</td>
+          <td>{% if r.frontier %}<span class="badge badge-measured" title="On the cost frontier: no cheaper configuration fixes more bugs.">Frontier</span>{% endif %}</td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">Download: <a href="/data/rankings-bug-hunt.json">rankings-bug-hunt.json</a>. Source: <a href="{{ b.source.dataUrl }}" rel="noopener">the board's published data</a>.</p>
+</section>
+{% endblock %}
+{% block data %}<script type="application/json" id="page-data">{{ page.bugHuntJson | tojson }}</script>{% endblock %}

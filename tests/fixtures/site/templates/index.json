@@ -883,5 +883,129 @@
         "track": "max"
       }
     }
-  ]
+  ],
+  "bugHunt": {
+    "short": "Bug Hunt",
+    "label": "Bug Hunt ranking",
+    "lead": "Every live row, ranked on bugs fixed.",
+    "href": "/rankings/bug-hunt/",
+    "liveRows": 4,
+    "frontierRows": 1,
+    "boardUpdated": "2026-12-03",
+    "readAt": "2026-12-04T12:59:53Z",
+    "source": {
+      "publisher": "Bug Hunt Bench",
+      "author": "Board <b>x</b> Author",
+      "url": "https://bughunt.example.test/",
+      "dataUrl": "https://bughunt.example.test/data/benchmark.json",
+      "repoUrl": "https://github.example.test/bug-hunt-bench"
+    },
+    "costKindLabels": {
+      "list": "List-rate estimate",
+      "bill": "Billed",
+      "floor": "Lower bound (floor)",
+      "free": "Served free",
+      "unknown": "Cost not published"
+    },
+    "rows": [
+      {
+        "id": "Alpha <b>x</b> One (max effort) - mean of 3",
+        "model": "Alpha <b>x</b> One",
+        "vendor": "Acme",
+        "harness": "Codex CLI",
+        "effort": "max",
+        "nRuns": 3,
+        "date": "2026-12-01",
+        "local": false,
+        "planted": 50.3,
+        "unplanted": 40.0,
+        "total": 90.3,
+        "costUsd": 4.5,
+        "costKind": "list",
+        "rank": 1,
+        "plantedRank": 1,
+        "frontier": true
+      },
+      {
+        "id": "Beta (high effort)",
+        "model": "Beta",
+        "vendor": "Bolt AI",
+        "harness": "Claude Code",
+        "effort": "max",
+        "nRuns": 1,
+        "date": "2026-12-01",
+        "local": false,
+        "planted": 40.0,
+        "unplanted": 30.5,
+        "total": 70.5,
+        "costUsd": 12.25,
+        "costKind": "bill",
+        "rank": 2,
+        "plantedRank": 2,
+        "frontier": false
+      },
+      {
+        "id": "Gamma (max effort)",
+        "model": "Gamma",
+        "vendor": "Delta Labs",
+        "harness": "Pi",
+        "effort": "max",
+        "nRuns": 1,
+        "date": "2026-12-01",
+        "local": false,
+        "planted": 20.0,
+        "unplanted": 10.0,
+        "total": 30.0,
+        "costUsd": null,
+        "costKind": "unknown",
+        "rank": 3,
+        "plantedRank": 3,
+        "frontier": false
+      },
+      {
+        "id": "Delta (free)",
+        "model": "Delta",
+        "vendor": "Delta Labs",
+        "harness": "OpenCode",
+        "effort": "max",
+        "nRuns": 1,
+        "date": "2026-12-01",
+        "local": false,
+        "planted": 5.0,
+        "unplanted": 1.0,
+        "total": 6.0,
+        "costUsd": 0.0,
+        "costKind": "free",
+        "rank": 4,
+        "plantedRank": 4,
+        "frontier": false
+      }
+    ],
+    "json": {
+      "rows": [
+        {
+          "id": "Alpha <b>x</b> One (max effort) - mean of 3",
+          "vendor": "Acme",
+          "harness": "Codex CLI",
+          "planted": 50.3,
+          "unplanted": 40.0,
+          "total": 90.3,
+          "costUsd": 4.5,
+          "costKind": "list",
+          "frontier": true
+        },
+        {
+          "id": "Beta (high effort)",
+          "vendor": "Bolt AI",
+          "harness": "Claude Code",
+          "planted": 40.0,
+          "unplanted": 30.5,
+          "total": 70.5,
+          "costUsd": 12.25,
+          "costKind": "bill",
+          "frontier": false
+        }
+      ]
+    }
+  }
 }

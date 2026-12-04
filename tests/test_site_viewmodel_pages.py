@@ -156,7 +156,7 @@ def test_data_page_links_are_absolute_and_include_livebench(bundle):
     paths = [f["path"] for f in viewmodel.data_page(bundle)["files"]]
     assert paths == [
         "/data/rankings.json", "/data/rankings-max.json", "/data/rankings-aicd.json", "/data/models/<slug>.json", "/data/plans.json", "/data/benchmarks.json",
-        "/data/benchmarks/terminal-bench-4.json", "/data/changelog.json", "/data/livebench.json",
+        "/data/benchmarks/terminal-bench-4.json", "/data/rankings-bug-hunt.json", "/data/changelog.json", "/data/livebench.json",
     ]
 
 

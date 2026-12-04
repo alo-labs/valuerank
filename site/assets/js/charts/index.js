@@ -9,6 +9,7 @@ import { buildBubble, renderBubble } from './bubble.js';
 import { buildBump, renderBump } from './bump.js';
 import { buildFrontier2, renderFrontier2 } from './frontier2.js';
 import { buildTb4, renderTb4 } from './tb4.js';
+import { buildBugHunt, renderBugHunt } from './bughunt.js';
 import { themeTokens } from './theme.js';
 
 /** key -> { build, render, source, options? }. `source` names the input in `inputFor`. */
@@ -23,6 +24,7 @@ export const REGISTRY = {
   frontier2: { build: buildFrontier2, render: renderFrontier2, source: 'rankings' },
   livebenchPareto: { build: buildLivebenchPareto, render: renderLivebenchPareto, source: 'livebench' },
   tb4: { build: buildTb4, render: renderTb4, source: 'tb4' },
+  bughunt: { build: buildBugHunt, render: renderBugHunt, source: 'bughunt' },
 };
 
 const INPUTS = {
@@ -30,13 +32,14 @@ const INPUTS = {
   changelog: (data, state) => ({ versions: data.changelog?.versions ?? [], models: state.models }),
   livebench: (data) => data.livebench ?? [],
   tb4: (data) => data.tb4?.rows ?? [],
+  bughunt: (data) => data.bughunt?.rows ?? [],
 };
 
 export const defaultObserver = (callback) => new IntersectionObserver(callback, { rootMargin: '200px' });
 
 /**
  * root: element containing [data-chart] containers (and optional tabs/panels).
- * data: { rankings, changelog?, livebench?, tb4? } as in the public JSON.
+ * data: { rankings, changelog?, livebench?, tb4?, bughunt? } as in the public JSON.
  * config: { loadPlotly(), observer(callback), onChartChange(key), initialChart,
  *           initialState: {basis, costWeightPct, dark}, getVar, measureText, raf }
  * Events on root: vr:state {basis?, costWeightPct?, models?} and vr:theme {dark}.
