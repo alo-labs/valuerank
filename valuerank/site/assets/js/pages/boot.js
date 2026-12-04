@@ -5,6 +5,7 @@ import { createUrlSync, defaultState, initApp } from '../app.js';
 import { initIndex, initRankings, loadData } from '../rankings.js';
 import { mountCharts } from '../charts/index.js';
 import { loadPlotly } from '../charts/plotly-loader.js';
+import { textMeasurer } from '../charts/labels.js';
 
 /** Chart colour tokens (charts/theme.js names) mapped to the site's CSS custom properties. */
 const CHART_VARS = {
@@ -37,6 +38,8 @@ function mount(win, data, config = {}) {
     loadPlotly: () => loadPlotly(doc),
     observer: (callback) => new win.IntersectionObserver(callback, { rootMargin: '200px' }),
     getVar,
+    // Real label widths let the placement keep every label clear of the dots on the first pass.
+    measureText: textMeasurer(doc),
     onChartChange: () => {},
     ...config,
     initialState: { ...config.initialState, dark: isDark(doc) },

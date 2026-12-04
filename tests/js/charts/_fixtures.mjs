@@ -66,7 +66,8 @@ export const tb4Rows = [
 ];
 
 /** Fake graph div that reports a rendered Plotly layout and annotation text boxes. */
-export function createPlotDiv({ boxes = [], rect = { left: 0, right: 1000, top: 0, bottom: 600 }, parent = null, layout } = {}) {
+/** svg: the plot SVG's client rectangle, when the fake has one (createRepairIO measures from it, else from the div). */
+export function createPlotDiv({ boxes = [], rect = { left: 0, right: 1000, top: 0, bottom: 600 }, parent = null, layout, svg = null } = {}) {
   const axis = (type) => ({ type, _offset: 50, _length: 800, l2p: (v) => v * 8 });
   const div = {
     attrs: {}, parentNode: parent, textContent: '',
@@ -75,6 +76,7 @@ export function createPlotDiv({ boxes = [], rect = { left: 0, right: 1000, top: 
     getBoundingClientRect: () => rect,
     boxes,
     querySelectorAll() { return this.boxes.map((box) => ({ textContent: box.text, getBoundingClientRect: () => box.rect })); },
+    querySelector: (selector) => (selector === '.main-svg' && svg ? { getBoundingClientRect: () => svg } : null),
   };
   return div;
 }

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildCollisionSafeLabelAnnotations, createRepairIO, labelLines, normalizeLabel, readGeometry, repairCollisionSafeLabelAnnotations } from '../../../valuerank/site/assets/js/charts/labels.js';
+import { buildCollisionSafeLabelAnnotations, createRepairIO, labelLines, normalizeLabel, readGeometry, repairCollisionSafeLabelAnnotations, textMeasurer, wrapLabel } from '../../../valuerank/site/assets/js/charts/labels.js';
 import { createPlotDiv } from './_fixtures.mjs';
 
 const geometry = (over = {}) => ({
@@ -26,6 +26,7 @@ const boxOf = (annotation, geo, fontSize = 9, safety = 1.15) => {
 const distanceToBox = (box, point) => Math.hypot(point.x - Math.max(box.left, Math.min(box.right, point.x)), point.y - Math.max(box.top, Math.min(box.bottom, point.y)));
 const MARKER = 11;
 const MAX_GAP = 18;
+const FAR_GAP = 42;
 const EPS = 1e-6;
 /** Pixels between the marker edge and the nearest edge of the label box. */
 const edgeGap = (annotation, geo, markerRadius = MARKER) => distanceToBox(boxOf(annotation, geo), dotOf(annotation, geo)) - markerRadius;
@@ -42,11 +43,41 @@ const assertWithinCap = (annotations, geo, { markerRadius = MARKER, maxGap = MAX
 });
 const overlaps = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
 
-test('label text helpers strip markup', () => {
+const shown = (annotations) => annotations.filter((annotation) => annotation.visible !== false);
+/** The label covers no point of `points` (data coordinates) within `markerRadius` of its centre. */
+const assertClearOfDots = (annotations, geo, points, markerRadius = MARKER) => shown(annotations).forEach((annotation) => {
+  const box = boxOf(annotation, geo);
+  points.forEach((point) => {
+    const dot = { x: geo.x.offset + geo.x.l2p(point.x), y: geo.y.offset + geo.y.l2p(point.y) };
+    assert.ok(distanceToBox(box, dot) >= markerRadius - EPS, `${annotation.text} covers the dot at ${point.x},${point.y}`);
+  });
+});
+const assertNoLabelOverlap = (annotations, geo) => {
+  const boxes = shown(annotations).map((annotation) => boxOf(annotation, geo));
+  boxes.forEach((box, i) => boxes.slice(i + 1).forEach((other, j) => assert.equal(overlaps(box, other), false, `labels ${i} and ${i + j + 1} overlap`)));
+};
+const assertWithinFar = (annotations, geo) => assertWithinCap(shown(annotations), geo, { maxGap: FAR_GAP });
+
+test('label text helpers strip markup and wrap onto two lines', () => {
   assert.deepEqual(labelLines('<b>A</b><br>B<br/>C'), ['A', 'B', 'C']);
   assert.deepEqual(labelLines(null), ['']);
   assert.equal(normalizeLabel(' <b>A</b><br>  B '), 'A B');
   assert.equal(normalizeLabel(undefined), '');
+  assert.equal(wrapLabel('GPT-6.2 Astra (max)'), 'GPT-6.2 Astra<br>(max)', 'broken before the parenthesis');
+  assert.equal(wrapLabel('Haiku 5.5 xhigh'), 'Haiku 5.5<br>xhigh', 'else at the space nearest the middle');
+  assert.equal(wrapLabel('Solo'), 'Solo');
+  assert.equal(wrapLabel('A<br>B'), 'A<br>B', 'a label that already has lines keeps them');
+  assert.equal(wrapLabel(undefined), '');
+});
+
+test('textMeasurer measures with a 2D canvas in the label font, and is absent without one', () => {
+  const fonts = [];
+  const context = { set font(value) { fonts.push(value); }, measureText: (line) => ({ width: line.length * 4 }) };
+  const measure = textMeasurer({ createElement: () => ({ getContext: (kind) => (kind === '2d' ? context : null) }) });
+  assert.equal(measure('abc', 9), 12);
+  assert.deepEqual(fonts, ['9px IBM Plex Sans, sans-serif']);
+  assert.equal(textMeasurer({ createElement: () => ({}) }), undefined, 'no canvas API');
+  assert.equal(textMeasurer({ createElement: () => ({ getContext: () => null }) }), undefined, 'no 2D context');
 });
 
 test('readGeometry needs a rendered layout', () => {
@@ -76,6 +107,7 @@ test('an isolated point gets an arrowless adjacent label in paper coordinates', 
   const [a] = buildCollisionSafeLabelAnnotations([{ label: 'Solo', x: 50, y: 50 }], geo);
   assertWithinCap([a], geo);
   assert.equal(a.xref, 'paper');
+  assert.equal('visible' in a, false, 'a placed label is not marked hidden');
   assert.ok(Math.abs(a.x - 0.5) < 1e-9 && Math.abs(a.y - 0.5) < 1e-9);
   assert.equal(a.font.color, '#0f172a');
   assert.equal(a.align, a.xanchor === 'right' ? 'right' : a.xanchor === 'center' ? 'center' : 'left');
@@ -99,78 +131,121 @@ test('custom colours and options override the defaults; estimate works without m
   });
   assert.equal(a.font.size, 12);
   assert.equal(a.font.color, 'green');
+  assert.equal(a.text, 'Two<br>lines');
   assert.equal('arrowcolor' in a, false, 'there are no leader lines to colour');
   const [b] = buildCollisionSafeLabelAnnotations([{ label: 'Q', x: 50, y: 50 }], geo, { textColor: 'red' });
   assert.equal(b.font.color, 'red');
 });
 
-test('every label in a crowded group is arrowless and within the proximity cap of its marker', () => {
+test('in a crowded group no label covers a dot or another label, and each stays within the hard limit', () => {
   const geo = geometry();
-  const points = Array.from({ length: 14 }, (_, i) => ({ label: `Model ${i}`, x: 40 + (i % 4), y: 40 + Math.floor(i / 4), frontier: i % 5 === 0 }));
+  const points = Array.from({ length: 14 }, (_, i) => ({ label: `Model ${i}`, x: 40 + (i % 4) * 3, y: 40 + Math.floor(i / 4) * 4, frontier: i % 5 === 0 }));
   const annotations = buildCollisionSafeLabelAnnotations(points, geo, { markerRadius: MARKER });
-  assert.equal(annotations.length, points.length);
-  assertWithinCap(annotations, geo);
+  assert.equal(annotations.length, points.length, 'one annotation per labelled point, hidden or not');
+  assertClearOfDots(annotations, geo, points);
+  assertNoLabelOverlap(annotations, geo);
+  assertWithinFar(annotations, geo);
+  assert.ok(shown(annotations).length >= 10, 'most labels still fit');
 });
 
 test('labels are positioned with xshift/yshift and carry no leader-line fields', () => {
   const geo = geometry();
-  const annotations = buildCollisionSafeLabelAnnotations([{ label: 'A', x: 10, y: 10 }, { label: 'B', x: 11, y: 10 }, { label: 'C', x: 12, y: 10, frontier: true }], geo);
+  const annotations = buildCollisionSafeLabelAnnotations([{ label: 'A', x: 10, y: 10 }, { label: 'B', x: 14, y: 10 }, { label: 'C', x: 18, y: 10, frontier: true }], geo);
   annotations.forEach(assertArrowless);
 });
 
-test('the proximity cap is the maxGap option (default 18) and never undercuts the adjacent distance', () => {
+test('labels stay within maxGap when they can and go out to farGap only to clear a dot or label', () => {
   const geo = geometry();
-  const cluster = Array.from({ length: 10 }, (_, i) => ({ label: `Cluster ${i}`, x: 40 + (i % 2) * 0.1, y: 40 + (i % 3) * 0.1 }));
-  assertWithinCap(buildCollisionSafeLabelAnnotations(cluster, geo), geo);
-  assertWithinCap(buildCollisionSafeLabelAnnotations(cluster, geo, { maxGap: 8 }), geo, { maxGap: 8 });
-  // A cap below the distance the label needs to clear its marker still places the label beside the marker.
-  const tight = buildCollisionSafeLabelAnnotations(cluster, geo, { maxGap: 1 });
-  tight.forEach((annotation) => {
-    assertArrowless(annotation);
-    assert.ok(edgeGap(annotation, geo) <= 4.1, `${annotation.text} stays at the adjacent distance`);
-  });
+  const sparse = Array.from({ length: 6 }, (_, i) => ({ label: `Sparse ${i}`, x: 10 + i * 14, y: 20 + (i % 2) * 40 }));
+  const placed = buildCollisionSafeLabelAnnotations(sparse, geo);
+  assertWithinCap(placed, geo);
+  assertNoLabelOverlap(placed, geo);
+  // A ring of dots leaves no clear slot within the default cap around the centre dot, so its label goes further.
+  const ring = Array.from({ length: 12 }, (_, i) => ({ label: '', x: 50 + 4 * Math.cos((i * Math.PI) / 6), y: 50 + 6 * Math.sin((i * Math.PI) / 6) }));
+  const centre = { label: 'Centre', x: 50, y: 50 };
+  const [far] = buildCollisionSafeLabelAnnotations([...ring, centre], geo);
+  assert.equal(far.text, 'Centre');
+  assert.ok(far.visible !== false && edgeGap(far, geo) > MAX_GAP && edgeGap(far, geo) <= FAR_GAP + EPS, `gap ${edgeGap(far, geo)}`);
+  assertClearOfDots([far], geo, [...ring, centre]);
+  // With a hard limit no larger than the cap the same label has nowhere to go and is hidden, not drawn on a dot.
+  const [hidden] = buildCollisionSafeLabelAnnotations([...ring, centre], geo, { farGap: 1 });
+  assert.equal(hidden.visible, false);
+  assert.deepEqual([hidden.xanchor, hidden.yanchor, hidden.xshift, hidden.yshift], ['center', 'middle', 0, 0]);
 });
 
-test('requested radii beyond the cap are clamped to it', () => {
+test('requested radii are clamped into the hard limit', () => {
   const geo = geometry();
-  const cluster = Array.from({ length: 10 }, (_, i) => ({ label: `Cluster ${i}`, x: 40 + (i % 2) * 0.1, y: 40 + (i % 3) * 0.1 }));
-  assertWithinCap(buildCollisionSafeLabelAnnotations(cluster, geo, { radii: [200, 400] }), geo);
+  const cluster = Array.from({ length: 10 }, (_, i) => ({ label: `Cluster ${i}`, x: 40 + (i % 2) * 4, y: 40 + (i % 3) * 4 }));
+  const annotations = buildCollisionSafeLabelAnnotations(cluster, geo, { radii: [200, 400] });
+  assertWithinFar(annotations, geo);
+  assertClearOfDots(annotations, geo, cluster);
 });
 
-test('eight points inside a 12px circle keep every label within the cap, overlapping if they must', () => {
-  const geo = geometry();
-  const points = Array.from({ length: 8 }, (_, i) => {
-    const angle = (i * Math.PI) / 4;
-    return { label: `Model ${i}`, x: 50 + (6 * Math.cos(angle)) / 8, y: 50 + (6 * Math.sin(angle)) / 5, frontier: i === 0 };
-  });
-  const annotations = buildCollisionSafeLabelAnnotations(points, geo);
-  assert.equal(annotations.length, 8);
-  assertWithinCap(annotations, geo);
-});
-
-test('labels may overlap each other inside the cap rather than travel far from their dots', () => {
+test('identical stacked dots hide the labels that cannot be told apart rather than overlap', () => {
   const geo = geometry();
   const points = Array.from({ length: 12 }, (_, i) => ({ label: `Stack ${i}`, x: 50, y: 50 }));
   const annotations = buildCollisionSafeLabelAnnotations(points, geo);
-  assertWithinCap(annotations, geo);
-  const boxes = annotations.map((a) => boxOf(a, geo));
-  const crowded = boxes.some((box, i) => boxes.some((other, j) => j !== i && overlaps(box, other)));
-  assert.ok(crowded, 'twelve identical dots cannot all be clear of each other inside the cap');
+  assert.equal(annotations.length, 12);
+  assertClearOfDots(annotations, geo, points);
+  assertNoLabelOverlap(annotations, geo);
+  assertWithinFar(annotations, geo);
+  assert.ok(shown(annotations).length >= 1 && shown(annotations).length < 12);
 });
 
-test('points at the chart edge and stacked duplicates still produce an annotation each', () => {
-  const geo = geometry({ width: 120, height: 90 });
-  const points = [{ label: 'Corner', x: 0, y: 100 }, { label: 'Corner2', x: 0, y: 100 }, { label: 'Far', x: 99, y: 0 }, { label: 'Far2', x: 99, y: 0 }, { label: 'Far3', x: 99, y: 0 }];
-  const annotations = buildCollisionSafeLabelAnnotations(points, geo);
-  assert.equal(annotations.length, 5);
-  assertWithinCap(annotations, geo);
+test('a label prefers the side of its dot nearer to it than to any neighbour', () => {
+  const geo = geometry();
+  // B sits just right of A: A's label goes left (or above/below), never between them where it reads as B's.
+  const points = [{ label: 'Alpha', x: 50, y: 50 }, { label: '', x: 55, y: 50 }];
+  const [alpha] = buildCollisionSafeLabelAnnotations(points, geo);
+  const box = boxOf(alpha, geo);
+  const own = dotOf(alpha, geo);
+  const other = { x: geo.x.offset + geo.x.l2p(55), y: geo.y.offset + geo.y.l2p(50) };
+  assert.ok(distanceToBox(box, own) < distanceToBox(box, other));
 });
 
-test('near-edge placement spills are costed when no in-bounds slot exists', () => {
-  const geo = geometry({ width: 20, height: 12 });
+test('labels keep off the drawn lines when they can, and cross one rather than hide', () => {
+  const geo = geometry();
+  const crossesLine = (annotation, y) => {
+    const box = boxOf(annotation, geo);
+    const py = geo.y.offset + geo.y.l2p(y);
+    return box.top < py && box.bottom > py;
+  };
+  const line = [{ x: 0, y: 50 }, { x: 100, y: 50 }];
+  const [onLine] = buildCollisionSafeLabelAnnotations([{ label: 'On the line', x: 50, y: 50 }], geo, { lines: [line, [{ x: NaN, y: 1 }, { x: 2, y: 2 }]] });
+  assert.equal(crossesLine(onLine, 50), false, 'the label sits above or below the line');
+  // Lines above and below the dot at every distance a label could use: the label has to cross one.
+  const cage = Array.from({ length: 30 }, (_, i) => [{ x: 0, y: 40 + i * 0.7 }, { x: 100, y: 40 + i * 0.7 }]);
+  const [caged] = buildCollisionSafeLabelAnnotations([{ label: 'Caged', x: 50, y: 50 }], geo, { lines: cage });
+  assert.notEqual(caged.visible, false);
+  // A vertical segment through the label's natural slot, and one wholly outside it, exercise both clipping exits.
+  const [beside] = buildCollisionSafeLabelAnnotations([{ label: 'Beside', x: 50, y: 50 }], geo, { lines: [[{ x: 52, y: 0 }, { x: 52, y: 100 }], [{ x: 90, y: 90 }, { x: 95, y: 95 }]] });
+  const box = boxOf(beside, geo);
+  const px = geo.x.offset + geo.x.l2p(52);
+  assert.equal(box.left < px && box.right > px && box.top < geo.y.offset + geo.y.l2p(0), false, 'clear of the vertical line');
+});
+
+test('a label too wide for one line beside its dot wraps onto two', () => {
+  // A narrow plot: one line of text cannot fit inside it beside the dot, two lines can.
+  const geo = geometry({ x: { type: 'linear', offset: 50, length: 160, l2p: (v) => v * 1.6 }, measureText: (line) => line.length * 5 });
+  const [label] = buildCollisionSafeLabelAnnotations([{ label: 'Very long model name (xhigh)', x: 50, y: 50 }], geo);
+  assert.equal(label.text, 'Very long model name<br>(xhigh)');
+  assert.notEqual(label.visible, false);
+});
+
+test('a label with no room anywhere inside the plot is hidden', () => {
+  const geo = geometry({ x: { type: 'linear', offset: 50, length: 20, l2p: (v) => v * 0.2 }, y: { type: 'linear', offset: 50, length: 12, l2p: (v) => 12 - v * 0.12 } });
   const annotations = buildCollisionSafeLabelAnnotations([{ label: 'Huge label that cannot fit', x: 2, y: 100 }, { label: 'Other huge label here', x: 3, y: 100 }], geo);
   assert.equal(annotations.length, 2);
-  assertWithinCap(annotations, geo);
+  assert.deepEqual(annotations.map((a) => a.visible), [false, false]);
+});
+
+test('the placement orders compete, so placing the frontier first cannot hide a label another order fits', () => {
+  const geo = geometry();
+  const points = [{ label: 'Plain', x: 50, y: 50 }, { label: 'Front', x: 52, y: 50, frontier: true }];
+  const annotations = buildCollisionSafeLabelAnnotations(points, geo);
+  assert.equal(shown(annotations).length, 2);
+  assertNoLabelOverlap(annotations, geo);
+  assertClearOfDots(annotations, geo, points);
 });
 
 const area = (geo) => ({ left: geo.x.offset, right: geo.x.offset + geo.x.length, top: geo.y.offset, bottom: geo.y.offset + geo.y.length });
@@ -189,7 +264,7 @@ test('labels at the plot edges stay inside the plot area and within the cap', ()
     { label: 'Top left', x: 0, y: 100 }, { label: 'Bottom right', x: 100, y: 0 },
   ];
   const annotations = buildCollisionSafeLabelAnnotations(edges, geo);
-  assert.equal(annotations.length, edges.length);
+  assert.equal(shown(annotations).length, edges.length);
   assertWithinCap(annotations, geo);
   annotations.forEach((annotation) => assertInsidePlot(annotation, geo));
 });
@@ -211,17 +286,19 @@ test('a label at the plot edge sits on the inner side of its dot (yshift is posi
   assert.ok(right.xshift < 0);
 });
 
-test('labels stacked on a plot-edge dot stay inside the plot and within the cap, accepting overlap', () => {
+test('labels crowded at plot-edge dots stay inside the plot, clear of dots and of each other', () => {
   const geo = geometry();
-  const stacked = (x, y) => Array.from({ length: 4 }, (_, i) => ({ label: `Edge ${x}/${y} #${i}`, x, y }));
-  const points = [...stacked(100, 50), ...stacked(0, 100), ...stacked(50, 0)];
+  const crowd = (x, y) => Array.from({ length: 4 }, (_, i) => ({ label: `Edge ${x}/${y} #${i}`, x: x + (x > 50 ? -i * 2 : i * 2), y }));
+  const points = [...crowd(100, 50), ...crowd(0, 100), ...crowd(50, 0)];
   const annotations = buildCollisionSafeLabelAnnotations(points, geo);
   assert.equal(annotations.length, 12);
-  assertWithinCap(annotations, geo);
-  annotations.forEach((annotation) => assertInsidePlot(annotation, geo));
+  shown(annotations).forEach((annotation) => assertInsidePlot(annotation, geo));
+  assertClearOfDots(annotations, geo, points);
+  assertNoLabelOverlap(annotations, geo);
+  assertWithinFar(annotations, geo);
 });
 
-test('a crowded small plot keeps every label within the cap instead of compacting them away from their dots', () => {
+test('a crowded small plot keeps every shown label clear of dots and labels and near its own dot', () => {
   const geo = geometry({ width: 300, height: 250, x: { type: 'linear', offset: 50, length: 200, l2p: (v) => v * 2 }, y: { type: 'linear', offset: 50, length: 150, l2p: (v) => 150 - v * 1.5 } });
   let seed = 1;
   const next = () => { seed = (seed * 16807) % 2147483647; return (seed / 2147483647) * 100; };
@@ -229,16 +306,9 @@ test('a crowded small plot keeps every label within the cap instead of compactin
   const annotations = buildCollisionSafeLabelAnnotations(points, geo, { markerRadius: MARKER });
   assert.equal(annotations.length, 12);
   assert.ok(annotations.every((a) => Number.isFinite(a.x) && Number.isFinite(a.y)));
-  assertWithinCap(annotations, geo);
-});
-
-test('a sparse set of points keeps all labels clear of each other', () => {
-  const geo = geometry();
-  const points = Array.from({ length: 6 }, (_, i) => ({ label: `Sparse ${i}`, x: 10 + i * 14, y: 20 + (i % 2) * 40 }));
-  const annotations = buildCollisionSafeLabelAnnotations(points, geo);
-  assertWithinCap(annotations, geo);
-  const boxes = annotations.map((a) => boxOf(a, geo));
-  for (let i = 0; i < boxes.length; i += 1) for (let j = i + 1; j < boxes.length; j += 1) assert.equal(overlaps(boxes[i], boxes[j]), false, `${i} overlaps ${j}`);
+  assertClearOfDots(annotations, geo, points);
+  assertNoLabelOverlap(annotations, geo);
+  assertWithinFar(annotations, geo);
 });
 
 const rect = (left, top, w = 40, h = 12) => ({ left, right: left + w, top, bottom: top + h });
@@ -291,78 +361,113 @@ const assertRepairedWithinCap = (anns, io, plot = PLOT) => io.current().forEach(
   assert.ok(gap <= MAX_GAP + EPS, `${anns[index].text} ended ${gap.toFixed(2)}px from its marker`);
 });
 
+const FAR = MARKER + FAR_GAP;
+const assertRepairedWithinFar = (anns, io, plot = PLOT) => io.current().forEach(({ index, rect: box }) => {
+  assert.equal(anns[index].showarrow, false, `${anns[index].text} stays arrowless`);
+  ['ax', 'ay', 'axref', 'ayref'].forEach((key) => assert.equal(key in anns[index], false, `${anns[index].text} gained ${key}`));
+  const gap = distanceToBox(box, dotIn(plot, anns[index])) - MARKER;
+  assert.ok(gap <= FAR_GAP + EPS, `${anns[index].text} ended ${gap.toFixed(2)}px from its marker`);
+});
+/** Shown, measured labels cover no annotation's dot (hidden ones included). */
+const assertRepairedClearOfDots = (anns, io, plot = PLOT) => io.current().filter(({ index }) => anns[index].visible !== false).forEach(({ index, rect: box }) => {
+  anns.forEach((other) => assert.ok(distanceToBox(box, dotIn(plot, other)) >= MARKER - EPS, `${anns[index].text} covers ${other.text}'s dot`));
+});
+/** liveIO that drops hidden labels from the measured boxes, as Plotly does not render them. */
+const visibleIO = (anns, rects, opts) => {
+  const io = liveIO(anns, rects, opts);
+  const all = io.current;
+  io.current = () => all().filter(({ index }) => anns[index].visible !== false);
+  io.readBoxes = io.current;
+  return io;
+};
+
 test('repair leaves annotations alone when nothing collides or boxes are missing', async () => {
-  const anns = [{ text: 'A' }, { text: 'B' }];
   assert.deepEqual(await repairCollisionSafeLabelAnnotations([], makeIO([[]])), []);
   assert.equal(await repairCollisionSafeLabelAnnotations(null, makeIO([[]])), null);
-  const clear = makeIO([[{ index: 0, rect: rect(0, 0) }, { index: 1, rect: rect(200, 200) }]]);
+  const anns = [labelAt(PLOT, 'A', 300, 200), labelAt(PLOT, 'B', 600, 400)];
+  const clear = makeIO([[{ index: 0, rect: sidePlot(300, 200) }, { index: 1, rect: sidePlot(600, 400) }]], { plot: PLOT });
   await repairCollisionSafeLabelAnnotations(anns, clear);
   assert.equal(clear.log.relayouts, 0);
-  const short = makeIO([[{ index: 0, rect: rect(0, 0) }]]);
+  const short = makeIO([[{ index: 0, rect: sidePlot(300, 200) }]], { plot: PLOT });
   await repairCollisionSafeLabelAnnotations(anns, short);
   assert.equal(short.log.relayouts, 0);
+  // A label hidden at placement has no box, and is not a missing one.
+  const withHidden = [...anns, labelAt(PLOT, 'H', 800, 100, { visible: false })];
+  const hiddenIO = makeIO([[{ index: 0, rect: sidePlot(300, 200) }, { index: 1, rect: sidePlot(600, 400) }]], { plot: PLOT });
+  await repairCollisionSafeLabelAnnotations(withHidden, hiddenIO);
+  assert.equal(hiddenIO.log.relayouts, 0);
 });
 
 test('repair moves only colliding labels with xshift/yshift and never adds a leader line', async () => {
-  const anns = [labelAt(PLOT, 'A', 300, 200), labelAt(PLOT, 'B', 310, 204), labelAt(PLOT, 'C', 600, 400)];
-  const before = [{ index: 0, rect: sidePlot(300, 200) }, { index: 1, rect: sidePlot(310, 204) }, { index: 2, rect: sidePlot(600, 400) }];
+  const anns = [labelAt(PLOT, 'A', 300, 200), labelAt(PLOT, 'B', 330, 204), labelAt(PLOT, 'C', 600, 400)];
+  const before = [{ index: 0, rect: sidePlot(300, 200) }, { index: 1, rect: rect(310, 200) }, { index: 2, rect: sidePlot(600, 400) }];
   const untouched = { ...anns[2] };
   const io = liveIO(anns, before.map((entry) => entry.rect));
   await repairCollisionSafeLabelAnnotations(anns, io);
   assert.equal(io.log.relayouts, 1);
   assert.equal(io.log.paints, 1);
   assert.deepEqual(anns[2], untouched, 'a non-colliding label is untouched');
-  assert.ok(anns[0].xshift !== 15 || anns[0].yshift !== 0 || anns[1].xshift !== 15 || anns[1].yshift !== 0, 'a colliding label moved');
-  assertRepairedWithinCap(anns, io);
+  assertRepairedWithinFar(anns, io);
+  assertRepairedClearOfDots(anns, io);
   const [one, two] = io.current();
   assert.equal(one.rect.left < two.rect.right + 1 && one.rect.right > two.rect.left - 1 && one.rect.top < two.rect.bottom + 1 && one.rect.bottom > two.rect.top - 1, false, 'the pair is separated');
 });
 
-test('old intent: a whole-plot grid repack when conflicts cannot be moved alone; now unresolvable collisions stay within the cap', async () => {
-  const anns = [labelAt(PLOT, 'Wide 0', 300, 200, { xshift: 0, yshift: 0 }), labelAt(PLOT, 'Wide 1', 310, 202, { xshift: 0, yshift: 0 }), labelAt(PLOT, 'Small', 800, 400, { xshift: 0, yshift: 0 })];
-  const frame = [rect(250, 150, 200, 100), rect(260, 152, 200, 100), rect(520, 400, 40, 12)];
-  const io = liveIO(anns, frame);
-  await repairCollisionSafeLabelAnnotations(anns, io, { repairPasses: 3, repairPad: 2, repairEdge: 4 });
-  assert.equal(io.log.relayouts, 0, 'nothing is moved away from its dot to make room');
-  assert.deepEqual(anns.map((a) => [a.xshift, a.yshift]), [[0, 0], [0, 0], [0, 0]]);
+test('repair moves a label that the font change pushed onto a dot, hidden labels\' dots included', async () => {
+  const anns = [labelAt(PLOT, 'Wider now', 300, 200), labelAt(PLOT, 'Hidden', 340, 200, { visible: false })];
+  // The measured label now reaches past the hidden label's dot at (340, 200).
+  const io = visibleIO(anns, [rect(315, 194, 60, 12), rect(0, 0)]);
+  await repairCollisionSafeLabelAnnotations(anns, io);
+  assert.equal(io.log.relayouts, 1);
+  assertRepairedClearOfDots(anns, io);
+  assertRepairedWithinFar(anns, io);
 });
 
-test('repair gives up when no arrangement fits, and stops when boxes vanish mid-way', async () => {
-  const anns = [{ text: 'A' }, { text: 'B' }];
-  const crowded = [{ index: 0, rect: rect(0, 0, 900, 500) }, { index: 1, rect: rect(10, 10, 900, 500) }];
-  const impossible = makeIO([crowded]);
-  await repairCollisionSafeLabelAnnotations(anns, impossible);
-  assert.equal(impossible.log.relayouts, 0);
-  const placed = [labelAt(PLOT, 'A', 300, 200), labelAt(PLOT, 'B', 310, 204)];
-  const vanish = makeIO([[{ index: 0, rect: sidePlot(300, 200) }, { index: 1, rect: sidePlot(310, 204) }], [{ index: 0, rect: sidePlot(300, 200) }]], { plot: PLOT });
+test('repair hides a label that has no clear slot rather than leave it on a dot or a label', async () => {
+  const anns = [labelAt(PLOT, 'Wide 0', 300, 200, { xshift: 0, yshift: 0 }), labelAt(PLOT, 'Wide 1', 310, 202, { xshift: 0, yshift: 0 }), labelAt(PLOT, 'Small', 800, 400)];
+  const io = visibleIO(anns, [rect(250, 150, 200, 100), rect(260, 152, 200, 100), sidePlot(800, 400)]);
+  await repairCollisionSafeLabelAnnotations(anns, io, { repairPasses: 3, repairPad: 2, repairEdge: 4 });
+  assert.equal(anns[0].visible, false, 'the first wide label had nowhere to go while the second still stood beside it');
+  assert.deepEqual([anns[0].xshift, anns[0].yshift], [0, 0], 'a hidden label is not moved');
+  assert.deepEqual([anns[2].visible, anns[2].xshift, anns[2].yshift], [undefined, 15, 0], 'a clear label is untouched');
+  assertRepairedClearOfDots(anns, io);
+  assertRepairedWithinFar(anns, io);
+});
+
+test('repair stops when boxes vanish mid-way', async () => {
+  const placed = [labelAt(PLOT, 'A', 300, 200), labelAt(PLOT, 'B', 330, 204)];
+  const vanish = makeIO([[{ index: 0, rect: sidePlot(300, 200) }, { index: 1, rect: rect(310, 200) }], [{ index: 0, rect: sidePlot(300, 200) }]], { plot: PLOT });
   await repairCollisionSafeLabelAnnotations(placed, vanish);
   assert.equal(vanish.log.relayouts, 1);
 });
 
 test('repair stops after the pass limit and tolerates a degenerate bottom bound', async () => {
-  const anns = [labelAt(PLOT, 'A', 300, 30), labelAt(PLOT, 'B', 310, 34)];
-  const same = [{ index: 0, rect: sidePlot(300, 30) }, { index: 1, rect: sidePlot(310, 34) }];
+  const anns = [labelAt(PLOT, 'A', 300, 30, { xanchor: 'left', yanchor: 'middle' }), labelAt(PLOT, 'B', 330, 34)];
+  const same = [{ index: 0, rect: sidePlot(300, 30) }, { index: 1, rect: rect(310, 28) }];
   const io = makeIO([same, same, same], { bounds: { left: 0, right: 1000, top: 0, bottom: 60 } });
   await repairCollisionSafeLabelAnnotations(anns, io, { repairPasses: 2 });
   assert.equal(io.log.relayouts, 2);
 });
 
-test('repair never moves a label beyond the cap from its dot, even when every nearby candidate collides', async () => {
+test('repair never moves a label beyond the hard limit from its dot, even when every nearby candidate collides', async () => {
   const dots = Array.from({ length: 14 }, (_, i) => ({ x: 480 + (i % 3) * 3, y: 240 + (i % 4) * 2 }));
   const anns = dots.map((dot, i) => labelAt(PLOT, `Crowd ${i}`, dot.x, dot.y));
-  const io = liveIO(anns, dots.map((dot) => sidePlot(dot.x, dot.y)));
+  const io = visibleIO(anns, dots.map((dot) => sidePlot(dot.x, dot.y)));
   await repairCollisionSafeLabelAnnotations(anns, io, { repairPasses: 8 });
   assert.ok(io.log.relayouts >= 1, 'something was moved');
-  assertRepairedWithinCap(anns, io);
+  assertRepairedWithinFar(anns, io);
+  assertRepairedClearOfDots(anns, io);
 });
 
-test('repair keeps labels near an edge dot inside the plot and within the cap', async () => {
-  const dots = [{ x: 108, y: 60 }, { x: 110, y: 64 }, { x: 890, y: 440 }, { x: 888, y: 444 }];
+test('repair keeps labels near an edge dot inside the plot and within the hard limit', async () => {
+  const dots = [{ x: 108, y: 60 }, { x: 110, y: 74 }, { x: 890, y: 440 }, { x: 888, y: 426 }];
   const anns = dots.map((dot, i) => labelAt(PLOT, `Edge ${i}`, dot.x, dot.y, i < 2 ? { xshift: 15 } : { xshift: -15, xanchor: 'right' }));
   const rects = dots.map((dot, i) => (i < 2 ? sidePlot(dot.x, dot.y) : rect(dot.x - 15 - 40, dot.y - 6)));
-  const io = liveIO(anns, rects);
+  rects[1] = rect(122, 62);
+  const io = visibleIO(anns, rects);
   await repairCollisionSafeLabelAnnotations(anns, io, { repairEdge: 4 });
-  assertRepairedWithinCap(anns, io);
+  assertRepairedWithinFar(anns, io);
+  assertRepairedClearOfDots(anns, io);
   io.current().forEach(({ rect: box }) => assert.ok(box.left >= PLOT.left && box.right <= PLOT.right && box.top >= PLOT.top && box.bottom <= PLOT.bottom));
 });
 
@@ -405,7 +510,7 @@ test('repair flips or clamps measured labels that spill out of the plot, leaving
     assert.equal('ax' in annotation, false);
     const box = finalBox(annotation, initial[i], before[i].rect);
     assert.ok(box.left >= PLOT.left && box.right <= PLOT.right && box.top >= PLOT.top && box.bottom <= PLOT.bottom, annotation.text);
-    assert.ok(distanceToBox(box, dotIn(PLOT, annotation)) - MARKER <= MAX_GAP + EPS, `${annotation.text} stays within the cap`);
+    assert.ok(distanceToBox(box, dotIn(PLOT, annotation)) - MARKER <= FAR_GAP + EPS, `${annotation.text} stays within the hard limit`);
   });
 });
 
@@ -421,7 +526,7 @@ test('repair clamps labels wider or taller than the room the mirror image has', 
   assert.equal(anns[1].yshift, -30, 'too tall for either side: pinned to the top edge (screen +30 is yshift -30)');
 });
 
-test('repair leaves a spilling label alone when pulling it inside the plot would still leave it beyond the cap', async () => {
+test('repair leaves a spilling label alone when pulling it inside the plot would still leave it beyond the hard limit', async () => {
   const anns = [labelAt(PLOT, 'Far', 500, 250, { xshift: 0, yshift: 0, xanchor: 'center', yanchor: 'middle' })];
   const io = makeIO([[{ index: 0, rect: rect(20, 244) }]], { plot: PLOT });
   await repairCollisionSafeLabelAnnotations(anns, io, { repairPad: 0 });
@@ -430,7 +535,7 @@ test('repair leaves a spilling label alone when pulling it inside the plot would
 });
 
 test('repair without a plot rectangle has nothing to clamp to', async () => {
-  const legacyAnns = [{ text: 'A', x: 0, y: 0.5, showarrow: false }];
+  const legacyAnns = [{ text: 'A', x: 0, y: 0.5, showarrow: false, xanchor: 'left', yanchor: 'middle', xshift: 15, yshift: 0 }];
   const legacy = makeIO([[{ index: 0, rect: rect(-20, 244) }]]);
   await repairCollisionSafeLabelAnnotations(legacyAnns, legacy);
   assert.equal(legacy.log.relayouts, 0, 'without a plot rectangle there is nothing to clamp to');
@@ -445,15 +550,16 @@ test('repair nudges a label that barely spills instead of flipping it across its
 
 test('repair packs colliding labels inside the plot area when one is known', async () => {
   const plot = { left: 100, right: 700, top: 100, bottom: 300 };
-  const anns = [labelAt(plot, 'A', 290, 156), labelAt(plot, 'B', 300, 160)];
-  const stacked = [{ index: 0, rect: rect(300, 150) }, { index: 1, rect: rect(310, 152) }];
+  const anns = [labelAt(plot, 'A', 270, 156), labelAt(plot, 'B', 300, 160)];
+  const stacked = [{ index: 0, rect: rect(285, 150) }, { index: 1, rect: rect(296, 172) }];
   const io = liveIO(anns, stacked.map((entry) => entry.rect), { plot });
   await repairCollisionSafeLabelAnnotations(anns, io, { repairEdge: 4 });
   assert.equal(io.log.relayouts, 1);
   io.current().forEach(({ rect: box }) => {
     assert.ok(box.left >= plot.left + 4 && box.right <= plot.right - 4 && box.top >= plot.top + 4 && box.bottom <= plot.bottom - 4, JSON.stringify(box));
   });
-  assertRepairedWithinCap(anns, io, plot);
+  assertRepairedWithinFar(anns, io, plot);
+  assertRepairedClearOfDots(anns, io, plot);
 });
 
 test('without a plot rectangle the dot is derived from the rendered box and the annotation anchors', async () => {
@@ -461,33 +567,33 @@ test('without a plot rectangle the dot is derived from the rendered box and the 
   const make = (text, xanchor, yanchor, xshift, yshift) => ({ text, showarrow: false, xanchor, yanchor, xshift, yshift });
   const anns = [make('L', 'left', 'middle', 15, 0), make('R', 'right', 'top', -15, -15), make('C', 'center', 'bottom', 0, 15), { text: 'N', showarrow: false, xshift: 5 }];
   const rects = [rect(415, 290, 80, 20), rect(305, 315, 80, 20), rect(360, 265, 80, 20), rect(365, 290, 80, 20)];
-  const io = liveIO(anns, rects, { plot: null, bounds: { left: 0, right: 1000, top: 0, bottom: 700 } });
+  const io = visibleIO(anns, rects, { plot: null, bounds: { left: 0, right: 1000, top: 0, bottom: 700 } });
   await repairCollisionSafeLabelAnnotations(anns, io, { repairPad: 8 });
   assert.ok(io.log.relayouts >= 1);
   io.current().forEach(({ index, rect: box }) => {
     assert.equal(anns[index].showarrow, false);
-    assert.ok(distanceToBox(box, { x: 400, y: 300 }) - MARKER <= MAX_GAP + EPS, `${anns[index].text} stays within the cap`);
+    assert.ok(distanceToBox(box, { x: 400, y: 300 }) - MARKER <= FAR_GAP + EPS, `${anns[index].text} stays within the hard limit`);
   });
   const boxes = io.current().map((entry) => entry.rect);
-  assert.ok(boxes.some((box, i) => box !== rects[i] && (box.left !== rects[i].left || box.top !== rects[i].top)), 'at least one label was moved');
+  assert.ok(boxes.some((box, i) => box.left !== rects[i].left || box.top !== rects[i].top), 'at least one label was moved');
 });
 
-test('createRepairIO reads annotation text boxes from the rendered SVG', async () => {
+test('createRepairIO measures labels and the plot from the plot SVG, falling back to the graph div', async () => {
   const annotations = [{ text: '<b>A</b>' }, { text: 'B' }];
-  const div = createPlotDiv({
-    boxes: [
-      { text: 'A', rect: { left: 1, right: 11, top: 1, bottom: 5 } },
-      { text: 'zzz', rect: { left: 1, right: 11, top: 1, bottom: 5 } },
-      { text: 'B', rect: { left: 5, right: 5, top: 1, bottom: 5 } },
-    ],
-    rect: { left: 0, right: 10, top: 0, bottom: 10 },
-  });
+  const boxes = [
+    { text: 'A', rect: { left: 101, right: 111, top: 21, bottom: 25 } },
+    { text: 'zzz', rect: { left: 1, right: 11, top: 1, bottom: 5 } },
+    { text: 'B', rect: { left: 5, right: 5, top: 1, bottom: 5 } },
+  ];
+  const div = createPlotDiv({ boxes, rect: { left: 100, right: 1100, top: 0, bottom: 900 }, svg: { left: 100, right: 1100, top: 20, bottom: 620 } });
   const calls = [];
   const io = createRepairIO(div, annotations, { relayout: (a) => { calls.push(a); return Promise.resolve(); }, raf: (cb) => cb() });
-  assert.deepEqual(io.readBoxes(), [{ index: 0, rect: { left: 1, right: 11, top: 1, bottom: 5 } }]);
-  assert.deepEqual(io.bounds(), { left: 0, right: 10, top: 0, bottom: 10 });
+  assert.deepEqual(io.readBoxes(), [{ index: 0, rect: { left: 1, right: 11, top: 1, bottom: 5 } }], 'relative to the SVG, not the viewport');
+  assert.deepEqual(io.bounds(), { left: 0, right: 1000, top: 0, bottom: 600 });
   assert.deepEqual(io.plot(), { left: 50, right: 850, top: 50, bottom: 550 }, 'the plot area is the figure minus its margins');
   await io.relayout();
   await io.waitForPaint();
   assert.equal(calls[0], annotations);
+  const bare = createRepairIO(createPlotDiv({ boxes, rect: { left: 100, right: 1100, top: 20, bottom: 620 } }), annotations, { relayout: () => Promise.resolve(), raf: (cb) => cb() });
+  assert.deepEqual(bare.readBoxes()[0].rect, { left: 1, right: 11, top: 1, bottom: 5 }, 'without an SVG the div is the origin');
 });
