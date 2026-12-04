@@ -64,19 +64,22 @@ COMMON_LEAVES = (
 )
 # Owner decisions O53-O55 (2026-10-23): ValueRank publishes two rankings, each over the configurations with its complete
 # leaf set (O36, O52). The max-effort ranking adds LiveBench 2.0 Overall (O61, 2026-10-23; O67, 2026-10-25: LiveBench's
-# weighted Overall of its seven categories from the 2026-10-23 release, all needed in the SDLC, weighted no lower than any single AA leaf, tying FrontierCode) and two Vals boards, run at each vendor's top effort;
+# weighted Overall of its seven categories from the 2026-10-23 release, all needed in the SDLC, weighted no lower than any single AA leaf, tying FrontierCode) and two Vals boards, run at each vendor's top effort (both
+# since dropped: Code Migration by O221, Vibe Code Bench by O225);
 # the AI Coding Daily ranking adds AI Coding Daily (its bug-finding column excluded: it overlaps Bug Hunt). O49 dropped
 # DeepSWE; software engineering stays 60% of quality in both. O136: FrontierCode is version 2.0, the v5 Index's.
 TRACKS = {
     # O221 (2026-12-02): Vals Code Migration v1.1 (6) leaves the max-effort ranking (Vals has not run GPT-6.2, GPT-6.1 Terra,
     # Gemini 4 Neon or Gemini 4 Carbon on it); software engineering keeps its 60%, the other leaves sharing the 6 in proportion
     # (x 60/54), so LiveBench still ties FrontierCode (O61).
+    # O225 (2026-12-04): Vals Vibe Code Bench v1.1 (50/9) leaves the max-effort ranking too (owner: "drop Vibe Code Bench
+    # altogether"); software engineering keeps its 60%, the other leaves sharing it in proportion again (x 54/49), so
+    # LiveBench still ties FrontierCode (O61).
     "max": (
-        Leaf("frontierCode", "FrontierCode 2.0", "swe", 50.0 / 3.0, "aa"),
-        Leaf("terminalBench", "Terminal-Bench 4.1 (AA run)", "swe", 110.0 / 9.0, "aa"),
-        Leaf("bugHunt", "Bug Hunt Bench", "swe", 80.0 / 9.0, "independent"),
-        Leaf("vibeCode", "Vibe Code Bench v1.1 (Vals)", "swe", 50.0 / 9.0, "independent"),
-        Leaf("livebench2Overall", "LiveBench 2.0 Overall", "swe", 50.0 / 3.0, "independent"),
+        Leaf("frontierCode", "FrontierCode 2.0", "swe", 900.0 / 49.0, "aa"),
+        Leaf("terminalBench", "Terminal-Bench 4.1 (AA run)", "swe", 660.0 / 49.0, "aa"),
+        Leaf("bugHunt", "Bug Hunt Bench", "swe", 480.0 / 49.0, "independent"),
+        Leaf("livebench2Overall", "LiveBench 2.0 Overall", "swe", 900.0 / 49.0, "independent"),
         *COMMON_LEAVES,
     ),
     "aicd": (
@@ -120,7 +123,8 @@ LEADING_TRACKS = tuple(track for track in TRACKS if track not in DIAGNOSTIC_TRAC
 ALL_LEAVES = {leaf.key: leaf for track in TRACKS.values() for leaf in track}
 # O220: leaves no ranking scores any more, labelled where earlier evidence about them is still published (the leaf-search log).
 RETIRED_LEAF_LABELS = {"gdpval": "GDPval-AA v2.1 (excluded, O220)", "lcr": "AA-LCR v1.1 (excluded, O220)",
-                       "codeMigration": "Code Migration v1.1 (Vals) (excluded, O221)"}
+                       "codeMigration": "Code Migration v1.1 (Vals) (excluded, O221)",
+                       "vibeCode": "Vibe Code Bench v1.1 (Vals) (excluded, O225)"}
 
 # The active ranking's leaves; every scoring function reads these, and ``active_track`` switches them.
 TRACK = DEFAULT_TRACK
@@ -295,7 +299,6 @@ LEAF_DOMAINS = {
     "hle": ("fraction", 0.0, 1.0),
     "tbScience": ("fraction", 0.0, 1.0),
     "critpt": ("fraction", 0.0, 1.0),
-    "vibeCode": ("percent", 0.0, 100.0),
     "livebench2Overall": ("percent", 0.0, 100.0),
     "aiCodingDaily": ("points of 80", 0.0, AICD_POINTS),
 }

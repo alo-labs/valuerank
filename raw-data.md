@@ -1,6 +1,6 @@
-# ValueRank v3.7.0 Raw Data
+# ValueRank v3.8.0 Raw Data
 
-**Updated:** December 3, 2026 · methodology 3.7.0
+**Updated:** December 4, 2026 · methodology 3.8.0
 
 Every input behind the published scores, with the artifact and locator that holds it. Generated from the committed snapshots in [data/](data/); nothing here is edited by hand.
 
@@ -11,7 +11,6 @@ Every input behind the published scores, with the artifact and locator that hold
 | GPT-6.2 Sol (max) | FrontierCode 2.0 | 0.443797727272727 | fraction | 44.38 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-sol].model.frontierCode20` |
 | GPT-6.2 Sol (max) | Terminal-Bench 4.1 (AA run) | 60.1010101010101 | percent | 60.10 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-sol].model.terminalBench41` |
 | GPT-6.2 Sol (max) | Bug Hunt Bench | 110.7 | bugs fixed, planted plus unplanted (O163, O170) | 79.53 | GPT-6.2 Sol (max effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=gpt-6.2-sol].fixedOf105 + models[modelId=gpt-6.2-sol].extras` |
-| GPT-6.2 Sol (max) | Vibe Code Bench v1.1 (Vals) | 79.483 | percent | 79.48 | openai/gpt-6.2-sol | `data/swe_tracks.json` `records[modelId=gpt-6.2-sol, leaf=vibeCode].value` |
 | GPT-6.2 Sol (max) | LiveBench 2.0 Overall | 80.31 | percent | 80.31 | gpt-6.2-sol | `data/swe_tracks.json` `records[modelId=gpt-6.2-sol, leaf=livebench2Overall].value` |
 | GPT-6.2 Sol (max) | GDP.pdf (AA) | 0.3 | fraction | 30.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-sol].model.gdpPdfAllPass` |
 | GPT-6.2 Sol (max) | AutomationBench-AA | 0.7127833267998683 | fraction | 71.28 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-sol].model.automationBenchPartialScore` |
@@ -22,7 +21,6 @@ Every input behind the published scores, with the artifact and locator that hold
 | GPT-6.1 Sol (max) | FrontierCode 2.0 | 0.406262878787879 | fraction | 40.63 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol].model.frontierCode20` |
 | GPT-6.1 Sol (max) | Terminal-Bench 4.1 (AA run) | 56.565656565656596 | percent | 56.57 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol].model.terminalBench41` |
 | GPT-6.1 Sol (max) | Bug Hunt Bench | 109.6 | bugs fixed, planted plus unplanted (O163, O170) | 78.74 | GPT-6.1 Sol (max effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=gpt-6.1-sol].fixedOf105 + models[modelId=gpt-6.1-sol].extras` |
-| GPT-6.1 Sol (max) | Vibe Code Bench v1.1 (Vals) | 75.101 | percent | 75.10 | openai/gpt-6.1-sol | `data/swe_tracks.json` `records[modelId=gpt-6.1-sol, leaf=vibeCode].value` |
 | GPT-6.1 Sol (max) | LiveBench 2.0 Overall | 81.17 | percent | 81.17 | gpt-6.1-sol | `data/swe_tracks.json` `records[modelId=gpt-6.1-sol, leaf=livebench2Overall].value` |
 | GPT-6.1 Sol (max) | GDP.pdf (AA) | 0.31 | fraction | 31.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol].model.gdpPdfAllPass` |
 | GPT-6.1 Sol (max) | AutomationBench-AA | 0.6486844882398171 | fraction | 64.87 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-1-sol].model.automationBenchPartialScore` |
@@ -33,7 +31,6 @@ Every input behind the published scores, with the artifact and locator that hold
 | Gemini 4 Neon (xhigh) | FrontierCode 2.0 | 0.444105303030303 | fraction | 44.41 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon].model.frontierCode20` |
 | Gemini 4 Neon (xhigh) | Terminal-Bench 4.1 (AA run) | 65.1515151515151 | percent | 65.15 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon].model.terminalBench41` |
 | Gemini 4 Neon (xhigh) | Bug Hunt Bench | 109.0 | bugs fixed, planted plus unplanted (O163, O170) | 78.30 | Gemini 4 Neon (xhigh effort, Antigravity CLI 1.5.20) - mean of 5 | `data/bug_hunt.json` `models[modelId=gemini-4-neon].fixedOf105 + models[modelId=gemini-4-neon].extras` |
-| Gemini 4 Neon (xhigh) | Vibe Code Bench v1.1 (Vals) | 80.228 | percent | 80.23 | google/cobalt-c-high-1p00 | `data/swe_tracks.json` `records[modelId=gemini-4-neon, leaf=vibeCode].value` |
 | Gemini 4 Neon (xhigh) | LiveBench 2.0 Overall | 87.44 | percent | 87.44 | gemini-4-neon | `data/swe_tracks.json` `records[modelId=gemini-4-neon, leaf=livebench2Overall].value` |
 | Gemini 4 Neon (xhigh) | GDP.pdf (AA) | 0.28 | fraction | 28.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon].model.gdpPdfAllPass` |
 | Gemini 4 Neon (xhigh) | AutomationBench-AA | 0.7933804374911678 | fraction | 79.34 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-neon].model.automationBenchPartialScore` |
@@ -44,7 +41,6 @@ Every input behind the published scores, with the artifact and locator that hold
 | Claude Opus 5.5 (max) | FrontierCode 2.0 | 0.468989141414141 | fraction | 46.90 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5].model.frontierCode20` |
 | Claude Opus 5.5 (max) | Terminal-Bench 4.1 (AA run) | 59.09090909090911 | percent | 59.09 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5].model.terminalBench41` |
 | Claude Opus 5.5 (max) | Bug Hunt Bench | 50.7 | bugs fixed, planted plus unplanted (O163, O170) | 36.42 | Opus 5.5 (max effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=claude-opus-5-5].fixedOf105 + models[modelId=claude-opus-5-5].extras` |
-| Claude Opus 5.5 (max) | Vibe Code Bench v1.1 (Vals) | 78.49 | percent | 78.49 | anthropic/claude-opus-5-5 | `data/swe_tracks.json` `records[modelId=claude-opus-5-5, leaf=vibeCode].value` |
 | Claude Opus 5.5 (max) | LiveBench 2.0 Overall | 83.44 | percent | 83.44 | claude-opus-5.5 | `data/swe_tracks.json` `records[modelId=claude-opus-5-5, leaf=livebench2Overall].value` |
 | Claude Opus 5.5 (max) | GDP.pdf (AA) | 0.262 | fraction | 26.20 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5].model.gdpPdfAllPass` |
 | Claude Opus 5.5 (max) | AutomationBench-AA | 0.6953868128636069 | fraction | 69.54 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5].model.automationBenchPartialScore` |
@@ -52,10 +48,19 @@ Every input behind the published scores, with the artifact and locator that hold
 | Claude Opus 5.5 (max) | HLE-Diamond | 0.679 | fraction | 67.90 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5].model.hleDiamond` |
 | Claude Opus 5.5 (max) | Terminal-Bench-Science 0.1 | 0.59047619047619 | fraction | 59.05 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5].model.terminalBenchScience` |
 | Claude Opus 5.5 (max) | CritPt v2 (hard subset) | 0.68 | fraction | 68.00 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-opus-5-5].model.critptAgenticHard` |
+| Claude Fable 5.2 (xhigh) | FrontierCode 2.0 | 0.475810858585859 | fraction | 47.58 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-xhigh].model.frontierCode20` |
+| Claude Fable 5.2 (xhigh) | Terminal-Bench 4.1 (AA run) | 61.616161616161605 | percent | 61.62 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-xhigh].model.terminalBench41` |
+| Claude Fable 5.2 (xhigh) | Bug Hunt Bench | 65.7 | bugs fixed, planted plus unplanted (O163, O170) | 47.20 | Fable 5.2 (xhigh effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=claude-fable-5-2-xhigh].fixedOf105 + models[modelId=claude-fable-5-2-xhigh].extras` |
+| Claude Fable 5.2 (xhigh) | LiveBench 2.0 Overall | 84.88 | percent | 84.88 | claude-fable-5.2 | `data/swe_tracks.json` `records[modelId=claude-fable-5-2-xhigh, leaf=livebench2Overall].value` |
+| Claude Fable 5.2 (xhigh) | GDP.pdf (AA) | 0.214 | fraction | 21.40 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-xhigh].model.gdpPdfAllPass` |
+| Claude Fable 5.2 (xhigh) | AutomationBench-AA | 0.7416293165236524 | fraction | 74.16 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-xhigh].model.automationBenchPartialScore` |
+| Claude Fable 5.2 (xhigh) | AA-Omniscience v1.1 | 64.76666666666667 | AA Omniscience Index | 82.38 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-xhigh].model.omniscience` |
+| Claude Fable 5.2 (xhigh) | HLE-Diamond | 0.758 | fraction | 75.80 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-xhigh].model.hleDiamond` |
+| Claude Fable 5.2 (xhigh) | Terminal-Bench-Science 0.1 | 0.676190476190476 | fraction | 67.62 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-xhigh].model.terminalBenchScience` |
+| Claude Fable 5.2 (xhigh) | CritPt v2 (hard subset) | 0.735 | fraction | 73.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-xhigh].model.critptAgenticHard` |
 | GPT-6.2 Astra (max) | FrontierCode 2.0 | 0.453801767676768 | fraction | 45.38 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra].model.frontierCode20` |
 | GPT-6.2 Astra (max) | Terminal-Bench 4.1 (AA run) | 64.6464646464647 | percent | 64.65 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra].model.terminalBench41` |
 | GPT-6.2 Astra (max) | Bug Hunt Bench | 122.7 | bugs fixed, planted plus unplanted (O163, O170) | 88.15 | GPT-6.2 Astra (max effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=gpt-6.2-astra].fixedOf105 + models[modelId=gpt-6.2-astra].extras` |
-| GPT-6.2 Astra (max) | Vibe Code Bench v1.1 (Vals) | 78.567 | percent | 78.57 | openai/gpt-6.2-astra | `data/swe_tracks.json` `records[modelId=gpt-6.2-astra, leaf=vibeCode].value` |
 | GPT-6.2 Astra (max) | LiveBench 2.0 Overall | 84.87 | percent | 84.87 | gpt-6.2-astra | `data/swe_tracks.json` `records[modelId=gpt-6.2-astra, leaf=livebench2Overall].value` |
 | GPT-6.2 Astra (max) | GDP.pdf (AA) | 0.298 | fraction | 29.80 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra].model.gdpPdfAllPass` |
 | GPT-6.2 Astra (max) | AutomationBench-AA | 0.7724838304241671 | fraction | 77.25 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gpt-6-2-astra].model.automationBenchPartialScore` |
@@ -66,7 +71,6 @@ Every input behind the published scores, with the artifact and locator that hold
 | Gemini 4 Carbon (high) | FrontierCode 2.0 | 0.405606060606061 | fraction | 40.56 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-carbon].model.frontierCode20` |
 | Gemini 4 Carbon (high) | Terminal-Bench 4.1 (AA run) | 66.1616161616162 | percent | 66.16 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-carbon].model.terminalBench41` |
 | Gemini 4 Carbon (high) | Bug Hunt Bench | 82.3 | bugs fixed, planted plus unplanted (O163, O170) | 59.12 | Gemini 4 Carbon (high effort, Antigravity CLI) - mean of 3 | `data/bug_hunt.json` `models[modelId=gemini-4-carbon].fixedOf105 + models[modelId=gemini-4-carbon].extras` |
-| Gemini 4 Carbon (high) | Vibe Code Bench v1.1 (Vals) | 75.772 | percent | 75.77 | google/gemini-4-carbon | `data/swe_tracks.json` `records[modelId=gemini-4-carbon, leaf=vibeCode].value` |
 | Gemini 4 Carbon (high) | LiveBench 2.0 Overall | 83.33 | percent | 83.33 | gemini-4-carbon | `data/swe_tracks.json` `records[modelId=gemini-4-carbon, leaf=livebench2Overall].value` |
 | Gemini 4 Carbon (high) | GDP.pdf (AA) | 0.284 | fraction | 28.40 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-carbon].model.gdpPdfAllPass` |
 | Gemini 4 Carbon (high) | AutomationBench-AA | 0.7781660572624064 | fraction | 77.82 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=gemini-4-carbon].model.automationBenchPartialScore` |
@@ -261,15 +265,6 @@ Every input behind the published scores, with the artifact and locator that hold
 | Claude Haiku 5.5 (xhigh) | HLE-Diamond | 0.288 | fraction | 28.80 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-xhigh].model.hleDiamond` |
 | Claude Haiku 5.5 (xhigh) | Terminal-Bench-Science 0.1 | 0.180952380952381 | fraction | 18.10 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-xhigh].model.terminalBenchScience` |
 | Claude Haiku 5.5 (xhigh) | CritPt v2 (hard subset) | 0.475 | fraction | 47.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-haiku-5-5-xhigh].model.critptAgenticHard` |
-| Claude Fable 5.2 (xhigh) | FrontierCode 2.0 | 0.475810858585859 | fraction | 47.58 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-xhigh].model.frontierCode20` |
-| Claude Fable 5.2 (xhigh) | Terminal-Bench 4.1 (AA run) | 61.616161616161605 | percent | 61.62 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-xhigh].model.terminalBench41` |
-| Claude Fable 5.2 (xhigh) | Bug Hunt Bench | 65.7 | bugs fixed, planted plus unplanted (O163, O170) | 47.20 | Fable 5.2 (xhigh effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=claude-fable-5-2-xhigh].fixedOf105 + models[modelId=claude-fable-5-2-xhigh].extras` |
-| Claude Fable 5.2 (xhigh) | GDP.pdf (AA) | 0.214 | fraction | 21.40 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-xhigh].model.gdpPdfAllPass` |
-| Claude Fable 5.2 (xhigh) | AutomationBench-AA | 0.7416293165236524 | fraction | 74.16 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-xhigh].model.automationBenchPartialScore` |
-| Claude Fable 5.2 (xhigh) | AA-Omniscience v1.1 | 64.76666666666667 | AA Omniscience Index | 82.38 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-xhigh].model.omniscience` |
-| Claude Fable 5.2 (xhigh) | HLE-Diamond | 0.758 | fraction | 75.80 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-xhigh].model.hleDiamond` |
-| Claude Fable 5.2 (xhigh) | Terminal-Bench-Science 0.1 | 0.676190476190476 | fraction | 67.62 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-xhigh].model.terminalBenchScience` |
-| Claude Fable 5.2 (xhigh) | CritPt v2 (hard subset) | 0.735 | fraction | 73.50 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2-xhigh].model.critptAgenticHard` |
 | Claude Fable 5.2 (max) | FrontierCode 2.0 | 0.487597222222222 | fraction | 48.76 | — | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2].model.frontierCode20` |
 | Claude Fable 5.2 (max) | Terminal-Bench 4.1 (AA run) | 61.616161616161605 | percent | 61.62 | mini-SWE-agent | `data/aa/aa_v432_snapshot.json` `pages[model.slug=claude-fable-5-2].model.terminalBench41` |
 | Claude Fable 5.2 (max) | Bug Hunt Bench | 82.7 | bugs fixed, planted plus unplanted (O163, O170) | 59.41 | Fable 5.2 (max effort) - mean of 3 | `data/bug_hunt.json` `models[modelId=claude-fable-5-2].fixedOf105 + models[modelId=claude-fable-5-2].extras` |
@@ -312,38 +307,38 @@ Exhaustive searches for the leaves a cohort configuration still lacks (each with
 | Muse Ember (xhigh) | Bug Hunt Bench | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | No Muse Ember row, and no mention of the name, in benchmark.json, the combined scoreboard, runs, coverage or run notes at 3be9acd. The board's Meta rows are Muse Spark 1.2/1.3 and Muse Wonder (Full) 1.0, other models; none is transferred (O36). |
 | Muse Ember (max) | Bug Hunt Bench | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | No Muse Ember row, and no mention of the name, in benchmark.json, the combined scoreboard, runs, coverage or run notes at 3be9acd. The board's Meta rows are Muse Spark 1.2/1.3 and Muse Wonder (Full) 1.0, other models; none is transferred (O36). |
 | mimo-v2-6-flash | Bug Hunt Bench | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 1 candidates (0 registered, 1 rejected) | Owner decision O135 (2026-10-30): AA plots MiMo-V2.6-Flash without an effort; Xiaomi's API documents a single thinking mode (thinking.type enabled/disabled, default enabled; on the Responses API every reasoning.effort other than none enables the same, undifferentiated reasoning), so the configuration is thinking enabled, the default (../../2026-10-30-v5-recapture/third-party/mimo-flash-effort.md; Xiaomi docs last read 2026-11-01, ../../2026-11-01-recapture/third-party/mimo/; not re-read on 2026-11-26). Bug Hunt ran the provider default through OpenRouter without asserting a reasoning state ('effort is `default` ... for this model the dial is untested rather than known-inert', run notes). The board does not show that this route's default is Xiaomi's documented default (thinking enabled), so the run stays unmatched (owner decision O140, 2026-10-30). |
-| GPT-6 Luna (low) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (65.315), not low; not transferred. |
-| GPT-6 Luna (medium) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (65.315), not medium; not transferred. |
-| Claude Haiku 5.5 (low) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (76.586), not low; not transferred. |
-| GPT-6 Luna (high) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (65.315), not high; not transferred. |
-| Claude Haiku 5.5 (medium) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (76.586), not medium; not transferred. |
-| Muse Ember (xhigh) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (63.962), not xhigh; not transferred. |
-| GPT-6.1 Terra (medium) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.52), not medium; not transferred. |
-| GPT-6.2 Sol (low) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (79.483), not low; not transferred. |
-| GPT-6.1 Terra (high) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.52), not high; not transferred. |
-| GPT-6.1 Sol (medium) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.101), not medium; not transferred. |
-| GPT-6.2 Sol (medium) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (79.483), not medium; not transferred. |
-| GPT-6.2 Sol (high) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (79.483), not high; not transferred. |
-| GPT-6.2 Sol (xhigh) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (79.483), not xhigh; not transferred. |
-| GPT-6.2 Astra (high) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (78.567), not high; not transferred. |
-| GPT-6.2 Astra (xhigh) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (78.567), not xhigh; not transferred. |
-| Claude Fable 5.2 (xhigh) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at high (83.519), not xhigh; not transferred. |
-| Claude Fable 5.2 (max) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at high (83.519), not max; not transferred. |
-| Gemini 4 Neon (high) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at xhigh (80.228), not high; not transferred. |
-| GPT-6.2 Astra (medium) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (78.567), not medium; not transferred. |
-| Gemini 4 Neon (medium) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at xhigh (80.228), not medium; not transferred. |
-| GPT-6.1 Terra (xhigh) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.52), not xhigh; not transferred. |
-| Claude Haiku 5.5 (xhigh) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (76.586), not xhigh; not transferred. |
-| GPT-6 Luna (xhigh) | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (65.315), not xhigh; not transferred. |
-| gpt-6.1-terra-low | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.52), not low; not transferred. |
-| claude-haiku-5-5-high | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (76.586), not high; not transferred. |
-| gpt-6.1-sol-high | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.101), not high; not transferred. |
-| gpt-6.1-sol-xhigh | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.101), not xhigh; not transferred. |
-| gpt-6-astra-high | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (77.535), not high; not transferred. |
-| gpt-6-astra-xhigh | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (77.535), not xhigh; not transferred. |
-| claude-opus-5-5-xhigh | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (78.49), not xhigh; not transferred. |
-| gpt-6.1-sol-low | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.101), not low; not transferred. |
-| claude-opus-5-5-high | Vibe Code Bench v1.1 (Vals) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (78.49), not high; not transferred. |
+| GPT-6 Luna (low) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (65.315), not low; not transferred. |
+| GPT-6 Luna (medium) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (65.315), not medium; not transferred. |
+| Claude Haiku 5.5 (low) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (76.586), not low; not transferred. |
+| GPT-6 Luna (high) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (65.315), not high; not transferred. |
+| Claude Haiku 5.5 (medium) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (76.586), not medium; not transferred. |
+| Muse Ember (xhigh) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (63.962), not xhigh; not transferred. |
+| GPT-6.1 Terra (medium) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.52), not medium; not transferred. |
+| GPT-6.2 Sol (low) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (79.483), not low; not transferred. |
+| GPT-6.1 Terra (high) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.52), not high; not transferred. |
+| GPT-6.1 Sol (medium) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.101), not medium; not transferred. |
+| GPT-6.2 Sol (medium) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (79.483), not medium; not transferred. |
+| GPT-6.2 Sol (high) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (79.483), not high; not transferred. |
+| GPT-6.2 Sol (xhigh) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (79.483), not xhigh; not transferred. |
+| GPT-6.2 Astra (high) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (78.567), not high; not transferred. |
+| GPT-6.2 Astra (xhigh) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (78.567), not xhigh; not transferred. |
+| Claude Fable 5.2 (xhigh) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at high (83.519), not xhigh; not transferred. |
+| Claude Fable 5.2 (max) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at high (83.519), not max; not transferred. |
+| Gemini 4 Neon (high) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at xhigh (80.228), not high; not transferred. |
+| GPT-6.2 Astra (medium) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (78.567), not medium; not transferred. |
+| Gemini 4 Neon (medium) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at xhigh (80.228), not medium; not transferred. |
+| GPT-6.1 Terra (xhigh) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.52), not xhigh; not transferred. |
+| Claude Haiku 5.5 (xhigh) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (76.586), not xhigh; not transferred. |
+| GPT-6 Luna (xhigh) | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (65.315), not xhigh; not transferred. |
+| gpt-6.1-terra-low | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.52), not low; not transferred. |
+| claude-haiku-5-5-high | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (76.586), not high; not transferred. |
+| gpt-6.1-sol-high | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.101), not high; not transferred. |
+| gpt-6.1-sol-xhigh | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.101), not xhigh; not transferred. |
+| gpt-6-astra-high | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (77.535), not high; not transferred. |
+| gpt-6-astra-xhigh | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (77.535), not xhigh; not transferred. |
+| claude-opus-5-5-xhigh | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (78.49), not xhigh; not transferred. |
+| gpt-6.1-sol-low | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (75.101), not low; not transferred. |
+| claude-opus-5-5-high | Vibe Code Bench v1.1 (Vals) (excluded, O225) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (78.49), not high; not transferred. |
 | GPT-6 Luna (low) | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (46.669), not low; not transferred. |
 | GPT-6 Luna (medium) | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (46.669), not medium; not transferred. |
 | Claude Haiku 5.5 (low) | Code Migration v1.1 (Vals) (excluded, O221) | 2026-11-26 | not found | 1 | 2026-11-26: 7 queries, 0 candidates (0 registered, 0 rejected) | Vals ran this model only at max (52.36), not low; not transferred. |
@@ -499,6 +494,13 @@ Exhaustive searches for the leaves a cohort configuration still lacks (each with
 | Claude Opus 5.5 (max) | Terminal-Bench-Science | $1,397.97 | confirmed-complete | 70 | $19.9710 | AA Intelligence Index evaluation cost (cost per task x task count) |
 | Claude Opus 5.5 (max) | Coding Agent Index | $4,061.44 | confirmed-complete | — | — | AA Coding Agent Index v2.1 cost to run (mean API cost per task) x 322 tasks |
 | Claude Opus 5.5 (max) | ITBench-AA | $146.00 | confirmed-complete | — | — | AA ITBench-AA total cost chart (labels rounded to USD 1) |
+| Claude Fable 5.2 (xhigh) | AA-Briefcase | $2,599.26 | confirmed-complete | 91 | $28.5633 | AA Intelligence Index evaluation cost (cost per task x task count) |
+| Claude Fable 5.2 (xhigh) | GDP.pdf | $184.92 | confirmed-complete | 100 | $1.8492 | AA Intelligence Index evaluation cost (cost per task x task count) |
+| Claude Fable 5.2 (xhigh) | AutomationBench-AA | $1,494.06 | confirmed-complete | 657 | $2.2741 | AA Intelligence Index evaluation cost (cost per task x task count) |
+| Claude Fable 5.2 (xhigh) | Terminal-Bench 4.1 (AA Index run) | $1,373.60 | confirmed-complete | 66 | $20.8121 | AA Intelligence Index evaluation cost (cost per task x task count) |
+| Claude Fable 5.2 (xhigh) | FrontierCode 2.0 | $2,826.64 | confirmed-complete | 132 | $21.4139 | AA Intelligence Index evaluation cost (cost per task x task count) |
+| Claude Fable 5.2 (xhigh) | Terminal-Bench-Science | $2,195.65 | confirmed-complete | 70 | $31.3665 | AA Intelligence Index evaluation cost (cost per task x task count) |
+| Claude Fable 5.2 (xhigh) | Coding Agent Index | $4,981.11 | confirmed-complete | — | — | AA Coding Agent Index v2.1 cost to run (mean API cost per task) x 322 tasks |
 | GPT-6.2 Astra (max) | AA-Briefcase | $499.50 | confirmed-complete | 91 | $5.4890 | AA Intelligence Index evaluation cost (cost per task x task count) |
 | GPT-6.2 Astra (max) | GDP.pdf | $167.16 | confirmed-complete | 100 | $1.6716 | AA Intelligence Index evaluation cost (cost per task x task count) |
 | GPT-6.2 Astra (max) | AutomationBench-AA | $623.10 | confirmed-complete | 657 | $0.9484 | AA Intelligence Index evaluation cost (cost per task x task count) |
@@ -524,6 +526,7 @@ The seven Index components plus AA's residual reproduce AA's published Intellige
 | GPT-6.1 Sol (max) | — | $173.29 | $1,123.97 | $1,123.97 | yes |
 | Gemini 4 Neon (xhigh) | — | $3,268.91 | $7,787.91 | $7,787.91 | yes |
 | Claude Opus 5.5 (max) | — | $1,863.54 | $8,911.91 | $8,909.67 | yes |
+| Claude Fable 5.2 (xhigh) | — | $1,072.23 | $11,746.35 | $11,741.62 | yes |
 | GPT-6.2 Astra (max) | — | $1,474.73 | $4,530.46 | $4,530.46 | yes |
 | Gemini 4 Carbon (high) | — | $2,522.82 | $8,239.69 | $8,239.69 | yes |
 
@@ -906,12 +909,13 @@ Each routed row's amount with what it measures, how it was derived and which obj
 | GPT-6.2 Astra (max) | $5,386 | assumed consumption | authorised assumption: the donor's multiple times this route's cash | the route's measurement workload | chatgpt-pro500-gpt-6.2-astra-common-gpt-assumption:month cash | chatgpt-pro500-gpt-6.2-astra-common-gpt-assumption |
 | Gemini 4 Neon (xhigh) | $558 | measured-workload consumption | measurement record: its recorded numerator U_obs = M_obs x F_obs (end user api priced usage) | the route's measurement workload | google-ai-pro-gemini-4-neon-user-reports#m1:month cash | google-ai-pro-gemini-4-neon-user-reports#m1 |
 | GPT-6.2 Sol (max) | $234 | measured-workload consumption | measurement record: its recorded numerator U_obs = M_obs x F_obs (end user api priced usage) | the route's measurement workload | chatgpt-plus-gpt-6.2-sol-user-reports#m1:month cash | chatgpt-plus-gpt-6.2-sol-user-reports#m1 |
+| Claude Fable 5.2 (xhigh) | $5,725 | assumed consumption | authorised assumption: the donor's multiple times this route's cash | the route's measurement workload | claude-max5x-claude-fable-5-2-xhigh-common-opus55-assumption:month cash | claude-max5x-claude-fable-5-2-xhigh-common-opus55-assumption |
 | GPT-6.1 Sol (max) | $5,386 | measured-workload capacity | measurement record: its recorded numerator U_obs = M_obs x F_obs (workload capacity projection) | the route's measurement workload | chatgpt-pro500-gpt61sol-semianalysis:month cash | chatgpt-pro500-gpt61sol-semianalysis |
 | Claude Opus 5.5 (max) | $1,178 | measured-workload capacity | measurement record: its recorded numerator U_obs = M_obs x F_obs (workload capacity projection) | the route's measurement workload | claude-pro-opus55-semianalysis:month cash | claude-pro-opus55-semianalysis |
 
 ## Evidence bundle
 
-Bundle hash `a3fd18b450223b126bd7c99a6a4f84c8524862142372b2e9611404ca8c5396b0`: every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages.
+Bundle hash `87feb8f46808caa27e0bcd1fae7fa112e7d5872a7b96e1bfca966530502da339`: every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages.
 
 | Key | Artifact | SHA-256 | Captured | Extractor |
 |---|---|---|---|---|
@@ -935,9 +939,9 @@ Bundle hash `a3fd18b450223b126bd7c99a6a4f84c8524862142372b2e9611404ca8c5396b0`: 
 | fallbackPrices | `data/fallback_prices.json` | `3ab915c9d8ad8a357d7dbcc326dd39a2af64e89b5ef312477d68ea3f3cf50ea9` | 2026-11-01T11:59:15Z | editorial capture of the list API prices of AA's named fallback models (O158 sensitivity only) |
 | sourceRereads | `data/source_rereads.json` | `c982efc6c6080bd7b224d5b0e4dd7c92efbd0f6bad9f3630799273b096b4ab95` | 2026-11-26 | editorial record of the O68 re-reads, each 'unchanged' result verified against the re-read file |
 | aaFootnotes | `data/aa/aa_footnote_register.json` | `ccc742e1cca305fa88b80b48d7f46e89392cee8225353f8daa88ec5e174d59a4` | 2026-12-03T02:59:02Z | editorial register of every AA note the captures record (the chart's footnotes, and from O103 the model pages, Coding Agent Index and cost charts), by exact text, each classified once (O100, O103) |
-| anchors | `data/v3_frozen.json` | `1f3ab59dd8dd5f45e12d401f197c37205ab165106180e70f70e3e69fd52ff49f` | 2026-12-03 | valuerank.value_v3 freeze |
-| anchors:aicd | `data/v3_frozen_aicd.json` | `5ff77060e2df5b475cfbd07c75865cf0611ac52bda11c702bc49104862875ff8` | 2026-12-03 | valuerank.value_v3 freeze |
-| anchors:common | `data/v3_frozen_common.json` | `222ca009555d09ce1744d66b43ce27aa5e519664179e4aa5008fae4e7122ded5` | 2026-12-03 | valuerank.value_v3 freeze |
+| anchors | `data/v3_frozen.json` | `6ef51cde9ce8d5e29afc2e19dc431779d6ef20de9a3b00367fd17e6d72d92a06` | 2026-12-03 | valuerank.value_v3 freeze |
+| anchors:aicd | `data/v3_frozen_aicd.json` | `eb2c358705421864b68e7a87f15d9b4b7527617d0aa91a0b89adc86b5f4fdbf7` | 2026-12-03 | valuerank.value_v3 freeze |
+| anchors:common | `data/v3_frozen_common.json` | `dd0577b863026b85cdd47e0e11ab2e7e1266e37f2c27ed14c6c4b40ec7d7a28a` | 2026-12-03 | valuerank.value_v3 freeze |
 
 
 ## AA intelligence and total-cost comparison
@@ -946,12 +950,12 @@ Observed 2026-12-03T02:59:02Z; Artificial Analysis Intelligence Index v5.0. Scop
 
 | Exact AA model | AA ID | Intelligence index | Total evaluation cost (USD) | Observed comparison | Primary rank status | Primary evidence gaps |
 |---|---|---|---|---|---|---|
-| [GPT-6 Luna (low)](https://artificialanalysis.ai/models/gpt-6-luna-low) | gpt-6-luna-low | 10 (rounded) | $9.09 | Observed AA frontier | Unranked: incomplete benchmark evidence (O36) | Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding) |
+| [GPT-6 Luna (low)](https://artificialanalysis.ai/models/gpt-6-luna-low) | gpt-6-luna-low | 10 (rounded) | $9.09 | Observed AA frontier | Unranked: incomplete benchmark evidence (O36) | Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding) |
 | [GPT-6 Luna (medium)](https://artificialanalysis.ai/models/gpt-6-luna-medium) | gpt-6-luna-medium | 18 (rounded) | $39.55 | Observed AA frontier | Primary ranked | None |
-| [Claude Haiku 5.5 (low)](https://artificialanalysis.ai/models/claude-haiku-5-5-low) | claude-haiku-5-5-low | 19 (rounded) | $39.60 | Observed AA frontier | Unranked: incomplete benchmark evidence (O36) | Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding) |
+| [Claude Haiku 5.5 (low)](https://artificialanalysis.ai/models/claude-haiku-5-5-low) | claude-haiku-5-5-low | 19 (rounded) | $39.60 | Observed AA frontier | Unranked: incomplete benchmark evidence (O36) | Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding) |
 | [GPT-6 Luna (high)](https://artificialanalysis.ai/models/gpt-6-luna-high) | gpt-6-luna-high | 21 (rounded) | $62.58 | Observed AA frontier | Primary ranked | None |
 | [Claude Haiku 5.5 (medium)](https://artificialanalysis.ai/models/claude-haiku-5-5-medium) | claude-haiku-5-5-medium | 25 (rounded) | $72.70 | Observed AA frontier | Primary ranked | None |
-| [Muse Ember (xhigh)](https://artificialanalysis.ai/models/muse-ember-xhigh) | muse-ember-xhigh | 34 (rounded) | $95.73 | Observed AA frontier | Unranked: incomplete benchmark evidence (O36) | Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench, AI Coding Daily (excl. bug finding) |
+| [Muse Ember (xhigh)](https://artificialanalysis.ai/models/muse-ember-xhigh) | muse-ember-xhigh | 34 (rounded) | $95.73 | Observed AA frontier | Unranked: incomplete benchmark evidence (O36) | Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench, AI Coding Daily (excl. bug finding) |
 | [Muse Ember (max)](https://artificialanalysis.ai/models/muse-ember) | muse-ember | 36 (rounded) | $117.12 | Observed AA frontier | Unranked: incomplete benchmark evidence (O36) | Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Bug Hunt Bench, LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench |
 | [GPT-6.1 Terra (medium)](https://artificialanalysis.ai/models/gpt-6-1-terra-medium) | gpt-6-1-terra-medium | 38 (rounded) | $190.36 | Observed AA frontier | Primary ranked | None |
 | [GPT-6.2 Sol (low)](https://artificialanalysis.ai/models/gpt-6-2-sol-low) | gpt-6-2-sol-low | 41 (rounded) | $224.22 | Observed AA frontier | Primary ranked | None |
@@ -959,15 +963,15 @@ Observed 2026-12-03T02:59:02Z; Artificial Analysis Intelligence Index v5.0. Scop
 | [GPT-6.1 Sol (medium)](https://artificialanalysis.ai/models/gpt-6-1-sol-medium) | gpt-6-1-sol-medium | 46 (rounded) | $388.57 | Observed AA frontier | Primary ranked | None |
 | [GPT-6.2 Sol (medium)](https://artificialanalysis.ai/models/gpt-6-2-sol-medium) | gpt-6-2-sol-medium | 52 (rounded) | $405.17 | Observed AA frontier | Primary ranked | None |
 | [GPT-6.2 Sol (high)](https://artificialanalysis.ai/models/gpt-6-2-sol-high) | gpt-6-2-sol-high | 55 (rounded) | $552.68 | Observed AA frontier | Primary ranked | None |
-| [GPT-6.2 Sol (xhigh)](https://artificialanalysis.ai/models/gpt-6-2-sol-xhigh) | gpt-6-2-sol-xhigh | 56 (rounded) | $698.10 | Observed AA frontier | Unranked: incomplete benchmark evidence (O36) | Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding) |
+| [GPT-6.2 Sol (xhigh)](https://artificialanalysis.ai/models/gpt-6-2-sol-xhigh) | gpt-6-2-sol-xhigh | 56 (rounded) | $698.10 | Observed AA frontier | Unranked: incomplete benchmark evidence (O36) | Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding) |
 | [GPT-6.2 Sol (max)](https://artificialanalysis.ai/models/gpt-6-2-sol) | gpt-6-2-sol | 57 (rounded) | $1,108.28 | Observed AA frontier | Primary ranked | None |
 | [GPT-6.2 Astra (high)](https://artificialanalysis.ai/models/gpt-6-2-astra-high) | gpt-6-2-astra-high | 60 (rounded) | $2,006.78 | Observed AA frontier | Primary ranked | None |
-| [GPT-6.2 Astra (xhigh)](https://artificialanalysis.ai/models/gpt-6-2-astra-xhigh) | gpt-6-2-astra-xhigh | 62 (rounded) | $2,483.62 | Observed AA frontier | Unranked: incomplete benchmark evidence (O36) | Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding) |
+| [GPT-6.2 Astra (xhigh)](https://artificialanalysis.ai/models/gpt-6-2-astra-xhigh) | gpt-6-2-astra-xhigh | 62 (rounded) | $2,483.62 | Observed AA frontier | Unranked: incomplete benchmark evidence (O36) | Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding) |
 | [GPT-6.2 Astra (max)](https://artificialanalysis.ai/models/gpt-6-2-astra) | gpt-6-2-astra | 62 (rounded) | $4,530.46 | Observed AA frontier | Primary ranked | None |
-| [Claude Fable 5.2 (xhigh)](https://artificialanalysis.ai/models/claude-fable-5-2-xhigh) | claude-fable-5-2-xhigh | 62 (rounded) | $11,741.62 | Observed AA frontier | Unranked: incomplete benchmark evidence (O36) | Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals); AI Coding Daily ranking: no AI Coding Daily (excl. bug finding) |
-| [Claude Fable 5.2 (max)](https://artificialanalysis.ai/models/claude-fable-5-2) | claude-fable-5-2 | 65 (rounded) | $22,191.42 | Observed AA frontier | Unranked: incomplete benchmark evidence (O36) | Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding) |
+| [Claude Fable 5.2 (xhigh)](https://artificialanalysis.ai/models/claude-fable-5-2-xhigh) | claude-fable-5-2-xhigh | 62 (rounded) | $11,741.62 | Observed AA frontier | Primary ranked | None |
+| [Claude Fable 5.2 (max)](https://artificialanalysis.ai/models/claude-fable-5-2) | claude-fable-5-2 | 65 (rounded) | $22,191.42 | Observed AA frontier | Unranked: incomplete benchmark evidence (O36) | Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding) |
 | [GPT-6 Luna (xhigh)](https://artificialanalysis.ai/models/gpt-6-luna-xhigh) | gpt-6-luna-xhigh | 23 (rounded) | $85.74 | Near AA frontier (within 3 Index points) | Primary ranked | None |
-| [Claude Haiku 5.5 (xhigh)](https://artificialanalysis.ai/models/claude-haiku-5-5-xhigh) | claude-haiku-5-5-xhigh | 35 (rounded) | $192.70 | Near AA frontier (within 3 Index points) | Unranked: incomplete benchmark evidence (O36) | Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding) |
+| [Claude Haiku 5.5 (xhigh)](https://artificialanalysis.ai/models/claude-haiku-5-5-xhigh) | claude-haiku-5-5-xhigh | 35 (rounded) | $192.70 | Near AA frontier (within 3 Index points) | Unranked: incomplete benchmark evidence (O36) | Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding) |
 | [GPT-6.1 Terra (xhigh)](https://artificialanalysis.ai/models/gpt-6-1-terra-xhigh) | gpt-6-1-terra-xhigh | 45 (rounded) | $400.18 | Near AA frontier (within 3 Index points) | Primary ranked | None |
 | [GPT-6.1 Sol (max)](https://artificialanalysis.ai/models/gpt-6-1-sol) | gpt-6-1-sol | 55 (rounded) | $1,123.97 | Near AA frontier (within 3 Index points) | Primary ranked | None |
 | [GPT-6.2 Astra (medium)](https://artificialanalysis.ai/models/gpt-6-2-astra-medium) | gpt-6-2-astra-medium | 57 (rounded) | $1,456.80 | Near AA frontier (within 3 Index points) | Primary ranked | None |
