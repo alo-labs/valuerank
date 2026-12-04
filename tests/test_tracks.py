@@ -92,14 +92,34 @@ def test_livebench_noise_uses_the_release_weights():
 
 def test_a_note_sourced_livebench_overall_reads_the_overall_as_every_category():
     """E361 (O227): a LiveBench value from the board's notes has no category scores; its SD reads the Overall as every
-    category's score under the release's weights, and its evidence says it is a site note."""
+    category's score under the release's weights, and its evidence says it is a site note and links the note."""
 
-    note = v.sampling_sd("livebench2Overall", q.Observation(84.2), {"provenance": "siteNote"})
+    note = v.sampling_sd("livebench2Overall", q.Observation(84.2), {"recordType": "siteNote"})
     categories = {name: 84.2 for name in v.LIVEBENCH_CATEGORY_TASKS}
     assert note == pytest.approx(v.sampling_sd("livebench2Overall", q.Observation(84.2), {"categories": categories, "weights": q.LIVEBENCH_CATEGORY_WEIGHTS}))
-    document = {**DOCUMENT, "records": [{**DOCUMENT["records"][1], "provenance": "siteNote"}]}
-    page = {"slug": "a-max", "terminalBench41": None}
-    with q.active_track("aicd"):
-        found = v.leaf_evidence("a", "max", page, [], None, {}, v.track_records({"sweTracks": document}))
-    assert found["provenance"]["aiCodingDaily"]["recordType"] == "siteNote"
+    with pytest.raises(ValueError, match="E361 admits only a site note"):
+        v.sampling_sd("livebench2Overall", q.Observation(84.2), {})
+    sources = {**DOCUMENT["sources"], "livebench2Overall": {"benchmark": "LiveBench 2.0 Overall", "publisher": "LiveBench", "updated": "2026-11-06",
+                                                            "url": "https://livebench.ai/data/20261106/table.csv", "harness": "own", "unit": "percent"}}
+    record = {"modelId": "claude-fable-5-2", "leaf": "livebench2Overall", "value": 84.2, "sourceLabel": "notes.json", "effort": "max",
+              "provenance": "siteNote", "url": "https://livebench.ai/data/20261106/notes.json"}
+    page = {"slug": "claude-fable-5-2", "terminalBench41": None}
+    with q.active_track("max"):
+        found = v.leaf_evidence("claude-fable-5-2", "max", page, [], None, {}, v.track_records({"sweTracks": {"sources": sources, "records": [record]}}))
+    assert found["provenance"]["livebench2Overall"]["recordType"] == "siteNote"
+    assert found["provenance"]["livebench2Overall"]["url"].endswith("notes.json")
     assert "recordType" not in evidence("aicd")["provenance"]["aiCodingDaily"]
+
+
+@pytest.mark.parametrize("change, message", [
+    ({"provenance": "rumour"}, "unknown record provenance"),
+    ({"modelId": "other"}, "needs its own owner decision"),
+    ({"categories": {"Coding": 80.0}}, "a site note has none"),
+    ({"provenance": None}, "a LiveBench board row needs category scores"),
+])
+def test_only_an_admitted_category_free_site_note_passes(change, message):
+    """E361 guard: a site note must be owner-admitted (O227) and category-free, and a LiveBench board row must have categories."""
+
+    record = {"modelId": "claude-fable-5-2", "leaf": "livebench2Overall", "value": 84.2, "provenance": "siteNote", **change}
+    with pytest.raises(ValueError, match=message):
+        v.track_records({"sweTracks": {"sources": {"livebench2Overall": {}}, "records": [record]}})

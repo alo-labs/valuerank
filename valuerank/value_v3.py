@@ -167,6 +167,11 @@ def leaf_supplements(documents: dict) -> dict:
     return chosen
 
 
+SITE_NOTE = "siteNote"
+# O227: the site notes the owner has admitted, each by its own decision.
+SITE_NOTES_ADMITTED = frozenset({("claude-fable-5-2", "livebench2Overall")})
+
+
 def track_records(documents: dict) -> dict:
     """O53-O55: the added software-engineering leaves' exact-configuration records, keyed (model, leaf)."""
 
@@ -175,6 +180,14 @@ def track_records(documents: dict) -> dict:
     for record in tracks["records"]:
         if record["leaf"] == q.LIVEBENCH and record.get("weights") and record["weights"] != q.LIVEBENCH_CATEGORY_WEIGHTS:
             raise ValueError(f"{record['modelId']}: LiveBench category weights {record['weights']} differ from the release's (O67, O122)")
+        # E361: only an owner-admitted site note (O227) may lack LiveBench's category scores, and a site note has none.
+        note = record.get("provenance") == SITE_NOTE
+        if record.get("provenance") not in (None, SITE_NOTE):
+            raise ValueError(f"{record['modelId']}: unknown record provenance {record['provenance']!r}")
+        if note and (record["modelId"], record["leaf"]) not in SITE_NOTES_ADMITTED:
+            raise ValueError(f"{record['modelId']}: a {record['leaf']} site note needs its own owner decision (O227)")
+        if record["leaf"] == q.LIVEBENCH and note == bool(record.get("categories")):
+            raise ValueError(f"{record['modelId']}: a LiveBench board row needs category scores and a site note has none (E361)")
     return {(record["modelId"], record["leaf"]): {**record, "sourceMeta": tracks["sources"][record["leaf"]]} for record in tracks["records"]}
 
 
@@ -243,7 +256,7 @@ def leaf_evidence(model_id: str, effort: str | None, page: dict, tb4_rows: list[
             meta = record["sourceMeta"]
             add(leaf.key, record["value"], TRACK_UNITS[meta["unit"]](record["value"]),
                 {"source": f"{meta['publisher']}: {meta['benchmark']}", "configuration": record.get("sourceLabel"), "effort": record.get("effort"),
-                 "harness": record.get("harness") or meta["harness"], "url": meta["url"], "publishedOn": meta["updated"], "stderr": record.get("stderr"), "match": record.get("match"),
+                 "harness": record.get("harness") or meta["harness"], "url": record.get("url") or meta["url"], "publishedOn": record.get("publishedOn") or meta["updated"], "stderr": record.get("stderr"), "match": record.get("match"),
                  **({"categories": record["categories"]} if record.get("categories") else {}),
                  **({"weights": record["weights"]} if record.get("weights") else {}),
                  **({"note": record["note"]} if record.get("note") else {}),
@@ -3818,6 +3831,8 @@ def sampling_sd(key: str, observation: q.Observation, source: dict, tasks_of: di
     if key == "livebench2Overall":
         # O67: LiveBench's Overall is the release's weighted mean, so the category draws carry the same weights.
         categories, weights = source.get("categories"), source.get("weights") or {name: 1.0 for name in LIVEBENCH_CATEGORY_TASKS}
+        if categories is None and source.get("recordType") != SITE_NOTE:
+            raise ValueError(f"{key}: a LiveBench board row without category scores (E361 admits only a site note)")
         if categories is None:
             # E361 (O227): a note-sourced Overall has no category scores; its SD reads the Overall as every category's
             # score, under the release's weights.

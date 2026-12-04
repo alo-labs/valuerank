@@ -83,7 +83,7 @@ Each leaf's score z on its fixed 0–100 anchors; "—" marks a leaf with no eli
 
 ## Frontier Leaders ranking
 
-The configurations LiveBench 2.0 has run, one per model family, normally at its top effort, scored on the shared benchmarks plus LiveBench 2.0 Overall. Anchor version `v3-2026-12-03-a12`; leaves: FrontierCode 2.0 18%, Terminal-Bench 4.1 (AA run) 13%, Bug Hunt Bench 10%, LiveBench 2.0 Overall 18% (software engineering 60%, of which 49% is coding-specific: LiveBench 2.0 Overall counts as SDLC work (O61), but only its Coding and Long Agentic categories are coding tasks (O122)), plus the 6 leaves outside software engineering every ranking shares.
+The configurations LiveBench 2.0 has run, normally one per model family at its top effort (Claude Fable 5.2 twice: its xhigh board row and its max-effort value from LiveBench's notes, O227), scored on the shared benchmarks plus LiveBench 2.0 Overall. Anchor version `v3-2026-12-03-a12`; leaves: FrontierCode 2.0 18%, Terminal-Bench 4.1 (AA run) 13%, Bug Hunt Bench 10%, LiveBench 2.0 Overall 18% (software engineering 60%, of which 49% is coding-specific: LiveBench 2.0 Overall counts as SDLC work (O61), but only its Coding and Long Agentic categories are coding tasks (O122)), plus the 6 leaves outside software engineering every ranking shares.
 
 | Configuration | Plan rank | Plan value | Plan cost score | API rank | API value | API cost score | Quality | Quality coverage | Workload |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
@@ -106,8 +106,10 @@ The configurations LiveBench 2.0 has run, one per model family, normally at its 
 | Claude Opus 5.5 (max) | 46.9 | 59.1 | 36.4 | 83.4 | 26.2 | 69.5 | 74.1 | 67.9 | 59.0 | 68.0 | 60.39 | no |
 | Claude Fable 5.2 (xhigh) | 47.6 | 61.6 | 47.2 | 84.9 | 21.4 | 74.2 | 82.4 | 75.8 | 67.6 | 73.5 | 64.04 | no |
 | GPT-6.2 Astra (max) | 45.4 | 64.6 | 88.1 | 84.9 | 29.8 | 77.2 | 75.0 | 72.2 | 78.1 | 71.5 | 68.45 | no |
-| Claude Fable 5.2 (max) | 48.8 | 61.6 | 59.4 | 84.2 | 24.2 | 76.4 | 83.4 | 80.2 | 73.3 | 76.5 | 66.35 | no |
+| Claude Fable 5.2 (max) | 48.8 | 61.6 | 59.4 | 84.2 (site note) | 24.2 | 76.4 | 83.4 | 80.2 | 73.3 | 76.5 | 66.35 | no |
 | Gemini 4 Carbon (high) | 40.6 | 66.2 | 59.1 | 83.3 | 28.4 | 77.8 | 76.8 | 69.1 | 64.8 | 69.0 | 64.16 | no |
+
+(site note): not a board row; the benchmark's owner published this value in a note, with no category scores (O227, E361).
 
 ### Frontier Leaders ranking: displayed record and noise
 
@@ -455,7 +457,7 @@ No row is scored on a subset workload.
 | source clocks and evidence freshness (O59, O60, O65, E211, E216, E217, E218) | passed | every capture is within its age gate and none after the cutoff unless its source predates the cutoff's day; the build stops otherwise |
 | build-stopping evidence gates (O64, O69, O71, O75, O99, O100, O101, O103, O105-O111, E195, E204, E225) | passed | the Coding Agent Index manifest (O64), the Terminal-Bench agent list (E225), cutoff-day row dates (O69), the three-stage all-provider plan search (O71, O75), the typed change records behind every route flag and partition split, which also produce each route's label and blocking dates within its launch- and schedule-bounded span (O99, O101, O105, O107, O110, O111), the register of AA notes covering every captured one, with the chart's inventory and duplicate-entry checks, the post-O103 capture notes, the basket-chart labels and chart-level notes' named rows (O100, O103, O106, O108) and the frontier path checks (E195, E204) hold; the build stops otherwise |
 | score swing gate (E177) | vacuous | not evaluated: no cross-release replay bridge is built (E177) |
-| ranking coverage (O166) | passed | ranks 8 of 31 cohort configurations (26%) against 7 of 31 (23%) at v3.8.0 |
+| ranking coverage (O166) | passed | ranks 8 of 31 cohort configurations (26%) against 7 of 31 (23%) at v3.9.0 |
 | anchor migration (E184) | vacuous | no main-workload migration deferred |
 | frozen admission (O169) | vacuous | every frozen component still meets the admission threshold |
 | configuration map coverage | passed | every cohort row has a configuration-map entry |
@@ -944,7 +946,7 @@ No row is scored on a subset workload.
 | source clocks and evidence freshness (O59, O60, O65, E211, E216, E217, E218) | passed | every capture is within its age gate and none after the cutoff unless its source predates the cutoff's day; the build stops otherwise |
 | build-stopping evidence gates (O64, O69, O71, O75, O99, O100, O101, O103, O105-O111, E195, E204, E225) | passed | the Coding Agent Index manifest (O64), the Terminal-Bench agent list (E225), cutoff-day row dates (O69), the three-stage all-provider plan search (O71, O75), the typed change records behind every route flag and partition split, which also produce each route's label and blocking dates within its launch- and schedule-bounded span (O99, O101, O105, O107, O110, O111), the register of AA notes covering every captured one, with the chart's inventory and duplicate-entry checks, the post-O103 capture notes, the basket-chart labels and chart-level notes' named rows (O100, O103, O106, O108) and the frontier path checks (E195, E204) hold; the build stops otherwise |
 | score swing gate (E177) | vacuous | not evaluated: no cross-release replay bridge is built (E177) |
-| ranking coverage (O166) | fired | ranks 15 of 31 cohort configurations (48%) against 16 of 31 (52%) at v3.8.0; ranks a smaller share of its cohort than the previous release (O166; informational, no hold) |
+| ranking coverage (O166) | fired | ranks 15 of 31 cohort configurations (48%) against 16 of 31 (52%) at v3.9.0; ranks a smaller share of its cohort than the previous release (O166; informational, no hold) |
 | anchor migration (E184) | vacuous | no main-workload migration deferred |
 | frozen admission (O169) | vacuous | every frozen component still meets the admission threshold |
 | configuration map coverage | passed | every cohort row has a configuration-map entry |
@@ -1748,7 +1750,7 @@ No row is scored on a subset workload.
 | source clocks and evidence freshness (O59, O60, O65, E211, E216, E217, E218) | passed | every capture is within its age gate and none after the cutoff unless its source predates the cutoff's day; the build stops otherwise |
 | build-stopping evidence gates (O64, O69, O71, O75, O99, O100, O101, O103, O105-O111, E195, E204, E225) | passed | the Coding Agent Index manifest (O64), the Terminal-Bench agent list (E225), cutoff-day row dates (O69), the three-stage all-provider plan search (O71, O75), the typed change records behind every route flag and partition split, which also produce each route's label and blocking dates within its launch- and schedule-bounded span (O99, O101, O105, O107, O110, O111), the register of AA notes covering every captured one, with the chart's inventory and duplicate-entry checks, the post-O103 capture notes, the basket-chart labels and chart-level notes' named rows (O100, O103, O106, O108) and the frontier path checks (E195, E204) hold; the build stops otherwise |
 | score swing gate (E177) | vacuous | not evaluated: no cross-release replay bridge is built (E177) |
-| ranking coverage (O166) | passed | ranks 29 of 31 cohort configurations (94%) against 29 of 31 (94%) at v3.8.0 |
+| ranking coverage (O166) | passed | ranks 29 of 31 cohort configurations (94%) against 29 of 31 (94%) at v3.9.0 |
 | anchor migration (E184) | vacuous | no main-workload migration deferred |
 | frozen admission (O169) | vacuous | every frozen component still meets the admission threshold |
 | configuration map coverage | passed | every cohort row has a configuration-map entry |

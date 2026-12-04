@@ -1,7 +1,7 @@
 """O227 and O228 (v3.10.0): update data/swe_tracks.json on the unchanged 2026-12-03 capture.
 
 - O227: Claude Fable 5.2 (max) gets LiveBench 2.0 Overall 84.2 from LiveBench's notes.json (carried in the capture as
-  siteNoteOverallAtMax): a note, not a board row, so the record has no category scores and is graded "site note".
+  siteNoteOverallAtMax): a note, not a board row, so the record has no category scores, links notes.json and is flagged "site-note leaf".
 - O228: the AI Coding Daily leaf becomes 90 points: the four quality columns (80) plus the 10-point Improve-Speed column
   of the same row. Bug Finding and the consistency penalty stay out (O215). A configuration whose row has no
   Improve-Speed result loses the leaf (nothing is imputed).
@@ -40,10 +40,10 @@ def main() -> None:
     cell = livebench[NOTE_MODEL]
     records.append({
         "modelId": NOTE_MODEL, "leaf": "livebench2Overall", "value": cell["siteNoteOverallAtMax"], "sourceLabel": "notes.json (Claude Fable 5.2, max)",
-        "effort": "max", "provenance": "siteNote",
+        "effort": "max", "provenance": "siteNote", "url": "https://livebench.ai/data/20261106/notes.json",
         "locator": f"{PARTY}/coverage-2026-12-03.json benchmarks[key=livebench2-overall].coverage[{NOTE_MODEL}].siteNoteOverallAtMax",
         "note": ("O227: LiveBench's notes.json states 84.2 Overall for the max-effort run (84.9 at xhigh); the release table has no row "
-                 "and no category scores for it, so this is a site note, graded below a board row. Its sampling SD reads the Overall "
+                 "and no category scores for it, so this is a site note, flagged "site-note leaf" in every table. Its sampling SD reads the Overall "
                  "in every category (E361)."),
     })
     document["records"] = records

@@ -57,11 +57,11 @@ def test_short_flags_name_every_condition():
     assert ed.short_flags(entry_with(), {}) == "—"
     everything = entry_with(subset=True, partialComponents=["gdp-pdf"], notRanked="not ranked on the Plan basis")
     everything["coverage"]["provisional"] = True
-    claimed = {"quality": {"leaves": {"deepswe": {"sourceType": "model_provider_claim"}, "hle": {}}}}
+    claimed = {"quality": {"leaves": {"deepswe": {"sourceType": "model_provider_claim"}, "hle": {}, "livebench2Overall": {"recordType": "siteNote"}}}}
     flags = ed.short_flags(everything, {"aaCostCaveat": "note", **UNVERIFIED, **claimed}).split(", ")
-    assert sorted(flags) == sorted(["subset cost", "provider-claimed leaf", "provisional quality", "partial component", "valuation basis unverified", "AA cost caveat", "not ranked on Plan"])
+    assert sorted(flags) == sorted(["subset cost", "provider-claimed leaf", "site-note leaf", "provisional quality", "partial component", "valuation basis unverified", "AA cost caveat", "not ranked on Plan"])
     assert [word for word, _text in ed.FLAG_LEGEND] == [
-        "subset cost", "provider-claimed leaf", "provisional quality", "partial component", "valuation basis unverified", "no cost", "AA cost caveat", "not ranked on Plan",
+        "subset cost", "provider-claimed leaf", "site-note leaf", "provisional quality", "partial component", "valuation basis unverified", "no cost", "AA cost caveat", "not ranked on Plan",
         "route possibly superseded", "fault window",
     ]
     # I78 L5: the selected Plan route's own lifecycle flags.
