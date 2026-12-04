@@ -97,7 +97,7 @@ LEAF_INFO = {
     "vibeCode": {"unit": "% of test workflows passed", "url": "https://www.vals.ai/benchmarks/vibe-code"},
     "codeMigration": {"unit": "% of hidden tests passed", "url": "https://www.vals.ai/benchmarks/code-migration-v1-1"},
     "livebench2Overall": {"unit": "LiveBench's weighted Overall of seven category scores (0-100)", "url": "https://livebench.ai/new"},
-    "aiCodingDaily": {"unit": "points of 80", "url": "https://aicodingdaily.com/leaderboard"},
+    "aiCodingDaily": {"unit": "points of 90", "url": "https://aicodingdaily.com/leaderboard"},
 }
 # Public source names (the engine's provenance strings are internal and stay in scores.json).
 AA_SOURCE = "Artificial Analysis model page (Intelligence Index v5.0.2)"
@@ -115,7 +115,7 @@ LEAF_NOTES = {
     "vibeCode": "Vals AI's run on one harness (OpenHands) at each vendor's top effort; Vals' published standard error is the sampling noise.",
     "codeMigration": "Vals AI's run on one harness (Pi) at each vendor's top effort; Vals' published standard error is the sampling noise.",
     "livebench2Overall": "LiveBench 2.0's own run at each model's top effort (release 2026-10-25, served at livebench.ai/new); Overall is LiveBench's weighted mean of its seven categories (Long Agentic 2, Coding 1.5, Design 1.5, the others 1), as LiveBench computes it.",
-    "aiCodingDaily": "Laravel quality, React-TS quality and edge-case testing (max 60); the bug-finding column is left out because it overlaps Bug Hunt. The harness is chosen per model by AI Coding Daily.",
+    "aiCodingDaily": "Laravel, React-TS and Python quality, edge-case testing and Improve-Speed (max 90); the bug-finding column is left out because it overlaps Bug Hunt. The harness is chosen per model by AI Coding Daily.",
 }
 # v3 Plan evidence grades shown with the site's grade vocabulary (controlled measurements are measured).
 ROUTE_GRADES = {"controlled": "measured", "reports": "estimate", "assumption": "assumption", "diagnostic": "assumption"}

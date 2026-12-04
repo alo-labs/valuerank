@@ -1,6 +1,6 @@
 {
-  "previousAnchorVersion": "v3-2026-12-03-a10",
-  "anchorVersion": "v3-2026-12-03-a11",
+  "previousAnchorVersion": "v3-2026-12-03-a11",
+  "anchorVersion": "v3-2026-12-03-a12",
   "rows": [
     {
       "row": "gpt-6.2-astra",
@@ -53,6 +53,33 @@
           "costScore": 30.691726899768394,
           "value": 58.3531928604577,
           "rank": 3
+        }
+      }
+    },
+    {
+      "row": "claude-fable-5-2",
+      "api": {
+        "previous": {
+          "costScore": 0.0,
+          "value": 49.76207094849266,
+          "rank": 8
+        },
+        "current": {
+          "costScore": 0.0,
+          "value": 49.76207094849266,
+          "rank": 8
+        }
+      },
+      "plan": {
+        "previous": {
+          "costScore": 0.0,
+          "value": 49.76207094849266,
+          "rank": 7
+        },
+        "current": {
+          "costScore": 0.0,
+          "value": 49.76207094849266,
+          "rank": 7
         }
       }
     },
@@ -138,33 +165,6 @@
       }
     },
     {
-      "row": "gpt-6.1-sol",
-      "api": {
-        "previous": {
-          "costScore": 75.4870612326343,
-          "value": 65.17174561322112,
-          "rank": 2
-        },
-        "current": {
-          "costScore": 75.4870612326343,
-          "value": 65.17174561322112,
-          "rank": 2
-        }
-      },
-      "plan": {
-        "previous": {
-          "costScore": 56.89547378102757,
-          "value": 60.52384875031944,
-          "rank": 2
-        },
-        "current": {
-          "costScore": 56.89547378102757,
-          "value": 60.52384875031944,
-          "rank": 2
-        }
-      }
-    },
-    {
       "row": "claude-opus-5-5",
       "api": {
         "previous": {
@@ -190,6 +190,33 @@
           "rank": 4
         }
       }
+    },
+    {
+      "row": "gpt-6.1-sol",
+      "api": {
+        "previous": {
+          "costScore": 75.4870612326343,
+          "value": 65.17174561322112,
+          "rank": 2
+        },
+        "current": {
+          "costScore": 75.4870612326343,
+          "value": 65.17174561322112,
+          "rank": 2
+        }
+      },
+      "plan": {
+        "previous": {
+          "costScore": 56.89547378102757,
+          "value": 60.52384875031944,
+          "rank": 2
+        },
+        "current": {
+          "costScore": 56.89547378102757,
+          "value": 60.52384875031944,
+          "rank": 2
+        }
+      }
     }
   ],
   "bars": {
@@ -198,242 +225,12 @@
         {
           "reference": {
             "id": "bar:median-quality",
-            "level": 64.60474148432122,
-            "levelConfiguration": "gpt-6.2-sol",
-            "levelSd": 1.5309641037429096,
-            "rule": "lower-median displayed quality of the non-provisional cohort configurations at freeze (E192; headline bar)"
-          },
-          "status": "labels withheld: the ranking's like-for-like workload cost check (basket cost against Terminal-Bench cost per attempted task) cannot be computed (a panel below the 8-row floor or no rank variation), so no label is cleared by it (O187)",
-          "rows": {
-            "gpt-6.2-astra": {
-              "confirmed": "certified",
-              "possible": "certified",
-              "possibleCheapest": "certified",
-              "witnessReferenceQuality": 64.60474148432122,
-              "displayedMargin": 3.840633290188279
-            },
-            "gemini-4-neon": {
-              "confirmed": "certified",
-              "possible": "certified",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": 2.9689400296995814
-            },
-            "gemini-4-carbon": {
-              "confirmed": "disproved",
-              "possible": "disproved",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": -0.4401191744651527
-            },
-            "gpt-6.2-sol": {
-              "confirmed": "disproved",
-              "possible": "disproved",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": -0.8242657612563136
-            },
-            "claude-fable-5-2-xhigh": {
-              "status": "no interval label: unverified valuation basis (E222), a provider-claimed leaf (E233), or a change-flagged (E228) Plan route; competes at its published record"
-            },
-            "gpt-6.1-sol": {
-              "confirmed": "disproved",
-              "possible": "disproved",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": -2.8714344109044987
-            },
-            "claude-opus-5-5": {
-              "confirmed": "disproved",
-              "possible": "disproved",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": -4.214435858573779
-            }
-          },
-          "possibleCheapest": [
-            "gpt-6.2-astra"
-          ],
-          "confirmedCheapest": null,
-          "uncheckedCheaperSiblings": {
-            "gpt-6.2-astra": [
-              "GPT-6.2 Astra (xhigh)",
-              "GPT-6.2 Astra (high)",
-              "GPT-6.2 Astra (medium)",
-              "GPT-6.2 Astra (low)"
-            ]
-          },
-          "uncheckedCheaperSiblingsBasis": "lower AA total Index cost; workload- and Plan-cost ordering unverified (E318)",
-          "possibleBlockerQualifierN": 0,
-          "possibleQualifierN": 2,
-          "confirmedQualifierN": 2,
-          "comparison": "compares 2 configurations that can qualify",
-          "evaluatedStatus": "certified",
-          "withheldConfirmedCheapest": "gpt-6.2-astra"
-        },
-        {
-          "reference": {
-            "id": "bar:lower-quartile-quality",
-            "level": 62.414596644986666,
-            "levelConfiguration": "gpt-6.1-sol",
-            "levelSd": 1.537037482472308,
-            "rule": "lower-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
-          },
-          "status": "labels withheld: the ranking's like-for-like workload cost check (basket cost against Terminal-Bench cost per attempted task) cannot be computed (a panel below the 8-row floor or no rank variation), so no label is cleared by it (O187)",
-          "rows": {
-            "gpt-6.2-astra": {
-              "confirmed": "certified",
-              "possible": "certified",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": 6.030778129522837
-            },
-            "gemini-4-neon": {
-              "confirmed": "certified",
-              "possible": "certified",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": 5.159084869034139
-            },
-            "gemini-4-carbon": {
-              "confirmed": "certified",
-              "possible": "certified",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": 1.7500256648694048
-            },
-            "gpt-6.2-sol": {
-              "confirmed": "certified",
-              "possible": "certified",
-              "possibleCheapest": "certified",
-              "witnessReferenceQuality": 62.414596644986666,
-              "displayedMargin": 1.365879078078244
-            },
-            "claude-fable-5-2-xhigh": {
-              "status": "no interval label: unverified valuation basis (E222), a provider-claimed leaf (E233), or a change-flagged (E228) Plan route; competes at its published record"
-            },
-            "gpt-6.1-sol": {
-              "confirmed": "disproved",
-              "possible": "disproved",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": -0.6812895715699412
-            },
-            "claude-opus-5-5": {
-              "confirmed": "disproved",
-              "possible": "disproved",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": -2.0242910192392216
-            }
-          },
-          "possibleCheapest": [
-            "gpt-6.2-sol"
-          ],
-          "confirmedCheapest": null,
-          "uncheckedCheaperSiblings": {
-            "gpt-6.2-sol": [
-              "GPT-6.2 Sol (xhigh)",
-              "GPT-6.2 Sol (high)",
-              "GPT-6.2 Sol (medium)",
-              "GPT-6.2 Sol (low)"
-            ]
-          },
-          "uncheckedCheaperSiblingsBasis": "lower AA total Index cost; workload- and Plan-cost ordering unverified (E318)",
-          "possibleBlockerQualifierN": 1,
-          "possibleQualifierN": 4,
-          "confirmedQualifierN": 4,
-          "comparison": "compares 4 configurations that can qualify and 1 blocker(s) that can qualify but earn no label (E315)",
-          "evaluatedStatus": "certified",
-          "withheldConfirmedCheapest": "gpt-6.2-sol"
-        },
-        {
-          "reference": {
-            "id": "bar:upper-quartile-quality",
-            "level": 64.90578174927332,
-            "levelConfiguration": "gemini-4-carbon",
-            "levelSd": 1.4481757485104572,
-            "rule": "upper-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
-          },
-          "status": "labels withheld: the ranking's like-for-like workload cost check (basket cost against Terminal-Bench cost per attempted task) cannot be computed (a panel below the 8-row floor or no rank variation), so no label is cleared by it (O187)",
-          "rows": {
-            "gpt-6.2-astra": {
-              "confirmed": "certified",
-              "possible": "certified",
-              "possibleCheapest": "certified",
-              "witnessReferenceQuality": 64.90578174927332,
-              "displayedMargin": 3.5395930252361865
-            },
-            "gemini-4-neon": {
-              "confirmed": "certified",
-              "possible": "certified",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": 2.6678997647474887
-            },
-            "gemini-4-carbon": {
-              "confirmed": "disproved",
-              "possible": "disproved",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": -0.7411594394172454
-            },
-            "gpt-6.2-sol": {
-              "confirmed": "disproved",
-              "possible": "disproved",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": -1.1253060262084063
-            },
-            "claude-fable-5-2-xhigh": {
-              "status": "no interval label: unverified valuation basis (E222), a provider-claimed leaf (E233), or a change-flagged (E228) Plan route; competes at its published record"
-            },
-            "gpt-6.1-sol": {
-              "confirmed": "disproved",
-              "possible": "disproved",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": -3.1724746758565914
-            },
-            "claude-opus-5-5": {
-              "confirmed": "disproved",
-              "possible": "disproved",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": -4.515476123525872
-            }
-          },
-          "possibleCheapest": [
-            "gpt-6.2-astra"
-          ],
-          "confirmedCheapest": null,
-          "uncheckedCheaperSiblings": {
-            "gpt-6.2-astra": [
-              "GPT-6.2 Astra (xhigh)",
-              "GPT-6.2 Astra (high)",
-              "GPT-6.2 Astra (medium)",
-              "GPT-6.2 Astra (low)"
-            ]
-          },
-          "uncheckedCheaperSiblingsBasis": "lower AA total Index cost; workload- and Plan-cost ordering unverified (E318)",
-          "possibleBlockerQualifierN": 0,
-          "possibleQualifierN": 2,
-          "confirmedQualifierN": 2,
-          "comparison": "compares 2 configurations that can qualify",
-          "evaluatedStatus": "certified",
-          "withheldConfirmedCheapest": "gpt-6.2-astra"
-        }
-      ],
-      "current": [
-        {
-          "reference": {
-            "id": "bar:median-quality",
             "level": 64.03643730826738,
             "levelConfiguration": "claude-fable-5-2-xhigh",
             "levelSd": 1.5604134517555701,
             "rule": "lower-median displayed quality of the non-provisional cohort configurations at freeze (E192; headline bar)"
           },
-          "status": "labels withheld: the ranking's like-for-like workload cost check (basket cost against Terminal-Bench cost per attempted task) cannot be computed (a panel below the 8-row floor or no rank variation), so no label is cleared by it (O187)",
+          "status": "certified",
           "rows": {
             "gpt-6.2-astra": {
               "confirmed": "certified",
@@ -448,6 +245,9 @@
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
               "displayedMargin": 3.5372442057534244
+            },
+            "claude-fable-5-2": {
+              "status": "no interval label: unverified valuation basis (E222), a provider-claimed leaf (E233), or a change-flagged (E228) Plan route; competes at its published record"
             },
             "gemini-4-carbon": {
               "confirmed": "certified",
@@ -466,25 +266,25 @@
             "claude-fable-5-2-xhigh": {
               "status": "no interval label: unverified valuation basis (E222), a provider-claimed leaf (E233), or a change-flagged (E228) Plan route; competes at its published record"
             },
-            "gpt-6.1-sol": {
-              "confirmed": "disproved",
-              "possible": "disproved",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": -2.3031302348506557
-            },
             "claude-opus-5-5": {
               "confirmed": "disproved",
               "possible": "disproved",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
               "displayedMargin": -3.646131682519936
+            },
+            "gpt-6.1-sol": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -2.3031302348506557
             }
           },
           "possibleCheapest": [
             "gpt-6.2-astra"
           ],
-          "confirmedCheapest": null,
+          "confirmedCheapest": "gpt-6.2-astra",
           "uncheckedCheaperSiblings": {
             "gpt-6.2-astra": [
               "GPT-6.2 Astra (xhigh)",
@@ -494,12 +294,10 @@
             ]
           },
           "uncheckedCheaperSiblingsBasis": "lower AA total Index cost; workload- and Plan-cost ordering unverified (E318)",
-          "possibleBlockerQualifierN": 1,
+          "possibleBlockerQualifierN": 2,
           "possibleQualifierN": 3,
           "confirmedQualifierN": 3,
-          "comparison": "compares 3 configurations that can qualify and 1 blocker(s) that can qualify but earn no label (E315)",
-          "evaluatedStatus": "certified",
-          "withheldConfirmedCheapest": "gpt-6.2-astra"
+          "comparison": "compares 3 configurations that can qualify and 2 blocker(s) that can qualify but earn no label (E315)"
         },
         {
           "reference": {
@@ -509,7 +307,7 @@
             "levelSd": 1.6636549803197773,
             "rule": "lower-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
           },
-          "status": "labels withheld: the ranking's like-for-like workload cost check (basket cost against Terminal-Bench cost per attempted task) cannot be computed (a panel below the 8-row floor or no rank variation), so no label is cleared by it (O187)",
+          "status": "certified",
           "rows": {
             "gpt-6.2-astra": {
               "confirmed": "certified",
@@ -524,6 +322,9 @@
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
               "displayedMargin": 5.84037444060408
+            },
+            "claude-fable-5-2": {
+              "status": "no interval label: unverified valuation basis (E222), a provider-claimed leaf (E233), or a change-flagged (E228) Plan route; competes at its published record"
             },
             "gemini-4-carbon": {
               "confirmed": "certified",
@@ -542,25 +343,25 @@
             "claude-fable-5-2-xhigh": {
               "status": "no interval label: unverified valuation basis (E222), a provider-claimed leaf (E233), or a change-flagged (E228) Plan route; competes at its published record"
             },
-            "gpt-6.1-sol": {
-              "confirmed": "disproved",
-              "possible": "certified",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": 0.0
-            },
             "claude-opus-5-5": {
               "confirmed": "disproved",
               "possible": "disproved",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
               "displayedMargin": -1.3430014476692804
+            },
+            "gpt-6.1-sol": {
+              "confirmed": "disproved",
+              "possible": "certified",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": 0.0
             }
           },
           "possibleCheapest": [
             "gpt-6.2-sol"
           ],
-          "confirmedCheapest": null,
+          "confirmedCheapest": "gpt-6.2-sol",
           "uncheckedCheaperSiblings": {
             "gpt-6.2-sol": [
               "GPT-6.2 Sol (xhigh)",
@@ -570,12 +371,10 @@
             ]
           },
           "uncheckedCheaperSiblingsBasis": "lower AA total Index cost; workload- and Plan-cost ordering unverified (E318)",
-          "possibleBlockerQualifierN": 1,
+          "possibleBlockerQualifierN": 2,
           "possibleQualifierN": 5,
           "confirmedQualifierN": 4,
-          "comparison": "compares 5 configurations that can qualify and 1 blocker(s) that can qualify but earn no label (E315)",
-          "evaluatedStatus": "certified",
-          "withheldConfirmedCheapest": "gpt-6.2-sol"
+          "comparison": "compares 5 configurations that can qualify and 2 blocker(s) that can qualify but earn no label (E315)"
         },
         {
           "reference": {
@@ -585,7 +384,7 @@
             "levelSd": 1.5643457838478887,
             "rule": "upper-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
           },
-          "status": "labels withheld: the ranking's like-for-like workload cost check (basket cost against Terminal-Bench cost per attempted task) cannot be computed (a panel below the 8-row floor or no rank variation), so no label is cleared by it (O187)",
+          "status": "certified",
           "rows": {
             "gpt-6.2-astra": {
               "confirmed": "certified",
@@ -600,6 +399,9 @@
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
               "displayedMargin": 3.409059204164734
+            },
+            "claude-fable-5-2": {
+              "status": "no interval label: unverified valuation basis (E222), a provider-claimed leaf (E233), or a change-flagged (E228) Plan route; competes at its published record"
             },
             "gemini-4-carbon": {
               "confirmed": "disproved",
@@ -618,25 +420,25 @@
             "claude-fable-5-2-xhigh": {
               "status": "no interval label: unverified valuation basis (E222), a provider-claimed leaf (E233), or a change-flagged (E228) Plan route; competes at its published record"
             },
-            "gpt-6.1-sol": {
-              "confirmed": "disproved",
-              "possible": "disproved",
-              "possibleCheapest": "disproved",
-              "witnessReferenceQuality": null,
-              "displayedMargin": -2.431315236439346
-            },
             "claude-opus-5-5": {
               "confirmed": "disproved",
               "possible": "disproved",
               "possibleCheapest": "disproved",
               "witnessReferenceQuality": null,
               "displayedMargin": -3.7743166841086264
+            },
+            "gpt-6.1-sol": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -2.431315236439346
             }
           },
           "possibleCheapest": [
             "gpt-6.2-astra"
           ],
-          "confirmedCheapest": null,
+          "confirmedCheapest": "gpt-6.2-astra",
           "uncheckedCheaperSiblings": {
             "gpt-6.2-astra": [
               "GPT-6.2 Astra (xhigh)",
@@ -646,12 +448,243 @@
             ]
           },
           "uncheckedCheaperSiblingsBasis": "lower AA total Index cost; workload- and Plan-cost ordering unverified (E318)",
-          "possibleBlockerQualifierN": 0,
+          "possibleBlockerQualifierN": 1,
           "possibleQualifierN": 3,
           "confirmedQualifierN": 2,
-          "comparison": "compares 3 configurations that can qualify",
-          "evaluatedStatus": "certified",
-          "withheldConfirmedCheapest": "gpt-6.2-astra"
+          "comparison": "compares 3 configurations that can qualify and 1 blocker(s) that can qualify but earn no label (E315)"
+        }
+      ],
+      "current": [
+        {
+          "reference": {
+            "id": "bar:median-quality",
+            "level": 64.03643730826738,
+            "levelConfiguration": "claude-fable-5-2-xhigh",
+            "levelSd": 1.5604134517555701,
+            "rule": "lower-median displayed quality of the non-provisional cohort configurations at freeze (E192; headline bar)"
+          },
+          "status": "certified",
+          "rows": {
+            "gpt-6.2-astra": {
+              "confirmed": "certified",
+              "possible": "certified",
+              "possibleCheapest": "certified",
+              "witnessReferenceQuality": 64.03643730826738,
+              "displayedMargin": 4.408937466242122
+            },
+            "gemini-4-neon": {
+              "confirmed": "certified",
+              "possible": "certified",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": 3.5372442057534244
+            },
+            "claude-fable-5-2": {
+              "status": "no interval label: unverified valuation basis (E222), a provider-claimed leaf (E233), or a change-flagged (E228) Plan route; competes at its published record"
+            },
+            "gemini-4-carbon": {
+              "confirmed": "certified",
+              "possible": "certified",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": 0.12818500158869028
+            },
+            "gpt-6.2-sol": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -0.2559615852024706
+            },
+            "claude-fable-5-2-xhigh": {
+              "status": "no interval label: unverified valuation basis (E222), a provider-claimed leaf (E233), or a change-flagged (E228) Plan route; competes at its published record"
+            },
+            "claude-opus-5-5": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -3.646131682519936
+            },
+            "gpt-6.1-sol": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -2.3031302348506557
+            }
+          },
+          "possibleCheapest": [
+            "gpt-6.2-astra"
+          ],
+          "confirmedCheapest": "gpt-6.2-astra",
+          "uncheckedCheaperSiblings": {
+            "gpt-6.2-astra": [
+              "GPT-6.2 Astra (xhigh)",
+              "GPT-6.2 Astra (high)",
+              "GPT-6.2 Astra (medium)",
+              "GPT-6.2 Astra (low)"
+            ]
+          },
+          "uncheckedCheaperSiblingsBasis": "lower AA total Index cost; workload- and Plan-cost ordering unverified (E318)",
+          "possibleBlockerQualifierN": 2,
+          "possibleQualifierN": 3,
+          "confirmedQualifierN": 3,
+          "comparison": "compares 3 configurations that can qualify and 2 blocker(s) that can qualify but earn no label (E315)"
+        },
+        {
+          "reference": {
+            "id": "bar:lower-quartile-quality",
+            "level": 61.733307073416725,
+            "levelConfiguration": "gpt-6.1-sol",
+            "levelSd": 1.6636549803197773,
+            "rule": "lower-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
+          },
+          "status": "certified",
+          "rows": {
+            "gpt-6.2-astra": {
+              "confirmed": "certified",
+              "possible": "certified",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": 6.712067701092778
+            },
+            "gemini-4-neon": {
+              "confirmed": "certified",
+              "possible": "certified",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": 5.84037444060408
+            },
+            "claude-fable-5-2": {
+              "status": "no interval label: unverified valuation basis (E222), a provider-claimed leaf (E233), or a change-flagged (E228) Plan route; competes at its published record"
+            },
+            "gemini-4-carbon": {
+              "confirmed": "certified",
+              "possible": "certified",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": 2.431315236439346
+            },
+            "gpt-6.2-sol": {
+              "confirmed": "certified",
+              "possible": "certified",
+              "possibleCheapest": "certified",
+              "witnessReferenceQuality": 61.733307073416725,
+              "displayedMargin": 2.047168649648185
+            },
+            "claude-fable-5-2-xhigh": {
+              "status": "no interval label: unverified valuation basis (E222), a provider-claimed leaf (E233), or a change-flagged (E228) Plan route; competes at its published record"
+            },
+            "claude-opus-5-5": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -1.3430014476692804
+            },
+            "gpt-6.1-sol": {
+              "confirmed": "disproved",
+              "possible": "certified",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": 0.0
+            }
+          },
+          "possibleCheapest": [
+            "gpt-6.2-sol"
+          ],
+          "confirmedCheapest": "gpt-6.2-sol",
+          "uncheckedCheaperSiblings": {
+            "gpt-6.2-sol": [
+              "GPT-6.2 Sol (xhigh)",
+              "GPT-6.2 Sol (high)",
+              "GPT-6.2 Sol (medium)",
+              "GPT-6.2 Sol (low)"
+            ]
+          },
+          "uncheckedCheaperSiblingsBasis": "lower AA total Index cost; workload- and Plan-cost ordering unverified (E318)",
+          "possibleBlockerQualifierN": 2,
+          "possibleQualifierN": 5,
+          "confirmedQualifierN": 4,
+          "comparison": "compares 5 configurations that can qualify and 2 blocker(s) that can qualify but earn no label (E315)"
+        },
+        {
+          "reference": {
+            "id": "bar:upper-quartile-quality",
+            "level": 66.34942793132355,
+            "levelConfiguration": "claude-fable-5-2",
+            "levelSd": 1.5751596894756066,
+            "rule": "upper-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
+          },
+          "status": "certified",
+          "rows": {
+            "gpt-6.2-astra": {
+              "confirmed": "certified",
+              "possible": "certified",
+              "possibleCheapest": "certified",
+              "witnessReferenceQuality": 66.34942793132355,
+              "displayedMargin": 2.0959468431859563
+            },
+            "gemini-4-neon": {
+              "confirmed": "certified",
+              "possible": "certified",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": 1.2242535826972585
+            },
+            "claude-fable-5-2": {
+              "status": "no interval label: unverified valuation basis (E222), a provider-claimed leaf (E233), or a change-flagged (E228) Plan route; competes at its published record"
+            },
+            "gemini-4-carbon": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -2.1848056214674756
+            },
+            "gpt-6.2-sol": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -2.5689522082586365
+            },
+            "claude-fable-5-2-xhigh": {
+              "status": "no interval label: unverified valuation basis (E222), a provider-claimed leaf (E233), or a change-flagged (E228) Plan route; competes at its published record"
+            },
+            "claude-opus-5-5": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -5.959122305576102
+            },
+            "gpt-6.1-sol": {
+              "confirmed": "disproved",
+              "possible": "disproved",
+              "possibleCheapest": "disproved",
+              "witnessReferenceQuality": null,
+              "displayedMargin": -4.616120857906822
+            }
+          },
+          "possibleCheapest": [
+            "gpt-6.2-astra"
+          ],
+          "confirmedCheapest": "gpt-6.2-astra",
+          "uncheckedCheaperSiblings": {
+            "gpt-6.2-astra": [
+              "GPT-6.2 Astra (xhigh)",
+              "GPT-6.2 Astra (high)",
+              "GPT-6.2 Astra (medium)",
+              "GPT-6.2 Astra (low)"
+            ]
+          },
+          "uncheckedCheaperSiblingsBasis": "lower AA total Index cost; workload- and Plan-cost ordering unverified (E318)",
+          "possibleBlockerQualifierN": 1,
+          "possibleQualifierN": 2,
+          "confirmedQualifierN": 2,
+          "comparison": "compares 2 configurations that can qualify and 1 blocker(s) that can qualify but earn no label (E315)"
         }
       ]
     },

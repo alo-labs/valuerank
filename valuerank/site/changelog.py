@@ -20,8 +20,8 @@ from __future__ import annotations
 import datetime as dt
 import re
 
-# Release dates that are stated in the repository (the v1.5.0 page header; valuerank/release.py at v2.0.0, v3.0.0, v3.1.0, v3.2.0, v3.3.0, v3.4.0, v3.5.0, v3.6.0, v3.7.0 and v3.8.0); all others are unknown.
-VERSION_DATES = {"v1.5.0": "2026-09-06", "v2.0.0": "2026-10-19", "v3.0.0": "2026-10-19", "v3.1.0": "2026-11-26", "v3.2.0": "2026-11-27", "v3.3.0": "2026-12-01", "v3.4.0": "2026-12-02", "v3.5.0": "2026-12-02", "v3.6.0": "2026-12-03", "v3.7.0": "2026-12-03", "v3.8.0": "2026-12-04"}
+# Release dates that are stated in the repository (the v1.5.0 page header; valuerank/release.py at v2.0.0, v3.0.0, v3.1.0, v3.2.0, v3.3.0, v3.4.0, v3.5.0, v3.6.0, v3.7.0, v3.8.0 and v3.9.0); all others are unknown.
+VERSION_DATES = {"v1.5.0": "2026-09-06", "v2.0.0": "2026-10-19", "v3.0.0": "2026-10-19", "v3.1.0": "2026-11-26", "v3.2.0": "2026-11-27", "v3.3.0": "2026-12-01", "v3.4.0": "2026-12-02", "v3.5.0": "2026-12-02", "v3.6.0": "2026-12-03", "v3.7.0": "2026-12-03", "v3.8.0": "2026-12-04", "v3.9.0": "2026-12-04"}
 
 # O226: a release whose headline ranking differs from the previous release's; its ranks are not compared with that release's.
 RANKING_CHANGES = {"v3.9.0": ("The headline ranking changed (owner decision O226): from v3.9.0 it is the ValueRank ranking (the common-leaf ranking "
