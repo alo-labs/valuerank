@@ -101,7 +101,7 @@ function cellChildren(doc, key, model, ctx) {
       h(doc, 'span', { class: 'model-id' },
         h(doc, 'span', { class: 'fn-host' },
           h(doc, 'a', { href: `${ctx.modelBase}${model.slug}/`, class: 'model-name', text: model.name }),
-          noteRef(doc, model, ctx.notes.get(rowKey(model)))),
+          ctx.notes ? noteRef(doc, model, ctx.notes.get(rowKey(model))) : null),
         h(doc, 'span', { class: 'model-dev', text: model.developer }),
         tierBadge(doc, model),
         model.rankingEligible ? null : h(doc, 'span', { class: 'tag', text: 'Not ranked' })),
@@ -112,6 +112,8 @@ function cellChildren(doc, key, model, ctx) {
     case 'coverage': return coverageCell(doc, model, ctx.expanded);
     case 'qualityRank': return [orDash(model.qualityRank, (v) => `#${v}`)];
     case 'band': return [bandText(model, ctx.basis)];
+    // O226: the home page draws the evidence grade as a badge (the rankings page footnotes it instead).
+    case 'grade': return [h(doc, 'span', { class: `badge badge-${model.grade}`, title: gradeDescription(model.grade), text: gradeLabel(model.grade) })];
     default: return [fmtScore(columnValue(model, key, ctx.basis))];
   }
 }
@@ -137,7 +139,8 @@ export function rowKey(model) {
 }
 
 function fillBody(doc, tbody, models, columns, baseCtx, comparable) {
-  const ctx = { ...baseCtx, notes: new Map(models.map((m, i) => [rowKey(m), i + 1])) };
+  // The home page draws no evidence footnotes (O226: its Evidence column is a badge), so its rows carry no note markers.
+  const ctx = { ...baseCtx, notes: baseCtx.noNotes ? null : new Map(models.map((m, i) => [rowKey(m), i + 1])) };
   const rowNodes = models.map((m) => {
     const cells = columns.map((c) => buildCell(doc, c, m, ctx));
     if (comparable) {
@@ -348,8 +351,34 @@ export function initRankings(win) {
   render();
 }
 
-const INDEX_COLUMNS = ['rank', 'name', 'overall', 'quality', 'cost', 'coverage'];
-const INDEX_ROWS = 16;
+const INDEX_COLUMNS = ['rank', 'name', 'overall', 'quality', 'cost', 'grade'];
+const INDEX_ROWS = 10;
+
+/** O226: the home page's ranking tabs (ARIA tabs: click, arrow keys, Home and End); calls onChange with the chosen key. */
+export function initTrackTabs(doc, onChange) {
+  const tabs = [...doc.querySelectorAll('[data-track-tab]')];
+  const select = (key, focus) => {
+    tabs.forEach((tab) => {
+      const on = tab.getAttribute('data-track-tab') === key;
+      tab.setAttribute('aria-selected', String(on));
+      tab.setAttribute('tabindex', on ? '0' : '-1');
+      doc.getElementById(tab.getAttribute('aria-controls')).hidden = !on;
+      if (on && focus) tab.focus();
+    });
+    onChange(key);
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab.getAttribute('data-track-tab'), false));
+    tab.addEventListener('keydown', (event) => {
+      const moves = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+      if (!(event.key in moves)) return;
+      event.preventDefault();
+      select(tabs[(moves[event.key] + tabs.length) % tabs.length].getAttribute('data-track-tab'), true);
+    });
+  });
+  const first = tabs.find((tab) => tab.getAttribute('aria-selected') === 'true') || tabs[0];
+  select(first.getAttribute('data-track-tab'), false);
+}
 
 export function initIndex(win) {
   const doc = win.document;
@@ -359,8 +388,15 @@ export function initIndex(win) {
   const catalog = columnCatalog(data.dimensions).filter((c) => INDEX_COLUMNS.includes(c.key));
   const columns = INDEX_COLUMNS.map((k) => catalog.find((c) => c.key === k));
   const tbody = $('index-body');
-  const ctx = { expanded: new Set(), compare: [], modelBase: tbody.getAttribute('data-model-base') || DEFAULT_MODEL_BASE };
+  const ctx = { expanded: new Set(), compare: [], noNotes: true, modelBase: tbody.getAttribute('data-model-base') || DEFAULT_MODEL_BASE };
+  // O226: every ranking tab has its own body and data; the ValueRank ranking's is the page's own rankings-data.
+  const tracks = [...doc.querySelectorAll('[data-track-body]')].map((body) => {
+    const key = body.getAttribute('data-track-body');
+    const script = doc.querySelector(`script[data-track-data="${key}"]`);
+    return { key, body, data: script ? JSON.parse(script.textContent) : data };
+  });
   let state = store.initial();
+  let active = tracks[0].key;
 
   const update = (patch) => {
     state = store.normalize({ ...state, ...patch });
@@ -389,18 +425,25 @@ export function initIndex(win) {
   }
 
   function render() {
-    const scored = recompute(modelsFor(data, state.basis), state.basis, state.w);
-    const top = scored.filter((m) => m.rank[state.basis] !== null).sort((a, b) => a.rank[state.basis] - b.rank[state.basis]).slice(0, INDEX_ROWS);
-    fillBody(doc, tbody, top, columns, { ...ctx, basis: state.basis }, false);
-    fillNotes(doc, $('index-evidence'), top);
-    renderPicks(scored);
+    const scoredBy = {};
+    tracks.forEach((track) => {
+      const scored = recompute(modelsFor(track.data, state.basis), state.basis, state.w);
+      scoredBy[track.key] = scored;
+      const top = scored.filter((m) => m.rank[state.basis] !== null).sort((a, b) => a.rank[state.basis] - b.rank[state.basis]).slice(0, INDEX_ROWS);
+      fillBody(doc, track.body, top, columns, { ...ctx, basis: state.basis }, false);
+    });
+    renderPicks(scoredBy[tracks[0].key]);
     bindWeight($('cost-weight'), $('cost-weight-value'), state);
     toggle.set(state.basis);
     syncBasisText(doc, data.bases, state.basis);
-    announce(win, { state, models: scored, data });
+    // The chart follows the selected ranking tab.
+    announce(win, { state, models: scoredBy[active], data: tracks.find((track) => track.key === active).data, track: active });
   }
 
   const toggle = initBasisToggle($('basis-toggle'), state.basis, (basis) => update({ basis }));
   $('cost-weight').addEventListener('input', () => update({ w: Number($('cost-weight').value) }));
-  render();
+  initTrackTabs(doc, (key) => {
+    active = key;
+    render();
+  });
 }

@@ -2593,29 +2593,6 @@ def test_harness_cost_stress_removes_each_agents_effect_and_reranks(monkeypatch)
                                                           "sameExecutionAsQuality": False, "reason": v.AGENT_EXECUTION}
 
 
-def test_a_diagnostic_ranking_withholds_labels_and_never_holds_the_release():
-    """O121: outputs stay as comparisons; labels and the release hold are withheld, and bars are set beside the leading ones."""
-
-    result, frozen = scored()
-    output = v.score(result, frozen)
-    output["scenarios"] = {"barLabels": [{"reference": "bar:median-quality", "level": 50.0, "candidates": {"a": {"label": True}}}]}
-    withheld = v.withhold_labels(output)
-    assert withheld["gates"]["holdsRelease"] is False and withheld["diagnosticRanking"]["rule"] == v.DIAGNOSTIC_RANKING
-    assert withheld["scenarios"]["barLabels"] == [{"reference": "bar:median-quality", "level": 50.0, "status": "withheld", "reason": v.DIAGNOSTIC_RANKING}]
-    assert all(basis["labelsWithheld"] == v.DIAGNOSTIC_RANKING for basis in withheld["intervals"].values())
-    bare = v.score(result, frozen)
-    bare["scenarios"] = {"status": "missing"}
-    assert v.withhold_labels(bare)["scenarios"] == {"status": "missing"}
-
-    def cheapest(row_id):
-        return {basis: {"bars": [{"bar": "bar:median-quality", "cheapest": [row_id]}]} for basis in v.BASES}
-
-    sections = {"max": {"displayedCheapest": cheapest("a")}, "aicd": {"displayedCheapest": cheapest("b")}, "common": {"displayedCheapest": cheapest("a")}}
-    comparison = v.leading_comparison(sections)["common"]["api"][0]
-    assert comparison == {"bar": "bar:median-quality", "cheapest": ["a"], "leading": {"max": ["a"], "aicd": ["b"]}, "differs": {"max": False, "aicd": True}}
-    assert v.leading_comparison({"max": sections["max"]}) == {}
-
-
 def test_livebench_records_must_carry_the_release_weights():
     """O122: the coding-specific share reads LiveBench's release weights, so a record on other weights stops the build."""
 
@@ -2887,7 +2864,9 @@ def test_o171_noise_companion_reads_each_answer_against_benchmark_noise():
     assert v.noise_companion("answer", 50.0, 0.0, [("answer", 2.0, 60.0, 0.0), ("cheap", 1.0, 50.0, 0.0)])["status"] == v.NOISE_CONTESTED
 
 
-def test_o172_each_leading_ranking_carries_the_common_leaf_answer():
+def test_o172_each_other_ranking_carries_the_valuerank_answer():
+    """O172, O226: the ValueRank (common-leaf) ranking's answer is printed beside the Frontier Leaders and AICD answers."""
+
     bars = lambda name: {"api": {"bars": [{"bar": "bar:median-quality", "level": 50.0, "cheapest": [name], "costUsd": 1.0, "qualifierN": 2}]}, "label": "x"}
     sections = {"max": {"displayedCheapest": bars("m")}, "aicd": {"displayedCheapest": bars("a")}, "common": {"displayedCheapest": bars("low")}}
     answers = v.common_answers(sections)

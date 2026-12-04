@@ -139,6 +139,8 @@ ARCHIVE_CARD = "/og/archive.png"
 REDIRECTS = {
     "/tb4/": ("/benchmarks/terminal-bench-4/", "Terminal-Bench 4.1 has moved"),
     "/coding-agents/": (ARCHIVE_PATH, "The coding-agents snapshot is archived"),
+    # O226: the common-leaf ranking became the ValueRank ranking, at /rankings/.
+    "/rankings/common-leaves/": ("/rankings/", "The common-leaf ranking is now the ValueRank ranking"),
 }
 
 

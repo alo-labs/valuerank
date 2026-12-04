@@ -1190,7 +1190,7 @@ def main(*, root: Path = ROOT, data: Path = DATA) -> int:
         row["rankings"] = {track: row["id"] not in items for track, items in by_track.items()}
     incomplete = {
         row["id"]: {"id": row["id"], "missing": sorted({leaf for track in q.LEADING_TRACKS for leaf in by_track[track][row["id"]]["missing"]})}
-        # O121: a configuration ranked only in a diagnostic ranking is still listed, not ranked.
+        # O226: a configuration ranked in any ranking (the ValueRank ranking included) is ranked.
         for row in primary_rows if not any(row["rankings"][track] for track in q.LEADING_TRACKS)
     }
     for weight in weights:
@@ -1676,14 +1676,13 @@ def main(*, root: Path = ROOT, data: Path = DATA) -> int:
                     }
                     for row in unranked_rows
                 ],
-                # O53/O54: the max-effort ranking leads; every other ranking has its own section.
+                # O53/O226: the ValueRank ranking leads; every other ranking has its own section.
                 "v3": v3_sections[q.DEFAULT_TRACK],
                 "v3Tracks": {track: section for track, section in v3_sections.items() if track != q.DEFAULT_TRACK},
                 # E262: gates run per ranking on its own anchor objects; the rankings publish together, so a hold in
-                # either leading ranking holds the release. O121: a diagnostic ranking's gate is disclosed, never holding.
+                # any ranking holds the release (O226 retired O121's non-holding diagnostic ranking).
                 "releaseHold": {"hold": any(v3_sections[track]["gates"]["hold"] for track in q.LEADING_TRACKS if track in v3_sections),
-                                "heldRankings": [track for track in q.LEADING_TRACKS if track in v3_sections and v3_sections[track]["gates"]["hold"]],
-                                "diagnosticGates": {track: v3_sections[track]["gates"]["hold"] for track in q.DIAGNOSTIC_TRACKS if track in v3_sections}},
+                                "heldRankings": [track for track in q.LEADING_TRACKS if track in v3_sections and v3_sections[track]["gates"]["hold"]]},
             },
             indent=2,
             ensure_ascii=False,

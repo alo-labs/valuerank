@@ -297,8 +297,7 @@ def named_figures(scores: dict, data: Path = DATA) -> dict:
                                        f"({record['harness']} chosen over {series([item['harness'] for item in record['alternates']])} by "
                                        f"{record['selection'].split('chosen by ')[1].split(' (')[0]})" for record in tracks_records]) or "none"
     # I53 M2: each subset-workload stratum's panel and the status its cost-influence statistics read.
-    labels = {"max": "the max-effort ranking", "aicd": "the AI Coding Daily ranking", "common": "the common-leaf diagnostic ranking"}
-    strata = [f"{labels.get(track, track)}'s {len(item['panel'])}-row {basis.upper() if basis == 'api' else 'Plan'} subset stratum reads \"{item['status']}\""
+    strata = [f"the {q.TRACK_NAMES[track]}'s {len(item['panel'])}-row {basis.upper() if basis == 'api' else 'Plan'} subset stratum reads \"{item['status']}\""
               for track, section in sections.items() for basis in ("api", "plan")
               for item in section["costInfluence"][basis].get("subsetStrata", {}).values()]
     figures["subsetStrata"] = series(strata) if strata else "no ranking has a subset stratum"
@@ -309,13 +308,14 @@ def named_figures(scores: dict, data: Path = DATA) -> dict:
                               else "a bar's row changes at " + series(changed))
     both = set(ranked["max"]) & set(ranked["aicd"])
     figures["both.names"], figures["both.count"] = order(both), len(both)
-    figures["rankedAny"] = len(set(ranked["max"]) | set(ranked["aicd"]))
-    excluded = {item["id"] for item in sections["max"]["incompleteEvidence"]} & {item["id"] for item in sections["aicd"]["incompleteEvidence"]}
+    # O226: a configuration is ranked in ValueRank when any of the three rankings ranks it.
+    figures["rankedAny"] = len(set().union(*ranked.values()))
+    excluded = set.intersection(*({item["id"] for item in section["incompleteEvidence"]} for section in sections.values()))
     figures["excluded"], figures["excluded.names"] = len(excluded), order(excluded)
     # Reviewer 78 H: the coverage figures must close: cohort = ranked in either + ranked in neither.
     if figures["rankedAny"] + figures["excluded"] != figures["cohort.size"]:
         raise FigureError(f"coverage does not close: {figures['rankedAny']} ranked + {figures['excluded']} in neither != cohort {figures['cohort.size']}")
-    # O121: how many configurations neither leading ranking ranks that the diagnostic ranking does.
+    # O121/O226: how many configurations neither the Frontier Leaders nor the AI Coding Daily ranking ranks that the ValueRank ranking does.
     common_only = set(ranked["common"]) - set(ranked["max"]) - set(ranked["aicd"])
     figures["commonOnly"], figures["commonOnly.names"] = len(common_only), order(common_only)
     # I53 L3: the leaves outside both rankings' added sets that excluded configurations lack, grouped by leaf set.
@@ -468,7 +468,7 @@ def render(text: str, scores: dict, manifest: dict) -> str:
     """Replace every placeholder; a placeholder that does not resolve raises FigureError."""
 
     names = display_names(scores)
-    scopes = {"max": scores["v3"], "aicd": scores["v3Tracks"]["aicd"], "common": scores["v3Tracks"]["common"], "top": scores}
+    scopes = {**{track: scores["v3"] if track == q.DEFAULT_TRACK else scores["v3Tracks"][track] for track in q.TRACKS}, "top": scores}
 
     def replace(match: re.Match) -> str:
         scope, path, spec = match.group("scope"), match.group("path").strip(), match.group("fmt")

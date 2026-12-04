@@ -7,15 +7,15 @@
   "selectedPage": "https://artificialanalysis.ai/models/claude-haiku-5-5-medium",
   "summary": {
     "rank": {
-      "api": 15,
-      "plan": 15
+      "api": 26,
+      "plan": 25
     },
     "overall": {
-      "api": 40.607272870584666,
-      "plan": 45.83238555498508
+      "api": 31.83876409104364,
+      "plan": 40.469362684034195
     },
-    "quality": 27.776514073313447,
-    "qualityRank": 15,
+    "quality": 20.625816912045597,
+    "qualityRank": 26,
     "coverage": {
       "pct": 100.0,
       "costAvailable": true,
@@ -35,7 +35,7 @@
       "key": "frontierCode",
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
-      "weightPct": 15.75,
+      "weightPct": 18.75,
       "value": 0.16091994949495,
       "decimals": 3,
       "unit": "AA score (0-1)",
@@ -53,7 +53,7 @@
       "key": "terminalBench",
       "label": "Terminal-Bench 4.1 (AA run)",
       "category": "Software engineering",
-      "weightPct": 12.75,
+      "weightPct": 15.0,
       "value": 15.151515151515198,
       "decimals": 1,
       "unit": "% resolved",
@@ -64,6 +64,24 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": "mini-SWE-agent",
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "bugHunt",
+      "label": "Bug Hunt Bench",
+      "category": "Software engineering",
+      "weightPct": 11.25,
+      "value": 16.0,
+      "decimals": 1,
+      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
+      "normalized": 11.49425287356322,
+      "source": {
+        "name": "Bug Hunt Bench published runs",
+        "url": "https://bughunt.productcompass.pm/"
+      },
+      "observedAt": "2026-12-02",
+      "evaluatedVariant": "Haiku 5.5 (medium effort) / Claude Code",
       "note": null,
       "grade": "measured"
     },
@@ -82,42 +100,6 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": null,
-      "note": null,
-      "grade": "measured"
-    },
-    {
-      "key": "bugHunt",
-      "label": "Bug Hunt Bench",
-      "category": "Software engineering",
-      "weightPct": 9.0,
-      "value": 16.0,
-      "decimals": 1,
-      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": 11.49425287356322,
-      "source": {
-        "name": "Bug Hunt Bench published runs",
-        "url": "https://bughunt.productcompass.pm/"
-      },
-      "observedAt": "2026-12-02",
-      "evaluatedVariant": "Haiku 5.5 (medium effort) / Claude Code",
-      "note": null,
-      "grade": "measured"
-    },
-    {
-      "key": "aiCodingDaily",
-      "label": "AI Coding Daily (excl. bug finding)",
-      "category": "Software engineering",
-      "weightPct": 7.5,
-      "value": 68.75,
-      "decimals": 1,
-      "unit": "points of 80",
-      "normalized": 85.9375,
-      "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
-        "url": "https://aicodingdaily.com/leaderboard"
-      },
-      "observedAt": "2026-12-03",
-      "evaluatedVariant": "Haiku 5.5 (Medium) / Claude Code",
       "note": null,
       "grade": "measured"
     },
@@ -238,7 +220,7 @@
       "valuation basis unverified"
     ],
     "costScore": {
-      "api": 79.09954926239833,
+      "api": 65.47760562803776,
       "plan": 100.0
     },
     "components": [
@@ -335,8 +317,8 @@
       "planIntervalEligible": false,
       "usdPerRun": 1.1339466466831103,
       "selected": true,
-      "planRank": 15,
-      "planValue": 45.83238555498508
+      "planRank": 25,
+      "planValue": 40.469362684034195
     },
     {
       "id": "claude-max20x-claude-haiku-5-5-medium-common-opus55-assumption",
@@ -421,7 +403,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.4908
+        "frontier": 0.2535
       },
       {
         "stratum": "S1",
@@ -448,7 +430,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.4721
+        "frontier": 0.3624
       },
       {
         "stratum": "S1T",
@@ -457,7 +439,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.4866
+        "frontier": 0.3692
       }
     ],
     "plan": [
@@ -534,11 +516,11 @@
   },
   "history": [
     {
-      "version": "v3.8.0",
+      "version": "v3.9.0",
       "date": "2026-12-04",
       "rank": {
-        "api": 15,
-        "plan": 15
+        "api": 26,
+        "plan": 25
       }
     }
   ],
@@ -552,9 +534,24 @@
   },
   "rankings": [
     {
-      "track": "max",
-      "label": "Max-effort ranking",
+      "track": "common",
+      "label": "ValueRank ranking",
       "href": "/rankings/",
+      "shown": true,
+      "rankingEligible": true,
+      "rank": {
+        "api": 26,
+        "plan": 25
+      },
+      "overall": {
+        "api": 31.83876409104364,
+        "plan": 40.469362684034195
+      }
+    },
+    {
+      "track": "max",
+      "label": "Frontier Leaders ranking",
+      "href": "/rankings/frontier-leaders/",
       "shown": false,
       "rankingEligible": false,
       "rank": {
@@ -570,7 +567,7 @@
       "track": "aicd",
       "label": "AI Coding Daily ranking",
       "href": "/rankings/ai-coding-daily/",
-      "shown": true,
+      "shown": false,
       "rankingEligible": true,
       "rank": {
         "api": 15,
@@ -579,21 +576,6 @@
       "overall": {
         "api": 40.607272870584666,
         "plan": 45.83238555498508
-      }
-    },
-    {
-      "track": "common",
-      "label": "Common-leaf ranking (diagnostic)",
-      "href": "/rankings/common-leaves/",
-      "shown": false,
-      "rankingEligible": true,
-      "rank": {
-        "api": 26,
-        "plan": 25
-      },
-      "overall": {
-        "api": 31.83876409104364,
-        "plan": 40.469362684034195
       }
     }
   ]

@@ -23,7 +23,10 @@ def test_leaf_weights_sum_to_the_group_shares_and_to_100():
 
 
 def test_source_shares_split_aa_run_and_independent_weight():
-    shares = q.source_shares()
+    # O226: the default ranking is the ValueRank (common-leaf) ranking; only Bug Hunt (15%) is independent there.
+    assert q.source_shares() == {"aa": pytest.approx(0.85), "independent": pytest.approx(0.15)}
+    with q.active_track("max"):
+        shares = q.source_shares()
     # O37: Terminal-Bench is AA's own run; in the max-effort ranking Bug Hunt and LiveBench 2.0 Overall are independent (O55, O61).
     # O225: Vibe Code Bench left and the SWE leaves scale to 60%, so AA-run weight is 900/49 + 660/49 + 40 = 1 - 1380/4900 of quality.
     assert shares["aa"] == pytest.approx(1 - 1380 / 4900)
@@ -40,7 +43,7 @@ def test_each_ranking_weighs_100_percent_with_software_engineering_at_60():
         assert sum(leaf.weight for leaf in leaves if leaf.group == "swe") == pytest.approx(60.0), track
     with q.active_track("aicd") as leaves:
         assert q.TRACK == "aicd" and q.LEAVES is leaves and "aiCodingDaily" in q.LEAF_BY_KEY
-    assert q.TRACK == q.DEFAULT_TRACK == "max" and "aiCodingDaily" not in q.LEAF_BY_KEY
+    assert q.TRACK == q.DEFAULT_TRACK == "common" and "aiCodingDaily" not in q.LEAF_BY_KEY  # O226
     assert set(q.ALL_LEAVES) == {leaf.key for leaves in q.TRACKS.values() for leaf in leaves}
 
 
@@ -104,7 +107,8 @@ def test_omniscience_index_is_monotone_in_outcomes():
 
 
 def test_summarize_full_coverage_row():
-    summary = q.summarize(full_observations(50.0))
+    with q.active_track("max"):
+        summary = q.summarize(full_observations(50.0))
     assert summary.coverage == pytest.approx(1.0)
     assert summary.displayed == pytest.approx(50.0)
     assert (summary.lower, summary.upper) == (pytest.approx(50.0), pytest.approx(50.0))
@@ -113,23 +117,24 @@ def test_summarize_full_coverage_row():
 
 
 def test_summarize_renormalises_over_observed_leaves_and_bounds_missing_ones():
-    observations = full_observations(80.0)
-    observations["bugHunt"] = q.Observation(20.0, 1.0)
-    del observations["hle"]
-    summary = q.summarize(observations)
-    expected_coverage = 1 - (10 / 3) / 100  # O220: HLE-Diamond carries 10/3
-    assert summary.coverage == pytest.approx(expected_coverage)
-    weighted = sum(leaf.weight * observations[leaf.key].z for leaf in q.LEAVES if leaf.key in observations)
-    assert summary.displayed == pytest.approx(weighted / (100 * expected_coverage))
-    assert summary.lower == pytest.approx((weighted - 480 / 49 * 1.0) / 100)  # O225: Bug Hunt carries 480/49
-    assert summary.upper == pytest.approx((weighted + 480 / 49 * 1.0 + (10 / 3) * 100) / 100)
-    assert summary.provisional is False
-    # O170: a missing Bug Hunt leaf is bounded by 100 like every other leaf (E302's 210 retired).
-    del observations["bugHunt"]
-    without = q.summarize(observations)
-    observed = sum(leaf.weight * observations[leaf.key].high for leaf in q.LEAVES if leaf.key in observations)
-    weight = next(leaf.weight for leaf in q.LEAVES if leaf.key == "bugHunt")
-    assert without.upper == pytest.approx((observed + weight * 100 + (10 / 3) * 100) / 100) and q.MISSING_UPPER == {}
+    with q.active_track("max"):  # the Frontier Leaders (max-effort) ranking's weights; O226 made common the default
+        observations = full_observations(80.0)
+        observations["bugHunt"] = q.Observation(20.0, 1.0)
+        del observations["hle"]
+        summary = q.summarize(observations)
+        expected_coverage = 1 - (10 / 3) / 100  # O220: HLE-Diamond carries 10/3
+        assert summary.coverage == pytest.approx(expected_coverage)
+        weighted = sum(leaf.weight * observations[leaf.key].z for leaf in q.LEAVES if leaf.key in observations)
+        assert summary.displayed == pytest.approx(weighted / (100 * expected_coverage))
+        assert summary.lower == pytest.approx((weighted - 480 / 49 * 1.0) / 100)  # O225: Bug Hunt carries 480/49
+        assert summary.upper == pytest.approx((weighted + 480 / 49 * 1.0 + (10 / 3) * 100) / 100)
+        assert summary.provisional is False
+        # O170: a missing Bug Hunt leaf is bounded by 100 like every other leaf (E302's 210 retired).
+        del observations["bugHunt"]
+        without = q.summarize(observations)
+        observed = sum(leaf.weight * observations[leaf.key].high for leaf in q.LEAVES if leaf.key in observations)
+        weight = next(leaf.weight for leaf in q.LEAVES if leaf.key == "bugHunt")
+        assert without.upper == pytest.approx((observed + weight * 100 + (10 / 3) * 100) / 100) and q.MISSING_UPPER == {}
 
 
 def test_provisional_rule_reports_every_failed_condition():

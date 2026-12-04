@@ -17,6 +17,9 @@
   <h2 id="rel-{{ loop.index }}" class="section-title"><span class="mono">{{ v.version }}</span> <span class="muted">{{ v.date }}</span></h2>
   <p class="muted">{{ v.models }} models &middot; {{ v.dimensions }} dimensions</p>
   <p>{{ v.summary }}</p>
+  {%- if v.note %}
+  <p class="note">{{ v.note }}</p>
+  {%- endif %}
   {%- if v.rankChanges %}
   <ul class="delta-list">
     {%- for c in v.rankChanges %}

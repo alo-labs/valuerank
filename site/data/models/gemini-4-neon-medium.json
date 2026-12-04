@@ -7,15 +7,15 @@
   "selectedPage": "https://artificialanalysis.ai/models/gemini-4-neon-medium",
   "summary": {
     "rank": {
-      "api": 9,
-      "plan": 5
+      "api": 12,
+      "plan": 8
     },
     "overall": {
-      "api": 50.6039843638041,
-      "plan": 56.02565308854054
+      "api": 47.16312456551874,
+      "plan": 52.977331824172715
     },
-    "quality": 57.77723440243439,
-    "qualityRank": 7,
+    "quality": 53.712806049943964,
+    "qualityRank": 17,
     "coverage": {
       "pct": 100.0,
       "costAvailable": true,
@@ -33,7 +33,7 @@
       "key": "frontierCode",
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
-      "weightPct": 15.75,
+      "weightPct": 18.75,
       "value": 0.369268434343434,
       "decimals": 3,
       "unit": "AA score (0-1)",
@@ -51,7 +51,7 @@
       "key": "terminalBench",
       "label": "Terminal-Bench 4.1 (AA run)",
       "category": "Software engineering",
-      "weightPct": 12.75,
+      "weightPct": 15.0,
       "value": 55.050505050505,
       "decimals": 1,
       "unit": "% resolved",
@@ -62,6 +62,24 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": "mini-SWE-agent",
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "bugHunt",
+      "label": "Bug Hunt Bench",
+      "category": "Software engineering",
+      "weightPct": 11.25,
+      "value": 68.3,
+      "decimals": 1,
+      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
+      "normalized": 49.066091954022994,
+      "source": {
+        "name": "Bug Hunt Bench published runs",
+        "url": "https://bughunt.productcompass.pm/"
+      },
+      "observedAt": "2026-12-02",
+      "evaluatedVariant": "Gemini 4 Neon (medium effort, Antigravity CLI 1.5.20) - mean of 3 / Antigravity CLI",
       "note": null,
       "grade": "measured"
     },
@@ -80,42 +98,6 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": null,
-      "note": null,
-      "grade": "measured"
-    },
-    {
-      "key": "bugHunt",
-      "label": "Bug Hunt Bench",
-      "category": "Software engineering",
-      "weightPct": 9.0,
-      "value": 68.3,
-      "decimals": 1,
-      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": 49.066091954022994,
-      "source": {
-        "name": "Bug Hunt Bench published runs",
-        "url": "https://bughunt.productcompass.pm/"
-      },
-      "observedAt": "2026-12-02",
-      "evaluatedVariant": "Gemini 4 Neon (medium effort, Antigravity CLI 1.5.20) - mean of 3 / Antigravity CLI",
-      "note": null,
-      "grade": "measured"
-    },
-    {
-      "key": "aiCodingDaily",
-      "label": "AI Coding Daily (excl. bug finding)",
-      "category": "Software engineering",
-      "weightPct": 7.5,
-      "value": 69.32,
-      "decimals": 1,
-      "unit": "points of 80",
-      "normalized": 86.64999999999999,
-      "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
-        "url": "https://aicodingdaily.com/leaderboard"
-      },
-      "observedAt": "2026-12-03",
-      "evaluatedVariant": "Gemini 4 Neon (Medium) / Antigravity",
       "note": null,
       "grade": "measured"
     },
@@ -235,7 +217,7 @@
       "observed-usage multiple; full utilisation not established"
     ],
     "costScore": {
-      "api": 29.084234247913237,
+      "api": 27.514080112243068,
       "plan": 50.77090914685896
     },
     "components": [
@@ -332,8 +314,8 @@
       "planIntervalEligible": false,
       "usdPerRun": 53.24962251703771,
       "selected": true,
-      "planRank": 5,
-      "planValue": 56.02565308854054
+      "planRank": 8,
+      "planValue": 52.977331824172715
     }
   ],
   "scenarios": {
@@ -390,8 +372,8 @@
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
         "top1": 0.0,
-        "top3": 0.0001,
-        "frontier": 0.0041
+        "top3": 0.0,
+        "frontier": 0.0001
       },
       {
         "stratum": "S1T",
@@ -400,7 +382,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0033
+        "frontier": 0.0001
       }
     ],
     "plan": [
@@ -428,8 +410,8 @@
         "targetProfile": "published-record reporting precision + conventional identification of missing leaves + weight-specification stress",
         "unevaluable": null,
         "top1": 0.0,
-        "top3": 0.0147,
-        "frontier": 0.0001
+        "top3": 0.0,
+        "frontier": 0.0
       },
       {
         "stratum": "S1",
@@ -454,18 +436,18 @@
         "kernel": "primary",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.002,
-        "top3": 0.2163,
-        "frontier": 0.0843
+        "top1": 0.0007,
+        "top3": 0.0164,
+        "frontier": 0.0205
       },
       {
         "stratum": "S1T",
         "kernel": "recentred",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.0016,
-        "top3": 0.2204,
-        "frontier": 0.0854
+        "top1": 0.0005,
+        "top3": 0.0145,
+        "frontier": 0.0229
       }
     ]
   },
@@ -478,11 +460,11 @@
   },
   "history": [
     {
-      "version": "v3.8.0",
+      "version": "v3.9.0",
       "date": "2026-12-04",
       "rank": {
-        "api": 9,
-        "plan": 5
+        "api": 12,
+        "plan": 8
       }
     }
   ],
@@ -496,9 +478,24 @@
   },
   "rankings": [
     {
-      "track": "max",
-      "label": "Max-effort ranking",
+      "track": "common",
+      "label": "ValueRank ranking",
       "href": "/rankings/",
+      "shown": true,
+      "rankingEligible": true,
+      "rank": {
+        "api": 12,
+        "plan": 8
+      },
+      "overall": {
+        "api": 47.16312456551874,
+        "plan": 52.977331824172715
+      }
+    },
+    {
+      "track": "max",
+      "label": "Frontier Leaders ranking",
+      "href": "/rankings/frontier-leaders/",
       "shown": false,
       "rankingEligible": false,
       "rank": {
@@ -514,7 +511,7 @@
       "track": "aicd",
       "label": "AI Coding Daily ranking",
       "href": "/rankings/ai-coding-daily/",
-      "shown": true,
+      "shown": false,
       "rankingEligible": true,
       "rank": {
         "api": 9,
@@ -523,21 +520,6 @@
       "overall": {
         "api": 50.6039843638041,
         "plan": 56.02565308854054
-      }
-    },
-    {
-      "track": "common",
-      "label": "Common-leaf ranking (diagnostic)",
-      "href": "/rankings/common-leaves/",
-      "shown": false,
-      "rankingEligible": true,
-      "rank": {
-        "api": 12,
-        "plan": 8
-      },
-      "overall": {
-        "api": 47.16312456551874,
-        "plan": 52.977331824172715
       }
     }
   ]

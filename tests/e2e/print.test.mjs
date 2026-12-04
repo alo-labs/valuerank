@@ -38,9 +38,9 @@ describe('print', () => {
         assert.equal(await visible(page, hidden), 0, `${hidden} should not print`);
       }
       assert.equal(await visible(page, '#answer-table'), 1);
-      assert.equal(await visible(page, '#answer-table tbody tr'), 6); // O219/O224: one row per configuration ranked on the Plan basis (6 of 7 since O225)
-      assert.equal(await visible(page, '#answer-table thead th'), 6); // no Evidence column: evidence is footnoted
-      assert.equal(await visible(page, '#index-evidence li'), 6);
+      assert.equal(await visible(page, '#answer-table tbody tr'), 10); // O226: the ValueRank ranking's top 10 on the Plan basis
+      assert.equal(await visible(page, '#answer-table thead th'), 6); // the Evidence column is a badge since O226
+      assert.equal(await visible(page, '.track-panel'), 3); // every ranking tab's panel prints
       assert.equal(await visible(page, '.fn-back'), 0); // back-links are screen-only
       assert.equal(await page.locator('.table-wrap').first().evaluate((node) => getComputedStyle(node).overflowX), 'visible');
       const ink = await page.evaluate(() => ({ background: getComputedStyle(document.body).backgroundColor, color: getComputedStyle(document.body).color }));
@@ -54,7 +54,7 @@ describe('print', () => {
       for (const hidden of ['.site-header', '.nav-links', '[data-theme-toggle]', '.footer-links']) {
         assert.equal(await visible(page, hidden), 0, `${hidden} should not print`);
       }
-      assert.equal(await visible(page, '#dimension-table tbody tr'), 10); // the max-effort ranking's ten leaves (O55, O61, O210; O220 excluded GDPval-AA and AA-LCR, O221 Code Migration, O225 Vibe Code Bench)
+      assert.equal(await visible(page, '#dimension-table tbody tr'), 9); // O226: the page's home ranking is the ValueRank ranking, on its nine leaves
       assert.equal(await visible(page, 'h1'), 1);
       assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(255, 255, 255)');
       await context.close();
