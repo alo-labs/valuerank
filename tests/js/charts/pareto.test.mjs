@@ -5,32 +5,39 @@ import { models, baseOptions } from './_fixtures.mjs';
 
 const byName = (spec, name) => spec.traces.find((t) => t.name === name);
 
-test('plan basis plots the Plan cost in USD and marks only plan-frontier models', () => {
+const curveOf = (spec) => spec.traces[0];
+
+test('plan basis plots the Plan cost in USD, one AA-coloured trace per provider, frontier ringed', () => {
   const spec = buildPareto(models, baseOptions);
-  const frontier = byName(spec, 'Pareto frontier');
-  assert.deepEqual(frontier.x, [101.08], 'the Plan cost, not the API cost (1081.55)');
-  assert.deepEqual(frontier.y, [74.6]);
-  assert.equal(frontier.marker.color, '#10b981');
-  assert.equal(frontier.marker.size, 14);
-  assert.equal(frontier.marker.line.color, '#ecfdf5');
-  const dominated = byName(spec, 'Dominated');
-  assert.deepEqual(dominated.x.sort((a, b) => a - b), [62.4, 120, 160]);
-  assert.equal(dominated.marker.color.length, 3);
-  assert.ok(dominated.marker.color.includes('#64748b'), 'unknown developers fall back');
-  assert.equal(spec.traces.length, 3);
-  assert.equal(byName(spec, 'frontier-curve').showlegend, false);
-  assert.equal(byName(spec, 'frontier-curve').line.shape, undefined, 'straight segments, no spline overshoot');
+  const curve = curveOf(spec);
+  assert.match(curve.name, /^Pareto frontier/);
+  assert.equal(curve.mode, 'lines');
+  assert.deepEqual(curve.x, [101.08], 'the Plan cost, not the API cost (1081.55)');
+  assert.deepEqual(curve.y, [74.6]);
+  assert.equal(curve.line.shape, 'linear', 'straight segments, no spline overshoot');
+  assert.deepEqual(spec.traces.filter((t) => t.showlegend).map((t) => t.name), [curve.name, 'Anthropic', 'DeepSeek', 'OpenAI', 'Other']);
+  assert.equal(spec.traces.length, 9, 'line, four dot traces, four legend entries');
+  const openai = byName(spec, 'OpenAI');
+  assert.deepEqual(openai.x, [101.08]);
+  assert.equal(openai.marker.color, '#1f1f1f');
+  assert.deepEqual(openai.marker.size, [15]);
+  assert.deepEqual(openai.marker.line.color, ['#047857']);
+  assert.equal(byName(spec, 'Anthropic').marker.color, '#cc785c');
+  assert.deepEqual(byName(spec, 'Anthropic').x, [62.4]);
+  assert.deepEqual(byName(spec, 'Anthropic').marker.size, [11], 'off the plan frontier');
+  assert.equal(byName(spec, 'Other').marker.color, '#64748b', 'unknown developers fall back');
   assert.match(spec.layout.xaxis.title.text, /^Plan cost, USD per basket run/);
 });
 
 test('api basis plots the API cost in USD', () => {
   const spec = buildPareto(models, { ...baseOptions, basis: 'api', dark: true });
-  const frontier = byName(spec, 'Pareto frontier');
-  assert.deepEqual(frontier.x, [1081.55, 3000], 'frontier line is ordered from cheapest');
-  assert.equal(frontier.marker.line.color, '#064e3b');
+  assert.deepEqual(curveOf(spec).x, [1081.55, 3000], 'frontier line is ordered from cheapest');
+  assert.equal(curveOf(spec).line.color, '#34d399');
+  assert.deepEqual(byName(spec, 'OpenAI').marker.line.color, ['#34d399']);
+  assert.notEqual(byName(spec, 'OpenAI').marker.color, '#1f1f1f', 'near-black is lifted on the dark theme');
   assert.match(spec.layout.xaxis.title.text, /^API cost, USD per basket run/);
   assert.match(spec.layout.title.text, /API cost/);
-  assert.match(frontier.hovertemplate, /API cost/);
+  assert.match(byName(spec, 'OpenAI').hovertemplate[0], /API cost/);
 });
 
 test('basisCostUsd reads the cost of the basis and tolerates a missing cost', () => {
@@ -58,17 +65,19 @@ test('axes, hover data, height and label points', () => {
   const spec = buildPareto(models, baseOptions);
   assert.deepEqual(spec.layout.yaxis.range, [42, 88]);
   assert.equal(spec.layout.height, PARETO_HEIGHT);
-  const frontier = byName(spec, 'Pareto frontier');
+  const frontier = byName(spec, 'OpenAI');
   assert.match(frontier.customdata[0][2], /^\$101\.08 per basket run$/);
   assert.equal(frontier.customdata[0][3], '80.0', 'the cost score is still in the hover');
-  assert.match(frontier.hovertemplate, /<extra>Frontier<\/extra>/);
+  assert.equal(frontier.customdata[0][1], 75.7);
+  assert.match(frontier.hovertemplate[0], /Overall: %\{customdata\[1\]:\.2f\}/, 'Overall to two decimals');
+  assert.match(frontier.hovertemplate[0], /<extra>OpenAI · frontier<\/extra>/);
   assert.equal(spec.labels.points.length, 4);
   assert.deepEqual(spec.labels.points.filter((p) => p.frontier).map((p) => p.label), ['alpha']);
   assert.equal(spec.labels.points.find((p) => p.label === 'beta').x, 62.4);
   assert.equal(spec.labels.options.markerRadius, 10);
   assert.deepEqual(spec.labels.options.lines, [[{ x: 101.08, y: 74.6 }]], 'labels keep off the frontier line');
   const noScore = buildPareto([{ ...models[0], costDims: { api: null, plan: null } }], baseOptions);
-  assert.equal(byName(noScore, 'Pareto frontier').customdata[0][3], '—');
+  assert.equal(byName(noScore, 'OpenAI').customdata[0][3], '—');
 });
 
 test('summary and aria label state what is plotted', () => {

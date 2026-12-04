@@ -1,9 +1,11 @@
 // Cost impact: every model at its API and Plan position, joined by a connector.
 import { baseLayout, costText, emptySpec, finite, makeSpec, nameOf, pick, renderSpec, resolveOptions } from './common.js';
-import { axisWith, developerColor } from './theme.js';
+import { axisWith } from './theme.js';
+import { dotOutline, providerColor, providerLegend, providerOf } from './providers.js';
 
 export function buildFrontier2(models, options) {
   const opts = resolveOptions(options);
+  const { tokens } = opts;
   const rows = (models ?? []).filter((m) => ['api', 'plan'].every((b) => finite(pick(m.overall, b)) && finite(pick(m.costDims, b))));
   const label = `Dumbbell chart of overall score at API ranking and Plan ranking against cost score for ${rows.length} models.`;
   if (!rows.length) return emptySpec(opts, label, 'No models with both an API and a Plan score are available.');
@@ -14,15 +16,22 @@ export function buildFrontier2(models, options) {
     x: [at(m, 'api').x, at(m, 'plan').x], y: [at(m, 'api').y, at(m, 'plan').y], mode: 'lines', showlegend: false, hoverinfo: 'skip',
     line: { color: change(m) > 0 ? 'rgba(34,197,94,0.4)' : 'rgba(239,68,68,0.4)', width: 1.5 },
   }));
+  const provider = (m) => providerOf(m.developer, m.name);
   const markers = (b, name, symbol, line) => ({
-    x: rows.map((m) => at(m, b).x), y: rows.map((m) => at(m, b).y), mode: 'markers', name,
-    marker: { size: 10, color: rows.map((m) => developerColor(m.developer)), symbol, opacity: 0.8, line },
-    hovertemplate: rows.map((m) => `<b>${m.name}</b><br>${name} overall: ${at(m, b).y}<br>${name} cost score: ${at(m, b).x.toFixed(1)}<br>${costText(m, b)}${b === 'plan' ? `<br>Change: ${change(m) > 0 ? '+' : ''}${change(m).toFixed(1)}` : ''}<extra></extra>`),
+    x: rows.map((m) => at(m, b).x), y: rows.map((m) => at(m, b).y), mode: 'markers', name, showlegend: false,
+    marker: { size: 10, color: rows.map((m) => providerColor(provider(m), tokens)), symbol, opacity: 0.85, line },
+    hovertemplate: rows.map((m) => `<b>${m.name}</b><br>${name} overall: ${at(m, b).y.toFixed(2)}<br>${name} cost score: ${at(m, b).x.toFixed(1)}<br>${costText(m, b)}${b === 'plan' ? `<br>Change: ${change(m) > 0 ? '+' : ''}${change(m).toFixed(1)}` : ''}<extra></extra>`),
   });
   const traces = [
     ...connectors,
-    markers('api', 'API ranking', 'circle', { color: 'rgba(255,255,255,0.3)', width: 1 }),
-    markers('plan', 'Plan ranking', 'diamond', { color: 'rgba(255,255,255,0.5)', width: 1.5 }),
+    markers('api', 'API ranking', 'circle', dotOutline(tokens)),
+    markers('plan', 'Plan ranking', 'diamond', dotOutline(tokens, 1.5)),
+    // The two shapes in the legend in a neutral colour (the dots themselves carry the provider colours).
+    ...[['API ranking', 'circle'], ['Plan ranking', 'diamond']].map(([name, symbol]) => ({
+      x: [null], y: [null], mode: 'markers', type: 'scatter', name, hoverinfo: 'skip', showlegend: true,
+      marker: { size: 10, symbol, color: 'rgba(0,0,0,0)', line: { width: 1.5, color: tokens.text } },
+    })),
+    ...providerLegend(rows.map(provider), tokens),
   ];
   const scores = rows.flatMap((m) => [at(m, 'api').y, at(m, 'plan').y]);
   const base = baseLayout(opts, 'Cost impact: API ranking (○) vs Plan ranking (◆), lines show the change per model', 13);

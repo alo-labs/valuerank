@@ -3,11 +3,17 @@ import assert from 'node:assert/strict';
 import { buildBubble } from '../../../valuerank/site/assets/js/charts/bubble.js';
 import { models, baseOptions } from './_fixtures.mjs';
 
-test('one trace per model with a numeric speed, coloured by tier', () => {
+test('one trace per model with a numeric speed, coloured by provider, after a legend per provider', () => {
   const spec = buildBubble(models, baseOptions);
+  const legend = spec.traces.filter((t) => t.showlegend);
+  assert.deepEqual(legend.map((t) => t.name), ['Anthropic', 'DeepSeek', 'OpenAI']);
+  assert.deepEqual(legend[0].x, [null]);
+  spec.traces = spec.traces.filter((t) => !t.showlegend);
   assert.deepEqual(spec.traces.map((t) => t.name), ['alpha', 'beta', 'delta']);
-  assert.equal(spec.traces[0].marker.color, '#a3e635');
-  assert.equal(spec.traces[1].marker.color, '#fb923c');
+  assert.equal(spec.traces[0].marker.color, '#1f1f1f');
+  assert.equal(spec.traces[0].legendgroup, 'OpenAI');
+  assert.equal(spec.traces[0].marker.line.color, 'rgba(15,23,42,0.65)');
+  assert.equal(spec.traces[1].marker.color, '#cc785c');
   assert.deepEqual(spec.traces[0].x, [100], 'fastest model sits at 100');
   assert.deepEqual(spec.traces[1].x, [0]);
   assert.deepEqual(spec.traces[0].y, [74.6]);
@@ -28,7 +34,7 @@ test('bubble size grows with how expensive the model is', () => {
 
 test('identical speeds do not divide by zero; axis title carries the range', () => {
   const same = buildBubble([{ ...models[0], speed: 50 }, { ...models[1], speed: 50 }], baseOptions);
-  assert.deepEqual(same.traces.map((t) => t.x[0]), [0, 0]);
+  assert.deepEqual(same.traces.filter((t) => !t.showlegend).map((t) => t.x[0]), [0, 0]);
   const spec = buildBubble(models, baseOptions);
   assert.match(spec.layout.xaxis.title.text, /40\.0–86\.0 tok\/s/);
   assert.equal(spec.layout.shapes.length, 2);
@@ -53,5 +59,5 @@ test('the fastest model is found wherever it sits and free models do not break s
   const reversed = buildBubble([models[3], models[0]], baseOptions);
   assert.match(reversed.summary, /Fastest: alpha/);
   const free = buildBubble([{ ...models[0], costDims: { plan: 100 } }, { ...models[1], costDims: { plan: 100 } }], baseOptions);
-  assert.deepEqual(free.traces.map((t) => t.marker.size), [10, 10]);
+  assert.deepEqual(free.traces.filter((t) => !t.showlegend).map((t) => t.marker.size), [10, 10]);
 });

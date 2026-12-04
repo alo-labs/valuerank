@@ -3,18 +3,20 @@ import assert from 'node:assert/strict';
 import { buildDisplacement } from '../../../valuerank/site/assets/js/charts/displacement.js';
 import { models, baseOptions } from './_fixtures.mjs';
 
-test('one bar per ranked model, sign-coded colour and text', () => {
+test('one bar per ranked model in its provider colour, with signed text and a provider legend', () => {
   const spec = buildDisplacement(models, baseOptions);
   const [trace] = spec.traces;
   const byLabel = Object.fromEntries(trace.y.map((label, i) => [label, { d: trace.x[i], color: trace.marker.color[i], text: trace.text[i] }]));
   assert.equal(trace.y.length, 4);
-  assert.deepEqual(byLabel.alpha, { d: 0, color: '#64748b', text: '0' });
-  assert.deepEqual(byLabel.beta, { d: 0, color: '#64748b', text: '0' });
-  assert.deepEqual(byLabel.delta, { d: -1, color: '#ef4444', text: '-1' });
+  assert.deepEqual(byLabel.alpha, { d: 0, color: '#1f1f1f', text: '0' });
+  assert.deepEqual(byLabel.beta, { d: 0, color: '#cc785c', text: '0' });
+  assert.deepEqual(byLabel.delta, { d: -1, color: '#2243e6', text: '-1' });
+  assert.deepEqual(byLabel.gamma.color, '#64748b');
+  assert.deepEqual(spec.traces.slice(1).map((t) => t.name), ['Anthropic', 'DeepSeek', 'OpenAI', 'Other']);
   const api = buildDisplacement(models, { ...baseOptions, basis: 'api' });
   const alpha = api.traces[0].y.indexOf('alpha');
   assert.equal(api.traces[0].x[alpha], 1);
-  assert.equal(api.traces[0].marker.color[alpha], '#22c55e');
+  assert.equal(api.traces[0].marker.color[alpha], '#1f1f1f');
   assert.equal(api.traces[0].text[alpha], '+1');
   assert.match(api.traces[0].hovertemplate[alpha], /Cost bonus: rises 1 place/);
 });

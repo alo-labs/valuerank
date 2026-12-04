@@ -1,6 +1,7 @@
 // Speed x quality x cost bubble chart (bubble area follows how costly a model is).
 import { baseLayout, costText, emptySpec, finite, makeSpec, nameOf, pick, renderSpec, resolveOptions } from './common.js';
-import { axisWith, tierColor } from './theme.js';
+import { axisWith } from './theme.js';
+import { dotOutline, providerColor, providerLegend, providerOf } from './providers.js';
 
 export function buildBubble(models, options) {
   const opts = resolveOptions(options);
@@ -15,11 +16,13 @@ export function buildBubble(models, options) {
   const percentile = (m) => ((m.speed - minSpeed) / (maxSpeed - minSpeed || 1)) * 100;
   const costliness = (m) => 100 - pick(m.costDims, basis);
   const maxCost = Math.max(...rows.map(costliness)) || 1;
-  const traces = rows.map((m) => ({
+  const provider = (m) => providerOf(m.developer, m.name);
+  const traces = [...rows.map((m) => ({
     x: [percentile(m)], y: [m.quality], mode: 'markers', name: nameOf(m), showlegend: false,
-    marker: { size: 10 + (costliness(m) / maxCost) * 30, color: tierColor(m.tier), opacity: 0.8, line: { color: 'rgba(255,255,255,0.15)', width: 1 } },
+    marker: { size: 10 + (costliness(m) / maxCost) * 30, color: providerColor(provider(m), tokens), opacity: 0.8, line: dotOutline(tokens) },
+    legendgroup: provider(m),
     hovertemplate: `<b>${m.name}</b><br>Speed: ${m.speed.toFixed(1)} tok/s<br>Speed percentile score: ${percentile(m).toFixed(1)}<br>Quality: ${m.quality.toFixed(1)}<br>${costLabel}: ${pick(m.costDims, basis).toFixed(1)}<br>${costText(m, basis)}<extra></extra>`,
-  }));
+  })), ...providerLegend(rows.map(provider), tokens)];
   const qualities = rows.map((m) => m.quality);
   const yMin = Math.max(0, Math.floor(Math.min(...qualities) - 5));
   const yMax = Math.min(100, Math.ceil(Math.max(...qualities) + 5));
@@ -30,6 +33,8 @@ export function buildBubble(models, options) {
     ...base,
     xaxis: axisWith(base.xaxis, `Speed percentile (${minSpeed.toFixed(1)}–${maxSpeed.toFixed(1)} tok/s)`, { range: [-5, 105] }),
     yaxis: axisWith(base.yaxis, 'Quality sub-score', { range: [yMin, yMax] }),
+    legend: { orientation: 'h', y: -0.18 },
+    margin: { ...base.margin, b: 96 },
     shapes: [
       { type: 'line', x0: 50, x1: 50, y0: yMin, y1: yMax, line: { color: tokens.dim, dash: 'dot', width: 1.5 } },
       { type: 'line', x0: -5, x1: 105, y0: mid, y1: mid, line: { color: tokens.dim, dash: 'dot', width: 1.5 } },

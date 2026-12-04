@@ -1,7 +1,8 @@
 // Bug Hunt ranking: bugs fixed (planted plus unplanted, O163) against the board's cost per run, log x axis.
 // The frontier flag comes with each row (valuerank/build_bug_hunt_board.py); rows without a positive cost are not plotted.
 import { emptySpec, finite, makeSpec, renderSpec, resolveOptions } from './common.js';
-import { DOMINATED_COLOR, FRONTIER_COLOR, FONT_FAMILY, frontierRing } from './theme.js';
+import { FONT_FAMILY } from './theme.js';
+import { frontierLine, providerOf, providerTraces } from './providers.js';
 
 const KIND = { list: 'list-rate estimate', bill: 'billed', floor: 'lower bound (floor)' };
 
@@ -16,13 +17,14 @@ export function buildBugHunt(data, options) {
   if (!rows.length) return emptySpec(opts, label, 'No priced Bug Hunt Bench rows are available.');
 
   const frontier = rows.filter((r) => r.frontier).sort((a, b) => a.costUsd - b.costUsd);
-  const dominated = rows.filter((r) => !r.frontier);
   const custom = (r) => [r.id, r.harness, r.planted, r.unplanted, KIND[r.costKind] ?? r.costKind, r.vendor];
   const hover = '<b>%{customdata[0]}</b><br>Total: %{y:.1f} = %{customdata[2]:.1f} planted + %{customdata[3]:.1f} unplanted<br>Cost per run: $%{x:,.2f} (%{customdata[4]})<br>Harness: %{customdata[1]}';
   const traces = [
-    { x: dominated.map((r) => r.costUsd), y: dominated.map((r) => r.total), mode: 'markers', type: 'scatter', name: 'Board rows', marker: { size: 10, color: DOMINATED_COLOR, opacity: 0.6 }, customdata: dominated.map(custom), hovertemplate: `${hover}<extra></extra>` },
-    { x: frontier.map((r) => r.costUsd), y: frontier.map((r) => r.total), mode: 'markers', type: 'scatter', name: 'Cost frontier', marker: { size: 14, color: FRONTIER_COLOR, line: { width: 2, color: frontierRing(tokens) } }, customdata: frontier.map(custom), hovertemplate: `${hover}<extra>Frontier</extra>` },
-    { x: frontier.map((r) => r.costUsd), y: frontier.map((r) => r.total), mode: 'lines', type: 'scatter', name: 'frontier-curve', line: { shape: 'hv', dash: 'dot', color: '#94a3b8', width: 2 }, hoverinfo: 'skip', showlegend: false },
+    frontierLine(frontier.map((r) => r.costUsd), frontier.map((r) => r.total), tokens, 'hv', 'Cost frontier (green-ringed dots)'),
+    ...providerTraces(rows, {
+      x: (r) => r.costUsd, y: (r) => r.total, provider: (r) => providerOf(r.vendor, r.id),
+      frontier: (r) => Boolean(r.frontier), custom, hover,
+    }, tokens, { dot: 10, frontier: 14 }),
   ];
   const best = Math.max(...rows.map((r) => r.total));
   const axis = { gridcolor: tokens.grid, zeroline: false };
@@ -37,7 +39,8 @@ export function buildBugHunt(data, options) {
     traces, layout, label,
     summary: `Bugs fixed (planted plus unplanted) against cost per run, ${rows.length} rows. Frontier: ${frontier.map((r) => shortLabel(r.id)).join(', ')}.`,
     labels: {
-      points: frontier.map((r) => ({ id: r.id, label: shortLabel(r.id), x: r.costUsd, y: r.total, frontier: true })),
+      // Every row is a dot the labels keep clear of; only the frontier rows are named.
+      points: rows.map((r) => ({ id: r.id, label: r.frontier ? shortLabel(r.id) : '', x: r.costUsd, y: r.total, frontier: Boolean(r.frontier) })),
       options: { fontSize: 9, markerRadius: 12, safety: 1.12 }, dark: tokens.dark,
     },
   });
