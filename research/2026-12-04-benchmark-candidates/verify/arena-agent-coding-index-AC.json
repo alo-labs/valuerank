@@ -1,0 +1,668 @@
+{
+ "slug": "arena-agent-coding-index",
+ "range": "AC",
+ "items": [
+  {
+   "id": "A1",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "14 MiniMax-M4 1,233 $1.48 23.8 min",
+   "rendered": "true",
+   "reason": "Most rows carry an effort label (Max, xHigh, High, Medium, Low) and model pages a 'Reasoning effort' field, but some rows have none (MiniMax-M4, Hy4, Ergo, MiMo-V2.6-Pro, Inkling and others) and no fixed effort is documented. Partial confirmed."
+  },
+  {
+   "id": "A2",
+   "original_level": "partial",
+   "verdict": "changed",
+   "new_level": "native",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "CODING INDEX Which agents are best at real coding work? Dec 3, 2026 1,020,133 sessions 77 models",
+   "rendered": "true",
+   "reason": "Public, dated (Dec 3, 2026 on the board; 'Ranking updated Dec 3, 2026' on model pages) and capturable as a static page: the server HTML of the board, fetched without cookies, already contains all 77 rows (e.g. 'Solar Pro 4', rank 77) and the date. Rater's partial rested on web-fetch limits, not on the board. Terms forbid automated scraping (lead to weigh), but the item asks only whether the board can be captured."
+  },
+  {
+   "id": "A3",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/methodology",
+   "quote": "Finally, we apply a constant offset to all model scores, chosen to maintain stability of the scores over time.",
+   "rendered": "true",
+   "reason": "Index is a weighted, normalized average of signals rescaled and offset (1,494 top, 800 bottom; anchored to established models), with no fixed range: a relative rating, not 0-100. None confirmed."
+  },
+  {
+   "id": "A4",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/methodology",
+   "quote": "In Agent Mode, each session goes to a randomly chosen orchestrator model.",
+   "rendered": "true",
+   "reason": "Every row comes from Arena's own Agent Mode, stated in the methodology, but no harness name or version is given per row. Partial confirmed (different source from the rater's blog quote)."
+  },
+  {
+   "id": "A5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/methodology",
+   "quote": "Arena’s leaderboards are based on real work done by real people.",
+   "rendered": "true",
+   "reason": "Arena computes all rows from its own platform sessions; no vendor-reported rows or vendor submission route."
+  },
+  {
+   "id": "A6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "Which agents are best at real coding work?",
+   "rendered": "true",
+   "reason": "Coding Index scores agents on users' real coding tasks (signals page: 'Agent performance on coding tasks'). Note the score comes from user feedback and trace signals, not tests."
+  },
+  {
+   "id": "A7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code/models/gpt-6.2-sol-max-i7fj",
+   "quote": "Ranking updatedDec 3, 2026",
+   "rendered": "true",
+   "reason": "Board header and model pages read Dec 3, 2026; changelog entries Dec 2 and Dec 3, 2026 (GLM-5.4 (Max), MiniMax-M4 added to the Agent Arena Index). Within the window."
+  },
+  {
+   "id": "A8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "FRONTIER Claude Fable 5.2 (Max) 1,494 on the index. 111 points above rank 2.",
+   "rendered": "true",
+   "reason": "Open-ended relative index; top two are 111 points apart and intervals are ±28 to ±51, far from any ceiling."
+  },
+  {
+   "id": "A9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "© Arena Intelligence 2026",
+   "rendered": "true",
+   "reason": "Arena's own board, not an Artificial Analysis evaluation."
+  },
+  {
+   "id": "B1",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "8 GPT-6.2 Astra (Max) 1,272 $9.57 25.4 min",
+   "rendered": "true",
+   "reason": "Only a Max row for GPT-6.2 Astra on the full 77-row list; no xHigh. Read from the full 77-row list (View all) in my own browser capture dated Dec 3, 2026; the rater could read only the top 15 rows."
+  },
+  {
+   "id": "B2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "8 GPT-6.2 Astra (Max) 1,272 $9.57 25.4 min",
+   "rendered": "true",
+   "reason": "Exact effort row. Rater's quoted row values come from an older (Nov 22) snapshot; the live board read Dec 3, 2026 has different figures, so the quote is replaced with the current row."
+  },
+  {
+   "id": "B3",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "8 GPT-6.2 Astra (Max) 1,272 $9.57 25.4 min",
+   "rendered": "true",
+   "reason": "Only a Max row; no High. Read from the full 77-row list (View all) in my own browser capture dated Dec 3, 2026; the rater could read only the top 15 rows."
+  },
+  {
+   "id": "B4",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "8 GPT-6.2 Astra (Max) 1,272 $9.57 25.4 min",
+   "rendered": "true",
+   "reason": "Only a Max row; no Medium. Read from the full 77-row list (View all) in my own browser capture dated Dec 3, 2026; the rater could read only the top 15 rows."
+  },
+  {
+   "id": "B5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "15 GPT-6.2 Sol (Max) 1,229 $2.68 26.9 min",
+   "rendered": "true",
+   "reason": "Exact effort row. Rater's quoted row values come from an older (Nov 22) snapshot; the live board read Dec 3, 2026 has different figures, so the quote is replaced with the current row."
+  },
+  {
+   "id": "B6",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "15 GPT-6.2 Sol (Max) 1,229 $2.68 26.9 min",
+   "rendered": "true",
+   "reason": "Only a Max row for GPT-6.2 Sol on the full list. Read from the full 77-row list (View all) in my own browser capture dated Dec 3, 2026; the rater could read only the top 15 rows."
+  },
+  {
+   "id": "B7",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "15 GPT-6.2 Sol (Max) 1,229 $2.68 26.9 min",
+   "rendered": "true",
+   "reason": "Only a Max row for GPT-6.2 Sol on the full list. Read from the full 77-row list (View all) in my own browser capture dated Dec 3, 2026; the rater could read only the top 15 rows."
+  },
+  {
+   "id": "B8",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "15 GPT-6.2 Sol (Max) 1,229 $2.68 26.9 min",
+   "rendered": "true",
+   "reason": "Only a Max row for GPT-6.2 Sol on the full list. Read from the full 77-row list (View all) in my own browser capture dated Dec 3, 2026; the rater could read only the top 15 rows."
+  },
+  {
+   "id": "B9",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "15 GPT-6.2 Sol (Max) 1,229 $2.68 26.9 min",
+   "rendered": "true",
+   "reason": "Only a Max row for GPT-6.2 Sol on the full list. Read from the full 77-row list (View all) in my own browser capture dated Dec 3, 2026; the rater could read only the top 15 rows."
+  },
+  {
+   "id": "B10",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "13 GPT-6.1 Sol (Max) 1,237 $2.92 26.5 min",
+   "rendered": "true",
+   "reason": "Exact effort row."
+  },
+  {
+   "id": "B11",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "12 GPT-6.1 Sol (Medium) 1,239 $1.28 8.7 min",
+   "rendered": "true",
+   "reason": "Exact effort row."
+  },
+  {
+   "id": "B12",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "10 GPT-6.1 Terra (Max) 1,265 $2.17 26.2 min",
+   "rendered": "true",
+   "reason": "GPT-6.1 Terra rows at Max and Medium only; no xHigh. Read from the full 77-row list (View all) in my own browser capture dated Dec 3, 2026; the rater could read only the top 15 rows."
+  },
+  {
+   "id": "B13",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "10 GPT-6.1 Terra (Max) 1,265 $2.17 26.2 min",
+   "rendered": "true",
+   "reason": "GPT-6.1 Terra rows at Max and Medium only; no High. Read from the full 77-row list (View all) in my own browser capture dated Dec 3, 2026; the rater could read only the top 15 rows."
+  },
+  {
+   "id": "B14",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "22 GPT-6.1 Terra (Medium) 1,189 $0.29 4.2 min",
+   "rendered": "true",
+   "reason": "Exact effort row, now read in the ranked list (rank 22)."
+  },
+  {
+   "id": "B15",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "33 GPT-6 Luna (Max) 1,125 $0.18 11 min",
+   "rendered": "true",
+   "reason": "GPT-6 Luna rows at Max, Medium and Low; no xHigh. Read from the full 77-row list (View all) in my own browser capture dated Dec 3, 2026; the rater could read only the top 15 rows."
+  },
+  {
+   "id": "B16",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "33 GPT-6 Luna (Max) 1,125 $0.18 11 min",
+   "rendered": "true",
+   "reason": "GPT-6 Luna rows at Max, Medium and Low; no High. Read from the full 77-row list (View all) in my own browser capture dated Dec 3, 2026; the rater could read only the top 15 rows."
+  },
+  {
+   "id": "B17",
+   "original_level": "partial",
+   "verdict": "changed",
+   "new_level": "native",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "49 GPT-6 Luna (Medium) 1,089 $0.06 3.5 min",
+   "rendered": "true",
+   "reason": "A GPT-6 Luna (Medium) row exists at rank 49 on the full list, which the rater could not read (top 15 plus cost chart only). Exact effort row: native. Note the changelog does not record its addition; the row is on the board itself. Read from the full 77-row list (View all) in my own browser capture dated Dec 3, 2026; the rater could read only the top 15 rows."
+  },
+  {
+   "id": "B18",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "59 GPT-6 Luna (Low) 1,042 $0.02 1.2 min",
+   "rendered": "true",
+   "reason": "Exact effort row, now read in the ranked list (rank 59)."
+  },
+  {
+   "id": "B19",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "3 Gemini 4 Neon (xHigh) Preliminary 1,318 $5.37 22.7 min",
+   "rendered": "true",
+   "reason": "Exact xHigh row, flagged 'Preliminary' but published and ranked; changelog Nov 22 'Gemini 4 Neon (xHigh) has been added to the Agent Arena Index.' Lead may weigh the Preliminary flag."
+  },
+  {
+   "id": "B20",
+   "original_level": "native",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "3 Gemini 4 Neon (xHigh) Preliminary 1,318 $5.37 22.7 min",
+   "rendered": "true",
+   "reason": "No Gemini 4 Neon (High) row on the Dec 3 board (77 rows read): only xHigh. The rater's High model page (gemini-4-neon-high-m0ck) now returns HTTP 404, and the same model id m0ck serves the xHigh page ('Reasoning effortxHigh'). The High row was replaced; same version at another effort: partial. Read from the full 77-row list (View all) in my own browser capture dated Dec 3, 2026; the rater could read only the top 15 rows."
+  },
+  {
+   "id": "B21",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "3 Gemini 4 Neon (xHigh) Preliminary 1,318 $5.37 22.7 min",
+   "rendered": "true",
+   "reason": "Only an xHigh row for Gemini 4 Neon; no Medium. Read from the full 77-row list (View all) in my own browser capture dated Dec 3, 2026; the rater could read only the top 15 rows."
+  },
+  {
+   "id": "B22",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "7 Gemini 4 Carbon (High) 1,297 $5.37 33.6 min",
+   "rendered": "true",
+   "reason": "Exact effort row."
+  },
+  {
+   "id": "B23",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "1 Claude Fable 5.2 (Max) 1,494 $38.55 N/A",
+   "rendered": "true",
+   "reason": "Exact effort row."
+  },
+  {
+   "id": "B24",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "1 Claude Fable 5.2 (Max) 1,494 $38.55 N/A",
+   "rendered": "true",
+   "reason": "Only a Max row for Claude Fable 5.2 on this board (the changelog's Claude Fable 5.2 (xHigh) entry of Nov 9 is for Code Arena: WebDev, a different board). Read from the full 77-row list (View all) in my own browser capture dated Dec 3, 2026; the rater could read only the top 15 rows."
+  },
+  {
+   "id": "B25",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "1 Claude Fable 5.2 (Max) 1,494 $38.55 N/A",
+   "rendered": "true",
+   "reason": "Only a Max row; no High. Read from the full 77-row list (View all) in my own browser capture dated Dec 3, 2026; the rater could read only the top 15 rows."
+  },
+  {
+   "id": "B26",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "2 Claude Opus 5.5 (Max) 1,383 $22.87 N/A",
+   "rendered": "true",
+   "reason": "Exact effort row (a High row also exists at rank 4)."
+  },
+  {
+   "id": "B27",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "28 Claude Haiku 5.5 (High) 1,159 $0.53 5.2 min",
+   "rendered": "true",
+   "reason": "Only a High row for Claude Haiku 5.5; no xHigh. Read from the full 77-row list (View all) in my own browser capture dated Dec 3, 2026; the rater could read only the top 15 rows."
+  },
+  {
+   "id": "B28",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "28 Claude Haiku 5.5 (High) 1,159 $0.53 5.2 min",
+   "rendered": "true",
+   "reason": "Only a High row; no Medium. Read from the full 77-row list (View all) in my own browser capture dated Dec 3, 2026; the rater could read only the top 15 rows."
+  },
+  {
+   "id": "B29",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "28 Claude Haiku 5.5 (High) 1,159 $0.53 5.2 min",
+   "rendered": "true",
+   "reason": "Only a High row; no Low. Read from the full 77-row list (View all) in my own browser capture dated Dec 3, 2026; the rater could read only the top 15 rows."
+  },
+  {
+   "id": "B30",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "44 Muse Ember (Max) 1,092 $0.03 1.1 min",
+   "rendered": "true",
+   "reason": "Exact effort row; the board text reads 'Muse Ember (Max)' (the rater's 'MetaMuse' was the lab logo text run into the name). Distinct from Muse Wonder and Muse Spark rows."
+  },
+  {
+   "id": "B31",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "44 Muse Ember (Max) 1,092 $0.03 1.1 min",
+   "rendered": "true",
+   "reason": "Only a Max row for Muse Ember; no xHigh. Read from the full 77-row list (View all) in my own browser capture dated Dec 3, 2026; the rater could read only the top 15 rows."
+  },
+  {
+   "id": "C1",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/methodology",
+   "quote": "Arena’s leaderboards are based on real work done by real people.",
+   "rendered": "true",
+   "reason": "Tasks are real user sessions in Agent Mode, but not written or checked by professional engineers. Partial confirmed."
+  },
+  {
+   "id": "C2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "1,020,133 sessions",
+   "rendered": "true",
+   "reason": "Session count stated for the board and per model page (e.g. 'Sessions2,704' for GPT-6.2 Sol (Max)). Native confirmed; figure updated from the rater's older snapshot."
+  },
+  {
+   "id": "C3",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No contamination control documented on the board, methodology page, signals page or changelog; live user tasks are fresh, but this is not stated as a control. None confirmed."
+  },
+  {
+   "id": "C4",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/methodology",
+   "quote": "We then compute model scores as weighted, normalized averages of these signals, with greater weight assigned to recent sessions.",
+   "rendered": "true",
+   "reason": "Continuous intake with recency weighting; no stated refresh schedule or task-set versions. Partial confirmed."
+  },
+  {
+   "id": "C5",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/company/leaderboard-changelog",
+   "quote": "This page documents notable updates to our leaderboard—new models, new arenas, updates to the methodology, and more.",
+   "rendered": "true",
+   "reason": "Dated changelog records grading changes (Oct 12 Bash Reliability LLM judge and per-call scoring), scoring changes (Nov 18 anchoring, signal rename/retirement) and model additions; task-set and run-limit changes are not recorded. Partial confirmed, read in a browser rather than the rater's paraphrased fetch."
+  },
+  {
+   "id": "C6",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No benchmark version on the board, model pages, methodology or signals page; no within-version warning (the Nov 18 note says scores are anchored across releases instead). None confirmed."
+  },
+  {
+   "id": "C7",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/resources/agent-arena-signals/",
+   "quote": "We score every bash call the agent makes as a success, a failure, or exempt.",
+   "rendered": "true",
+   "reason": "Grading per signal is documented on the signals page; the changelog (Oct 12) says Bash Reliability uses 'an LLM judge', but no judge model is named anywhere. Partial confirmed."
+  },
+  {
+   "id": "C8",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No reliability check for the Coding Index LLM judge (Bash Reliability); majority-vote multi-lab judges are described only for the Alignment Index (changelog Nov 17). None confirmed."
+  },
+  {
+   "id": "C9",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Each session is a single live run of a user's own task; no repeated runs per task. None confirmed."
+  },
+  {
+   "id": "C10",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code/models/gpt-6.2-sol-max-i7fj",
+   "quote": "Coding Index1,229± 51",
+   "rendered": "true",
+   "reason": "Each model page shows the score with a ± interval; the methodology describes 95% confidence intervals. Native confirmed (quote updated to the current page)."
+  },
+  {
+   "id": "C11",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/resources/agent-arena-signals/",
+   "quote": "Errors outside the agent's control, like a network outage, don't count for or against the model.",
+   "rendered": "true",
+   "reason": "Environment errors exempt, model-caused bash errors count, tasks without feedback excluded; refusals and timeouts not addressed. Partial confirmed."
+  },
+  {
+   "id": "C12",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/resources/agent-arena-signals/",
+   "quote": "We flag a session when the agent explicitly claims that an outcome is complete, but concrete evidence contradicts that claim at the time it was made.",
+   "rendered": "true",
+   "reason": "Deceptive completion and unauthorized actions are checked and reported, but in the separate Alignment Index, not in the Coding Index; no tampering checks for the coding score. Partial confirmed."
+  },
+  {
+   "id": "C13",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code/models/gpt-6.2-sol-max-i7fj",
+   "quote": "Reasoning effortMax",
+   "rendered": "true",
+   "reason": "Reasoning effort shown per model page; harness settings per row not documented. Partial confirmed."
+  },
+  {
+   "id": "C14",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "All rows come from Arena's Agent Mode; no model is shown under more than one harness. None confirmed."
+  },
+  {
+   "id": "C15",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code/models/gpt-6.2-sol-max-i7fj",
+   "quote": "Token price (in / out)$2 / $10 per 1MReasoning effortMaxSessions2,704Ranking updatedDec 3, 2026Cost, Time, and TokensP25P50P95Cost per task$2.68",
+   "rendered": "true",
+   "reason": "Median cost per task per row (board column and model pages, 'last 14 days') with token prices shown, but how a task's cost is computed is not stated. Partial confirmed."
+  },
+  {
+   "id": "C16",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code/models/gpt-6.2-sol-max-i7fj",
+   "quote": "Output tokens per task96.3K",
+   "rendered": "true",
+   "reason": "Output tokens per task on each model page (and a Tokens view on the Pareto chart). Native confirmed (value updated)."
+  },
+  {
+   "id": "C17",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "4 Claude Opus 5.5 (High) 1,310 $6.33 12.1 min",
+   "rendered": "true",
+   "reason": "Time per task (P50) column on the board, though N/A for several rows (e.g. Claude Fable 5.2 (Max)). Native confirmed; lead may weigh the N/A rows."
+  },
+  {
+   "id": "C18",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No refusal rate on board, model pages or signals page. None confirmed."
+  },
+  {
+   "id": "C19",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No statement on restating costs after price changes (costs are a rolling 14-day median). None confirmed."
+  },
+  {
+   "id": "C20",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/resources/agent-arena-signals/",
+   "quote": "Coding IndexAgent performance on coding tasksTask Completion, Praise vs Complaint, Steerability, Bash Reliability",
+   "rendered": "true",
+   "reason": "Four quality dimensions combined in the index. Native confirmed."
+  },
+  {
+   "id": "C21",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code/models/gpt-6.2-sol-max-i7fj",
+   "quote": "SteerabilityHow well the model lands user corrections when they push back.Claude Fable 5.2 · 1,433Claude Fable 5.2 · 1,433GPT-6.2 Sol · 1,275#11of 77",
+   "rendered": "true",
+   "reason": "Per-signal scores and ranks published beside the index for each model. Native confirmed."
+  },
+  {
+   "id": "C22",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/company/leaderboard-changelog",
+   "quote": "Backfilled scores under this new methodology will be available in our public HuggingFace datasets soon.",
+   "rendered": "true",
+   "reason": "No CSV/JSON/API download for the Coding Index; the only data release mentioned is announced as 'soon' (Oct 12 changelog), which does not count. Terms forbid automated download. None confirmed."
+  },
+  {
+   "id": "C23",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Sessions and harness are not released; methodology written up only. None confirmed."
+  },
+  {
+   "id": "C24",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://help.arena.ai/articles/5629909088-terms-of-use",
+   "quote": "You acknowledge and agree that your use of the Service must be limited solely to personal or internal business use.",
+   "rendered": "true",
+   "reason": "Terms of Use (2026-02-23) forbid reproducing, mirroring or distributing any portion of the Service and grant no republication licence for scores. None confirmed."
+  },
+  {
+   "id": "C25",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "quote": "3 Gemini 4 Neon (xHigh) Preliminary 1,318 $5.37 22.7 min",
+   "rendered": "true",
+   "reason": "New rows carry a 'Preliminary' flag (Gemini 4 Neon (xHigh), Hy4, Qwen4-Max (xHigh), Inkling 2 Small) and the changelog dates each addition; no public intake rule or request route found. Meets the 'new-model flags' example; the meaning of the flag is not defined on the board, which the lead may weigh."
+  },
+  {
+   "id": "C26",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No validation of the ranking against an outside signal on the methodology, signals page or changelog. None confirmed."
+  }
+ ],
+ "blocked": [],
+ "security_notes": []
+}

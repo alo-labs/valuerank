@@ -1,0 +1,668 @@
+{
+ "slug": "gertlabs-gbench",
+ "range": "AC",
+ "items": [
+  {
+   "id": "A1",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "Rank\tModel\tProvider\tGScore\tAvg Percentile\tSuccess Rate\tContext\tTime\tOutput Size\tMatches",
+   "rendered": "true",
+   "reason": "Every row names an exact model version (e.g. 'GPT-6.2 Sol', model_id openai/gpt-6.2-sol) but no row, column, JSON field or methodology text states a reasoning effort or one fixed effort. Core present, effort part missing: partial. Own capture of page, opened methodology and the public JSON."
+  },
+  {
+   "id": "A2",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/api/v1/global/rankings?mode=agentic_coding",
+   "quote": "\"meta\":{\"request_id\":\"3732497a-5800-43d0-962c-963cf3232871\",\"timestamp\":\"2026-12-04T10:14:07Z\"}",
+   "rendered": "true",
+   "reason": "Public and capturable: the board page loads its rows from an unauthenticated JSON endpoint (HTTP 200, 100 rows). Not dated: no 'last updated' date or version on the page, methodology, blog or JSON (the meta timestamp is the response time). Dated part missing: partial."
+  },
+  {
+   "id": "A3",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "The composite leaderboard metric (displayed 0-100). It combines two factors: Geometric mean of average and median population-adjusted percentile",
+   "rendered": "true",
+   "reason": "Displayed on 0-100, but the value is a population-adjusted percentile relative to the other ranked models (blog: 'Relative rankings from real multiplayer interactions'), so it is a relative rating that moves with the field, not a fixed absolute scale. Scale part met, absolute part not: partial."
+  },
+  {
+   "id": "A4",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "Agentic coding: gives models a multi-turn tool-use loop to write and iterate on game-playing code.",
+   "rendered": "true",
+   "reason": "One owner harness is described for the whole Agentic Coding mode (the blog calls them 'our custom harnesses'), but it is not named or versioned and no row states its harness. Stated only in documentation: partial."
+  },
+  {
+   "id": "A5",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "native",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "We evaluate AI models by running them in a diverse set of novel environments.",
+   "rendered": "true",
+   "reason": "Owner-run: Gert Labs runs every model through its own pipeline; no vendor-submitted rows or submission route for vendor scores found on page, docs or blog."
+  },
+  {
+   "id": "A6",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "native",
+   "url": "https://gertlabs.com/datasets/agentic-coding",
+   "quote": "Models write, test, and improve a program over many turns. The program plays rated matches in a league of programs that other models wrote.",
+   "rendered": "true",
+   "reason": "The Agentic Coding board scores models writing, testing and iterating code (game-playing bots in 11 languages). Meets 'writing ... code'. Note: the tasks are game-bot programs, not repository SWE work; the Combined tab also mixes in non-coding play."
+  },
+  {
+   "id": "A7",
+   "original_level": "unverified",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": null,
+   "rendered": "true",
+   "reason": "No date on the board, methodology, blog index (latest post October 25, 2026), docs or JSON rows. Two JSON reads 9 minutes apart (10:14Z, 10:23Z) gave identical match counts. Only the third-party mirror benchlm.ai says last updated December 3, 2026 (not owner evidence). Stays unverified."
+  },
+  {
+   "id": "A8",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "1\tGPT-6 Astra\tOpenAI\t92.1±1.3\t92.3%\t100%\t1.05M\t21s\t29.8 KB\t38.2K",
+   "rendered": "true",
+   "reason": "Top score is 92.1 of 100 and the top four (92.1±1.3, 91.7±2.7, 90.9±2.5, 89.3±4.4) overlap within their intervals; because the score is a percentile of the field the top end is bounded near 100 by construction. Spread exists below (GPT-6 Luna 56.8) but frontier separation is weak: partial."
+  },
+  {
+   "id": "A9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "GBENCH Intelligence Benchmark",
+   "rendered": "true",
+   "reason": "Gert Labs' own game-environment benchmark; no Artificial Analysis evaluation involved. Confirmed from own browser capture."
+  },
+  {
+   "id": "B1",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "4\tGPT-6.2 Astra\tOpenAI\t89.3±4.4\t84.9%\t100%\t1.05M\t32s\t33.9 KB\t8,073",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B2",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "4\tGPT-6.2 Astra\tOpenAI\t89.3±4.4\t84.9%\t100%\t1.05M\t32s\t33.9 KB\t8,073",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B3",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "4\tGPT-6.2 Astra\tOpenAI\t89.3±4.4\t84.9%\t100%\t1.05M\t32s\t33.9 KB\t8,073",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B4",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "4\tGPT-6.2 Astra\tOpenAI\t89.3±4.4\t84.9%\t100%\t1.05M\t32s\t33.9 KB\t8,073",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B5",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "3\tGPT-6.2 Sol\tOpenAI\t90.9±2.5\t89.1%\t100%\t1.05M\t18s\t54.1 KB\t9,356",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B6",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "3\tGPT-6.2 Sol\tOpenAI\t90.9±2.5\t89.1%\t100%\t1.05M\t18s\t54.1 KB\t9,356",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B7",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "3\tGPT-6.2 Sol\tOpenAI\t90.9±2.5\t89.1%\t100%\t1.05M\t18s\t54.1 KB\t9,356",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B8",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "3\tGPT-6.2 Sol\tOpenAI\t90.9±2.5\t89.1%\t100%\t1.05M\t18s\t54.1 KB\t9,356",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B9",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "3\tGPT-6.2 Sol\tOpenAI\t90.9±2.5\t89.1%\t100%\t1.05M\t18s\t54.1 KB\t9,356",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B10",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "2\tGPT-6.1 Sol\tOpenAI\t91.7±2.7\t91.0%\t95%\t1.05M\t25s\t29.8 KB\t39.2K",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B11",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "2\tGPT-6.1 Sol\tOpenAI\t91.7±2.7\t91.0%\t95%\t1.05M\t25s\t29.8 KB\t39.2K",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B12",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "8\tGPT-6.1 Terra\tOpenAI\t84.3±4.9\t79.9%\t100%\t1.05M\t9.2s\t15.9 KB\t18.5K",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B13",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "8\tGPT-6.1 Terra\tOpenAI\t84.3±4.9\t79.9%\t100%\t1.05M\t9.2s\t15.9 KB\t18.5K",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B14",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "8\tGPT-6.1 Terra\tOpenAI\t84.3±4.9\t79.9%\t100%\t1.05M\t9.2s\t15.9 KB\t18.5K",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B15",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "32\tGPT-6 Luna\tOpenAI\t56.8±5.1\t55.2%\t100%\t1.05M\t32s\t11.5 KB\t26.2K",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B16",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "32\tGPT-6 Luna\tOpenAI\t56.8±5.1\t55.2%\t100%\t1.05M\t32s\t11.5 KB\t26.2K",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B17",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "32\tGPT-6 Luna\tOpenAI\t56.8±5.1\t55.2%\t100%\t1.05M\t32s\t11.5 KB\t26.2K",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B18",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "32\tGPT-6 Luna\tOpenAI\t56.8±5.1\t55.2%\t100%\t1.05M\t32s\t11.5 KB\t26.2K",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B19",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "6\tGemini 4 Neon\tGoogle\t86.3±1.8\t85.0%\t100%\t1.05M\t55s\t77.7 KB\t9,418",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B20",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "6\tGemini 4 Neon\tGoogle\t86.3±1.8\t85.0%\t100%\t1.05M\t55s\t77.7 KB\t9,418",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B21",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "6\tGemini 4 Neon\tGoogle\t86.3±1.8\t85.0%\t100%\t1.05M\t55s\t77.7 KB\t9,418",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B22",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "5\tGemini 4 Carbon\tGoogle\t86.6±2.8\t85.2%\t100%\t1.05M\t74s\t61.9 KB\t15.8K",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B23",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "7\tClaude Fable 5.2\tAnthropic\t86.0±3.6\t84.4%\t94%\t1.00M\t61s\t55.3 KB\t15.1K",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B24",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "7\tClaude Fable 5.2\tAnthropic\t86.0±3.6\t84.4%\t94%\t1.00M\t61s\t55.3 KB\t15.1K",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B25",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "7\tClaude Fable 5.2\tAnthropic\t86.0±3.6\t84.4%\t94%\t1.00M\t61s\t55.3 KB\t15.1K",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B26",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "12\tClaude Opus 5.5\tAnthropic\t79.6±4.5\t76.3%\t98%\t1.00M\t16s\t40.5 KB\t44.8K",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B27",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "33\tClaude Haiku 5.5\tAnthropic\t56.8±3.9\t55.0%\t100%\t1.00M\t20s\t14.3 KB\t31K",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B28",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "33\tClaude Haiku 5.5\tAnthropic\t56.8±3.9\t55.0%\t100%\t1.00M\t20s\t14.3 KB\t31K",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B29",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "33\tClaude Haiku 5.5\tAnthropic\t56.8±3.9\t55.0%\t100%\t1.00M\t20s\t14.3 KB\t31K",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B30",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "36\tMuse Ember\tMeta\t54.5±3.4\t56.0%\t93%\t1.05M\t5.6s\t28.6 KB\t17.2K",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "B31",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "36\tMuse Ember\tMeta\t54.5±3.4\t56.0%\t93%\t1.05M\t5.6s\t28.6 KB\t17.2K",
+   "rendered": "true",
+   "reason": "Board documents no reasoning effort for any row and no fixed effort (page, Benchmark Methodology section, and the JSON rows have no effort field), so the row counts at an unstated effort: partial. Exact model version present (model_id in JSON matches). Agentic Coding tab used."
+  },
+  {
+   "id": "C1",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "none",
+   "url": "https://gertlabs.com/blog/gbench-1",
+   "quote": "Auto-generated game catalog that grows continuously",
+   "rendered": "true",
+   "reason": "Tasks are auto-generated and curated competitive games where models write bots; not drawn from real repositories or developer sessions, and no professional-engineer task writing or checking is stated."
+  },
+  {
+   "id": "C2",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/api/v1/global/rankings?mode=agentic_coding",
+   "quote": "\"games_played\":24,\"total_matches\":38168",
+   "rendered": "true",
+   "reason": "Each JSON row states the number of games (environments) that model played (23 to 36 for cohort rows), but the board does not state the size of the task set for the board or the Agentic Coding subset (blog: 'Thousands of games'). Partial."
+  },
+  {
+   "id": "C3",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "native",
+   "url": "https://gertlabs.com/blog/gbench-1",
+   "quote": "Static answers can be memorized and gamedOpen-ended multiplayer environments with no single correct answer and long horizon reusabilityBenchmarks saturate in ~8–15 monthsAuto-generated game catalog that grows continuously",
+   "rendered": "true",
+   "reason": "Contamination control documented: novel, continuously auto-generated games with no single correct answer, set against memorization; docs also state bot code runs with 'NetworkNo outbound connections'. Meets the e.g. examples (private/new task sources, network off)."
+  },
+  {
+   "id": "C4",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "New environments (organized as games) are continuously generated on demand to grow the match population over time.",
+   "rendered": "true",
+   "reason": "Refresh is stated as continuous, on-demand generation; no schedule and no numbered task-set versions. Partial."
+  },
+  {
+   "id": "C5",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "none",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No changelog found: sitemap, blog index (8 posts, none a changelog), rankings page, methodology and docs searched; docs only note retired environments leave aggregate boards."
+  },
+  {
+   "id": "C6",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "none",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No benchmark version is shown on the board, methodology or JSON, and no warning that scores compare only within one version (scores are re-computed continuously as games are added)."
+  },
+  {
+   "id": "C7",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "native",
+   "url": "https://gertlabs.com/datasets/agentic-coding",
+   "quote": "Each program plays rated matches against the league. Its rating comes from the match outcomes, not from an LLM judge.",
+   "rendered": "true",
+   "reason": "Grading documented (game engine scores per match, population-adjusted percentile, GScore formula on the board); no LLM judge, so no judge to name."
+  },
+  {
+   "id": "C8",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "none",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No LLM grading, so no judge-reliability check applies; nothing documented. Lead may treat as not applicable (same handling as other boards without an LLM judge)."
+  },
+  {
+   "id": "C9",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/api/v1/global/rankings?mode=agentic_coding",
+   "quote": "\"failed_count\":0,\"gameplay_failed_count\":0,\"ranked_count\":2,\"total_submissions\":2",
+   "rendered": "true",
+   "reason": "Each submitted program is run in thousands of matches and the per-game value aggregates them, but the model itself is typically sampled once per game and language (per-game total_submissions 1 to 2). Repeated play of one sample, not repeated model runs per task: partial."
+  },
+  {
+   "id": "C10",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "native",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "3\tGPT-6.2 Sol\tOpenAI\t90.9±2.5",
+   "rendered": "true",
+   "reason": "Every row shows its score with an interval (±), and the JSON gives ci_low and ci_high per row."
+  },
+  {
+   "id": "C11",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "Success rate (fourth-root): penalizes models that crash or produce invalid output, but diminishing returns above ~80%.",
+   "rendered": "true",
+   "reason": "Crashes and invalid output are scored through the success-rate factor and the JSON has failure_breakdown (compile_error, runtime_error, timeout, invalid_action); refusals are not addressed anywhere. Partial."
+  },
+  {
+   "id": "C12",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "none",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No reward-hacking or tampering checks found in methodology, blog post, docs (sandbox limits only) or dataset page."
+  },
+  {
+   "id": "C13",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "Agentic coding: gives models a multi-turn tool-use loop to write and iterate on game-playing code.",
+   "rendered": "true",
+   "reason": "The one harness is described generically for all rows; thinking/reasoning settings per row are not documented (docs expose llm_reasoning_mode only for users' own runs). Partial."
+  },
+  {
+   "id": "C14",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "none",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Rows are one per model per tab; the same model appears in Agentic Coding and One-shot Coding tabs, which are separate boards/modes rather than separate harness rows on one board. No multi-harness rows."
+  },
+  {
+   "id": "C15",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/api/v1/global/rankings?mode=agentic_coding",
+   "quote": "\"avg_cost_usd\":6.660726818181817",
+   "rendered": "true",
+   "reason": "The public JSON gives avg_cost_usd per row (GPT-6.2 Sol shown), but the board table does not show it and no pricing method is stated. Partial."
+  },
+  {
+   "id": "C16",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/api/v1/global/rankings?mode=agentic_coding",
+   "quote": "\"avg_input_tokens\":48216.68029128495",
+   "rendered": "true",
+   "reason": "Only average input tokens per row in the JSON; no output-token or total-token figure, and not shown on the board table. Partial."
+  },
+  {
+   "id": "C17",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "Rank\tModel\tProvider\tGScore\tAvg Percentile\tSuccess Rate\tContext\tTime\tOutput Size\tMatches",
+   "rendered": "true",
+   "reason": "Per-row 'Time' column (avg_response_time_ms in JSON) is a mean per model response, not per task; per-game llm_call_count (agent steps) is only in nested JSON. Partial."
+  },
+  {
+   "id": "C18",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "none",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No refusal rate per row; failure_breakdown categories are compile_error, runtime_error, timeout, invalid_action, noisy_output only."
+  },
+  {
+   "id": "C19",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "none",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No statement on restating costs when prices change; no pricing method at all."
+  },
+  {
+   "id": "C20",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "Each environment or game tests different cognitive abilities such as strategic planning, resource management, spatial reasoning, cooperation, and theory of mind.",
+   "rendered": "true",
+   "reason": "Varied game genres, 11 languages and tag categories (incl. debugging_broken_systems), but every task is the same kind of software work (writing a game bot); the stated dimensions are cognitive, not software-quality. Partial."
+  },
+  {
+   "id": "C21",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "native",
+   "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+   "quote": "The combined leaderboard blends these modes with weights of 40% agentic, 45% one-shot, and 15% non-coding.",
+   "rendered": "true",
+   "reason": "Combined score published beside separate Agentic Coding, One-shot Coding and Non-coding tabs; JSON rows carry agentic_coding, oneshot_coding and decision_making sub-objects with per-game results."
+  },
+  {
+   "id": "C22",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://gertlabs.com/api/v1/global/rankings?mode=agentic_coding",
+   "quote": "\"data\":{\"rankings\":[{\"rank\":1,\"model_id\":\"openai/gpt-6-astra\",\"model\":\"gpt-6-astra\",\"provider\":\"openai\",\"agentic_coding\":{\"gscore\":0.9208",
+   "rendered": "true",
+   "reason": "Rows are served as JSON without a key (HTTP 200 with credentials omitted), but this endpoint is undocumented (the docs never mention global/rankings; documented endpoints need an sk_gert_ API key) and no download is offered. Reachable but not offered: partial."
+  },
+  {
+   "id": "C23",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "none",
+   "url": "https://gertlabs.com/docs",
+   "quote": "1. Get an API keySign in and create an API key on the API Keys page. Your key starts with sk_gert_.",
+   "rendered": "true",
+   "reason": "Games and harness are not released; running evaluations is a hosted, keyed, credit-based service (terms cover purchased credits). Method is written up, but no open release: none."
+  },
+  {
+   "id": "C24",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "none",
+   "url": "https://gertlabs.com/terms",
+   "quote": "Gert Labs provides software services and API access for evaluation, gameplay, and related tooling.",
+   "rendered": "true",
+   "reason": "Full terms read (last updated February 12, 2026): use, credits, changes. No clause granting or addressing republication of scores; no licence on the site. No stated terms permitting reuse: none."
+  },
+  {
+   "id": "C25",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "none",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No intake rule or model-request route; only a generic contact form (CAPTCHA) and the blog line 'We're always adding new games, new models'."
+  },
+  {
+   "id": "C26",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "none",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No validation against an outside signal; the blog only remarks anecdotally that some model-card scores did not translate."
+  }
+ ],
+ "blocked": [],
+ "security_notes": []
+}

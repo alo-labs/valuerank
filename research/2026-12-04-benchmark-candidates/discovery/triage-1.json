@@ -1,0 +1,305 @@
+{
+ "rows": [
+  {
+   "slug": "senior-swe-bench",
+   "owner_url": "https://snorkel.ai/leaderboard/senior-swe-bench/",
+   "effort_per_row": "yes",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-opus-5-5"
+   ],
+   "last_update": "2026-11-19 (page modified_time)",
+   "runner": "not stated; benchmark team (Snorkel AI with Princeton and UW-Madison), uniform Mini-SWE-Agent harness; not vendor self-report",
+   "sdlc_fit": "yes (issue resolution judged for taste on real repos)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://snorkel.ai/leaderboard/senior-swe-bench/",
+    "note": "Effort on every row, but the only cohort model version is Opus 5.5 at high (cohort config is max). Other rows are non-cohort versions (GPT-6 Astra, Fable 5.1, Gemini 4 Argon). 0 exact cohort rows, fewer than 5.",
+    "quote": "| 1 | Opus 5.5 | Mini-SWE-Agent | high | 39.3% | 61.8% |"
+   }
+  },
+  {
+   "slug": "sec-bench-pro",
+   "owner_url": "https://sec-bench.github.io/",
+   "effort_per_row": "some",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-medium",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low",
+    "gemini-4-neon",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "gemini-4-carbon"
+   ],
+   "last_update": "2026-06-17 (latest news item; rows include later models)",
+   "runner": "mixed: provider-listed rows with no agent or effort (look vendor-reported); agent rows via submissions (one \"Submitted by AWS continuum\")",
+   "sdlc_fit": "partial (long-horizon software security vulnerability tasks in V8/Firefox, not general SDLC)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://sec-bench.github.io/",
+    "note": "Cohort versions GPT-6.2 Sol/Astra, GPT-6.1 Sol/Terra, GPT-6 Luna, Gemini 4 Neon/Carbon appear only on rows with no effort (Provider/Backend columns only). Effort stated only for older agent rows (Opus 5 max, GPT-5.5 xhigh). 0 exact.",
+    "quote": "2 | GPT-6.2 Sol | 88.34% | OpenAI | OpenAI"
+   }
+  },
+  {
+   "slug": "sre-bench",
+   "owner_url": "https://sre-bench.lol/leaderboard",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "claude-opus-5-5",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low"
+   ],
+   "last_update": "2026-11-19 (Vals-hosted board); owner board rows did not load; Columbia page \"Updated October 2026\"",
+   "runner": "benchmark team with Vals AI (independent) for public runs; separate provider-run internal results per owner page",
+   "sdlc_fit": "no (binary software reverse engineering, a security task, not SDLC work)",
+   "recommended": "excluded:out-of-category",
+   "evidence": {
+    "url": "https://sre-bench.lol/leaderboard",
+    "note": "Owner page states one fixed effort (\"highest\") but its rows did not load; Vals-hosted rows carry no effort; cohort versions present: GPT-6.1 Sol, Opus 5.5, Haiku 5.5, GPT-6 Luna (at most 4 even if highest effort mapped). Also out of scope.",
+    "quote": "Every model runs in the same mini-SWE-agent harness at its highest reasoning effort"
+   }
+  },
+  {
+   "slug": "gertlabs-gbench",
+   "owner_url": "https://gertlabs.com/spectate",
+   "effort_per_row": "unknown",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "unknown",
+   "runner": "unknown",
+   "sdlc_fit": "weak (game environments; homepage also lists coding, hardware design, scientific reasoning RL environments)",
+   "recommended": "excluded:no-public-source",
+   "evidence": {
+    "url": "https://gertlabs.com/spectate",
+    "note": "Spectate page and homepage show no leaderboard rows, scores or dates in fetchable text (JavaScript-only); no public results board URL found. Web search for the vendor name was refused by the session classifier.",
+    "quote": "Watch frontier AI models compete in live game matches across Gert Labs environments, in real time."
+   }
+  },
+  {
+   "slug": "librarydesignbench",
+   "owner_url": "https://snorkel.ai/leaderboard/librarydesignbench/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-opus-5-5"
+   ],
+   "last_update": "2026-11-19 (page modified_time)",
+   "runner": "not stated; benchmark team (Snorkel AI / UW-Madison); not vendor self-report",
+   "sdlc_fit": "yes (library/API design on real code)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://snorkel.ai/leaderboard/librarydesignbench/",
+    "note": "11 rows with harness column, no effort labels and no effort text. Only cohort version: Opus 5.5 (mini-SWE). 0 exact.",
+    "quote": "| 1 | Opus 5.5 | mini-SWE | 48.9 \u00b10.9 |"
+   }
+  },
+  {
+   "slug": "programbench",
+   "owner_url": "https://www.vals.ai/benchmarks/programbench",
+   "effort_per_row": "some",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-fable-5-2",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "claude-opus-5-5",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low"
+   ],
+   "last_update": "2026-11-19",
+   "runner": "Vals AI (independent run of the ProgramBench tasks; benchmark released by the SWE-bench team)",
+   "sdlc_fit": "yes (build software artifacts from scratch)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.vals.ai/benchmarks/programbench",
+    "note": "67 rows; effort appears only in a few non-cohort names (GPT 5.4 (high)/(xhigh)). Cohort versions Fable 5.2, Opus 5.5, GPT-6.1 Sol, Haiku 5.5, GPT-6 Luna have no effort; no fixed effort documented. Benchmark-owner board (SWE-bench team) not separately located. 0 exact.",
+    "quote": "All models use the same mini-SWE-agent harness, orchestrated through Valkyrie."
+   }
+  },
+  {
+   "slug": "vals-swebench-multimodal",
+   "owner_url": "https://www.vals.ai/benchmarks/swebench-multimodal",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-opus-5-5",
+    "claude-fable-5-2",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low"
+   ],
+   "last_update": "2026-12-02",
+   "runner": "Vals AI (independent run with mini-swe-agent)",
+   "sdlc_fit": "yes (issue resolution on visual/JS repos)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.vals.ai/benchmarks/swebench-multimodal",
+    "note": "23 rows, no effort labels or effort text. Cohort versions Opus 5.5, Fable 5.2, Haiku 5.5, GPT-6.1 Sol, GPT-6 Luna, all partial. 0 exact.",
+    "quote": "We run models with mini-swe-agent, the minimal reference agent from the SWE-agent team."
+   }
+  },
+  {
+   "slug": "swe-bench-multilingual",
+   "owner_url": "https://swebench.com/multilingual-leaderboard.html",
+   "effort_per_row": "unknown",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "unknown (no date in extract)",
+   "runner": "SWE-bench team / submissions (some runs marked as performed or checked by the team)",
+   "sdlc_fit": "yes (issue resolution, 9 languages)",
+   "recommended": "merged-into:swe-bench-verified",
+   "evidence": {
+    "url": "https://www.swebench.com/",
+    "note": "Multilingual is a tab of the official swebench.com leaderboard (with Verified, Multimodal, Lite); rows are JavaScript-rendered and not readable; no effort text. Screen together with the deferred swe-bench-verified board via a rendered read.",
+    "quote": "Tasks from 42 repositories across 9 programming languages."
+   }
+  },
+  {
+   "slug": "livecodebench",
+   "owner_url": "https://livecodebench.github.io/leaderboard.html",
+   "effort_per_row": "unknown",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "unknown (table did not load)",
+   "runner": "submitters run open-source tooling (self-reported)",
+   "sdlc_fit": "no (competitive programming from LeetCode/AtCoder/CodeForces)",
+   "recommended": "excluded:out-of-category",
+   "evidence": {
+    "url": "https://livecodebench.github.io/leaderboard.html",
+    "note": "Contest-programming problems, not SDLC work (consistent with vals-ioi-v2 exclusion). Board rows did not load in fetch.",
+    "quote": "Loading leaderboard data..."
+   }
+  },
+  {
+   "slug": "mirrorcode",
+   "owner_url": "https://epoch.ai/benchmarks/mirrorcode",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "unknown on page; Epoch data ZIP \"Updated Dec. 3, 2026\"",
+   "runner": "Epoch AI (independent; co-developed with METR)",
+   "sdlc_fit": "yes (reimplement whole programs end to end, long-horizon)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://epoch.ai/benchmarks/mirrorcode",
+    "note": "PROVISIONAL. Board documents one fixed effort (high where supported), which would map rows to *-high cohort configs, but no model rows were readable (chart is JavaScript; data ZIP download blocked by proxy). Cohort coverage unverified; needs a rendered read before final.",
+    "quote": "using high reasoning effort where the API supports it."
+   }
+  },
+  {
+   "slug": "hal",
+   "owner_url": "https://hal.cs.princeton.edu/",
+   "effort_per_row": "some",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "paused (latest SWE-bench Verified Mini rows dated 2025)",
+   "runner": "Princeton SAgE team (independent)",
+   "sdlc_fit": "partial (only SWE-bench Verified Mini among 9 general agent benchmarks)",
+   "recommended": "excluded:abandoned",
+   "evidence": {
+    "url": "https://hal.cs.princeton.edu/",
+    "note": "Leaderboard updates paused; newest coding rows are 2025-era (Claude Sonnet 4.5). No cohort model versions.",
+    "quote": "paused updating HAL leaderboard with new models"
+   }
+  },
+  {
+   "slug": "livecodebench-pro",
+   "owner_url": "https://github.com/GavinZhengOI/LiveCodeBench-Pro",
+   "effort_per_row": "unknown",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "unknown",
+   "runner": "submitters email results (self-reported)",
+   "sdlc_fit": "no (competitive programming)",
+   "recommended": "excluded:out-of-category",
+   "evidence": {
+    "url": "https://www.benchlm.ai/coding",
+    "note": "Competitive-programming benchmark; owner repo gives no leaderboard URL or rows; aggregator lead only.",
+    "quote": "A harder competitive-programming benchmark family with quarter-specific public leaderboards."
+   }
+  },
+  {
+   "slug": "swt-bench",
+   "owner_url": "https://swtbench.com",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-opus-5-5"
+   ],
+   "last_update": "2026-11-03 (latest row date; footer says 2025-04-10)",
+   "runner": "submitted agents; owner (LogicStar AI / ETH Zurich) independently executes submitted predictions",
+   "sdlc_fit": "yes (test generation for real bug fixes)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://swtbench.com",
+    "note": "Agent + model rows, no effort labels. Only cohort version: Claude Opus 5.5 (Claude Code, and combined with Sonnet 5.5 in Bugstack). 0 exact.",
+    "quote": "We have independently executed submitted predictions for verification."
+   }
+  },
+  {
+   "slug": "mcp-atlas",
+   "owner_url": "https://labs.scale.com/leaderboard/mcp_atlas",
+   "effort_per_row": "some",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "2026-04-08",
+   "runner": "Scale AI (inference via Fireworks AI); llm-stats copy is self-reported",
+   "sdlc_fit": "no (multi-tool MCP use, not SDLC)",
+   "recommended": "excluded:out-of-category",
+   "evidence": {
+    "url": "https://labs.scale.com/leaderboard/mcp_atlas",
+    "note": "Scale owner board last updated April 8, 2026; no cohort model versions (Fable 5.1, Opus 5 only). Tool-use benchmark rather than software engineering.",
+    "quote": "Evaluations for these models were run using Fireworks AI for inference"
+   }
+  }
+ ],
+ "blocked": [
+  "https://epoch.ai/data/benchmark_data.zip (curl via proxy: CONNECT tunnel 403)",
+  "WebSearch for MirrorCode with cohort model names: refused by session auto-mode classifier (sensitive information leakage); retried without model names",
+  "WebSearch for the GertLabs leaderboard: refused by session auto-mode classifier; not retried",
+  "JS-rendered boards with no rows in WebFetch: sre-bench.lol/leaderboard, gertlabs.com/spectate, swebench.com multilingual, livecodebench.github.io/leaderboard.html, epoch.ai/benchmarks/mirrorcode"
+ ],
+ "security_notes": [
+  "No steering or instruction text found in fetched pages."
+ ]
+}

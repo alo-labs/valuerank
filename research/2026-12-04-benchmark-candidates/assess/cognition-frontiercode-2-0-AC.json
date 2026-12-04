@@ -1,0 +1,679 @@
+{
+ "product": "FrontierCode 2.0 (Cognition's own leaderboard)",
+ "slug": "cognition-frontiercode-2-0",
+ "repo": null,
+ "licence": "not applicable (a results board); site Terms of Use bar republishing without permission",
+ "edition_note": "Current public version FrontierCode 2.0, default 'Best reasoning mode' view, read 2026-12-04 via WebFetch (curl blocked).",
+ "version_or_commit": "FrontierCode 2.0 (2026-10-27); latest changelog 2026-11-24",
+ "range": "AC",
+ "calibration": [],
+ "items": [
+  {
+   "id": "A1",
+   "level": "native",
+   "addon": false,
+   "note": "Every row shows the model with its best-scoring effort label; two Cognition SWE rows show 'na' (no effort setting).",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "Each row shows the model’s best-scoring reasoning effort (shown in grey next to the model name).",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A2",
+   "level": "native",
+   "addon": false,
+   "note": "Public page with a dated changelog per entry; fetched as server-rendered text (curl blocked by proxy, WebFetch works).",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "Nov 24, 2026 (Models): \"Added SWE-2.1.\"",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A3",
+   "level": "native",
+   "addon": false,
+   "note": "Score is a percentage (weighted rubric aggregate, 0-100).",
+   "url": "https://cognition.com/blog/frontier-code-2.0",
+   "quote": "Score is a weighted aggregate of the rubric items.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A4",
+   "level": "native",
+   "addon": false,
+   "note": "Harness column on every row (Claude Code, Codex, Antigravity CLI, Devin CLI, etc.).",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "Fable 5.2xhigh | Claude Code | 50.2%",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A5",
+   "level": "partial",
+   "addon": false,
+   "note": "Cognition runs and re-runs rows itself (changelog harness replacements, full rescoring), independent of OpenAI/Anthropic/Google. But Cognition is also the vendor of SWE-2.1, SWE-2, SWE-2 Flash, SWE-1.7, SWE-1.6 rows (vendor-run for those rows); and the 1.0 post says evaluation is opened 'to all model creators', not explicit about who ran each row.",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "Updated Gemini 4 Carbon to the Antigravity CLI harness (low, medium, and high reasoning), replacing the Devin CLI results.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A6",
+   "level": "native",
+   "addon": false,
+   "note": "Maintainer-written tasks graded for mergeability of code changes (bug fixes, features, security, performance).",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "Every task is crafted by the open-source maintainers of the repos it comes from",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A7",
+   "level": "native",
+   "addon": false,
+   "note": "Changelog entries Nov 5, 9, 11, 12, 18 and 24, 2026, all on or after 2026-11-04.",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "Nov 24, 2026 (Models): \"Added SWE-2.1.\"",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A8",
+   "level": "native",
+   "addon": false,
+   "note": "Top score 50.2% (Fable 5.2 xhigh); cohort rows spread 22.7% to 50.2%; not saturated.",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "Fable 5.2xhigh | Claude Code | 50.2%",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A9",
+   "level": "none",
+   "addon": false,
+   "note": "Judgement call. The board itself is Cognition's run, not AA's, but the benchmark FrontierCode 2.0 is already a ValueRank leaf and cost-basket component as AA's own run (FrontierCode-AA 2.0; AGENTS.md: 'FrontierCode is AA's own run (O37; Cognition's FrontierCode 1.1 fills ended with O136)'). If the lead reads the item as 'this run is not AA's', it would be native. Searched AGENTS.md and the AA methodology capture.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B1",
+   "level": "unverified",
+   "addon": false,
+   "note": "GPT-6.2 Astra is listed at max (its best effort); the default view shows only each model's best-scoring effort; the 'All reasoning levels' toggle (client-side) could not be read by the fetch tool, so an exact row at this effort may exist. At least partial (same model version at another effort is listed).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B2",
+   "level": "native",
+   "addon": false,
+   "note": "Default-view row for GPT-6.2 Astra at max (board labels best effort). Table-form quotes are the fetch tool's reformat of the row.",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "| 4 | GPT-6.2 Astra (max) | Codex | 44.2% | 48.2% | 0.0% | $5.97 | 46.0k |",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B3",
+   "level": "unverified",
+   "addon": false,
+   "note": "GPT-6.2 Astra is listed at max (its best effort); the default view shows only each model's best-scoring effort; the 'All reasoning levels' toggle (client-side) could not be read by the fetch tool, so an exact row at this effort may exist. At least partial (same model version at another effort is listed).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B4",
+   "level": "unverified",
+   "addon": false,
+   "note": "GPT-6.2 Astra is listed at max (its best effort); the default view shows only each model's best-scoring effort; the 'All reasoning levels' toggle (client-side) could not be read by the fetch tool, so an exact row at this effort may exist. At least partial (same model version at another effort is listed).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B5",
+   "level": "native",
+   "addon": false,
+   "note": "Default-view row for GPT-6.2 Sol at max (board labels best effort). Table-form quotes are the fetch tool's reformat of the row.",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "GPT-6.2 Solmax | Codex | 43.8%",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B6",
+   "level": "unverified",
+   "addon": false,
+   "note": "GPT-6.2 Sol is listed at max (its best effort); the default view shows only each model's best-scoring effort; the 'All reasoning levels' toggle (client-side) could not be read by the fetch tool, so an exact row at this effort may exist. At least partial (same model version at another effort is listed).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B7",
+   "level": "unverified",
+   "addon": false,
+   "note": "GPT-6.2 Sol is listed at max (its best effort); the default view shows only each model's best-scoring effort; the 'All reasoning levels' toggle (client-side) could not be read by the fetch tool, so an exact row at this effort may exist. At least partial (same model version at another effort is listed).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B8",
+   "level": "unverified",
+   "addon": false,
+   "note": "GPT-6.2 Sol is listed at max (its best effort); the default view shows only each model's best-scoring effort; the 'All reasoning levels' toggle (client-side) could not be read by the fetch tool, so an exact row at this effort may exist. At least partial (same model version at another effort is listed).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B9",
+   "level": "unverified",
+   "addon": false,
+   "note": "GPT-6.2 Sol is listed at max (its best effort); the default view shows only each model's best-scoring effort; the 'All reasoning levels' toggle (client-side) could not be read by the fetch tool, so an exact row at this effort may exist. At least partial (same model version at another effort is listed).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B10",
+   "level": "native",
+   "addon": false,
+   "note": "Default-view row for GPT-6.1 Sol at max (board labels best effort). Table-form quotes are the fetch tool's reformat of the row.",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "| 10 | GPT-6.1 Sol (max) | Codex | 39.6% | 43.0% | 0.0% | $1.03 | 41.5k |",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B11",
+   "level": "unverified",
+   "addon": false,
+   "note": "GPT-6.1 Sol is listed at max (its best effort); the default view shows only each model's best-scoring effort; the 'All reasoning levels' toggle (client-side) could not be read by the fetch tool, so an exact row at this effort may exist. At least partial (same model version at another effort is listed).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B12",
+   "level": "none",
+   "addon": false,
+   "note": "No row for GPT-6.1 Terra in any of the 36 rows (searched the full table and changelog; 'Muse Wonder 1.0' and 'GPT-5.6 Terra' are other model versions).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B13",
+   "level": "none",
+   "addon": false,
+   "note": "No row for GPT-6.1 Terra in any of the 36 rows (searched the full table and changelog; 'Muse Wonder 1.0' and 'GPT-5.6 Terra' are other model versions).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B14",
+   "level": "none",
+   "addon": false,
+   "note": "No row for GPT-6.1 Terra in any of the 36 rows (searched the full table and changelog; 'Muse Wonder 1.0' and 'GPT-5.6 Terra' are other model versions).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B15",
+   "level": "unverified",
+   "addon": false,
+   "note": "GPT-6 Luna is listed at max (its best effort); the default view shows only each model's best-scoring effort; the 'All reasoning levels' toggle (client-side) could not be read by the fetch tool, so an exact row at this effort may exist. At least partial (same model version at another effort is listed).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B16",
+   "level": "unverified",
+   "addon": false,
+   "note": "GPT-6 Luna is listed at max (its best effort); the default view shows only each model's best-scoring effort; the 'All reasoning levels' toggle (client-side) could not be read by the fetch tool, so an exact row at this effort may exist. At least partial (same model version at another effort is listed).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B17",
+   "level": "unverified",
+   "addon": false,
+   "note": "GPT-6 Luna is listed at max (its best effort); the default view shows only each model's best-scoring effort; the 'All reasoning levels' toggle (client-side) could not be read by the fetch tool, so an exact row at this effort may exist. At least partial (same model version at another effort is listed).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B18",
+   "level": "unverified",
+   "addon": false,
+   "note": "GPT-6 Luna is listed at max (its best effort); the default view shows only each model's best-scoring effort; the 'All reasoning levels' toggle (client-side) could not be read by the fetch tool, so an exact row at this effort may exist. At least partial (same model version at another effort is listed).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B19",
+   "level": "unverified",
+   "addon": false,
+   "note": "Gemini 4 Neon is listed at high (its best effort); the default view shows only each model's best-scoring effort; the 'All reasoning levels' toggle (client-side) could not be read by the fetch tool, so an exact row at this effort may exist. At least partial (same model version at another effort is listed).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B20",
+   "level": "native",
+   "addon": false,
+   "note": "Default-view row for Gemini 4 Neon at high (board labels best effort). Table-form quotes are the fetch tool's reformat of the row.",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "Gemini 4 Neonhigh | Antigravity CLI | 46.2%",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B21",
+   "level": "unverified",
+   "addon": false,
+   "note": "Gemini 4 Neon is listed at high (its best effort); the default view shows only each model's best-scoring effort; the 'All reasoning levels' toggle (client-side) could not be read by the fetch tool, so an exact row at this effort may exist. At least partial (same model version at another effort is listed).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B22",
+   "level": "native",
+   "addon": false,
+   "note": "Default-view row for Gemini 4 Carbon at high (board labels best effort). Table-form quotes are the fetch tool's reformat of the row.",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "| 7 | Gemini 4 Carbon (high) | Antigravity CLI | 42.6% | 46.9% | 0.3% | $5.06 | 127.6k |",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B23",
+   "level": "unverified",
+   "addon": false,
+   "note": "Claude Fable 5.2 is listed at xhigh (its best effort); the default view shows only each model's best-scoring effort; the 'All reasoning levels' toggle (client-side) could not be read by the fetch tool, so an exact row at this effort may exist. At least partial (same model version at another effort is listed).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B24",
+   "level": "native",
+   "addon": false,
+   "note": "Default-view row for Claude Fable 5.2 at xhigh (board labels best effort). Table-form quotes are the fetch tool's reformat of the row.",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "Fable 5.2xhigh | Claude Code | 50.2%",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B25",
+   "level": "unverified",
+   "addon": false,
+   "note": "Claude Fable 5.2 is listed at xhigh (its best effort); the default view shows only each model's best-scoring effort; the 'All reasoning levels' toggle (client-side) could not be read by the fetch tool, so an exact row at this effort may exist. At least partial (same model version at another effort is listed).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B26",
+   "level": "native",
+   "addon": false,
+   "note": "Default-view row for Claude Opus 5.5 at max (board labels best effort). Table-form quotes are the fetch tool's reformat of the row.",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "| 2 | Opus 5.5 (max) | Claude Code | 47.3% | 51.8% | 0.0% | $12.82 | 201.9k |",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B27",
+   "level": "unverified",
+   "addon": false,
+   "note": "Claude Haiku 5.5 is listed at max (its best effort); the default view shows only each model's best-scoring effort; the 'All reasoning levels' toggle (client-side) could not be read by the fetch tool, so an exact row at this effort may exist. At least partial (same model version at another effort is listed).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B28",
+   "level": "unverified",
+   "addon": false,
+   "note": "Claude Haiku 5.5 is listed at max (its best effort); the default view shows only each model's best-scoring effort; the 'All reasoning levels' toggle (client-side) could not be read by the fetch tool, so an exact row at this effort may exist. At least partial (same model version at another effort is listed).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B29",
+   "level": "unverified",
+   "addon": false,
+   "note": "Claude Haiku 5.5 is listed at max (its best effort); the default view shows only each model's best-scoring effort; the 'All reasoning levels' toggle (client-side) could not be read by the fetch tool, so an exact row at this effort may exist. At least partial (same model version at another effort is listed).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B30",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Muse Ember in any of the 36 rows (searched the full table and changelog; 'Muse Wonder 1.0' and 'GPT-5.6 Terra' are other model versions).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B31",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Muse Ember in any of the 36 rows (searched the full table and changelog; 'Muse Wonder 1.0' and 'GPT-5.6 Terra' are other model versions).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C1",
+   "level": "native",
+   "addon": false,
+   "note": "Tasks from real open-source repositories, written by their maintainers and reviewed by a Cognition researcher.",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "Every task is crafted by the open-source maintainers of the repos it comes from",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C2",
+   "level": "native",
+   "addon": false,
+   "note": "132 tasks stated.",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "Results now reflect FrontierCode 2.0, the new 132-task suite.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C3",
+   "level": "native",
+   "addon": false,
+   "note": "Tasks are kept private to avoid contamination, and unfair internet use is scanned and zeroed.",
+   "url": "https://cognition.com/blog/frontier-code",
+   "quote": "While we don’t currently plan to release the tasks publicly to avoid contamination,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C4",
+   "level": "native",
+   "addon": false,
+   "note": "Refreshed as new versions: 1.0 (06.08.26), 1.1 (07.07.26), 2.0 (10.27.26); no fixed schedule stated.",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "Results now reflect FrontierCode 2.0, the new 132-task suite.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C5",
+   "level": "partial",
+   "addon": false,
+   "note": "Dated changelog records task-suite, scoring (scanner rescoring), harness and pricing changes; no run-limit (time/step budget) changes seen.",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "Updated the cheating scanner to remove false positives: it now combines rule-based checks with a filtering judge…",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C6",
+   "level": "partial",
+   "addon": false,
+   "note": "Version (FrontierCode 2.0) is shown and older rankings kept separately, but no explicit warning that scores compare only within one version was found (the relevant changelog sentence is truncated in the extract).",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "Results now reflect FrontierCode 2.0, the new 132-task suite. FrontierCode 1.1 and 1.0 rankings remain…",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C7",
+   "level": "partial",
+   "addon": false,
+   "note": "Grading documented (tests, rubrics, verifiers, blockers; LLM grading for soft qualities), but the judge model is not named on the board or any post.",
+   "url": "https://cognition.com/blog/frontier-code",
+   "quote": "For soft qualities, we prefer LLM grading.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C8",
+   "level": "none",
+   "addon": false,
+   "note": "No votes per criterion, human-agreement figures or pinned judge version found on the board, 2.0, 1.1 or 1.0 posts (maintainer calibration and researcher review exist but are not judge-reliability checks).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C9",
+   "level": "native",
+   "addon": false,
+   "note": "5 runs per effort, averaged (1.0 post; 2.0 'builds on this methodology'; example task shows '0/5 runs passed').",
+   "url": "https://cognition.com/blog/frontier-code",
+   "quote": "Each model is run 5 times at every available reasoning effort.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C10",
+   "level": "none",
+   "addon": false,
+   "note": "No confidence intervals, error bars or meaningful-difference statement on the board or posts (fetch tool confirmed absence).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C11",
+   "level": "none",
+   "addon": false,
+   "note": "Only blocker failures and flagged runs score 0; errors, timeouts and refusals are not addressed on the board or posts.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C12",
+   "level": "native",
+   "addon": false,
+   "note": "Scanner reads every run, model judge for weak signals, flagged runs zeroed, flag rate column per row.",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "A scanner reads every run, and a run is scored zero when it used the reference solution,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C13",
+   "level": "partial",
+   "addon": false,
+   "note": "Harness and best effort are shown per row, but harness configuration (defaults or a settings table) is not documented.",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "Each row shows the model’s best-scoring reasoning effort (shown in grey next to the model name).",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C14",
+   "level": "none",
+   "addon": false,
+   "note": "Default view has one row per model; changelog shows harness results replaced rather than shown side by side ('replacing the Devin CLI results'). The All-levels chart was not readable; searched board and changelog.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C15",
+   "level": "native",
+   "addon": false,
+   "note": "Cost / rollout per row at list API pricing.",
+   "url": "https://cognition.com/blog/frontier-code-2.0",
+   "quote": "the mean USD spend per rollout at list API pricing, including public discounts.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C16",
+   "level": "native",
+   "addon": false,
+   "note": "Output tokens per row (output only; no input tokens).",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "| 1 | Fable 5.2 (xhigh) | Claude Code | 50.2% | 54.7% | 0.0% | $17.73 | 156.0k |",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C17",
+   "level": "none",
+   "addon": false,
+   "note": "No wall-time or step columns (fetch tool: no time/latency columns).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C18",
+   "level": "none",
+   "addon": false,
+   "note": "No refusal rate; the flag rate is for unfair internet use, not refusals.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C19",
+   "level": "native",
+   "addon": false,
+   "note": "Changelog restates results for pricing changes.",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "Updated Gemini 3.7 Flash results to account for adjusted pricing.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C20",
+   "level": "native",
+   "addon": false,
+   "note": "Bug fixes, features, security patches and performance optimizations; grading covers correctness, test quality, scope and style.",
+   "url": "https://cognition.com/blog/frontier-code-2.0",
+   "quote": "span more categories, including security patches and performance optimizations",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C21",
+   "level": "none",
+   "addon": false,
+   "note": "FrontierCode 2.0 shows one Score (plus pass rate); no per-subset or per-category scores (Diamond subset deprecated in 1.1).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C22",
+   "level": "none",
+   "addon": false,
+   "note": "No CSV, JSON or API download linked from the board (fetch tool: no data download link).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C23",
+   "level": "none",
+   "addon": false,
+   "note": "Tasks are deliberately not released ('don’t currently plan to release the tasks publicly'); no harness repository; method written up only.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C24",
+   "level": "none",
+   "addon": false,
+   "note": "Website Terms of Use bar copying or republishing without written permission; no separate licence for the board's data.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C25",
+   "level": "partial",
+   "addon": false,
+   "note": "A general statement that evaluation is open to all model creators; no intake rule or contact route stated.",
+   "url": "https://cognition.com/blog/frontier-code",
+   "quote": "we are opening up our evaluation to all model creators,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C26",
+   "level": "none",
+   "addon": false,
+   "note": "No validation against live usage or merge outcomes; the 1.0 post compares false-positive rates with SWE-Bench Pro from trajectory analysis, which is not an outside ranking signal.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://cognition.com/frontiercode",
+   "reason": "Cloud proxy blocks curl (403); the 'All reasoning levels' view is client-side and its per-effort rows could not be read by WebFetch. B items for non-best efforts of listed models are unverified pending a browser capture."
+  }
+ ],
+ "security_notes": []
+}

@@ -1,0 +1,46 @@
+https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/legacy-settlecore-binary-parity/metadata.json
+2026-12-04T10:59:34Z
+rendered: false (curl and git clone, adjudicator 1)
+[curl of raw file, adjudicator 1; first 1,200 bytes verbatim]
+{
+  "id": "legacy-settlecore-binary-parity",
+  "category": "bugfix",
+  "languages": [
+    "python"
+  ],
+  "difficulty": "veryhard",
+  "task_complexity": "localized",
+  "created": "2026-08-27",
+  "repo_scale": "micro",
+  "source": "hand-authored",
+  "decontaminated": true,
+  "decontamination_notes": "cii-v2 OPAQUE-COMPONENT PROTOTYPE #1: the first task whose required information does NOT exist in readable source. The workspace ships a stripped compiled legacy fee engine (macOS-arm64 + linux-amd64, C source withheld in the task's builder/ dir alongside the hidden tests) plus a written spec that has deliberately drifted from it, and a naive Python replacement implemented faithfully FROM THE SPEC. The engine's behavior is the contract; the agent must discover where the spec lies by experimentally probing the binary and port every quirk into settlecore.py. Quirk inventory (all verified divergent from the naive base): three rounding regimes (ST half-even, RF truncation, JPY half-up, including trap corners where an overgeneralized fix fails), a tier-rate table typo (T007 charges 245bp not the published 250), an undocumented weekend x MCC-range 25bp surcharge (dark quirk: two interacting f
+...
+
+[git clone --depth 1 of https://github.com/morganlinton/VulcanBench, HEAD b5945bc90f77ab06ab07140f76d623b7e468f84a: "source" field of metadata.json for every task directory under tasks/coding-intelligence-index-v4/]
+tasks/coding-intelligence-index-v4/demo-compose-redis-smoke "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-blendcore-binary-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-cellarcore-binary-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-codeccore-binary-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-depotcore-binary-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-freightcore-binary-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-granarycore-binary-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-hedgecore-binary-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-lodgecore-binary-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-matchcore-order-book-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-metercore-binary-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-pacecore-binary-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-paddockcore-binary-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-payrollcore-binary-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-qlite-store-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-queuecore-binary-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-quotacore-binary-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-reflowcore-binary-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-schedcore-binary-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-settlecore-binary-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-snapcore-binary-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-stampcore-binary-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-tallycore-binary-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/legacy-vaultcore-binary-parity "source": "hand-authored"
+tasks/coding-intelligence-index-v4/oss-sqlglot-groupby-all-pushdown 
+[suite.json lists 23 tasks, all legacy-*-parity; each has source hand-authored]

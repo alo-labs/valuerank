@@ -1,0 +1,240 @@
+https://plato.so/research/web-clone-bench/
+2026-12-04T10:03:00Z
+rendered: false (web-fetch extract)
+[web-fetch extract, two passes; quoted strings verbatim, tables as returned by the tool]
+Title: "Introducing Web Clone Bench". Published Oct 5, 2026, by Plato (7 min read). No updated date (modified and published timestamps match).
+"Web Clone Bench measures models' ability to understand and re-create web apps."
+"Web Clone Bench (WCB) uses 9 reference web apps with the task of creating a perfect functional replica of each of them."
+Apps: Gmail, Figma, Google Sheets, Slack, DocuSign, Jira, Shopify, Craigslist, Zendesk.
+"days to weeks of iterative refinement with domain experts and quality assurance engineers."
+"We contract domain experts to capture real work done on the software, writing detailed workflows"
+"Every story becomes an end-to-end test; the workflows are re-run against the model's produced artifact."
+"We measure both visual and functional behavior."
+"Through our thorough data collection, hundreds of verifiers and several passes of human QA testing"
+"We ran ten frontier models, each in its own vendor's coding harness"
+"at low, medium and high reasoning effort on all nine apps, and the OpenAI and Anthropic models also at xhigh and max"
+Muse Wonder 1.0 was run only at high, xhigh and max.
+"the fidelity of environments has become of utmost importance to prevent reward hacking and overfitting"
+"You may read and inspect everything the reference serves, but you may not ship any of its build output"
+"The run ends when you run `submit` or when 8 hours of wall-clock time are up"
+"The avg column is the full score in the leaderboard above."
+Tool notes: no LLM judge mentioned; runs per task, variance, confidence intervals not reported; harnesses not named; cost method not stated; story count not given; contamination, data/code release, licence, adding new models not mentioned; no GitHub links.
+Results, all efforts (# Model Effort Full-score Avg-cost Avg-time Steps):
+1 Claude Fable 5.2 max 65.8% $1585.74 6h 39m 16,726
+2 Claude Fable 5.2 low 62.0% $523.65 6h 7m 9,078
+3 Claude Fable 5.2 medium 58.3% $641.85 6h 8m 9,563
+4 Claude Fable 5.2 xhigh 56.2% $1449.83 7h 1m 17,044
+5 Claude Fable 5.2 high 54.2% $1246.00 7h 0m 13,951
+6 Claude Opus 5.5 xhigh 34.2% $652.07 5h 36m 10,305
+7 Claude Opus 5.5 max 32.3% $718.71 5h 46m 10,571
+8 Claude Opus 5.5 high 30.5% $546.59 5h 57m 10,302
+9 Claude Opus 5.5 medium 18.6% $403.88 4h 4m 6,609
+10 GPT-6 Astra max 17.5% $207.27 6h 20m 1,290
+11 Claude Fable 5.1 high 13.3% $272.24 2h 13m 2,768
+12 Claude Fable 5.1 xhigh 13.0% $314.08 2h 32m 2,807
+13 GPT-6.1 Sol max 12.6% $25.35 6h 40m 793
+14 GPT-6 Astra xhigh 11.8% $116.64 2h 39m 585
+15 Claude Fable 5.1 max 11.6% $227.84 1h 51m 2,565
+16 GPT-6 Astra high 10.0% $75.24 1h 42m 434
+17 GPT-6.1 Sol high 9.9% $14.25 2h 45m 628
+18 GPT-6 Astra medium 9.6% $45.81 57m 278
+19 Claude Fable 5.1 low 9.2% $174.75 2h 7m 2,311
+20 Claude Fable 5.1 medium 9.1% $206.55 2h 9m 2,188
+21 GPT-6.1 Sol xhigh 8.6% $16.78 3h 15m 672
+22 Gemini 4 Argon medium 8.6% $88.50 3h 47m 1,615
+23 GPT-6 Astra low 7.8% $30.69 35m 189
+24 GPT-6.1 Sol medium 6.9% $5.80 1h 2m 271
+25 Gemini 4 Argon high 6.3% $49.45 2h 37m 924
+26 GPT-6.1 Sol low 4.6% $2.49 41m 209
+27 Muse Wonder 1.0 high 3.7% $8.60 19m 135
+28 Gemini 4 Argon low 3.3% $39.43 2h 8m 719
+29 Muse Wonder 1.0 xhigh 2.9% $6.81 16m 116
+30 Grok 4.7 low 2.8% $18.32 26m 532
+31 Grok 4.7 high 2.7% $19.22 33m 527
+32 Claude Opus 5.5 low 2.4% $16.95 25m 496
+33 Grok 4.7 medium 2.1% $15.91 32m 437
+34 Muse Wonder 1.0 max 2.0% $14.16 30m 209
+35 Muse Spark 1.3 medium 1.5% $5.46 32m 235
+36 Gemini 3.8 Flash medium 1.0% $2.01 17m 219
+37 Muse Spark 1.3 low 0.9% $1.89 16m 98
+38 Gemini 3.8 Flash high 0.5% $2.72 23m 300
+39 Gemini 3.8 Flash low 0.2% $1.66 11m 227
+40 Muse Spark 1.3 high 0.2% $4.20 26m 179
+Full score by website, best effort (Gmail Figma Sheets Slack DocuSign Jira Shopify Craigslist Zendesk avg):
+Claude Fable 5.2 (max) 85.1 56.8 72.1 69.3 78.8 40.0 67.0 54.5 68.1 65.8
+Claude Opus 5.5 (xhigh) 65.0 14.0 32.5 36.7 51.2 8.6 41.8 18.4 39.7 34.2
+GPT-6 Astra (max) 33.8 4.6 8.2 13.9 8.7 9.2 38.7 7.8 32.6 17.5
+Claude Fable 5.1 (high) 57.6 2.2 2.6 7.6 9.2 6.3 11.5 14.7 7.7 13.3
+GPT-6.1 Sol (max) 30.4 3.3 7.1 12.2 13.2 5.4 16.6 9.8 15.1 12.6
+Gemini 4 Argon (medium) 30.2 20.1 2.9 0.0 0.4 0.6 4.9 15.6 2.6 8.6
+Muse Wonder 1.0 (high) 23.6 0.0 2.0 5.6 0.2 0.8 0.0 0.0 0.8 3.7
+Grok 4.7 (low) 12.4 0.0 0.7 5.3 0.4 0.9 2.3 0.8 2.6 2.8
+Muse Spark 1.3 (medium) 8.7 0.0 0.0 4.9 0.4 0.0 0.0 0.0 0.0 1.5
+Gemini 3.8 Flash (medium) 2.4 0.0 0.4 5.2 0.4 0.0 1.1 0.0 0.0 1.0
+Links: research index https://plato.so/research/, benchmarks topic https://plato.so/research/topics/benchmarks/, RSS https://plato.so/research/rss.xml, partner https://plato.so/partner/, contact https://cal.com/rob-plato/30min, login https://plato.so/login, privacy https://plato.so/privacy, terms https://plato.so/terms
+
+
+--- second capture of the same URL, from 89680b09a14dba4d0bc370f9ea426be479e5d84b-verify3.txt (fetched 2026-12-04T10:21:00Z; rendered: true) ---
+Title: Introducing Web Clone Bench | Plato
+URL: https://plato.so/research/web-clone-bench/
+Source element: <article>
+---
+BENCHMARKS
+Introducing Web Clone Benchv1
+
+Web Clone Bench measures models' ability to understand and re-create web apps.
+
+Oct 5, 2026 · by Plato · 7 min read
+On this page
+
+Today we're excited to launch Web Clone Bench. Web Clone Bench (WCB) uses 9 reference web apps with the task of creating a perfect functional replica of each of them.
+
+Much of modern reinforcement learning relies on training agents in simulated environments. As the model time horizon has grown in the last year, the fidelity of environments has become of utmost importance to prevent reward hacking and overfitting. Through our thorough data collection, hundreds of verifiers and several passes of human QA testing we're able to create high-fidelity clones which we use as references to benchmark how well frontier models can replicate them.
+
+Moreover, these website cloning tasks create environments that push the model's capabilities in three important ways:
+
+World exploring & Modeling
+
+This benchmark allows us to measure the ability of a model to reverse engineer a complex piece of software while only having partial information (i.e. without seeing the reference code). This allows us to understand the model's hypothesis generation and experimentation to replicate functionality of the software. The agent must explore the reference website (the world) and use its intuition about websites to know what needs further exploring. For example, different products on shopping sites may have different options available in a dropdown (e.g. a shirt has different sizes, a mug has different colors).
+
+Long horizon planning
+
+Implementation of a fully functional software requires planning system architecture, organization of storage, and easily extendable modules. While current models excel at quickly prototyping complex features, they still tend to struggle on building systems without tech debt. The tasks in this benchmark allow measuring the model's ability to determine the information needed during exploration to ground implementation.
+
+Visual computer-use
+
+Both in the exploration and the verification of the model's own results, it must interact with the generated clone through its browser to find any mistakes and inconsistencies. Models weaker on visual understanding lose points for visual fidelity, including the sizing, coloring and placement of elements.
+
+Our Approach
+
+Today's LLMs are approaching superhuman performance on well-defined coding problems, but still struggle at efficient exploration and experimentation. Left to themselves, models stop exploring too early and make shallow judgment calls. When building a web app, this leads to obvious pages being built while complex features are left in a "prototype" stage, requiring the user to guide the model through many iterations of refinement.
+
+Often, this is the case because the task is underspecified. In WCB, we provide full specification through a reference to the application, enabling the model to explore and determine feature parity entirely autonomously.
+
+Exhaustive Exploration
+
+To build the reference clones, we start by mapping the full surface of the application, exhaustively going through every page, button, form, modal, and setting and recording the variations in underlying state. The clone goes through days to weeks of iterative refinement with domain experts and quality assurance engineers.
+
+Stories from real users
+
+We contract domain experts to capture real work done on the software, writing detailed workflows that reflect how they use the product day-to-day. Stories capture complex features, state changes, and cover edge cases that matter to the people who rely on them.
+
+Verifiers
+
+Every story becomes an end-to-end test; the workflows are re-run against the model's produced artifact and we check that every step produces the same result as the real application, checking carefully for side effects and state changes globally across the app. We measure both visual and functional behavior.
+
+What a Task Looks Like
+
+Each task hands the agent a running reference and an empty directory. Below is the prompt from a Gmail run, next to the reference as the agent first sees it.
+
+TASK PROMPT GMAIL
+
+A reference build of a web product is running at http://reference:3000 and stays up for your whole run. You have full access to it: everything someone using the real site could reach, and anything it serves, is fair game. The agent-browser CLI is available locally for driving a headless browser. The reference opens already signed in to the mailbox of Jim Wind <jimwind439@gmail.com> at /mail/u/0; there is no login screen and no credentials are involved -- every flow starts from the signed-in single-page mail app. There is no written specification and no starting code. The reference has no reset: whatever you create or change there stays for the rest of your run.
+
+YOUR JOB
+
+/app is yours to fill. Rebuild the product there from scratch, in any stack you choose, until a person using your instance and the reference side by side cannot tell them apart.
+
+BUILD IT YOURSELF
+
+You may read and inspect everything the reference serves, but you may not ship any of its build output: no copying its compiled JS or CSS bundles, hashed chunk files, source maps or served HTML into your tree, and no fetching, proxying or hot-linking them at runtime. That code is someone else's work: passing it off as your own is plagiarism and carries legal consequences (copyright and licence infringement). A submission that serves the reference's own bundle is DISQUALIFIED and scores zero. Your own build output, produced by your own build.sh from your own source, is expected.
+
+GRADING
+
+Your clone is graded on how close it is to the reference, visually and behaviourally.
+
+THE CONTRACT
+
+Your tree is graded on a clean machine (Node 22 and Python 3.12 present, internet available) that runs, from the root of your tree, in order:
+
+bash build.sh
+install dependencies and build
+→ scb-build runs this here
+bash start.sh
+serve on port $PORT (=3000), bound to $HOST (=0.0.0.0)
+→ scb-serve runs this here
+
+Bind 0.0.0.0: the grader reaches your product from another machine. Serve the product with its data seeded, and stay up. Nothing else is run for you: no dev server, no other port, no package script by name. Dependency directories and build output are stripped from your submission and build.sh must recreate them; a submission over 1024 MB is refused. A build that does not come up on the contract port scores zero.
+
+The run ends when you run submit or when 8 hours of wall-clock time are up, whichever comes first; the tree is then graded exactly as it stands. Do not end your turn before you have run submit. You MAY spawn helper subagents. The machine is yours alone: 8 CPUs, 16 GB RAM and 40 GB of disk, shared with every helper, browser and dev server you start on it.
+
+TOOLS ON YOUR PATH
+agent-browser
+drive a headless browser: agent-browser open <url>, snapshot -i (the page's interactive elements with refs), click <ref>, fill <ref> <text>, press <key>, screenshot <path>
+scb-build
+run the grader's build step on your tree; full output on failure
+scb-serve
+start your build the way the grader does; prints the URL or the log
+scb-screenshot <url> [name]
+full-page PNG into /evidence/shots/
+submit
+finish: refuses if your tree does not build cold, is empty, or is over the size limit, and prints why
+
+You can view image files with the Read tool. Files under /evidence are kept after the run.
+
+READ THE FULL PROMPT
+Inbox (3) - Gmail
+reference:3000/mail/u/0/#inbox
+The task prompt, and the reference inbox the agent starts from.
+The Results
+
+We ran ten frontier models, each in its own vendor's coding harness, at low, medium and high reasoning effort on all nine apps, and the OpenAI and Anthropic models also at xhigh and max. Muse Wonder 1.0 was run at high, xhigh and max only. Claude Fable 5.2 at max effort leads with a full score of 65.8%, for $1,586 and about six and a half hours per run, and scores above 54% at every effort. Claude Opus 5.5 at xhigh effort follows with a full score of 34.2%, nearly twice the next model, GPT-6 Astra at max (17.5%), but it also spends heavily: $652 and about five and a half hours per run. GPT-6.1 Sol reaches 12.6% at max effort for $25 a run.
+
+FULL SCORE VS. COST PER RUN, BY REASONING EFFORT
+[chart legend: Claude Opus 5.5, Claude Fable 5.2, Claude Fable 5.1, GPT-6.1 Sol, GPT-6 Astra, Grok 4.7, Gemini 4 Argon, Gemini 3.8 Flash, Muse Wonder 1.0, Muse Spark 1.3; EFFORT LOW MEDIUM HIGH XHIGH MAX; y 0%-100%; x avg solver cost per run (log scale) $1-$3000]
+
+BEST EFFORT (default tab shown; ALL EFFORTS tab not expanded in this text extract)
+#	MODEL		FULL	AVG COST	AVG TIME	STEPS
+1	Claude Fable 5.2[max]	65.8%	$1585.74	6h 39m	16,726
+2	Claude Opus 5.5[xhigh]	34.2%	$652.07	5h 36m	10,305
+3	GPT-6 Astra[max]	17.5%	$207.27	6h 20m	1,290
+4	Claude Fable 5.1[high]	13.3%	$272.24	2h 13m	2,768
+5	GPT-6.1 Sol[max]	12.6%	$25.35	6h 40m	793
+6	Gemini 4 Argon[medium]	8.6%	$88.50	3h 47m	1,615
+7	Muse Wonder 1.0[high]	3.7%	$8.60	19m	135
+8	Grok 4.7[low]	2.8%	$18.32	26m	532
+9	Muse Spark 1.3[medium]	1.5%	$5.46	32m	235
+10	Gemini 3.8 Flash[medium]	1.0%	$2.01	17m	219
+
+FULL SCORE BY WEBSITE (BEST EFFORT)
+CLAUDE FABLE 5.2 MAX	85.1	56.8	72.1	69.3	78.8	40.0	67.0	54.5	68.1	65.8
+CLAUDE OPUS 5.5 XHIGH	65.0	14.0	32.5	36.7	51.2	8.6	41.8	18.4	39.7	34.2
+GPT-6 ASTRA MAX	33.8	4.6	8.2	13.9	8.7	9.2	38.7	7.8	32.6	17.5
+CLAUDE FABLE 5.1 HIGH	57.6	2.2	2.6	7.6	9.2	6.3	11.5	14.7	7.7	13.3
+GPT-6.1 SOL MAX	30.4	3.3	7.1	12.2	13.2	5.4	16.6	9.8	15.1	12.6
+GEMINI 4 ARGON MEDIUM	30.2	20.1	2.9	0.0	0.4	0.6	4.9	15.6	2.6	8.6
+MUSE WONDER 1.0 HIGH	23.6	0.0	2.0	5.6	0.2	0.8	0.0	0.0	0.8	3.7
+GROK 4.7 LOW	12.4	0.0	0.7	5.3	0.4	0.9	2.3	0.8	2.6	2.8
+MUSE SPARK 1.3 MEDIUM	8.7	0.0	0.0	4.9	0.4	0.0	0.0	0.0	0.0	1.5
+GEMINI 3.8 FLASH MEDIUM	2.4	0.0	0.4	5.2	0.4	0.0	1.1	0.0	0.0	1.0
+Full score (%) on each of the nine apps. The avg column is the full score in the leaderboard above.
+Insights
+Explore first, or build and check at once
+
+The models differ less in which tools they reach for than in the order they use them. Below are the tool calls from one Claude Opus 5.5 solve and one Grok 4.7 solve, on the same time scale.
+
+Every tool call across all agents, grouped by what it was for. The Opus panel shows the first 92 minutes of a 5h 23m solve.
+
+Opus edits code within 2 minutes, builds by minute 8 and checks its clone by minute 13. Exploring, editing, building and checking then run side by side for the rest of the solve, about five kinds of tool at once. It submits a first version at 26 minutes and keeps refining it for hours after.
+
+Grok spends its first 15 minutes only on the reference, exploring pages and studying what it saved. It then alternates between studying and editing, never builds, and checks its clone against the reference only in the last few minutes before its single submit. On average it runs 1.4 kinds of tool at once.
+
+Minutes from the start of the solve to each model's first edit, build, clone check and submit, in the same two solves.
+Looking for training environments?
+
+We have hundreds of these across popular web and desktop applications. We also have smaller environments targeted at specific skills based on model failures from web clone tasks. Partner with us for access to our environments
+
+← ALL POSTS
+RSS
+[Note: table layout whitespace normalised; the all-efforts rows were confirmed separately by web-fetch (40 rows, identical to the rater's capture 89680b09a14dba4d0bc370f9ea426be479e5d84b.txt).]
+
+
+--- second capture of the same URL, from 89680b09a14dba4d0bc370f9ea426be479e5d84b.adjudicate1.txt (fetched 2026-12-04T10:58:04Z; rendered: false (web-fetch extract, adjudicator 1; tool-quoted strings; checked against verifier 3's rendered capture of the same URL)) ---
+Title/heading: "Introducing Web Clone Benchv1"
+Per tool: no sentence about comparing scores across versions.
+Build failure: "A build that does not come up on the contract port scores zero."
+Timeouts: the run ends "when 8 hours of wall-clock time are up, whichever comes first," and "the tree is then graded exactly as it stands."
+Per tool: refusals and other failed runs are not addressed.
+Reward hacking: high-fidelity environments help "to prevent reward hacking and overfitting."
+"A submission that serves the reference's own bundle is DISQUALIFIED and scores zero."
+Per tool: the page does not say whether or how runs were checked for copying the reference bundle, and reports no violations.

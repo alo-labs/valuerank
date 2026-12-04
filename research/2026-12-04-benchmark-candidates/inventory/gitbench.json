@@ -1,0 +1,160 @@
+{
+ "product": "GitBench (GitKraken)",
+ "slug": "gitbench",
+ "repo": "https://github.com/gitkraken/gitbench",
+ "version_pin": {
+  "board_version": "benchmark_suite_version 0.3.1 (result files of 2026-09-23)",
+  "last_updated_shown": "footer 'GitBench - Automated Git Task Benchmark 2026-09-29'",
+  "default_branch": "main",
+  "head_commit": "2b5f6332093a0a3441ac5d0d6d46f956af687db6",
+  "head_commit_date": "2026-09-29",
+  "latest_release": null,
+  "read_on": "2026-12-04"
+ },
+ "licence": {
+  "code": "MIT (root LICENSE), except any directory named 'plus' (LICENSE.plus); no 'plus' directory or LICENSE.plus exists at HEAD",
+  "reuse_terms": "MIT licence covers all repository files, including gitbench-results/: 'The following license applies to all files in this repository, except for those in or under any directory named \"plus\"' (LICENSE). No separate site terms seen on the board.",
+  "url": "https://github.com/gitkraken/gitbench/blob/main/LICENSE"
+ },
+ "enterprise_map": [
+  {
+   "path_or_feature": "Any directory named 'plus'",
+   "licence_or_status": "LICENSE.plus (not present at HEAD)",
+   "url": "https://github.com/gitkraken/gitbench/blob/main/LICENSE",
+   "quote": "except for those in or under any directory named \"plus\", which are covered by LICENSE.plus."
+  },
+  {
+   "path_or_feature": "Detailed analysis PDF",
+   "licence_or_status": "behind an email sign-up (free)",
+   "url": "https://gitkraken.com/blog/introducing-gitbench",
+   "quote": "you can also sign up for our detailed analysis in PDF form."
+  }
+ ],
+ "entitlement_map": [],
+ "docs_toc": [
+  {
+   "title": "Overview",
+   "url": "https://gitbench.gitkraken.com"
+  },
+  {
+   "title": "Models",
+   "url": "https://gitbench.gitkraken.com/models"
+  },
+  {
+   "title": "Benchmarks",
+   "url": "https://gitbench.gitkraken.com/benchmarks"
+  },
+  {
+   "title": "Explore",
+   "url": "https://gitbench.gitkraken.com/explore"
+  },
+  {
+   "title": "Compare",
+   "url": "https://gitbench.gitkraken.com/compare"
+  },
+  {
+   "title": "Methodology",
+   "url": "https://gitbench.gitkraken.com/methodology"
+  },
+  {
+   "title": "Introducing GitBench (blog, 2026-07-07)",
+   "url": "https://gitkraken.com/blog/introducing-gitbench"
+  },
+  {
+   "title": "README",
+   "url": "https://github.com/gitkraken/gitbench/blob/main/README.md"
+  },
+  {
+   "title": "CONTRIBUTING",
+   "url": "https://github.com/gitkraken/gitbench/blob/main/CONTRIBUTING.md"
+  },
+  {
+   "title": "LICENSE",
+   "url": "https://github.com/gitkraken/gitbench/blob/main/LICENSE"
+  },
+  {
+   "title": "Result files (JSON per model, effort and output mode)",
+   "url": "https://github.com/gitkraken/gitbench/tree/main/gitbench-results"
+  },
+  {
+   "title": "Agent API (read-only, versioned, per README)",
+   "url": "https://gitbench.gitkraken.com/api/agent/v1/"
+  }
+ ],
+ "release_notes": [],
+ "official_modules": [
+  {
+   "name": "gitbench-analyze-models skill",
+   "path": "skills/gitbench-analyze-models",
+   "ships": "in repo"
+  },
+  {
+   "name": "web report app",
+   "path": "web/",
+   "ships": "in repo"
+  }
+ ],
+ "tree": [
+  {
+   "path": "gitbench/",
+   "purpose": "Python harness: CLI, benchmarks, scorers, model adapters, export"
+  },
+  {
+   "path": "fixtures/",
+   "purpose": "YAML fixtures, 17 Git-domain categories x 12"
+  },
+  {
+   "path": "gitbench-results/",
+   "purpose": "Timestamped run result JSON (15 run folders, latest 20260923T020729Z)"
+  },
+  {
+   "path": "web/",
+   "purpose": "Astro web report (board), data catalog, agent API"
+  },
+  {
+   "path": "docs/",
+   "purpose": "ADRs, fixture audits, campaign rollout notes"
+  },
+  {
+   "path": "tests/",
+   "purpose": "pytest suite"
+  },
+  {
+   "path": "skills/",
+   "purpose": "agent skill for analysing results"
+  },
+  {
+   "path": "tools/",
+   "purpose": "scoring replay utility"
+  },
+  {
+   "path": "blog-assets/",
+   "purpose": "images"
+  },
+  {
+   "path": ".github/workflows",
+   "purpose": "CI"
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://api.github.com/repos/gitkraken/gitbench",
+   "reason": "GitHub API refused for this session (403, repository not enabled); repo read by git clone and raw files instead. Stars from the repo web page via web-fetch."
+  },
+  {
+   "url": "https://github.com/gitkraken/gitbench/commits/main",
+   "reason": "web-fetch robots_disallowed; history read from the clone."
+  },
+  {
+   "url": "https://gitbench.gitkraken.com",
+   "reason": "curl refused by proxy (403); site pages read via web-fetch summariser; dashboard charts show 'Loading...' in fetch, so cost/token/time values were not seen as rendered numbers."
+  }
+ ],
+ "security_notes": [
+  {
+   "url": "https://github.com/gitkraken/gitbench/blob/main/README.md",
+   "note": "README invites agents to install a skill: 'npx skills add gitkraken/gitbench --skill gitbench-analyze-models'. Not acted on."
+  }
+ ],
+ "notes": "No releases or tags. Benchmark suite versions 0.1.0 to 0.3.1 appear in result files. One author (Chris Griffing, three emails) made all 374 commits since 2025-12-04; first commit 2026-04-23. Other branches exist (deployment-errors, frontend-improvements, model-page-filters and others); main pinned. Site footer date equals last main commit (2026-09-29)."
+}

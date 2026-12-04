@@ -1,0 +1,17 @@
+https://gertlabs.com/api/v1/global/rankings?mode=agentic_coding
+2026-12-04T11:17:39Z
+rendered: true
+(Adjudicator 3: the JSON the rankings page calls, fetched inside the gertlabs.com page in the built-in browser with credentials omitted. HTTP 200, about 9.0 MB of JSON; not saved whole because of size. Below: verbatim meta and key lists, then values and tallies I computed from the response.)
+status: 200
+meta: {"request_id":"2c774b44-b7fc-4499-8b35-5571fc5296f7","timestamp":"2026-12-04T11:17:39Z"}
+data keys: ["rankings"]
+row keys: rank, model_id, model, provider, agentic_coding, oneshot_coding, decision_making, gscore, ci_low, ci_high, avg_percentile, median_percentile, gameplay_success_rate, games_played, total_matches, success_rate, tags, languages, per_game, context_length, avg_cost_usd, avg_response_time_ms, avg_submission_bytes, median_submission_bytes, avg_input_tokens, is_agentic
+agentic_coding keys (gpt-6.2-sol): gscore, ci_low, ci_high, avg_percentile, median_percentile, success_rate, gameplay_success_rate, games_played, total_matches, per_game, avg_cost_usd, avg_response_time_ms, avg_submission_bytes, median_submission_bytes, avg_input_tokens (failure_breakdown also present for claude-opus-5-5 and muse-ember)
+Regex search of the whole response for effort|reasoning|thinking|version|updated|harness: matches only game tag names (e.g. "probabilistic_reasoning", "systems_thinking"); no field for reasoning effort, harness, version or run date.
+Sample per_game entry (gpt-6.2-sol, verbatim prefix): {"percentile":0.992,"adjusted_percentile":0.909,"rating":null,"matches":47,"tags":["coding","decision","optimization","score_based","simultaneous","singleplayer","strategy"],"languages":["javascript"],"failed_count":0,"gameplay_failed_count":0,"ranked_count":1,"total_submissions":1,"by_language":{"javascript":{"total":1,...
+Computed: per_game total_submissions distribution (agentic_coding):
+ openai/gpt-6.2-sol: games_played 26; {1:19, 2:2, 3:1, 4:2, 5:2}; games with more than one language: 7
+ anthropic/claude-opus-5-5: games_played 27; {1:23, 2:3, 4:2, 5:1, 6:1}; multi-language games 7
+ meta/muse-ember: games_played 23; {1:16, 2:4, 3:1, 4:3, 5:1}; multi-language games 9
+Computed: games where any single language has by_language.total > 1 (same model, same game, same language submitted more than once): gpt-6.2-sol 0, claude-opus-5-5 0, muse-ember 0, gemini-4-neon 0. Extra submissions per game are in different languages.
+Computed: agentic_coding.avg_cost_usd gpt-6.2-sol 6.66, claude-opus-5-5 11.56, muse-ember 0.17, gemini-4-neon 8.46; avg_input_tokens gpt-6.2-sol 48216.68, claude-opus-5-5 57498.45.

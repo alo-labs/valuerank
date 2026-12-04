@@ -1,0 +1,13 @@
+https://llm-stats.com/benchmarks/ramp-swe-bench-v2
+2026-12-04T10:01:49Z
+rendered: false (web-fetch extract)
+[web-fetch extract, summarised by the fetch tool; mirror page, not the owner board]
+Description (paraphrased by tool): Ramp SWE-Bench v2 is a private coding benchmark from Ramp Labs with 500 backend engineering tasks, built from pull requests that Ramp's in-house agent merged into production after engineer review. Models get a one-shot prompt in a sandboxed copy of Ramp's codebase and must produce a review-ready patch. LLM judges compare each patch with the merged solution. Scored 0-1.
+Last updated: December 4, 2026 (page metadata shows a December 3, 2026 modification date).
+Sub-benchmarks: Ramp SWE-Bench v2 (Bash): the same tasks run in a bash-only mini-swe-agent harness (Ramp's v2.0 view), 22 models. The main page is the v2.1 Native view, where each model runs in its lab's own harness.
+Leaderboard (16 models): 1 GPT-6.2 Astra 0.764; 2 Gemini 4 Carbon 0.754; 3 GPT-6.2 Sol 0.734; 3 Claude Fable 5.2 0.734; 5 Gemini 4 Hydrogen 0.716; 6 GPT-6.1 Terra 0.704; 7 Claude Opus 5.5 0.678; 8 Grok 4.7 0.644; 9 GPT-6 Astra 0.634; 10 Claude Sonnet 5.5 0.632; 11 DeepSeek-V4.1-Flash-1017 0.608; 12 GPT-6.1 Sol 0.596; 13 Muse Wonder 0.586; 14 Claude Haiku 5.5 0.574; 15 GPT-6 Luna 0.524; 16 Muse Ember 0.518.
+The table has no per-row harness or effort labels. The provenance section says the Native view runs each model in its own harness (Codex, Claude Code, OpenCode for Gemini, Grok Build, a DeepSeek harness, and Muse Code), with pass@1 at high reasoning effort.
+Methodology notes: Pass@1, with a single attempt per task. Ramp reports 95% intervals of roughly ±4 points because of the 500-task sample size. Tasks, prompts, patches, and repository states are private, so LLM Stats cannot reproduce the results. Grading uses an LLM judge panel rather than tests. The judge models are not named. Runs over 3.5 hours and persistent harness errors count as failures. Runs are dated November 13-17, 2026, and web tools are disabled. Verification status is "Unverified," and the results are "Listed only".
+Source links: Paper and methodology: https://labs.ramp.com/swebench
+Terms/licence: links to llm-stats.com Terms of Service and Privacy Policy (text not included). The benchmark itself shows no license.
+

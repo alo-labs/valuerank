@@ -1,0 +1,151 @@
+https://labs.ramp.com/swebench#methodology
+2026-12-04T10:30:00Z
+rendered: true
+(Built-in browser, verifier 3's own tab; main element innerText of the Methodology tab, verbatim; diagram labels kept as rendered.)
+Overview
+Tasks
+Task synthesis pipeline
+Scoring
+Harness
+Privacy
+
+Ramp SWE-Bench v2 is a private, production-grounded coding benchmark built from real backend engineering work at Ramp. Public benchmarks can saturate quickly and leak into training data, and don't necessarily resemble the work our engineers do every day. Building our own benchmark gives us and the model providers we work with a contamination-free read on how different models handle engineering tasks at Ramp.
+
+This benchmark is meant to help us understand how different models handle the work Ramp engineers already delegate to AI. Alongside whether a model solves a task, we examine how it approaches the work: how it navigates a massive codebase, where it gets stuck, and when it decides its work is complete.
+
+Tasks derive from changes that Inspect, our in-house cloud-based coding agent, merged into production after engineer review (sign up for early access on inspect.com↗). The benchmark tasks' one-shot nature mirrors the background agent lifecycle where an engineer provides a prompt, the agent works asynchronously, and the expected output is a review-ready pull request.
+
+Work spans Ramp product and platform domains including:
+
+Accounting
+Bill pay
+AI agents
+Corporate cards
+Treasury
+Procurement
+Business banking
+Accounts receivable
+Travel
+Risk and compliance
+Spend management
+Customer support
+Tasks
+
+Each benchmark task derives from a pull request that follows from an engineer-to-Inspect conversation, makes a significant change, and was merged into production after code review. Tasks are anchored in the engineer's original intent: we synthesize one-shot task prompts from what the engineer actually asked Inspect to do in that conversation, and not from issue or PR descriptions. To assemble a task, we reconstruct the repository at the PR's base commit and hold out the merged solution patch and any accompanying test changes. The pull requests used to construct tasks were authored by over 200 engineers at Ramp.
+
+Agents receive
+Task prompt
+Repository at the base commit
+Vanilla harnesses and tools
+Agents don't receive
+Original engineer-to-Inspect conversation
+Merged changes
+Web access, custom tools
+Task synthesis pipeline
+
+Our task curation is fully automated, with checks at each stage to filter out unsuitable candidates. Roughly 10% of candidate pull requests make it through task construction and validation, and about 1% remain after we narrow down the set to tasks that discriminate best between different models. The bar is deliberately strict at every stage: we're willing to give up some good tasks to keep unfair ones out.
+
+Mine
+Gather merged PRs created with Inspect
+% tasks remaining
+Filter
+Drop PRs with trivial changes or insufficient complexity
+~90%
+Synthesize
+Distill the engineer's requests to Inspect into a standalone prompt
+~25%
+Validate
+Confirm the merged solution satisfies every requirement stated in the synthesized task prompt
+~20%
+Solve
+Run a ladder of cheap, middle tier, and frontier models and grade their solutions
+~10%
+Select
+Keep challenging tasks where models fail because of meaningful shortcomings in their solutions
+~1%
+
+Prompt synthesis is the tightest gate, rejecting about 60% of candidates. The goal is to turn an evolving conversation into a single-shot task a new agent can attempt on its own, preserving implementation choices that were explicitly requested or approved, without turning choices the agent made on its own into task requirements. The final prompts closely follow the engineer's requests, and we draw on the surrounding conversation to fill in missing context, accounting for corrections and changes in direction along the way.
+
+Each synthesized prompt is reviewed for fidelity to the user requests and feasibility in the solver's environment. The merged code is then checked against the prompt to confirm that it satisfies every requirement.
+
+The model ladder and a final review of the resulting solutions help select challenging, fair tasks. We review each task alongside the merged PR and the models' attempts to ensure that the requirements are stated in the prompt or inferable from the repository, and that models fail for meaningful reasons rather than missing information or overly strict grading.
+
+Scoring
+Task given
+Agent runs
+Submit patch
+LLM verifier
+Pass / Fail
+
+Verifying whether an open pull request meets the user's request is not trivial. We previously used task-specific tests to determine whether solver submissions were correct. This can go awry in many ways, as illustrated by the failure modes we discussed in our v1 release↗ and those identified in OpenAI's audit of SWE-Bench Pro↗. The biggest change between Ramp SWE-Bench v1 and v2 was how we grade the solutions.
+
+As is increasingly common, we now use a panel of LLM judges to grade solver submissions. The judges directly compare each candidate solution with the engineer-reviewed code merged into production. They identify the differences between the two patches, assess whether those differences matter to the task, and decide which patch handles them better. A candidate passes when there is no material difference for which the merged solution is better. Different implementations and improvements over the merged solution do not count against the candidate.
+
+This offers a scalable way to understand the specific ways solver models fall short. Since grading no longer depends on bespoke tests, we do not have to filter out otherwise valid tasks simply because they were merged with poorly specified tests. The diagram below summarizes how we use LLM judges at each stage. For a deeper look at our thinking and the process of building this verification pipeline, see Building LLM Judges to Judge LLMs↗.
+
+Verification pipeline
+1
+Extract differences
+Candidate
+Gold
+1
+2
+Patches are anonymized
+Extractor 1
+Extractor 2
+...
+Independent lists
+of differences
+2
+Deduplicate and consolidate
+Consolidator
+List of differences
+3
+Judge each difference
+Difference 1
+Judge 1
+Judge 2
+Difference 2
+Judge 1
+Judge 2
+...
+Judge 1
+Judge 2
+4
+Resolve disagreements
+Exchange rationales
+Judge 1
+Judge 2
+Respond and reconsider
+Judges agree
+Still split or uncertain
+Judge 3
+Judge 4
+Judge 5
+5
+Verdict
+No material difference
+≥ 1 material difference
+where gold is preferred
+Pass
+Fail
+Harness
+
+Harnesses shape model behavior, so we run every model two ways. The Bash view runs every model in mini-swe-agent↗, a minimal harness where the only tool is bash. In the default Native view, each model runs in its lab's own agent harness, or in OpenCode↗ where that harness isn't compatible with Ramp Router.
+
+Every model gets the same sandboxed environment for a task, runs at high reasoning effort, and has web tools disabled. Each result is a single attempt (pass@1). Harness errors that persist after repeated retries, and runs longer than 3.5 hours, count as failures.
+
+Privacy & contamination
+
+Because tasks derive from private Ramp production code, we cannot release prompts, patches, tests, or repository states. Our public dashboard reports aggregate metrics, pairwise comparisons, and redacted examples. Evaluation data is never used for training, enforced through agreements with model providers.
+
+Ramp SWE-Bench v2
+Created by Shaiyon Hariri & Sachet Bangia
+Last updated December 2, 2026
+·
+View v1 site
+Powered by
+Built on
+Inspect
+
+Links on page (href list via DOM): v1 release -> https://labs.ramp.com/swebench/v1#about ; Building LLM Judges to Judge LLMs -> https://builders.ramp.com/post/building-llm-judges-to-judge-llms ; mini-swe-agent -> https://github.com/SWE-agent/mini-swe-agent ; OpenCode -> https://opencode.ai/ ; View v1 site -> https://labs.ramp.com/swebench/v1 ; Powered by -> https://router.com/ ; Built on Inspect -> https://inspect.com/ . No terms, licence or data-download link present among the page's anchors.

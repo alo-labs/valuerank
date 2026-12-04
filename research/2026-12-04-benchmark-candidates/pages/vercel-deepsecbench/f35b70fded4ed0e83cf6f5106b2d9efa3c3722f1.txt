@@ -1,0 +1,30 @@
+https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities
+2026-12-04T10:00:13Z
+rendered: false (web-fetch extract)
+[WebFetch extracts, two calls, 2026-12-04. Tool summarised; sentences in quotes were returned as verbatim.]
+Published 27 Jul 2026 by Malte Ubl and Eric Dodds.
+"We selected 50 entry-point files and built a golden set of 231 human-judged findings."
+"The benchmark is run three times and the data published in the report is the median of the three runs."
+"The construction of the benchmark stays secret."
+"We don't disclose the repository, the commit, the files, or the findings, so there is nothing for models to train against."
+"Findings beyond the golden set are classified by a judge model as real or false, and count for or against the model…" (tool truncated). Judge model not named.
+"Each model's score is a recall-weighted F2 (Score = 100 × 5PR/(4P+R))…" (tool truncated); recall weighted twice precision.
+"Anthropic's most capable model, Fable 5, is absent because it declines security work, including defensive tasks."
+"We will add security-enabled versions to the benchmark when they are made available"
+"We will continue to update DeepsecBench with new models as they are released and measured."
+"During runs, routing, retries, and failover happen automatically, without any per-provider keys or rate limits to manage."
+Tool summary: benchmark runs on an open-source codebase at a commit from just before many vulnerabilities were fixed; best run found 30.7% recall (at time of post), 20 of 25 runs under 20%. Command example: pnpm deepsec process --project-id my-app --agent pi --model xai/grok-4.5. No errors/timeouts discussion. No formal model intake process. Does not state deepsec licence.
+
+
+--- second capture of the same URL, from f35b70fded4ed0e83cf6f5106b2d9efa3c3722f1-verify4.txt (fetched 2026-12-04T10:19:00Z; rendered: false (web-fetch extract, verifier 4)) ---
+[web-fetch extract; quoted sentences as returned]
+"DeepsecBench runs on an open-source codebase at a commit state just before a large number of vulnerabilities were fixed."
+"We selected 50 entry-point files and built a golden set of 231 human-judged findings."
+"We don't disclose the repository, the commit, the files, or the findings"
+"The benchmark is run three times and the data published in the report is the median of the three runs."
+"Each model's score is a recall-weighted F2 (Score = 100 × 5PR/(4P+R))"
+"Findings beyond the golden set are classified by a judge model as real or false"
+"The costs reported in the benchmark cover 50 files."
+"Anthropic's most capable model, Fable 5, is absent because it declines security work, including defensive tasks."
+"We will continue to update DeepsecBench with new models as they are released and measured."
+Tool: readers can "interact with and download these charts on the DeepsecBench page." Human judges' qualifications not described. Publish date 27 Jul 2026.

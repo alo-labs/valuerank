@@ -1,0 +1,681 @@
+{
+ "slug": "scale-swe-atlas",
+ "range": "AC",
+ "items": [
+  {
+   "id": "A1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "1 Claude Fable 5.2 (Claude Code) max NEW 80.55±4.80",
+   "rendered": "rendered: true",
+   "reason": "Lead rendered capture: all 34 Overall rows carry model, harness and effort (max/xhigh/high); confirmed by my own WebFetch (71bf...verify6.txt)."
+  },
+  {
+   "id": "A2",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "Performance Comparison Absolute scale (0–100)",
+   "rendered": "rendered: true",
+   "reason": "Public and capturable, but neither the rendered capture nor my fetch shows any date on the Overall tab; only NEW badges. Dates exist elsewhere (paper 5/7/2026, README 'Update November 2026' month only)."
+  },
+  {
+   "id": "A3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "Absolute scale (0–100)",
+   "rendered": "rendered: true",
+   "reason": "'Absolute scale (0–100)' in rendered capture and my fetch."
+  },
+  {
+   "id": "A4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "19 GPT 6.2 Sol (Codex) max NEW 60.48±5.90",
+   "rendered": "rendered: true",
+   "reason": "Harness in parentheses on every row; README configs table also names harness versions (claude-code 2.1.293, codex 0.142.1)."
+  },
+  {
+   "id": "A5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/sweatlas-refactoring",
+   "quote": "We ran a suite of frontier closed and open coding models on the benchmark, using Modal sandboxes using the Harbor Framework",
+   "rendered": "rendered: false",
+   "reason": "Scale runs every row; README gives Scale's own run configs for the leaderboard models; no vendor-submitted rows found."
+  },
+  {
+   "id": "A6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "Evaluating coding agents on codebase comprehension, test writing and refactoring",
+   "rendered": "rendered: true",
+   "reason": "Codebase QnA, test writing, refactoring on real repositories."
+  },
+  {
+   "id": "A7",
+   "original_level": "unverified",
+   "verdict": "changed",
+   "new_level": "native",
+   "url": "https://www.anthropic.com/claude/fable",
+   "quote": "Introducing Claude Fable 5.2 ... Nov 9, 2026",
+   "rendered": "rendered: false (web-fetch extract)",
+   "reason": "Board shows no date, but the lead's rendered capture has row '1 Claude Fable 5.2 (Claude Code) max NEW 80.55±4.80' and Anthropic's Fable page dates 'Introducing Claude Fable 5.2' Nov 9, 2026, so that row was added on or after 2026-11-09 (>= cutoff 2026-11-04). The repo README also says 'Update November 2026. SWE Atlas v1.1 is live ... Every model was re-run'. This is an inference from a vendor release date, not a board date; lead may prefer to keep unverified under the strict evidence rule."
+  },
+  {
+   "id": "A8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "1 Claude Fable 5.2 (Claude Code) max NEW 80.55±4.80",
+   "rendered": "rendered: true",
+   "reason": "Top 80.55±4.80, cohort rows spread 50.8-80.6."
+  },
+  {
+   "id": "A9",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "quote": "By Scale AI, grading adjusted by Artificial Analysis",
+   "rendered": "rendered: false",
+   "reason": "Confirmed partial. Checked cost basket in /home/claude/valuerank/valuerank/basket.py line 68: CODING_AGENT_TASKS includes 'swe-atlas-qna': 124 (AA Coding Agent Index cost basket), and emit_docs.py says SWE-Atlas QnA has no quality leaf. So the QnA subset is in ValueRank's cost basket; the combined Overall index (QnA+TW+RF) is not an AA evaluation."
+  },
+  {
+   "id": "B1",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "20 GPT 6.2 Astra (Codex) max  NEW  60.46±5.88",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "20 GPT 6.2 Astra (Codex) max  NEW  60.46±5.88",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B3",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "20 GPT 6.2 Astra (Codex) max  NEW  60.46±5.88",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B4",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "20 GPT 6.2 Astra (Codex) max  NEW  60.46±5.88",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "19 GPT 6.2 Sol (Codex) max  NEW  60.48±5.90",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B6",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "19 GPT 6.2 Sol (Codex) max  NEW  60.48±5.90",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B7",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "19 GPT 6.2 Sol (Codex) max  NEW  60.48±5.90",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B8",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "19 GPT 6.2 Sol (Codex) max  NEW  60.48±5.90",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B9",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "19 GPT 6.2 Sol (Codex) max  NEW  60.48±5.90",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B10",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "10 GPT 6.1 Sol (Codex) max  65.88±5.74",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B11",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "10 GPT 6.1 Sol (Codex) max  65.88±5.74",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B12",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "23 GPT 6.1 Terra (Codex) max  57.69±5.94",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B13",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "23 GPT 6.1 Terra (Codex) max  57.69±5.94",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B14",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "23 GPT 6.1 Terra (Codex) max  57.69±5.94",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B15",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "27 GPT 6 Luna (Codex) max  50.80±6.02",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B16",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "27 GPT 6 Luna (Codex) max  50.80±6.02",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B17",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "27 GPT 6 Luna (Codex) max  50.80±6.02",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B18",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "27 GPT 6 Luna (Codex) max  50.80±6.02",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B19",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "4 Gemini 4 Neon (Antigravity CLI) xhigh  NEW  72.01±5.45",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B20",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "4 Gemini 4 Neon (Antigravity CLI) xhigh  NEW  72.01±5.45",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B21",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "4 Gemini 4 Neon (Antigravity CLI) xhigh  NEW  72.01±5.45",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B22",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "6 Gemini 4 Carbon (Antigravity CLI) high  NEW  71.45±5.46",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B23",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "1 Claude Fable 5.2 (Claude Code) max  NEW  80.55±4.80",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B24",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "1 Claude Fable 5.2 (Claude Code) max  NEW  80.55±4.80",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B25",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "1 Claude Fable 5.2 (Claude Code) max  NEW  80.55±4.80",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B26",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "2 Claude Opus 5.5 (Claude Code) max  77.45±5.05",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B27",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "21 Claude Haiku 5.5 (Claude Code) max  59.43±5.92",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B28",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "21 Claude Haiku 5.5 (Claude Code) max  59.43±5.92",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B29",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "21 Claude Haiku 5.5 (Claude Code) max  59.43±5.92",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch."
+  },
+  {
+   "id": "B30",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "25 Muse Ember 1.0 (Muse Code) max  NEW  55.99±5.98",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch. 'Muse Ember 1.0' is the only Muse Ember row; Muse Wonder 1.0 and Muse Spark Open are not the cohort model."
+  },
+  {
+   "id": "B31",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "25 Muse Ember 1.0 (Muse Code) max  NEW  55.99±5.98",
+   "rendered": "rendered: true",
+   "reason": "Rendered lead capture row matches: exact model version found; effort comparison as rated. Same single source as rater (board), cross-checked by my own WebFetch. 'Muse Ember 1.0' is the only Muse Ember row; Muse Wonder 1.0 and Muse Spark Open are not the cohort model."
+  },
+  {
+   "id": "C1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/sweatlas-refactoring",
+   "quote": "Professional software engineers and technical experts with significant coding and agentic experience",
+   "rendered": "rendered: false",
+   "reason": "README: 'professional software engineering work'; refactoring tab names professional engineers and production repositories."
+  },
+  {
+   "id": "C2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/papers/sweatlas",
+   "quote": "Codebase QA (124 tasks), Test Writing (90 tasks), and Refactoring (70 tasks).",
+   "rendered": "rendered: false",
+   "reason": "README lane table also states 124/90/70 tasks; 284 total."
+  },
+  {
+   "id": "C3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/scaleapi/SWE-Atlas",
+   "quote": "To prevent solution lookup, the QnA and Test Writing tasks restrict network access during agent.run().",
+   "rendered": "rendered: false",
+   "reason": "README: agent under a network allowlist, web tools off; QnA copyleft sources; paper memorization screens."
+  },
+  {
+   "id": "C4",
+   "original_level": "partial",
+   "verdict": "changed",
+   "new_level": "none",
+   "url": "https://raw.githubusercontent.com/scaleapi/SWE-Atlas/main/README.md",
+   "quote": "It combines the three category leaderboards into a single, easy-to-run index covering the same 284 tasks as v1.0.",
+   "rendered": "rendered: false",
+   "reason": "Rater took v1.1's existence as a partial refresh. The README states v1.1 kept the same 284 tasks (only judge, rubric wording and network rules changed), so the task set has not been refreshed as a new version; no stated refresh schedule for SWE Atlas found (2024 SEAL blog 'refresh multiple times a year' is about other leaderboards and is a goal, not a schedule)."
+  },
+  {
+   "id": "C5",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/sweatlas-qna",
+   "quote": "We have increased mini-swe-agent step count from 250 to 500 for newer models",
+   "rendered": "rendered: false",
+   "reason": "Confirmed partial: dated notes are scattered (README 'Update November 2026' on judge/criteria/network; QnA 'Update July 28, 2026'; step limit 250->500). No changelog covering tasks, grading, scoring and run limits; no CHANGELOG.md in repo (404)."
+  },
+  {
+   "id": "C6",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/embeds/swe-atlas-index.html",
+   "quote": "SWE Atlas v1.1 results",
+   "rendered": "rendered: false",
+   "reason": "Confirmed partial: version only on embed page title 'SWE Atlas v1.1 results'; the warning 'v1.1 scores aren't directly comparable to v1.0' is in the repo README, not on the board; Overall tab shows neither."
+  },
+  {
+   "id": "C7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/sweatlas-qna",
+   "quote": "Evaluation is performed by an LLM judge (Claude Opus 4.5) that scores the agent's answer",
+   "rendered": "rendered: false",
+   "reason": "Confirmed native, but note: for v1.1 (the Overall board) the README names the judge as 'openai/gpt-6.1-sol at high reasoning effort, majority of 3 votes'; the rater's Opus 4.5 quote is the v1.0 subset-tab text."
+  },
+  {
+   "id": "C8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://static.scale.com/uploads/6691558a94899f2f65a87a75/Coding_Agent_Eval%20(5).pdf",
+   "quote": "Across 510 rubric evaluations, the model had a unanimous judgement on 99.2% of items.",
+   "rendered": "rendered: false",
+   "reason": "Confirmed: paper unanimity 99.2% and pin-judge advice; README adds majority of 3 votes and a pinned judge model/effort for v1.1."
+  },
+  {
+   "id": "C9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/sweatlas-tw",
+   "quote": "Each model was run with 3 trials, and we report the mean resolve rate across the trials.",
+   "rendered": "rendered: false",
+   "reason": "README: '3 attempts per task'; config n_attempts: 3; score is mean pass@1."
+  },
+  {
+   "id": "C10",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://static.scale.com/uploads/6691558a94899f2f65a87a75/Coding_Agent_Eval%20(5).pdf",
+   "quote": "Pass@1 is the mean per-trial pass rate (Wilson 95% CI computed at the trial level)",
+   "rendered": "rendered: false",
+   "reason": "± CI on every row in rendered capture."
+  },
+  {
+   "id": "C11",
+   "original_level": "partial",
+   "verdict": "changed",
+   "new_level": "native",
+   "url": "https://raw.githubusercontent.com/scaleapi/SWE-Atlas/main/README.md",
+   "quote": "An agent timeout is graded on the work the agent left; a refusal, an empty answer or a submission the judge could not rate scores 0.",
+   "rendered": "rendered: false",
+   "reason": "Rater found only the QnA refusal note. The repository README (different evidence path: repo, not leaderboard tab) states timeouts, refusals, empty answers and judge failures, and that infrastructure-error trials are rerun, not scored; configs/gpt-6.1-sol.yaml confirms AgentTimeoutError and AgentSafetyRefusalError are graded, not retried."
+  },
+  {
+   "id": "C12",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/sweatlas-refactoring",
+   "quote": "Any modifications to test files result in automatic failure.",
+   "rendered": "rendered: false",
+   "reason": "Test-file modification auto-fails; README credits reward-hacking feedback that hardened environments."
+  },
+  {
+   "id": "C13",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/scaleapi/SWE-Atlas",
+   "quote": "We provide example configs to run the benchmark in run_config/",
+   "rendered": "rendered: false",
+   "reason": "README per-config table gives harness, version and reasoning effort; board shows harness and effort per row; paper Table 8 thinking settings."
+  },
+  {
+   "id": "C14",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/api/pdf/leaderboard/sweatlas-qna",
+   "quote": "Gpt 5.4 xHigh (Codex) ... Gpt 5.4 xHigh (Mini-SWE-Agent)",
+   "rendered": "rendered: false",
+   "reason": "Confirmed partial: Overall tab (the rated board) shows one harness per model; only the older QnA subset export shows Codex and Mini-SWE-Agent rows for the same model."
+  },
+  {
+   "id": "C15",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://static.scale.com/uploads/6691558a94899f2f65a87a75/Coding_Agent_Eval%20(5).pdf",
+   "quote": "We observe that cost per task increases as the pass rate increases.",
+   "rendered": "rendered: false",
+   "reason": "Confirmed partial: 'Score vs. cost' chart on embed page has no readable per-row values and no pricing method; no cost column on the board."
+  },
+  {
+   "id": "C16",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": "rendered: false",
+   "reason": "Searched rendered capture, my fetch of board and embed, README: no token counts per row."
+  },
+  {
+   "id": "C17",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": "rendered: false",
+   "reason": "No wall time or steps per row; README only describes timeouts in task.toml."
+  },
+  {
+   "id": "C18",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": "rendered: false",
+   "reason": "No refusal rate per row anywhere checked."
+  },
+  {
+   "id": "C19",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": "rendered: false",
+   "reason": "No cost figures on the board, so no restatement."
+  },
+  {
+   "id": "C20",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "Evaluating coding agents on codebase comprehension, test writing and refactoring",
+   "rendered": "rendered: true",
+   "reason": "Three lanes of work."
+  },
+  {
+   "id": "C21",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "quote": "Overall QnA Test Writing Refactoring",
+   "rendered": "rendered: true",
+   "reason": "Confirmed partial: subset tabs exist but hold older rows and do not break down the Overall rows."
+  },
+  {
+   "id": "C22",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": "rendered: false",
+   "reason": "README: 'results are on the SWE Atlas leaderboard'; repo holds tasks and configs, no results files; embed has no download links."
+  },
+  {
+   "id": "C23",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://static.scale.com/uploads/6691558a94899f2f65a87a75/Coding_Agent_Eval%20(5).pdf",
+   "quote": "We release the full task suite, evaluation harness and judge prompts.",
+   "rendered": "rendered: false",
+   "reason": "README: tasks, graders, rubrics, judge prompts and run configs in repo; method in paper."
+  },
+  {
+   "id": "C24",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": "rendered: false",
+   "reason": "Confirmed none: repo Apache-2.0 covers tasks/harness; site terms reserve rights; no grant to republish scores."
+  },
+  {
+   "id": "C25",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://labs.scale.com/leaderboard",
+   "quote": "If you'd like to add your model to this leaderboard or a future version, please contact",
+   "rendered": "rendered: false",
+   "reason": "Contact route on labs leaderboard index; README also explains running your own model."
+  },
+  {
+   "id": "C26",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": "rendered: false",
+   "reason": "No outside validation found in README, paper extract, embed or board."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://github.com/scaleapi/SWE-Atlas/commits/main",
+   "reason": "robots_disallowed for WebFetch, 403 for curl; commit dates for the November update not read"
+  },
+  {
+   "url": "https://labs.scale.com/leaderboard/swe-atlas?tab=overall",
+   "reason": "curl blocked by proxy (403); read via lead rendered capture and WebFetch"
+  },
+  {
+   "url": "https://huggingface.co/datasets/ScaleAI/SWE-Atlas-QnA",
+   "reason": "proxy 403 for curl"
+  }
+ ],
+ "security_notes": []
+}

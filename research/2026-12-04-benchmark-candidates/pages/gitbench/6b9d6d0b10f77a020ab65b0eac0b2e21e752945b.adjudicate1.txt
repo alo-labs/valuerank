@@ -1,0 +1,30 @@
+https://github.com/gitkraken/gitbench/blob/main/README.md
+2026-12-04T10:59:41Z
+rendered: false (git clone, adjudicator 1)
+[git clone of https://github.com/gitkraken/gitbench, HEAD 2b5f6332093a0a3441ac5d0d6d46f956af687db6 (2026-09-29); README excerpt verbatim, lines 423-434]
+
+| Field                        | Meaning                                                    |
+| ---------------------------- | ---------------------------------------------------------- |
+| `schema_version` / `version` | Integer output schema version for result readers           |
+| `benchmark_suite_version`    | `0.x` suite version tied to benchmark and fixture coverage |
+
+During the pre-1.0 period, bump `benchmark_suite_version` whenever fixtures, benchmark definitions, prompts, expected answers, or scoring rules change in a way that affects comparability. Use `0.x` minor bumps for added or behavior-changing benchmark coverage, and patch bumps for corrections that keep the same intended coverage.
+
+Generated default artifact filenames include the benchmark suite version, and report rendering sorts accumulated runs by `benchmark_suite_version` first, then timestamp.
+
+## Benchmarks
+
+
+[BENCHMARK_SUITE_VERSION in gitbench/version.py at each commit that touched it:]
+2026-05-04 4a87be9 feat: add versioning and fix broken CLI tests -> BENCHMARK_SUITE_VERSION = "0.1.0"
+2026-05-28 7a62f12 fix: Fine tune some of the bad fixtures -> BENCHMARK_SUITE_VERSION = "0.2.0"
+2026-06-08 b7dd373 chore: archive latest changes -> BENCHMARK_SUITE_VERSION = "0.3.0"
+2026-06-15 66305b9 feat: implement campaign logic for making the results of a run more reliable by running fixtures multiple times per model/effort combo as well as text and structured output -> BENCHMARK_SUITE_VERSION = "0.3.0"
+2026-06-22 7668e70 fix: handle worktree usage tests better -> BENCHMARK_SUITE_VERSION = "0.3.1"
+2026-06-22 a9fa012 fix: harden LLM judge campaign wiring -> BENCHMARK_SUITE_VERSION = "0.3.1"
+
+[fixtures/ file count at 4a87be9, 7a62f12, b7dd373, 7668e70, HEAD: 204 204 204 204 204 (same 204 files throughout; every change between versions is a modification, none added or removed)]
+[git diff --shortstat 4a87be9 7a62f12 -- fixtures:  204 files changed, 6310 insertions(+), 3748 deletions(-)]
+[git diff --shortstat b7dd373 7668e70 -- fixtures:  79 files changed, 132 insertions(+), 76 deletions(-)]
+[benchmark_suite_version across all 760 published result files in gitbench-results/:     760 "benchmark_suite_version": "0.3.1"]
+[web/src/pages/methodology.astro: 'The benchmark suite is under active development. New fixtures and benchmarks are added regularly, and scoring thresholds may be tuned over time.']

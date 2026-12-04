@@ -1,0 +1,74 @@
+{
+ "product": "Ramp SWE-Bench v2",
+ "slug": "ramp-swe-bench-v2",
+ "repo": null,
+ "version_pin": {
+  "edition": "Ramp SWE-Bench v2 (owner page labs.ramp.com/swebench). Per the llm-stats mirror: v2.1 Native view (16 models, each lab's own harness) and v2.0 Bash view (22 models, mini-swe-agent).",
+  "last_updated_shown": "not readable on owner page (client-rendered); mirror footer says December 4, 2026; mirror says runs dated 2026-11-06 to 2026-11-17",
+  "read_on": "2026-12-04"
+ },
+ "licence": {
+  "code": "not applicable (a results board)",
+  "reuse_terms": "Not readable: the owner page body did not render without a browser, and no terms page was found. The llm-stats mirror shows a blank licence column and links only to llm-stats' own terms. Lead must capture the owner page footer/terms in a browser.",
+  "url": "https://labs.ramp.com/swebench"
+ },
+ "enterprise_map": [
+  {
+   "path_or_feature": "Task set, prompts, patches and repository states",
+   "licence_or_status": "private (not released)",
+   "url": "https://llm-stats.com/benchmarks/ramp-swe-bench-v2",
+   "quote": "Tasks, prompts, patches, and repository states are private, so LLM Stats cannot reproduce the results. (mirror, web-fetch summary)"
+  }
+ ],
+ "entitlement_map": [],
+ "docs_toc": [
+  {
+   "title": "Ramp SWE-Bench v2 board and methodology (owner; client-rendered)",
+   "url": "https://labs.ramp.com/swebench"
+  },
+  {
+   "title": "Leaderboard chart image (owner)",
+   "url": "https://labs.ramp.com/swebench/v2-og.png"
+  },
+  {
+   "title": "Mirror: Ramp SWE-Bench v2 (Native view)",
+   "url": "https://llm-stats.com/benchmarks/ramp-swe-bench-v2"
+  },
+  {
+   "title": "Mirror: Ramp SWE-Bench v2 (Bash)",
+   "url": "https://llm-stats.com/benchmarks/ramp-swe-bench-v2-bash"
+  },
+  {
+   "title": "Third-party article summarising the owner tables (FourWeekMBA)",
+   "url": "https://fourweekmba.com/ai-ramp-swe-bench-v2-native-harnesses-add-up-to-9-8-points/"
+  }
+ ],
+ "release_notes": [],
+ "official_modules": [],
+ "tree": [
+  {
+   "path": "v2.1 Native view",
+   "purpose": "Each model in its lab's own harness (Codex, Claude Code, OpenCode, Grok Build, DeepSeek harness, Muse Code), per mirror"
+  },
+  {
+   "path": "v2.0 Bash view",
+   "purpose": "Same 500 tasks in a bash-only mini-swe-agent harness, per mirror"
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://labs.ramp.com/swebench",
+   "reason": "Owner board is client-rendered: web-fetch returned metadata only (title, description, chart alt text); curl refused by the cloud proxy (CONNECT 403). Rows, methodology, dates and terms need a real-browser capture by the lead."
+  },
+  {
+   "url": "https://labs.ramp.com/swebench/v2-og.png",
+   "reason": "Leaderboard chart image: web-fetch returned a server error."
+  },
+  {
+   "url": "https://llm-stats.com/benchmarks/ramp-swe-bench-v2-bash",
+   "reason": "Mirror only; curl refused by proxy (403); read through web-fetch summariser, so quotes are the tool's text, not raw page text."
+  }
+ ],
+ "security_notes": [],
+ "notes": "No public repository, changelog, data download or paper URL was found; mirror says 'Paper and maintainer page: https://labs.ramp.com/swebench'. All method facts here come from the llm-stats mirror and a third-party article, because the owner body did not render via fetch. A CSV is mentioned by the mirror ('no result in Ramp's CSV') but no CSV URL was found. Maturity facts are null except snapshot date."
+}

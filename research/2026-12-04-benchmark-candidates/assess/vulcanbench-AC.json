@@ -1,0 +1,686 @@
+{
+ "product": "VulcanBench Frontier v4",
+ "slug": "vulcanbench",
+ "repo": "https://github.com/morganlinton/VulcanBench",
+ "licence": {
+  "code": "not applicable (a results board)",
+  "reuse_terms": "Repository: Apache 2.0 (README 'Apache 2.0 (see LICENSE and NOTICE).'); site pages state no terms for reusing scores."
+ },
+ "edition_note": "Current public board: VulcanBench Frontier v4 suite, leaderboard updated 2026-11-24, CSV swe-v4-board.csv (100 rows). Methodology and leaderboard quotes rated true rendered come from the lead's browser captures; my own captures are web-fetch extracts.",
+ "version_or_commit": "Frontier v4 suite, updated 2026-11-24; repository main read 2026-12-04 (CHANGELOG latest release 0.10.0, 2026-10-30)",
+ "range": "AC",
+ "calibration": [],
+ "items": [
+  {
+   "id": "A1",
+   "level": "native",
+   "addon": false,
+   "note": "Every CSV row has a model and an effort column; board header says every model at every effort.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "rank,model,lab,harness,effort,best_effort,n,combined_33",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A2",
+   "level": "native",
+   "addon": false,
+   "note": "Public dated board with a free CSV download.",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Updated 2026-11-24 · 23 tasks · 21 models · 100 model×effort columns · 2267 runs · v4 suite",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A3",
+   "level": "native",
+   "addon": false,
+   "note": "Combined score is a fixed 0-100 formula, not a relative rating.",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "For each run, the combined score is 100 × (0.50F + 0.085Q + 0.085S + 0.33C), with each factor on a 0 to 1 scale.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A4",
+   "level": "native",
+   "addon": false,
+   "note": "harness column on every row (Claude Code, Codex, Cursor, Antigravity, Muse Code, DeepSeek Harness, Mirror CLI); reports name CLI versions.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "rank,model,lab,harness,effort",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A5",
+   "level": "native",
+   "addon": false,
+   "note": "Runs made by the board owner (an independent harness, not affiliated with any provider). Judgement call: the owner also sells commissioned runs to labs, which may be published if the lab chooses ('Commissioned runs are private and labeled'); still run by the owner, not vendor-reported. No row is marked commissioned in the CSV.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/README.md",
+   "quote": "VulcanBench is an independent evaluation harness and is not affiliated with, sponsored by, or endorsed by any model provider.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A6",
+   "level": "native",
+   "addon": false,
+   "note": "Coding agents repair a replacement implementation; graded by hidden tests.",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Binary-parity tasks ask an agent to repair a replacement implementation until its behavior matches a compiled legacy program.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A7",
+   "level": "native",
+   "addon": false,
+   "note": "Updated 2026-11-24, within 30 days of 2026-12-04; GPT-6.2 Sol report published 2026-11-19.",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Updated 2026-11-24 · 23 tasks · 21 models · 100 model×effort columns · 2267 runs · v4 suite",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A8",
+   "level": "partial",
+   "addon": false,
+   "note": "Judgement call. Combined scores still spread (top 93.8; frontier rows 86-94 with SE about 0.3-1.1), but the functional part is saturated: most frontier rows pass 23 of 23 tasks, so separation rests mainly on the LLM-judged Code quality third. The GPT-6.2 Sol report itself says its five efforts differ by about one SE.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "1,Fable 5.2,Anthropic,Claude Code,max,True,23,93.8460,0.4180,86.0241,23",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A9",
+   "level": "native",
+   "addon": false,
+   "note": "Independent board (Bold Metrics CTO); not an Artificial Analysis evaluation.",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "I built VulcanBench to help engineering teams choose models based on the work they need to deliver.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B1",
+   "level": "native",
+   "addon": false,
+   "note": "Row for GPT-6.2 Astra at extra-high (xhigh) via Codex; protocol code-quality-maintenance-v3.33.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "29,GPT-6.2 Astra,OpenAI,Codex,extra-high,False,23,89.0531",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B2",
+   "level": "native",
+   "addon": false,
+   "note": "Row for GPT-6.2 Astra at max (max) via Codex; protocol code-quality-maintenance-v3.33.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "23,GPT-6.2 Astra,OpenAI,Codex,max,True,23,89.4201",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B3",
+   "level": "native",
+   "addon": false,
+   "note": "Row for GPT-6.2 Astra at high (high) via Codex; protocol code-quality-maintenance-v3.33.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "25,GPT-6.2 Astra,OpenAI,Codex,high,False,23,89.2617",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B4",
+   "level": "native",
+   "addon": false,
+   "note": "Row for GPT-6.2 Astra at medium (medium) via Codex; protocol code-quality-maintenance-v3.33.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "32,GPT-6.2 Astra,OpenAI,Codex,medium,False,23,88.8873",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B5",
+   "level": "native",
+   "addon": false,
+   "note": "Row for GPT-6.2 Sol at max (max) via Codex; protocol code-quality-maintenance-v3.31.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "35,GPT-6.2 Sol,OpenAI,Codex,max,False,23,88.7438",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B6",
+   "level": "native",
+   "addon": false,
+   "note": "Row for GPT-6.2 Sol at extra-high (xhigh) via Codex; protocol code-quality-maintenance-v3.31.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "30,GPT-6.2 Sol,OpenAI,Codex,extra-high,True,23,89.0059",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B7",
+   "level": "native",
+   "addon": false,
+   "note": "Row for GPT-6.2 Sol at high (high) via Codex; protocol code-quality-maintenance-v3.31.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "33,GPT-6.2 Sol,OpenAI,Codex,high,False,23,88.8619",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B8",
+   "level": "native",
+   "addon": false,
+   "note": "Row for GPT-6.2 Sol at medium (medium) via Codex; protocol code-quality-maintenance-v3.31.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "31,GPT-6.2 Sol,OpenAI,Codex,medium,False,23,88.9414",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B9",
+   "level": "native",
+   "addon": false,
+   "note": "Row for GPT-6.2 Sol at low (low) via Codex; protocol code-quality-maintenance-v3.31.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "38,GPT-6.2 Sol,OpenAI,Codex,low,False,23,88.4360",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B10",
+   "level": "native",
+   "addon": false,
+   "note": "Row for GPT-6.1 Sol at max (max) via Codex; protocol code-quality-maintenance-v3.18.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "41,GPT-6.1 Sol,OpenAI,Codex,max,False,23,88.3478",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B11",
+   "level": "native",
+   "addon": false,
+   "note": "Row for GPT-6.1 Sol at medium (medium) via Codex; protocol code-quality-maintenance-v3.18.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "59,GPT-6.1 Sol,OpenAI,Codex,medium,False,23,86.4410",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B12",
+   "level": "native",
+   "addon": false,
+   "note": "Row for GPT-6.1 Terra at extra-high (xhigh) via Codex; protocol code-quality-maintenance-v3.29.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "69,GPT-6.1 Terra,OpenAI,Codex,extra-high,False,23,83.6751",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B13",
+   "level": "native",
+   "addon": false,
+   "note": "Row for GPT-6.1 Terra at high (high) via Codex; protocol code-quality-maintenance-v3.29.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "77,GPT-6.1 Terra,OpenAI,Codex,high,False,23,79.1898",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B14",
+   "level": "native",
+   "addon": false,
+   "note": "Row for GPT-6.1 Terra at medium (medium) via Codex; protocol code-quality-maintenance-v3.29.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "76,GPT-6.1 Terra,OpenAI,Codex,medium,False,23,80.0953",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B15",
+   "level": "native",
+   "addon": false,
+   "note": "Row for GPT-6 Luna at extra-high (xhigh) via Codex; protocol code-quality-maintenance-v3.16.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "79,GPT-6 Luna,OpenAI,Codex,extra-high,True,21,78.7864",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B16",
+   "level": "native",
+   "addon": false,
+   "note": "Row for GPT-6 Luna at high (high) via Codex; protocol code-quality-maintenance-v3.16.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "92,GPT-6 Luna,OpenAI,Codex,high,False,23,57.3514",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B17",
+   "level": "native",
+   "addon": false,
+   "note": "Row for GPT-6 Luna at medium (medium) via Codex; protocol code-quality-maintenance-v3.16.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "96,GPT-6 Luna,OpenAI,Codex,medium,False,23,45.7192",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B18",
+   "level": "native",
+   "addon": false,
+   "note": "Row for GPT-6 Luna at low (low) via Codex; protocol code-quality-maintenance-v3.16.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "99,GPT-6 Luna,OpenAI,Codex,low,False,23,40.8310",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B19",
+   "level": "native",
+   "addon": false,
+   "note": "Row for Gemini 4 Neon at extra-high (xhigh) via Antigravity; protocol code-quality-maintenance-v3.32.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "49,Gemini 4 Neon,Google,Antigravity,extra-high,False,22,87.7024",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B20",
+   "level": "native",
+   "addon": false,
+   "note": "Row for Gemini 4 Neon at high (high) via Antigravity; protocol code-quality-maintenance-v3.32.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "47,Gemini 4 Neon,Google,Antigravity,high,True,23,87.8685",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B21",
+   "level": "native",
+   "addon": false,
+   "note": "Row for Gemini 4 Neon at medium (medium) via Antigravity; protocol code-quality-maintenance-v3.32.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "51,Gemini 4 Neon,Google,Antigravity,medium,False,23,87.4833",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B22",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Gemini 4 Carbon in the 100-row v4 CSV (searched model column; Muse Wonder Full and Gemini 4 Neon are different model versions).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B23",
+   "level": "native",
+   "addon": false,
+   "note": "Row for Fable 5.2 at max (max) via Claude Code; protocol code-quality-maintenance-v3.30.2.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "1,Fable 5.2,Anthropic,Claude Code,max,True,23,93.8460",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B24",
+   "level": "native",
+   "addon": false,
+   "note": "Row for Fable 5.2 at extra-high (xhigh) via Claude Code; protocol code-quality-maintenance-v3.30.2.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "2,Fable 5.2,Anthropic,Claude Code,extra-high,False,23,93.2460",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B25",
+   "level": "native",
+   "addon": false,
+   "note": "Row for Fable 5.2 at high (high) via Claude Code; protocol code-quality-maintenance-v3.30.2.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "4,Fable 5.2,Anthropic,Claude Code,high,False,23,92.7612",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B26",
+   "level": "native",
+   "addon": false,
+   "note": "Row for Opus 5.5 at max (max) via Claude Code; protocol code-quality-maintenance-v3.15.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "17,Opus 5.5,Anthropic,Claude Code,max,False,23,90.2197",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B27",
+   "level": "native",
+   "addon": false,
+   "note": "Row for Haiku 5.5 at extra-high (xhigh) via Claude Code; protocol code-quality-maintenance-v3.24.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "12,Haiku 5.5,Anthropic,Claude Code,extra-high,False,22,91.8273",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B28",
+   "level": "native",
+   "addon": false,
+   "note": "Row for Haiku 5.5 at medium (medium) via Claude Code; protocol code-quality-maintenance-v3.24.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "68,Haiku 5.5,Anthropic,Claude Code,medium,False,22,84.0300",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B29",
+   "level": "native",
+   "addon": false,
+   "note": "Row for Haiku 5.5 at low (low) via Claude Code; protocol code-quality-maintenance-v3.24.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "64,Haiku 5.5,Anthropic,Claude Code,low,False,23,84.4242",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B30",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Muse Ember in the 100-row v4 CSV (searched model column; Muse Wonder Full and Gemini 4 Neon are different model versions).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B31",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Muse Ember in the 100-row v4 CSV (searched model column; Muse Wonder Full and Gemini 4 Neon are different model versions).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C1",
+   "level": "partial",
+   "addon": false,
+   "note": "v4 tasks are original behavioural-reconstruction tasks built around compiled legacy binaries, not real repositories or developer sessions; the merged-PR format belongs to other suites; professional review of tasks not stated.",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "This suite focuses on behavioral reconstruction. Each task includes a compiled binary, a written specification that has drifted from its behavior, and a replacement implementation based on that specification.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C2",
+   "level": "native",
+   "addon": false,
+   "note": "23 tasks stated.",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Updated 2026-11-24 · 23 tasks · 21 models · 100 model×effort columns · 2267 runs · v4 suite",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C3",
+   "level": "native",
+   "addon": false,
+   "note": "Original authorship, provenance and cutoff comparisons; network-off Docker sandbox; trace audits.",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "We reduce training-data contamination risk through original task authorship, recorded provenance, publication dates, and comparisons with documented model cutoffs.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C4",
+   "level": "native",
+   "addon": false,
+   "note": "Refreshed as new versions (v1, v2, v3, v4 suites); no calendar schedule.",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Task changes require a new version, preserving the earlier version for historical comparisons.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C5",
+   "level": "partial",
+   "addon": false,
+   "note": "Repository CHANGELOG.md is dated (Keep a Changelog, 0.1.0 2026-06-19 to 0.10.0 2026-10-30 plus Unreleased) and records harness, judging-round and timeout changes, but there is no board-level changelog; the September 2026 scoring-weight change is stated in the methodology, not in a dated changelog entry; methodology-notes says no dated changelog.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/CHANGELOG.md",
+   "quote": "All notable changes to VulcanBench are documented in this file.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C6",
+   "level": "native",
+   "addon": false,
+   "note": "Board header shows the v4 suite; the methodology and README warn about cross-version comparison.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/README.md",
+   "quote": "Earlier coding suites, kept so their archived reports stay reproducible. Results are only comparable within one suite.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C7",
+   "level": "native",
+   "addon": false,
+   "note": "Hidden tests plus lint, security and a model-judged Code quality protocol; judges named per report (GPT-6.2 Sol report: Muse Spark 1.3 and Grok 4.6) and in leaderboard notes.",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "v3.20 seats GPT-6.1 Sol in place of Grok 4.6 to judge Grok 4.7, see ◊",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C8",
+   "level": "native",
+   "addon": false,
+   "note": "Judge calibration exam with pre-declared gates; rubric frozen by hash; neutral-lab panel.",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Before a judge scores a single submission it takes a calibration exam on ten held-out programs",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C9",
+   "level": "none",
+   "addon": false,
+   "note": "Board rows are one attempt per task: 2267 runs over 100 columns of 23 tasks, and the GPT-6.2 Sol report says one attempt per task and level. The harness supports --repeat and three attempts are used only for task admission. Searched methodology, README, report swe-v4-gpt62-sol-v331, CSV columns (n is tasks).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C10",
+   "level": "native",
+   "addon": false,
+   "note": "combined_33_se column on every row.",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "SE is one task standard error of the combined score.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C11",
+   "level": "native",
+   "addon": false,
+   "note": "Refusals, timeouts and infrastructure errors each have a stated rule.",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Timeouts: the run is flagged separately. Scored timeout runs remain in the aggregate; a run that times out before verification receives a functional score of zero.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C12",
+   "level": "native",
+   "addon": false,
+   "note": "Trace audits of web and filesystem access; integrity incidents published; reports must state treatment of flagged runs.",
+   "url": "https://vulcanbench.com/methodology-notes.html",
+   "quote": "Integrity flags annotate the evidence; they do not automatically rescore or exclude a run.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C13",
+   "level": "native",
+   "addon": false,
+   "note": "Harness and effort on each row; requested and reported effort recorded; per-report CLI versions (Codex CLI 0.166.0).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Effort settings map to the provider's supported controls. Reports record the requested setting and, where available, the setting reported by the CLI.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C14",
+   "level": "none",
+   "addon": false,
+   "note": "On the current v4 board each model appears under exactly one harness (checked all 100 CSV rows). Harness studies (e.g. GLM 5.3 raw API vs ZCode, Report No. 18) are on the older v3 suite, a different version. Searched CSV harness column, docs/results/README.md.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C15",
+   "level": "native",
+   "addon": false,
+   "note": "mean_usd per row; pricing method stated. Grok 4.7 and Reflection Beam rows have no cost (no list price).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "estimates use the provider's published rates and recorded usage",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C16",
+   "level": "native",
+   "addon": false,
+   "note": "mean_raw_tokens, median_output_tokens and mean_output_tokens per row.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "mean_minutes,mean_usd,mean_raw_tokens,median_output_tokens,mean_output_tokens",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C17",
+   "level": "native",
+   "addon": false,
+   "note": "mean_minutes per row.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "passed,mean_minutes,mean_usd,mean_raw_tokens",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C18",
+   "level": "none",
+   "addon": false,
+   "note": "No refusal rate column in the CSV; methodology only says a refusal counts as an unsuccessful attempt. Searched CSV header, methodology, report swe-v4-gpt62-sol-v331 (mentions no refusals in prose only).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C19",
+   "level": "none",
+   "addon": false,
+   "note": "No statement that published costs are restated on price changes; prices are recorded with a 'checked' date. Searched methodology, methodology-notes, CHANGELOG.md and DECISIONS.md for restat, reprice, price change.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C20",
+   "level": "native",
+   "addon": false,
+   "note": "Several quality dimensions: functional, lint and complexity, security, Code quality.",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "The combined score measures functional correctness, lint and complexity, security, and Code quality.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C21",
+   "level": "partial",
+   "addon": false,
+   "note": "CSV publishes code_quality and passed beside combined_33, but not the lint-and-complexity and security components of the combined score.",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "combined_33,combined_33_se,code_quality,passed",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C22",
+   "level": "native",
+   "addon": false,
+   "note": "Free CSV download.",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "DOWNLOAD THE BOARD (CSV)",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C23",
+   "level": "native",
+   "addon": false,
+   "note": "Apache-2.0 repository with task definitions, grading code and harness; methodology written up.",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "The repository contains task definitions and grading code. Run artifacts retain available traces, patches, test results, usage, and configuration.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C24",
+   "level": "partial",
+   "addon": false,
+   "note": "The repository is Apache 2.0, which covers its published reports in docs/results, but the site (leaderboard, CSV) states no terms for reusing the scores and the v4 board CSV was not found in the repository (tried 3 paths). Reading 1: Apache 2.0 covers the reports and allows republishing with attribution. Reading 2: the site's CSV has no stated terms. Not legal advice.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/README.md",
+   "quote": "Apache 2.0 (see LICENSE and NOTICE).",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C25",
+   "level": "partial",
+   "addon": false,
+   "note": "Judgement call: a stated route exists (contact and a commissioned-run process), but it is a paid engagement by the lab and publishing is at the lab's choice; no public intake rule for adding frontier models.",
+   "url": "https://vulcanbench.com/benchmark-your-model.html",
+   "quote": "start a conversation: a couple of sentences about the model and what you're trying to learn is enough.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C26",
+   "level": "none",
+   "addon": false,
+   "note": "Methodology says the model-panel review is not human validation; no usage or outside-signal validation found. Searched methodology, methodology-notes, README.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://api.github.com/repos/morganlinton/VulcanBench",
+   "reason": "GitHub API not enabled for this session (403); raw.githubusercontent.com and a web-fetch of the repo page used instead"
+  },
+  {
+   "url": "https://vulcanbench.com/",
+   "reason": "curl blocked by the cloud proxy (CONNECT 403); web-fetch used"
+  }
+ ],
+ "security_notes": []
+}

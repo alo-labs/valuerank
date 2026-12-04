@@ -1,0 +1,14 @@
+https://raw.githubusercontent.com/scaleapi/SWE-Atlas/main/README.md
+2026-12-04T10:57:45Z
+rendered: false (curl, adjudicator 1; excerpt)
+# SWE Atlas v1.1
+> **Update November 2026.** SWE Atlas v1.1 is live. It combines the three category leaderboards
+> into a single, easy-to-run index covering the same 284 tasks as v1.0. Every model was re-run with
+> a new judge (GPT-6.1 Sol, majority of 3 votes), refined grading criteria and restricted network
+> access, so v1.1 scores aren't directly comparable to v1.0.
+...
+    └── tests/           the grader, rubrics and judge prompts
+...
+An agent timeout is graded on the work the agent left; a refusal, an empty answer or a submission
+the judge could not rate scores 0. Trials that ended on an infrastructure error are not scores:
+rerun them in place with `harbor jobs resume -p jobs/<job> -f <ErrorType>`.

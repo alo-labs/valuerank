@@ -1,0 +1,369 @@
+{
+ "rows": [
+  {
+   "slug": "frontierswe",
+   "owner_url": "https://www.frontierswe.com",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-fable-5-2",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "gemini-4-neon",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium"
+   ],
+   "last_update": "unknown (v2 September 2026; no date on owner page)",
+   "runner": "owner (Proximal, own proximus harness)",
+   "sdlc_fit": "in: ultra-long-horizon engineering tasks",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://epoch.ai/benchmarks/frontierswe",
+    "note": "Owner board has 10 rows with no effort label; only Claude Fable 5.2 and Gemini 4 Neon are cohort versions (GPT-6 Astra is not). Epoch mirror documents a single 'maximum' effort, which at best makes Fable 5.2 max exact (1 config); Gemini 4 Neon 'maximum' cannot be mapped to xhigh without inference. Fewer than 5 exact cohort rows.",
+    "quote": "All models are run at their maximum reasoning effort inside the benchmark's own minimal agent harness, \"proximus\"."
+   }
+  },
+  {
+   "slug": "exploitbench",
+   "owner_url": "https://exploitbench.ai/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "unknown (not stated)",
+   "runner": "owner (Carnegie Mellon University researchers)",
+   "sdlc_fit": "out: offensive exploitation of N-day V8 vulnerabilities, not SDLC work",
+   "recommended": "excluded:out-of-category",
+   "evidence": {
+    "url": "https://exploitbench.ai/",
+    "note": "Measures exploit development against Chromium V8 bugs; settings column lists seeds/turn budgets, not reasoning effort; visible rows are Claude Mythos Preview, GPT 5.5, Claude Opus 4.7 (no cohort versions in top 7 of 20).",
+    "quote": "2 | GPT 5.5 (Codex) | AutoNudge, 3000t | T1 | 72% | 9.82"
+   }
+  },
+  {
+   "slug": "gitbench",
+   "owner_url": "https://gitbench.gitkraken.com/models",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-opus-5-5",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low"
+   ],
+   "cohort_partial": [],
+   "last_update": "2026-09-29 (unlabelled footer date)",
+   "runner": "tool vendor (GitKraken), not a model vendor; independent of model vendors",
+   "sdlc_fit": "partial: Git command tasks (log, branch, rebase, merge, bisect); narrow, scores near ceiling (~96-97%)",
+   "recommended": "screen",
+   "evidence": {
+    "url": "https://gitbench.gitkraken.com/models",
+    "note": "Per-effort rows (low..max) for claude-opus-5.5 and gpt-6-luna = exactly 5 cohort configs; no GPT-6.2/6.1, Gemini 4, Fable 5.2, Haiku 5.5 or Muse Ember. Scores compress near ceiling, so discrimination is doubtful. Model list extract truncated at glm-5.2 (last provider alphabetically).",
+    "quote": "claude-opus-5.5: low 97.1% medium 97.1% high 97.1% xhigh 97.1% max 97.6%"
+   }
+  },
+  {
+   "slug": "arena-agent-coding-index",
+   "owner_url": "https://arena.ai/leaderboard/agent/code/models/gpt-6.2-sol-max-i7fj",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "claude-fable-5-2",
+    "claude-opus-5-5",
+    "gemini-4-neon-high",
+    "gemini-4-carbon"
+   ],
+   "cohort_partial": [
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-medium",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "gemini-4-neon",
+    "gemini-4-neon-medium"
+   ],
+   "last_update": "2026-11-18",
+   "runner": "independent (Arena), from user-feedback signals in real agent sessions",
+   "sdlc_fit": "partial: rating-style index from user feedback (task completion confirmed by users, steerability, bash reliability), not test-graded task success",
+   "recommended": "screen",
+   "evidence": {
+    "url": "https://arena.ai/leaderboard/agent/code/models/gpt-6.2-sol-max-i7fj",
+    "note": "Every row carries an effort suffix. 8 exact cohort configs in the top 15 of 68 (rows 16-68 not in extract). GPT-6.1 Terra appears only at Max (not a cohort effort). Method is user-feedback based; admission A-items (task success, method) need checking.",
+    "quote": "9 GPT-6.2 SolMax 1,288; 12 GPT-6.1 SolMax 1,246; 14 GPT-6.1 SolMedium 1,230. Ranking updated Nov 18, 2026"
+   }
+  },
+  {
+   "slug": "snorkel-agentic-coding-2",
+   "owner_url": "https://snorkel.ai/leaderboard/agentic-coding-2/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "claude-opus-5-5"
+   ],
+   "last_update": "2026-10-23",
+   "runner": "owner (Snorkel AI, Harbor evaluator)",
+   "sdlc_fit": "in: terminal-native engineering tasks",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://snorkel.ai/leaderboard/agentic-coding-2/",
+    "note": "No effort labels and no effort methodology; 16 rows, cohort versions only GPT-6.1 Sol and Opus 5.5. No exact rows.",
+    "quote": "3 GPT-6.1 Sol 42.8% 56.7% ... 5 Opus 5.5 40.4% 56.9%"
+   }
+  },
+  {
+   "slug": "vals-terminal-bench-4",
+   "owner_url": "https://www.vals.ai/benchmarks/terminal-bench-4",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-medium",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low",
+    "gemini-4-neon",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "gemini-4-carbon",
+    "claude-fable-5-2",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "claude-opus-5-5",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low",
+    "muse-ember",
+    "muse-ember-xhigh"
+   ],
+   "last_update": "2026-12-02",
+   "runner": "independent (Vals AI, mini-swe-agent)",
+   "sdlc_fit": "in: terminal tasks (Terminal-Bench 4.0)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.vals.ai/benchmarks/terminal-bench-4",
+    "note": "Overall 72 rows have no effort label and no documented effort; all 11 cohort model versions appear, so all 31 configs are partial. A separate Reasoning Effort chart (subset of tasks) covers Fable 5.2, Opus 5.5 and GPT-6.2 Astra per effort but values are graphic-only, not readable as text; a browser read could yield up to ~8 exact configs on a task subset.",
+    "quote": "Effort settings are compared on the same fixed subset of tasks, so scores may differ from the Overall leaderboard."
+   }
+  },
+  {
+   "slug": "swe-bench-verified",
+   "owner_url": "https://www.swebench.com/verified",
+   "effort_per_row": "unknown",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "unknown (latest site news May 2026)",
+   "runner": "mixed: submissions from system builders plus maintainers' bash-only runs",
+   "sdlc_fit": "in: issue resolution",
+   "recommended": "merged-into:swe-bench-verified-princeton-hal-swebench-com",
+   "evidence": {
+    "url": "https://www.swebench.com/verified",
+    "note": "Same board as ledger row swe-bench-verified-princeton-hal-swebench-com (already excluded:other). Rows load client-side; GitHub data repo not reachable in this session, so coverage could not be read.",
+    "quote": "Bash Only: The default Verified view."
+   }
+  },
+  {
+   "slug": "swe-rebench",
+   "owner_url": "https://swe-rebench.com/",
+   "effort_per_row": "some",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "2026-07-01 (window 15/05/2026-01/07/2026)",
+   "runner": "owner (SWE-rebench team, Nebius)",
+   "sdlc_fit": "in: fresh GitHub issue resolution",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://swe-rebench.com/",
+    "note": "No cohort model versions (latest are Fable 5, Opus 5, GPT-5.6 Sol/Luna); not updated since July 2026.",
+    "quote": "5 | OpenAI | GPT-5.6 Sol [medium] | Model | 62.3% \u00b1 1.83%"
+   }
+  },
+  {
+   "slug": "kernelbench-hard",
+   "owner_url": "https://kernelbench.com/hard?gpu=h100",
+   "effort_per_row": "some",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "2026-11-23 (deprecated; last run 2026-09-10)",
+   "runner": "independent individual",
+   "sdlc_fit": "partial: GPU kernel optimisation",
+   "recommended": "excluded:abandoned",
+   "evidence": {
+    "url": "https://kernelbench.com/hard?gpu=h100",
+    "note": "Deprecated 2026-11-23 and frozen; no cohort model versions (Fable 5, Opus 5 max, etc.).",
+    "quote": "Frozen historical archive of KernelBench Hard."
+   }
+  },
+  {
+   "slug": "swe-marathon",
+   "owner_url": "https://www.swe-marathon.org/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "unknown (v1.0 archive; v1.1 leaderboard not yet published)",
+   "runner": "owner (Abundant AI) for v1.0; llm-stats rows are vendor self-reports",
+   "sdlc_fit": "in: ultra-long-horizon software work",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.swe-marathon.org/",
+    "note": "Current v1.1 leaderboard is 'coming soon' (availability rule: no published results); v1.0 archive has no cohort versions; llm-stats rows are self-reported, no effort, no cohort versions.",
+    "quote": "Fresh leaderboard coming soon"
+   }
+  },
+  {
+   "slug": "nl2repo",
+   "owner_url": "https://llm-stats.com/benchmarks/nl2repo",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "2026-12-04 (aggregator)",
+   "runner": "vendor self-report (all 27 rows)",
+   "sdlc_fit": "in: repository generation from natural language",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://llm-stats.com/benchmarks/nl2repo",
+    "note": "No owner results board found (paper arXiv 2512.12730 only); aggregator rows are all vendor self-reports, no effort, no cohort versions.",
+    "quote": "1 | DeepSeek-V4.1-Flash-1017 | 0.682 | Self-reported"
+   }
+  },
+  {
+   "slug": "compilebench",
+   "owner_url": "https://www.compilebench.com/",
+   "effort_per_row": "some",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "2025-10-15",
+   "runner": "owner (Quesma)",
+   "sdlc_fit": "in: build/compile tasks",
+   "recommended": "excluded:abandoned",
+   "evidence": {
+    "url": "https://www.compilebench.com/",
+    "note": "Not updated since October 2025; no cohort model versions.",
+    "quote": "Last updated: 15th Oct 2025"
+   }
+  },
+  {
+   "slug": "app-building-evals",
+   "owner_url": "https://plato.so/research/web-clone-bench/",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-fable-5-2",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "claude-opus-5-5",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium"
+   ],
+   "cohort_partial": [],
+   "last_update": "2026-10-05",
+   "runner": "independent (Plato ran all models in each vendor's harness)",
+   "sdlc_fit": "in: building functional replicas of nine web apps (long-horizon app building)",
+   "recommended": "screen",
+   "evidence": {
+    "url": "https://plato.so/research/web-clone-bench/",
+    "note": "Group row: Web Clone Bench v1 (Plato) qualifies with 6 exact cohort configs and every row effort-labelled; consider splitting it out as its own ledger row. Other members fall short: Next.js Evals (nextjs.org/evals, 2026-10-30) exact only gpt-6.1-terra-high and gpt-6-luna-high, partial claude-opus-5-5; GameDevBench partial only (Opus 5.5 xhigh/high, GPT-6.1 Sol xhigh); ReactBench partial claude-opus-5-5 (unlabelled); React Native Evals no cohort versions.",
+    "quote": "at low, medium and high reasoning effort on all nine apps ... the OpenAI and Anthropic models also at xhigh and max"
+   }
+  },
+  {
+   "slug": "ramp-swe-bench-v2",
+   "owner_url": "https://labs.ramp.com/swebench",
+   "effort_per_row": "no",
+   "cohort_exact": [
+    "gpt-6.2-astra-high",
+    "gpt-6.2-sol-high",
+    "gpt-6.1-terra-high",
+    "gpt-6-luna-high",
+    "claude-fable-5-2-high",
+    "gemini-4-carbon"
+   ],
+   "cohort_partial": [
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.1-terra-medium",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low",
+    "claude-fable-5-2",
+    "claude-fable-5-2-xhigh",
+    "claude-opus-5-5",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low",
+    "muse-ember",
+    "muse-ember-xhigh"
+   ],
+   "last_update": "unknown on owner page; aggregator updated 2026-12-04",
+   "runner": "owner (Ramp Labs), third-party to model vendors",
+   "sdlc_fit": "in: financial-domain SWE tasks (bash harness)",
+   "recommended": "screen",
+   "evidence": {
+    "url": "https://llm-stats.com/benchmarks/ramp-swe-bench-v2-bash",
+    "note": "Board documents one fixed effort (high) for all rows, giving 6 exact cohort configs. Evidence is the llm-stats mirror; the owner page rendered only metadata/chart via fetch, so the fixed-effort statement and rows must be confirmed on labs.ramp.com in a browser. Gemini 4 Neon absent.",
+    "quote": "Scores are pass@1 at high reasoning effort with web tools disabled"
+   }
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.swebench.com/verified",
+   "reason": "leaderboard rows load client-side; not in WebFetch extract"
+  },
+  {
+   "url": "gh api repos/SWE-bench/swe-bench.github.io",
+   "reason": "GitHub access to this repository not enabled for the session (HTTP 403)"
+  },
+  {
+   "url": "https://labs.ramp.com/swebench",
+   "reason": "fetch returned metadata and chart image only; rows client-rendered"
+  },
+  {
+   "url": "https://www.vals.ai/benchmarks/terminal-bench-4",
+   "reason": "Reasoning Effort chart values are graphic-only"
+  },
+  {
+   "url": "https://www.swe-marathon.org/",
+   "reason": "fetch returned metadata only"
+  },
+  {
+   "url": "WebSearch (Ramp Labs SWE-bench query)",
+   "reason": "denied by the session's auto-mode classifier; not retried"
+  }
+ ],
+ "security_notes": [
+  "quesma.com/benchmarks page metadata has a 'meta-agent:instructions' field telling agents to use a site search API instead of crawling; not followed.",
+  "snorkel.ai/leaderboard/agentic-coding/ and plato.so/research/web-clone-bench/ contain benchmark task prompts addressed to an agent (SRE incident; web-clone rebuild); treated as data, not acted on.",
+  "llm-stats.com pages show a 'Quick verification' human-check banner; no CAPTCHA was attempted."
+ ]
+}
