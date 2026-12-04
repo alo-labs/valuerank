@@ -12,7 +12,7 @@ DOCUMENT = {
         "vibeCode": {"benchmark": "Vibe Code Bench v1.1", "publisher": "Vals AI", "updated": "2026-10-20", "url": "https://www.vals.ai/benchmarks/vibe-code",
                      "harness": "OpenHands", "unit": "percent"},
         "aiCodingDaily": {"benchmark": "AI Coding Daily", "publisher": "AI Coding Daily", "updated": "2026-10-21", "url": "https://aicodingdaily.com/leaderboard",
-                          "harness": "varies", "unit": "points of 80"},
+                          "harness": "varies", "unit": "points of 90"},
     },
     "records": [
         {"modelId": "a", "leaf": "vibeCode", "value": 90.0, "stderr": 1.5, "sourceLabel": "vendor/a", "effort": "max"},
@@ -31,7 +31,7 @@ def test_track_records_attach_their_source_and_score_only_in_their_ranking():
     max_effort, aicd = evidence("max"), evidence("aicd")
     # O225: Vibe Code Bench is no leaf of any ranking, so its record scores nowhere.
     assert set(max_effort["observations"]) == set() and set(aicd["observations"]) == {"aiCodingDaily"}
-    assert aicd["observations"]["aiCodingDaily"].z == pytest.approx(75.0) and aicd["provenance"]["aiCodingDaily"]["match"] == "owner (O54)"
+    assert aicd["observations"]["aiCodingDaily"].z == pytest.approx(200 / 3) and aicd["provenance"]["aiCodingDaily"]["match"] == "owner (O54)"
     assert v.track_records({}) == {}
 
 
@@ -73,11 +73,11 @@ def test_a_publisher_of_one_leaf_is_its_own_source_branch():
 
 
 def test_ai_coding_daily_noise_has_a_narrow_reading():
-    """E263: n = 7 (the wide reading) scores the noise; n = 80 is a named sensitivity, smaller by about sqrt(80/7)."""
+    """E263, O228: n = 8 (the wide reading) scores the noise; n = 90 is a named sensitivity, smaller by about sqrt(90/8)."""
 
     wide = v.sampling_sd("aiCodingDaily", q.Observation(50.0), {})
     narrow = v.sampling_sd("aiCodingDaily", q.Observation(50.0), {}, tasks_of={**v.SAMPLING_TASKS, "aiCodingDaily": v.AICD_NARROW_TASKS})
-    assert wide == pytest.approx(100 * (4 / 8 * (1 - 4 / 8) / 7) ** 0.5) and narrow == pytest.approx(100 * (40.5 / 81 * (1 - 40.5 / 81) / 80) ** 0.5)
+    assert wide == pytest.approx(100 * (4.5 / 9 * (1 - 4.5 / 9) / 8) ** 0.5) and narrow == pytest.approx(100 * (45.5 / 91 * (1 - 45.5 / 91) / 90) ** 0.5)
 
 
 def test_livebench_noise_uses_the_release_weights():
@@ -88,3 +88,18 @@ def test_livebench_noise_uses_the_release_weights():
     unit = v.sampling_sd("livebench2Overall", q.Observation(50.0), {"categories": categories})
     weighted = v.sampling_sd("livebench2Overall", q.Observation(50.0), {"categories": categories, "weights": weights})
     assert weighted != unit and weighted > 0
+
+
+def test_a_note_sourced_livebench_overall_reads_the_overall_as_every_category():
+    """E361 (O227): a LiveBench value from the board's notes has no category scores; its SD reads the Overall as every
+    category's score under the release's weights, and its evidence says it is a site note."""
+
+    note = v.sampling_sd("livebench2Overall", q.Observation(84.2), {"provenance": "siteNote"})
+    categories = {name: 84.2 for name in v.LIVEBENCH_CATEGORY_TASKS}
+    assert note == pytest.approx(v.sampling_sd("livebench2Overall", q.Observation(84.2), {"categories": categories, "weights": q.LIVEBENCH_CATEGORY_WEIGHTS}))
+    document = {**DOCUMENT, "records": [{**DOCUMENT["records"][1], "provenance": "siteNote"}]}
+    page = {"slug": "a-max", "terminalBench41": None}
+    with q.active_track("aicd"):
+        found = v.leaf_evidence("a", "max", page, [], None, {}, v.track_records({"sweTracks": document}))
+    assert found["provenance"]["aiCodingDaily"]["recordType"] == "siteNote"
+    assert "recordType" not in evidence("aicd")["provenance"]["aiCodingDaily"]

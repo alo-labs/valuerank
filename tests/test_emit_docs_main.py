@@ -91,8 +91,8 @@ def test_readme_places_a_subset_workload_row_after_the_ranked_rows(repo_copy, pi
     rows = [cells(row) for row in table_rows((repo_copy / "README.md").read_text().split("### Frontier Leaders ranking", 1)[1], "| Plan rank | API rank | Configuration")]
     # O224: the subset-workload row keeps its own-workload Plan rank, so it precedes the rows not ranked on Plan.
     assert [row[2].split("]")[0] for row in rows] == ["[GPT-6.2 Sol (max)", "[Gemini 4 Neon (xhigh)", "[Claude Opus 5.5 (max)", "[Claude Fable 5.2 (xhigh)",
-                                                  "[GPT-6.2 Astra (max)", "[GPT-6.1 Sol (max)", "[Gemini 4 Carbon (high)"]
-    sol = rows[5]
+                                                  "[GPT-6.2 Astra (max)", "[Claude Fable 5.2 (max)", "[GPT-6.1 Sol (max)", "[Gemini 4 Carbon (high)"]
+    sol = rows[6]
     assert (sol[0], sol[1]) == ("1 (own workload, O184)", "1 (own workload, O184)") and sol[10].startswith("subset cost")
 
 
@@ -206,12 +206,12 @@ def test_readme_states_what_the_interval_outputs_support(emitted):
                 "below GPT-6.1 Terra (medium): GPT-6.1 Terra (low).") in readme
     # O50: the max-effort ranking admits the Coding Agent Index (v2.1: 124 of its 322 tasks are SWE-Atlas QnA), so the coding share
     # names it and its unrewarded SWE-Atlas QnA. Since O210 GDP.pdf has a quality leaf, so AA-Briefcase alone has none.
-    assert ("Coding and terminal tasks (Coding Agent Index, Terminal-Bench 4.1 (AA Index run), FrontierCode 2.0) make up 58% of the basket's cost (median over 7 configurations "
-            "with the full basket; 53% to 61%); with Terminal-Bench-Science's terminal tasks, whose quality O136 files under science, 73% (69% to 77%; E343); "
-            "AA-Briefcase, which has no quality leaf, makes up 12%; the Coding Agent Index's SWE-Atlas QnA (124 of its 322 tasks) has no quality leaf either") in readme
-    # E199: since O223/O145 nothing is retained, so the frontier-families population is the 7 ranked rows (diagnostics.frontierAnchors.bar).
-    assert ("- **Frontier-families bar (E199, sensitivity; the frozen bar stays primary):** quality 64.0 over 7 configurations; cheapest at or above it on the "
-            "API main workload: GPT-6.2 Astra (max) (confirmed) (compares 3 configurations that can qualify and 1 blocker(s) that can qualify but earn no label (E315)).") in (emitted / "scores.md").read_text()
+    assert ("Coding and terminal tasks (Coding Agent Index, Terminal-Bench 4.1 (AA Index run), FrontierCode 2.0) make up 58% of the basket's cost (median over 8 configurations "
+            "with the full basket; 53% to 65%); with Terminal-Bench-Science's terminal tasks, whose quality O136 files under science, 73% (69% to 77%; E343); "
+            "AA-Briefcase, which has no quality leaf, makes up 13%; the Coding Agent Index's SWE-Atlas QnA (124 of its 322 tasks) has no quality leaf either") in readme
+    # E199: since O223/O145 nothing is retained, so the frontier-families population is the ranked rows, 8 since O227 (diagnostics.frontierAnchors.bar).
+    assert ("- **Frontier-families bar (E199, sensitivity; the frozen bar stays primary):** quality 64.0 over 8 configurations; cheapest at or above it on the "
+            "API main workload: GPT-6.2 Astra (max) (confirmed) (compares 3 configurations that can qualify and 2 blocker(s) that can qualify but earn no label (E315)).") in (emitted / "scores.md").read_text()
     assert "FrontierCode 2.0 and Terminal-Bench-Science once at API rates" in readme
 
 
@@ -266,15 +266,14 @@ def test_scores_md_ranking_matches_scores_json(emitted):
     # configuration since O219). O223: GPT-6.2 Sol takes its ChatGPT Plus report route, so GPT-6.2 Astra (max) rests on
     # an owner assumption in the max-effort ranking, with Claude Fable 5.2 (xhigh) on Claude Max 5x since O225.
     assert ("Plan streams S1, S2, S1 endpoint-heavy, S1M, S1T and S1T recentred run with owner assumptions off (owner-named transfers, O46 provider quota ceilings "
-            "and O198 published dollar limits; E167): Claude Fable 5.2 (xhigh) on Claude Max 5x, GPT-6.2 Astra (max) on ChatGPT Pro 500 depend on an owner assumption "
+            "and O198 published dollar limits; E167): Claude Fable 5.2 (max) on Claude Max 5x, Claude Fable 5.2 (xhigh) on Claude Max 5x, GPT-6.2 Astra (max) on ChatGPT Pro 500 depend on an owner assumption "
             "and are unevaluable there (—), never reselected or replaced by API cost.") in text
     assert "| $5,386 per month: assumed API-equivalent consumption (owner-named transfer) from chatgpt-pro500-gpt61sol-semianalysis |" in text
     assert "| GPT-6.1 Sol (max) | ChatGPT Pro 500 $500 · GPT-6.1 Sol (10.772×, measured) | $5,386 per month: measured-workload capacity |" in text
     assert "| GPT-6.2 Sol (max) | ChatGPT Plus $20 · GPT-6.2 Sol · two end-user reports (O223, O218 precedent) (11.72×, estimate) | $234 per month: observed eligible consumption (capacity not established) |" in text
-    # O225: the panel has 7 rows (floor 8), so the headline bar's candidate meets every kernel check but its label is withheld (O187).
-    assert ("| quality 61.7 | GPT-6.2 Sol (max) | labels withheld: the ranking's like-for-like workload cost check (basket cost against Terminal-Bench cost "
-            "per attempted task) cannot be computed (a panel below the 8-row floor or no rank variation), so no label is cleared by it (O187) | 100.0% to 100.0% | "
-            "UU met, UH met, HU met, HH met | no |") in text
+    # O227: Claude Fable 5.2 (max) brings the panel to the 8-row floor, so O187 no longer withholds the label.
+    assert "| quality 61.7 | GPT-6.2 Sol (max) | supported under all registered role-group kernel checks | 100.0% to 100.0% | UU met, UH met, HU met, HH met | yes |" in text
+    assert "labels withheld: the ranking's like-for-like workload cost check" not in text
 
 
 def test_scores_md_prints_a_dash_for_a_configuration_without_a_rank(repo_copy, pinned_clock):
@@ -507,8 +506,8 @@ def test_calibration_reports_reversals_and_the_official_anchor_extremes(emitted)
     # O226: the ValueRank ranking's route table (inside this span) names GPT-6.1 Sol (medium)'s other-effort route; no anchor setter does.
     assert not any("same-model measurement from another effort" in line for line in section.splitlines() if "Official Plan anchors are set by" in line)
     # The calibration reads the frozen Plan anchors (measuredOnlyPlanView.calibration); each ranking reports its reversals.
-    assert ("Pairwise reversals: Gemini 4 Neon (xhigh) and GPT-6.2 Astra (high); Gemini 4 Neon (high) and GPT-6.2 Sol (low); "
-            "GPT-6.1 Sol (medium) and GPT-6.2 Astra (high). Largest value change: 1.66 points.") in section
+    assert ("Pairwise reversals: Gemini 4 Neon (xhigh) and GPT-6.2 Astra (high); Gemini 4 Neon (high) and GPT-6.2 Sol (low). "
+            "Largest value change: 1.66 points.") in section
     assert "Pairwise reversals: Gemini 4 Neon (xhigh) and Gemini 4 Neon (medium); Gemini 4 Neon (xhigh) and GPT-6.1 Sol (max);" in section
     assert "GPT-6.2 Sol (high) and GPT-6.2 Sol (medium). Largest value change: 4.44 points." in section
     assert "Pairwise reversals: none. Largest value change: 5.54 points." in section
