@@ -1,0 +1,446 @@
+{
+ "batch": "standard-1",
+ "note": "Disputed = the verifier changed a level the rater had set (not a fill of an unverified cell), or was uncertain; plus A7 on scale-swe-atlas and vercel-deepsecbench, where the verifier's native rests on a vendor release date, not a board date.",
+ "items": [
+  {
+   "slug": "aa-swe-atlas-qna",
+   "id": "C3",
+   "item": "A contamination control is documented (e.g. private or copyleft task sources, memorization screens, network off during runs)",
+   "rater": {
+    "level": "partial",
+    "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+    "quote": "Retrieving the answer from outside the environment is also reward hacking.",
+    "rendered": false,
+    "note": "Retrieving answers from outside the environment is treated as reward hacking (judge checks for task-name and canary searches), but tasks are public and agents have internet access; no SWE-Atlas-specific contamination control stated."
+   },
+   "verifier": {
+    "verdict": "changed",
+    "new_level": "none",
+    "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+    "quote": "We apply different integrity checks to FrontierCode-AA 2.0 and Terminal-Bench 4.1.",
+    "rendered": "rendered: false (web-fetch extract)",
+    "reason": "The rater's quote ('Retrieving the answer from outside the environment is also reward hacking') belongs to the integrity checks, which the page applies only to FrontierCode-AA 2.0 and Terminal-Bench 4.1. Nothing on the page states a network, canary or memorization control for SWE-Atlas-QnA-AA, whose dataset is public on Hugging Face."
+   }
+  },
+  {
+   "slug": "aa-swe-atlas-qna",
+   "id": "C12",
+   "item": "Runs are checked for reward hacking or tampering, and violations are scored or reported",
+   "rater": {
+    "level": "native",
+    "url": "https://artificialanalysis.ai/agents/coding-agents",
+    "quote": "Share of task attempts that would otherwise pass but are scored zero following an integrity violation.",
+    "rendered": false,
+    "note": "Integrity violations zero the attempt and a per-row rate is published."
+   },
+   "verifier": {
+    "verdict": "changed",
+    "new_level": "partial",
+    "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+    "quote": "We apply different integrity checks to FrontierCode-AA 2.0 and Terminal-Bench 4.1.",
+    "rendered": "rendered: false (web-fetch extract)",
+    "reason": "The integrity-violation rate on the board comes from checks on FrontierCode-AA and Terminal-Bench only; SWE-Atlas-QnA-AA attempts are not screened for reward hacking. The only tamper rule for this benchmark is that tasks changing tracked repository files fail, so partial."
+   }
+  },
+  {
+   "slug": "arena-agent-coding-index",
+   "id": "A2",
+   "item": "Results are published on a public, dated board that can be captured (CSV, JSON, repository file or a static page)",
+   "rater": {
+    "level": "partial",
+    "url": "https://arena.ai/leaderboard/agent/code/models/gpt-6.2-sol-max-i7fj",
+    "quote": "Ranking updated Nov 18, 2026",
+    "rendered": "false (web-fetch extract)",
+    "note": "Public dated board (Nov 22, 2026 header; model pages 'Ranking updated Nov 18, 2026') but no CSV/JSON; client-rendered rows beyond the top 15 were not capturable by fetch, and a bot check was served to a browser earlier today."
+   },
+   "verifier": {
+    "verdict": "changed",
+    "new_level": "native",
+    "url": "https://arena.ai/leaderboard/agent/code",
+    "quote": "CODING INDEX Which agents are best at real coding work? Dec 3, 2026 1,020,133 sessions 77 models",
+    "rendered": "true",
+    "reason": "Public, dated (Dec 3, 2026 on the board; 'Ranking updated Dec 3, 2026' on model pages) and capturable as a static page: the server HTML of the board, fetched without cookies, already contains all 77 rows (e.g. 'Solar Pro 4', rank 77) and the date. Rater's partial rested on web-fetch limits, not on the board. Terms forbid automated scraping (lead to weigh), but the item asks only whether the board can be captured."
+   }
+  },
+  {
+   "slug": "arena-agent-coding-index",
+   "id": "B17",
+   "item": "Has a published result for GPT-6 Luna (medium) at that exact reasoning effort (partial: the same model version at another or an unstated effort)",
+   "rater": {
+    "level": "partial",
+    "url": "https://arena.ai/leaderboard/agent/code",
+    "quote": "GPT-6 Luna (Max): 1,122 / $0.13",
+    "rendered": "false (web-fetch extract)",
+    "note": "GPT-6 Luna rows at Max and Low only. Rows 16-69 were not all readable; the changelog lists no other effort for this model since Sept 2026."
+   },
+   "verifier": {
+    "verdict": "changed",
+    "new_level": "native",
+    "url": "https://arena.ai/leaderboard/agent/code",
+    "quote": "49 GPT-6 Luna (Medium) 1,089 $0.06 3.5 min",
+    "rendered": "true",
+    "reason": "A GPT-6 Luna (Medium) row exists at rank 49 on the full list, which the rater could not read (top 15 plus cost chart only). Exact effort row: native. Note the changelog does not record its addition; the row is on the board itself. Read from the full 77-row list (View all) in my own browser capture dated Dec 3, 2026; the rater could read only the top 15 rows."
+   }
+  },
+  {
+   "slug": "arena-agent-coding-index",
+   "id": "B20",
+   "item": "Has a published result for Gemini 4 Neon (high) at that exact reasoning effort (partial: the same model version at another or an unstated effort)",
+   "rater": {
+    "level": "native",
+    "url": "https://arena.ai/leaderboard/agent/code/models/gemini-4-neon-high-m0ck",
+    "quote": "Gemini 4 Neon (High). Reasoning effort: High. Coding Index rank: #5 of 68. Score: 1,325 ± 44.",
+    "rendered": "false (web-fetch extract)",
+    "note": "Model page shows a High row (#5 of 68, ranking updated Nov 18). The Nov 22 board extract shows xHigh at #4 and no High row in the top 15: the High row may have been replaced. Lead should confirm in a browser."
+   },
+   "verifier": {
+    "verdict": "changed",
+    "new_level": "partial",
+    "url": "https://arena.ai/leaderboard/agent/code",
+    "quote": "3 Gemini 4 Neon (xHigh) Preliminary 1,318 $5.37 22.7 min",
+    "rendered": "true",
+    "reason": "No Gemini 4 Neon (High) row on the Dec 3 board (77 rows read): only xHigh. The rater's High model page (gemini-4-neon-high-m0ck) now returns HTTP 404, and the same model id m0ck serves the xHigh page ('Reasoning effortxHigh'). The High row was replaced; same version at another effort: partial. Read from the full 77-row list (View all) in my own browser capture dated Dec 3, 2026; the rater could read only the top 15 rows."
+   }
+  },
+  {
+   "slug": "cursorbench",
+   "id": "A4",
+   "item": "The harness or agent scaffold used for each result is stated",
+   "rater": {
+    "level": "partial",
+    "url": "https://cursor.com/en-US/cursorbench",
+    "quote": "We evaluate agents on ambiguous, multi-file tasks from real Cursor sessions.",
+    "rendered": false,
+    "note": "judgement call: no harness or scaffold named on the board or the methodology blog; only implied that Cursor's own agent runs the tasks ('real Cursor sessions'). Treated as documentation-only implication, not a statement; a strict reading gives none"
+   },
+   "verifier": {
+    "verdict": "changed",
+    "new_level": "none",
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "No harness or scaffold is stated anywhere: lead rendered capture, my own WebFetch of the board ('agent/harness not stated') and of the methodology blog ('Agent harness/scaffold: None'). The rater's quote ('ambiguous, multi-file tasks from real Cursor sessions') describes the task source, not the harness, so under rule 8 it is not evidence. Running in Cursor's agent is plausible but only inferred. Note: A4 is a must item."
+   }
+  },
+  {
+   "slug": "cursorbench",
+   "id": "C6",
+   "item": "The board shows its benchmark version and warns that scores compare only within one version",
+   "rater": {
+    "level": "native",
+    "url": "https://cursor.com/blog/cursorbench",
+    "quote": "should be compared within the same eval version.",
+    "rendered": false,
+    "note": "board heading shows CursorBench 4.1; the linked methodology post warns about cross-version comparison (warning is on the blog, not the board page)"
+   },
+   "verifier": {
+    "verdict": "changed",
+    "new_level": "partial",
+    "url": "https://cursor.com/blog/cursorbench",
+    "quote": "should be compared within the same eval version.",
+    "rendered": "rendered: false (web-fetch extract)",
+    "reason": "Board shows its version ('CursorBench 4.1', rendered capture) but carries no warning; the warning is only in the linked methodology post, written for 3.1. Item asks that the board warns; same reading I applied to SWE Atlas (version on board/embed, warning only in README = partial)."
+   }
+  },
+  {
+   "slug": "gitbench",
+   "id": "C4",
+   "item": "The task set is refreshed on a stated schedule or as new versions",
+   "rater": {
+    "level": "native",
+    "url": "https://github.com/gitkraken/gitbench/blob/main/README.md",
+    "quote": "bump `benchmark_suite_version` whenever fixtures, benchmark definitions, prompts, expected answers, or scoring rules change in a way that affects comparability.",
+    "rendered": false,
+    "note": "Task set versioned as benchmark_suite_version 0.x, bumped on fixture changes (0.1.0 to 0.3.1 seen). No calendar schedule, but 'or as new versions' is met."
+   },
+   "verifier": {
+    "verdict": "changed",
+    "new_level": "partial",
+    "url": "https://github.com/gitkraken/gitbench/blob/main/web/src/pages/methodology.astro",
+    "quote": "The benchmark suite is under active development. New fixtures and benchmarks are added regularly, and scoring thresholds may be tuned over time.",
+    "rendered": "false (git clone)",
+    "reason": "Overturned. A version-bump rule exists, but no refresh has happened on the public board: every published result file (15 run folders, 2026-06-30 to 2026-09-23) is suite 0.3.1, and fixtures/ was last changed 2026-06-26. No schedule; only a vague 'added regularly'. Stated intent without any published refresh = partial."
+   }
+  },
+  {
+   "slug": "plato-web-clone-bench",
+   "id": "C6",
+   "item": "The board shows its benchmark version and warns that scores compare only within one version",
+   "rater": {
+    "level": "none",
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "note": "No version shown on the post and no within-version warning."
+   },
+   "verifier": {
+    "verdict": "changed",
+    "new_level": "partial",
+    "url": "https://plato.so/research/web-clone-bench/",
+    "quote": "Introducing Web Clone Benchv1",
+    "rendered": true,
+    "reason": "The rendered title carries a 'v1' version badge (also seen in own fetch), so the version is shown; no warning that scores compare only within one version. Rater missed the badge."
+   }
+  },
+  {
+   "slug": "plato-web-clone-bench",
+   "id": "C11",
+   "item": "The board states how errors, timeouts and refusals are scored",
+   "rater": {
+    "level": "none",
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "note": "Run limit stated (submit or 8 hours) but how errors, timeouts and refusals are scored is not stated."
+   },
+   "verifier": {
+    "verdict": "changed",
+    "new_level": "partial",
+    "url": "https://plato.so/research/web-clone-bench/",
+    "quote": "A build that does not come up on the contract port scores zero.",
+    "rendered": true,
+    "reason": "The task prompt shown on the page states how build errors score (zero) and timeouts ('8 hours ... the tree is then graded exactly as it stands'); refusals not covered, so partial."
+   }
+  },
+  {
+   "slug": "plato-web-clone-bench",
+   "id": "C12",
+   "item": "Runs are checked for reward hacking or tampering, and violations are scored or reported",
+   "rater": {
+    "level": "none",
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "note": "Reward hacking named only as motivation for environment fidelity; a rule forbids shipping the reference's build output but no check or reported violations are described."
+   },
+   "verifier": {
+    "verdict": "changed",
+    "new_level": "partial",
+    "url": "https://plato.so/research/web-clone-bench/",
+    "quote": "A submission that serves the reference's own bundle is DISQUALIFIED and scores zero.",
+    "rendered": true,
+    "reason": "Tampering (shipping the reference's build output) is scored zero by stated rule; how runs are checked and whether any violations occurred is not reported, so partial."
+   }
+  },
+  {
+   "slug": "scale-swe-atlas",
+   "id": "A7",
+   "item": "The board added or updated results within the 30 days before 2026-12-04",
+   "rater": {
+    "level": "unverified",
+    "url": null,
+    "quote": null,
+    "rendered": false,
+    "note": "Overall tab has no date; 16 rows carry NEW (incl. GPT 6.2 Sol/Astra, Fable 5.2, Gemini 4 Neon) but no date is attached. labs.scale.com/blog has no SWE Atlas post since May. Lead may check a dated source (browser hover, changelog) to confirm on/after 2026-11-04"
+   },
+   "verifier": {
+    "verdict": "changed",
+    "new_level": "native",
+    "url": "https://www.anthropic.com/claude/fable",
+    "quote": "Introducing Claude Fable 5.2 ... Nov 9, 2026",
+    "rendered": "rendered: false (web-fetch extract)",
+    "reason": "Board shows no date, but the lead's rendered capture has row '1 Claude Fable 5.2 (Claude Code) max NEW 80.55±4.80' and Anthropic's Fable page dates 'Introducing Claude Fable 5.2' Nov 9, 2026, so that row was added on or after 2026-11-09 (>= cutoff 2026-11-04). The repo README also says 'Update November 2026. SWE Atlas v1.1 is live ... Every model was re-run'. This is an inference from a vendor release date, not a board date; lead may prefer to keep unverified under the strict evidence rule."
+   }
+  },
+  {
+   "slug": "scale-swe-atlas",
+   "id": "C4",
+   "item": "The task set is refreshed on a stated schedule or as new versions",
+   "rater": {
+    "level": "partial",
+    "url": "https://labs.scale.com/embeds/swe-atlas-index.html",
+    "quote": "SWE Atlas v1.1 results",
+    "rendered": false,
+    "note": "versions exist (v1.1 release per embedded index) but no stated refresh schedule for SWE Atlas tasks; the 2024 'refresh multiple times a year' post is about SEAL leaderboards generally"
+   },
+   "verifier": {
+    "verdict": "changed",
+    "new_level": "none",
+    "url": "https://raw.githubusercontent.com/scaleapi/SWE-Atlas/main/README.md",
+    "quote": "It combines the three category leaderboards into a single, easy-to-run index covering the same 284 tasks as v1.0.",
+    "rendered": "rendered: false",
+    "reason": "Rater took v1.1's existence as a partial refresh. The README states v1.1 kept the same 284 tasks (only judge, rubric wording and network rules changed), so the task set has not been refreshed as a new version; no stated refresh schedule for SWE Atlas found (2024 SEAL blog 'refresh multiple times a year' is about other leaderboards and is a goal, not a schedule)."
+   }
+  },
+  {
+   "slug": "scale-swe-atlas",
+   "id": "C11",
+   "item": "The board states how errors, timeouts and refusals are scored",
+   "rater": {
+    "level": "partial",
+    "url": "https://labs.scale.com/leaderboard/sweatlas-qna",
+    "quote": "This led to failures that were marked as 0, since these are benign queries,",
+    "rendered": false,
+    "note": "refusals on benign queries scored 0 (QnA tab); timeouts and infrastructure errors not stated"
+   },
+   "verifier": {
+    "verdict": "changed",
+    "new_level": "native",
+    "url": "https://raw.githubusercontent.com/scaleapi/SWE-Atlas/main/README.md",
+    "quote": "An agent timeout is graded on the work the agent left; a refusal, an empty answer or a submission the judge could not rate scores 0.",
+    "rendered": "rendered: false",
+    "reason": "Rater found only the QnA refusal note. The repository README (different evidence path: repo, not leaderboard tab) states timeouts, refusals, empty answers and judge failures, and that infrastructure-error trials are rerun, not scored; configs/gpt-6.1-sol.yaml confirms AgentTimeoutError and AgentSafetyRefusalError are graded, not retried."
+   }
+  },
+  {
+   "slug": "tbench-terminal-bench-4-1",
+   "id": "C2",
+   "item": "The number of tasks is stated for the board or for each subset",
+   "rater": {
+    "level": "partial",
+    "url": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/latest?tab=leaderboard&leaderboard=4-0-0",
+    "quote": "Tasks: 66",
+    "rendered": "false (web-fetch extract)",
+    "note": "Harbor Hub details state 66 tasks, but against 'Version 4.0.0, Revision 5'; the tbench.ai board and the 4.1 post give no total. 11,550 trials / 35 agents = 330 = 66 x 5 is consistent."
+   },
+   "verifier": {
+    "verdict": "changed",
+    "new_level": "native",
+    "url": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/latest?tab=leaderboard&leaderboard=4-0-0",
+    "quote": "Tasks 66",
+    "rendered": "rendered: false (web-fetch extract)",
+    "reason": "Hub, which calls itself 'The official leaderboard for Terminal-Bench 4.1', states 66 tasks in its details panel. The 4.1 post says minor versions make no agent-facing environment changes, and 11,550 trials / 35 agents = 66 x 5, so the count applies to the board. The '4.0.0' label is a Hub dataset label, not a different task set."
+   }
+  },
+  {
+   "slug": "tbench-terminal-bench-4-1",
+   "id": "C16",
+   "item": "Token use per task is reported per row",
+   "rater": {
+    "level": "native",
+    "url": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/latest?tab=leaderboard&leaderboard=4-0-0",
+    "quote": "2 | Claude Code | Opus 5.5 | max | 65.8% ± 3.1% | Anthropic | Anthropic | 8.0B | $4.7k | Nov 3, 2026",
+    "rendered": "false (web-fetch extract)",
+    "note": "Tokens per row (total per run, not per task)."
+   },
+   "verifier": {
+    "verdict": "changed",
+    "new_level": "partial",
+    "url": "https://tbench.ai/leaderboard",
+    "quote": "Rank, Model, Agent, Resolution Rate (± 95% CI), Release Date, Tokens, Cost",
+    "rendered": "rendered: false (web-fetch extract)",
+    "reason": "Tokens per row are run totals (e.g. 8.0B for Opus 5.5), not per task, and the trial count is not stated on the board, so per-task use must be derived. Treated the same as C15 (cost total, partial)."
+   }
+  },
+  {
+   "slug": "tbench-terminal-bench-4-1",
+   "id": "C24",
+   "item": "Stated terms let a public, non-commercial site republish the board's scores with attribution",
+   "rater": {
+    "level": "partial",
+    "url": "https://github.com/harbor-framework/terminal-bench",
+    "quote": "License Apache-2.0",
+    "rendered": "false (web-fetch extract)",
+    "note": "Repository is Apache-2.0 (covers tasks and code), but no terms cover the leaderboard scores on tbench.ai or Harbor Hub. Reading 1: the Apache grant is not a grant for the scores, none. Reading 2: facts with attribution are reusable, and the open project invites citation (CITATION.cff), partial."
+   },
+   "verifier": {
+    "verdict": "changed",
+    "new_level": "none",
+    "url": "https://www.tbench.ai/benchmarks",
+    "quote": "Footer links: Stanford, Harbor, Laude Institute only; no terms, privacy or licence link.",
+    "rendered": "rendered: false (web-fetch extract)",
+    "reason": "No terms page on tbench.ai and no licence text on Hub. Apache-2.0 covers the repository (tasks, code); the scores are not shown to be in it (repo tree unreachable). Rule 8: no text grants reuse of the scores. Reading-dependent; lead may keep partial."
+   }
+  },
+  {
+   "slug": "vercel-deepsecbench",
+   "id": "A7",
+   "item": "The board added or updated results within the 30 days before 2026-12-04",
+   "rater": {
+    "level": "unverified",
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "note": "The board shows no date or last-updated stamp and no per-row dates; the blog is from 27 Jul 2026 and promises updates. Cannot show an update on or after 2026-11-04 from the board itself. The lead could check an archived copy."
+   },
+   "verifier": {
+    "verdict": "changed",
+    "new_level": "native",
+    "url": "https://vercel.com/changelog/gpt-6-2-astra-and-sol-now-available-on-ai-gateway",
+    "quote": "17 Nov 2026 ... GPT-6.2 Astra and Sol from OpenAI are now available on AI Gateway.",
+    "rendered": "false (web-fetch extract)",
+    "reason": "The board has rows for GPT-6.2 Astra and GPT-6.2 Sol, which Vercel's own changelog dates as first available on AI Gateway on 17 Nov 2026 (the board runs models through AI Gateway). So those results were added on or after 2026-11-17, inside the window. This is an inference from the owner's release dates, not a board timestamp; the lead may prefer a dated archive capture."
+   }
+  },
+  {
+   "slug": "vercel-deepsecbench",
+   "id": "C1",
+   "item": "Tasks come from real repositories or real developer sessions, written or checked by professional engineers (not synthetic puzzles)",
+   "rater": {
+    "level": "native",
+    "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+    "quote": "We selected 50 entry-point files and built a golden set of 231 human-judged findings.",
+    "rendered": "false (web-fetch extract)",
+    "note": "Real open-source codebase at a pre-fix commit; golden set of 231 human-judged findings. The repository is undisclosed, so this rests on the blog's claim."
+   },
+   "verifier": {
+    "verdict": "changed",
+    "new_level": "partial",
+    "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+    "quote": "We selected 50 entry-point files and built a golden set of 231 human-judged findings.",
+    "rendered": "false (web-fetch extract)",
+    "reason": "Real open-source codebase is stated, but the item also needs tasks written or checked by professional engineers; the blog says only 'human-judged' and does not say who judged. Missing required part: partial."
+   }
+  },
+  {
+   "slug": "vercel-deepsecbench",
+   "id": "C22",
+   "item": "Results can be downloaded in a machine-readable form at no cost (e.g. CSV, JSON, a free API)",
+   "rater": {
+    "level": "none",
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "note": "No Download CSV button on the DeepsecBench page; the documented export endpoint covers only models, labs, apps and providers usage datasets."
+   },
+   "verifier": {
+    "verdict": "uncertain",
+    "new_level": null,
+    "url": "https://vercel.com/docs/ai-gateway/leaderboards",
+    "quote": "Every chart and ranked list has a **Download CSV** button that exports exactly what it shows.",
+    "rendered": "false (web-fetch)",
+    "reason": "Counter-evidence the rater did not weigh: Vercel's leaderboards docs say every chart and ranked list in the leaderboards section has a Download CSV button, and the launch blog says readers can download the DeepsecBench charts. Web-fetch sees only server HTML (no chart controls at all), so neither of us can tell whether the DeepsecBench charts carry a CSV button or only a PNG share. The export API lists no benchmark dataset. Needs a real-browser capture of the board's chart controls."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "C1",
+   "item": "Tasks come from real repositories or real developer sessions, written or checked by professional engineers (not synthetic puzzles)",
+   "rater": {
+    "level": "partial",
+    "url": "https://vulcanbench.com/methodology.html",
+    "quote": "This suite focuses on behavioral reconstruction. Each task includes a compiled binary, a written specification that has drifted from its behavior, and a replacement implementation based on that specification.",
+    "rendered": true,
+    "note": "v4 tasks are original behavioural-reconstruction tasks built around compiled legacy binaries, not real repositories or developer sessions; the merged-PR format belongs to other suites; professional review of tasks not stated."
+   },
+   "verifier": {
+    "verdict": "changed",
+    "new_level": "none",
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/legacy-settlecore-binary-parity/metadata.json",
+    "quote": "\"source\": \"hand-authored\",",
+    "rendered": false,
+    "reason": "Read the task metadata and the v4 candidate log (code path, not the methodology page the rater used). Frontier v4 tasks are hand-authored synthetic legacy programs (several \"subagent-built\" per CANDIDATES.md), not taken from real repositories or developer sessions, and no professional-engineer review is stated. The core of the item (real-repository or real-session sources) is absent, so partial is not earned; the merged-PR format the methodology mentions belongs to other suites (cii-v1), not this board."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "C5",
+   "item": "A dated changelog records task, grading, scoring and run-limit changes",
+   "rater": {
+    "level": "partial",
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/CHANGELOG.md",
+    "quote": "All notable changes to VulcanBench are documented in this file.",
+    "rendered": false,
+    "note": "Repository CHANGELOG.md is dated (Keep a Changelog, 0.1.0 2026-06-19 to 0.10.0 2026-10-30 plus Unreleased) and records harness, judging-round and timeout changes, but there is no board-level changelog; the September 2026 scoring-weight change is stated in the methodology, not in a dated changelog entry; methodology-notes says no dated changelog."
+   },
+   "verifier": {
+    "verdict": "changed",
+    "new_level": "native",
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/DECISIONS.md",
+    "quote": "## 2026-11-23: GPT-6.2 Astra's Code quality is judged by Muse Spark 1.3 and Grok 4.6 (v3.33)",
+    "rendered": false,
+    "reason": "The rater read CHANGELOG.md only. docs/DECISIONS.md is a dated decision log (entries 2026-08 to 2026-12-03) recording judge-protocol versions per model (grading), scoring rulings (e.g. \"2026-09-18: assert statements in test files are not security findings\"), the 3-hour run limit revision (2026-09-13, also in the v4 charter) and task/suite changes, alongside the dated CHANGELOG.md. All four named kinds of change have dated records. The methodology-notes \"no dated changelog\" claim was a web-fetch summary, not page text."
+   }
+  }
+ ]
+}

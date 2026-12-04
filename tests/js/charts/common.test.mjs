@@ -139,3 +139,16 @@ test('nameOf prefers the short name and weightSuffix needs a finite weight', asy
   assert.equal(weightSuffix({ costWeightPct: 18.9394 }), ' (cost weight 18.9%)');
   assert.equal(weightSuffix({}), '');
 });
+
+test('renderSpec names the models whose labels had no room in the summary under the chart', async () => {
+  const plotly = createFakePlotly();
+  const summary = new FakeElement({ 'data-chart-summary': '' });
+  const div = createPlotDiv({ parent: new FakeElement({}, [summary]) });
+  // A label wider than the whole plot has nowhere to go, so it is hidden; the short one is drawn.
+  const spec = labelSpec();
+  spec.labels.points = [{ label: `Wide${'W'.repeat(300)}`, x: 10, y: 10 }, { label: 'Short', x: 50, y: 30 }];
+  await renderSpec(div, spec, { measureText: (line) => line.length * 5 }, plotly);
+  assert.equal(summary.textContent, `s Not labelled for lack of room (hover the dot to see it): Wide${'W'.repeat(300)}.`);
+  announce(div, { label: 'L', summary: 'S' }, ['X', 'Y']);
+  assert.equal(summary.textContent, 'S Not labelled for lack of room (hover the dot to see it): X, Y.');
+});

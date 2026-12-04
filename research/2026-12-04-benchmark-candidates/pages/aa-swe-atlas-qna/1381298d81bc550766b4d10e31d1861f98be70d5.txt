@@ -1,0 +1,40 @@
+https://artificialanalysis.ai/methodology/coding-agents-benchmarking
+2026-12-04T09:49:30Z
+rendered: false (web-fetch extract)
+NOTE: WebFetch would not return full verbatim text; below are the verbatim strings it quoted from the page, plus its summary.
+SUMMARY: SWE-Atlas-QnA-AA is Scale AI's SWE-Atlas-QnA with AA grading adjustments; 124 tasks, 1,306 rubric criteria (127 reworded); judge GPT-6 Luna (xhigh), five votes per criterion; 3 attempts per task; pass@1; Task Resolve Rate binary pass/fail. Index v2.1 = equal-weight FrontierCode-AA 2.0 (132), Terminal-Bench 4.1 (66), SWE-Atlas-QnA-AA (124); 322 tasks. Version history v1.0 (May-Jun 2026) to v2.1 (Nov 2026 - current).
+QUOTES:
+"Repository questions that require agents to trace code and explain its behavior."
+"the same 124 tasks and 1,306 rubric criteria"
+"127 of them reworded for more consistent verdicts"
+"GPT-6 Luna (xhigh) as the judge and five votes per criterion"
+"The score is pass@1 for Terminal-Bench 4.1 and SWE-Atlas-QnA-AA"
+"the percentage of tasks for which the agent's answer passes all rubric items."
+"Tasks with changes to tracked repository files fail."
+"We publish the dataset and judge configuration on Hugging Face."
+"the equal-weight average of FrontierCode-AA 2.0, Terminal-Bench 4.1 and SWE-Atlas-QnA-AA"
+"We average three attempt scores per task, then average across tasks so each task has equal weight."
+"Attempts that error, exceed the task time limit or are blocked by a safety refusal score zero on every benchmark."
+"We treat a provider safety error as an error and re-run the repeat, up to 10 times, until it completes"
+"Each public row is an agent variant, not a model."
+"We report settings that change behavior, including reasoning settings, as separate rows."
+"We run each harness with its default settings"
+"average pay per token API cost per task, based on provider token pricing rather than consumer plans."
+"average input, cache, cache-write, reasoning, and output tokens per task."
+"Where telemetry for a metric is missing, we exclude it from the average rather than counting it as zero."
+"Reward hacking rates should be interpreted within each benchmark."
+"Retrieving the answer from outside the environment is also reward hacking."
+"Renamed SWE-Atlas-QnA to SWE-Atlas-QnA-AA with adjustments to Scale AI's grading"
+"Initial release with SWE-Bench-Pro-Hard-AA (code generation), Terminal-Bench 2.0 (agentic terminal use)"
+"Upgraded Terminal-Bench 4.0 to Terminal-Bench 4.1: the same 66 tasks"
+"November 2026 - current"
+"Changed SWE-Atlas-QnA scoring from rubric reward to binary pass/fail"
+"Refined SWE-Atlas-QnA binary pass/fail scoring to align with Scale AI's Task Resolve Rate methodology"
+"rather than relying on the one-off measurement when the evaluation was run"
+"we report the cost recorded during the run"
+"average wall-clock runtime per task, including full task wall time and the agent wall-time subset where available."
+"the agent switches to another model, often a less capable one, which completes the attempt."
+"Benchmarking methodology may evolve as new evaluations and agent variants are added"
+"we publish the per-benchmark scores alongside it."
+"© 2026 Artificial Analysis"
+ABSENT per extract: SWE-Atlas-specific contamination control; confidence intervals; repositories/languages; model-add cadence; page update date.

@@ -1,0 +1,677 @@
+{
+ "slug": "vulcanbench",
+ "range": "AC",
+ "items": [
+  {
+   "id": "A1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Own CSV parse: every one of 100 rows has model and effort fields; methodology (browser capture) says each result identifies model, harness, effort setting and benchmark version."
+  },
+  {
+   "id": "A2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Leaderboard browser capture and my web-fetch both show the dated line \"Updated 2026-11-24\"; CSV is a free static file."
+  },
+  {
+   "id": "A3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Fixed 0-100 formula confirmed in README.md (raw repo, different source from the rater): combined = 100 * (0.50 functional + 0.085 lint + 0.085 security + 0.33 code_quality)."
+  },
+  {
+   "id": "A4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "harness column filled on all 100 rows (7 harnesses); leaderboard notes name CLI versions (e.g. Codex CLI 0.159.0, Cursor agent CLI 2026.10.01)."
+  },
+  {
+   "id": "A5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Repo DECISIONS.md shows the owner deciding and running each model sweep (e.g. \"GPT-6.2 Sol runs on Frontier v4 on its release day, on a pinned Codex 0.166.0\"); my leaderboard web-fetch found no commissioned/self-reported/lab-provided wording. \"Meta submission\" in a note refers to judged code submissions, not a vendor-submitted row."
+  },
+  {
+   "id": "A6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Task metadata (legacy-settlecore-binary-parity/metadata.json, category bugfix) confirms agents repair code against hidden tests."
+  },
+  {
+   "id": "A7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Updated 2026-11-24 is on/after the 2026-11-04 cutoff. Note: DECISIONS.md 2026-11-19 (R9) says the v4 board will be archived when the Frontier v5 board launches, after which v4 runs only on owner request; not yet the case on 2026-12-04 (leaderboard still labelled current suite)."
+  },
+  {
+   "id": "A8",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Agree partial: own CSV parse shows the top four frontier rows within about 1.6 points (93.8 to 92.2) with SE 0.3 to 0.9, and most frontier rows pass 23 of 23 tasks, so functional correctness is saturated; separation rests on the judged Code quality share. Wider spread exists lower down (GPT-6 Luna 40.8 to 81.4)."
+  },
+  {
+   "id": "A9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Independent board by Bold Metrics CTO; not an Artificial Analysis evaluation (no AA reference in README, methodology or DECISIONS headings)."
+  },
+  {
+   "id": "B1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "29,GPT-6.2 Astra,OpenAI,Codex,extra-high",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "23,GPT-6.2 Astra,OpenAI,Codex,max",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "25,GPT-6.2 Astra,OpenAI,Codex,high",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "32,GPT-6.2 Astra,OpenAI,Codex,medium",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "35,GPT-6.2 Sol,OpenAI,Codex,max",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "30,GPT-6.2 Sol,OpenAI,Codex,extra-high",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "33,GPT-6.2 Sol,OpenAI,Codex,high",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "31,GPT-6.2 Sol,OpenAI,Codex,medium",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "38,GPT-6.2 Sol,OpenAI,Codex,low",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B10",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "41,GPT-6.1 Sol,OpenAI,Codex,max",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B11",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "59,GPT-6.1 Sol,OpenAI,Codex,medium",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B12",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "69,GPT-6.1 Terra,OpenAI,Codex,extra-high",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B13",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "77,GPT-6.1 Terra,OpenAI,Codex,high",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B14",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "76,GPT-6.1 Terra,OpenAI,Codex,medium",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B15",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "79,GPT-6 Luna,OpenAI,Codex,extra-high",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B16",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "92,GPT-6 Luna,OpenAI,Codex,high",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B17",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "96,GPT-6 Luna,OpenAI,Codex,medium",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B18",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "99,GPT-6 Luna,OpenAI,Codex,low",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B19",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "49,Gemini 4 Neon,Google,Antigravity,extra-high",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B20",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "47,Gemini 4 Neon,Google,Antigravity,high",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B21",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "51,Gemini 4 Neon,Google,Antigravity,medium",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B22",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Own parse of all 100 CSV rows: model set is DeepSeek V4.1 Flash, Fable 5.1/5.2, GPT-5.5, GPT-5.6 Luna/Sol/Terra, GPT-6 Astra/Luna/Sol, GPT-6.1 Sol/Terra, GPT-6.2 Astra/Sol, Gemini 4 Neon, Grok 4.7, Haiku 5.5, Muse Wonder Full, Opus 5.5, Reflection Beam, Sonnet 5.5. No Gemini 4 Carbon, no Muse Ember (Muse Wonder Full is a different model). Repo DECISIONS.md headings also show no Carbon or Ember run."
+  },
+  {
+   "id": "B23",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "1,Fable 5.2,Anthropic,Claude Code,max",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B24",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "2,Fable 5.2,Anthropic,Claude Code,extra-high",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B25",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "4,Fable 5.2,Anthropic,Claude Code,high",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B26",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "17,Opus 5.5,Anthropic,Claude Code,max",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B27",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "12,Haiku 5.5,Anthropic,Claude Code,extra-high",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B28",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "68,Haiku 5.5,Anthropic,Claude Code,medium",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B29",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "64,Haiku 5.5,Anthropic,Claude Code,low",
+   "rendered": true,
+   "reason": "Own parse of all 100 rows of the lead browser capture of the owner CSV (pages/vulcanbench/804a5d1af55acaab3da1d1eef40b41b21f869e4b.txt); exact model version at exact effort (extra-high = xhigh). Same single source as the rater (the CSV is the only row source); live site not curl-reachable, leaderboard web-fetch agrees on 100 columns."
+  },
+  {
+   "id": "B30",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Own parse of all 100 CSV rows: model set is DeepSeek V4.1 Flash, Fable 5.1/5.2, GPT-5.5, GPT-5.6 Luna/Sol/Terra, GPT-6 Astra/Luna/Sol, GPT-6.1 Sol/Terra, GPT-6.2 Astra/Sol, Gemini 4 Neon, Grok 4.7, Haiku 5.5, Muse Wonder Full, Opus 5.5, Reflection Beam, Sonnet 5.5. No Gemini 4 Carbon, no Muse Ember (Muse Wonder Full is a different model). Repo DECISIONS.md headings also show no Carbon or Ember run."
+  },
+  {
+   "id": "B31",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Own parse of all 100 CSV rows: model set is DeepSeek V4.1 Flash, Fable 5.1/5.2, GPT-5.5, GPT-5.6 Luna/Sol/Terra, GPT-6 Astra/Luna/Sol, GPT-6.1 Sol/Terra, GPT-6.2 Astra/Sol, Gemini 4 Neon, Grok 4.7, Haiku 5.5, Muse Wonder Full, Opus 5.5, Reflection Beam, Sonnet 5.5. No Gemini 4 Carbon, no Muse Ember (Muse Wonder Full is a different model). Repo DECISIONS.md headings also show no Carbon or Ember run."
+  },
+  {
+   "id": "C1",
+   "original_level": "partial",
+   "verdict": "changed",
+   "new_level": "none",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/legacy-settlecore-binary-parity/metadata.json",
+   "quote": "\"source\": \"hand-authored\",",
+   "rendered": false,
+   "reason": "Read the task metadata and the v4 candidate log (code path, not the methodology page the rater used). Frontier v4 tasks are hand-authored synthetic legacy programs (several \"subagent-built\" per CANDIDATES.md), not taken from real repositories or developer sessions, and no professional-engineer review is stated. The core of the item (real-repository or real-session sources) is absent, so partial is not earned; the merged-PR format the methodology mentions belongs to other suites (cii-v1), not this board."
+  },
+  {
+   "id": "C2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "23 tasks confirmed by tasks/coding-intelligence-index-v4/suite.json (23 task ids, version 2.0.0) as well as the board header."
+  },
+  {
+   "id": "C3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Confirmed by tasks/CANARY.md (canary GUID in every task) and README (network-off Docker sandbox by default) beyond the methodology quote."
+  },
+  {
+   "id": "C4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Charter suite lifecycle: re-gating when a new frontier generation lands and semantic versioning (\"any task addition, removal, or environment change is a breaking change and bumps the version\"). Refresh as new versions confirmed."
+  },
+  {
+   "id": "C5",
+   "original_level": "partial",
+   "verdict": "changed",
+   "new_level": "native",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/DECISIONS.md",
+   "quote": "## 2026-11-23: GPT-6.2 Astra's Code quality is judged by Muse Spark 1.3 and Grok 4.6 (v3.33)",
+   "rendered": false,
+   "reason": "The rater read CHANGELOG.md only. docs/DECISIONS.md is a dated decision log (entries 2026-08 to 2026-12-03) recording judge-protocol versions per model (grading), scoring rulings (e.g. \"2026-09-18: assert statements in test files are not security findings\"), the 3-hour run limit revision (2026-09-13, also in the v4 charter) and task/suite changes, alongside the dated CHANGELOG.md. All four named kinds of change have dated records. The methodology-notes \"no dated changelog\" claim was a web-fetch summary, not page text."
+  },
+  {
+   "id": "C6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Board header shows \"v4 suite\"; the within-version warning is on the methodology page (\"Comparisons require the same task set, scoring formula, and judge protocol.\") and README, not on the leaderboard itself (my leaderboard web-fetch found no warning text there). Accepting the linked methodology page as part of the board; borderline native."
+  },
+  {
+   "id": "C7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Grading documented (hidden tests, lint, security, Code quality protocol); judges named per model in DECISIONS.md (e.g. v3.33 Muse Spark 1.3 and Grok 4.6) and in report pages."
+  },
+  {
+   "id": "C8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Calibration exam, rubric frozen by hash, neutral-lab panel confirmed in README Code quality section (repo source, different from rater)."
+  },
+  {
+   "id": "C9",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Agree none: CSV n is tasks; 2267 runs over 100 columns is about one run per task; GPT-6.2 Sol report: one attempt per task and level. Three attempts per task are planned for the separate Frontier v5 board (DECISIONS R9), not this board."
+  },
+  {
+   "id": "C10",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "combined_33_se column present on all 100 rows (own parse)."
+  },
+  {
+   "id": "C11",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Refusal, timeout and infrastructure-error rules confirmed on the methodology browser capture."
+  },
+  {
+   "id": "C12",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Trace audits and integrity incidents confirmed; README lists `vulcanbench audit-runs` web and filesystem leakage audit."
+  },
+  {
+   "id": "C13",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Per-row harness and effort in CSV; per-column CLI versions and settings in leaderboard notes and DECISIONS entries (e.g. pinned Codex 0.166.0, Claude Code 2.1.321 with thinking summaries recorded)."
+  },
+  {
+   "id": "C14",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Own parse: each of the 21 models has exactly one harness on the v4 board. Harness studies exist only on older suites."
+  },
+  {
+   "id": "C15",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "mean_usd per row with pricing method (\"$/task is the standard-rate list price; no long-context premium is modelled.\"). Nine rows (Grok 4.7, Reflection Beam) are blank for lack of a list price; method stated for that too."
+  },
+  {
+   "id": "C16",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "mean_raw_tokens and output token columns per row confirmed in CSV header."
+  },
+  {
+   "id": "C17",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "mean_minutes per row confirmed."
+  },
+  {
+   "id": "C18",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Agree none: no refusal column in CSV; searched leaderboard notes via web-fetch and README."
+  },
+  {
+   "id": "C19",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Agree none: DECISIONS.md records \"List prices, checked <date>\" and mentions a reprice_runs.py script only for adding a missing price; that script is not at scripts/reprice_runs.py (404). No stated rule to restate costs on price changes. Searched DECISIONS.md, CHANGELOG.md, pricing.py."
+  },
+  {
+   "id": "C20",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Several quality dimensions (functional, lint and complexity, security, Code quality) confirmed in README; task categories are mostly one kind (binary-parity bugfix), so this rests on the quality-dimension alternative."
+  },
+  {
+   "id": "C21",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Agree partial: CSV has code_quality and passed beside combined_33, not lint/complexity or security."
+  },
+  {
+   "id": "C22",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Free CSV confirmed (lead browser capture, 100 rows)."
+  },
+  {
+   "id": "C23",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Confirmed by code path: v4 task metadata with hidden-test commands is public on main (legacy-settlecore metadata.json fetched), harness Apache-2.0, methodology written up. Note DECISIONS 2026-10-31 moves private task material to a private companion repo; that concerns Frontier v5, not v4."
+  },
+  {
+   "id": "C24",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Agree partial: Apache 2.0 covers the repository; neither the leaderboard (my web-fetch) nor the CSV states reuse terms for the board scores."
+  },
+  {
+   "id": "C25",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Agree partial: only route is the paid commissioned engagement (benchmark-your-model) plus a contact; DECISIONS shows models added at the owner's request, with no public intake rule. Leaderboard web-fetch found no request text."
+  },
+  {
+   "id": "C26",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Agree none: methodology says panel review \"not human validation\"; no outside-signal validation in README, methodology or DECISIONS headings."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "reason": "curl blocked by the cloud proxy (no HTTP response); web-fetch used and lead browser captures read"
+  },
+  {
+   "url": "https://github.com/morganlinton/VulcanBench",
+   "reason": "HTML page 403 via curl; raw.githubusercontent.com used"
+  }
+ ],
+ "security_notes": []
+}

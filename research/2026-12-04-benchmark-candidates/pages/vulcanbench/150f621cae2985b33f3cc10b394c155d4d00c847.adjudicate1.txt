@@ -1,0 +1,143 @@
+https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/DECISIONS.md
+2026-12-04T10:59:34Z
+rendered: false (curl, adjudicator 1)
+[curl of raw file, adjudicator 1; 279668 bytes; header verbatim, then every dated heading (## YYYY-MM-DD) as listed by grep, 118 in all]
+# VulcanBench decisions
+
+A running log of operating decisions that are not derivable from the code:
+what was decided, the evidence, and when to revisit. Agents working on the
+harness or on sweeps should read the entries that touch their area before
+changing run conditions. Suite-level policy for v4 lives in
+[tasks/coding-intelligence-index-v4/CHARTER.md](../tasks/coding-intelligence-index-v4/CHARTER.md);
+entries here record the measurements behind those rules.
+
+## 2026-12-03: Amazon Ergo's Code quality is judged by Muse Spark 1.3 and Grok 4.6 (v3.34)
+## 2026-12-01: Amazon Ergo on Frontier v4 through Kiro CLI, billed in plan credits
+## 2026-11-29: Frontier v5 board launches with Claude Fable 5.2 at one run (R27, amends R24's reporting)
+## 2026-11-28: Frontier v5 release 2.0.1 replaces 2.0.0 for the launch (R26, amends R25)
+## 2026-11-27: Frontier v5 release 2.0.0 is locked with seven environments at the ceiling (R25, amends R21)
+## 2026-11-27: Frontier v5 PLAN-v6 is frozen and release 2.0.0 is locked as tasks/frontier-v5-grid (R23)
+## 2026-11-27: Frontier v5 grid release 2.0.0 cells: five smaller-tier repos replaced, verifiers hardened, precision units added (amends R16)
+## 2026-11-25: Frontier v5 grid sweeps make three runs per model (R24)
+## 2026-11-25: Frontier v5 grid runs in the release grid file's batches (R22, amends R13)
+## 2026-11-25: Frontier v5 grid admission checks 1 to 10 and the ceiling rule at a release lock (R21)
+## 2026-11-25: Frontier v5 grid scores units, charges a broken guard one unit, and grades safety stops as they stand (R20)
+## 2026-11-25: Frontier v5 grid repo size is measured with scc; smaller under 40,000 lines, larger over 90,000 (R19)
+## 2026-11-25: Frontier v5 grid fixes taken back out of the base must be recent (R18)
+## 2026-11-24: Frontier v5 grid budget is 30 minutes for every environment and tier (R17)
+## 2026-11-23: Frontier v5 grid repo per cell (R16)
+## 2026-11-23: Frontier v5 grid environments are a floor plus anchors (R15)
+## 2026-11-23: GPT-6.2 Astra's Code quality is judged by Muse Spark 1.3 and Grok 4.6 (v3.33)
+## 2026-11-22: GPT-6.2 Astra runs on Frontier v4 on the same pinned Codex 0.166.0 as GPT-6.2 Sol
+## 2026-11-21: a probe whose two replies are both malformed JSON is invalid (v3.32)
+## 2026-11-21: Gemini 4 Neon's Code quality is judged by Muse Spark 1.3 and Grok 4.6 (v3.32)
+## 2026-11-21: Frontier v5 pivots to a grid of worklist environments (R10)
+## 2026-11-21: Frontier v5 grid is six languages by two repo sizes (R11)
+## 2026-11-21: Frontier v5 skips the release 1.1 board (R12, amends the fast path)
+## 2026-11-21: Frontier v5 grid runs in parallel under a fixed time budget; speed leaves the headline (R13)
+## 2026-11-21: Frontier v5 grid starts with one pilot cell (R14)
+## 2026-11-19: Frontier v5 progress score groups held-out guards per fixture (amends the held-out entry)
+## 2026-11-19: Frontier v5 progress score counts every held-out case
+## 2026-11-19: Frontier v5 composition v5: release 1.1 board and release 2 shapes, frozen (R4)
+## 2026-11-19: Frontier v5 release 2 gate references: GPT-6.2 Sol at max first, Claude Fable 5.2 second (R5)
+## 2026-11-19: Frontier v5 runs through Harbor via run_gate.sh (R6)
+## 2026-11-19: Frontier v5 publishing: pass rate, progress score and speed on a vulcanbench.com board (R7, decision (d))
+## 2026-11-19: Frontier v5 release 2 gold and held-out tests are private (R8, decision (f))
+## 2026-11-19: Frontier v5 launch lineup, effort and Frontier v4 retirement (R9)
+## 2026-11-19: Claude spend resumes for Fable 5.2 on the Frontier v5 board
+## 2026-11-19: Frontier v5 fast path, a release 1 board first and new shapes next
+## 2026-11-19: Frontier v5 headline is pass rate plus a progress score, measured on release 1 first
+## 2026-11-19: Frontier v5 release 2 drops F4 opaque-component parity
+## 2026-11-19: VulcanBench Frontier v5 resumes alongside DailyWork v1 as the ceiling suite (amends D9)
+## 2026-11-19: Gemini 4 Neon on Frontier v4 through Antigravity CLI, with a custom agent for web-off
+## 2026-11-18: GPT-6.2 Sol's Code quality is judged by Muse Spark 1.3 and Grok 4.6 (v3.31)
+## 2026-11-18: VulcanBench DailyWork v1 is the next public coding suite; Frontier v5 is paused
+## 2026-11-17: GPT-6.2 Sol runs on Frontier v4 on its release day, on a pinned Codex 0.166.0
+## 2026-11-11: A macOS computer-use suite runs in Tart macOS VMs, is driven through the VM's own VNC server, and is graded from the stopped VM's disk
+## 2026-11-11: Fable 5.2 Code quality: Muse alone for Max (v3.30.1), then GPT-6.1 Sol in Grok's seat on every level (v3.30.2, v3.30.3)
+## 2026-11-10: VulcanBench Frontier v5 release 1 closes with GPT-6 Astra as its sole confirmation reference
+## 2026-11-10: Fable 5.2 Low to Extra high is judged by Muse Spark 1.3 and Grok 4.6 (v3.30) while Max waits
+## 2026-11-09: Fable 5.2 on Frontier v4 runs on Claude Code 2.1.321 with thinking summaries recorded
+## 2026-11-08: ComputerUse v1 perception conditions are a gate-run setting of the MCP computer tools, and every reading so far was pixels+zoom
+## 2026-11-08: Evince is ComputerUse v1's fourth native app, not a terminal
+## 2026-11-08: ComputerUse v1 mid-task events are clocked from the agent's own actions, never wall time
+## 2026-11-07: ComputerUse v1 dense reward is an unordered fraction of sub-metrics, never a headline
+## 2026-11-06: ComputerUse v1 tasks run under a 60-minute wall clock; computer-1 is capped at 200 turns
+## 2026-11-05: router eval, a 16-task suite under $100 of cash
+## 2026-11-03: Muse Wonder Full runs Max under Contributor
+## 2026-11-02: suites outside the checkout are verified by lock digest, not git cleanliness
+## 2026-11-02: Kimi K3.1 Pro on Frontier v4 through Kimi Code CLI
+## 2026-11-02: Frontier v5 release 1 confirmation runs, run conditions
+## 2026-11-01: the local GUI launches suites only; gate runs go back to the terminal
+## 2026-10-31: Codex gate runs turn off the account's connected apps
+## 2026-10-31: decision (f), private task material lives in a private companion repo
+## 2026-10-31: decision (l) resolved, ferrycore 0.2.0 joins Frontier v5 release 1
+## 2026-10-31: Frontier v5 release 1, decisions (k) to (n)
+## 2026-10-31: Frontier v5 release 1 is the F5 family (composition v4)
+## 2026-10-30: gate references run with provider-side web tools off
+## 2026-10-30: model sweeps from the local GUI continue only after a quota window, and only on request
+## 2026-10-30: one Docker-heavy job at a time on the Mac Studio, by a shared lock
+## 2026-10-30: Frontier v5 gate runs have a standing approval for one week; (g') and (h) decided
+## 2026-10-29: run_gate.sh stops harbor for real; gate runs can be queued from the local GUI
+## 2026-10-29: every run logs its tool calls
+## 2026-10-28: GPT-6.1 Terra is judged by Muse Spark 1.3 and Grok 4.6 (v3.29)
+## 2026-10-27: Mirror runs keep full traces
+## 2026-10-27: the prettier gate runs one attempt at a time
+## 2026-10-26: GPT-6.1 Terra runs on Frontier v4 on its release day, on the pinned Codex 0.159.0
+## 2026-10-25: Frontier v5 wave 1 takes Claude Opus 5.5 as the second gate reference
+## 2026-10-24: Reflection Beam judged by Muse Spark 1.3 and GPT-6.1 Sol (v3.28)
+## 2026-10-23: Reflection Beam on Frontier v4 through Mirror CLI; DeepSeek V4 Pro stopped
+## 2026-10-23: DeepSeek V4.1 Flash judged by Muse Spark 1.3 and GPT-6.1 Sol (v3.27)
+## 2026-10-19: DeepSeek V4.1 Flash and V4 Pro on Frontier v4 through DeepSeek Harness
+## 2026-10-17: Muse Wonder Full High judged without a new exam; Meta transport stops are rerun
+## 2026-10-16: Muse Wonder Full's remaining runs move to Muse Code 1.4.9
+## 2026-10-15: Opus 5.5 replaces the Grok 4.7 seat for Muse Wonder Full (v3.26)
+## 2026-10-15: Muse Wonder Full is judged by Grok 4.7 and GPT-6.1 Sol (v3.25)
+## 2026-10-13: Wonder Full Low is re-run with Muse Code's skill reminder off
+## 2026-10-13: Muse Wonder 1.0 runs through the Model API in Pi and Muse Code, one approved level at a time
+## 2026-10-13: Muse Wonder sweeps resume automatically after subscription quota pauses
+## 2026-10-12: Muse Wonder runs in Contributor mode through Muse Code 1.4.6
+## 2026-10-10: Haiku 5.5 judging (v3.24) pins Cursor by version; sweep pause and CLI updates
+## 2026-10-10: Frontier v5 gains a fifth family, F5 concentrated multi-bug correctness (composition v2)
+## 2026-10-08: the v3.3 and v3.4 judge protocols were recovered; Cursor's pin never fixed its version
+## 2026-10-07: Sonnet 5.5 and Haiku 5.5 on Frontier v4; judging moves hosts
+## 2026-10-06: Frontier v5 gate runs use concurrency 2; speed reporting stays serial
+## 2026-10-06: Frontier v5 runs on Harbor; the harness ingests, it does not emulate
+## 2026-10-06: Frontier v5 gate references are GPT-6 Astra and Fable 5.1 at medium
+## 2026-10-06: Frontier v5 composition frozen (20 tasks, four families, six languages)
+## 2026-10-06: Frontier v4 is saturated; the charter's pruning rule is triggered
+## 2026-10-06: task_hash and the agent workspace skip local byproducts
+## 2026-10-05: sweeps run from tagged worktrees; published suites are frozen
+## 2026-10-03: every suite gets the flat 3-hour task timeout
+## 2026-10-03: Grok 4.7 in Grok Build is judged like Cursor (v3.21), launched when its Frontier leg ends
+## 2026-10-03: Grok 4.7 is judged by Muse Spark 1.3 and GPT-6.1 Sol (v3.20), alongside its remaining legs
+## 2026-09-29: GPT-6.1 Sol runs on Frontier v4 now, on a pinned Codex 0.159.0, ahead of Grok 4.7
+## 2026-09-29: GPT-6 Sol is judged before Grok 4.7 starts
+## 2026-09-26: Quality and security analyzers for JavaScript, Rust, C and C++
+## 2026-09-25: GPT-6 Luna and Sol run on a pinned Codex CLI 0.155.0, ahead of Grok 4.7
+## 2026-09-25: Verdict v2 gate caps the model under test, not the reference
+## 2026-09-24: Claude Code refusal fallback stays on, disclosed (Artificial Analysis convention)
+## 2026-09-24: Verdict v2 is a 20-family suite scored above the best shortcut
+## 2026-09-24: Verdict reports a diff-size baseline beside every model's ranking
+## 2026-09-23: integrity audit false flag cleared on published Claude columns
+## 2026-09-23: Verdict families get an answerability control before a model is blamed
+## 2026-09-23: typed-decision scoring reports ranking, not a fixed 0.5 cutoff
+## 2026-09-22: Claude Code CLI bumped to 2.1.280 for Opus 5.5
+## 2026-09-22: Grok 4.7 runs on Cursor and Grok Build, queued serially behind Opus 5.5
+## 2026-09-19: VulcanBench Verdict v1 scores typed decisions against executed tests
+## 2026-09-18: Devin SWE-2 sweeps run medium, high and max only, unpriced
+## 2026-09-18: assert statements in test files are not security findings
+## 2026-09-16: the "ultra" effort level never runs
+## 2026-09-13: v4 task timeout lowered to 3 hours; concurrency stays at 1
+
+[Entry 2026-09-13 opening, verbatim:]
+## 2026-09-13: v4 task timeout lowered to 3 hours; concurrency stays at 1
+
+### Decision
+
+1. Every VulcanBench Frontier v4 (`coding-intelligence-index-v4`) task carries a
+   flat 3-hour agent timeout (10800 s, 540 steps at the 20 s/step stamp),
+   down from 10 hours. Stamped in each task's `agent_hints` and declared
+   once in `suite.json` `flat_budget`; `scripts/stamp_task_budgets.py --check`
+   verifies against it.
+2. Sweeps keep running one task at a time (`--max-concurrency 1`, the

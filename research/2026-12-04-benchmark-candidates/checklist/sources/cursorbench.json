@@ -1,0 +1,311 @@
+{
+ "product": "CursorBench",
+ "slug": "cursorbench",
+ "edition_read": "CursorBench 4.1 public leaderboard (cursor.com/en-US/cursorbench) plus method blog 'How we compare model quality in Cursor'",
+ "version_or_date": "CursorBench 4.1 (changelog Nov 18, 2026); read 2026-12-04",
+ "capabilities": [
+  {
+   "cap_id": "cursorbench-001",
+   "text": "Build tasks from real developer agent sessions in a production coding tool",
+   "group_hint": "task construction",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": true,
+   "url": "https://cursor.com/en-US/cursorbench",
+   "quote": "We evaluate agents on ambiguous, multi-file tasks from real Cursor sessions.",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-002",
+   "text": "Trace committed code back to the originating agent request to pair query with ground-truth solution",
+   "group_hint": "task construction",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": true,
+   "url": "https://cursor.com/blog/cursorbench",
+   "quote": "We source tasks for CursorBench using Cursor Blame, which traces committed code back to the agent request that produced it.",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-003",
+   "text": "Draw tasks from a private internal codebase rather than public repositories (contamination control)",
+   "group_hint": "contamination control",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": true,
+   "url": "https://cursor.com/blog/cursorbench",
+   "quote": "Many tasks come from our internal codebase and controlled sources",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-004",
+   "text": "Use deliberately short, underspecified task prompts that admit many valid approaches",
+   "group_hint": "task construction",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": true,
+   "url": "https://cursor.com/blog/cursorbench",
+   "quote": "Our task descriptions are intentionally short, in contrast with the detailed GitHub issues sourced in public benchmarks",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-005",
+   "text": "Refresh the task suite every few months",
+   "group_hint": "task refresh",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": false,
+   "url": "https://cursor.com/blog/cursorbench",
+   "quote": "We refresh the suite every few months to track shifts in how developers use agents.",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-006",
+   "text": "Grade open-ended solutions with agentic (LLM-agent) graders instead of unit tests only",
+   "group_hint": "grading",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": true,
+   "url": "https://cursor.com/blog/cursorbench",
+   "quote": "we use agentic graders to reliably score them.",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-007",
+   "text": "Report task difficulty growth by edit size across versions",
+   "group_hint": "task construction",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": true,
+   "url": "https://cursor.com/blog/cursorbench",
+   "quote": "Distribution of edit sizes across CursorBench versions, showing problem scope has roughly doubled",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-008",
+   "text": "Cover multiple task categories (edit, refactor, bugfix, codebase understanding, bug-finding, planning, code review, instruction following, tool use, long-horizon)",
+   "group_hint": "task coverage",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": false,
+   "url": "https://cursor.com/en-US/cursorbench",
+   "quote": "Introduced problems focused on codebase understanding, bugfinding, planning, and code review.",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-009",
+   "text": "Include long-horizon problems",
+   "group_hint": "task coverage",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": false,
+   "url": "https://cursor.com/en-US/cursorbench",
+   "quote": "Introduced new long-horizon problems focused on edit, refactor, investigation, intent understanding, managing jobs",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-010",
+   "text": "Measure several dimensions beyond correctness (code quality, efficiency, interaction behavior)",
+   "group_hint": "scoring dimensions",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": true,
+   "url": "https://cursor.com/blog/cursorbench",
+   "quote": "including solution correctness, code quality, efficiency, and interaction behavior.",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-011",
+   "text": "Publish a version number for the benchmark (e.g. 4.1) on the leaderboard",
+   "group_hint": "versioning",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": false,
+   "url": "https://cursor.com/en-US/cursorbench",
+   "quote": "Compare CursorBench 4.1 results across the models Cursor evaluates.",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-012",
+   "text": "Publish a dated changelog of task-set and reporting changes",
+   "group_hint": "versioning",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": false,
+   "url": "https://cursor.com/en-US/cursorbench",
+   "quote": "Modified instruction following problems.",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-013",
+   "text": "Separate changelog entries for task changes and reporting (pricing) corrections",
+   "group_hint": "versioning",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": true,
+   "url": "https://cursor.com/en-US/cursorbench",
+   "quote": "Updated GPT-5.6 Sol, Terra, and Luna results to account for cache write costs.",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-014",
+   "text": "Warn that scores are only comparable within the same benchmark version",
+   "group_hint": "versioning",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": false,
+   "url": "https://cursor.com/blog/cursorbench",
+   "quote": "should be compared within the same eval version.",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-015",
+   "text": "Document changes to agent run limits (time limit) between versions",
+   "group_hint": "harness",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": true,
+   "url": "https://cursor.com/en-US/cursorbench",
+   "quote": "Increased agent time limit.",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-016",
+   "text": "List each model at multiple reasoning-effort levels as separate rows",
+   "group_hint": "effort per row",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": false,
+   "url": "https://cursor.com/en-US/cursorbench",
+   "quote": "Gemini 4 Neon Extra High 65.4% / Gemini 4 Neon High 63.7% (table rows; effort labels in model names)",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-017",
+   "text": "Report average dollar cost per task per row",
+   "group_hint": "cost reporting",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": false,
+   "url": "https://cursor.com/en-US/cursorbench",
+   "quote": "Avg cost / task is computed by applying each model's published per-million-token pricing (input, cache read, cache write, and output)",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-018",
+   "text": "Document the cost formula including cache read and cache write pricing",
+   "group_hint": "cost reporting",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": true,
+   "url": "https://cursor.com/en-US/cursorbench",
+   "quote": "applying each model's published per-million-token pricing (input, cache read, cache write, and output) to the tokens used on each task",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-019",
+   "text": "Report tokens per task per row",
+   "group_hint": "token reporting",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": false,
+   "url": "https://cursor.com/en-US/cursorbench",
+   "quote": "Column headers: Model, Score, Cost / task, Tokens / task, Steps / task",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-020",
+   "text": "Report agent steps per task per row",
+   "group_hint": "efficiency reporting",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": true,
+   "url": "https://cursor.com/en-US/cursorbench",
+   "quote": "Column headers: Model, Score, Cost / task, Tokens / task, Steps / task",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-021",
+   "text": "Plot score against cost per task (cost-quality frontier chart)",
+   "group_hint": "presentation",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": false,
+   "url": "https://cursor.com/en-US/cursorbench",
+   "quote": "A scatter and line chart comparing Fable 5.2, Opus 5.5, Grok 4.7, Grok 4.6, GPT-5.6 Sol, Sonnet 5.5",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-022",
+   "text": "Re-issue published results when model pricing changes",
+   "group_hint": "cost reporting",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": true,
+   "url": "https://cursor.com/en-US/cursorbench",
+   "quote": "Updated Sonnet 5.5 results to account for adjusted pricing.",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-023",
+   "text": "State a variance caveat that small score differences may not be significant",
+   "group_hint": "statistics",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": false,
+   "url": "https://cursor.com/en-US/cursorbench",
+   "quote": "Results are subject to variance; small differences in scores may not be statistically meaningful.",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-024",
+   "text": "Benchmark owner (the tool vendor) runs all evaluations itself",
+   "group_hint": "who runs evals",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": false,
+   "url": "https://cursor.com/en-US/cursorbench",
+   "quote": "Compare CursorBench 4.1 results across the models Cursor evaluates.",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-025",
+   "text": "Validate offline benchmark rankings against online live-traffic experiments",
+   "group_hint": "validation",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": true,
+   "url": "https://cursor.com/blog/cursorbench",
+   "quote": "We supplement CursorBench with controlled analysis on live traffic.",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-026",
+   "text": "Claim and show more separation between frontier models than saturated public benchmarks",
+   "group_hint": "discrimination",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": false,
+   "url": "https://cursor.com/blog/cursorbench",
+   "quote": "CursorBench produces more separation between models at frontier levels, where public benchmarks are increasingly saturated",
+   "rendered": false
+  },
+  {
+   "cap_id": "cursorbench-027",
+   "text": "Audit flawed tests in public benchmarks as motivation (test quality analysis)",
+   "group_hint": "contamination control",
+   "edition": "CursorBench 4.1 public page",
+   "paid_or_gated": "free to view; tasks private/internal",
+   "unusual": true,
+   "url": "https://cursor.com/blog/cursorbench",
+   "quote": "nearly 60% of unsolved problems had flawed tests.",
+   "rendered": false
+  }
+ ],
+ "toc_pages_read": [
+  "https://cursor.com/en-US/cursorbench",
+  "https://cursor.com/blog/cursorbench"
+ ],
+ "blocked": [],
+ "security_notes": []
+}

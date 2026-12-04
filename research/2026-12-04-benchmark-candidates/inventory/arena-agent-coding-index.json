@@ -1,0 +1,106 @@
+{
+ "product": "Arena Coding Index (Agent Arena, Agent Mode / code)",
+ "slug": "arena-agent-coding-index",
+ "repo": null,
+ "version_pin": {
+  "edition": "Agent Arena Coding Index, live board (no version number shown)",
+  "board_date_shown": "Nov 22, 2026 (board header beside '1,064,228 sessions'); model pages read 'Ranking updated Nov 18, 2026'",
+  "methodology_last_update": "2026-11-18 (signals page 'Last Updated: November 18, 2026'; changelog Nov 18 Agent Arena update)",
+  "latest_changelog_entry": "2026-12-03 (MiniMax-M4 added to Agent Arena Index)",
+  "read_on": "2026-12-04"
+ },
+ "licence": {
+  "code": "not applicable (a results board)",
+  "reuse_terms": "Arena Terms of Use (Last Updated Date: 2026-02-23) grant no open licence: \"your use of the Service must be limited solely to personal or internal business use\"; s5(i) forbids users to \"license, sell, rent, lease, transfer, assign, reproduce, mirror, distribute, host, otherwise commercially exploit\"; s5(vii) forbids automated software to \"scrape\", extract, or download data. URL: https://help.arena.ai/articles/5629909088-terms-of-use"
+ },
+ "enterprise_map": [],
+ "entitlement_map": [],
+ "docs_toc": [
+  {
+   "title": "Coding Index board",
+   "url": "https://arena.ai/leaderboard/agent/code"
+  },
+  {
+   "title": "Model page example: GPT-6.2 Sol (Max)",
+   "url": "https://arena.ai/leaderboard/agent/code/models/gpt-6.2-sol-max-i7fj"
+  },
+  {
+   "title": "Agent Arena methodology (blog, 4 Jun 2026, updated 15 Oct 2026)",
+   "url": "https://arena.ai/blog/agent-arena-methodology/"
+  },
+  {
+   "title": "Introducing the Agent Arena Index (18 Nov 2026)",
+   "url": "https://arena.ai/blog/introducing-the-agent-arena-index"
+  },
+  {
+   "title": "Agent Arena signal definitions",
+   "url": "https://arena.ai/resources/agent-arena-signals/"
+  },
+  {
+   "title": "Leaderboard changelog",
+   "url": "https://arena.ai/company/leaderboard-changelog"
+  },
+  {
+   "title": "Terms of Use",
+   "url": "https://help.arena.ai/articles/5629909088-terms-of-use"
+  },
+  {
+   "title": "Leaderboard policy (client-rendered, not read)",
+   "url": "https://arena.ai/company/policy/"
+  },
+  {
+   "title": "Pareto view (fetch failed)",
+   "url": "https://arena.ai/leaderboard/agent/code/pareto"
+  }
+ ],
+ "release_notes": [
+  "https://arena.ai/company/leaderboard-changelog"
+ ],
+ "official_modules": [],
+ "tree": [
+  {
+   "path": "Coding Index (Model Ranking)",
+   "purpose": "composite index of four signals, one row per model and effort"
+  },
+  {
+   "path": "Signal Performance tabs",
+   "purpose": "Task Completion, Praise vs Complaint, Steerability, Bash Reliability per model"
+  },
+  {
+   "path": "Cost chart / pareto",
+   "purpose": "median cost per task (last 14 days) against index"
+  },
+  {
+   "path": "Rank by labs view",
+   "purpose": "ranking by lab"
+  },
+  {
+   "path": "Model pages",
+   "purpose": "per model-effort score with +/- interval, sessions, cost, output tokens, time per task, signal ranks"
+  },
+  {
+   "path": "Sibling boards",
+   "purpose": "Agent Arena Index (overall), Work, Alignment Index; separate from this board"
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://arena.ai/leaderboard/agent/code/pareto",
+   "reason": "web-fetch client_error (not retried)"
+  },
+  {
+   "url": "https://arena.ai/leaderboard/agent/code?rankBy=labs",
+   "reason": "web-fetch client_error (not retried)"
+  },
+  {
+   "url": "https://arena.ai/company/policy/",
+   "reason": "client-rendered; static HTML has no text"
+  },
+  {
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "reason": "rows 16-69 render only in a browser; only top 15 plus cost-chart and not-plotted lists were in the extract; a bot check was served to a browser earlier today and was not attempted"
+  }
+ ],
+ "security_notes": [],
+ "notes": "Hosted results board, no public repository: repo, stars, contributors, releases are null/empty. Created date taken as the Agent Arena methodology publication (2026-06-04); the Coding Index under its current name/method dates from the 2026-11-18 update. Board header date (Nov 22) differs from model pages (Nov 18, and Nov 13 on the Haiku page): web-fetch returned snapshots of different ages. The terms forbid automated access and scraping (s5(vi), s5(vii)); this inventory used the web-fetch tool, which the lead should weigh. No paid tier or login wall seen for the board."
+}

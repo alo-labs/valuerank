@@ -1,0 +1,114 @@
+https://vercel.com/ai-gateway/leaderboards/deepsecbench
+2026-12-04T10:00:13Z
+rendered: false (web-fetch extract)
+[WebFetch extracts, three calls, 2026-12-04. Text below is what the tool returned.]
+Intro: "DeepsecBench measures how well different AI models find security vulnerabilities in application code" ... "The report combines recall and precision into a single benchmark score." ... "based on the deepsec cyber harness" (link https://deepsec.sh/)
+Column headers: "#", "Model", "Score", "Recall", "Precision", "FP", "Cost", "Total time", "Tokens (K)", "Harness"
+Pareto frontier (cost chart): "configurations that are not dominated by another configuration with at least as high a score and no higher cost (usd)"
+Pareto frontier (time chart): "configurations that are not dominated by another configuration with at least as high a score and no higher total time"
+Tool: Not stated on the page: number of runs, tasks; meaning of effort labels; scoring formula; recall/precision definitions; cost/time calculation.
+Tool: The page has no Download CSV button, no CC BY or other license notice, and no DeepsecBench-specific attribution text.
+Tool: The page contains no date or "last updated" text.
+Footer links: About this data https://vercel.com/ai-gateway/leaderboards/about ; Terms https://vercel.com/legal/terms ; Privacy https://vercel.com/legal/privacy-notice ; AUP https://vercel.com/legal/acceptable-use-policy
+
+Top 10 detail rows (# | Model (effort) | Score | Recall | Precision | FP | Cost | Total time | Harness):
+1 | GPT-6.2 Astra (xhigh) | 61.22 | 56.2% | 95.0% | 12 | $59.85 | 56m 26s | Codex
+2 | GPT-6.2 Astra (medium) | 53.81 | 48.5% | 95.8% | 7 | $30.37 | 22m 15s | Codex
+3 | GPT-6.2 Sol (xhigh) | 47.35 | 42.1% | 95.2% | 6 | $20.16 | 43m 44s | Codex
+4 | GPT-6.2 Sol (medium) | 44.74 | 39.5% | 95.6% | 5 | $15.82 | 23m 45s | Codex
+5 | GPT-6 Sol (xhigh) | 40.75 | 35.6% | 96.0% | 4 | $12.76 | 1h 09m 09s | Codex
+6 | GPT-6.1 Sol (xhigh) | 39.49 | 34.3% | 99.0% | 1 | $12.37 | 1h 21m 01s | Codex
+7 | GPT-6 Astra (xhigh) | 37.64 | 32.6% | 97.9% | 2 | $63.70 | 49m 47s | Codex
+8 | Claude Sonnet 5.5 (max) | 37.50 | 32.6% | 93.3% | 6 | $65.25 | 6h 16m 28s | Claude Code
+9 | Kimi K3.1 Pro (max) | 37.45 | 32.6% | 92.0% | 7 | $16.26 | 2h 02m 48s | Pi
+10 | GPT-5.6 Sol (xhigh) | 35.30 | 30.5% | 96.3% | 3 | $55.98 | 3h 39m 02s | Codex
+Other rows detail: Claude Opus 5.5 max (Rank 21, Claude Code): Score 26.57; Recall 22.7%; Precision 81.0%; FP 15; Cost $40.31; Total time 3h 51m 08s; Tokens (K) 1,175.1
+Gemini 4 Carbon high (Rank 11, Pi): Score 35.19; Recall 30.5%; Precision 92.3%; FP 7; Cost $11.59; Total time 2h 51m 04s; Tokens (K) 2,547.0
+GPT-6 Luna xhigh (Rank 28, Codex): Score 20.97; Recall 17.6%; Precision 89.6%; FP 5; Cost $0.51; Total time 1h 00m 36s; Tokens (K) 1,423.5
+GPT-6.1 Sol medium (Rank 14, Codex): Score 30.69; Recall 26.2%; Precision 98.6%; FP 1; Cost $12.15; Total time 37m 26s; Tokens (K) 753.6
+
+All rows (rank | model (effort) | score | harness):
+1 | GPT-6.2 Astra (xhigh) | 61.22 | Codex
+2 | GPT-6.2 Astra (medium) | 53.81 | Codex
+3 | GPT-6.2 Sol (xhigh) | 47.35 | Codex
+4 | GPT-6.2 Sol (medium) | 44.74 | Codex
+5 | GPT-6 Sol (xhigh) | 40.75 | Codex
+6 | GPT-6.1 Sol (xhigh) | 39.49 | Codex
+7 | GPT-6 Astra (xhigh) | 37.64 | Codex
+8 | Claude Sonnet 5.5 (max) | 37.50 | Claude Code
+9 | Kimi K3.1 Pro (max) | 37.45 | Pi
+10 | GPT-5.6 Sol (xhigh) | 35.30 | Codex
+11 | Gemini 4 Carbon (high) | 35.19 | Pi
+12 | Gemini 4 Carbon (medium) | 32.37 | Pi
+13 | Claude Opus 5 (max) | 32.31 | Claude Code
+14 | GPT-6.1 Sol (medium) | 30.69 | Codex
+15 | Deepseek V4.1 Flash 1017 (max) | 29.97 | Pi
+16 | GPT-6 Astra (medium) | 29.21 | Codex
+17 | GPT-6 Sol (medium) | 29.19 | Codex
+18 | Kimi K3.1 Pro (high) | 28.71 | Pi
+19 | Claude Opus 5 (medium) | 28.14 | Claude Code
+20 | GPT-5.6 Luna (xhigh) | 26.57 | Codex
+21 | Claude Opus 5.5 (max) | 26.57 | Claude Code
+22 | Ergo 1.0 (default) | 25.36 | Pi
+23 | GPT-5.6 Sol (medium) | 24.90 | Codex
+24 | Deepseek V4.1 Flash 1017 (high) | 24.71 | Pi
+25 | GLM-5.4 (max) | 22.31 | Pi
+26 | GLM-5.3 (high) | 21.82 | Pi
+27 | GPT-5.5 (xhigh) | 21.03 | Codex
+28 | GPT-6 Luna (xhigh) | 20.97 | Codex
+29 | GLM-5.3 (max) | 20.31 | Pi
+30 | GPT-5.6 Terra (xhigh) | 19.06 | Codex
+31 | GLM-5.4 (high) | 18.93 | Pi
+32 | Kimi K3 (xhigh) | 17.42 | Pi
+33 | Deepseek V4 Flash (xhigh) | 16.41 | Pi
+34 | Qwen3.8 Max (xhigh) | 16.41 | Pi
+35 | Grok 4.5 (medium) | 16.40 | Pi
+36 | Grok 4.6 (xhigh) | 16.10 | Pi
+37 | Qwen3.8 Max (medium) | 15.46 | Pi
+38 | Grok 4.5 (xhigh) | 15.45 | Pi
+39 | Deepseek V4 Flash (medium) | 15.35 | Pi
+40 | Claude Sonnet 5 (max) | 14.94 | Claude Code
+41 | GPT-6 Luna (medium) | 13.53 | Codex
+42 | GLM-5.3 Flash (high) | 12.87 | Pi
+43 | GPT-5.5 (medium) | 12.53 | Codex
+44 | GPT-5.6 Terra (medium) | 12.02 | Codex
+45 | GPT-5.6 Luna (medium) | 11.98 | Codex
+46 | Claude Sonnet 5.5 (medium) | 11.48 | Claude Code
+47 | Gemini 3.6 Flash (medium) | 11.46 | Pi
+48 | Kimi K3 (medium) | 11.38 | Pi
+49 | Grok 4.7 (xhigh) | 10.89 | Pi
+50 | GLM-5.3 Flash (max) | 10.87 | Pi
+51 | GLM-5.2 (medium) | 10.37 | Pi
+52 | Claude Opus 5.5 (medium) | 9.95 | Claude Code
+53 | GLM-5.2 (xhigh) | 9.82 | Pi
+54 | Gemini 3.6 Flash (xhigh) | 8.91 | Pi
+55 | Grok 4.7 (medium) | 7.81 | Pi
+56 | Claude Opus 4.8 (max) | 6.86 | Claude Code
+57 | Claude Opus 4.8 (medium) | 6.82 | Claude Code
+58 | Inkling (xhigh) | 6.27 | Pi
+59 | Claude Sonnet 5 (medium) | 5.79 | Claude Code
+60 | Inkling (medium) | 5.21 | Pi
+61 | Claude Haiku 4.5 (default) | 4.69 | Claude Code
+62 | Gemini 3.5 Flash Lite (medium) | 2.13 | Pi
+63 | Gemini 3.5 Flash Lite (xhigh) | 1.06 | Pi
+
+
+--- second capture of the same URL, from 99accfff76205b1580a86816b9dbe052086e6e4e.adjudicate1.txt (fetched 2026-12-04T10:57:45Z; rendered: true (built-in browser, adjudicator 1; DOM checks and the Score vs Cost share menu opened)) ---
+[Rendered page, checks run in the page]
+body.innerText length 7049. Rows containing "GPT-6.2": "GPT-6.2 Astra xhigh", "GPT-6.2 Astra medium", "GPT-6.2 Sol xhigh", "GPT-6.2 Sol medium".
+All buttons/links whose text, aria-label or title matches csv|download|export|share|png|copy|image:
+"Copy Wordmark", "Copy Logo", "Download Brand Assets" (site header brand menu), "Share Score vs Cost", "Share Score vs Total Time".
+No "Download CSV" control anywhere on the page.
+Menu opened by "Share Score vs Cost" (verbatim):
+"Export chart
+Background
+Solid
+Transparent
+Aspect ratio
+16:9
+4:3
+1:1
+Widescreen preview ready. 3200 by 1800 pixels. Background: solid.
+Copy Image
+Download PNG"
+No date or last-updated text found on the page.

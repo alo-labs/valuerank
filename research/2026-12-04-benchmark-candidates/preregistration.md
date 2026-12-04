@@ -69,3 +69,15 @@ None. Combinations are not used.
 - Approved by: the owner chose Quick mode and the three-pass plan on 2026-12-04. The rules above were drafted by the lead from the owner's brief and the handoff, without a separate interactive approval of their text; recorded as an assumption (`sr.py init --assumed`).
 - Assumptions: the cohort and ranked counts are those of v3.9.0 (branch `claude/wizardly-volta-2ppc48`, not yet on main); "substantially reduce" is read as losing more than 2 ranked rows in a ranking.
 - Date: 2026-12-04.
+
+## Amendment 1 (2026-12-04): Standard pass
+- Mode moves from Quick to Standard, as the owner planned (Quick, then Standard, then Rigorous). The Quick results are archived in `results/archive/quick-2026-12-04/`.
+- Discovery: three more angles (forums and community, launch posts and vendor evaluation sections, regional and non-English sources), so five in all.
+- Shortlist rule: every deferred row is screened or given another disposition. A screened board is promoted to full rating when it has exact-effort rows for at least 5 configurations ranked in any one ranking, or keeps at least 5 of the Frontier Leaders rows. Promoted boards are rated, then verified by a second agent that uses a different evidence path, and disputed cells are adjudicated by a third agent.
+- Checklist: group C (method and reuse) is added from the documented properties of three source boards (one AA evaluation, one independent board, one tool-vendor board) through the checklist-source brief and a mapping file, so G2 applies. Group A and B items are unchanged.
+- Licence: boards publish results, not code, so licence classes do not apply (`licence.enabled` stays false). Each board's stated terms for reusing its results are recorded as a fact in its inventory, because ValueRank's open licensing check (AGENTS.md) would extend to any new source.
+
+## Amendment 2 (2026-12-04): group C checklist items
+- Group C (method and reuse) has 26 items, built from 109 capabilities documented by three source boards: SWE-Atlas-QnA-AA (an AA evaluation), Scale SWE Atlas (an independent board) and CursorBench (a tool-vendor board). `checklist/mapping.json` places every capability: 95 in a C item, 13 absorbed into existing admission items (A1, A4, A5, A8), 1 dropped with a reason.
+- Weights: C24 (stated terms let a public, non-commercial site republish the scores) is should, because ValueRank's open licensing check depends on it. The other 25 C items are nice: they describe method quality, which the owner's question ranks below admission and coverage.
+- Groups A and B are unchanged. New checklist hash: 52b8c8981c108f358fd4e0683b26f4d15d3c2341a1a6fb467c15e0ff04e62c56 (66 items).

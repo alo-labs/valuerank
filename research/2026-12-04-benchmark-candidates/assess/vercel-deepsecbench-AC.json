@@ -1,0 +1,683 @@
+{
+ "product": "Vercel DeepsecBench",
+ "slug": "vercel-deepsecbench",
+ "repo": null,
+ "licence": "not applicable (a results board); reuse terms ambiguous, see C24",
+ "edition_note": "Current public DeepsecBench board on vercel.com/ai-gateway/leaderboards, read 2026-12-04; no version label",
+ "version_or_commit": "board as read 2026-12-04 (63 rows; launch post 2026-07-27)",
+ "range": "AC",
+ "calibration": [],
+ "items": [
+  {
+   "id": "A1",
+   "level": "partial",
+   "addon": false,
+   "note": "61 of 63 rows name the model and an effort in parentheses; two rows (Ergo 1.0, Claude Haiku 4.5) say only '(default)', and the board does not define what default or any effort label means. Judgement call: if 'default' counts as a stated effort, native. All cohort rows carry an explicit effort.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "1 | GPT-6.2 Astra (xhigh) | 61.22 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "A2",
+   "level": "partial",
+   "addon": false,
+   "note": "Public static page with 63 rows, capturable, but it shows no date or last-updated text; dates exist only in the launch post (27 Jul 2026). No download.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "DeepsecBench measures how well different AI models find security vulnerabilities in application code",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "A3",
+   "level": "native",
+   "addon": false,
+   "note": "Score is 100 x a recall-weighted F2, so 0-100.",
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+   "quote": "Each model's score is a recall-weighted F2 (Score = 100 × 5PR/(4P+R))",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "A4",
+   "level": "native",
+   "addon": false,
+   "note": "Harness column on every row (Codex, Claude Code or Pi).",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "\"#\", \"Model\", \"Score\", \"Recall\", \"Precision\", \"FP\", \"Cost\", \"Total time\", \"Tokens (K)\", \"Harness\"",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "A5",
+   "level": "native",
+   "addon": false,
+   "note": "Vercel runs every configuration itself through AI Gateway; Vercel is not the vendor of any listed model. No self-reported rows seen.",
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+   "quote": "During runs, routing, retries, and failover happen automatically, without any per-provider keys or rate limits to manage.",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "A6",
+   "level": "native",
+   "addon": false,
+   "note": "Finding security vulnerabilities in a real application codebase (code review for security).",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "DeepsecBench measures how well different AI models find security vulnerabilities in application code",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "A7",
+   "level": "unverified",
+   "addon": false,
+   "note": "The board shows no date or last-updated stamp and no per-row dates; the blog is from 27 Jul 2026 and promises updates. Cannot show an update on or after 2026-11-04 from the board itself. The lead could check an archived copy.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "A8",
+   "level": "native",
+   "addon": false,
+   "note": "Top score 61.22 of 100; wide spread (61.22 down to 1.06).",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "1 | GPT-6.2 Astra (xhigh) | 61.22 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "A9",
+   "level": "native",
+   "addon": false,
+   "note": "A Vercel benchmark, not an Artificial Analysis evaluation.",
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+   "quote": "We will continue to update DeepsecBench with new models as they are released and measured.",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B1",
+   "level": "native",
+   "addon": false,
+   "note": "GPT-6.2 Astra at xhigh.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "1 | GPT-6.2 Astra (xhigh) | 61.22 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B2",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.2 Astra only at xhigh and medium, no max.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "1 | GPT-6.2 Astra (xhigh) | 61.22 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B3",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.2 Astra only at xhigh and medium, no high.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "2 | GPT-6.2 Astra (medium) | 53.81 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B4",
+   "level": "native",
+   "addon": false,
+   "note": "GPT-6.2 Astra at medium.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "2 | GPT-6.2 Astra (medium) | 53.81 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B5",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.2 Sol only at xhigh and medium, no max.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "3 | GPT-6.2 Sol (xhigh) | 47.35 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B6",
+   "level": "native",
+   "addon": false,
+   "note": "GPT-6.2 Sol at xhigh.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "3 | GPT-6.2 Sol (xhigh) | 47.35 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B7",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.2 Sol only at xhigh and medium, no high.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "4 | GPT-6.2 Sol (medium) | 44.74 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B8",
+   "level": "native",
+   "addon": false,
+   "note": "GPT-6.2 Sol at medium.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "4 | GPT-6.2 Sol (medium) | 44.74 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B9",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.2 Sol only at xhigh and medium, no low.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "4 | GPT-6.2 Sol (medium) | 44.74 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B10",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.1 Sol only at xhigh and medium, no max.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "6 | GPT-6.1 Sol (xhigh) | 39.49 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B11",
+   "level": "native",
+   "addon": false,
+   "note": "GPT-6.1 Sol at medium.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "14 | GPT-6.1 Sol (medium) | 30.69 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B12",
+   "level": "none",
+   "addon": false,
+   "note": "Searched all 63 board rows: no row for GPT-6.1 Terra (only GPT-5.6 Terra rows exist).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B13",
+   "level": "none",
+   "addon": false,
+   "note": "Searched all 63 board rows: no row for GPT-6.1 Terra (only GPT-5.6 Terra rows exist).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B14",
+   "level": "none",
+   "addon": false,
+   "note": "Searched all 63 board rows: no row for GPT-6.1 Terra (only GPT-5.6 Terra rows exist).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B15",
+   "level": "native",
+   "addon": false,
+   "note": "GPT-6 Luna at xhigh.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "28 | GPT-6 Luna (xhigh) | 20.97 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B16",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6 Luna only at xhigh and medium, no high.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "28 | GPT-6 Luna (xhigh) | 20.97 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B17",
+   "level": "native",
+   "addon": false,
+   "note": "GPT-6 Luna at medium.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "41 | GPT-6 Luna (medium) | 13.53 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B18",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6 Luna only at xhigh and medium, no low.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "41 | GPT-6 Luna (medium) | 13.53 | Codex",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B19",
+   "level": "none",
+   "addon": false,
+   "note": "Searched all 63 board rows: no row for Gemini 4 Neon (Gemini rows: 4 Carbon, 3.6 Flash, 3.5 Flash Lite only).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B20",
+   "level": "none",
+   "addon": false,
+   "note": "Searched all 63 board rows: no row for Gemini 4 Neon (Gemini rows: 4 Carbon, 3.6 Flash, 3.5 Flash Lite only).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B21",
+   "level": "none",
+   "addon": false,
+   "note": "Searched all 63 board rows: no row for Gemini 4 Neon (Gemini rows: 4 Carbon, 3.6 Flash, 3.5 Flash Lite only).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B22",
+   "level": "native",
+   "addon": false,
+   "note": "Gemini 4 Carbon at high (also medium).",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "11 | Gemini 4 Carbon (high) | 35.19 | Pi",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B23",
+   "level": "none",
+   "addon": false,
+   "note": "Searched all 63 board rows: no row for Claude Fable 5.2; the blog says Fable declines security work and is absent.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B24",
+   "level": "none",
+   "addon": false,
+   "note": "Searched all 63 board rows: no row for Claude Fable 5.2; the blog says Fable declines security work and is absent.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B25",
+   "level": "none",
+   "addon": false,
+   "note": "Searched all 63 board rows: no row for Claude Fable 5.2; the blog says Fable declines security work and is absent.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B26",
+   "level": "native",
+   "addon": false,
+   "note": "Claude Opus 5.5 at max (also medium).",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "21 | Claude Opus 5.5 (max) | 26.57 | Claude Code",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "B27",
+   "level": "none",
+   "addon": false,
+   "note": "Searched all 63 board rows: no row for Claude Haiku 5.5 (only Claude Haiku 4.5 (default)).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B28",
+   "level": "none",
+   "addon": false,
+   "note": "Searched all 63 board rows: no row for Claude Haiku 5.5 (only Claude Haiku 4.5 (default)).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B29",
+   "level": "none",
+   "addon": false,
+   "note": "Searched all 63 board rows: no row for Claude Haiku 5.5 (only Claude Haiku 4.5 (default)).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B30",
+   "level": "none",
+   "addon": false,
+   "note": "Searched all 63 board rows: no row for Muse Ember (no Muse model at all).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B31",
+   "level": "none",
+   "addon": false,
+   "note": "Searched all 63 board rows: no row for Muse Ember (no Muse model at all).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C1",
+   "level": "native",
+   "addon": false,
+   "note": "Real open-source codebase at a pre-fix commit; golden set of 231 human-judged findings. The repository is undisclosed, so this rests on the blog's claim.",
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+   "quote": "We selected 50 entry-point files and built a golden set of 231 human-judged findings.",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C2",
+   "level": "native",
+   "addon": false,
+   "note": "Stated in the launch post, not on the board: 50 entry-point files, 231 findings.",
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+   "quote": "We selected 50 entry-point files and built a golden set of 231 human-judged findings.",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C3",
+   "level": "native",
+   "addon": false,
+   "note": "Repository, commit, files and findings are kept secret.",
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+   "quote": "The construction of the benchmark stays secret.",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C4",
+   "level": "none",
+   "addon": false,
+   "note": "Searched board, blog and docs for refresh/schedule/version: only new models are promised, not a refreshed task set.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C5",
+   "level": "none",
+   "addon": false,
+   "note": "No changelog on board, blog or docs; only the launch post.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C6",
+   "level": "none",
+   "addon": false,
+   "note": "Board shows no benchmark version and no cross-version warning.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C7",
+   "level": "partial",
+   "addon": false,
+   "note": "Scoring formula and judge role documented, but the judge model is not named.",
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+   "quote": "Findings beyond the golden set are classified by a judge model as real or false, and count for or against the model",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C8",
+   "level": "none",
+   "addon": false,
+   "note": "No judge reliability check (votes, human agreement, pinned version) found in the blog, board or docs.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C9",
+   "level": "native",
+   "addon": false,
+   "note": "Three runs per configuration, median published.",
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+   "quote": "The benchmark is run three times and the data published in the report is the median of the three runs.",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C10",
+   "level": "none",
+   "addon": false,
+   "note": "No confidence intervals or meaningful-difference rule on the board or blog.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C11",
+   "level": "none",
+   "addon": false,
+   "note": "Errors, timeouts and refusals scoring not stated; Fable is excluded rather than scored for refusing.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C12",
+   "level": "none",
+   "addon": false,
+   "note": "No reward-hacking or tampering check mentioned.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C13",
+   "level": "partial",
+   "addon": false,
+   "note": "Harness and effort label shown per row, but effort labels (default, medium, high, xhigh, max) and harness settings are not defined.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "21 | Claude Opus 5.5 (max) | 26.57 | Claude Code",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C14",
+   "level": "none",
+   "addon": false,
+   "note": "Each model appears under one harness only (Codex for OpenAI, Claude Code for Anthropic, Pi for others).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C15",
+   "level": "partial",
+   "addon": false,
+   "note": "Cost per row shown (total per configuration); pricing method not stated.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "Cost $40.31; Total time 3h 51m 08s; Tokens (K) 1,175.1",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C16",
+   "level": "native",
+   "addon": false,
+   "note": "Tokens (K) per row, as a total per configuration rather than per task.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "Cost $40.31; Total time 3h 51m 08s; Tokens (K) 1,175.1",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C17",
+   "level": "native",
+   "addon": false,
+   "note": "Total time per row, as a total rather than per task.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "Cost $40.31; Total time 3h 51m 08s; Tokens (K) 1,175.1",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C18",
+   "level": "none",
+   "addon": false,
+   "note": "No refusal-rate column; columns are Score, Recall, Precision, FP, Cost, Total time, Tokens, Harness.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C19",
+   "level": "none",
+   "addon": false,
+   "note": "No statement about restating cost when prices change.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C20",
+   "level": "partial",
+   "addon": false,
+   "note": "One kind of work (vulnerability finding), but reported on two quality dimensions (recall and precision, plus false positives). Judgement call.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "The report combines recall and precision into a single benchmark score.",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C21",
+   "level": "native",
+   "addon": false,
+   "note": "Recall, Precision and FP shown beside the combined Score on every row.",
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "quote": "\"#\", \"Model\", \"Score\", \"Recall\", \"Precision\", \"FP\", \"Cost\", \"Total time\", \"Tokens (K)\", \"Harness\"",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C22",
+   "level": "none",
+   "addon": false,
+   "note": "No Download CSV button on the DeepsecBench page; the documented export endpoint covers only models, labs, apps and providers usage datasets.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C23",
+   "level": "partial",
+   "addon": false,
+   "note": "The harness (deepsec) is open (Apache-2.0) and the method is written up, but the tasks are secret, so results cannot be reproduced.",
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+   "quote": "We don't disclose the repository, the commit, the files, or the findings, so there is nothing for models to train against.",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C24",
+   "level": "partial",
+   "addon": false,
+   "note": "Ambiguous scope. Vercel's leaderboards docs put 'the data behind the leaderboards' under CC BY 4.0, but that page covers the usage boards only and the DeepsecBench page has no licence notice. Reading 1: CC BY extends to the whole /ai-gateway/leaderboards section, native. Reading 2: it does not, and the Terms reserve all rights, none.",
+   "url": "https://vercel.com/docs/ai-gateway/leaderboards",
+   "quote": "The data is published under [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C25",
+   "level": "partial",
+   "addon": false,
+   "note": "A stated intent to add new models, but no intake rule, request route or contact.",
+   "url": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities",
+   "quote": "We will continue to update DeepsecBench with new models as they are released and measured.",
+   "rendered": "false (web-fetch extract)",
+   "gated": false
+  },
+  {
+   "id": "C26",
+   "level": "none",
+   "addon": false,
+   "note": "No validation against an outside signal in the blog, board or docs.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+   "reason": "curl blocked by proxy; read via web-fetch (model extraction). No last-updated date visible."
+  },
+  {
+   "url": "https://api.github.com/repos/vercel-labs/deepsec",
+   "reason": "gh API access not enabled (403)"
+  }
+ ],
+ "security_notes": []
+}

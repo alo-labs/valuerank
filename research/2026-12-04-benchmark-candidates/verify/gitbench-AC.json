@@ -1,0 +1,678 @@
+{
+ "slug": "gitbench",
+ "range": "AC",
+ "items": [
+  {
+   "id": "A1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "gpt-6-luna: low, medium, high, xhigh, max",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Every result file's model id carries ':<level>' and the board groups Provider > Base Model > Reasoning Level. Caveat for the lead: four non-reasoning models (granite-4.1-8b, ling-2.6-flash, lfm-2-24b-a2b, devstral-2512) run with no level and show 'default'; I treat that as no effort control, not a missing label. None are cohort models."
+  },
+  {
+   "id": "A2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/tree/main/gitbench-results",
+   "quote": "2026-09-23T09-30-17_anthropic_claude-opus-5.5-max_text_v0.3.1.json",
+   "rendered": "false (git clone)",
+   "reason": "Live board footer dated; every run is a dated JSON in the public repo (folders 20260630T..20260923T)."
+  },
+  {
+   "id": "A3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/blob/main/web/src/pages/methodology.astro",
+   "quote": "The similarity score ranges from 0% (completely different) to 100% (exact match).",
+   "rendered": "false (git clone)",
+   "reason": "Pass rate on 0-100%; summary.overall_pass_at_k 0-1 in every file."
+  },
+  {
+   "id": "A4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/blob/main/web/src/pages/methodology.astro",
+   "quote": "Models are called through OpenRouter (for cloud-hosted models) or a local Ollama server.",
+   "rendered": "false (git clone)",
+   "reason": "One harness (GitBench's own, via OpenRouter); each file records profile, adapter and output mode. Methodology names the call route."
+  },
+  {
+   "id": "A5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/blob/main/web/src/pages/methodology.astro",
+   "quote": "Each run records: profile — the runner profile used",
+   "rendered": "false (git clone)",
+   "reason": "GitKraken runs all rows itself via OpenRouter (result files carry its profile and git_sha); GitKraken is not a model vendor."
+  },
+  {
+   "id": "A6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/blob/main/web/src/pages/methodology.astro",
+   "quote": "a prompt describing a Git task (e.g., \"show the last 3 commits as one-liners\"), an expected output",
+   "rendered": "false (git clone)",
+   "reason": "Git operations on repositories (rebase, merge conflicts, bisect, stash recovery, commit messages) count as operating/fixing code; narrow and single-turn, judgement shared with the rater."
+  },
+  {
+   "id": "A7",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/",
+   "quote": "GitBench - Automated Git Task Benchmark 2026-09-29",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Latest result folder 20260923T020729Z; last main commit 2026-09-29; live footer 2026-09-29 and live Models list equals the repo set; other branches last touched 2026-09-23 or earlier. Nothing on/after 2026-11-04."
+  },
+  {
+   "id": "A8",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/tree/main/gitbench-results",
+   "quote": "\"overall_pass_at_k\": 0.9804",
+   "rendered": "false (git clone)",
+   "reason": "Own computation over all 380 text result files: top overall_pass_at_k 0.9804 (several models), cohort rows 0.956-0.976. Saturated."
+  },
+  {
+   "id": "A9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/blob/main/README.md",
+   "quote": "Ships with CSV (per-fixture) and artificialanalysis (per-benchmark) exporters.",
+   "rendered": "false (git clone)",
+   "reason": "GitKraken's own suite; only offers an AA-format exporter, not an AA evaluation."
+  },
+  {
+   "id": "B1",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B2",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B3",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B4",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B5",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B6",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B7",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B8",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B9",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B10",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B11",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B12",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B13",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B14",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B15",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/tree/main/gitbench-results",
+   "quote": "2026-09-23 ... openai_gpt-6-luna-xhigh_text_v0.3.1.json",
+   "rendered": "false (git clone)",
+   "reason": "Result file openai/gpt-6-luna:xhigh (text and json_schema, run 2026-09-23) parsed from the clone; live Models page lists gpt-6-luna at xhigh. GPT-6 Luna is the exact cohort version."
+  },
+  {
+   "id": "B16",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/tree/main/gitbench-results",
+   "quote": "2026-09-23 ... openai_gpt-6-luna-high_text_v0.3.1.json",
+   "rendered": "false (git clone)",
+   "reason": "Result file openai/gpt-6-luna:high (text and json_schema, run 2026-09-23) parsed from the clone; live Models page lists gpt-6-luna at high. GPT-6 Luna is the exact cohort version."
+  },
+  {
+   "id": "B17",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/tree/main/gitbench-results",
+   "quote": "2026-09-23 ... openai_gpt-6-luna-medium_text_v0.3.1.json",
+   "rendered": "false (git clone)",
+   "reason": "Result file openai/gpt-6-luna:medium (text and json_schema, run 2026-09-23) parsed from the clone; live Models page lists gpt-6-luna at medium. GPT-6 Luna is the exact cohort version."
+  },
+  {
+   "id": "B18",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/tree/main/gitbench-results",
+   "quote": "2026-09-23 ... openai_gpt-6-luna-low_text_v0.3.1.json",
+   "rendered": "false (git clone)",
+   "reason": "Result file openai/gpt-6-luna:low (text and json_schema, run 2026-09-23) parsed from the clone; live Models page lists gpt-6-luna at low. GPT-6 Luna is the exact cohort version."
+  },
+  {
+   "id": "B19",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B20",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B21",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B22",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B23",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B24",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B25",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B26",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/tree/main/gitbench-results",
+   "quote": "2026-09-23T09-30-17_anthropic_claude-opus-5.5-max_text_v0.3.1.json",
+   "rendered": "false (git clone)",
+   "reason": "Result file anthropic/claude-opus-5.5:max (text, 2026-09-23) overall_pass_at_k 0.9755; live Models page lists claude-opus-5.5 max."
+  },
+  {
+   "id": "B27",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B28",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B29",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B30",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "B31",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitbench.gitkraken.com/models",
+   "quote": "None of these names appear on the page.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "Own check: parsed the model id of every result JSON in a fresh clone (main 2b5f6332, 380 text rows, all suite 0.3.1) and a separate web-fetch of the live Models page; no id for this model version (nearest gpt-6-astra/-sol/-luna, claude-fable-5.1, claude-haiku-4.5, gemini-3.8-flash, muse-spark-1.3-contributor). Live page lists the same models as the repo."
+  },
+  {
+   "id": "C1",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/blob/main/README.md",
+   "quote": "GitBench runs synthetic Git scenarios against models",
+   "rendered": "false (git clone)",
+   "reason": "Fixtures are YAML setup scripts building toy repos (e.g. echo 'Author: John' > author.txt); README says synthetic."
+  },
+  {
+   "id": "C2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/blob/main/README.md",
+   "quote": "Each benchmark has 12 fixtures — 204 total — for meaningful pass@1 scoring.",
+   "rendered": "false (git clone)",
+   "reason": "README line 457; latest result files: total_fixtures 204, 17 benchmarks."
+  },
+  {
+   "id": "C3",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Fixtures and expected answers public; no private split, memorization screen or isolation claim tied to contamination. grep contamin/held-out/private: none. Isolated repos are for determinism, not contamination."
+  },
+  {
+   "id": "C4",
+   "original_level": "native",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://github.com/gitkraken/gitbench/blob/main/web/src/pages/methodology.astro",
+   "quote": "The benchmark suite is under active development. New fixtures and benchmarks are added regularly, and scoring thresholds may be tuned over time.",
+   "rendered": "false (git clone)",
+   "reason": "Overturned. A version-bump rule exists, but no refresh has happened on the public board: every published result file (15 run folders, 2026-06-30 to 2026-09-23) is suite 0.3.1, and fixtures/ was last changed 2026-06-26. No schedule; only a vague 'added regularly'. Stated intent without any published refresh = partial."
+  },
+  {
+   "id": "C5",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No CHANGELOG, no tags/releases; docs/ holds ADRs on code structure, not dated task/grading changes. Git history is not a changelog."
+  },
+  {
+   "id": "C6",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/blob/main/README.md",
+   "quote": "bump `benchmark_suite_version` whenever fixtures, benchmark definitions, prompts, expected answers, or scoring rules change in a way that affects comparability.",
+   "rendered": "false (git clone)",
+   "reason": "benchmark_suite_version appears in result files and on the campaign-history component (CampaignHistory.tsx), but no within-version comparability warning on the board; README holds the rule."
+  },
+  {
+   "id": "C7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/blob/main/.gitbench.json",
+   "quote": "\"openrouter-llms-as-judges\": {\"model\": [\"ibm-granite/granite-4.1-8b\", \"google/gemma-4-26b-a4b-it\", \"openai/gpt-oss-120b:xhigh\"]",
+   "rendered": "false (git clone)",
+   "reason": "Scorer types documented (SequenceMatcher, state assertions etc.); llm_judge used by 12 commit_messages fixtures; judge models named in .gitbench.json and the launch blog. Methodology page itself does not name the judge."
+  },
+  {
+   "id": "C8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/blob/main/README.md",
+   "quote": "The **average** of all successful scores replaces the `SequenceMatcher` similarity score.",
+   "rendered": "false (git clone)",
+   "reason": "Three-judge panel averaged (judge.py JUDGE_AGGREGATION_METHOD='average'), judge ids pinned in config with effort; judge cache by hash. No human agreement check, but 'several votes' suffices."
+  },
+  {
+   "id": "C9",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/blob/main/web/src/pages/methodology.astro",
+   "quote": "The default is three trials; published evaluations may use more.",
+   "rendered": "false (git clone)",
+   "reason": "Method says three trials by default, but the published 2026-09-23 file for gpt-6-luna:xhigh has 204 scores for 204 unique fixtures (one attempt each). Documented, not shown on published rows: partial."
+  },
+  {
+   "id": "C10",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No CI or meaningful-difference statement; searched methodology source for interval/confidence/stderr: none."
+  },
+  {
+   "id": "C11",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/blob/main/web/src/pages/methodology.astro",
+   "quote": "transport failures, exhausted provider retries, invalid fixture hashes, and unavailable judge results are excluded from quality denominators",
+   "rendered": "false (git clone)",
+   "reason": "Errors, parse failures, transport failures handled; refusals not addressed (grep 'refus' none)."
+  },
+  {
+   "id": "C12",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Only an NSFW 'result safety' review (policy inappropriate-nsfw-v2, reviewer gpt-5.4-mini) on outputs; no reward-hacking or tamper check."
+  },
+  {
+   "id": "C13",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/blob/main/web/src/pages/methodology.astro",
+   "quote": "reasoning_level — optional reasoning effort level (e.g., \"low\", \"high\") for models that support it",
+   "rendered": "false (git clone)",
+   "reason": "Each file records model id with level, profile, adapter, base_url, request_config; .gitbench.json public."
+  },
+  {
+   "id": "C14",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Single harness; text vs json_schema are output modes, not harnesses."
+  },
+  {
+   "id": "C15",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/blob/main/web/src/pages/methodology.astro",
+   "quote": "the API response includes a cost field (in USD). GitBench extracts this cost and surfaces it on the Models overview page (per-model total and average cost)",
+   "rendered": "false (git clone)",
+   "reason": "Per-row cost from OpenRouter's cost field; result files carry cost_usd per fixture, board shows per-model cost and mean per trial."
+  },
+  {
+   "id": "C16",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/blob/main/web/src/pages/methodology.astro",
+   "quote": "GitBench records source token counts from usage telemetry returned by provider APIs and calculates displayed aggregates from those counts.",
+   "rendered": "false (git clone)",
+   "reason": "Per-fixture input/output/reasoning tokens in every result file; board token section per model."
+  },
+  {
+   "id": "C17",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/blob/main/web/src/pages/methodology.astro",
+   "quote": "Cost, token, and API-time metrics are reported at two scopes.",
+   "rendered": "false (git clone)",
+   "reason": "api_duration_ms and duration_ms per fixture in result files; API time per model on board."
+  },
+  {
+   "id": "C18",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No refusal rate; grep 'refus' none in repo docs or web source pages."
+  },
+  {
+   "id": "C19",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Costs as billed at run time; no restatement rule."
+  },
+  {
+   "id": "C20",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/blob/main/web/src/pages/methodology.astro",
+   "quote": "The current benchmark suite covers ~17 domains",
+   "rendered": "false (git clone)",
+   "reason": "17 Git domains only; no app-code editing, refactoring or testing."
+  },
+  {
+   "id": "C21",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/tree/main/gitbench-results",
+   "quote": "\"benchmark\": \"rebase\", \"total\": 12, \"passed\": 11, \"pass_at_k\": 0.9167",
+   "rendered": "false (git clone)",
+   "reason": "Result files carry per-benchmark pass_at_k beside overall_pass_at_k; board has a benchmark matrix."
+  },
+  {
+   "id": "C22",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/blob/main/README.md",
+   "quote": "reads from the versioned, read-only agent API at `https://gitbench.gitkraken.com/api/agent/v1/`",
+   "rendered": "false (git clone)",
+   "reason": "All result JSON files are plain (not LFS) in the public repo and parse; read-only agent API documented."
+  },
+  {
+   "id": "C23",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/blob/main/web/src/pages/methodology.astro",
+   "quote": "Fixtures are defined in YAML files under the fixtures/ directory",
+   "rendered": "false (git clone)",
+   "reason": "Fixtures, harness, scorers in the MIT repo; methodology page writes it up."
+  },
+  {
+   "id": "C24",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://github.com/gitkraken/gitbench/blob/main/LICENSE",
+   "quote": "The following license applies to all files in this repository, except for those in or under any directory named \"plus\"",
+   "rendered": "false (git clone)",
+   "reason": "MIT covers all repo files including gitbench-results/ (no 'plus' dir exists). Same judgement as the rater: MIT on data allows republishing with notice."
+  },
+  {
+   "id": "C25",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://gitkraken.com/blog/introducing-gitbench",
+   "quote": "we pick and choose which new models we test beyond our initial baseline.",
+   "rendered": "false (web-fetch extract)",
+   "reason": "CONTRIBUTING covers fixtures and benchmarks only, no model-request route; the blog's discretionary selection statement is a thin stated rule. Borderline between partial and none; I accept partial. Shared source with the rater (blog)."
+  },
+  {
+   "id": "C26",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No outside validation in methodology, README, docs/ or blog."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://gitbench.gitkraken.com",
+   "reason": "curl returns no connection through the proxy; live pages read via web-fetch extract only"
+  }
+ ],
+ "security_notes": [
+  {
+   "url": "https://github.com/gitkraken/gitbench/blob/main/README.md",
+   "note": "README invites agents to run 'npx skills add gitkraken/gitbench --skill gitbench-analyze-models'. Not acted on."
+  }
+ ]
+}

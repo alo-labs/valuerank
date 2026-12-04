@@ -41,7 +41,7 @@ for (const [name, mod, data] of cases) {
     assert.deepEqual(plot.args[3], spec.config);
     assert.equal(container.attrs['aria-label'], spec.label);
     assert.ok(spec.label.length > 20);
-    assert.equal(summary.textContent, spec.summary);
+    assert.ok(summary.textContent.startsWith(spec.summary), 'the summary, plus any note on labels that had no room');
   });
 }
 

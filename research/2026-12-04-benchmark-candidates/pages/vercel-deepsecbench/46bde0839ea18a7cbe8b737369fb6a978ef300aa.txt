@@ -1,0 +1,22 @@
+https://vercel.com/docs/ai-gateway/leaderboards
+2026-12-04T10:00:13Z
+rendered: false (web-fetch extract)
+[WebFetch extract, 2026-12-04; tool returned the docs page as markdown. Key verbatim parts:]
+title: AI Gateway Leaderboards; last_updated: 2026-11-30
+"The [AI Gateway leaderboards](/ai-gateway/leaderboards/models) show which models, labs, apps, and providers developers use most on AI Gateway."
+What's ranked table: Models, Labs, Apps, Providers (usage metrics: requests, token volume, spend...). No mention of DeepsecBench.
+## Open data
+"The data behind the leaderboards is open. Download it as CSV or read it programmatically."
+### License
+"The data is published under [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You're free to use, share, and adapt it, including commercially, as long as you give appropriate credit and link to the license."
+"© 2026 Vercel. "AI Gateway Leaderboard Data" is licensed under CC BY 4.0."
+### Export endpoint: GET https://vercel.com/api/ai/leaderboard-export ; dataset values: `models`, `labs`, `apps`, `providers` (no benchmark dataset listed).
+Vercel CLI: vercel ai-gateway leaderboard models --modality text
+
+
+--- second capture of the same URL, from 46bde0839ea18a7cbe8b737369fb6a978ef300aa-verify4.txt (fetched 2026-12-04T10:19:00Z; rendered: false (web-fetch, markdown returned in full, verifier 4)) ---
+last_updated: 2026-11-30
+"The AI Gateway leaderboards show which models, labs, apps, and providers developers use most on AI Gateway."
+"Every chart and ranked list has a **Download CSV** button that exports exactly what it shows. CSV files include a final row with the attribution notice above."
+"The data is published under Creative Commons Attribution 4.0 (CC BY 4.0). You're free to use, share, and adapt it, including commercially, as long as you give appropriate credit and link to the license."
+Export endpoint dataset values: `models`, `labs`, `apps`, `providers`. No mention of DeepsecBench, benchmarks or evaluations.
