@@ -1,0 +1,79 @@
+{
+  "analyst_id": "a",
+  "loci": [
+    {
+      "name": "neon-pro-per-percent-eligibility",
+      "flavor": "dialectical",
+      "one_line": "Which Neon x Google AI Pro per-1%-weekly figures are eligible: $1.10 (12HCL) vs $1.20 (Kevin13) vs $0.30/0.31 (4x custom-agent window), given both observers are student-discount Pro and poster-priced the dollars from tokens at list?",
+      "rationale": "contradiction-graph neon-pro-per-percent: 12HCL (forum 206181) reports ~$1.10/1% weekly (11-23..25) and ~$0.31 since 11-26; Kevin13 (206231/205982) reports $0.562 for 0.469% = $1.20/1% default agent, $0.30/1% custom agent in the 4x window, $1.20 for both after the 11-30 revert. Whether 12HCL's $1.10 used `agy acp --agent` (custom agent, pre-4x) or the default agent changes whether $1.10 and $1.20 are the same quantity. Both are student-discount Pro and the dollars are self-priced from tokens, not meter-measured dollars. Whether 4x-window rows and pre-4x custom-agent rows count changes the per-cell value list for the Neon x Pro verdict. Neither thread engages the other's pricing basis (cache rate, list $3/$15).",
+      "corpus_evidence": ["paid-google-ai-pro-student-discount-antigravity-gemini-quota-about-36x-smaller-s", "body-b12-gforum", "antigravity-cli-1890"],
+      "opposing_positions": [
+        {"position": "About $1.10-$1.20 per 1% weekly is the valid Neon x Pro value: default-agent/pre-4x or post-revert, both observers agree within ~9%; the $0.30 figures are an acknowledged, reverted 4x artefact and should be excluded.", "sources": ["paid-google-ai-pro-student-discount-antigravity-gemini-quota-about-36x-smaller-s", "body-b12-gforum"]},
+        {"position": "The figures are not interchangeable or cleanly eligible: student-discount Pro may carry different limits, dollars are poster-computed from tokens at list, agent type for 12HCL is a custom-agent run, and the 4x window (11-26..11-30) overlaps the report dates, so the cell has one flagged value or two non-comparable ones.", "sources": ["body-b12-gforum", "antigravity-cli-1890"]}
+      ],
+      "suggested_starting_urls": ["https://discuss.ai.google.dev/t/206181", "https://discuss.ai.google.dev/t/206231", "https://discuss.ai.google.dev/t/205982", "https://github.com/google-gemini/antigravity-cli/issues/1890"],
+      "suggested_searches": ["antigravity Neon weekly quota percent per dollar AI Pro non-student", "agy acp --agent custom agent quota 4x multiplier 1.5.17 revert", "Antigravity Neon AI Pro weekly percent tokens used forum December"]
+    },
+    {
+      "name": "gpt62-sol-plus-pre-vs-post-correction-eligibility",
+      "flavor": "dialectical",
+      "one_line": "Do the four GPT-6.2 Sol x Plus reports (haowang 11-19, masik19772097-ux 11-25, aungaung99 11-29, Tenriffa 11-29) measure the same quantity, given the 11-17..11-26 undercount discount, the 11-25 vs 11-26 correction date, and non-single-window or third-party-entrypoint measurements?",
+      "rationale": "contradiction-graph openai-correction-date: community 1420514 (email, 11-25) vs Tibo X post and robban quote (11-26, 2:50 AM / 11:49Z) differ by timezone; masik19772097-ux (codex #63912, 2026-11-25T13:06Z) sits on the boundary and used OpenCode 2.3.2 OAuth (third-party entrypoint; 'more than 3M tokens with cache, 11%'). haowang (LINUX DO, 11-19, avg $11.38/5h, long-context tier uncounted) was measured in the discounted launch week. Tenriffa (1422616) gives 180.73M tokens over several 5h windows, not split per window. Only aungaung99 (#64580, 68,468 tokens, 100->98%) is a clean single-window post-fix datum. Eligibility rulings determine whether the cell verdict is 4 values on two metering regimes or 2 on current metering. The 'last week' baseline of the 40%/25% factor is undefined.",
+      "corpus_evidence": ["body-b12-tenriffa", "body-b12-gh64580", "tibo-on-x-we-made-a-billing-mistake-at-launch-of-gpt-62-that-incorrectly-discoun", "body-windowsforum-codex-reset", "body-xtibo"],
+      "opposing_positions": [
+        {"position": "All four are eligible Sol x Plus reports; pre-fix status is a flag, not an exclusion, since the brief says to quote and flag rather than adjust.", "sources": ["body-b12-tenriffa", "body-b12-gh64580"]},
+        {"position": "Pre-correction (haowang 11-19) and boundary/third-party-entrypoint (masik19772097-ux) reports measure a discounted or ambiguous meter and Tenriffa lacks per-window tokens, so only post-fix single-window rows are eligible values; the others are context.", "sources": ["tibo-on-x-we-made-a-billing-mistake-at-launch-of-gpt-62-that-incorrectly-discoun", "body-windowsforum-codex-reset"]}
+      ],
+      "suggested_starting_urls": ["https://community.openai.com/t/1422616", "https://community.openai.com/t/1420514", "https://github.com/openai/codex/issues/63912", "https://github.com/openai/codex/issues/64580", "https://linux.do/t/topic/3204066"],
+      "suggested_searches": ["codex GPT-6.2 Sol Plus five-hour limit percent tokens after fix", "OpenAI GPT-6.2 billing mistake discounted launch week exact dates undercount", "Tibo 40% faster Astra 25% faster Sol last week baseline"]
+    },
+    {
+      "name": "gpt62-pro-tier-and-astra-not-found-recheck",
+      "flavor": "convergent",
+      "one_line": "Can any single-model, single-tier GPT-6.2 Astra (any tier) or GPT-6.2 Sol x Pro 100/200/500 meter-to-token/dollar report be found in reachable venues, and are the near-misses (#63954, #63097, szhlopp, #65228, #64133) really ineligible?",
+      "rationale": "orchestrator-notes: Astra and Pro 100/200/500 have 0 eligible reports. Near-misses: #63954 Plus Astra 16/15pp weekly per full 5h window (no tokens); #63097 Pro 100 Sol xhigh weekly 40->0 (no tokens); szhlopp Pro 200 Sol; #65228 Pro 500 mixed; #64133 Plus mixed Sol Low + Astra High 29,483,312 tokens; #64983/#65194 Astra context or percentage only. Comment threads on several were not read (batch 3), and #64609 is a meter bug. Reachable venues (GitHub search API, OpenAI community Discourse JSON, HN, V2EX) may hold follow-up comments with token counts, e.g. ccusage-style output posted in issue comments. The brief demands audited absence, so what was searched must be recorded.",
+      "corpus_evidence": ["body-b12-gh64580", "body-codexusage", "body-sessionwatcher", "hn-near-misses-body"],
+      "suggested_starting_urls": ["https://github.com/openai/codex/issues/63954", "https://github.com/openai/codex/issues/63097", "https://github.com/openai/codex/issues/65228", "https://github.com/openai/codex/issues/64609", "https://github.com/openai/codex/issues/64133"],
+      "suggested_searches": ["codex GPT-6.2 Astra Pro 200 weekly percent tokens ccusage", "codex Pro 500 weekly limit GPT-6.2 Sol tokens consumed percent", "community.openai.com GPT-6.2 Astra usage weekly percent Pro"]
+    },
+    {
+      "name": "google-ultra-neon-carbon-single-model-reports",
+      "flavor": "convergent",
+      "one_line": "Are there further single-model Neon or Carbon reports on Ultra 5x/20x or Pro with meter percentages, and are Zydr114 (Ultra 5x, cache-eviction anomaly) and ferghost1 (Ultra 20x, post-reset, tokens only) eligible?",
+      "rationale": "Neon x Ultra 5x has one conditional report (Zydr114, forum 202481, 2026-11-19, ~15% weekly for ~17.5M uncached input, abnormal cache eviction) and Ultra 20x has one (ferghost1, antigravity-cli #2086 comment 2026-12-01, 4.37% weekly / 6.13% 5h over 2,008,841 uncached + 20,315,182 cache-read + 285,546 out, no dollars). Carbon has none: qirenzhr 208340 (Ultra, Carbon+Neon mixed, no meter) and Jiarong_Van 206490 (Pro, Neon->Carbon mixed, 40.74pp weekly, 4x overlap) are mixed. The 11-21/24/25 efficiency raises make the 11-19 Zydr114 figure pre-raise. The Gemini app surface is empty. Forum JSON and GitHub search are reachable, so the gap may be findable in antigravity-cli issue comments and discuss.ai.google.dev Ultra-quota threads.",
+      "corpus_evidence": ["body-b12-gforum", "antigravity-cli-1890", "goremy", "wokey-antigravity-limits"],
+      "suggested_starting_urls": ["https://discuss.ai.google.dev/t/202481", "https://discuss.ai.google.dev/t/208340", "https://discuss.ai.google.dev/t/206490", "https://github.com/google-gemini/antigravity-cli/issues/2086"],
+      "suggested_searches": ["Antigravity Gemini 4 Carbon Ultra weekly quota percent tokens", "Antigravity Ultra 20x Carbon only weekly percent used", "Gemini app Ultra Carbon Neon usage limit prompts per day reported"]
+    },
+    {
+      "name": "google-part-a-dating-and-classification",
+      "flavor": "dialectical",
+      "one_line": "Which Google Antigravity quota changes between 11-05 and 12-02 are primary-supported and how should each be classified: 11-21 +22% caching, 11-24 Neon 12% less quota/task, 11-25 28% more tasks, 11-23 Carbon for Pro + Argon merge, resets, 4x custom-agent cut/revert, and the misdated Dec-1 '3x weekly' claim?",
+      "rationale": "contradiction-graph google-3x-weekly-dec1: wisevoter (12-01, citing Times of India) says weekly quotas tripled on 12-01; Mohan/Pichai X posts (2057656550286885284, 2057658091831996593) are dated 2026-05-22; the 12-01 primary (2127648858826223888) announces model removals and a reset only; the changelog source-analysis found no such entry. In-window raises rest on Mohan X posts partly cited via secondaries (chromegeek, resetgemini), and the Antigravity changelog has no 4x entry, so the 4x cut/revert rests on GitHub staff comments (#1890, not byte-archived). Resets and 'cannot be classified' calls (Argon bucket merged with no amount) need explicit treatment. CLI 1.5.22 child-agent under-count fix and background safety monitors drawing quota (#1886, ~2.6x) are user-reported metering rules.",
+      "corpus_evidence": ["source-analysis-changelog-google-antigravity-docs", "wisevoter", "antigravity-cli-1890"],
+      "opposing_positions": [
+        {"position": "Google tripled weekly Gemini quotas for paid Antigravity plans on 2026-12-01 (Times of India via wisevoter).", "sources": ["wisevoter"]},
+        {"position": "The 3x announcement is the 2026-05-22 Mohan/Pichai post; the 12-01 primary is a reset plus model removal with no multiplier and the changelog has no such entry, so no 3x change falls in the window.", "sources": ["source-analysis-changelog-google-antigravity-docs", "antigravity-cli-1890"]}
+      ],
+      "suggested_starting_urls": ["https://x.com/_mohansolo/status/2127648858826223888", "https://x.com/_mohansolo/status/2057656550286885284", "https://github.com/google-gemini/antigravity-cli/issues/1890", "https://github.com/google-gemini/antigravity-cli/issues/1886"],
+      "suggested_searches": ["Times of India Antigravity triple weekly quota December 1", "Varun Mohan Neon 12% less quota per task November 24", "Antigravity custom agent 4x quota reverted yaoshengzhe"]
+    },
+    {
+      "name": "muse-ember-plan-inclusion-and-ember-usage-reports",
+      "flavor": "convergent",
+      "one_line": "Is any Muse Code (Everyday/High/Power/Maximum) usage meter tied to Muse Ember tokens or dollars in a reachable venue, and does Meta publish any numerator beyond 'Send 10-50 prompts every 5 hours' and the 5x/20x/80x multiples?",
+      "rationale": "Ember x any Muse Code plan has 0 eligible reports. Meta primaries (subscriptions doc, Ember blog 11-09) say Ember is in all plans and publish only Everyday 10-50 prompts per 5h, High 5x, Power 20x, Maximum 80x, weekly unsized; '>200K input tokens uses your plan faster' has no factor. Tokscale (617.2M tokens) lacks tier/meter; t3code is Wonder Full, pre-Ember; Muse Code GitHub search found no measured Ember. Plan cards on dev.meta.ai still omit Ember (stale), while consumer-app sources (museplaybooks, onehuman 500M/3B) were rejected as scoped to a different product. The docs are undated, so a changelog or archive check may date the inclusion and any 11-05+ limit change. The 'muse code usage draining fast, Meta fixes and resets' claims file suggests a Part A reset/fix event worth dating.",
+      "corpus_evidence": ["subscriptions-meta-model-api", "start-building-with-muse-ember-our-smallest-most-efficient-model", "muse-limits-and-pricing-nov-2026-onehuman", "muse-code-usage-draining-fast-metas-fixes-and-resets", "body-meta-muse-code-auth"],
+      "suggested_starting_urls": ["https://news.ycombinator.com/item?id=50429024", "https://dev.meta.ai/blog"],
+      "suggested_searches": ["Muse Code Power plan Ember usage percent five-hour tokens", "Muse Code usage draining fast reset Meta fix November 2026", "Muse Code Maximum weekly limit Ember cost per task"]
+    }
+  ],
+  "skip_loci": [
+    {"slug": "speed-multiplier-2x6x-vs-2.5x8x", "reason": "Resolved by scope: 2x/6x = GPT-6.2, 2.5x/8x = GPT-6/6.1 (batch 15 table); no residual fight."},
+    {"slug": "plus-5h-estimates-6.2-rows", "reason": "Resolved: help 20001516 is scoped to GPT-6/6.1 and points to the Codex pricing page."},
+    {"slug": "muse-weekly-caps-500M-3B", "reason": "Resolved: consumer Muse app, not Muse Code (batch 16)."},
+    {"slug": "aggregator-dollar-per-week-wokey-goremy", "reason": "All aggregators/derived, none eligible by brief; flag-only, no depth to gain."},
+    {"slug": "pro-10x-20x-50x-ratio", "reason": "Ratio only; canonical source Tibo X 11-08 is clear; classification is unclassifiable restatement."},
+    {"slug": "blocked-venues-reddit-bluesky-linuxdo-zhihu", "reason": "Cannot be bypassed; recorded as unaudited per brief, not a locus."}
+  ]
+}

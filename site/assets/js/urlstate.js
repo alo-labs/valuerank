@@ -3,7 +3,7 @@ import { GRADES } from './format.js';
 
 const BASES = ['api', 'plan'];
 const DIRS = ['asc', 'desc'];
-const ROUTES = ['all', 'eligible', 'fallback'];
+const ROUTES = ['all', 'eligible', 'unranked'];
 const TOKEN = /^[A-Za-z0-9_-]+$/;
 const KEYS = ['basis', 'w', 'sort', 'dir', 'cols', 'provider', 'grade', 'route', 'cov', 'q', 'compare', 'chart'];
 

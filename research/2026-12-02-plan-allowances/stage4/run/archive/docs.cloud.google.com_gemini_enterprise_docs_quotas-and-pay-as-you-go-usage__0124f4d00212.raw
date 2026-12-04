@@ -1,0 +1,6080 @@
+
+
+
+
+
+
+
+
+
+<!doctype html>
+<html 
+      lang="en"
+      dir="ltr">
+  <head>
+    <meta name="google-signin-client-id" content="721724668570-nbkv1cfusk7kk4eni4pjvepaus73b13t.apps.googleusercontent.com"><meta name="google-signin-scope"
+          content="profile email https://www.googleapis.com/auth/developerprofiles https://www.googleapis.com/auth/developerprofiles.award https://www.googleapis.com/auth/devprofiles.full_control.firstparty"><meta property="og:site_name" content="Google Cloud Documentation">
+    <meta property="og:type" content="website"><meta name="theme-color" content="#1a73e8"><meta charset="utf-8">
+    <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+
+    <link rel="manifest" href="/_pwa/clouddocs/manifest.json"
+          crossorigin="use-credentials">
+    <link rel="preconnect" href="//www.gstatic.com" crossorigin>
+    <link rel="preconnect" href="//fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="//www.google-analytics.com" crossorigin><link rel="stylesheet" href="//fonts.googleapis.com/css?family=Google+Sans:400,500|Roboto:400,400italic,500,500italic,700,700italic|Roboto+Mono:400,500,700&display=swap">
+      <link rel="stylesheet"
+            href="//fonts.googleapis.com/css2?family=Material+Icons&family=Material+Symbols+Outlined&display=block"><link rel="stylesheet" href="https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/clouddocs/css/app.css">
+      
+        <link rel="stylesheet" href="https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/clouddocs/css/dark-theme.css" disabled>
+      <link rel="shortcut icon" href="https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/clouddocs/images/favicons/onecloud/favicon.ico">
+    <link rel="apple-touch-icon" href="https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/clouddocs/images/favicons/onecloud/super_cloud.png"><link rel="canonical" href="https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage"><link rel="search" type="application/opensearchdescription+xml"
+            title="Google Cloud Documentation" href="https://docs.cloud.google.com/s/opensearch.xml">
+      <link rel="alternate" hreflang="en"
+          href="https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage" /><link rel="alternate" hreflang="x-default" href="https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage" /><link rel="alternate" hreflang="zh-Hans"
+          href="https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=zh-cn" /><link rel="alternate" hreflang="zh-Hant"
+          href="https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=zh-tw" /><link rel="alternate" hreflang="fr"
+          href="https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=fr" /><link rel="alternate" hreflang="de"
+          href="https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=de" /><link rel="alternate" hreflang="he"
+          href="https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=he" /><link rel="alternate" hreflang="id"
+          href="https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=id" /><link rel="alternate" hreflang="it"
+          href="https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=it" /><link rel="alternate" hreflang="ja"
+          href="https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=ja" /><link rel="alternate" hreflang="ko"
+          href="https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=ko" /><link rel="alternate" hreflang="pt-BR"
+          href="https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=pt-br" /><link rel="alternate" hreflang="es-419"
+          href="https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=es-419" /><link rel="alternate" hreflang="en-cn"
+          href="https://docs.cloud.google.cn/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage" /><link rel="alternate" hreflang="x-default" href="https://docs.cloud.google.cn/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage" /><link rel="alternate" hreflang="zh-Hans-cn"
+          href="https://docs.cloud.google.cn/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=zh-cn" /><link rel="alternate" hreflang="zh-Hant-cn"
+          href="https://docs.cloud.google.cn/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=zh-tw" /><link rel="alternate" hreflang="fr-cn"
+          href="https://docs.cloud.google.cn/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=fr" /><link rel="alternate" hreflang="de-cn"
+          href="https://docs.cloud.google.cn/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=de" /><link rel="alternate" hreflang="he-cn"
+          href="https://docs.cloud.google.cn/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=he" /><link rel="alternate" hreflang="id-cn"
+          href="https://docs.cloud.google.cn/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=id" /><link rel="alternate" hreflang="it-cn"
+          href="https://docs.cloud.google.cn/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=it" /><link rel="alternate" hreflang="ja-cn"
+          href="https://docs.cloud.google.cn/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=ja" /><link rel="alternate" hreflang="ko-cn"
+          href="https://docs.cloud.google.cn/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=ko" /><link rel="alternate" hreflang="pt-BR-cn"
+          href="https://docs.cloud.google.cn/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=pt-br" /><link rel="alternate" hreflang="es-419-cn"
+          href="https://docs.cloud.google.cn/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=es-419" /><link rel="alternate" type="text/markdown" href="https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage.md.txt"><title>Quotas and pay-as-you-go usage &nbsp;|&nbsp; Gemini Enterprise &nbsp;|&nbsp; Google Cloud Documentation</title>
+
+<meta property="og:title" content="Quotas and pay-as-you-go usage &nbsp;|&nbsp; Gemini Enterprise &nbsp;|&nbsp; Google Cloud Documentation"><meta property="og:url" content="https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage"><meta property="og:image" content="https://docs.cloud.google.com/_static/cloud/images/social-icon-google-cloud-1200-630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630"><meta property="og:locale" content="en"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    
+    "headline": "Quotas and pay-as-you-go usage"
+  }
+</script><script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Gemini Enterprise",
+      "item": "https://docs.cloud.google.com/gemini/enterprise/docs"
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Quotas and pay-as-you-go usage",
+      "item": "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage"
+    }]
+  }
+  </script>
+  
+
+  
+
+  
+
+
+    </head>
+  <body class="color-scheme--light"
+        template="page"
+        theme="clouddocs-theme"
+        type="article"
+        
+        appearance
+        
+        layout="docs"
+        
+        
+        free-trial
+        
+        
+        display-toc
+        pending>
+  
+    <devsite-progress type="indeterminate" id="app-progress"></devsite-progress>
+  
+  
+    <a href="#main-content" class="skip-link button">
+      
+      Skip to main content
+    </a>
+    <section class="devsite-wrapper">
+      <devsite-cookie-notification-bar></devsite-cookie-notification-bar>
+        <devsite-header role="banner" keep-tabs-visible>
+  
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="devsite-header--inner" data-nosnippet>
+  <div class="devsite-top-logo-row-wrapper-wrapper">
+    <div class="devsite-top-logo-row-wrapper">
+      <div class="devsite-top-logo-row">
+        <button type="button" id="devsite-hamburger-menu"
+          class="devsite-header-icon-button button-flat material-icons gc-analytics-event"
+          data-category="Site-Wide Custom Events"
+          data-label="Navigation menu button"
+          visually-hidden
+          aria-label="Open menu">
+        </button>
+        
+<div class="devsite-product-name-wrapper">
+
+  <a href="/" class="devsite-site-logo-link gc-analytics-event"
+   data-category="Site-Wide Custom Events" data-label="Site logo" track-type="globalNav"
+   track-name="googleCloudDocumentation" track-metadata-position="nav"
+   track-metadata-eventDetail="nav">
+  
+  <picture>
+    
+    <source srcset="https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/clouddocs/images/lockup_dark_theme.svg"
+            media="(prefers-color-scheme: dark)"
+            class="devsite-dark-theme">
+    
+    <img src="https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/clouddocs/images/lockup_full_color.svg" class="devsite-site-logo" alt="Google Cloud Documentation">
+  </picture>
+  
+</a>
+
+
+
+</div>
+        <div class="devsite-top-logo-row-middle">
+          <div class="devsite-header-upper-tabs">
+            
+              
+              
+  <devsite-tabs class="upper-tabs">
+
+    <nav class="devsite-tabs-wrapper" aria-label="Upper tabs">
+      
+        
+          <tab class="devsite-dropdown
+    devsite-dropdown-full
+    devsite-active
+    devsite-clickable
+    ">
+  
+    <a href="https://docs.cloud.google.com/docs"
+    class="devsite-tabs-content gc-analytics-event "
+      track-metadata-eventdetail="https://docs.cloud.google.com/docs"
+    
+       track-type="nav"
+       track-metadata-position="nav - docs-home"
+       track-metadata-module="primary nav"
+       aria-label="Documentation, selected" 
+       
+         
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Tab: Documentation"
+         
+           track-name="docs-home"
+         
+           track-link-column-type="single-column"
+         
+       >
+    Documentation
+  
+    </a>
+    
+      <button
+         aria-haspopup="menu"
+         aria-expanded="false"
+         aria-label="Dropdown menu for Documentation"
+         track-type="nav"
+         track-metadata-eventdetail="https://docs.cloud.google.com/docs"
+         track-metadata-position="nav - docs-home"
+         track-metadata-module="primary nav"
+         
+          
+            data-category="Site-Wide Custom Events"
+          
+            data-label="Tab: Documentation"
+          
+            track-name="docs-home"
+          
+            track-link-column-type="single-column"
+          
+        
+         class="devsite-tabs-dropdown-toggle devsite-icon devsite-icon-arrow-drop-down"></button>
+    
+  
+  <div class="devsite-tabs-dropdown" role="menu" aria-label="submenu" hidden>
+    <div class="devsite-tabs-dropdown-content">
+      
+        <button class="devsite-tabs-close-button material-icons button-flat gc-analytics-event"
+                data-category="Site-Wide Custom Events"
+                data-label="Close dropdown menu"
+                aria-label="Close dropdown menu"
+                track-type="nav"
+                track-name="close"
+                track-metadata-eventdetail="#"
+                track-metadata-position="nav - docs-home"
+                track-metadata-module="tertiary nav">close</button>
+      
+      
+        <div class="devsite-tabs-dropdown-column
+                    ">
+          
+            <ul class="devsite-tabs-dropdown-section
+                       ">
+              
+                <li class="devsite-nav-title" role="heading" tooltip>Get Started</li>
+              
+              
+              
+            </ul>
+          
+            <ul class="devsite-tabs-dropdown-section
+                       ">
+              
+              
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/docs/get-started"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/docs/get-started"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="get started"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Get Started with Google Cloud
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/docs/product-list"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/docs/product-list"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="get started"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Product List
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/support/docs"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/support/docs"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="get started"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Cloud Customer Care
+                    </div>
+                    
+                  </a>
+                </li>
+              
+            </ul>
+          
+        </div>
+      
+        <div class="devsite-tabs-dropdown-column
+                    ">
+          
+            <ul class="devsite-tabs-dropdown-section
+                       ">
+              
+                <li class="devsite-nav-title" role="heading" tooltip>Featured Products</li>
+              
+              
+              
+            </ul>
+          
+            <ul class="devsite-tabs-dropdown-section
+                       ">
+              
+              
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/products/gemini-enterprise-agent-platform"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/products/gemini-enterprise-agent-platform"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="featured products"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Agent Platform
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/apigee"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/apigee"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="featured products"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Apigee API Management
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/bigquery"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/bigquery"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="featured products"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      BigQuery
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/products/compute"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/products/compute"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="featured products"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Compute Engine
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/cdn"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/cdn"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="featured products"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Cloud CDN
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/run"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/run"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="featured products"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Cloud Run
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/storage"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/storage"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="featured products"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Cloud Storage
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/sql"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/sql"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="featured products"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Cloud SQL
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/gemini/enterprise/docs"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/gemini/enterprise/docs"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="featured products"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Gemini Enterprise
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/kubernetes-engine"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/kubernetes-engine"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="featured products"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Google Kubernetes Engine
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/looker"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/looker"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="featured products"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Looker
+                    </div>
+                    
+                  </a>
+                </li>
+              
+            </ul>
+          
+        </div>
+      
+        <div class="devsite-tabs-dropdown-column
+                    ">
+          
+            <ul class="devsite-tabs-dropdown-section
+                       ">
+              
+                <li class="devsite-nav-title" role="heading" tooltip>Cross-product Tools</li>
+              
+              
+              
+            </ul>
+          
+            <ul class="devsite-tabs-dropdown-section
+                       ">
+              
+              
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/docs/access-resources"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/docs/access-resources"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="cross-product tools"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Access and resources management
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/docs/costs-usage"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/docs/costs-usage"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="cross-product tools"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Costs and usage management
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/docs/iac"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/docs/iac"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="cross-product tools"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Infrastructure as code
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/docs/devtools"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/docs/devtools"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="cross-product tools"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      SDK, languages, frameworks, and tools
+                    </div>
+                    
+                  </a>
+                </li>
+              
+            </ul>
+          
+        </div>
+      
+        <div class="devsite-tabs-dropdown-column
+                    ">
+          
+            <ul class="devsite-tabs-dropdown-section
+                       ">
+              
+                <li class="devsite-nav-title" role="heading" tooltip>Technology Areas</li>
+              
+              
+              
+            </ul>
+          
+            <ul class="devsite-tabs-dropdown-section
+                       ">
+              
+              
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/docs/ai-ml"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/docs/ai-ml"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="technology areas"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      AI and ML
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/docs/application-development"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/docs/application-development"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="technology areas"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Application development
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/docs/application-hosting"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/docs/application-hosting"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="technology areas"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Application hosting
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/docs/compute-area"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/docs/compute-area"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="technology areas"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Compute
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/docs/data"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/docs/data"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="technology areas"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Data analytics and pipelines
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/docs/databases"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/docs/databases"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="technology areas"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Databases
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/docs/dhm-cloud"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/docs/dhm-cloud"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="technology areas"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Distributed, hybrid, and multicloud
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/docs/industry"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/docs/industry"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="technology areas"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Industry solutions
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/docs/migration"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/docs/migration"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="technology areas"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Migration
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/docs/networking"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/docs/networking"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="technology areas"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Networking
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/docs/observability"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/docs/observability"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="technology areas"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Observability and monitoring
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/docs/security"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/docs/security"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="technology areas"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Security
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://docs.cloud.google.com/docs/storage"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://docs.cloud.google.com/docs/storage"
+                     track-metadata-position="nav - docs-home"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="technology areas"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Storage
+                    </div>
+                    
+                  </a>
+                </li>
+              
+            </ul>
+          
+        </div>
+      
+    </div>
+  </div>
+</tab>
+        
+      
+    </nav>
+
+  </devsite-tabs>
+
+            
+           </div>
+          
+<devsite-search
+    enable-signin
+    enable-search
+    enable-suggestions
+      
+    
+    enable-search-summaries
+    project-name="Gemini Enterprise"
+    tenant-name="Google Cloud Documentation"
+    project-scope="/gemini/enterprise/docs"
+    url-scoped="https://docs.cloud.google.com/s/results/gemini/enterprise/docs"
+    
+    
+    
+    >
+  <form class="devsite-search-form" action="https://docs.cloud.google.com/s/results" method="GET">
+    <div class="devsite-search-container">
+      <button type="button"
+              search-open
+              class="devsite-search-button devsite-header-icon-button button-flat material-icons"
+              
+              aria-label="Open search"></button>
+      <div class="devsite-searchbox">
+        <input
+          aria-activedescendant=""
+          aria-autocomplete="list"
+          
+          aria-label="Search"
+          aria-expanded="false"
+          aria-haspopup="listbox"
+          autocomplete="off"
+          class="devsite-search-field devsite-search-query"
+          name="q"
+          
+          placeholder="Search"
+          role="combobox"
+          type="text"
+          value=""
+          >
+          <div class="devsite-search-image material-icons" aria-hidden="true">
+            
+              <svg class="devsite-search-ai-image" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_6641_386)">
+                    <path d="M19.6 21L13.3 14.7C12.8 15.1 12.225 15.4167 11.575 15.65C10.925 15.8833 10.2333 16 9.5 16C7.68333 16 6.14167 15.375 4.875 14.125C3.625 12.8583 3 11.3167 3 9.5C3 7.68333 3.625 6.15 4.875 4.9C6.14167 3.63333 7.68333 3 9.5 3C10.0167 3 10.5167 3.05833 11 3.175C11.4833 3.275 11.9417 3.43333 12.375 3.65L10.825 5.2C10.6083 5.13333 10.3917 5.08333 10.175 5.05C9.95833 5.01667 9.73333 5 9.5 5C8.25 5 7.18333 5.44167 6.3 6.325C5.43333 7.19167 5 8.25 5 9.5C5 10.75 5.43333 11.8167 6.3 12.7C7.18333 13.5667 8.25 14 9.5 14C10.6667 14 11.6667 13.625 12.5 12.875C13.35 12.1083 13.8417 11.15 13.975 10H15.975C15.925 10.6333 15.7833 11.2333 15.55 11.8C15.3333 12.3667 15.05 12.8667 14.7 13.3L21 19.6L19.6 21ZM17.5 12C17.5 10.4667 16.9667 9.16667 15.9 8.1C14.8333 7.03333 13.5333 6.5 12 6.5C13.5333 6.5 14.8333 5.96667 15.9 4.9C16.9667 3.83333 17.5 2.53333 17.5 0.999999C17.5 2.53333 18.0333 3.83333 19.1 4.9C20.1667 5.96667 21.4667 6.5 23 6.5C21.4667 6.5 20.1667 7.03333 19.1 8.1C18.0333 9.16667 17.5 10.4667 17.5 12Z" fill="#5F6368"/>
+                  </g>
+                <defs>
+                <clipPath id="clip0_6641_386">
+                <rect width="24" height="24" fill="white"/>
+                </clipPath>
+                </defs>
+              </svg>
+            
+          </div>
+          <div class="devsite-search-shortcut-icon-container" aria-hidden="true">
+            <kbd class="devsite-search-shortcut-icon">/</kbd>
+          </div>
+      </div>
+    </div>
+  </form>
+  <button type="button"
+          search-close
+          class="devsite-search-button devsite-header-icon-button button-flat material-icons"
+          
+          aria-label="Close search"></button>
+</devsite-search>
+
+        </div>
+
+        
+
+  
+
+  
+    <a class="devsite-header-link devsite-top-button button gc-analytics-event button-with-icon"
+    href="//console.cloud.google.com/"
+    data-category="Site-Wide Custom Events"
+    data-label="Site header link: Console"
+    
+      
+        track-type="globalNav"
+      
+        track-name="console"
+      
+        track-metadata-position="nav"
+      
+        referrerpolicy="no-referrer-when-downgrade"
+      
+        track-metadata-eventDetail="nav"
+      
+    >
+  Console
+</a>
+  
+
+  
+
+  <devsite-appearance-selector></devsite-appearance-selector>
+
+  
+<devsite-language-selector>
+  <ul role="presentation">
+    
+    
+    <li role="presentation">
+      <a role="menuitem" lang="en"
+        >English</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="de"
+        >Deutsch</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="es_419"
+        >Español – América Latina</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="fr"
+        >Français</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="id"
+        >Indonesia</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="it"
+        >Italiano</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="pt_br"
+        >Português – Brasil</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="he"
+        >עברית</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="zh_cn"
+        >中文 – 简体</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="zh_tw"
+        >中文 – 繁體</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="ja"
+        >日本語</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="ko"
+        >한국어</a>
+    </li>
+    
+  </ul>
+</devsite-language-selector>
+
+
+
+
+        
+          <devsite-user 
+                        
+                        
+                          enable-profiles
+                        
+                        
+                          fp-auth
+                        
+                        id="devsite-user">
+            
+              
+              <span class="button devsite-top-button" aria-hidden="true" visually-hidden>Sign in</span>
+            
+          </devsite-user>
+        
+        
+        
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="devsite-collapsible-section
+    ">
+    <div class="devsite-header-background">
+      
+        
+          <div class="devsite-product-id-row"
+           >
+            <div class="devsite-product-description-row">
+              
+                
+                <div class="devsite-product-id">
+                  
+                    
+  
+  <a href="https://docs.cloud.google.com/gemini/enterprise/docs">
+    
+  <div class="devsite-product-logo-container"
+       
+       
+       
+    size="medium"
+  >
+  
+    <picture>
+      
+      <source class="devsite-dark-theme"
+              media="(prefers-color-scheme: dark)"
+              srcset=" /static/gemini/enterprise/docs/images/gemini-spark-blue-192px.svg"
+              sizes="64px">
+      
+      <img class="devsite-product-logo"
+           alt=""
+           src="https://docs.cloud.google.com/static/gemini/enterprise/docs/images/gemini-spark-blue-192px.svg"
+           srcset=" /static/gemini/enterprise/docs/images/gemini-spark-blue-192px.svg"
+           sizes="64px"
+           loading="lazy"
+           >
+    </picture>
+  
+  </div>
+  
+  </a>
+  
+
+                  
+                  
+                  
+                    <ul class="devsite-breadcrumb-list"
+  >
+  
+  <li class="devsite-breadcrumb-item
+             ">
+    
+    
+    
+      
+        
+  <a href="https://docs.cloud.google.com/gemini/enterprise/docs"
+      
+        class="devsite-breadcrumb-link gc-analytics-event"
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Lower Header"
+      
+        data-value="1"
+      
+        track-type="globalNav"
+      
+        track-name="breadcrumb"
+      
+        track-metadata-position="1"
+      
+        track-metadata-eventdetail="Gemini Enterprise"
+      
+    >
+    
+          Gemini Enterprise
+        
+  </a>
+  
+      
+    
+  </li>
+  
+</ul>
+                </div>
+                
+              
+              
+            </div>
+            
+              <div class="devsite-product-button-row">
+  
+
+  
+  <a href="//console.cloud.google.com/freetrial"
+  
+    class="cloud-free-trial-button button button-primary
+      "
+    
+    
+      
+        track-metadata-position="nav"
+      
+        track-name="gcpCta"
+      
+        track-metadata-eventDetail="nav"
+      
+        referrerpolicy="no-referrer-when-downgrade"
+      
+        track-type="freeTrial"
+      
+    
+    >Start free</a>
+
+</div>
+            
+          </div>
+          
+        
+      
+      
+        <div class="devsite-doc-set-nav-row">
+          
+          
+            
+            
+  <devsite-tabs class="lower-tabs">
+
+    <nav class="devsite-tabs-wrapper" aria-label="Lower tabs">
+      
+        
+          <tab  >
+            
+    <a href="https://docs.cloud.google.com/gemini/enterprise/docs"
+    class="devsite-tabs-content gc-analytics-event "
+      track-metadata-eventdetail="https://docs.cloud.google.com/gemini/enterprise/docs"
+    
+       track-type="nav"
+       track-metadata-position="nav - overview"
+       track-metadata-module="primary nav"
+       
+       
+         
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Tab: Overview"
+         
+           track-name="overview"
+         
+       >
+    Overview
+  
+    </a>
+    
+  
+          </tab>
+        
+      
+        
+          <tab  >
+            
+    <a href="https://docs.cloud.google.com/gemini/enterprise/docs/before-you-begin"
+    class="devsite-tabs-content gc-analytics-event "
+      track-metadata-eventdetail="https://docs.cloud.google.com/gemini/enterprise/docs/before-you-begin"
+    
+       track-type="nav"
+       track-metadata-position="nav - administrator guide"
+       track-metadata-module="primary nav"
+       
+       
+         
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Tab: Administrator guide"
+         
+           track-name="administrator guide"
+         
+       >
+    Administrator guide
+  
+    </a>
+    
+  
+          </tab>
+        
+      
+        
+          <tab  >
+            
+    <a href="https://docs.cloud.google.com/gemini/enterprise/docs/get-started"
+    class="devsite-tabs-content gc-analytics-event "
+      track-metadata-eventdetail="https://docs.cloud.google.com/gemini/enterprise/docs/get-started"
+    
+       track-type="nav"
+       track-metadata-position="nav - app user guide"
+       track-metadata-module="primary nav"
+       
+       
+         
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Tab: App user guide"
+         
+           track-name="app user guide"
+         
+       >
+    App user guide
+  
+    </a>
+    
+  
+          </tab>
+        
+      
+        
+          <tab  >
+            
+    <a href="https://docs.cloud.google.com/gemini/enterprise/docs/developer-guide"
+    class="devsite-tabs-content gc-analytics-event "
+      track-metadata-eventdetail="https://docs.cloud.google.com/gemini/enterprise/docs/developer-guide"
+    
+       track-type="nav"
+       track-metadata-position="nav - developer guide"
+       track-metadata-module="primary nav"
+       
+       
+         
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Tab: Developer guide"
+         
+           track-name="developer guide"
+         
+       >
+    Developer guide
+  
+    </a>
+    
+  
+          </tab>
+        
+      
+        
+          <tab  >
+            
+    <a href="https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/overview"
+    class="devsite-tabs-content gc-analytics-event "
+      track-metadata-eventdetail="https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/overview"
+    
+       track-type="nav"
+       track-metadata-position="nav - gemini notebook for business"
+       track-metadata-module="primary nav"
+       
+       
+         
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Tab: Gemini Notebook for business"
+         
+           track-name="gemini notebook for business"
+         
+       >
+    Gemini Notebook for business
+  
+    </a>
+    
+  
+          </tab>
+        
+      
+        
+          <tab  >
+            
+    <a href="https://docs.cloud.google.com/gemini/enterprise/docs/alphaevolve/developer-guide/overview"
+    class="devsite-tabs-content gc-analytics-event "
+      track-metadata-eventdetail="https://docs.cloud.google.com/gemini/enterprise/docs/alphaevolve/developer-guide/overview"
+    
+       track-type="nav"
+       track-metadata-position="nav - alphaevolve"
+       track-metadata-module="primary nav"
+       
+       
+         
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Tab: AlphaEvolve"
+         
+           track-name="alphaevolve"
+         
+       >
+    AlphaEvolve
+  
+    </a>
+    
+  
+          </tab>
+        
+      
+        
+          <tab  >
+            
+    <a href="https://docs.cloud.google.com/gemini/enterprise/docs/apis"
+    class="devsite-tabs-content gc-analytics-event "
+      track-metadata-eventdetail="https://docs.cloud.google.com/gemini/enterprise/docs/apis"
+    
+       track-type="nav"
+       track-metadata-position="nav - reference"
+       track-metadata-module="primary nav"
+       
+       
+         
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Tab: Reference"
+         
+           track-name="reference"
+         
+       >
+    Reference
+  
+    </a>
+    
+  
+          </tab>
+        
+      
+        
+          <tab  class="devsite-active">
+            
+    <a href="https://docs.cloud.google.com/gemini/enterprise/docs/resources"
+    class="devsite-tabs-content gc-analytics-event "
+      track-metadata-eventdetail="https://docs.cloud.google.com/gemini/enterprise/docs/resources"
+    
+       track-type="nav"
+       track-metadata-position="nav - resources"
+       track-metadata-module="primary nav"
+       aria-label="Resources, selected" 
+       
+         
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Tab: Resources"
+         
+           track-name="resources"
+         
+       >
+    Resources
+  
+    </a>
+    
+  
+          </tab>
+        
+      
+    </nav>
+
+  </devsite-tabs>
+
+          
+          
+        </div>
+      
+    </div>
+  </div>
+
+</div>
+
+
+
+  
+
+  
+</devsite-header>
+        <devsite-book-nav scrollbars >
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="devsite-book-nav-filter"
+     >
+  <span class="filter-list-icon material-icons" aria-hidden="true"></span>
+  <input type="text"
+         placeholder="Filter"
+         
+         aria-label="Type to filter"
+         role="searchbox">
+  
+  <span class="filter-clear-button hidden"
+        data-title="Clear filter"
+        aria-label="Clear filter"
+        role="button"
+        tabindex="0"></span>
+</div>
+
+<nav class="devsite-book-nav devsite-nav nocontent" data-nosnippet
+     aria-label="Side menu">
+  <div class="devsite-mobile-header">
+    <button type="button"
+            id="devsite-close-nav"
+            class="devsite-header-icon-button button-flat material-icons gc-analytics-event"
+            data-category="Site-Wide Custom Events"
+            data-label="Close navigation"
+            aria-label="Close navigation">
+    </button>
+    <div class="devsite-product-name-wrapper">
+
+  <a href="/" class="devsite-site-logo-link gc-analytics-event"
+   data-category="Site-Wide Custom Events" data-label="Site logo" track-type="globalNav"
+   track-name="googleCloudDocumentation" track-metadata-position="nav"
+   track-metadata-eventDetail="nav">
+  
+  <picture>
+    
+    <source srcset="https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/clouddocs/images/lockup_dark_theme.svg"
+            media="(prefers-color-scheme: dark)"
+            class="devsite-dark-theme">
+    
+    <img src="https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/clouddocs/images/lockup_full_color.svg" class="devsite-site-logo" alt="Google Cloud Documentation">
+  </picture>
+  
+</a>
+
+
+</div>
+  </div>
+
+  <div class="devsite-book-nav-wrapper">
+    <div class="devsite-mobile-nav-top">
+      
+        <ul class="devsite-nav-list">
+          
+            <li class="devsite-nav-item">
+              
+  
+  <a href="/docs"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              devsite-nav-active"
+    
+
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: Documentation"
+      
+        track-name="docs-home"
+      
+        track-link-column-type="single-column"
+      
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Documentation"
+     track-type="globalNav"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Documentation
+   </span>
+    
+  
+  </a>
+  
+
+  
+    <ul class="devsite-nav-responsive-tabs devsite-nav-has-menu
+               ">
+      
+<li class="devsite-nav-item">
+
+  
+  <span
+    
+       class="devsite-nav-title"
+       tooltip
+    
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: Documentation"
+      
+        track-name="docs-home"
+      
+        track-link-column-type="single-column"
+      
+    >
+  
+    <span class="devsite-nav-text" tooltip menu="Documentation">
+      More
+   </span>
+    
+    <span class="devsite-nav-icon material-icons" data-icon="forward"
+          menu="Documentation">
+    </span>
+    
+  
+  </span>
+  
+
+</li>
+
+    </ul>
+  
+              
+                <ul class="devsite-nav-responsive-tabs">
+                  
+                    
+                    
+                    
+                    <li class="devsite-nav-item">
+                      
+  
+  <a href="/gemini/enterprise/docs"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: Overview"
+      
+        track-name="overview"
+      
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Overview"
+     track-type="globalNav"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Overview
+   </span>
+    
+  
+  </a>
+  
+
+  
+                    </li>
+                  
+                    
+                    
+                    
+                    <li class="devsite-nav-item">
+                      
+  
+  <a href="/gemini/enterprise/docs/before-you-begin"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: Administrator guide"
+      
+        track-name="administrator guide"
+      
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Administrator guide"
+     track-type="globalNav"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Administrator guide
+   </span>
+    
+  
+  </a>
+  
+
+  
+                    </li>
+                  
+                    
+                    
+                    
+                    <li class="devsite-nav-item">
+                      
+  
+  <a href="/gemini/enterprise/docs/get-started"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: App user guide"
+      
+        track-name="app user guide"
+      
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: App user guide"
+     track-type="globalNav"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      App user guide
+   </span>
+    
+  
+  </a>
+  
+
+  
+                    </li>
+                  
+                    
+                    
+                    
+                    <li class="devsite-nav-item">
+                      
+  
+  <a href="/gemini/enterprise/docs/developer-guide"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: Developer guide"
+      
+        track-name="developer guide"
+      
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Developer guide"
+     track-type="globalNav"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Developer guide
+   </span>
+    
+  
+  </a>
+  
+
+  
+                    </li>
+                  
+                    
+                    
+                    
+                    <li class="devsite-nav-item">
+                      
+  
+  <a href="/gemini/enterprise/notebooklm-enterprise/docs/overview"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: Gemini Notebook for business"
+      
+        track-name="gemini notebook for business"
+      
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Gemini Notebook for business"
+     track-type="globalNav"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Gemini Notebook for business
+   </span>
+    
+  
+  </a>
+  
+
+  
+                    </li>
+                  
+                    
+                    
+                    
+                    <li class="devsite-nav-item">
+                      
+  
+  <a href="/gemini/enterprise/docs/alphaevolve/developer-guide/overview"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: AlphaEvolve"
+      
+        track-name="alphaevolve"
+      
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: AlphaEvolve"
+     track-type="globalNav"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      AlphaEvolve
+   </span>
+    
+  
+  </a>
+  
+
+  
+                    </li>
+                  
+                    
+                    
+                    
+                    <li class="devsite-nav-item">
+                      
+  
+  <a href="/gemini/enterprise/docs/apis"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: Reference"
+      
+        track-name="reference"
+      
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Reference"
+     track-type="globalNav"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Reference
+   </span>
+    
+  
+  </a>
+  
+
+  
+                    </li>
+                  
+                    
+                    
+                    
+                    <li class="devsite-nav-item">
+                      
+  
+  <a href="/gemini/enterprise/docs/resources"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              devsite-nav-active"
+    
+
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: Resources"
+      
+        track-name="resources"
+      
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Resources"
+     track-type="globalNav"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip menu="_book">
+      Resources
+   </span>
+    
+  
+  </a>
+  
+
+  
+                    </li>
+                  
+                </ul>
+              
+            </li>
+          
+          
+    
+    
+<li class="devsite-nav-item">
+
+  
+  <a href="//console.cloud.google.com/"
+    
+       class="devsite-nav-title gc-analytics-event button-with-icon"
+    
+
+    
+      
+        track-type="globalNav"
+      
+        track-name="console"
+      
+        track-metadata-position="nav"
+      
+        referrerpolicy="no-referrer-when-downgrade"
+      
+        track-metadata-eventDetail="nav"
+      
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Console"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Console
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+  
+          
+        </ul>
+      
+    </div>
+    
+      <div class="devsite-mobile-nav-bottom">
+        
+          
+          <ul class="devsite-nav-list" menu="_book">
+            <li class="devsite-nav-item
+           devsite-nav-heading"><div class="devsite-nav-title devsite-nav-title-no-path">
+        <span class="devsite-nav-text" tooltip>Gemini Enterprise</span>
+      </div></li>
+
+  <li class="devsite-nav-item"><a href="/gemini/enterprise/docs/resources"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>All resources</span></a></li>
+
+  <li class="devsite-nav-item"><a href="https://cloud.google.com/gemini-enterprise#gemini-enterprise-app-editions-and-pricing"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Pricing</span></a></li>
+
+  <li class="devsite-nav-item"><a href="/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Quotas and pay-as-you-go usage</span></a></li>
+
+  <li class="devsite-nav-item"><a href="/gemini/enterprise/docs/release-notes"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Release notes</span></a></li>
+
+  <li class="devsite-nav-item"><a href="/gemini/enterprise/docs/locations"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Data residency and ML regional processing commitments</span></a></li>
+
+  <li class="devsite-nav-item"><a href="/gemini/enterprise/docs/compliance-security-controls"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Compliance certifications and security controls</span></a></li>
+
+  <li class="devsite-nav-item"><a href="/gemini/enterprise/docs/billing-questions"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Troubleshoot billing and payments</span></a></li>
+          </ul>
+        
+        
+          
+    
+      
+      <ul class="devsite-nav-list" menu="Documentation"
+          aria-label="Side menu" hidden>
+        
+          
+            
+              
+<li class="devsite-nav-item devsite-nav-heading">
+
+  
+  <span
+    
+       class="devsite-nav-title"
+       tooltip
+    
+    >
+  
+    <span class="devsite-nav-text" tooltip >
+      Get Started
+   </span>
+    
+  
+  </span>
+  
+
+</li>
+
+            
+            
+          
+            
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/docs/get-started"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Get Started with Google Cloud"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Get Started with Google Cloud
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/docs/product-list"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Product List"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Product List
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/support/docs"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Cloud Customer Care"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Cloud Customer Care
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+          
+        
+          
+            
+              
+<li class="devsite-nav-item devsite-nav-heading">
+
+  
+  <span
+    
+       class="devsite-nav-title"
+       tooltip
+    
+    >
+  
+    <span class="devsite-nav-text" tooltip >
+      Featured Products
+   </span>
+    
+  
+  </span>
+  
+
+</li>
+
+            
+            
+          
+            
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/products/gemini-enterprise-agent-platform"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Agent Platform"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Agent Platform
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/apigee"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Apigee API Management"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Apigee API Management
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/bigquery"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: BigQuery"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      BigQuery
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/products/compute"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Compute Engine"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Compute Engine
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/cdn"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Cloud CDN"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Cloud CDN
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/run"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Cloud Run"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Cloud Run
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/storage"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Cloud Storage"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Cloud Storage
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/sql"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Cloud SQL"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Cloud SQL
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/gemini/enterprise/docs"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Gemini Enterprise"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Gemini Enterprise
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/kubernetes-engine"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Google Kubernetes Engine"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Google Kubernetes Engine
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/looker"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Looker"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Looker
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+          
+        
+          
+            
+              
+<li class="devsite-nav-item devsite-nav-heading">
+
+  
+  <span
+    
+       class="devsite-nav-title"
+       tooltip
+    
+    >
+  
+    <span class="devsite-nav-text" tooltip >
+      Cross-product Tools
+   </span>
+    
+  
+  </span>
+  
+
+</li>
+
+            
+            
+          
+            
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/docs/access-resources"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Access and resources management"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Access and resources management
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/docs/costs-usage"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Costs and usage management"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Costs and usage management
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/docs/iac"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Infrastructure as code"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Infrastructure as code
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/docs/devtools"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: SDK, languages, frameworks, and tools"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      SDK, languages, frameworks, and tools
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+          
+        
+          
+            
+              
+<li class="devsite-nav-item devsite-nav-heading">
+
+  
+  <span
+    
+       class="devsite-nav-title"
+       tooltip
+    
+    >
+  
+    <span class="devsite-nav-text" tooltip >
+      Technology Areas
+   </span>
+    
+  
+  </span>
+  
+
+</li>
+
+            
+            
+          
+            
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/docs/ai-ml"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: AI and ML"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      AI and ML
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/docs/application-development"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Application development"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Application development
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/docs/application-hosting"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Application hosting"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Application hosting
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/docs/compute-area"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Compute"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Compute
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/docs/data"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Data analytics and pipelines"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Data analytics and pipelines
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/docs/databases"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Databases"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Databases
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/docs/dhm-cloud"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Distributed, hybrid, and multicloud"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Distributed, hybrid, and multicloud
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/docs/industry"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Industry solutions"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Industry solutions
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/docs/migration"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Migration"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Migration
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/docs/networking"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Networking"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Networking
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/docs/observability"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Observability and monitoring"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Observability and monitoring
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/docs/security"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Security"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Security
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/docs/storage"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Storage"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Storage
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+          
+        
+      </ul>
+    
+  
+        
+        
+          
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+        
+      </div>
+    
+  </div>
+</nav>
+          
+        </devsite-book-nav>
+      
+      <section id="gc-wrapper">
+        <main role="main" id="main-content" class="devsite-main-content"
+            
+              has-book-nav
+              has-sidebar
+            >
+          <div class="devsite-sidebar">
+            <div class="devsite-sidebar-content">
+                
+                <devsite-toc class="devsite-nav"
+                            role="navigation"
+                            aria-label="On this page"
+                            depth="2"
+                            scrollbars
+                            data-nosnippet
+                  ></devsite-toc>
+                <devsite-recommendations-sidebar class="nocontent devsite-nav" data-nosnippet>
+                </devsite-recommendations-sidebar>
+            </div>
+          </div>
+          <devsite-content>
+            
+              
+
+
+
+
+
+
+
+
+
+
+<article class="devsite-article">
+  
+  
+  
+    <div class="devsite-banner devsite-banner-announcement nocontent" data-nosnippet
+      
+        
+      >
+      <div class="devsite-banner-message">
+        <div class="devsite-banner-message-text">
+          <b>Note:</b> This documentation set is for the Standard, Plus, Pay-as-you-go, and Frontline editions of Gemini Enterprise. For the Business edition documentation, see the <a href="https://support.google.com/g">Gemini Enterprise - Business edition Help Center</a>.
+        </div>
+      </div>
+    </div>
+  
+  
+  
+
+  <div class="devsite-article-meta nocontent" role="navigation" data-nosnippet>
+    
+    
+    <ul class="devsite-breadcrumb-list"
+  
+    aria-label="Breadcrumb">
+  
+  <li class="devsite-breadcrumb-item
+             ">
+    
+    
+    
+      
+        
+  <a href="https://docs.cloud.google.com/"
+      
+        class="devsite-breadcrumb-link gc-analytics-event"
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Breadcrumbs"
+      
+        data-value="1"
+      
+        track-type="globalNav"
+      
+        track-name="breadcrumb"
+      
+        track-metadata-position="1"
+      
+        track-metadata-eventdetail="Google Cloud Documentation"
+      
+    >
+    
+          Home
+        
+  </a>
+  
+      
+    
+  </li>
+  
+  <li class="devsite-breadcrumb-item
+             ">
+    
+      
+      <div class="devsite-breadcrumb-guillemet material-icons" aria-hidden="true"></div>
+    
+    
+    
+      
+        
+  <a href="https://docs.cloud.google.com/docs"
+      
+        class="devsite-breadcrumb-link gc-analytics-event"
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Breadcrumbs"
+      
+        data-value="2"
+      
+        track-type="globalNav"
+      
+        track-name="breadcrumb"
+      
+        track-metadata-position="2"
+      
+        track-metadata-eventdetail="Documentation"
+      
+    >
+    
+          Documentation
+        
+  </a>
+  
+      
+    
+  </li>
+  
+  <li class="devsite-breadcrumb-item
+             ">
+    
+      
+      <div class="devsite-breadcrumb-guillemet material-icons" aria-hidden="true"></div>
+    
+    
+    
+      
+        
+  <a href="https://docs.cloud.google.com/docs/ai-ml"
+      
+        class="devsite-breadcrumb-link gc-analytics-event"
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Breadcrumbs"
+      
+        data-value="3"
+      
+        track-type="globalNav"
+      
+        track-name="breadcrumb"
+      
+        track-metadata-position="3"
+      
+        track-metadata-eventdetail="AI and ML"
+      
+    >
+    
+          AI and ML
+        
+  </a>
+  
+      
+    
+  </li>
+  
+  <li class="devsite-breadcrumb-item
+             ">
+    
+      
+      <div class="devsite-breadcrumb-guillemet material-icons" aria-hidden="true"></div>
+    
+    
+    
+      
+        
+  <a href="https://docs.cloud.google.com/gemini/enterprise/docs"
+      
+        class="devsite-breadcrumb-link gc-analytics-event"
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Breadcrumbs"
+      
+        data-value="4"
+      
+        track-type="globalNav"
+      
+        track-name="breadcrumb"
+      
+        track-metadata-position="4"
+      
+        track-metadata-eventdetail="Gemini Enterprise"
+      
+    >
+    
+          Gemini Enterprise
+        
+  </a>
+  
+      
+    
+  </li>
+  
+  <li class="devsite-breadcrumb-item
+             ">
+    
+      
+      <div class="devsite-breadcrumb-guillemet material-icons" aria-hidden="true"></div>
+    
+    
+    
+      
+        
+  <a href="https://docs.cloud.google.com/gemini/enterprise/docs/resources"
+      
+        class="devsite-breadcrumb-link gc-analytics-event"
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Breadcrumbs"
+      
+        data-value="5"
+      
+        track-type="globalNav"
+      
+        track-name="breadcrumb"
+      
+        track-metadata-position="5"
+      
+        track-metadata-eventdetail=""
+      
+    >
+    
+          Resources
+        
+  </a>
+  
+      
+    
+  </li>
+  
+</ul>
+    
+      
+    <devsite-thumb-rating position="header">
+    </devsite-thumb-rating>
+  
+    
+  </div>
+  
+    <devsite-feedback
+  position="header"
+  project-name="Gemini Enterprise"
+  product-id="5041938"
+  bucket="Documentation"
+  context=""
+  version="t-devsite-webserver-20261112-r00-rc00.481796205399988031"
+  data-label="Send Feedback Button"
+  track-type="feedback"
+  track-name="sendFeedbackLink"
+  track-metadata-position="header"
+  class="nocontent"
+  data-nosnippet
+  
+  
+  
+    
+      project-icon="https://docs.cloud.google.com/static/gemini/enterprise/docs/images/gemini-spark-blue-192px.svg"
+    
+  
+  
+  
+  >
+
+  <button>
+  
+    
+    Send feedback
+  
+  </button>
+</devsite-feedback>
+  
+    <h1 class="devsite-page-title" tabindex="-1">
+      Quotas and pay-as-you-go usage<devsite-actions hidden data-nosnippet><devsite-feature-tooltip
+      ack-key="AckCollectionsBookmarkTooltipDismiss"
+      analytics-category="Site-Wide Custom Events"
+      analytics-action-show="Callout Profile displayed"
+      analytics-action-close="Callout Profile dismissed"
+      analytics-label="Create Collection Callout"
+      class="devsite-page-bookmark-tooltip nocontent"
+      data-nosnippet
+      dismiss-button="true"
+      id="devsite-collections-dropdown"
+      
+      dismiss-button-text="Dismiss"
+
+      
+      close-button-text="Got it">
+
+    
+    
+      <devsite-bookmark></devsite-bookmark>
+    
+
+    <span slot="popout-heading">
+      
+      Stay organized with collections
+    </span>
+    <span slot="popout-contents">
+      
+      Save and categorize content based on your preferences.
+    </span>
+  </devsite-feature-tooltip>
+    <devsite-llm-tools></devsite-llm-tools></devsite-actions>
+  
+      
+    </h1>
+  
+
+  <devsite-toc class="devsite-nav"
+    depth="2"
+    devsite-toc-embedded
+    >
+  </devsite-toc>
+  
+    
+  <div class="devsite-article-body clearfix
+  ">
+
+  
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<aside class="note"><strong>Note:</strong><span> The quotas and pay-as-you-go usage above quota on this page don&#39;t apply to users who
+received the email with the subject line <em>[Billing Update] New Gemini Enterprise
+overage billing controls launching August 17, 2026</em>. If you received this
+email, see <a href="/gemini/enterprise/docs/overages">Quotas and overages (Legacy)</a>.</span></aside>
+<p>Your subscription entitles you to certain quotas across product features. If you
+have a pay-as-you-go subscription, there are no feature quota limits; you pay
+for what you use. For seat-based subscriptions, unlike other Google Cloud
+services, Gemini Enterprise feature quotas don&#39;t require manual increase
+requests; they&#39;re automatically adjusted based on the number of licenses or
+seats in your subscription, including free-trial subscriptions.</p>
+<aside class="note"><strong>Note:</strong><span> Google Cloud products that use the Discovery Engine API, including
+Agent Search and Gemini Enterprise, share the technical
+rate and allocation quotas listed on this page. However, license-based feature
+quotas apply only to Gemini Enterprise and aren&#39;t shared with
+Agent Search.</span></aside><aside class="note"><strong>Note:</strong><span> As a Discovery Engine administrator, you can view pooled quota
+usage. For more information, see
+<a href="/gemini/enterprise/docs/feature-usage#view-quota-usage">View the pooled quota usage</a>.</span></aside>
+<h2 id="feature-quotas" data-text="Feature and edition-based quotas" tabindex="-1">Feature and edition-based quotas</h2>
+
+<p>Except for storage and data indexing, feature quotas are pooled across users in
+the same edition within a project and location. Storage and data indexing quota
+is pooled per project and location across all users, but it isn&#39;t segmented by
+the edition—all editions share a single storage and data indexing pool. For all
+other feature quotas, users with licenses for a specific edition share a single
+combined limit per project and location.</p>
+
+<p>For detailed system limits, subagent depth constraints, file upload thresholds, and sharing member caps that apply to custom agents, see <a href="/gemini/enterprise/docs/workflow-builder/quotas-and-limits">Workflow Builder quotas and limits</a>.</p>
+
+<h4 id="use-case-multiple-editions" data-text="Use case 1: Multiple editions in one project and location" tabindex="-1">Use case 1: Multiple editions in one project and location</h4>
+
+<p>If you have users with different editions in the same project and location,
+quota pools are maintained separately for each edition except for storage and
+data indexing:</p>
+
+<ul>
+<li><strong>Standard feature quotas:</strong> Quotas are pooled separately by edition in each
+project and location. For example, if a project and location has 100
+Standard edition licenses and 50 Plus edition licenses, your Standard
+edition users share a pool of 16,000 Assistant queries per day (100 licenses
+× 160 queries), and your Plus edition users share a separate pool of 10,000
+queries per day (50 licenses × 200 queries). These feature quota pools don&#39;t
+combine across editions.</li>
+<li><strong>Storage and data indexing:</strong> Quotas are pooled per project and location
+across all users, regardless of edition. For example, if a project and
+location has 100 Standard edition licenses (30 GiB
+per user) and 50 Plus edition licenses (75 GiB per user), there is a single
+combined storage pool of 6,750 GiB ((100 × 30 GiB) + (50 × 75 GiB))
+shared by all users in that project and location across all editions.</li>
+</ul>
+
+<h4 id="use-case-single-edition" data-text="Use case 2: Quota pooling within a single edition" tabindex="-1">Use case 2: Quota pooling within a single edition</h4>
+
+<p>Within an edition&#39;s quota pool, the following rules apply. For example, if you
+have 10 Standard edition licenses, your users share a total pooled quota of
+1,600 queries per day (10 licenses × 160 queries):</p>
+
+<ul>
+<li>The 10 Standard edition users share a combined pool of 1,600 queries for the
+day.</li>
+<li>One power user can use 500 queries, leaving 1,100 queries for the
+remaining users in that edition.</li>
+<li>By default, users share a single pool of quota for the edition. To restrict
+individual quota usage, an administrator must configure a
+<a href="#single-user-quota-limits">single-user quota limit</a>.</li>
+</ul>
+
+<h3 id="single-user-quota-limits" data-text="Single-user quota limits" tabindex="-1">Single-user quota limits</h3>
+
+<p>By default, all users share the edition&#39;s quota pool without individual
+limits. To restrict consumption per user, turn on the <strong>Limit any
+single-user&#39;s quota</strong> setting on the <strong>Usage &amp; spend &gt; Usage</strong> page in the
+Google Cloud console.</p>
+<aside class="note"><strong>Note:</strong><span> The multiplier also applies to AI developer tools, including
+Google Antigravity. For AI developer tools, the limit applies to the weekly
+quota. Each user&#39;s limit resets seven days after the start of that user&#39;s cycle,
+which can differ from the pool&#39;s reset.</span></aside>
+<p>For more information, see
+<a href="/gemini/enterprise/docs/feature-usage#configure-single-user-quota-limit">Configure a single-user quota limit</a>.</p>
+
+<p>When you configure a single-user quota limit, the following rules apply:</p>
+
+<ul>
+<li><strong>Supported editions</strong>: You can configure single-user quota limits for
+Gemini Enterprise Standard, Gemini Enterprise Plus, and
+Gemini Enterprise Standard Emerging Market editions. However, the
+single-user quota limit for AI developer tools doesn&#39;t apply to the
+Gemini Enterprise Standard Emerging Market edition.</li>
+<li><p><strong>Per-edition and per-location configuration:</strong> When you enable the limit,
+you can set a <strong>Multiplier</strong> (a whole number of 1 or greater) for each
+edition and location. If you don&#39;t specify a value, the multiplier
+defaults to 10.</p>
+
+<p>Gemini Enterprise calculates a user&#39;s maximum quota usage for a
+feature by multiplying the edition&#39;s per-user quota for that feature by
+the multiplier. This limit applies to all users in the specified edition
+and location; you can&#39;t customize it for individual users.</p></li>
+<li><p><strong>Uniform across features:</strong> The multiplier applies uniformly across the
+following pooled subscription features within that edition and location:</p>
+
+<ul>
+<li>Assistant queries</li>
+<li>No-code agent building tools</li>
+<li>Video generation, except in the Standard Emerging Market edition where
+video generation is pay-as-you-go usage above quota only</li>
+<li>Image generation, except in the Standard Emerging Market edition where
+image generation is pay-as-you-go usage above quota only</li>
+<li>Deep Research</li>
+<li>AI developer tools, except in the Standard Emerging Market edition</li>
+</ul>
+
+<p>Quota limits are tracked and enforced independently for each feature. If a
+user reaches their single-user quota limit for one feature, such as image
+generation, they can still use other features, such as Assistant queries.</p></li>
+<li><p><strong>What counts toward a user&#39;s limit</strong>: For AI developer tools, usage
+counts toward single-user quota limits as follows:</p>
+
+<ul>
+<li>Usage across the Antigravity app,
+Antigravity CLI, and Antigravity for IDEs counts toward
+a user&#39;s limit.</li>
+<li>Usage by an agent acting on a user&#39;s behalf counts toward the limit of
+the agent&#39;s owner.</li>
+<li>A service account with an assigned license has its own single-user
+quota limit.</li>
+</ul></li>
+<li><p><strong>Examples</strong>: The following examples show how a single-user quota limit
+applies to daily and weekly quotas:</p>
+
+<ul>
+<li><strong>Daily feature quotas</strong>: Your project and location have 100
+Gemini Enterprise Standard edition licenses. Each license provides
+a quota of 160 Assistant queries per day and 5 images per day, creating
+a total shared pool of 16,000 queries and 500 images per day. If you set
+a 5x multiplier, each user can consume up to 800 Assistant queries per
+day (5 × 160) and 25 images per day (5 × 5) from the shared pool. If a
+user reaches their limit of 25 images for the day, they can still use up
+to 800 Assistant queries and other features.</li>
+<li><strong>Weekly AI developer tools quota</strong>: Your project and location have
+100 Gemini Enterprise Standard edition licenses. If each license
+includes <var translate="no">X</var> per week in AI developer tools quota, these
+licenses create a shared weekly pool of 100<var translate="no">X</var>. If you set a 5x
+multiplier, each user can consume up to 5<var translate="no">X</var> per week. That
+usage also counts against the shared pool, so if the pool runs out
+first, the user can be stopped earlier. For more information, see
+<a href="#single-user-limits-and-pay-as-you-go">How single-user quota limits interact with pay-as-you-go usage above
+quota</a>.</li>
+</ul></li>
+</ul>
+
+<p><span id="single-user-limits-and-overages"></span></p>
+
+<h4 id="single-user-limits-and-pay-as-you-go" data-text="How single-user quota limits interact with pay-as-you-go usage above quota" tabindex="-1">How single-user quota limits interact with pay-as-you-go usage above quota</h4>
+
+<p>Single-user quota limits apply only to the subscription quota pool. They don&#39;t
+restrict pay-as-you-go usage above quota:</p>
+
+<ul>
+<li><p><strong>When the edition&#39;s pooled quota has remaining capacity:</strong> If an individual
+user reaches their single-user quota limit for a feature,
+Gemini Enterprise restricts usage of that feature for that user until
+the quota resets (or until the edition&#39;s pooled quota for that feature is
+depleted if <strong>Pay-as-you-go usage above quota</strong> is enabled). The user can
+continue using other features that haven&#39;t reached their limit, and other
+users in the edition can continue using the remaining pooled quota.</p></li>
+<li><p><strong>When the edition&#39;s pooled quota is depleted:</strong></p>
+
+<ul>
+<li>If <strong>Pay-as-you-go usage above quota</strong> is enabled for the edition, the
+single-user quota limit no longer restricts usage. All users in the
+edition, including users who previously reached their single-user limit,
+can continue using the feature at pay-as-you-go rates, up to any
+configured project monthly spend limit.</li>
+<li>If <strong>Pay-as-you-go usage above quota</strong> is disabled for the edition,
+feature usage stops for all users in that edition until the pooled
+quota resets.</li>
+</ul></li>
+</ul>
+
+<h3 id="quota-reset-times" data-text="Quota reset times" tabindex="-1">Quota reset times</h3>
+
+<p>Pooled quotas reset on the following schedule:</p>
+
+<p><table>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Reset schedule</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>All features except AI developer tools</td>
+      <td>Daily at midnight Pacific Time (PT)</td>
+    </tr>
+    <tr>
+      <td><a href="/gemini/enterprise/docs/ai-developer-tools-overview">AI developer tools</a></td>
+      <td>
+        Every seven days, starting from when a prompt or request is first sent
+        to an AI developer tool.
+        <br/><br/>
+        For example, if a user in your project sends the first prompt using
+        Antigravity on Wednesday at 2 PM Pacific Time (PT), the seven-day quota
+        cycle starts at that time, and the AI developer tools quota resets the
+        following Wednesday at 2 PM PT.
+      </td>
+    </tr>
+  </tbody>
+</table></p>
+
+<h3 id="quotas-standard-plus" data-text="Quotas for Standard and Plus editions" tabindex="-1">Quotas for Standard and Plus editions</h3>
+<aside class="note"><strong>Note:</strong><span> When your project reaches its pooled feature quota for Standard or Plus
+editions, you can
+<a href="#pay-as-you-go-usage-above-quota">turn on pay-as-you-go usage above quota</a> to
+allow uninterrupted usage at pay-as-you-go rates.</span></aside>
+<p>For information about quotas across Gemini Enterprise Standard and Plus editions,
+see the following table:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th colspan="2"></th>
+      <th>Gemini Enterprise Standard</th>
+      <th>Gemini Enterprise Plus</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Quotas</th>
+      <td>Pooled or unpooled</td>
+      <td>Pooled across users within the edition per project and location</td>
+      <td>Pooled across users within the edition per project and location</td>
+    </tr>
+    <tr>
+      <th rowspan="6">Product</th>
+      <td>Storage + data indexing</td>
+      <td>30 GiB</td>
+      <td>75 GiB</td>
+    </tr>
+    <tr>
+      <td>Assistant</td>
+      <td>160 queries per day</td>
+      <td>200 queries per day</td>
+    </tr>
+    <tr>
+      <td>No-code agent building tools - create<sup>4</sup></td>
+      <td>1 agent per day</td>
+      <td>10 agents per day</td>
+    </tr>
+    <tr>
+      <td>No-Code agent building tools - use</td>
+      <td colspan="2">Based on underlying agent actions<sup>4</sup></td>
+    </tr>
+    <tr>
+      <td>Video generation</td>
+      <td>2 video generation requests per day</td>
+      <td>3 video generation requests per day</td>
+    </tr>
+    <tr>
+      <td>Image generation</td>
+      <td>5 images per day</td>
+      <td>10 images per day</td>
+    </tr>
+    <tr>
+      <th rowspan="3">General purpose agents made by Google</th>
+      <td>Gemini Notebook - use</td>
+      <td>Gemini Notebook for business limits<sup>1</sup></td>
+      <td>Gemini Notebook for business limits<sup>1</sup></td>
+    </tr>
+    <tr>
+      <td>Gemini Notebook - create &amp; publish</td>
+      <td>Gemini Notebook for business limits<sup>1</sup></td>
+      <td>Gemini Notebook for business limits<sup>1</sup></td>
+    </tr>
+    <tr>
+      <td>Deep Research</td>
+      <td>3 per day</td>
+      <td>10 per day</td>
+    </tr>
+    <tr>
+      <th rowspan="1">AI developer tools<sup>2</sup></th>
+      <td>
+        Included Google Antigravity, Antigravity for IDEs, and Android Studio credits
+      </td>
+      <td> $10 credit per user per month<sup>3</sup></td>
+      <td> $15 credit per user per month<sup>3</sup></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><sup>1</sup> For information about Gemini Notebook for business usage limits,
+see the
+<a href="/gemini/enterprise/notebooklm-enterprise/docs/overview#usage-limits">Gemini Notebook for business documentation</a>.</p>
+
+<p><sup>2</sup> AI developer tools are available with upgraded self-serve
+(online) and invoiced
+<a href="/billing/docs/concepts#billing_account_types">Cloud Billing accounts</a>,
+or with a <a href="/billing/docs/concepts#subaccounts">billing subaccount</a> of an
+invoiced billing account. Free-trial subscriptions include AI developer tools,
+with a limited quota, only if your project is linked to an invoiced billing
+account. For more information, see
+<a href="/gemini/enterprise/docs/licenses-faqs#free-trial-ai-developer-tools-quota">Do free-trial licenses include the AI developer tools quota?</a></p>
+
+<p><sup>3</sup> Although quotas are listed as a monthly per-user amount,
+Gemini Enterprise enforces them as a shared pool that resets every seven
+days, starting from when a prompt or request is first sent to an AI developer
+tool. For more information, see <a href="#quota-reset-times">Quota reset times</a>.
+Gemini Enterprise calculates your project&#39;s weekly quota by dividing
+the monthly per-user value by four and multiplying it by your project&#39;s total
+licensed seats, including free-trial seats. Any user in your edition can draw
+from this shared weekly pool. Unused quota doesn&#39;t roll over to the next week.</p>
+
+<p><sup>4</sup> Daily creation quotas apply to both creating custom agents in Workflow Builder and registering external or custom agents (such as A2A, Agent Development Kit (ADK), or Dialogflow agents) in an app. Each registration in an engine or app consumes 1 creation quota unit. For detailed agent creation limits, registration quotas across multi-app architectures, subagent depth constraints, file upload thresholds, and sharing member caps, see <a href="/gemini/enterprise/docs/workflow-builder/quotas-and-limits#creation-quotas">Workflow Builder quotas and limits</a>.</p>
+
+<h3 id="quotas-pay-as-you-go" data-text="Quotas and pricing for the Pay-as-you-go edition" tabindex="-1">Quotas and pricing for the Pay-as-you-go edition</h3>
+
+<aside class="note">
+  <p><b>Note</b>: If your project is linked to a self-serve (online)
+  Cloud Billing account, you pay for Gemini Enterprise Pay-as-you-go usage
+  with <a href="/gemini/enterprise/docs/manage-prepaid-credits">prepaid
+  credits</a>, and if prepaid credits aren't set up on your billing account
+  yet, you must buy credits to subscribe. If your project is linked to an
+  <a href="/billing/docs/concepts#billing_account_types">invoiced
+  Cloud Billing account</a>, usage is billed on your monthly
+  invoice.</p>
+</aside>
+
+<p>The Gemini Enterprise Pay-as-you-go edition has no subscription or license
+fee and no feature quota limits, because you pay only for what you use at
+pay-as-you-go rates. To get started,
+<a href="/gemini/enterprise/docs/licenses#get-subscription">subscribe to the Pay-as-you-go edition</a>.
+For more information about subscriptions, see
+<a href="/gemini/enterprise/docs/licenses#about-subscriptions">Get subscriptions and assign licenses</a>.</p>
+
+<p>The following table lists the rates and pricing for this
+edition:</p>
+
+
+
+
+
+<h4 id="pay-as-you-go-edition-charges" data-text="Pay-as-you-go charges for features" tabindex="-1">Pay-as-you-go charges for features</h4>
+
+
+
+<p>Prices are listed in US Dollars (USD). If you pay in a currency other than USD,
+the prices listed in your currency on
+<a href="https://cloud.google.com/skus/">Cloud Platform SKUs</a> apply. Charges are
+subject to a variable support fee depending on the support service. For more
+information on the support services, see
+<a href="/support/docs/overview#compare-support">Compare support services</a>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col" colspan="2"></th>
+      
+      <th scope="col">Gemini Enterprise<br>Pay-as-you-go charges</th>
+      
+    </tr>
+  </thead>
+  <tbody>
+    
+    <tr>
+      <th scope="row" rowspan="7">Foundational engagement layer</th>
+      <td>Storage + data indexing</td>
+      
+      <td>$5 per GiB per month</td>
+    </tr>
+    <tr>
+      <td>Assistant - Gemini models</td>
+      
+      <td><a href="https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing#cost-of-building-and-deploying-ai-models-in-agent-platform">Agent Platform prices</a></td>
+    </tr>
+    <tr>
+      <td>Assistant - Claude models</td>
+      
+      <td><a href="#claude-pricing-pay-as-you-go">Claude pricing</a></td>
+    </tr>
+    <tr>
+      <td>No-code agent building tools - create</td>
+      
+      <td>n/a</td>
+    </tr>
+    <tr>
+      <td>No-code agent building tools - use</td>
+      
+      <td><a href="https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing#cost-of-building-and-deploying-ai-models-in-agent-platform">Agent Platform prices</a></td>
+    </tr>
+    <tr>
+      <td>Video generation</td>
+      
+      <td><a href="https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing#cost-of-building-and-deploying-ai-models-in-agent-platform">Agent Platform prices</a></td>
+    </tr>
+    <tr>
+      <td>Image generation</td>
+      
+      <td><a href="https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing#cost-of-building-and-deploying-ai-models-in-agent-platform">Agent Platform prices</a></td>
+    </tr>
+    
+    <tr>
+      <th scope="row">General purpose agents made by Google</th>
+      <td>Deep Research</td>
+      <td><a href="https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing#cost-of-building-and-deploying-ai-models-in-agent-platform">Agent Platform prices</a></td>
+    </tr>
+    
+    <tr>
+      <th scope="row" rowspan="2">AI developer tools<sup>1</sup></th>
+      <td>
+        Gemini models
+      </td>
+      
+      <td><a href="https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing#cost-of-building-and-deploying-ai-models-in-agent-platform">Agent Platform prices</a></td>
+    </tr>
+    <tr>
+      <td>
+        Claude models
+      </td>
+      
+      <td><a href="#claude-pricing-pay-as-you-go">Claude pricing</a></td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+<p><sup>1</sup> AI developer tools are
+available with upgraded self-serve (online) and invoiced
+<a href="/billing/docs/concepts#billing_account_types">Cloud Billing accounts</a>, or
+with a <a href="/billing/docs/concepts#subaccounts">billing subaccount</a> of an invoiced
+billing account. Free-trial subscriptions include AI developer tools, with a
+limited quota, only if your project is linked to an invoiced billing account.
+For more information, see
+<a href="/gemini/enterprise/docs/licenses-faqs#free-trial-ai-developer-tools-quota">Do free-trial licenses include the AI developer tools quota?</a></p>
+
+
+
+
+
+<h4 id="claude-pricing-pay-as-you-go" data-text="Claude pricing" tabindex="-1">Claude pricing</h4>
+
+<p>Pay-as-you-go charges for Claude models apply as defined in the following table:
+
+<aside class="note"><strong>Note:</strong><span> Claude model pricing and discounts in the Gemini Enterprise app are
+distinct from pricing procured through Google Cloud Marketplace.</span></aside>
+<div>
+  <devsite-selector>
+    <section>
+      <h3 id="global" data-text="Global" tabindex="-1">Global</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Type</th>
+            <th>Model price (/1M tokens)<br>=&lt; 200K input tokens</th>
+            <th>Model price (/1M tokens)<br>&gt; 200K input tokens</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" rowspan="5">Claude Opus 5.5</th>
+            <td>Input</td>
+            <td>$4.00</td>
+            <td>$4.00</td>
+          </tr>
+          <tr>
+            <td>Output</td>
+            <td>$20.00</td>
+            <td>$20.00</td>
+          </tr>
+          <tr>
+            <td>5m Cache Write</td>
+            <td>$5.00</td>
+            <td>$5.00</td>
+          </tr>
+          <tr>
+            <td>1h Cache Write</td>
+            <td>$8.00</td>
+            <td>$8.00</td>
+          </tr>
+          <tr>
+            <td>Cache Hit</td>
+            <td>$0.20</td>
+            <td>$0.20</td>
+          </tr>
+          <tr>
+            <th scope="row" rowspan="5">Claude Sonnet 5.5</th>
+            <td>Input</td>
+            <td>$2.00</td>
+            <td>$2.00</td>
+          </tr>
+          <tr>
+            <td>Output</td>
+            <td>$10.00</td>
+            <td>$10.00</td>
+          </tr>
+          <tr>
+            <td>5m Cache Write</td>
+            <td>$2.50</td>
+            <td>$2.50</td>
+          </tr>
+          <tr>
+            <td>1h Cache Write</td>
+            <td>$4.00</td>
+            <td>$4.00</td>
+          </tr>
+          <tr>
+            <td>Cache Hit</td>
+            <td>$0.20</td>
+            <td>$0.20</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h3 id="us-multi-region-us" data-text="US Multi-Region (US)" tabindex="-1">US Multi-Region (US)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Type</th>
+            <th>Model price (/1M tokens)<br>=&lt; 200K input tokens</th>
+            <th>Model price (/1M tokens)<br>&gt; 200K input tokens</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" rowspan="5">Claude Opus 5.5</th>
+            <td>Input</td>
+            <td>$4.40</td>
+            <td>$4.40</td>
+          </tr>
+          <tr>
+            <td>Output</td>
+            <td>$22.00</td>
+            <td>$22.00</td>
+          </tr>
+          <tr>
+            <td>5m Cache Write</td>
+            <td>$5.50</td>
+            <td>$5.50</td>
+          </tr>
+          <tr>
+            <td>1h Cache Write</td>
+            <td>$8.80</td>
+            <td>$8.80</td>
+          </tr>
+          <tr>
+            <td>Cache Hit</td>
+            <td>$0.22</td>
+            <td>$0.22</td>
+          </tr>
+          <tr>
+            <th scope="row" rowspan="5">Claude Sonnet 5.5</th>
+            <td>Input</td>
+            <td>$2.20</td>
+            <td>$2.20</td>
+          </tr>
+          <tr>
+            <td>Output</td>
+            <td>$11.00</td>
+            <td>$11.00</td>
+          </tr>
+          <tr>
+            <td>5m Cache Write</td>
+            <td>$2.75</td>
+            <td>$2.75</td>
+          </tr>
+          <tr>
+            <td>1h Cache Write</td>
+            <td>$4.40</td>
+            <td>$4.40</td>
+          </tr>
+          <tr>
+            <td>Cache Hit</td>
+            <td>$0.22</td>
+            <td>$0.22</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h3 id="eu-multi-region-eu" data-text="EU Multi-Region (EU)" tabindex="-1">EU Multi-Region (EU)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Type</th>
+            <th>Model price (/1M tokens)<br>=&lt; 200K input tokens</th>
+            <th>Model price (/1M tokens)<br>&gt; 200K input tokens</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" rowspan="5">Claude Opus 5.5</th>
+            <td>Input</td>
+            <td>$4.40</td>
+            <td>$4.40</td>
+          </tr>
+          <tr>
+            <td>Output</td>
+            <td>$22.00</td>
+            <td>$22.00</td>
+          </tr>
+          <tr>
+            <td>5m Cache Write</td>
+            <td>$5.50</td>
+            <td>$5.50</td>
+          </tr>
+          <tr>
+            <td>1h Cache Write</td>
+            <td>$8.80</td>
+            <td>$8.80</td>
+          </tr>
+          <tr>
+            <td>Cache Hit</td>
+            <td>$0.22</td>
+            <td>$0.22</td>
+          </tr>
+          <tr>
+            <th scope="row" rowspan="5">Claude Sonnet 5.5</th>
+            <td>Input</td>
+            <td>$2.20</td>
+            <td>$2.20</td>
+          </tr>
+          <tr>
+            <td>Output</td>
+            <td>$11.00</td>
+            <td>$11.00</td>
+          </tr>
+          <tr>
+            <td>5m Cache Write</td>
+            <td>$2.75</td>
+            <td>$2.75</td>
+          </tr>
+          <tr>
+            <td>1h Cache Write</td>
+            <td>$4.40</td>
+            <td>$4.40</td>
+          </tr>
+          <tr>
+            <td>Cache Hit</td>
+            <td>$0.22</td>
+            <td>$0.22</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </devsite-selector>
+</div>
+
+<h3 id="quotas-edu-edu-pro" data-text="Quotas for EDU and EDU Pro editions" tabindex="-1">Quotas for EDU and EDU Pro editions</h3>
+<aside class="note"><strong>Note:</strong><span> When your project reaches its pooled feature quota for EDU or EDU Pro
+editions, you can
+<a href="#pay-as-you-go-usage-above-quota">turn on pay-as-you-go usage above quota</a> to
+allow uninterrupted usage at pay-as-you-go rates.</span></aside>
+<p>For information about quotas across Gemini Enterprise EDU and EDU Pro editions,
+see the following table:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th colspan="2"></th>
+      <th>Gemini Enterprise EDU</th>
+      <th>Gemini Enterprise EDU Pro</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row" colspan="2">Quotas (Pooled or Unpooled)</th>
+      <td>Pooled across users within the edition per project and location</td>
+      <td>Pooled across users within the edition per project and location</td>
+    </tr>
+    <tr>
+      <th rowspan="6">Product</th>
+      <td>Storage + data indexing</td>
+      <td>5 GiB</td>
+      <td>50 GiB</td>
+    </tr>
+    <tr>
+      <td>Assistant<sup>2</sup></td>
+      <td>40 queries per day</td>
+      <td>200 queries per day</td>
+    </tr>
+    <tr>
+      <td>No-code agent building tools - Create</td>
+      <td>1 agent per day</td>
+      <td>10 agents per day</td>
+    </tr>
+    <tr>
+      <td>No-Code agent building tools - use</td>
+      <td colspan="2">Based on underlying agent actions</td>
+    </tr>
+    <tr>
+      <td>Video generation</td>
+      <td>1 video generation requests per day</td>
+      <td>3 video generation requests per day</td>
+    </tr>
+    <tr>
+      <td>Image generation</td>
+      <td>2 images per day</td>
+      <td>10 images per day</td>
+    </tr>
+    <tr>
+      <th rowspan="3">General purpose agents made by Google</th>
+      <td>Gemini Notebook - use</td>
+      <td>Gemini Notebook for business limits<sup>1</sup></td>
+      <td>Gemini Notebook for business limits<sup>1</sup></td>
+    </tr>
+    <tr>
+      <td>Gemini Notebook - create &amp; publish</td>
+      <td>Gemini Notebook for business limits<sup>1</sup></td>
+      <td>Gemini Notebook for business limits<sup>1</sup></td>
+    </tr>
+    <tr>
+      <td>Deep Research</td>
+      <td>1 per day</td>
+      <td>10 per day</td>
+    </tr>
+    <tr>
+      <th>Security and compliance</th>
+      <td>Model Armor</td>
+      <td>Same quota as the assistant</td>
+      <td>Same quota as the assistant</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><sup>1</sup> For information about Gemini Notebook for business usage limits,
+see the
+<a href="/gemini/enterprise/notebooklm-enterprise/docs/overview#usage-limits">Gemini Notebook for business documentation</a>.</p>
+
+<p><sup>2</sup> This includes the usage of Google Search and Web Grounding.</p>
+
+<h3 id="quotas-frontline" data-text="Quotas for Frontline editions" tabindex="-1">Quotas for Frontline editions</h3>
+<aside class="note"><strong>Note:</strong><span> When your project reaches its pooled feature quota for Frontline
+editions, you can
+<a href="#pay-as-you-go-usage-above-quota">turn on pay-as-you-go usage above quota</a> to
+allow uninterrupted usage at pay-as-you-go rates.</span></aside>
+<p>For information about quotas across Gemini Enterprise Frontline Starter and
+Worker, see the following table:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th colspan="2"></th>
+      <th>Gemini Enterprise Frontline Starter</th>
+      <th>Gemini Enterprise Frontline Worker</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row" colspan="2">Quotas (Pooled or Unpooled)</th>
+      <td>Pooled across users within the edition per project and location</td>
+      <td>Pooled across users within the edition per project and location</td>
+    </tr>
+    <tr>
+      <th rowspan="7">Product</th>
+      <td>Storage + data indexing</td>
+      <td>2 GiB</td>
+      <td>2 GiB</td>
+    </tr>
+    <tr>
+      <td>Search</td>
+      <td>Abuse preventative only<sup>2</sup></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Assistant</td>
+      <td>20 queries per day</td>
+      <td>40 queries per day</td>
+    </tr>
+    <tr>
+      <td>No-code agent building tools - create</td>
+      <td>n/a</td>
+      <td>n/a</td>
+    </tr>
+    <tr>
+      <td>No-Code agent building tools - use</td>
+      <td colspan="2">Based on underlying agent actions</td>
+    </tr>
+    <tr>
+      <td>Video generation</td>
+      <td>n/a</td>
+      <td>1 video generation request per day</td>
+    </tr>
+    <tr>
+      <td>Image generation</td>
+     <td>n/a</td>
+      <td>2 images per day</td>
+    </tr>
+    <tr>
+      <th rowspan="3">General-purpose agents made by Google</th>
+      <td>Gemini Notebook - use</td>
+      <td>Gemini Notebook for business limits<sup>1</sup></td>
+      <td>Gemini Notebook for business limits<sup>1</sup></td>
+    </tr>
+    <tr>
+      <td>Gemini Notebook - create &amp; publish</td>
+      <td>n/a</td>
+      <td>n/a</td>
+    </tr>
+    <tr>
+      <td>Deep Research</td>
+      <td>n/a</td>
+      <td>1 per day</td>
+    </tr>
+    <tr>
+      <th rowspan="1">Security and Compliance</th>
+      <td>Model Armor</td>
+      <td>Equivalent to assistant quota</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><sup>1</sup> For information about Gemini Notebook for business usage limits,
+see the
+<a href="/gemini/enterprise/notebooklm-enterprise/docs/overview#usage-limits">Gemini Notebook for business documentation</a>.</p>
+
+<p><sup>2</sup>Subject to abuse-preventative usage limits only.</p>
+
+<h3 id="quotas-emerging-market" data-text="Quotas for Emerging Market editions" tabindex="-1">Quotas for Emerging Market editions</h3>
+<aside class="note"><strong>Note:</strong><span> When your project reaches its pooled feature quota for Emerging Market
+editions, you can
+<a href="#pay-as-you-go-usage-above-quota">turn on pay-as-you-go usage above quota</a> to
+allow uninterrupted usage at pay-as-you-go rates.</span></aside>
+<p>For information about quotas across Gemini Enterprise Emerging Market
+editions, see the following table:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th colspan="2"></th>
+      <th>Gemini Enterprise Standard Emerging Market</th>
+      <th>Gemini Enterprise Emerging Market EDU and governments</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row" colspan="2">Quotas (Pooled or Unpooled)</th>
+      <td>Pooled across users within the edition per project and location</td>
+      <td>Pooled across users within the edition per project and location</td>
+    </tr>
+    <tr>
+      <th rowspan="7">Product</th>
+      <td>Storage + data indexing</td>
+      <td>10 GiB</td>
+      <td>3 GiB</td>
+    </tr>
+    <tr>
+      <td>Search</td>
+      <td>Abuse preventative only<sup>2</sup></td>
+      <td>5 queries per day</td>
+    </tr>
+    <tr>
+      <td>Assistant</td>
+      <td>40 queries per day</td>
+      <td>5 queries per day, individual only</td>
+    </tr>
+    <tr>
+      <td>No-code agent building tools - create</td>
+      <td>1 agent per day</td>
+      <td>1 agent per day</td>
+    </tr>
+    <tr>
+      <td>No-Code agent building tools - use</td>
+      <td colspan="2">Based on underlying agent actions</td>
+    </tr>
+    <tr>
+      <td>Video generation</td>
+      <td>n/a</td>
+      <td>n/a</td>
+    </tr>
+    <tr>
+      <td>Image generation</td>
+      <td>n/a</td>
+      <td>1 image per day</td>
+    </tr>
+    <tr>
+      <th rowspan="3">General-purpose agents made by Google</th>
+      <td>Gemini Notebook for business - use</td>
+      <td>Gemini Notebook for business limits<sup>1</sup></td>
+      <td>n/a</td>
+    </tr>
+    <tr>
+      <td>Gemini Notebook - create &amp; publish</td>
+      <td>Gemini Notebook for business limits<sup>1</sup></td>
+      <td>n/a</td>
+    </tr>
+    <tr>
+      <td>Deep Research</td>
+      <td>1 per day</td>
+      <td>n/a</td>
+    </tr>
+    <tr>
+      <th rowspan="1">AI developer tools</th>
+      <td>
+        Includes Antigravity, Antigravity for IDEs, and Android Studio
+      </td>
+      <td>Doesn't include default quotas<sup>3</sup></td>
+      <td>n/a</td>
+    </tr>
+    <tr>
+      <th rowspan="1">Security and Compliance</th>
+      <td>Model Armor</td>
+      <td>Same quota as the assistant</td>
+      <td>Same quota as the assistant</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><sup>1</sup> For information about Gemini Notebook for business usage limits,
+see the
+<a href="/gemini/enterprise/notebooklm-enterprise/docs/overview#usage-limits">Gemini Notebook for business documentation</a>.</p>
+
+<p><sup>2</sup>Subject to abuse-preventative usage limits only.</p>
+
+<p><sup>3</sup>AI developer tools don&#39;t include bundled quota in the Standard
+Emerging Market edition.</p>
+
+<h2 id="api-system-quotas" data-text="API and system quotas" tabindex="-1">API and system quotas</h2>
+
+<p>This section lists the technical infrastructure quotas and system limits for
+Discovery Engine API resources used by Gemini Enterprise. System limits
+are fixed values that cannot be changed.</p>
+
+<h3 id="allocation-quotas" data-text="Allocation quotas" tabindex="-1">Allocation quotas</h3>
+
+<p>The following table lists the allocation quotas for Discovery Engine API.
+These quotas don&#39;t reset over time. Instead, they&#39;re released when you
+release the resource.</p>
+
+<p>Google Cloud uses quotas to help maintain fairness and reduce
+spikes in resource use and availability. A quota restricts how much of a
+Google Cloud resource your Google Cloud project can use. Quotas
+apply to a range of resource types, including hardware, software, and network
+components. For example, quotas can restrict the number of API calls to a
+service, the number of load balancers used concurrently by your project, or the
+number of projects that you can create. Quotas protect the community of
+Google Cloud users by preventing the overloading of services. Quotas also
+help you to manage your own Google Cloud resources.</p>
+
+<p>The Cloud Quotas system does the following:</p>
+
+<ul>
+  <li>Monitors your consumption of Google Cloud products and services</li>
+  <li>Restricts your consumption of those resources</li>
+  <li>Provides a way to
+    <a href="/docs/quotas/help/request_increase">request changes to the quota value</a>
+    and <a href="/docs/quotas/quota-adjuster">automate quota adjustments</a></li>
+</ul>
+
+<p>In most cases, when you attempt to consume more of a resource than its quota
+allows, the system blocks access to the resource, and the task that
+you're trying to perform fails.</p>
+
+<p>Quotas generally apply at the Google Cloud project
+level. Your use of a resource in one project doesn't affect
+your available quota in another project. Within a Google Cloud project, quotas
+are shared across all applications and IP addresses. </p>
+
+
+
+<p>
+ For more information, see the
+ <a href="/docs/quotas/overview">Cloud Quotas overview</a>.
+</p>
+
+
+<table>
+  <tr>
+    <th>Quota</th>
+    <th>Value</th>
+  </tr>
+  <tr>
+    <td>Total number of data stores per project</td>
+    <td>100<sup>1</sup></td>
+  </tr>
+  <tr>
+    <td>Total number of engines per project</td>
+    <td>150<sup>2</sup></td>
+  </tr>
+  <tr>
+    <td>Regional number of data stores per project per location (Global, US, EU)</td>
+    <td>100</td>
+  </tr>
+  <tr>
+    <td>Regional number of documents per project per location (Global, US, EU)</td>
+    <td>10,000,000</td>
+  </tr>
+  <tr>
+    <td>Regional number of engines per project per location (Global, US, EU)</td>
+    <td>150</td>
+  </tr>
+</table>
+
+<p>
+<sup>1</sup> Due to a technical limitation, the maximum quota for data stores is
+    500 per project. If you need more data stores, use new projects.
+    <br>Each entity in a data store is counted as a data store instance and,
+    therefore, counts toward this quota. For example, a data store with three
+    entities counts as three data stores against your quota.</p>
+
+<p>
+<sup>2</sup> Due to a technical limitation, the maximum quota for engines is 500
+per project. If you need more engines, use new projects.
+</p>
+<aside class="note"><strong>Note:</strong><span> The number of data stores, documents, and engines across all
+locations can&#39;t exceed the total per-project quota for that
+resource. For example, if you already have 60 data stores in the <code translate="no" dir="ltr">eu</code>
+multi-region and 40 in the <code translate="no" dir="ltr">us</code> multi-region, you can&#39;t
+create another data store because the overall data store quota for the project
+is 100.</span></aside>
+<h3 id="rate-quotas" data-text="Rate quotas" tabindex="-1">Rate quotas</h3>
+
+<p>The following rate quotas apply to Discovery Engine API requests.</p>
+
+<p>
+  There are also <em>system limits</em> on Gemini Enterprise resources.
+  System limits can't be changed.
+</p>
+
+<table>
+  <tr>
+    <th>Quota</th>
+    <th>Value</th>
+  </tr>
+  <tr>
+    <td>Complete query requests per minute per project</td>
+    <td>300</td>
+  </tr>
+  <tr>
+    <td>Regional search requests per minute per project per location (Global, US, EU)</td>
+    <td>300</td>
+  </tr>
+</table>
+
+<p><span id="overages"></span></p>
+
+<h2 id="pay-as-you-go-usage-above-quota" data-text="Pay-as-you-go usage above quota" tabindex="-1">Pay-as-you-go usage above quota</h2>
+
+<p>Feature usage is restricted when you exceed the feature quotas of your
+Gemini Enterprise edition. To avoid interruptions, a Gemini Enterprise
+administrator can turn on the <strong>Pay-as-you-go usage above quota</strong> setting.
+Pay-as-you-go usage above quota (formerly referred to as overages) is available
+only if your project has at least one active, non-free-trial subscription. If
+your project is linked to a self-serve Cloud Billing account, you pay for
+usage above quota with
+<a href="/gemini/enterprise/docs/manage-prepaid-credits">prepaid credits</a>. If it&#39;s
+linked to an
+<a href="/billing/docs/concepts#billing_account_types">invoiced Cloud Billing account</a>
+or to a <a href="/billing/docs/concepts#subaccounts">billing subaccount</a> of an invoiced
+billing account, usage above quota is billed on your monthly invoice. Free-trial subscriptions
+include the base pooled quotas for their edition and aren&#39;t eligible for
+pay-as-you-go usage. AI developer tools are included in free-trial
+subscriptions, with a limited quota, only if your project is linked to an
+invoiced billing account. To verify your account
+type, see
+<a href="/billing/docs/how-to/billing-cycle#view-your-charging-cycle">Find out your Cloud Billing account type and charging cycle</a>.</p>
+<aside class="note"><strong>Note:</strong><span> Claude models are available only with pay-as-you-go usage. Ensure that
+you have turned on <strong>Pay-as-you-go usage above quota</strong> for all editions where
+you turn on Claude models for your end users.</span></aside>
+<p>Pay-as-you-go charges apply as defined in the following table for all
+license-based editions (Standard, Plus, Frontline, EDU, and Emerging Market
+editions).</p>
+
+<p>If you have a pay-as-you-go subscription, you pay for usage at the
+pay-as-you-go rates listed in the following table.</p>
+<aside class="note"><strong>Note:</strong><span> Usage that exceeds the quota for <strong>storage + data indexing</strong>
+automatically incurs pay-as-you-go charges. Because storage and data indexing
+quota is pooled per project and location across all editions, any usage
+exceeding the single shared pool for the project and location incurs
+pay-as-you-go charges. You pay storage and data indexing charges prorated by the
+duration you store the data. For example, if you store 30 GiB of excess data
+for one day in a 30-day month, you pay $5 (30 GiB / 30 days × $5 per GiB per
+month).</span></aside>
+
+
+
+
+<h3 id="pay-as-you-go-above-quota-charges" data-text="Pay-as-you-go charges for features above quota" tabindex="-1">Pay-as-you-go charges for features above quota</h3>
+
+
+
+<p>Prices are listed in US Dollars (USD). If you pay in a currency other than USD,
+the prices listed in your currency on
+<a href="https://cloud.google.com/skus/">Cloud Platform SKUs</a> apply. Charges are
+subject to a variable support fee depending on the support service. For more
+information on the support services, see
+<a href="/support/docs/overview#compare-support">Compare support services</a>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col" colspan="2"></th>
+      
+      <th scope="col">Gemini Enterprise<br>Quota units</th>
+      <th scope="col">Gemini Enterprise<br>Pay-as-you-go charges above quota</th>
+      
+    </tr>
+  </thead>
+  <tbody>
+    
+    <tr>
+      <th scope="row" colspan="2">Quotas (Pooled or Unpooled)</th>
+      <td>Pooled across users within the edition per project and location</td>
+      <td>Pooled across users within the edition per project and location</td>
+    </tr>
+    
+    <tr>
+      <th scope="row" rowspan="7">Foundational engagement layer</th>
+      <td>Storage + data indexing</td>
+      
+      <td>GiB</td>
+      
+      <td>$5 per GiB per month</td>
+    </tr>
+    <tr>
+      <td>Assistant - Gemini models</td>
+      
+      <td>Queries per day</td>
+      
+      <td><a href="https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing#cost-of-building-and-deploying-ai-models-in-agent-platform">Agent Platform prices</a></td>
+    </tr>
+    <tr>
+      <td>Assistant - Claude models</td>
+      
+      <td>n/a - only available through Pay-as-you-go above quota charges.</td>
+      
+      <td><a href="#claude-pricing">Claude pricing</a></td>
+    </tr>
+    <tr>
+      <td>No-code agent building tools - create</td>
+      
+      <td>Agents per day</td>
+      
+      <td>n/a</td>
+    </tr>
+    <tr>
+      <td>No-code agent building tools - use</td>
+      
+      <td>Based on underlying agent actions</td>
+      
+      <td><a href="https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing#cost-of-building-and-deploying-ai-models-in-agent-platform">Agent Platform prices</a></td>
+    </tr>
+    <tr>
+      <td>Video generation</td>
+      
+      <td>Video generation requests per day</td>
+      
+      <td><a href="https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing#cost-of-building-and-deploying-ai-models-in-agent-platform">Agent Platform prices</a></td>
+    </tr>
+    <tr>
+      <td>Image generation</td>
+      
+      <td>Images per day</td>
+      
+      <td><a href="https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing#cost-of-building-and-deploying-ai-models-in-agent-platform">Agent Platform prices</a></td>
+    </tr>
+    
+    <tr>
+      <th scope="row" rowspan="3">General purpose agents made by Google</th>
+      <td>Gemini Notebook for business - use</td>
+      <td>Gemini Notebook for business limits<sup>1</sup></td>
+      <td>n/a</td>
+    </tr>
+    <tr>
+      <td>Gemini Notebook for business - create &amp; publish</td>
+      <td>Gemini Notebook for business limits<sup>1</sup></td>
+      <td>n/a</td>
+    </tr>
+    <tr>
+      <td>Deep Research</td>
+      <td>Queries per day</td>
+      <td><a href="https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing#cost-of-building-and-deploying-ai-models-in-agent-platform">Agent Platform prices</a></td>
+    </tr>
+    
+    <tr>
+      <th scope="row" rowspan="2">AI developer tools<sup>2</sup></th>
+      <td>
+        Gemini models
+      </td>
+      
+      <td>Dollars per month<sup>3</sup> in credits for Antigravity, Antigravity for IDEs, and Android Studio</td>
+      
+      <td><a href="https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing#cost-of-building-and-deploying-ai-models-in-agent-platform">Agent Platform prices</a></td>
+    </tr>
+    <tr>
+      <td>
+        Claude models
+      </td>
+      
+      <td>n/a - only available through Pay-as-you-go above quota charges.</td>
+      
+      <td><a href="#claude-pricing">Claude pricing</a></td>
+    </tr>
+  </tbody>
+</table>
+
+
+<sup>1</sup> For information about Gemini Notebook for business usage
+limits, see the
+<a href="/gemini/enterprise/notebooklm-enterprise/docs/overview#usage-limits">Gemini Notebook for business documentation</a>.
+
+
+<p><sup>2</sup> AI developer tools are
+available with upgraded self-serve (online) and invoiced
+<a href="/billing/docs/concepts#billing_account_types">Cloud Billing accounts</a>, or
+with a <a href="/billing/docs/concepts#subaccounts">billing subaccount</a> of an invoiced
+billing account. Free-trial subscriptions include AI developer tools, with a
+limited quota, only if your project is linked to an invoiced billing account.
+For more information, see
+<a href="/gemini/enterprise/docs/licenses-faqs#free-trial-ai-developer-tools-quota">Do free-trial licenses include the AI developer tools quota?</a></p>
+
+
+<sup>3</sup> Although quotas are listed as a monthly per-user amount,
+Gemini Enterprise enforces them as a shared pool that resets every seven
+days, starting from when a prompt or request is first sent to an AI developer
+tool. For more information, see
+<a href="/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage#quota-reset-times">Quota reset times</a>.
+Gemini Enterprise calculates your project&#39;s weekly quota by dividing
+the monthly per-user value by four and multiplying it by your project&#39;s total
+licensed seats, including free-trial seats. Any user in your edition can draw
+from this shared weekly pool. Unused quota doesn&#39;t roll over to the next week.
+
+
+
+
+<h3 id="claude-pricing" data-text="Claude pricing" tabindex="-1">Claude pricing</h3>
+
+<p>Claude models are available on the Gemini Enterprise app only with
+pay-as-you-go usage. Ensure that you have turned on
+<strong>Pay-as-you-go usage above quota</strong> for all editions where you want to enable
+Claude models.</p>
+
+<p>Pay-as-you-go charges for Claude models apply as defined in the following table:
+
+<aside class="note"><strong>Note:</strong><span> Claude model pricing and discounts in the Gemini Enterprise app are
+distinct from pricing procured through Google Cloud Marketplace.</span></aside>
+<div>
+  <devsite-selector>
+    <section>
+      <h3 id="global_1" data-text="Global" tabindex="-1">Global</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Type</th>
+            <th>Model price (/1M tokens)<br>=&lt; 200K input tokens</th>
+            <th>Model price (/1M tokens)<br>&gt; 200K input tokens</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" rowspan="5">Claude Opus 5.5</th>
+            <td>Input</td>
+            <td>$4.00</td>
+            <td>$4.00</td>
+          </tr>
+          <tr>
+            <td>Output</td>
+            <td>$20.00</td>
+            <td>$20.00</td>
+          </tr>
+          <tr>
+            <td>5m Cache Write</td>
+            <td>$5.00</td>
+            <td>$5.00</td>
+          </tr>
+          <tr>
+            <td>1h Cache Write</td>
+            <td>$8.00</td>
+            <td>$8.00</td>
+          </tr>
+          <tr>
+            <td>Cache Hit</td>
+            <td>$0.20</td>
+            <td>$0.20</td>
+          </tr>
+          <tr>
+            <th scope="row" rowspan="5">Claude Sonnet 5.5</th>
+            <td>Input</td>
+            <td>$2.00</td>
+            <td>$2.00</td>
+          </tr>
+          <tr>
+            <td>Output</td>
+            <td>$10.00</td>
+            <td>$10.00</td>
+          </tr>
+          <tr>
+            <td>5m Cache Write</td>
+            <td>$2.50</td>
+            <td>$2.50</td>
+          </tr>
+          <tr>
+            <td>1h Cache Write</td>
+            <td>$4.00</td>
+            <td>$4.00</td>
+          </tr>
+          <tr>
+            <td>Cache Hit</td>
+            <td>$0.20</td>
+            <td>$0.20</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h3 id="us-multi-region-us_1" data-text="US Multi-Region (US)" tabindex="-1">US Multi-Region (US)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Type</th>
+            <th>Model price (/1M tokens)<br>=&lt; 200K input tokens</th>
+            <th>Model price (/1M tokens)<br>&gt; 200K input tokens</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" rowspan="5">Claude Opus 5.5</th>
+            <td>Input</td>
+            <td>$4.40</td>
+            <td>$4.40</td>
+          </tr>
+          <tr>
+            <td>Output</td>
+            <td>$22.00</td>
+            <td>$22.00</td>
+          </tr>
+          <tr>
+            <td>5m Cache Write</td>
+            <td>$5.50</td>
+            <td>$5.50</td>
+          </tr>
+          <tr>
+            <td>1h Cache Write</td>
+            <td>$8.80</td>
+            <td>$8.80</td>
+          </tr>
+          <tr>
+            <td>Cache Hit</td>
+            <td>$0.22</td>
+            <td>$0.22</td>
+          </tr>
+          <tr>
+            <th scope="row" rowspan="5">Claude Sonnet 5.5</th>
+            <td>Input</td>
+            <td>$2.20</td>
+            <td>$2.20</td>
+          </tr>
+          <tr>
+            <td>Output</td>
+            <td>$11.00</td>
+            <td>$11.00</td>
+          </tr>
+          <tr>
+            <td>5m Cache Write</td>
+            <td>$2.75</td>
+            <td>$2.75</td>
+          </tr>
+          <tr>
+            <td>1h Cache Write</td>
+            <td>$4.40</td>
+            <td>$4.40</td>
+          </tr>
+          <tr>
+            <td>Cache Hit</td>
+            <td>$0.22</td>
+            <td>$0.22</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h3 id="eu-multi-region-eu_1" data-text="EU Multi-Region (EU)" tabindex="-1">EU Multi-Region (EU)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Type</th>
+            <th>Model price (/1M tokens)<br>=&lt; 200K input tokens</th>
+            <th>Model price (/1M tokens)<br>&gt; 200K input tokens</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" rowspan="5">Claude Opus 5.5</th>
+            <td>Input</td>
+            <td>$4.40</td>
+            <td>$4.40</td>
+          </tr>
+          <tr>
+            <td>Output</td>
+            <td>$22.00</td>
+            <td>$22.00</td>
+          </tr>
+          <tr>
+            <td>5m Cache Write</td>
+            <td>$5.50</td>
+            <td>$5.50</td>
+          </tr>
+          <tr>
+            <td>1h Cache Write</td>
+            <td>$8.80</td>
+            <td>$8.80</td>
+          </tr>
+          <tr>
+            <td>Cache Hit</td>
+            <td>$0.22</td>
+            <td>$0.22</td>
+          </tr>
+          <tr>
+            <th scope="row" rowspan="5">Claude Sonnet 5.5</th>
+            <td>Input</td>
+            <td>$2.20</td>
+            <td>$2.20</td>
+          </tr>
+          <tr>
+            <td>Output</td>
+            <td>$11.00</td>
+            <td>$11.00</td>
+          </tr>
+          <tr>
+            <td>5m Cache Write</td>
+            <td>$2.75</td>
+            <td>$2.75</td>
+          </tr>
+          <tr>
+            <td>1h Cache Write</td>
+            <td>$4.40</td>
+            <td>$4.40</td>
+          </tr>
+          <tr>
+            <td>Cache Hit</td>
+            <td>$0.22</td>
+            <td>$0.22</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </devsite-selector>
+</div>
+  
+
+  
+    <devsite-hats-survey class="nocontent" data-nosnippet
+      hats-id="mwETRvWii0eU5NUYprb0Y9z5GVbc"
+      listnr-id="83405"></devsite-hats-survey>
+  
+
+  
+</div>
+
+  
+    
+    
+      
+    <devsite-thumb-rating position="footer">
+    </devsite-thumb-rating>
+  
+       
+         <devsite-feedback
+  position="footer"
+  project-name="Gemini Enterprise"
+  product-id="5041938"
+  bucket="Documentation"
+  context=""
+  version="t-devsite-webserver-20261112-r00-rc00.481796205399988031"
+  data-label="Send Feedback Button"
+  track-type="feedback"
+  track-name="sendFeedbackLink"
+  track-metadata-position="footer"
+  class="nocontent"
+  data-nosnippet
+  
+  
+  
+    
+      project-icon="https://docs.cloud.google.com/static/gemini/enterprise/docs/images/gemini-spark-blue-192px.svg"
+    
+  
+  
+  
+  >
+
+  <button>
+  
+    
+    Send feedback
+  
+  </button>
+</devsite-feedback>
+       
+    
+    
+  
+
+  <div class="devsite-floating-action-buttons"></div></article>
+
+
+<devsite-content-footer class="nocontent" data-nosnippet>
+  <p>Except as otherwise noted, the content of this page is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 License</a>, and code samples are licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 License</a>. For details, see the <a href="https://developers.google.com/site-policies">Google Developers Site Policies</a>. Java is a registered trademark of Oracle and/or its affiliates.</p>
+  <p>Last updated 2026-12-01 UTC.</p>
+</devsite-content-footer>
+
+
+<devsite-notification
+>
+</devsite-notification>
+
+
+  
+<div class="devsite-content-data">
+  
+    
+    
+    <template class="devsite-thumb-rating-feedback">
+      <devsite-feedback
+  position="thumb-rating"
+  project-name="Gemini Enterprise"
+  product-id="5041938"
+  bucket="Documentation"
+  context=""
+  version="t-devsite-webserver-20261112-r00-rc00.481796205399988031"
+  data-label="Send Feedback Button"
+  track-type="feedback"
+  track-name="sendFeedbackLink"
+  track-metadata-position="thumb-rating"
+  class="nocontent"
+  data-nosnippet
+  
+  
+  
+    
+      project-icon="https://docs.cloud.google.com/static/gemini/enterprise/docs/images/gemini-spark-blue-192px.svg"
+    
+  
+  
+  
+  >
+
+  <button>
+  
+    Need to tell us more?
+  
+  </button>
+</devsite-feedback>
+    </template>
+  
+  
+    <template class="devsite-content-data-template">
+      [[["Easy to understand","easyToUnderstand","thumb-up"],["Solved my problem","solvedMyProblem","thumb-up"],["Other","otherUp","thumb-up"]],[["Hard to understand","hardToUnderstand","thumb-down"],["Incorrect information or sample code","incorrectInformationOrSampleCode","thumb-down"],["Missing the information/samples I need","missingTheInformationSamplesINeed","thumb-down"],["Other","otherDown","thumb-down"]],["Last updated 2026-12-01 UTC."],[],[]]
+    </template>
+  
+</div>
+            
+          </devsite-content>
+        </main>
+        <devsite-footer-promos class="devsite-footer">
+          
+            
+          
+        </devsite-footer-promos>
+        <devsite-footer-linkboxes class="devsite-footer">
+          
+            
+<nav class="devsite-footer-linkboxes nocontent"
+     aria-label="Footer links"
+     data-nosnippet>
+  
+  <ul class="devsite-footer-linkboxes-list">
+    
+    <li class="devsite-footer-linkbox ">
+    <h3 class="devsite-footer-linkbox-heading no-link">Products and pricing</h3>
+      <ul class="devsite-footer-linkbox-list">
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="//cloud.google.com/products/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 1)"
+            track-name="see all products"track-metadata-position="footer"track-type="footer link"track-metadata-module="footer"track-metadata-eventDetail="cloud.google.com/products/"track-metadata-child_headline="products and pricing">
+            
+          
+            See all products
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="//cloud.google.com/pricing/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 2)"
+            track-metadata-position="footer"track-type="footer link"track-metadata-child_headline="products and pricing"track-metadata-module="footer"track-name="google cloud pricing"track-metadata-eventDetail="cloud.google.com/pricing/">
+            
+          
+            Google Cloud pricing
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="//cloud.google.com/marketplace/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 3)"
+            track-metadata-position="footer"track-name="google cloud marketplace"track-metadata-child_headline="resources"track-metadata-module="footer"track-type="footer link"track-metadata-eventDetail="cloud.google.com/marketplace/">
+            
+          
+            Google Cloud Marketplace
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="//cloud.google.com/contact/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 4)"
+            track-name="contact sales"track-metadata-eventDetail="cloud.google.com/contact/"track-metadata-child_headline="engage"track-type="footer link"track-metadata-position="footer"track-metadata-module="footer">
+            
+              
+              
+            
+          
+            Contact sales
+          
+          </a>
+          
+          
+        </li>
+        
+      </ul>
+    </li>
+    
+    <li class="devsite-footer-linkbox ">
+    <h3 class="devsite-footer-linkbox-heading no-link">Support</h3>
+      <ul class="devsite-footer-linkbox-list">
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="//discuss.google.dev/c/google-cloud/14/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 1)"
+            rel="noopener"track-name="google cloud community"target="_blank"track-metadata-eventDetail="www.googlecloudcommunity.com"track-type="footer link"track-metadata-position="footer"track-metadata-module="footer"track-metadata-child_headline="engage">
+            
+          
+            Community forums
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="//cloud.google.com/support-hub/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 2)"
+            track-metadata-position="footer"track-metadata-eventDetail="cloud.google.com/support-hub/"track-name="support"track-metadata-child_headline="resources"track-type="footer link"track-metadata-module="footer">
+            
+          
+            Support
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="//docs.cloud.google.com/release-notes"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 3)"
+            track-metadata-module="footer"track-metadata-eventDetail="cloud.google.com/release-notes/"track-name="release notes"track-metadata-position="footer"track-type="footer link"track-metadata-child_headline="resources">
+            
+          
+            Release Notes
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="//status.cloud.google.com"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 4)"
+            track-metadata-module="footer"target="_blank"track-metadata-eventDetail="status.cloud.google.com"track-metadata-position="footer"track-type="footer link"track-metadata-child_headline="resources"track-name="system status">
+            
+              
+              
+            
+          
+            System status
+          
+          </a>
+          
+          
+        </li>
+        
+      </ul>
+    </li>
+    
+    <li class="devsite-footer-linkbox ">
+    <h3 class="devsite-footer-linkbox-heading no-link">Resources</h3>
+      <ul class="devsite-footer-linkbox-list">
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="//github.com/googlecloudPlatform/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 1)"
+            track-metadata-position="footer"track-metadata-module="footer"track-metadata-child_headline="resources"track-name="github"track-metadata-eventDetail="github.com/googlecloudPlatform/"track-type="footer link">
+            
+          
+            GitHub
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="/docs/get-started/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 2)"
+            track-name="google cloud quickstarts"track-type="footer link"track-metadata-module="footer"track-metadata-child_headline="resources"track-metadata-eventDetail="cloud.google.com/docs/get-started/"track-metadata-position="footer">
+            
+          
+            Getting Started with Google Cloud
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="/docs/samples"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 3)"
+            track-name="code samples"track-metadata-child_headline="resources"track-metadata-eventDetail="cloud.google.com/docs/samples"track-type="footer link"track-metadata-position="footer"track-metadata-module="footer">
+            
+          
+            Code samples
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="/architecture/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 4)"
+            track-type="footer link"track-metadata-child_headline="resources"track-metadata-position="footer"track-name="cloud architecture center"track-metadata-eventDetail="cloud.google.com/architecture/"track-metadata-module="footer">
+            
+          
+            Cloud Architecture Center
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="//cloud.google.com/learn/training/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 5)"
+            track-metadata-eventDetail="cloud.google.com/learn/training/"track-name="training"track-metadata-module="footer"track-type="footer link"track-metadata-child_headline="resources"track-metadata-position="footer">
+            
+          
+            Training and Certification
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="//me.developers.google.com/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 6)"
+            track-type="footer link"track-metadata-eventDetail="me.developers.google.com/"track-name="builders hub"track-metadata-position="footer"track-metadata-child_headline="resources"track-metadata-module="footer">
+            
+              
+              
+            
+          
+            Builders Hub
+          
+          </a>
+          
+          
+        </li>
+        
+      </ul>
+    </li>
+    
+    <li class="devsite-footer-linkbox ">
+    <h3 class="devsite-footer-linkbox-heading no-link">Engage</h3>
+      <ul class="devsite-footer-linkbox-list">
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="//cloud.google.com/blog/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 1)"
+            track-name="blog"track-type="footer link"track-metadata-module="footer"track-metadata-child_headline="engage"track-metadata-eventDetail="cloud.google.com/blog/"track-metadata-position="footer">
+            
+          
+            Blog
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="//cloud.google.com/events/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 2)"
+            track-metadata-module="footer"track-metadata-child_headline="engage"track-metadata-position="footer"track-metadata-eventDetail="cloud.google.com/events/"track-name="events"track-type="footer link">
+            
+          
+            Events
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="//x.com/googlecloud"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 3)"
+            track-metadata-position="footer"track-metadata-module="footer"target="_blank"rel="noopener"track-type="footer link"track-metadata-eventDetail="x.com/googlecloud"track-metadata-child_headline="engage"track-name="follow on x">
+            
+          
+            X (Twitter)
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="//www.youtube.com/googlecloud"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 4)"
+            track-name="google cloud on youtube"target="_blank"track-type="footer link"track-metadata-eventDetail="www.youtube.com/googlecloud"track-metadata-child_headline="engage"track-metadata-module="footer"track-metadata-position="footer"rel="noopener">
+            
+          
+            Google Cloud on YouTube
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="//www.youtube.com/googlecloudplatform"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 5)"
+            rel="noopener"track-metadata-eventDetail="www.youtube.com/googlecloudplatform"track-type="footer link"track-metadata-child_headline="engage"track-name="google cloud tech on youtube"track-metadata-module="footer"target="_blank"track-metadata-position="footer">
+            
+              
+              
+            
+          
+            Google Cloud Tech on YouTube
+          
+          </a>
+          
+          
+        </li>
+        
+      </ul>
+    </li>
+    
+  </ul>
+  
+</nav>
+          
+        </devsite-footer-linkboxes>
+        <devsite-footer-utility class="devsite-footer">
+          
+            
+
+<div class="devsite-footer-utility nocontent" data-nosnippet>
+  
+  
+  <nav class="devsite-footer-sites" aria-label="Other Google Developers websites">
+    <a href="https://developers.google.com/"
+       class="devsite-footer-sites-logo-link gc-analytics-event"
+       data-category="Site-Wide Custom Events"
+       data-label="Footer Google Developers Link">
+      <picture>
+        
+        <source srcset="https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/clouddocs/images/lockup-google-for-developers-dark-theme.svg"
+                media="(prefers-color-scheme: none)"
+                class="devsite-dark-theme">
+        
+        <img class="devsite-footer-sites-logo"
+             src="https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/clouddocs/images/lockup-google-for-developers.svg"
+             loading="lazy"
+             alt="Google Developers">
+      </picture>
+    </a>
+    <ul class="devsite-footer-sites-list">
+      
+      <li class="devsite-footer-sites-item">
+        <a href="https://developer.android.com/"
+           class="devsite-footer-sites-link
+                  gc-analytics-event"
+           data-category="Site-Wide Custom Events"
+         
+         
+           data-label="Footer Android Developers Link"
+         >
+          Android
+        </a>
+      </li>
+      
+      <li class="devsite-footer-sites-item">
+        <a href="https://developer.chrome.com/"
+           class="devsite-footer-sites-link
+                  gc-analytics-event"
+           data-category="Site-Wide Custom Events"
+         
+         
+           data-label="Footer Chrome Link"
+         >
+          Chrome
+        </a>
+      </li>
+      
+      <li class="devsite-footer-sites-item">
+        <a href="https://firebase.google.com/"
+           class="devsite-footer-sites-link
+                  gc-analytics-event"
+           data-category="Site-Wide Custom Events"
+         
+         
+           data-label="Footer Firebase Link"
+         >
+          Firebase
+        </a>
+      </li>
+      
+      <li class="devsite-footer-sites-item">
+        <a href="https://ai.google.com/"
+           class="devsite-footer-sites-link
+                  gc-analytics-event"
+           data-category="Site-Wide Custom Events"
+         
+         
+           data-label="Footer Google AI Link"
+         >
+          Google AI
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  
+  <nav class="devsite-footer-utility-links" aria-label="Utility links">
+    
+    <ul class="devsite-footer-utility-list">
+      
+      <li class="devsite-footer-utility-item
+                 ">
+        
+        
+        <a class="devsite-footer-utility-link gc-analytics-event"
+           href="//about.google/"
+           data-category="Site-Wide Custom Events"
+           data-label="Footer About Google link"
+         
+           track-name="about google"
+         
+           track-metadata-module="utility footer"
+         
+           track-metadata-position="footer"
+         
+           track-type="footer link"
+         
+           track-metadata-eventDetail="//about.google/"
+         
+           target="_blank"
+         >
+          About Google
+        </a>
+        
+      </li>
+      
+      <li class="devsite-footer-utility-item
+                 devsite-footer-privacy-link">
+        
+        
+        <a class="devsite-footer-utility-link gc-analytics-event"
+           href="//policies.google.com/privacy"
+           data-category="Site-Wide Custom Events"
+           data-label="Footer Privacy link"
+         
+           track-metadata-eventDetail="//policies.google.com/privacy"
+         
+           target="_blank"
+         
+           track-type="footer link"
+         
+           track-metadata-module="utility footer"
+         
+           track-name="privacy"
+         
+           track-metadata-position="footer"
+         >
+          Privacy
+        </a>
+        
+      </li>
+      
+      <li class="devsite-footer-utility-item
+                 ">
+        
+        
+        <a class="devsite-footer-utility-link gc-analytics-event"
+           href="//policies.google.com/terms?hl=en"
+           data-category="Site-Wide Custom Events"
+           data-label="Footer Site terms link"
+         
+           target="_blank"
+         
+           track-name="site terms"
+         
+           track-metadata-position="footer"
+         
+           track-metadata-eventDetail="//www.google.com/intl/en/policies/terms/regional.html"
+         
+           track-type="footer link"
+         
+           track-metadata-module="utility footer"
+         >
+          Site terms
+        </a>
+        
+      </li>
+      
+      <li class="devsite-footer-utility-item
+                 ">
+        
+        
+        <a class="devsite-footer-utility-link gc-analytics-event"
+           href="//cloud.google.com/product-terms"
+           data-category="Site-Wide Custom Events"
+           data-label="Footer Google Cloud terms link"
+         
+           track-metadata-position="footer"
+         
+           track-name="google cloud terms"
+         
+           track-metadata-eventDetail="//cloud.google.com/product-terms"
+         
+           track-metadata-module="utility footer"
+         
+           track-type="footer link"
+         >
+          Google Cloud terms
+        </a>
+        
+      </li>
+      
+      <li class="devsite-footer-utility-item
+                 glue-cookie-notification-bar-control">
+        
+        
+        <a class="devsite-footer-utility-link gc-analytics-event"
+           href="#"
+           data-category="Site-Wide Custom Events"
+           data-label="Footer Manage cookies link"
+         
+           track-metadata-position="footer"
+         
+           track-metadata-module="utility footer"
+         
+           track-type="footer link"
+         
+           aria-hidden="true"
+         
+           track-name="Manage cookies"
+         
+           track-metadata-eventDetail="#"
+         >
+          Manage cookies
+        </a>
+        
+      </li>
+      
+      <li class="devsite-footer-utility-item
+                 devsite-footer-carbon-button">
+        
+        
+        <a class="devsite-footer-utility-link gc-analytics-event"
+           href="//cloud.google.com/sustainability"
+           data-category="Site-Wide Custom Events"
+           data-label="Footer Our third decade of climate action: join us link"
+         
+           track-metadata-eventDetail="/sustainability/"
+         
+           track-type="footer link"
+         
+           track-metadata-module="utility footer"
+         
+           track-metadata-position="footer"
+         
+           track-name="Our third decade of climate action: join us"
+         >
+          Our third decade of climate action: join us
+        </a>
+        
+      </li>
+      
+      <li class="devsite-footer-utility-item
+                 devsite-footer-utility-button">
+        
+        <span class="devsite-footer-utility-description">Sign up for the Google Cloud newsletter</span>
+        
+        
+        <a class="devsite-footer-utility-link gc-analytics-event"
+           href="//cloud.google.com/newsletter/"
+           data-category="Site-Wide Custom Events"
+           data-label="Footer Subscribe link"
+         
+           track-metadata-eventDetail="/newsletter/"
+         
+           track-metadata-module="utility footer"
+         
+           track-metadata-position="footer"
+         
+           track-name="subscribe"
+         
+           track-type="footer link"
+         >
+          Subscribe
+        </a>
+        
+      </li>
+      
+    </ul>
+    
+    
+<devsite-language-selector>
+  <ul role="presentation">
+    
+    
+    <li role="presentation">
+      <a role="menuitem" lang="en"
+        >English</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="de"
+        >Deutsch</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="es_419"
+        >Español – América Latina</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="fr"
+        >Français</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="id"
+        >Indonesia</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="it"
+        >Italiano</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="pt_br"
+        >Português – Brasil</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="he"
+        >עברית</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="zh_cn"
+        >中文 – 简体</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="zh_tw"
+        >中文 – 繁體</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="ja"
+        >日本語</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="ko"
+        >한국어</a>
+    </li>
+    
+  </ul>
+</devsite-language-selector>
+
+  </nav>
+</div>
+          
+        </devsite-footer-utility>
+        <devsite-panel>
+          
+        </devsite-panel>
+        
+      </section>
+      </section>
+    <devsite-sitemask></devsite-sitemask>
+    <devsite-snackbar></devsite-snackbar>
+    <devsite-tooltip ></devsite-tooltip>
+    <devsite-heading-link></devsite-heading-link>
+    <devsite-analytics>
+      
+        <script type="application/json" analytics>[]</script>
+<script type="application/json" tag-management>{&#34;at&#34;: &#34;True&#34;, &#34;ga4&#34;: [], &#34;ga4p&#34;: [], &#34;gtm&#34;: [{&#34;id&#34;: &#34;GTM-5CVQBG&#34;, &#34;purpose&#34;: 1}], &#34;parameters&#34;: {&#34;internalUser&#34;: &#34;False&#34;, &#34;language&#34;: {&#34;machineTranslated&#34;: &#34;False&#34;, &#34;requested&#34;: &#34;en&#34;, &#34;served&#34;: &#34;en&#34;}, &#34;pageType&#34;: &#34;article&#34;, &#34;projectName&#34;: &#34;Gemini Enterprise&#34;, &#34;signedIn&#34;: &#34;False&#34;, &#34;tenant&#34;: &#34;clouddocs&#34;, &#34;recommendations&#34;: {&#34;sourcePage&#34;: &#34;&#34;, &#34;sourceType&#34;: 0, &#34;sourceRank&#34;: 0, &#34;sourceIdenticalDescriptions&#34;: 0, &#34;sourceTitleWords&#34;: 0, &#34;sourceDescriptionWords&#34;: 0, &#34;experiment&#34;: &#34;&#34;}, &#34;experiment&#34;: {&#34;ids&#34;: &#34;&#34;}}}</script>
+      
+    </devsite-analytics>
+    
+      <devsite-badger></devsite-badger>
+    
+    
+    
+    
+    
+<script nonce="JE87vD5IAQvLS15sWPLQxv+lC1YPLi">
+  
+  (function(d,e,v,s,i,t,E){d['GoogleDevelopersObject']=i;
+    t=e.createElement(v);t.async=1;t.src=s;E=e.getElementsByTagName(v)[0];
+    E.parentNode.insertBefore(t,E);})(window, document, 'script',
+    'https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/clouddocs/js/app_loader.js', '[39,"en",null,"/js/devsite_app_module.js","https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217","https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/clouddocs","https://clouddocs-dot-devsite-v2-prod.appspot.com",null,null,["/_pwa/clouddocs/manifest.json","https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/images/video-placeholder.svg","https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/clouddocs/images/favicons/onecloud/favicon.ico","https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/clouddocs/images/lockup_full_color.svg","https://fonts.googleapis.com/css?family=Google+Sans:400,500|Roboto:400,400italic,500,500italic,700,700italic|Roboto+Mono:400,500,700&display=swap"],1,null,[1,6,8,12,14,17,21,25,50,52,63,70,75,76,80,87,91,92,93,97,98,100,101,102,103,104,105,107,108,109,110,112,113,116,117,118,120,122,124,125,126,127,129,130,131,132,133,134,135,136,138,140,141,147,148,149,151,152,156,157,158,159,161,163,164,168,169,170,179,180,182,183,186,191,193,196],"AIzaSyAP-jjEJBzmIyKR4F-3XITp8yM9T1gEEI8","AIzaSyB6xiKGDR5O3Ak2okS4rLkauxGUG7XP0hg","docs.cloud.google.com","AIzaSyAQk0fBONSGUqCNznf6Krs82Ap1-NV6J4o","AIzaSyCCxcqdrZ_7QMeLCRY20bh_SXdAYqy70KY",null,null,null,["Concierge__enable_remove_info_panel_tags","MiscFeatureFlags__enable_view_transitions","Profiles__enable_awarding_url","MiscFeatureFlags__remove_cross_domain_tracking_params","DevPro__enable_g1_ineligible_redirect","Profiles__enable_user_type","Profiles__enable_public_developer_profiles","OnSwitch__enable","Profiles__enable_recognition_badges","DevPro__enable_embed_profile_creation","CloudShell__cloud_code_overflow_menu","DevPro__enable_google_payments_buyflow","MiscFeatureFlags__gdp_dashboard_reskin_enabled","Profiles__enable_completequiz_endpoint","BookNav__enable_tenant_cache_key","DevPro__enable_firebase_workspaces_card","Profiles__enable_profile_collections","MiscFeatureFlags__enable_explicit_template_dependencies","Search__enable_page_map","Cloud__enable_cloudx_experiment_ids","MiscFeatureFlags__enable_variable_operator","DevPro__enable_vertex_credit_card","DevPro__enable_code_assist","MiscFeatureFlags__developers_footer_dark_image","Profiles__enable_callout_notifications","MiscFeatureFlags__enable_project_variables","Cloud__enable_cloud_dlp_service","MiscFeatureFlags__enable_appearance_cookies","SignIn__enable_l1_signup_flow","Search__enable_ai_eligibility_checks","ProgramGroups__enable_auto_enroll","Concierge__enable_actions_menu","MiscFeatureFlags__enable_markdown_accept_header","DevPro__enable_developer_subscriptions","DevPro__enable_devsite_captcha","DevPro__enable_enterprise","MiscFeatureFlags__fix_lower_breadcrumbs","Cloud__enable_legacy_calculator_redirect","Profiles__enable_developer_profile_benefits_ui_redesign","Profiles__enable_playlist_community_acl","CloudShell__cloud_shell_button","EngEduTelemetry__enable_engedu_telemetry","Analytics__enable_clearcut_logging","Concierge__enable_pushui","Profiles__enable_developer_profile_pages_as_content","Cloud__fast_free_trial","Profiles__enable_purchase_prompts","Profiles__enable_page_saving","TpcFeatures__enable_unmirrored_page_left_nav","DevPro__enable_devpro_offers","Profiles__enable_complete_playlist_endpoint","DevPro__enable_free_benefits","Profiles__enable_dashboard_curated_recommendations","Cloud__enable_cloud_shell_fte_user_flow","DevPro__enable_g1_integration","Profiles__enable_stripe_subscription_management","Cloud__cache_serialized_dynamic_content","Profiles__enable_auto_apply_credits","Profiles__enable_targeted_hero","MiscFeatureFlags__enable_dark_theme","Cloud__enable_cloud_shell","Profiles__enable_completecodelab_endpoint","Concierge__enable_devsite_llm_tools","TpcFeatures__proxy_prod_host","Home__enable_chatbot","Analytics__enable_devpro_interaction_logging","MiscFeatureFlags__enable_firebase_utm","AIStudioInteractionsToggle__interactions_are_default","MiscFeatureFlags__enable_variable_operator_index_yaml","DevPro__enable_google_one_card","MiscFeatureFlags__enable_markdown_noindex_and_link_tags","MiscFeatureFlags__enable_framebox_badge_methods","Search__enable_ai_search_summaries_for_all","DevPro__enable_cloud_innovators_plus","DevPro__remove_eu_tax_intake_form","Experiments__reqs_query_experiments","Profiles__enable_developer_profiles_callout","Cloud__enable_free_trial_server_call","MiscFeatureFlags__enable_md_servepath_rendering","DevPro__enable_nvidia_credits_card","Profiles__require_profile_eligibility_for_signin","Search__enable_dynamic_content_confidential_banner","Profiles__enable_join_program_group_endpoint","MiscFeatureFlags__developers_footer_image","DevPro__enable_credits_banner","Search__enable_suggestions_from_borg"],null,null,"AIzaSyBLEMok-5suZ67qRPzx0qUtbnLmyT_kCVE","https://developerscontentserving-pa.clients6.google.com","AIzaSyCM4QpTRSqP5qI4Dvjt4OAScIN8sOUlO-k","https://developerscontentsearch-pa.clients6.google.com",1,4,1,"https://developerprofiles-pa.clients6.google.com",[39,"clouddocs","Google Cloud Documentation","docs.cloud.google.com",null,"clouddocs-dot-devsite-v2-prod.appspot.com",null,null,[1,1,null,null,null,null,null,null,null,null,null,[1],null,null,null,null,null,1,[1],[null,null,null,[1,20],"/terms/recommendations"],[1],null,[1],[1,null,1],null,[1]],null,[54,null,null,null,null,null,"/images/lockup_full_color.svg","/images/favicons/onecloud/apple-icon.png",null,null,null,1,1,1,1,null,[],null,null,[[],[],[],[],[],[],[],[]],null,1,null,null,null,"/images/lockup_dark_theme.svg",[]],[],null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,[54,null,null,null,null,null,"/images/lockup_full_color.svg","/images/favicons/onecloud/apple-icon.png",null,null,null,1,1,1,1,null,[],null,null,[[],[],[],[],[],[],[],[]],null,1,null,null,null,"/images/lockup_dark_theme.svg",[]],null,null,null,null,null,[6,1,14,15,22,23,29,37],null,[[null,null,null,null,null,null,[1,[["docType","Choose a content type",[["ApiReference",null,null,null,null,null,null,null,null,"API reference"],["Sample",null,null,null,null,null,null,null,null,"Code sample"],["ReferenceArchitecture",null,null,null,null,null,null,null,null,"Reference architecture"],["Tutorial",null,null,null,null,null,null,null,null,"Tutorial"]]],["category","Choose a topic",[["AiAndMachineLearning",null,null,null,null,null,null,null,null,"Artificial intelligence and machine learning (AI/ML)"],["ApplicationDevelopment",null,null,null,null,null,null,null,null,"Application development"],["BigDataAndAnalytics",null,null,null,null,null,null,null,null,"Big data and analytics"],["Compute",null,null,null,null,null,null,null,null,"Compute"],["Containers",null,null,null,null,null,null,null,null,"Containers"],["Databases",null,null,null,null,null,null,null,null,"Databases"],["HybridCloud",null,null,null,null,null,null,null,null,"Hybrid and multicloud"],["LoggingAndMonitoring",null,null,null,null,null,null,null,null,"Logging and monitoring"],["Migrations",null,null,null,null,null,null,null,null,"Migrations"],["Networking",null,null,null,null,null,null,null,null,"Networking"],["SecurityAndCompliance",null,null,null,null,null,null,null,null,"Security and compliance"],["Serverless",null,null,null,null,null,null,null,null,"Serverless"],["Storage",null,null,null,null,null,null,null,null,"Storage"]]]]]],[1],null,1],[[null,null,null,null,null,["GTM-5CVQBG"],null,null,null,null,null,[["GTM-5CVQBG",2]],1],null,null,null,null,null,1],"mwETRvWii0eU5NUYprb0Y9z5GVbc",4,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,["cloud.google.com",["docs.cloud.google.com","cloud.google.com","console.cloud.google.com/freetrial"]]],1,"pk_live_5170syrHvgGVmSx9sBrnWtA5luvk9BwnVcvIi7HizpwauFG96WedXsuXh790rtij9AmGllqPtMLfhe2RSwD6Pn38V00uBCydV4m",1,null,"https://developerscontentinsights-pa.clients6.google.com","AIzaSyCg-ZUslalsEbXMfIo9ZP8qufZgo3LSBDU","AIzaSyDxT0vkxnY_KeINtA4LSePJO-4MAZPMRsE","https://developers.clients6.google.com",null,null,"AIzaSyBQom12tzI-rybN7Sf-KfeL4nwm-Rf7PmI\n",null,null,"https://developers.googleapis.com"]')
+  
+</script>
+
+    <devsite-a11y-announce></devsite-a11y-announce>
+  </body>
+</html>

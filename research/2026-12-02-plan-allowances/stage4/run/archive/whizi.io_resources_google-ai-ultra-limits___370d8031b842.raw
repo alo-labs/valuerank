@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <script>(function(){try{var l=window.location,p=l.pathname,a=new URLSearchParams(l.search).get('auth');if(p==='/'&&(a==='register'||a==='login'))p='/'+a;var r=[[/^\/pricing\/?$/,["/assets/Pricing-CeOQAsTs.js","/assets/structuredData--XaFeAeW.js","/assets/checkout-3gjFsdJm.js","/assets/client-lH7IuqiU.js","/assets/useServerFeature-C2W_OXo7.js","/assets/serverFeatures-CWtBrixS.js","/assets/trialAllowance-6a1v4fKV.js","/assets/TrialAllowanceHint-Bmh7nKwY.js","/assets/PublicMarketingApp-CIXx67gr.js","/assets/AppErrorBoundary-Dt1LahhD.js","/assets/useTheme-BmO05hkH.js","/assets/chunk-6KYCQHYJ-B1gdJZDW.js"],[]]];for(var i=0;i<r.length;i++){if(!r[i][0].test(p))continue;var add=function(rel,href,as){var k=document.createElement('link');k.rel=rel;k.href=href;k.crossOrigin='';if(as)k.as=as;document.head.appendChild(k)};r[i][1].forEach(function(h){add('modulepreload',h)});r[i][2].forEach(function(h){add('preload',h,'style')});break}}catch(e){}})();</script>
+  <!-- Security policies that require HTTP headers are configured in public/_headers. -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+
+  <script>
+    (function () {
+      var pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+      var appRoutes = /^\/(?:chat|settings|success|upgrade-limit|login|register|reset-password|sso-callback)(?:\/.*)?$/;
+      var isAppRoute = appRoutes.test(pathname);
+      document.documentElement.classList.add(isAppRoute ? 'whizi-shell-app' : 'whizi-shell-marketing');
+      // The app shell painted #0b1220 before React for everyone, so a
+      // light-theme refresh of /chat flashed dark. Match the stored theme the
+      // way App's RouteFallback does.
+      try {
+        if (isAppRoute && localStorage.getItem('theme') !== 'dark') {
+          document.documentElement.classList.add('whizi-shell-light');
+        }
+      } catch (themeError) {
+        // Storage blocked: keep the dark shell.
+      }
+
+      // One light/dark choice for the whole site ("theme" in localStorage).
+      // Back and Forward restore a page from the browser's cache exactly as it
+      // was, so a page left in dark mode came back dark after the visitor
+      // switched to light somewhere else. Reload it when the choice changed
+      // while it was away. This script ships in every page, the static
+      // articles included, because they are built from this file.
+      var storedTheme = function () {
+        try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return null; }
+      };
+      var themeWhenHidden = null;
+      window.addEventListener('pagehide', function () { themeWhenHidden = storedTheme(); });
+      window.addEventListener('pageshow', function (event) {
+        if (event.persisted && themeWhenHidden !== null && storedTheme() !== themeWhenHidden) {
+          window.location.reload();
+        }
+      });
+
+      // App routes sign in before anything else can load, so start on Clerk
+      // and the API now instead of after React boots. Production host only:
+      // the Clerk instance and API are domain-locked to whizi.io. The script
+      // URL must match what ClerkProvider requests (src/clerkVersion.ts) or
+      // the browser downloads it twice.
+      var host = window.location.hostname;
+      if (isAppRoute && (host === 'whizi.io' || host === 'www.whizi.io')) {
+        var hint = function (rel, href, extra) {
+          var link = document.createElement('link');
+          link.rel = rel;
+          link.href = href;
+          for (var key in extra) link.setAttribute(key, extra[key]);
+          document.head.appendChild(link);
+        };
+        hint('preload', 'https://clerk.whizi.io/npm/@clerk/clerk-js@5.128.0/dist/clerk.browser.js', { as: 'script', crossorigin: 'anonymous' });
+        // Clerk's session calls carry cookies, so they use a separate
+        // (credentialed) connection from the script above.
+        hint('preconnect', 'https://clerk.whizi.io', {});
+        hint('preconnect', 'https://api.whizi.io', { crossorigin: 'anonymous' });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      // Creator affiliate program (Affonso). The tracking script is requested
+      // only for a visitor who arrived on a creator's link or who already
+      // carries its cookie from an earlier visit, so nobody else ever loads
+      // it. Inline and non-module so the static articles keep it. Production
+      // host only: the program is registered for whizi.io. The signup half is
+      // src/utils/affiliateSignup.ts. The script and its calls go through
+      // whizi.io (/r/, functions/r/[[path]].js) because Brave and ad blockers
+      // refuse Affonso's own domains.
+      try {
+        var host = window.location.hostname;
+        if (host !== 'whizi.io' && host !== 'www.whizi.io') return;
+        var fromCreator = /[?&](?:atp|affonso)=/.test(window.location.search);
+        var returning = document.cookie.indexOf('affonso_referral=') !== -1;
+        if (!fromCreator && !returning) return;
+        var pixel = document.createElement('script');
+        pixel.async = true;
+        pixel.src = '/r/pixel';
+        pixel.setAttribute('data-api-base', '/r');
+        pixel.setAttribute('data-affonso', 'cmwcwz6bs000xtikuhj0g5kx1');
+        pixel.setAttribute('data-cookie_duration', '30');
+        document.head.appendChild(pixel);
+      } catch (affiliateError) {
+        // Cookies blocked: the visit is simply not attributed.
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      // Last-resort recovery for a blank page. When the entry bundle itself
+      // 404s — HTML held by a browser or edge cache pointing at chunk hashes
+      // from a previous deploy — no module code runs, so the in-app chunk
+      // recovery in main.tsx never gets the chance to fire and the page stays
+      // blank until a manual refresh. Catching the resource error here and
+      // reloading once picks up fresh HTML (the shell is served no-cache).
+      var RELOAD_STAMP_KEY = 'whizi-chunk-reload-at';
+      var RELOAD_WINDOW_MS = 60000;
+      window.addEventListener('error', function (event) {
+        var target = event.target;
+        if (!target || (target.tagName !== 'SCRIPT' && target.tagName !== 'LINK')) return;
+        // Only our own build output: a blocked analytics or extension script
+        // must never trigger a reload.
+        var src = target.src || target.href || '';
+        if (src.indexOf(window.location.origin + '/assets/') !== 0) return;
+        try {
+          var lastReloadAt = Number(sessionStorage.getItem(RELOAD_STAMP_KEY)) || 0;
+          if (Date.now() - lastReloadAt < RELOAD_WINDOW_MS) return;
+          sessionStorage.setItem(RELOAD_STAMP_KEY, String(Date.now()));
+        } catch (storageError) {
+          // Without the guard a reload could loop, so surface the blank page.
+          return;
+        }
+        window.location.reload();
+      }, true);
+    })();
+  </script>
+  <style id="whizi-initial-paint">html,body,#root{min-height:100%;margin:0}body{background:#f8fafc}html.whizi-shell-app body,html.whizi-shell-app #root{background:#0b1220}html.whizi-shell-marketing body,html.whizi-shell-marketing #root,:root.whizi-shell-app.whizi-shell-light body,:root.whizi-shell-app.whizi-shell-light #root{background:#f8fafc}html.wz-dark.whizi-shell-marketing body,html.wz-dark.whizi-shell-marketing #root{background:#0a1220}</style>
+
+  <!-- Google Tag Manager (deferred to idle time) -->
+  <script>
+    (function (w, d) {
+      var loaded = false;
+      var load = function () {
+        if (loaded) return;
+        loaded = true;
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var s = d.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NQQWMJSC';
+        d.head.appendChild(s);
+      };
+      var events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      var start = function () {
+        events.forEach(function (eventName) {
+          w.removeEventListener(eventName, start);
+        });
+        load();
+      };
+      events.forEach(function (eventName) {
+        w.addEventListener(eventName, start, { passive: true, once: true });
+      });
+      w.setTimeout(start, 20000);
+    })(window, document);
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <link rel="canonical" href="https://whizi.io/resources/google-ai-ultra-limits/" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" href="/whiziLogo.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google AI Ultra Limits: What 5x and 20x Really Give You</title>
+  <meta name="description" content="Google AI Ultra limits tier by tier: Gemini meter, Flow credits, Veo clips, Jules, Antigravity and storage. Prices checked November 2026." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="author" content="Whizi" />
+  <meta name="generator" content="Whizi Platform" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Whizi" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://whizi.io/resources/google-ai-ultra-limits/" />
+  <meta property="og:title" content="Google AI Ultra Limits: What 5x and 20x Really Give You" />
+  <meta property="og:description" content="Google AI Ultra limits tier by tier: Gemini meter, Flow credits, Veo clips, Jules, Antigravity and storage. Prices checked November 2026." />
+  <meta property="og:image" content="https://whizi.io/og/articles/google-ai-ultra-limits.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:site" content="@whiziai" />
+  <meta property="twitter:url" content="https://whizi.io/resources/google-ai-ultra-limits/" />
+  <meta property="twitter:title" content="Google AI Ultra Limits: What 5x and 20x Really Give You" />
+  <meta property="twitter:description" content="Google AI Ultra limits tier by tier: Gemini meter, Flow credits, Veo clips, Jules, Antigravity and storage. Prices checked November 2026." />
+  <meta property="twitter:image" content="https://whizi.io/og/articles/google-ai-ultra-limits.png" />
+
+  <meta name="msvalidate.01" content="122C9F4627F13E8C2AA3444A16010A28" />
+
+  <!--
+    Web fonts are self-hosted (public/fonts, written by scripts/self-host-fonts.mjs),
+    so no visit reaches a third-party font host. The font files
+    are intentionally NOT preloaded. They load via font-display: swap, so text
+    paints immediately in a fallback regardless. Preloading them at High priority
+    only stole ~84 KB of shared bandwidth from the hero image (the LCP element)
+    and the JS bundles under throttled connections, delaying both LCP and FCP.
+  -->
+  <link
+    href="/fonts/fonts.css"
+    rel="preload"
+    as="style"
+    onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript>
+    <link href="/fonts/fonts.css" rel="stylesheet" />
+  </noscript>
+  <style>.font-jasper{font-family:Plus Jakarta Sans,Inter,system-ui,-apple-system,sans-serif}</style>
+
+  <!-- Site-wide structured data -->
+  <script type="application/ld+json" id="whizi-org-schema">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://whizi.io/#organization",
+    "name": "Whizi",
+    "url": "https://whizi.io",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://whizi.io/icon-512.png",
+      "width": 512,
+      "height": 512
+    },
+    "sameAs": [
+      "https://www.linkedin.com/company/whizi",
+      "https://x.com/whiziai"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "238 Featherstone Crescent",
+      "addressLocality": "Kitchener",
+      "addressRegion": "ON",
+      "postalCode": "N2R 1Z3",
+      "addressCountry": "CA"
+    },
+    "contactPoint": [{
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "support@whizi.io",
+      "availableLanguage": ["en"]
+    }]
+  }
+  </script>
+  <script type="application/ld+json" id="whizi-website-schema">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://whizi.io/#website",
+    "name": "Whizi",
+    "url": "https://whizi.io",
+    "description": "Whizi is a multi-model AI workspace that includes GPT, Claude, Gemini, Llama, and top image generation models for less than a single major AI subscription.",
+    "publisher": { "@id": "https://whizi.io/#organization" },
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": { "@type": "EntryPoint", "urlTemplate": "https://whizi.io/resources/?q={search_term_string}" },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+  <script type="application/ld+json" id="whizi-software-schema">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://whizi.io/#software",
+    "name": "Whizi",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web, iOS, Android",
+    "url": "https://whizi.io",
+    "description": "Whizi is a multi-model AI workspace that includes GPT, Claude, Gemini, Llama, and top image generation models for less than a single major AI subscription.",
+    "offers": [
+      { "@type": "Offer", "name": "Whizi Starter (monthly)", "price": "15.99", "priceCurrency": "USD", "url": "https://whizi.io/pricing/", "availability": "https://schema.org/InStock", "category": "subscription" },
+      { "@type": "Offer", "name": "Whizi Starter (annual)", "price": "10.99", "priceCurrency": "USD", "url": "https://whizi.io/pricing/", "availability": "https://schema.org/InStock", "category": "subscription" },
+      { "@type": "Offer", "name": "Whizi Pro (monthly)", "price": "29.99", "priceCurrency": "USD", "url": "https://whizi.io/pricing/", "availability": "https://schema.org/InStock", "category": "subscription" },
+      { "@type": "Offer", "name": "Whizi Pro (annual)", "price": "19.99", "priceCurrency": "USD", "url": "https://whizi.io/pricing/", "availability": "https://schema.org/InStock", "category": "subscription" },
+      { "@type": "Offer", "name": "Whizi Powerhouse (monthly)", "price": "49.99", "priceCurrency": "USD", "url": "https://whizi.io/pricing/", "availability": "https://schema.org/InStock", "category": "subscription" },
+      { "@type": "Offer", "name": "Whizi Powerhouse (annual)", "price": "34.99", "priceCurrency": "USD", "url": "https://whizi.io/pricing/", "availability": "https://schema.org/InStock", "category": "subscription" }
+    ],
+    "creator": { "@id": "https://whizi.io/#organization" }
+  }
+  </script>
+  <!-- The homepage's FAQ, and the only FAQPage markup on the site's root. It
+       has to stay in step with the four questions the landing page actually
+       renders (`landing.faq1Question` through `landing.faq3Question`, plus
+       `landing.creditsHeading` in src/i18n/locales/en.json). It described a
+       different five until 2026-08-26, none of which appeared on the rendered
+       page, which is markup Google reads as not matching the page. -->
+  <meta property="article:published_time" content="2026-10-26" />
+<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:section" content="Guide" />
+<meta property="article:author" content="Whizi Research" />
+<script type="application/ld+json" id="whizi-prerender-schema-0">{"@context":"https://schema.org","@type":["BlogPosting","Article"],"headline":"Google AI Ultra limits: what 5x and 20x really give you in Gemini, Flow, Jules and Antigravity","description":"Google AI Ultra limits tier by tier: Gemini meter, Flow credits, Veo clips, Jules, Antigravity and storage. Prices checked November 2026.","keywords":"google ai ultra limits, google ai ultra limits, google ai ultra usage limits, google ai ultra limits vs pro, google ai ultra limits antigravity, google ai ultra flow limits, google ai ultra veo limits, google ai ultra notebooklm limits, google ai ultra rate limits, gemini ultra limits","datePublished":"2026-10-26","dateModified":"2026-11-01","inLanguage":"en-US","wordCount":2392,"articleSection":"Guide","image":{"@type":"ImageObject","url":"https://whizi.io/og/articles/google-ai-ultra-limits.png","width":1200,"height":630},"author":{"@type":"Person","name":"Whizi Research","url":"https://whizi.io/authors/whizi-research/"},"publisher":{"@type":"Organization","name":"Whizi","logo":{"@type":"ImageObject","url":"https://whizi.io/whiziLogo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://whizi.io/resources/google-ai-ultra-limits/"}}</script>
+<script type="application/ld+json" id="whizi-prerender-schema-1">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://whizi.io"},{"@type":"ListItem","position":2,"name":"Resources","item":"https://whizi.io/resources/"},{"@type":"ListItem","position":3,"name":"Google AI Ultra limits: what 5x and 20x really give you in Gemini, Flow, Jules and Antigravity","item":"https://whizi.io/resources/google-ai-ultra-limits/"}]}</script>
+<script type="application/ld+json" id="whizi-prerender-schema-2">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Google AI Ultra limits: what 5x and 20x really give you in Gemini, Flow, Jules and Antigravity","acceptedAnswer":{"@type":"Answer","text":"Google AI Ultra limits, as of November 2026: the $99.99 plan gives 5x the Google AI Pro allowance in the Gemini app, and the $199.99 plan gives 20x. Both refill every 5 hours up to a weekly cap, with no printed prompt count. The $199.99 tier quadruples chat but gives only 2.5x the Flow credits, 25,000 against 10,000."}},{"@type":"Question","name":"Is Google AI Ultra unlimited?","acceptedAnswer":{"@type":"Answer","text":"No. Google AI Ultra has a Gemini app meter that refills every 5 hours up to a weekly cap, as of October 2026, at 5x or 20x the Pro allowance. Flow, Jules and Antigravity have their own limits. The closest thing to unlimited is a lower priority Veo Lite clip in Flow, which costs Ultra 0 credits. Google AI Pro limits shows the same meter one tier down."}},{"@type":"Question","name":"What is the difference between Google AI Ultra and Pro limits?","acceptedAnswer":{"@type":"Answer","text":"Google AI Ultra gets 5x or 20x Pro's Gemini app usage and 10,000 or 25,000 Flow credits a month, where Pro gets 1,000. It also pays half price for Veo Lite and Fast clips, runs 300 Jules tasks a day instead of 100, and comes with 20 or 30 TB of storage instead of 5 TB. The context window is 1M tokens on both. Is Google AI Ultra worth it works out who needs the jump."}},{"@type":"Question","name":"How many Deep Research reports can Google AI Ultra run?","acceptedAnswer":{"@type":"Answer","text":"Google prints no Deep Research count for Ultra as of October 2026. Reports spend the shared 5 hour Gemini meter, and Google rates Deep Research as a high cost feature. The last printed figure, from September 2025, was up to 200 reports a day. Gemini Deep Research limit traces how that count disappeared."}},{"@type":"Question","name":"Can I share Google AI Ultra limits with my family?","acceptedAnswer":{"@type":"Answer","text":"Partly. Google lets you share AI credits with your Google One family group, but Jules task limits \"are not shared or pooled\", and the 0 credit Veo Lite clips are for the plan manager only. Only the manager can buy credits or change the plan. If you're leaving Google's plans entirely, how to delete a Gemini account covers what you lose."}}]}</script>
+<link rel="alternate" hreflang="x-default" href="https://whizi.io/resources/google-ai-ultra-limits/" />
+<link rel="alternate" hreflang="en" href="https://whizi.io/resources/google-ai-ultra-limits/" />
+<link rel="alternate" hreflang="ar" href="https://whizi.io/ar/resources/google-ai-ultra-limits/" />
+<link rel="alternate" hreflang="de" href="https://whizi.io/de/resources/google-ai-ultra-limits/" />
+<link rel="alternate" hreflang="es" href="https://whizi.io/es/resources/google-ai-ultra-limits/" />
+<link rel="alternate" hreflang="fr" href="https://whizi.io/fr/resources/google-ai-ultra-limits/" />
+<link rel="alternate" hreflang="id" href="https://whizi.io/id/resources/google-ai-ultra-limits/" />
+<link rel="alternate" hreflang="it" href="https://whizi.io/it/resources/google-ai-ultra-limits/" />
+<link rel="alternate" hreflang="ja" href="https://whizi.io/ja/resources/google-ai-ultra-limits/" />
+<link rel="alternate" hreflang="ko" href="https://whizi.io/ko/resources/google-ai-ultra-limits/" />
+<link rel="alternate" hreflang="ru" href="https://whizi.io/ru/resources/google-ai-ultra-limits/" />
+<link rel="alternate" hreflang="th" href="https://whizi.io/th/resources/google-ai-ultra-limits/" />
+<link rel="alternate" hreflang="tr" href="https://whizi.io/tr/resources/google-ai-ultra-limits/" />
+<link rel="alternate" hreflang="vi" href="https://whizi.io/vi/resources/google-ai-ultra-limits/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://whizi.io/zh/resources/google-ai-ultra-limits/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://whizi.io/zh-Hant/resources/google-ai-ultra-limits/" />
+
+
+<script>
+  (function () {
+    try {
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('wz-dark');
+    } catch (e) {}
+  })();
+</script>
+
+<script>
+  (function () {
+    try {
+      var KEYS = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','msclkid','wref'];
+      var params = new URLSearchParams(location.search);
+      var hashParams = new URLSearchParams(location.hash.replace(/^#/, ''));
+      var read = function (k) { return params.get(k) || hashParams.get(k); };
+      var touch = { capturedAt: new Date().toISOString(), landingPath: location.pathname };
+      var signal = false;
+      for (var i = 0; i < KEYS.length; i++) {
+        var v = read(KEYS[i]);
+        if (v) { touch[KEYS[i]] = v.slice(0, 600); signal = true; }
+      }
+      var external = false;
+      if (document.referrer) {
+        try { external = new URL(document.referrer).origin !== location.origin; } catch (e) { external = true; }
+      }
+      if (external) touch.referrer = document.referrer.slice(0, 600);
+      if (!localStorage.getItem('whizi_attribution_first_touch')) {
+        localStorage.setItem('whizi_attribution_first_touch', JSON.stringify(touch));
+      }
+      // Same rule as captureAttributionFromLocation: params always win; a
+      // bare external referrer only fills an empty slot.
+      if (signal || (external && !localStorage.getItem('whizi_attribution_last_touch'))) {
+        localStorage.setItem('whizi_attribution_last_touch', JSON.stringify(touch));
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<style id="whizi-prerender-styles">
+  body{margin:0}
+  html.whizi-hide-prerender body{background:#f8fafc}
+  html.whizi-hide-prerender #root{min-height:100vh;background:#f8fafc}
+  html.whizi-hide-prerender .prerender-nav,
+  html.whizi-hide-prerender .prerender-article,
+  html.whizi-hide-prerender .prerender-footer{display:none!important}
+  /* Mirrors MarketingHeader.tsx: same font, sizes, colours and breakpoints. */
+  .prerender-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 44px;background:#fff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text',system-ui,'Segoe UI',sans-serif}
+  .prerender-nav .prerender-logo{flex:1;min-width:0;display:flex;align-items:center;gap:9px;color:#1d1d1f;text-decoration:none}
+  .prerender-nav .prerender-logo img{display:block;width:26px;height:26px}
+  @font-face{font-family:'Whizi Wordmark';font-style:normal;font-weight:900;font-display:swap;src:url(/fonts/montserrat-wordmark-900.woff2) format('woff2')}
+  .prerender-nav .prerender-logo span{font-family:'Whizi Wordmark',ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:900;font-size:21px;letter-spacing:-.04em}
+  .prerender-nav-links{display:flex;align-items:center;gap:30px;font-size:13.5px;font-weight:500}
+  .prerender-nav-links a{color:#48484d;text-decoration:none;transition:color .15s}
+  .prerender-nav-links a:hover{color:#2C6BF5}
+  .prerender-nav-actions{flex:1;flex-shrink:0;display:flex;align-items:center;justify-content:flex-end;gap:12px}
+  .prerender-nav-login{color:#1d1d1f;text-decoration:none;font-size:13.5px;font-weight:600;white-space:nowrap}
+  .prerender-nav-cta{display:flex;align-items:center;height:38px;padding:0 18px;border-radius:999px;background:#2C6BF5;color:#fff;text-decoration:none;font-size:13.5px;font-weight:650;white-space:nowrap;transition:background-color .15s}
+  .prerender-nav-cta:hover{background:#1f56d6}
+  .prerender-nav.is-signed-in .prerender-nav-login{display:none}
+  @media(max-width:1023px){.prerender-nav{padding:18px 24px}}
+  @media(max-width:767px){.prerender-nav-links{display:none}}
+  @media(max-width:639px){.prerender-nav{padding:18px 16px;gap:8px}.prerender-nav-actions{gap:8px}.prerender-nav-login{display:none}.prerender-nav-cta{padding:0 16px}}
+  .prerender-article{max-width:920px;margin:0 auto;padding:56px 24px 96px;font-family:'Manrope',ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1A1919;line-height:1.72}
+  .prerender-breadcrumb{font-size:13px;color:#4B4B4B;margin-bottom:12px}
+  .prerender-breadcrumb a{color:#4B4B4B;text-decoration:underline;text-decoration-color:rgba(47,107,255,.4)}
+  .prerender-article .eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:#2F6BFF}
+  .prerender-article h1{font-size:44px;line-height:1.08;letter-spacing:-.035em;margin:18px 0 20px}
+  .prerender-article .dek{font-size:20px;color:#4B4B4B}
+  /* ===== Landing static frame (crawler / no-JS view of "/"). Poster hero in
+     the same design system as the article pages, so the no-JS render looks
+     like the site instead of a bare text document. Lives inside
+     .prerender-article so the whizi-hide-prerender guard hides it as a unit. */
+  .prerender-landing{background:radial-gradient(ellipse 60% 130% at 50% -30%,#D6E6FF,rgba(255,255,255,0) 78%) no-repeat top center;background-size:100% 470px}
+  .prerender-article .prerender-hero{padding:16px 0 12px}
+  .prerender-article .prerender-hero h1{font-family:'Archivo','Manrope',ui-sans-serif,system-ui,sans-serif;font-weight:900;font-size:clamp(36px,5vw,58px);line-height:1.04;letter-spacing:-.03em;text-transform:uppercase;color:#0B0F1A;margin:14px 0 18px}
+  .prerender-article .prerender-hero h1 .accent{color:#2F6BFF}
+  .prerender-article .prerender-hero .dek{font-size:18px;line-height:1.55;color:#5B657A;font-weight:500;max-width:660px;margin:0 0 24px}
+  .prerender-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+  .wz-pro-offer{margin:0 0 14px;font-size:17px}.wz-pro-offer s{opacity:.6;margin:0 6px}.wz-pro-offer strong{font-weight:800}
+  .prerender-hero-actions .btn{display:inline-block;background:#2F6BFF;color:#fff;padding:12px 26px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none}
+  .prerender-hero-actions .btn:hover{background:#1F53D6}
+  .prerender-hero-actions .btn2{display:inline-block;border:1px solid rgba(26,25,25,.18);color:#1A1919;padding:12px 26px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none}
+  .prerender-hero-actions .btn2:hover{border-color:#2F6BFF;color:#2F6BFF}
+  .prerender-article h2{font-size:28px;line-height:1.2;margin:48px 0 16px}
+  .prerender-article h3{font-size:21px;line-height:1.3;margin:28px 0 10px}
+  .prerender-article a{color:#1A1919;text-decoration-color:#2F6BFF;text-underline-offset:4px}
+  .prerender-article table{width:100%;border-collapse:collapse;margin:24px 0;font-size:15px}
+  .prerender-article th,.prerender-article td{border:1px solid rgba(26,25,25,.14);padding:10px;vertical-align:top}
+  .prerender-article th{background:#EAF2FF;text-align:left}
+  .prerender-card{border:1px solid rgba(26,25,25,.12);background:#F4F3EE;padding:20px;margin:32px 0}
+  .prerender-related{margin:56px 0 16px;border-top:1px solid rgba(26,25,25,.1);padding-top:24px}
+  .prerender-related ul{list-style:none;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .prerender-related a{display:block;padding:14px 16px;border:1px solid rgba(26,25,25,.1);border-radius:12px;text-decoration:none;background:#fff}
+  .prerender-related-eyebrow{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#2F6BFF;font-weight:700;margin-bottom:4px}
+  .prerender-related-title{font-weight:600;color:#1A1919}
+  .prerender-footer{background:#0F172A;color:rgba(255,255,255,.7);padding:48px 40px 24px;font-family:'Manrope',ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .prerender-footer h3{color:#fff;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px}
+  .prerender-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+  .prerender-footer a{color:rgba(255,255,255,.75);text-decoration:none;font-size:14px}
+  .prerender-footer a:hover{color:#fff}
+  .prerender-footer-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;max-width:1100px;margin:0 auto}
+  .prerender-footer-meta{max-width:1100px;margin:32px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:13px}
+  .prerender-footer-cols--four{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .prerender-footer .prerender-footer-status{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+  .prerender-footer .prerender-footer-status span{flex-basis:100%;color:rgba(255,255,255,.5)}
+  .prerender-footer-meta--split{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+  .prerender-footer-legal{display:flex;flex-wrap:wrap;gap:8px 20px}
+  .prerender-footer .prerender-footer-legal a{font-size:13px}
+  @media(max-width:900px){.prerender-footer-cols--four{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}}
+  @media(max-width:640px){.prerender-footer{padding:36px 20px 20px}.prerender-footer-meta--split{flex-direction:column;align-items:flex-start}}
+  .prerender-langs{margin:40px 0 8px;padding-top:20px;border-top:1px solid rgba(26,25,25,.1);font-size:14px;color:#4B4B4B;line-height:2}
+  .prerender-langs span{font-weight:600;margin-right:6px}
+  .prerender-langs a{margin-right:12px;display:inline-block;white-space:nowrap}
+  [dir="rtl"] .prerender-langs span{margin-right:0;margin-left:6px}
+  [dir="rtl"] .prerender-langs a{margin-right:0;margin-left:12px}
+  @media(max-width:640px){.prerender-article h1{font-size:34px}.prerender-article{padding-top:32px}}
+  /* Article pages line the header up with the column's 24px gutter on phones.
+     That leaves the priced CTA too little room on narrow phones in longer
+     languages, so compact it there, and give the smallest phones 20px back. */
+  @media(max-width:639px){#root.wz-article-page .prerender-nav{padding:18px 24px}}
+  @media(max-width:399px){#root.wz-article-page .prerender-nav .prerender-nav-cta{padding:0 12px;font-size:13px}}
+  @media(max-width:339px){#root.wz-article-page .prerender-nav{padding:18px 20px}}
+  /* ===== Article design system (matches the SPA MarketingContentPage) ===== */
+  /* The gradient is painted at page level so it starts at the very top of the
+     viewport and runs behind the header, instead of banding below it. */
+  /* Outranks the shell paint rule in index.html (html.whizi-shell-marketing #root). */
+  html.whizi-shell-marketing #root.wz-article-page,#root.wz-article-page{background:#fff radial-gradient(ellipse 60% 130% at 50% -30%,#E9F1FF,#fff 70%) no-repeat top center;background-size:100% 440px}
+  #root.wz-article-page .prerender-nav{background:transparent}
+  .wz-hero{font-family:'Manrope',ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .wz-hero-inner{max-width:1160px;margin:0 auto;padding:22px 24px 0;text-align:center}
+  .wz-crumbs{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600;color:#8B94A8;margin-bottom:16px}
+  .wz-crumbs a{color:#2F6BFF;text-decoration:none}
+  .wz-crumbs a:hover{color:#1F53D6}
+  .wz-crumbs .sep{color:#C3CAD8}
+  .wz-h1{font-family:'Archivo','Manrope',ui-sans-serif,system-ui,sans-serif;font-weight:900;font-size:clamp(32px,4.6vw,64px);line-height:.98;letter-spacing:-.035em;text-transform:uppercase;margin:0 auto 20px;max-width:1100px;color:#0B0F1A}
+  .wz-h1.wz-h1-normal{text-transform:none}
+  .wz-h1 .accent{color:#2F6BFF}
+  @media (max-width:480px){.wz-h1{font-size:26px;line-height:1.05;letter-spacing:-.02em;margin-bottom:16px}.wz-h1.wz-h1-long{font-size:22px}}
+  .wz-dek{font-size:17px;line-height:1.55;color:#5B657A;font-weight:500;margin:0 auto 20px;max-width:660px}
+  .wz-byrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+  .wz-bytools{justify-self:end;display:flex;align-items:center;gap:8px}
+  [dir="rtl"] .wz-bytools{justify-self:start}
+  .wz-byline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;font-size:13.5px;font-weight:600;color:#6B7280}
+  .wz-byline .wz-author,.wz-byline .wz-mark{display:inline-flex;align-items:center}
+  .wz-byline .wz-author{gap:10px}
+  .wz-byline .wz-mark{gap:6px}
+  .wz-byline .wz-mark svg{flex:none}
+  .wz-byline img{width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid #DEE6F2;object-fit:contain}
+  .wz-byline .name{color:#0B0F1A;font-weight:700;text-decoration:none}
+  .wz-byline .name:hover{color:#2F6BFF}
+  .wz-dot{width:6px;height:6px;border-radius:50%;background:#22C55E;display:inline-block;margin-right:6px;vertical-align:1px}
+  .wz-bysep{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.5;margin:0 -6px}
+  .wz-sharebtn{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer}
+  .wz-sharebtn:hover{color:#2F6BFF}
+  .wz-sharebtn svg{flex:none}
+  .wz-answerlede{margin:28px auto 0;max-width:880px}
+  .wz-pagenotice{display:flex;align-items:center;gap:10px;width:fit-content;max-width:calc(100% - 32px);margin:18px auto 0;border-left:3px solid #ea580c;background:#FFEDD5;color:#7C2D12;font-weight:700;font-size:14.5px;line-height:1.4;padding:9px 14px;border-radius:0 8px 8px 0;text-align:left}
+  .wz-pagenotice svg{flex:none;color:#ea580c}
+  .wz-limitstrip{box-sizing:border-box;margin:28px auto 0;max-width:880px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 18px;padding:14px 18px;border:1px solid #FFC999;border-radius:14px;background:#FFF1E4;color:#5C2A00;font-size:15.5px;line-height:1.45;text-align:start}
+  .wz-limitstrip b{color:#A63A00;font-weight:800}
+  .wz-limitstrip-t{flex:1 1 280px;min-width:0}
+  .wz-limitstrip-btn{flex:none;display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:#C2410C;color:#fff!important;font-size:15px;font-weight:700;text-decoration:none!important;white-space:nowrap}
+  .wz-limitstrip-btn:hover{background:#9A3412}
+  .wz-limitstrip-btn::after{content:'→'}
+  [dir=rtl] .wz-limitstrip-btn::after{content:'←'}
+  @media (max-width:640px){.wz-limitstrip{padding:14px 16px}.wz-limitstrip-btn{flex:1 1 100%;justify-content:center}}
+  .wz-answerlede .wz-answerlabel{display:flex;align-items:center;gap:16px;margin:0 0 12px}
+  .wz-answerlede .wz-answerlabel .rule{flex:1;height:1px;background:#DEE6F2}
+  .wz-answerlede .wz-answerlabel .text{font-weight:800;font-size:12px;letter-spacing:2px;color:#0B0F1A;text-transform:uppercase;white-space:nowrap}
+  .wz-answerlede p{margin:0;font-size:clamp(18px,1.6vw,22px);font-weight:500;line-height:1.5;letter-spacing:-.3px;color:#0B0F1A}
+  .wz-layout{max-width:1208px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,680px) 200px;justify-content:center;gap:0 30px;padding:34px 24px 72px;font-family:'Manrope',ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#0B0F1A}
+  /* No contents rail on localized pages, so keep the hero's left edge and cap
+     the text measure instead of centering a narrower column under it. */
+  .wz-layout.wz-single{grid-template-columns:minmax(0,760px)}
+  .wz-layout.wz-single .wz-article{max-width:760px}
+  .wz-article{min-width:0}
+  .wz-summary{box-sizing:border-box;background:#EAF2FF;border:1px solid #D8E5FF;border-radius:16px;padding:20px 24px;margin:0 0 32px}
+  .wz-summary .label{font-weight:800;font-size:11.5px;letter-spacing:1.8px;color:#2F6BFF;text-transform:uppercase;margin-bottom:12px}
+  .wz-summary p{font-weight:700;font-size:16px;line-height:1.5;color:#14213D;letter-spacing:-.2px;margin:0}
+  .wz-cost{box-sizing:border-box;background:#fff;border:1px solid #DEE6F2;border-radius:16px;padding:20px 24px;margin:0 0 30px;max-width:720px;text-align:left}
+  .wz-cost p{font-size:15px;line-height:1.5;color:#14213D;margin:0 0 14px}
+  .wz-cost table{width:100%;border-collapse:collapse;font-size:14.5px}
+  .wz-cost th{text-align:left;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#8B94A8;font-weight:700;padding:6px 0;border-bottom:1px solid #EDF1F7}
+  .wz-cost td{padding:7px 0;border-bottom:1px solid #EDF1F7;color:#14213D;font-variant-numeric:tabular-nums}
+  .wz-cost th:not(:first-child),.wz-cost td:not(:first-child){text-align:right}
+  .wz-cost td:first-child{font-weight:600}
+  .wz-cost .wz-source{font-size:13px;color:#8B94A8;margin:12px 0 0}
+  .wz-summary ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .wz-summary li{position:relative;padding-left:18px;font-weight:700;font-size:15.5px;line-height:1.5;color:#14213D;letter-spacing:-.2px}
+  .wz-summary li:before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#2F6BFF}
+  [dir="rtl"] .wz-summary li{padding-left:0;padding-right:18px}
+  [dir="rtl"] .wz-summary li:before{left:auto;right:0}
+  .wz-section{margin-bottom:44px;scroll-margin-top:80px}
+  .wz-cover{margin:8px 0 28px}
+  .wz-cover img{display:block;width:100%;height:240px;object-fit:cover;border-radius:16px;box-shadow:0 0 0 1px #DEE6F2}
+  .wz-cover figcaption{margin-top:8px;font-size:12px;line-height:1.5;color:#8B94A8}
+  .wz-cover figcaption a{color:inherit;text-decoration:underline}
+  .wz-drop::first-letter{float:left;font-family:'Archivo','Manrope',ui-sans-serif,system-ui,sans-serif;font-weight:900;font-size:64px;line-height:.82;padding:6px 12px 0 0;color:#0B0F1A}
+  [dir="rtl"] .wz-drop::first-letter{float:right;padding:6px 0 0 12px}
+  .wz-section .num{font-weight:800;font-size:24px;line-height:1.25;color:#B9CEF2;letter-spacing:-.6px;text-align:right;padding-top:1px}
+  [dir="rtl"] .wz-section .num{text-align:left}
+  .wz-body{min-width:0}
+  .wz-body h2{font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.9px;margin:0 0 18px;color:#0B0F1A}
+  .wz-body h3{font-size:18.5px;font-weight:800;letter-spacing:-.4px;margin:24px 0 10px;color:#0B0F1A}
+  .wz-body p{font-size:17.5px;line-height:1.72;color:#2B3342;margin:0 0 18px}
+  .wz-body ul,.wz-body ol{margin:0 0 18px;padding:0 0 0 22px;font-size:17.5px;line-height:1.72;color:#2B3342}
+  [dir="rtl"] .wz-body ul,[dir="rtl"] .wz-body ol{padding:0 22px 0 0}
+  .wz-body li{margin:0 0 8px}
+  .wz-body li::marker{color:#2F6BFF}
+  .wz-body strong{color:#0B0F1A}
+  .wz-body a{color:#2F6BFF;text-decoration:none;font-weight:600}
+  .wz-body a:hover{color:#1F53D6}
+  .wz-body code{background:#F1F5F9;border-radius:4px;padding:2px 6px;font-size:.88em;color:#0B0F1A}
+  .wz-body blockquote{border-radius:14px;background:#EAF2FF;padding:22px 26px;margin:0 0 18px;font-weight:700;font-size:17px;line-height:1.55;color:#14213D;letter-spacing:-.2px}
+  .wz-body blockquote p{font-size:inherit;line-height:inherit;color:inherit;margin:0 0 10px}
+  .wz-body blockquote p:last-child{margin-bottom:0}
+  .wz-body table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:15px;line-height:1.6}
+  .wz-tablewrap{max-width:100%;overflow-x:auto;margin:0 0 18px}
+  .wz-body .wz-tablewrap table{margin:0}
+  .wz-body th,.wz-body td{border:1px solid #DEE6F2;padding:10px 12px;vertical-align:top;text-align:left}
+  [dir="rtl"] .wz-body th,[dir="rtl"] .wz-body td{text-align:right}
+  .wz-body th{background:#EAF2FF;color:#14213D}
+  .wz-chart{margin:0 0 22px;padding:18px 20px 16px;border:1px solid #DEE6F2;border-radius:14px;background:#fff;color:#0B0F1A}
+  .wz-chart svg{display:block;width:100%;height:auto}
+  .wz-chart figcaption{margin:0 0 14px;font-size:16px;line-height:1.35;letter-spacing:-.3px;color:#0B0F1A;font-weight:800;font-family:'Manrope','Inter',sans-serif}
+  .wz-chart-dark{background-color:#14213D;border-color:#14213D;color:#F2F5FA;background-image:radial-gradient(#2E3F63 1px,transparent 1px);background-size:14px 14px}
+  .wz-chart-dark figcaption{color:#F2F5FA}
+  [dir="rtl"] .wz-chart svg{direction:ltr}
+  /* Light charts in dark mode: the SVG keeps its light fills and the role classes repaint it (chartBlock.ts). */
+  html.wz-dark .wz-chart:not(.wz-chart-dark){background:#16233C;border-color:#16233C;border-radius:16px;color:#FFFFFF}
+html.wz-dark .wz-chart:not(.wz-chart-dark) figcaption{color:#FFFFFF}
+html.wz-dark .wz-chart .wzf-ink{fill:#FFFFFF}
+html.wz-dark .wz-chart .wzf-muted{fill:#AEB9CC}
+html.wz-dark .wz-chart .wzf-line{fill:#2C3D60}
+html.wz-dark .wz-chart .wzf-grid{fill:#24355A}
+html.wz-dark .wz-chart .wzf-leader{fill:#3A4D75}
+html.wz-dark .wz-chart .wzf-soft{fill:#0A1220}
+html.wz-dark .wz-chart .wzf-paper{fill:#16233C}
+html.wz-dark .wz-chart .wzf-blue{fill:#7AA7FF}
+html.wz-dark .wz-chart .wzf-orange{fill:#FF9A6B}
+html.wz-dark .wz-chart .wzf-note{fill:#FFB08C}
+html.wz-dark .wz-chart .wzf-shadetext{fill:#FFFFFF}
+html.wz-dark .wz-chart .wzs-ink{stroke:#FFFFFF}
+html.wz-dark .wz-chart .wzs-muted{stroke:#AEB9CC}
+html.wz-dark .wz-chart .wzs-line{stroke:#2C3D60}
+html.wz-dark .wz-chart .wzs-grid{stroke:#24355A}
+html.wz-dark .wz-chart .wzs-leader{stroke:#3A4D75}
+html.wz-dark .wz-chart .wzs-soft{stroke:#0A1220}
+html.wz-dark .wz-chart .wzs-paper{stroke:#16233C}
+html.wz-dark .wz-chart .wzs-blue{stroke:#7AA7FF}
+html.wz-dark .wz-chart .wzs-orange{stroke:#FF9A6B}
+html.wz-dark .wz-chart .wzs-note{stroke:#FFB08C}
+html.wz-dark .wz-chart .wzs-shadetext{stroke:#FFFFFF}
+  .wz-eyebrow{font-weight:800;font-size:11.5px;letter-spacing:1.8px;color:#2F6BFF;text-transform:uppercase;margin:0 0 10px}
+  .wz-h2{font-size:26px;font-weight:800;letter-spacing:-.7px;margin:0 0 18px;color:#0B0F1A}
+  .wz-card{border:1px solid #DEE6F2;background:#fff;border-radius:16px;padding:22px 26px;margin:0 0 44px}
+  .wz-card p{font-size:15.5px;line-height:1.65;color:#5B657A;margin:0}
+  .wz-card a{color:#2F6BFF;text-decoration:none;font-weight:600}
+  .wz-check ul{list-style:none;padding:0;margin:0}
+  .wz-check li{position:relative;padding-left:26px;margin:0 0 10px;font-size:15px;line-height:1.6;color:#5B657A}
+  .wz-check li:last-child{margin-bottom:0}
+  .wz-check li:before{content:'\2713';position:absolute;left:0;top:0;color:#2F6BFF;font-weight:800}
+  [dir="rtl"] .wz-check li{padding-left:0;padding-right:26px}
+  [dir="rtl"] .wz-check li:before{left:auto;right:0}
+  .wz-cta{position:relative;overflow:hidden;border-radius:16px;background-color:#14213D;background-image:radial-gradient(#2E3F63 1px,transparent 1px),radial-gradient(circle at 90% 0%,#2F6BFF40,transparent 60%);background-size:14px 14px,100% 100%;color:#fff;padding:30px;margin:0 0 44px}
+  .wz-cta h2{color:#fff;font-size:24px;line-height:1.2;letter-spacing:-.5px;margin:0 0 12px;font-weight:800}
+  .wz-cta p{color:#C6D2E8;font-size:15.5px;line-height:1.6;margin:0 0 20px;font-weight:500}
+  .wz-cta p.wz-cta-actions{margin:0;display:flex;flex-wrap:wrap;gap:10px}
+  .wz-cta .btn{display:inline-block;background:#2F6BFF;color:#fff;padding:11px 24px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none}
+  .wz-cta .btn:hover{background:#1F53D6}
+  .wz-cta .btn2{display:inline-block;border:1px solid rgba(255,255,255,.25);color:#fff;padding:11px 24px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none}
+  .wz-tail{border-top:1px solid #DEE6F2;padding-top:40px;margin:0 0 44px}
+  .wz-faq details{border:1px solid #DEE6F2;border-radius:12px;background:#fff;padding:16px 20px;margin:0 0 12px}
+  .wz-faq details:hover{border-color:#B9CDF5}
+  .wz-faq summary{cursor:pointer;font-weight:700;font-size:16.5px;color:#0B0F1A;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .wz-faq summary::-webkit-details-marker{display:none}
+  /* A chevron on every question, so a closed row reads as something to open.
+     It points down while closed and flips up once the answer shows. */
+  .wz-faq summary:after{content:"";flex:none;width:7px;height:7px;margin:-4px 4px 0;border:solid #5B657A;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+  .wz-faq summary:hover:after{border-color:#2F6BFF}
+  .wz-faq details[open] summary:after{transform:rotate(-135deg);margin-top:4px}
+  /* The question is a real h3 so the article has a level below its sections.
+     It has to look exactly like the summary row it replaced. */
+  .wz-faq summary h3{margin:0;display:inline;font:inherit;color:inherit;letter-spacing:inherit}
+  .wz-faq details p{margin:12px 0 0;font-size:15.5px;line-height:1.65;color:#5B657A}
+  /* Answer copy is markdown, so it can carry links. Without these they fall back
+     to the browser default #0000EE: off-brand on white and 1.83:1 on the dark
+     card. Same colours as the .wz-body a rules above. */
+  .wz-faq details p a{color:#2F6BFF;text-decoration:none;font-weight:600}
+  .wz-faq details p a:hover{color:#1F53D6}
+  .wz-related ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .wz-related a{display:block;height:100%;padding:16px 18px;border:1px solid #DEE6F2;border-radius:16px;text-decoration:none;background:#fff;box-sizing:border-box}
+  .wz-related a:hover{border-color:#7FA9FF}
+  .wz-related-eyebrow{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:#2F6BFF;font-weight:800;margin-bottom:6px}
+  .wz-related-title{font-weight:700;color:#0B0F1A;font-size:15.5px;line-height:1.4}
+  .wz-rail{align-self:stretch;min-width:0}
+  /* Both rails start 400px above section two (renderArticleScript sets
+     --wz-rail-top) and pin once the reader reaches them, so the opening screen
+     is the title, the brief and the first words only (layout A2). */
+  .wz-rail-inner{position:sticky;top:40px;margin-top:var(--wz-rail-top,760px)}
+  .wz-side .label{font-weight:800;font-size:11px;letter-spacing:1.6px;color:#8B94A8;text-transform:uppercase;margin-bottom:12px;padding-left:16px}
+  .wz-toc{display:flex;flex-direction:column;font-size:14.5px;line-height:1.35;font-weight:600;margin:0}
+  .wz-toc a{display:block;padding:9px 0 9px 16px;color:#6B7280;text-decoration:none;border-left:2px solid #DEE6F2}
+  .wz-toc a i{font-style:normal;font-weight:800;font-size:12px;color:#B9C2D4;min-width:18px;padding-top:1px}
+  .wz-toc a:hover{color:#0B0F1A}
+  .wz-toc a.active{color:#0B0F1A;font-weight:700;border-left-color:#2F6BFF}
+  .wz-toc a.active i{color:#2F6BFF}
+  .wz-sidecta{border-top:1px solid #DEE6F2;border-bottom:1px solid #DEE6F2;padding:22px 0;display:flex;flex-direction:column;gap:12px}
+  .wz-sidecta img{width:28px;height:28px}
+  .wz-sidecta .head{font-weight:700;font-size:16px;line-height:1.5;letter-spacing:-.2px;color:#0B0F1A}
+  .wz-sidecta .sub{margin:0;font-size:14px;line-height:1.5;color:#6B7280}
+  .wz-sidecta a.link{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:#2F6BFF;text-decoration:none}
+  .wz-sidecta a.link:hover{color:#1F53D6}
+  .wz-midcta{display:grid;grid-template-columns:30px minmax(0,1fr);gap:16px;border-top:1px solid #DEE6F2;border-bottom:1px solid #DEE6F2;padding:26px 0;margin:0 0 44px}
+  .wz-midcta img{width:30px;height:30px}
+  .wz-midcta .head{font-weight:800;font-size:20px;line-height:1.3;letter-spacing:-.3px;color:#0B0F1A;margin:2px 0 8px}
+  .wz-midcta .sub{margin:0 0 16px;font-size:16px;line-height:1.6;color:#5B657A}
+  .wz-midcta-actions{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+  .wz-midcta-btn{display:inline-block;background:#2F6BFF;color:#fff;padding:11px 24px;border-radius:999px;font-size:14.5px;font-weight:700;text-decoration:none}
+  .wz-midcta-btn:hover{background:#1F53D6}
+  .wz-midcta-link{font-size:14.5px;font-weight:700;color:#2F6BFF;text-decoration:none}
+  .wz-midcta-link:hover{color:#1F53D6}
+  
+  .wz-news{margin:0}
+  .wz-news-card{border:1px solid #DEE6F2;border-radius:16px;padding:22px 22px 18px;margin:0 0 44px;background:#F7F9FD}
+  .wz-news-card[hidden],.wz-news-card [hidden]{display:none}
+  .wz-news .head{font-weight:800;font-size:20px;line-height:1.3;letter-spacing:-.3px;color:#0B0F1A;margin:0 0 6px}
+  .wz-news .sub{margin:0 0 14px;font-size:15.5px;line-height:1.55;color:#5B657A}
+  .wz-news-row{display:flex;flex-wrap:wrap;gap:10px}
+  .wz-news input{flex:1 1 220px;min-width:0;border:1px solid #CBD6E6;border-radius:999px;padding:12px 16px;font:500 16px/1.4 'Manrope',ui-sans-serif,system-ui,sans-serif;color:#0B0F1A;background:#fff}
+  .wz-news input:focus{outline:none;border-color:#2F6BFF;box-shadow:0 0 0 3px rgba(47,107,255,.14)}
+  .wz-news button{flex:none;border:0;background:#2F6BFF;color:#fff;border-radius:999px;padding:12px 22px;font:700 14.5px 'Manrope',ui-sans-serif,system-ui,sans-serif;cursor:pointer}
+  .wz-news button:hover{background:#1F53D6}
+  .wz-news button:disabled{opacity:.6;cursor:default}
+  .wz-news-done{margin:0;font-size:15.5px;line-height:1.55;font-weight:700;color:#0B0F1A}
+  .wz-news-err{margin:10px 0 0;font-size:14px;line-height:1.5;color:#C2410C}
+  .wz-news-privacy{margin:12px 0 0;font-size:13px;line-height:1.5;color:#6B7280}
+  .wz-news-privacy a{color:inherit;text-decoration:underline}
+  html.wz-dark .wz-news-card{background:#101B2E;border-color:#22314F}
+  html.wz-dark .wz-news .head,html.wz-dark .wz-news-done{color:#F2F5FA}
+  html.wz-dark .wz-news .sub,html.wz-dark .wz-news-privacy{color:#98A4BA}
+  html.wz-dark .wz-news input{background:#0A1220;border-color:#22314F;color:#F2F5FA}
+  html.wz-dark .wz-news-err{color:#FB923C}
+
+  .wz-sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:12px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px)) 16px;background:#fff;border-top:1px solid #DEE6F2;box-shadow:0 -6px 24px rgba(11,15,26,.08);font-family:'Manrope',ui-sans-serif,system-ui,sans-serif}
+  .wz-sticky[hidden]{display:none}
+  .wz-sticky img{width:24px;height:24px;flex:none}
+  .wz-sticky .line{flex:1;min-width:0;font-size:14px;font-weight:700;line-height:1.35;color:#0B0F1A}
+  .wz-sticky-btn{flex:none;background:#2F6BFF;color:#fff;padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+  .wz-sticky-btn:hover{background:#1F53D6}
+  .wz-sticky-x{flex:none;border:0;background:none;color:#8B94A8;font-size:22px;line-height:1;padding:4px 6px;cursor:pointer;border-radius:8px}
+  .wz-sticky-x:hover{color:#14213D}
+  /* Localized pages are one 760px column, so a floating card in the corner sat
+     on the text (owner, 2026-09-30). Under 1280px it stays a full-width bar
+     with its contents lined up on the column; from 1280px the empty margin
+     right of the column is wide enough to hold it as a card that covers
+     nothing. */
+  @media(min-width:1024px){
+    .wz-sticky:not(.wz-sticky-all){display:none}
+    .wz-sticky.wz-sticky-all{padding-left:calc((100% - 760px) / 2);padding-right:calc((100% - 760px) / 2)}
+  }
+  @media(min-width:1280px){
+    .wz-sticky.wz-sticky-all{left:auto;right:28px;bottom:28px;box-sizing:border-box;width:min(260px,calc((100% - 760px) / 2 - 56px));flex-direction:column;align-items:flex-start;gap:12px;border:1px solid #DEE6F2;border-radius:16px;padding:18px}
+    .wz-sticky.wz-sticky-all .line{font-size:15px;padding-right:18px}
+    .wz-sticky.wz-sticky-all .wz-sticky-btn{align-self:stretch;text-align:center;white-space:normal}
+    .wz-sticky.wz-sticky-all .wz-sticky-x{position:absolute;top:8px;right:8px}
+  }
+  /* ===== Theme switch ===== */
+  .wz-theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:999px;border:1px solid rgba(26,25,25,.12);background:transparent;color:#48484d;cursor:pointer;padding:0}
+  .wz-theme-toggle:hover{color:#2F6BFF}
+  .wz-theme-toggle .tt-sun{display:none}
+  html.wz-dark .wz-theme-toggle{border-color:rgba(255,255,255,.14);color:#A6B2C8}
+  html.wz-dark .wz-theme-toggle:hover{color:#fff}
+  html.wz-dark .wz-theme-toggle .tt-sun{display:block}
+  html.wz-dark .wz-theme-toggle .tt-moon{display:none}
+  /* ===== Dark mode (html.wz-dark; same localStorage key as the app theme) ===== */
+  html.wz-dark body{background:#0A1220}
+  html.wz-dark.whizi-hide-prerender body,html.wz-dark.whizi-hide-prerender #root{background:#0A1220}
+  html.wz-dark .prerender-nav{background:#0A1220}
+  html.wz-dark .prerender-nav .prerender-logo{color:#fff}
+  html.wz-dark .prerender-nav-links a{color:#A6B2C8}
+  html.wz-dark .prerender-nav-links a:hover{color:#5F95FF}
+  html.wz-dark .prerender-nav-login{color:#fff}
+  html.wz-dark .prerender-article{color:#C6CFDD}
+  html.wz-dark .prerender-article h1,html.wz-dark .prerender-article h2,html.wz-dark .prerender-article h3{color:#F2F5FA}
+  html.wz-dark .prerender-article .dek{color:#98A4BA}
+  html.wz-dark .prerender-article a{color:#E4EAF4}
+  html.wz-dark .prerender-article th{background:#16233C}
+  html.wz-dark .prerender-article th,html.wz-dark .prerender-article td{border-color:rgba(255,255,255,.14)}
+  html.wz-dark .prerender-breadcrumb,html.wz-dark .prerender-breadcrumb a{color:#98A4BA}
+  html.wz-dark .prerender-card{background:#101B2E;border-color:rgba(255,255,255,.12)}
+  html.wz-dark .prerender-related{border-top-color:rgba(255,255,255,.1)}
+  html.wz-dark .prerender-related a{background:#101B2E;border-color:rgba(255,255,255,.1)}
+  html.wz-dark .prerender-related-title{color:#F2F5FA}
+  html.wz-dark .prerender-langs{color:#98A4BA;border-top-color:rgba(255,255,255,.1)}
+  html.wz-dark .prerender-landing{background:radial-gradient(ellipse 60% 130% at 50% -30%,#16294D,rgba(10,18,32,0) 78%) no-repeat top center;background-size:100% 470px}
+  html.wz-dark .prerender-article .prerender-hero h1{color:#F2F5FA}
+  html.wz-dark .prerender-article .prerender-hero h1 .accent{color:#5F95FF}
+  html.wz-dark .prerender-article .prerender-hero .dek{color:#98A4BA}
+  html.wz-dark .prerender-hero-actions .btn2{border-color:rgba(255,255,255,.2);color:#E4EAF4}
+  html.wz-dark .prerender-hero-actions .btn2:hover{border-color:#5F95FF;color:#5F95FF}
+  html.wz-dark #root.wz-article-page,html.wz-dark.whizi-shell-marketing #root.wz-article-page{background:#0A1220 radial-gradient(ellipse 60% 130% at 50% -30%,#12203A,#0A1220 70%) no-repeat top center;background-size:100% 440px}
+  html.wz-dark .wz-h1{color:#F2F5FA}
+  html.wz-dark .wz-h1 .accent{color:#5F95FF}
+  html.wz-dark .wz-dek{color:#98A4BA}
+  html.wz-dark .wz-crumbs{color:#7C89A1}
+  html.wz-dark .wz-crumbs a{color:#5F95FF}
+  html.wz-dark .wz-crumbs .sep{color:#3D4E75}
+  html.wz-dark .wz-byline{color:#7C89A1}
+  html.wz-dark .wz-byline img{border-color:#22314F}
+  html.wz-dark .wz-byline .name{color:#F2F5FA}
+  html.wz-dark .wz-sharebtn:hover{color:#5F95FF}
+  html.wz-dark .wz-answerlede .wz-answerlabel .text{color:#F2F5FA}
+  html.wz-dark .wz-answerlede .wz-answerlabel .rule{background:#22314F}
+  html.wz-dark .wz-answerlede p{color:#E6ECF7}
+  html.wz-dark .wz-pagenotice{border-left-color:#f97316;background:rgba(249,115,22,.14);color:#ffedd5}
+  html.wz-dark .wz-pagenotice svg{color:#fb923c}
+  html.wz-dark .wz-limitstrip{background:rgba(242,107,29,.12);border-color:rgba(242,107,29,.45);color:#FFDCC4}
+  html.wz-dark .wz-limitstrip b{color:#FFB37A}
+  html.wz-dark .wz-drop::first-letter{color:#F2F5FA}
+  html.wz-dark .wz-cover img{box-shadow:0 0 0 1px #22314F}
+  html.wz-dark .wz-sidecta{border-color:#22314F}
+  html.wz-dark .wz-sidecta .head{color:#F2F5FA}
+  html.wz-dark .wz-sidecta .sub{color:#98A4BA}
+  html.wz-dark .wz-sidecta a.link{color:#5F95FF}
+  html.wz-dark .wz-sidecta a.link:hover{color:#8FB4FF}
+  html.wz-dark .wz-midcta{border-color:#22314F}
+  html.wz-dark .wz-midcta .head{color:#F2F5FA}
+  html.wz-dark .wz-midcta .sub{color:#98A4BA}
+  html.wz-dark .wz-midcta-link{color:#5F95FF}
+  html.wz-dark .wz-midcta-link:hover{color:#8FB4FF}
+  html.wz-dark .wz-sticky{background:#101B2E;border-color:#22314F;box-shadow:0 -6px 24px rgba(0,0,0,.35)}
+  html.wz-dark .wz-sticky .line{color:#F2F5FA}
+  html.wz-dark .wz-sticky-x{color:#7C89A1}
+  html.wz-dark .wz-sticky-x:hover{color:#F2F5FA}
+  html.wz-dark .wz-layout{color:#F2F5FA}
+  html.wz-dark .wz-section .num{color:#33456B}
+  html.wz-dark .wz-body h2,html.wz-dark .wz-body h3,html.wz-dark .wz-body strong{color:#F2F5FA}
+  html.wz-dark .wz-body p,html.wz-dark .wz-body ul,html.wz-dark .wz-body ol{color:#B6C0D2}
+  html.wz-dark .wz-body a{color:#5F95FF}
+  html.wz-dark .wz-body a:hover{color:#8FB4FF}
+  html.wz-dark .wz-body code{background:#1B2740;color:#F2F5FA}
+  html.wz-dark .wz-body blockquote{background:#16233C;color:#DCE4F2}
+  html.wz-dark .wz-body th,html.wz-dark .wz-body td{border-color:#22314F}
+  html.wz-dark .wz-body th{background:#16233C;color:#DCE4F2}
+  html.wz-dark .wz-eyebrow{color:#5F95FF}
+  html.wz-dark .wz-h2{color:#F2F5FA}
+  html.wz-dark .wz-card{background:#101B2E;border-color:#22314F}
+  html.wz-dark .wz-card p{color:#98A4BA}
+  html.wz-dark .wz-card a{color:#5F95FF}
+  html.wz-dark .wz-check li{color:#98A4BA}
+  html.wz-dark .wz-cost th{color:#7C89A1;border-bottom-color:#1D2A45}
+  html.wz-dark .wz-cost td{color:#DCE4F2;border-bottom-color:#1D2A45}
+  html.wz-dark .wz-cost p{color:#DCE4F2}
+  html.wz-dark .wz-cost .wz-source{color:#7C89A1}
+  html.wz-dark .wz-tail{border-top-color:#22314F}
+  html.wz-dark .wz-faq details{background:#101B2E;border-color:#22314F}
+  html.wz-dark .wz-faq details[open]{border-color:#33456B}
+  html.wz-dark .wz-faq summary{color:#F2F5FA}
+  html.wz-dark .wz-faq details:hover{border-color:#33456B}
+  html.wz-dark .wz-faq summary:after{border-color:#98A4BA}
+  html.wz-dark .wz-faq summary:hover:after{border-color:#5F95FF}
+  html.wz-dark .wz-faq details p{color:#98A4BA}
+  html.wz-dark .wz-faq details p a{color:#5F95FF}
+  html.wz-dark .wz-faq details p a:hover{color:#8FB4FF}
+  html.wz-dark .wz-related a{background:#101B2E;border-color:#22314F}
+  html.wz-dark .wz-related a:hover{border-color:#33456B}
+  html.wz-dark .wz-related-title{color:#F2F5FA}
+  html.wz-dark .wz-side .label{color:#7C89A1}
+  html.wz-dark .wz-toc a{color:#98A4BA;border-left-color:#22314F}
+  html.wz-dark .wz-toc a i{color:#44557A}
+  html.wz-dark .wz-toc a:hover{color:#F2F5FA}
+  html.wz-dark .wz-toc a.active{color:#F2F5FA;border-left-color:#5F95FF}
+  html.wz-dark .wz-toc a.active i{color:#5F95FF}
+  html.wz-dark .wz-summary{background:#16233C;border-color:#223354}
+  html.wz-dark .wz-summary li,html.wz-dark .wz-summary p{color:#DCE4F2}
+  html.wz-dark .wz-lang summary{background:#101B2E;border-color:#22314F;color:#98A4BA}
+  html.wz-dark .wz-lang nav{background:#101B2E;border-color:#22314F;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+  html.wz-dark .wz-lang nav a{color:#B6C0D2}
+  html.wz-dark .wz-lang nav a:hover,html.wz-dark .wz-lang nav a.current{background:#16233C;color:#5F95FF}
+  .wz-article .prerender-langs{border-top:1px solid #DEE6F2;margin:0}
+  .wz-lang{position:relative}
+  .wz-lang summary{list-style:none;display:inline-flex;align-items:center;gap:7px;border:1px solid #DEE6F2;background:#fff;border-radius:999px;padding:6px 14px;color:#5B657A;font:600 13px 'Manrope',ui-sans-serif,system-ui,sans-serif;cursor:pointer;user-select:none}
+  .wz-lang summary::-webkit-details-marker{display:none}
+  .wz-lang summary:hover,.wz-lang[open] summary{border-color:#2F6BFF;color:#2F6BFF}
+  .wz-lang summary i{border:solid currentColor;border-width:0 1.5px 1.5px 0;padding:2.5px;transform:rotate(45deg);margin-top:-3px}
+  .wz-lang[open] summary i{transform:rotate(-135deg);margin-top:3px}
+  .wz-lang nav{position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:40;display:grid;grid-template-columns:repeat(2,minmax(128px,1fr));gap:2px;background:#fff;border:1px solid #DEE6F2;border-radius:14px;box-shadow:0 12px 32px rgba(11,15,26,.14);padding:8px;width:max-content;max-width:min(430px,calc(100vw - 40px))}
+  .wz-lang nav a{display:block;padding:7px 12px;border-radius:8px;font-size:13.5px;font-weight:600;color:#333A47;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wz-lang nav a:hover{background:#EAF2FF;color:#2F6BFF}
+  .wz-lang nav a.current{background:#EAF2FF;color:#2F6BFF}
+  .wz-lang nav a.current::after{content:' \2713'}
+  .wz-bytools .wz-lang{margin:0}
+  [dir="rtl"] .wz-byline .wz-lang{margin-left:0;margin-right:auto}
+  .wz-suggest{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;background:#EAF2FF;border:1px solid #C9DCFF;border-radius:14px;padding:12px 16px;margin:0 0 20px;font:600 14px 'Manrope',ui-sans-serif,system-ui,sans-serif;color:#14213D}
+  .wz-suggest .ico{font-size:17px;line-height:1}
+  .wz-suggest .msg{flex:1;min-width:200px}
+  .wz-suggest a.cta{background:#2F6BFF;color:#fff;border-radius:999px;padding:7px 16px;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
+  .wz-suggest a.cta:hover{background:#1F53D6}
+  .wz-suggest button.no{border:0;background:none;color:#5B657A;font:600 13px 'Manrope',ui-sans-serif,system-ui,sans-serif;cursor:pointer;padding:7px 8px;border-radius:8px;white-space:nowrap}
+  .wz-suggest button.no:hover{color:#14213D}
+  
+  [dir="rtl"] .wz-dot{margin-right:0;margin-left:6px}
+  @media(max-width:1023px){
+    .wz-layout{grid-template-columns:minmax(0,1fr);gap:0}
+    /* The rail follows the article on small screens. Pulling it above meant
+       the sidebar CTA card sat between the byline and the first words. */
+    .wz-rail-inner{position:static;margin-top:0}
+    .wz-bysep{display:none}
+    .wz-rail-l{display:none}
+    .wz-rail-r{margin-top:8px}
+    .wz-toc,.wz-side .label{display:none}
+    .wz-byrow{grid-template-columns:minmax(0,1fr);justify-items:center;gap:10px}
+    .wz-bytools,[dir="rtl"] .wz-bytools{justify-self:center}
+    .wz-cover img{height:200px}
+    .wz-drop::first-letter{font-size:52px}
+    .wz-section{grid-template-columns:minmax(0,1fr);gap:0}
+    .wz-section .num{display:none}
+  }
+</style>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-8f704806db.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="/fonts/manrope-latin-a30ddcd349.woff2" crossorigin />
+<style id="whizi-article-prompt">
+  .wz-pbox{margin:0 0 44px;padding:0}
+  .wz-pbox.wz-pbox-in{margin:30px 0 34px}
+  .wz-pbox-head{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:15px;font-weight:800;line-height:1.35;color:#0B0F1A}
+  .wz-pbox-head img{width:22px;height:22px;flex-shrink:0}
+  .wz-pbox-bar{border:1px solid #DEE6F2;border-radius:22px;background:#fff;box-shadow:0 10px 28px rgba(15,23,42,.08);padding:14px 16px 10px}
+  .wz-pbox-bar:focus-within{border-color:rgba(43,108,246,.55)}
+  .wz-pbox-bar textarea{display:block;width:100%;min-height:76px;border:0;outline:none;resize:none;background:transparent;font:inherit;font-size:16px;line-height:1.55;color:#0B0F1A;padding:2px 4px 0;box-sizing:border-box;field-sizing:content}
+  .wz-pbox-tools{display:flex;align-items:center;gap:2px;margin-top:8px}
+  .wz-pbox-tool{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 9px;color:#64748b;font-size:13px;font-weight:600}
+  .wz-pbox-send{margin-left:auto;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px 0 16px;border:0;border-radius:12px;background:#2b6cf6;color:#fff;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px -8px rgba(43,108,246,.6)}
+  .wz-pbox-send:hover{background:#1f57d6}
+  .wz-pbox-send:focus-visible{outline:2px solid #2b6cf6;outline-offset:2px}
+  .wz-pbox-note{margin:12px 2px 0;font-size:14px;line-height:1.5;color:#5B657A}
+  .wz-pbox-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:640px){
+    .wz-pbox-bar{padding:12px 12px 8px;border-radius:20px}
+    .wz-pbox-bar textarea{font-size:16px;min-height:96px}
+    .wz-pbox-tool{padding:0 6px;font-size:12.5px}
+    .wz-pbox-tool:nth-child(3){display:none}
+  }
+  @media (max-width:380px){
+    .wz-pbox-tool:nth-child(2){display:none}
+  }
+  html.wz-dark .wz-pbox-head{color:#F2F5FA}
+  html.wz-dark .wz-pbox-bar{background:#101B2E;border-color:#22314F;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+  html.wz-dark .wz-pbox-bar:focus-within{border-color:#5F95FF}
+  html.wz-dark .wz-pbox-bar textarea{color:#F2F5FA}
+  html.wz-dark .wz-pbox-tool{color:#98A4BA}
+  html.wz-dark .wz-pbox-note{color:#98A4BA}
+</style></head>
+
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NQQWMJSC" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- App install strip.
+       Built here rather than as a React component on purpose: the prerendered
+       marketing pages ship with their module bundle stripped, so a component
+       would render on the homepage, hubs and tools and be missing from all
+       1,007 localized articles. This shell is the template every prerendered
+       page is built from, and this block sits outside #root, so React never
+       replaces it.
+
+       On iOS it replaces Apple's own Smart App Banner rather than joining it.
+       Safari renders that one itself from `apple-itunes-app`, taking the name,
+       price and seller straight off the App Store record, and there is no
+       parameter for any of the three. Ours costs one thing in exchange: Safari
+       knows whether the visitor already installed the app and we do not, so a
+       return visitor sees this until they dismiss it. Chrome on Android has no
+       equivalent banner at all, so there is nothing to replace there. -->
+  <script>
+    (function (w, d) {
+      var IOS = {
+        key: 'whizi.iosBanner.dismissed',
+        label: 'Get the Whizi iPhone app',
+        title: 'Get Whizi on iPhone',
+        url: 'https://apps.apple.com/app/id6786035826'
+      };
+      var ANDROID = {
+        key: 'whizi.androidBanner.dismissed',
+        label: 'Get the Whizi Android app',
+        title: 'Get Whizi on Android',
+        url: 'https://play.google.com/store/apps/details?id=io.whizi.mobile'
+      };
+      // Separate dismissal keys on purpose: one device only ever sees one of
+      // the two, and reusing the iOS key would have been fine, but renaming it
+      // to something shared would resurface the banner for every iPhone
+      // visitor who already dismissed it.
+      var SUB = 'Free. All your AI models, in your pocket.';
+      // 'Get' on both, not Play's own 'Install': the wider button pushes
+      // 'Get Whizi on Android' onto a second line at 375px, which makes the
+      // strip 20px taller on Android than on iPhone for no gain.
+      var CTA = 'Get';
+      var DISMISS = 'Dismiss';
+      // The strip in the page's own language. Prerendered localized pages set
+      // <html lang>, so a Spanish article no longer greets a phone in English.
+      // i: iPhone title, a: Android title, s: subline, t: the iPhone subline
+      // arm "t" of the iosbanner test shows, g: button, d: close label.
+      var TR = {
+        'es': { i: 'Descarga Whizi para iPhone', a: 'Descarga Whizi para Android', s: 'Gratis. Todos tus modelos de IA, en tu bolsillo.', t: 'ChatGPT, Claude y Gemini. Una sola app.', g: 'Obtener', d: 'Cerrar' },
+        'pt-br': { i: 'Baixe o Whizi para iPhone', a: 'Baixe o Whizi para Android', s: 'Grátis. Todos os seus modelos de IA, no seu bolso.', t: 'ChatGPT, Claude e Gemini. Um só app.', g: 'Obter', d: 'Fechar' },
+        'fr': { i: 'Téléchargez Whizi sur iPhone', a: 'Téléchargez Whizi sur Android', s: 'Gratuit. Tous vos modèles d’IA, dans votre poche.', t: 'ChatGPT, Claude et Gemini. Une seule app.', g: 'Obtenir', d: 'Fermer' },
+        'de': { i: 'Hol dir Whizi fürs iPhone', a: 'Hol dir Whizi für Android', s: 'Kostenlos. Deine ganze KI in der Hosentasche.', t: 'ChatGPT, Claude und Gemini. Eine App.', g: 'Laden', d: 'Schließen' },
+        'it': { i: 'Scarica Whizi per iPhone', a: 'Scarica Whizi per Android', s: 'Gratis. Tutti i tuoi modelli di IA, in tasca.', t: 'ChatGPT, Claude e Gemini. Un’unica app.', g: 'Ottieni', d: 'Chiudi' },
+        'nl': { i: 'Download Whizi voor iPhone', a: 'Download Whizi voor Android', s: 'Gratis. Al je AI in je broekzak.', t: 'ChatGPT, Claude en Gemini. Eén app.', g: 'Download', d: 'Sluiten' },
+        'pl': { i: 'Pobierz Whizi na iPhone’a', a: 'Pobierz Whizi na Androida', s: 'Za darmo. Wszystkie modele AI w Twojej kieszeni.', t: 'ChatGPT, Claude i Gemini. Jedna aplikacja.', g: 'Pobierz', d: 'Zamknij' },
+        'tr': { i: 'Whizi’yi iPhone’a indir', a: 'Whizi’yi Android’e indir', s: 'Ücretsiz. Tüm yapay zekâ modellerin cebinde.', t: 'ChatGPT, Claude ve Gemini. Tek uygulama.', g: 'Al', d: 'Kapat' },
+        'ru': { i: 'Скачайте Whizi для iPhone', a: 'Скачайте Whizi для Android', s: 'Бесплатно. Все модели ИИ у вас в кармане.', t: 'ChatGPT, Claude и Gemini. Одно приложение.', g: 'Скачать', d: 'Закрыть' },
+        'uk': { i: 'Завантажте Whizi для iPhone', a: 'Завантажте Whizi для Android', s: 'Безкоштовно. Усі моделі ШІ у вашій кишені.', t: 'ChatGPT, Claude і Gemini. Один застосунок.', g: 'Отримати', d: 'Закрити' },
+        'ar': { i: 'احصل على Whizi للآيفون', a: 'احصل على Whizi لأندرويد', s: 'مجاني. كل نماذج الذكاء الاصطناعي في جيبك.', t: 'ChatGPT وClaude وGemini. تطبيق واحد.', g: 'احصل', d: 'إغلاق' },
+        'fa': { i: 'Whizi را برای آیفون دریافت کنید', a: 'Whizi را برای اندروید دریافت کنید', s: 'رایگان. همه مدل‌های هوش مصنوعی در جیب شما.', t: 'ChatGPT، Claude و Gemini. یک اپ.', g: 'دریافت', d: 'بستن' },
+        'hi': { i: 'iPhone के लिए Whizi पाएं', a: 'Android के लिए Whizi पाएं', s: 'मुफ़्त। आपके सभी AI मॉडल, आपकी जेब में।', t: 'ChatGPT, Claude और Gemini. एक ही ऐप।', g: 'पाएं', d: 'बंद करें' },
+        'id': { i: 'Dapatkan Whizi untuk iPhone', a: 'Dapatkan Whizi untuk Android', s: 'Gratis. Semua model AI Anda, di saku Anda.', t: 'ChatGPT, Claude, dan Gemini. Satu aplikasi.', g: 'Dapatkan', d: 'Tutup' },
+        'ja': { i: 'iPhone版Whiziを入手', a: 'Android版Whiziを入手', s: '無料。すべてのAIモデルをポケットに。', t: 'ChatGPT、Claude、Gemini。アプリはひとつ。', g: '入手', d: '閉じる' },
+        'ko': { i: 'iPhone용 Whizi 받기', a: 'Android용 Whizi 받기', s: '무료. 모든 AI 모델을 주머니 속에.', t: 'ChatGPT, Claude, Gemini. 앱 하나로.', g: '받기', d: '닫기' },
+        'th': { i: 'ดาวน์โหลด Whizi สำหรับ iPhone', a: 'ดาวน์โหลด Whizi สำหรับ Android', s: 'ฟรี โมเดล AI ทั้งหมดของคุณ อยู่ในกระเป๋า', t: 'ChatGPT, Claude และ Gemini ในแอปเดียว', g: 'รับ', d: 'ปิด' },
+        'vi': { i: 'Tải Whizi cho iPhone', a: 'Tải Whizi cho Android', s: 'Miễn phí. Mọi mô hình AI, ngay trong túi bạn.', t: 'ChatGPT, Claude và Gemini. Một ứng dụng.', g: 'Tải', d: 'Đóng' },
+        'zh-hans': { i: '获取 Whizi iPhone 版', a: '获取 Whizi Android 版', s: '免费。所有 AI 模型，装进口袋。', t: 'ChatGPT、Claude 和 Gemini，一个应用就够。', g: '获取', d: '关闭' },
+        'zh-hant': { i: '取得 Whizi iPhone 版', a: '取得 Whizi Android 版', s: '免費。所有 AI 模型，隨身帶著走。', t: 'ChatGPT、Claude 和 Gemini，一個 App 就夠。', g: '取得', d: '關閉' },
+        'ro': { i: 'Descarcă Whizi pentru iPhone', a: 'Descarcă Whizi pentru Android', s: 'Gratuit. Toate modelele AI, în buzunarul tău.', t: 'ChatGPT, Claude și Gemini. O singură aplicație.', g: 'Obține', d: 'Închide' },
+        'ms': { i: 'Dapatkan Whizi untuk iPhone', a: 'Dapatkan Whizi untuk Android', s: 'Percuma. Semua model AI anda, dalam poket.', t: 'ChatGPT, Claude dan Gemini. Satu aplikasi.', g: 'Dapatkan', d: 'Tutup' },
+        'bn': { i: 'iPhone এর জন্য Whizi নিন', a: 'Android এর জন্য Whizi নিন', s: 'ফ্রি। আপনার সব AI মডেল, আপনার পকেটে।', t: 'ChatGPT, Claude আর Gemini। একটাই অ্যাপ।', g: 'নিন', d: 'বন্ধ করুন' },
+        'ur': { i: 'iPhone کے لیے Whizi حاصل کریں', a: 'Android کے لیے Whizi حاصل کریں', s: 'مفت۔ آپ کے تمام AI ماڈلز، آپ کی جیب میں۔', t: 'ChatGPT، Claude اور Gemini۔ ایک ہی ایپ۔', g: 'حاصل کریں', d: 'بند کریں' },
+        'he': { i: 'הורידו את Whizi לאייפון', a: 'הורידו את Whizi לאנדרואיד', s: 'חינם. כל מודלי הבינה המלאכותית, בכיס שלכם.', t: 'ChatGPT, Claude ו־Gemini. אפליקציה אחת.', g: 'הורדה', d: 'סגירה' },
+        'sv': { i: 'Hämta Whizi till iPhone', a: 'Hämta Whizi till Android', s: 'Gratis. All din AI i fickan.', t: 'ChatGPT, Claude och Gemini. En app.', g: 'Hämta', d: 'Stäng' },
+        'nb': { i: 'Last ned Whizi for iPhone', a: 'Last ned Whizi for Android', s: 'Gratis. All din AI i lomma.', t: 'ChatGPT, Claude og Gemini. Én app.', g: 'Hent', d: 'Lukk' },
+        'da': { i: 'Hent Whizi til iPhone', a: 'Hent Whizi til Android', s: 'Gratis. Al din AI i lommen.', t: 'ChatGPT, Claude og Gemini. Én app.', g: 'Hent', d: 'Luk' },
+        'cs': { i: 'Stáhněte si Whizi pro iPhone', a: 'Stáhněte si Whizi pro Android', s: 'Zdarma. Všechny modely AI ve vaší kapse.', t: 'ChatGPT, Claude a Gemini. Jedna aplikace.', g: 'Získat', d: 'Zavřít' }
+      };
+      var SKIP = ['/chat', '/settings', '/success', '/sso-callback', '/reset-password'];
+      // Apple's campaign provider token (App Store Connect > Analytics >
+      // Campaigns > Generate link, the pt= value). One per developer account;
+      // without it Apple drops ct from its Campaigns report.
+      var APPLE_PROVIDER_TOKEN = '129095058';
+
+      // Store links name the page that sent the install. Play hands the
+      // referrer= string to the app, which reports it on the new account
+      // (utm_content is the page path). Apple keeps ct in App Store Connect >
+      // Analytics > Campaigns, capped at 40 characters, so it gets a short id.
+      var pageId = function (path) {
+        var segs = path.split('/').filter(Boolean);
+        if (!segs.length) return 'home';
+        var id = segs.join('.');
+        if (id.length > 40) {
+          var locale = segs.length > 1 && /^[a-z]{2}(-[a-z]{2,4})?$/i.test(segs[0]) ? segs[0] + '.' : '';
+          id = locale + segs[segs.length - 1];
+        }
+        return id.slice(0, 40);
+      };
+      var storeUrl = function (base, isApple, path) {
+        if (isApple) {
+          return base + '?' + (APPLE_PROVIDER_TOKEN ? 'pt=' + APPLE_PROVIDER_TOKEN + '&' : '') +
+            'ct=' + encodeURIComponent(pageId(path)) + '&mt=8';
+        }
+        var referrer = 'utm_source=whizi.io&utm_medium=web&utm_content=' + encodeURIComponent(path.slice(0, 180));
+        return base + '&referrer=' + encodeURIComponent(referrer);
+      };
+
+      var nav = w.navigator || {};
+      var ua = nav.userAgent || '';
+      // iPadOS 13+ reports itself as a Mac, so touch points are the only tell.
+      var isIOS = /iPad|iPhone|iPod/.test(ua) || (nav.platform === 'MacIntel' && nav.maxTouchPoints > 1);
+      // iOS first: Chrome and Firefox on Android are the only things that say
+      // "Android", but Facebook and other in-app browsers on iOS have shipped
+      // user agents carrying both strings, and those visitors want the App Store.
+      var app = isIOS ? IOS : /Android/.test(ua) ? ANDROID : null;
+      if (!app) return;
+      var lang = (d.documentElement.getAttribute('lang') || '').toLowerCase();
+      // /login (where a signed-out /chat lands) is the app shell: it ships
+      // lang="en" and only switches to the visitor's language once React boots,
+      // so a Korean phone saw an English strip over a Korean sign-in page.
+      // There, take the language the app will pick: the saved choice, else
+      // the browser's.
+      if (/^\/login(\/|$)/.test(w.location.pathname)) {
+        var pick = '';
+        try { pick = w.localStorage.getItem('whizi_language') || ''; } catch (err) { pick = ''; }
+        pick = (pick || nav.language || '').toLowerCase();
+        lang = TR[pick] ? pick : pick.split('-')[0];
+      }
+      var tr = TR[lang];
+      var title = app.title;
+      if (tr) {
+        title = isIOS ? tr.i : tr.a;
+        SUB = tr.s;
+        CTA = tr.g;
+        DISMISS = tr.d;
+      }
+
+      // Already opened from the home screen, so the app is not the ask.
+      if (nav.standalone) return;
+      // Android has no navigator.standalone; an installed PWA reports itself
+      // through display-mode instead. Guarded because old browsers have no
+      // matchMedia and the strip must never take the page down with it.
+      try {
+        if (w.matchMedia && w.matchMedia('(display-mode: standalone)').matches) return;
+      } catch (err) {
+        /* no matchMedia, so treat this as an ordinary browser tab */
+      }
+
+      var path = w.location.pathname;
+      for (var i = 0; i < SKIP.length; i++) {
+        if (path.indexOf(SKIP[i]) === 0) return;
+      }
+
+      // Private mode throws on both read and write, so never gate on it.
+      var store = null;
+      try {
+        store = w.localStorage;
+        if (store.getItem(app.key)) return;
+      } catch (err) {
+        store = null;
+      }
+
+      // iPhone subline test "iosbanner", 30 days from 2026-11-08 (owner
+      // S2.3b): arm "c" keeps the line above, arm "t" names the three apps
+      // (TEST_SUB, or the language's `t`). One arm per browser, 50/50, kept in
+      // localStorage. Each browser counts once per event in the worker's
+      // anonymous counter (WhiziMobile mobile-backend
+      // src/domains/users/experiments.ts): shown, clicked (Get), closed. No
+      // storage means arm "c" and no counting, and only whizi.io reports, so
+      // previews and local runs add no readers. Android is not in the test.
+      var EXP = 'iosbanner';
+      var EXP_KEY = 'wz_exp_' + EXP;
+      var TEST_SUB = 'ChatGPT, Claude and Gemini. One app.';
+      var exp = null;
+      if (app === IOS && store) {
+        try {
+          exp = JSON.parse(store.getItem(EXP_KEY) || 'null');
+        } catch (err) {
+          exp = null;
+        }
+        if (!exp || (exp.arm !== 't' && exp.arm !== 'c') || !/^[a-z0-9]{12,40}$/.test(exp.v || '')) {
+          var bytes = [];
+          var cr = w.crypto || w.msCrypto;
+          try {
+            bytes = cr.getRandomValues(new Uint8Array(12));
+          } catch (err) {
+            for (var b = 0; b < 12; b++) bytes.push(Math.floor(Math.random() * 256));
+          }
+          var vid = '';
+          for (var k = 0; k < 12; k++) vid += (bytes[k] % 36).toString(36);
+          exp = { arm: bytes[0] % 2 ? 't' : 'c', v: vid, sent: {} };
+        }
+        exp.sent = exp.sent || {};
+        try {
+          store.setItem(EXP_KEY, JSON.stringify(exp));
+        } catch (err) {
+          exp = null;
+        }
+      }
+      if (exp && exp.arm === 't') SUB = tr && tr.t ? tr.t : TEST_SUB;
+      var report = function (ev) {
+        if (!exp || exp.sent[ev]) return;
+        exp.sent[ev] = 1;
+        try {
+          store.setItem(EXP_KEY, JSON.stringify(exp));
+        } catch (err) {
+          /* counted again next time, the worker keeps one row per browser */
+        }
+        var host = (w.location && w.location.hostname) || '';
+        if (host !== 'whizi.io' && host !== 'www.whizi.io') return;
+        var body = JSON.stringify({ exp: EXP, arm: exp.arm, event: ev, visitor: exp.v });
+        var url = 'https://api.whizi.io/api/exp/event';
+        try {
+          if (nav.sendBeacon && nav.sendBeacon(url, new Blob([body], { type: 'text/plain' }))) return;
+        } catch (err) {
+          /* fall through to fetch */
+        }
+        try {
+          w.fetch && w.fetch(url, { method: 'POST', body: body, keepalive: true, mode: 'no-cors' });
+        } catch (err) {
+          /* a lost count, never a broken page */
+        }
+      };
+
+      var bar = d.createElement('div');
+      bar.setAttribute('role', 'complementary');
+      bar.setAttribute('aria-label', tr ? title : app.label);
+      bar.style.cssText =
+        'display:flex;align-items:center;gap:13px;padding:12px 14px;' +
+        'background:#101c33;border-bottom:1px solid #22304d;' +
+        'font-family:Inter,system-ui,-apple-system,sans-serif;';
+
+      var link = d.createElement('a');
+      link.href = storeUrl(app.url, app === IOS, path);
+      link.rel = 'noopener';
+      link.style.cssText = 'display:flex;align-items:center;gap:13px;flex:1;min-width:0;text-decoration:none;';
+
+      var icon = d.createElement('img');
+      // Transparent PNG on a tile we colour ourselves, which is how the icon
+      // reads on the App Store. apple-touch-icon.png is the same art on white.
+      // app-banner-icon.png is the 150px source art (5 KB). icon-192.png is
+      // that same art upscaled, 43 KB, and it was the largest image on every
+      // phone page, articles included, for a 52px tile.
+      icon.src = '/app-banner-icon.png';
+      icon.alt = '';
+      icon.width = 52;
+      icon.height = 52;
+      icon.style.cssText = 'width:52px;height:52px;border-radius:12px;background:#0a1220;flex:none;';
+
+      var meta = d.createElement('div');
+      meta.style.cssText = 'flex:1;min-width:0;';
+
+      var name = d.createElement('div');
+      name.textContent = title;
+      name.style.cssText = 'font-size:15px;font-weight:700;color:#fff;line-height:1.3;';
+
+      var sub = d.createElement('div');
+      sub.textContent = SUB;
+      sub.style.cssText = 'font-size:12.5px;color:#8f9bb0;line-height:1.4;margin-top:2px;';
+
+      var cta = d.createElement('span');
+      cta.textContent = CTA;
+      cta.style.cssText =
+        'background:#2c6bf5;color:#fff;font-size:14px;font-weight:700;' +
+        'padding:9px 18px;border-radius:9px;flex:none;';
+
+      var close = d.createElement('button');
+      close.type = 'button';
+      close.setAttribute('aria-label', DISMISS);
+      close.innerHTML = '&#10005;';
+      close.style.cssText =
+        'background:none;border:0;color:#5d6b83;font-size:17px;line-height:1;' +
+        'padding:8px;cursor:pointer;flex:none;';
+      close.addEventListener('click', function () {
+        report('closed');
+        bar.parentNode && bar.parentNode.removeChild(bar);
+        try {
+          store && store.setItem(app.key, '1');
+        } catch (err) {
+          /* private mode, so it comes back next visit */
+        }
+      });
+
+      meta.appendChild(name);
+      meta.appendChild(sub);
+      link.appendChild(icon);
+      link.appendChild(meta);
+      link.appendChild(cta);
+      bar.appendChild(link);
+      bar.appendChild(close);
+      link.addEventListener('click', function () {
+        report('clicked');
+      });
+      d.body.insertBefore(bar, d.body.firstChild);
+      report('shown');
+    })(window, document);
+  </script>
+
+  <div id="root" class="wz-article-page">
+  <header class="prerender-nav" aria-label="Site navigation">
+    <a class="prerender-logo" href="https://whizi.io/"><img src="https://whizi.io/whiziLogo-64.png" alt="" width="26" height="26" /><span>Whizi</span></a>
+    <nav class="prerender-nav-links">
+      <a href="https://whizi.io/#models-pricing-heading">Models</a>
+      <a href="https://whizi.io/pricing/#wref=%2Fresources%2Fgoogle-ai-ultra-limits%2F">Pricing</a>
+      <a href="https://whizi.io/resources/">Resources</a>
+    </nav>
+    <div class="prerender-nav-actions">
+      <button type="button" class="wz-theme-toggle" aria-label="Toggle dark mode" onclick="var r=document.documentElement,d=r.classList.toggle('wz-dark');try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}"><svg class="tt-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="tt-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+      <a href="https://whizi.io/login" class="prerender-nav-login">Log in</a>
+      <a data-wpos="nav" href="https://whizi.io/pricing/#wref=%2Fresources%2Fgoogle-ai-ultra-limits%2F%40nav" class="prerender-nav-cta" data-chat-label="Continue to Chat" data-wzs="&lt;span>Start Starter for &lt;span data-wzp=&quot;intro:Starter&quot;>$0.99&lt;/span>&lt;/span>"><span>Start Pro for <span data-wzp="intro:Pro">$1.99</span></span></a>
+    </div>
+  </header>
+  <script>(function(){var s=null;document.cookie.split(';').forEach(function(e){var i=e.indexOf('=');if(i<0)return;var n=e.slice(0,i).trim();if(n!=='__client_uat'&&n.indexOf('__client_uat_')!==0)return;var v=e.slice(i+1).trim();if(v&&v!=='0')s=true;else if(s===null)s=false});if(s===null){try{s=localStorage.getItem('clerk_session_active')==='true'&&!!localStorage.getItem('clerk_session_id')}catch(e){s=false}}if(!s)return;document.querySelectorAll('.prerender-nav').forEach(function(h){h.classList.add('is-signed-in');var c=h.querySelector('.prerender-nav-cta');if(c){c.textContent=c.getAttribute('data-chat-label');c.href='/chat'}})})();</script>
+  <script>(function(){try{var C={"exp":"artplan","key":"wz_exp_artplan","api":"https://api.whizi.io","end":1798732800000,"exps":"whizi_exps"};if(document.querySelector('.prerender-nav.is-signed-in'))return;var P=/^#wzpreview-artplan-([ps])$/.exec(location.hash),ls=localStorage,st=null,over=Date.now()>=C.end;try{st=JSON.parse(ls.getItem(C.key)||'null')}catch(e){}if(!st||(st.arm!=='p'&&st.arm!=='s')||!/^[a-z0-9]{12,40}$/.test(st.v||'')){if(over&&!P)return;var r=new Uint8Array(15);crypto.getRandomValues(r);var v='';for(var i=1;i<r.length;i++)v+=(r[i]%36).toString(36);st={arm:r[0]%2?'s':'p',v:v,sent:{}}}st.sent=st.sent||{};var arm=P?P[1]:(over?'p':st.arm);if(!P&&!over){var save=function(){try{ls.setItem(C.key,JSON.stringify(st))}catch(e){}};save();try{var m={};try{m=JSON.parse(ls.getItem(C.exps)||'{}')||{}}catch(e){}m[C.exp]=st.arm;ls.setItem(C.exps,JSON.stringify(m))}catch(e){}if(!st.sent.assigned){st.sent.assigned=1;save();var b=JSON.stringify({exp:C.exp,arm:st.arm,event:'assigned',visitor:st.v}),u=C.api+'/api/exp/event';try{if(!(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([b],{type:'text/plain'}))))fetch(u,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}}}window.__wzPlan=arm;if(arm!=='s')return;var sw=function(){var els=document.querySelectorAll('[data-wzs]');for(var i=0;i<els.length;i++){els[i].innerHTML=els[i].getAttribute('data-wzs');els[i].removeAttribute('data-wzs')}};sw();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sw)}catch(e){}})();</script>
+  <script>(function(){try{var C={"zero":["JPY","KRW","VND"],"whole":["IDR","TWD","UAH","CZK","SEK","NOK","DKK"],"narrow":["IDR","THB","PLN","TRY","UAH","MYR","CZK","SEK","NOK","DKK"],"api":"https://api.whizi.io","pricingKey":"wz_pricing"};var has=function(l,c){for(var i=0;i<l.length;i++)if(l[i]===c)return true;return false};var sym=function(cur){var s='',ps=new Intl.NumberFormat('en',{style:'currency',currency:cur,currencyDisplay:has(C.narrow,cur)?'narrowSymbol':'symbol'}).formatToParts(0);for(var i=0;i<ps.length;i++)if(ps[i].type==='currency')s=ps[i].value;if(!s)throw 0;return s};var join=function(s,n){return /^[A-Z]{3}$/.test(s)?s+' '+n:s+n};var fmt=function(minor,cur){var z=has(C.zero,cur),d=(z||has(C.whole,cur))?0:2;return join(sym(cur),new Intl.NumberFormat('en',{minimumFractionDigits:d,maximumFractionDigits:d}).format(z?minor:minor/100))};var whole=function(n,cur){return join(sym(cur),new Intl.NumberFormat('en',{maximumFractionDigits:0}).format(n))};var major=function(minor,cur){return has(C.zero,cur)?minor:minor/100};var clean=function(x){var p=Math.pow(10,Math.floor(Math.log(x)/Math.LN10)),st=x<1.5*p?p/10:p/2;if(st<1)st=1;return Math.ceil(x/st-1e-9)*st};var amt=function(v){return typeof v==='number'&&isFinite(v)&&v>0};var pricing=function(cb){var q=/[?&]country=([A-Za-z]{2})(&|$)/.exec(location.search),pv=q?'?country='+q[1]:'',k=C.pricingKey+pv,j=null;try{j=JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){j=null}if(j&&j.currency)return cb(j);fetch(C.api+'/api/pricing'+pv).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.currency)return;try{sessionStorage.setItem(k,JSON.stringify(j))}catch(e){}cb(j)}).catch(function(){})};
+var run=function(){var els=document.querySelectorAll('[data-wzp]');if(!els.length)return;pricing(function(j){var cur=String(j.currency||'').toUpperCase();if(!/^[A-Z]{3}$/.test(cur)||cur==='USD')return;for(var i=0;i<els.length;i++){var a=(els[i].getAttribute('data-wzp')||'').split(':'),p=j.plans&&j.plans[a[1]],v=a[0]==='intro'?(j.introByPlan&&j.introByPlan[a[1]]):!p?0:a[0]==='year'?p.yearly:a[0]==='yearmo'?Math.round(p.yearly/12):p.monthly;if(amt(v))try{els[i].textContent=fmt(v,cur)}catch(e){}}})};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+}catch(e){}})();</script>
+
+    <div class="wz-hero">
+      <div class="wz-hero-inner">
+        <nav class="wz-crumbs" aria-label="Breadcrumb">
+          <a href="https://whizi.io/resources/">Resources</a>
+          <span class="sep">/</span>
+          <span>Guide</span>
+        </nav>
+        <h1 class="wz-h1 wz-h1-long">Google AI Ultra limits: <span class="accent">what 5x and 20x really give you in Gemini, Flow, Jules and Antigravity</span></h1>
+        
+        
+      <div class="wz-byrow">
+        <span class="wz-byspace" aria-hidden="true"></span>
+        <div class="wz-byline">
+          <span class="wz-author"><img src="/whiziLogo.png" alt="" width="30" height="30" loading="lazy" />
+          <a class="name" href="https://whizi.io/authors/whizi-research/" rel="author">Whizi Research</a></span>
+          <span><span class="wz-dot"></span>Updated <time datetime="2026-11-01">November 2026</time></span>
+          <span class="wz-mark"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>11 min read</span>
+          <span class="wz-bysep" aria-hidden="true"></span><button type="button" class="wz-sharebtn" data-copied="Link copied" onclick="var s=this.lastChild,l=s.textContent,c=this.dataset.copied;if(navigator.share){navigator.share({title:document.title,url:location.href}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href);s.textContent=c;setTimeout(function(){s.textContent=l},1500)}"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+        </div>
+        <div class="wz-bytools">
+          <details class="wz-lang"><summary aria-label="Also available in"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><span>English</span><i aria-hidden="true"></i></summary><nav aria-label="Also available in"><a class="current" aria-current="true" href="https://whizi.io/resources/google-ai-ultra-limits/" hreflang="en" lang="en">English</a><a href="https://whizi.io/ar/resources/google-ai-ultra-limits/" hreflang="ar" lang="ar">العربية</a><a href="https://whizi.io/de/resources/google-ai-ultra-limits/" hreflang="de" lang="de">Deutsch</a><a href="https://whizi.io/es/resources/google-ai-ultra-limits/" hreflang="es" lang="es">Español</a><a href="https://whizi.io/fr/resources/google-ai-ultra-limits/" hreflang="fr" lang="fr">Français</a><a href="https://whizi.io/id/resources/google-ai-ultra-limits/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="https://whizi.io/it/resources/google-ai-ultra-limits/" hreflang="it" lang="it">Italiano</a><a href="https://whizi.io/ja/resources/google-ai-ultra-limits/" hreflang="ja" lang="ja">日本語</a><a href="https://whizi.io/ko/resources/google-ai-ultra-limits/" hreflang="ko" lang="ko">한국어</a><a href="https://whizi.io/ru/resources/google-ai-ultra-limits/" hreflang="ru" lang="ru">Русский</a><a href="https://whizi.io/th/resources/google-ai-ultra-limits/" hreflang="th" lang="th">ไทย</a><a href="https://whizi.io/tr/resources/google-ai-ultra-limits/" hreflang="tr" lang="tr">Türkçe</a><a href="https://whizi.io/vi/resources/google-ai-ultra-limits/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="https://whizi.io/zh/resources/google-ai-ultra-limits/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="https://whizi.io/zh-Hant/resources/google-ai-ultra-limits/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav></details>
+        </div>
+      </div>
+    
+        <section class="wz-answerlede"><div class="wz-answerlabel"><span class="rule" aria-hidden="true"></span><span class="text">In brief</span><span class="rule" aria-hidden="true"></span></div><p>Google AI Ultra limits, as of November 2026: the $99.99 plan gives 5x the Google AI Pro allowance in the Gemini app, and the $199.99 plan gives 20x. Both refill every 5 hours up to a weekly cap, with no printed prompt count. The $199.99 tier quadruples chat but gives only 2.5x the Flow credits, 25,000 against 10,000.</p></section><script>(function(){try{var C={"exp":"askbar","key":"wz_exp_askbar","api":"https://api.whizi.io","end":1797350400000,"from":1796342400000,"html":"\u003cstyle>.wz-askbar{display:flex;align-items:center;gap:12px;max-width:880px;height:60px;margin:22px auto 0;padding:0 7px 0 16px;border:1px solid #DEE6F2;border-radius:30px;background:#fff;box-shadow:0 10px 28px rgba(15,23,42,.08);box-sizing:border-box}.wz-askbar:focus-within{border-color:rgba(43,108,246,.55)}.wz-askbar-logos{display:flex;flex-shrink:0}.wz-askbar-logos img{width:26px;height:26px;padding:4px;border:1px solid #E6EAF2;border-radius:8px;background:#fff;box-sizing:border-box}.wz-askbar-logos img+img{margin-inline-start:-6px}.wz-askbar input{flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;font:inherit;font-size:17px;color:#0B0F1A;text-overflow:ellipsis}.wz-askbar input::placeholder{color:#8A93A6;opacity:1}.wz-askbar button{flex-shrink:0;height:46px;padding:0 22px;border:0;border-radius:23px;background:#2B6CF6;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}.wz-askbar button:hover{background:#1F56D6}.wz-askbar button[disabled]{opacity:.6;cursor:default}.wz-askbar-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}html.wz-dark .wz-askbar{border-color:#2B3B5E;background:#0D1626;box-shadow:0 10px 28px rgba(0,0,0,.35)}html.wz-dark .wz-askbar input{color:#F2F5FA}html.wz-dark .wz-askbar input::placeholder{color:#7C89A1}html.wz-dark .wz-askbar-logos img{border-color:#2B3B5E}@media (max-width:640px){.wz-askbar{height:54px;padding-inline-start:12px;gap:10px}.wz-askbar input{font-size:16px}.wz-askbar button{height:42px;padding:0 16px}}\u003c/style>\u003cform class=\"wz-askbar\" data-wpos=\"askbar\" novalidate>\u003cspan class=\"wz-askbar-logos\" aria-hidden=\"true\">\u003cimg src=\"https://whizi.io/ai-logos/chatgpt/icon.svg\" alt=\"\" width=\"26\" height=\"26\">\u003cimg src=\"https://whizi.io/ai-logos/claude/icon.svg\" alt=\"\" width=\"26\" height=\"26\">\u003cimg src=\"https://whizi.io/ai-logos/gemini/icon.svg\" alt=\"\" width=\"26\" height=\"26\">\u003c/span>\u003clabel class=\"wz-askbar-sr\" for=\"wz-askbar-q\">Your question\u003c/label>\u003cinput id=\"wz-askbar-q\" name=\"q\" type=\"text\" maxlength=\"4000\" autocomplete=\"off\" enterkeyhint=\"send\" placeholder=\"Ask ChatGPT, Claude or Gemini\">\u003cbutton type=\"submit\">Ask\u003c/button>\u003c/form>","pricing":"https://whizi.io/pricing/"},me=document.currentScript;if(document.querySelector('.prerender-nav.is-signed-in'))return;if(location.hash!=='#wzpreview-askbar'&&window.matchMedia&&matchMedia("(max-width: 767px)").matches)return;var now=Date.now();if(location.hash!=='#wzpreview-askbar'&&(now>=C.end||now<C.from))return;if(!window.__wzClerk)window.__wzClerk=function(){if(window.__wzClerkP)return window.__wzClerkP;window.__wzClerkP=new Promise(function(res,rej){var t=setTimeout(function(){rej('timeout')},15000);var go=function(){window.Clerk.load().then(function(){clearTimeout(t);res(window.Clerk)},rej)};if(window.Clerk&&window.Clerk.load)return go();var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.setAttribute('data-clerk-publishable-key',"pk_live_Y2xlcmsud2hpemkuaW8k");s.src="https://clerk.whizi.io/npm/@clerk/clerk-js@5.128.0/dist/clerk.browser.js";s.onload=go;s.onerror=function(){rej('load')};document.head.appendChild(s)});window.__wzClerkP.catch(function(){window.__wzClerkP=null});return window.__wzClerkP};var ls=localStorage,A=["c","t"],H=location.hash,P=H==='#wzpreview-askbar'||H.indexOf('#wzpreview-askbar-')===0,st=null;try{st=JSON.parse(ls.getItem(C.key)||'null')}catch(e){}if(!st||A.indexOf(st.arm)<0||!/^[a-z0-9]{12,40}$/.test(st.v||'')){var r=new Uint8Array(15);crypto.getRandomValues(r);var v='';for(var i=1;i<r.length;i++)v+=(r[i]%36).toString(36);st={arm:A[r[0]%A.length],v:v,sent:{}}}st.sent=st.sent||{};if(P){var pa=H.slice(18);st={arm:A.indexOf(pa)>=0?pa:A[A.length-1],v:st.v,sent:{}}}var save=function(){if(P)return;try{ls.setItem(C.key,JSON.stringify(st));var m={};try{m=JSON.parse(ls.getItem('whizi_exps')||'{}')||{}}catch(e){}m[C.exp]=st.arm;ls.setItem('whizi_exps',JSON.stringify(m))}catch(e){}};save();var send=function(ev){if(P||st.sent[ev])return;st.sent[ev]=1;save();var b=JSON.stringify({exp:C.exp,arm:st.arm,event:ev,visitor:st.v}),u=C.api+'/api/exp/event';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([b],{type:'text/plain'})))return}catch(e){}try{fetch(u,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}};send('assigned');var spot=me.previousElementSibling;while(spot&&/^(SCRIPT|STYLE)$/.test(spot.tagName))spot=spot.previousElementSibling;spot=spot||me.parentElement;if(st.arm==='t'){me.insertAdjacentHTML('afterend',C.html);var f=me.parentNode.querySelector('.wz-askbar'),q=f.elements.q,btn=f.querySelector('button');f.addEventListener('submit',function(e){e.preventDefault();var text=(q.value||'').trim().slice(0,4000);if(!text){q.focus();return}send('clicked');try{ls.setItem('whizi.articlePrompt',JSON.stringify({text:text,createdAt:Date.now(),path:location.pathname}))}catch(e){}if(window.__wzKeepLang)window.__wzKeepLang();if(document.querySelector('.prerender-nav.is-signed-in')){location.href='/chat';return}btn.disabled=true;try{ls.setItem('social_auth_intent','signup');sessionStorage.setItem('whizi_auth_google_pending',JSON.stringify({kind:'signup',at:Date.now()}))}catch(e){}window.__wzClerk().then(function(K){if(K.user){location.href='/chat';return}return K.client.signIn.authenticateWithRedirect({strategy:'oauth_google',redirectUrl:location.origin+'/sso-callback',redirectUrlComplete:'/chat'})}).catch(function(){location.href=C.pricing})})}if(spot&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){send('shown');io.disconnect()}})},{threshold:.5});io.observe(spot)}}catch(e){}})();</script><script>(function(){try{var C={"exp":"askphone","key":"wz_exp_askphone","api":"https://api.whizi.io","end":1799164800000,"from":1795910400000,"mq":"(max-width: 767px)","ai":"chatgpt","models":{"chatgpt":"openai gpt-6-sol","claude":"anthropic claude-haiku-5.5","gemini":"google gemini-3.1-pro-preview"},"css":".wz-askp{max-width:880px;margin:22px auto 0;box-sizing:border-box;--b:#DEE6F2;--bg:#fff;--ink:#0B0F1A;--mute:#5B6577;--ph:#8A93A6;--blue:#2B6CF6}html.wz-dark .wz-askp{--b:#2B3B5E;--bg:#0D1626;--ink:#F2F5FA;--mute:#93A0B8;--ph:#7C89A1}.wz-askp *{box-sizing:border-box}.wz-askp img{display:block;flex-shrink:0}.wz-askp-line{display:flex;align-items:center;gap:10px;height:58px;padding-inline:10px 6px;border:1px solid var(--b);border-radius:29px;background:var(--bg);box-shadow:0 10px 28px rgba(15,23,42,.08)}.wz-askp-line:focus-within{border-color:rgba(43,108,246,.6);box-shadow:0 0 0 3px rgba(43,108,246,.12),0 10px 28px rgba(15,23,42,.08)}.wz-askp-line img{width:36px;height:36px;border-radius:10px}.wz-askp-line input{flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;font:inherit;font-size:17px;color:var(--ink);text-overflow:ellipsis}.wz-askp-line input::placeholder{color:var(--ph);opacity:1}.wz-askp-line button{flex-shrink:0;height:46px;padding:0 22px;border:0;border-radius:23px;background:var(--blue);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}.wz-askp-lab{margin:0 0 10px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}.wz-askp-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:0;padding-block:8px;line-height:1.25;padding-inline:12px 16px;border:1px solid var(--b);border-radius:16px;background:var(--bg);box-shadow:0 6px 18px rgba(15,23,42,.06);color:var(--ink);font:inherit;font-size:17px;font-weight:700;text-align:start;cursor:pointer}.wz-askp-row+.wz-askp-row{margin-top:10px}.wz-askp-row img{width:34px;height:34px;border-radius:9px}.wz-askp-row span{flex:1;min-width:0;overflow-wrap:anywhere}.wz-askp-row svg{flex-shrink:0;opacity:.45}html[dir=rtl] .wz-askp-row svg{transform:scaleX(-1)}.wz-askp-big{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:58px;padding:8px 18px;line-height:1.25;border:0;border-radius:29px;background:var(--blue);color:#fff;font:inherit;font-size:18px;font-weight:800;box-shadow:0 10px 24px rgba(43,108,246,.28);cursor:pointer}.wz-askp-big img{width:34px;height:34px;border-radius:9px}.wz-askp-big span{min-width:0;overflow-wrap:anywhere}.wz-askp-also{margin-top:12px;text-align:center;font-size:15px;color:var(--mute)}.wz-askp-also button{border:0;background:none;padding:4px 2px;color:var(--blue);font:inherit;font-weight:700;cursor:pointer}.wz-askp button[disabled]{opacity:.6;cursor:default}.wz-askp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}","html":{"a":"\u003cform class=\"wz-askp\" data-wpos=\"askphone\" novalidate>\u003cdiv class=\"wz-askp-line\">\u003cimg src=\"https://whizi.io/ai-logos/chatgpt/icon.svg\" alt=\"\" width=\"36\" height=\"36\">\u003clabel class=\"wz-askp-sr\" for=\"wz-askp-q\">Your question\u003c/label>\u003cinput id=\"wz-askp-q\" name=\"q\" type=\"text\" maxlength=\"4000\" autocomplete=\"off\" enterkeyhint=\"send\" placeholder=\"Ask ChatGPT\">\u003cbutton type=\"submit\">Ask\u003c/button>\u003c/div>\u003c/form>","b":"\u003cdiv class=\"wz-askp\" data-wpos=\"askphone\">\u003cp class=\"wz-askp-lab\">Try it now\u003c/p>\u003cbutton type=\"button\" class=\"wz-askp-row\" data-ai=\"chatgpt\">\u003cimg src=\"https://whizi.io/ai-logos/chatgpt/icon.svg\" alt=\"\" width=\"34\" height=\"34\">\u003cspan>Chat with ChatGPT\u003c/span>\u003csvg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"m9 6 6 6-6 6\"/>\u003c/svg>\u003c/button>\u003cbutton type=\"button\" class=\"wz-askp-row\" data-ai=\"claude\">\u003cimg src=\"https://whizi.io/ai-logos/claude/icon.svg\" alt=\"\" width=\"34\" height=\"34\">\u003cspan>Chat with Claude\u003c/span>\u003csvg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"m9 6 6 6-6 6\"/>\u003c/svg>\u003c/button>\u003cbutton type=\"button\" class=\"wz-askp-row\" data-ai=\"gemini\">\u003cimg src=\"https://whizi.io/ai-logos/gemini/icon.svg\" alt=\"\" width=\"34\" height=\"34\">\u003cspan>Chat with Gemini\u003c/span>\u003csvg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"m9 6 6 6-6 6\"/>\u003c/svg>\u003c/button>\u003c/div>","d":"\u003cdiv class=\"wz-askp\" data-wpos=\"askphone\">\u003cbutton type=\"button\" class=\"wz-askp-big\" data-ai=\"chatgpt\">\u003cimg src=\"https://whizi.io/ai-logos/chatgpt/icon.svg\" alt=\"\" width=\"34\" height=\"34\">\u003cspan>Chat with ChatGPT\u003c/span>\u003c/button>\u003cdiv class=\"wz-askp-also\">or \u003cbutton type=\"button\" data-ai=\"claude\">Claude\u003c/button> · \u003cbutton type=\"button\" data-ai=\"gemini\">Gemini\u003c/button>\u003c/div>\u003c/div>"},"pricing":"https://whizi.io/pricing/"},me=document.currentScript;if(document.querySelector('.prerender-nav.is-signed-in'))return;var pv=location.hash.indexOf('#wzpreview-askphone')===0;if(!pv&&!(window.matchMedia&&matchMedia(C.mq).matches))return;var now=Date.now();if(!pv&&(now>=C.end||now<C.from))return;if(!window.__wzClerk)window.__wzClerk=function(){if(window.__wzClerkP)return window.__wzClerkP;window.__wzClerkP=new Promise(function(res,rej){var t=setTimeout(function(){rej('timeout')},15000);var go=function(){window.Clerk.load().then(function(){clearTimeout(t);res(window.Clerk)},rej)};if(window.Clerk&&window.Clerk.load)return go();var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.setAttribute('data-clerk-publishable-key',"pk_live_Y2xlcmsud2hpemkuaW8k");s.src="https://clerk.whizi.io/npm/@clerk/clerk-js@5.128.0/dist/clerk.browser.js";s.onload=go;s.onerror=function(){rej('load')};document.head.appendChild(s)});window.__wzClerkP.catch(function(){window.__wzClerkP=null});return window.__wzClerkP};var ls=localStorage,A=["c","a","b","d"],H=location.hash,P=H==='#wzpreview-askphone'||H.indexOf('#wzpreview-askphone-')===0,st=null;try{st=JSON.parse(ls.getItem(C.key)||'null')}catch(e){}if(!st||A.indexOf(st.arm)<0||!/^[a-z0-9]{12,40}$/.test(st.v||'')){var r=new Uint8Array(15);crypto.getRandomValues(r);var v='';for(var i=1;i<r.length;i++)v+=(r[i]%36).toString(36);st={arm:A[r[0]%A.length],v:v,sent:{}}}st.sent=st.sent||{};if(P){var pa=H.slice(20);st={arm:A.indexOf(pa)>=0?pa:A[A.length-1],v:st.v,sent:{}}}var save=function(){if(P)return;try{ls.setItem(C.key,JSON.stringify(st));var m={};try{m=JSON.parse(ls.getItem('whizi_exps')||'{}')||{}}catch(e){}m[C.exp]=st.arm;ls.setItem('whizi_exps',JSON.stringify(m))}catch(e){}};save();var send=function(ev){if(P||st.sent[ev])return;st.sent[ev]=1;save();var b=JSON.stringify({exp:C.exp,arm:st.arm,event:ev,visitor:st.v}),u=C.api+'/api/exp/event';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([b],{type:'text/plain'})))return}catch(e){}try{fetch(u,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}};if(!P){try{var m=JSON.parse(ls.getItem('whizi_exps')||'{}')||{};if(m.askbar){delete m.askbar;ls.setItem('whizi_exps',JSON.stringify(m))}}catch(e){}}send('assigned');var spot=me.previousElementSibling;while(spot&&/^(SCRIPT|STYLE)$/.test(spot.tagName))spot=spot.previousElementSibling;spot=spot||me.parentElement;if(C.html[st.arm]){me.insertAdjacentHTML('afterend','<style>'+C.css+'</style>'+C.html[st.arm]);var box=me.parentNode.querySelector('.wz-askp'),busy=false;var go=function(ai,text){if(busy||!C.models[ai])return;send('clicked');send('clicked_'+ai);try{if(text)ls.setItem('whizi.articlePrompt',JSON.stringify({text:text,createdAt:Date.now(),path:location.pathname}));ls.setItem('whizi.articleModel',JSON.stringify({model:C.models[ai],at:Date.now()}))}catch(e){}if(window.__wzKeepLang)window.__wzKeepLang();if(document.querySelector('.prerender-nav.is-signed-in')){location.href='/chat';return}busy=true;var bs=box.querySelectorAll('button');for(var i=0;i<bs.length;i++)bs[i].disabled=true;try{ls.setItem('social_auth_intent','signup');sessionStorage.setItem('whizi_auth_google_pending',JSON.stringify({kind:'signup',at:Date.now()}))}catch(e){}window.__wzClerk().then(function(K){if(K.user){location.href='/chat';return}return K.client.signIn.authenticateWithRedirect({strategy:'oauth_google',redirectUrl:location.origin+'/sso-callback',redirectUrlComplete:'/chat'})}).catch(function(){location.href=C.pricing})};if(st.arm==='a'){var q=box.querySelector('input');box.addEventListener('submit',function(e){e.preventDefault();var t=(q.value||'').trim().slice(0,4000);if(!t){q.focus();return}go(C.ai,t)})}else{box.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('button[data-ai]'):null;if(b)go(b.getAttribute('data-ai'),'')})}}if(spot&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){send('shown');io.disconnect()}})},{threshold:.5});io.observe(spot)}}catch(e){}})();</script><script>(function(){try{var C={"exp":"onetap","key":"wz_exp_onetap","api":"https://api.whizi.io","end":1797350400000,"wait":10000,"scroll":0.25};if(document.querySelector('.prerender-nav.is-signed-in'))return;if(location.hash!=='#wzpreview-onetap'&&Date.now()>=C.end)return;if(!window.matchMedia||!matchMedia('(min-width: 1024px) and (pointer: fine)').matches)return;if(!window.__wzClerk)window.__wzClerk=function(){if(window.__wzClerkP)return window.__wzClerkP;window.__wzClerkP=new Promise(function(res,rej){var t=setTimeout(function(){rej('timeout')},15000);var go=function(){window.Clerk.load().then(function(){clearTimeout(t);res(window.Clerk)},rej)};if(window.Clerk&&window.Clerk.load)return go();var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.setAttribute('data-clerk-publishable-key',"pk_live_Y2xlcmsud2hpemkuaW8k");s.src="https://clerk.whizi.io/npm/@clerk/clerk-js@5.128.0/dist/clerk.browser.js";s.onload=go;s.onerror=function(){rej('load')};document.head.appendChild(s)});window.__wzClerkP.catch(function(){window.__wzClerkP=null});return window.__wzClerkP};var ls=localStorage,A=["c","t"],H=location.hash,P=H==='#wzpreview-onetap'||H.indexOf('#wzpreview-onetap-')===0,st=null;try{st=JSON.parse(ls.getItem(C.key)||'null')}catch(e){}if(!st||A.indexOf(st.arm)<0||!/^[a-z0-9]{12,40}$/.test(st.v||'')){var r=new Uint8Array(15);crypto.getRandomValues(r);var v='';for(var i=1;i<r.length;i++)v+=(r[i]%36).toString(36);st={arm:A[r[0]%A.length],v:v,sent:{}}}st.sent=st.sent||{};if(P){var pa=H.slice(18);st={arm:A.indexOf(pa)>=0?pa:A[A.length-1],v:st.v,sent:{}}}var save=function(){if(P)return;try{ls.setItem(C.key,JSON.stringify(st));var m={};try{m=JSON.parse(ls.getItem('whizi_exps')||'{}')||{}}catch(e){}m[C.exp]=st.arm;ls.setItem('whizi_exps',JSON.stringify(m))}catch(e){}};save();var send=function(ev){if(P||st.sent[ev])return;st.sent[ev]=1;save();var b=JSON.stringify({exp:C.exp,arm:st.arm,event:ev,visitor:st.v}),u=C.api+'/api/exp/event';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([b],{type:'text/plain'})))return}catch(e){}try{fetch(u,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}};send('assigned');var fired=false,popup=function(){var o=document.querySelector('.wzo');return !!(o&&o.getClientRects().length>0)};var open=function(){window.__wzClerk().then(function(K){if(K.user)return;var tries=0;var go=function(){if(popup()){if(++tries<120)setTimeout(go,1000);return}if(window.__wzKeepLang)window.__wzKeepLang();K.openGoogleOneTap({signInForceRedirectUrl:'/sso-callback',signUpForceRedirectUrl:'/sso-callback',cancelOnTapOutside:false});send('shown');if('MutationObserver' in window){var mo=new MutationObserver(function(){if(popup()){try{K.closeGoogleOneTap()}catch(e){}mo.disconnect()}});mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','style']})}};go()}).catch(function(){})};var fire=function(){if(fired)return;fired=true;window.removeEventListener('scroll',onScroll);clearTimeout(timer);send('eligible');if(st.arm==='t')open()};var onScroll=function(){var h=document.documentElement.scrollHeight-innerHeight;if(h>0&&scrollY/h>=C.scroll)fire()};var timer=setTimeout(fire,P?1500:C.wait);window.addEventListener('scroll',onScroll,{passive:true})}catch(e){}})();</script><script>(function(){var run=function(){try{var C={"exp":"gcard","key":"wz_exp_gcard","api":"https://api.whizi.io","end":1797436800000,"css":".wz-g{width:18px;height:18px;flex:0 0 auto;display:block}.wz-gbtn{display:inline-flex;align-items:center;gap:10px;box-sizing:border-box;background:#fff;color:#0B0F1A;border:1px solid #D5DEEC;padding:10px 22px 10px 16px;border-radius:999px;font-size:14.5px;font-weight:700;text-decoration:none;cursor:pointer}.wz-gbtn:hover{border-color:#B9C6DB}.wz-midcta-actions.wz-two{gap:10px 12px}.wz-midcta-actions.wz-two .wz-midcta-btn{display:inline-flex;align-items:center}.wz-glink{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;color:#0B0F1A;text-decoration:none;cursor:pointer}.wz-glink .wz-g{width:16px;height:16px}.wz-gbusy{opacity:.6;pointer-events:none}html.wz-dark .wz-gbtn{background:#101B2E;border-color:#22314F;color:#F2F5FA}html.wz-dark .wz-gbtn:hover{border-color:#34496F}html.wz-dark .wz-glink{color:#F2F5FA}","g":"\u003csvg class=\"wz-g\" viewBox=\"0 0 48 48\" aria-hidden=\"true\">\u003cpath fill=\"#EA4335\" d=\"M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z\"/>\u003cpath fill=\"#4285F4\" d=\"M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z\"/>\u003cpath fill=\"#FBBC05\" d=\"M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z\"/>\u003cpath fill=\"#34A853\" d=\"M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z\"/>\u003c/svg>","words":{"a":"Continue with Google","d":"Try free with Google"},"pricing":"https://whizi.io/pricing/"};if(document.querySelector('.prerender-nav.is-signed-in'))return;var card=document.querySelector('.wz-midcta'),act=card&&card.querySelector('.wz-midcta-actions'),pay=act&&act.querySelector('.wz-midcta-btn');if(!act||!pay)return;if(!window.__wzClerk)window.__wzClerk=function(){if(window.__wzClerkP)return window.__wzClerkP;window.__wzClerkP=new Promise(function(res,rej){var t=setTimeout(function(){rej('timeout')},15000);var go=function(){window.Clerk.load().then(function(){clearTimeout(t);res(window.Clerk)},rej)};if(window.Clerk&&window.Clerk.load)return go();var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.setAttribute('data-clerk-publishable-key',"pk_live_Y2xlcmsud2hpemkuaW8k");s.src="https://clerk.whizi.io/npm/@clerk/clerk-js@5.128.0/dist/clerk.browser.js";s.onload=go;s.onerror=function(){rej('load')};document.head.appendChild(s)});window.__wzClerkP.catch(function(){window.__wzClerkP=null});return window.__wzClerkP};var ls=localStorage,A=["a","d"],H=location.hash,P=H==='#wzpreview-gcard'||H.indexOf('#wzpreview-gcard-')===0,st=null;try{st=JSON.parse(ls.getItem(C.key)||'null')}catch(e){}if(!st||A.indexOf(st.arm)<0||!/^[a-z0-9]{12,40}$/.test(st.v||'')){var r=new Uint8Array(15);crypto.getRandomValues(r);var v='';for(var i=1;i<r.length;i++)v+=(r[i]%36).toString(36);st={arm:A[r[0]%A.length],v:v,sent:{}}}st.sent=st.sent||{};if(P){var pa=H.slice(17);st={arm:A.indexOf(pa)>=0?pa:A[A.length-1],v:st.v,sent:{}}}var save=function(){if(P)return;try{ls.setItem(C.key,JSON.stringify(st));var m={};try{m=JSON.parse(ls.getItem('whizi_exps')||'{}')||{}}catch(e){}m[C.exp]=st.arm;ls.setItem('whizi_exps',JSON.stringify(m))}catch(e){}};save();var send=function(ev){if(P||st.sent[ev])return;st.sent[ev]=1;save();var b=JSON.stringify({exp:C.exp,arm:st.arm,event:ev,visitor:st.v}),u=C.api+'/api/exp/event';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([b],{type:'text/plain'})))return}catch(e){}try{fetch(u,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}};var over=!P&&Date.now()>=C.end;if(over){st={arm:'a',v:st.v,sent:{}};send=function(){}}send('assigned');var gBusy=false,go=function(slot,el){if(gBusy)return;if(document.querySelector('.prerender-nav.is-signed-in')){location.href='/chat';return}gBusy=true;if(el)el.className+=' wz-gbusy';try{var m={};try{m=JSON.parse(ls.getItem('whizi_exps')||'{}')||{}}catch(e){}m.gbtn=slot;ls.setItem('whizi_exps',JSON.stringify(m))}catch(e){}if(window.__wzKeepLang)window.__wzKeepLang();try{ls.setItem('social_auth_intent','signup');sessionStorage.setItem('whizi_auth_google_pending',JSON.stringify({kind:'signup',at:Date.now()}))}catch(e){}window.__wzClerk().then(function(K){if(K.user){location.href='/chat';return}return K.client.signIn.authenticateWithRedirect({strategy:'oauth_google',redirectUrl:location.origin+'/sso-callback',redirectUrlComplete:'/chat'})}).catch(function(){location.href=C.pricing})};var s=document.createElement('style');s.textContent=C.css;document.head.appendChild(s);var w=C.words[st.arm]||C.words.a;var b=document.createElement('a');b.className='wz-gbtn';b.href='#';b.setAttribute('role','button');b.setAttribute('data-wpos','gmid');b.innerHTML=C.g+'<span>'+w+'</span>';var second=act.querySelector('.wz-midcta-link');if(second)second.parentNode.removeChild(second);act.className+=' wz-two';act.appendChild(b);b.addEventListener('click',function(e){e.preventDefault();send('clicked_google');go('mid',b)});pay.addEventListener('click',function(){send('clicked_paid')});var side=document.querySelector('.wz-sidecta a.link');if(side){var l=document.createElement('a');l.className='wz-glink';l.href='#';l.setAttribute('role','button');l.setAttribute('data-wpos','gside');l.innerHTML=C.g+'<span>'+w+'</span>';side.parentNode.appendChild(l);l.addEventListener('click',function(e){e.preventDefault();send('clicked_google');go('side',l)})}if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){send('shown');io.disconnect()}})},{threshold:.5});io.observe(card)}}catch(e){}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script><script>(function(){try{var C={"api":"https://api.whizi.io","slots":["nav","side","mid","mid2","late","latet","sticky","end","end2","strip","offer","prompt","prompt3b","gmid","gside","goffer"]};if(document.querySelector('.prerender-nav.is-signed-in')||/^#wzpreview/.test(location.hash))return;var ls=localStorage,K='wz_press',st=null;try{st=JSON.parse(ls.getItem(K)||'null')}catch(e){}if(!st||!/^[a-z0-9]{14}$/.test(st.v||'')){var r=new Uint8Array(14);crypto.getRandomValues(r);var v='';for(var i=0;i<r.length;i++)v+=(r[i]%36).toString(36);st={v:v,s:{}}}st.s=st.s||{};var send=function(arm,ev){if(st.s[arm])return;st.s[arm]=1;try{ls.setItem(K,JSON.stringify(st))}catch(e){}var b=JSON.stringify({exp:'press',arm:arm,event:ev,visitor:st.v+arm}),u=C.api+'/api/exp/event';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([b],{type:'text/plain'})))return}catch(e){}try{fetch(u,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}};send('view','shown');document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('[data-wpos]'):null;if(!a)return;var s=a.getAttribute('data-wpos');if(C.slots.indexOf(s)>=0)send(s,'clicked')},true)}catch(e){}})();</script><script>(function(){var run=function(){try{var C={"exp":"artroute","key":"wz_exp_artroute","api":"https://api.whizi.io","end":1797436800000,"slots":["nav","side","mid","late","sticky","end"],"reg":"https://whizi.io/register","source":"article_cta"};if(document.querySelector('.prerender-nav.is-signed-in'))return;if(location.hash.indexOf('#wzpreview-artroute')!==0&&Date.now()>=C.end)return;var ls=localStorage,A=["c","t"],H=location.hash,P=H==='#wzpreview-artroute'||H.indexOf('#wzpreview-artroute-')===0,st=null;try{st=JSON.parse(ls.getItem(C.key)||'null')}catch(e){}if(!st||A.indexOf(st.arm)<0||!/^[a-z0-9]{12,40}$/.test(st.v||'')){var r=new Uint8Array(15);crypto.getRandomValues(r);var v='';for(var i=1;i<r.length;i++)v+=(r[i]%36).toString(36);st={arm:A[r[0]%A.length],v:v,sent:{}}}st.sent=st.sent||{};if(P){var pa=H.slice(20);st={arm:A.indexOf(pa)>=0?pa:A[A.length-1],v:st.v,sent:{}}}var save=function(){if(P)return;try{ls.setItem(C.key,JSON.stringify(st));var m={};try{m=JSON.parse(ls.getItem('whizi_exps')||'{}')||{}}catch(e){}m[C.exp]=st.arm;ls.setItem('whizi_exps',JSON.stringify(m))}catch(e){}};save();var send=function(ev){if(P||st.sent[ev])return;st.sent[ev]=1;save();var b=JSON.stringify({exp:C.exp,arm:st.arm,event:ev,visitor:st.v}),u=C.api+'/api/exp/event';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([b],{type:'text/plain'})))return}catch(e){}try{fetch(u,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}};send('assigned');var nav=document.querySelector('.prerender-nav-cta'),norm=function(s){return(s||'').split(/[^!-~\u00a1-\uffff]+/).join(' ').trim()},sel=C.slots.map(function(s){return'a[data-wpos="'+s+'"]'}).join(','),pay=function(a){if(a.getAttribute('data-wzr'))return true;var n=nav?norm(nav.textContent):'',p=(a.pathname||'').split('/').filter(Boolean);return !!n&&p[p.length-1]==='pricing'&&norm(a.textContent).indexOf(n)>=0},apply=function(){if(st.arm!=='t')return;var plan=window.__wzPlan==='s'?'Starter':'Pro',as=document.querySelectorAll(sel);for(var i=0;i<as.length;i++){var a=as[i];if(a.getAttribute('data-wzr')||!pay(a))continue;var h=a.getAttribute('href')||'',k=h.indexOf('#');a.setAttribute('data-wzr','1');a.setAttribute('href',C.reg+'?plan='+plan+'&billing=monthly&source='+C.source+(k>=0?h.slice(k):''))}};apply();document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest(sel):null;if(!a)return;apply();if(pay(a))send('clicked_paid')},true)}catch(e){}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+      </div>
+    </div>
+    <main class="wz-layout">
+      <aside class="wz-rail wz-rail-l"><div class="wz-rail-inner wz-side">
+        <div class="label">Contents</div>
+      <nav class="wz-toc" aria-label="Table of contents">
+        <a href="#what-are-the-google-ai-ultra-limits-tier-by-tier">What are the Google AI Ultra limits, tier by tier?</a>
+<a href="#what-does-the-19999-ultra-add-over-the-9999-ultra">What does the $199.99 Ultra add over the $99.99 Ultra?</a>
+<a href="#how-many-prompts-a-day-does-google-ai-ultra-give-you">How many prompts a day does Google AI Ultra give you?</a>
+<a href="#how-many-veo-videos-can-you-make-with-google-ai-ultra">How many Veo videos can you make with Google AI Ultra?</a>
+<a href="#what-are-the-google-ai-ultra-limits-in-antigravity-and-jules">What are the Google AI Ultra limits in Antigravity and Jules?</a>
+<a href="#when-do-google-ai-ultra-limits-reset-and-where-can-you-check-them">When do Google AI Ultra limits reset, and where can you check them?</a>
+<a href="#is-there-a-cheaper-way-to-get-gemini-pro-on-a-meter-you-can-count">Is there a cheaper way to get Gemini Pro on a meter you can count?</a>
+      </nav>
+      </div></aside>
+      <article class="wz-article">
+        
+        
+        
+      <section class="wz-section" id="what-are-the-google-ai-ultra-limits-tier-by-tier">
+        <div class="wz-body">
+          <h2>What are the Google AI Ultra limits, tier by tier?</h2>
+          <p class="wz-drop">Google AI Ultra comes in two tiers, and Google prints a number for most of its limits except the one people pay for: chat in the Gemini app. We compiled this table on 25 October 2026 from Google&#39;s <a href="https://gemini.google/us/subscriptions/">US subscriptions page</a> and the help pages named under it, for a personal account in the US. On 26 November 2026 we re-checked the price, multiplier, refill, context, Flow credit and storage rows against Google&#39;s subscriptions and Gemini limits pages, and none had changed. AI Pro is there for scale.</p>
+<figure class="wz-cover"><img src="https://whizi.io/article-art/google-ai-ultra-limits.webp" alt="Two chrome Gemini stars in a charcoal studio, one on a tall black plinth beside a tall stack of terracotta blocks and one on a low base beside a few rainbow glass cubes." width="680" height="240" /></figure>
+<div class="wz-tablewrap"><table>
+<thead><tr><th>Limit, as of 25 October 2026</th><th>Google AI Pro ($19.99)</th><th>Ultra ($99.99)</th><th>Ultra ($199.99)</th></tr></thead>
+<tbody><tr><td>Top Gemini model in the app</td><td>Gemini 4 Neon</td><td>Gemini 4 Carbon, Ultra only</td><td>Gemini 4 Carbon, Ultra only</td></tr><tr><td>Gemini app usage</td><td>4x standard</td><td>5x AI Pro (20x standard)</td><td>20x AI Pro (80x standard)</td></tr><tr><td>Refill</td><td>Every 5 hours, to a weekly cap</td><td>Every 5 hours, to a weekly cap</td><td>Every 5 hours, to a weekly cap</td></tr><tr><td>Price per standard allowance</td><td>$5.00</td><td>$5.00</td><td>$2.50</td></tr><tr><td>Context window in the Gemini app</td><td>1M tokens</td><td>1M tokens</td><td>1M tokens</td></tr><tr><td>Uploads per prompt</td><td>10 files, 1 hour of video, 3 hours of audio</td><td>Same</td><td>Same</td></tr><tr><td>Flow credits a month</td><td>1,000</td><td>10,000</td><td>25,000</td></tr><tr><td>Flow credits a day, every account</td><td>50</td><td>50</td><td>50</td></tr><tr><td>Veo 3.1 Fast clip in Flow</td><td>20 credits</td><td>10 credits</td><td>10 credits</td></tr><tr><td>Veo 3.1 Lite clip, lower priority</td><td>Not available</td><td>0 credits</td><td>0 credits</td></tr><tr><td>4K upscaling in Flow</td><td>Not available</td><td>50 credits</td><td>50 credits</td></tr><tr><td>Gemini Notebook notebooks</td><td>500</td><td>500</td><td>500</td></tr><tr><td>Sources per notebook</td><td>300</td><td>500</td><td>600</td></tr><tr><td>Jules tasks, rolling 24 hours</td><td>100, 15 at once</td><td>300, 60 at once</td><td>300, 60 at once</td></tr><tr><td>Antigravity agent</td><td>&quot;Entry rate limits&quot;</td><td>&quot;Higher rate limits&quot;</td><td>&quot;Highest rate limits&quot;</td></tr><tr><td>Cloud storage</td><td>5 TB</td><td>20 TB</td><td>30 TB</td></tr></tbody>
+</table></div>
+<p>The meter and context rows come from Google&#39;s <a href="https://support.google.com/gemini/answer/16275805">Gemini limits page</a>, which puts Ultra at &quot;5x or 20x higher than AI Pro limits depending on your subscription&quot;. The upload row is from its <a href="https://support.google.com/gemini/answer/14903178">upload page</a>, and the Flow rows from the <a href="https://support.google.com/flow/answer/16526234">Flow credits page</a>. Notebooks and sources come from the <a href="https://support.google.com/notebooklm/answer/16213268">Notebook plans page</a>, Jules from its <a href="https://jules.google/docs/usage-limits/">limits page</a>, and storage from <a href="https://one.google.com/about/google-ai-plans/">Google One&#39;s plan table</a>. We worked out the price per allowance ourselves: $99.99 over 20 and $19.99 over 4 both come to $5.00, and $199.99 over 80 comes to $2.50.</p>
+        </div>
+      </section>
+      
+      
+        <aside class="wz-midcta">
+          <img src="https://whizi.io/whiziLogo.png" alt="" width="30" height="30" loading="lazy" />
+          <div class="wz-midcta-text">
+            <div class="head" data-wzs="ChatGPT and Claude on one bill.">Gemini Pro on a meter you can count</div>
+            <p class="sub" data-wzs="&lt;span>Whizi Starter puts ChatGPT Luna, Claude Haiku and Whizi AI in one chat. Its first 7 days are &lt;span data-wzp=&quot;intro:Starter&quot;>$0.99&lt;/span>, before any full month.&lt;/span>">Gemini Pro at 10 credits a message next to GPT and Claude on one login, with the credit price of every model shown before you send.</p>
+            <p class="wz-midcta-actions">
+              <a class="wz-midcta-btn" data-wpos="mid" href="/pricing/#wref=%2Fresources%2Fgoogle-ai-ultra-limits%2F%40mid" data-wzs="&lt;span>Start Starter for &lt;span data-wzp=&quot;intro:Starter&quot;>$0.99&lt;/span>&lt;/span>"><span>Start Pro for <span data-wzp="intro:Pro">$1.99</span></span></a>
+              <a class="wz-midcta-link" data-wpos="mid2" href="/docs/using-gemini-in-whizi/">Gemini in Whizi: models and credit costs</a>
+            </p>
+          </div>
+        </aside>
+      
+    
+
+      <section class="wz-section" id="what-does-the-19999-ultra-add-over-the-9999-ultra">
+        <div class="wz-body">
+          <h2>What does the $199.99 Ultra add over the $99.99 Ultra?</h2>
+          <p>The $199.99 Ultra doubles the price and quadruples only one thing, the Gemini app allowance. Every other limit Google prints grows by less than the price does, or not at all.</p>
+<figure class="wz-chart"><figcaption>The $199.99 Ultra doubles the price but quadruples only Gemini chat</figcaption><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 580" width="700" height="580" role="img" aria-label="The $199.99 Ultra doubles the price but quadruples only Gemini chat" style="width:100%;height:auto;max-width:700px;font-family:inherit;display:block;overflow:visible"><circle cx="165" cy="34" r="5" fill="#2F6BFF" class="wzf-blue"/><text x="176" y="38" font-size="11.5" font-weight="500" fill="#5B657A" class="wzf-muted" text-anchor="start">Ultra $99.99</text><circle cx="280.28000000000003" cy="34" r="5" fill="#EB6834" class="wzf-orange"/><text x="291.28000000000003" y="38" font-size="11.5" font-weight="500" fill="#5B657A" class="wzf-muted" text-anchor="start">Ultra $199.99</text><line x1="160" x2="160" y1="44" y2="538" stroke="#DEE6F2" class="wzs-grid"/><text x="160" y="556" font-size="11.5" font-weight="500" fill="#5B657A" class="wzf-muted" text-anchor="middle">0</text><line x1="247.5" x2="247.5" y1="44" y2="538" stroke="#DEE6F2" class="wzs-grid"/><text x="247.5" y="556" font-size="11.5" font-weight="500" fill="#5B657A" class="wzf-muted" text-anchor="middle">1</text><line x1="335" x2="335" y1="44" y2="538" stroke="#DEE6F2" class="wzs-grid"/><text x="335" y="556" font-size="11.5" font-weight="500" fill="#5B657A" class="wzf-muted" text-anchor="middle">2</text><line x1="422.5" x2="422.5" y1="44" y2="538" stroke="#DEE6F2" class="wzs-grid"/><text x="422.5" y="556" font-size="11.5" font-weight="500" fill="#5B657A" class="wzf-muted" text-anchor="middle">3</text><line x1="510" x2="510" y1="44" y2="538" stroke="#DEE6F2" class="wzs-grid"/><text x="510" y="556" font-size="11.5" font-weight="500" fill="#5B657A" class="wzf-muted" text-anchor="middle">4</text><text x="335" y="576" font-size="11" font-weight="500" fill="#5B657A" class="wzf-muted" text-anchor="middle">times what the $99.99 Ultra gets</text><text x="144" y="83" font-size="14" font-weight="700" fill="currentColor" text-anchor="end">Gemini app usage</text><line x1="247.5" x2="510" y1="78" y2="78" stroke="#DEE6F2" class="wzs-line" stroke-width="10" stroke-linecap="round"/><circle cx="247.5" cy="78" r="9" fill="#2F6BFF" stroke="#FFFFFF" class="wzf-blue wzs-paper" stroke-width="2"/><circle cx="510" cy="78" r="9" fill="#EB6834" stroke="#FFFFFF" class="wzf-orange wzs-paper" stroke-width="2"/><text x="528" y="75.5" font-size="12.5" font-weight="700" fill="#EB6834" class="wzf-note" text-anchor="start">20x to 80x the</text><text x="528" y="90.5" font-size="12.5" font-weight="700" fill="#EB6834" class="wzf-note" text-anchor="start">free limit</text><text x="144" y="167" font-size="14" font-weight="700" fill="currentColor" text-anchor="end">Monthly price</text><line x1="247.5" x2="335" y1="162" y2="162" stroke="#DEE6F2" class="wzs-line" stroke-width="10" stroke-linecap="round"/><circle cx="247.5" cy="162" r="9" fill="#2F6BFF" stroke="#FFFFFF" class="wzf-blue wzs-paper" stroke-width="2"/><circle cx="335" cy="162" r="9" fill="#EB6834" stroke="#FFFFFF" class="wzf-orange wzs-paper" stroke-width="2"/><text x="353" y="167" font-size="12.5" font-weight="700" fill="#EB6834" class="wzf-note" text-anchor="start">$99.99 to $199.99</text><text x="144" y="251" font-size="14" font-weight="700" fill="currentColor" text-anchor="end">Flow credits</text><line x1="247.5" x2="378.75" y1="246" y2="246" stroke="#DEE6F2" class="wzs-line" stroke-width="10" stroke-linecap="round"/><circle cx="247.5" cy="246" r="9" fill="#2F6BFF" stroke="#FFFFFF" class="wzf-blue wzs-paper" stroke-width="2"/><circle cx="378.75" cy="246" r="9" fill="#EB6834" stroke="#FFFFFF" class="wzf-orange wzs-paper" stroke-width="2"/><text x="396.75" y="251" font-size="12.5" font-weight="700" fill="#EB6834" class="wzf-note" text-anchor="start">10,000 to 25,000 a month</text><text x="144" y="335" font-size="14" font-weight="700" fill="currentColor" text-anchor="end">Cloud storage</text><line x1="247.5" x2="291.25" y1="330" y2="330" stroke="#DEE6F2" class="wzs-line" stroke-width="10" stroke-linecap="round"/><circle cx="247.5" cy="330" r="9" fill="#2F6BFF" stroke="#FFFFFF" class="wzf-blue wzs-paper" stroke-width="2"/><circle cx="291.25" cy="330" r="9" fill="#EB6834" stroke="#FFFFFF" class="wzf-orange wzs-paper" stroke-width="2"/><text x="309.25" y="335" font-size="12.5" font-weight="700" fill="#EB6834" class="wzf-note" text-anchor="start">20 TB to 30 TB</text><text x="144" y="410.5" font-size="14" font-weight="700" fill="currentColor" text-anchor="end">Sources per</text><text x="144" y="427.5" font-size="14" font-weight="700" fill="currentColor" text-anchor="end">notebook</text><line x1="247.5" x2="265" y1="414" y2="414" stroke="#DEE6F2" class="wzs-line" stroke-width="10" stroke-linecap="round"/><circle cx="247.5" cy="414" r="9" fill="#2F6BFF" stroke="#FFFFFF" class="wzf-blue wzs-paper" stroke-width="2"/><circle cx="265" cy="414" r="9" fill="#EB6834" stroke="#FFFFFF" class="wzf-orange wzs-paper" stroke-width="2"/><text x="283" y="419" font-size="12.5" font-weight="700" fill="#EB6834" class="wzf-note" text-anchor="start">500 to 600</text><text x="144" y="503" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="end">Jules tasks a day</text><line x1="247.5" x2="247.5" y1="498" y2="498" stroke="#DEE6F2" class="wzs-line" stroke-width="10" stroke-linecap="round"/><circle cx="247.5" cy="498" r="9" fill="#2F6BFF" stroke="#FFFFFF" class="wzf-blue wzs-paper" stroke-width="2"/><circle cx="247.5" cy="498" r="9" fill="#EB6834" stroke="#FFFFFF" class="wzf-orange wzs-paper" stroke-width="2"/><text x="265.5" y="503" font-size="12.5" font-weight="700" fill="#EB6834" class="wzf-note" text-anchor="start">300 on both</text></svg></figure>
+<p>So the second $100 is a chat and coding purchase. Google&#39;s <a href="https://blog.google/products-and-platforms/products/google-one/google-ai-subscriptions/">I/O post</a> of 19 May 2026 gave the $200 plan &quot;a 20X higher usage limit in the Gemini app and Google Antigravity than our Pro plan&quot;, and the same multiple shows up in both products. If you mostly make video, the math flips. The $99.99 tier gets 100 Flow credits per dollar, and the $199.99 tier gets 125, which is only a quarter more for twice the bill.</p>
+<p>Two things on the $199.99 plan don&#39;t scale at all. Jules counts 300 tasks a day and 60 at once on either Ultra plan. And Google One&#39;s table gives both of the Ultra tiers 30,000 Flow Music credits a month. If those are the tools you use, the $99.99 Ultra already gets you to the ceiling.</p>
+        </div>
+      </section>
+      
+        <aside class="wz-pbox" aria-label="Try this prompt in Whizi" data-pab="c" data-pak="0x0xisv">
+          <div class="wz-pbox-head"><img src="https://whizi.io/whiziLogo-64.png" alt="" width="22" height="22" loading="lazy" /><span>Try this prompt on Claude, ChatGPT and Gemini</span></div>
+          <form class="wz-pbox-bar" onsubmit="event.preventDefault();var f=this,t=f.elements.q,q=(t.value||&#39;&#39;).trim().slice(0,4000);if(!q){t.focus();return}try{localStorage.setItem(&#39;whizi.articlePrompt&#39;,JSON.stringify({text:q,createdAt:Date.now(),path:location.pathname}))}catch(e){}location.href=document.querySelector(&#39;.prerender-nav.is-signed-in&#39;)?&#39;/chat&#39;:f.querySelector(&#39;.wz-pbox-go&#39;).href">
+            <label for="wz-pbox-q" class="wz-pbox-sr">Prompt</label>
+            <textarea id="wz-pbox-q" name="q" rows="3" maxlength="4000" onkeydown="if(event.key===&#39;Enter&#39;&amp;&amp;!event.shiftKey&amp;&amp;!event.isComposing){event.preventDefault();this.form.requestSubmit()}">I am making a ninety second promo video from AI clips and have a limited number of credits. Plan it as eight shots, tell me which to generate first and how to save credits on retries.</textarea>
+            <div class="wz-pbox-tools">
+              <span class="wz-pbox-tool" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/></svg>Attach</span>
+              <span class="wz-pbox-tool" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Web search</span>
+              <span class="wz-pbox-tool" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>Image</span>
+              <button type="submit" class="wz-pbox-send"><span>Send</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+            </div>
+            <a class="wz-pbox-go" data-wpos="prompt" href="https://whizi.io/pricing/#wref=%2Fresources%2Fgoogle-ai-ultra-limits%2F%40prompt" hidden></a>
+          </form>
+          <div class="wz-pbox-note" data-signed-in="Opens in your chat. Nothing is sent until you press send."><span>Start for <span data-wzp="intro:Starter">$0.99</span>. Your prompt waits in the chat until you press send.</span></div>
+          <script>(function(){try{if(!document.querySelector('.prerender-nav.is-signed-in'))return;document.querySelectorAll('.wz-pbox-note').forEach(function(n){n.textContent=n.getAttribute('data-signed-in')})}catch(e){}})();</script><script>(function(){try{var el=document.querySelector('[data-pab]');if(!el||el.getAttribute('data-pab-on'))return;el.setAttribute('data-pab-on','1');var arm=el.getAttribute('data-pab'),key=el.getAttribute('data-pak')||'',v='';try{v=localStorage.getItem('wz_pab_v')||''}catch(e){}if(!/^[a-z0-9]{16}$/.test(v)){v='';var a=new Uint8Array(16);(window.crypto||window.msCrypto).getRandomValues(a);for(var i=0;i<16;i++)v+=(a[i]%36).toString(36);try{localStorage.setItem('wz_pab_v',v)}catch(e){}}var sent={};var send=function(ev){if(sent[ev])return;sent[ev]=1;if(document.querySelector('.prerender-nav.is-signed-in'))return;var body=JSON.stringify({exp:'prompt3b',arm:arm,event:ev,visitor:v+key}),url="https://api.whizi.io"+'/api/exp/event';try{if(navigator.sendBeacon&&navigator.sendBeacon(url,new Blob([body],{type:'text/plain'})))return}catch(e){}try{fetch(url,{method:'POST',body:body,keepalive:true,mode:'no-cors'})}catch(e){}};var f=el.querySelector('form');if(f)f.addEventListener('submit',function(){var q=f.elements.q;if(q&&!(q.value||'').trim())return;send('shown');send('clicked')});if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){for(var j=0;j<es.length;j++)if(es[j].isIntersecting){send('shown');io.disconnect();return}},{threshold:0.5});io.observe(el)}else send('shown')}catch(e){}})();</script>
+        </aside>
+      
+      
+    
+
+      <section class="wz-section" id="how-many-prompts-a-day-does-google-ai-ultra-give-you">
+        <div class="wz-body">
+          <h2>How many prompts a day does Google AI Ultra give you?</h2>
+          <p>Google AI Ultra has no daily prompt count as of October 2026. Google meters the Gemini app on compute, and its limits page says: &quot;Your limit refreshes every 5 hours until you reach your weekly limit.&quot; Google never says how big the standard limit is, so when it gives you 5x or 20x of Pro, it&#39;s a multiple of something you can&#39;t see. The page also warns that limits &quot;may change without notice, including due to capacity constraints.&quot;</p>
+<p>Google did print counts until May 2026. In September 2025 its limits page gave Ultra &quot;Up to 500 prompts per day&quot; on Gemini Pro. It also allowed up to 200 Deep Research reports a day, 10 Deep Think prompts and 5 Veo 3 videos, <a href="https://www.gigazine.net/gsc_news/en/20250908-google-gemini-usage-limits">as Gigazine recorded</a>. Ultra cost $249.99 back then. On 17 May 2026 Google moved the personal Gemini app to compute limits, per its <a href="https://support.google.com/gemini/answer/17004136">model access page</a>. Two days later it added the $99.99 tier and cut the top one to $199.99.</p>
+<p>Google itself lists the things that will empty the meter fastest. Its model page names &quot;Media generation&quot;, Deep Research, the Pro model, and &quot;Extended thinking and Deep Think.&quot; The limits page rates video as the heaviest: it &quot;generally requires the most usage.&quot; Deep Think also reads less than the plan&#39;s 1M window. Google&#39;s upload page says &quot;If you use Deep Think, there is a 192 thousand token window.&quot; Long chats cost more too, so a new topic belongs in a new chat.</p>
+        </div>
+      </section>
+      
+      
+      
+        <aside class="wz-midcta">
+          <img src="https://whizi.io/whiziLogo.png" alt="" width="30" height="30" loading="lazy" />
+          <div class="wz-midcta-text">
+            <div class="head" data-wzs="One chat for ChatGPT and Claude."><span>Read about AI, or use it for <span data-wzp="intro:Pro">$1.99</span>.</span></div>
+            <p class="sub" data-wzs="&lt;span>Ask ChatGPT Luna and Claude Haiku the same question and compare the answers. Whizi Starter is &lt;span data-wzp=&quot;monthly:Starter&quot;>$15.99&lt;/span> a month after a &lt;span data-wzp=&quot;intro:Starter&quot;>$0.99&lt;/span> first week.&lt;/span>">A week of Whizi puts GPT and Claude side by side. Ask both the same question and the differences this page describes show up in your own answers.</p>
+            <p class="wz-midcta-actions">
+              <a class="wz-midcta-btn" data-wpos="late" href="https://whizi.io/pricing/#wref=%2Fresources%2Fgoogle-ai-ultra-limits%2F%40late" data-wzs="&lt;span>Start Starter for &lt;span data-wzp=&quot;intro:Starter&quot;>$0.99&lt;/span>&lt;/span>"><span>Start Pro for <span data-wzp="intro:Pro">$1.99</span></span></a>
+            </p>
+          </div>
+        </aside>
+    
+
+      <section class="wz-section" id="how-many-veo-videos-can-you-make-with-google-ai-ultra">
+        <div class="wz-body">
+          <h2>How many Veo videos can you make with Google AI Ultra?</h2>
+          <p>Google AI Ultra buys 1,000 Veo Fast clips a month on the $99.99 plan and 2,500 on the $199.99 plan, at Flow&#39;s Ultra price of 10 credits a clip. Every account adds 50 credits a day on top. Google&#39;s <a href="https://support.google.com/flow/answer/16526234">Flow credits page</a> lists the costs, and Ultra pays half of what other plans pay for Lite and Fast:</p>
+<div class="wz-tablewrap"><table>
+<thead><tr><th>What you make in Flow</th><th>Credits each on Ultra</th><th>From 10,000 credits</th><th>From 25,000 credits</th></tr></thead>
+<tbody><tr><td>Veo 3.1 Lite clip, lower priority</td><td>0</td><td>No count</td><td>No count</td></tr><tr><td>Veo 3.1 Lite clip</td><td>5</td><td>2,000</td><td>5,000</td></tr><tr><td>Veo 3.1 Fast clip</td><td>10</td><td>1,000</td><td>2,500</td></tr><tr><td>Veo 3.1 Quality clip, 8 seconds</td><td>100</td><td>100</td><td>250</td></tr><tr><td>Gemini Omni Flash, 8 seconds at 720p</td><td>12</td><td>833</td><td>2,083</td></tr><tr><td>Gemini Omni Flash edit</td><td>40</td><td>250</td><td>625</td></tr><tr><td>4K upscale</td><td>50</td><td>200</td><td>500</td></tr></tbody>
+</table></div>
+<p>The 0 credit row is the one Ultra perk with no counterpart on Pro. Google lists the lower priority Veo Lite clip at 0 credits for &quot;Ultra subscribers &amp; family plan managers&quot;. If you&#39;re a family member on someone else&#39;s Ultra plan, you don&#39;t get it, and nobody on Pro can buy it. Quality clips get no Ultra discount: 100 credits &quot;All users&quot;.</p>
+<p>Credits don&#39;t carry over. &quot;Unused monthly Google Flow credits do not roll over to the next month,&quot; the page says, and the monthly batch refreshes at the start of your billing cycle. The daily 50 refresh a day after your first generation. Google also counts per generation, not per request, so one prompt that returns 2 videos costs twice. A video that you make inside the Gemini app works differently. It has no credit price, and it comes out of the same 5 hour meter as your chats.</p>
+        </div>
+      </section>
+      
+      
+      
+    
+
+      <section class="wz-section" id="what-are-the-google-ai-ultra-limits-in-antigravity-and-jules">
+        <div class="wz-body">
+          <h2>What are the Google AI Ultra limits in Antigravity and Jules?</h2>
+          <p>Google AI Ultra gets the highest Antigravity quota and 300 Jules tasks a day, and only Ultra can run third party models in Antigravity. Google&#39;s <a href="https://antigravity.google/docs/plans">Antigravity plans page</a> gives Ultra &quot;The highest, most generous quota, refreshed every five hours&quot; and &quot;The highest weekly rate limits.&quot; For Pro it writes &quot;refreshed every five hours until the weekly limit is reached.&quot;</p>
+<p>That gap in the wording has confused some of the people who pay for Ultra. A thread on Google&#39;s <a href="https://discuss.ai.google.dev/t/ai-ultra-advertises-a-5-hour-quota-reset-with-no-weekly-cap-but-the-quota-shrinks-across-days-like-there-is-one/140982">developer forum</a> from April 2026 is titled &quot;AI Ultra advertises a 5-hour quota reset with no weekly cap&quot;. The poster says the quota shrank across days anyway. Google&#39;s page now names a weekly rate limit for Ultra too, so plan for one. Once the quota runs out, Pro and Ultra can spend purchased AI credits at Gemini Enterprise rates, if you set AI Credit Overages to Always.</p>
+<p>Jules is a lot simpler than that. Its <a href="https://jules.google/docs/usage-limits/">limits page</a> gives &quot;Jules in Ultra&quot; 300 tasks over a rolling 24 hours and 60 running at once, against 100 and 15 on Pro. It doesn&#39;t split the two Ultra tiers. Family members each get their own count, because Jules task limits &quot;are not shared or pooled.&quot;</p>
+        </div>
+      </section>
+      
+      
+      
+    
+
+      <section class="wz-section" id="when-do-google-ai-ultra-limits-reset-and-where-can-you-check-them">
+        <div class="wz-body">
+          <h2>When do Google AI Ultra limits reset, and where can you check them?</h2>
+          <p>The Gemini app limit on Google AI Ultra refreshes every 5 hours until the weekly cap is spent, and Google doesn&#39;t say which day the week starts. To check it, open gemini.google.com, choose Settings at the bottom left, then Usage Limits. When it runs dry, Google&#39;s limits page says &quot;you can continue your conversation with Flash-Lite.&quot; You can also buy AI credits on top.</p>
+<p>The rest of Ultra runs on clocks of its own. Your Flow credits refresh each month with your bill, and the daily 50 come back a day after you first use them. Gemini Notebook says &quot;If your plan is on daily quotas, these reset after 24 hours. Monthly quotas reset after 30 days.&quot; Jules counts a rolling 24 hours. Antigravity refills every five hours, under a weekly ceiling. <a href="https://whizi.io/resources/gemini-usage-limit-reached/">Gemini usage limit reached</a> has the fix for each wall.</p>
+        </div>
+      </section>
+      
+      
+      
+    
+
+      <section class="wz-section" id="is-there-a-cheaper-way-to-get-gemini-pro-on-a-meter-you-can-count">
+        <div class="wz-body">
+          <h2>Is there a cheaper way to get Gemini Pro on a meter you can count?</h2>
+          <p>Whizi, which publishes this page, sells Gemini by the message instead of by the week. Whizi Pro is $29.99 a month for 2,500 credits, and Gemini Pro costs 10 credits a message there, next to GPT and Claude on the same login (<a href="https://whizi.io/docs/using-gemini-in-whizi/">Gemini in Whizi</a>). Credits per message vary by model and can change. It loses to Ultra on almost everything else. Whizi has no Flow, Notebook, Jules or cloud storage, and every plan stops at 60 messages an hour. Pick it if all you wanted from Ultra was more Gemini Pro chat. Keep Ultra if you make video or run Antigravity all week.</p>
+        </div>
+      </section>
+      
+      
+      
+    
+        
+        <section class="wz-tail wz-faq">
+        <div class="wz-eyebrow">Common questions</div>
+        <h2 class="wz-h2">Frequently asked questions</h2>
+        <details open><summary><h3>Is Google AI Ultra unlimited?</h3></summary><p>No. Google AI Ultra has a Gemini app meter that refills every 5 hours up to a weekly cap, as of October 2026, at 5x or 20x the Pro allowance. Flow, Jules and Antigravity have their own limits. The closest thing to unlimited is a lower priority Veo Lite clip in Flow, which costs Ultra 0 credits. <a href="https://whizi.io/resources/google-ai-pro-limits/">Google AI Pro limits</a> shows the same meter one tier down.</p></details>
+<details><summary><h3>What is the difference between Google AI Ultra and Pro limits?</h3></summary><p>Google AI Ultra gets 5x or 20x Pro&#39;s Gemini app usage and 10,000 or 25,000 Flow credits a month, where Pro gets 1,000. It also pays half price for Veo Lite and Fast clips, runs 300 Jules tasks a day instead of 100, and comes with 20 or 30 TB of storage instead of 5 TB. The context window is 1M tokens on both. <a href="https://whizi.io/resources/is-google-ai-ultra-worth-it/">Is Google AI Ultra worth it</a> works out who needs the jump.</p></details>
+<details><summary><h3>How many Deep Research reports can Google AI Ultra run?</h3></summary><p>Google prints no Deep Research count for Ultra as of October 2026. Reports spend the shared 5 hour Gemini meter, and Google rates Deep Research as a high cost feature. The last printed figure, from September 2025, was up to 200 reports a day. <a href="https://whizi.io/resources/gemini-deep-research-limit/">Gemini Deep Research limit</a> traces how that count disappeared.</p></details>
+<details><summary><h3>Can I share Google AI Ultra limits with my family?</h3></summary><p>Partly. Google lets you share AI credits with your Google One family group, but Jules task limits &quot;are not shared or pooled&quot;, and the 0 credit Veo Lite clips are for the plan manager only. Only the manager can buy credits or change the plan. If you&#39;re leaving Google&#39;s plans entirely, <a href="https://whizi.io/resources/how-to-delete-gemini-account/">how to delete a Gemini account</a> covers what you lose.</p></details>
+      </section>
+        
+        <aside class="wz-news" aria-label="Get the monthly AI price sheet" data-api="https://api.whizi.io" data-locale="en" data-path="/resources/google-ai-ultra-limits/">
+          <div class="wz-news-card" hidden>
+            <div class="head">Get the monthly AI price sheet</div>
+            <p class="sub">One email a month with what the big AI models cost, plus a short welcome series. Unsubscribe in one click.</p>
+            <form class="wz-news-form" novalidate>
+              <div class="wz-news-row">
+                <input type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="Your email address" aria-label="Your email address" />
+                <button type="submit">Send it to me</button>
+              </div>
+            </form>
+            <p class="wz-news-done" role="status" hidden>Almost done. Check your inbox and tap the link to confirm.</p>
+            <p class="wz-news-err" role="alert" hidden>That did not go through. Check the address and try again.</p>
+            <p class="wz-news-privacy">We only use your address to send this list. <a href="https://whizi.io/privacypolicy">Privacy policy</a></p>
+          </div>
+        </aside>
+        <script>(function(){try{var box=document.querySelector('.wz-news');if(!box||!window.fetch)return;var api=box.getAttribute('data-api');if(!api)return;var card=box.querySelector('.wz-news-card'),form=box.querySelector('.wz-news-form'),done=box.querySelector('.wz-news-done'),err=box.querySelector('.wz-news-err'),btn=form.querySelector('button');var asked=false;var ask=function(){if(asked)return;asked=true;fetch(api+'/api/health',{credentials:'omit'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.features&&d.features.indexOf&&d.features.indexOf('newsletter')>-1)card.hidden=false}).catch(function(){})};if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if(es[i].isIntersecting){io.disconnect();ask();return}}},{rootMargin:'400px 0px'});io.observe(box)}else{ask()}var busy=false;form.addEventListener('submit',function(e){e.preventDefault();if(busy)return;var email=String(form.elements.email.value||'').trim();err.hidden=true;if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.hidden=false;return}busy=true;btn.disabled=true;fetch(api+'/api/newsletter/subscribe',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,locale:box.getAttribute('data-locale'),sourcePath:box.getAttribute('data-path')})}).then(function(r){if(!r.ok)throw new Error(String(r.status));form.hidden=true;done.hidden=false}).catch(function(){err.hidden=false}).then(function(){busy=false;btn.disabled=false})})}catch(e){}})();</script>
+        
+    <aside class="wz-cta">
+      <h2 data-wzs="ChatGPT and Claude on one bill.">A second meter for the week Ultra runs out</h2>
+      <p data-wzs="&lt;span>Whizi Starter puts ChatGPT Luna, Claude Haiku and Whizi AI in one chat. Its first 7 days are &lt;span data-wzp=&quot;intro:Starter&quot;>$0.99&lt;/span>, before any full month.&lt;/span>">280+ models on one bill, GPT, Claude and Gemini among them, on a monthly allowance instead of a 5 hour window.</p>
+      <p class="wz-cta-actions">
+        <a class="btn" data-wpos="end" href="/pricing/#wref=%2Fresources%2Fgoogle-ai-ultra-limits%2F%40end" data-wzs="&lt;span>Start Starter for &lt;span data-wzp=&quot;intro:Starter&quot;>$0.99&lt;/span>&lt;/span>"><span>Start Pro for <span data-wzp="intro:Pro">$1.99</span></span></a>
+        <a class="btn2" data-wpos="end2" href="/resources/google-ai-pro-limits/">Google AI Pro limits</a>
+      </p>
+    </aside>
+  
+        
+        <nav class="wz-tail wz-related" aria-label="Related guides"><div class="wz-eyebrow">Keep reading</div><h2 class="wz-h2">Related guides</h2><ul><li><a href="https://whizi.io/resources/google-ai-pro-limits/"><span class="wz-related-eyebrow">Guide</span><span class="wz-related-title">Google AI Pro limits: 4x free Gemini usage, a 1M token limit and 1,000 Flow credits, with every other cap by plan</span></a></li>
+<li><a href="https://whizi.io/resources/is-google-ai-ultra-worth-it/"><span class="wz-related-eyebrow">Buying Decision</span><span class="wz-related-title">Is Google AI Ultra worth it at $99.99? Only if you make video</span></a></li>
+<li><a href="https://whizi.io/resources/gemini-usage-limit-reached/"><span class="wz-related-eyebrow">Troubleshooting</span><span class="wz-related-title">Gemini limit reset: 6 different limits, when each resets, and the fix that works now</span></a></li>
+<li><a href="https://whizi.io/resources/ai-usage-limits-compared/"><span class="wz-related-eyebrow">Usage Limits</span><span class="wz-related-title">AI usage limits compared: which of 34 plans is unlimited, which is highest, and who prints a number</span></a></li>
+<li><a href="https://whizi.io/resources/gemini-deep-research-limit/"><span class="wz-related-eyebrow">Troubleshooting</span><span class="wz-related-title">Gemini Deep Research limit: what each plan gets, the old caps by date, and 4 fixes when it runs out</span></a></li></ul></nav>
+      </article>
+      <aside class="wz-rail wz-rail-r"><div class="wz-rail-inner">
+        
+        <div class="wz-sidecta">
+          <img src="https://whizi.io/whiziLogo.png" alt="" width="28" height="28" loading="lazy" />
+          <div class="head" data-wzs="ChatGPT &amp;amp; Claude. One subscription.">ChatGPT, Claude &amp; Gemini. One subscription.</div>
+          <p class="sub" data-wzs="ChatGPT Luna, Claude Haiku and Whizi AI.">280+ models, answers side by side.</p>
+          <a class="link" data-wpos="side" href="https://whizi.io/pricing/#wref=%2Fresources%2Fgoogle-ai-ultra-limits%2F%40side"><span data-wzs="&lt;span style=&quot;white-space:nowrap;font-size:15px&quot;>&lt;span>Start Starter for &lt;span data-wzp=&quot;intro:Starter&quot;>$0.99&lt;/span>&lt;/span>&lt;/span>"><span>Start Pro for <span data-wzp="intro:Pro">$1.99</span></span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div></aside>
+    </main>
+    
+    <div class="wz-sticky" hidden>
+      <img src="https://whizi.io/whiziLogo.png" alt="" width="24" height="24" loading="lazy" />
+      <span class="line" data-wzs="ChatGPT and Claude on one bill.">The best AI models in one subscription.</span>
+      <a class="wz-sticky-btn" data-wpos="sticky" href="https://whizi.io/pricing/#wref=%2Fresources%2Fgoogle-ai-ultra-limits%2F%40sticky" data-wzs="&lt;span>Start Starter for &lt;span data-wzp=&quot;intro:Starter&quot;>$0.99&lt;/span>&lt;/span>"><span>Start Pro for <span data-wzp="intro:Pro">$1.99</span></span></a>
+      <button type="button" class="wz-sticky-x" aria-label="Close">&times;</button>
+    </div>
+    <script>(function(){try{var b=document.querySelector('.wz-sticky');if(!b||sessionStorage.getItem('wz-sticky-closed'))return;if(document.querySelector('.prerender-nav.is-signed-in'))return;var vis=new Set(),past=false;var sync=function(){b.hidden=!(past&&vis.size===0)};b.querySelector('.wz-sticky-x').onclick=function(){try{sessionStorage.setItem('wz-sticky-closed','1')}catch(e){}b.remove()};if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target)});sync()});document.querySelectorAll('.wz-midcta,.wz-pbox,.wz-pask,.wz-cta,.prerender-footer').forEach(function(el){io.observe(el)});var onScroll=function(){past=window.scrollY>700;sync()};window.addEventListener('scroll',onScroll,{passive:true});onScroll()}catch(e){}})();</script>
+    <script>(function(){try{var C={"exp":"reader60","storageKey":"wz_exp_reader60","minSeconds":15,"desktopScroll":0.4,"phoneScroll":0.35,"cooldownDays":30,"zero":["JPY","KRW","VND"],"whole":["IDR","TWD","UAH","CZK","SEK","NOK","DKK"],"narrow":["IDR","THB","PLN","TRY","UAH","MYR","CZK","SEK","NOK","DKK"],"pricingKey":"wz_pricing","proUsd":29.99,"rivalUsd":20,"api":"https://api.whizi.io","css":".wzo{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Manrope',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}.wzo-scrim{position:absolute;inset:0;background:rgba(6,10,20,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:wzo-fade .2s ease-out}.wzo-card{position:relative;box-sizing:border-box;width:460px;max-width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:34px 32px 24px;display:flex;flex-direction:column;background:#fff;border:1px solid #DEE6F2;border-radius:20px;box-shadow:0 40px 100px rgba(0,0,0,.42);color:#0B0F1A;animation:wzo-in .28s cubic-bezier(.2,.8,.2,1)}.wzo-x{position:absolute;top:14px;right:14px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:0;border-radius:12px;background:transparent;color:#64748B;cursor:pointer}.wzo-x:hover{background:#F1F5FB;color:#0B0F1A}.wzo-h{margin:0;font-family:'Archivo','Manrope',ui-sans-serif,system-ui,sans-serif;font-weight:900;font-size:34px;line-height:1;letter-spacing:-.03em;text-transform:uppercase}.wzo-card:not([lang=en]) .wzo-h{line-height:1.15;letter-spacing:0}.wzo-card:is([lang=id],[lang=es],[lang=fr],[lang=tr],[lang=de],[lang=vi],[lang=it],[lang=pt-BR]) .wzo-h{letter-spacing:-.03em}.wzo-card[lang=th] .wzo-h{line-height:1.35}.wzo-card[lang=th] .wzo-total span{letter-spacing:0}.wzo-card[dir=rtl] .wzo-x{right:auto;left:14px}.wzo-card[dir=rtl] .wzo-total span{letter-spacing:0}.wzo-card:not([lang=en]) .wzo-deal div{min-width:0}.wzo-card:not([lang=en]) .wzo-deal b,.wzo-card:not([lang=en]) .wzo-deal small{white-space:normal}.wzo-bill{margin-top:22px;padding:6px 18px;border:1px solid #DEE6F2;border-radius:16px;background:#F5F8FD}.wzo-row{height:48px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #DEE6F2;font-size:15px;font-weight:700}.wzo-row:last-child{border-bottom:0}.wzo-row img{width:22px;height:22px;flex:none}.wzo-row span{flex:1}.wzo-row s{color:#64748B}.wzo-row .wzo-now{color:#15803D;font-weight:800}.wzo-total span{font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#4A5568}.wzo-total s{font-family:'Archivo','Manrope',sans-serif;font-weight:900;font-size:24px;text-decoration-color:#2B6CF6;text-decoration-thickness:3px}.wzo-deal{margin-top:14px;padding:18px;border:2px solid #2B6CF6;border-radius:16px;background:#F3F7FF;display:flex;align-items:center;gap:14px}.wzo-deal img{width:42px;height:42px;flex:none}.wzo-deal div{flex:1;display:flex;flex-direction:column;gap:2px}.wzo-deal b{font-size:15px;font-weight:800;white-space:nowrap}.wzo-deal small{font-size:12.5px;font-weight:600;color:#4A5568;white-space:nowrap}.wzo-price{font-family:'Archivo','Manrope',sans-serif;font-weight:900;font-size:46px;line-height:.9;letter-spacing:-.05em;color:#2B6CF6;white-space:nowrap}.wzo-price.wzo-long{font-size:36px}.wzo-cta{margin-top:22px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#2B6CF6;color:#fff!important;font-size:17px;font-weight:800;text-decoration:none!important}.wzo-cta:hover{background:#1E54D0}.wzo-fine{margin:12px 0 0;font-size:12.5px;text-align:center;color:#64748B}html.wz-dark .wzo-scrim{background:rgba(2,6,15,.62)}html.wz-dark .wzo-card{background:#0B1424;border-color:#22314F;color:#F1F5FB;box-shadow:0 40px 100px rgba(0,0,0,.5)}html.wz-dark .wzo-x{color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:50%}html.wz-dark .wzo-x:hover{background:#16233B}html.wz-dark .wzo-bill{background:#101B2E;border-color:#22314F}html.wz-dark .wzo-row{border-color:#22314F;color:#F1F5FB}html.wz-dark .wzo-row s{color:#8D9BB3}html.wz-dark .wzo-row .wzo-now{color:#4ADE80}html.wz-dark .wzo-row .wzo-ink{filter:invert(1)}html.wz-dark .wzo-total span{color:#B4C0D3}html.wz-dark .wzo-total s{text-decoration-color:#5F95FF}html.wz-dark .wzo-deal{background:rgba(43,108,246,.12)}html.wz-dark .wzo-deal small{color:#B4C0D3}html.wz-dark .wzo-price{color:#fff}html.wz-dark .wzo-fine{color:#8D9BB3}@keyframes wzo-fade{from{opacity:0}to{opacity:1}}@keyframes wzo-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.wzo-scrim,.wzo-card{animation:none}}@media (max-width:420px){.wzo-card{padding:28px 20px 20px}.wzo-h{font-size:30px}.wzo-deal{flex-wrap:wrap;row-gap:10px}.wzo-deal div{min-width:0;flex:1 1 0}.wzo-price{flex-basis:100%;font-size:48px}.wzo-price.wzo-long{font-size:36px}}.wzo-g{margin-top:10px;height:52px;display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;border:1px solid #D5DEEC;border-radius:12px;background:#fff;font-size:16px;font-weight:800;color:#0B0F1A!important;text-decoration:none!important;cursor:pointer}.wzo-g:hover{border-color:#B9C6DB}.wzo-g .wz-g{width:20px;height:20px;flex:0 0 auto;display:block}.wzo-g.wz-gbusy{opacity:.6;pointer-events:none}html.wz-dark .wzo-g{background:#101B2E;border-color:#22314F;color:#F1F5FB!important}","g":{"w":"Continue with Google","i":"\u003csvg class=\"wz-g\" viewBox=\"0 0 48 48\" aria-hidden=\"true\">\u003cpath fill=\"#EA4335\" d=\"M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z\"/>\u003cpath fill=\"#4285F4\" d=\"M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z\"/>\u003cpath fill=\"#FBBC05\" d=\"M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z\"/>\u003cpath fill=\"#34A853\" d=\"M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z\"/>\u003c/svg>"},"html":"\u003cdiv class=\"wzo-scrim\" data-wzo-close>\u003c/div>\u003cdiv class=\"wzo-card\" lang=\"en\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"wzo-h\">\u003cbutton type=\"button\" class=\"wzo-x\" aria-label=\"Close\" data-wzo-close>\u003csvg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" aria-hidden=\"true\">\u003cpath d=\"M6 6l12 12M18 6L6 18\"/>\u003c/svg>\u003c/button>\u003ch2 class=\"wzo-h\" id=\"wzo-h\">Three bills.\u003cbr>Or one.\u003c/h2>\u003cdiv class=\"wzo-bill\">\u003cdiv class=\"wzo-row\">\u003cimg class=\"wzo-ink\" src=\"https://whizi.io/openai-mark.png\" alt=\"\" width=\"22\" height=\"22\">\u003cspan>ChatGPT Plus\u003c/span>\u003cs>{{c20}}\u003c/s>\u003c/div>\u003cdiv class=\"wzo-row\">\u003cimg src=\"https://whizi.io/Claude.png\" alt=\"\" width=\"22\" height=\"22\">\u003cspan>Claude Pro\u003c/span>\u003cs>{{c20}}\u003c/s>\u003c/div>\u003cdiv class=\"wzo-row\">\u003cimg src=\"https://whizi.io/Gemini%20logo.png\" alt=\"\" width=\"22\" height=\"22\">\u003cspan>Google AI Pro\u003c/span>\u003cs>{{c20}}\u003c/s>\u003c/div>\u003cdiv class=\"wzo-row wzo-total\">\u003cspan>Total\u003c/span>\u003cs>{{c60}}/mo\u003c/s>\u003c/div>\u003c/div>\u003cdiv class=\"wzo-deal\">\u003cimg src=\"https://whizi.io/whiziLogo.png\" alt=\"\" width=\"42\" height=\"42\">\u003cdiv>\u003cb>All three in Whizi\u003c/b>\u003csmall>Your first week of Pro\u003c/small>\u003c/div>\u003cspan class=\"wzo-price\">{{intro}}\u003c/span>\u003c/div>\u003ca class=\"wzo-cta\" data-wpos=\"offer\" href=\"https://whizi.io/register?plan=Pro&amp;billing=monthly&amp;source=article_offer\">Get all three for {{intro}}\u003c/a>\u003cp class=\"wzo-fine\">Get the first week for {{intro}}\u003cbr>Then {{monthly}} a month. Cancel anytime.\u003c/p>\u003c/div>","lim":null,"htmlS":"\u003cdiv class=\"wzo-scrim\" data-wzo-close>\u003c/div>\u003cdiv class=\"wzo-card\" lang=\"en\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"wzo-h\">\u003cbutton type=\"button\" class=\"wzo-x\" aria-label=\"Close\" data-wzo-close>\u003csvg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" aria-hidden=\"true\">\u003cpath d=\"M6 6l12 12M18 6L6 18\"/>\u003c/svg>\u003c/button>\u003ch2 class=\"wzo-h\" id=\"wzo-h\">ChatGPT and Claude.\u003cbr>One bill.\u003c/h2>\u003cdiv class=\"wzo-bill\">\u003cdiv class=\"wzo-row\">\u003cimg class=\"wzo-ink\" src=\"https://whizi.io/openai-mark.png\" alt=\"\" width=\"22\" height=\"22\">\u003cspan>ChatGPT Luna\u003c/span>\u003cb class=\"wzo-now\">Included\u003c/b>\u003c/div>\u003cdiv class=\"wzo-row\">\u003cimg src=\"https://whizi.io/Claude.png\" alt=\"\" width=\"22\" height=\"22\">\u003cspan>Claude Haiku\u003c/span>\u003cb class=\"wzo-now\">Included\u003c/b>\u003c/div>\u003cdiv class=\"wzo-row\">\u003cimg src=\"https://whizi.io/whiziLogo.png\" alt=\"\" width=\"22\" height=\"22\">\u003cspan>Whizi AI\u003c/span>\u003cb class=\"wzo-now\">Included\u003c/b>\u003c/div>\u003c/div>\u003cdiv class=\"wzo-deal\">\u003cimg src=\"https://whizi.io/whiziLogo.png\" alt=\"\" width=\"42\" height=\"42\">\u003cdiv>\u003cb>Whizi Starter\u003c/b>\u003csmall>Your first week\u003c/small>\u003c/div>\u003cspan class=\"wzo-price\">{{intro}}\u003c/span>\u003c/div>\u003ca class=\"wzo-cta\" data-wpos=\"offer\" href=\"https://whizi.io/register?plan=Starter&amp;billing=monthly&amp;source=article_offer\">Start Starter for {{intro}}\u003c/a>\u003cp class=\"wzo-fine\">Get the first week for {{intro}}\u003cbr>Then {{monthly}} a month. Cancel anytime.\u003c/p>\u003c/div>"};
+if(document.querySelector('.prerender-nav.is-signed-in'))return;
+var ls=window.localStorage,now=Date.now(),st=null,L=C.lim,PV=/^#wzpreview/.test(location.hash),lim=!!(L&&(now>=L.from||PV)),seen=0;
+if(lim){try{seen=(JSON.parse(ls.getItem(C.storageKey)||'null')||{}).last||0}catch(e){}C.exp=L.exp;C.storageKey='wz_exp_'+L.exp}
+try{st=JSON.parse(ls.getItem(C.storageKey)||'null')}catch(e){st=null}
+if(!window.__wzClerk)window.__wzClerk=function(){if(window.__wzClerkP)return window.__wzClerkP;window.__wzClerkP=new Promise(function(res,rej){var t=setTimeout(function(){rej('timeout')},15000);var go=function(){window.Clerk.load().then(function(){clearTimeout(t);res(window.Clerk)},rej)};if(window.Clerk&&window.Clerk.load)return go();var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.setAttribute('data-clerk-publishable-key',"pk_live_Y2xlcmsud2hpemkuaW8k");s.src="https://clerk.whizi.io/npm/@clerk/clerk-js@5.128.0/dist/clerk.browser.js";s.onload=go;s.onerror=function(){rej('load')};document.head.appendChild(s)});window.__wzClerkP.catch(function(){window.__wzClerkP=null});return window.__wzClerkP};var gBusy=false,go=function(slot,el){if(gBusy)return;if(document.querySelector('.prerender-nav.is-signed-in')){location.href='/chat';return}gBusy=true;if(el)el.className+=' wz-gbusy';try{var m={};try{m=JSON.parse(ls.getItem('whizi_exps')||'{}')||{}}catch(e){}m.gbtn=slot;ls.setItem('whizi_exps',JSON.stringify(m))}catch(e){}if(window.__wzKeepLang)window.__wzKeepLang();try{ls.setItem('social_auth_intent','signup');sessionStorage.setItem('whizi_auth_google_pending',JSON.stringify({kind:'signup',at:Date.now()}))}catch(e){}window.__wzClerk().then(function(K){if(K.user){location.href='/chat';return}return K.client.signIn.authenticateWithRedirect({strategy:'oauth_google',redirectUrl:location.origin+'/sso-callback',redirectUrlComplete:'/chat'})}).catch(function(){location.href=C.pricing})};
+var vid=function(){var r='';var a=new Uint8Array(12);(window.crypto||window.msCrypto).getRandomValues(a);for(var i=0;i<a.length;i++)r+=(a[i]%36).toString(36);return r};
+if(lim){if(!st||(st.arm!=='a'&&st.arm!=='b')||!/^[a-z0-9]{12,40}$/.test(st.v||'')){var d=new Uint8Array(1);(window.crypto||window.msCrypto).getRandomValues(d);st={arm:d[0]%2?'b':'a',v:vid(),pages:0,sent:{},last:seen}}if(PV)st.arm=location.hash==='#wzpreview-b'?'b':'a';C.html=st.arm==='a'?L.htmlA:L.htmlB}
+else if(!st||(st.arm!=='t'&&st.arm!=='c')||!/^[a-z0-9]{12,40}$/.test(st.v||'')){st={arm:'t',v:vid(),pages:0,sent:{}}}
+else if(st.arm==='c'){st={arm:'t',v:vid(),pages:st.pages||0,sent:{}}}
+st.pages=(st.pages||0)+1;st.sent=st.sent||{};
+var save=function(){if(lim&&PV)return;try{ls.setItem(C.storageKey,JSON.stringify(st))}catch(e){}};save();
+if(!(lim&&PV))try{ls.setItem('whizi_exp',C.exp+':'+st.arm)}catch(e){}
+var send=function(ev){if(st.sent[ev]||(lim&&PV))return;st.sent[ev]=1;save();var body=JSON.stringify({exp:C.exp,arm:st.arm,event:ev,visitor:st.v}),url=C.api+'/api/exp/event';try{if(navigator.sendBeacon&&navigator.sendBeacon(url,new Blob([body],{type:'text/plain'})))return}catch(e){}try{fetch(url,{method:'POST',body:body,keepalive:true,mode:'no-cors'})}catch(e){}};
+var has=function(l,c){for(var i=0;i<l.length;i++)if(l[i]===c)return true;return false};var sym=function(cur){var s='',ps=new Intl.NumberFormat('en',{style:'currency',currency:cur,currencyDisplay:has(C.narrow,cur)?'narrowSymbol':'symbol'}).formatToParts(0);for(var i=0;i<ps.length;i++)if(ps[i].type==='currency')s=ps[i].value;if(!s)throw 0;return s};var join=function(s,n){return /^[A-Z]{3}$/.test(s)?s+' '+n:s+n};var fmt=function(minor,cur){var z=has(C.zero,cur),d=(z||has(C.whole,cur))?0:2;return join(sym(cur),new Intl.NumberFormat('en',{minimumFractionDigits:d,maximumFractionDigits:d}).format(z?minor:minor/100))};var whole=function(n,cur){return join(sym(cur),new Intl.NumberFormat('en',{maximumFractionDigits:0}).format(n))};var major=function(minor,cur){return has(C.zero,cur)?minor:minor/100};var clean=function(x){var p=Math.pow(10,Math.floor(Math.log(x)/Math.LN10)),st=x<1.5*p?p/10:p/2;if(st<1)st=1;return Math.ceil(x/st-1e-9)*st};var amt=function(v){return typeof v==='number'&&isFinite(v)&&v>0};var pricing=function(cb){var q=/[?&]country=([A-Za-z]{2})(&|$)/.exec(location.search),pv=q?'?country='+q[1]:'',k=C.pricingKey+pv,j=null;try{j=JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){j=null}if(j&&j.currency)return cb(j);fetch(C.api+'/api/pricing'+pv).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.currency)return;try{sessionStorage.setItem(k,JSON.stringify(j))}catch(e){}cb(j)}).catch(function(){})};
+var SP=!lim&&!!C.htmlS&&window.__wzPlan==='s';
+var parse=function(j){try{var cur=String(j&&j.currency||'').toUpperCase(),i=j.introByPlan&&j.introByPlan.Pro,m=j.plans&&j.plans.Pro&&j.plans.Pro.monthly;if(!/^[A-Z]{3}$/.test(cur)||!amt(i)||!amt(m))return null;if(SP){var si=j.introByPlan.Starter,sm=j.plans.Starter&&j.plans.Starter.monthly;if(!amt(si)||!amt(sm))return null;return{intro:fmt(si,cur),monthly:fmt(sm,cur)}}var r=cur==='USD'?C.rivalUsd:clean(C.rivalUsd*major(m,cur)/C.proUsd);return{intro:fmt(i,cur),monthly:fmt(m,cur),c20:whole(r,cur),c60:whole(r*3,cur)}}catch(e){return null}};
+var price=function(cb){pricing(function(j){var p=parse(j);if(p)cb(p)})};
+var gate=function(cb){var k='wz_feat_article_offer',c=null;try{c=sessionStorage.getItem(k)}catch(e){}if(c==='1')return cb();if(c==='0')return;fetch(C.api+'/api/health').then(function(r){return r.json()}).then(function(j){var on=!!(j&&j.features&&j.features.indexOf('article-offer')>=0);try{sessionStorage.setItem(k,on?'1':'0')}catch(e){}if(on)cb()}).catch(function(){})};
+gate(function(){
+send('assigned');
+if(!(lim&&PV)&&st.last&&now-st.last<C.cooldownDays*864e5)return;
+var phone=window.matchMedia&&window.matchMedia('(max-width: 767px)').matches;
+var done=false,t0=Date.now();
+var fire=function(){if(done||(Date.now()-t0<C.minSeconds*1e3&&!(lim&&PV)))return;if(document.querySelector('.prerender-nav.is-signed-in'))return;done=true;off();st.last=Date.now();save();send('eligible');price(show)};
+var scrolled=function(){var h=document.documentElement,max=h.scrollHeight-window.innerHeight;if(max<=0)return;if(window.scrollY/max>=(phone?C.phoneScroll:C.desktopScroll))fire()};
+var exit=function(e){if(!e.relatedTarget&&e.clientY<=0)fire()};
+var off=function(){window.removeEventListener('scroll',scrolled);document.removeEventListener('mouseout',exit)};
+window.addEventListener('scroll',scrolled,{passive:true});if(!phone)document.addEventListener('mouseout',exit);
+setTimeout(scrolled,C.minSeconds*1e3+50);
+});
+var show=function(p){
+if(document.querySelector('.prerender-nav.is-signed-in'))return;
+var h=SP?C.htmlS:C.html;for(var f in p)h=h.split('{{'+f+'}}').join(p[f]);
+var s=document.createElement('style');s.textContent=C.css;document.head.appendChild(s);
+var w=document.createElement('div');w.className='wzo';w.innerHTML=h;document.body.appendChild(w);
+if(p.intro.length>5)w.querySelector('.wzo-price').className+=' wzo-long';
+var prev=document.activeElement,root=document.documentElement,ov=root.style.overflow;root.style.overflow='hidden';
+var cta=w.querySelector('.wzo-cta'),gone=false,can=document.querySelector('link[rel="canonical"]'),path=location.pathname;try{if(can)path=new URL(can.href).pathname}catch(e){}cta.href=cta.href.split('#')[0]+'#wref='+encodeURIComponent(path+'@offer'+(lim?st.arm:''));
+var close=function(){if(gone)return;gone=true;send('closed');root.style.overflow=ov;w.remove();document.removeEventListener('keydown',key);try{prev&&prev.focus&&prev.focus()}catch(e){}};
+var key=function(e){if(e.key==='Escape')close()};
+document.addEventListener('keydown',key);
+w.querySelectorAll('[data-wzo-close]').forEach(function(el){el.addEventListener('click',close)});
+cta.addEventListener('click',function(){gone=true;send('clicked')});
+if(C.g){C.pricing=cta.href;var gb=document.createElement('a');gb.className='wzo-g';gb.href='#';gb.setAttribute('role','button');gb.setAttribute('data-wpos','goffer');gb.innerHTML=C.g.i+'<span>'+C.g.w+'</span>';cta.parentNode.insertBefore(gb,cta.nextSibling);gb.addEventListener('click',function(e){e.preventDefault();gone=true;send('clicked_google');go('pop',gb)})}
+send('shown');try{cta.focus({preventScroll:true})}catch(e){}
+};
+}catch(e){}})();</script>
+    
+<script>
+(function(){
+  var lay=document.querySelector('.wz-layout');
+  if(!lay)return;
+  function place(){
+    var s=document.querySelectorAll('.wz-section')[1],art=document.querySelector('.wz-article');
+    var top=s&&art?s.getBoundingClientRect().top-art.getBoundingClientRect().top:NaN;
+    var v=isFinite(top)?Math.max(760,Math.round(top-400)):760;
+    lay.style.setProperty('--wz-rail-top',v+'px');
+  }
+  place();
+  addEventListener('load',place);
+  addEventListener('resize',place);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+})();
+(function(){
+  var links=document.querySelectorAll('.wz-toc a');
+  if(!links.length||!('IntersectionObserver' in window))return;
+  var map={};
+  links.forEach(function(l){map[l.getAttribute('href').slice(1)]=l});
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(l){l.classList.remove('active')});
+        var l=map[e.target.id];if(l)l.classList.add('active');
+      }
+    });
+  },{rootMargin:'-15% 0px -70% 0px'});
+  document.querySelectorAll('.wz-section').forEach(function(s){obs.observe(s)});
+})();
+</script>
+    
+<script>
+(function(){
+  var lang=document.querySelector('details.wz-lang');
+  if(lang){
+    document.addEventListener('click',function(e){if(lang.open&&!lang.contains(e.target))lang.open=false});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')lang.open=false});
+  }
+  var d={"cur":"en","alts":{"en":"/resources/google-ai-ultra-limits/","ar":"/ar/resources/google-ai-ultra-limits/","de":"/de/resources/google-ai-ultra-limits/","es":"/es/resources/google-ai-ultra-limits/","fr":"/fr/resources/google-ai-ultra-limits/","id":"/id/resources/google-ai-ultra-limits/","it":"/it/resources/google-ai-ultra-limits/","ja":"/ja/resources/google-ai-ultra-limits/","ko":"/ko/resources/google-ai-ultra-limits/","ru":"/ru/resources/google-ai-ultra-limits/","th":"/th/resources/google-ai-ultra-limits/","tr":"/tr/resources/google-ai-ultra-limits/","vi":"/vi/resources/google-ai-ultra-limits/","zh-Hans":"/zh/resources/google-ai-ultra-limits/","zh-Hant":"/zh-Hant/resources/google-ai-ultra-limits/"},"s":{"en":{"m":"This guide is also available in English.","c":"Read in English","d":"No thanks"},"ar":{"m":"هذا الدليل متوفر أيضًا باللغة العربية.","c":"اقرأ بالعربية","d":"لا، شكرًا"},"de":{"m":"Diesen Leitfaden gibt es auch auf Deutsch.","c":"Auf Deutsch lesen","d":"Nein, danke"},"es":{"m":"Esta guía también está disponible en español.","c":"Leer en español","d":"No, gracias"},"fr":{"m":"Ce guide est aussi disponible en français.","c":"Lire en français","d":"Non merci"},"id":{"m":"Panduan ini juga tersedia dalam bahasa Indonesia.","c":"Baca dalam bahasa Indonesia","d":"Tidak, terima kasih"},"it":{"m":"Questa guida è disponibile anche in italiano.","c":"Leggi in italiano","d":"No, grazie"},"ja":{"m":"このガイドは日本語でも読めます。","c":"日本語で読む","d":"閉じる"},"ko":{"m":"이 가이드는 한국어로도 제공됩니다.","c":"한국어로 읽기","d":"닫기"},"ru":{"m":"Это руководство доступно и на русском языке.","c":"Читать на русском","d":"Нет, спасибо"},"th":{"m":"คู่มือนี้มีเวอร์ชันภาษาไทยด้วย","c":"อ่านภาษาไทย","d":"ไม่เป็นไร"},"tr":{"m":"Bu rehber Türkçe olarak da mevcut.","c":"Türkçe oku","d":"Hayır, teşekkürler"},"vi":{"m":"Hướng dẫn này cũng có bản tiếng Việt.","c":"Đọc bằng tiếng Việt","d":"Không, cảm ơn"},"zh-Hans":{"m":"本指南也提供简体中文版。","c":"阅读中文版","d":"不用了"},"zh-Hant":{"m":"本指南也提供繁體中文版。","c":"閱讀繁體中文版","d":"不用了"}},"rtl":["ar","fa","ur","he"]};
+  try{if(localStorage.getItem('wzLangSuggestOff'))return}catch(e){}
+  var prefs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(function(p){return String(p).toLowerCase()});
+  var keys=Object.keys(d.alts);
+  var match=null;
+  for(var i=0;i<prefs.length&&!match;i++){
+    var p=prefs[i];if(!p)continue;
+    var pb=p.split('-')[0];
+    for(var j=0;j<keys.length;j++){
+      var k=keys[j].toLowerCase();
+      if(k===p||k.split('-')[0]===pb){match=keys[j];break}
+    }
+  }
+  if(!match||match===d.cur)return;
+  var s=d.s[match];if(!s)return;
+  var host=document.querySelector('.wz-hero-inner');if(!host)return;
+  var bar=document.createElement('div');
+  bar.className='wz-suggest';
+  bar.lang=match;
+  bar.dir=d.rtl.indexOf(match)>-1?'rtl':'ltr';
+  var icon=document.createElement('span');icon.className='ico';icon.setAttribute('aria-hidden','true');icon.textContent='\uD83C\uDF10';
+  var msg=document.createElement('span');msg.className='msg';msg.textContent=s.m;
+  var cta=document.createElement('a');cta.className='cta';cta.href=d.alts[match];cta.textContent=s.c;
+  var no=document.createElement('button');no.type='button';no.className='no';no.textContent=s.d;
+  no.onclick=function(){try{localStorage.setItem('wzLangSuggestOff','1')}catch(e){}bar.parentNode.removeChild(bar)};
+  bar.appendChild(icon);bar.appendChild(msg);bar.appendChild(cta);bar.appendChild(no);
+  host.insertBefore(bar,host.firstChild);
+})();
+</script>
+  
+  <footer class="prerender-footer" aria-label="Site footer">
+    <div class="prerender-footer-cols prerender-footer-cols--four">
+      <div>
+        <h3>Product</h3>
+        <ul>
+          <li><a href="https://whizi.io/pricing/#wref=%2Fresources%2Fgoogle-ai-ultra-limits%2F">Pricing</a></li>
+          <li><a href="https://whizi.io/customers">Customer stories</a></li>
+          <li><a href="https://whizi.io/about">About Whizi</a></li>
+          <li><a href="https://whizi.io/support">Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Free tools</h3>
+        <ul>
+          <li><a href="https://whizi.io/tools/tax-calculator/">Canadian income tax calculator</a></li>
+          <li><a href="https://whizi.io/tools/calculator">Savings calculator</a></li>
+          <li><a href="https://whizi.io/tools/tokenizer">Token counter</a></li>
+          <li><a href="https://whizi.io/tools/model-cost-index">AI model cost index</a></li>
+          <li><a href="https://whizi.io/tools/compare">Compare ChatGPT and Claude</a></li>
+          <li><a href="https://whizi.io/tools/ai-logos/">AI logos, SVG and PNG</a></li>
+          <li class="prerender-footer-status"><span>Is it down?</span><a href="https://whizi.io/tools/is-chatgpt-down">ChatGPT</a><a href="https://whizi.io/tools/is-claude-down">Claude</a><a href="https://whizi.io/tools/is-gemini-down">Gemini</a><a href="https://whizi.io/tools/is-grok-down">Grok</a></li>
+          <li><a href="https://whizi.io/tools/">All free tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Compare</h3>
+        <ul>
+          <li><a href="https://whizi.io/vs/whizi-vs-chatgpt-plus/">Whizi vs ChatGPT Plus</a></li>
+          <li><a href="https://whizi.io/vs/whizi-vs-claude-pro/">Whizi vs Claude Pro</a></li>
+          <li><a href="https://whizi.io/vs/whizi-vs-gemini-advanced/">Whizi vs Gemini Advanced</a></li>
+          <li><a href="https://whizi.io/vs/whizi-vs-perplexity-pro/">Whizi vs Perplexity Pro</a></li>
+          <li><a href="https://whizi.io/alternatives/chatgpt/">ChatGPT alternatives</a></li>
+          <li><a href="https://whizi.io/alternatives/claude/">Claude alternatives</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Learn</h3>
+        <ul>
+          <li><a href="https://whizi.io/docs/">Documentation</a></li>
+          <li><a href="https://whizi.io/docs/models/">Model list by plan</a></li>
+          <li><a href="https://whizi.io/docs/credits/">How credits work</a></li>
+          <li><a href="https://whizi.io/models/">Model reference</a></li>
+          <li><a href="https://whizi.io/resources/">Guides and articles</a></li>
+          <li><a href="https://whizi.io/prompts">AI prompt packs</a></li>
+          <li><a href="https://whizi.io/developers">Developers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="prerender-footer-meta prerender-footer-meta--split"><span>&copy; 2026 Whizi, Inc.</span><span class="prerender-footer-legal"><a href="https://whizi.io/termsofservice">Terms</a><a href="https://whizi.io/privacypolicy">Privacy</a><a href="https://whizi.io/security">Security</a><!--email_off--><a href="mailto:support@whizi.io">support@whizi.io</a><!--/email_off--></span></div>
+  </footer>
+</div>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8b47cac30ffa4f40ac0e9bc2ad3ef575"}'></script></body>
+
+</html>

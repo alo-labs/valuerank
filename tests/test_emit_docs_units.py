@@ -46,7 +46,7 @@ def test_configuration_and_model_labels():
 
 
 def entry_with(**cost):
-    base = {"subset": False, "partialComponents": [], "fallback": None, "route": None, "apiUsd": 100.0}
+    base = {"subset": False, "partialComponents": [], "notRanked": None, "route": None, "apiUsd": 100.0}
     return {"cost": {**base, **cost}, "coverage": {"provisional": False}}
 
 
@@ -55,13 +55,13 @@ UNVERIFIED = {"valuationGate": {"outcome": "valuation basis unverified"}}
 
 def test_short_flags_name_every_condition():
     assert ed.short_flags(entry_with(), {}) == "—"
-    everything = entry_with(subset=True, partialComponents=["gdp-pdf"], fallback="api")
+    everything = entry_with(subset=True, partialComponents=["gdp-pdf"], notRanked="not ranked on the Plan basis")
     everything["coverage"]["provisional"] = True
     claimed = {"quality": {"leaves": {"deepswe": {"sourceType": "model_provider_claim"}, "hle": {}}}}
     flags = ed.short_flags(everything, {"aaCostCaveat": "note", **UNVERIFIED, **claimed}).split(", ")
-    assert sorted(flags) == sorted(["subset cost", "provider-claimed leaf", "provisional quality", "partial component", "valuation basis unverified", "AA cost caveat", "API-cost fallback"])
+    assert sorted(flags) == sorted(["subset cost", "provider-claimed leaf", "provisional quality", "partial component", "valuation basis unverified", "AA cost caveat", "not ranked on Plan"])
     assert [word for word, _text in ed.FLAG_LEGEND] == [
-        "subset cost", "provider-claimed leaf", "provisional quality", "partial component", "valuation basis unverified", "no cost", "AA cost caveat", "API-cost fallback",
+        "subset cost", "provider-claimed leaf", "provisional quality", "partial component", "valuation basis unverified", "no cost", "AA cost caveat", "not ranked on Plan",
         "route possibly superseded", "fault window",
     ]
     # I78 L5: the selected Plan route's own lifecycle flags.
@@ -82,7 +82,7 @@ def test_a_row_without_a_cost_is_flagged_no_cost_and_nothing_cost_derived():
 
 
 def test_short_flags_follow_the_legend_order():
-    everything = entry_with(subset=True, partialComponents=["gdp-pdf"], fallback="api")
+    everything = entry_with(subset=True, partialComponents=["gdp-pdf"], notRanked="not ranked on the Plan basis")
     everything["coverage"]["provisional"] = True
     flags = ed.short_flags(everything, {"aaCostCaveat": "note", **UNVERIFIED}).split(", ")
     legend = [word for word, _text in ed.FLAG_LEGEND]
@@ -181,7 +181,7 @@ class StubFacts:
 
 def cost_world(**overrides):
     diagnostics = {
-        "basketReadiness": {"pricedMixCoverage": 2 / 3, "pricedLeaves": ["terminalBench", "lcr"], "components": {"coding-agent-index": {"status": "pending capture"}, "scicode": {"status": "admitted"}}},
+        "basketReadiness": {"pricedMixCoverage": 2 / 3, "pricedLeaves": ["terminalBench", "hle"], "components": {"coding-agent-index": {"status": "pending capture"}, "scicode": {"status": "admitted"}}},
         "sweCompanion": {"rows": {"a": {"flag": True}, "b": {"flag": False}}},
         "costedBarLadder": {"excluded": ["a"], "population": 2, "levels": [50.0, 45.04, 55.0]},
         "matchedCost": {"status": "evaluated", "pricedQualityWeight": 0.5, "reversals": [["a", "b"]], "warnings": []},
@@ -215,7 +215,7 @@ def cost_world(**overrides):
 
 def test_cost_diagnostics_markdown_covers_readiness_family_and_subset_bridges():
     text = ed.cost_diagnostics_markdown(cost_world())
-    assert "priced leaves cover 67% of nominal quality weight (Terminal-Bench 4.1 (AA run), AA-LCR v1.1)" in text and "pending components: Coding Agent Index" in text
+    assert "priced leaves cover 67% of nominal quality weight (Terminal-Bench 4.1 (AA run), HLE-Diamond)" in text and "pending components: Coding Agent Index" in text
     assert "flagged far from the median ratio: a." in text and "reversals with separated intervals: 1" in text
     assert "have no cost (a); without them (2 rows) the ladder (headline, lower quartile, upper quartile) would be 50.0 / 45.0 / 55.0." in text
     assert ed.costed_ladder_text({"excluded": [], "population": 3, "levels": []}, StubFacts({})).endswith("today every such row has a cost, so the ladder is unchanged.")
@@ -442,17 +442,28 @@ def test_open_web_plan_row_and_costed_ladder_texts():
     class Facts:
         v3 = {"planRows": [
             {"id": "x@pro", "configurationId": "x", "plan": "Pro", "multiple": 2.5, "costUsd": 4.0, "value": 61.0, "quality": 70.0, "grade": "controlled", "rank": 1},
-            {"id": "y@api", "configurationId": "y", "plan": None, "multiple": None, "costUsd": 9.0, "value": 50.0, "quality": 60.0, "grade": None, "rank": 2},
-            {"id": "z@api", "configurationId": "z", "plan": None, "multiple": None, "costUsd": None, "value": None, "quality": 60.0, "grade": None, "rank": None},
+            {"id": "y@plus", "configurationId": "y", "plan": "Plus", "multiple": 2.0, "costUsd": 9.0, "value": 50.0, "quality": 60.0, "grade": "assumption", "rank": 2},
+            {"id": "z@plus", "configurationId": "z", "plan": "Plus", "multiple": 2.0, "costUsd": None, "value": None, "quality": 60.0, "grade": "assumption", "rank": None},
         ], "diagnostics": {"rankSeparability": {"plan": {"bands": {"x@pro": [1, 2]}}, "planAssumedRouteRows": ["x@pro"]}}}
+        # O224: w is ranked on the API basis but has no Plan route; v has neither.
+        ranked = [{"slug": "w", "cost": {"notRanked": "no route"}, "rank": {"api": 3}}, {"slug": "v", "cost": {"notRanked": "no route"}, "rank": {"api": None}},
+                  {"slug": "x", "cost": {"notRanked": None}, "rank": {"api": 1}}]
 
         @staticmethod
         def label(model_id):
             return model_id.upper()
 
+        @staticmethod
+        def source_id(entry):
+            return entry["slug"]
+
     table = ed.plan_rows_table(Facts)
     assert "| 1 | X | Pro | 2.5× | $4.00 | 61.0 | 70.0 | controlled | 1–2† |" in table
-    assert "| 2 | Y | API-cost fallback (no admitted plan) | — | $9.00 | 50.0 | 60.0 | fallback | — |" in table and "| Z |" not in table
+    assert "| 2 | Y | Plus | 2× | $9.00 | 50.0 | 60.0 | assumption | — |" in table and "| Z |" not in table
+    assert table.endswith("Not ranked on the Plan basis (no admitted plan route, owner decision O224; every cell searched in four stages, O222): W. "
+                          "It stays ranked on the API basis.")
+    Facts.ranked = Facts.ranked[2:]
+    assert ed.plan_rows_table(Facts).endswith("Every configuration ranked on the API basis has an admitted plan route.")
 
     class Labels:
         @staticmethod
@@ -576,9 +587,9 @@ def test_plan_evidence_line_counts_ranked_rows_by_route_state():
     from valuerank import plan_routes
 
     rows = [{"rank": 1, "flags": []}, {"rank": 2, "flags": ["possibly-superseded", "expired"]}, {"rank": 3, "flags": [plan_routes.FAULT_FLAG]},
-            {"rank": 4, "flags": [], "fallback": "api"}, {"rank": None, "flags": ["expired"]}]
-    assert ed.plan_evidence_line(rows) == ("Route evidence over its 4 ranked rows: 1 on a current route; 1 possibly superseded, 1 expired and 1 in a fault "
-                                           "window (a row can carry several flags); 1 on the API-cost fallback.")
+            {"rank": 4, "flags": []}, {"rank": None, "flags": ["expired"]}]
+    assert ed.plan_evidence_line(rows) == ("Route evidence over its 4 ranked rows: 2 on a current route; 1 possibly superseded, 1 expired and 1 in a fault "
+                                           "window (a row can carry several flags).")
 
 
 def test_diagnostic_note_states_its_noise_margin():
@@ -631,6 +642,24 @@ def test_route_brackets_markdown_tables_evaluated_rows_and_names_unevaluated_one
     assert "| B on claude-max-5x | O146 | 0.500 | 29.32–58.63 | 62.21–64.44 | 3 |" in text
     Facts.v3["planRouteBrackets"] = Facts.v3["planRouteBrackets"][:2]
     assert "1 change Plan rank within their bracket.\n\n" in ed.route_brackets_markdown(Facts()) and "Not computable" not in ed.route_brackets_markdown(Facts())
+
+
+def test_displayed_cheapest_sentences_mark_an_aa_cost_caveat_on_a_cheapest_row():
+    """I80 L5 (O94): a bar's cheapest row whose AA cost omits a pricing term is marked with its factor, or without one."""
+
+    class Facts:
+        labels = staticmethod(lambda row_ids: ", ".join(row_ids))
+        label = staticmethod(lambda row_id: row_id.upper())
+        v3 = {"displayedCheapest": {basis: {"bars": [
+            {"level": 50.0, "cheapest": ["a"], "costUsd": 12.0, "qualifierN": 3},
+            {"level": 60.0, "cheapest": ["b@plan"], "costUsd": 20.0, "qualifierN": 2, "margin": {"level": 64.0, "cheapest": ["c"], "costUsd": 30.0}},
+        ], "margin": 4.0} for basis in ("api", "plan")},
+              "rows": [{"id": "a", "aaCostCaveat": True, "aaCostCaveatFactor": 5.0}, {"id": "b", "aaCostCaveat": True}, {"id": "c"}],
+              "diagnostics": {"gapFillBars": {"bases": {"api": [], "plan": []}}}}
+
+    caveat = next(item for item in ed.displayed_cheapest_sentences(Facts) if item.startswith("AA cost caveat (O94"))
+    assert caveat == ("AA cost caveat (O94; ranked at the published cost, no label of its own) on these bars' cheapest rows: "
+                      "A (AA's cost omits a pricing term; up to 5× on its cost); B (AA's cost omits a pricing term; no factor stated).")
 
 
 def test_displayed_cheapest_sentences_name_unchecked_cheaper_siblings():

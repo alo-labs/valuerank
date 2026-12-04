@@ -121,6 +121,22 @@ def fmt(value, spec: str | None, names: dict) -> str:
     raise FigureError(f"unknown format {spec!r}")
 
 
+def subset_pooled_routes(routes: list[dict], cells: list[dict]) -> str:
+    """O223 confirmation review: a report route that pools only one comparability group of its cell's admitting reports (E102)
+    publishes a multiple other than the cell's own; each is named with both multiples."""
+
+    named = []
+    for route in routes:
+        observers = sorted(str(item.get("observer") or "") for item in route.get("independentReports") or [])
+        for cell in cells:
+            if (observers and cell.get("status") == "passes" and cell.get("plan") == route.get("plan") and cell.get("admittingObservers") == observers
+                    and set(cell.get("configurations") or []) & set(route.get("modelIds") or [])
+                    and cell.get("multiple") is not None and round(cell["multiple"], 2) != round(route["valueMultiple"], 2)):
+                named.append(f"{cell['modelId']} on {cell['plan']}: the route's {route['valueMultiple']:.2f}× against the cell's "
+                             f"{cell['multiple']:.2f}× over all {len(observers)} admitting reports")
+    return "; ".join(named) or "none"
+
+
 def named_figures(scores: dict, data: Path = DATA) -> dict:
     """The figures manifest: named figures for both rankings and the external facts the draft states (E265)."""
 
@@ -156,28 +172,36 @@ def named_figures(scores: dict, data: Path = DATA) -> dict:
             for index in sorted({item["intelligence_index_display"] for item in capture["frontier"]})
             if sum(1 for item in capture["frontier"] if item["intelligence_index_display"] == index) > 1) or "none",
     }
+    routes = json.loads((data / "plan_cost_routes.json").read_text())["routes"]
+    figures["evidence.subsetPooledRoutes"] = subset_pooled_routes(routes, scores["v3"].get("planAllowanceCells", []))
     for track in q.TRACKS:
         section = scores["v3"] if track == q.DEFAULT_TRACK else scores["v3Tracks"][track]
         with q.active_track(track):
             for leaf in q.LEAVES:
-                figures[f"{track}.weight.{leaf.key}"] = f"{leaf.weight:g}"
+                # O221: weights in thirds and ninths print to two decimals (16.67, 12.22); whole weights stay plain (15).
+                figures[f"{track}.weight.{leaf.key}"] = f"{leaf.weight:.2f}".rstrip("0").rstrip(".")
             shares = q.source_shares()
             figures[f"{track}.share.aa"] = f"{shares['aa'] * 100:.0f}%"
             figures[f"{track}.share.independent"] = f"{shares['independent'] * 100:.0f}%"
         figures.update(plan_band_figures(track, section, display_names(scores)))
         figures[f"{track}.ranked"] = len(section["rows"])
         figures[f"{track}.codingShare"] = f"{q.coding_specific_share(q.TRACKS[track]):.0f}"  # O122
-        # I61 L7, O72: plan rows priced at API cost because their provider has no authorised or admitted route.
-        fallback = [row for row in section["planRows"] if row["id"].endswith("@api")]
+        # O224 (amending O72, I61 L7): ranked configurations with no eligible Plan route have no Plan row.
+        planned = {row["configurationId"] for row in section["planRows"]}
+        not_ranked = [row for row in section["rows"] if row["id"] not in planned]
         figures[f"{track}.planRows"] = len(section["planRows"])
-        figures[f"{track}.planFallbackRows"] = len(fallback)
+        figures[f"{track}.planNotRankedRows"] = len(not_ranked)
+        # O223 review M2: plan rows whose selected report route rests partly on AI Coding Daily, the AI Coding Daily
+        # ranking's own quality source.
+        aicd_routes = {route["id"] for route in routes if any(item.get("observer") == "AI Coding Daily" for item in route.get("independentReports") or [])}
+        figures[f"{track}.planAicdRows"] = sum(str(row.get("routeId") or "").split("#")[0] in aicd_routes for row in section["planRows"])
         # I64 L5: plan rows whose selected route carries a lifecycle flag, or whose valuation basis is unverified.
         figures[f"{track}.planFlaggedRows"] = sum(bool({"possibly-superseded", "expired"} & set(row.get("flags", []))) for row in section["planRows"])
         # I78 L4: plan rows resting on a measurement in an acknowledged fault window (O91, O92).
         figures[f"{track}.planFaultRows"] = sum(pr.FAULT_FLAG in row.get("flags", []) for row in section["planRows"])
         figures[f"{track}.planUnverifiedRows"] = sum("valuation basis unverified" in row.get("flags", []) for row in section["planRows"])
         # Reviewer 78: the joint count the marginal counts cannot give: plan rows on a measured route with no flag at all.
-        measured = [row for row in section["planRows"] if not row.get("fallback") and row.get("grade") in ("controlled", "reports")]
+        measured = [row for row in section["planRows"] if row.get("grade") in ("controlled", "reports")]
         figures[f"{track}.planMeasuredRows"] = len(measured)
         figures[f"{track}.planCleanRows"] = sum(not row.get("flags") for row in measured)
         # Reviewer 78 (O123): the Coding Agent Index's share of each ranked row's basket cost, as a range.
@@ -190,7 +214,7 @@ def named_figures(scores: dict, data: Path = DATA) -> dict:
         figures[f"{track}.planAssumedRows"] = sum(kinds.values())
         figures[f"{track}.planAssumedKinds"] = pr.assumption_counts_text(kinds)
         names_of = display_names(scores)
-        figures[f"{track}.planFallbackNames"] = series([names_of.get(row["id"].split("@")[0], row["id"].split("@")[0]) for row in fallback]) or "none"
+        figures[f"{track}.planNotRankedNames"] = series([names_of.get(row["id"], row["id"]) for row in not_ranked]) or "none"
         figures[f"{track}.listed"] = len(section["listedIndicative"])
         figures[f"{track}.planRows"] = len(section["planRows"])
     # O91, O92: the controlled measurements an acknowledged fault window flags, named.
@@ -330,16 +354,28 @@ def registry_figures(capture: dict, plan_document: dict, release: str) -> dict:
     records = plan_admission.profile_records(policy.get("reportEligibilityProfile") or {})
     splits = plan_admission.splitting(records)
     # I90 L3: in date order.
-    figures["evidence.partitionSplits"] = series([f"{item['provider']} at {item['date']}" for item in sorted(splits, key=lambda item: item["date"])]) or "none"
+    # E360: a model-scoped record names its models.
+    figures["evidence.partitionSplits"] = series([f"{item['provider']} at {item['date']}" + (f" ({', '.join(item['modelIds'])} only)" if item.get("modelIds") else "")
+                                                  for item in sorted(splits, key=lambda item: item["date"])]) or "none"
     figures["evidence.meterResets"] = series([f"{item['provider']} at {item['date']}" for item in sorted(records, key=lambda item: item["date"]) if item.get("type") == "reset"]) or "none"
     # O99: metering-only announcements are logged but split nothing.
     figures["evidence.meteringAnnouncements"] = series([f"{item['provider']} at {item['date']}" for item in records if item.get("type") == "metering"]) or "none"
     # I61 L3: the stages and providers of the search that sets the cutoff, from its log entry.
-    latest = max((entry for entry in policy.get("searchLog") or [] if entry.get("searchedOn") == cutoff and not entry.get("singleProvider")),
-                 key=lambda entry: len(entry.get("stages") or []), default={})
-    stages = [stage["stage"] for stage in latest.get("stages") or []]
-    figures.update({"evidence.searchStageCount": len(stages) or 1, "evidence.searchStages": series(stages) or "plain web search",
-                    "evidence.searchProviders": series([name for name in latest.get("providers") or [] if name != "DeepSeek"]) or "the providers logged"})
+    # O223 review H1: when the cutoff is set by a freshness check (O167), which runs no stages and searches no reports, the
+    # stage figures come from the latest staged all-provider search, and the freshness check is named separately.
+    log = policy.get("searchLog") or []
+    staged = [entry for entry in log if entry.get("searchedOn") and value_v3.staged(entry) and value_v3.all_provider(entry)]
+    latest = max(staged, key=lambda entry: entry["searchedOn"], default=None) or max(
+        (entry for entry in log if entry.get("searchedOn") == cutoff and not entry.get("singleProvider")),
+        key=lambda entry: len(entry.get("stages") or []), default={})
+    fresh = max((entry["searchedOn"] for entry in log if entry.get("freshnessCheck")), default=None)
+    figures["evidence.stagedSearch"] = latest.get("searchedOn") or cutoff
+    figures["evidence.cutoffSetBy"] = (f"the freshness check of {fresh}, which re-read limits, prices and metering and searched no "
+                                       f"reports (O167)") if fresh and fresh == cutoff and fresh > figures["evidence.stagedSearch"] else "that search"
+    # Reviewer (r241 L1): a stage run by a stand-in names it.
+    stages = [f"{stage['stage']}, run as {stage['actualStage'].split(' (')[0]}" if stage.get("actualStage") not in (None, stage["stage"]) else stage["stage"] for stage in latest.get("stages") or []]
+    figures.update({"evidence.searchStageCount": len(stages) or 1, "evidence.searchStages": series(stages) if stages else "plain web search",
+                    "evidence.searchProviders": series(providers) if (providers := [name for name in latest.get("providers") or [] if name != "DeepSeek"]) else "the providers logged"})
     reports = [route for route in plan_document["routes"] if route.get("valueMultipleKind") in pr.REPORT_KINDS]
     figures["evidence.reportDates"] = series([route.get("reportDate") or route["sourcePublicationDate"] for route in reports]) or "none"
     figures["evidence.reportRoutes"] = series([f"{route['plan']}, dated {route.get('reportDate') or route['sourcePublicationDate']}" for route in reports]) or "none"
@@ -631,11 +667,15 @@ REGISTRY_FACTS = (
 )
 
 
+DECISION_DATE = re.compile(r"\b(O\d+), \d{4}-\d{2}-\d{2}\b")
+
+
 def registry_problems(text: str, manifest: dict) -> list[str]:
     problems = []
     for line_number, line in enumerate(text.split(HISTORY_HEADING)[0].splitlines(), 1):
         for sentence in _SENTENCE.split(line):
-            typed = PLACEHOLDER.sub("", sentence)
+            # A decision's own date stamp ("owner decision O178, 2026-11-03") is history, never a registry value.
+            typed = DECISION_DATE.sub(r"\1", PLACEHOLDER.sub("", sentence))
             found = [key for key, context, pattern in REGISTRY_FACTS
                      if re.search(context, typed) and re.search(pattern.replace("{v}", re.escape(manifest[key])), typed)]
             if found:
@@ -670,7 +710,7 @@ def _bug_hunt_search_empty(model_id: str):
     return holds
 
 
-AA_LEAF_FIELDS = (*value_v3.FRACTION_LEAVES.values(), "terminalBench41", "omniscience", "gdpval")
+AA_LEAF_FIELDS = (*value_v3.FRACTION_LEAVES.values(), "terminalBench41", "omniscience")
 _INTERVAL_SUFFIX = re.compile(r"(?i)(?:Interval|Ci95|Ci|Lower|Upper|Stderr|Se|Error)\Z")
 
 
@@ -727,7 +767,6 @@ ABSENCE_CLAIMS = {
     "semianalysis.article": ("the SemiAnalysis article is not captured (no content hash)", _semianalysis_unhashed),
     "aa.cacheRateWindow": ("AA's pages carry no cache-rate measurement window", _no_key("aa/aa_v432_snapshot.json", r"(?i)cache\w*(?:window|date|period)")),
     "aa.otherCostBoundaries": ("AA's captured pages carry no cost-boundary statement for any other component", _no_key("aa/aa_v432_snapshot.json", r"(?i)boundary")),
-    "aa.eloScaleFactor": ("AA's captured pages carry no GDPval-AA Elo scale factor", _no_key("aa/aa_v432_snapshot.json", r"(?i)scale(?:Factor)?\Z|eloScale")),
     "ifbench.cohort": ("no captured page of a cohort configuration carries an IFBench result", _cohort_ifbench_absent),
     "plan.repeats": ("no Plan route of a cohort configuration records repeated measurements", lambda data: not [route for route in _cohort_plan_routes(data) if (route.get("observedRuns") or 1) > 1]),
     "plan.burnEvidence": ("no Plan route of a cohort configuration records category-specific meter burn evidence", lambda data: not [route for route in _cohort_plan_routes(data) if any(re.search(r"(?i)burn|meterWeight", key) for key in route)]),
@@ -737,8 +776,9 @@ ABSENCE_CLAIMS = {
     "livebench.taskCounts": ("the 2026-10-23 LiveBench release carries no task counts",
                              _no_key("research/2026-10-25-board-reread/livebench/categories-20261023.json", r"(?i)count|tasks|questions")),
     "aa.terminalBenchInterval": ("AA's pages carry no Terminal-Bench 4.1 interval", lambda data: not _leaf_interval_fields(data, ("terminalBench41",))),
-    "aa.leafIntervals": ("AA's pages carry no interval for a ValueRank AA leaf other than GDPval-AA's",
-                         lambda data: _leaf_interval_fields(data, AA_LEAF_FIELDS) == {"gdpvalInterval"}),
+    # O220: GDPval-AA, whose displayed rating interval was the one exception, is no longer a leaf.
+    "aa.leafIntervals": ("AA's pages carry no interval for an AA leaf ValueRank scores",
+                         lambda data: not _leaf_interval_fields(data, AA_LEAF_FIELDS)),
 }
 # I61 L6: the vocabulary of a statement that a source publishes, provides, states or sells nothing of a kind.
 ABSENCE = re.compile(r"\bnot captured\b|\b(?:carries|carry|publishes|publish|published|captures|capture|sells|sell) (?:no|none)\b|"

@@ -2,7 +2,7 @@
 
 The route file deliberately keeps evidence and eligibility next to the
 arithmetic. A missing route is not treated as free usage: callers receive an
-explicit API fallback marker and can explain it in the UI.
+explicit no-route marker (owner decision O224: such a configuration is not ranked on the Plan basis).
 
 This module also owns the value rule shared by ``build_scores``, the site view
 models and the site JavaScript: both bases compare cost per AA Intelligence

@@ -1,0 +1,47 @@
+[
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "| 2026-11-25 (US email); 2026-11-26 02:50 UTC (X) | Go, Plus, Pro, Business | Astra, Sol | [5, 6] | \"Starting now, you will reach your limits 40% faster on GPT-6.2 Astra and 25% faster on GPT-6.2 Sol than you did last week.\" | **Cuts:** Astra 40%, Sol 25%, against a launch week OpenAI calls \"incorrectly discounted\"; \"won't charge you for the difference on past usage\" |",
+    "cited_note_id": "openai-developer-community-1409401-post-1062-quotes-correction-email",
+    "correct_note_id": null,
+    "evidence": "The forum post quoting the email is dated 2026-11-26 and the poster says he received emails 'two days ago' and 'today'; neither [5] nor [6] states a 2026-11-25 email date or a 02:50 UTC time for the X post (the X note only carries a 2026-11-26 date in its summary).",
+    "suggested_fix": "soften the date cell to '2026-11-26 (X; email quoted in forum same day)' or drop the '25' and the '02:50 UTC' unless another note carries them"
+  },
+  {
+    "verdict": "wrong-source",
+    "severity": "critical",
+    "sentence": "| 2026-11-26 | Go, Plus, Pro, Business | all | [5] | \"one banked reset for everyone on Go, Plus, Pro, and Business\" | Unchanged (one-off; usable at \"less than 80% remaining\") |",
+    "cited_note_id": "tibo-on-x-we-made-a-billing-mistake-at-launch-of-gpt-62-that-incorrectly-discoun",
+    "correct_note_id": "how-resets-work-in-codex-openai-help-center",
+    "evidence": "The cited X post gives the banked-reset quote but contains no '80%' threshold; the 'less than 80% remaining' rule appears in the OpenAI help article 'How resets work in Codex'.",
+    "suggested_fix": "swap citation for the 80% clause to how-resets-work-in-codex-openai-help-center (or delete the parenthetical threshold)"
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "No release-note or changelog entry dated 2026-11-05 to 2026-12-02 changes Plus or Pro limits or prices [27, 16].",
+    "cited_note_id": "chatgpt-codex-changelog-chatgpt-learn",
+    "correct_note_id": null,
+    "evidence": "The cited Codex changelog (and the report's own 2026-11-17 table row) states 'With GPT-6.2 Sol, you can complete more tasks on the same paid plan than with GPT-6.1 Sol', a limit-related entry inside the window; the release-notes note shows no 11-25 correction entry, so the blanket negative is contradicted by the report's own rows.",
+    "suggested_fix": "soften to 'No release-note entry in the window states a Plus or Pro limit or price change; the changelog's 2026-11-17 Sol entry is classified separately above'"
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "Meta added Ember to every Muse Code plan on 2026-11-09 [11].",
+    "cited_note_id": "start-building-with-muse-ember-our-smallest-most-efficient-model",
+    "correct_note_id": null,
+    "evidence": "The blog says 'Muse Ember is now available in all Muse Code subscription plans' but the note body shows no 2026-11-09 date; the OneHuman tracker in the vault says 'Muse Ember added since Nov 3'.",
+    "suggested_fix": "soften to 'Meta states Ember is available in all Muse Code plans [11]' and attach the 2026-11-09 date only to a note that dates it, or mark it as the task's stated launch date"
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "LINUX DO topic 3204066 returned a Cloudflare challenge; its text is a crawler render, but its five screenshots on cdn3.ldstatic.com are byte-exact [13].",
+    "cited_note_id": "gpt-62-sol-模型价格不变但-codex-额度有所增加-搞七捻三-linux-do",
+    "correct_note_id": null,
+    "evidence": "The note body links about ten cdn3.ldstatic.com images (TL;DR, official-claim, four 6.2-sol and four 6.1-sol screenshots) and says nothing about which were saved or byte-exact; the note's own summary says only that the Cloudflare page was not byte-archived and text came from a crawl.",
+    "suggested_fix": "soften to what the note shows (text from crawl render; archive was a Cloudflare page) and state the screenshot count/byte-exactness only if the MANIFEST confirms it"
+  }
+]

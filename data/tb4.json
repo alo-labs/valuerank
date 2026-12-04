@@ -1,22 +1,22 @@
 {
   "schemaVersion": "valuerank-terminal-bench-v1",
   "version": "4.1",
-  "observedAt": "2026-11-26T13:24:53Z",
+  "observedAt": "2026-12-03T05:05:57Z",
   "source": {
     "publisher": "Terminal-Bench / Harbor",
     "targetUrl": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
     "renderedUrl": "https://www.tbench.ai/",
     "homepage": "https://www.tbench.ai/",
     "tasksUrl": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/4?tab=tasks",
-    "captureSha256": "c8b154ba586b355497a5bc8305bd5f5ff1ea85847edd575c316dc7173a47a928",
+    "captureSha256": "1d6c72ba308528049affcf018685ed2b9ba09b847f628ae7bc32a327b2b98cae",
     "capturePath": "/home/user/valuerank/data/tb4-scrape.json",
     "captureMethod": "rendered leaderboard snapshot",
-    "capturedAt": "2026-11-26T03:11:03.572Z"
+    "capturedAt": "2026-12-03T04:56:55.354Z"
   },
-  "rowN": 54,
+  "rowN": 55,
   "rowsWithoutCostN": 1,
-  "cohortN": 45,
-  "matchedN": 12,
+  "cohortN": 31,
+  "matchedN": 8,
   "missingModels": [
     "GPT-6 Luna (low)",
     "GPT-6 Luna (medium)",
@@ -40,19 +40,9 @@
     "Gemini 4 Neon (medium)",
     "GPT-6.1 Terra (xhigh)",
     "Claude Haiku 5.5 (xhigh)",
-    "GPT-6 Luna (xhigh)",
-    "MiMo-V2.6-Flash",
-    "GPT-6.1 Terra (low)",
-    "Claude Haiku 5.5 (high)",
-    "GPT-6.1 Sol (high)",
-    "GPT-6.1 Sol (xhigh)",
-    "GPT-6 Astra (high)",
-    "GPT-6 Astra (xhigh)",
-    "Claude Opus 5.5 (xhigh)",
-    "GPT-6.1 Sol (low)",
-    "Claude Opus 5.5 (high)"
+    "GPT-6 Luna (xhigh)"
   ],
-  "rankingAvailableN": 12,
+  "rankingAvailableN": 8,
   "rankingMissingModels": [
     "GPT-6 Luna (low)",
     "GPT-6 Luna (medium)",
@@ -76,17 +66,7 @@
     "Gemini 4 Neon (medium)",
     "GPT-6.1 Terra (xhigh)",
     "Claude Haiku 5.5 (xhigh)",
-    "GPT-6 Luna (xhigh)",
-    "MiMo-V2.6-Flash",
-    "GPT-6.1 Terra (low)",
-    "Claude Haiku 5.5 (high)",
-    "GPT-6.1 Sol (high)",
-    "GPT-6.1 Sol (xhigh)",
-    "GPT-6 Astra (high)",
-    "GPT-6 Astra (xhigh)",
-    "Claude Opus 5.5 (xhigh)",
-    "GPT-6.1 Sol (low)",
-    "Claude Opus 5.5 (high)"
+    "GPT-6 Luna (xhigh)"
   ],
   "providerClaimN": 0,
   "providerClaims": [],
@@ -160,7 +140,7 @@
       "releaseDate": "Sep 28, 2026",
       "tokens": "19.4B",
       "costUsd": 7300.0,
-      "cohortModelId": "claude-sonnet-5-5"
+      "cohortModelId": null
     },
     {
       "rank": 6,
@@ -230,7 +210,7 @@
       "releaseDate": "Sep 3, 2026",
       "tokens": "1.5B",
       "costUsd": 3300.0,
-      "cohortModelId": "gpt-6-astra"
+      "cohortModelId": null
     },
     {
       "rank": 11,
@@ -314,7 +294,7 @@
       "releaseDate": "Oct 26, 2026",
       "tokens": "8.5B",
       "costUsd": 900.0,
-      "cohortModelId": "gpt-6.1-terra"
+      "cohortModelId": null
     },
     {
       "rank": 17,
@@ -347,6 +327,20 @@
     {
       "rank": 19,
       "rankLabel": "19",
+      "model": "Qwen4 Max (xhigh)",
+      "baseModel": "Qwen4 Max",
+      "agent": "mini-swe-agent",
+      "resolutionRate": 0.452,
+      "resolutionRatePct": 45.2,
+      "uncertaintyPct": 3.5,
+      "releaseDate": "Nov 16, 2026",
+      "tokens": "11.6B",
+      "costUsd": 1300.0,
+      "cohortModelId": null
+    },
+    {
+      "rank": 20,
+      "rankLabel": "20",
       "model": "Fable 5 (max)",
       "baseModel": "Fable 5",
       "agent": "Claude Code",
@@ -359,8 +353,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 20,
-      "rankLabel": "20",
+      "rank": 21,
+      "rankLabel": "21",
       "model": "GLM-5.3 (max)",
       "baseModel": "GLM-5.3",
       "agent": "Claude Code",
@@ -373,8 +367,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 21,
-      "rankLabel": "21",
+      "rank": 22,
+      "rankLabel": "22",
       "model": "Haiku 5.5 (max)",
       "baseModel": "Haiku 5.5",
       "agent": "Claude Code",
@@ -387,8 +381,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 22,
-      "rankLabel": "22",
+      "rank": 23,
+      "rankLabel": "23",
       "model": "Grok 4.7 (xhigh)",
       "baseModel": "Grok 4.7",
       "agent": "Grok Build",
@@ -401,8 +395,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 23,
-      "rankLabel": "23",
+      "rank": 24,
+      "rankLabel": "24",
       "model": "GPT-5.6 Sol (max)",
       "baseModel": "GPT-5.6 Sol",
       "agent": "Codex",
@@ -415,8 +409,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 23,
-      "rankLabel": "23",
+      "rank": 24,
+      "rankLabel": "24",
       "model": "DeepSeek V4.1 Flash 1017 (max)",
       "baseModel": "DeepSeek V4.1 Flash 1017",
       "agent": "Claude Code",
@@ -429,8 +423,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 25,
-      "rankLabel": "25",
+      "rank": 26,
+      "rankLabel": "26",
       "model": "Hy4 (max)",
       "baseModel": "Hy4",
       "agent": "Claude Code",
@@ -443,8 +437,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 26,
-      "rankLabel": "26",
+      "rank": 27,
+      "rankLabel": "27",
       "model": "GLM-5.3-Flash (max)",
       "baseModel": "GLM-5.3-Flash",
       "agent": "Claude Code",
@@ -457,8 +451,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 27,
-      "rankLabel": "27",
+      "rank": 28,
+      "rankLabel": "28",
       "model": "Muse Ember (xhigh)",
       "baseModel": "Muse Ember",
       "agent": "Muse Code",
@@ -471,8 +465,8 @@
       "cohortModelId": "muse-ember-xhigh"
     },
     {
-      "rank": 28,
-      "rankLabel": "28",
+      "rank": 29,
+      "rankLabel": "29",
       "model": "Mistral Large 4 (max)",
       "baseModel": "Mistral Large 4",
       "agent": "Claude Code",
@@ -485,8 +479,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 29,
-      "rankLabel": "29",
+      "rank": 30,
+      "rankLabel": "30",
       "model": "Qwen3.8-Max-0902 (max)",
       "baseModel": "Qwen3.8-Max-0902",
       "agent": "Claude Code",
@@ -499,8 +493,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 29,
-      "rankLabel": "29",
+      "rank": 30,
+      "rankLabel": "30",
       "model": "MiMo V2.6 Pro (none)",
       "baseModel": "MiMo V2.6 Pro",
       "agent": "mini-swe-agent",
@@ -513,8 +507,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 31,
-      "rankLabel": "31",
+      "rank": 32,
+      "rankLabel": "32",
       "model": "Opus 4.8 (max)",
       "baseModel": "Opus 4.8",
       "agent": "Claude Code",
@@ -527,8 +521,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 32,
-      "rankLabel": "32",
+      "rank": 33,
+      "rankLabel": "33",
       "model": "Kimi K3 (max)",
       "baseModel": "Kimi K3",
       "agent": "Claude Code",
@@ -541,8 +535,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 33,
-      "rankLabel": "33",
+      "rank": 34,
+      "rankLabel": "34",
       "model": "Ember-1 (none)",
       "baseModel": "Ember-1",
       "agent": "mini-swe-agent",
@@ -555,8 +549,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 34,
-      "rankLabel": "34",
+      "rank": 35,
+      "rankLabel": "35",
       "model": "GPT-5.6 Terra (max)",
       "baseModel": "GPT-5.6 Terra",
       "agent": "Codex",
@@ -569,8 +563,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 35,
-      "rankLabel": "35",
+      "rank": 36,
+      "rankLabel": "36",
       "model": "Grok 4.6 (high)",
       "baseModel": "Grok 4.6",
       "agent": "Grok Build",
@@ -583,8 +577,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 36,
-      "rankLabel": "36",
+      "rank": 37,
+      "rankLabel": "37",
       "model": "Hy4 Preview (max)",
       "baseModel": "Hy4 Preview",
       "agent": "Claude Code",
@@ -597,8 +591,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 37,
-      "rankLabel": "37",
+      "rank": 38,
+      "rankLabel": "38",
       "model": "Gemini 3.8 Flash (high)",
       "baseModel": "Gemini 3.8 Flash",
       "agent": "mini-SWE-agent",
@@ -611,8 +605,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 38,
-      "rankLabel": "38",
+      "rank": 39,
+      "rankLabel": "39",
       "model": "GPT-5.6 Luna (max)",
       "baseModel": "GPT-5.6 Luna",
       "agent": "Codex",
@@ -625,8 +619,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 39,
-      "rankLabel": "39",
+      "rank": 40,
+      "rankLabel": "40",
       "model": "MiMo V2.6 Flash (none)",
       "baseModel": "MiMo V2.6 Flash",
       "agent": "mini-swe-agent",
@@ -639,8 +633,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 40,
-      "rankLabel": "40",
+      "rank": 41,
+      "rankLabel": "41",
       "model": "GPT-6 Luna (max)",
       "baseModel": "GPT-6 Luna",
       "agent": "Codex",
@@ -650,11 +644,11 @@
       "releaseDate": "Sep 22, 2026",
       "tokens": "3.9B",
       "costUsd": 100.0,
-      "cohortModelId": "gpt-6-luna"
+      "cohortModelId": null
     },
     {
-      "rank": 41,
-      "rankLabel": "41",
+      "rank": 42,
+      "rankLabel": "42",
       "model": "Muse Spark 1.3 (xhigh)",
       "baseModel": "Muse Spark 1.3",
       "agent": "Muse Code",
@@ -667,8 +661,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 42,
-      "rankLabel": "42",
+      "rank": 43,
+      "rankLabel": "43",
       "model": "Inkling Small 2 (xhigh)",
       "baseModel": "Inkling Small 2",
       "agent": "mini-swe-agent",
@@ -681,8 +675,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 43,
-      "rankLabel": "43",
+      "rank": 44,
+      "rankLabel": "44",
       "model": "Gemini 3.7 Flash (high)",
       "baseModel": "Gemini 3.7 Flash",
       "agent": "mini-SWE-agent",
@@ -695,8 +689,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 43,
-      "rankLabel": "43",
+      "rank": 44,
+      "rankLabel": "44",
       "model": "Grok 4.5 (high)",
       "baseModel": "Grok 4.5",
       "agent": "Grok Build",
@@ -709,8 +703,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 45,
-      "rankLabel": "45",
+      "rank": 46,
+      "rankLabel": "46",
       "model": "Sonnet 5 (max)",
       "baseModel": "Sonnet 5",
       "agent": "Claude Code",
@@ -723,8 +717,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 46,
-      "rankLabel": "46",
+      "rank": 47,
+      "rankLabel": "47",
       "model": "Hy4 Flash (none)",
       "baseModel": "Hy4 Flash",
       "agent": "mini-swe-agent",
@@ -737,8 +731,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 47,
-      "rankLabel": "47",
+      "rank": 48,
+      "rankLabel": "48",
       "model": "MiniMax M3 (none)",
       "baseModel": "MiniMax M3",
       "agent": "mini-swe-agent",
@@ -751,8 +745,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 48,
-      "rankLabel": "48",
+      "rank": 49,
+      "rankLabel": "49",
       "model": "DeepSeek V4 Pro 0813 (max)",
       "baseModel": "DeepSeek V4 Pro 0813",
       "agent": "Claude Code",
@@ -765,8 +759,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 49,
-      "rankLabel": "49",
+      "rank": 50,
+      "rankLabel": "50",
       "model": "Beam 1.0 (none)",
       "baseModel": "Beam 1.0",
       "agent": "mini-swe-agent",
@@ -779,8 +773,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 50,
-      "rankLabel": "50",
+      "rank": 51,
+      "rankLabel": "51",
       "model": "Gemini 3.1 Pro (high)",
       "baseModel": "Gemini 3.1 Pro",
       "agent": "Antigravity CLI",
@@ -793,8 +787,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 51,
-      "rankLabel": "51",
+      "rank": 52,
+      "rankLabel": "52",
       "model": "GPT-5.4 Mini (xhigh)",
       "baseModel": "GPT-5.4 Mini",
       "agent": "Codex",
@@ -807,8 +801,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 52,
-      "rankLabel": "52",
+      "rank": 53,
+      "rankLabel": "53",
       "model": "Inkling Small (none)",
       "baseModel": "Inkling Small",
       "agent": "mini-swe-agent",
@@ -821,8 +815,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 53,
-      "rankLabel": "53",
+      "rank": 54,
+      "rankLabel": "54",
       "model": "Nemotron 3.5 Super VL (none)",
       "baseModel": "Nemotron 3.5 Super VL",
       "agent": "mini-swe-agent",
@@ -835,8 +829,8 @@
       "cohortModelId": null
     },
     {
-      "rank": 54,
-      "rankLabel": "54",
+      "rank": 55,
+      "rankLabel": "55",
       "model": "Inkling (none)",
       "baseModel": "Inkling",
       "agent": "mini-swe-agent",
@@ -851,8 +845,8 @@
   ],
   "cohortRows": {
     "muse-ember-xhigh": {
-      "rank": 27,
-      "rankLabel": "27",
+      "rank": 28,
+      "rankLabel": "28",
       "model": "Muse Ember (xhigh)",
       "baseModel": "Muse Ember",
       "agent": "Muse Code",
@@ -961,62 +955,6 @@
       "tokens": "1.5B",
       "costUsd": 600.0,
       "cohortModelId": "gpt-6.1-sol"
-    },
-    "gpt-6-luna": {
-      "rank": 40,
-      "rankLabel": "40",
-      "model": "GPT-6 Luna (max)",
-      "baseModel": "GPT-6 Luna",
-      "agent": "Codex",
-      "resolutionRate": 0.152,
-      "resolutionRatePct": 15.2,
-      "uncertaintyPct": 2.7,
-      "releaseDate": "Sep 22, 2026",
-      "tokens": "3.9B",
-      "costUsd": 100.0,
-      "cohortModelId": "gpt-6-luna"
-    },
-    "gpt-6.1-terra": {
-      "rank": 15,
-      "rankLabel": "15",
-      "model": "GPT-6.1 Terra (max)",
-      "baseModel": "GPT-6.1 Terra",
-      "agent": "Codex",
-      "resolutionRate": 0.533,
-      "resolutionRatePct": 53.3,
-      "uncertaintyPct": 3.1,
-      "releaseDate": "Oct 26, 2026",
-      "tokens": "8.5B",
-      "costUsd": 900.0,
-      "cohortModelId": "gpt-6.1-terra"
-    },
-    "gpt-6-astra": {
-      "rank": 10,
-      "rankLabel": "10",
-      "model": "GPT-6 Astra (max)",
-      "baseModel": "GPT-6 Astra",
-      "agent": "Codex",
-      "resolutionRate": 0.603,
-      "resolutionRatePct": 60.3,
-      "uncertaintyPct": 2.8,
-      "releaseDate": "Sep 3, 2026",
-      "tokens": "1.5B",
-      "costUsd": 3300.0,
-      "cohortModelId": "gpt-6-astra"
-    },
-    "claude-sonnet-5-5": {
-      "rank": 5,
-      "rankLabel": "5",
-      "model": "Sonnet 5.5 (max)",
-      "baseModel": "Sonnet 5.5",
-      "agent": "Claude Code",
-      "resolutionRate": 0.639,
-      "resolutionRatePct": 63.9,
-      "uncertaintyPct": 3.0,
-      "releaseDate": "Sep 28, 2026",
-      "tokens": "19.4B",
-      "costUsd": 7300.0,
-      "cohortModelId": "claude-sonnet-5-5"
     }
   }
 }

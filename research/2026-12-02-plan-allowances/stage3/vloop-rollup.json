@@ -1,0 +1,104 @@
+{
+ "workflow_id": "WF-SILVER-DEEP-RESEARCH",
+ "flow_step": "FS-SILVER_DEEP_RESEARCH",
+ "atomic_flow": "AF-DECIDE",
+ "mode": "deep",
+ "phases": [
+  {
+   "phase": "DR-SCOPE",
+   "input_contract": "brief.md + prior phase artifacts",
+   "work_product": "scope.md",
+   "evidence_refs": "evidence.jsonl",
+   "verification": "bounded question, 4 assumptions, in/out scope listed",
+   "validation": "see validation/",
+   "repair": "none needed",
+   "status": "pass"
+  },
+  {
+   "phase": "DR-PLAN",
+   "input_contract": "brief.md + prior phase artifacts",
+   "work_product": "research-plan.md",
+   "evidence_refs": "evidence.jsonl",
+   "verification": "source classes, strategy and deep-mode rationale recorded",
+   "validation": "see validation/",
+   "repair": "none needed",
+   "status": "pass"
+  },
+  {
+   "phase": "DR-RETRIEVE",
+   "input_contract": "brief.md + prior phase artifacts",
+   "work_product": "sources.jsonl, evidence.jsonl, archive/",
+   "evidence_refs": "evidence.jsonl",
+   "verification": "43 sources, 103 evidence spans; provider manifest in run_manifest.json; all quotes verified as substrings of archived copies (0 misses)",
+   "validation": "see validation/",
+   "repair": "none needed",
+   "status": "pass"
+  },
+  {
+   "phase": "DR-TRIANGULATE",
+   "input_contract": "brief.md + prior phase artifacts",
+   "work_product": "triangulation.md",
+   "evidence_refs": "evidence.jsonl",
+   "verification": "admiralty grades recorded; 4 contradictions flagged",
+   "validation": "see validation/",
+   "repair": "none needed",
+   "status": "pass"
+  },
+  {
+   "phase": "DR-OUTLINE",
+   "input_contract": "brief.md + prior phase artifacts",
+   "work_product": "outline.md",
+   "evidence_refs": "evidence.jsonl",
+   "verification": "sections mapped to evidence ids",
+   "validation": "see validation/",
+   "repair": "none needed",
+   "status": "pass"
+  },
+  {
+   "phase": "DR-SYNTHESIZE",
+   "input_contract": "brief.md + prior phase artifacts",
+   "work_product": "research_report.md, claims.jsonl",
+   "evidence_refs": "evidence.jsonl",
+   "verification": "47 claims extracted to claims.jsonl",
+   "validation": "see validation/",
+   "repair": "none needed",
+   "status": "pass"
+  },
+  {
+   "phase": "DR-CRITIQUE",
+   "input_contract": "brief.md + prior phase artifacts",
+   "work_product": "critique.md",
+   "evidence_refs": "evidence.jsonl",
+   "verification": "2 cycles; 10 deltas; loopbacks executed",
+   "validation": "see validation/",
+   "repair": "see critique.md",
+   "status": "pass"
+  },
+  {
+   "phase": "DR-REFINE",
+   "input_contract": "brief.md + prior phase artifacts",
+   "work_product": "research_report.md (final)",
+   "evidence_refs": "evidence.jsonl",
+   "verification": "verify_claim_support: 0 unsupported; figure_check: all figures matched",
+   "validation": "see validation/",
+   "repair": "see critique.md",
+   "status": "pass"
+  },
+  {
+   "phase": "DR-PACKAGE",
+   "input_contract": "brief.md + prior phase artifacts",
+   "work_product": "decision-record.md, handoff.md, README.md, vloop-rollup.json",
+   "evidence_refs": "evidence.jsonl",
+   "verification": "validate_report pass; verify_citations pass (2 URLs unreachable from script: Google One help 404 to urllib, GitHub 403); phase_gate run",
+   "validation": "see validation/",
+   "repair": "none needed",
+   "status": "pass"
+  }
+ ],
+ "af_decide_gate": "pass",
+ "residual_risk": [
+  "GitHub #2086 not archived",
+  "Ultra 20x Neon contradiction unresolved",
+  "Arctic Shift comment search incomplete"
+ ]
+}

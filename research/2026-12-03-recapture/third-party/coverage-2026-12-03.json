@@ -1,0 +1,2081 @@
+{
+ "capturedAt": "2026-12-03T04:56:55.354Z",
+ "readAt": {
+  "bugHunt": "2026-12-03T04:54:02Z",
+  "bugHuntClone": "2026-12-03T04:54:07Z",
+  "liveBench": "2026-12-03T04:54:48Z",
+  "aiCodingDaily": "2026-12-03T04:55:23Z",
+  "aiCodingDailyPage": "2026-12-03T04:55:22Z",
+  "tbench": "2026-12-03T04:56:55.354Z",
+  "cognition": "2026-12-03T04:57:20Z"
+ },
+ "cutoff": "2026-12-03T02:59:02Z",
+ "previousCutoff": "2026-11-26T02:18:20Z",
+ "cohort": "research/2026-12-03-recapture/cohort.json (31 configurations: 20 frontier, 11 near, 0 retained; sha256 13307022eb527b77081586a92a68da0170607792515529829db5367f372d2750)",
+ "retained": [],
+ "statusRule": "exact = source row names the same model version and the same reasoning effort as the AA configuration; plausible = same model, effort not confirmable (a row without an effort); absent = no row at this effort or no row for the model. No value is transferred across efforts or versions. Leaves (owner decisions of 2026-11-26): AI Coding Daily value = Laravel + React-TS + Python + Edge-case (max 80; Bug Finding, Improve-Speed and the consistency penalty are not in it, the components and diagnostics are stored per cell; a row without a Python Code Quality score is absent); the Vals Vibe Code Bench leaf is v1.1.1 (each cell states version v1.1.1; v1.1 values are only in the vals catalogue's predecessorReference).",
+ "laterRowCheck": "No row on any board is dated after the cutoff 2026-12-03T02:59:02Z (the 2026-12-03 chart capture), and none is dated on the cutoff's day; the build stops on a Bug Hunt, AI Coding Daily or tbench.ai row dated on or after that day. Newest rows: Bug Hunt 2026-12-02 (Gemini 4 Neon Antigravity CLI 1.5.20 reruns, commit d13ba73 at 2026-12-02T12:02:58Z), AI Coding Daily 2026-12-02 (Ergo 1.0, not a cohort row; the newest cohort rows 2026-12-01: GPT-6 Luna High and Xhigh, GPT-6.1 Terra Medium, High and Xhigh), Vals Vibe Code v1.1.1 updated 2026-12-02, tbench.ai 4.1 leaderboard updated 2026-12-01T23:53Z (newest row date 2026-11-18), Cognition changelog 2026-11-24 (data.json unchanged). Disclosed under O60/O69: LiveBench release 20261106's files carry HTTP Last-Modified 2026-12-03T02:36:29Z, on the cutoff's day and 23 minutes before the cutoff instant, from an in-place redeploy that added two non-cohort rows (Ergo 1.0, GLM-5.4); no cohort value changed. The LiveBench table has no per-row dates. See README.md.",
+ "benchmarks": [
+  {
+   "key": "bug-hunt",
+   "name": "Bug Hunt Bench",
+   "updated": "2026-12-02",
+   "readAt": "2026-12-03T04:54:02Z",
+   "sourceUrl": "https://bughunt.productcompass.pm/data/benchmark.json; https://github.com/phuryn/bug-hunt-bench/tree/d13ba73c108df1183a120223249d247a200639d3/results (combined-scoreboard.csv, run-notes.md)",
+   "sourceCommit": "d13ba73c108df1183a120223249d247a200639d3",
+   "metric": "planted bugs fixed of 105 (owner-published mean where repeated runs exist)",
+   "matching": "the board's current row (not superseded) for the same model and effort; the owner's largest-sample mean when repeated runs exist (E206), a tie broken only by a recorded selection reason",
+   "harness": "each model's native agentic CLI (named per row)",
+   "boardSchemaNote": "benchmark.json keeps the top-level 'harness_comparison_runs' list of 2026-11-26 (14 rows, none in this cohort); run rows are unchanged in shape.",
+   "commitsSince20261126": [
+    "d13ba73c108df1183a120223249d247a200639d3"
+   ],
+   "coverage": {
+    "gpt-6-luna-low": {
+     "status": "exact",
+     "value": 4,
+     "sourceLabel": "GPT-6 Luna (low effort)",
+     "effort": "low",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.155.1",
+     "date": "2026-09-23",
+     "nRuns": 1,
+     "featured": false
+    },
+    "gpt-6-luna-medium": {
+     "status": "exact",
+     "value": 4,
+     "sourceLabel": "GPT-6 Luna (medium effort)",
+     "effort": "medium",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.155.1",
+     "date": "2026-09-23",
+     "nRuns": 1,
+     "featured": false
+    },
+    "claude-haiku-5-5-low": {
+     "status": "exact",
+     "value": 11,
+     "sourceLabel": "Haiku 5.5 (low effort)",
+     "effort": "low",
+     "note": null,
+     "harness": "Claude Code",
+     "harnessVersion": "Claude Code 2.1.292",
+     "date": "2026-10-08",
+     "nRuns": 1,
+     "featured": false
+    },
+    "gpt-6-luna-high": {
+     "status": "exact",
+     "value": 9,
+     "sourceLabel": "GPT-6 Luna (high effort)",
+     "effort": "high",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.155.1",
+     "date": "2026-09-23",
+     "nRuns": 1,
+     "featured": false
+    },
+    "claude-haiku-5-5-medium": {
+     "status": "exact",
+     "value": 12,
+     "sourceLabel": "Haiku 5.5 (medium effort)",
+     "effort": "medium",
+     "note": null,
+     "harness": "Claude Code",
+     "harnessVersion": "Claude Code 2.1.292",
+     "date": "2026-10-08",
+     "nRuns": 1,
+     "featured": false
+    },
+    "muse-ember-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No Muse Ember row, and no mention of the name, in benchmark.json, the combined scoreboard, runs, coverage or run notes at d13ba73. The board's Meta rows are Muse Spark 1.2/1.3 and Muse Wonder (Full) 1.0, other models; none is transferred (O36)."
+    },
+    "muse-ember": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No Muse Ember row, and no mention of the name, in benchmark.json, the combined scoreboard, runs, coverage or run notes at d13ba73. The board's Meta rows are Muse Spark 1.2/1.3 and Muse Wonder (Full) 1.0, other models; none is transferred (O36)."
+    },
+    "gpt-6.1-terra-medium": {
+     "status": "exact",
+     "value": 7.3,
+     "sourceLabel": "GPT-6.1 Terra (medium effort) - mean of 3",
+     "effort": "medium",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.159.0",
+     "date": "2026-10-27",
+     "nRuns": 3,
+     "featured": false
+    },
+    "gpt-6.2-sol-low": {
+     "status": "exact",
+     "value": 36,
+     "sourceLabel": "GPT-6.2 Sol (low effort) - mean of 3",
+     "effort": "low",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.166.0",
+     "date": "2026-11-18",
+     "nRuns": 3,
+     "featured": false
+    },
+    "gpt-6.1-terra-high": {
+     "status": "exact",
+     "value": 9.7,
+     "sourceLabel": "GPT-6.1 Terra (high effort) - mean of 3",
+     "effort": "high",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.159.0",
+     "date": "2026-10-26",
+     "nRuns": 3,
+     "featured": false
+    },
+    "gpt-6.1-sol-medium": {
+     "status": "exact",
+     "value": 29,
+     "sourceLabel": "GPT-6.1 Sol (medium effort) - mean of 2",
+     "effort": "medium",
+     "note": "The board marks these earlier rows of this configuration superseded: GPT-6.1 Sol (medium effort) (28 of 105, mean of 1, 2026-09-29). The current row (codex-cli 0.159.0, 2026-09-30) is the leaf.",
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.159.0",
+     "date": "2026-09-30",
+     "nRuns": 2,
+     "featured": false,
+     "supersededRowsOnBoard": [
+      {
+       "id": "GPT-6.1 Sol (medium effort)",
+       "fixed": 28,
+       "nRuns": 1,
+       "date": "2026-09-29"
+      }
+     ]
+    },
+    "gpt-6.2-sol-medium": {
+     "status": "exact",
+     "value": 45.7,
+     "sourceLabel": "GPT-6.2 Sol (medium effort) - mean of 3",
+     "effort": "medium",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.166.0",
+     "date": "2026-11-18",
+     "nRuns": 3,
+     "featured": false
+    },
+    "gpt-6.2-sol-high": {
+     "status": "exact",
+     "value": 49.7,
+     "sourceLabel": "GPT-6.2 Sol (high effort) - mean of 3",
+     "effort": "high",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.166.0",
+     "date": "2026-11-18",
+     "nRuns": 3,
+     "featured": false
+    },
+    "gpt-6.2-sol-xhigh": {
+     "status": "exact",
+     "value": 49,
+     "sourceLabel": "GPT-6.2 Sol (xhigh effort) - mean of 3",
+     "effort": "xhigh",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.166.0",
+     "date": "2026-11-18",
+     "nRuns": 3,
+     "featured": true
+    },
+    "gpt-6.2-sol": {
+     "status": "exact",
+     "value": 54.7,
+     "sourceLabel": "GPT-6.2 Sol (max effort) - mean of 3",
+     "effort": "max",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.166.0",
+     "date": "2026-11-18",
+     "nRuns": 3,
+     "featured": true
+    },
+    "gpt-6.2-astra-high": {
+     "status": "exact",
+     "value": 59.6,
+     "sourceLabel": "GPT-6.2 Astra (high effort) - mean of 5",
+     "effort": "high",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.166.0",
+     "date": "2026-11-18",
+     "nRuns": 5,
+     "featured": false
+    },
+    "gpt-6.2-astra-xhigh": {
+     "status": "exact",
+     "value": 60.2,
+     "sourceLabel": "GPT-6.2 Astra (xhigh effort) - mean of 5",
+     "effort": "xhigh",
+     "note": "The board marks these earlier rows of this configuration superseded: GPT-6.2 Astra (xhigh effort) - mean of 3 (60 of 105, mean of 3, 2026-11-18). The current row (codex-cli 0.166.0, 2026-11-18) is the leaf.",
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.166.0",
+     "date": "2026-11-18",
+     "nRuns": 5,
+     "featured": true,
+     "supersededRowsOnBoard": [
+      {
+       "id": "GPT-6.2 Astra (xhigh effort) - mean of 3",
+       "fixed": 60,
+       "nRuns": 3,
+       "date": "2026-11-18"
+      }
+     ]
+    },
+    "gpt-6.2-astra": {
+     "status": "exact",
+     "value": 62.7,
+     "sourceLabel": "GPT-6.2 Astra (max effort) - mean of 3",
+     "effort": "max",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.166.0",
+     "date": "2026-11-18",
+     "nRuns": 3,
+     "featured": true
+    },
+    "claude-fable-5-2-xhigh": {
+     "status": "exact",
+     "value": 49,
+     "sourceLabel": "Fable 5.2 (xhigh effort) - mean of 3",
+     "effort": "xhigh",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (as on 2026-10-25, 2026-11-01 and 2026-11-26).",
+     "harness": "Claude Code",
+     "harnessVersion": "Claude Code 2.1.321",
+     "date": "2026-11-10",
+     "nRuns": 3,
+     "featured": true
+    },
+    "claude-fable-5-2": {
+     "status": "exact",
+     "value": 58,
+     "sourceLabel": "Fable 5.2 (max effort) - mean of 3",
+     "effort": "max",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (as on 2026-10-25, 2026-11-01 and 2026-11-26).",
+     "harness": "Claude Code",
+     "harnessVersion": "Claude Code 2.1.321",
+     "date": "2026-11-09",
+     "nRuns": 3,
+     "featured": true
+    },
+    "claude-fable-5-2-high": {
+     "status": "exact",
+     "value": 43,
+     "sourceLabel": "Fable 5.2 (high effort) - mean of 2",
+     "effort": "high",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (as on 2026-10-25, 2026-11-01 and 2026-11-26).",
+     "harness": "Claude Code",
+     "harnessVersion": "Claude Code 2.1.321",
+     "date": "2026-11-10",
+     "nRuns": 2,
+     "featured": false
+    },
+    "gemini-4-neon": {
+     "status": "exact",
+     "value": 60.4,
+     "sourceLabel": "Gemini 4 Neon (xhigh effort, Antigravity CLI 1.5.20) - mean of 5",
+     "effort": "xhigh",
+     "note": "The board marks these earlier rows of this configuration superseded: Gemini 4 Neon (xhigh effort, Antigravity CLI) - mean of 3 (63 of 105, mean of 3, 2026-11-19); Gemini 4 Neon (xhigh effort, Antigravity CLI 1.5.16) - mean of 3 (61 of 105, mean of 3, 2026-11-25). The current row (Antigravity CLI 1.5.20, 2026-12-02) is the leaf.",
+     "harness": "Antigravity CLI",
+     "harnessVersion": "Antigravity CLI 1.5.20",
+     "date": "2026-12-02",
+     "nRuns": 5,
+     "featured": true,
+     "supersededRowsOnBoard": [
+      {
+       "id": "Gemini 4 Neon (xhigh effort, Antigravity CLI) - mean of 3",
+       "fixed": 63,
+       "nRuns": 3,
+       "date": "2026-11-19"
+      },
+      {
+       "id": "Gemini 4 Neon (xhigh effort, Antigravity CLI 1.5.16) - mean of 3",
+       "fixed": 61,
+       "nRuns": 3,
+       "date": "2026-11-25"
+      }
+     ]
+    },
+    "gemini-4-carbon": {
+     "status": "exact",
+     "value": 57.3,
+     "sourceLabel": "Gemini 4 Carbon (high effort, Antigravity CLI) - mean of 3",
+     "effort": "high",
+     "note": null,
+     "harness": "Antigravity CLI",
+     "harnessVersion": "agy 1.5.5",
+     "date": "2026-11-10",
+     "nRuns": 3,
+     "featured": true
+    },
+    "gemini-4-neon-high": {
+     "status": "exact",
+     "value": 57.6,
+     "sourceLabel": "Gemini 4 Neon (high effort, Antigravity CLI 1.5.20) - mean of 5",
+     "effort": "high",
+     "note": "The board marks these earlier rows of this configuration superseded: Gemini 4 Neon (high effort, Antigravity CLI) - mean of 3 (57 of 105, mean of 3, 2026-11-19); Gemini 4 Neon (high effort, Antigravity CLI 1.5.16) - mean of 3 (56 of 105, mean of 3, 2026-11-25). The current row (Antigravity CLI 1.5.20, 2026-12-02) is the leaf.",
+     "harness": "Antigravity CLI",
+     "harnessVersion": "Antigravity CLI 1.5.20",
+     "date": "2026-12-02",
+     "nRuns": 5,
+     "featured": true,
+     "supersededRowsOnBoard": [
+      {
+       "id": "Gemini 4 Neon (high effort, Antigravity CLI) - mean of 3",
+       "fixed": 57,
+       "nRuns": 3,
+       "date": "2026-11-19"
+      },
+      {
+       "id": "Gemini 4 Neon (high effort, Antigravity CLI 1.5.16) - mean of 3",
+       "fixed": 56,
+       "nRuns": 3,
+       "date": "2026-11-25"
+      }
+     ]
+    },
+    "claude-opus-5-5": {
+     "status": "exact",
+     "value": 41.7,
+     "sourceLabel": "Opus 5.5 (max effort) - mean of 3",
+     "effort": "max",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (as on 2026-10-25, 2026-11-01 and 2026-11-26). The board marks these earlier rows of this configuration superseded: Opus 5.5 (max effort) (43 of 105, mean of 1, 2026-09-22); Opus 5.5 (max effort) - mean of 2 (41 of 105, mean of 2, 2026-09-23). The current row (Claude Code 2.1.280, 2026-09-23) is the leaf.",
+     "harness": "Claude Code",
+     "harnessVersion": "Claude Code 2.1.280",
+     "date": "2026-09-23",
+     "nRuns": 3,
+     "featured": true,
+     "supersededRowsOnBoard": [
+      {
+       "id": "Opus 5.5 (max effort)",
+       "fixed": 43,
+       "nRuns": 1,
+       "date": "2026-09-22"
+      },
+      {
+       "id": "Opus 5.5 (max effort) - mean of 2",
+       "fixed": 41,
+       "nRuns": 2,
+       "date": "2026-09-23"
+      }
+     ]
+    },
+    "gpt-6.2-astra-medium": {
+     "status": "exact",
+     "value": 50.3,
+     "sourceLabel": "GPT-6.2 Astra (medium effort) - mean of 3",
+     "effort": "medium",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.166.0",
+     "date": "2026-11-18",
+     "nRuns": 3,
+     "featured": false
+    },
+    "gemini-4-neon-medium": {
+     "status": "exact",
+     "value": 44,
+     "sourceLabel": "Gemini 4 Neon (medium effort, Antigravity CLI 1.5.20) - mean of 3",
+     "effort": "medium",
+     "note": "The board marks these earlier rows of this configuration superseded: Gemini 4 Neon (medium effort, Antigravity CLI 1.5.16) - mean of 3 (48.3 of 105, mean of 3, 2026-11-25); Gemini 4 Neon (medium effort, Antigravity CLI) - mean of 3 (47.7 of 105, mean of 3, 2026-11-19). The current row (Antigravity CLI 1.5.20, 2026-12-01) is the leaf.",
+     "harness": "Antigravity CLI",
+     "harnessVersion": "Antigravity CLI 1.5.20",
+     "date": "2026-12-01",
+     "nRuns": 3,
+     "featured": false,
+     "supersededRowsOnBoard": [
+      {
+       "id": "Gemini 4 Neon (medium effort, Antigravity CLI 1.5.16) - mean of 3",
+       "fixed": 48.3,
+       "nRuns": 3,
+       "date": "2026-11-25"
+      },
+      {
+       "id": "Gemini 4 Neon (medium effort, Antigravity CLI) - mean of 3",
+       "fixed": 47.7,
+       "nRuns": 3,
+       "date": "2026-11-19"
+      }
+     ]
+    },
+    "gpt-6.1-sol": {
+     "status": "exact",
+     "value": 44.3,
+     "sourceLabel": "GPT-6.1 Sol (max effort) - mean of 3",
+     "effort": "max",
+     "note": "The board marks these earlier rows of this configuration superseded: GPT-6.1 Sol (max effort) (44 of 105, mean of 1, 2026-09-29). The current row (codex-cli 0.159.0, 2026-09-30) is the leaf.",
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.159.0",
+     "date": "2026-09-30",
+     "nRuns": 3,
+     "featured": true,
+     "supersededRowsOnBoard": [
+      {
+       "id": "GPT-6.1 Sol (max effort)",
+       "fixed": 44,
+       "nRuns": 1,
+       "date": "2026-09-29"
+      }
+     ]
+    },
+    "gpt-6.1-terra-xhigh": {
+     "status": "exact",
+     "value": 11.3,
+     "sourceLabel": "GPT-6.1 Terra (xhigh effort) - mean of 3",
+     "effort": "xhigh",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.159.0",
+     "date": "2026-10-26",
+     "nRuns": 3,
+     "featured": false
+    },
+    "claude-haiku-5-5": {
+     "status": "exact",
+     "value": 18.3,
+     "sourceLabel": "Haiku 5.5 (xhigh effort) - mean of 3",
+     "effort": "xhigh",
+     "note": null,
+     "harness": "Claude Code",
+     "harnessVersion": "Claude Code 2.1.292",
+     "date": "2026-10-07",
+     "nRuns": 3,
+     "featured": false
+    },
+    "gpt-6-luna-xhigh": {
+     "status": "exact",
+     "value": 14,
+     "sourceLabel": "GPT-6 Luna (xhigh effort)",
+     "effort": "xhigh",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.155.1",
+     "date": "2026-09-23",
+     "nRuns": 1,
+     "featured": false
+    }
+   },
+   "crossCheck": {
+    "cellsMatchedToCombinedScoreboardCsv": 29
+   },
+   "valueChangesSince20261126": {
+    "gemini-4-neon": {
+     "20261126": {
+      "status": "exact",
+      "value": 61
+     },
+     "20261203": {
+      "status": "exact",
+      "value": 60.4
+     }
+    },
+    "gemini-4-neon-high": {
+     "20261126": {
+      "status": "exact",
+      "value": 56
+     },
+     "20261203": {
+      "status": "exact",
+      "value": 57.6
+     }
+    },
+    "gemini-4-neon-medium": {
+     "20261126": {
+      "status": "exact",
+      "value": 48.3
+     },
+     "20261203": {
+      "status": "exact",
+      "value": 44
+     }
+    }
+   },
+   "configurationsNotInThe20261126Cohort": []
+  },
+  {
+   "key": "livebench2-overall",
+   "name": "LiveBench 2.0 Overall",
+   "version": "LiveBench 2.0 release 20261106",
+   "updated": "2026-11-06 (release 20261106); its files were redeployed with rows added in place, HTTP Last-Modified Thu, 03 Dec 2026 02:36:29 GMT",
+   "readAt": "2026-12-03T04:54:48Z",
+   "sourceUrl": "https://livebench.ai/data/20261106/table.csv",
+   "pinnedReleaseStatus": "Release 20261106 stays pinned under owner decision O211. On 2026-12-03 the site bundle (main.2fb667bf.js) lists releases ['20261014', '20261025', '20261106']; no newer release exists (data/20261107 to data/20261203 return 404, livebench/newer-release-probe.txt). Releases 20261025 and 20261014 are still served and saved.",
+   "inPlaceChangesSince20261126": {
+    "files": {
+     "table-20261106.csv": "changed since the 2026-11-26 copy",
+     "table-20261025.csv": "identical",
+     "table-20261014.csv": "identical",
+     "categories-20261106.json": "identical",
+     "categories-20261025.json": "identical",
+     "categories-20261014.json": "identical",
+     "cost-20261106.csv": "changed since the 2026-11-26 copy",
+     "cost-20261025.csv": "identical",
+     "cost-20261014.csv": "identical",
+     "notes-20261106.json": "identical",
+     "notes-20261025.json": "identical",
+     "notes-20261014.json": "identical",
+     "breakdown-20261106.json": "changed since the 2026-11-26 copy",
+     "breakdown-20261025.json": "identical",
+     "breakdown-20261014.json": "identical",
+     "llm_time-20261106.csv": "changed since the 2026-11-26 copy"
+    },
+    "tableRowsAdded": {
+     "20261106": [
+      "ergo-1.0",
+      "glm-5.4"
+     ],
+     "20261025": [],
+     "20261014": []
+    },
+    "breakdownScoreEdits": [],
+    "lastModifiedHeader": "Thu, 03 Dec 2026 02:36:29 GMT",
+    "o60Note": "Every 20261106 file (changed or not) carries this Last-Modified: a redeploy on the cutoff's day, before the cutoff instant. The rows added are not cohort rows; no cohort row changed."
+   },
+   "previousPin": {
+    "release": "20261025",
+    "note": "The O139 pin; previousPinOverall on each cell is its value, as on 2026-11-26."
+   },
+   "weights": {
+    "long_agentic": 2.0,
+    "reasoning": 1.0,
+    "coding": 1.5,
+    "browser": 1.0,
+    "data_analysis": 1.0,
+    "research": 1.0,
+    "design": 1.5
+   },
+   "harness": "LiveBench's own; one run per model at its highest supported effort (effort from the site bundle's model metadata)",
+   "metric": "weighted mean of the seven category scores with the release's _overall_weights (as O67), 0-100",
+   "weightsNote": "notes.json still says 'Every suite counts equally' while categories.json carries _overall_weights (Long Agentic 2.0, Coding 1.5, Design 1.5). The site's own Overall for Claude Fable 5.2 (xhigh), 84.9 (notes.json), equals the weighted mean 84.88 and not the unweighted mean 85.56, so the weighted method (O67) is the board's own.",
+   "coverage": {
+    "gpt-6-luna-low": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6-luna at max only (Overall 60.42); not transferred."
+    },
+    "gpt-6-luna-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6-luna at max only (Overall 60.42); not transferred."
+    },
+    "claude-haiku-5-5-low": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has claude-haiku-5.5 at max only (Overall 68.94); not transferred."
+    },
+    "gpt-6-luna-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6-luna at max only (Overall 60.42); not transferred."
+    },
+    "claude-haiku-5-5-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has claude-haiku-5.5 at max only (Overall 68.94); not transferred."
+    },
+    "muse-ember-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No muse-ember row in release 20261106 (nor in the site's model metadata)."
+    },
+    "muse-ember": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No muse-ember row in release 20261106 (nor in the site's model metadata)."
+    },
+    "gpt-6.1-terra-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.1-terra at max only (Overall 78.57); not transferred."
+    },
+    "gpt-6.2-sol-low": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.2-sol at max only (Overall 80.31); not transferred."
+    },
+    "gpt-6.1-terra-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.1-terra at max only (Overall 78.57); not transferred."
+    },
+    "gpt-6.1-sol-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.1-sol at max only (Overall 81.17); not transferred."
+    },
+    "gpt-6.2-sol-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.2-sol at max only (Overall 80.31); not transferred."
+    },
+    "gpt-6.2-sol-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.2-sol at max only (Overall 80.31); not transferred."
+    },
+    "gpt-6.2-sol-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.2-sol at max only (Overall 80.31); not transferred."
+    },
+    "gpt-6.2-sol": {
+     "status": "exact",
+     "value": 80.31,
+     "sourceLabel": "gpt-6.2-sol",
+     "effort": "max",
+     "note": null,
+     "categories": {
+      "long_agentic": 63.6,
+      "reasoning": 90.6,
+      "coding": 83.7,
+      "browser": 88.2,
+      "data_analysis": 81.1,
+      "research": 90.1,
+      "design": 80.0
+     }
+    },
+    "gpt-6.2-astra-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.2-astra at max only (Overall 84.87); not transferred."
+    },
+    "gpt-6.2-astra-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.2-astra at max only (Overall 84.87); not transferred."
+    },
+    "gpt-6.2-astra": {
+     "status": "exact",
+     "value": 84.87,
+     "sourceLabel": "gpt-6.2-astra",
+     "effort": "max",
+     "note": null,
+     "categories": {
+      "long_agentic": 70.8,
+      "reasoning": 91.6,
+      "coding": 91.9,
+      "browser": 93.0,
+      "data_analysis": 84.1,
+      "research": 91.5,
+      "design": 82.8
+     }
+    },
+    "claude-fable-5-2-xhigh": {
+     "status": "exact",
+     "value": 84.88,
+     "sourceLabel": "claude-fable-5.2",
+     "effort": "xhigh",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (as on 2026-10-25, 2026-11-01 and 2026-11-26). LiveBench shows Claude Fable 5.2 at xhigh: its notes.json says 'Claude Fable 5.2 is shown at xhigh because its max-effort run scored lower overall (84.2 at max against 84.9)'. The weighted Overall rebuilt here, 84.88, rounds to the site's 84.9.",
+     "categories": {
+      "long_agentic": 82.9,
+      "reasoning": 88.8,
+      "coding": 79.2,
+      "browser": 86.9,
+      "data_analysis": 81.5,
+      "research": 94.5,
+      "design": 85.1
+     }
+    },
+    "claude-fable-5-2": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench has Claude Fable 5.2 at xhigh only (Overall 84.88). Its notes.json states that the max-effort run scored 84.2 overall (against 84.9 at xhigh) but publishes no row or category scores for that run, so the weighted Overall cannot be rebuilt and no value is entered; the stated figure is carried as siteNoteOverallAtMax for the owner's decision (it is the same Overall metric at the same effort, but it is a note, not a table row).",
+     "siteNoteOverallAtMax": 84.2
+    },
+    "claude-fable-5-2-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has claude-fable-5.2 at xhigh only (Overall 84.88); not transferred."
+    },
+    "gemini-4-neon": {
+     "status": "exact",
+     "value": 87.44,
+     "sourceLabel": "gemini-4-neon",
+     "effort": "xhigh",
+     "note": null,
+     "categories": {
+      "long_agentic": 82.6,
+      "reasoning": 89.6,
+      "coding": 89.7,
+      "browser": 95.6,
+      "data_analysis": 85.3,
+      "research": 94.5,
+      "design": 81.5
+     }
+    },
+    "gemini-4-carbon": {
+     "status": "exact",
+     "value": 83.33,
+     "sourceLabel": "gemini-4-carbon",
+     "effort": "high",
+     "note": null,
+     "categories": {
+      "long_agentic": 71.8,
+      "reasoning": 90.6,
+      "coding": 91.0,
+      "browser": 80.0,
+      "data_analysis": 86.5,
+      "research": 92.5,
+      "design": 80.2
+     }
+    },
+    "gemini-4-neon-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gemini-4-neon at xhigh only (Overall 87.44); not transferred."
+    },
+    "claude-opus-5-5": {
+     "status": "exact",
+     "value": 83.44,
+     "sourceLabel": "claude-opus-5.5",
+     "effort": "max",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (as on 2026-10-25, 2026-11-01 and 2026-11-26).",
+     "categories": {
+      "long_agentic": 72.8,
+      "reasoning": 92.2,
+      "coding": 87.1,
+      "browser": 88.4,
+      "data_analysis": 80.3,
+      "research": 88.9,
+      "design": 83.3
+     },
+     "previousPinOverall": 85.14
+    },
+    "gpt-6.2-astra-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.2-astra at max only (Overall 84.87); not transferred."
+    },
+    "gemini-4-neon-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gemini-4-neon at xhigh only (Overall 87.44); not transferred."
+    },
+    "gpt-6.1-sol": {
+     "status": "exact",
+     "value": 81.17,
+     "sourceLabel": "gpt-6.1-sol",
+     "effort": "max",
+     "note": null,
+     "categories": {
+      "long_agentic": 64.7,
+      "reasoning": 92.6,
+      "coding": 82.1,
+      "browser": 93.3,
+      "data_analysis": 82.7,
+      "research": 90.0,
+      "design": 79.6
+     },
+     "previousPinOverall": 84.07
+    },
+    "gpt-6.1-terra-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.1-terra at max only (Overall 78.57); not transferred."
+    },
+    "claude-haiku-5-5": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has claude-haiku-5.5 at max only (Overall 68.94); not transferred."
+    },
+    "gpt-6-luna-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6-luna at max only (Overall 60.42); not transferred."
+    }
+   },
+   "valueChangesSince20261126": {},
+   "configurationsNotInThe20261126Cohort": []
+  },
+  {
+   "key": "aicd",
+   "name": "AI Coding Daily LLM Coding Leaderboard",
+   "version": "v4 scoring: Laravel + React-TS + Bug Finding + Python + Improve-Speed + Edge-case (max 100) less a consistency penalty",
+   "readAt": "2026-12-03T04:55:23Z",
+   "pageReadAt": "2026-12-03T04:55:22Z",
+   "sourceUrl": "https://aicodingdaily.com/leaderboard (every row: Livewire POST to /livewire-71a08158/update with hiddenOlderModelIds=[]; bestHarnessOnly false)",
+   "rows": 72,
+   "boardHeader": {
+    "maxima": {
+     "total": 100,
+     "laravel": 20,
+     "react": 20,
+     "bug": 10,
+     "python": 20,
+     "speed": 10,
+     "edge": 20
+    },
+    "edgeProjects": 4,
+    "lastUpdate": "December 1st, 2026 (Added Step 5 Model)",
+    "changelogNovemberDecember": [
+     "December 1st: Added Step 5 Model",
+     "November 26th: Added SWE-2.1",
+     "November 25th: Added Gemini 4 Carbon",
+     "November 23rd: Re-scoring of Code Review (Bug Hunting) project",
+     "November 22nd: Added Inkling 2 Small and Inkling 2 Mini",
+     "November 21st: Added MAI Code 2 and MAI Code 2 Flash",
+     "November 19th: Added Gemini 4 Neon",
+     "November 18th: Added GPT-6.2 Sol and GPT-6.2 Astra",
+     "November 17th: Added Qwen4-Max and Hy4 Flash",
+     "November 15th: More runs for accuracy, improved charts for effort levels and subscription usage",
+     "November 13th: Added Gemini 4 Hydrogen",
+     "November 11th: Added Muse Ember 1.0",
+     "November 10th: Added Fable 5.2",
+     "November 9th: Added SWE-2 Flash and Tencent Hy4"
+    ],
+    "penaltyColumn": "Penalty = points deducted for inconsistent results across attempts (negative or 0); total = Laravel + React-TS + Bug Finding + Python + Improve-Speed + Edge-case + Penalty"
+   },
+   "leaf": {
+    "definition": "Laravel Code Quality + React-TS Code Quality + Python Code Quality + Edge-case Testing, each max 20, so max 80",
+    "decision": "Owner decision 2026-11-26. Bug Finding is excluded; the per-project Consistency Penalty is NOT in the leaf (it is a diagnostic: the four leaf columns are the displayed, pre-penalty values). A row without a Python Code Quality score is absent from this leaf, with the reason in the cell's note. The Improve-Speed column the board added after 2026-11-26 (max 10) is not in the leaf either: the owner's definition names four columns and is kept as decided (stored per cell as diagnostics.speed; an owner question in README.md).",
+    "previousLeaf": "Laravel + React-TS + Edge-case (max 60, 2026-11-01); still stored per cell as diagnostics.nonBug60"
+   },
+   "values": "value = Laravel + React-TS + Python + Edge-case (max 80, the ValueRank leaf); each cell stores the four components, and the diagnostics (total of max 100, bug finding, Improve-Speed, penalty, the old 60-point sum); each row also carries every board column",
+   "methodologyChange": "Since the 2026-11-26 read the board added a ninth scored column, Improve-Speed (max 10), between Python Code Quality and Edge-case Testing; the total moved from max 90 to max 100. The board's changelog and its methodology article (aicd/articles/methodology.html, re-read 2026-12-03, still describing 8 projects) do not mention it; the site's video list has 'I Tested 16 LLMs on a LARGE Code Optimization Task' (Nov 28, 2026), and the related 'Slow App, 19 LLMs' article is premium (its public teaser only is saved). 32 of the 67 rows present in both reads were re-dated, to 2026-11-29 .. 2026-12-01 (testedDateMoved below; the dates fit the Improve-Speed runs, the board gives no reason); the 7 rows without an Improve-Speed score keep their 2026-11-13/14 date. 20 older non-cohort rows (GPT-5.6, GPT-6 Sol, Opus 5, Sonnet 5, Kimi K3, DeepSeek V4 Flash and others) are gone from the all-rows render, without a changelog entry. No Laravel, React-TS, Bug Finding, Python, Edge-case or penalty value changed on any row present in both reads.",
+   "totalIdentityCheck": "72 of 72 rows satisfy total = columns + penalty within 0.02",
+   "rowsWithoutImproveSpeed": [
+    "GPT-6-Astra (High) [Codex CLI, 2026-11-13]",
+    "GPT-6-Astra (Medium) [Codex CLI, 2026-11-13]",
+    "GPT-6.1-Sol (High) [Codex CLI, 2026-11-13]",
+    "GPT-6.1-Sol (Low) [Codex CLI, 2026-11-13]",
+    "GPT-6.1-Sol (Medium) [Codex CLI, 2026-11-13]",
+    "Gemini 4 Argon (High) [Devin, 2026-11-14]",
+    "SWE-2 (Max) [Devin, 2026-11-13]"
+   ],
+   "rowChangesSince20261126": {
+    "added": [
+     "Ergo 1.0 (High) [OpenCode]",
+     "Qwen4-Max (Xhigh) [OpenCode]",
+     "SWE-2.1 (High) [Devin]",
+     "SWE-2.1 (Max) [Devin]",
+     "Step 5 [OpenCode]"
+    ],
+    "removed": [
+     "Deepseek-V4-Flash (High) [OpenCode]",
+     "Deepseek-V4-Flash (Max) [OpenCode]",
+     "Fable 5.1 (Medium) [Claude Code]",
+     "GPT-5.6-Luna (High) [Codex CLI]",
+     "GPT-5.6-Luna (Low) [Codex CLI]",
+     "GPT-5.6-Luna (Max) [Codex CLI]",
+     "GPT-5.6-Luna (Medium) [Codex CLI]",
+     "GPT-5.6-Luna (Xhigh) [Codex CLI]",
+     "GPT-5.6-Sol (High) [Codex CLI]",
+     "GPT-5.6-Sol (Medium) [Codex CLI]",
+     "GPT-5.6-Terra (High) [Codex CLI]",
+     "GPT-5.6-Terra (Medium) [Codex CLI]",
+     "GPT-6-Sol (High) [Codex CLI]",
+     "GPT-6-Sol (Medium) [Codex CLI]",
+     "Gemini-3.8-Flash (High) [Antigravity]",
+     "Kimi K2.7 Code [OpenCode]",
+     "Kimi K3 (High) [OpenCode]",
+     "Opus 5 (High) [Claude Code]",
+     "Opus 5 (Medium) [Claude Code]",
+     "Sonnet 5 (Medium) [Claude Code]"
+    ],
+    "scoredColumnChanged": [],
+    "totalChanged": 60,
+    "testedDateMoved": 32,
+    "rowsCompared": 67
+   },
+   "coverage": {
+    "gpt-6-luna-low": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6-Luna (Max) [Codex CLI, 2026-11-30] = 78.8; GPT-6-Luna (Xhigh) [Codex CLI, 2026-12-01] = 76; GPT-6-Luna (High) [Codex CLI, 2026-12-01] = 72.22; GPT-6-Luna (Medium) [Codex CLI, 2026-11-14] = 59.54."
+    },
+    "gpt-6-luna-medium": {
+     "status": "exact",
+     "value": 55.03,
+     "sourceLabel": "GPT-6-Luna (Medium)",
+     "effort": "medium",
+     "note": null,
+     "rows": [
+      {
+       "total": 59.54,
+       "nonBug": 40.2,
+       "speed": 2.84,
+       "leaf80": 55.03,
+       "laravel": 16.33,
+       "react": 14.17,
+       "bug": 3.89,
+       "python": 14.83,
+       "edge": 9.7,
+       "penalty": -2.22,
+       "harness": "Codex CLI",
+       "tested": "2026-11-14",
+       "ageText": "2 weeks ago",
+       "cost": "$0.01 <1% / week",
+       "time": "02:13",
+       "rank": "67"
+      }
+     ],
+     "components": {
+      "laravel": 16.33,
+      "react": 14.17,
+      "python": 14.83,
+      "edge": 9.7,
+      "leafMax": 80
+     },
+     "diagnostics": {
+      "total": 59.54,
+      "totalMax": 100,
+      "bug": 3.89,
+      "speed": 2.84,
+      "penalty": -2.22,
+      "nonBug60": 40.2,
+      "note": "Bug Finding, Improve-Speed and the penalty are not in the leaf."
+     }
+    },
+    "claude-haiku-5-5-low": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Haiku 5.5 (High) [Claude Code, 2026-11-30] = 79.07; Haiku 5.5 (Medium) [Claude Code, 2026-11-30] = 79.03."
+    },
+    "gpt-6-luna-high": {
+     "status": "exact",
+     "value": 63.26,
+     "sourceLabel": "GPT-6-Luna (High)",
+     "effort": "high",
+     "note": null,
+     "rows": [
+      {
+       "total": 72.22,
+       "nonBug": 47.73,
+       "speed": 4.89,
+       "leaf80": 63.26,
+       "laravel": 16.9,
+       "react": 15.83,
+       "bug": 5.35,
+       "python": 15.53,
+       "edge": 15.0,
+       "penalty": -1.28,
+       "harness": "Codex CLI",
+       "tested": "2026-12-01",
+       "ageText": "2 days ago",
+       "cost": "$0.01 1% / week",
+       "time": "03:51",
+       "rank": "52"
+      }
+     ],
+     "components": {
+      "laravel": 16.9,
+      "react": 15.83,
+      "python": 15.53,
+      "edge": 15.0,
+      "leafMax": 80
+     },
+     "diagnostics": {
+      "total": 72.22,
+      "totalMax": 100,
+      "bug": 5.35,
+      "speed": 4.89,
+      "penalty": -1.28,
+      "nonBug60": 47.73,
+      "note": "Bug Finding, Improve-Speed and the penalty are not in the leaf."
+     }
+    },
+    "claude-haiku-5-5-medium": {
+     "status": "exact",
+     "value": 68.75,
+     "sourceLabel": "Haiku 5.5 (Medium)",
+     "effort": "medium",
+     "note": null,
+     "rows": [
+      {
+       "total": 79.03,
+       "nonBug": 51.32,
+       "speed": 3.19,
+       "leaf80": 68.75,
+       "laravel": 17.32,
+       "react": 17.0,
+       "bug": 7.09,
+       "python": 17.43,
+       "edge": 17.0,
+       "penalty": 0.0,
+       "harness": "Claude Code",
+       "tested": "2026-11-30",
+       "ageText": "3 days ago",
+       "cost": "$0.03 <1% / week",
+       "time": "02:37",
+       "rank": "32"
+      }
+     ],
+     "components": {
+      "laravel": 17.32,
+      "react": 17.0,
+      "python": 17.43,
+      "edge": 17.0,
+      "leafMax": 80
+     },
+     "diagnostics": {
+      "total": 79.03,
+      "totalMax": 100,
+      "bug": 7.09,
+      "speed": 3.19,
+      "penalty": 0.0,
+      "nonBug60": 51.32,
+      "note": "Bug Finding, Improve-Speed and the penalty are not in the leaf."
+     }
+    },
+    "muse-ember-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Muse Ember 1.0 (Max) [OpenCode, 2026-11-14] = 68.4."
+    },
+    "muse-ember": {
+     "status": "exact",
+     "value": 61.65,
+     "sourceLabel": "Muse Ember 1.0 (Max)",
+     "effort": "max",
+     "note": "The board names the model 'Muse Ember 1.0'; AA, Vals and tbench.ai name it 'Muse Ember' (no version), and the board's own video title is 'I Tested NEW Muse Ember on Coding' (aicd/model-pages/muse-ember-1-0.html). No other Muse Ember version appears on any board, so '1.0' is read as the model's release name, not a second version. Flag for the owner (O36 asks for the same model version).",
+     "rows": [
+      {
+       "total": 68.4,
+       "nonBug": 47.32,
+       "speed": 3.88,
+       "leaf80": 61.65,
+       "laravel": 15.95,
+       "react": 16.67,
+       "bug": 5.31,
+       "python": 14.33,
+       "edge": 14.7,
+       "penalty": -2.44,
+       "harness": "OpenCode",
+       "tested": "2026-11-14",
+       "ageText": "2 weeks ago",
+       "cost": "$0.03",
+       "time": "02:16",
+       "rank": "57"
+      }
+     ],
+     "components": {
+      "laravel": 15.95,
+      "react": 16.67,
+      "python": 14.33,
+      "edge": 14.7,
+      "leafMax": 80
+     },
+     "diagnostics": {
+      "total": 68.4,
+      "totalMax": 100,
+      "bug": 5.31,
+      "speed": 3.88,
+      "penalty": -2.44,
+      "nonBug60": 47.32,
+      "note": "Bug Finding, Improve-Speed and the penalty are not in the leaf."
+     }
+    },
+    "gpt-6.1-terra-medium": {
+     "status": "exact",
+     "value": 62.57,
+     "sourceLabel": "GPT-6.1-Terra (Medium)",
+     "effort": "medium",
+     "note": null,
+     "rows": [
+      {
+       "total": 72.6,
+       "nonBug": 46.9,
+       "speed": 4.38,
+       "leaf80": 62.57,
+       "laravel": 16.28,
+       "react": 16.17,
+       "bug": 7.43,
+       "python": 15.67,
+       "edge": 14.45,
+       "penalty": -1.78,
+       "harness": "Codex CLI",
+       "tested": "2026-12-01",
+       "ageText": "2 days ago",
+       "cost": "$0.04 2% / week",
+       "time": "00:31",
+       "rank": "48"
+      }
+     ],
+     "components": {
+      "laravel": 16.28,
+      "react": 16.17,
+      "python": 15.67,
+      "edge": 14.45,
+      "leafMax": 80
+     },
+     "diagnostics": {
+      "total": 72.6,
+      "totalMax": 100,
+      "bug": 7.43,
+      "speed": 4.38,
+      "penalty": -1.78,
+      "nonBug60": 46.9,
+      "note": "Bug Finding, Improve-Speed and the penalty are not in the leaf."
+     }
+    },
+    "gpt-6.2-sol-low": {
+     "status": "exact",
+     "value": 74.56,
+     "sourceLabel": "GPT-6.2-Sol (Low)",
+     "effort": "low",
+     "note": null,
+     "rows": [
+      {
+       "total": 89.42,
+       "nonBug": 56.76,
+       "speed": 6.34,
+       "leaf80": 74.56,
+       "laravel": 18.43,
+       "react": 18.83,
+       "bug": 8.54,
+       "python": 17.8,
+       "edge": 19.5,
+       "penalty": -0.02,
+       "harness": "Codex CLI",
+       "tested": "2026-11-30",
+       "ageText": "3 days ago",
+       "cost": "$0.13 5% / week",
+       "time": "01:44",
+       "rank": "8"
+      }
+     ],
+     "components": {
+      "laravel": 18.43,
+      "react": 18.83,
+      "python": 17.8,
+      "edge": 19.5,
+      "leafMax": 80
+     },
+     "diagnostics": {
+      "total": 89.42,
+      "totalMax": 100,
+      "bug": 8.54,
+      "speed": 6.34,
+      "penalty": -0.02,
+      "nonBug60": 56.76,
+      "note": "Bug Finding, Improve-Speed and the penalty are not in the leaf."
+     }
+    },
+    "gpt-6.1-terra-high": {
+     "status": "exact",
+     "value": 61.46,
+     "sourceLabel": "GPT-6.1-Terra (High)",
+     "effort": "high",
+     "note": null,
+     "rows": [
+      {
+       "total": 73.12,
+       "nonBug": 46.69,
+       "speed": 3.81,
+       "leaf80": 61.46,
+       "laravel": 16.12,
+       "react": 16.17,
+       "bug": 7.85,
+       "python": 14.77,
+       "edge": 14.4,
+       "penalty": 0.0,
+       "harness": "Codex CLI",
+       "tested": "2026-12-01",
+       "ageText": "2 days ago",
+       "cost": "$0.05 2% / week",
+       "time": "00:46",
+       "rank": "46"
+      }
+     ],
+     "components": {
+      "laravel": 16.12,
+      "react": 16.17,
+      "python": 14.77,
+      "edge": 14.4,
+      "leafMax": 80
+     },
+     "diagnostics": {
+      "total": 73.12,
+      "totalMax": 100,
+      "bug": 7.85,
+      "speed": 3.81,
+      "penalty": 0.0,
+      "nonBug60": 46.69,
+      "note": "Bug Finding, Improve-Speed and the penalty are not in the leaf."
+     }
+    },
+    "gpt-6.1-sol-medium": {
+     "status": "exact",
+     "value": 73.94,
+     "sourceLabel": "GPT-6.1-Sol (Medium)",
+     "effort": "medium",
+     "note": null,
+     "rows": [
+      {
+       "total": 83.04,
+       "nonBug": 55.67,
+       "speed": null,
+       "leaf80": 73.94,
+       "laravel": 18.17,
+       "react": 18.0,
+       "bug": 9.1,
+       "python": 18.27,
+       "edge": 19.5,
+       "penalty": 0.0,
+       "harness": "Codex CLI",
+       "tested": "2026-11-13",
+       "ageText": "2 weeks ago",
+       "cost": "$0.15 6% / week",
+       "time": "02:24",
+       "rank": "23"
+      }
+     ],
+     "components": {
+      "laravel": 18.17,
+      "react": 18.0,
+      "python": 18.27,
+      "edge": 19.5,
+      "leafMax": 80
+     },
+     "diagnostics": {
+      "total": 83.04,
+      "totalMax": 100,
+      "bug": 9.1,
+      "speed": null,
+      "penalty": 0.0,
+      "nonBug60": 55.67,
+      "note": "Bug Finding, Improve-Speed and the penalty are not in the leaf. This row has no Improve-Speed score."
+     }
+    },
+    "gpt-6.2-sol-medium": {
+     "status": "exact",
+     "value": 74.99,
+     "sourceLabel": "GPT-6.2-Sol (Medium)",
+     "effort": "medium",
+     "note": null,
+     "rows": [
+      {
+       "total": 89.93,
+       "nonBug": 57.49,
+       "speed": 6.83,
+       "leaf80": 74.99,
+       "laravel": 19.12,
+       "react": 19.17,
+       "bug": 8.61,
+       "python": 17.5,
+       "edge": 19.2,
+       "penalty": -0.5,
+       "harness": "Codex CLI",
+       "tested": "2026-11-29",
+       "ageText": "4 days ago",
+       "cost": "$0.22 8% / week",
+       "time": "03:27",
+       "rank": "6"
+      }
+     ],
+     "components": {
+      "laravel": 19.12,
+      "react": 19.17,
+      "python": 17.5,
+      "edge": 19.2,
+      "leafMax": 80
+     },
+     "diagnostics": {
+      "total": 89.93,
+      "totalMax": 100,
+      "bug": 8.61,
+      "speed": 6.83,
+      "penalty": -0.5,
+      "nonBug60": 57.49,
+      "note": "Bug Finding, Improve-Speed and the penalty are not in the leaf."
+     }
+    },
+    "gpt-6.2-sol-high": {
+     "status": "exact",
+     "value": 74.61,
+     "sourceLabel": "GPT-6.2-Sol (High)",
+     "effort": "high",
+     "note": null,
+     "rows": [
+      {
+       "total": 90.74,
+       "nonBug": 57.34,
+       "speed": 7.21,
+       "leaf80": 74.61,
+       "laravel": 19.17,
+       "react": 19.17,
+       "bug": 8.92,
+       "python": 17.27,
+       "edge": 19.0,
+       "penalty": 0.0,
+       "harness": "Codex CLI",
+       "tested": "2026-11-29",
+       "ageText": "4 days ago",
+       "cost": "$0.30 10% / week",
+       "time": "05:29",
+       "rank": "5"
+      }
+     ],
+     "components": {
+      "laravel": 19.17,
+      "react": 19.17,
+      "python": 17.27,
+      "edge": 19.0,
+      "leafMax": 80
+     },
+     "diagnostics": {
+      "total": 90.74,
+      "totalMax": 100,
+      "bug": 8.92,
+      "speed": 7.21,
+      "penalty": 0.0,
+      "nonBug60": 57.34,
+      "note": "Bug Finding, Improve-Speed and the penalty are not in the leaf."
+     }
+    },
+    "gpt-6.2-sol-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2-Sol (High) [Codex CLI, 2026-11-29] = 90.74; GPT-6.2-Sol (Medium) [Codex CLI, 2026-11-29] = 89.93; GPT-6.2-Sol (Low) [Codex CLI, 2026-11-30] = 89.42."
+    },
+    "gpt-6.2-sol": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2-Sol (High) [Codex CLI, 2026-11-29] = 90.74; GPT-6.2-Sol (Medium) [Codex CLI, 2026-11-29] = 89.93; GPT-6.2-Sol (Low) [Codex CLI, 2026-11-30] = 89.42."
+    },
+    "gpt-6.2-astra-high": {
+     "status": "exact",
+     "value": 76.33,
+     "sourceLabel": "GPT-6.2-Astra (High)",
+     "effort": "high",
+     "note": null,
+     "rows": [
+      {
+       "total": 91.74,
+       "nonBug": 58.56,
+       "speed": 7.26,
+       "leaf80": 76.33,
+       "laravel": 18.73,
+       "react": 19.83,
+       "bug": 8.15,
+       "python": 17.77,
+       "edge": 20.0,
+       "penalty": 0.0,
+       "harness": "Codex CLI",
+       "tested": "2026-11-29",
+       "ageText": "4 days ago",
+       "cost": "$0.72 35% / week",
+       "time": "05:40",
+       "rank": "2"
+      }
+     ],
+     "components": {
+      "laravel": 18.73,
+      "react": 19.83,
+      "python": 17.77,
+      "edge": 20.0,
+      "leafMax": 80
+     },
+     "diagnostics": {
+      "total": 91.74,
+      "totalMax": 100,
+      "bug": 8.15,
+      "speed": 7.26,
+      "penalty": 0.0,
+      "nonBug60": 58.56,
+      "note": "Bug Finding, Improve-Speed and the penalty are not in the leaf."
+     }
+    },
+    "gpt-6.2-astra-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2-Astra (High) [Codex CLI, 2026-11-29] = 91.74; GPT-6.2-Astra (Medium) [Codex CLI, 2026-11-29] = 91.06."
+    },
+    "gpt-6.2-astra": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2-Astra (High) [Codex CLI, 2026-11-29] = 91.74; GPT-6.2-Astra (Medium) [Codex CLI, 2026-11-29] = 91.06."
+    },
+    "claude-fable-5-2-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Fable 5.2 (Medium) [Claude Code, 2026-11-29] = 91.46."
+    },
+    "claude-fable-5-2": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Fable 5.2 (Medium) [Claude Code, 2026-11-29] = 91.46."
+    },
+    "claude-fable-5-2-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Fable 5.2 (Medium) [Claude Code, 2026-11-29] = 91.46."
+    },
+    "gemini-4-neon": {
+     "status": "exact",
+     "value": 70.13,
+     "sourceLabel": "Gemini 4 Neon (Xhigh)",
+     "effort": "xhigh",
+     "note": null,
+     "rows": [
+      {
+       "total": 87.22,
+       "nonBug": 54.33,
+       "speed": 7.17,
+       "leaf80": 70.13,
+       "laravel": 18.08,
+       "react": 17.5,
+       "bug": 9.92,
+       "python": 15.8,
+       "edge": 18.75,
+       "penalty": 0.0,
+       "harness": "Antigravity",
+       "tested": "2026-11-29",
+       "ageText": "4 days ago",
+       "cost": "$1.65 21% / week",
+       "time": "10:56",
+       "rank": "9"
+      }
+     ],
+     "components": {
+      "laravel": 18.08,
+      "react": 17.5,
+      "python": 15.8,
+      "edge": 18.75,
+      "leafMax": 80
+     },
+     "diagnostics": {
+      "total": 87.22,
+      "totalMax": 100,
+      "bug": 9.92,
+      "speed": 7.17,
+      "penalty": 0.0,
+      "nonBug60": 54.33,
+      "note": "Bug Finding, Improve-Speed and the penalty are not in the leaf."
+     }
+    },
+    "gemini-4-carbon": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Gemini 4 Carbon (Medium) [Antigravity, 2026-12-01] = 87.1."
+    },
+    "gemini-4-neon-high": {
+     "status": "exact",
+     "value": 69.85,
+     "sourceLabel": "Gemini 4 Neon (High)",
+     "effort": "high",
+     "note": null,
+     "rows": [
+      {
+       "total": 85.3,
+       "nonBug": 54.05,
+       "speed": 6.43,
+       "leaf80": 69.85,
+       "laravel": 17.8,
+       "react": 17.5,
+       "bug": 9.27,
+       "python": 15.8,
+       "edge": 18.75,
+       "penalty": -0.25,
+       "harness": "Antigravity",
+       "tested": "2026-11-30",
+       "ageText": "3 days ago",
+       "cost": "$0.96 16% / week",
+       "time": "07:25",
+       "rank": "13"
+      }
+     ],
+     "components": {
+      "laravel": 17.8,
+      "react": 17.5,
+      "python": 15.8,
+      "edge": 18.75,
+      "leafMax": 80
+     },
+     "diagnostics": {
+      "total": 85.3,
+      "totalMax": 100,
+      "bug": 9.27,
+      "speed": 6.43,
+      "penalty": -0.25,
+      "nonBug60": 54.05,
+      "note": "Bug Finding, Improve-Speed and the penalty are not in the leaf."
+     }
+    },
+    "claude-opus-5-5": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Opus 5.5 (High) [Claude Code, 2026-11-29] = 91.84; Opus 5.5 (Medium) [Claude Code, 2026-11-29] = 89.79; Opus 5.5 (Low) [Claude Code, 2026-11-30] = 82.24."
+    },
+    "gpt-6.2-astra-medium": {
+     "status": "exact",
+     "value": 75.82,
+     "sourceLabel": "GPT-6.2-Astra (Medium)",
+     "effort": "medium",
+     "note": null,
+     "rows": [
+      {
+       "total": 91.06,
+       "nonBug": 57.59,
+       "speed": 7.0,
+       "leaf80": 75.82,
+       "laravel": 18.42,
+       "react": 19.17,
+       "bug": 8.24,
+       "python": 18.23,
+       "edge": 20.0,
+       "penalty": 0.0,
+       "harness": "Codex CLI",
+       "tested": "2026-11-29",
+       "ageText": "4 days ago",
+       "cost": "$0.48 20% / week",
+       "time": "02:20",
+       "rank": "4"
+      }
+     ],
+     "components": {
+      "laravel": 18.42,
+      "react": 19.17,
+      "python": 18.23,
+      "edge": 20.0,
+      "leafMax": 80
+     },
+     "diagnostics": {
+      "total": 91.06,
+      "totalMax": 100,
+      "bug": 8.24,
+      "speed": 7.0,
+      "penalty": 0.0,
+      "nonBug60": 57.59,
+      "note": "Bug Finding, Improve-Speed and the penalty are not in the leaf."
+     }
+    },
+    "gemini-4-neon-medium": {
+     "status": "exact",
+     "value": 69.32,
+     "sourceLabel": "Gemini 4 Neon (Medium)",
+     "effort": "medium",
+     "note": null,
+     "rows": [
+      {
+       "total": 84.12,
+       "nonBug": 52.45,
+       "speed": 6.78,
+       "leaf80": 69.32,
+       "laravel": 16.95,
+       "react": 18.0,
+       "bug": 8.02,
+       "python": 16.87,
+       "edge": 17.5,
+       "penalty": 0.0,
+       "harness": "Antigravity",
+       "tested": "2026-11-30",
+       "ageText": "3 days ago",
+       "cost": "$0.58 8% / week",
+       "time": "03:57",
+       "rank": "17"
+      }
+     ],
+     "components": {
+      "laravel": 16.95,
+      "react": 18.0,
+      "python": 16.87,
+      "edge": 17.5,
+      "leafMax": 80
+     },
+     "diagnostics": {
+      "total": 84.12,
+      "totalMax": 100,
+      "bug": 8.02,
+      "speed": 6.78,
+      "penalty": 0.0,
+      "nonBug60": 52.45,
+      "note": "Bug Finding, Improve-Speed and the penalty are not in the leaf."
+     }
+    },
+    "gpt-6.1-sol": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.1-Sol (High) [Codex CLI, 2026-11-13] = 83.86; GPT-6.1-Sol (Medium) [Codex CLI, 2026-11-13] = 83.04; GPT-6.1-Sol (Low) [Codex CLI, 2026-11-13] = 78.8."
+    },
+    "gpt-6.1-terra-xhigh": {
+     "status": "exact",
+     "value": 63.7,
+     "sourceLabel": "GPT-6.1-Terra (Xhigh)",
+     "effort": "xhigh",
+     "note": null,
+     "rows": [
+      {
+       "total": 77.22,
+       "nonBug": 48.13,
+       "speed": 5.23,
+       "leaf80": 63.7,
+       "laravel": 16.23,
+       "react": 17.5,
+       "bug": 8.82,
+       "python": 15.57,
+       "edge": 14.4,
+       "penalty": -0.53,
+       "harness": "Codex CLI",
+       "tested": "2026-12-01",
+       "ageText": "2 days ago",
+       "cost": "$0.07 5% / week",
+       "time": "01:29",
+       "rank": "38"
+      }
+     ],
+     "components": {
+      "laravel": 16.23,
+      "react": 17.5,
+      "python": 15.57,
+      "edge": 14.4,
+      "leafMax": 80
+     },
+     "diagnostics": {
+      "total": 77.22,
+      "totalMax": 100,
+      "bug": 8.82,
+      "speed": 5.23,
+      "penalty": -0.53,
+      "nonBug60": 48.13,
+      "note": "Bug Finding, Improve-Speed and the penalty are not in the leaf."
+     }
+    },
+    "claude-haiku-5-5": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Haiku 5.5 (High) [Claude Code, 2026-11-30] = 79.07; Haiku 5.5 (Medium) [Claude Code, 2026-11-30] = 79.03."
+    },
+    "gpt-6-luna-xhigh": {
+     "status": "exact",
+     "value": 65.94,
+     "sourceLabel": "GPT-6-Luna (Xhigh)",
+     "effort": "xhigh",
+     "note": null,
+     "rows": [
+      {
+       "total": 76.0,
+       "nonBug": 49.94,
+       "speed": 5.25,
+       "leaf80": 65.94,
+       "laravel": 17.02,
+       "react": 17.17,
+       "bug": 6.39,
+       "python": 16.0,
+       "edge": 15.75,
+       "penalty": -1.58,
+       "harness": "Codex CLI",
+       "tested": "2026-12-01",
+       "ageText": "2 days ago",
+       "cost": "$0.03 2% / week",
+       "time": "10:08",
+       "rank": "41"
+      }
+     ],
+     "components": {
+      "laravel": 17.02,
+      "react": 17.17,
+      "python": 16.0,
+      "edge": 15.75,
+      "leafMax": 80
+     },
+     "diagnostics": {
+      "total": 76.0,
+      "totalMax": 100,
+      "bug": 6.39,
+      "speed": 5.25,
+      "penalty": -1.58,
+      "nonBug60": 49.94,
+      "note": "Bug Finding, Improve-Speed and the penalty are not in the leaf."
+     }
+    }
+   },
+   "valueChangesSince20261126": {},
+   "configurationsNotInThe20261126Cohort": [],
+   "valueChangesBasis": "Both reads use the 80-point leaf (Laravel + React-TS + Python + Edge-case), so the comparison is like for like."
+  },
+  {
+   "key": "tbench-4",
+   "name": "Terminal-Bench 4.1 (tbench.ai)",
+   "version": "4.1",
+   "updated": "2026-12-01T23:53:23.771115+00:00",
+   "readAt": "2026-12-03T04:56:55.354Z",
+   "sourceUrl": "https://www.tbench.ai/ (the /leaderboard/terminal-bench/4.0 and /4.1 paths redirect to the home page)",
+   "leaderboard": {
+    "id": "947c0b13-1d0f-43e0-bd7b-7e5d8c16187a",
+    "name": "4-1-0",
+    "title": "Terminal-Bench 4.1",
+    "description": "The official leaderboard for Terminal-Bench 4.1.",
+    "datasetVersionIds": [
+     "753d0cbf-a35c-4f27-8f78-c25a843f1c69"
+    ],
+    "rowVersionRule": "The embedded payload has one leaderboard (id above, name 4-1-0) and no per-row version field; every row is therefore a Terminal-Bench 4.1 row (cell.version)."
+   },
+   "versionsOffered": {
+    "4.1": "default board (68 payload rows, 55 in the rendered table)",
+    "4.0": "older board, rendered with /?version=4.0 (44 rows; saved only as tbench/tbench-v40-scrape-2026-12-03.json for reference, its rows are fetched client-side and are not in the embedded payload); 3.0 is also selectable (/leaderboard/terminal-bench/3.0 redirects to /?version=3.0). 4.0 values are never matched: AA's Index runs 4.1."
+   },
+   "note": "Reference only: ValueRank's Terminal-Bench leaf comes from AA, whose Coding Agent Index v2.1 runs Terminal-Bench 4.1. The rendered table shows 55 rows (one per model, its best effort); the page's own embedded leaderboard payload holds 68 rows (status 'display'), including lower-effort rows the default view hides.",
+   "coverage": {
+    "gpt-6-luna-low": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6 Luna (max) = 15.15."
+    },
+    "gpt-6-luna-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6 Luna (max) = 15.15."
+    },
+    "claude-haiku-5-5-low": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Haiku 5.5 (max) = 40."
+    },
+    "gpt-6-luna-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6 Luna (max) = 15.15."
+    },
+    "claude-haiku-5-5-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Haiku 5.5 (max) = 40."
+    },
+    "muse-ember-xhigh": {
+     "status": "exact",
+     "value": 30.61,
+     "sourceLabel": "Muse Ember (xhigh)",
+     "effort": "xhigh",
+     "note": null,
+     "agent": "Muse Code",
+     "ci95": 3.8,
+     "date": "2026-11-09",
+     "version": "4.1",
+     "renderedInTable": true
+    },
+    "muse-ember": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Muse Ember (xhigh) = 30.61."
+    },
+    "gpt-6.1-terra-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.1 Terra (max) = 53.33."
+    },
+    "gpt-6.2-sol-low": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2 Sol (max) = 61.52."
+    },
+    "gpt-6.1-terra-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.1 Terra (max) = 53.33."
+    },
+    "gpt-6.1-sol-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.1 Sol (max) = 60.91."
+    },
+    "gpt-6.2-sol-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2 Sol (max) = 61.52."
+    },
+    "gpt-6.2-sol-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2 Sol (max) = 61.52."
+    },
+    "gpt-6.2-sol-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2 Sol (max) = 61.52."
+    },
+    "gpt-6.2-sol": {
+     "status": "exact",
+     "value": 61.52,
+     "sourceLabel": "GPT-6.2 Sol (max)",
+     "effort": "max",
+     "note": null,
+     "agent": "Codex",
+     "ci95": 2.75,
+     "date": "2026-11-17",
+     "version": "4.1",
+     "renderedInTable": true
+    },
+    "gpt-6.2-astra-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2 Astra (max) = 62.12."
+    },
+    "gpt-6.2-astra-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2 Astra (max) = 62.12."
+    },
+    "gpt-6.2-astra": {
+     "status": "exact",
+     "value": 62.12,
+     "sourceLabel": "GPT-6.2 Astra (max)",
+     "effort": "max",
+     "note": null,
+     "agent": "Codex",
+     "ci95": 2.3,
+     "date": "2026-11-17",
+     "version": "4.1",
+     "renderedInTable": true
+    },
+    "claude-fable-5-2-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Fable 5.2 (max) = 65.76."
+    },
+    "claude-fable-5-2": {
+     "status": "exact",
+     "value": 65.76,
+     "sourceLabel": "Fable 5.2 (max)",
+     "effort": "max",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (as on 2026-10-25, 2026-11-01 and 2026-11-26).",
+     "agent": "Claude Code",
+     "ci95": 2.85,
+     "date": "2026-11-09",
+     "version": "4.1",
+     "renderedInTable": true
+    },
+    "claude-fable-5-2-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Fable 5.2 (max) = 65.76."
+    },
+    "gemini-4-neon": {
+     "status": "exact",
+     "value": 61.21,
+     "sourceLabel": "Gemini 4 Neon (xhigh)",
+     "effort": "xhigh",
+     "note": null,
+     "agent": "Antigravity CLI",
+     "ci95": 2.85,
+     "date": "2026-11-18",
+     "version": "4.1",
+     "renderedInTable": true
+    },
+    "gemini-4-carbon": {
+     "status": "exact",
+     "value": 64.55,
+     "sourceLabel": "Gemini 4 Carbon (high)",
+     "effort": "high",
+     "note": null,
+     "agent": "Antigravity CLI",
+     "ci95": 3.23,
+     "date": "2026-10-28",
+     "version": "4.1",
+     "renderedInTable": true
+    },
+    "gemini-4-neon-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Gemini 4 Neon (xhigh) = 61.21."
+    },
+    "claude-opus-5-5": {
+     "status": "exact",
+     "value": 65.76,
+     "sourceLabel": "Opus 5.5 (max)",
+     "effort": "max",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (as on 2026-10-25, 2026-11-01 and 2026-11-26). The 2026-11-01 read of the Terminal-Bench 4.0 board listed this row at 64.85; that is a different version and is not used.",
+     "agent": "Claude Code",
+     "ci95": 3.11,
+     "date": "2026-09-22",
+     "version": "4.1",
+     "renderedInTable": true
+    },
+    "gpt-6.2-astra-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2 Astra (max) = 62.12."
+    },
+    "gemini-4-neon-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Gemini 4 Neon (xhigh) = 61.21."
+    },
+    "gpt-6.1-sol": {
+     "status": "exact",
+     "value": 60.91,
+     "sourceLabel": "GPT-6.1 Sol (max)",
+     "effort": "max",
+     "note": "The 2026-11-01 read of the Terminal-Bench 4.0 board listed this row at 58.18; that is a different version and is not used.",
+     "agent": "Codex",
+     "ci95": 2.97,
+     "date": "2026-09-29",
+     "version": "4.1",
+     "renderedInTable": true
+    },
+    "gpt-6.1-terra-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.1 Terra (max) = 53.33."
+    },
+    "claude-haiku-5-5": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Haiku 5.5 (max) = 40."
+    },
+    "gpt-6-luna-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6 Luna (max) = 15.15."
+    }
+   },
+   "rowChangesSince20261126": {
+    "previousLeaderboardUpdatedAt": "2026-11-20T16:07:10.159846+00:00",
+    "previousRowCount": 67,
+    "added": [
+     {
+      "row": "Qwen4 Max (xhigh) [mini-swe-agent]",
+      "accuracy": 45.15,
+      "date": "2026-11-16"
+     }
+    ],
+    "removed": [],
+    "accuracyChanged": [],
+    "newestRowDate": "2026-11-18"
+   },
+   "valueChangesSince20261126": {},
+   "configurationsNotInThe20261126Cohort": []
+  }
+ ]
+}

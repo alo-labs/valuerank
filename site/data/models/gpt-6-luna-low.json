@@ -23,14 +23,10 @@
         "FrontierCode 2.0",
         "Terminal-Bench 4.1 (AA run)",
         "Bug Hunt Bench",
-        "Vibe Code Bench v1.1 (Vals)",
-        "Code Migration v1.1 (Vals)",
         "LiveBench 2.0 Overall",
-        "GDPval-AA v2.1",
         "GDP.pdf (AA)",
         "AutomationBench-AA",
         "AA-Omniscience v1.1",
-        "AA-LCR v1.1",
         "HLE-Diamond",
         "Terminal-Bench-Science 0.1",
         "CritPt v2 (hard subset)"
@@ -41,7 +37,7 @@
     "grade": "missing",
     "rankingEligible": false,
     "exclusionReasons": [
-      "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no Vibe Code Bench v1.1 (Vals), Code Migration v1.1 (Vals), LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
+      "Incomplete benchmark evidence after an exhaustive search (O36, O53): Max-effort ranking: no LiveBench 2.0 Overall; AI Coding Daily ranking: no AI Coding Daily (excl. bug finding)"
     ],
     "flags": []
   },
@@ -50,7 +46,7 @@
       "key": "frontierCode",
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
-      "weightPct": 11.25,
+      "weightPct": 13.7755,
       "value": null,
       "decimals": 3,
       "unit": "AA score (0-1)",
@@ -65,7 +61,7 @@
       "key": "livebench2Overall",
       "label": "LiveBench 2.0 Overall",
       "category": "Software engineering",
-      "weightPct": 11.25,
+      "weightPct": 13.7755,
       "value": null,
       "decimals": 1,
       "unit": "LiveBench's weighted Overall of seven category scores (0-100)",
@@ -80,7 +76,7 @@
       "key": "terminalBench",
       "label": "Terminal-Bench 4.1 (AA run)",
       "category": "Software engineering",
-      "weightPct": 8.25,
+      "weightPct": 10.102,
       "value": null,
       "decimals": 1,
       "unit": "% resolved",
@@ -95,7 +91,7 @@
       "key": "automationBench",
       "label": "AutomationBench-AA",
       "category": "Professional work",
-      "weightPct": 7.5,
+      "weightPct": 10.0,
       "value": null,
       "decimals": 3,
       "unit": "AA score (0-1)",
@@ -125,7 +121,7 @@
       "key": "bugHunt",
       "label": "Bug Hunt Bench",
       "category": "Software engineering",
-      "weightPct": 6.0,
+      "weightPct": 7.3469,
       "value": null,
       "decimals": 1,
       "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
@@ -137,55 +133,10 @@
       "grade": "missing"
     },
     {
-      "key": "codeMigration",
-      "label": "Code Migration v1.1 (Vals)",
-      "category": "Software engineering",
-      "weightPct": 4.5,
-      "value": null,
-      "decimals": 1,
-      "unit": "% of hidden tests passed",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
-      "evaluatedVariant": null,
-      "note": null,
-      "grade": "missing"
-    },
-    {
-      "key": "vibeCode",
-      "label": "Vibe Code Bench v1.1 (Vals)",
-      "category": "Software engineering",
-      "weightPct": 3.75,
-      "value": null,
-      "decimals": 1,
-      "unit": "% of test workflows passed",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
-      "evaluatedVariant": null,
-      "note": null,
-      "grade": "missing"
-    },
-    {
-      "key": "gdpval",
-      "label": "GDPval-AA v2.1",
-      "category": "Professional work",
-      "weightPct": 3.75,
-      "value": null,
-      "decimals": 1,
-      "unit": "Elo",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
-      "evaluatedVariant": null,
-      "note": null,
-      "grade": "missing"
-    },
-    {
       "key": "gdpPdf",
       "label": "GDP.pdf (AA)",
       "category": "Professional work",
-      "weightPct": 3.75,
+      "weightPct": 5.0,
       "value": null,
       "decimals": 3,
       "unit": "share of tasks fully passed (0-1)",
@@ -197,25 +148,10 @@
       "grade": "missing"
     },
     {
-      "key": "lcr",
-      "label": "AA-LCR v1.1",
-      "category": "Knowledge and science",
-      "weightPct": 3.75,
-      "value": null,
-      "decimals": 3,
-      "unit": "accuracy (0-1)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
-      "evaluatedVariant": null,
-      "note": null,
-      "grade": "missing"
-    },
-    {
       "key": "hle",
       "label": "HLE-Diamond",
       "category": "Knowledge and science",
-      "weightPct": 1.25,
+      "weightPct": 2.5,
       "value": null,
       "decimals": 3,
       "unit": "accuracy (0-1)",
@@ -230,7 +166,7 @@
       "key": "tbScience",
       "label": "Terminal-Bench-Science 0.1",
       "category": "Knowledge and science",
-      "weightPct": 1.25,
+      "weightPct": 2.5,
       "value": null,
       "decimals": 3,
       "unit": "% resolved (0-1)",
@@ -245,7 +181,7 @@
       "key": "critpt",
       "label": "CritPt v2 (hard subset)",
       "category": "Knowledge and science",
-      "weightPct": 1.25,
+      "weightPct": 2.5,
       "value": null,
       "decimals": 3,
       "unit": "score (0-1)",
@@ -260,7 +196,7 @@
   "cost": {
     "apiUsd": null,
     "planUsd": null,
-    "fallback": null,
+    "notRanked": null,
     "route": null,
     "subset": null,
     "partialComponents": [],
@@ -333,11 +269,11 @@
       "rankingEligible": true,
       "rank": {
         "api": 29,
-        "plan": 29
+        "plan": 28
       },
       "overall": {
-        "api": 32.7017870161136,
-        "plan": 34.821756836353416
+        "api": 29.58480270983562,
+        "plan": 31.70477253007544
       }
     }
   ]

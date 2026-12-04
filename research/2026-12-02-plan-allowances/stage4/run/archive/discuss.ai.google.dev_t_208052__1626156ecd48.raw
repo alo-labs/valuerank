@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Usage limits seem to be bugged and draining comically fast today - Google Antigravity - Google AI Developers Forum</title>
+    <meta name="description" content="Hi Google team, 
+fired up antigravity today to utilize the generous usage reset and my entire 5 hour window drained in about 10 minutes, started at 0 context and only made it to about 50k before the window was drained, a…">
+    <meta name="generator" content="Discourse 2026.12.0-latest - https://github.com/discourse/discourse version 55417f9539ba28bade1bf558a4816baad65248df">
+<link rel="icon" type="image/png" href="https://d3qe71uytubmmx.cloudfront.net/optimized/3X/8/8/88be55a0931c66b04a4c40aea967c11ffae49c7a_2_32x32.png">
+<link rel="apple-touch-icon" type="image/png" href="https://d3qe71uytubmmx.cloudfront.net/optimized/2X/8/8bfe64fc593eb7baba8df149ebba4457c16ca1f9_2_180x180.png">
+<meta name="theme-color" media="all" content="#1f1f1f">
+
+<meta name="color-scheme" content="dark">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+<link rel="canonical" href="https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052" />
+
+<meta name="discourse-track-view-session-id" content="TCSmnLys0w0ihXLFnp4vE4RNvIdQk50Z">
+  <link rel="search" type="application/opensearchdescription+xml" href="https://discuss.ai.google.dev/opensearch.xml" title="Google AI Developers Forum Search">
+
+    
+    <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/color_definitions_google-ai-for-developers_15_13_14fb382c601c7d9090088613c12f2eccd4a5f309.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" class="light-scheme" data-scheme-id="15"/>
+
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common"  />
+
+
+
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/automation_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="automation"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/boards_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="boards"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/checklist_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="checklist"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-ai_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-ai"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-cakeday_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-cakeday"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-data-explorer_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-data-explorer"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-details_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-details"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-github_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-github"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-lazy-videos_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-lazy-videos"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-local-dates_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-local-dates"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-narrative-bot_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-narrative-bot"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-policy_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-policy"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-presence_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-presence"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-reactions_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-reactions"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-solved_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-solved"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-staff-alias_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-staff-alias"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-templates_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-templates"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-topic-voting_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-topic-voting"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-workflows_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-workflows"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/footnote_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="footnote"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/hosted-site_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="hosted-site"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/poll_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="poll"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/spoiler-alert_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="spoiler-alert"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-ai_mobile_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="(width < 40rem)" rel="stylesheet" data-target="discourse-ai_mobile"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-reactions_mobile_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="(width < 40rem)" rel="stylesheet" data-target="discourse-reactions_mobile"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-ai_desktop_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-ai_desktop"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-reactions_desktop_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-reactions_desktop"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/poll_desktop_3868c9a26bb6b25c1aa783f08128e115bb082f9b.css?__ws=discuss.ai.google.dev" media="(width >= 40rem)" rel="stylesheet" data-target="poll_desktop"  />
+
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_4_3a95d027becce6e074be49078dff9f6b3119b109.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="4" data-theme-name="discourse header search"/>
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_13_f9bf34001aae55aed0b2329604f5f3b13a1f7443.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="13" data-theme-name="google ai"/>
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_9_c036912d4086192fb9245809676208d54b73cca2.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="9" data-theme-name="global notice custom css"/>
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_21_4c7d97ca7ce8ccd6318e4b26a209bb44659d82b0.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="21" data-theme-name="hide individual user profiles"/>
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_18_7c34ee8e82545e5edc623dbe1b228621cca20c5a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="18" data-theme-name="hide moderator and admin accounts"/>
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_8_dff99ec6babc6e827aefe974deaf779de7e9a305.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="8" data-theme-name="temp fixes"/>
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/mobile_theme_13_508af6e2546556834b795cc9bcaf2d5ae4d2be6e.css?__ws=discuss.ai.google.dev" media="(width < 40rem)" rel="stylesheet" data-target="mobile_theme" data-theme-id="13" data-theme-name="google ai"/>
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/desktop_theme_13_3fd351e5220ddcf7b3439d6402a1a476e884db17.css?__ws=discuss.ai.google.dev" media="(width >= 40rem)" rel="stylesheet" data-target="desktop_theme" data-theme-id="13" data-theme-name="google ai"/>
+
+
+
+
+    
+    
+        <link rel="alternate nofollow" type="application/rss+xml" title="RSS feed of &#39;Usage limits seem to be bugged and draining comically fast today&#39;" href="https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052.rss" />
+    <meta property="og:site_name" content="Google AI Developers Forum" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://d3qe71uytubmmx.cloudfront.net/original/2X/8/8bfe64fc593eb7baba8df149ebba4457c16ca1f9.png" />
+<meta property="og:image" content="https://d3qe71uytubmmx.cloudfront.net/original/2X/8/8bfe64fc593eb7baba8df149ebba4457c16ca1f9.png" />
+<meta property="og:url" content="https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052" />
+<meta name="twitter:url" content="https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052" />
+<meta property="og:title" content="Usage limits seem to be bugged and draining comically fast today" />
+<meta name="twitter:title" content="Usage limits seem to be bugged and draining comically fast today" />
+<meta property="og:description" content="Hi Google team,  fired up antigravity today to utilize the generous usage reset and my entire 5 hour window drained in about 10 minutes, started at 0 context and only made it to about 50k before the window was drained, and my weekly usage went from 100% to 70% in just that 10 minutes." />
+<meta name="twitter:description" content="Hi Google team,  fired up antigravity today to utilize the generous usage reset and my entire 5 hour window drained in about 10 minutes, started at 0 context and only made it to about 50k before the window was drained, and my weekly usage went from 100% to 70% in just that 10 minutes." />
+<meta property="og:article:section" content="Google Antigravity" />
+<meta property="og:article:section:color" content="3AB54A" />
+<meta property="og:article:tag" content="bug" />
+<meta name="twitter:label1" value="Reading time" />
+<meta name="twitter:data1" value="1 min 🕑" />
+<meta name="twitter:label2" value="Likes" />
+<meta name="twitter:data2" value="10 ❤" />
+<meta property="article:published_time" content="2026-12-01T18:41:36+00:00" />
+<meta property="og:ignore_canonical" content="true" />
+
+
+    <link rel="alternate" type="text/markdown" href="https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052.md">
+    
+<script type="application/ld+json">{"@context":"http://schema.org","@type":"QAPage","name":"Usage limits seem to be bugged and draining comically fast today","datePublished":"2026-12-01T18:41:36.020Z","mainEntity":{"@type":"Question","answerCount":9,"author":{"@type":"Person","name":"Farmer_Herb","url":"https://discuss.ai.google.dev/u/Farmer_Herb"},"dateModified":"2026-12-01T18:41:36.183Z","datePublished":"2026-12-01T18:41:36.020Z","name":"Usage limits seem to be bugged and draining comically fast today","text":"Hi Google team,\n\nfired up antigravity today to utilize the generous usage reset and my entire 5 hour window drained in about 10 minutes, started at 0 context and only made it to about 50k before the window was drained, and my weekly usage went from 100% to 70% in just that 10 minutes.","upvoteCount":4,"suggestedAnswer":[{"@type":"Answer","author":{"@type":"Person","name":"Retro_TR_Retro_TR","url":"https://discuss.ai.google.dev/u/Retro_TR_Retro_TR"},"dateModified":"2026-12-01T19:05:32.420Z","datePublished":"2026-12-01T19:05:32.396Z","text":"[Quota Issue] Google AI Pro Gemini 4 quota draining abnormally fast on simple UI \u0026 bug-fix tasks\n\nHi Antigravity Team,\n\nI am writing to report a severe regression in quota consumption on my Google AI Pro plan using Gemini 4 models. My usage allowance is now depleting far too quickly, blocking me from completing even basic, routine tasks that used to run smoothly without hitting limits.\n\nTo clarify my workload: I am not running heavy parallel agent swarms, large-scale repository refactors, or automated batch jobs. I use Antigravity strictly for straightforward bug fixing and UI/interface adjustments. Despite this lightweight workflow, the quota drains within a very short session and locks me out of continuing my work.\n\nThe disruption has been significant enough that I had to subscribe and pay on a second Google account just to finish my daily work—which defeats the purpose of paying for a Pro subscription in the first place.\n\nGiven the growing number of similar reports following the recent late-November reset, could the team please investigate whether there is a metering or weekly-cap calculation bug affecting Gemini 4 on Google AI Pro accounts? A sudden drop in effective capacity like this makes it very difficult to rely on Antigravity as a daily development environment.\n\nEnvironment details:\n\nPlan: Google AI Pro\n\nPrimary models affected: Gemini 4\n\nWorkload: Single-session bug fixes and UI/interface updates","upvoteCount":1,"url":"https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052/2"},{"@type":"Answer","author":{"@type":"Person","name":"Farmer_Herb","url":"https://discuss.ai.google.dev/u/Farmer_Herb"},"dateModified":"2026-12-01T19:21:41.345Z","datePublished":"2026-12-01T19:21:41.325Z","text":"why was this flagged?","upvoteCount":0,"url":"https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052/3"},{"@type":"Answer","author":{"@type":"Person","name":"Daniel_Fernandes","url":"https://discuss.ai.google.dev/u/Daniel_Fernandes"},"dateModified":"2026-12-01T19:28:45.018Z","datePublished":"2026-12-01T19:28:44.953Z","text":"I had the same impression; my pool for last week ran out quickly. It was replenished two days ago, but today, 35% of my weekly pool is already gone—and I haven’t even exhausted the 5-hour pools. It seems to be depleting faster, as if the size of the weekly pools has been reduced.","upvoteCount":1,"url":"https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052/4"},{"@type":"Answer","author":{"@type":"Person","name":"Otavio","url":"https://discuss.ai.google.dev/u/Otavio"},"dateModified":"2026-12-01T23:14:26.792Z","datePublished":"2026-12-01T23:14:26.761Z","text":"Me too, made a reddit post talking about it: https://www.reddit.com/r/GeminiAI/comments/1ya6as5/comment/19thhud4oiw6d/?screen_view_count=6\n\nI noticed 50% of the users is saying they quota usage got better and the other 50% said is draining too fast (my case)\n\nalmost 15% of the weekly per hour. Neon MEDIUM NO CONTEXT ONLY CODING","upvoteCount":1,"url":"https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052/5"},{"@type":"Answer","author":{"@type":"Person","name":"Daniel_Fernandes","url":"https://discuss.ai.google.dev/u/Daniel_Fernandes"},"dateModified":"2026-12-01T23:34:42.522Z","datePublished":"2026-12-01T23:33:35.052Z","text":"Look at these figures—my 5-request pool was reset, and I’ve already burned through 15% of it, even though I haven’t made that many requests. When I was using Gemini 3.5, I wouldn’t have even used up 1%.\n\n[image]","upvoteCount":1,"url":"https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052/6"},{"@type":"Answer","author":{"@type":"Person","name":"Dane_Wilkerson","url":"https://discuss.ai.google.dev/u/Dane_Wilkerson"},"dateModified":"2026-12-02T05:47:59.763Z","datePublished":"2026-12-02T05:47:59.741Z","text":"i said “hi” to my opus agent and i lost 50 percent of my weekly usage :smiling_face_with_tear:","upvoteCount":1,"url":"https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052/7"},{"@type":"Answer","author":{"@type":"Person","name":"Paradoks","url":"https://discuss.ai.google.dev/u/Paradoks"},"dateModified":"2026-12-02T05:55:31.774Z","datePublished":"2026-12-02T05:55:31.754Z","text":"Same issue here. I’m using Google Antigravity (with Gemini 4 Neon) on the Google AI Ultra (x5) plan, and after the latest global reset on Nov 30 / Dec 1, my weekly quota started draining noticeably faster on the exact same workflow and codebase. It feels like the Ultra multiplier isn’t applying properly or caching stopped working as expected after the update. Please look into this.","upvoteCount":1,"url":"https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052/8"},{"@type":"Answer","author":{"@type":"Person","name":"Jacob6","url":"https://discuss.ai.google.dev/u/Jacob6"},"dateModified":"2026-12-02T06:26:08.600Z","datePublished":"2026-12-02T06:26:08.572Z","text":"I’m experiencing unusually fast quota consumption today (Dec 2, 2026) on Antigravity App v2.37.0 (macOS, [Pro] plan).\n\nWith normal, light-to-moderate usage over a short period, my 5-hour quota has already dropped by ~80%, and my weekly quota has dropped by ~36%. Previously, half a day of similar workload consumed significantly less quota.","upvoteCount":0,"url":"https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052/9"},{"@type":"Answer","author":{"@type":"Person","name":"Marty","url":"https://discuss.ai.google.dev/u/Marty"},"dateModified":"2026-12-02T07:14:00.171Z","datePublished":"2026-12-02T07:14:00.148Z","text":"PRO. Neon. One prompt. 20 minutes. Completely burned through my 5-hour limit and 40% of my weekly limit. 2.37… Never had this kind of bullshit before…","upvoteCount":0,"url":"https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052/10"}]}}</script>
+  </head>
+  <body class="crawler ">
+    
+    <header>
+  <a href="/">Google AI Developers Forum</a>
+</header>
+
+    <div id="main-outlet" class="wrap" role="main">
+        <div id="topic-title">
+    <h1>
+      <a href="/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052">Usage limits seem to be bugged and draining comically fast today</a>
+    </h1>
+
+      <div class="topic-category" itemscope itemtype="http://schema.org/BreadcrumbList">
+          <span itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+            <a href="/c/antigravity/64" class="badge-wrapper bullet" itemprop="item">
+              <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+              <span class='badge-category clear-badge'>
+                <span class='category-name' itemprop='name'>Google Antigravity</span>
+              </span>
+            </a>
+            <meta itemprop="position" content="1" />
+          </span>
+        <span itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+          <meta itemprop="name" content="Usage limits seem to be bugged and draining comically fast today" />
+          <link itemprop="item" href="https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052" />
+          <meta itemprop="position" content="2" />
+        </span>
+      </div>
+
+      <div class="topic-category">
+        <div class='discourse-tags list-tags'>
+            <a href='https://discuss.ai.google.dev/tag/bug' class='discourse-tag' rel="tag">bug</a>
+        </div>
+      </div>
+  </div>
+
+  
+
+    <div itemscope="itemscope" itemtype="https://schema.org/QAPage">
+      <meta itemprop='name' content='Usage limits seem to be bugged and draining comically fast today'>
+      <link itemprop='url' href='https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052'>
+      <meta itemprop='datePublished' content='2026-12-01T18:41:36Z'>
+      <meta itemprop='keywords' content='bug'>
+
+      
+
+        <div itemprop="mainEntity" itemscope="itemscope" itemtype="https://schema.org/Question">
+          <meta itemprop='answerCount' content='9'><meta itemprop='datePublished' content='2026-12-01T18:41:36Z'><meta itemprop='name' content='Usage limits seem to be bugged and draining comically fast today'><meta itemprop='upvoteCount' content='4'>
+
+
+          <div id='post_1' data-qa-question="true" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://discuss.ai.google.dev/u/Farmer_Herb'><span itemprop="name">Farmer_Herb</span></a>
+                  <meta itemprop='url' content='https://discuss.ai.google.dev/u/Farmer_Herb'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time  datetime='2026-12-01T18:41:36Z' class='post-time'>
+                    December 1, 2026,  6:41pm
+                  </time>
+                  <meta itemprop='dateModified' content='2026-12-01T18:41:36Z'>
+              <span itemprop="position">1</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>Hi Google team,</p>
+<p>fired up antigravity today to utilize the generous usage reset and my entire 5 hour window drained in about 10 minutes, started at 0 context and only made it to about 50k before the window was drained, and my weekly usage went from 100% to 70% in just that 10 minutes.</p>
+            </div>
+
+
+
+            
+
+
+          </div>
+          <div id='post_2' itemprop="suggestedAnswer" itemscope="itemscope" itemtype="https://schema.org/Answer" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://discuss.ai.google.dev/u/Retro_TR_Retro_TR'><span itemprop="name">Retro_TR_Retro_TR</span></a>
+                  <meta itemprop='url' content='https://discuss.ai.google.dev/u/Retro_TR_Retro_TR'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2026-12-01T19:05:32Z' class='post-time'>
+                    December 1, 2026,  7:05pm
+                  </time>
+                  <meta itemprop='dateModified' content='2026-12-01T19:05:32Z'>
+              <span itemprop="position">2</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p><strong>[Quota Issue] Google AI Pro Gemini 4 quota draining abnormally fast on simple UI &amp; bug-fix tasks</strong><br>
+Hi Antigravity Team,</p>
+<p>I am writing to report a severe regression in quota consumption on my Google AI Pro plan using Gemini 4 models. My usage allowance is now depleting far too quickly, blocking me from completing even basic, routine tasks that used to run smoothly without hitting limits.</p>
+<p>To clarify my workload: I am not running heavy parallel agent swarms, large-scale repository refactors, or automated batch jobs. I use Antigravity strictly for straightforward <strong>bug fixing and UI/interface adjustments</strong>. Despite this lightweight workflow, the quota drains within a very short session and locks me out of continuing my work.</p>
+<p>The disruption has been significant enough that I had to <strong>subscribe and pay on a second Google account</strong> just to finish my daily work—which defeats the purpose of paying for a Pro subscription in the first place.</p>
+<p>Given the growing number of similar reports following the recent late-November reset, could the team please investigate whether there is a metering or weekly-cap calculation bug affecting Gemini 4 on Google AI Pro accounts? A sudden drop in effective capacity like this makes it very difficult to rely on Antigravity as a daily development environment.</p>
+<p><strong>Environment details:</strong></p>
+<ul>
+<li><strong>Plan:</strong> Google AI Pro</li>
+<li><strong>Primary models affected:</strong> Gemini 4</li>
+<li><strong>Workload:</strong> Single-session bug fixes and UI/interface updates</li>
+</ul>
+            </div>
+
+
+
+            
+
+<meta itemprop='upvoteCount' content='1'><meta itemprop='url' content='https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052/2'>
+          </div>
+          <div id='post_3' itemprop="suggestedAnswer" itemscope="itemscope" itemtype="https://schema.org/Answer" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://discuss.ai.google.dev/u/Farmer_Herb'><span itemprop="name">Farmer_Herb</span></a>
+                  <meta itemprop='url' content='https://discuss.ai.google.dev/u/Farmer_Herb'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2026-12-01T19:21:41Z' class='post-time'>
+                    December 1, 2026,  7:21pm
+                  </time>
+                  <meta itemprop='dateModified' content='2026-12-01T19:21:41Z'>
+              <span itemprop="position">3</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>why was this flagged?</p>
+            </div>
+
+
+
+            
+
+<meta itemprop='upvoteCount' content='0'><meta itemprop='url' content='https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052/3'>
+          </div>
+          <div id='post_4' itemprop="suggestedAnswer" itemscope="itemscope" itemtype="https://schema.org/Answer" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://discuss.ai.google.dev/u/Daniel_Fernandes'><span itemprop="name">Daniel_Fernandes</span></a>
+                  <meta itemprop='url' content='https://discuss.ai.google.dev/u/Daniel_Fernandes'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2026-12-01T19:28:44Z' class='post-time'>
+                    December 1, 2026,  7:28pm
+                  </time>
+                  <meta itemprop='dateModified' content='2026-12-01T19:28:44Z'>
+              <span itemprop="position">4</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>I had the same impression; my pool for last week ran out quickly. It was replenished two days ago, but today, 35% of my weekly pool is already gone—and I haven’t even exhausted the 5-hour pools. It seems to be depleting faster, as if the size of the weekly pools has been reduced.</p>
+            </div>
+
+
+
+            
+
+<meta itemprop='upvoteCount' content='1'><meta itemprop='url' content='https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052/4'>
+          </div>
+          <div id='post_5' itemprop="suggestedAnswer" itemscope="itemscope" itemtype="https://schema.org/Answer" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://discuss.ai.google.dev/u/Otavio'><span itemprop="name">Otavio</span></a>
+                  <meta itemprop='url' content='https://discuss.ai.google.dev/u/Otavio'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2026-12-01T23:14:26Z' class='post-time'>
+                    December 1, 2026, 11:14pm
+                  </time>
+                  <meta itemprop='dateModified' content='2026-12-01T23:14:26Z'>
+              <span itemprop="position">5</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>Me too, made a reddit post talking about it: <a href="https://www.reddit.com/r/GeminiAI/comments/1ya6as5/comment/19thhud4oiw6d/?screen_view_count=6" rel="noopener nofollow ugc">https://www.reddit.com/r/GeminiAI/comments/1ya6as5/comment/19thhud4oiw6d/?screen_view_count=6</a></p>
+<p>I noticed 50% of the users is saying they quota usage got better and the other 50% said is draining too fast (my case)</p>
+<p>almost 15% of the weekly per hour. Neon MEDIUM NO CONTEXT ONLY CODING</p>
+            </div>
+
+
+
+            
+
+<meta itemprop='upvoteCount' content='1'><meta itemprop='url' content='https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052/5'>
+          </div>
+          <div id='post_6' itemprop="suggestedAnswer" itemscope="itemscope" itemtype="https://schema.org/Answer" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://discuss.ai.google.dev/u/Daniel_Fernandes'><span itemprop="name">Daniel_Fernandes</span></a>
+                  <meta itemprop='url' content='https://discuss.ai.google.dev/u/Daniel_Fernandes'>
+                
+              </span>
+
+
+                <link itemprop="image" href="https://d3qe71uytubmmx.cloudfront.net/original/3X/0/1/01e71b1e283874f71b72b8b30354799875835fed.png">
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2026-12-01T23:33:35Z' class='post-time'>
+                    December 1, 2026, 11:33pm
+                  </time>
+                  <meta itemprop='dateModified' content='2026-12-01T23:34:42Z'>
+              <span itemprop="position">6</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>Look at these figures—my 5-request pool was reset, and I’ve already burned through 15% of it, even though I haven’t made that many requests. When I was using Gemini 3.5, I wouldn’t have even used up 1%.</p>
+<p><div class="lightbox-wrapper"><a class="lightbox" href="https://d3qe71uytubmmx.cloudfront.net/original/3X/0/1/01e71b1e283874f71b72b8b30354799875835fed.png" data-download-href="/uploads/short-url/gPCpTstO39tE7VYxrjd03taQmF.png?dl=1" title="image" rel="noopener nofollow ugc"><img src="https://d3qe71uytubmmx.cloudfront.net/optimized/3X/0/1/01e71b1e283874f71b72b8b30354799875835fed_2_659x500.png" alt="image" data-base62-sha1="gPCpTstO39tE7VYxrjd03taQmF" width="659" height="500" srcset="https://d3qe71uytubmmx.cloudfront.net/optimized/3X/0/1/01e71b1e283874f71b72b8b30354799875835fed_2_659x500.png, https://d3qe71uytubmmx.cloudfront.net/optimized/3X/0/1/01e71b1e283874f71b72b8b30354799875835fed_2_988x750.png 1.5x, https://d3qe71uytubmmx.cloudfront.net/original/3X/0/1/01e71b1e283874f71b72b8b30354799875835fed.png 2x" data-dominant-color="252525"><div class="meta"><svg class="fa d-icon d-icon-far-image svg-icon" aria-hidden="true"><use href="#far-image"></use></svg><span class="filename">image</span><span class="informations">1210×917 67.3 KB</span><svg class="fa d-icon d-icon-discourse-expand svg-icon" aria-hidden="true"><use href="#discourse-expand"></use></svg></div></a></div></p>
+            </div>
+
+
+
+            
+
+<meta itemprop='upvoteCount' content='1'><meta itemprop='url' content='https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052/6'>
+          </div>
+          <div id='post_7' itemprop="suggestedAnswer" itemscope="itemscope" itemtype="https://schema.org/Answer" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://discuss.ai.google.dev/u/Dane_Wilkerson'><span itemprop="name">Dane_Wilkerson</span></a>
+                  <meta itemprop='url' content='https://discuss.ai.google.dev/u/Dane_Wilkerson'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2026-12-02T05:47:59Z' class='post-time'>
+                    December 2, 2026,  5:47am
+                  </time>
+                  <meta itemprop='dateModified' content='2026-12-02T05:47:59Z'>
+              <span itemprop="position">7</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>i said “hi” to my opus agent and i lost 50 percent of my weekly usage <img src="https://emoji.discourse-cdn.com/twitter/smiling_face_with_tear.png?v=16" title=":smiling_face_with_tear:" class="emoji" alt=":smiling_face_with_tear:" loading="lazy" width="20" height="20"></p>
+            </div>
+
+
+
+            
+
+<meta itemprop='upvoteCount' content='1'><meta itemprop='url' content='https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052/7'>
+          </div>
+          <div id='post_8' itemprop="suggestedAnswer" itemscope="itemscope" itemtype="https://schema.org/Answer" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://discuss.ai.google.dev/u/Paradoks'><span itemprop="name">Paradoks</span></a>
+                  <meta itemprop='url' content='https://discuss.ai.google.dev/u/Paradoks'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2026-12-02T05:55:31Z' class='post-time'>
+                    December 2, 2026,  5:55am
+                  </time>
+                  <meta itemprop='dateModified' content='2026-12-02T05:55:31Z'>
+              <span itemprop="position">8</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>Same issue here. I’m using <strong>Google Antigravity</strong> (with <strong>Gemini 4 Neon</strong>) on the <strong>Google AI Ultra (x5)</strong> plan, and after the latest global reset on Nov 30 / Dec 1, my weekly quota started draining noticeably faster on the exact same workflow and codebase. It feels like the Ultra multiplier isn’t applying properly or caching stopped working as expected after the update. Please look into this.</p>
+            </div>
+
+
+
+            
+
+<meta itemprop='upvoteCount' content='1'><meta itemprop='url' content='https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052/8'>
+          </div>
+          <div id='post_9' itemprop="suggestedAnswer" itemscope="itemscope" itemtype="https://schema.org/Answer" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://discuss.ai.google.dev/u/Jacob6'><span itemprop="name">Jacob6</span></a>
+                  <meta itemprop='url' content='https://discuss.ai.google.dev/u/Jacob6'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2026-12-02T06:26:08Z' class='post-time'>
+                    December 2, 2026,  6:26am
+                  </time>
+                  <meta itemprop='dateModified' content='2026-12-02T06:26:08Z'>
+              <span itemprop="position">9</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>I’m experiencing unusually fast quota consumption today (Dec 2, 2026) on Antigravity App v2.37.0 (macOS, [Pro] plan).</p>
+<p>With normal, light-to-moderate usage over a short period, my 5-hour quota has already dropped by ~80%, and my weekly quota has dropped by ~36%. Previously, half a day of similar workload consumed significantly less quota.</p>
+            </div>
+
+
+
+            
+
+<meta itemprop='upvoteCount' content='0'><meta itemprop='url' content='https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052/9'>
+          </div>
+          <div id='post_10' itemprop="suggestedAnswer" itemscope="itemscope" itemtype="https://schema.org/Answer" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://discuss.ai.google.dev/u/Marty'><span itemprop="name">Marty</span></a>
+                  <meta itemprop='url' content='https://discuss.ai.google.dev/u/Marty'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2026-12-02T07:14:00Z' class='post-time'>
+                    December 2, 2026,  7:14am
+                  </time>
+                  <meta itemprop='dateModified' content='2026-12-02T07:14:00Z'>
+              <span itemprop="position">10</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>PRO. Neon. One prompt. 20 minutes. Completely burned through my 5-hour limit and 40% of my weekly limit. 2.37… Never had this kind of bullshit before…</p>
+            </div>
+
+
+
+            
+
+<meta itemprop='upvoteCount' content='0'><meta itemprop='url' content='https://discuss.ai.google.dev/t/usage-limits-seem-to-be-bugged-and-draining-comically-fast-today/208052/10'>
+          </div>
+
+        </div>
+    </div>
+
+
+    <div id="related-topics" class="more-topics__list " role="complementary" aria-labelledby="related-topics-title">
+  <h3 id="related-topics-title" class="more-topics__list-title">
+    Related topics
+  </h3>
+  <div class="topic-list-container" itemscope itemtype='http://schema.org/ItemList'>
+    <meta itemprop='itemListOrder' content='http://schema.org/ItemListOrderDescending'>
+    <table class='topic-list'>
+      <thead>
+        <tr>
+          <th>Topic</th>
+          <th></th>
+          <th class="replies">Replies</th>
+          <th class="views">Views</th>
+          <th>Activity</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="topic-list-item" id="topic-list-item-207520">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='1'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.ai.google.dev/t/bug-google-ai-pro-antigravity-weekly-quota-draining-to-0-in-2-days/207520' class='title raw-link raw-topic-link'>[Bug] Google AI Pro — Antigravity weekly quota draining to 0% in 2 days</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/antigravity/64' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Google Antigravity</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.ai.google.dev/tag/feedback/5' class='discourse-tag'>feedback</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/bug/7' class='discourse-tag'>bug</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/models/20' class='discourse-tag'>models</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>4</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>313</span>
+            </td>
+            <td>
+              December 2, 2026
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-206770">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='2'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.ai.google.dev/t/bug-severe-weekly-gemini-quota-drain-after-nov-26-update-57-lost-in-2-days-on-google-ai-pro/206770' class='title raw-link raw-topic-link'>[Bug] Severe Weekly Gemini Quota Drain After Nov 26 Update (57% Lost in ~2 Days on Google AI Pro)</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/antigravity/64' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Google Antigravity</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.ai.google.dev/tag/bug/7' class='discourse-tag'>bug</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/gemini/44' class='discourse-tag'>gemini</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/rate-limits/415' class='discourse-tag'>rate-limits</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>4</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>511</span>
+            </td>
+            <td>
+              November 30, 2026
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-206677">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='3'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.ai.google.dev/t/quota-issue-weekly-limit-exhausted-too-fast-on-google-ai-pro-5-hour-reset-unusable/206677' class='title raw-link raw-topic-link'>[Quota Issue] Weekly limit exhausted too fast on Google AI Pro, 5-hour reset unusable</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/antigravity/64' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Google Antigravity</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.ai.google.dev/tag/bug/7' class='discourse-tag'>bug</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/billing/406' class='discourse-tag'>billing</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>30</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>2724</span>
+            </td>
+            <td>
+              December 2, 2026
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-207965">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='4'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.ai.google.dev/t/bug-report-quota-drain-google-ai-pro-5-tb-5h-limit-hit-0-and-29-50-of-weekly-quota-drained-in-just-2-3-prompts-after-dec-1-reset-claude-ui-bug/207965' class='title raw-link raw-topic-link'>Bug Report / Quota Drain- Google AI Pro (5 TB): 5h limit hit 0% and 29%–50% of weekly quota drained in just 2–3 prompts after Dec 1 reset + Claude UI bug</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/antigravity/64' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Google Antigravity</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.ai.google.dev/tag/bug/7' class='discourse-tag'>bug</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/models/20' class='discourse-tag'>models</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>9</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>363</span>
+            </td>
+            <td>
+              December 2, 2026
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-208320">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='5'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.ai.google.dev/t/bug-abnormal-weekly-gemini-quota-drain-after-dec-1-reset-64-burned-in-20h-on-google-ai-pro/208320' class='title raw-link raw-topic-link'>[Bug] Abnormal weekly Gemini quota drain after Dec 1 reset (64% burned in ~20h on Google AI Pro)</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/antigravity/64' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Google Antigravity</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.ai.google.dev/tag/bug/7' class='discourse-tag'>bug</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>0</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>50</span>
+            </td>
+            <td>
+              December 2, 2026
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+
+
+    </div>
+    <footer class="container wrap">
+  <nav class='crawler-nav'>
+    <ul>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/' itemprop="url">Home </a>
+        </span>
+      </li>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/categories' itemprop="url">Categories </a>
+        </span>
+      </li>
+      
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/guidelines' itemprop="url">Guidelines </a>
+        </span>
+      </li>
+        <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+          <span itemprop='name'>
+            <a href='https://policies.google.com/terms' itemprop="url">Terms of Service </a>
+          </span>
+        </li>
+        <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+          <span itemprop='name'>
+            <a href='https://policies.google.com/privacy' itemprop="url">Privacy Policy </a>
+          </span>
+        </li>
+    </ul>
+  </nav>
+  <p class='powered-by-link'>Powered by <a href="https://www.discourse.org">Discourse</a>, best viewed with JavaScript enabled</p>
+</footer>
+
+    
+    
+  </body>
+  
+</html>

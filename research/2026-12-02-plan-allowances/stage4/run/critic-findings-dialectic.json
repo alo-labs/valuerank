@@ -1,0 +1,89 @@
+{
+  "critic_type": "dialectic",
+  "findings": [
+    {
+      "severity": "critical",
+      "location": "§5 Per-Cell Verdicts, row 'Gemini 4 Carbon × AI Pro (since 11-23) / Ultra 5x / Ultra 20x (Antigravity)': \"every Carbon report is mixed or lacks a meter reading\"",
+      "issue": "The vault holds a Carbon-only Google AI Pro report that does have a meter reading: Erdemozkan, forum 208159, 2026-12-02, Antigravity 2.37.0, \"Within just a few hours of normal usage, 60% of my weekly limit was consumed\". It has no tokens or dollars, so it is ineligible because it gives no tokens or dollars, not because it has no meter reading. The draft's stated reason for zero Carbon rows is therefore wrong.",
+      "evidence": "temp/fetch-batch-7.md line 73 and temp/fetch-batch-14.md line 50 (Erdemozkan, https://discuss.ai.google.dev/t/208159, Google AI Pro, Gemini Carbon, archived JSON sha 173842aa...); temp/body-b12-gforum.md item 3",
+      "recommendation": "Change 'lacks a meter reading' to 'gives a percentage but no tokens or dollars (e.g. Erdemozkan, Pro, \"60% of my weekly limit\", forum 208159)'. If words are tight, change it to 'is mixed, has no meter reading, or gives percentages only'. Net words: about +3 to +15 (+1 source line if 208159 is cited)."
+    },
+    {
+      "severity": "major",
+      "location": "§5 Outlook: \"OpenAI's December shared ChatGPT and Codex token pool [33] will put Chat traffic inside the same meter; once it starts, the Sol rows no longer describe the current regime\" (and the §3B 'Starting in December' row)",
+      "issue": "The draft treats the shared Chat+Work meter as a future event. The vault verifies that it began on 2026-11-24 for a small group of Pro users (Tibo X post, with TechCrunch 2026-11-25 corroborating). A Pro 100 pilot user (Dialogue, 1411466/350) reported on the merged meter on 11-26. So Pro near-misses dated after 11-24 may include Chat traffic. This in-window Part A item is missing from the OpenAI table.",
+      "evidence": "temp/interim-report-openai-astra-and-pro-tier-gap-recheck.md lines 23 and 49 (x.com/thsottiaux/status/2125284868414394550: \"We're beginning to roll out the combined Chat and Work experience to a small group of Pro users\"; TechCrunch 11-25); orchestrator-notes.md line 151 (the pilot row was dropped during compression)",
+      "recommendation": "Reword the Outlook clause 'once it starts' to say that it already applies to a small Pro pilot group from 2026-11-24 (Tibo, X, ID-decoded; TechCrunch 11-25), so Pro near-misses after 11-24 (#63097 is earlier, but #64609, #65228 and Dialogue are later) may mix Chat traffic. If the budget allows, fold the 11-24 date into the existing 'Starting in December' row ('pilot for a small Pro group from 2026-11-24†') rather than adding a new row. Net words: about +25 to +35."
+    },
+    {
+      "severity": "major",
+      "location": "§1 Flags paragraph: \"PL = poster-priced at list ... stays eligible, since the brief's 'derived' category covers ratio, credit-table and regression figures\"",
+      "issue": "Whether observer-computed dollars count as 'measured' or 'derived' is a live disagreement (source-tensions 'What counts as an API-priced dollar report'; comparisons Tension 2). The draft settles it by assertion and does not show what changes under the stricter reading, in which any dollar figure the provider did not report counts as derived.",
+      "evidence": "temp/source-tensions.json tension 5 (side_b: 'Any dollar figure not reported by the provider is derived'); comparisons.md Tension 2, Calibration line: 'Would change if the requester defines API-priced dollars as provider-reported only (then every row is derived and counts become 0 measured-dollar rows; tokens rows still stand)'",
+      "recommendation": "After the PL definition, add one sentence on the stricter reading: under it every dollar value in §4–5 becomes derived. The Sol × Plus and Neon × Ultra rows still stand on their token figures. Neon × AI Pro would rest only on dollars poster-priced from tokens that are not quoted, so its eligible count would fall to 0. Net words: about +40."
+    },
+    {
+      "severity": "major",
+      "location": "§3C Google table, rows 2026-11-21† ('Raises, +22% (per task)'), 2026-11-24† ('Raises, 12% less quota per task'), 2026-11-25† ('Raises, +28% tasks')",
+      "issue": "These rows record Google's efficiency claims as plain 'Raises'. They do not say that every claim comes from one X account and that the changelog and plans page are silent. They also do not acknowledge the draft's own §4C inference (and the google-part-a locus's low 30–50% confidence) that the claims change tokens per task, not how much meter a dollar buys. Paid Pro users in the same weeks reported faster burn. So the table settles a contested reading without saying who holds which side.",
+      "evidence": "temp/interim-report-google-part-a-dating-and-classification.md rule R3 and 'Evidence synthesis' ('Every in-window Google quota change comes from one channel: Varun Mohan's X account'; 'low (30-50%) on whether the efficiency claims change dollars-per-meter-percent'; tension with Pro reports of 3.6x smaller quota); source-tensions.json tension 2",
+      "recommendation": "Qualify the three classifications in place, e.g. 'Raises, +22% per task (Antigravity lead's claim on X; no quota size stated; changelog silent; see §4C)'. Alternatively, add one sentence under the table saying these are provider per-task throughput claims, not changes in quota size, and that Kevin13's default-agent $1.20 per 1% did not move across them. Mostly rewording. Net words: about +15 to +25."
+    },
+    {
+      "severity": "major",
+      "location": "§3D Meta, sentence after the table: \"The Meta changelog's entries are undated and none mentions Ember [22]; OneHuman's 'Muse Ember added since Nov 3' conflicts with the 2026-11-09 launch [29].\"",
+      "issue": "The draft classifies Ember as included in all four Muse Code plans without showing the contrary evidence in the vault. Meta's own plan cards on dev.meta.ai and developer.meta.com still omit Ember. Muse Playbooks (2026-11-16, third-party) says \"Ember is a developer model sold by the token through Muse Code and the Meta Model API, not part of the Muse subscription.\" The pipeline rejected both, but the reader never sees the conflict or why it was rejected.",
+      "evidence": "temp/source-tensions.json tension 4 'Is Muse Ember in the Muse Code subscription?'; temp/fetch-batch-16.md line 37 (museplaybooks verbatim; archived; 'not affiliated with or endorsed by Meta'; cites Muse Explained, not Meta); orchestrator-notes.md lines 87 and 105 (plan cards stale; subscriptions doc 'Access to Muse Ember, Muse Spark, Muse Wonder and Muse Image' and 'flat monthly rate ... instead of paying per token'); draft-c.md line 106 carried this conflict before compression",
+      "recommendation": "Extend the existing sentence: Meta's plan cards still omit Ember. A third-party site (Muse Playbooks, 2026-11-16) says Ember is 'sold by the token ... not part of the Muse subscription', citing a secondary source that seems to describe the consumer Muse app. Meta's subscriptions doc lists Ember under Everyday at a flat monthly rate, so the draft follows Meta. Net words: about +45 (+1 source line)."
+    },
+    {
+      "severity": "major",
+      "location": "§4A row 8 (Zydr114) Regime cell: \"day after 11-18 reset\"; and §3C first row \"11-26†, 12-01† | all Antigravity | Gemini quota\"",
+      "issue": "Part A lists only the 11-26 and 12-01 resets. The vault primary-dates five more in-window resets: 11-06T23:57Z, 11-13T23:13Z, 11-17T23:38Z, 11-21 (with the +22% post) and 11-23 (with the Carbon post). The draft's own rule says resets move Part B window boundaries, and Part B row 8 cites an '11-18 reset' that appears nowhere in Part A. The vault dates the nearest reset to 2026-11-17T23:38Z.",
+      "evidence": "temp/interim-report-google-part-a-dating-and-classification.md rows 1, 3, 4, 6, 7 and the snowflake table (2118855362518675720, 2121380918355234957, 2122836883877347836); orchestrator-notes.md line 151 ('Compression dropped: early Nov resets 11-06/11-13/11-17')",
+      "recommendation": "Widen the reset row's date cell to '11-06†, 11-13†, 11-17†, 11-21†, 11-23†, 11-26†, 12-01†'. Change row 8's regime to 'after the 11-17 23:38 UTC reset' (or 'after a reset; nearest primary-dated is 11-17T23:38Z'). The decodes for the three new IDs can go in a single §6 line if words allow; otherwise rely on the existing method. Net words: about +10 to +25."
+    },
+    {
+      "severity": "major",
+      "location": "§3E Provider-published numerators, OpenAI row: \"Plus local messages per five hours | 'GPT-6.2 Astra 6-50'; 'GPT-6.2 Sol 17-180'\"; and §3B correction row (Classification '**Cuts:** Astra 40%, Sol 25%')",
+      "issue": "Two points are missing. Users contested the correction framing: in 1409401/1411466 they asked what '40% faster' is measured against and called it an effective price increase. And the Plus message estimates stayed the same on the pricing page after the correction. The draft presents these estimates as current provider numerators beside a 25–40% cut without noting that the page does not say whether they reflect the cut.",
+      "evidence": "temp/source-tensions.json tension 1 side_b (Trujillo, tamazov; 'pricing-chatgpt-learn still shows Astra 6–50 / Sol 17–180 on 2026-12-02'); resolution: 'the 40%/25% must not be applied to any pre-launch baseline'",
+      "recommendation": "In the §3E row, add a parenthetical: 'page undated; it does not say whether these estimates predate or reflect the 11-25/26 correction'. In the §3B correction row, after 'incorrectly discounted', add a short clause: 'users in 1409401 asked what the factor is measured against' [6]. Net words: about +25."
+    },
+    {
+      "severity": "major",
+      "location": "§5 Outlook: \"If Google confirms the #2086 sizing bug, the Ultra 20x reading becomes a bug-state reading [49].\" / §5 Neon × AI Pro verdict",
+      "issue": "The Neon × AI Pro verdict and the Outlook ignore a cluster of Google AI Pro drain reports right after the 2026-12-01 reset: Speer_Albert 208320 ('64% burned' in about 20 h, Neon+Carbon); Erdemozkan 208159 (60% in a few hours); 208160 and 208222. One user-reported alternative explanation is hidden background-monitor draws (#1886, unconfirmed). These reports are ineligible, but they put a post-12-01 Pro regime against Google's stated raises. The draft confines the sizing-bug caveat to Ultra 20x.",
+      "evidence": "temp/fetch-batch-7.md lines 72-73 and 105; temp/fetch-batch-14.md lines 50 and 56; interim-report-google-part-a-dating-and-classification.md 'Evidence synthesis' (#1886); source-tensions.json tension 2 ('drained 60–64% in hours after the Dec-1 reset ... unresolved')",
+      "recommendation": "Extend the Outlook sentence: AI Pro users also reported abnormal drains after the 12-01 reset (208320, '64% burned' in about 20 h, mixed; 208159, Carbon, '60%'; percent only). Google has not explained them, so the 11-27/11-30 Pro values may not describe the post-12-01 regime. Alternatively, add a single near-miss bullet in §4B. Net words: about +35 (+1–2 source lines)."
+    },
+    {
+      "severity": "minor",
+      "location": "§4C 'Sol × Plus spans the correction' paragraph: \"Post-correction reports number 2; post-correction reports covering a full window number 1.\"",
+      "issue": "The POST Sol × Plus rows (aungaung99, Tenriffa) are presented as Codex-only measurements. One Plus user (lynolz, 1411466) reported an early Chat/Work merged-meter rollout on 11-25, and Support told another user that Work and Codex share the weekly allowance. Neither POST observer says whether their meter was merged, so Chat usage could have moved it.",
+      "evidence": "temp/interim-report-openai-astra-and-pro-tier-gap-recheck.md line 49 (corroborating users: lynolz 'Plus, early Chat/Work merge rollout 11-25'; christinme21-debug, Support 'confirmed ... Work and Codex share the weekly allowance')",
+      "recommendation": "Add one qualifier: one Plus user reported the merged Chat+Work meter on 11-25 (1411466). Neither POST observer states whether their account was merged, so Chat usage cannot be ruled out of their readings. Net words: about +30."
+    },
+    {
+      "severity": "minor",
+      "location": "§4B near-miss: \"Wokey Codex — Plus '≈ $47 of API use a week', Pro $200 '≈ $1,095'; AGG, DER, MIX [24].\"",
+      "issue": "Wokey's Codex page reports the 2026-09-29 Pro $200 halving (20x to 10x Plus) but not the 2026-10-29 reversal and doubling that the draft uses as its baseline. So its Pro figure may describe a superseded ladder. The draft lists it without flagging the conflict with OpenAI's 10X/20X/50X statement [30].",
+      "evidence": "temp/fetch-batch-4.md line 35 ('Wokey page does NOT mention the Oct 29 reversal => stale on that point'); source-tensions.json tension 6",
+      "recommendation": "Add a flag to the bullet: 'stale: omits the 10-29 reversal [27]'. Net words: about +6."
+    },
+    {
+      "severity": "minor",
+      "location": "§3C row 2026-11-26 → 11-30: \"**Cuts** for custom agents only (Google: 'a higher rate'; users measured 'exactly 4.00×' ...); reverted, net unchanged\"",
+      "issue": "The row omits Google's stated reason for the change and the scale of user objection. Staff said \"we initially made this change to combat abuse\", and the staff reply drew 613 thumbs-down. Without these, the 'intentional' then 'reverted' sequence lacks the provider's rationale, which matters for judging whether a similar rate change could return.",
+      "evidence": "temp/interim-report-google-part-a-dating-and-classification.md rows 11 and 13 (yaoshengzhe, Nov 30: 'we initially made this change to combat abuse'; '613 thumbs-down on staff reply')",
+      "recommendation": "Inside the existing verbatim cell, add the staff rationale 'to combat abuse' (5–8 words). The thumbs-down count is optional. Net words: about +8."
+    },
+    {
+      "severity": "minor",
+      "location": "§3C row 2026-11-18 'Neon added' and §3E Google numerators",
+      "issue": "Google's only Neon efficiency figure at launch was relative to Carbon ('a 32% lower cost per task than Carbon'). The draft omits it, although it bears on the pooled Neon/Carbon meter the draft relies on to explain why Carbon reports are mixed.",
+      "evidence": "temp/interim-report-google-part-a-dating-and-classification.md row 5 (blog.google Neon launch, 'a 32% lower cost per task than Carbon')",
+      "recommendation": "Append to the 11-18 row's classification: 'launch post: \"a 32% lower cost per task than Carbon\"' [37]. Net words: about +10."
+    }
+  ]
+}

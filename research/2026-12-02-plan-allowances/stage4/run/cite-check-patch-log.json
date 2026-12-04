@@ -1,0 +1,25 @@
+{"total_findings": 17,
+ "applied": [
+  {"idx": 2, "severity": "critical", "location": "§3B banked-reset row", "action": "Deleted the 'less than 80% remaining' clause. The Codex resets help page is not in Sources, so there was no citation to swap to."},
+  {"idx": 9, "severity": "critical", "location": "§4A row 1 (haowang)", "action": "Tier cell changed to 'Plus (post text, all four windows)'. Model changed to 'GPT-6.2 Sol'. Removed the W1/W2 screenshot subtotals from the quoted figures. Added 'average input about 80.89M (paraphrase)'. Flags now read: PL; NB; per archived screenshot images (not in page text): codex-auto-review rows, W3-W4 labelled 'Business'."},
+  {"idx": 10, "severity": "major", "location": "§4B haowang W3-W4 bullet", "action": "Deleted the bullet, as the finding allows. The post text calls all four windows Plus, and the Business chips are now labelled as screenshot-only in row 1 flags. The four-window figures are used in §5, so a separate near-miss entry would be inconsistent."},
+  {"idx": 12, "severity": "critical", "location": "§5 Sol x Plus verdict", "action": "Replaced the screenshot-only $11.78/76.61M and $10.75/71.61M with the text-backed $11.93, $10.91, $11.51, $11.18 (average $11.38)."},
+  {"idx": 13, "severity": "critical", "location": "§6 item 2", "action": "Deleted the haowang W1 reproduction, since its inputs exist only in screenshots and the finding allows deletion. Renumbered the Kevin13 item to 2. This also helps the word budget."},
+  {"idx": 1, "severity": "major", "location": "§3B correction row date cell; lead; §1 Flags", "action": "Date cell changed to '2026-11-26† (X; forum-quoted email)'. Removed the unsupported 11-25 date and 02:50 UTC (the decoded time remains in §6). Changed '2026-11-25/26' to '2026-11-26' in the lead and in Flags."},
+  {"idx": 3, "severity": "major", "location": "§3B post-table sentence", "action": "Now reads 'No other release-note or changelog entry in the window ...', so it no longer contradicts the 11-17 Sol row."},
+  {"idx": 4, "severity": "major", "location": "Lead; §3D table; §3D note", "action": "Lead now reads 'Meta added Ember to all Muse Code plans [11]' with no date. The table date is marked '(brief)'. The OneHuman conflict is now stated against the brief's launch date."},
+  {"idx": 5, "severity": "major", "location": "§1 Archive limitations", "action": "Removed the 'five screenshots ... byte-exact' claim, keeping only that the text is a crawler render [13]. Also removed 'screenshots byte-exact' from the row 1 flags."},
+  {"idx": 11, "severity": "major", "location": "§4B Tenriffa bullet", "action": "'Ultrafast' changed to \"Astra Ultra\", as written in the note."},
+  {"idx": 14, "severity": "major", "location": "§4C LAN-TIAN", "action": "'as if untiered' changed to 'as if on a 5x Pro-sized bucket'."},
+  {"idx": 15, "severity": "major", "location": "§4B #1890 bullet", "action": "Handle 'mascarenhas' changed to '#1890 OP'."},
+  {"idx": 16, "severity": "major", "location": "§4B #2086 bullet; Sources [49]", "action": "Handle 'williamnie' changed to '#2086 OP'. Removed williamnie from the Sources [49] label."},
+  {"idx": 17, "severity": "major", "location": "§4C; lead; §3C [7] row", "action": "Changed to 'gains as work done per quota'. Removed 'per-task' from the lead and '(per task)' from the +22% classification."}
+ ],
+ "skipped": [
+  {"idx": 6, "severity": "major", "reason": "ORCHESTRATOR VERIFIED FALSE POSITIVE - reject (Rebbanpalli_Naveen quote present as JSON-escaped HTML in note and archived JSON)."},
+  {"idx": 7, "severity": "major", "reason": "ORCHESTRATOR VERIFIED FALSE POSITIVE - reject (Kevin13 11-30 re-test text present as JSON-escaped HTML)."},
+  {"idx": 8, "severity": "major", "reason": "ORCHESTRATOR VERIFIED FALSE POSITIVE - reject (12HCL agy acp --agent present as JSON-escaped HTML)."}
+ ],
+ "conflicts": [],
+ "orchestrator_escalated": [],
+ "word_delta_estimate": "about -85 (mostly from deleting §6 item 2, the haowang W3-W4 bullet, the screenshot-subtotal quotes and the byte-exact screenshot clause)"}

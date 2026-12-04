@@ -212,7 +212,17 @@ def check_change_records(routes: list[dict], records: list[dict], release_day: d
 
 
 def applies(entry: dict, report: dict) -> bool:
-    return entry["provider"] == report["provider"] and (not entry.get("plans") or report["plan"] in entry["plans"])
+    """A record applies to a report or route on its provider and plans; a record that names ``modelIds`` (E360: a provider
+    change it states for named models only, e.g. OpenAI's GPT-6.2 billing correction, registered from 2026-11-24) applies only to reports
+    and routes of those models, an ID covering its effort rows ("gpt-6.2-sol" covers "gpt-6.2-sol-low")."""
+
+    if entry["provider"] != report["provider"] or (entry.get("plans") and report["plan"] not in entry["plans"]):
+        return False
+    scope = entry.get("modelIds")
+    if not scope:
+        return True
+    ids = [report["modelId"]] if report.get("modelId") else list(report.get("modelIds") or [])
+    return any(item == model or item.startswith(model + "-") for item in ids for model in scope)
 
 
 def partition(report: dict, splits: list[dict]) -> int | None:
@@ -492,7 +502,8 @@ def evaluate(document: dict, profile: dict, release_day: date, families: dict | 
 
 def check_routes(routes: list[dict], cells: list[dict], cohort: set[str], report_kinds: set[str], families: dict | None = None) -> None:
     """O81, I65 L3: a report-based route for a cohort model must rest on a passing cell for its plan and model, and its
-    pooled reports must be that cell's admitting reports (the same observers), so the two paths cannot disagree."""
+    reports must be that cell's admitting reports (the same observers). When E102 splits those reports into comparability
+    groups, the route pools one group and its multiple can differ from the cell's (O223 confirmation review; disclosed)."""
 
     passing: dict[tuple, list[dict]] = {}
     for cell in cells:

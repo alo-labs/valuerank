@@ -418,3 +418,18 @@ def test_adverse_changes_after_the_evidence_widen_the_hull():
     assert pa.adverse_changes(route, records, None, None)["changes"] == ["2026-09-01", "2026-10-01", "2026-10-05", "2026-12-01"]
     assert pa.adverse_changes(route, records[2:3], "2026-09-15", date(2026, 11, 1)) is None
     assert pa.adverse_changes(route, [{"provider": "A", "date": "2026-10-01", "type": "limit", "direction": "adverse", "announcedFactor": 1.0}], None, None)["factor"] == 1.0
+
+
+def test_model_scoped_change_records():
+    """E360: a record naming modelIds applies only to reports and routes of those models (effort rows included); a record
+    without them applies to every model on its plans."""
+
+    record = {"provider": "OpenAI", "plans": ["ChatGPT Plus"], "modelIds": ["gpt-6.2-sol"], "date": "2026-11-25", "type": "limit"}
+    assert pa.applies(record, {"provider": "OpenAI", "plan": "ChatGPT Plus", "modelId": "gpt-6.2-sol"})
+    assert pa.applies(record, {"provider": "OpenAI", "plan": "ChatGPT Plus", "modelIds": ["gpt-6.2-sol-low"]})
+    assert not pa.applies(record, {"provider": "OpenAI", "plan": "ChatGPT Plus", "modelId": "gpt-6.1-sol"})
+    assert not pa.applies(record, {"provider": "OpenAI", "plan": "ChatGPT Plus", "modelIds": ["gpt-6.2-solar"]})
+    assert not pa.applies(record, {"provider": "OpenAI", "plan": "ChatGPT Pro 100", "modelId": "gpt-6.2-sol"})
+    assert not pa.applies(record, {"provider": "Google", "plan": "ChatGPT Plus", "modelId": "gpt-6.2-sol"})
+    assert not pa.applies(record, {"provider": "OpenAI", "plan": "ChatGPT Plus"})
+    assert pa.applies({k: v for k, v in record.items() if k != "modelIds"}, {"provider": "OpenAI", "plan": "ChatGPT Plus", "modelId": "gpt-6.1-sol"})

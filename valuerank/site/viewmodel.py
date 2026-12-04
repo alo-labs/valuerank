@@ -63,7 +63,7 @@ BASES = {
         "label": "Plan ranking",
         "costLabel": "Plan cost",
         "costUnit": "USD per basket run",
-        "description": "The basket's API cost divided by a subscription route's Value Multiple at full utilisation, one row per configuration and plan (O48); API cost when no route is admitted.",
+        "description": "The basket's API cost divided by a subscription route's Value Multiple at full utilisation, one row per configuration, on its most favorable plan (O48, O219); a configuration with no eligible route is not ranked on this basis (O224).",
         "pickLabel": "Best on a subscription",
         "pickPhrase": "on a subscription",
     },
@@ -298,7 +298,7 @@ def _entry(source: dict, row: dict | None, quality_ranks: dict, frontier: dict, 
             "costDims": {"api": None, "plan": None},
             "raw": {leaf.key: None for leaf in q.LEAVES},
             "coverage": {"pct": 0.0, "costAvailable": False, "missing": [leaf.label for leaf in q.LEAVES], "provisional": None, "provisionalReasons": []},
-            "cost": {"apiUsd": None, "planUsd": None, "fallback": None, "route": None, "subset": None, "partialComponents": [], "workload": None, "planFlags": []},
+            "cost": {"apiUsd": None, "planUsd": None, "notRanked": None, "route": None, "subset": None, "partialComponents": [], "workload": None, "planFlags": []},
             "grade": "missing",
             "pareto": {"api": False, "plan": False},
             "frontierStatus": {"api": None, "plan": None},
@@ -334,7 +334,7 @@ def _entry(source: dict, row: dict | None, quality_ranks: dict, frontier: dict, 
         "cost": {
             "apiUsd": row["api"]["costUsd"],
             "planUsd": row["planScore"]["costUsd"],
-            "fallback": plan.get("fallback"),
+            "notRanked": plan.get("notRanked"),
             "route": _route_view(route, plan.get("grade")),
             "subset": row["cost"]["subset"],
             "partialComponents": row["cost"]["partialComponents"],
@@ -357,7 +357,7 @@ def _entry(source: dict, row: dict | None, quality_ranks: dict, frontier: dict, 
 # O53/O54: the site path of each ranking; the max-effort ranking leads at /rankings/.
 TRACK_PATHS = {"max": "/rankings/", "aicd": "/rankings/ai-coding-daily/", "common": "/rankings/common-leaves/"}
 TRACK_LEADS = {
-    "max": "One configuration per model family at its top effort, scored on the AA leaves plus LiveBench 2.0 Overall and two Vals AI boards.",
+    "max": "The configurations LiveBench 2.0 has run, one per model family, normally at its top effort, scored on the AA leaves plus LiveBench 2.0 Overall.",
     "aicd": "The configurations AI Coding Daily has tested, mostly at high and medium effort, scored on the AA leaves plus AI Coding Daily.",
     "common": ("Diagnostic only (O121): every configuration with AA's leaves and Bug Hunt, at any effort, scored on the ten leaves the"
                " two leading rankings share; it earns no label and never holds a release."),
@@ -430,8 +430,10 @@ def _track_bundle(data: Path, track: str) -> Bundle:
         entries[slugify(source["id"])]["band"] = {"api": bands["api"].get(source["id"]), "plan": bands["plan"].get(plan_row)}
         # I28: a Plan band on an owner-named transfer excludes the transfer's error.
         entries[slugify(source["id"])]["bandExcludesTransfer"] = plan_row in transferred
-    # O184: ranked rows first, then a ranking's subset-workload rows (ranked only within their workload), then the rest.
-    ordered = sorted(entries.values(), key=lambda entry: (entry["rank"]["plan"] is None, not entry.get("rankNote"), entry["rank"]["plan"] or 0, entry["name"]))
+    # O184: ranked rows first, then a ranking's subset-workload rows (ranked only within their workload), then rows ranked on the
+    # API basis only because they have no Plan route (O224, by API rank), then the rest.
+    ordered = sorted(entries.values(), key=lambda entry: (entry["rank"]["plan"] is None, not entry.get("rankNote"), entry["rank"]["api"] is None,
+                                                          entry["rank"]["plan"] or 0, entry["rank"]["api"] or 0, entry["name"]))
     plan_models = _plan_models(v3, entries, routes, shares, bands, transferred)
     rankings = {
         "track": {"key": track, "label": q.TRACK_LABELS[track], "href": TRACK_PATHS[track]},
@@ -489,12 +491,12 @@ def _plan_models(v3: dict, entries: dict, routes: dict, shares: dict, bands: dic
             **entry,
             # A DOM id and CSS selector token: the plan row id's "@" becomes "--".
             "key": slugify(item["id"]).replace("@", "--"),
-            "name": f"{entry['name']} · {item['plan'] or 'API-cost fallback'}",
+            "name": f"{entry['name']} · {item['plan']}",
             "planRow": {"plan": item["plan"], "routeId": item["routeId"], "multiple": item["multiple"], "representative": item["representative"]},
             "rank": {**entry["rank"], "plan": item["rank"]},
             "overall": {**entry["overall"], "plan": item["value"]},
             "costDims": {**entry["costDims"], "plan": item["costScore"]},
-            "cost": {**entry["cost"], "planUsd": item["costUsd"], "fallback": item["fallback"], "route": _route_view(routes.get(item["routeId"] or ""), item["grade"]),
+            "cost": {**entry["cost"], "planUsd": item["costUsd"], "notRanked": None, "route": _route_view(routes.get(item["routeId"] or ""), item["grade"]),
                      "planFlags": item["flags"]},
             "band": {**entry["band"], "plan": bands["plan"].get(item["id"])},
             "bandExcludesTransfer": item["id"] in transferred,
@@ -503,7 +505,8 @@ def _plan_models(v3: dict, entries: dict, routes: dict, shares: dict, bands: dic
         })
     ranked = {item["configurationId"] for item in v3["planRows"]}
     result += [entry for entry in entries.values() if entry["slug"] not in {slugify(row_id) for row_id in ranked}]
-    return sorted(result, key=lambda entry: (entry["rank"]["plan"] is None, entry["rank"]["plan"] or 0, entry["name"]))
+    return sorted(result, key=lambda entry: (entry["rank"]["plan"] is None, entry["rank"]["api"] is None, entry["rank"]["plan"] or 0,
+                                             entry["rank"]["api"] or 0, entry["name"]))
 
 
 def _method_summary(v3: dict, names: dict) -> dict:
@@ -783,7 +786,7 @@ def _plans(inputs: dict, entries: dict, v3: dict) -> dict:
                 "rank": entry["rank"],
                 "apiUsd": entry["cost"]["apiUsd"],
                 "planUsd": entry["cost"]["planUsd"],
-                "fallback": entry["cost"]["fallback"],
+                "notRanked": entry["cost"]["notRanked"],
                 "routeId": entry["cost"]["route"]["id"] if entry["cost"]["route"] else None,
                 "flags": entry["cost"]["planFlags"],
                 "measuredOnly": measured.get(slug),
@@ -1085,8 +1088,8 @@ def changelog_page(bundle: Bundle) -> dict:
 
 FAQ_TEMPLATE = (
     ("How is the value score calculated?", "Cost carries a fixed {cost:.0f}% of the value score and quality the rest. The cost score compares what each configuration costs to run the SDLC cost basket once, on a log scale against frozen anchors, so equal cost ratios count equally. Quality is the weighted mean of the ranking's benchmark leaves ({leaves} in the max-effort ranking) on fixed 0-100 anchors."),
-    ("What happens when a benchmark has no result for a model?", "ValueRank publishes two rankings, each over the configurations with its full benchmark set: the max-effort ranking (one configuration per family at its top effort, adding LiveBench 2.0 and two Vals AI boards) and the AI Coding Daily ranking (mostly high and medium efforts, adding AI Coding Daily). Within a ranking every model is scored on the same benchmarks. A result Artificial Analysis has not run comes from another party's run of the same benchmark on the exact configuration, then from the model provider's published result. A configuration still missing one after a logged exhaustive search is listed with the gap, not ranked. A configuration without a cost gets no value score."),
-    ("What is the difference between the API ranking and the Plan ranking?", "Both price the same SDLC basket. The API ranking uses Artificial Analysis' cost at API rates. The Plan ranking divides it by a subscription route's Value Multiple, the API-priced usage a plan delivers per dollar of fee at full utilisation, and lists one row per configuration and plan; a model without an admitted route falls back to API cost, flagged."),
+    ("What happens when a benchmark has no result for a model?", "ValueRank publishes two rankings, each over the configurations with its full benchmark set: the max-effort ranking (the configurations LiveBench 2.0 has run, one per family, normally at its top effort, adding LiveBench 2.0) and the AI Coding Daily ranking (mostly high and medium efforts, adding AI Coding Daily). Within a ranking every model is scored on the same benchmarks. A result Artificial Analysis has not run comes from another party's run of the same benchmark on the exact configuration, then from the model provider's published result. A configuration still missing one after a logged exhaustive search is listed with the gap, not ranked. A configuration without a cost gets no value score."),
+    ("What is the difference between the API ranking and the Plan ranking?", "Both price the same SDLC basket. The API ranking uses Artificial Analysis' cost at API rates. The Plan ranking divides it by a subscription route's Value Multiple, the API-priced usage a plan delivers per dollar of fee at full utilisation, and lists one row per configuration, on its most favorable plan; a configuration without an eligible route is not ranked on the Plan basis and stays ranked on the API basis (owner decision O224)."),
     ("What do the evidence grades mean?", "Measured values come from the benchmark owner or a controlled account measurement. Estimates are concordant end-user reports, and assumptions are owner-authorised transfers of one model's measured multiple to another."),
     ("Why is a model not ranked?", "The ranked cohort is fixed policy: every configuration Artificial Analysis plots on its Intelligence-versus-cost frontier or within 3 Index points of it, each effort as its own row. A cohort configuration missing a benchmark of both rankings after an exhaustive search is listed with the gap, not ranked; one ranked in only one ranking appears there. Other models still have pages with what we hold."),
 )

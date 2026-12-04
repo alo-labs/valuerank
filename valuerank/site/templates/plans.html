@@ -111,7 +111,7 @@
           <td class="cell-num">{{ rank(c.rank.api) }}</td>
           <td class="cell-num">{{ usd(c.apiUsd, 2) }}</td>
           <td class="cell-num">{{ usd(c.planUsd, 2) }}</td>
-          <td>{% if r %}{{ badge(r.grade, hint=r.evidenceLabel) }} <span class="muted small">{{ r.planLabel }}</span>{% else %}{{ badge("missing", label="API fallback", hint="No admitted subscription route; the plan ranking uses API cost.") }}{% endif %}{% if c.flags %}<details class="evidence"><summary>Flags</summary><ul class="small">{% for f in c.flags %}<li>{{ f }}</li>{% endfor %}</ul></details>{% endif %}</td>
+          <td>{% if r %}{{ badge(r.grade, hint=r.evidenceLabel) }} <span class="muted small">{{ r.planLabel }}</span>{% else %}{{ badge("missing", label="Not ranked", hint="No admitted subscription route, so the configuration is not ranked on the plan basis (O224).") }}{% endif %}{% if c.flags %}<details class="evidence"><summary>Flags</summary><ul class="small">{% for f in c.flags %}<li>{{ f }}</li>{% endfor %}</ul></details>{% endif %}</td>
         </tr>
         {%- endfor %}
       </tbody>

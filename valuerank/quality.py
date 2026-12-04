@@ -27,8 +27,6 @@ MIN_COVERAGE = 0.70
 MIN_SWE_LEAVES = 2
 MIN_SWE_WEIGHT = 0.40
 REQUIRED_LEAF_WEIGHT = 20.0  # leaves at or above this nominal weight must be observed
-GDPVAL_ELO_LOW = 500.0
-GDPVAL_ELO_SPAN = 2000.0
 BUG_HUNT_BUGS = 105.0
 # O170 (2026-11-03, on reviewer 94, amending O163): the Bug Hunt leaf is planted plus genuine unplanted bugs fixed as a
 # percentage of the live board's largest planted count plus its largest unplanted count, both taken over every run on the
@@ -48,34 +46,40 @@ class Leaf:
     source: str  # "aa" (AA-run) or "independent"
 
 
-# The seven leaves outside software engineering, shared by every ranking.
+# The six leaves outside software engineering (since O220), shared by every ranking.
 COMMON_LEAVES = (
-    Leaf("gdpval", "GDPval-AA v2.1", "professional", 5.0, "aa"),
-    # O210 (2026-11-26): AA's GDP.pdf all-pass score joins GDPval-AA, which keeps half of its former 10 points (O213: both leaves stay, strictly).
-    Leaf("gdpPdf", "GDP.pdf (AA)", "professional", 5.0, "aa"),
-    Leaf("automationBench", "AutomationBench-AA", "professional", 10.0, "aa"),
+    # O220 (2026-12-01): GDPval-AA (5) and AA-LCR (5) are excluded for now (AA stopped publishing both for the newest
+    # models, which O213/O214 had left listed but unranked). Each domain keeps its share: GDPval-AA's 5 points are split
+    # over the professional leaves in proportion (GDP.pdf 5 -> 20/3, AutomationBench-AA 10 -> 40/3), and AA-LCR's 5
+    # equally over the three knowledge leaves (5/3 -> 10/3 each). Their AA values stay in the raw data, unscored.
+    Leaf("gdpPdf", "GDP.pdf (AA)", "professional", 20.0 / 3.0, "aa"),
+    Leaf("automationBench", "AutomationBench-AA", "professional", 40.0 / 3.0, "aa"),
     # LiveBench instruction following is retired (owner decision O26): Omniscience takes the group's 10%.
     Leaf("omniscience", "AA-Omniscience v1.1", "reliability", 10.0, "aa"),
-    Leaf("lcr", "AA-LCR v1.1", "knowledge", 5.0, "aa"),
     # O136 (2026-10-30): AA Intelligence Index v5 replaced HLE, SciCode and CritPt; each slot takes its successor (SciCode's
-    # goes to Terminal-Bench-Science) at the same weight. GDPval-AA and AA-LCR stay: AA still publishes them standalone.
-    Leaf("hle", "HLE-Diamond", "knowledge", 5.0 / 3.0, "aa"),
-    Leaf("tbScience", "Terminal-Bench-Science 0.1", "knowledge", 5.0 / 3.0, "aa"),
-    Leaf("critpt", "CritPt v2 (hard subset)", "knowledge", 5.0 / 3.0, "aa"),
+    # goes to Terminal-Bench-Science). O220: AA-LCR's 5 points are split equally over the three.
+    Leaf("hle", "HLE-Diamond", "knowledge", 10.0 / 3.0, "aa"),
+    Leaf("tbScience", "Terminal-Bench-Science 0.1", "knowledge", 10.0 / 3.0, "aa"),
+    Leaf("critpt", "CritPt v2 (hard subset)", "knowledge", 10.0 / 3.0, "aa"),
 )
 # Owner decisions O53-O55 (2026-10-23): ValueRank publishes two rankings, each over the configurations with its complete
 # leaf set (O36, O52). The max-effort ranking adds LiveBench 2.0 Overall (O61, 2026-10-23; O67, 2026-10-25: LiveBench's
-# weighted Overall of its seven categories from the 2026-10-23 release, all needed in the SDLC, weighted no lower than any single AA leaf, tying FrontierCode) and two Vals boards, run at each vendor's top effort;
+# weighted Overall of its seven categories from the 2026-10-23 release, all needed in the SDLC, weighted no lower than any single AA leaf, tying FrontierCode) and two Vals boards, run at each vendor's top effort (both
+# since dropped: Code Migration by O221, Vibe Code Bench by O225);
 # the AI Coding Daily ranking adds AI Coding Daily (its bug-finding column excluded: it overlaps Bug Hunt). O49 dropped
 # DeepSWE; software engineering stays 60% of quality in both. O136: FrontierCode is version 2.0, the v5 Index's.
 TRACKS = {
+    # O221 (2026-12-02): Vals Code Migration v1.1 (6) leaves the max-effort ranking (Vals has not run GPT-6.2, GPT-6.1 Terra,
+    # Gemini 4 Neon or Gemini 4 Carbon on it); software engineering keeps its 60%, the other leaves sharing the 6 in proportion
+    # (x 60/54), so LiveBench still ties FrontierCode (O61).
+    # O225 (2026-12-04): Vals Vibe Code Bench v1.1 (50/9) leaves the max-effort ranking too (owner: "drop Vibe Code Bench
+    # altogether"); software engineering keeps its 60%, the other leaves sharing it in proportion again (x 54/49), so
+    # LiveBench still ties FrontierCode (O61).
     "max": (
-        Leaf("frontierCode", "FrontierCode 2.0", "swe", 15.0, "aa"),
-        Leaf("terminalBench", "Terminal-Bench 4.1 (AA run)", "swe", 11.0, "aa"),
-        Leaf("bugHunt", "Bug Hunt Bench", "swe", 8.0, "independent"),
-        Leaf("vibeCode", "Vibe Code Bench v1.1 (Vals)", "swe", 5.0, "independent"),
-        Leaf("codeMigration", "Code Migration v1.1 (Vals)", "swe", 6.0, "independent"),
-        Leaf("livebench2Overall", "LiveBench 2.0 Overall", "swe", 15.0, "independent"),
+        Leaf("frontierCode", "FrontierCode 2.0", "swe", 900.0 / 49.0, "aa"),
+        Leaf("terminalBench", "Terminal-Bench 4.1 (AA run)", "swe", 660.0 / 49.0, "aa"),
+        Leaf("bugHunt", "Bug Hunt Bench", "swe", 480.0 / 49.0, "independent"),
+        Leaf("livebench2Overall", "LiveBench 2.0 Overall", "swe", 900.0 / 49.0, "independent"),
         *COMMON_LEAVES,
     ),
     "aicd": (
@@ -117,6 +121,10 @@ DIAGNOSTIC_TRACKS = frozenset({"common"})  # O121: no labels, no release hold
 LEADING_TRACKS = tuple(track for track in TRACKS if track not in DIAGNOSTIC_TRACKS)
 # Every leaf of every ranking, for labels and domains.
 ALL_LEAVES = {leaf.key: leaf for track in TRACKS.values() for leaf in track}
+# O220: leaves no ranking scores any more, labelled where earlier evidence about them is still published (the leaf-search log).
+RETIRED_LEAF_LABELS = {"gdpval": "GDPval-AA v2.1 (excluded, O220)", "lcr": "AA-LCR v1.1 (excluded, O220)",
+                       "codeMigration": "Code Migration v1.1 (Vals) (excluded, O221)",
+                       "vibeCode": "Vibe Code Bench v1.1 (Vals) (excluded, O225)"}
 
 # The active ranking's leaves; every scoring function reads these, and ``active_track`` switches them.
 TRACK = DEFAULT_TRACK
@@ -168,24 +176,6 @@ def fraction_z(value: float, half_width: float = 0.0) -> Observation:
     """A 0-1 fraction on anchors 0 and 100%."""
 
     return Observation(clip(100.0 * value), 100.0 * half_width)
-
-
-def gdpval_z(elo: float, half_width_elo: float = 0.0) -> Observation:
-    """AA's integration transform for GDPval-AA: (Elo - 500) / 2000, clipped to 0-100%."""
-
-    return Observation(clip(100.0 * (elo - GDPVAL_ELO_LOW) / GDPVAL_ELO_SPAN), 100.0 * half_width_elo / GDPVAL_ELO_SPAN)
-
-
-# E181: the specification-layer alternative for GDPval-AA, the win probability against AA's pinned scale anchor
-# (DeepSeek V4.1 Flash (max) at 1600) on the conventional Elo scale (AA does not state its scale factor).
-GDPVAL_ANCHOR_ELO = 1600.0
-ELO_SCALE = 400.0
-
-
-def gdpval_logistic_z(elo: float) -> float:
-    """z = 100 / (1 + 10^((E_A - E) / 400)): the logistic win probability against AA's anchor, in percent."""
-
-    return 100.0 / (1.0 + 10.0 ** ((GDPVAL_ANCHOR_ELO - elo) / ELO_SCALE))
 
 
 def aicd_z(points: float) -> Observation:
@@ -303,16 +293,12 @@ LEAF_DOMAINS = {
     "bugHunt": ("bugs fixed, planted plus unplanted (O163, O170)", 0.0, math.inf),
     "frontierCode": ("fraction", 0.0, 1.0),
     "terminalBench": ("percent", 0.0, 100.0),
-    "gdpval": ("Elo", -math.inf, math.inf),
     "gdpPdf": ("fraction", 0.0, 1.0),
     "automationBench": ("fraction", 0.0, 1.0),
     "omniscience": ("AA Omniscience Index", -100.0, 100.0),
-    "lcr": ("fraction", 0.0, 1.0),
     "hle": ("fraction", 0.0, 1.0),
     "tbScience": ("fraction", 0.0, 1.0),
     "critpt": ("fraction", 0.0, 1.0),
-    "vibeCode": ("percent", 0.0, 100.0),
-    "codeMigration": ("percent", 0.0, 100.0),
     "livebench2Overall": ("percent", 0.0, 100.0),
     "aiCodingDaily": ("points of 80", 0.0, AICD_POINTS),
 }
@@ -323,8 +309,6 @@ def unclipped_z(key: str, raw) -> float:
 
     if key == "omniscience":
         return (raw + 100.0) / 2.0
-    if key == "gdpval":
-        return 100.0 * (raw - GDPVAL_ELO_LOW) / GDPVAL_ELO_SPAN
     if key == "bugHunt":
         return 100.0 * raw / BUG_HUNT_SCALE["scale"]
     if key == "aiCodingDaily":

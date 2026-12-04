@@ -47,7 +47,7 @@ from valuerank.clock import utcnow
 from valuerank.paths import DATA, ROOT
 from valuerank.plan_costs import COST_WEIGHT_PCT
 
-METHODOLOGY_VERSION = "3.2.0"
+METHODOLOGY_VERSION = "3.8.0"
 BASKET_VERSION = "SDLC basket v1"
 BETA = COST_WEIGHT_PCT / 100.0
 BASES = ("api", "plan")
@@ -59,7 +59,6 @@ FRACTION_LEAVES = {
     "frontierCode": "frontierCode20",
     "gdpPdf": "gdpPdfAllPass",
     "automationBench": "automationBenchPartialScore",
-    "lcr": "lcr",
     "hle": "hleDiamond",
     "tbScience": "terminalBenchScience",
     "critpt": "critptAgenticHard",
@@ -73,10 +72,9 @@ SCENARIO_RUNS = (("S0", False), ("S1", False), ("S2", False), ("S1", True), ("S1
 SAMPLING_STREAM = "S1T"  # O39: benchmark sampling noise, independent-task approximation (never a label)
 # O39: each leaf's sampling unit, the published task count of the run the leaf reads (AA's evaluation pages and
 # methodology; FrontierCode 1.1 Main's 100 tasks; Bug Hunt's 105 planted bugs).
-LCR_TASKS = 100  # AA-LCR v1.1's documents; v5 runs it outside the Index, so it is no longer a basket component (O137)
 SAMPLING_TASKS = {
     "frontierCode": basket.INDEX_SDLC_TASKS["frontiercode-2-0"], "terminalBench": basket.INDEX_SDLC_TASKS["terminalbench-4-1"], "gdpPdf": basket.INDEX_SDLC_TASKS["gdp-pdf"],
-    "bugHunt": 105, "automationBench": basket.INDEX_SDLC_TASKS["automationbench-aa"], "lcr": LCR_TASKS,
+    "bugHunt": 105, "automationBench": basket.INDEX_SDLC_TASKS["automationbench-aa"],
     "tbScience": basket.INDEX_SDLC_TASKS["terminal-bench-science"], "hle": basket.INDEX_RESIDUAL_TASKS["hle-diamond"],
     "critpt": basket.INDEX_RESIDUAL_TASKS["critpt-v2-hard"], "omniscience": basket.INDEX_RESIDUAL_TASKS["omniscience"],
     # O53-O55: AI Coding Daily's seven graded projects (judged points read as a binomial share, an assumption). Vals
@@ -87,16 +85,9 @@ SAMPLING_TASKS = {
 # mean of seven category variance bounds p(1 - p)/n (exact for binary outcomes, an upper bound for fractional part scores). Counts are LiveBench's published task counts; Reasoning and Data Analysis publish only their parts (4
 # and 3), each holding several short questions, so reading them as 4 and 3 trials overstates their noise (the wide reading).
 LIVEBENCH_CATEGORY_TASKS = {"long_agentic": 18, "reasoning": 4, "coding": 29, "browser": 25, "data_analysis": 3, "research": 22, "design": 25}
-# O39: GDPval-AA is a fitted Elo with no task-level outcome; AA's model page displays each configuration's rating interval
-# without its level, so the stream reads the row's own interval as a 95% normal interval (I60 M2): an assumption,
-# labelled. A row without a captured interval takes the -26/+26 width AA displayed for Claude Opus 5.5 on 2026-10-20.
-GDPVAL_RATING_SD = 26.0 / 1.96
-GDPVAL_SOURCE = "AA GDPval-AA v2.1 Elo as displayed on AA's model page at the capture (E90, O70)"
 SAMPLING_ASSUMPTIONS = (
     "tasks are independent and each leaf's score is a mean over its published task count (a binomial leaf drawn from its Jeffreys posterior Beta(k + 1/2, n - k + 1/2), O142; plug-in SDs with the proportion (k + 1/2) / (n + 1), I28); attempts averaged within a task and tasks shared across models are ignored, so the noise is approximate",
-    "GDPval-AA: each row's rating interval as AA's model page displays it, read as a 95% normal interval (AA states no level), SD = half-width / 1.96",
     f"AA-Omniscience: each of {SAMPLING_TASKS['omniscience']:,} questions scores +1, 0 or -1, with the shares from AA's accuracy and hallucination rate",
-    "Vals boards (Vibe Code Bench v1.1, Code Migration v1.1): Vals' published standard error per record, read as the leaf's SD",
     "AI Coding Daily: judged points over its seven graded projects read as a binomial share of 80 points (an assumption; the board publishes no error)",
 )
 MEASUREMENT_STREAM = "S1M"  # E162/E165: S1 plus conventional range sensitivity inside published 95% intervals (Terminal-Bench today)
@@ -228,11 +219,6 @@ def leaf_evidence(model_id: str, effort: str | None, page: dict, tb4_rows: list[
             {"source": "tbench.ai Terminal-Bench 4.1 leaderboard", "configuration": tb4["model"], "agent": tb4.get("agent"),
              "ci95HalfWidthPct": tb4.get("uncertaintyPct")},
             "tb4", f"rows[model={tb4['model']}, agent={tb4.get('agent')}].resolutionRatePct")
-    if page.get("gdpval") is not None:
-        # E90, O70: the Elo AA's model page displays at the capture (AA refits it as models join; the Index total does not
-        # move with it), with the page's displayed rating interval beside it (I60 M2; its level is not stated).
-        add("gdpval", page["gdpval"], q.gdpval_z(page["gdpval"]),
-            {"source": GDPVAL_SOURCE, "ratingInterval": page.get("gdpvalInterval"), "intervalLevel": "not stated by AA"}, "snapshot", f"{page_path}.gdpval")
     for key, field in FRACTION_LEAVES.items():
         if page.get(field) is not None:
             add(key, page[field], q.fraction_z(page[field]), {"source": f"AA field {field}"}, "snapshot", f"{page_path}.{field}")
@@ -419,13 +405,6 @@ METERING_BASES = ("provider-reported", "canonical-tokenizer fallback", "not publ
 # E174/E175: source facts the registry pins (each source's own displayed dates and documented interval levels).
 SOURCE_INTERVALS = [
     {"leaf": "terminalBench", "status": "captured", "level": "95% (tbench.ai: \"The whiskers span the 95% confidence interval\")", "stream": "S1M"},
-    {
-        "leaf": "gdpval", "status": "captured, level unstated",
-        "field": "model.gdpvalInterval {lower, upper} on every AA model page (captured since the 2026-10-23 re-capture, O47)",
-        "method": "Crowd-BT maximum likelihood with sandwich-estimator confidence intervals (AA methodology, GDPval-AA v2.1)",
-        "level": "not stated by the source (the 95% level on AA's methodology page belongs to AA-Briefcase)",
-        "stream": "S1T: each row's half-width / 1.96 as its SD (read as a 95% interval, an analyst convention); published beside the leaf in each row's provenance (ratingInterval)",
-    },
 ]
 SOURCE_DATES = {"LiveBench 2.0": {"release": "2026-10-14", "lastUpdated": "2026-10-18", "observedOn": "2026-10-20", "role": "retired quality source (O26)"}}
 
@@ -647,7 +626,8 @@ def source_clocks(documents: dict) -> list[dict]:
     tracks = documents.get("sweTracks") or {}
     clocks = [{"source": f"{source['publisher']}: {source['benchmark']}", "artifact": "data/swe_tracks.json",
                "capturedAt": source.get("capturedAt") or tracks.get("capturedAt"), "sourceUpdated": source.get("updated")}
-              for source in (tracks.get("sources") or {}).values()]
+              # O225: a board whose every leaf has left the rankings (Vals: O221, O225) is evidence, not a quality source.
+              for key, source in (tracks.get("sources") or {}).items() if key in q.ALL_LEAVES]
     scoreboard = documents.get("bugHuntScoreboard") or {}
     if scoreboard:
         clocks.append({"source": "Bug Hunt Bench scoreboard", "artifact": "data/bug_hunt_scoreboard.json", "capturedAt": scoreboard.get("capturedAt"),
@@ -672,6 +652,27 @@ def source_clocks(documents: dict) -> list[dict]:
 
 
 O71_STAGES = ("plain web search", "Claude's Deep Research", "Silver Bullet's Deep Research")
+# O222 (2026-12-02): HyperResearch is the fourth stage; a search from O222_FROM on must run all four, an earlier one three.
+O222_STAGES = O71_STAGES + ("HyperResearch",)
+O222_FROM = "2026-12-02"
+
+
+def required_stages(searched_on: str) -> tuple:
+    """The O71 stages a search of that date must record (O71, O222)."""
+
+    return O222_STAGES if searched_on >= O222_FROM else O71_STAGES
+
+
+def staged(entry: dict) -> bool:
+    """A search log entry that ran every stage its date requires (O71, O75, O222)."""
+
+    return tuple(_stage_names(entry)) == required_stages(entry.get("searchedOn") or "")
+
+
+def all_provider(entry: dict) -> bool:
+    """An all-provider search: neither a single provider's nor a search of named cells (O222's targeted searches)."""
+
+    return not entry.get("singleProvider") and not entry.get("targetedCells")
 # I62 L6: the providers an O71 search must cover are derived from the cohort's developers (named as the plans' sellers).
 PLAN_PROVIDER = {"Google DeepMind": "Google", "Moonshot AI": "Kimi"}
 O71_FROM = "2026-10-25"
@@ -687,14 +688,14 @@ def check_o71_search(policy: dict, providers: set[str] = frozenset()) -> None:
     """O71, O75, I61 L3: from O71 on, the all-provider search that sets the cutoff ran all three stages over every cohort
     provider's plans, and records each stage."""
 
-    entries = [entry for entry in policy.get("searchLog") or [] if entry.get("searchedOn") and not entry.get("singleProvider")
+    entries = [entry for entry in policy.get("searchLog") or [] if entry.get("searchedOn") and all_provider(entry)
                and not entry.get("freshnessCheck")]
     latest = max(entries, key=lambda entry: entry["searchedOn"], default=None)
     if latest is None or latest["searchedOn"] < O71_FROM:
         return
     stages = tuple(stage.get("stage") for stage in latest.get("stages") or [])
-    if stages != O71_STAGES or not all(stage.get("record") and stage.get("outcome") for stage in latest["stages"]):
-        raise ValueError(f"the all-provider search of {latest['searchedOn']} does not record the three O71 stages in order (O71, O75)")
+    if stages != required_stages(latest["searchedOn"]) or not all(stage.get("record") and stage.get("outcome") for stage in latest["stages"]):
+        raise ValueError(f"the all-provider search of {latest['searchedOn']} does not record the O71 stages in order (O71, O75, O222)")
     missing = sorted(set(providers) - set(latest.get("providers") or []))
     if missing:
         raise ValueError(f"the all-provider search of {latest['searchedOn']} omits {', '.join(missing)} (O71)")
@@ -708,8 +709,8 @@ def check_freshness(policy: dict, release_day: date) -> dict | None:
     """O167: the monthly three-stage clock and the release-time freshness checks. Returns the clocks for publication."""
 
     log = [entry for entry in policy.get("searchLog") or [] if entry.get("searchedOn")]
-    staged = [entry for entry in log if tuple(_stage_names(entry)) == O71_STAGES]
-    three_stage = max((entry["searchedOn"] for entry in staged if not entry.get("singleProvider")), default=None)
+    staged_entries = [entry for entry in log if staged(entry)]
+    three_stage = max((entry["searchedOn"] for entry in staged_entries if all_provider(entry)), default=None)
     if three_stage is None or three_stage < O71_FROM:
         return None
     if (release_day - date.fromisoformat(three_stage)).days > RESEARCH_MAX_AGE_DAYS:
@@ -717,7 +718,7 @@ def check_freshness(policy: dict, release_day: date) -> dict | None:
     checks = [entry for entry in log if entry.get("freshnessCheck")]
     for check in checks:
         for provider in sorted({change["provider"] for change in check.get("changesFound") or []}):
-            if not any(entry["searchedOn"] >= check["searchedOn"] and provider in (entry.get("providers") or []) for entry in staged):
+            if not any(entry["searchedOn"] >= check["searchedOn"] and provider in (entry.get("providers") or []) for entry in staged_entries):
                 raise ValueError(f"the freshness check of {check['searchedOn']} found a {provider} change with no three-stage search after it (O167)")
     return {"threeStage": three_stage, "freshnessCheck": max((entry["searchedOn"] for entry in checks), default=None)}
 
@@ -736,8 +737,7 @@ def o71_coverage(policy: dict, configurations: list[dict], listed_plans) -> dict
     pool, O87). Returns {"cells": n, "uncovered": [(model, plan)]} over every cohort model's sellers' current plans."""
 
     plans = [plan for plan in listed_plans if "(" not in plan]
-    entries = [entry for entry in policy.get("searchLog") or [] if (entry.get("searchedOn") or "") >= O71_FROM
-               and tuple(stage.get("stage") for stage in entry.get("stages") or []) == O71_STAGES]
+    entries = [entry for entry in policy.get("searchLog") or [] if (entry.get("searchedOn") or "") >= O71_FROM and staged(entry)]
     cells, uncovered = 0, []
     for model, provider in sorted({(configuration_family(item), PLAN_PROVIDER.get(item["developer"], item["developer"]))
                                    for item in configurations if item.get("developer")}):
@@ -754,8 +754,7 @@ def cell_search_dates(policy: dict, listed_plans) -> dict:
     and the plan's seller (and the plan, when the entry lists plans). A cell's report window ends there."""
 
     plans = [plan for plan in listed_plans if "(" not in plan]
-    entries = [entry for entry in policy.get("searchLog") or [] if (entry.get("searchedOn") or "") >= O71_FROM
-               and tuple(stage.get("stage") for stage in entry.get("stages") or []) == O71_STAGES]
+    entries = [entry for entry in policy.get("searchLog") or [] if (entry.get("searchedOn") or "") >= O71_FROM and staged(entry)]
     dates = {}
     for entry in entries:
         for model in entry.get("models") or []:
@@ -771,6 +770,33 @@ def check_o71_coverage(policy: dict, configurations: list[dict], listed_plans) -
         cells = "; ".join(f"{model} on {plan}" for model, plan in coverage["uncovered"])
         raise ValueError(f"no three-stage O71 search names these cohort model and plan cells (O71, O75): {cells}")
     return coverage
+
+
+def check_o222_unrouted(policy: dict, configurations: list[dict], routes: list[dict], listed_plans) -> list[tuple]:
+    """O222 (2026-12-02), as amended by O224: a cohort configuration with no route record is not ranked on the Plan basis,
+    and from O222_FROM on every such model's cell on each of its seller's listed plans must be named by a four-stage
+    search. Returns the cells."""
+
+    if not any((entry.get("searchedOn") or "") >= O222_FROM for entry in policy.get("searchLog") or []):
+        return []
+    routed = [model for route in routes for model in route.get("modelIds") or []]
+    plans = [plan for plan in listed_plans if "(" not in plan]
+    entries = [entry for entry in policy.get("searchLog") or [] if (entry.get("searchedOn") or "") >= O222_FROM and staged(entry)]
+    cells, uncovered = [], []
+    for item in configurations:
+        if not item.get("developer") or any(item["id"] == model or item["id"].startswith(model + "-") for model in routed):
+            continue
+        model, provider = configuration_family(item), PLAN_PROVIDER.get(item["developer"], item["developer"])
+        for plan in (plan for plan in plans if plan_seller(plan) == provider):
+            if (model, plan) in cells:
+                continue
+            cells.append((model, plan))
+            if not any(model in (entry.get("models") or []) and provider in (entry.get("providers") or [])
+                       and plan in (entry.get("plans") or plans) for entry in entries):
+                uncovered.append((model, plan))
+    if uncovered:
+        raise ValueError("these cells of configurations left out of the Plan ranking for lack of a route have no four-stage search (O222, O224): " + "; ".join(f"{model} on {plan}" for model, plan in uncovered))
+    return cells
 
 
 def check_rereads(documents: dict) -> None:
@@ -969,8 +995,8 @@ def assemble(configurations: list[dict], documents: dict, *, release_day: date, 
     policy = documents["planRoutes"].get("evidencePolicy") or {}
     searched = policy.get("searchCutoff")
     # I51 L6, I52 L1: the search cutoff is the date of the latest all-provider search in the log, never a free-standing date.
-    all_provider = [entry["searchedOn"] for entry in policy.get("searchLog") or [] if not entry.get("singleProvider")]
-    if searched and searched != max(all_provider, default=None):
+    all_provider_dates = [entry["searchedOn"] for entry in policy.get("searchLog") or [] if all_provider(entry)]
+    if searched and searched != max(all_provider_dates, default=None):
         raise ValueError(f"the search cutoff {searched} is not the date of the latest all-provider search in the search log (E218)")
     # I77 L5: the registry's "as of" date is the evidence search cutoff it was last brought up to, never a stale stamp.
     if searched and documents["planRoutes"].get("asOf") and documents["planRoutes"]["asOf"] != searched:
@@ -980,6 +1006,7 @@ def assemble(configurations: list[dict], documents: dict, *, release_day: date, 
     research_coverage = None
     if any((entry.get("searchedOn") or "") >= O71_FROM for entry in policy.get("searchLog") or []):
         research_coverage = check_o71_coverage(policy, configurations, (documents.get("planReports") or {}).get("listedPlans") or {})
+    check_o222_unrouted(policy, configurations, documents["planRoutes"]["routes"], (documents.get("planReports") or {}).get("listedPlans") or {})
     # O81: the build decides every O71 cell's admission from the report table, and refuses an unsupported report route.
     # O87: cells are keyed by the model (the configuration's AA family), so reports at any effort pool.
     families = {item["id"]: configuration_family(item) for item in configurations}
@@ -1142,7 +1169,6 @@ def assemble(configurations: list[dict], documents: dict, *, release_day: date, 
         "planRoutes": documents["planRoutes"]["routes"],
         "changeRecords": change_records,
         "costMix": documents["planRoutes"].get("costMix"),
-        "gdpvalPrevious": documents.get("aaPreviousCapture"),
         "codingAgents": documents.get("codingAgents"),
         "pages": documents["snapshot"]["pages"],
     }
@@ -1184,9 +1210,8 @@ def workload_catalog(assembled: dict) -> dict:
 PLAN_ROW_RULE = ("O219 (amending O48): the Plan basis ranks each configuration once, on its most favorable plan: of the plans on which "
                  "it has an eligible (non-diagnostic) route, each plan's route chosen by the official comparator among that plan's "
                  "candidates (E85, E88), the plan whose route gives the lowest Plan cost (a tie keeps the comparator's choice, then the "
-                 "plan name); its other plans are disclosed as alternatives, never ranked; a configuration with no eligible route keeps "
-                 "one API-cost fallback row (O13)")
-API_FALLBACK_PLAN = "api"
+                 "plan name); its other plans are disclosed as alternatives, never ranked; a configuration with no eligible route has "
+                 "no Plan row and is listed as not ranked on the Plan basis (O224, amending O13 and O219)")
 
 
 def plan_slug(plan: str) -> str:
@@ -1202,9 +1227,11 @@ def plan_variants(assembled: dict) -> dict:
     for row in assembled["rows"]:
         selection = row["routeSelection"]
         plan = selection.get("plan")
+        if selection["selected"] is None:
+            continue  # O224: no eligible route, no Plan row (never an API-cost fallback)
         rows.append({
             **row,
-            "id": f"{row['id']}@{plan_slug(plan) if plan else API_FALLBACK_PLAN}",
+            "id": f"{row['id']}@{plan_slug(plan)}",
             "configurationId": row["id"],
             "planName": plan,
             "plan": plan_routes.plan_cost(row["cost"]["costUsd"], selection["selected"]),
@@ -1215,7 +1242,7 @@ def plan_variants(assembled: dict) -> dict:
 
 def basis_cost_on(row: dict, workload_components: list[str], basis: str) -> float | None:
     """E152: a row's cost on a workload, typed by basis: the API sum A, or P = A / m with the row's selected
-    displayed multiple m (an API-fallback row's Plan cost is A, as on the primary workload)."""
+    displayed multiple m (a configuration without a selected route has no Plan cost, O224)."""
 
     return restricted_cost(row["components"], workload_components) if basis == "api" else _plan_cost_on(row, workload_components)
 
@@ -1225,7 +1252,7 @@ def _plan_cost_on(row: dict, workload_components: list[str]) -> float | None:
     if cost is None:
         return None
     selected = row["routeSelection"]["selected"]
-    return cost if selected is None else cost / plan_routes.comparison_multiple(selected["route"])
+    return None if selected is None else cost / plan_routes.comparison_multiple(selected["route"])
 
 
 # --------------------------------------------------------------------------
@@ -1627,9 +1654,9 @@ def bar_levels(assembled: dict) -> tuple[list[str], list[dict]]:
 # E160: the registered rule that selects each workload's anchor references (separate from workload admission).
 ANCHOR_POLICY = {
     "policyId": "complete-evidence-panel",
-    "version": 5,  # a5: re-frozen for O219 (the Plan anchors over one row per configuration, on its most favorable plan); a4: O170's 0-100 Bug Hunt scale
+    "version": 11,  # a11: re-frozen for O225 (Vibe Code Bench leaves the max-effort ranking, whose leaf weights and ranked population change); a10: re-frozen for O223 (the 2026-12-03 re-capture: the cohort moves to the new cutoff and O145 drops the 14 retained configurations, so every ranked population changes); a9: re-frozen for O224 (no API-cost fallback: a configuration without an eligible Plan route has no Plan row; the Plan rule text changes, its reference population does not); a8: re-frozen for O222 (GPT-6.2 Sol and Astra gain their O45 ChatGPT routes, so their Plan rows leave the API-cost fallback); a7: re-frozen for O221 (Code Migration leaves the max-effort ranking, whose ranked population grows); a6: re-frozen for O220 (GDPval-AA and AA-LCR leave every ranking, so the ranked populations grow); a5: re-frozen for O219 (the Plan anchors over one row per configuration, on its most favorable plan); a4: O170's 0-100 Bug Hunt scale
     "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
-    "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions and API-cost fallbacks are scored on these anchors and flagged, and are outside the Plan clip gate",
+    "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions are scored on these anchors and flagged, and are outside the Plan clip gate; a configuration without an eligible route has no Plan row (O224)",
     "minimumReferences": 2,
     "belowMinimum": "anchors unavailable: configurations on that workload get no cost score (the main workload must meet the minimum)",
     "lifetime": "reference IDs and costs are frozen; a population or rule change is a new anchor version with an old/new bridge, and evidence lost after freezing never rebuilds an anchor",
@@ -1639,9 +1666,9 @@ MIN_ANCHOR_REFERENCES = 2
 
 def plan_measured(row: dict) -> bool:
     """O157: a plan row whose displayed Plan cost is measured (a controlled measurement or concordant reports), not an
-    owner assumption or an API-cost fallback."""
+    owner assumption; a configuration without an eligible route has no Plan row (O224)."""
 
-    return not row["plan"]["fallback"] and row["plan"]["grade"] in {"controlled", "reports"}
+    return not row["plan"].get("notRanked") and row["plan"].get("grade") in {"controlled", "reports"}
 
 
 def anchor_eligibility(assembled: dict, components: list[str]) -> list[dict]:
@@ -2423,13 +2450,13 @@ def route_alternatives(row: dict, anchors: dict | None) -> dict:
             "comparisonWithSelected": ALTERNATIVE_IDENTIFIED if candidate["identification"] in plan_routes.IDENTIFIED else ALTERNATIVE_ARITHMETIC,
         })
     # E179: the comparator's pick with the selected pair removed shows what choosing the largest observed multiple gained.
-    fallback = plan_routes.route_selection([item for item in row["routeCandidates"] if item is not selected])["selected"] if selected else None
+    runner_up = plan_routes.route_selection([item for item in row["routeCandidates"] if item is not selected])["selected"] if selected else None
     by_route = {item["routeId"]: item for item in table}
     return {
         "pairs": table,
         "admissiblePairs": len(table),
         "unidentifiedPairs": sum(1 for item in table if item["identification"] not in plan_routes.IDENTIFIED),
-        "leaveSelectedOut": None if fallback is None else {key: by_route[fallback["route"]["id"]][key] for key in ("routeId", "displayedMultiple", "displayedPlanValue")},
+        "leaveSelectedOut": None if runner_up is None else {key: by_route[runner_up["route"]["id"]][key] for key in ("routeId", "displayedMultiple", "displayedPlanValue")},
     }
 
 
@@ -2668,6 +2695,7 @@ def required_missing_scores(assembled: dict, frozen: dict) -> dict:
 # is flagged (informational, never a hold), so a benchmark withdrawal cannot shrink a ranking without a rule noticing.
 COVERAGE_DROP_FLAG = "ranks a smaller share of its cohort than the previous release (O166; informational, no hold)"
 NO_PREVIOUS_COVERAGE = "first v3 release: no previous v3 release to compare"
+PREVIOUS_COVERAGE_FILE = "previous_ranking_coverage.json"
 
 
 def ranking_coverage(ranked: int, listed: int, previous: dict | None) -> dict:
@@ -2677,8 +2705,26 @@ def ranking_coverage(ranked: int, listed: int, previous: dict | None) -> dict:
     share = ranked / cohort if cohort else None
     before = (previous or {}).get("share")
     flag = COVERAGE_DROP_FLAG if before is not None and share is not None and share < before else None
-    return {"ranked": ranked, "cohort": cohort, "share": share, "previousShare": before, "flag": flag,
-            "status": NO_PREVIOUS_COVERAGE if before is None else "dropped" if flag else "held or rose"}
+    out = {"ranked": ranked, "cohort": cohort, "share": share, "previousShare": before, "flag": flag,
+           "status": NO_PREVIOUS_COVERAGE if before is None else "dropped" if flag else "held or rose"}
+    if before is not None:
+        out.update({"previousRanked": previous.get("ranked"), "previousCohort": previous.get("cohort"), "previousVersion": previous.get("version")})
+        if previous.get("cohort") not in (None, cohort):
+            out["status"] += f" (the cohort changed from {previous['cohort']} to {cohort} configurations, so the shares are of different cohorts)"
+    return out
+
+
+def coverage_text(coverage: dict) -> str:
+    """O166's release-manifest line: this release's share against the previous release's, and why they differ in kind."""
+
+    text = f"ranks {coverage['ranked']} of {coverage['cohort']} cohort configurations"
+    if coverage["previousShare"] is None:
+        return f"{text}; {NO_PREVIOUS_COVERAGE}"
+    text += (f" ({coverage['share']:.0%}) against {coverage['previousRanked']} of {coverage['previousCohort']} "
+             f"({coverage['previousShare']:.0%}) at {coverage['previousVersion']}")
+    if coverage.get("previousCohort") not in (None, coverage["cohort"]):
+        text += "; the cohort changed, so the shares are of different cohorts"
+    return f"{text}; {coverage['flag']}" if coverage["flag"] else text
 
 
 # E207: the frozen ladder's standing in the current population, so a bar most rows have outgrown is flagged, not silent.
@@ -2861,7 +2907,8 @@ def announced_change_sensitivity(plan_rows: list[dict], per_plan: dict, frozen: 
         route = selected["route"]
         measured = route.get("sourcePublicationDate") or route.get("validFrom") or ""
         for record in quantified:
-            if record["provider"] != route.get("provider") or (record.get("plans") and route.get("plan") not in record["plans"]) or not measured < record["date"]:
+            # E360: a record naming models applies only to those models' routes (plan_admission.applies).
+            if not plan_admission.applies(record, route) or not measured < record["date"]:
                 continue
             factor = float(record["announcedFactor"])
             anchors = _anchors_for(frozen, row["cost"]["workload"], "plan")
@@ -2997,7 +3044,7 @@ def score(assembled: dict, frozen: dict) -> dict:
         basis_rows, scores_of = (rows, per_row) if basis == "api" else (plan_rows, per_plan)
         clip = []
         for workload in frozen["workloads"]:
-            # O157: assumed and fallback plan rows are scored and flagged but outside the Plan clip-gate population.
+            # O157: assumed plan rows are scored and flagged but outside the Plan clip-gate population.
             members = [row for row in basis_rows if row["cost"]["workload"] == workload]
             costs = {row["id"]: _basis_cost(row, basis) for row in members if basis == "api" or plan_measured(row)}
             anchors = frozen["workloads"][workload]["anchors"][basis]
@@ -3068,10 +3115,9 @@ def score(assembled: dict, frozen: dict) -> dict:
               "the Coding Agent Index manifest (O64), the Terminal-Bench agent list (E225), cutoff-day row dates (O69), the three-stage all-provider plan search (O71, O75), "
               "the typed change records behind every route flag and partition split, which also produce each route's label and blocking dates within its launch- and schedule-bounded span (O99, O101, O105, O107, O110, O111), the register of AA notes covering every captured one, with the chart's inventory and duplicate-entry checks, the post-O103 capture notes, the basket-chart labels and chart-level notes' named rows (O100, O103, O106, O108) "
               "and the frontier path checks (E195, E204) hold; the build stops otherwise"),
-        _rule("score swing gate (E177)", "vacuous", "first v3 release: no previous v3 release to compare"),
+        _rule("score swing gate (E177)", "vacuous", "not evaluated: no cross-release replay bridge is built (E177)"),
         _rule("ranking coverage (O166)", "fired" if coverage["flag"] else "vacuous" if coverage["previousShare"] is None else "passed",
-              f"ranks {coverage['ranked']} of {coverage['cohort']} cohort configurations" + (f"; {coverage['flag']}" if coverage["flag"] else
-              f"; {NO_PREVIOUS_COVERAGE}" if coverage["previousShare"] is None else f", previous share {coverage['previousShare']:.0%}")),
+              coverage_text(coverage)),
         _rule("anchor migration (E184)", "fired" if assembled.get("deferred") else "vacuous",
               "deferred: " + ", ".join(item["component"] for item in assembled["deferred"]) if assembled.get("deferred") else "no main-workload migration deferred"),
         _rule("frozen admission (O169)", "fired" if assembled.get("frozenBelowThreshold") else "vacuous",
@@ -3165,8 +3211,6 @@ def score(assembled: dict, frozen: dict) -> dict:
             "gapFillBars": gap_fill_bars(assembled, frozen, frontiercode_cross_source(cohort_rows, assembled["cognition"])["meanOffset"]),
             "anchorStability": _anchor_stability(rows, frozen, main, per_row),
             "omniscienceAbstentionSensitivity": _abstention_sensitivity(rows, per_row),
-            "gdpvalLogisticSensitivity": _gdpval_logistic_sensitivity(rows, per_row),
-            "gdpvalMovement": gdpval_movement(assembled, rows),
             "qualitySourceShares": q.source_shares(),
             "qualityAgreement": agreement,
             "qualitySubstitutionAgreement": _substitution_agreement(rows, per_row),
@@ -3194,7 +3238,7 @@ MEASURED_VIEW_SPEC = {
     "admission": "measurement candidates of grade controlled (exact effort, or the same model at another effort, O90) or concordant reports (no owner assumption of any kind, no diagnostics)",
     "selection": "the official selector (E111, E88, E85, then the most favorable plan, O219) rerun among the admitted candidates",
     "anchors": "the official Plan anchor object of the row's workload",
-    "panel": "rows with an admitted measured candidate; others listed as 'no measured route' (no API fallback)",
+    "panel": "rows with an admitted measured candidate; others listed as 'no measured route' (O224: no API-cost row)",
 }
 
 
@@ -3239,12 +3283,13 @@ MEASURED_CALIBRATION_RULE = (
 
 
 def _plan_evidence(row: dict | None) -> str:
-    """How a row's displayed Plan cost is supported: measured route, an owner assumption (by kind) or API-cost fallback."""
+    """How a row's displayed Plan cost is supported: measured route or an owner assumption (by kind); a configuration
+    without an eligible route is not ranked on the Plan basis (O224)."""
 
     if row is None:
         return "not in the current table"
-    if row["plan"]["fallback"]:
-        return "API-cost fallback"
+    if row["plan"].get("notRanked"):
+        return "not ranked (no eligible Plan route)"
     if row["plan"]["grade"] == "assumption":
         return plan_routes.OWNER_ASSUMPTIONS[row["plan"].get("assumptionKind") or "transfer"][0]
     # I75 L3: an O88 route is a controlled measurement of the same model at another effort, named as such.
@@ -3268,7 +3313,7 @@ def _reversals(baseline: dict, branch: dict) -> list[list[str]]:
 def _measured_calibration(rows: list[dict], frozen: dict, entries: dict, plan_rows: list[dict] = ()) -> dict:
     """E164: the measured-only rows rescored on anchors built from measured evidence alone.
 
-    The official Plan anchors include owner assumptions of every kind and API-cost fallbacks (E160), so an
+    The official Plan anchors include owner assumptions of every kind (E160, O157), so an
     assumption can move measured-only ranks through the exchange rate even though no assumed route
     is in the view. Holding rows, routes, costs and quality fixed, this reports what calibration alone does.
     """
@@ -3395,56 +3440,6 @@ def _abstention_sensitivity(rows: list[dict], per_row: dict) -> dict:
     return {"rule": "z_pen = max(0, I)", "rankChanges": diagnostics.paired_rank_change(primary, penalised)}
 
 
-def gdpval_movement(assembled: dict, rows: list[dict]) -> dict | None:
-    """E90, O70, I60 M1: how far the displayed GDPval-AA Elo moved since the capture this one replaced, and whether the
-    page's Intelligence Index total moved with it (it does not when AA keeps a rating frozen at addition in the Index)."""
-
-    previous = assembled.get("gdpvalPrevious")
-    if not previous:
-        return None
-    before = {page["id"]: page for page in previous["pages"]}
-    common, moved, index_moved, frozen_index, deltas = 0, 0, 0, 0, {}
-    for page in assembled["pages"]:
-        old, model = before.get(page.get("id")), page["model"]
-        if old is None or old.get("gdpval") is None or model.get("gdpval") is None:
-            continue
-        common += 1
-        delta = model["gdpval"] - old["gdpval"]
-        index_changed = model.get("intelligenceIndex") != old.get("intelligenceIndex")
-        moved += delta != 0
-        index_moved += index_changed
-        frozen_index += delta != 0 and not index_changed
-        deltas[page["id"]] = delta
-    weight = q.LEAF_BY_KEY["gdpval"].weight / 100.0
-    # A row's z moves by delta / 20 (E90) and its value by (1 - beta) x the leaf weight x that.
-    ranked = [abs(deltas[row["id"]]) for row in rows if row["id"] in deltas]
-    largest = max(ranked, default=0.0)
-    return {"previousCapturedAt": previous["capturedAt"], "previousSha256": previous["sha256"], "commonPages": common,
-            "eloMoved": moved, "indexMoved": index_moved, "eloMovedIndexUnchanged": frozen_index,
-            "minDeltaElo": min(deltas.values(), default=0.0), "maxDeltaElo": max(deltas.values(), default=0.0),
-            "rankedLargestAbsDeltaElo": largest, "rankedLargestAbsDeltaZ": largest / 20.0,
-            "rankedLargestAbsDeltaValue": (1.0 - BETA) * weight * largest / 20.0}
-
-
-def _gdpval_logistic_sensitivity(rows: list[dict], per_row: dict) -> dict:
-    """E181: ranks per basis with the GDPval-AA leaf mapped by the logistic win probability against AA's anchor."""
-
-    result = {"rule": "z = 100 / (1 + 10^((1600 - E) / 400)) against AA's pinned anchor; every other input fixed"}
-    for basis in BASES:
-        primary, logistic = {}, {}
-        for row in rows:
-            value = per_row[row["id"]][basis]["value"]
-            if value is None:
-                continue
-            # O36: every scored row has the GDPval-AA leaf.
-            published = row["evidence"]["provenance"]["gdpval"]["evidence"]["publishedValue"]
-            observations = {**row["evidence"]["observations"], "gdpval": q.Observation(q.gdpval_logistic_z(published))}
-            primary[row["id"]] = value
-            logistic[row["id"]] = anchor_math.value_score(per_row[row["id"]][basis]["costScore"], q.summarize(observations).displayed, BETA)
-        result[basis] = {"rankChanges": diagnostics.paired_rank_change(primary, logistic)}
-    return result
-
-
 def _z_by_leaf(rows: list[dict]) -> dict:
     return {leaf.key: [row["evidence"]["observations"][leaf.key].z for row in rows if leaf.key in row["evidence"]["observations"]] for leaf in q.LEAVES}
 
@@ -3530,7 +3525,7 @@ def workday_status(selected: dict | None) -> dict:
 
 
 # E166: what the selected measurement's API-priced amount measures, so a displayed amount never reads as capacity it
-# does not establish. API-fallback rows publish no Plan amount.
+# does not establish. A configuration without an eligible route has no Plan row and no Plan amount (O224).
 AMOUNT_KINDS = {
     "transfer": "assumed API-equivalent consumption (owner-named transfer)",
     "identified": "identified target-workload capacity",
@@ -3763,7 +3758,7 @@ def _plan_row_json(row: dict, scores: dict, rank: int | None) -> dict:
         "id": row["id"], "configurationId": row["configurationId"], "name": row["name"], "plan": row["planName"],
         "representative": row["representative"], "routeId": selected["route"]["id"] if selected else None,
         "planLabel": selected["route"].get("planLabel") if selected else None, "grade": row["plan"].get("grade"),
-        "assumptionKind": row["plan"].get("assumptionKind"), "multiple": row["plan"].get("multiple"), "fallback": row["plan"].get("fallback"), "flags": row["plan"].get("flags", []),
+        "assumptionKind": row["plan"].get("assumptionKind"), "multiple": row["plan"].get("multiple"), "flags": row["plan"].get("flags", []),
         "selectionReason": row["routeSelection"]["reason"], "quality": row["summary"].displayed, **scores, "rank": rank,
     }
 
@@ -3776,7 +3771,6 @@ def _plan_row_json(row: dict, scores: dict, rank: int | None) -> dict:
 # E155: uncertainty outside every v1 stream, printed beside the scenario outputs.
 NOT_QUANTIFIED = (
     "benchmark repeatability beyond S1T's independent-task approximation (correlated tasks, harness and attempt effects): not quantified in v1 scenario shares",
-    "fitted-parameter uncertainty beyond S1T's assumed GDPval-AA rating interval: not quantified in v1 scenario shares",
 )
 
 # E147: the registered kernel-check object for v1 (multiples and price lists are fixed inputs, not drawn).
@@ -3791,26 +3785,17 @@ def _binomial_variance(score: float, tasks: int) -> float:
     return p * (1.0 - p) / tasks
 
 
-def gdpval_row_sd(source: dict) -> float:
-    """I60 M2: the row's displayed GDPval-AA interval read as a 95% normal interval, in Elo."""
-
-    interval = source.get("ratingInterval")
-    return (interval["upper"] - interval["lower"]) / 2.0 / 1.96 if interval else GDPVAL_RATING_SD
-
-
 # E354, E355 (reviewers 131, 134, 137): any non-negative dependence between LiveBench's seven categories raises its Overall SD
 # by at most sqrt(7) (Cauchy-Schwarz); the separability statement, bands and margin are restated at that factor.
 LIVEBENCH_DEPENDENCE_FACTOR = math.sqrt(7.0)
 
 
-def sampling_sd(key: str, observation: q.Observation, source: dict, gdpval_sd: float | None = None, tasks_of: dict | None = None,
+def sampling_sd(key: str, observation: q.Observation, source: dict, tasks_of: dict | None = None,
                 bug_hunt_rho: float = 0.0, livebench_factor: float = 1.0) -> float:
     """O39: the plug-in standard error of one leaf's z score under the independent-task approximation (binomial
     leaves with the Jeffreys-type proportion, I28)."""
 
     z = observation.z
-    if key == "gdpval":
-        return (gdpval_row_sd(source) if gdpval_sd is None else gdpval_sd) * 100.0 / 2000.0  # E90: z = (Elo - 500) / 20
     if source.get("stderr") is not None:
         return source["stderr"]  # Vals' published standard error, in percentage points (the leaf's z unit)
     if key == "bugHunt" and source.get("planted") is None:
@@ -3844,8 +3829,7 @@ def sampling_sd(key: str, observation: q.Observation, source: dict, gdpval_sd: f
 
 
 def binomial_leaf(key: str, source: dict) -> bool:
-    """O142: a leaf whose S1T noise is the plug-in binomial over its published task count (not GDPval-AA's rating
-    interval, AA-Omniscience's three-outcome index, LiveBench's category mixture or a Vals published standard error)."""
+    """O142: a leaf whose S1T noise is the plug-in binomial over its published task count (not AA-Omniscience's three-outcome index, LiveBench's category mixture or a Vals published standard error)."""
 
     return key in SAMPLING_TASKS and key not in ("omniscience", "bugHunt") and source.get("stderr") is None
 
@@ -3855,7 +3839,7 @@ def sampling_kernel(key: str, observation: q.Observation, source: dict) -> scena
     Beta(k + 1/2, n - k + 1/2) with k = n x z / 100, which stays inside 0-100 without clipping; every other leaf draws
     from a normal with its plug-in SD, clipped to the 0-100 score domain."""
 
-    derivation = scenarios.ANALYST_CONVENTION if key == "gdpval" else scenarios.PUBLISHED_PRECISION
+    derivation = scenarios.PUBLISHED_PRECISION
     if binomial_leaf(key, source):
         tasks = SAMPLING_TASKS[key]
         successes = min(1.0, max(0.0, observation.z / 100.0)) * tasks
@@ -3863,12 +3847,12 @@ def sampling_kernel(key: str, observation: q.Observation, source: dict) -> scena
     return scenarios.Kernel("normal", (observation.z, sampling_sd(key, observation, source), 0.0, observation.upper), None, scenarios.TASK_SAMPLING, derivation)
 
 
-def quality_sd(row: dict, gdpval_sd: float | None = None, tasks_of: dict | None = None, bug_hunt_rho: float = 0.0,
+def quality_sd(row: dict, tasks_of: dict | None = None, bug_hunt_rho: float = 0.0,
                livebench_factor: float = 1.0) -> float:
     """O39: a row's analytic quality SD from its leaves' task-sampling SDs (cost is not drawn)."""
 
     observations, provenance = row["evidence"]["observations"], row["evidence"]["provenance"]
-    return math.sqrt(sum((q.LEAF_BY_KEY[key].weight / 100.0 * sampling_sd(key, value, provenance.get(key) or {}, gdpval_sd, tasks_of, bug_hunt_rho, livebench_factor)) ** 2
+    return math.sqrt(sum((q.LEAF_BY_KEY[key].weight / 100.0 * sampling_sd(key, value, provenance.get(key) or {}, tasks_of, bug_hunt_rho, livebench_factor)) ** 2
                          for key, value in observations.items()))
 
 
@@ -3878,7 +3862,6 @@ def rank_separability(assembled: dict, per_row: dict, exchange: dict | None = No
     adjacent ranks are separable, per basis (a diagnostic beside the ranks; scores and labels unchanged)."""
 
     sd = {row["id"]: (1.0 - BETA) * quality_sd(row) for row in assembled["rows"]}
-    wide = {row["id"]: (1.0 - BETA) * quality_sd(row, GDPVAL_WIDE_SD) for row in assembled["rows"]}
     # E263: AI Coding Daily's noise reads its seven graded projects as n = 7 trials of the points share (wide); the narrow
     # reading, n = 80 (one trial per point), is a named sensitivity in the ranking that has the leaf.
     narrow = {row["id"]: (1.0 - BETA) * quality_sd(row, tasks_of={**SAMPLING_TASKS, "aiCodingDaily": AICD_NARROW_TASKS}) for row in assembled["rows"]}
@@ -3930,7 +3913,6 @@ def rank_separability(assembled: dict, per_row: dict, exchange: dict | None = No
             "crossWorkloadAdjacentPairs": len(across),
             # I26: a shared task set correlates two rows' errors, which narrows the true threshold; the grid shows how far.
             "byCorrelation": {f"{rho:.1f}": adjacent(sd, rho)[0] for rho in SEPARABILITY_CORRELATIONS},
-            "gdpvalWide": dict(zip(("separableAdjacentPairs", "medianSeparation"), adjacent(wide, 0.0))),
             **({"aicdNarrow": dict(zip(("separableAdjacentPairs", "medianSeparation"), adjacent(narrow, 0.0)))} if "aiCodingDaily" in q.LEAF_BY_KEY else {}),
             "bands": _bands_on_workload(ranked, off, sd, configuration_of),
         }
@@ -3997,7 +3979,6 @@ def clipped_tolerance(scores: dict, exchange: dict, median: float | None, doubli
 SEPARABILITY_CORRELATIONS = (0.0, 0.3, 0.6)
 BUG_HUNT_RHOS = (-1.0, 0.0, 1.0)  # E309: planted/unplanted correlation stress endpoints (not estimates)
 AICD_NARROW_TASKS = 80  # E263: one trial per point of 80, the narrow reading of AI Coding Daily's noise
-GDPVAL_WIDE_SD = 26.0  # I26, I60: AA's displayed +/-26 Elo for Claude Opus 5.5 read as one SD for every row, the wide reading of an interval whose level is unstated
 SEPARABILITY_BIAS = ("net direction not established: treating two rows' errors as independent overstates the threshold, because every row "
                      "is scored on the same tasks and attempts are averaged within a task; sources it omits (run-to-run and harness "
                      "variance, AA's single cost run and, on the Plan basis, owner-assumption error) work the other way")
@@ -4114,7 +4095,7 @@ def transfers_on(stratum: str) -> bool:
 
 
 def transfer_dependent(row: dict) -> bool:
-    """A row whose selected Plan route is an owner assumption of any kind (API-fallback rows carry no grade)."""
+    """A row whose selected Plan route is an owner assumption of any kind (a configuration without an eligible route has no grade and no Plan row, O224)."""
 
     return row["plan"].get("grade") == "assumption"
 
@@ -4586,7 +4567,14 @@ def build(configurations: list[dict], data: Path, *, release_day: date) -> dict:
 
     track = q.TRACK
     frozen = json.loads((data / track_file(FROZEN_FILE, track)).read_text())
-    assembled = assemble_for_release(configurations, load_documents(data), frozen, release_day=release_day)
+    documents = load_documents(data)
+    # O166 (review M4): the previous release's published coverage of this ranking, when the release records it.
+    previous = data / PREVIOUS_COVERAGE_FILE
+    if previous.exists():
+        record = json.loads(previous.read_text())
+        if record["tracks"].get(track):
+            documents["previousRankingCoverage"] = {**record["tracks"][track], "version": record["version"]}
+    assembled = assemble_for_release(configurations, documents, frozen, release_day=release_day)
     scored = score(assembled, frozen)
     scored["evidenceBundle"] = evidence_bundle(data)
     scored["track"] = track_summary(track)

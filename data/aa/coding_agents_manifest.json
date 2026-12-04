@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-11-26",
+  "reviewedOn": "2026-12-03",
   "capture": "data/aa/coding_agents_capture.json",
   "rule": "Owner decision O64 (2026-10-25): every Coding Agent Index row AA lists is registered here by AA's row id, either as the exact record of one cohort configuration or as not a cohort configuration with a reason. A captured row whose id is absent, whose label differs, or a registered row AA no longer lists stops the build until this manifest is reviewed; the label grammar of E267 is a cross-check, and any disagreement with it also stops the build.",
   "rows": {
@@ -66,8 +66,8 @@
     },
     "4d278d53a18fbdcb5138d11466ea0b1b": {
       "label": "Claude Code - Claude Sonnet 5.5 (Max, Default Fallback)",
-      "classification": "exact",
-      "configurationId": "claude-sonnet-5-5"
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
     },
     "a4291647f76dc1a9477ff2298d9ed924": {
       "label": "Claude Code - GLM-5.3-Flash (Max)",
@@ -76,8 +76,8 @@
     },
     "3a3258eaf545a337b6138a06e5e7f743": {
       "label": "Claude Code - GPT-6 Luna (Max)",
-      "classification": "exact",
-      "configurationId": "gpt-6-luna"
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
     },
     "6e872dc3aa0bc90635d8ae831e28f074": {
       "label": "Claude Code - Qwen3.8 Max",
@@ -96,13 +96,13 @@
     },
     "97f24b3f300fe06034101d053f3a894b": {
       "label": "Codex - GPT-6 Astra (Max)",
-      "classification": "exact",
-      "configurationId": "gpt-6-astra"
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
     },
     "44059b1749b7773326c3ee04acbfaba2": {
       "label": "Codex - GPT-6 Luna (Max)",
-      "classification": "exact",
-      "configurationId": "gpt-6-luna"
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
     },
     "5146f276cbceb4e9fdeb5834609f805b": {
       "label": "Codex - GPT-6.1 Sol (Max)",
@@ -111,8 +111,8 @@
     },
     "1fece3eef716cd9668b972cced54606c": {
       "label": "Codex - GPT-6.1 Terra (Max)",
-      "classification": "exact",
-      "configurationId": "gpt-6.1-terra"
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
     },
     "f60010d6306ed860deef16152e949af3": {
       "label": "Codex - GPT-6.2 Astra (High)",
@@ -176,8 +176,8 @@
     },
     "3f41f2dc009ca8115d3ac2793a0aa4c5": {
       "label": "DeepSeek Harness - GPT-6 Luna (Max)",
-      "classification": "exact",
-      "configurationId": "gpt-6-luna"
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
     },
     "ccbc84fee48d3dad8838002184be5448": {
       "label": "Devin CLI - GLM-5.3-Flash",
@@ -186,8 +186,8 @@
     },
     "8722627839efa6fb2bcdad00c61243aa": {
       "label": "Devin CLI - GPT-6 Luna (Max)",
-      "classification": "exact",
-      "configurationId": "gpt-6-luna"
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
     },
     "5dfda0c81da51afcbeb49869c14445b2": {
       "label": "Devin Fusion CLI - Claude Opus 5.5 Max + GPT-6 Luna High",
@@ -201,8 +201,8 @@
     },
     "dfd188afcae3249e8cbe71d4aa258568": {
       "label": "GitHub Copilot - GPT-6 Luna (Max)",
-      "classification": "exact",
-      "configurationId": "gpt-6-luna"
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
     },
     "e95951bb3d47e678e458c095051a40b5": {
       "label": "Grok Build - GLM-5.3-Flash (Max)",
@@ -211,8 +211,8 @@
     },
     "580ca1c6ed3818b292db409a5422192b": {
       "label": "Grok Build - GPT-6 Luna (Max)",
-      "classification": "exact",
-      "configurationId": "gpt-6-luna"
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
     },
     "7989f86ae8d744efb7608655672ab296": {
       "label": "Grok Build - Grok 4.7 (Xhigh)",
@@ -226,8 +226,8 @@
     },
     "6c628b1c977e8577c72675a117254587": {
       "label": "Kimi Code CLI - GPT-6 Luna (Max)",
-      "classification": "exact",
-      "configurationId": "gpt-6-luna"
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
     },
     "291529f5989be92da6395f4bb93da395": {
       "label": "Kimi Code CLI - Kimi K3.1 Pro",
@@ -246,8 +246,8 @@
     },
     "1c8122baf8cdaeecb765871a36701037": {
       "label": "Mistral Vibe - GPT-6 Luna (Max)",
-      "classification": "exact",
-      "configurationId": "gpt-6-luna"
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
     },
     "ad1f505937d9446886b286573593bd42": {
       "label": "Mistral Vibe - Mistral Large 4 (High)",
@@ -266,8 +266,8 @@
     },
     "9f43d3f7d2b5d32942a5e3409b4e8a64": {
       "label": "Muse Code - GPT-6 Luna (Max)",
-      "classification": "exact",
-      "configurationId": "gpt-6-luna"
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
     },
     "ab4f6cb89f990484067eca06109875b3": {
       "label": "Muse Code - Muse Ember (Max)",
@@ -301,8 +301,8 @@
     },
     "9dcfa6581ac43bf4b2143d9fcaed8caa": {
       "label": "OpenCode - GPT-6 Luna (Max)",
-      "classification": "exact",
-      "configurationId": "gpt-6-luna"
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
     },
     "8af1e279b720966f0d7d0edb8de49b56": {
       "label": "Pi - GLM-5.3-Flash (Max)",
@@ -311,8 +311,8 @@
     },
     "9a8c4acd21727620f6c6ce0a4d6bb514": {
       "label": "Pi - GPT-6 Luna (Max)",
-      "classification": "exact",
-      "configurationId": "gpt-6-luna"
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
     },
     "bee6601c0f98dfc96670b3f571896461": {
       "label": "Qwen Code - GLM-5.3-Flash (Max)",
@@ -321,8 +321,18 @@
     },
     "9cb2ff4cbf2f3b86ad32c066a7ef0e86": {
       "label": "Qwen Code - GPT-6 Luna (Max)",
-      "classification": "exact",
-      "configurationId": "gpt-6-luna"
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "d04b23380964b9c6f01543ad9c6ae5cf": {
+      "label": "ZCode - GLM-5.3-Flash (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "850219a44de5b013a6c14881408a5e46": {
+      "label": "ZCode - GPT-6 Luna (Max)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
     },
     "824e2e0e0a0c18bd6dd031ab569a8088": {
       "label": "mini-swe-agent - GLM-5.3-Flash (Max)",
@@ -331,8 +341,8 @@
     },
     "b2557f69840e380290b64385d1fb71dd": {
       "label": "mini-swe-agent - GPT-6 Luna (Max)",
-      "classification": "exact",
-      "configurationId": "gpt-6-luna"
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
     }
   }
 }

@@ -480,9 +480,7 @@ th[aria-sort="descending"] .sort-ind::after { content: "\25BC"; opacity: 1; colo
 /* ---------- Script-built table cells, compare and chart states ---------- */
 .model-id .tag, .tag { display: inline-block; align-self: flex-start; margin-top: 2px; padding: 0 8px; border: 1px dashed var(--border-strong); border-radius: 999px; font-size: var(--fs-xs); line-height: 1.6; color: var(--text-muted); }
 .data-table .is-unranked > * { color: var(--text-muted); }
-.data-table td.is-fallback { font-style: italic; }
-.data-table td.is-fallback::after { content: " *"; color: var(--warn); font-style: normal; font-weight: 700; }
-.fallback-mark { color: var(--warn); font-weight: 700; }
+.data-table td.is-unranked { font-style: italic; color: var(--muted, inherit); }
 .cov-pct { font: 500 var(--fs-xs)/1 var(--font-mono); color: var(--text-muted); margin-left: var(--sp-2); }
 .cov-complete { margin-left: var(--sp-2); font-size: var(--fs-xs); color: var(--good); }
 .cov-toggle { margin: -8px 0 -8px var(--sp-2); min-height: var(--target); padding: 0 var(--sp-1); background: none; border: 0; color: var(--link); font: 600 var(--fs-xs)/1 var(--font-sans); text-decoration: underline; cursor: pointer; }

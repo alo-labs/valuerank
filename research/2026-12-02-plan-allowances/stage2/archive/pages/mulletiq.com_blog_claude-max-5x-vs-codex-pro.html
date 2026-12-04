@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><!-- The page heading is on screen from the first paint, so without this it
+       lands in the fallback face and reflows when Archivo arrives: @fontsource
+       ships font-display: swap. Costs nothing extra, the file is fetched
+       either way. Same reasoning as Home.astro. --><link rel="preload" as="font" type="font/woff2" href="/_astro/archivo-latin-wght-normal.E0tuGl4L.woff2" crossorigin><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.4nu6hubr.js"></script>  <!--
+  Both blocks below are is:inline and neither carries data-astro-rerun, so each
+  runs once and never again. That is deliberate. They listen on `document`,
+  which is the one thing the router does not replace, so their listeners outlive
+  every swap. Written as module scripts they would be deferred and would miss
+  the inline scripts further down the first page, which is the moment the first
+  of them is needed.
+--> <script>
+  /**
+   * An AbortSignal for the lifetime of the page currently on screen.
+   *
+   * The router keeps one window across navigations, so a scroll or resize
+   * listener bound by a page stays bound after that page is gone, firing into a
+   * document that no longer contains the element it was written for. One of
+   * those per navigation is a leak; four of them is the site.
+   *
+   * Pass window.__pageSignal() as the signal on any listener bound to window,
+   * document or matchMedia from page-level script, and the browser drops it
+   * when the page is swapped out. Listeners on elements inside the page do not
+   * need it: those go when their nodes do.
+   */
+  (function () {
+    var controller = new AbortController();
+    window.__pageSignal = function () { return controller.signal; };
+    document.addEventListener('astro:before-swap', function () {
+      controller.abort();
+      // Renewed here rather than on page-load, because the scripts of the
+      // incoming page run after the swap and ask for the signal immediately.
+      controller = new AbortController();
+    });
+  })();
+</script> <script>
+  /**
+   * Mark every persisted element the first time it survives a navigation.
+   *
+   * transition:persist keeps a node and everything JavaScript put in it, which
+   * is what saves the hero canvas from being drawn again. It does not always
+   * keep the node in place: only where Node.moveBefore exists does the router
+   * move it, and everywhere else, which today includes Safari and Firefox, it
+   * takes the node out of the document and puts it back. Detaching an element
+   * restarts every CSS animation on it, so the hero would re-zoom and the core
+   * re-flash on exactly the navigation all of this exists to leave undisturbed.
+   *
+   * The class is what the stylesheet keys the entrance animations off. An
+   * element wearing it has already made its entrance, so it does not make it
+   * again.
+   *
+   * Reading each animation's position and writing it back afterwards was the
+   * first attempt and does not work: .hero-field is display:none until the
+   * class that shows it is put back on the new section, so at the moment of the
+   * swap it has no animations to read at all. Anything that restores state has
+   * to happen after that class returns, and nothing here can know when a page
+   * has finished doing its own work.
+   */
+  (function () {
+    document.addEventListener('astro:before-swap', function () {
+      document.querySelectorAll('[data-astro-transition-persist]').forEach(function (el) {
+        el.classList.add('carried');
+      });
+    });
+  })();
+</script> <script>
+  /**
+   * Keep the reader where they were when they switch language.
+   *
+   * The router scrolls to the top on a forward navigation, which is right for
+   * following a link to somewhere else and wrong for asking the same page for
+   * the same words in another language. Reading halfway down and wanting it in
+   * Dutch should not cost the reader their place.
+   *
+   * Only the language switch does this, matched on the element that was
+   * clicked, so every other link keeps the ordinary behaviour.
+   *
+   * A translation is not the same length as its original, so on a post the
+   * offset lands near rather than exactly. The browser clamps it to the new
+   * document, and near the right paragraph beats the top of the page.
+   */
+  (function () {
+    var keep = null;
+
+    document.addEventListener('astro:before-preparation', function (event) {
+      var source = event.sourceElement;
+      keep = source && source.closest && source.closest('[data-lang-switch]')
+        ? window.scrollY
+        : null;
+    });
+
+    // after-swap, because the router has set its own scroll position by then
+    // and this has to be the last word on it.
+    document.addEventListener('astro:after-swap', function () {
+      if (keep === null) return;
+      window.scrollTo({ top: keep, behavior: 'instant' });
+    });
+
+    /**
+     * Focus goes back on the switch, and it has to wait for page-load to do it.
+     *
+     * The router restores focus only onto persisted elements. The switch sits
+     * in the header, which is not one, so focus falls back to the body: the
+     * reader keeps their place on screen and loses it in the tab order, and the
+     * first Tab afterwards throws them to the skip link at the top. That is
+     * worse than the reload this replaces, which at least lost both together.
+     *
+     * Not in after-swap, where the scroll restore above lives. Focus set there
+     * did not stick: the browser reported document.body afterwards, and moving
+     * the call to page-load fixed it. Measured rather than reasoned about, so
+     * do not move it back without checking where focus actually lands.
+     */
+    document.addEventListener('astro:page-load', function () {
+      if (keep === null) return;
+      keep = null;
+      var link = document.querySelector('[data-lang-switch]');
+      if (link) link.focus({ preventScroll: true });
+    });
+  })();
+</script><title>Claude Max 5x vs Codex Pro: $100 Plans Measured — MulletIQ</title><meta name="description" content="Both cost $100 a month. Measured, Claude Max 5x held $1,248 of usage a week and Codex Pro 5x $325. OpenAI has since doubled Pro; we estimate $650."><link rel="canonical" href="https://mulletiq.com/blog/claude-max-5x-vs-codex-pro"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><!-- Open Graph --><meta property="og:type" content="article"><meta property="og:title" content="Claude Max 5x vs Codex Pro 5x: we measured both $100 plans"><meta property="og:description" content="Both cost $100 a month. Measured, Claude Max 5x held $1,248 of usage a week and Codex Pro 5x $325. OpenAI has since doubled Pro; we estimate $650."><meta property="og:url" content="https://mulletiq.com/blog/claude-max-5x-vs-codex-pro"><meta property="og:site_name" content="MulletIQ"><meta property="og:locale" content="en_GB"><meta property="og:image" content="https://mulletiq.com/blog/claude-max-5x-vs-codex-pro-weekly-limit.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Claude Max 5x vs Codex Pro 5x: we measured both $100 plans"><!-- Twitter --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Claude Max 5x vs Codex Pro 5x: we measured both $100 plans"><meta name="twitter:description" content="Both cost $100 a month. Measured, Claude Max 5x held $1,248 of usage a week and Codex Pro 5x $325. OpenAI has since doubled Pro; we estimate $650."><meta name="twitter:image" content="https://mulletiq.com/blog/claude-max-5x-vs-codex-pro-weekly-limit.png"><!-- RSS autodiscovery, for the feed in this page's language. A reader who
+     subscribes from a Dutch page expects Dutch posts, and a single feed
+     carrying both would be half unreadable whichever one they came from. --><link rel="alternate" type="application/rss+xml" title="MulletIQ Blog" href="/rss.xml"><!-- Structured Data --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://mulletiq.com/#organisatie","name":"MulletIQ","legalName":"MulletIQ B.V.","url":"https://mulletiq.com","description":"MulletIQ guides established companies through the AI transition, from advisory through to work that reaches production.","email":"info@mulletiq.com","logo":"https://mulletiq.com/logo.png","foundingDate":"2024","address":{"@type":"PostalAddress","addressLocality":"Rotterdam","addressCountry":"NL"},"identifier":{"@type":"PropertyValue","propertyID":"KvK","name":"KvK","value":"97102555"},"areaServed":[{"@type":"Country","name":"Netherlands"},{"@type":"Place","name":"Worldwide"}],"knowsAbout":["AI strategy","AI transition","Autonomous AI agents","Private AI for company knowledge","Large language models"],"sameAs":["https://www.linkedin.com/company/mulletiq/","https://apps.apple.com/developer/mulletiq-b-v/id6773703629","https://github.com/mulletiq"],"founder":{"@type":"Person","@id":"https://mulletiq.com/#merijn","name":"Merijn","alternateName":"Merijn van Es","image":"https://mulletiq.com/authors/merijn-van-es.jpg","sameAs":["https://www.linkedin.com/in/merijn-van-es-44841bb7/","https://github.com/merijnvanes","https://x.com/merijnvanes"]}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://mulletiq.com/#website","name":"MulletIQ","url":"https://mulletiq.com","publisher":{"@id":"https://mulletiq.com/#organisatie"}}</script><!-- Cloudflare Web Analytics, the only third-party script on the site. It lives
+     here rather than before </body> because the home page builds its own
+     document and does not use Base.astro; this component is the one place both
+     go through. A module script is deferred anyway.
+
+     By hand, because Cloudflare only injects it automatically on Pages and this
+     site runs on a Worker, so nothing was counted until now. No integrity hash:
+     Cloudflare updates the file without publishing one. --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;20ec5923c0f249f4a5405c128196ac66&quot;}"></script><link rel="alternate" hreflang="nl" href="https://mulletiq.com/nl/blog/claude-max-5x-of-codex-pro"><link rel="alternate" hreflang="en" href="https://mulletiq.com/blog/claude-max-5x-vs-codex-pro"><link rel="alternate" hreflang="x-default" href="https://mulletiq.com/blog/claude-max-5x-vs-codex-pro"> <meta property="article:published_time" content="2026-10-21T00:00:00.000Z"> <meta property="article:modified_time" content="2026-11-27T00:00:00.000Z"><meta property="article:tag" content="claude-max"><meta property="article:tag" content="codex"><meta property="article:tag" content="claude-code"><meta property="article:tag" content="ai-agent-cost"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://mulletiq.com/blog/claude-max-5x-vs-codex-pro","headline":"Claude Max 5x vs Codex Pro 5x: we measured both $100 plans","description":"Both cost $100 a month. Measured, Claude Max 5x held $1,248 of usage a week and Codex Pro 5x $325. OpenAI has since doubled Pro; we estimate $650.","datePublished":"2026-10-21T00:00:00.000Z","dateModified":"2026-11-27T00:00:00.000Z","image":"https://mulletiq.com/blog/claude-max-5x-vs-codex-pro-weekly-limit.png","author":{"@type":"Person","@id":"https://mulletiq.com/#merijn","name":"Merijn","sameAs":["https://www.linkedin.com/in/merijn-van-es-44841bb7/","https://github.com/merijnvanes","https://x.com/merijnvanes"],"image":"https://mulletiq.com/authors/merijn-van-es.jpg"},"inLanguage":"en","publisher":{"@id":"https://mulletiq.com/#organisatie"},"url":"https://mulletiq.com/blog/claude-max-5x-vs-codex-pro","mainEntityOfPage":"https://mulletiq.com/blog/claude-max-5x-vs-codex-pro","keywords":["claude-max","codex","claude-code","ai-agent-cost"]}</script> <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mulletiq.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://mulletiq.com/blog"},{"@type":"ListItem","position":3,"name":"Claude Max 5x vs Codex Pro 5x: we measured both $100 plans","item":"https://mulletiq.com/blog/claude-max-5x-vs-codex-pro"}]}</script> <style>@font-face{font-family:Archivo Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/archivo-vietnamese-wght-normal.XAtsl5Q_.woff2) format("woff2-variations");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:Archivo Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/archivo-latin-ext-wght-normal.C4zznr8T.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Archivo Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/archivo-latin-wght-normal.E0tuGl4L.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}.astro-route-announcer{position:absolute;left:0;top:0;clip:rect(0 0 0 0);clip-path:inset(50%);overflow:hidden;white-space:nowrap;width:1px;height:1px}@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style><link rel="stylesheet" href="/_astro/SeoHead.CLMvY_Mt.css"><style>.offer[data-astro-cid-zi4jiz5z]{position:fixed;bottom:24px;right:24px;width:260px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px 18px;box-shadow:0 10px 30px #16181d17;z-index:40;display:none}.offer[data-astro-cid-zi4jiz5z].visible{display:block;animation:offer-in .4s cubic-bezier(.16,1,.3,1) both}@keyframes offer-in{0%{opacity:0;transform:translateY(16px)}}.offer-close[data-astro-cid-zi4jiz5z]{position:absolute;top:4px;right:4px;width:28px;height:28px;background:none;border:none;border-radius:6px;color:var(--faint);font-size:1.05rem;line-height:1;cursor:pointer;transition:color .18s ease}.offer-close[data-astro-cid-zi4jiz5z]:hover{color:var(--ink)}.offer-close[data-astro-cid-zi4jiz5z]:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.offer-label[data-astro-cid-zi4jiz5z]{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text);margin:0 0 8px}.offer-heading[data-astro-cid-zi4jiz5z]{font-size:.95rem;font-weight:600;letter-spacing:-.012em;line-height:1.3;color:var(--ink);margin:0 0 6px}.offer-detail[data-astro-cid-zi4jiz5z]{font-size:.82rem;line-height:1.5;color:var(--mut);margin:0 0 14px}.offer-cta[data-astro-cid-zi4jiz5z]{display:block;text-align:center;font-size:.82rem;font-weight:600;color:#fff;background:var(--ink);border-radius:8px;padding:9px 14px;text-decoration:none;transition:background-color .18s ease}.offer-cta[data-astro-cid-zi4jiz5z]:hover{background:#2c2f36}.offer-cta[data-astro-cid-zi4jiz5z]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}@media(max-width:768px){.offer[data-astro-cid-zi4jiz5z]{bottom:16px;right:16px;left:16px;width:auto}body:has(.offer.visible){padding-bottom:var(--offer-h, 0px)}}@media(prefers-reduced-motion:reduce){.offer[data-astro-cid-zi4jiz5z].visible{animation:none}.offer-close[data-astro-cid-zi4jiz5z],.offer-cta[data-astro-cid-zi4jiz5z]{transition:none}}.byline[data-astro-cid-2yvawtqt]{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}.byline-name[data-astro-cid-2yvawtqt]{min-width:0;overflow-wrap:anywhere}.byline-avatar[data-astro-cid-2yvawtqt]{width:var(--avatar-size);height:var(--avatar-size);object-fit:cover;aspect-ratio:1;border-radius:50%;border:1px solid var(--line);flex-shrink:0;display:block}
+:root{--bg: #FFFFFF;--ink: #16181D;--mut: #5D6470;--faint: #98A0AB;--line: #E8E9EC;--accent: #C95E3F;--accent-text: #B34F32;--green: #14B85C;--font-sans: "Archivo Variable", system-ui, sans-serif;--font-mono: "JetBrains Mono Variable", ui-monospace, monospace;--header-h: 67px}*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:var(--header-h)}main:focus{outline:none}body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column}body>main{flex:1 0 auto}::selection{background:#c95e3f2e}img{max-width:100%;display:block}a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}.mono{font-family:var(--font-mono)}h1,h2,h3{font-weight:580;letter-spacing:-.028em;line-height:1.08}h2{font-size:clamp(1.7rem,1.2rem + 2vw,2.5rem);margin-bottom:18px}h3{font-size:1.1rem;margin-bottom:6px;letter-spacing:-.012em}.section{padding:clamp(56px,8.5vw,104px) 0 0}.skip-link{position:fixed;top:12px;left:12px;z-index:70;background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;font-size:.9rem;font-weight:600;text-decoration:none;transform:translateY(-160%);transition:transform .2s ease}.skip-link:focus{transform:translateY(0)}.btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-sans);font-size:.95rem;font-weight:600;text-decoration:none;border-radius:10px;padding:13px 26px;transition:background-color .18s ease,transform .18s ease;white-space:nowrap}.btn-solid{background:var(--ink);color:#fff}.btn-solid:hover{background:#2c2f36;transform:translateY(-1px)}.btn-sm{padding:8px 16px;font-size:.85rem}.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.site-header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}.site-header .nav-bar{max-width:1060px;margin:0 auto;padding:14px clamp(20px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;row-gap:10px}.site-header .nav-right{display:flex;align-items:center;gap:clamp(14px,3vw,24px);flex-wrap:wrap;row-gap:8px}.nav-link{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.04em;color:var(--mut);text-decoration:none;transition:color .18s ease}.nav-link:hover{color:var(--accent-text)}.nav-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}.brand{font-weight:800;letter-spacing:-.045em;font-size:1.08rem;text-transform:uppercase;text-decoration:none}.brand-iq{color:var(--accent)}.brand:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}@media(max-width:420px){.site-header .nav-bar{padding-left:16px;padding-right:16px}.brand{font-size:1rem}.btn-sm{padding:8px 12px}.nav-bar .btn{white-space:normal}}.kicker-line{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-size:.66rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}.kicker-line:after{content:"";flex:1;height:1px;max-width:120px;background:linear-gradient(to right,var(--line),transparent)}.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px #14b85c2e}.prose{max-width:56ch;margin-bottom:30px}.prose p{color:var(--mut);font-size:1.02rem}.prose p+p{margin-top:16px}.footer{border-top:1px solid var(--line);padding:26px 0}.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.72rem;color:var(--faint)}.footer a{color:var(--faint);text-decoration:none}.footer a:hover{color:var(--accent-text)}.arw{transition:transform .18s ease}.table-scroll{overflow-x:auto;margin:0 0 24px;border:1px solid var(--line);border-radius:10px}.table-scroll>table{width:100%;border-collapse:collapse;margin:0;border:0}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.skip-link,.arw{transition:none}}
+</style><link rel="stylesheet" href="/_astro/BlogPost.PPVnTGZ1.css"></head> <body> <a class="skip-link" href="#main" lang="en">Skip to content</a> <header class="site-header" lang="en"> <nav class="nav-bar" aria-label="Main"> <!-- The home page in the language of the chrome around it. Fixed at /, a
+           Dutch reader clicking the logo left the language. --> <a class="brand" href="/">Mullet<span class="brand-iq">IQ</span></a> <div class="nav-right"> <!-- The old Base.astro mounted ProgressWireNav, which carried this
+             link, so /privacy and /terms could reach the blog. Moving them onto
+             this layout dropped it, and the blog was left reachable only from
+             /404, /agents and its own pages. --> <a class="nav-link" href="/blog">Blog</a> <!-- data-lang-switch is read by Transitions.astro, which keeps the reader's
+       scroll position when this particular link is the one followed. -->
+  <a class="nav-link" data-lang-switch href="/nl/blog/claude-max-5x-of-codex-pro" hreflang="nl" lang="nl" aria-label="NL, Nederlands">NL</a> <a class="btn btn-solid btn-sm" href="https://cal.com/merijn-mulletiq/mulletiq-autonomous-ai-agents" target="_blank" rel="noopener">Book a conversation</a> </div> </nav> </header> <main id="main" tabindex="-1">   <div class="reading-wire" id="reading-wire" aria-hidden="true" data-astro-cid-bvzihdzo></div>  <article class="post" data-slug="claude-max-5x-vs-codex-pro" data-astro-cid-bvzihdzo> <header class="post-header" data-astro-cid-bvzihdzo> <p class="post-crumb mono" data-astro-cid-bvzihdzo><a href="/blog" data-astro-cid-bvzihdzo>Blog</a></p> <h1 data-astro-cid-bvzihdzo>Claude Max 5x vs Codex Pro 5x: we measured both $100 plans</h1> <p class="post-standfirst" data-astro-cid-bvzihdzo>Both cost $100 a month. Measured, Claude Max 5x held $1,248 of usage a week and Codex Pro 5x $325. OpenAI has since doubled Pro; we estimate $650.</p> <p class="post-meta mono" data-astro-cid-bvzihdzo> <time datetime="2026-10-21T00:00:00.000Z" data-astro-cid-bvzihdzo>October 21, 2026</time>  <span class="meta-group" data-astro-cid-bvzihdzo> <span class="sep" aria-hidden="true" data-astro-cid-bvzihdzo>/</span> <span class="byline" data-astro-cid-2yvawtqt> <img class="byline-avatar" src="/authors/merijn-van-es.jpg" alt="" width="26" height="26" style="--avatar-size: 26px" loading="lazy" decoding="async" data-astro-cid-2yvawtqt> <span class="byline-name" data-astro-cid-2yvawtqt>Merijn</span> </span> </span>  <span class="meta-group" data-astro-cid-bvzihdzo> <span class="sep" aria-hidden="true" data-astro-cid-bvzihdzo>/</span> <span data-astro-cid-bvzihdzo>Updated <time datetime="2026-11-27T00:00:00.000Z" data-astro-cid-bvzihdzo>November 27, 2026</time></span> </span> </p> <ul class="post-tags" data-astro-cid-bvzihdzo> <li class="tag mono" data-astro-cid-bvzihdzo>claude-max</li><li class="tag mono" data-astro-cid-bvzihdzo>codex</li><li class="tag mono" data-astro-cid-bvzihdzo>claude-code</li><li class="tag mono" data-astro-cid-bvzihdzo>ai-agent-cost</li> </ul> </header> <img class="post-hero" src="/blog/claude-max-5x-vs-codex-pro-weekly-limit.png" alt="Bar chart of the weekly limit in API-equivalent dollars at each vendor's list prices: Claude Max 5x at $1,248 per week, $54 of usage per $1 of plan price; Codex Pro 5x at $325 per week, $14 per $1. A dashed bar marks our estimate for Codex Pro since OpenAI doubled it on October 29: about $650, $28 per $1. Dots mark observed weeks: Claude Max 5x weeks peaked between 41% and 99%, six of ten Codex Pro weeks reached 100%." width="1200" height="630" data-astro-cid-bvzihdzo> <div class="post-content" data-astro-cid-bvzihdzo>  <p>Anthropic’s Claude Max 5x and OpenAI’s Codex Pro 5x both cost $100 a month, and both sell themselves as five times the $20 plan. We used both on the same heavy coding workload in September and October 2026, and measured how much usage a week of each actually holds.</p>
+<p><em>Updated November 27, 2026: on October 29 OpenAI doubled the Codex allowance of the $100 Pro plan. We measured Pro before that, so the $325 below is the old week; the new week should hold about $650, our estimate. Codex Plus held 19% less from November 19. Claude Max 5x is now called Max, and Claude Fable 5.2 has its own weekly limit on it. See <a href="#what-has-changed-since">What has changed since</a>.</em></p>
+<p><strong>The short answer:</strong> in September and October, Claude Max 5x held about 3.8x the API-equivalent usage of Codex Pro 5x per week, and about 6x the input and 3x the output tokens. In daily use it also got far more work done. OpenAI has since doubled the Pro allowance, which would bring the gap down to about 1.9x. The one thing Codex Pro does better: it has no 5-hour limit, so a heavy day never gets cut off.</p>
+<div class="table-scroll">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th></th><th>Claude Max 5x</th><th>Codex Pro 5x</th></tr></thead><tbody><tr><td>Price per month</td><td>$100</td><td>$100</td></tr><tr><td>Weekly limit (API-equivalent)</td><td>$1,248</td><td>$325 measured; about $650 since October 29 (estimate)</td></tr><tr><td>Usage per $1 of plan price, per month</td><td>$54</td><td>$14; about $28 since October 29</td></tr><tr><td>Tokens per full week, input / output</td><td>2.67B / 8.0M</td><td>454M / 2.9M (before the doubling)</td></tr><tr><td>Top-priced model, per week</td><td>Fable 5.2 ($8/$40): about $320 (estimate), half the week</td><td>GPT-6 Astra ($10/$50): the whole week, about $650 since October 29</td></tr><tr><td>5-hour limit</td><td>Yes, 10 full windows per week</td><td>None</td></tr><tr><td>Busiest day, share of the week</td><td>33%</td><td>83%</td></tr><tr><td>Early weekly resets</td><td>Rare</td><td>25 in 17 weeks (Plus and Pro, August 1 to November 27), none after October 28</td></tr></tbody></table></div>
+<h2 id="how-much-does-a-week-hold-on-each-plan">How much does a week hold on each plan?</h2>
+<p>A full week on <strong>Claude Max 5x</strong> held about <strong>$1,248</strong> of usage (95% interval: $1,032 to $1,447). On <strong>Codex Pro 5x</strong> it held about <strong>$325</strong> ($314 to $335). That Pro week is from September and early October. On October 29 OpenAI gave the $100 Pro plan twice its previous Codex allowance; if the week doubled with it, it now holds about $650. That’s the dashed bar in the chart.</p>
+<p>The dots in the chart at the top are real weeks: the highest weekly percentage the meter reached in that week, valued at the measured limit. The last six Claude Max 5x weeks peaked between 41% and 99%. Six of the ten Codex Pro weeks reached 100%; the others were cut short by an early reset.</p>
+<p>“API-equivalent” means what the same tokens would cost on each vendor’s API at list price: Anthropic’s prices for the Claude usage, <a href="https://developers.openai.com/api/docs/pricing">OpenAI’s</a> for the Codex usage. It measures usage, not money you pay. At full use that is <strong>$54 of usage per $1</strong> of plan price on Claude and <strong>$14 per $1</strong> on Codex (the weekly limit times 4.33 weeks, divided by $100), or about $28 per $1 on Codex since the doubling.</p>
+<p>That dollar gap is partly a price gap. Most of the Codex usage ran on GPT-6 Astra, which lists at $10 per million input tokens, $50 output and $1 cached. Claude Opus 5.5 lists at $4, $20 and $0.20. So the same tokens cost more at OpenAI’s prices, and a comparison in API dollars doesn’t transfer one to one to work done. Counting tokens instead of dollars narrows the gap but doesn’t close it.</p>
+<figure>
+  <img src="/blog/claude-max-5x-vs-codex-pro-tokens.png" alt="Two bar pairs. Input tokens per full week: Claude Max 5x 2.67 billion, Codex Pro 5x 454 million, 5.9 times as many on Claude. Output tokens per full week: Claude 8.0 million, Codex 2.9 million, 2.8 times as many on Claude." width="1600" height="900" loading="lazy" decoding="async">
+  <figcaption>One full week in tokens: Claude Max 5x gave 5.9x the input and 2.8x the output of Codex Pro 5x.</figcaption>
+</figure>
+<p>Most input on both plans was cached context: 98% on Claude, 96% on Codex. The Claude count includes only sessions that left a transcript, so the real Claude figure is higher still.</p>
+<p>Tokens are not equal units of work across two different models. A model that solves a task in fewer tokens gets more done per token. We didn’t measure output quality, only how much each plan lets you run.</p>
+<h2 id="codex-pro-had-no-5-hour-limit">Codex Pro had no 5-hour limit</h2>
+<p>Claude Max has two limits: a 5-hour session limit and a weekly limit. On Max 5x, one full 5-hour window is about 10% of the week, so <a href="/blog/claude-max-20x-vs-5x">using the whole week takes about ten maxed-out windows</a>. Codex Plus has both limits too. Codex Pro 5x had only the weekly one.</p>
+<p>That changes how a week gets spent. With no 5-hour wall, nothing stops a heavy day.</p>
+<figure>
+  <img src="/blog/claude-max-5x-vs-codex-pro-week-fill.png" alt="Line chart of the weekly meter from the first day with usage. Codex Pro 5x went from near 0 to 100 percent in 27 hours. Claude Max 5x rose in steps to 90 percent in 4 days." width="1600" height="900" loading="lazy" decoding="async">
+  <figcaption>The fastest Codex Pro week was gone in 27 hours. Claude's busiest single day used a third of the week.</figcaption>
+</figure>
+<ul>
+<li><strong>Codex Pro 5x:</strong> the busiest day used <strong>83%</strong> of the week. The fastest week went from empty to 100% in <strong>27 hours</strong>. The account reached the weekly limit six times in 30 days. That is more than four because Codex restarted several weeks early (more on those resets below).</li>
+<li><strong>Claude Max 5x:</strong> the busiest day used <strong>33%</strong> of the week. The 5-hour limit cuts a heavy day off long before the week runs out.</li>
+</ul>
+<p>This is where Codex Pro wins. On Claude Max 5x the 5-hour limit is the one you keep running into, often in the middle of a task, and then you wait. On Codex Pro that never happened. The price is that one long session can eat the whole week.</p>
+<h2 id="not-every-codex-model-counts-the-same">Not every Codex model counts the same</h2>
+<p>OpenAI says the number of messages you can send <a href="https://learn.chatgpt.com/docs/pricing">“depends on the model used”</a>. Our data shows how much. Measured against the weekly meter, the cost per 1% of the week differs by model:</p>
+<figure>
+  <img src="/blog/claude-max-5x-vs-codex-pro-codex-models.png" alt="Horizontal bar chart of API-equivalent dollars per 1 percent of the Codex Pro weekly limit. GPT-6 and 5.6 Luna: $9.58, 1 percent of usage. GPT-6 Astra: $3.65, 86 percent of usage. GPT-6 and 6.1 Sol: $2.48, 13 percent of usage." width="1600" height="900" loading="lazy" decoding="async">
+  <figcaption>Per dollar of list price, Sol used about 1.5x more of the week than Astra, and Luna much less.</figcaption>
+</figure>
+<p>Per dollar of list price, Sol takes about 1.5x as much of the weekly limit as Astra. Luna takes much less. So the $325 holds for a week of mostly Astra. A Sol-heavy week holds fewer API-equivalent dollars, and a Luna-heavy week more. On Claude Max the weights matched list prices closely, but that account ran almost entirely on one model.</p>
+<h3 id="is-codex-pro-5x-really-five-times-plus">Is Codex Pro 5x really five times Plus?</h3>
+<p>OpenAI launched the $100 tier with <a href="https://9to5mac.com/2026/04/09/openai-introduces-100-month-pro-plan-aimed-at-codex-users-heres-what-it-includes/">“5x higher limits than Plus”</a>. The same account went back to Plus after the Pro month, and a full Plus week held about $63 ($60 to $73). That is 5.1x for Pro. Plus weeks from October 21 to November 15 gave the same: $60 ($59 to $61). But the Plus weeks ran on Sol and the Pro weeks on Astra. Corrected with the model weights above, Pro comes out at 3.7x (3.2x to 4.0x). The answer depends on the correction, so we can’t confirm the 5x.</p>
+<p>Both plans have changed since: Pro doubled on October 29, and from November 19 a Plus week held less, about $49 (see <a href="#what-has-changed-since">What has changed since</a>). So this ratio describes September and October.</p>
+<h2 id="what-it-was-like-in-daily-use">What it was like in daily use</h2>
+<p>The measured gap matches how the two plans felt. Comparing the models we see as closest, Claude Opus 5.5 and GPT-6.1 Sol, we got far more work done in a week on Claude Max 5x than on Codex Pro 5x. Even with the 5-hour limit in the way, Claude felt like much more value for the money.</p>
+<h3 id="codex-resets-look-generous-but-give-back-less-than-youd-think">Codex resets look generous, but give back less than you’d think</h3>
+<p>Codex hands out early resets of the weekly limit often. Claude rarely does. Between August 1 and October 21, across Plus and Pro, the Codex weekly meter restarted early 20 times: about 1.7 times a week. Five more followed by October 28. Since then, up to November 27, there were none: four full Plus weeks in a row ran to 100%.</p>
+<p>A reset is less of a gift than it looks:</p>
+<ul>
+<li><strong>It restarts the week, too.</strong> After every reset, the next one moved to seven days later. The only gain is the days you would otherwise have waited for the old week to end. That only matters if you run out early.</li>
+<li><strong>You often don’t pick the moment.</strong> Many resets arrived on their own. Five of the 20 came with 10% or less of the week used, so they gave back almost nothing. Eight came at 95% to 100%, where a reset does help.</li>
+</ul>
+<p>Resets feel generous, because you get something you didn’t pay for. In practice they mostly create goodwill. They don’t change the sum much.</p>
+<h2 id="which-100-plan-should-you-pick">Which $100 plan should you pick?</h2>
+<div class="table-scroll">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Your situation</th><th>Claude Max 5x</th><th>Codex Pro 5x</th></tr></thead><tbody><tr><td>You want the most work done for $100</td><td><strong>Pick this</strong>: about 4x the API-equivalent usage in our weeks, about 2x after OpenAI’s doubling</td><td>Less</td></tr><tr><td>You work in long, heavy sessions on a few days</td><td>Blocked by the 5-hour limit</td><td><strong>Fits</strong>: no 5-hour limit</td></tr><tr><td>You work every day at a steady pace</td><td><strong>Fits</strong>: room for about ten heavy windows a week</td><td>The week can run out early</td></tr><tr><td>You want to work with OpenAI’s models</td><td>Not an option</td><td><strong>The only option</strong>: expect a smaller week</td></tr></tbody></table></div>
+<p>To see where you are, run <code>/usage</code> in Claude Code or open Codex’s usage page. Check how fast your week fills, and whether the 5-hour limit or the weekly one stops you first.</p>
+<h2 id="what-has-changed-since">What has changed since</h2>
+<p>OpenAI changed its Pro plans on September 29, 2026. Its pricing page now lists Pro at $100, $200 and $500 a month, and says <a href="https://learn.chatgpt.com/docs/pricing">“Pro plans currently have no five-hour limit”</a>. In our data the Pro weekly limit was about the same on both sides of that date: $338 before and $308 after, in API-equivalent dollars.</p>
+<h3 id="codex-pro-doubled-on-october-29">Codex Pro doubled on October 29</h3>
+<p>A month later OpenAI raised the Pro allowance. Its <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes">release notes for October 29, 2026</a> say: “Pro 100 and Pro 500 plans now include twice their previous Work and Codex allowance.” No end date is given.</p>
+<p>Our Pro month ended on October 7, so we haven’t measured the new week. If twice the allowance means twice the week, Codex Pro 5x now holds about <strong>$650</strong> of API-equivalent usage, or $28 per $1 of plan price. Claude Max 5x would then hold about <strong>1.9x</strong> a Codex Pro week instead of 3.8x. That’s a calculation from OpenAI’s statement, not a measurement.</p>
+<h3 id="codex-plus-held-less-from-november-19">Codex Plus held less from November 19</h3>
+<p>The account stayed on Plus, and from November 19 a full Plus week held less: <strong>$48.60</strong> ($47.80 to $49.60), against $60 from October 21 to November 15. That’s 19% less, on the same model (GPT-6.1 Sol) with the same mix of cached, new and output tokens. Usage still explained the meter closely (R² 0.99).</p>
+<p>OpenAI’s release notes mention no change to Plus. Two things happened around that date. GPT-6.2 Sol arrived in Codex on November 17. And OpenAI says <a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits">“a small group of users may see the usage changes before December”</a>, when ChatGPT and Codex start sharing one allowance. We can’t tell which of the two, if either, explains the drop.</p>
+<h3 id="chatgpt-and-codex-share-one-allowance-from-december">ChatGPT and Codex share one allowance from December</h3>
+<p>From December 2026, Plus, Pro and Business plans <a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits">share one usage allowance across ChatGPT and Codex</a>. Instant chat doesn’t count toward it. If you also use ChatGPT for other work, less of the week is left for Codex.</p>
+<h3 id="claude-max-and-ultra">Claude Max and Ultra</h3>
+<p>Anthropic changed its plans on October 30, 2026. Max 5x is now called Max, at the same $100, and Max 20x is now <a href="https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan">Ultra</a>. Max keeps its 5-hour limit. Verified Ultra accounts no longer have one.</p>
+<h3 id="and-claude-fable-52">And Claude Fable 5.2?</h3>
+<p>Anthropic released <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">Claude Fable 5.2</a> on November 9, 2026, at $8 per million input tokens and $40 output. On Max it has a weekly limit of its own, of up to 50% of the weekly limit. <a href="/blog/claude-fable-5-2-usage-limits">We measured that limit on Ultra</a> at about $640 of usage per week. Max has half Ultra’s weekly limit, so its Fable limit holds about <strong>$320</strong>. That’s an estimate, not a measurement.</p>
+<p>That’s close to the Codex Pro week we measured before October 29: about $320 against $325, both mostly on the vendor’s top-priced model. Against the doubled Pro week it is about half, $320 against about $650. On Codex Pro the whole week can go to its top model. On Claude Max a full Fable limit uses half the week, and the other half still holds about $624 of Opus 5.5.</p>
+<p>On Max, Fable runs out fast: at this account’s pace, about 8 typical hours of Claude Code a week. After that, Claude bills Fable as usage credits at API rates.</p>
+<p>These numbers describe September to November 2026.</p>
+<h2 id="how-we-measured">How we measured</h2>
+<ul>
+<li><strong>Meter readings:</strong> <a href="https://github.com/steipete/CodexBar">CodexBar</a> records both usage meters (Claude and Codex, 5-hour and weekly) about once an hour and keeps the history locally.</li>
+<li><strong>Usage:</strong> every request in Claude Code’s and Codex’s local logs, priced at the vendor’s API list rates for that model. Long-context requests (over 272K input tokens) at OpenAI’s long-context rates. For Claude, scripted runs that save no transcript were added from the cost they log.</li>
+<li><strong>Calibration:</strong> for each pair of consecutive meter readings within one week, we took the change in percentage and the usage in between. The limit is the total usage divided by the total percentage gained. Readings taken while a meter stood at 100% are left out. The 95% intervals come from resampling whole days (bootstrap).</li>
+<li><strong>Sample:</strong> Codex Pro 5x from September 7 to October 7, 2026 (611 weekly intervals over 30 days). Codex Plus from October 8 to 21, then October 21 to November 15 and November 19 to 27. Claude Max 5x from September 22 to 27, from <a href="/blog/claude-max-20x-vs-5x">our Max 20x vs 5x measurement</a>.</li>
+<li><strong>Model weights:</strong> a regression of the Codex weekly meter on usage per model group, per 6-hour block.</li>
+<li><strong>Early resets:</strong> a week counts as reset early when its reset date jumped to a new date before the old one came, while some of the week had been used. The restart right after the upgrade to Pro is left out.</li>
+</ul>
+<p>The check that matters: does usage in dollars explain the Codex meter? Yes. It explains 99% of the variation per 6-hour block.</p>
+<figure>
+  <img src="/blog/claude-max-5x-vs-codex-pro-codex-meter-fit.png" alt="Scatter plot of the Codex Pro weekly meter percentage gained against API-equivalent usage per 6-hour block. The points follow a straight line of 1% per $3.25, with an R squared of 0.99 across 66 blocks." width="1600" height="900" loading="lazy" decoding="async">
+  <figcaption>Codex Pro weekly meter against usage per 6-hour block: 1% per $3.25, R² = 0.99.</figcaption>
+</figure>
+<p><strong>Limits of this measurement:</strong></p>
+<ul>
+<li>One account per vendor, one person’s coding work, measured over a few weeks.</li>
+<li>Codex Pro was measured before OpenAI doubled it. The $650 is an estimate.</li>
+<li>Different models on each side, and different weeks of work. We compare usage, not quality.</li>
+<li>The Claude Max 5x sample is short (six days).</li>
+<li>Dollar values depend on each vendor’s list prices. Token counts depend on each vendor’s tokenizer.</li>
+<li>The meters show whole percentages.</li>
+</ul>
+<h2 id="faq">FAQ</h2>
+<h3 id="which-gives-more-usage-claude-max-5x-or-codex-pro-5x">Which gives more usage, Claude Max 5x or Codex Pro 5x?</h3>
+<p>In our measurement, Claude Max 5x: about $1,248 of API-equivalent usage per week against $325, and about 2.8x the output tokens. Part of the dollar gap comes from OpenAI’s higher list prices, but in daily use Claude also got far more work done. On October 29 OpenAI doubled the Pro allowance; we estimate Claude Max 5x now holds about 1.9x a Codex Pro week.</p>
+<h3 id="did-openai-raise-the-codex-pro-limits">Did OpenAI raise the Codex Pro limits?</h3>
+<p>Yes. Since October 29, 2026, the $100 and $500 Pro plans include twice their previous Codex allowance. If the week doubled with it, a full Codex Pro 5x week now holds about $650 of API-equivalent usage. That’s our estimate from the September measurement, not a new one.</p>
+<h3 id="are-codexs-frequent-resets-worth-a-lot">Are Codex’s frequent resets worth a lot?</h3>
+<p>Less than they seem. Each reset also moves the weekly reset date to seven days later, so you only gain the days you would have waited. Many arrive on their own, some with almost the whole week still unused.</p>
+<h3 id="does-codex-pro-have-a-5-hour-limit">Does Codex Pro have a 5-hour limit?</h3>
+<p>Not in September and October 2026: Codex Pro 5x had only a weekly limit, and OpenAI’s pricing page says Pro plans currently have no five-hour limit. Codex Plus and Claude Max have both a 5-hour and a weekly limit.</p>
+<h3 id="is-codex-pro-5x-five-times-codex-plus">Is Codex Pro 5x five times Codex Plus?</h3>
+<p>We measured between 3.7x and 5.1x in September and October, depending on how you correct for the models used. OpenAI described the $100 tier as 5x Plus. Both plans have changed since: Pro doubled on October 29, and a Plus week held 19% less from November 19.</p>
+<h3 id="how-does-fable-52-on-claude-max-compare-with-codex-pro">How does Fable 5.2 on Claude Max compare with Codex Pro?</h3>
+<p>We estimate the Fable limit on Max at about $320 of usage a week at Anthropic’s list prices. That’s close to the $325 a Codex Pro week held at OpenAI’s prices when we measured it, and about half the doubled Pro week since October 29. On Claude Max the Fable limit is only half the week: the other half stays available for Opus 5.5 and the other models.</p>
+<h3 id="do-all-codex-models-use-the-limit-at-the-same-rate">Do all Codex models use the limit at the same rate?</h3>
+<p>No. Per dollar of API list price, GPT-6.1 Sol used about 1.5x as much of the weekly limit as GPT-6 Astra, and Luna much less.</p>  </div>  <nav class="post-prevnext" aria-label="Adjacent posts" data-astro-cid-bvzihdzo> <a href="/blog/claude-max-20x-vs-5x" class="pn pn-prev" data-astro-cid-bvzihdzo> <span class="pn-label mono" data-astro-cid-bvzihdzo>&larr; Older</span> <span class="pn-title" data-astro-cid-bvzihdzo>Claude Max 20x vs 5x (now Ultra vs Max): is it worth it? We measured the limits</span> </a> <a href="/blog/snake-neural-network-is-the-game" class="pn pn-next" data-astro-cid-bvzihdzo> <span class="pn-label mono" data-astro-cid-bvzihdzo>Newer &rarr;</span> <span class="pn-title" data-astro-cid-bvzihdzo>Snake with no game code: a neural network is the game</span> </a> </nav> <footer class="post-footer mono" data-astro-cid-bvzihdzo> <a href="/blog" data-astro-cid-bvzihdzo>&larr; All posts</a> <a href="/rss.xml" target="_blank" data-astro-cid-bvzihdzo>RSS</a> </footer> </article> <aside class="offer" id="sticky-offer" aria-label="Free conversation" data-astro-cid-zi4jiz5z> <button class="offer-close" id="sticky-offer-close" aria-label="Dismiss" data-astro-cid-zi4jiz5z>&times;</button> <p class="offer-label mono" data-astro-cid-zi4jiz5z>Free conversation</p> <p class="offer-heading" data-astro-cid-zi4jiz5z>Stuck between pilot and production?</p> <p class="offer-detail" data-astro-cid-zi4jiz5z>Half an hour, plain language, an honest answer either way.</p> <!-- target/rel rather than data-astro-reload: the router never intercepts a
+       cross-origin link, so there is nothing here to opt out of. --> <a href="https://cal.com/merijn-mulletiq/mulletiq-autonomous-ai-agents?utm_source=mulletiq&amp;utm_medium=sticky-offer&amp;utm_campaign=advisory-call" class="offer-cta" target="_blank" rel="noopener" data-astro-cid-zi4jiz5z>Book a conversation</a> </aside>  <!-- Re-runs per page, because the box is a new element each time and the timer
+     that reveals it is per page too. The signal covers both the resize listener
+     and the timer: a reader who moves on before the minute is up should not
+     have the previous page's offer appear over the new one. --> <script data-astro-rerun>
+(function() {
+  var KEY = 'mulletiq-offer-dismissed';
+  var DELAY = 60000;
+  var el = document.getElementById('sticky-offer');
+  var btn = document.getElementById('sticky-offer-close');
+  if (!el || !btn) return;
+  if (sessionStorage.getItem(KEY)) return;
+  var signal = window.__pageSignal();
+  // The CSS above spends this on body padding, but only under 768px, so the
+  // page can still be scrolled past the offer to the links it covers. Measured
+  // rather than guessed: the box grows with the copy and with text scaling.
+  function reserve() {
+    document.documentElement.style.setProperty(
+      '--offer-h', (el.offsetHeight + 24) + 'px');
+  }
+  var timer = setTimeout(function() {
+    if (!sessionStorage.getItem(KEY)) {
+      el.classList.add('visible');
+      reserve();
+      window.addEventListener('resize', reserve, { passive: true, signal: signal });
+    }
+  }, DELAY);
+  signal.addEventListener('abort', function() {
+    clearTimeout(timer);
+    // The reserved room is on the document, which outlives the page that
+    // measured it, so it has to be given back by hand.
+    document.documentElement.style.removeProperty('--offer-h');
+  });
+  btn.addEventListener('click', function() {
+    el.classList.remove('visible');
+    document.documentElement.style.removeProperty('--offer-h');
+    window.removeEventListener('resize', reserve);
+    sessionStorage.setItem(KEY, '1');
+  });
+})();
+</script>  </main> <footer class="footer" lang="en"> <div class="wrap footer-inner mono"> <p>&copy; 2026 MulletIQ B.V. &middot; Rotterdam, The Netherlands</p> <p> <a href="mailto:info@mulletiq.com">info@mulletiq.com</a> &middot;
+<a href="https://www.linkedin.com/in/merijn-van-es-44841bb7/" target="_blank" rel="noopener">LinkedIn</a> &middot;
+<a href="/privacy">Privacy</a> &middot;
+<a href="/terms">Terms</a> </p> </div> </footer> </body></html>  <!-- Re-runs per page, because each post has its own wire, and the scroll
+     listener carries the page signal so the last post's wire is not still being
+     measured on the next one. --> <script data-astro-rerun>
+(function() {
+  var wire = document.getElementById('reading-wire');
+  if (!wire) return;
+  function update() {
+    var scrollTop = window.scrollY;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (docHeight <= 0) { wire.style.width = '0%'; return; }
+    wire.style.width = Math.min(100, (scrollTop / docHeight) * 100) + '%';
+  }
+  window.addEventListener('scroll', update, { passive: true, signal: window.__pageSignal() });
+  update();
+})();
+</script> <!-- Re-runs per page: the links it tags are the ones in this post's body. --> <script data-astro-rerun>
+(function() {
+  var article = document.querySelector('.post[data-slug]');
+  var content = document.querySelector('.post-content');
+  if (!article || !content) return;
+  // The id the server rendered, so the campaign name is the same whatever
+  // prefix the post is served under. Derived from the path it was one regex
+  // that had to know which leading segments are routing, and a nested post id
+  // makes that undecidable from the address alone.
+  var slug = article.getAttribute('data-slug');
+  var links = content.querySelectorAll('a[href^="http"]');
+  for (var i = 0; i < links.length; i++) {
+    var href = links[i].href;
+    if (href.indexOf('mulletiq.com') !== -1) continue;
+    // An author who writes the params into the markdown by hand would otherwise
+    // get them twice: ?utm_source=...&utm_source=... Legal, and analytics takes
+    // the first, but it is an ugly address to hand someone.
+    if (href.indexOf('utm_source=') !== -1) continue;
+    var sep = href.indexOf('?') === -1 ? '?' : '&';
+    links[i].href = href + sep + 'utm_source=mulletiq&utm_medium=blog&utm_campaign=' + encodeURIComponent(slug);
+  }
+})();
+</script>

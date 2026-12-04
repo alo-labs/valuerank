@@ -50,16 +50,12 @@ LEAF_TRANSFORMS = {
     "bugHunt": "z = planted + unplanted bugs fixed (O163; no rescaling or ceiling)",
     "frontierCode": "z = 100 × score",
     "terminalBench": "z = resolution %",
-    "gdpval": "z = 100 × (Elo − 500) / 2000 (AA's integration transform)",
     "gdpPdf": "z = 100 × share of tasks fully passed (O210)",
     "automationBench": "z = 100 × score",
     "omniscience": "z = (I + 100) / 2 on AA's Omniscience Index I (O28)",
-    "lcr": "z = 100 × accuracy",
     "hle": "z = 100 × accuracy",
     "tbScience": "z = 100 × resolution rate",
     "critpt": "z = 100 × score",
-    "vibeCode": "z = pass rate %",
-    "codeMigration": "z = pass rate %",
     "livebench2Overall": "z = LiveBench's weighted Overall of the seven category scores (release 2026-11-06, O67, O211)",
     "aiCodingDaily": "z = 100 × points / 80",
 }
@@ -91,7 +87,7 @@ FLAG_LEGEND = (
     ("valuation basis unverified", "AA's cost reconciles with neither its displayed prices nor a registered price record; ranked, but outside interval outputs and cost anchors (E170 outcome 4)"),
     ("no cost", "AA publishes no cost for the configuration, so it has no value score and no rank (AGENTS.md); its quality is shown"),
     ("AA cost caveat", "AA states that its published cost omits a pricing term"),
-    ("API-cost fallback", "no admitted Plan route; the Plan ranking uses the API cost (O13)"),
+    ("not ranked on Plan", "no eligible Plan route, so the configuration is left out of the Plan ranking and has no Plan cost, rank or value; it stays ranked on the API basis (O224)"),
     # I78 L5: the selected Plan route's own lifecycle flags, so every human-readable ranking shows them.
     ("route possibly superseded", "the selected Plan route's evidence (or its donor's) may be superseded by age or a detected change (E18, E151, O77-O79); it stays selected, and earns no interval label when the trigger is a detected limit or price change rather than age alone or a model-availability change (E228, O107)"),
     ("fault window", "the selected Plan route rests on a controlled measurement inside an acknowledged accounting-fault window; it stays selected until two concordant user reports for its own model and plan replace it, and a transfer resting on it then follows the replacing figure (O91-O95)"),
@@ -221,7 +217,7 @@ def short_flags(entry, row):
         "valuation basis unverified": (row.get("valuationGate") or {}).get("outcome") == "valuation basis unverified" and cost["apiUsd"] is not None,
         "no cost": cost["apiUsd"] is None,
         "AA cost caveat": bool(row.get("aaCostCaveat")),
-        "API-cost fallback": cost["fallback"] is not None,
+        "not ranked on Plan": bool(cost.get("notRanked")),
         "route possibly superseded": bool({"possibly-superseded", "expired"} & set((row.get("plan") or {}).get("flags", []))),
         "fault window": plan_routes.FAULT_FLAG in (row.get("plan") or {}).get("flags", []),
     }
@@ -237,7 +233,7 @@ def basket_runs_text(amount, api_cost):
 
 
 def plan_amount_text(amount):
-    """E166: the selected route's amount with its kind; none for API-fallback rows."""
+    """E166: the selected route's amount with its kind; none for a configuration without an eligible route (O224)."""
 
     if amount is None:
         return DASH
@@ -306,10 +302,9 @@ class Facts:
         if model_id not in self.rows and "@" in model_id:
             # O48: a Plan row "<configuration>@<plan>" reads as the configuration on its plan.
             configuration, slug = model_id.split("@", 1)
-            # O91: a frozen anchor setter may be a plan row no longer in the table; its plan is named from the route registry,
-            # and only the API-fallback slug reads as an API-cost fallback.
+            # O91: a frozen anchor setter may be a plan row no longer in the table; its plan is named from the route registry.
             plans = {value_v3.plan_slug(route["plan"]): route["plan"] for route in self.routes_document["routes"] if route.get("plan")}
-            return f"{self.label(configuration)} on {'API-cost fallback' if slug == value_v3.API_FALLBACK_PLAN else plans.get(slug, slug)}"
+            return f"{self.label(configuration)} on {plans.get(slug, slug)}"
         return configuration_label(self.rows[model_id], self.names) if model_id in self.rows else self.names.get(model_id, model_id)
 
     def labels(self, model_ids):
@@ -516,10 +511,33 @@ def search_gap_text(policy):
     return f"; end-user reports were last searched on {searched}, so reports dated in the {gap} days after it were not searched"
 
 
+def report_search_text(v3):
+    """O223 review H2: when the latest all-provider search is a freshness check (O167), the report searches that set each
+    cell's window (O161) are older; name them, so "as of" never reads as a report search."""
+
+    clocks = v3.get("planResearchClocks") or {}
+    staged, fresh = clocks.get("threeStage"), clocks.get("freshnessCheck")
+    if not staged or not fresh or fresh <= staged:
+        return ""
+    later: dict[str, set] = {}
+    cells = v3.get("planAllowanceCells") or []
+    for cell in cells:
+        if (cell.get("searchedThrough") or "") > staged:
+            later.setdefault(cell["searchedThrough"], set()).add(cell["modelId"])
+    named = "".join(f"on {day} for the {', '.join(sorted(models))} cells, " for day, models in sorted(later.items(), reverse=True))
+    other = "every other cell with a dated search" if named else "every cell with a dated search"
+    # Confirmation review N5: a cell no logged search dates (an unlisted plan, an unstated model) is counted, not implied searched.
+    undated = sum(1 for cell in cells if not cell.get("searchedThrough"))
+    tail = (f" ({undated} tabulated cells have no dated search of their own)" if undated > 1
+            else " (1 tabulated cell has no dated search of its own)" if undated else "")
+    return (f"; end-user reports were last searched {named}on {staged} for {other}{tail}, and each cell's report window ends at its "
+            f"own latest staged search (O161); the {fresh} freshness check re-read limits, prices and metering and searched no reports (O167)")
+
+
 def sampling_counts_text():
     """O39, O142: each binomial leaf's published task count, from the engine's table (never restated by hand)."""
 
-    labels = {"frontierCode": "FrontierCode 2.0", "terminalBench": "Terminal-Bench 4.1", "gdpPdf": "GDP.pdf", "automationBench": "AutomationBench-AA", "lcr": "AA-LCR",
+    labels = {"frontierCode": "FrontierCode 2.0", "terminalBench": "Terminal-Bench 4.1", "gdpPdf": "GDP.pdf", "automationBench": "AutomationBench-AA",
               "tbScience": "Terminal-Bench-Science", "hle": "HLE-Diamond", "critpt": "CritPt v2 (hard subset)"}
     counts = ", ".join(f"{label} {value_v3.SAMPLING_TASKS[key]:,}" for key, label in labels.items())
     return f"{counts}, Bug Hunt's {value_v3.SAMPLING_TASKS['bugHunt']} bugs"
@@ -866,12 +884,23 @@ def plan_rows_table(facts):
             continue
         band = result.get(item["id"])
         band_label = DASH if band is None else (f"{band[0]}" if band[0] == band[1] else f"{band[0]}–{band[1]}") + ("†" if item["id"] in transferred else "")
-        rows.append([rank_text(item["rank"]), facts.label(item["configurationId"]), item["plan"] or "API-cost fallback (no admitted plan)",
+        rows.append([rank_text(item["rank"]), facts.label(item["configurationId"]), item["plan"],
                      DASH if item["multiple"] is None else f"{item['multiple']:g}×", usd(item["costUsd"]), fnum(item["value"], 1), fnum(item["quality"], 1),
-                     item["grade"] or "fallback", band_label])
+                     item["grade"], band_label])
     return ("\n\n### Plan ranking: every plan (O48)\n\n" + PLAN_ROW_TEXT + " " + plan_evidence_line(facts.v3["planRows"]) + "\n\n"
             + markdown_table(["Plan rank", "Configuration", "Plan", "Value Multiple", "Plan cost (USD per basket run)", "Plan value", "Quality", "Route evidence", "Noise band"],
-                             rows, numeric={0, 3, 4, 5, 6}))
+                             rows, numeric={0, 3, 4, 5, 6})
+            + "\n\n" + not_ranked_on_plan_line(facts))
+
+
+def not_ranked_on_plan_line(facts):
+    """O224: the configurations ranked on the API basis that have no eligible Plan route, so no Plan row."""
+
+    missing = sorted(facts.label(facts.source_id(entry)) for entry in facts.ranked if entry["cost"].get("notRanked") and entry["rank"]["api"] is not None)
+    if not missing:
+        return "Every configuration ranked on the API basis has an admitted plan route."
+    return (f"Not ranked on the Plan basis (no admitted plan route, owner decision O224; every cell searched in four stages, O222): "
+            f"{series(missing)}. {'It stays' if len(missing) == 1 else 'They stay'} ranked on the API basis.")
 
 
 def plan_evidence_line(plan_rows):
@@ -880,16 +909,15 @@ def plan_evidence_line(plan_rows):
     ranked = [item for item in plan_rows if item["rank"] is not None]
     stale = {"possibly-superseded", "expired", plan_routes.FAULT_FLAG}
     count = lambda flag: sum(1 for item in ranked if flag in item.get("flags", []))
-    fallback = sum(1 for item in ranked if item.get("fallback"))
-    current = sum(1 for item in ranked if not item.get("fallback") and not stale & set(item.get("flags", [])))
+    current = sum(1 for item in ranked if not stale & set(item.get("flags", [])))
     return (f"Route evidence over its {len(ranked)} ranked rows: {current} on a current route; {count('possibly-superseded')} possibly superseded, "
-            f"{count('expired')} expired and {count(plan_routes.FAULT_FLAG)} in a fault window (a row can carry several flags); {fallback} on the API-cost fallback.")
+            f"{count('expired')} expired and {count(plan_routes.FAULT_FLAG)} in a fault window (a row can carry several flags).")
 
 
-PLAN_ROW_TEXT = ("The Plan ranking has one row per configuration and subscription plan (owner decision O48): each plan on which the configuration "
-                 "has an admitted route, with that plan's route chosen by the official comparator; a configuration with no admitted route keeps one "
-                 "API-cost row. Rows of one configuration share its quality and API cost and differ only by the plan's Value Multiple. The table above "
-                 "shows each configuration's own plan row (its selected route).")
+PLAN_ROW_TEXT = ("The Plan ranking has one row per configuration, on its most favorable plan (owner decisions O48, O219): of the plans on "
+                 "which the configuration has an admitted route, each with its route chosen by the official comparator, the plan whose route gives "
+                 "the lowest Plan cost. A configuration with no admitted route is not ranked on the Plan basis and has no Plan cost (owner decision "
+                 "O224); it is listed below the table. The table above shows each configuration's own plan row (its selected route).")
 
 
 def open_web_text(step):
@@ -1026,7 +1054,7 @@ def readme(facts):
 **Version:** {VERSION}
 **Updated:** {DATE}
 **Methodology:** {v3['methodologyVersion']} · {v3['basketVersion']} · anchor version {v3['anchorVersion']}
-**Scope:** {len(facts.ranked)} cohort configurations ({sum(1 for entry in facts.ranked if entry['overall']['api'] is not None)} with a value score) from a {len(facts.scores['models'])}-model AA-mapped roster; value is a {facts.cost_pct:.0f}% cost score (nominal weight{influence_text(v3, short=True)}) plus {facts.quality_pct:.0f}% quality over {len(q.LEAVES)} benchmark leaves
+**Scope:** {len(facts.ranked)} ranked configurations ({sum(1 for entry in facts.ranked if entry['overall']['api'] is not None)} with a value score) of a {len(facts.scores['models'])}-configuration AA-mapped roster; value is a {facts.cost_pct:.0f}% cost score (nominal weight{influence_text(v3, short=True)}) plus {facts.quality_pct:.0f}% quality over {len(q.LEAVES)} benchmark leaves
 
 ## What ValueRank claims
 
@@ -1034,7 +1062,7 @@ def readme(facts):
 
 ## Current result
 
-ValueRank ranks frontier AI model configurations (see Model inclusion) by value for software engineering and DevOps work, separately for API buyers and for subscription (Plan) buyers. It publishes {len(q.TRACKS)} rankings (owner decision O53), each over the configurations that have its complete benchmark set: the **{q.TRACK_NAMES[q.DEFAULT_TRACK]}** below ({viewmodel.TRACK_LEADS[q.DEFAULT_TRACK][0].lower()}{viewmodel.TRACK_LEADS[q.DEFAULT_TRACK][1:-1]}) and {names(['the ' + q.TRACK_NAMES[track] for track in facts.tracks])} after it. The {q.TRACK_NAMES[q.DEFAULT_TRACK]}'s leaves: {leaf_set_text(q.LEAVES)}. Value is a fixed **{facts.cost_pct:.0f}%** cost score plus **{facts.quality_pct:.0f}%** benchmark quality.{influence_text(v3)}{negative_cost_banner(v3).replace(chr(10), ' ').replace('**', '')} Cost is the {method['costLabel']}: Artificial Analysis' (AA) published cost of running the {series(admitted)} once at API rates (the {q.TRACK_NAMES[q.DEFAULT_TRACK]}'s basket; each ranking admits its own components, E254), scored on a log scale against frozen anchors so cost ratios keep their size.{coding_share_text(v3)} Quality is the weighted mean of {len(q.LEAVES)} (in the {q.TRACK_NAMES[q.DEFAULT_TRACK]}; {', '.join(f'{len(q.TRACKS[track])} in the {q.TRACK_NAMES[track]}' for track in q.TRACKS if track != q.DEFAULT_TRACK)}) benchmark leaves on fixed 0–100 anchors, and every configuration ranked in a ranking has all of that ranking's leaves for its exact configuration (O36): a leaf AA has not run comes from another party's run of the same benchmark, then from the model provider's published result, and a configuration still missing one after a logged exhaustive search is listed, not ranked. The Plan ranking divides the basket's API cost by a subscription route's Value Multiple at full utilisation, with one row per configuration and plan (O48), and uses the API cost, flagged, when no route is admitted.{exploratory}
+ValueRank ranks frontier AI model configurations (see Model inclusion) by value for software engineering and DevOps work, separately for API buyers and for subscription (Plan) buyers. It publishes {len(q.TRACKS)} rankings (owner decision O53), each over the configurations that have its complete benchmark set: the **{q.TRACK_NAMES[q.DEFAULT_TRACK]}** below ({viewmodel.TRACK_LEADS[q.DEFAULT_TRACK][0].lower()}{viewmodel.TRACK_LEADS[q.DEFAULT_TRACK][1:-1]}) and {names(['the ' + q.TRACK_NAMES[track] for track in facts.tracks])} after it. The {q.TRACK_NAMES[q.DEFAULT_TRACK]}'s leaves: {leaf_set_text(q.LEAVES)}. Value is a fixed **{facts.cost_pct:.0f}%** cost score plus **{facts.quality_pct:.0f}%** benchmark quality.{influence_text(v3)}{negative_cost_banner(v3).replace(chr(10), ' ').replace('**', '')} Cost is the {method['costLabel']}: Artificial Analysis' (AA) published cost of running the {series(admitted)} once at API rates (the {q.TRACK_NAMES[q.DEFAULT_TRACK]}'s basket; each ranking admits its own components, E254), scored on a log scale against frozen anchors so cost ratios keep their size.{coding_share_text(v3)} Quality is the weighted mean of {len(q.LEAVES)} (in the {q.TRACK_NAMES[q.DEFAULT_TRACK]}; {', '.join(f'{len(q.TRACKS[track])} in the {q.TRACK_NAMES[track]}' for track in q.TRACKS if track != q.DEFAULT_TRACK)}) benchmark leaves on fixed 0–100 anchors, and every configuration ranked in a ranking has all of that ranking's leaves for its exact configuration (O36): a leaf AA has not run comes from another party's run of the same benchmark, then from the model provider's published result, and a configuration still missing one after a logged exhaustive search is listed, not ranked. The Plan ranking divides the basket's API cost by a subscription route's Value Multiple at full utilisation, with one row per configuration, on its most favorable plan (O48, O219); a configuration with no eligible route is not ranked on the Plan basis and stays ranked on the API basis (O224).{exploratory}
 
 {leaders(facts)}
 
@@ -1221,7 +1249,7 @@ Cost score S_C = 100 × (ln c_H − ln c) / (ln c_H − ln c_L), clipped to 0–
 
 Quality is the weighted mean of the leaves observed for the exact configuration, each placed on fixed 0–100 anchors from its raw value (clipped, with saturation disclosed). Group shares of quality: {', '.join(f"{q.GROUP_LABELS[group]} {share_value:.0f}%" for group, share_value in q.GROUPS.items())}.
 
-**Two leading rankings and a diagnostic one (owner decisions O52–O55, O61, O121).** ValueRank picks each ranking's benchmark set and ranks the configurations that have all of it, balancing the number of benchmarks against the number of configurations ranked. Outside AA, independent software-engineering benchmarks run few efforts per model, so no single set covers the cohort: LiveBench 2.0 and Vals AI run each model once at its top effort, and AI Coding Daily mostly at high and medium effort. The **{q.TRACK_NAMES['max']}** (leading, O54) adds LiveBench 2.0 Overall, LiveBench's weighted mean of its seven categories (Long Agentic, Reasoning, Coding, Browser, Data Analysis, Research, Design; release 2026-10-23, O67; O61: all are needed in the SDLC, and as an uncontaminated benchmark it carries no less weight than any single AA leaf), Vals Vibe Code Bench v1.1 and Vals Code Migration v1.1; the **{q.TRACK_NAMES['aicd']}** adds AI Coding Daily (its bug-finding column excluded because it overlaps Bug Hunt). Each ranking has its own frozen anchors, quality bars, scenario run and diagnostics, so values are comparable within a ranking, not across. A third, the **{q.TRACK_NAMES['common']}** (owner decision O121), scores every configuration with AA's leaves and Bug Hunt, at any effort, on the ten leaves the two leading rankings share, at the O55 weights ({leaf_set_text(q.TRACKS['common'])}); it has its own anchors, bars and scenario run but earns no label and never holds a release, and its bar answers are printed beside the leading rankings' so that a cheap effort they cannot rank is still compared. Surge's Complex Constraints (instruction following, IFBench's successor) is dropped for now and CursorBench 4.0 and Surge sudo L7 are excluded by the owner; Epoch MirrorCode, SWE-bench-Live and SWE-PolyBench each cover too few cohort configurations at their exact effort (O53, O54; [research record](research/2026-10-23-swe-benchmarks/reports/SWE%20benchmark%20candidates.md)). MiMo-V2.6-Pro's results are taken at high, its AA configuration (O54); Vals records its run without a level, read as the same single reasoning mode (E252). Kimi K3.1 Pro's results are taken at max, its maximum and default effort (O66).
+**Two leading rankings and a diagnostic one (owner decisions O52–O55, O61, O121).** ValueRank picks each ranking's benchmark set and ranks the configurations that have all of it, balancing the number of benchmarks against the number of configurations ranked. Outside AA, independent software-engineering benchmarks run few efforts per model, so no single set covers the cohort: LiveBench 2.0 runs each model once, normally at its top effort, and AI Coding Daily mostly at high and medium effort. The **{q.TRACK_NAMES['max']}** (leading, O54) adds LiveBench 2.0 Overall, LiveBench's weighted mean of its seven categories (Long Agentic, Reasoning, Coding, Browser, Data Analysis, Research, Design; release 2026-10-23, O67; O61: all are needed in the SDLC, and as an uncontaminated benchmark it carries no less weight than any single AA leaf) (Vals Code Migration v1.1 and Vibe Code Bench v1.1 left it by owner decisions O221, 2026-12-02, and O225, 2026-12-04); the **{q.TRACK_NAMES['aicd']}** adds AI Coding Daily (its bug-finding column excluded because it overlaps Bug Hunt). Each ranking has its own frozen anchors, quality bars, scenario run and diagnostics, so values are comparable within a ranking, not across. A third, the **{q.TRACK_NAMES['common']}** (owner decision O121), scores every configuration with AA's leaves and Bug Hunt, at any effort, on the {len(q.TRACKS['common'])} leaves the two leading rankings share, at the O55 weights ({leaf_set_text(q.TRACKS['common'])}); it has its own anchors, bars and scenario run but earns no label and never holds a release, and its bar answers are printed beside the leading rankings' so that a cheap effort they cannot rank is still compared. Surge's Complex Constraints (instruction following, IFBench's successor) is dropped for now and CursorBench 4.0 and Surge sudo L7 are excluded by the owner; Epoch MirrorCode, SWE-bench-Live and SWE-PolyBench each cover too few cohort configurations at their exact effort (O53, O54; [research record](research/2026-10-23-swe-benchmarks/reports/SWE%20benchmark%20candidates.md)). While they were in the cohort (until 2026-11-26), MiMo-V2.6-Pro's results were taken at high, its AA configuration (O54), with Vals' level-less run read as the same single reasoning mode (E252), and Kimi K3.1 Pro's at max, its maximum and default effort (O66).
 
 {markdown_table(['Leaf', 'Group'] + [f"Weight, {q.TRACK_NAMES[track]}" for track in q.TRACKS] + ['Raw unit', 'Score', 'Run by'], leaf_rows, numeric={2, 3})}
 
@@ -1233,13 +1261,13 @@ Coverage is the observed share of quality weight. A row is **provisional** when 
 
 ## Plan basis
 
-Plan cost = basket API cost ÷ a subscription route's Value Multiple, at full utilisation. **The Plan ranking has one row per configuration and plan (owner decision O48)**: every plan on which the configuration has an eligible route, each plan's route chosen by the comparator below among that plan's candidates; rows of one configuration share its quality and API cost and differ only by the plan's multiple, share every scenario draw, and are told apart by any value gap; a configuration's own Plan figures (the main table, model pages, and the Plan diagnostics that rebuild anchors or move evidence) are those of its selected route's plan row. Every route record names one model and one plan (O45). A Value Multiple is the API-priced usage a subscription delivers per dollar of fee. Route evidence is graded: **controlled** measurements of the exact model (or, ranked just below them, of the same model at another effort: an O88 route, measured evidence under O90), **reports** (at least two independent, comparable end-user reports concordant within 20%), owner **assumptions** (a measured multiple transferred to another model, or an O46 quota ceiling, labelled), and **diagnostic** evidence, which is shown but never ranked. Two owner-authorised classes sit beside them: GPT-6.1 Sol and GPT-6 Astra keep their own SemiAnalysis figure on every ChatGPT plan (a figure that names a model without an effort binds to its unsuffixed, max row), and every other GPT row takes the lower of the two figures per plan as a labelled assumption (O45); each MiMo-V2.6 model takes, per Token Plan tier, the quota-implied ceiling — the tier's monthly credits valued at Xiaomi's API rate for that model over the list fee — labelled provider-derived and not a measurement (O46), because Xiaomi prices credits at parity with its API and no end-user measurement of a V2.6 billing period exists. Routes certifiably dearer than another identified route of at least equal grade are set aside (E88); the official route is then chosen by identification class, evidence grade, the comparison multiple, lower gross cash and route ID (E85). Evidence past its 90-day expiry and 30-day grace is demoted to diagnostic. A configuration without an admitted route uses its API cost, flagged. Each Plan row publishes its fee period, the cash paid and the selected multiple's amount (multiple × gross cash), typed by what the measurement establishes (E166): measured-workload capacity, observed eligible consumption with capacity not established, assumed API-equivalent consumption for an owner-named transfer (with its donor), consumption measured on the same model at another effort (an O88 route, with its donor), the full quota at API rates for an O46 ceiling, or identified target-workload capacity; API-fallback rows publish none.
+Plan cost = basket API cost ÷ a subscription route's Value Multiple, at full utilisation. **The Plan ranking has one row per configuration, on its most favorable plan (owner decisions O48 and O219)**: among the plans on which the configuration has an eligible route, each plan's route chosen by the comparator below among that plan's candidates, the plan whose route gives the lowest Plan cost; its other plans are disclosed beside it and never ranked, and a configuration's own Plan figures (the main table, model pages and the Plan diagnostics) are those of that row. Every route record names one model and one plan (O45). A Value Multiple is the API-priced usage a subscription delivers per dollar of fee. Route evidence is graded: **controlled** measurements of the exact model (or, ranked just below them, of the same model at another effort: an O88 route, measured evidence under O90), **reports** (at least two independent, comparable end-user reports concordant within 20%), owner **assumptions** (a measured multiple transferred to another model, or an O46 quota ceiling, labelled), and **diagnostic** evidence, which is shown but never ranked. Two owner-authorised classes sit beside them: GPT-6.1 Sol and GPT-6 Astra keep their own SemiAnalysis figure on every ChatGPT plan (a figure that names a model without an effort binds to its unsuffixed, max row), and every other GPT row takes the lower of the two figures per plan as a labelled assumption (O45); each MiMo-V2.6 model takes, per Token Plan tier, the quota-implied ceiling — the tier's monthly credits valued at Xiaomi's API rate for that model over the list fee — labelled provider-derived and not a measurement (O46), because Xiaomi prices credits at parity with its API and no end-user measurement of a V2.6 billing period exists. Routes certifiably dearer than another identified route of at least equal grade are set aside (E88); the official route is then chosen by identification class, evidence grade, the comparison multiple, lower gross cash and route ID (E85). Evidence past its 90-day expiry and 30-day grace is demoted to diagnostic. A configuration without an eligible route has no Plan row: it is not ranked on the Plan basis and stays ranked on the API basis (owner decision O224). Each Plan row publishes its fee period, the cash paid and the selected multiple's amount (multiple × gross cash), typed by what the measurement establishes (E166): measured-workload capacity, observed eligible consumption with capacity not established, assumed API-equivalent consumption for an owner-named transfer (with its donor), consumption measured on the same model at another effort (an O88 route, with its donor), the full quota at API rates for an O46 ceiling, or identified target-workload capacity.
 
 **What the plan unit claims.** {notes['unitClaim']} {notes['failureRate']} {notes['aaDependence']} {notes['maximumRule']} Independent measurements of each plan's allowance are listed by measurer, with dates and evidence classes, in [README.md](README.md#independent-allowance-measurements) and on the [plans page]({SITE_URL}/plans/#allowance-evidence); the snapshot is `data/plan_allowance_measurements.json`.
 
-**Identification (E61).** A multiple is measured on its own workload; it identifies the basket's multiple only when the workloads match. Today {yield_['pointIdentified']} of {yield_['rows']} Plan rows are point-identified and {yield_['setIdentified']} set-identified, so the Plan ranking is {'labelled exploratory' if yield_['exploratory'] else 'not labelled exploratory'}. A measured-only Plan view (`{measured['id']}`) re-runs the selection over {measured['admission']}, without owner assumptions or API fallbacks. Because the official Plan anchors include owner assumptions and API fallbacks, a calibration diagnostic rescores the measured-only rows on anchors built from measured evidence alone (E164), so an assumption's effect through the exchange rate is visible.
+**Identification (E61).** A multiple is measured on its own workload; it identifies the basket's multiple only when the workloads match. Today {yield_['pointIdentified']} of {yield_['rows']} Plan rows are point-identified and {yield_['setIdentified']} set-identified, so the Plan ranking is {'labelled exploratory' if yield_['exploratory'] else 'not labelled exploratory'}. A measured-only Plan view (`{measured['id']}`) re-runs the selection over {measured['admission']}, without owner assumptions. Because the official Plan rows include owner assumptions, a calibration diagnostic rescores the measured-only rows on anchors built from measured evidence alone (E164), so an assumption's effect through the exchange rate is visible.
 
-**Subscription evidence policy** (as of {facts.routes_document['asOf']}; reporting window {routes_policy['reportingWindow']['start']} to {routes_policy['reportingWindow']['end']}{search_gap_text(routes_policy)}):
+**Subscription evidence policy** (as of {facts.routes_document['asOf']}; reporting window {routes_policy['reportingWindow']['start']} to {routes_policy['reportingWindow']['end']}{search_gap_text(routes_policy)}{report_search_text(facts.v3)}):
 
 - Default numerator: {routes_policy['defaultNumerator']}
 - Selected source for {', '.join(exception['providers'])}: [SemiAnalysis]({exception['sourceUrl']}) ({exception['publicationDate']}, owner-selected {exception['authorizedOn']}): {exception['evidenceType']}
@@ -1254,7 +1282,7 @@ Plan cost = basket API cost ÷ a subscription route's Value Multiple, at full ut
 
 {streams}
 
-S1 also runs with the endpoint-heavy kernel. **S1T (owner decision O39, as amended by O142)** redraws every leaf with task-sampling noise from its published task count: a binomial leaf from its Jeffreys posterior Beta(k + ½, n − k + ½) on the 0–100 scale, which stays inside the score domain without clipping (O142), every other leaf from a normal with its plug-in SD (the proportion taken as (k + ½)/(n + 1), so a 0% or 100% score keeps a positive spread), clipped to 0–100 ({sampling_counts_text()}, AA-Omniscience's {value_v3.SAMPLING_TASKS['omniscience']:,} questions scored +1/0/−1, LiveBench 2.0 Overall as the weighted mean of its seven category shares, with the release's weights (O67) (Long Agentic 18, Reasoning 4, Coding 29, Browser 25, Data Analysis 3, Research 22, Design 25; Reasoning and Data Analysis publish only their parts, so their counts are the wide reading, E264), AI Coding Daily's 6 graded projects), with GDPval-AA drawn from each row's displayed rating interval read as a 95% normal interval (an assumption) and the two Vals boards from Vals' published standard error (E256). Tasks are treated as independent, so it is an approximation; it never authorises a label or changes a score. From the same noise the ranking prints a **noise band** beside each rank (O42): rows in value order join the current band while their value is not separable from the band's first row (1.96 × √(SD_i² + SD_j²), with analytic quality-leaf SDs; cost is not drawn), otherwise they start a new one, so every row is inseparable from its band's first row and adjacent rows in different bands may also be inseparable. Shared tasks correlate two rows' errors and narrow the true threshold (separable adjacent ranks at correlations 0.3 and 0.6 are published), while omitted sources widen it (run-to-run and harness variance, AA's single cost run, owner-assumption error on the Plan basis); the net direction is not established. Each bar also has a **noise-margin companion** (O44): the cheapest configuration whose displayed quality clears the bar by at least the quality noise margin, 1.96 × √2 × the median row's quality SD. On the Plan basis the core streams (S1, S2, S1M and S1T) run with owner assumptions off (E167): a row whose selected route rests on any owner assumption is unevaluable there, never reselected or replaced by API cost, while S0 keeps the displayed record. {interval_notes}A cheapest-above-the-bar label is published only when the share clears a sequential threshold with its per-look error controlled. Not quantified in these shares:
+S1 also runs with the endpoint-heavy kernel. **S1T (owner decision O39, as amended by O142)** redraws every leaf with task-sampling noise from its published task count: a binomial leaf from its Jeffreys posterior Beta(k + ½, n − k + ½) on the 0–100 scale, which stays inside the score domain without clipping (O142), every other leaf from a normal with its plug-in SD (the proportion taken as (k + ½)/(n + 1), so a 0% or 100% score keeps a positive spread), clipped to 0–100 ({sampling_counts_text()}, AA-Omniscience's {value_v3.SAMPLING_TASKS['omniscience']:,} questions scored +1/0/−1, LiveBench 2.0 Overall as the weighted mean of its seven category shares, with the release's weights (O67) (Long Agentic 18, Reasoning 4, Coding 29, Browser 25, Data Analysis 3, Research 22, Design 25; Reasoning and Data Analysis publish only their parts, so their counts are the wide reading, E264), AI Coding Daily's 6 graded projects). Tasks are treated as independent, so it is an approximation; it never authorises a label or changes a score. From the same noise the ranking prints a **noise band** beside each rank (O42): rows in value order join the current band while their value is not separable from the band's first row (1.96 × √(SD_i² + SD_j²), with analytic quality-leaf SDs; cost is not drawn), otherwise they start a new one, so every row is inseparable from its band's first row and adjacent rows in different bands may also be inseparable. Shared tasks correlate two rows' errors and narrow the true threshold (separable adjacent ranks at correlations 0.3 and 0.6 are published), while omitted sources widen it (run-to-run and harness variance, AA's single cost run, owner-assumption error on the Plan basis); the net direction is not established. Each bar also has a **noise-margin companion** (O44): the cheapest configuration whose displayed quality clears the bar by at least the quality noise margin, 1.96 × √2 × the median row's quality SD. On the Plan basis the core streams (S1, S2, S1M and S1T) run with owner assumptions off (E167): a row whose selected route rests on any owner assumption is unevaluable there, never reselected or replaced by API cost, while S0 keeps the displayed record. {interval_notes}A cheapest-above-the-bar label is published only when the share clears a sequential threshold with its per-look error controlled. Not quantified in these shares:
 
 {not_quantified}
 
@@ -1380,11 +1408,11 @@ def scores_markdown(facts):
         table = row["plan"]["routeAlternatives"]
         if not table["pairs"]:
             continue
-        fallback = table["leaveSelectedOut"]
+        runner_up = table["leaveSelectedOut"]
         alternative_rows.append([
             configuration_label(row, facts.names), table["admissiblePairs"], table["unidentifiedPairs"],
             "; ".join(f"{item['routeId']} ({item['displayedMultiple']:g}×, {item['status']})" for item in table["pairs"]),
-            f"{fallback['routeId']} ({fallback['displayedMultiple']:g}×, value {fnum(fallback['displayedPlanValue'], 2)})" if fallback else "none: the row would fall back to API cost (O13)",
+            f"{runner_up['routeId']} ({runner_up['displayedMultiple']:g}×, value {fnum(runner_up['displayedPlanValue'], 2)})" if runner_up else "none: the configuration would leave the Plan ranking (O224)",
         ])
     routed = [row for row in v3["rows"] if row["plan"]["routeAlternatives"]["pairs"]]
     workday = sorted({row["plan"]["workday"]["status"] for row in routed})
@@ -1505,7 +1533,7 @@ def scenario_panel_note(facts):
 
 
 def anchor_setter(facts, end):
-    """One official Plan anchor setter; an API-cost fallback plan row already names its evidence (O48); a setter whose AA cost
+    """One official Plan anchor setter; a plan row already names its evidence (O48); a setter whose AA cost
     omits a pricing term says so (O94: it leaves the anchors at the next freeze)."""
 
     label = facts.label(end["row"])
@@ -1655,7 +1683,7 @@ def rank_change_text(changes, names_label):
             f"({names_label([row_id for row_id, change in moved.items() if abs(change) == largest])})")
 
 
-LEAF_LABELS = {key: leaf.label for key, leaf in q.ALL_LEAVES.items()}
+LEAF_LABELS = {**q.RETIRED_LEAF_LABELS, **{key: leaf.label for key, leaf in q.ALL_LEAVES.items()}}
 
 
 def gap_fill_text(sensitivity, facts):
@@ -1923,7 +1951,6 @@ def diagnostics_markdown(facts):
     drift = diagnostics["groupDrift"]
     shares = diagnostics["qualitySourceShares"]
     abstention = diagnostics["omniscienceAbstentionSensitivity"]
-    logistic = diagnostics["gdpvalLogisticSensitivity"]
     lines = [
         f"- **Terminal-Bench cross-source agreement (AA's {harness['defaultHarness']} run against tbench.ai):** {harness['agreement']['status']}; {len(harness['harnessMixed'])} rows take the leaf from tbench.ai (gap fill).",
         workload_cross_check_text(facts, diagnostics.get("workloadCrossCheck")),
@@ -1944,7 +1971,6 @@ def diagnostics_markdown(facts):
         f"- **Non-discriminating leaves:** {names(diagnostics['nonDiscriminatingLeaves'])}.",
         f"- **Group drift:** {drift['status']}" + ("; flagged: " + names([group for group, item in drift.get('groups', {}).items() if item['flag']]) if drift.get("groups") else "") + ".",
         f"- **Omniscience abstention sensitivity** ({abstention['rule']}): {rank_change_text(abstention['rankChanges']['changes'], facts.labels)}.",
-        f"- **GDPval-AA logistic sensitivity** ({logistic['rule']}): API {rank_change_text(logistic['api']['rankChanges']['changes'], facts.labels)}; Plan {rank_change_text(logistic['plan']['rankChanges']['changes'], facts.labels)}.",
     ]
     stability = diagnostics["anchorStability"]
     lines.append(
@@ -2105,7 +2131,7 @@ Route evidence as of {facts.routes_document['asOf']}. Full allocation regimes, w
 
 ### Plan amounts and their lineage
 
-Each routed row's amount with what it measures, how it was derived and which objects it comes from (E166, E168); API-fallback rows have none.
+Each routed row's amount with what it measures, how it was derived and which objects it comes from (E166, E168); a configuration without an eligible route has no Plan row and none (O224).
 
 {markdown_table(['Configuration', 'Amount (USD per fee period)', 'Measures', 'Derivation', 'Workload', 'Cash object', 'Measurement object'], amount_rows, numeric={1})}
 

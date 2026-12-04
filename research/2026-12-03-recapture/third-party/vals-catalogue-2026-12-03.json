@@ -1,0 +1,719 @@
+{
+ "capturedAt": "2026-12-03T04:54:31Z",
+ "method": "As on 2026-10-25, 2026-10-30, 2026-11-01 and 2026-11-26: each board page read, its benchmarkViewUrl prop's hashed /_astro/benchmark_view_*.json downloaded (vals/<stem>.json, URL in vals/<stem>.jsonUrl.txt); values from tasks.overall.<model key>. Exact = same Vals model key (model version) and reasoning_effort/compute_effort equal to AA's effort; absent otherwise. The Vibe Code Bench leaf is v1.1.1 (owner decision 2026-11-26; Vals archived v1.1): the 'vibe-code' board's coverage holds v1.1.1 values, each cell stating version v1.1.1, and the v1.1 values are in that board's predecessorReference, never in coverage. Code Migration stays v1.1 and is recorded for reference (owner decision O221, 2026-12-02, dropped it from the max-effort ranking). Vals model pages (Fable 5.2, Gemini 4 Neon, Muse Ember) read 2026-12-03T04:54:40Z in vals/_models/.",
+ "cohortSource": "research/2026-12-03-recapture/cohort.json (31 configurations: 20 frontier, 11 near, 0 retained; sha256 13307022eb527b77081586a92a68da0170607792515529829db5367f372d2750)",
+ "benchmarks": [
+  {
+   "slug": "vibe-code",
+   "name": "Vibe Code Bench v1.1.1",
+   "version": "1.1.1",
+   "updated": "2026-12-02",
+   "models": 52,
+   "harness": "OpenHands, the same for every model row",
+   "sourceUrl": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
+   "jsonUrl": "https://www.vals.ai/_astro/benchmark_view_vibe_code_bench_v1_1_1.BrfHSDsa.json",
+   "captureFile": "research/2026-12-03-recapture/third-party/vals/vibe-code-v1-1-1.json",
+   "readAt": "2026-12-03T04:54:30Z",
+   "pageReadAt": "2026-12-03T04:54:22Z",
+   "jsonLastModified": "Wed, 02 Dec 2026 21:38:29 GMT",
+   "changesSince20261126": {
+    "jsonUrlThen": "https://www.vals.ai/_astro/benchmark_view_vibe_code_bench_v1_1_1.CpJZFzHs.json",
+    "jsonUrlNow": "https://www.vals.ai/_astro/benchmark_view_vibe_code_bench_v1_1_1.BrfHSDsa.json",
+    "updatedThen": "2026-11-21",
+    "added": [
+     "amazon/ergo-1.0"
+    ],
+    "removed": [],
+    "valueChanged": [],
+    "fileIdentical": false
+   },
+   "coverage": {
+    "gpt-6-luna-low": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (65.315), not low; not transferred.",
+     "version": "v1.1.1"
+    },
+    "gpt-6-luna-medium": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (65.315), not medium; not transferred.",
+     "version": "v1.1.1"
+    },
+    "claude-haiku-5-5-low": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (76.586), not low; not transferred.",
+     "version": "v1.1.1"
+    },
+    "gpt-6-luna-high": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (65.315), not high; not transferred.",
+     "version": "v1.1.1"
+    },
+    "claude-haiku-5-5-medium": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (76.586), not medium; not transferred.",
+     "version": "v1.1.1"
+    },
+    "muse-ember-xhigh": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (63.962), not xhigh; not transferred.",
+     "version": "v1.1.1"
+    },
+    "muse-ember": {
+     "status": "exact",
+     "value": 63.962,
+     "stderr": 4.164,
+     "valsKey": "meta/muse-ember",
+     "effort": "max",
+     "harness": "OpenHands",
+     "note": "Vals' Muse Ember page (vals/_models/meta_muse-ember.html) records 'Reasoning Effort: max'.",
+     "version": "v1.1.1"
+    },
+    "gpt-6.1-terra-medium": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (75.52), not medium; not transferred.",
+     "version": "v1.1.1"
+    },
+    "gpt-6.2-sol-low": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (79.483), not low; not transferred.",
+     "version": "v1.1.1"
+    },
+    "gpt-6.1-terra-high": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (75.52), not high; not transferred.",
+     "version": "v1.1.1"
+    },
+    "gpt-6.1-sol-medium": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (75.101), not medium; not transferred.",
+     "version": "v1.1.1"
+    },
+    "gpt-6.2-sol-medium": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (79.483), not medium; not transferred.",
+     "version": "v1.1.1"
+    },
+    "gpt-6.2-sol-high": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (79.483), not high; not transferred.",
+     "version": "v1.1.1"
+    },
+    "gpt-6.2-sol-xhigh": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (79.483), not xhigh; not transferred.",
+     "version": "v1.1.1"
+    },
+    "gpt-6.2-sol": {
+     "status": "exact",
+     "value": 79.483,
+     "stderr": 3.658,
+     "valsKey": "openai/gpt-6.2-sol",
+     "effort": "max",
+     "harness": "OpenHands",
+     "note": null,
+     "version": "v1.1.1"
+    },
+    "gpt-6.2-astra-high": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (78.567), not high; not transferred.",
+     "version": "v1.1.1"
+    },
+    "gpt-6.2-astra-xhigh": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (78.567), not xhigh; not transferred.",
+     "version": "v1.1.1"
+    },
+    "gpt-6.2-astra": {
+     "status": "exact",
+     "value": 78.567,
+     "stderr": 3.47,
+     "valsKey": "openai/gpt-6.2-astra",
+     "effort": "max",
+     "harness": "OpenHands",
+     "note": null,
+     "version": "v1.1.1"
+    },
+    "claude-fable-5-2-xhigh": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at high (83.519), not xhigh; not transferred.",
+     "version": "v1.1.1"
+    },
+    "claude-fable-5-2": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at high (83.519), not max; not transferred.",
+     "version": "v1.1.1"
+    },
+    "claude-fable-5-2-high": {
+     "status": "exact",
+     "value": 83.519,
+     "stderr": 3.25,
+     "valsKey": "anthropic/claude-fable-5-2",
+     "effort": "high",
+     "harness": "OpenHands",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (as on 2026-10-25, 2026-11-01 and 2026-11-26). Vals' Claude Fable 5.2 page (vals/_models/anthropic_claude-fable-5-2.html) records 'Compute Effort: high'; Vals evaluated this model at high only.",
+     "version": "v1.1.1"
+    },
+    "gemini-4-neon": {
+     "status": "exact",
+     "value": 80.228,
+     "stderr": 3.248,
+     "valsKey": "google/cobalt-c-high-1p00",
+     "effort": "xhigh",
+     "harness": "OpenHands",
+     "note": "Vals' JSON names this row 'google/cobalt-c-high-1p00' (a pre-release codename); the benchmark page labels the same row 'Gemini 4 Neon' (link /models/google_gemini-4-neon) with identical score (80.23%) and cost ($6.76), and the Gemini 4 Neon model page (vals/_models/google_gemini-4-neon.html) records Reasoning Effort: xhigh, equal to the key's reasoning_effort.",
+     "match": "page label (rendered row)",
+     "renderedRow": {
+      "model": "Gemini 4 Neon",
+      "scorePct": 80.23,
+      "costPerTest": 6.76
+     },
+     "version": "v1.1.1"
+    },
+    "gemini-4-carbon": {
+     "status": "exact",
+     "value": 75.772,
+     "stderr": 3.601,
+     "valsKey": "google/gemini-4-carbon",
+     "effort": "high",
+     "harness": "OpenHands",
+     "note": null,
+     "version": "v1.1.1"
+    },
+    "gemini-4-neon-high": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at xhigh (80.228), not high; not transferred.",
+     "version": "v1.1.1"
+    },
+    "claude-opus-5-5": {
+     "status": "exact",
+     "value": 78.49,
+     "stderr": 3.328,
+     "valsKey": "anthropic/claude-opus-5-5",
+     "effort": "max",
+     "harness": "OpenHands",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (as on 2026-10-25, 2026-11-01 and 2026-11-26).",
+     "version": "v1.1.1"
+    },
+    "gpt-6.2-astra-medium": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (78.567), not medium; not transferred.",
+     "version": "v1.1.1"
+    },
+    "gemini-4-neon-medium": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at xhigh (80.228), not medium; not transferred.",
+     "version": "v1.1.1"
+    },
+    "gpt-6.1-sol": {
+     "status": "exact",
+     "value": 75.101,
+     "stderr": 3.466,
+     "valsKey": "openai/gpt-6.1-sol",
+     "effort": "max",
+     "harness": "OpenHands",
+     "note": null,
+     "version": "v1.1.1"
+    },
+    "gpt-6.1-terra-xhigh": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (75.52), not xhigh; not transferred.",
+     "version": "v1.1.1"
+    },
+    "claude-haiku-5-5": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (76.586), not xhigh; not transferred.",
+     "version": "v1.1.1"
+    },
+    "gpt-6-luna-xhigh": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (65.315), not xhigh; not transferred.",
+     "version": "v1.1.1"
+    }
+   },
+   "pageSlug": "vibe-code-v1-1-1",
+   "versionStatus": {
+    "archived": false,
+    "bannerText": null,
+    "supersededBy": null,
+    "note": "No 'superseded' or 'Archived Benchmark' banner on the page on 2026-12-03.",
+    "leafDecision": "Owner decision 2026-11-26: v1.1.1 is the leaf; Vals marks v1.1 archived and superseded by it."
+   },
+   "coverageCounts": {
+    "exact": 8,
+    "plausible": 0,
+    "absent": 23
+   },
+   "valueChangesSince20261126": {},
+   "configurationsNotInThe20261126Cohort": [],
+   "valueChangesBasis": "Both reads are Vibe Code Bench v1.1.1 (the leaf since 2026-11-26), so the comparison is like for like.",
+   "predecessorReference": {
+    "neverInCoverage": true,
+    "slug": "vibe-code",
+    "version": "1.1",
+    "updated": "2026-11-19",
+    "models": 134,
+    "sourceUrl": "https://www.vals.ai/benchmarks/vibe-code",
+    "jsonUrl": "https://www.vals.ai/_astro/benchmark_view_vibe_code_bench.DVjiQ-hd.json",
+    "captureFile": "research/2026-12-03-recapture/third-party/vals/vibe-code.json",
+    "readAt": "2026-12-03T04:54:30Z",
+    "versionStatus": {
+     "archived": true,
+     "bannerText": "Vibe Code Bench v1.1 has been superseded by v1.1.1, which upgrades the grader, requires every substep to pass, and fixes ambiguous tests. Previous results are preserved here.",
+     "supersededBy": "Vibe Code Bench v1.1.1",
+     "successorSlug": "vibe-code-v1-1-1"
+    },
+    "changesSince20261126": {
+     "jsonUrlThen": "https://www.vals.ai/_astro/benchmark_view_vibe_code_bench.DVjiQ-hd.json",
+     "jsonUrlNow": "https://www.vals.ai/_astro/benchmark_view_vibe_code_bench.DVjiQ-hd.json",
+     "updatedThen": "2026-11-19",
+     "added": [],
+     "removed": [],
+     "valueChanged": [],
+     "fileIdentical": true
+    },
+    "whatChanged": "Vals' banner on v1.1: 'superseded by v1.1.1, which upgrades the grader, requires every substep to pass, and fixes ambiguous tests'. Of the 51 model keys on both versions, 51 have identical cost per test (the runs look reused and re-graded) and the accuracy falls by 0.7 to 25.7 points (mean 14.7).",
+    "valuesNote": "The v1.1 value and stderr of every cohort configuration that matched exactly on v1.1 (the same exact-effort rule as v1.1.1). Reference only.",
+    "values": {
+     "muse-ember": {
+      "value": 83.703,
+      "stderr": 2.756,
+      "valsKey": "meta/muse-ember",
+      "effort": "max",
+      "version": "v1.1"
+     },
+     "gpt-6.2-sol": {
+      "value": 87.616,
+      "stderr": 2.195,
+      "valsKey": "openai/gpt-6.2-sol",
+      "effort": "max",
+      "version": "v1.1"
+     },
+     "gpt-6.2-astra": {
+      "value": 89.898,
+      "stderr": 2.04,
+      "valsKey": "openai/gpt-6.2-astra",
+      "effort": "max",
+      "version": "v1.1"
+     },
+     "claude-fable-5-2-high": {
+      "value": 93.771,
+      "stderr": 1.152,
+      "valsKey": "anthropic/claude-fable-5-2",
+      "effort": "high",
+      "version": "v1.1"
+     },
+     "gemini-4-neon": {
+      "value": 93.698,
+      "stderr": 1.165,
+      "valsKey": "google/cobalt-c-high-1p00",
+      "effort": "xhigh",
+      "version": "v1.1"
+     },
+     "gemini-4-carbon": {
+      "value": 89.06,
+      "stderr": 2.294,
+      "valsKey": "google/gemini-4-carbon",
+      "effort": "high",
+      "version": "v1.1"
+     },
+     "claude-opus-5-5": {
+      "value": 90.294,
+      "stderr": 1.526,
+      "valsKey": "anthropic/claude-opus-5-5",
+      "effort": "max",
+      "version": "v1.1"
+     },
+     "gpt-6.1-sol": {
+      "value": 88.931,
+      "stderr": 1.893,
+      "valsKey": "openai/gpt-6.1-sol",
+      "effort": "max",
+      "version": "v1.1"
+     }
+    },
+    "v1_1OnlyConfigurations": []
+   }
+  },
+  {
+   "slug": "code-migration-v1-1",
+   "name": "Code Migration v1.1 (reference; O221 dropped it from the max-effort ranking)",
+   "version": "1.1",
+   "updated": "2026-11-19",
+   "models": 31,
+   "harness": "Pi agent harness, the same for every model row",
+   "sourceUrl": "https://www.vals.ai/benchmarks/code-migration-v1-1",
+   "jsonUrl": "https://www.vals.ai/_astro/benchmark_view_code_migration_v1_1.B5SvaXI-.json",
+   "captureFile": "research/2026-12-03-recapture/third-party/vals/code-migration-v1-1.json",
+   "readAt": "2026-12-03T04:54:31Z",
+   "pageReadAt": "2026-12-03T04:54:23Z",
+   "jsonLastModified": "Wed, 02 Dec 2026 22:03:07 GMT",
+   "changesSince20261126": {
+    "jsonUrlThen": "https://www.vals.ai/_astro/benchmark_view_code_migration_v1_1.B5SvaXI-.json",
+    "jsonUrlNow": "https://www.vals.ai/_astro/benchmark_view_code_migration_v1_1.B5SvaXI-.json",
+    "updatedThen": "2026-11-19",
+    "added": [],
+    "removed": [],
+    "valueChanged": [],
+    "fileIdentical": true
+   },
+   "coverage": {
+    "gpt-6-luna-low": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (46.669), not low; not transferred."
+    },
+    "gpt-6-luna-medium": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (46.669), not medium; not transferred."
+    },
+    "claude-haiku-5-5-low": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (52.36), not low; not transferred."
+    },
+    "gpt-6-luna-high": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (46.669), not high; not transferred."
+    },
+    "claude-haiku-5-5-medium": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (52.36), not medium; not transferred."
+    },
+    "muse-ember-xhigh": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "No meta/muse-ember row on this board."
+    },
+    "muse-ember": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "No meta/muse-ember row on this board."
+    },
+    "gpt-6.1-terra-medium": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "No openai/gpt-6.1-terra row on this board."
+    },
+    "gpt-6.2-sol-low": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "No openai/gpt-6.2-sol row on this board."
+    },
+    "gpt-6.1-terra-high": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "No openai/gpt-6.1-terra row on this board."
+    },
+    "gpt-6.1-sol-medium": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (77.324), not medium; not transferred."
+    },
+    "gpt-6.2-sol-medium": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "No openai/gpt-6.2-sol row on this board."
+    },
+    "gpt-6.2-sol-high": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "No openai/gpt-6.2-sol row on this board."
+    },
+    "gpt-6.2-sol-xhigh": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "No openai/gpt-6.2-sol row on this board."
+    },
+    "gpt-6.2-sol": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "No openai/gpt-6.2-sol row on this board."
+    },
+    "gpt-6.2-astra-high": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "No openai/gpt-6.2-astra row on this board."
+    },
+    "gpt-6.2-astra-xhigh": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "No openai/gpt-6.2-astra row on this board."
+    },
+    "gpt-6.2-astra": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "No openai/gpt-6.2-astra row on this board."
+    },
+    "claude-fable-5-2-xhigh": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at high (83.265), not xhigh; not transferred."
+    },
+    "claude-fable-5-2": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at high (83.265), not max; not transferred."
+    },
+    "claude-fable-5-2-high": {
+     "status": "exact",
+     "value": 83.265,
+     "stderr": 3.115,
+     "valsKey": "anthropic/claude-fable-5-2",
+     "effort": "high",
+     "harness": null,
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (as on 2026-10-25, 2026-11-01 and 2026-11-26). Vals' Claude Fable 5.2 page (vals/_models/anthropic_claude-fable-5-2.html) records 'Compute Effort: high'; Vals evaluated this model at high only."
+    },
+    "gemini-4-neon": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "No google/cobalt-c-high-1p00 row on this board. The board lists no Gemini 4 Neon row."
+    },
+    "gemini-4-carbon": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "No google/gemini-4-carbon row on this board."
+    },
+    "gemini-4-neon-high": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "No google/cobalt-c-high-1p00 row on this board. The board lists no Gemini 4 Neon row."
+    },
+    "claude-opus-5-5": {
+     "status": "exact",
+     "value": 81.012,
+     "stderr": 3.207,
+     "valsKey": "anthropic/claude-opus-5-5",
+     "effort": "max",
+     "harness": null,
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (as on 2026-10-25, 2026-11-01 and 2026-11-26)."
+    },
+    "gpt-6.2-astra-medium": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "No openai/gpt-6.2-astra row on this board."
+    },
+    "gemini-4-neon-medium": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "No google/cobalt-c-high-1p00 row on this board. The board lists no Gemini 4 Neon row."
+    },
+    "gpt-6.1-sol": {
+     "status": "exact",
+     "value": 77.324,
+     "stderr": 2.976,
+     "valsKey": "openai/gpt-6.1-sol",
+     "effort": "max",
+     "harness": null,
+     "note": null
+    },
+    "gpt-6.1-terra-xhigh": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "No openai/gpt-6.1-terra row on this board."
+    },
+    "claude-haiku-5-5": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (52.36), not xhigh; not transferred."
+    },
+    "gpt-6-luna-xhigh": {
+     "status": "absent",
+     "value": null,
+     "stderr": null,
+     "valsKey": null,
+     "effort": null,
+     "note": "Vals ran this model only at max (46.669), not xhigh; not transferred."
+    }
+   },
+   "versionStatus": {
+    "archived": false,
+    "bannerText": null,
+    "supersededBy": null,
+    "note": "No 'superseded' or 'Archived Benchmark' banner on the page on 2026-12-03."
+   },
+   "coverageCounts": {
+    "exact": 3,
+    "plausible": 0,
+    "absent": 28
+   },
+   "valueChangesSince20261126": {},
+   "configurationsNotInThe20261126Cohort": []
+  }
+ ]
+}

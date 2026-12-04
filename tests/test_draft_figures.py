@@ -57,7 +57,8 @@ def test_the_manifest_covers_both_rankings_and_the_external_facts():
     manifest = f.named_figures(SCORES)
     assert {"max.weight.livebench2Overall", "aicd.weight.aiCodingDaily", "max.share.independent", "cohort.plotted", "excluded.names",
             "aa.firstVertex", "max.beyondAnchors.api", "mimoCeilings.tiers"} <= set(manifest)
-    assert manifest["max.weight.livebench2Overall"] == "15" and manifest["max.share.independent"] == "34%"
+    assert manifest["max.weight.livebench2Overall"] == "18.37" and manifest["max.share.independent"] == "28%"  # O225 weights
+    assert manifest["aicd.weight.aiCodingDaily"] == "10"  # a whole weight prints without decimals
     assert all(isinstance(value, str) for value in manifest.values())
 
 
@@ -65,7 +66,7 @@ def test_lint_flags_unmarked_today_figures_names_and_undated_counts():
     names = f.known_names(SCORES)
     configurations = f.configuration_names(SCORES)
     source = "\n".join([
-        "Today the margin is 4.0 and GPT-6 Luna (max) leads.",
+        "Today the margin is 4.0 and GPT-6.2 Sol (max) leads.",
         "Today the margin is {{max:x}} under O39 and version 3, with 1.96 × √2 for Claude Opus 5.5 on 2026-10-23.",
         "The basket prices 7 of 9.",
         "On 2026-10-19 the basket priced 7 of 9.",
@@ -74,7 +75,7 @@ def test_lint_flags_unmarked_today_figures_names_and_undated_counts():
     ])
     problems = f.lint(source, names, configurations)
     assert len(problems) == 3
-    assert "unmarked configuration name(s) GPT-6 Luna (max)" in problems[0] and "unmarked figure(s) 4.0" in problems[1]
+    assert "unmarked configuration name(s) GPT-6.2 Sol (max)" in problems[0] and "unmarked figure(s) 4.0" in problems[1]
     assert "unmarked count(s) 7 of 9" in problems[2]
     assert f.lint("A rule with no history section.", names, configurations) == []
     # I43: counts of cohort things and dollar amounts are figures too, and a same-day or bold-label date does not date them.
@@ -87,8 +88,8 @@ def test_lint_flags_unmarked_today_figures_names_and_undated_counts():
     assert [problem.split(" in an")[0] for problem in widened] == [
         "line 1: unmarked count(s) 14 leaves", "line 2: unmarked count(s) 29 configurations, $10.63", "line 4: unmarked count(s) 4 against 5"]
     # I44 L1: a configuration named with its plan or fallback states a current route.
-    routed = f.lint("Low end: GPT-6.1 Terra (max) on API-cost fallback and GPT-6 Luna (max) on ChatGPT Pro 500.", names, configurations, "2026-10-23")
-    assert routed[0].startswith("line 1: unmarked configuration route(s) GPT-6.1 Terra (max), GPT-6 Luna (max)")
+    routed = f.lint("Low end: GPT-6.1 Terra (xhigh) on API-cost fallback and GPT-6.2 Sol (max) on ChatGPT Pro 500.", names, configurations, "2026-10-23")
+    assert routed[0].startswith("line 1: unmarked configuration route(s) GPT-6.1 Terra (xhigh), GPT-6.2 Sol (max)")
     assert f.dated("**Rule (O1, 2026-10-01)**: text", "2026-10-23") is False and f.dated("Seen on 2026-10-23.", "2026-10-23") is False
     assert f.dated("Seen on 2026-10-01.", None) is True
 
@@ -176,6 +177,8 @@ def test_registry_facts_are_figures_and_typed_values_fail_even_in_dated_sentence
         f"Today all {{{{fig:aa.vertices}}}} vertices matched; the window is {{{{fig:evidence.windowStart}}}} to now.",
         f"AA's chart was captured {manifest['aa.capturedAt']}, previously {manifest['aa.previousCapture']}.",
         f"The report window opened on {manifest['evidence.windowStart']}; on 2026-09-01 it was expired from {manifest['semianalysis.expiredFrom']}.",
+        # An owner decision's own date stamp is history, not the registry value it happens to equal.
+        f"The window rule follows owner decision O178, {manifest['evidence.windowStart']}.",
         "## Revision history",
         f"r1 typed {manifest['aa.vertices']} vertices.",
     ])
@@ -192,7 +195,7 @@ def test_registry_figures_name_changes_and_refuse_two_semianalysis_dates():
     capture["comparison_to_previous_capture"].update(added=["A (max)"], removed=["B (low)"])
     assert f.registry_figures(capture, plan, "2026-10-23")["aa.vertexChanges"] == "A (max) entered and B (low) left"
     # O185: the gap is counted from the release cutoff, "after" it when the search followed the cutoff.
-    assert (f.registry_figures(capture, plan, "2026-10-23")["evidence.searchGapSide"], f.registry_figures(capture, plan, "2026-12-01")["evidence.searchGapSide"]) == ("after", "before")
+    assert (f.registry_figures(capture, plan, "2026-10-23")["evidence.searchGapSide"], f.registry_figures(capture, plan, "2026-12-05")["evidence.searchGapSide"]) == ("after", "before")
     plan["routes"] = [dict(route, sourcePublicationDate="2026-01-01") if i == 0 and route.get("sourceEvidenceId") == "semianalysis" else route
                       for i, route in enumerate(sorted(plan["routes"], key=lambda route: route.get("sourceEvidenceId") != "semianalysis"))]
     plan["routes"][0]["valueMultipleKind"] = "controlled_account_workload_projection"
@@ -212,24 +215,24 @@ def test_duplicate_rows_name_the_chosen_harness(tmp_path):
     data = tmp_path / "data"
     shutil.copytree(DATA, data, ignore=shutil.ignore_patterns("site", "*.html"))
     tracks = json.loads((data / "swe_tracks.json").read_text())
-    record = next(record for record in tracks["records"] if record["leaf"] == "aiCodingDaily" and record["modelId"] == "gpt-6.1-sol-high")
+    record = next(record for record in tracks["records"] if record["leaf"] == "aiCodingDaily" and record["modelId"] == "gpt-6.2-sol-high")
     record.update(harness="Codex CLI", selection="one of 2 rows for this configuration, chosen by the harness of its Bug Hunt record (I50 M2)",
                   alternates=[{"harness": "OpenCode", "tested": "2026-10-17", "value": record["value"] - 1}])
     (data / "swe_tracks.json").write_text(json.dumps(tracks))
     assert f.named_figures(SCORES, data)["duplicateRows"] == (
-        f"{names['gpt-6.1-sol-high']} on AI Coding Daily (Codex CLI chosen over OpenCode by the harness of its Bug Hunt record)")
+        f"{names['gpt-6.2-sol-high']} on AI Coding Daily (Codex CLI chosen over OpenCode by the harness of its Bug Hunt record)")
 
 
 def test_names_render_from_ids_and_names_in_undated_sentences_are_flagged():
     """I52 L6: a configuration named in a sentence about the current release is a {{name:ID}} placeholder."""
 
     names, configurations = f.known_names(SCORES), f.configuration_names(SCORES)
-    assert f.render("{{name:gpt-6-astra}}", SCORES, {}) == f.display_names(SCORES)["gpt-6-astra"]
+    assert f.render("{{name:gpt-6.2-astra}}", SCORES, {}) == f.display_names(SCORES)["gpt-6.2-astra"]
     with pytest.raises(f.FigureError, match="no configuration 'gone'"):
         f.render("{{name:gone}}", SCORES, {})
-    problems = f.lint("The near set grew by GPT-6 Luna (max).\nThe near set grew by {{name:gpt-6-luna}}.\nA fixture with GPT-6 Luna (max).",
+    problems = f.lint("The near set grew by GPT-6.2 Sol (max).\nThe near set grew by {{name:gpt-6.2-sol}}.\nA fixture with GPT-6.2 Sol (max).",
                       names, configurations, "2026-10-23")
-    assert len(problems) == 1 and problems[0].startswith("line 1: unmarked configuration name(s) GPT-6 Luna (max) in an undated sentence")
+    assert len(problems) == 1 and problems[0].startswith("line 1: unmarked configuration name(s) GPT-6.2 Sol (max) in an undated sentence")
 
 
 def test_gap_fill_bars_figure_names_a_changed_bar():
@@ -253,7 +256,7 @@ def test_subset_strata_and_excluded_missing_leaves_render_from_the_build(tmp_pat
         section["incompleteEvidence"] = []
     # Reviewer 78 H: with nothing in neither ranking, a consistent copy's cohort is the ranked rows alone, so the
     # configurations that were excluded leave the captured cohort too (or the coverage figures do not close).
-    with pytest.raises(f.FigureError, match=r"coverage does not close: 19 ranked \+ 0 in neither != cohort 45"):
+    with pytest.raises(f.FigureError, match=r"coverage does not close: 22 ranked \+ 0 in neither != cohort 31"):
         f.named_figures(empty)
     data = tmp_path / "data"
     shutil.copytree(DATA, data, ignore=shutil.ignore_patterns("site", "*.html"))
@@ -264,7 +267,7 @@ def test_subset_strata_and_excluded_missing_leaves_render_from_the_build(tmp_pat
     capture["retained"] = [item for item in capture["retained"] if item["sourceUrl"] not in urls]
     (data / "aa_frontier_capture.json").write_text(json.dumps(capture))
     figures = f.named_figures(empty, data)
-    assert figures["cohort.size"] == figures["rankedAny"] == "19" and figures["excluded"] == "0"
+    assert figures["cohort.size"] == figures["rankedAny"] == "22" and figures["excluded"] == "0"
     assert figures["subsetStrata"] == "no ranking has a subset stratum" and figures["excluded.missingCore"] == "none"
 
 
@@ -275,14 +278,17 @@ def test_excluded_configurations_partition_into_five_classes():
     order = lambda ids: f.series([names[item] for item in sorted(ids)])
     excluded = {item["id"] for item in SCORES["v3"]["incompleteEvidence"]} & {item["id"] for item in SCORES["v3Tracks"]["aicd"]["incompleteEvidence"]}
     figures = f.family_figures(SCORES, excluded, order)
-    assert figures["excluded.frontierPrimaries"] == "Claude Fable 5.2 (max), GPT-6.2 Astra (max), GPT-6.2 Sol (max) and Muse Ember (max)"
+    # O221: GPT-6.2 Astra (max) and GPT-6.2 Sol (max) are ranked in the max-effort ranking now.
+    assert figures["excluded.frontierPrimaries"] == "Claude Fable 5.2 (max) and Muse Ember (max)"
+    # O220: the GPT-6.2 and Gemini 4 Neon rows that lacked only GDPval-AA and AA-LCR are ranked in AI Coding Daily now.
+    # O225: Claude Fable 5.2 (xhigh) is ranked in the max-effort ranking now.
     assert figures["excluded.frontierPoints"] == (
-        "Claude Fable 5.2 (xhigh), Claude Haiku 5.5 (low), GPT-6 Luna (low), GPT-6.2 Astra (high), GPT-6.2 Astra (xhigh), GPT-6.2 Sol (high), "
-        "GPT-6.2 Sol (low), GPT-6.2 Sol (medium), GPT-6.2 Sol (xhigh) and Muse Ember (xhigh)")
-    assert figures["excluded.nearPrimaries"] == "Gemini 4 Carbon (high) and Gemini 4 Neon (xhigh)"
-    assert figures["excluded.nearPoints"] == "Claude Fable 5.2 (high), Claude Haiku 5.5 (xhigh) and GPT-6.2 Astra (medium)"
-    assert figures["excluded.nearFamilyPoints"] == "Gemini 4 Neon (high) and Gemini 4 Neon (medium)"
-    assert figures["excluded.retainedPoints"] == "Claude Opus 5.5 (xhigh), GPT-6 Astra (xhigh), GPT-6.1 Sol (xhigh), GPT-6.1 Terra (low) and MiMo-V2.6-Flash"
+        "Claude Haiku 5.5 (low), GPT-6 Luna (low), GPT-6.2 Astra (xhigh), GPT-6.2 Sol (xhigh) and Muse Ember (xhigh)")
+    assert figures["excluded.nearPrimaries"] == "none"  # O221: Gemini 4 Carbon (high) is ranked
+    assert figures["excluded.nearPoints"] == "Claude Fable 5.2 (high) and Claude Haiku 5.5 (xhigh)"
+    assert figures["excluded.nearFamilyPoints"] == "none"
+    # O223/O145: the 14 configurations retained at 2026-11-26 left the cohort, so none is retained.
+    assert figures["excluded.retainedPoints"] == "none"
     with pytest.raises(f.FigureError, match="do not partition"):
         f.family_figures(SCORES, excluded | {"not-in-the-cohort"}, order)
 

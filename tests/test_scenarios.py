@@ -11,6 +11,10 @@ from valuerank import scenarios as sc
 from valuerank.scenarios import Kernel, RowInputs
 
 ANCHORS = {"low": 10.0, "high": 1000.0}
+# O220: the three knowledge leaves (10/3% each) are the fixtures' missing block; a bar 80/30 above their 90% coverage
+# reproduces the E112 frequencies (P(U1 + U2 + U3 >= 80) on uniform and arcsine draws).
+KNOWLEDGE = {"hle", "tbScience", "critpt"}
+BAR = 90.0 + 80.0 / 30.0
 
 
 def full_row(name, z, cost, **extra):
@@ -80,7 +84,7 @@ def test_stream_target_profiles_are_an_allowlist():
     assert sc.validate_stream([fixed], "S0") == []
     assert sc.validate_stream([fixed], "S1") == ["identification convention"]
     assert sc.validate_stream([fixed], "S2") == ["identification convention", "specification stress"]
-    fitted_interval = RowInputs("c", {"gdpval": Kernel("uniform", (40.0, 44.0), target="expected performance")}, Kernel("fixed", (1.0,)))
+    fitted_interval = RowInputs("c", {"omniscience": Kernel("uniform", (40.0, 44.0), target="expected performance")}, Kernel("fixed", (1.0,)))
     run_range = RowInputs("d", {"terminalBench": Kernel("runs", (30.0, 35.0), target="future-run variation")}, Kernel("fixed", (1.0,)))
     published_interval = RowInputs("f", {"terminalBench": Kernel("uniform", (56.9, 63.1), target=sc.INTERVAL_RANGE)}, Kernel("fixed", (1.0,)))
     analyst_range = RowInputs("e", {}, Kernel("uniform", (80.0, 120.0), target=sc.SPECIFICATION_STRESS))
@@ -133,7 +137,7 @@ def test_dirichlet_and_hierarchical_weights_preserve_totals():
     weights = sc.hierarchical_weights(rng)
     assert set(weights) == {leaf.key for leaf in q.LEAVES}
     assert sum(weights.values()) == pytest.approx(100.0)
-    assert sc.nominal_weights()["frontierCode"] == 15.0
+    assert sc.nominal_weights()["frontierCode"] == pytest.approx(900 / 49)  # O225: 15 x 60/49
 
 
 def test_hierarchical_weights_keep_the_nominal_means():
@@ -180,7 +184,7 @@ def test_draw_scenario_strata():
     s1 = sc.draw_scenario([partial], "S1", rng)
     assert 0.0 <= s1["p"][1] <= 100.0 and s1["p"][1] != pytest.approx(80.0)
     alternative = sc.draw_scenario([partial], "S1", rng, alternative=True, ranges={"frontierCode": (0, 0), **{leaf.key: (50.0, 50.0) for leaf in q.LEAVES}})
-    assert alternative["p"][1] == pytest.approx(0.15 * 80 + 0.85 * 50)
+    assert alternative["p"][1] == pytest.approx(80 * 9 / 49 + 50 * 40 / 49)  # O225: FrontierCode carries 9/49 of quality
     alternative_default = sc.draw_scenario([partial], "S1", rng, alternative=True)
     assert 0.0 <= alternative_default["p"][1] <= 100.0
     s2 = sc.draw_scenario([full_row("f", 60.0, 100.0)], "S2", rng)
@@ -322,15 +326,16 @@ def test_singleton_group_within_weight_is_exactly_one():
 
 
 def test_only_the_full_composite_s1_core_branch_authorises_the_label():
-    """E100 fixture: 85% coverage, observed leaves at 100, against a fully observed reference at 90."""
+    """E100 fixture: 90% coverage (the three 10/3% knowledge leaves missing, O220), observed leaves at 100, against a
+    fully observed reference at 90 + 100/30."""
 
-    observed = {leaf.key: Kernel("fixed", (100.0,)) for leaf in q.LEAVES if leaf.key not in {"gdpval", "gdpPdf", "lcr"}}
+    observed = {leaf.key: Kernel("fixed", (100.0,)) for leaf in q.LEAVES if leaf.key not in KNOWLEDGE}
     candidate = RowInputs("c", observed, Kernel("fixed", (10.0,)))
-    reference = full_row("ref", 90.0, 100.0)
+    reference = full_row("ref", 90.0 + 100.0 / 30.0, 100.0)
     s0 = sc.scenario_supported_cheapest([candidate, reference], "c", "ref", "S0", random.Random(11), batch=500, looks=2)
     assert s0["share"] == 1.0 and s0["labelAuthorized"] is False and s0["label"] is False
     assert s0["decisionTarget"]["qualityEquation"].startswith("observed leaves")
-    # Full composite: 85 + 0.05 * (U1 + U2 + U3) >= 90 holds with probability 5/6, below the 90% bar.
+    # Full composite: 90 + (U1 + U2 + U3) / 30 >= 90 + 100/30 holds with probability 5/6, below the 90% bar.
     s1 = sc.scenario_supported_cheapest([candidate, reference], "c", "ref", "S1", random.Random(11), batch=1000, looks=2)
     assert s1["labelAuthorized"] is True and s1["status"] == "not met" and s1["label"] is False
     assert s1["share"] == pytest.approx(5 / 6, abs=0.04)
@@ -341,15 +346,15 @@ def test_only_the_full_composite_s1_core_branch_authorises_the_label():
 
 
 def test_kernel_robust_label_needs_every_kernel():
-    """E112 fixture: 85% coverage, three missing 5% leaves (GDPval-AA, GDP.pdf, AA-LCR), reference at 89.
+    """E112 fixture: 90% coverage, three missing 10/3% leaves (HLE-Diamond, Terminal-Bench-Science, CritPt v2; O220),
+    reference at 90 + 80/30.
 
-    The candidate qualifies when 85 + 0.05 * (U1 + U2 + U3) >= 89: about 91.5% of
+    The candidate qualifies when 90 + (U1 + U2 + U3) / 30 >= 90 + 80/30: about 91.5% of
     uniform draws but 86.7% of arcsine (endpoint-heavy) draws, so no label.
     """
 
-    missing = {"gdpval", "gdpPdf", "lcr"}
-    candidate = RowInputs("c", {leaf.key: Kernel("fixed", (100.0,)) for leaf in q.LEAVES if leaf.key not in missing}, Kernel("fixed", (10.0,)))
-    reference = full_row("ref", 89.0, 100.0)
+    candidate = RowInputs("c", {leaf.key: Kernel("fixed", (100.0,)) for leaf in q.LEAVES if leaf.key not in KNOWLEDGE}, Kernel("fixed", (10.0,)))
+    reference = full_row("ref", BAR, 100.0)
     result = sc.kernel_robust_cheapest([candidate, reference], "c", "ref", 21, batch=10000, looks=2)
     primary, heavy = result["assignments"]["UU"], result["assignments"]["HU"]
     assert sorted(result["assignments"]) == ["HH", "HU", "UH", "UU"]  # no competitors: the empty competitor block takes no letter
@@ -357,19 +362,19 @@ def test_kernel_robust_label_needs_every_kernel():
     assert heavy["status"] == "not met" and heavy["share"] == pytest.approx(0.867, abs=0.01)
     assert result["label"] is False and result["reading"] == "primary-kernel frequency >= 90%; kernel-sensitive"
     assert result["frequencyRange"][0] < 0.9 <= result["frequencyRange"][1]
-    always = sc.kernel_robust_cheapest([full_row("c", 91.0, 10.0), reference, full_row("x", 95.0, 500.0)], "c", "ref", 3, batch=100, looks=1)
+    always = sc.kernel_robust_cheapest([full_row("c", 94.0, 10.0), reference, full_row("x", 95.0, 500.0)], "c", "ref", 3, batch=100, looks=1)
     assert len(always["assignments"]) == 8 and always["label"] is True and always["reading"] == "supported under all registered role-group kernel checks"
     assert always["kernelCheck"]["switchGroups"]["competitors"] == ["x"] and always["kernelCheck"]["executionStatus"] == "completed"
     assert result["kernelCheck"]["dependencyComponents"] == [["c"], ["ref"]]
-    borderline = sc.kernel_robust_cheapest([candidate, full_row("ref", 89.5, 100.0)], "c", "ref", 2, batch=200, looks=1)
+    borderline = sc.kernel_robust_cheapest([candidate, full_row("ref", 93.0, 100.0)], "c", "ref", 2, batch=200, looks=1)
     assert borderline["kernelCheck"]["executionStatus"] == "threshold unresolved"
     assert borderline["reading"] == "scenario threshold unresolved" and borderline["label"] is False
     assert len(borderline["kernelCheck"]["assignmentSetHash"]) == 16
     # Several independent competitor components map to one competitor group: group assignments only.
-    crowd = [full_row("c", 91.0, 10.0), reference] + [full_row(f"x{i}", 95.0, 500.0) for i in range(4)]
+    crowd = [full_row("c", 94.0, 10.0), reference] + [full_row(f"x{i}", 95.0, 500.0) for i in range(4)]
     grouped = sc.kernel_robust_cheapest(crowd, "c", "ref", 4, batch=100, looks=1)
     assert len(grouped["assignments"]) == 8 and grouped["kernelCheck"]["switchGroups"]["competitors"] == ["x0", "x1", "x2", "x3"]
-    provisional = sc.kernel_robust_cheapest([full_row("c", 91.0, 10.0, provisional=True), reference], "c", "ref", 3, batch=100, looks=1)
+    provisional = sc.kernel_robust_cheapest([full_row("c", 94.0, 10.0, provisional=True), reference], "c", "ref", 3, batch=100, looks=1)
     assert provisional["label"] is False and provisional["reading"] == "frequency only (provisional row)"
     never = sc.kernel_robust_cheapest([full_row("c", 50.0, 10.0), reference], "c", "ref", 3, batch=100, looks=1)
     assert never["reading"] == "not scenario-supported"
@@ -378,14 +383,13 @@ def test_kernel_robust_label_needs_every_kernel():
 
 
 def test_a_quality_level_bar_has_no_reference_block():
-    """E192: the E121 fixture with the bar as the level 89 gives the same frequencies; codes cover candidate and competitors."""
+    """E192: the E121 fixture with the bar as the level 90 + 80/30 gives the same frequencies; codes cover candidate and competitors."""
 
-    missing = {"gdpval", "gdpPdf", "lcr"}
-    candidate = RowInputs("c", {leaf.key: Kernel("fixed", (100.0,)) for leaf in q.LEAVES if leaf.key not in missing}, Kernel("fixed", (10.0,)))
-    result = sc.kernel_robust_cheapest([candidate], "c", 89.0, 21, batch=10000, looks=2)
+    candidate = RowInputs("c", {leaf.key: Kernel("fixed", (100.0,)) for leaf in q.LEAVES if leaf.key not in KNOWLEDGE}, Kernel("fixed", (10.0,)))
+    result = sc.kernel_robust_cheapest([candidate], "c", BAR, 21, batch=10000, looks=2)
     assert sorted(result["assignments"]) == ["H", "U"]
     assert result["assignments"]["U"]["share"] == pytest.approx(0.915, abs=0.01) and result["assignments"]["H"]["share"] == pytest.approx(0.867, abs=0.01)
-    assert result["assignments"]["U"]["decisionTarget"]["referenceObjectId"] == {"level": 89.0}
+    assert result["assignments"]["U"]["decisionTarget"]["referenceObjectId"] == {"level": BAR}
     assert result["kernelCheck"]["switchGroups"] == {"candidate": ["c"], "reference": [], "competitors": []}
     rival = full_row("x", 95.0, 500.0)
     assert [item["id"] for item in sc.kernel_assignments([candidate, rival], "c", 89.0)] == ["UU", "UH", "HU", "HH"]

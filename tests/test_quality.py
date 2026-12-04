@@ -24,10 +24,10 @@ def test_leaf_weights_sum_to_the_group_shares_and_to_100():
 
 def test_source_shares_split_aa_run_and_independent_weight():
     shares = q.source_shares()
-    # O37: Terminal-Bench is AA's own run; in the max-effort ranking Bug Hunt, LiveBench 2.0 Overall and the Vals leaves are
-    # independent (O55, O61).
-    assert shares["aa"] == pytest.approx(0.66)
-    assert shares["independent"] == pytest.approx(0.34)
+    # O37: Terminal-Bench is AA's own run; in the max-effort ranking Bug Hunt and LiveBench 2.0 Overall are independent (O55, O61).
+    # O225: Vibe Code Bench left and the SWE leaves scale to 60%, so AA-run weight is 900/49 + 660/49 + 40 = 1 - 1380/4900 of quality.
+    assert shares["aa"] == pytest.approx(1 - 1380 / 4900)
+    assert shares["independent"] == pytest.approx(1380 / 4900)
     with q.active_track("aicd"):
         assert q.source_shares() == {"aa": pytest.approx(0.78), "independent": pytest.approx(0.22)}
 
@@ -62,21 +62,6 @@ def test_percent_and_fraction_transforms_clip_and_scale_precision():
     observation = q.fraction_z(0.796666666666667, 0.0005)
     assert observation.z == pytest.approx(79.6666666666667)
     assert observation.half_width == pytest.approx(0.05)
-
-
-def test_gdpval_logistic_alternative_is_the_win_probability_against_aa_anchor():
-    """E181: 50 at AA's anchor (1600), 100/(1 + 10^-1) one tenfold-odds step (400 Elo) above it."""
-
-    assert q.gdpval_logistic_z(1600.0) == pytest.approx(50.0)
-    assert q.gdpval_logistic_z(2000.0) == pytest.approx(100.0 / 1.1)
-    assert q.gdpval_logistic_z(1200.0) == pytest.approx(100.0 / 11.0)
-
-
-def test_gdpval_transform_matches_aa_integration():
-    assert q.gdpval_z(1555.91).z == pytest.approx(52.7955)
-    assert q.gdpval_z(400.0).z == 0.0
-    assert q.gdpval_z(3000.0).z == 100.0
-    assert q.gdpval_z(1500.0, 0.005).half_width == pytest.approx(0.00025)
 
 
 def test_bug_hunt_release_vector():
@@ -124,7 +109,7 @@ def test_summarize_full_coverage_row():
     assert summary.displayed == pytest.approx(50.0)
     assert (summary.lower, summary.upper) == (pytest.approx(50.0), pytest.approx(50.0))
     assert summary.provisional is False and summary.provisional_reasons == ()
-    assert summary.swe_leaves == 6 and summary.swe_weight == pytest.approx(0.6)
+    assert summary.swe_leaves == 4 and summary.swe_weight == pytest.approx(0.6)  # O221, O225: Code Migration and Vibe Code Bench left
 
 
 def test_summarize_renormalises_over_observed_leaves_and_bounds_missing_ones():
@@ -132,28 +117,28 @@ def test_summarize_renormalises_over_observed_leaves_and_bounds_missing_ones():
     observations["bugHunt"] = q.Observation(20.0, 1.0)
     del observations["hle"]
     summary = q.summarize(observations)
-    expected_coverage = 1 - (5 / 3) / 100
+    expected_coverage = 1 - (10 / 3) / 100  # O220: HLE-Diamond carries 10/3
     assert summary.coverage == pytest.approx(expected_coverage)
     weighted = sum(leaf.weight * observations[leaf.key].z for leaf in q.LEAVES if leaf.key in observations)
     assert summary.displayed == pytest.approx(weighted / (100 * expected_coverage))
-    assert summary.lower == pytest.approx((weighted - 8 * 1.0) / 100)
-    assert summary.upper == pytest.approx((weighted + 8 * 1.0 + (5 / 3) * 100) / 100)
+    assert summary.lower == pytest.approx((weighted - 480 / 49 * 1.0) / 100)  # O225: Bug Hunt carries 480/49
+    assert summary.upper == pytest.approx((weighted + 480 / 49 * 1.0 + (10 / 3) * 100) / 100)
     assert summary.provisional is False
     # O170: a missing Bug Hunt leaf is bounded by 100 like every other leaf (E302's 210 retired).
     del observations["bugHunt"]
     without = q.summarize(observations)
     observed = sum(leaf.weight * observations[leaf.key].high for leaf in q.LEAVES if leaf.key in observations)
     weight = next(leaf.weight for leaf in q.LEAVES if leaf.key == "bugHunt")
-    assert without.upper == pytest.approx((observed + weight * 100 + (5 / 3) * 100) / 100) and q.MISSING_UPPER == {}
+    assert without.upper == pytest.approx((observed + weight * 100 + (10 / 3) * 100) / 100) and q.MISSING_UPPER == {}
 
 
 def test_provisional_rule_reports_every_failed_condition():
-    observations = {"bugHunt": q.Observation(40.0), "gdpval": q.Observation(60.0)}
+    observations = {"bugHunt": q.Observation(40.0), "gdpPdf": q.Observation(60.0)}
     with q.active_track("aicd"):
         summary = q.summarize(observations)
     assert summary.provisional is True
     assert summary.provisional_reasons == (
-        "coverage 17% below 70%",
+        "coverage 19% below 70%",
         "1 SWE leaves observed (need 2)",
         "observed SWE weight 12% below 40%",
         "FrontierCode 2.0 missing",
@@ -194,9 +179,6 @@ def test_clip_audit_discloses_saturation_and_rejects_domain_violations():
 
     inside = q.clip_audit("terminalBench", 72.0)
     assert inside["domainValid"] and inside["anchorPosition"] == "inside" and inside["action"] == "none" and inside["clippingAmount"] == 0.0
-    high_elo = q.clip_audit("gdpval", 2700.0)
-    assert high_elo["anchorPosition"] == "above" and high_elo["clippingAmount"] == pytest.approx(10.0) and high_elo["action"] == "disclose saturation"
-    assert q.clip_audit("gdpval", 400.0)["anchorPosition"] == "below"
     # O170: the count is rescaled by the board's maxima (the fixture board's sum to 100).
     assert q.clip_audit("bugHunt", 50.0)["unclippedZ"] == pytest.approx(50.0)
     many = q.clip_audit("bugHunt", 117.0)
@@ -206,6 +188,6 @@ def test_clip_audit_discloses_saturation_and_rejects_domain_violations():
     assert q.clip_audit("hle", 0.5)["unclippedZ"] == 50.0
     omni = q.clip_audit("omniscience", 43.4)
     assert omni["raw"] == 43.4 and omni["unclippedZ"] == pytest.approx(71.7)
-    for key, raw in (("terminalBench", 101.0), ("tbScience", -0.1), ("omniscience", 120.0), ("gdpval", float("nan")), ("lcr", True), ("hle", None)):
+    for key, raw in (("terminalBench", 101.0), ("tbScience", -0.1), ("omniscience", 120.0), ("automationBench", float("nan")), ("critpt", True), ("hle", None)):
         bad = q.clip_audit(key, raw)
         assert bad["domainValid"] is False and bad["action"].startswith("reject") and bad["unclippedZ"] is None

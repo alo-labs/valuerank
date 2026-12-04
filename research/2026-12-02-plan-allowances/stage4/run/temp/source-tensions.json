@@ -1,0 +1,100 @@
+{
+  "tensions": [
+    {
+      "name": "OpenAI's 'billing mistake' vs users' 'stealth cut'",
+      "side_a": {
+        "position": "OpenAI: GPT-6.2 Astra/Sol usage was undercounted from launch; the 11-25/26 fix restores intended metering (limits reached 40% faster on Astra, 25% faster on Sol than the prior week), with no charge for past usage and one banked reset.",
+        "evidence": "Tibo X post 2026-11-26 ('Comparing to last week, you will reach your limits 40% faster on GPT-6.2 Astra and 25% faster on Sol'); OpenAI email quoted by robban in community 1409401/1062 (2026-11-26T11:49Z); banked reset semantics help 20001498.",
+        "proponents": ["tibo-on-x-we-made-a-billing-mistake-at-launch-of-gpt-62-that-incorrectly-discoun", "1409401json"]
+      },
+      "side_b": {
+        "position": "Users: the change is an effective price increase on a plan whose numerator OpenAI never published; '40% faster' is undefined; Plus 5h message estimates did not change on the pricing page.",
+        "evidence": "Community 1409401/1411466 posters (Trujillo, tamazov ask what 40% measures; 'A billing correction or an effective 40% price increase?' thread title); pricing-chatgpt-learn still shows Astra 6–50 / Sol 17–180 on 2026-12-02; Tenriffa ~60M vs haowang ~80M tokens per Plus window (investigator arithmetic only).",
+        "proponents": ["1409401json", "pricing-chatgpt-learn", "tenriffa-codex-quota-vs-761-sol-calls-on-plus-openai-community-1422616"]
+      },
+      "resolution": "For Part A the classification is CUTS (stated factors 40% Astra, 25% Sol) regardless of framing: both sides agree the plan now buys less Astra/Sol than in the launch week. Side B is right that the factor's base ('than you did last week') is a discounted week and the message-estimate numerators were not updated, so the 40%/25% must not be applied to any pre-launch baseline. Report the verbatim and the date ambiguity (11-25 US / 11-26 UTC).",
+      "origin": "comparisons",
+      "decision_relevance": "high"
+    },
+    {
+      "name": "Google's 'raises' vs Pro users' '3.6x smaller quota'",
+      "side_a": {
+        "position": "Google: Neon got more done per quota in-window: +22% (11-21), 12% less quota per task (11-24), 28% more tasks within quota (11-25), plus Carbon added to Pro and the Argon bucket merged into the Gemini bucket (11-23).",
+        "evidence": "Varun Mohan X posts 11-21, 11-23, 11-24, 11-25 (tweet-ID dates verified).",
+        "proponents": ["varun-mohan-on-x-weve-optimized-the-agy-harness-even-more-in-the-new-release-on", "varun-mohan-on-x-weve-increased-the-cache-hit-rate-for-neon-in-antigravity-again", "varun-mohan-on-x-one-more-thing-as-part-of-this-change-were-also-getting-rid-of"]
+      },
+      "side_b": {
+        "position": "Pro users: weekly Gemini quota bought ~3.6x less Neon from 11-26 ($1.10 → $0.31 per 1% weekly) and drained 60–64% in hours after the Dec-1 reset.",
+        "evidence": "12HCL forum 206181; Kevin13 forum 206231 A/B (custom agent $0.30/1% vs default $1.20/1%); forum 208320, 208159 drain threads.",
+        "proponents": ["206181json", "206231json", "google-ai-developer-forum-antigravity-quota-drain-threads-gemini-4-neoncarbon-20"]
+      },
+      "resolution": "Both are right on different scopes. The 3.6x drop is the custom-agent 4x weighting (agy 1.5.17, called intentional 11-27, reverted 11-30 per #1890 staff), not a default-agent cut: Kevin13's default agent stayed at $1.20 per 1% before and after the revert. Google's raises are per-task throughput claims for Neon, not quota-size changes, and are unverifiable in dollar terms. Part A: efficiency claims = RAISES with stated factors; custom-agent 4x = CUTS for custom agents only then reverted. The Dec-1 drains are unresolved user reports (possible weekly-vs-5h sizing bug, #2086).",
+      "origin": "comparisons",
+      "decision_relevance": "high"
+    },
+    {
+      "name": "Wisevoter's Dec-1 '3x weekly quota' vs dated primaries",
+      "side_a": {
+        "position": "Google tripled weekly Gemini quotas for all paid Antigravity plans on 2026-12-01.",
+        "evidence": "Wisevoter 2026-12-01, citing Times of India, no primary link.",
+        "proponents": ["google-triples-antigravity-gemini-quotas-for-paid-plans-wisevoter"]
+      },
+      "side_b": {
+        "position": "The 3x weekly increase was announced 2026-05-22 (pre-window); the 12-01 primaries announce only a reset and the removal of Argon / 3.8 Flash; the Antigravity changelog has no such entry.",
+        "evidence": "Pichai and Mohan X posts (tweet IDs decode to 2026-05-22T03:01Z / 02:55Z); Mohan 12-01T06:19:52Z post; changelog source analysis.",
+        "proponents": ["sundar-pichai-on-x-excited-to-see-what-you-are-building-with-antigravity-we-just", "varun-mohan-on-x-yesterday-we-3xd-limits-on-antigravity-and-are-seeing-you-build", "varun-mohan-on-x-resetting-gemini-quota-on-agy-for-all-users-some-of-the-models", "source-analysis-changelog-google-antigravity-docs"]
+      },
+      "resolution": "Side B. The Dec-1 tripling is not in the Part A table; it is listed as a rejected secondary claim. Any Part B value is not to be described as 'pre-tripling'.",
+      "origin": "contradiction-graph",
+      "decision_relevance": "high"
+    },
+    {
+      "name": "Is Muse Ember in the Muse Code subscription?",
+      "side_a": {
+        "position": "Yes, on all four plans (Everyday lists Ember; higher plans inherit); flat monthly rate, not per token.",
+        "evidence": "Meta subscriptions doc (fetched 2026-12-02); Meta Ember launch blog 'now available in all Muse Code subscription plans'.",
+        "proponents": ["subscriptions-meta-model-api", "start-building-with-muse-ember-our-smallest-most-efficient-model"]
+      },
+      "side_b": {
+        "position": "Ember is sold per token, not part of the subscription; plan cards list only Spark/Wonder/Image; weekly caps 500M/3B tokens.",
+        "evidence": "museplaybooks (2026-11-16, third-party); dev.meta.ai plan cards; onehuman rows.",
+        "proponents": ["muse-limits-and-pricing-nov-2026-onehuman"]
+      },
+      "resolution": "Side A. Side B's per-token and 500M/3B claims describe the consumer Muse app subscription (Power $20 / Maximum $100), a different product; the plan cards are stale text. Ember is included on Everyday/High/Power/Maximum; Meta publishes no Ember-specific numerator.",
+      "origin": "contradiction-graph",
+      "decision_relevance": "high"
+    },
+    {
+      "name": "What counts as an 'API-priced dollar' report",
+      "side_a": {
+        "position": "Observer-computed dollars (measured tokens × public list price) are the brief's 'API-priced dollars' and count as measured, flagged 'poster-priced at list'.",
+        "evidence": "haowang tracker figures reproduce exactly as tokens × $2/$0.10/$10 per M; Kevin13's arithmetic reproduces ($19.995 vs stated $19.97); neon-pro and plus-sol interim notes.",
+        "proponents": ["gpt-62-sol-模型价格不变但-codex-额度有所增加-搞七捻三-linux-do", "206231json", "interim-report-plus-sol-eligibility-pre-post-correction-and-entrypoint"]
+      },
+      "side_b": {
+        "position": "Any dollar figure not reported by the provider is 'derived' and must be flagged as such; only token counts are measured.",
+        "evidence": "Brief: 'Mark any report where ... the figure is derived from a ratio or credit table rather than measured'; aggregator regressions (Wokey) and plan-multiplier projections are clearly derived.",
+        "proponents": ["antigravity-limits-measured-ai-pro-92-of-gemini-a-week-wokey", "codex-usage-limits-november-2026-chatgpt-plus-pro-weekly-limits-measured"]
+      },
+      "resolution": "Synthesis: the brief's 'derived' flag targets ratio or credit-table derivations (plan multipliers, credit conversion, regression fits). Tokens × list price is the definition of API-priced dollars, so such rows are eligible, flagged 'poster-priced at list', and always reported with their underlying tokens where the source gives them. Aggregator regressions remain flagged 'aggregator; derived'.",
+      "origin": "comparisons",
+      "decision_relevance": "high"
+    },
+    {
+      "name": "Pro multiples of Plus: 10X/20X/50X vs earlier ladders",
+      "side_a": {
+        "position": "Pro 100 = 10X, Pro 200 = 20X, Pro 500 = 50X of Plus, no 5-hour limit (Tibo, 2026-11-08); help page: 'Plus usage is unchanged'.",
+        "evidence": "Tibo X 11-08; About ChatGPT Pro tiers help page (captured 2026-12-02).",
+        "proponents": ["tibo-on-x-saw-some-confusions-but-all-pro-plans-have-no-5-hour-limits-and-give-t", "about-chatgpt-pro-tiers-openai-help-center"]
+      },
+      "side_b": {
+        "position": "Earlier statements gave Pro 100 = 5X, Pro 200 = 10X (Sept 29) and Pro 500 = '25 times the usage of Plus'; an X reply claims Plus was halved.",
+        "evidence": "modelpeers changelog; secondary blogs citing an OpenAI email.",
+        "proponents": ["openai-codex-changelog-releases-prices-and-limits-modelpeers"]
+      },
+      "resolution": "Temporal, not contradictory: the 2026-10-29 doubling (pre-window) moved Pro 100/500 from the earlier ladder to the current one; no source in-window shows a Plus cut. Part A records the 11-08 statement as 'cannot be classified' (restatement; ratio, not a numerator), with the 10-29 doubling noted as pre-window baseline.",
+      "origin": "orphan-scan",
+      "decision_relevance": "medium"
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import runpy
 from pathlib import Path
 
@@ -367,7 +368,7 @@ def test_main_decodes_html_pages_into_metrics_with_units_and_nulls(world, capsys
     assert extraction["textSnapshot"] == "data/aa/full__full.txt"
     assert extraction["sourceSnapshot"] is None and extraction["captureMode"] == "html"
     assert extraction["method"] == "decoded currentModel object from first-party page payload"
-    assert output["sourceSnapshot"] is None and output["observedAt"] == "2026-11-26T14:00:00Z"
+    assert output["sourceSnapshot"] is None and output["observedAt"] == os.environ["VALUERANK_NOW"]
     assert output["benchmarkVersion"] == VERSION and output["providerClaimPolicy"] == "policy-text"
     assert coverage["cohortN"] == 1 and coverage["cohort"].endswith("1-model ValueRank comparison roster")
     assert coverage["sourceSnapshot"] is None

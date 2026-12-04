@@ -1,0 +1,17 @@
+# Corpus-critic results (step 8)
+
+Gaps: pp-1 + cc-1..cc-8 (`corpus-critic-gaps.json`). Three gap-fill fetchers (Meta, Google, OpenAI); reports in temp/gapfill-meta.md, gapfill-google.md, gapfill-openai.md.
+
+| Gap | Priority | Searched / fetched | Result | Effect on positions |
+|---|---|---|---|---|
+| pp-1 Ember dated primary | critical | @AIatMeta tweet 2119853591703998787; dev.meta.ai Ember blog raw; research.meta.ai Ember post | FILLED. Tweet ID → 2026-11-09T18:04:15.894Z (embedded created_at_ms 1794247455000 agrees). Tweet scope = Meta Model API; research.meta.ai: "available today on Muse Code and Meta Model API"; dev blog raw contains "Nov 9, 2026" | Ember inclusion row in Part A now has a dated provider primary (11-09). Confidence ↑ |
+| cc-1 third Neon×Pro observer | critical | AdamHoltererer X 2026-11-23 (archived page + chart image) | Ratio infographic (Neon Pro 21x, Ultra 5x 24x, Ultra 20x 48x of plan fee; "Neon preliminary") → derived/ratio, no meter/tokens → INELIGIBLE (listed flagged) | Neon×Pro stays 2. Adversarial search returned no conflicting measurement |
+| cc-2 Neon Ultra tiers / #1890 tier | critical | #1890 crawled (46 comments collapsed, unread — gh api denied); forum 203314, 206452, 208320 | NOT FILLED. #1890 "~$6.00 API-equivalent per weekly percentage point on Gemini 4 Neon", tier "consumer OAuth plan" (unstated) | Ultra 5x / 20x stay at 1 conditional / 1 eligible |
+| cc-3 Carbon-only ledgers | high | web + forum searches | NOT FOUND | Carbon 0 everywhere — confidence ↑ in reached venues |
+| cc-4 Sol×Pro, Astra×all | critical | #65228 (Pro 500, mixed, tok/s only), community 1422616 full 19 posts (Astra % only), web searches | NOT FOUND | Absence confidence ↑ (~85% within OpenAI forum + GitHub) |
+| cc-5 OpenAI pre-window baselines | high | Wayback availability API (only 2026-09-18 / 07-08 snapshots; CDX blocked by egress policy); Codex changelog scan | PARTIAL. New Part A row: Codex changelog 2026-11-17 "With GPT-6.2 Sol, you can complete more tasks on the same paid plan than with GPT-6.1 Sol." + Ultrafast inclusion (Pro 200 Sol; Pro 500 Sol+Astra). 12-01 help-page edit unidentified | Part A gets 11-17 qualitative raise row |
+| cc-6 Muse pre-11-05 baseline | high | Wayback snapshots 2026-11-05 / 2026-09-18 (403 / anti-bot stub, not bypassed); Subscription Insider (2026-09-01), Neowin, Newsquawk | PARTIAL. Launch (Aug 31) = 3 plans, High 3x, Power 10x; now 4 plans, 5x/20x/80x. Secondary (musecodes fan site) dates multiplier raise to September and Maximum to 2026-10-12 → pre-window; no Meta-dated primary | Muse Part A: no in-window plan-term change other than Ember inclusion 11-09; pre-window changes listed as baseline context with secondary dates |
+| cc-7 Gemini app meter | high | Gemini Apps Help 16275805 + 17004136 (archived) | PARTIAL. App has "Settings → Usage Limits" panel; no in-window token/$ report for Neon/Carbon | Tension 4 premise corrected: app HAS a usage view; still 0 eligible |
+| cc-8 4x revert primary | high | #1890 crawl | FILLED. yaoshengzhe 11-27 "This is intentional, not a regression." / 11-30 "We have reverted this change, no update required on your end." (crawler text; not byte-exact) | Part A classification stable: cut (custom agents, user-measured 4.00x) → reverted |
+
+Updated confidence: Sol×Plus rulings 75% (unchanged); Neon×Pro "2 eligible" 65% → 70% (no conflicting third observer); Carbon / Gemini app / Astra / Pro-tier absences ↑ within reached venues; Ember inclusion date now primary-dated.
