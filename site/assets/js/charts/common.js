@@ -1,7 +1,7 @@
 // Helpers shared by the chart modules: option resolution, accessible summaries
 // and the thin render pipeline (plot, then place collision-safe labels).
 import { themeTokens, plotlyLayout, plotlyTitle, PLOTLY_CONFIG } from './theme.js';
-import { buildCollisionSafeLabelAnnotations, createRepairIO, readGeometry, repairCollisionSafeLabelAnnotations } from './labels.js';
+import { buildCollisionSafeLabelAnnotations, createRepairIO, labelLines, readGeometry, repairCollisionSafeLabelAnnotations } from './labels.js';
 
 export const finite = (value) => typeof value === 'number' && Number.isFinite(value);
 
@@ -44,11 +44,13 @@ export function makeSpec(opts, { traces, layout, label, summary, labels, empty }
 
 export const emptySpec = (opts, label, message) => makeSpec(opts, { traces: [], layout: {}, label, summary: message, empty: message });
 
-export function announce(container, spec) {
+/** Writes the chart's accessible label and its visible summary, naming any model whose label had no room. */
+export function announce(container, spec, unlabelled = []) {
   container.setAttribute('role', 'img');
   container.setAttribute('aria-label', spec.label);
   const target = container.parentNode?.querySelector('[data-chart-summary]');
-  if (target) target.textContent = spec.summary;
+  const note = unlabelled.length ? ` Not labelled for lack of room (hover the dot to see it): ${unlabelled.join(', ')}.` : '';
+  if (target) target.textContent = spec.summary + note;
 }
 
 export const defaultRaf = (callback) => setTimeout(callback, 0);
@@ -70,6 +72,9 @@ export async function renderSpec(container, spec, options, plotly) {
   await relayout(annotations);
   const io = createRepairIO(container, annotations, { relayout: () => relayout(annotations), raf: options?.raf ?? defaultRaf });
   await repairCollisionSafeLabelAnnotations(annotations, io, spec.labels.options);
+  // A label is hidden rather than drawn over a dot or another label; the summary under the chart names it.
+  const unlabelled = annotations.filter((annotation) => annotation.visible === false).map((annotation) => labelLines(annotation.text).join(' '));
+  if (unlabelled.length) announce(container, spec, unlabelled);
   return true;
 }
 
