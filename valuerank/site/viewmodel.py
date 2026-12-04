@@ -38,9 +38,11 @@ from typing import Any
 
 from valuerank import basket
 from valuerank import plan_routes
+from valuerank import positioning
 from valuerank import quality as q
 from valuerank import value_v3
 from valuerank.paths import DATA
+from valuerank.plan_allowances import allowance_range, class_label, load_allowance_measurements, ranked_route_ids, ranked_rows_sentence, route_ids_for_plan
 from valuerank.plan_costs import COST_WEIGHT_PCT
 from valuerank.publication import AA_METHODOLOGY_URL, BENCHMARK_URLS, model_inclusion, plan_evidence_label
 from valuerank.release import DATE, VERSION
@@ -169,6 +171,7 @@ def _load(data: Path) -> dict[str, Any]:
         "deepswe": read("aa_deepswe.json"),
         "bugHunt": read("bug_hunt.json"),
         "routes": read("plan_cost_routes.json"),
+        "allowances": load_allowance_measurements(data / "plan_allowance_measurements.json"),
     }
 
 
@@ -704,11 +707,61 @@ def _model_doc(source: dict, entry: dict, row: dict | None, inputs: dict, curren
 # --- plans, benchmarks, TB4 -------------------------------------------------------------------
 
 
+def _allowance_evidence(inputs: dict) -> list[dict]:
+    """Independent allowance measurements per plan (research Tables 3 and 3b), graded, with the dated range and the
+    ids of the routes priced on that plan. Shown for comparison: only the SemiAnalysis rows are route figures."""
+
+    routes = {route["id"]: route for route in inputs["routes"]["routes"]}
+    ranked = ranked_route_ids(inputs["scores"])
+    return [
+        {
+            "plan": plan["plan"],
+            "provider": plan.get("provider"),
+            "planFeeUsd": plan["planFeeUsd"],
+            "routeIds": route_ids_for_plan(plan, inputs["routes"]),
+            # The exact controlled measurements ValueRank prices on this plan (not O88 same-model transfers).
+            "measuredRoutes": [
+                {"id": route_id, "planLabel": routes[route_id].get("planLabel"), "valueMultiple": routes[route_id]["valueMultiple"]}
+                for route_id in route_ids_for_plan(plan, inputs["routes"])
+                if routes[route_id].get("evidenceClass") in plan_routes.CONTROLLED_KINDS
+            ],
+            "range": allowance_range(plan),
+            "asOfNote": inputs["allowances"].get("asOfNote"),
+            "changeNote": plan.get("changeNote"),
+            "rankedRows": ranked_rows_sentence(plan, inputs["routes"], ranked),
+            "measurements": [
+                {
+                    "measurer": m["measurer"],
+                    "evidenceClass": m["evidenceClass"],
+                    "evidenceLabel": class_label(m["evidenceClass"]),
+                    "grade": evidence.measurement_grade(m["evidenceClass"]),
+                    "sourceGrade": m.get("sourceGrade"),
+                    "reportedFigure": m.get("reportedFigure"),
+                    "planLabelAsReported": m.get("planLabelAsReported"),
+                    "method": m.get("method"),
+                    "pricedModel": m.get("pricedModel"),
+                    "window": m.get("window"),
+                    "reportDate": m["reportDate"],
+                    "weeklyEquivalentUsd": m["weeklyEquivalentUsd"],
+                    "impliedMonthlyMultiple": m["impliedMonthlyMultiple"],
+                    "sourceUrl": m.get("sourceUrl"),
+                    "note": m.get("note"),
+                    "supersededBy": m.get("supersededBy"),
+                }
+                for m in plan["measurements"]
+            ],
+        }
+        for plan in inputs["allowances"]["plans"]
+    ]
+
+
 def _plans(inputs: dict, entries: dict, v3: dict) -> dict:
     routes = inputs["routes"]
+    scores = inputs["scores"]
     measured = {slugify(model_id): row for model_id, row in v3["measuredOnlyPlanView"]["rows"].items()}
     return {
         "asOf": routes.get("asOf"),
+        "upstream": {"aaIndexVersion": positioning.index_version(scores), "observedAt": scores["observedAt"][:10]},
         "policy": routes["evidencePolicy"],
         "identificationYield": v3["identificationYield"],
         "routes": [
@@ -745,6 +798,7 @@ def _plans(inputs: dict, entries: dict, v3: dict) -> dict:
             if entry["rankingEligible"]
         ],
         "workedExample": {"slugs": ["claude-opus-5-5", "gpt-6-1-sol"]},
+        "allowanceEvidence": _allowance_evidence(inputs),
     }
 
 
@@ -995,6 +1049,13 @@ def models_page(bundle: Bundle) -> dict:
     return {"models": models, "rankedCount": ranked, "unrankedCount": len(models) - ranked}
 
 
+def _basis_notes(bundle: Bundle) -> dict:
+    """The plan-basis caveats (unit, failure rate, upstream dependence, tier rule) for this publication's snapshot."""
+
+    upstream = bundle.plans["upstream"]
+    return positioning.basis_notes(upstream["aaIndexVersion"], upstream["observedAt"])
+
+
 def model_page(bundle: Bundle, slug: str) -> dict:
     document = bundle.models[slug]
     related = [
@@ -1002,7 +1063,9 @@ def model_page(bundle: Bundle, slug: str) -> dict:
         for m in bundle.rankings["models"]
         if m["developer"] == document["developer"] and m["slug"] != slug
     ]
-    return {**document, "related": related}
+    route_ids = {plan["id"] for plan in document["plans"]}
+    allowance = [entry for entry in bundle.plans["allowanceEvidence"] if route_ids.intersection(entry["routeIds"])]
+    return {**document, "related": related, "basisNotes": _basis_notes(bundle), "allowanceEvidence": allowance}
 
 
 def plans_page(bundle: Bundle) -> dict:
@@ -1029,7 +1092,13 @@ def plans_page(bundle: Bundle) -> dict:
     providers: dict[str, list] = {}
     for route in sorted(bundle.plans["routes"], key=lambda item: item["id"]):
         providers.setdefault(route["provider"], []).append(route)
-    return {"plansJson": bundle.plans, "workedExample": {"models": example}, "routesByProvider": dict(sorted(providers.items()))}
+    return {
+        "plansJson": bundle.plans,
+        "workedExample": {"models": example},
+        "routesByProvider": dict(sorted(providers.items())),
+        "positioning": positioning.positioning(),
+        "basisNotes": _basis_notes(bundle),
+    }
 
 
 def benchmarks_page(bundle: Bundle) -> dict:
@@ -1108,6 +1177,9 @@ def methodology_page(bundle: Bundle) -> dict:
         "faq": [{"q": question, "a": answer.format(cost=rankings["costWeightPct"], leaves=len(rankings["dimensions"]) - 1)} for question, answer in FAQ_TEMPLATE],
         "limitations": [*LIMITATIONS, *([EXPLORATORY_LIMITATION] if rankings["planExploratory"] else [])],
         "methodologyUrl": AA_METHODOLOGY_URL,
+        "positioning": positioning.positioning(),
+        "basisNotes": _basis_notes(bundle),
+        "licensing": positioning.LICENSING_STATUS,
     }
 
 

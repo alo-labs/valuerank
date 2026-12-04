@@ -57,20 +57,40 @@
 
 <nav class="toc" aria-label="On this page">
   <ul>
+    <li><a href="#positioning">What ValueRank claims</a></li>
     <li><a href="#cost">Cost: the SDLC basket</a></li>
+    <li><a href="#plan-basis">Plan basis</a></li>
     <li><a href="#weights">Quality leaves and weights</a></li>
     <li><a href="#uncertainty">What the uncertainty outputs cover</a></li>
     <li><a href="#model-inclusion">Model inclusion</a></li>
     <li><a href="#worked-example">Worked example</a></li>
     <li><a href="#evidence-grades">Evidence grades</a></li>
     <li><a href="#limitations">Limitations</a></li>
+    <li><a href="#licensing">Licensing</a></li>
     <li><a href="#faq">Questions</a></li>
   </ul>
-</nav><section class="block" id="cost" aria-labelledby="cost-title">
+</nav>
+
+<section class="block" id="positioning" aria-labelledby="positioning-title">
+  <h2 id="positioning-title" class="section-title">What ValueRank claims</h2>
+  <p>ValueRank is the only site we found that joins per-variant benchmark quality to subscription-plan cost in one ranked figure, with an evidence grade beside every figure. The Plan ranking that carries this join is exploratory: no Value Multiple is yet identified on the basket.</p>
+  <p class="note">That claim is self-assessed: the landscape search behind it (2026-10-17, 131 graded sources, not repeated since) was commissioned by ValueRank&#39;s owner, and it holds only for the sites that search found. It is not a claim to be the only value ranking: the search found at least thirteen sites that rank models on API price-performance (twelve tabled, plus LM Market Cap), and two sites that maintain dated plan-allowance measurements.</p>
+  <h3 class="subhead">How ValueRank differs</h3>
+  <ul class="plain-list">    <li><strong>Measured cost per task.</strong> Artificial Analysis publishes intelligence against measured cost per task and the total cost to run its Index, but prices nothing on a subscription plan.</li>    <li><strong>List-price aggregators.</strong> BenchLM and the list-price aggregators (TokenCost, Model Price Watch, CostGoat and others) divide a score by a token list price or a blended price, so their value leaders depend on the formula chosen.</li>    <li><strong>Plan-allowance measurers.</strong> Wokey and RemakeBench measure what a subscription allowance is worth at API rates; Wokey measures allowances only, and RemakeBench shows quality evidence beside its allowance table but publishes no ranked figure joining them.</li>  </ul>
+  <p>ValueRank prices the same measured SDLC basket at API rates and on each subscription plan&#39;s measured or stated allowance, pins every benchmark value to the exact configuration and date, labels every plan multiple that is transferred from another model, and shows the evidence grade beside each figure.</p>
+</section><section class="block" id="cost" aria-labelledby="cost-title">
   <h2 id="cost-title" class="section-title">Cost: the SDLC basket</h2>
   <p>The cost figure is the <strong>contestant-model API token cost for the SDLC basket (not total agent or workflow operating cost)</strong>: Artificial Analysis' published cost of running AA-Briefcase, GDP.pdf, AutomationBench-AA, Terminal-Bench 4.1 (AA Index run), FrontierCode 2.0, Terminal-Bench-Science once at API rates (SDLC basket v1). Pending capture: Coding Agent Index, ITBench-AA. A configuration missing a component is scored on its own subset of the basket, flagged, and never compared as if it had run the whole basket.</p>
   <p>The cost score is 100 &times; (ln c<sub>H</sub> &minus; ln c) / (ln c<sub>H</sub> &minus; ln c<sub>L</sub>), clipped to 0&ndash;100, against anchors frozen with anchor version <span class="mono">v3-2026-12-03-a11-common</span>: API anchors $3.97 to $14,096.74 per basket run. At these anchors, doubling the cost costs 2.12 value points, which 2.83 quality points offset.</p>
   <p>On the Plan basis the basket's API cost is divided by the selected subscription route's Value Multiple at full utilisation; a configuration without an eligible route has no Plan cost and is not ranked on the Plan basis (owner decision O224). No Value Multiple is yet identified on the basket itself, so the Plan ranking is labelled exploratory.</p>
+</section>
+
+<section class="block" id="plan-basis" aria-labelledby="plan-basis-title">
+  <h2 id="plan-basis-title" class="section-title">Plan basis: what the unit claims</h2>
+  <p>The plan unit is API-priced usage per dollar of fee at full use of the plan. What it rests on differs by route and is printed on each: a measured capacity, observed consumption, an owner-named transfer or a published quota. The SemiAnalysis figures were measured on agentic, cache-heavy sessions. It is not a cash saving, it is model-specific, and it can change without a price change.</p>
+  <p>The API cost is Artificial Analysis&#39; published spend to run the basket&#39;s evaluations at API rates. Its definition does not condition on success, so the cost includes failed attempts and is not a cost per successful task.</p>
+  <p>The basket&#39;s API cost, 8 of the ValueRank ranking&#39;s 9 quality leaves and the cohort itself come from one upstream, Artificial Analysis (Intelligence Index v5.0.2), observed 2026-12-03. Five of the twelve tabled price-performance aggregators surveyed on 2026-10-17 inherit the same upstream, so agreement with them is not independent confirmation.</p>
+  <p>Each configuration is ranked once, on the plan whose selected route gives the lowest Plan cost (owner decision O219). Taking the lowest of several plan costs favors the configuration when the multiples are uncertain. For Claude models and GPT-6.1 Sol the tiers of one provider differ by a few percent, less than measurements of one plan disagree; for the other GPT models ChatGPT Plus differs from the Pro tiers by up to a third, on transferred or end-user-reported multiples. Either way the choice of tier is not established by the evidence. The other plans are published beside the row. Other parties&#39; measurements exist for only some plans, and each plan&#39;s range says how many ranked Plan rows are priced on it. The measurements are listed by measurer on the <a href="/plans/#allowance-evidence">plans page</a>.</p>
 </section>
 
 <section class="block" id="weights" aria-labelledby="weights-title">
@@ -164,6 +184,11 @@
 <section class="block" id="limitations" aria-labelledby="limits-title">
   <h2 id="limits-title" class="section-title">Limitations</h2>
   <ul class="plain-list"><li>Cost is the contestant-model API token cost of AA&#39;s runs, not total agent or workflow operating cost.</li><li>Cost scores use frozen anchors; a new anchor version is a published migration, never a silent change.</li><li>The basket is AA&#39;s SDLC-relevant evaluations at AA&#39;s token mix, not your own workload.</li><li>Results are never transferred between model versions or reasoning efforts; missing evidence stays missing.</li><li>Published values are rounded; interval outputs and scenario shares show which differences the evidence supports. Benchmark sampling noise is approximated in one scenario stream (S1T) that treats tasks as independent, so adjacent ranks often lie within that noise.</li><li>Subscription Value Multiples are measured on their own workloads; none is yet identified on the basket, so the Plan ranking is exploratory.</li>  </ul>
+</section>
+
+<section class="block" id="licensing" aria-labelledby="licensing-title">
+  <h2 id="licensing-title" class="section-title">Upstream data licensing</h2>
+  <p>ValueRank&#39;s owner states that ValueRank is a non-commercial endeavour for public benefit and complies with Artificial Analysis&#39; terms (owner statement of 2026-10-18, not independently verified). Artificial Analysis&#39; Website Terms of Use, revised 2026-09-15, grant a personal, noncommercial licence to site content, bar scraping and commercial exploitation, and require attribution for the free API; LiveBench states no data licence. A script requests Artificial Analysis&#39; model pages and coding-agents page and reads the data embedded in them, and a browser automation reads the frontier chart&#39;s tooltips and the cost charts; no paid export or signed-in state is used, and each value links to its source. ValueRank also uses LiveBench 2.0 Overall as a quality leaf in the Frontier Leaders ranking. This is a statement of status, not legal advice.</p>
 </section>
 
 <section class="block" id="faq" aria-labelledby="faq-title">

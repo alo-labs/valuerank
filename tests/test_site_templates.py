@@ -515,7 +515,8 @@ def test_answer_page_rows_follow_the_tracks(pages):
 def test_plans_and_tb4_footnotes(pages):
     _, dom, page = pages["plans"]
     n_routes = sum(len(r) for r in page["routesByProvider"].values())
-    assert len(dom.find_all("li", **{"class": "fn-item"})) == n_routes
+    n_measurements = sum(len(e["measurements"]) for e in page["plansJson"]["allowanceEvidence"])
+    assert len(dom.find_all("li", **{"class": "fn-item"})) == n_routes + n_measurements
     assert dom.one("section", **{"aria-labelledby": "legend-title"})  # the grade legend stays
     _, dom, page = pages["benchmark_tb4"]
     official = dom.one("li", id="ev-tb4-official")
@@ -524,6 +525,81 @@ def test_plans_and_tb4_footnotes(pages):
     assert len(refs) == len(page["tb4Json"]["rows"]) and len({r.attrs["id"] for r in refs}) == len(refs)
     claims = [n for n in dom.find_all("li", **{"class": "fn-item"}) if n.attrs["id"].startswith("ev-tb4-claim-")]
     assert len(claims) == len(page["tb4Json"]["providerClaims"])
+
+
+# --- landscape handoff (research/2026-10-17): positioning, plan-basis caveats, allowance evidence by measurer ---
+
+
+def body_rows(table):
+    return [n for n in table.walk() if n.tag == "tr" and n.parent.tag == "tbody"]
+
+
+def test_plans_page_states_the_claim_the_caveats_and_the_allowance_evidence(pages):
+    _, dom, page = pages["plans"]
+    positioning = dom.one("section", id="positioning").all_text()
+    assert "Claim <b>x</b> sentence." in positioning and page["positioning"]["conflictOfInterest"] in positioning
+    assert "How ValueRank differs" in positioning and page["positioning"]["contrast"] in positioning
+    assert page["positioning"]["differs"] not in positioning  # the list carries the neighbours; the paragraph is not repeated
+    for neighbour in page["positioning"]["neighbours"]:
+        assert neighbour["sites"] in positioning and neighbour["difference"] in positioning
+    notes = page["basisNotes"]
+    worked = dom.one("section", id="worked-example").all_text()
+    assert notes["failureRate"] in worked and notes["unitClaim"] in worked
+    assert notes["aaDependence"] in dom.one("p", id="upstream-note").all_text()
+    section = dom.one("section", id="allowance-evidence")
+    entries = page["plansJson"]["allowanceEvidence"]
+    tables = [n for n in section.walk() if n.tag == "table"]
+    assert len(tables) == len(entries)
+    rows = body_rows(tables[0])
+    assert len(rows) == len(entries[0]["measurements"])
+    first = rows[0].all_text()
+    assert "Measurer <b>x</b> One" in first and "2030-01-05" in first and "$1,700" in first and "34.0" in first
+    assert any(n.tag == "a" and n.attrs.get("href") == "https://example.test/m1" for n in section.walk())
+    summary = dom.one(**{"data-allowance-range": "Alpha Pro"}).all_text()
+    for fragment in ("$1,000", "$1,700", "20.0", "34.0", "2 measurers", "2029-12-01", "2030-01-05", "prices 1 route on this plan"):
+        assert fragment in summary, fragment
+    assert "measured:" not in summary  # the fixture route r1 is an assumption, so no measured route is named
+    # the measurements are footnoted like the routes: markers in the table, graded entries at the foot, numbered on
+    refs = [a for sup in section.find_all("sup", **{"class": "fn-ref"}) for a in sup.children if a.tag == "a"] if hasattr(section, "find_all") else []
+    markers = [n for n in section.walk() if n.tag == "a" and n.attrs.get("href", "").startswith("#ev-allow-")]
+    n_routes = sum(len(r) for r in page["routesByProvider"].values())
+    assert [int(m.all_text()) for m in markers] == list(range(n_routes + 1, n_routes + 1 + len(entries[0]["measurements"])))
+    items = [n for n in dom.one("section", id="evidence-notes").walk() if n.tag == "li" and n.attrs.get("id", "").startswith("ev-allow-")]
+    badges = [c.attrs["class"] for item in items for c in item.walk() if c.tag == "span" and "badge" in c.attrs.get("class", "")]
+    assert badges == ["badge badge-measured", "badge badge-estimate"]
+    assert "research source grade B2" in items[0].all_text()
+
+
+def test_model_page_plan_section_carries_the_caveats_and_the_allowance_range(env, pages):
+    _, dom, page = pages["model"]
+    section = dom.one("section", id="plan-routes")
+    text = section.all_text()
+    notes = page["basisNotes"]
+    assert notes["failureRate"] in text and notes["unitClaim"] in text and notes["aaDependence"] in text and "Costs and Index values come from" not in text
+    summary = dom.one(**{"data-allowance-range": "Alpha Pro"}).all_text()
+    assert "$1,000" in summary and "$1,700" in summary and "2 measurers" in summary and "prices 1 route on this plan" in summary
+    assert any(n.tag == "a" and n.attrs.get("href") == "/plans/#allowance-evidence" for n in section.walk())
+    # an exact controlled measurement on the plan is named with its multiple, but only when it is one of this model's routes
+    exact = [{"id": "r1", "planLabel": "Pro $200", "valueMultiple": 10.7}, {"id": "r-absent", "planLabel": "Other", "valueMultiple": 3.0}]
+    _, measured = render_with(env, "model", lambda p: p["allowanceEvidence"][0].update(measuredRoutes=exact))
+    summary = measured.one(**{"data-allowance-range": "Alpha Pro"}).all_text()
+    assert "measured on the exact model: Pro $200 at 10.70×" in summary and "Other" not in summary
+    # a model whose plans no measurer has studied says so instead of showing nothing
+    html = env.get_template("model.html").render(site=load("_site"), page={**page, "allowanceEvidence": []})
+    assert "No independent allowance measurement" in html and "data-allowance-range" not in html
+
+
+def test_methodology_states_positioning_plan_basis_and_licensing(pages):
+    _, dom, page = pages["methodology"]
+    toc = [a.attrs["href"] for a in dom.one("nav", **{"class": "toc"}).walk() if a.tag == "a"]
+    assert {"#positioning", "#plan-basis", "#licensing"} <= set(toc)
+    positioning = dom.one("section", id="positioning").all_text()
+    assert page["positioning"]["claim"] in positioning and page["positioning"]["conflictOfInterest"] in positioning
+    assert "How ValueRank differs" in positioning
+    basis = dom.one("section", id="plan-basis").all_text()
+    for key in ("unitClaim", "failureRate", "aaDependence", "maximumRule"):
+        assert page["basisNotes"][key] in basis, key
+    assert page["licensing"] in dom.one("section", id="licensing").all_text()
 
 
 def test_badge_label_reads_user_measured(env):

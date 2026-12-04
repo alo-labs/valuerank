@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from valuerank import plan_routes
+from valuerank import positioning
 from valuerank import quality as q
 from valuerank.paths import DATA
 from valuerank.release import DATE, VERSION
@@ -563,3 +564,52 @@ def test_a_configuration_the_valuerank_ranking_leaves_out_takes_its_page_from_an
     sol = viewmodel.build_bundle(data).models["gpt-6-2-sol"]
     assert sol["summary"]["rankingEligible"] is True
     assert [(r["track"], r["shown"], r["rankingEligible"]) for r in sol["rankings"]] == [("common", False, False), ("max", True, True), ("aicd", False, False)]
+
+
+# --- landscape handoff (research/2026-10-17): upstream, allowance evidence by measurer, positioning ----------------
+
+
+def test_plans_document_carries_upstream_and_allowance_evidence(bundle, scores):
+    plans = bundle.plans
+    assert plans["upstream"] == {"aaIndexVersion": scores["frontierSelection"]["indexVersion"], "observedAt": scores["observedAt"][:10]}
+    entries = plans["allowanceEvidence"]
+    assert [e["plan"] for e in entries] == ["Claude Max 20x", "ChatGPT Pro 200"]
+    claude, gpt = entries
+    assert "claude-max20x-opus55-semianalysis" in claude["routeIds"] and "claude-max20x-opus55-user-reports" in claude["routeIds"]
+    assert "chatgpt-pro200-gpt61sol-semianalysis" in gpt["routeIds"]
+    assert [r["id"] for r in claude["measuredRoutes"]] == ["claude-max20x-opus55-semianalysis", "claude-max20x-fable51-semianalysis"]
+    assert claude["measuredRoutes"][0] == {"id": "claude-max20x-opus55-semianalysis", "planLabel": "Claude Max $200 · Opus 5.5", "valueMultiple": 58.63}
+    assert [r["id"] for r in gpt["measuredRoutes"]] == ["chatgpt-pro200-gpt61sol-semianalysis", "chatgpt-pro200-gpt6astra-semianalysis"]
+    routes = json.loads((bundle.data / "plan_cost_routes.json").read_text())["routes"]
+    assert all(route["plan"] == "Claude Max 20x" for route in routes if route["id"] in claude["routeIds"])
+    assert len(claude["routeIds"]) == sum(1 for route in routes if route.get("plan") == "Claude Max 20x")
+    assert claude["range"] == {
+        "weeklyUsd": {"low": 1751, "high": 2930}, "monthlyMultiple": {"low": 35.0, "high": 58.6},
+        "measurerCount": 3, "earliest": "2026-09-25", "latest": "2026-10-12", "supersededCount": 1,
+        "supersededBy": "past ValueRank's 90-day evidence expiry and 30-day grace",
+    }
+    assert gpt["range"]["supersededCount"] == 2 and gpt["range"]["monthlyMultiple"] == {"low": 10.42, "high": 13.4}
+    assert claude["asOfNote"] == "Snapshot of 2026-10-17; not refreshed since." and "2026-10-30" in claude["changeNote"]
+    assert claude["rankedRows"].startswith("No ranked Plan row") and gpt["changeNote"] is None
+    grades = {m["measurer"]: m["grade"] for m in claude["measurements"]}
+    assert grades["Wokey"] == "measured" and grades["Hacker News post (aray07)"] == "estimate"
+    for entry in entries:
+        for m in entry["measurements"]:
+            assert {"evidenceClass", "evidenceLabel", "grade", "sourceGrade", "reportedFigure", "planLabelAsReported", "method",
+                    "pricedModel", "window", "reportDate", "weeklyEquivalentUsd", "impliedMonthlyMultiple", "sourceUrl", "note", "supersededBy"} <= set(m)
+
+
+def test_pages_carry_positioning_and_plan_basis_notes(bundle, scores):
+    expected_notes = positioning.basis_notes(scores["frontierSelection"]["indexVersion"], scores["observedAt"][:10])
+    plans = viewmodel.plans_page(bundle)
+    methodology = viewmodel.methodology_page(bundle)
+    assert plans["basisNotes"] == expected_notes == methodology["basisNotes"]
+    assert plans["positioning"] == positioning.positioning() == methodology["positioning"]
+    assert methodology["licensing"] == positioning.LICENSING_STATUS
+    assert "v5.0" in expected_notes["aaDependence"] and "2026-12-03" in expected_notes["aaDependence"]
+    opus = viewmodel.model_page(bundle, "claude-opus-5-5")
+    assert opus["basisNotes"] == expected_notes
+    assert [e["plan"] for e in opus["allowanceEvidence"]] == ["Claude Max 20x"]
+    assert [e["plan"] for e in viewmodel.model_page(bundle, "gpt-6-1-sol")["allowanceEvidence"]] == ["ChatGPT Pro 200"]
+    no_routes = next(slug for slug, document in bundle.models.items() if not document["plans"])
+    assert viewmodel.model_page(bundle, no_routes)["allowanceEvidence"] == []

@@ -38,6 +38,16 @@
 
 - Owner instruction (2026-12-02): always publish after any change. Every change goes into `main` through a PR, which is merged as soon as CI is green on its head (after the change's own checks and, for methodology text, the O209-style review are done), so the live site always reflects the repository; then confirm the deployed site shows the new version.
 
+## Upstream data licensing (owner position)
+
+- Owner statement (2026-10-18, recorded in `research/2026-10-17-value-ranking-sites-landscape/owner-clarification.md`; published by owner decision O229, 2026-12-04): ValueRank is a non-commercial endeavour for public benefit and complies with Artificial Analysis' terms. It is an owner assertion, not independently verified, and the published note (`valuerank/positioning.py`, `LICENSING_STATUS`) says so. Artificial Analysis' Website Terms of Use, revised 2026-09-15, grant a personal, noncommercial licence to site content, bar scraping and commercial exploitation, and require attribution for the free API; its Data Platform Terms were not retrieved. LiveBench states no data licence, and the absence of a stated licence is not a grant.
+- The published note names how Artificial Analysis' figures are read (a script reads the data embedded in the model and coding-agents pages; a browser automation reads the frontier chart's tooltips and the cost charts; no paid export or signed-in state). Keep it accurate when the capture method changes, and keep attribution and a direct source link on every Artificial Analysis and LiveBench value.
+- Any commercial framing of ValueRank (paid access, sponsorship, advertising, commercial licensing of the data, or describing the site as a commercial product) would contradict the owner's statement: it needs a new owner decision, and before it, a confirmation from Artificial Analysis and LiveBench's data licence, recorded with dates and wording here and on the methodology page.
+
+## Positioning claim
+
+- State ValueRank's uniqueness narrowly, in the words of `valuerank/positioning.py`: the only site found that joins per-variant benchmark quality to subscription-plan cost in one ranked figure, with an evidence grade beside every figure, and the Plan ranking that carries it labelled exploratory while it is. Keep the conflict-of-interest note wherever the claim appears and never describe ValueRank as "the value ranking". Re-check the claim against the neighbour watch in `docs/refresh-and-release.md` on every refresh; independent allowance measurements (`data/plan_allowance_measurements.json`) are published beside the routes as dated ranges by measurer, for comparison; only the SemiAnalysis rows are figures ValueRank's routes use, and the others never enter a route.
+
 ## Subagents
 
 - For work in this project, launch subagents with GPT-6.1 Sol at Medium reasoning effort (`model: gpt-6.1-sol`, `reasoning_effort: medium`). The user escalated from GPT-6 Luna Max to Sol Low; Sol Low's first 10 recorded assessments also averaged below 4.75, triggering the next effort level under the assessment policy. This preference applies only to ValueRank and must not be copied into global Codex instructions. Continue the assessment-based effort adjustment policy using actual completed-run scores.
