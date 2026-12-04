@@ -24,11 +24,10 @@ def test_leaf_weights_sum_to_the_group_shares_and_to_100():
 
 def test_source_shares_split_aa_run_and_independent_weight():
     shares = q.source_shares()
-    # O37: Terminal-Bench is AA's own run; in the max-effort ranking Bug Hunt, LiveBench 2.0 Overall and the Vals leaves are
-    # independent (O55, O61).
-    # O221: Code Migration left and the SWE leaves scale by 60/54, so AA-run weight is 50/3 + 110/9 + 40 = 62/90 of quality.
-    assert shares["aa"] == pytest.approx(0.6889, abs=1e-4)
-    assert shares["independent"] == pytest.approx(0.3111, abs=1e-4)
+    # O37: Terminal-Bench is AA's own run; in the max-effort ranking Bug Hunt and LiveBench 2.0 Overall are independent (O55, O61).
+    # O225: Vibe Code Bench left and the SWE leaves scale to 60%, so AA-run weight is 900/49 + 660/49 + 40 = 1 - 1380/4900 of quality.
+    assert shares["aa"] == pytest.approx(1 - 1380 / 4900)
+    assert shares["independent"] == pytest.approx(1380 / 4900)
     with q.active_track("aicd"):
         assert q.source_shares() == {"aa": pytest.approx(0.78), "independent": pytest.approx(0.22)}
 
@@ -110,7 +109,7 @@ def test_summarize_full_coverage_row():
     assert summary.displayed == pytest.approx(50.0)
     assert (summary.lower, summary.upper) == (pytest.approx(50.0), pytest.approx(50.0))
     assert summary.provisional is False and summary.provisional_reasons == ()
-    assert summary.swe_leaves == 5 and summary.swe_weight == pytest.approx(0.6)  # O221: Code Migration left the max-effort ranking
+    assert summary.swe_leaves == 4 and summary.swe_weight == pytest.approx(0.6)  # O221, O225: Code Migration and Vibe Code Bench left
 
 
 def test_summarize_renormalises_over_observed_leaves_and_bounds_missing_ones():
@@ -122,8 +121,8 @@ def test_summarize_renormalises_over_observed_leaves_and_bounds_missing_ones():
     assert summary.coverage == pytest.approx(expected_coverage)
     weighted = sum(leaf.weight * observations[leaf.key].z for leaf in q.LEAVES if leaf.key in observations)
     assert summary.displayed == pytest.approx(weighted / (100 * expected_coverage))
-    assert summary.lower == pytest.approx((weighted - 80 / 9 * 1.0) / 100)  # O221: Bug Hunt carries 80/9
-    assert summary.upper == pytest.approx((weighted + 80 / 9 * 1.0 + (10 / 3) * 100) / 100)
+    assert summary.lower == pytest.approx((weighted - 480 / 49 * 1.0) / 100)  # O225: Bug Hunt carries 480/49
+    assert summary.upper == pytest.approx((weighted + 480 / 49 * 1.0 + (10 / 3) * 100) / 100)
     assert summary.provisional is False
     # O170: a missing Bug Hunt leaf is bounded by 100 like every other leaf (E302's 210 retired).
     del observations["bugHunt"]
