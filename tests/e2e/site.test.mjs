@@ -38,16 +38,15 @@ describe('answer page', () => {
     const { page, context, errors } = await open('/');
     assert.equal(await page.locator('h1').count(), 1);
     assert.equal(await page.locator('#basis-toggle [data-basis="plan"]').getAttribute('aria-pressed'), 'true');
-    assert.equal(await page.locator('h1 [data-basis-only="plan"]').isVisible(), true);
-    assert.equal(await page.locator('h1 [data-basis-only="api"]').isVisible(), false);
+    assert.equal(await page.locator('.hero-today [data-basis-only="plan"]').isVisible(), true);
+    assert.equal(await page.locator('.hero-today [data-basis-only="api"]').isVisible(), false);
     assert.equal(await page.evaluate(() => document.documentElement.dataset.basis), 'plan');
     assert.equal(await page.locator('[data-pick]:visible').count(), 3);
-    // O219/O224: one row per configuration ranked on the Plan basis (6 of the 7 ranked since O225; Gemini 4 Carbon
-    // has no eligible plan route), and all 7 on the API basis.
-    assert.equal(await page.locator('#index-body tr').count(), 6);
+    // O226: the home table shows the ValueRank ranking's top 10 on either basis.
+    assert.equal(await page.locator('#index-body tr').count(), 10);
     assert.equal(await query(page), '');
     await page.locator('#basis-toggle [data-basis="api"]').click();
-    assert.equal(await page.locator('#index-body tr').count(), 7);
+    assert.equal(await page.locator('#index-body tr').count(), 10);
     assert.deepEqual(errors, []);
     await context.close();
   });
@@ -56,8 +55,8 @@ describe('answer page', () => {
     const { page, context } = await open('/');
     await page.locator('#basis-toggle [data-basis="api"]').click();
     assert.equal(await query(page), '?basis=api');
-    assert.equal(await page.locator('h1 [data-basis-only="api"]').isVisible(), true);
-    assert.equal(await page.locator('h1 [data-basis-only="plan"]').isVisible(), false);
+    assert.equal(await page.locator('.hero-today [data-basis-only="api"]').isVisible(), true);
+    assert.equal(await page.locator('.hero-today [data-basis-only="plan"]').isVisible(), false);
     assert.equal(await page.evaluate(() => document.documentElement.dataset.basis), 'api');
     await page.locator('summary', { hasText: 'Adjust how much cost matters' }).click();
     await page.locator('#cost-weight').fill('30');
@@ -99,21 +98,29 @@ function notesMatchRows(page, body, list) {
 }
 
 describe('evidence footnotes', () => {
-  test('the answer page has no Evidence column and its notes follow the basis', async () => {
+  test('the answer page shows each ranking as a tab, with an Evidence badge column and no footnotes (O226)', async () => {
     const { page, context, errors } = await open('/');
-    assert.equal(await page.locator('#answer-table thead th', { hasText: 'Evidence' }).count(), 0);
-    assert.equal(await page.locator('#index-evidence li').count(), 6); // O224: Plan basis (Gemini 4 Carbon has no Plan row)
-    assert.equal(await notesMatchRows(page, '#index-body', '#index-evidence'), true);
+    assert.equal(await page.locator('[data-track-tab]').count(), 3);
+    assert.equal(await page.locator('#track-tab-common').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#answer-table thead th', { hasText: 'Evidence' }).count(), 1);
+    assert.equal(await page.locator('#answer-table tbody tr').count(), 10); // O226: the ValueRank ranking's top 10
+    assert.equal(await page.locator('#answer-table .fn-ref').count(), 0);
+    assert.equal(await page.locator('#track-panel-max').isVisible(), false);
+    await page.locator('#track-tab-max').click();
+    assert.equal(await page.locator('#track-panel-max').isVisible(), true);
+    assert.equal(await page.locator('#answer-table').isVisible(), false);
+    assert.equal(await page.locator('#track-panel-max tbody tr').count(), 6); // O224: Plan basis (Gemini 4 Carbon has no Plan row)
     await page.locator('#basis-toggle [data-basis="api"]').click();
-    assert.equal(await notesMatchRows(page, '#index-body', '#index-evidence'), true);
-    assert.equal(await page.locator('#index-evidence .badge', { hasText: 'Owner-measured' }).count(), 0);
+    assert.equal(await page.locator('#track-panel-max tbody tr').count(), 7);
+    await page.locator('#track-tab-max').press('ArrowRight');
+    assert.equal(await page.locator('#track-tab-aicd').getAttribute('aria-selected'), 'true');
     assert.deepEqual(errors, []);
     await context.close();
   });
 
   test('a marker is a keyboard link to its note and the note links back to the row', async () => {
-    const { page, context } = await open('/');
-    const ref = page.locator('#index-body tr').first().locator('.fn-ref a');
+    const { page, context } = await open('/rankings/');
+    const ref = page.locator('#rankings-body tr').first().locator('.fn-ref a');
     const target = await ref.getAttribute('href');
     await ref.focus();
     await page.keyboard.press('Enter');
@@ -275,14 +282,16 @@ describe('charts, model, plans and listing pages', () => {
     await context.close();
   });
 
-  test('the AI Coding Daily ranking has its own page, linked from the leading one (O53)', async () => {
+  test('each ranking has its own page, linked from the others (O53, O226)', async () => {
     const { page, context, errors } = await open('/rankings/ai-coding-daily/');
     assert.equal(await page.locator('h1').innerText(), 'AI Coding Daily ranking');
     assert.ok(await page.locator('#rankings-body tr[data-slug="gpt-6-2-sol-high"]').count() > 0);
-    await page.locator('a[href="/rankings/"]', { hasText: 'Max-effort ranking' }).click();
-    await page.waitForURL(/\/rankings\/$/);
-    assert.equal(await page.locator('h1').innerText(), 'Rankings');
+    await page.locator('a[href="/rankings/frontier-leaders/"]', { hasText: 'Frontier Leaders' }).first().click();
+    await page.waitForURL(/\/rankings\/frontier-leaders\/$/);
     assert.equal(await page.locator('#rankings-body tr[data-slug="gpt-6-2-sol-high"].is-unranked').count(), 1);
+    await page.locator('a[href="/rankings/"]', { hasText: 'ValueRank' }).first().click();
+    await page.waitForURL(/\/rankings\/$/);
+    assert.equal(await page.locator('#rankings-body tr[data-slug="gpt-6-2-sol-high"]:not(.is-unranked)').count(), 1);
     assert.deepEqual(errors, []);
     await context.close();
   });
@@ -295,7 +304,7 @@ describe('charts, model, plans and listing pages', () => {
     await page.locator('#models-table a.model-name', { hasText: /^GPT-6\.1 Sol \(max\)$/ }).click();
     await page.waitForURL(/\/models\/gpt-6-1-sol\/$/);
     assert.equal(await page.locator('h1').innerText(), 'GPT-6.1 Sol (max)');
-    assert.equal(await page.locator('#dimension-table tbody tr').count(), 10); // the max-effort ranking's ten leaves (O55, O61, O210; O220 excluded GDPval-AA and AA-LCR, O225 Vibe Code Bench, O221 Code Migration)
+    assert.equal(await page.locator('#dimension-table tbody tr').count(), 9); // O226: the page's home ranking is the ValueRank ranking, on its nine leaves
     assert.equal(await page.locator('nav[aria-label="Primary"] a[aria-current="page"]').innerText(), 'Models');
     await context.close();
   });

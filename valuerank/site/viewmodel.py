@@ -18,11 +18,11 @@ Scoring rules (methodology v3; every number comes from the ``v3`` section of ``d
 --------------------------------------------------------------------------------------------------
 * ``slug`` is the model id with dots replaced by hyphens (``gpt-6.1-sol`` -> ``gpt-6-1-sol``).
 * Value on a basis = ``COST_WEIGHT_PCT``% of the cost score + the rest of the quality score. The cost
-  score is log-scaled against frozen anchors; cost is the SDLC basket (AA's published cost to run seven
-  Intelligence Index SDLC evaluations and the Coding Agent Index once, USD per basket run), divided on
+  score is log-scaled against frozen anchors; cost is the SDLC basket (AA's published cost to run the
+  Intelligence Index SDLC evaluations and, where the ranking admits it, the Coding Agent Index once, USD per basket run), divided on
   the Plan basis by a subscription route's Value Multiple (one row per configuration and plan). Quality is the weighted mean of
-  the ranking's benchmark leaves on fixed 0-100 anchors over the leaves observed for the exact configuration; two rankings
-  (``quality.TRACKS``, O53) each rank the configurations with their complete leaf set.
+  the ranking's benchmark leaves on fixed 0-100 anchors over the leaves observed for the exact configuration; three rankings
+  (``quality.TRACKS``, O53, O226) each rank the configurations with their complete leaf set.
 * A configuration without a cost score has no value score; ranks are competition ranks (ties share the
   better rank). The site's JavaScript recomputes the same rule when the cost weight moves.
 * Historic ranks predate the plan basis; see ``valuerank.site.changelog``.
@@ -351,13 +351,14 @@ def _entry(source: dict, row: dict | None, quality_ranks: dict, frontier: dict, 
     }
 
 
-# O53/O54: the site path of each ranking; the max-effort ranking leads at /rankings/.
-TRACK_PATHS = {"max": "/rankings/", "aicd": "/rankings/ai-coding-daily/", "common": "/rankings/common-leaves/"}
+# O53/O226: the site path of each ranking; the ValueRank ranking leads at /rankings/, and the common-leaf ranking's old path
+# redirects to it (site/build.py REDIRECTS). The Frontier Leaders ranking moved from /rankings/ to its own path.
+TRACK_PATHS = {"common": "/rankings/", "max": "/rankings/frontier-leaders/", "aicd": "/rankings/ai-coding-daily/"}
 TRACK_LEADS = {
-    "max": "The configurations LiveBench 2.0 has run, one per model family, normally at its top effort, scored on the AA leaves plus LiveBench 2.0 Overall.",
-    "aicd": "The configurations AI Coding Daily has tested, mostly at high and medium effort, scored on the AA leaves plus AI Coding Daily.",
-    "common": ("Diagnostic only (O121): every configuration with AA's leaves and Bug Hunt, at any effort, scored on the ten leaves the"
-               " two leading rankings share; it earns no label and never holds a release."),
+    "common": ("Every configuration with Artificial Analysis' leaves and Bug Hunt, at any effort, scored on the benchmarks the other two"
+               " rankings share, so cheap efforts are ranked beside top ones."),
+    "max": "The configurations LiveBench 2.0 has run, one per model family, normally at its top effort, scored on the shared benchmarks plus LiveBench 2.0 Overall.",
+    "aicd": "The configurations AI Coding Daily has tested, mostly at high and medium effort, scored on the shared benchmarks plus AI Coding Daily.",
 }
 
 
@@ -374,8 +375,8 @@ def build_bundle(data: Path = DATA, track: str | None = None) -> Bundle:
     for slug, doc in primary.models.items():
         home = q.DEFAULT_TRACK
         if not doc["summary"]["rankingEligible"]:
-            # O121: a model page never makes the diagnostic ranking its home.
-            home = next((other for other, bundle in others.items() if other in q.LEADING_TRACKS and bundle.models[slug]["summary"]["rankingEligible"]), q.DEFAULT_TRACK)
+            # O53: a configuration the ValueRank ranking does not rank takes its page from the first ranking that does.
+            home = next((other for other, bundle in others.items() if bundle.models[slug]["summary"]["rankingEligible"]), q.DEFAULT_TRACK)
         if home != q.DEFAULT_TRACK:
             primary.models[slug] = others[home].models[slug]
         bundles = {q.DEFAULT_TRACK: primary, **others}
@@ -402,9 +403,6 @@ def _track_bundle(data: Path, track: str) -> Bundle:
     quality_ranks = competition_ranks({row_id: row["quality"]["displayed"] for row_id, row in rows.items()})
     api_intervals = v3["intervals"]["api"]
     frontier = api_intervals.get("frontier") or {}
-    if "diagnosticRanking" in v3:
-        # O121: a diagnostic ranking shows no interval label; each row carries the reason instead.
-        frontier = {row_id: {"status": v3["diagnosticRanking"]["rule"]} for row_id in frontier}
     shares = _scenario_view(v3)
     routes = {route["id"]: route for route in inputs["routes"]["routes"]}
     ranks = {basis: {row_id: row[key]["rank"] for row_id, row in rows.items()} for basis, key in (("api", "api"), ("plan", "planScore"))}
@@ -888,6 +886,7 @@ def index_page(bundle: Bundle) -> dict:
         headline[basis] = f"{lead} and also leads on quality." if value is quality else f"{lead}; {quality['name']} leads on quality."
     return {
         "headline": headline,
+        "cohort": len(rankings["models"]),
         # ValueRank's scope: the software-engineering share of quality and its leaves, stated on the home page.
         "focus": {"swePct": q.GROUPS["swe"], "sweLeaves": [leaf.label for leaf in q.LEAVES if leaf.group == "swe"]},
         "picks": rankings["picks"],
@@ -927,6 +926,29 @@ def index_page(bundle: Bundle) -> dict:
             for basis in rankings["bases"]
         },
         "rankingsJson": rankings,
+        # O226: the home page leaderboard has a tab per ranking, the ValueRank ranking first.
+        "tracks": [_home_track(key, bundle if key == q.DEFAULT_TRACK else bundle.extras["tracks"][key]) for key in q.TRACKS],
+    }
+
+
+HOME_ROWS = 10  # rows per ranking on the home page; the ranking pages list every row
+
+
+def _home_track(track: str, bundle: Bundle) -> dict:
+    """O226: one home page tab: the ranking's name, lead, size and its first rows on the default basis (the server-rendered
+    fallback the script replaces), with its rankings JSON for the script (the ValueRank ranking's is the page's own)."""
+
+    rankings = bundle.rankings
+    basis = rankings["defaultBasis"]
+    ranked = [m for m in rankings["models"] if m["rankingEligible"]]
+    # Rows without a rank on the default basis (no Plan route, O224) are left out, as the script leaves them out.
+    order = sorted((m for m in ranked if m["rank"][basis] is not None), key=lambda m: (m["rank"][basis], m["rank"]["api"] or 0))
+    return {
+        "key": track, "short": q.TRACK_SHORT[track], "label": q.TRACK_LABELS[track], "lead": TRACK_LEADS[track], "href": TRACK_PATHS[track],
+        "default": track == q.DEFAULT_TRACK, "ranked": len(ranked), "leaves": len(q.TRACKS[track]),
+        "models": [{"slug": m["slug"], "name": m["name"], "developer": m["developer"], "rank": m["rank"], "overall": m["overall"],
+                    "quality": m["quality"], "cost": m["cost"], "grade": m["grade"]} for m in order[:HOME_ROWS]],
+        "json": None if track == q.DEFAULT_TRACK else rankings,
     }
 
 
@@ -946,7 +968,7 @@ def rankings_page(bundle: Bundle) -> dict:
     columns += [{"key": d["key"], "label": d["label"]} for d in rankings["dimensions"] if d["key"] != COST_KEY]
     track = rankings["track"]["key"]
     return {
-        # O53/O54: each ranking has its own page; the heading names it and links the others.
+        # O53/O226: each ranking has its own page; the heading names it and links the others.
         "heading": "Rankings" if track == q.DEFAULT_TRACK else q.TRACK_LABELS[track],
         "trackLead": TRACK_LEADS[track],
         "action": TRACK_PATHS[track],
@@ -1023,11 +1045,11 @@ def changelog_page(bundle: Bundle) -> dict:
 
 
 FAQ_TEMPLATE = (
-    ("How is the value score calculated?", "Cost carries a fixed {cost:.0f}% of the value score and quality the rest. The cost score compares what each configuration costs to run the SDLC cost basket once, on a log scale against frozen anchors, so equal cost ratios count equally. Quality is the weighted mean of the ranking's benchmark leaves ({leaves} in the max-effort ranking) on fixed 0-100 anchors."),
-    ("What happens when a benchmark has no result for a model?", "ValueRank publishes two rankings, each over the configurations with its full benchmark set: the max-effort ranking (the configurations LiveBench 2.0 has run, one per family, normally at its top effort, adding LiveBench 2.0) and the AI Coding Daily ranking (mostly high and medium efforts, adding AI Coding Daily). Within a ranking every model is scored on the same benchmarks. A result Artificial Analysis has not run comes from another party's run of the same benchmark on the exact configuration, then from the model provider's published result. A configuration still missing one after a logged exhaustive search is listed with the gap, not ranked. A configuration without a cost gets no value score."),
+    ("How is the value score calculated?", "Cost carries a fixed {cost:.0f}% of the value score and quality the rest. The cost score compares what each configuration costs to run the SDLC cost basket once, on a log scale against frozen anchors, so equal cost ratios count equally. Quality is the weighted mean of the ranking's benchmark leaves ({leaves} in the ValueRank ranking) on fixed 0-100 anchors."),
+    ("What happens when a benchmark has no result for a model?", "ValueRank publishes three rankings, each over the configurations with its full benchmark set: the ValueRank ranking (every configuration with Artificial Analysis' benchmarks and Bug Hunt, at any effort), the Frontier Leaders ranking (the configurations LiveBench 2.0 has run, one per family, normally at its top effort, adding LiveBench 2.0) and the AI Coding Daily ranking (mostly high and medium efforts, adding AI Coding Daily). Within a ranking every model is scored on the same benchmarks. A result Artificial Analysis has not run comes from another party's run of the same benchmark on the exact configuration, then from the model provider's published result. A configuration still missing one after a logged exhaustive search is listed with the gap, not ranked. A configuration without a cost gets no value score."),
     ("What is the difference between the API ranking and the Plan ranking?", "Both price the same SDLC basket. The API ranking uses Artificial Analysis' cost at API rates. The Plan ranking divides it by a subscription route's Value Multiple, the API-priced usage a plan delivers per dollar of fee at full utilisation, and lists one row per configuration, on its most favorable plan; a configuration without an eligible route is not ranked on the Plan basis and stays ranked on the API basis (owner decision O224)."),
     ("What do the evidence grades mean?", "Measured values come from the benchmark owner or a controlled account measurement. Estimates are concordant end-user reports, and assumptions are owner-authorised transfers of one model's measured multiple to another."),
-    ("Why is a model not ranked?", "The ranked cohort is fixed policy: every configuration Artificial Analysis plots on its Intelligence-versus-cost frontier or within 3 Index points of it, each effort as its own row. A cohort configuration missing a benchmark of both rankings after an exhaustive search is listed with the gap, not ranked; one ranked in only one ranking appears there. Other models still have pages with what we hold."),
+    ("Why is a model not ranked?", "The ranked cohort is fixed policy: every configuration Artificial Analysis plots on its Intelligence-versus-cost frontier or within 3 Index points of it, each effort as its own row. A cohort configuration missing a benchmark of every ranking after an exhaustive search is listed with the gap, not ranked; one ranked in only some rankings appears in those. Other models still have pages with what we hold."),
 )
 
 LIMITATIONS = (
@@ -1095,7 +1117,7 @@ def data_page(bundle: Bundle) -> dict:
 
     sample = next(iter(bundle.models.values()))
     files = [
-        ("/data/rankings.json", "Every roster model with v3 value scores, ranks, basket cost and evidence on both bases, in the max-effort ranking.", schema(bundle.rankings)),
+        ("/data/rankings.json", "Every roster model with v3 value scores, ranks, basket cost and evidence on both bases, in the ValueRank ranking.", schema(bundle.rankings)),
         *((f"/data/rankings-{track}.json", f"The same document for the {q.TRACK_NAMES[track]} (O53).", schema(other.rankings))
           for track, other in bundle.extras.get("tracks", {}).items()),
         ("/data/models/<slug>.json", "One document per roster model with every quality leaf, its source, the cost basket, plan routes, scenario shares and history.", schema(sample)),

@@ -7,15 +7,15 @@
   "selectedPage": "https://artificialanalysis.ai/models/claude-fable-5-2-xhigh",
   "summary": {
     "rank": {
-      "api": 6,
-      "plan": 5
+      "api": 18,
+      "plan": 21
     },
     "overall": {
-      "api": 50.43978893031759,
-      "plan": 54.29646590066062
+      "api": 44.41232885403455,
+      "plan": 47.439683399391896
     },
-    "quality": 64.03643730826738,
-    "qualityRank": 4,
+    "quality": 58.0822709748061,
+    "qualityRank": 10,
     "coverage": {
       "pct": 100.0,
       "costAvailable": true,
@@ -33,7 +33,7 @@
       "key": "frontierCode",
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
-      "weightPct": 13.7755,
+      "weightPct": 18.75,
       "value": 0.475810858585859,
       "decimals": 3,
       "unit": "AA score (0-1)",
@@ -48,28 +48,10 @@
       "grade": "measured"
     },
     {
-      "key": "livebench2Overall",
-      "label": "LiveBench 2.0 Overall",
-      "category": "Software engineering",
-      "weightPct": 13.7755,
-      "value": 84.88,
-      "decimals": 1,
-      "unit": "LiveBench's weighted Overall of seven category scores (0-100)",
-      "normalized": 84.88,
-      "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
-        "url": "https://livebench.ai/new"
-      },
-      "observedAt": "2026-12-03",
-      "evaluatedVariant": "claude-fable-5.2 / LiveBench's own, one run per model at its top effort",
-      "note": null,
-      "grade": "measured"
-    },
-    {
       "key": "terminalBench",
       "label": "Terminal-Bench 4.1 (AA run)",
       "category": "Software engineering",
-      "weightPct": 10.102,
+      "weightPct": 15.0,
       "value": 61.616161616161605,
       "decimals": 1,
       "unit": "% resolved",
@@ -80,6 +62,24 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": "mini-SWE-agent",
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "bugHunt",
+      "label": "Bug Hunt Bench",
+      "category": "Software engineering",
+      "weightPct": 11.25,
+      "value": 65.7,
+      "decimals": 1,
+      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
+      "normalized": 47.19827586206897,
+      "source": {
+        "name": "Bug Hunt Bench published runs",
+        "url": "https://bughunt.productcompass.pm/"
+      },
+      "observedAt": "2026-12-02",
+      "evaluatedVariant": "Fable 5.2 (xhigh effort) - mean of 3 / Claude Code",
       "note": null,
       "grade": "measured"
     },
@@ -116,24 +116,6 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": null,
-      "note": null,
-      "grade": "measured"
-    },
-    {
-      "key": "bugHunt",
-      "label": "Bug Hunt Bench",
-      "category": "Software engineering",
-      "weightPct": 7.3469,
-      "value": 65.7,
-      "decimals": 1,
-      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": 47.19827586206897,
-      "source": {
-        "name": "Bug Hunt Bench published runs",
-        "url": "https://bughunt.productcompass.pm/"
-      },
-      "observedAt": "2026-12-02",
-      "evaluatedVariant": "Fable 5.2 (xhigh effort) - mean of 3 / Claude Code",
       "note": null,
       "grade": "measured"
     },
@@ -211,8 +193,8 @@
     }
   ],
   "cost": {
-    "apiUsd": 15655.237756438804,
-    "planUsd": 273.4539346102848,
+    "apiUsd": 10674.123268420837,
+    "planUsd": 186.44756800735087,
     "notRanked": null,
     "route": {
       "id": "claude-max5x-claude-fable-5-2-xhigh-common-opus55-assumption",
@@ -228,7 +210,7 @@
     },
     "subset": false,
     "partialComponents": [],
-    "workload": "2774ca1a24867d8c",
+    "workload": "9c122a3ecb672aae",
     "planFlags": [
       "workload-unmatched",
       "owner-named transfer (assumption)",
@@ -236,8 +218,8 @@
       "valuation basis unverified"
     ],
     "costScore": {
-      "api": 9.649843796468211,
-      "plan": 25.076551677840346
+      "api": 3.402502491719895,
+      "plan": 15.511920673149303
     },
     "components": [
       {
@@ -247,7 +229,7 @@
         "completeness": "confirmed-complete",
         "source": "AA Coding Agent Index v2.1 cost to run (mean API cost per task) x 322 tasks",
         "agent": "Claude Code",
-        "admitted": true
+        "admitted": false
       },
       {
         "key": "aa-briefcase",
@@ -340,10 +322,10 @@
       "case": 2,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 273.4539346102848,
+      "usdPerRun": 186.44756800735087,
       "selected": true,
-      "planRank": 5,
-      "planValue": 54.29646590066062
+      "planRank": 21,
+      "planValue": 47.439683399391896
     },
     {
       "id": "claude-max20x-claude-fable-5-2-xhigh-common-opus55-assumption",
@@ -358,7 +340,7 @@
       "case": 2,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 267.01752953161866,
+      "usdPerRun": 182.05906990313554,
       "selected": false,
       "planRank": null,
       "planValue": null
@@ -419,7 +401,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0073
+        "frontier": 0.0
       },
       {
         "stratum": "S1T",
@@ -428,7 +410,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0063
+        "frontier": 0.0
       }
     ],
     "plan": [
@@ -509,7 +491,15 @@
       "date": "2026-12-04",
       "rank": {
         "api": 6,
-        "plan": 5
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.9.0",
+      "date": "2026-12-04",
+      "rank": {
+        "api": 18,
+        "plan": 21
       }
     }
   ],
@@ -523,10 +513,25 @@
   },
   "rankings": [
     {
-      "track": "max",
-      "label": "Max-effort ranking",
+      "track": "common",
+      "label": "ValueRank ranking",
       "href": "/rankings/",
       "shown": true,
+      "rankingEligible": true,
+      "rank": {
+        "api": 18,
+        "plan": 21
+      },
+      "overall": {
+        "api": 44.41232885403455,
+        "plan": 47.439683399391896
+      }
+    },
+    {
+      "track": "max",
+      "label": "Frontier Leaders ranking",
+      "href": "/rankings/frontier-leaders/",
+      "shown": false,
       "rankingEligible": true,
       "rank": {
         "api": 6,
@@ -550,21 +555,6 @@
       "overall": {
         "api": null,
         "plan": null
-      }
-    },
-    {
-      "track": "common",
-      "label": "Common-leaf ranking (diagnostic)",
-      "href": "/rankings/common-leaves/",
-      "shown": false,
-      "rankingEligible": true,
-      "rank": {
-        "api": 18,
-        "plan": 21
-      },
-      "overall": {
-        "api": 44.41232885403455,
-        "plan": 47.439683399391896
       }
     }
   ]

@@ -47,7 +47,7 @@ from valuerank.clock import utcnow
 from valuerank.paths import DATA, ROOT
 from valuerank.plan_costs import COST_WEIGHT_PCT
 
-METHODOLOGY_VERSION = "3.8.0"
+METHODOLOGY_VERSION = "3.9.0"
 BASKET_VERSION = "SDLC basket v1"
 BETA = COST_WEIGHT_PCT / 100.0
 BASES = ("api", "plan")
@@ -112,9 +112,10 @@ SCENARIO_FILE = "v3_scenarios.json"
 
 
 def track_file(name: str, track: str) -> str:
-    """O53: each ranking keeps its own anchor object and scenario run; the default ranking keeps the original names."""
+    """O53: each ranking keeps its own anchor object and scenario run; the pre-O226 default ranking (q.FILE_TRACK) keeps the
+    original names."""
 
-    return name if track == q.DEFAULT_TRACK else name.replace(".json", f"_{track}.json")
+    return name if track == q.FILE_TRACK else name.replace(".json", f"_{track}.json")
 
 
 # --------------------------------------------------------------------------
@@ -1727,7 +1728,7 @@ def freeze(assembled: dict, *, frozen_at: str) -> dict:
         "schemaVersion": 1,
         "methodologyVersion": METHODOLOGY_VERSION,
         # O157: an anchor-policy change is a new anchor version even on the same cutoff day.
-        "anchorVersion": f"v3-{frozen_at}-a{ANCHOR_POLICY['version']}" + ("" if q.TRACK == q.DEFAULT_TRACK else f"-{q.TRACK}"),
+        "anchorVersion": f"v3-{frozen_at}-a{ANCHOR_POLICY['version']}" + ("" if q.TRACK == q.FILE_TRACK else f"-{q.TRACK}"),
         "frozenAt": frozen_at,
         "basketVersion": BASKET_VERSION,
         "mainWorkload": assembled["mainWorkload"],
@@ -4470,7 +4471,7 @@ def evidence_bundle(data: Path) -> dict:
     """E159: content hashes, capture times and extractors of the release's input artifacts (plus the anchor object)."""
 
     artifacts = []
-    anchors = [(f"anchors:{track}" if track != q.DEFAULT_TRACK else "anchors", (track_file(FROZEN_FILE, track), "valuerank.value_v3 freeze"))
+    anchors = [(f"anchors:{track}" if track != q.FILE_TRACK else "anchors", (track_file(FROZEN_FILE, track), "valuerank.value_v3 freeze"))
                for track in q.TRACKS if (data / track_file(FROZEN_FILE, track)).exists()]
     loaded = {key: json.loads((data / relative).read_bytes()) for key, (relative, _extractor) in EVIDENCE_FILES.items()}
     for key, (relative, extractor) in [*EVIDENCE_FILES.items(), *anchors]:
@@ -4529,7 +4530,7 @@ def scenario_seed(release_day: date) -> int:
 def track_summary(track: str) -> dict:
     """O53: which ranking a v3 section is, with its leaves and weights."""
 
-    return {"key": track, "label": q.TRACK_LABELS[track], "default": track == q.DEFAULT_TRACK, "diagnostic": track in q.DIAGNOSTIC_TRACKS,
+    return {"key": track, "label": q.TRACK_LABELS[track], "default": track == q.DEFAULT_TRACK,
             # O122: the software-engineering group's nominal share and its coding-specific part.
             "softwareEngineeringShare": sum(leaf.weight for leaf in q.TRACKS[track] if leaf.group == "swe"),
             "codingSpecificShare": q.coding_specific_share(q.TRACKS[track]),
@@ -4543,22 +4544,21 @@ def build_tracks(configurations: list[dict], data: Path, *, release_day: date) -
     for track in q.TRACKS:
         with q.active_track(track):
             sections[track] = build(configurations, data, release_day=release_day)
-    for track, comparison in leading_comparison(sections).items():
-        sections[track]["leadingComparison"] = comparison
     for track, answers in common_answers(sections).items():
         sections[track]["commonAnswer"] = answers
-    sections[q.DEFAULT_TRACK]["rankingAgreement"] = ranking_agreement(*(sections[track] for track in q.LEADING_TRACKS))
+    # E274: the agreement of the two rankings that add a board to the ValueRank ranking's leaves (O226).
+    sections[q.DEFAULT_TRACK]["rankingAgreement"] = ranking_agreement(*(sections[track] for track in q.LEADING_TRACKS if track != q.DEFAULT_TRACK))
     return sections
 
 
 def ranking_agreement(first: dict, second: dict) -> dict:
-    """E274 (reviewer 71): descriptive tau-b of the two leading rankings' API values on the configurations ranked in both;
+    """E274 (reviewer 71): descriptive tau-b of the Frontier Leaders and AI Coding Daily rankings' API values on the configurations ranked in both;
     the values are not comparable across rankings, so only their order is compared."""
 
     values = [{row["id"]: row["api"]["value"] for row in section["rows"]} for section in (first, second)]
     # Reviewer 77: on a handful of shared configurations tau-b takes a few values and its interval says nothing, so it is
     # published only from E41's floor of 8 shared configurations; below that the panel is published with the reason.
-    return diagnostics.agreement(*values, label="API value order on configurations ranked in both leading rankings (descriptive)",
+    return diagnostics.agreement(*values, label="API value order on configurations ranked in both the Frontier Leaders and AI Coding Daily rankings (descriptive)",
                                  min_rows=diagnostics.CROSSCHECK_MIN_ROWS)
 
 
@@ -4583,11 +4583,7 @@ def build(configurations: list[dict], data: Path, *, release_day: date) -> dict:
     seed = document["seed"] if document else scenario_seed(release_day)
     count = document["scenarios"] if document else SCENARIO_COUNT
     scored = attach_scenarios(scored, document, scenario_hash(assembled, frozen, n=count, seed=seed))
-    return withhold_labels(scored) if track in q.DIAGNOSTIC_TRACKS else scored
-
-
-DIAGNOSTIC_RANKING = ("diagnostic ranking (O121): computed like the leading rankings for comparison, but it earns no interval or"
-                      " scenario label and its gates never hold the release")
+    return scored
 
 
 def offsetting(influence: dict) -> list[str]:
@@ -4604,60 +4600,19 @@ def offsetting(influence: dict) -> list[str]:
     return found
 
 
-def withhold_labels(scored: dict) -> dict:
-    """O121: a diagnostic ranking keeps its outputs as comparisons; every label and the release hold are withheld."""
-
-    scored["diagnosticRanking"] = {"rule": DIAGNOSTIC_RANKING, "gateWouldHold": scored["gates"]["hold"]}
-    scored["gates"]["holdsRelease"] = False
-    for basis in scored["intervals"].values():
-        basis["labelsWithheld"] = DIAGNOSTIC_RANKING
-    scenarios = scored.get("scenarios") or {}
-    if scenarios.get("barLabels"):
-        scenarios["barLabels"] = [{"reference": item["reference"], "level": item["level"], "status": "withheld", "reason": DIAGNOSTIC_RANKING}
-                                  for item in scenarios["barLabels"]]
-    scored["manifest"].append(_rule("diagnostic ranking (O121)", "fired", "no label is issued and the gates are disclosed without holding the release"))
-    return scored
-
-
-COMMON_ANSWER_LABEL = ("the common-leaf diagnostic ranking's displayed-record answer at the same bar position, at its own bar level, "
-                       "printed beside this ranking's answer (O172); diagnostic, no label, not a claim")
+COMMON_ANSWER_LABEL = ("the ValueRank ranking's displayed-record answer at the same bar position, at its own bar level, "
+                       "printed beside this ranking's answer (O172, O226); a displayed record, not a claim")
 
 
 def common_answers(sections: dict) -> dict:
-    """O172 (2026-11-03, on reviewer 94): each leading ranking carries the common-leaf ranking's answer at each bar position,
-    so its headline shows the low-effort configurations it cannot rank where the diagnostic ranking can."""
+    """O172 (2026-11-03, on reviewer 94), O226: each other ranking carries the ValueRank ranking's answer at each bar position,
+    so its headline shows the low-effort configurations it cannot rank where the ValueRank ranking can."""
 
-    answers = {}
-    for track in q.LEADING_TRACKS:
-        if track not in sections:
-            continue
-        for diagnostic in sorted(q.DIAGNOSTIC_TRACKS & set(sections)):
-            own = sections[diagnostic]["displayedCheapest"]
-            answers[track] = {"label": COMMON_ANSWER_LABEL, "ranking": diagnostic, "bases": {
-                basis: [{key: bar[key] for key in ("bar", "level", "cheapest", "costUsd")} for bar in own[basis]["bars"]]
-                for basis in own if basis in BASES}}
-    return answers
-
-
-def leading_comparison(sections: dict) -> dict:
-    """O121: per bar position and basis, the diagnostic ranking's displayed-record cheapest row beside each leading ranking's
-    answer for the bar at the same ladder position (each ranking's bar levels are its own), and whether they differ."""
-
-    comparison = {}
-    for track in q.DIAGNOSTIC_TRACKS & set(sections):
-        own = sections[track]["displayedCheapest"]
-        comparison[track] = {
-            basis: [
-                {"bar": bar["bar"], "cheapest": bar["cheapest"],
-                 "leading": {other: next((item["cheapest"] for item in sections[other]["displayedCheapest"][basis]["bars"] if item["bar"] == bar["bar"]), None)
-                             for other in q.LEADING_TRACKS if other in sections},
-                 "differs": {other: next((item["cheapest"] for item in sections[other]["displayedCheapest"][basis]["bars"] if item["bar"] == bar["bar"]), None) != bar["cheapest"]
-                             for other in q.LEADING_TRACKS if other in sections}}
-                for bar in own[basis]["bars"]
-            ]
-            for basis in own if basis in BASES
-        }
-    return comparison
+    if q.DEFAULT_TRACK not in sections:
+        return {}
+    own = sections[q.DEFAULT_TRACK]["displayedCheapest"]
+    bases = {basis: [{key: bar[key] for key in ("bar", "level", "cheapest", "costUsd")} for bar in own[basis]["bars"]] for basis in own if basis in BASES}
+    return {track: {"label": COMMON_ANSWER_LABEL, "ranking": q.DEFAULT_TRACK, "bases": bases} for track in sections if track != q.DEFAULT_TRACK}
 
 
 def main(argv: list[str] | None = None, *, data: Path = DATA) -> int:

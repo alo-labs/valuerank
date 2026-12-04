@@ -41,10 +41,10 @@ def test_dimensions_give_cost_a_fixed_share_and_split_the_rest_by_leaf_weight():
     rows = viewmodel.dimensions()
     assert rows[0]["key"] == viewmodel.COST_KEY and rows[0]["weightPct"] == 25.0 and rows[0]["category"] == "cost"
     leaves = rows[1:]
-    # 10 leaves: O220 excluded GDPval-AA and AA-LCR, O221 Code Migration, O225 Vibe Code Bench; GDP.pdf (gdpPdf) stays.
-    assert len(leaves) == 10 and "gdpPdf" in {row["key"] for row in leaves} and not {"gdpval", "lcr"} & {row["key"] for row in leaves} and sum(row["weightPct"] for row in leaves) == pytest.approx(75.0, abs=1e-3)  # rounded weights (O225 forty-ninths and thirds)
+    # O226: the default is the ValueRank (common-leaf) ranking's 9 leaves (O220 excluded GDPval-AA and AA-LCR); GDP.pdf (gdpPdf) stays.
+    assert len(leaves) == 9 and "gdpPdf" in {row["key"] for row in leaves} and not {"gdpval", "lcr"} & {row["key"] for row in leaves} and sum(row["weightPct"] for row in leaves) == pytest.approx(75.0, abs=1e-3)  # rounded weights (thirds)
     frontiercode = next(row for row in leaves if row["key"] == "frontierCode")
-    assert frontiercode["weightPct"] == pytest.approx(675 / 49) and frontiercode["priority"] == pytest.approx(900 / 49)  # O225 and frontiercode["category"] == "code"
+    assert frontiercode["weightPct"] == pytest.approx(18.75) and frontiercode["priority"] == pytest.approx(25.0) and frontiercode["category"] == "code"  # O226
     assert {row["category"] for row in leaves} == {"code", "prod", "rely", "intel"}
 
 

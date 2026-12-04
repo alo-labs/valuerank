@@ -288,7 +288,7 @@ def test_answer_page(pages):
     assert chart.attrs["data-chart-summary-target"] == "pareto-summary"
     summary = dom.one("p", id="pareto-summary")
     assert "data-chart-summary" in summary.attrs
-    tabs = dom.one("div", role="tablist")
+    tabs = dom.one("div", **{"class": "chart-tabs"})  # O226: the track tabs are a second tablist
     tab = [n for n in tabs.walk() if n.tag == "button"][0]
     assert len(dom.find_all("a", **{"data-pick-name": True})) == 3  # the script rewrites the name link in place
     assert tab.attrs["role"] == "tab" and tab.attrs["data-chart-tab"] == "pareto" and tab.attrs["aria-selected"] == "true"
@@ -457,11 +457,13 @@ def test_model_page_types_the_plan_amount_and_marks_unevaluable_streams(pages, e
 
 # --- evidence footnotes (owner request 2026-10-21: no Evidence column; evidence is footnoted at the bottom) ---
 
-FOOTNOTED = ["index", "rankings", "models", "model", "plans", "benchmark_tb4"]
+FOOTNOTED = ["rankings", "models", "model", "plans", "benchmark_tb4"]
 
 
 @pytest.mark.parametrize("name", FULL_PAGES)
 def test_no_table_has_an_evidence_column(pages, name):
+    if name == "index":  # O226: the home page's short ranking tables carry an Evidence badge column, not footnotes
+        return
     _, dom, _ = pages[name]
     for table in dom.find_all("table"):
         heads = [n.all_text().strip() for n in table.walk() if n.tag == "th" and n.attrs.get("scope") == "col"]
@@ -492,16 +494,21 @@ def test_evidence_footnotes_link_both_ways(pages, name):
         assert sorted({int(a.all_text()) for a in refs}) == list(range(1, len(items) + 1))
 
 
-def test_answer_page_footnotes_follow_the_server_rows(pages):
+def test_answer_page_rows_follow_the_tracks(pages):
+    # O226: one tab per ranking; the default (ValueRank) track's rows fill #index-body, with an Evidence badge per row
     _, dom, page = pages["index"]
+    default = next(t for t in page["tracks"] if t["default"])
     rows = [n for n in dom.one("tbody", id="index-body").walk() if n.tag == "tr"]
-    assert [r.attrs["data-slug"] for r in rows] == [m["slug"] for m in page["models"]]
-    for i, (row, m) in enumerate(zip(rows, page["models"]), start=1):
-        ref = [n for n in row.walk() if n.tag == "a" and n.attrs.get("id") == f"evref-{m['slug']}"]
-        assert ref and ref[0].attrs["href"] == f"#ev-{m['slug']}" and ref[0].all_text() == str(i)
-    notes = dom.one("ol", id="index-evidence")  # assets/js/rankings.js refills this list with the rows it draws
-    assert [n.attrs["id"] for n in notes.children] == [f"ev-{m['slug']}" for m in page["models"]]
-    assert "Weakest grade of any value inside the score." in notes.all_text()
+    assert [r.attrs["data-slug"] for r in rows] == [m["slug"] for m in default["models"]]
+    for row, m in zip(rows, default["models"]):
+        grade = [n for n in row.walk() if n.tag == "td" and n.attrs.get("data-col") == "grade"]
+        assert grade and f"badge-{m['grade']}" in "".join(n.attrs.get("class", "") for n in grade[0].walk())
+    tabs = [n for n in dom.one("div", **{"class": "track-tabs"}).walk() if n.tag == "button"]
+    assert [t.attrs["data-track-tab"] for t in tabs] == [t["key"] for t in page["tracks"]]
+    assert [t.attrs["aria-selected"] for t in tabs] == ["true" if t["default"] else "false" for t in page["tracks"]]
+    embeds = dom.find_all("script", **{"data-track-data": True})
+    assert [e.attrs["data-track-data"] for e in embeds] == [t["key"] for t in page["tracks"] if t["json"]]
+    assert not dom.find_all("section", id="evidence-notes")
     assert dom.one("section", **{"aria-labelledby": "legend-title"})  # the grade legend stays
 
 

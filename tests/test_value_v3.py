@@ -724,7 +724,8 @@ def test_command_line_freeze_scenarios_and_build(tmp_path, capsys, monkeypatch):
     data = write_world(tmp_path)
     monkeypatch.setenv("VALUERANK_NOW", "2026-10-19T12:00:00Z")
     assert v.main(["freeze"], data=data) == 0
-    assert json.loads(capsys.readouterr().out)["wrote"] == "data/v3_frozen.json"
+    # O226: the fixture's one ranking is the default (common-leaf) one, whose files keep their suffix (FILE_TRACK is max).
+    assert json.loads(capsys.readouterr().out)["wrote"] == "data/v3_frozen_common.json"
     configurations = v.configurations_from_scores(json.loads((data / "scores.json").read_text()))
     assert v.build(configurations, data, release_day=DAY)["scenarios"]["status"] == "missing"
     assert v.main(["scenarios", "--scenarios", "100"], data=data) == 0
@@ -752,10 +753,11 @@ def test_dual_run_scores_one_evidence_set_on_two_anchor_versions(tmp_path, capsy
     assert v.main(["freeze"], data=data) == 0
     capsys.readouterr()
     previous = tmp_path / "previous.json"
-    previous.write_text((data / v.FROZEN_FILE).read_text())
+    previous.write_text((data / v.track_file(v.FROZEN_FILE, q.DEFAULT_TRACK)).read_text())
     assert v.main(["dual-run", "--previous", str(previous)], data=data) == 0
-    assert json.loads(capsys.readouterr().out)["wrote"] == f"data/{v.DUAL_RUN_FILE}"
-    assert all(item["api"]["previous"] == item["api"]["current"] for item in json.loads((data / v.DUAL_RUN_FILE).read_text())["rows"])
+    dual = v.track_file(v.DUAL_RUN_FILE, q.DEFAULT_TRACK)  # O226: the default ranking's file carries its suffix
+    assert json.loads(capsys.readouterr().out)["wrote"] == f"data/{dual}"
+    assert all(item["api"]["previous"] == item["api"]["current"] for item in json.loads((data / dual).read_text())["rows"])
     with pytest.raises(SystemExit):
         v.main(["dual-run"], data=data)
 
@@ -970,7 +972,8 @@ def test_evidence_bundle_hashes_every_input_artifact(tmp_path, monkeypatch):
     monkeypatch.setenv("VALUERANK_NOW", "2026-10-19T12:00:00Z")
     assert v.main(["freeze"], data=data) == 0
     bundle = v.evidence_bundle(data)
-    assert [item["key"] for item in bundle["artifacts"]] == [*v.EVIDENCE_FILES, "anchors"]
+    # O226: the fixture's one ranking is the default common-leaf one, whose anchors keep their own key (FILE_TRACK is max).
+    assert [item["key"] for item in bundle["artifacts"]] == [*v.EVIDENCE_FILES, "anchors:common"]
     snapshot = bundle["artifacts"][0]
     import hashlib
     assert snapshot["sha256"] == hashlib.sha256((data / "aa/aa_v432_snapshot.json").read_bytes()).hexdigest()
@@ -1131,7 +1134,8 @@ def test_plan_anchors_freeze_over_measured_plan_rows_only():
     assert v.plan_measured({"plan": {"notRanked": None, "grade": "controlled"}}) and v.plan_measured({"plan": {"notRanked": None, "grade": "reports"}})
     assert not v.plan_measured({"plan": {"notRanked": None, "grade": "assumption"}}) and not v.plan_measured({"plan": {"notRanked": pr.NOT_RANKED_NO_ROUTE}})
     result, frozen = scored()
-    assert frozen["anchorVersion"] == f"v3-2026-10-19-a{v.ANCHOR_POLICY['version']}" == "v3-2026-10-19-a11"
+    # O226: the fixture's ranking is the default common-leaf one, whose version keeps its suffix (FILE_TRACK is max).
+    assert frozen["anchorVersion"] == f"v3-2026-10-19-a{v.ANCHOR_POLICY['version']}-common" == "v3-2026-10-19-a11-common"
     # A non-main workload whose references are b (measured) and c (no route): one measured Plan reference.
     rows = {row["id"]: row for row in result["rows"]}
     for row_id in ("b", "c"):
@@ -2593,29 +2597,6 @@ def test_harness_cost_stress_removes_each_agents_effect_and_reranks(monkeypatch)
                                                           "sameExecutionAsQuality": False, "reason": v.AGENT_EXECUTION}
 
 
-def test_a_diagnostic_ranking_withholds_labels_and_never_holds_the_release():
-    """O121: outputs stay as comparisons; labels and the release hold are withheld, and bars are set beside the leading ones."""
-
-    result, frozen = scored()
-    output = v.score(result, frozen)
-    output["scenarios"] = {"barLabels": [{"reference": "bar:median-quality", "level": 50.0, "candidates": {"a": {"label": True}}}]}
-    withheld = v.withhold_labels(output)
-    assert withheld["gates"]["holdsRelease"] is False and withheld["diagnosticRanking"]["rule"] == v.DIAGNOSTIC_RANKING
-    assert withheld["scenarios"]["barLabels"] == [{"reference": "bar:median-quality", "level": 50.0, "status": "withheld", "reason": v.DIAGNOSTIC_RANKING}]
-    assert all(basis["labelsWithheld"] == v.DIAGNOSTIC_RANKING for basis in withheld["intervals"].values())
-    bare = v.score(result, frozen)
-    bare["scenarios"] = {"status": "missing"}
-    assert v.withhold_labels(bare)["scenarios"] == {"status": "missing"}
-
-    def cheapest(row_id):
-        return {basis: {"bars": [{"bar": "bar:median-quality", "cheapest": [row_id]}]} for basis in v.BASES}
-
-    sections = {"max": {"displayedCheapest": cheapest("a")}, "aicd": {"displayedCheapest": cheapest("b")}, "common": {"displayedCheapest": cheapest("a")}}
-    comparison = v.leading_comparison(sections)["common"]["api"][0]
-    assert comparison == {"bar": "bar:median-quality", "cheapest": ["a"], "leading": {"max": ["a"], "aicd": ["b"]}, "differs": {"max": False, "aicd": True}}
-    assert v.leading_comparison({"max": sections["max"]}) == {}
-
-
 def test_livebench_records_must_carry_the_release_weights():
     """O122: the coding-specific share reads LiveBench's release weights, so a record on other weights stops the build."""
 
@@ -2887,7 +2868,9 @@ def test_o171_noise_companion_reads_each_answer_against_benchmark_noise():
     assert v.noise_companion("answer", 50.0, 0.0, [("answer", 2.0, 60.0, 0.0), ("cheap", 1.0, 50.0, 0.0)])["status"] == v.NOISE_CONTESTED
 
 
-def test_o172_each_leading_ranking_carries_the_common_leaf_answer():
+def test_o172_each_other_ranking_carries_the_valuerank_answer():
+    """O172, O226: the ValueRank (common-leaf) ranking's answer is printed beside the Frontier Leaders and AICD answers."""
+
     bars = lambda name: {"api": {"bars": [{"bar": "bar:median-quality", "level": 50.0, "cheapest": [name], "costUsd": 1.0, "qualifierN": 2}]}, "label": "x"}
     sections = {"max": {"displayedCheapest": bars("m")}, "aicd": {"displayedCheapest": bars("a")}, "common": {"displayedCheapest": bars("low")}}
     answers = v.common_answers(sections)

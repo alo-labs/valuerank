@@ -89,9 +89,9 @@ TRACKS = {
         Leaf("aiCodingDaily", "AI Coding Daily (excl. bug finding)", "swe", 10.0, "independent"),
         *COMMON_LEAVES,
     ),
-    # O121 (2026-10-29): a diagnostic third ranking on the ten leaves AA's runs (and Bug Hunt) share across efforts, at the
-    # O55 weights, so the cheap efforts the two leading rankings cannot rank are compared too. It has its own anchors, bars
-    # and scenario run, but it earns no label and never holds a release; it is not a headline ranking.
+    # O121 (2026-10-29): the ranking on the leaves AA's runs (and Bug Hunt) share across efforts, so the cheap efforts the
+    # other two rankings cannot rank are compared too. Diagnostic until O226 (2026-12-04), which made it the main ValueRank
+    # ranking, with labels and release gates like the others.
     "common": (
         Leaf("frontierCode", "FrontierCode 2.0", "swe", 25.0, "aa"),
         Leaf("terminalBench", "Terminal-Bench 4.1 (AA run)", "swe", 20.0, "aa"),
@@ -99,9 +99,17 @@ TRACKS = {
         *COMMON_LEAVES,
     ),
 }
-TRACK_LABELS = {"max": "Max-effort ranking", "aicd": "AI Coding Daily ranking", "common": "Common-leaf ranking (diagnostic)"}
-TRACK_NAMES = {"max": "max-effort ranking", "aicd": "AI Coding Daily ranking", "common": "common-leaf diagnostic ranking"}  # in a sentence
-DEFAULT_TRACK = "max"  # O54: the max-effort ranking leads
+TRACKS = {key: TRACKS[key] for key in ("common", "max", "aicd")}  # O226: the ValueRank ranking first
+# O226 (2026-12-04): the common-leaf ranking becomes the main ranking, named the ValueRank ranking, with full status (labels
+# and release checks; O121's diagnostic rules are retired); the max-effort ranking, whose rows are no longer all at top effort
+# (O225), is renamed the Frontier Leaders ranking; the AI Coding Daily ranking is the third. The track keys stay as they were.
+TRACK_LABELS = {"common": "ValueRank ranking", "max": "Frontier Leaders ranking", "aicd": "AI Coding Daily ranking"}
+TRACK_NAMES = {"common": "ValueRank ranking", "max": "Frontier Leaders ranking", "aicd": "AI Coding Daily ranking"}  # in a sentence
+TRACK_SHORT = {"common": "ValueRank", "max": "Frontier Leaders", "aicd": "AI Coding Daily"}  # O226: tab labels
+DEFAULT_TRACK = "common"  # O226: the ValueRank ranking leads (O54's max-effort lead retired)
+# O226: file names and anchor-version suffixes keep the pre-O226 default (the max-effort ranking, now Frontier Leaders) as the
+# unsuffixed track, so no anchor object is renamed or re-versioned by the change of lead.
+FILE_TRACK = "max"
 # O122 (2026-10-29): the software-engineering group keeps its 60% (LiveBench 2.0 Overall counts as SDLC work, O61), and
 # each ranking prints its coding-specific share beside it: every software-engineering leaf except LiveBench, plus
 # LiveBench's weight times the share its Coding and Long Agentic categories carry in its own Overall (release weights, O67).
@@ -117,8 +125,8 @@ def coding_specific_share(leaves) -> float:
     return sum(leaf.weight * (coding if leaf.key == LIVEBENCH else 1.0) for leaf in leaves if leaf.group == "swe")
 
 
-DIAGNOSTIC_TRACKS = frozenset({"common"})  # O121: no labels, no release hold
-LEADING_TRACKS = tuple(track for track in TRACKS if track not in DIAGNOSTIC_TRACKS)
+# O226 retired O121's diagnostic ranking: every ranking earns labels and can hold the release, the ValueRank ranking first.
+LEADING_TRACKS = (DEFAULT_TRACK, *(track for track in TRACKS if track != DEFAULT_TRACK))
 # Every leaf of every ranking, for labels and domains.
 ALL_LEAVES = {leaf.key: leaf for track in TRACKS.values() for leaf in track}
 # O220: leaves no ranking scores any more, labelled where earlier evidence about them is still published (the leaf-search log).

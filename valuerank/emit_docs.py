@@ -716,10 +716,10 @@ def displayed_cheapest_sentences(facts):
         if unchecked:
             sentences.append(f"{label} basis, cheaper same-family efforts on AA's chart that this ranking could not evaluate (O143, E201c): "
                              + "; ".join(f"below {facts.label(row_id)}: {', '.join(names)}" for row_id, names in sorted(unchecked.items())) + ".")
-        # O172: the common-leaf diagnostic ranking's answer at each bar position, beside this ranking's (its levels are its own).
+        # O172/O226: the ValueRank ranking's answer at each bar position, beside this ranking's (its levels are its own).
         common = ((facts.v3.get("commonAnswer") or {}).get("bases") or {}).get(basis)
         if common:
-            sentences.append(f"{label} basis, common-leaf diagnostic ranking at the same bar positions (O172; its own bar levels; no label by owner policy, O121, not for want of evidence; not a claim): cheapest "
+            sentences.append(f"{label} basis, {q.TRACK_NAMES[q.DEFAULT_TRACK]} at the same bar positions (O172, O226; its own bar levels; a displayed record, not a claim): cheapest "
                              + "; ".join(f"at or above {bar_name(item)}: {facts.labels(item['cheapest']) or 'none'}" for item in common) + ".")
         # O171: the pointwise noise-margin screen of each answer (E337: not a simultaneous confidence statement).
         noise = [f"at or above {bar_name(item)}: {item['noise']['status'].split(':')[0]}" + (f" (contested by {facts.labels(item['noise']['contestedBy'])})" if item["noise"]["contestedBy"] else "")
@@ -897,38 +897,19 @@ def leaf_set_text(leaves):
             + f" (software engineering {fnum(sum(leaf.weight for leaf in swe), 0)}%{coding_share_note(leaves)}), plus the {len(leaves) - len(swe)} leaves outside software engineering every ranking shares")
 
 
-def diagnostic_note(other, facts):
-    """O121: a diagnostic ranking's status and its bar answers beside the leading rankings' (each ranking's bars are its own)."""
-
-    v3 = other.v3
-    if "diagnosticRanking" not in v3:
-        return ""
-    gate = "would hold" if v3["diagnosticRanking"]["gateWouldHold"] else "passes"
-    rows = []
-    for basis, bars in v3.get("leadingComparison", {}).items():
-        for item in bars:
-            rows.append([basis.upper() if basis == "api" else basis.capitalize(), item["bar"].removeprefix("bar:").removesuffix("-quality").replace("-", " "), facts.labels(item["cheapest"]) or DASH]
-                        + [(facts.labels(item["leading"][track]) or DASH) + (" (differs)" if item["differs"][track] else "") if item["leading"][track] is not None else DASH
-                           for track in q.LEADING_TRACKS])
-    table = markdown_table(["Basis", "Bar position", "Cheapest here"] + [f"Cheapest, {q.TRACK_NAMES[track]}" for track in q.LEADING_TRACKS], rows) if rows else ""
-    return (f"\n\n**Diagnostic ranking (O121).** It earns no interval or scenario label and its clip gate ({gate} on its own) never holds the release. "
-            "Its bars sit at the same ladder positions as the leading rankings' but at its own levels, so the comparison below asks whether a configuration "
-            "the leading rankings cannot rank would answer the same question. The answers are displayed records, not claims: a difference "
-            f"smaller than this ranking's quality noise margin ({v3['diagnostics']['rankSeparability']['qualityMargin']:.1f} points, O44) is not evidence.\n\n" + table)
-
-
 def cross_ranking_costs(facts, track, other):
-    """Reviewer 77: the configurations both leading rankings rank carry one basket cost in each, because the rankings admit
-    different baskets (O57, E254); both are printed side by side so the two values are never read as one cost."""
+    """Reviewer 77: the configurations this ranking and the ValueRank ranking both rank carry one basket cost in each, because
+    the rankings admit different baskets (O57, E254); both are printed side by side so the two values are never read as one cost."""
 
-    if track not in q.LEADING_TRACKS or track == q.DEFAULT_TRACK:
+    # A ranking on the same basket as the ValueRank ranking (the AI Coding Daily ranking today) has nothing to set beside it.
+    if track == q.DEFAULT_TRACK or facts.v3.get("mainWorkload") == other.v3.get("mainWorkload"):
         return ""
     here = {row["id"]: row for row in other.v3["rows"]}
     shared = [row for row in facts.v3["rows"] if row["id"] in here]
     if not shared:
         return ""
     rows = [[facts.label(row["id"]), usd(row["cost"]["costUsd"]), usd(here[row["id"]]["cost"]["costUsd"])] for row in shared]
-    return (f"\n\n**Configurations ranked in both leading rankings ({len(shared)}): basket cost in each.** The two rankings admit different baskets "
+    return (f"\n\n**Configurations ranked in both this ranking and the {q.TRACK_NAMES[q.DEFAULT_TRACK]} ({len(shared)}): basket cost in each.** The two rankings admit different baskets "
             "(O57, E254), so one configuration has two basket costs; each ranking scores its own, and neither is the other's.\n\n"
             + markdown_table(["Configuration", f"API basket cost, {q.TRACK_NAMES[q.DEFAULT_TRACK]} (USD)", f"API basket cost, {q.TRACK_NAMES[track]} (USD)"], rows, numeric={1, 2}))
 
@@ -951,7 +932,6 @@ def track_rankings_markdown(facts):
                 + f"\n\n{separability_text(other).strip()}"
                 + crosscheck_warning(other.v3)
                 + cross_ranking_costs(facts, track, other)
-                + diagnostic_note(other, facts)
                 + f"\n\nCohort configurations without this ranking's full set ({len(listed)}): {names([entry['name'] for entry in listed])}.\n"
             )
     return "\n".join(sections)
@@ -1160,7 +1140,7 @@ Cost score S_C = 100 × (ln c_H − ln c) / (ln c_H − ln c_L), clipped to 0–
 
 Quality is the weighted mean of the leaves observed for the exact configuration, each placed on fixed 0–100 anchors from its raw value (clipped, with saturation disclosed). Group shares of quality: {', '.join(f"{q.GROUP_LABELS[group]} {share_value:.0f}%" for group, share_value in q.GROUPS.items())}.
 
-**Two leading rankings and a diagnostic one (owner decisions O52–O55, O61, O121).** ValueRank picks each ranking's benchmark set and ranks the configurations that have all of it, balancing the number of benchmarks against the number of configurations ranked. Outside AA, independent software-engineering benchmarks run few efforts per model, so no single set covers the cohort: LiveBench 2.0 runs each model once, normally at its top effort, and AI Coding Daily mostly at high and medium effort. The **{q.TRACK_NAMES['max']}** (leading, O54) adds LiveBench 2.0 Overall, LiveBench's weighted mean of its seven categories (Long Agentic, Reasoning, Coding, Browser, Data Analysis, Research, Design; release 2026-10-23, O67; O61: all are needed in the SDLC, and as an uncontaminated benchmark it carries no less weight than any single AA leaf) (Vals Code Migration v1.1 and Vibe Code Bench v1.1 left it by owner decisions O221, 2026-12-02, and O225, 2026-12-04); the **{q.TRACK_NAMES['aicd']}** adds AI Coding Daily (its bug-finding column excluded because it overlaps Bug Hunt). Each ranking has its own frozen anchors, quality bars, scenario run and diagnostics, so values are comparable within a ranking, not across. A third, the **{q.TRACK_NAMES['common']}** (owner decision O121), scores every configuration with AA's leaves and Bug Hunt, at any effort, on the {len(q.TRACKS['common'])} leaves the two leading rankings share, at the O55 weights ({leaf_set_text(q.TRACKS['common'])}); it has its own anchors, bars and scenario run but earns no label and never holds a release, and its bar answers are printed beside the leading rankings' so that a cheap effort they cannot rank is still compared. Surge's Complex Constraints (instruction following, IFBench's successor) is dropped for now and CursorBench 4.0 and Surge sudo L7 are excluded by the owner; Epoch MirrorCode, SWE-bench-Live and SWE-PolyBench each cover too few cohort configurations at their exact effort (O53, O54; [research record](research/2026-10-23-swe-benchmarks/reports/SWE%20benchmark%20candidates.md)). While they were in the cohort (until 2026-11-26), MiMo-V2.6-Pro's results were taken at high, its AA configuration (O54), with Vals' level-less run read as the same single reasoning mode (E252), and Kimi K3.1 Pro's at max, its maximum and default effort (O66).
+**Three rankings (owner decisions O52–O55, O61, O121, O226).** ValueRank picks each ranking's benchmark set and ranks the configurations that have all of it, balancing the number of benchmarks against the number of configurations ranked. Outside AA, independent software-engineering benchmarks run few efforts per model, so no single set covers the cohort: LiveBench 2.0 runs each model once, normally at its top effort, and AI Coding Daily mostly at high and medium effort. The **{q.TRACK_NAMES['common']}** leads (O226): it scores every configuration with AA's leaves and Bug Hunt, at any effort, on the {len(q.TRACKS['common'])} leaves the other two share, at the O55 weights ({leaf_set_text(q.TRACKS['common'])}), so cheap efforts are ranked beside top ones. It was a diagnostic ranking from O121 (2026-10-29) until O226 (2026-12-04) gave it full status: it now earns labels and its gates can hold the release, like the others. The **{q.TRACK_NAMES['max']}** (the max-effort ranking until O226, renamed because since O225 not every row is at top effort) adds LiveBench 2.0 Overall, LiveBench's weighted mean of its seven categories (Long Agentic, Reasoning, Coding, Browser, Data Analysis, Research, Design; release 2026-10-23, O67; O61: all are needed in the SDLC, and as an uncontaminated benchmark it carries no less weight than any single AA leaf) (Vals Code Migration v1.1 and Vibe Code Bench v1.1 left it by owner decisions O221, 2026-12-02, and O225, 2026-12-04); the **{q.TRACK_NAMES['aicd']}** adds AI Coding Daily (its bug-finding column excluded because it overlaps Bug Hunt). Each ranking has its own frozen anchors, quality bars, scenario run and diagnostics, so values are comparable within a ranking, not across; the {q.TRACK_NAMES['common']}'s bar answers are printed beside the other two rankings' so that a cheap effort they cannot rank is still compared (O172). Surge's Complex Constraints (instruction following, IFBench's successor) is dropped for now and CursorBench 4.0 and Surge sudo L7 are excluded by the owner; Epoch MirrorCode, SWE-bench-Live and SWE-PolyBench each cover too few cohort configurations at their exact effort (O53, O54; [research record](research/2026-10-23-swe-benchmarks/reports/SWE%20benchmark%20candidates.md)). While they were in the cohort (until 2026-11-26), MiMo-V2.6-Pro's results were taken at high, its AA configuration (O54), with Vals' level-less run read as the same single reasoning mode (E252), and Kimi K3.1 Pro's at max, its maximum and default effort (O66).
 
 {markdown_table(['Leaf', 'Group'] + [f"Weight, {q.TRACK_NAMES[track]}" for track in q.TRACKS] + ['Raw unit', 'Score', 'Run by'], leaf_rows, numeric={2, 3})}
 
@@ -1265,7 +1245,7 @@ def track_scores_markdown(facts):
     for track, other in facts.tracks.items():
         with q.active_track(track):
             sections.append(
-                f"## {q.TRACK_LABELS[track]}\n\n{viewmodel.TRACK_LEADS[track]} Anchor version `{other.v3['anchorVersion']}`; leaves: {leaf_set_text(q.LEAVES)}.{diagnostic_note(other, facts)}\n\n"
+                f"## {q.TRACK_LABELS[track]}\n\n{viewmodel.TRACK_LEADS[track]} Anchor version `{other.v3['anchorVersion']}`; leaves: {leaf_set_text(q.LEAVES)}.\n\n"
                 + markdown_table(SCORE_HEADERS, score_rows(other), numeric={1, 2, 3, 4, 5, 6, 7, 8})
                 + f"\n\n### {q.TRACK_LABELS[track]}: quality leaf scores\n\n" + leaf_table(other) + "\n"
                 # I47 M1: the per-ranking disclosures the specification points to are printed for every ranking.

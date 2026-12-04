@@ -7,15 +7,15 @@
   "selectedPage": "https://artificialanalysis.ai/models/claude-opus-5-5",
   "summary": {
     "rank": {
-      "api": 7,
-      "plan": 4
+      "api": 21,
+      "plan": 20
     },
     "overall": {
-      "api": 50.06808778720882,
-      "plan": 55.67304277882664
+      "api": 42.56723274194201,
+      "plan": 47.44436398775702
     },
-    "quality": 60.390305625747445,
-    "qualityRank": 7,
+    "quality": 53.92968389560293,
+    "qualityRank": 16,
     "coverage": {
       "pct": 100.0,
       "costAvailable": true,
@@ -33,7 +33,7 @@
       "key": "frontierCode",
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
-      "weightPct": 13.7755,
+      "weightPct": 18.75,
       "value": 0.468989141414141,
       "decimals": 3,
       "unit": "AA score (0-1)",
@@ -48,28 +48,10 @@
       "grade": "measured"
     },
     {
-      "key": "livebench2Overall",
-      "label": "LiveBench 2.0 Overall",
-      "category": "Software engineering",
-      "weightPct": 13.7755,
-      "value": 83.44,
-      "decimals": 1,
-      "unit": "LiveBench's weighted Overall of seven category scores (0-100)",
-      "normalized": 83.44,
-      "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
-        "url": "https://livebench.ai/new"
-      },
-      "observedAt": "2026-12-03",
-      "evaluatedVariant": "claude-opus-5.5 / LiveBench's own, one run per model at its top effort",
-      "note": null,
-      "grade": "measured"
-    },
-    {
       "key": "terminalBench",
       "label": "Terminal-Bench 4.1 (AA run)",
       "category": "Software engineering",
-      "weightPct": 10.102,
+      "weightPct": 15.0,
       "value": 59.09090909090911,
       "decimals": 1,
       "unit": "% resolved",
@@ -80,6 +62,24 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": "mini-SWE-agent",
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "bugHunt",
+      "label": "Bug Hunt Bench",
+      "category": "Software engineering",
+      "weightPct": 11.25,
+      "value": 50.7,
+      "decimals": 1,
+      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
+      "normalized": 36.42241379310345,
+      "source": {
+        "name": "Bug Hunt Bench published runs",
+        "url": "https://bughunt.productcompass.pm/"
+      },
+      "observedAt": "2026-12-02",
+      "evaluatedVariant": "Opus 5.5 (max effort) - mean of 3 / Claude Code",
       "note": null,
       "grade": "measured"
     },
@@ -116,24 +116,6 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": null,
-      "note": null,
-      "grade": "measured"
-    },
-    {
-      "key": "bugHunt",
-      "label": "Bug Hunt Bench",
-      "category": "Software engineering",
-      "weightPct": 7.3469,
-      "value": 50.7,
-      "decimals": 1,
-      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": 36.42241379310345,
-      "source": {
-        "name": "Bug Hunt Bench published runs",
-        "url": "https://bughunt.productcompass.pm/"
-      },
-      "observedAt": "2026-12-02",
-      "evaluatedVariant": "Opus 5.5 (max effort) - mean of 3 / Claude Code",
       "note": null,
       "grade": "measured"
     },
@@ -211,8 +193,8 @@
     }
   ],
   "cost": {
-    "apiUsd": 11109.815873733918,
-    "planUsd": 188.62166169327534,
+    "apiUsd": 7048.371103550178,
+    "planUsd": 119.66674199575854,
     "notRanked": null,
     "route": {
       "id": "claude-pro-opus55-semianalysis",
@@ -228,15 +210,15 @@
     },
     "subset": false,
     "partialComponents": [],
-    "workload": "2774ca1a24867d8c",
+    "workload": "9c122a3ecb672aae",
     "planFlags": [
       "workload-unmatched",
       "possibly-superseded",
       "valuation basis unverified"
     ],
     "costScore": {
-      "api": 19.10143427159291,
-      "plan": 41.521254238064216
+      "api": 8.479879280959253,
+      "plan": 27.988404264219298
     },
     "components": [
       {
@@ -246,7 +228,7 @@
         "completeness": "confirmed-complete",
         "source": "AA Coding Agent Index v2.1 cost to run (mean API cost per task) x 322 tasks",
         "agent": "Claude Code",
-        "admitted": true
+        "admitted": false
       },
       {
         "key": "itbench-aa",
@@ -348,10 +330,10 @@
       "case": 3,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 188.62166169327534,
+      "usdPerRun": 119.66674199575854,
       "selected": true,
-      "planRank": 4,
-      "planValue": 55.67304277882664
+      "planRank": 20,
+      "planValue": 47.44436398775702
     },
     {
       "id": "claude-max20x-opus55-semianalysis",
@@ -366,7 +348,7 @@
       "case": 3,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 189.49029291717412,
+      "usdPerRun": 120.21782540593857,
       "selected": false,
       "planRank": null,
       "planValue": null
@@ -384,7 +366,7 @@
       "case": 3,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 194.05791919185884,
+      "usdPerRun": 123.11565246375858,
       "selected": false,
       "planRank": null,
       "planValue": null
@@ -402,7 +384,7 @@
       "case": 3,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 204.94034078092452,
+      "usdPerRun": 130.01975841265778,
       "selected": false,
       "planRank": null,
       "planValue": null
@@ -501,7 +483,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.001
+        "frontier": 0.0
       },
       {
         "stratum": "S1",
@@ -527,8 +509,8 @@
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
         "top1": 0.0,
-        "top3": 0.0582,
-        "frontier": 0.0413
+        "top3": 0.0,
+        "frontier": 0.0001
       },
       {
         "stratum": "S1T",
@@ -536,8 +518,8 @@
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
         "top1": 0.0,
-        "top3": 0.0497,
-        "frontier": 0.0426
+        "top3": 0.0,
+        "frontier": 0.0001
       }
     ]
   },
@@ -690,7 +672,15 @@
       "date": "2026-12-04",
       "rank": {
         "api": 7,
-        "plan": 4
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.9.0",
+      "date": "2026-12-04",
+      "rank": {
+        "api": 21,
+        "plan": 20
       }
     }
   ],
@@ -704,10 +694,25 @@
   },
   "rankings": [
     {
-      "track": "max",
-      "label": "Max-effort ranking",
+      "track": "common",
+      "label": "ValueRank ranking",
       "href": "/rankings/",
       "shown": true,
+      "rankingEligible": true,
+      "rank": {
+        "api": 21,
+        "plan": 20
+      },
+      "overall": {
+        "api": 42.56723274194201,
+        "plan": 47.44436398775702
+      }
+    },
+    {
+      "track": "max",
+      "label": "Frontier Leaders ranking",
+      "href": "/rankings/frontier-leaders/",
+      "shown": false,
       "rankingEligible": true,
       "rank": {
         "api": 7,
@@ -731,21 +736,6 @@
       "overall": {
         "api": null,
         "plan": null
-      }
-    },
-    {
-      "track": "common",
-      "label": "Common-leaf ranking (diagnostic)",
-      "href": "/rankings/common-leaves/",
-      "shown": false,
-      "rankingEligible": true,
-      "rank": {
-        "api": 21,
-        "plan": 20
-      },
-      "overall": {
-        "api": 42.56723274194201,
-        "plan": 47.44436398775702
       }
     }
   ]
