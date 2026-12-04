@@ -38,6 +38,16 @@
 
 - Owner instruction (2026-12-02): always publish after any change. Every change goes into `main` through a PR, which is merged as soon as CI is green on its head (after the change's own checks and, for methodology text, the O209-style review are done), so the live site always reflects the repository; then confirm the deployed site shows the new version.
 
+## Upstream data licensing (open check, required before any commercial framing)
+
+- Status on 2026-10-17 (recorded 2026-12-01): unresolved. Artificial Analysis' Website Terms of Use, revised 2026-09-15, grant a personal, noncommercial licence to site content, bar scraping and commercial exploitation, and require attribution for the free API; its Data Platform Terms were not retrieved. LiveBench states no data licence, and the absence of a stated licence is not a grant. The research run `research/2026-10-17-value-ranking-sites-landscape/` (F10) states the question; it does not resolve it and gives no legal advice.
+- Before any commercial framing of ValueRank (paid access, sponsorship, advertising, commercial licensing of the data, or describing the site as a commercial product), confirm with Artificial Analysis whether ValueRank's publication of its cost and Intelligence Index figures falls under the free-API attribution terms or requires permission, and ask LiveBench for its data licence. Record both answers, with dates and the exact wording relied on, here and on the methodology page (`valuerank/positioning.py`, `LICENSING_STATUS`).
+- Until the answers are recorded, keep the published status note as it stands, keep attribution and direct source links on every Artificial Analysis and LiveBench value, and do not add commercial framing to the site, the README or the research outputs.
+
+## Positioning claim
+
+- State ValueRank's uniqueness narrowly, in the words of `valuerank/positioning.py`: the only site found that joins per-variant benchmark quality to subscription-plan cost in one ranked figure, with every number graded. Keep the conflict-of-interest note wherever the claim appears and never describe ValueRank as "the value ranking". Re-check the claim against the neighbour watch in `docs/refresh-and-release.md` on every refresh; independent allowance measurements (`data/plan_allowance_measurements.json`) are published beside the routes as dated ranges by measurer and are never a route numerator.
+
 ## Subagents
 
 - For work in this project, launch subagents with GPT-6.1 Sol at Medium reasoning effort (`model: gpt-6.1-sol`, `reasoning_effort: medium`). The user escalated from GPT-6 Luna Max to Sol Low; Sol Low's first 10 recorded assessments also averaged below 4.75, triggering the next effort level under the assessment policy. This preference applies only to ValueRank and must not be copied into global Codex instructions. Continue the assessment-based effort adjustment policy using actual completed-run scores.

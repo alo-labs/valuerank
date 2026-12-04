@@ -43,3 +43,13 @@ def test_plan_policy_copy_states_the_claude_shared_plan_assumption(repo_copy, pi
     methodology = (repo_copy / "methodology.md").read_text()
     assert "- Claude: User authorizes (2026-10-18, Option 2) applying Opus 5.5's measured SemiAnalysis Claude plan multiples" in methodology
     assert "Fable 5.1 measured 12.4-12.7x" in methodology
+
+
+def test_allowance_measurements_are_read_from_the_given_data_directory(repo_copy, pinned_clock):
+    def rename(document):
+        document["plans"][0]["measurements"][0]["measurer"] = "Isolated Measurer"
+    edit(repo_copy, "plan_allowance_measurements.json", rename)
+
+    emit_docs.main(root=repo_copy, data=repo_copy / "data")
+
+    assert "| Claude Max 20x | Isolated Measurer |" in (repo_copy / "README.md").read_text()

@@ -334,3 +334,10 @@ def test_changelog_leaves_a_model_without_an_api_rank_out_of_the_current_snapsho
     assert latest["ranks"] == {"a": 1} and "e" not in latest["added"]
     assert latest["summary"].startswith("1 model ranked on 16 dimensions; Alpha")
     assert latest["models"] == 3  # the cohort count is the release's own, not the ranked count
+
+
+def test_measurement_grades_follow_the_research_evidence_class():
+    assert evidence.measurement_grade("controlled_account_measurement") == "measured"
+    assert evidence.measurement_grade("single_seat_measurement") == "estimate"
+    assert evidence.measurement_grade("hearsay") == "assumption"
+    assert evidence.measurement_grade(None) == "assumption"

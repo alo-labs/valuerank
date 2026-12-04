@@ -15,11 +15,13 @@ from datetime import date
 from valuerank import basket
 from valuerank import exact_match
 from valuerank import plan_routes
+from valuerank import positioning
 from valuerank import quality as q
 from valuerank import scenarios
 from valuerank import value_v3
 from valuerank.aa_reconciliation import publication as aa_reconciliation_publication, reconcile as reconcile_aa
 from valuerank.paths import DATA, ROOT
+from valuerank.plan_allowances import class_label, format_span, load_allowance_measurements, range_sentence, route_ids_for_plan
 from valuerank.publication import (
     AA_CODING_AGENTS_URL,
     AA_DEEPSWE_URL,
@@ -266,6 +268,7 @@ class Facts:
         self.bundle = viewmodel.build_bundle(data, track)
         self.scores = json.loads((data / "scores.json").read_text())
         self.routes_document = json.loads((data / "plan_cost_routes.json").read_text())
+        self.allowances = load_allowance_measurements(data / "plan_allowance_measurements.json")
         self.deepswe = json.loads((data / "aa_deepswe.json").read_text())
         self.tb4 = json.loads((data / "tb4.json").read_text())
         self.leaf_evidence = json.loads((data / "leaf_evidence.json").read_text())
@@ -777,6 +780,81 @@ def run_label(run):
     return run["stratum"]
 
 
+# --- positioning and plan-basis caveats (research/2026-10-17-value-ranking-sites-landscape/ handoff) ----------------
+
+
+def positioning_md():
+    """The narrow uniqueness claim with its conflict-of-interest note and the neighbour families, as README paragraphs."""
+
+    return (
+        f"{positioning.CLAIM} {positioning.CONFLICT_OF_INTEREST}\n\n"
+        f"**How ValueRank differs.** {positioning.HOW_VALUERANK_DIFFERS}"
+    )
+
+
+def basis_notes(facts):
+    """The plan-basis caveats for this publication's snapshot (Index version and observation date from scores.json)."""
+
+    return positioning.basis_notes(facts.scores["benchmarkVersion"], facts.scores["observedAt"][:10])
+
+
+ALLOWANCE_HEADERS = ["Plan", "Measurer", "Evidence class", "Reported figure", "Weekly equivalent (USD)", "Implied monthly multiple",
+                     "Window or date", "Method and priced model", "Source"]
+
+
+def allowance_rows(allowance_document):
+    """One table row per independent allowance measurement, plan by plan."""
+
+    rows = []
+    for plan in allowance_document["plans"]:
+        for m in plan["measurements"]:
+            window = m.get("window")
+            rows.append([
+                plan["plan"],
+                m["measurer"],
+                class_label(m["evidenceClass"]) + (f" (research source grade {m['sourceGrade']})" if m.get("sourceGrade") else ""),
+                (m.get("reportedFigure") or DASH) + (f" ({m['note']})" if m.get("note") else ""),
+                format_span(m["weeklyEquivalentUsd"], money=True),
+                format_span(m["impliedMonthlyMultiple"]),
+                f"{window['start']} to {window['end']} (reported {m['reportDate']})" if window else m["reportDate"],
+                f"{m.get('method') or DASH}; priced model: {m.get('pricedModel') or 'not stated'}",
+                f"[Source]({m['sourceUrl']})" if m.get("sourceUrl") else "Not linked",
+            ])
+    return rows
+
+
+def allowance_range_lines(allowance_document, route_document):
+    """One line per plan: the measured range, then how many routes ValueRank prices on that plan and which are measured."""
+
+    lines = []
+    for plan in allowance_document["plans"]:
+        routes = [route for route in route_document["routes"] if route["id"] in set(route_ids_for_plan(plan, route_document))]
+        # The exact controlled measurements on the plan; O88 same-model transfers and assumptions are counted, not named.
+        measured = [route for route in routes if route.get("evidenceClass") in plan_routes.CONTROLLED_KINDS]
+        if routes:
+            tail = f" ValueRank prices {len(routes)} route{'' if len(routes) == 1 else 's'} on this plan"
+            tail += ("; measured: " + ", ".join(f"{route['planLabel']} at {route['valueMultiple']:g}×" for route in measured)) if measured else ""
+            tail += "."
+        else:
+            tail = " No ValueRank route is priced on this plan."
+        lines.append(f"- {range_sentence(plan)}.{tail}")
+    return "\n".join(lines)
+
+
+def allowance_markdown(facts):
+    """README section: independent allowance measurements by measurer, as dated ranges with evidence classes."""
+
+    document = facts.allowances
+    return (
+        f"\n\n### Independent allowance measurements\n\nAllowance measurements as of {document.get('asOf', 'not recorded')}. Other parties' measurements "
+        "of what a plan's allowance is worth at API list rates, shown as dated ranges by measurer with an evidence class. They are context for the "
+        "routes ValueRank prices on the plan, never their numerator; weekly equivalents and implied multiples are the research analyst's arithmetic. "
+        "The snapshot is `data/plan_allowance_measurements.json`.\n\n"
+        + allowance_range_lines(document, facts.routes_document) + "\n\n"
+        + markdown_table(ALLOWANCE_HEADERS, allowance_rows(document), numeric={4, 5})
+    )
+
+
 # --- README ------------------------------------------------------------------------------------
 
 
@@ -949,6 +1027,7 @@ def readme(facts):
     )
     legend = "\n".join(f"- **{word}**: {text}." for word, text in FLAG_LEGEND)
     intervals = "\n".join(f"- {sentence}" for sentence in interval_sentences(facts) + displayed_cheapest_sentences(facts))
+    notes = basis_notes(facts)
     return f"""# ValueRank
 **Frontier AI configurations ranked by value for software engineering and DevOps: benchmark quality against what the work costs**
 
@@ -956,6 +1035,10 @@ def readme(facts):
 **Updated:** {DATE}
 **Methodology:** {v3['methodologyVersion']} · {v3['basketVersion']} · anchor version {v3['anchorVersion']}
 **Scope:** {len(facts.ranked)} ranked configurations ({sum(1 for entry in facts.ranked if entry['overall']['api'] is not None)} with a value score) of a {len(facts.scores['models'])}-configuration AA-mapped roster; value is a {facts.cost_pct:.0f}% cost score (nominal weight{influence_text(v3, short=True)}) plus {facts.quality_pct:.0f}% quality over {len(q.LEAVES)} benchmark leaves
+
+## What ValueRank claims
+
+{positioning_md()}
 
 ## Current result
 
@@ -965,7 +1048,7 @@ ValueRank ranks frontier AI model configurations (see Model inclusion) by value 
 
 {markdown_table(RANKING_HEADERS, table_rows, numeric={0, 1, 3, 4, 5, 6, 7, 8})}
 
-Values are rounded for display; ranks are competition ranks (equal values share the better rank). The Plan rank is that of the configuration's own plan row (its selected route) in the Plan ranking of every plan below.{separability_text(facts)}{crosscheck_warning(facts.v3)}{plan_rows_table(facts)}
+Values are rounded for display; ranks are competition ranks (equal values share the better rank). The Plan rank is that of the configuration's own plan row (its selected route) in the Plan ranking of every plan below.{separability_text(facts)}{crosscheck_warning(facts.v3)}{plan_rows_table(facts)}{allowance_markdown(facts)}
 
 {legend}
 
@@ -985,6 +1068,9 @@ Scenario shares by stream, diagnostics and the release gates are in [scores.md](
 - **Cost keeps its magnitude.** The cost score is 100 × (ln c_H − ln c) / (ln c_H − ln c_L), clipped to 0–100, against anchors frozen with anchor version `{v3['anchorVersion']}`. A model entering or leaving the cohort does not move another model's score. At the API anchors, doubling cost costs {method['exchangeRate']['api']['valuePointsPerCostDoubling']:.2f} value points, which {method['exchangeRate']['api']['qualityPointsPerCostDoubling']:.2f} quality points offset.
 - **Quality is measured, not ranked.** Each leaf ({len(q.LEAVES)} in the {q.TRACK_NAMES[q.DEFAULT_TRACK]}) is placed on fixed 0–100 anchors from its raw value, so quality no longer depends on which other models are ranked. Only configurations with every leaf are ranked (O36), so all ranked rows are scored on the same benchmarks; each leaf filled from another party or a provider is listed in [raw-data.md](raw-data.md#leaf-gap-fills-and-searches-o36).
 - **Plan value is route evidence.** Each subscription route carries its Value Multiple, evidence grade (controlled measurement, concordant reports, owner-named assumption) and identification status; the Plan ranking is labelled exploratory until multiples are identified on the basket.
+- **The plan unit is an allowance, not a saving.** {notes['unitClaim']} Independent measurements of each plan's allowance are listed by measurer above.
+- **Cost covers every attempt.** {notes['failureRate']}
+- **One upstream.** {notes['aaDependence']}
 - **Uncertainty is shown, not hidden.** Interval outputs certify which frontier and cheapest-above-a-bar claims the published record supports; scenario shares report frequencies over declared streams.
 - v3 values are not numerically comparable with v2 or earlier releases.
 
@@ -1082,6 +1168,7 @@ def methodology(facts):
         f"{scenarios['scenarios']:,} scenarios per run, seed {scenarios['seed']}, input hash `{scenarios['inputHash'][:16]}`"
         if scenarios.get("status") == "current" else f"scenario outputs {scenarios.get('status')}"
     )
+    notes = basis_notes(facts)
     return f"""# ValueRank Methodology
 
 **Version:** {VERSION} (methodology {v3['methodologyVersion']})
@@ -1092,6 +1179,8 @@ This page summarises how ValueRank scores value. The normative specification, it
 ## Objective and claim scope
 
 ValueRank asks which frontier AI model configuration is lowest cost for the value it delivers on software-development work, once subscription economics and software-engineering benchmarks are weighed alongside general capability. It serves two buyers, ranked separately: **API buyers**, who pay per token (including through third-party agents), and **Plan buyers**, who use a provider subscription such as Claude Code, Codex or ChatGPT. The claim is scoped to value among the ranked configurations, under the published benchmark mix and evidence; it is not a market-wide optimum. Every ranked row is a **configuration**: a model version at one reasoning effort. Results are never transferred between versions or efforts.
+
+{positioning_md()}
 
 ## Cohort
 
@@ -1154,6 +1243,8 @@ Coverage is the observed share of quality weight. A row is **provisional** when 
 
 Plan cost = basket API cost ÷ a subscription route's Value Multiple, at full utilisation. **The Plan ranking has one row per configuration, on its most favorable plan (owner decisions O48 and O219)**: among the plans on which the configuration has an eligible route, each plan's route chosen by the comparator below among that plan's candidates, the plan whose route gives the lowest Plan cost; its other plans are disclosed beside it and never ranked, and a configuration's own Plan figures (the main table, model pages and the Plan diagnostics) are those of that row. Every route record names one model and one plan (O45). A Value Multiple is the API-priced usage a subscription delivers per dollar of fee. Route evidence is graded: **controlled** measurements of the exact model (or, ranked just below them, of the same model at another effort: an O88 route, measured evidence under O90), **reports** (at least two independent, comparable end-user reports concordant within 20%), owner **assumptions** (a measured multiple transferred to another model, or an O46 quota ceiling, labelled), and **diagnostic** evidence, which is shown but never ranked. Two owner-authorised classes sit beside them: GPT-6.1 Sol and GPT-6 Astra keep their own SemiAnalysis figure on every ChatGPT plan (a figure that names a model without an effort binds to its unsuffixed, max row), and every other GPT row takes the lower of the two figures per plan as a labelled assumption (O45); each MiMo-V2.6 model takes, per Token Plan tier, the quota-implied ceiling — the tier's monthly credits valued at Xiaomi's API rate for that model over the list fee — labelled provider-derived and not a measurement (O46), because Xiaomi prices credits at parity with its API and no end-user measurement of a V2.6 billing period exists. Routes certifiably dearer than another identified route of at least equal grade are set aside (E88); the official route is then chosen by identification class, evidence grade, the comparison multiple, lower gross cash and route ID (E85). Evidence past its 90-day expiry and 30-day grace is demoted to diagnostic. A configuration without an eligible route has no Plan row: it is not ranked on the Plan basis and stays ranked on the API basis (owner decision O224). Each Plan row publishes its fee period, the cash paid and the selected multiple's amount (multiple × gross cash), typed by what the measurement establishes (E166): measured-workload capacity, observed eligible consumption with capacity not established, assumed API-equivalent consumption for an owner-named transfer (with its donor), consumption measured on the same model at another effort (an O88 route, with its donor), the full quota at API rates for an O46 ceiling, or identified target-workload capacity.
 
+**What the plan unit claims.** {notes['unitClaim']} {notes['failureRate']} {notes['aaDependence']} {notes['maximumRule']} Independent measurements of each plan's allowance are listed by measurer, with dates and evidence classes, in [README.md](README.md#independent-allowance-measurements) and on the [plans page]({SITE_URL}/plans/#allowance-evidence); the snapshot is `data/plan_allowance_measurements.json`.
+
 **Identification (E61).** A multiple is measured on its own workload; it identifies the basket's multiple only when the workloads match. Today {yield_['pointIdentified']} of {yield_['rows']} Plan rows are point-identified and {yield_['setIdentified']} set-identified, so the Plan ranking is {'labelled exploratory' if yield_['exploratory'] else 'not labelled exploratory'}. A measured-only Plan view (`{measured['id']}`) re-runs the selection over {measured['admission']}, without owner assumptions. Because the official Plan rows include owner assumptions, a calibration diagnostic rescores the measured-only rows on anchors built from measured evidence alone (E164), so an assumption's effect through the exchange rate is visible.
 
 **Subscription evidence policy** (as of {facts.routes_document['asOf']}; reporting window {routes_policy['reportingWindow']['start']} to {routes_policy['reportingWindow']['end']}{search_gap_text(routes_policy)}{report_search_text(facts.v3)}):
@@ -1186,6 +1277,10 @@ Diagnostics are published beside the ranking and never change a score: Terminal-
 ## Limitations
 
 {limitations}
+
+## Open licensing check
+
+{positioning.LICENSING_STATUS}
 
 ## Machine-readable files
 

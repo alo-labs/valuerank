@@ -32,3 +32,16 @@ def route_grade(evidence_class: str | None, same_model_across_efforts: bool = Fa
     same model's controlled measurement at another effort) is measured evidence under O90, whatever its legacy class."""
 
     return "measured" if same_model_across_efforts else _ROUTE_GRADES.get(evidence_class, "assumption")
+
+
+_MEASUREMENT_GRADES = {
+    "controlled_account_measurement": "measured",
+    "single_seat_measurement": "estimate",
+}
+
+
+def measurement_grade(evidence_class: str | None) -> str:
+    """Grade an independent allowance measurement (data/plan_allowance_measurements.json) by its research class:
+    controlled account measurements are ``measured``, single-seat ones ``estimate``, anything else ``assumption``."""
+
+    return _MEASUREMENT_GRADES.get(evidence_class, "assumption")
