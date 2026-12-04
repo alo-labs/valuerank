@@ -109,9 +109,9 @@ describe('evidence footnotes', () => {
     await page.locator('#track-tab-max').click();
     assert.equal(await page.locator('#track-panel-max').isVisible(), true);
     assert.equal(await page.locator('#answer-table').isVisible(), false);
-    assert.equal(await page.locator('#track-panel-max tbody tr').count(), 6); // O224: Plan basis (Gemini 4 Carbon has no Plan row)
+    assert.equal(await page.locator('#track-panel-max tbody tr').count(), 7); // O224: Plan basis (Gemini 4 Carbon has no Plan row); O227 adds Claude Fable 5.2 (max)
     await page.locator('#basis-toggle [data-basis="api"]').click();
-    assert.equal(await page.locator('#track-panel-max tbody tr').count(), 7);
+    assert.equal(await page.locator('#track-panel-max tbody tr').count(), 8);
     await page.locator('#track-tab-max').press('ArrowRight');
     assert.equal(await page.locator('#track-tab-aicd').getAttribute('aria-selected'), 'true');
     assert.deepEqual(errors, []);
