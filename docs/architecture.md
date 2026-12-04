@@ -17,6 +17,7 @@ ValueRank turns pinned benchmark and pricing snapshots into a ranked publication
 | 1 | `valuerank.fetch_livebench` | LiveBench release data over HTTPS (pinned commit), `data/aa_metrics.json` | `data/livebench.json` | Network |
 | 2 | `scripts/scrape-tb4.js` | tbench.ai Terminal-Bench 4.0 page | `data/tb4-scrape.json` (local-only) | Network, Playwright |
 | 3 | `valuerank.build_tb4` | `data/tb4-scrape.json`, `data/aa_metrics.json`, `data/provider_claims.json` | `data/tb4.json` | Local capture |
+| 3c | `valuerank.build_bug_hunt_board` | The Bug Hunt Bench board's `data/benchmark.json` (from its results repository, archived under `research/`), the commit and the read instant | `data/bug_hunt_board.json` (the Bug Hunt ranking) | Local capture |
 | 3a | `valuerank.fetch_deepswe` | AA coding-agents page payload over HTTPS (DeepSWE v1.1 chart) | `data/aa_deepswe.json` | Network |
 | 3b | `valuerank.frontier` | A captured AA chart (every plotted point and the rendered line), `data/aa_mapping.json` | Console report of frontier and near-frontier families against the roster | Offline |
 | 4 | `valuerank.capture_aa` | AA model pages over HTTPS (roster from `data/aa_mapping.json`), preserved captures | `data/aa/aa_v432_snapshot.json`, `data/aa/*.html`, `data/aa/*.txt` (HTML/text local-only) | Network |
@@ -47,9 +48,9 @@ Stages 8 and 9 share two small modules. `valuerank.positioning` holds the words 
 
 The build writes these files under `site/`:
 
-- **Pages:** `/`, `/rankings/`, `/models/` (index), `/models/<slug>/` (one per roster model), `/plans/`, `/benchmarks/`, `/benchmarks/terminal-bench-4/`, `/methodology/`, `/changelog/` and `/data/`. Model pages for models that left the roster are removed.
-- **Public JSON** in `site/data/` (written by `valuerank/site/export.py`): `rankings.json`, `plans.json`, `benchmarks.json`, `livebench.json`, `changelog.json`, `benchmarks/terminal-bench-4.json` and `models/<slug>.json`. The output is deterministic: two-space indent, UTF-8, a trailing newline, and `NaN` is rejected.
-- **Static files:** `site/assets/`, a copy of `valuerank/site/assets/` that replaces the previous copy; the redirect stubs `/tb4/` and `/coding-agents/`; the archived coding-agents v0.3 page at `/archive/coding-agents-v0.3/`, with an archive banner; `sitemap.xml`; and `robots.txt`.
+- **Pages:** `/`, `/rankings/`, `/models/` (index), `/models/<slug>/` (one per roster model), `/plans/`, `/benchmarks/`, `/benchmarks/terminal-bench-4/`, `/rankings/bug-hunt/` (the Bug Hunt ranking, also the home page's fourth tab), `/methodology/`, `/changelog/` and `/data/`. Model pages for models that left the roster are removed.
+- **Public JSON** in `site/data/` (written by `valuerank/site/export.py`): `rankings.json`, `plans.json`, `benchmarks.json`, `livebench.json`, `changelog.json`, `benchmarks/terminal-bench-4.json`, `rankings-bug-hunt.json` and `models/<slug>.json`. The output is deterministic: two-space indent, UTF-8, a trailing newline, and `NaN` is rejected.
+- **Static files:** `site/assets/`, a copy of `valuerank/site/assets/` that replaces the previous copy; the redirect stubs `/tb4/`, `/coding-agents/`, `/rankings/common-leaves/` and `/bughunt/` (the retired one-off Bug Hunt page, now `/rankings/bug-hunt/`); the archived coding-agents v0.3 page at `/archive/coding-agents-v0.3/`, with an archive banner; `sitemap.xml`; and `robots.txt`.
 
 The build does not read the clock. Its dates come from the snapshots (`observedAt`) and from `valuerank/release.py`.
 
@@ -78,6 +79,7 @@ These files are maintained by hand during a refresh, with their source and obser
 | `data/aa_mapping.json` | Model roster: AA identifiers, selected page variants, display names |
 | `data/aa_deepswe.json` | Every configuration on AA's DeepSWE v1.1 chart and the exact-variant mapping decisions |
 | `data/bug_hunt.json` | Pinned Bug Hunt Bench scoreboard with exact matches and explicit mismatches |
+| `data/bug_hunt_board.json` | The Bug Hunt ranking: every live board row rescored as planted plus unplanted bugs fixed (O163), ranked, with the board's cost and the cost frontier; written by `valuerank.build_bug_hunt_board`. It never feeds a score |
 | `data/provider_claims.json` | Provider-published values, eligibility and caveats |
 | `data/plan_cost_routes.json` | Subscription routes, value multiples and their evidence |
 | `data/aa_reconciliation_inventory.json` | Observed AA Intelligence Index versus total-cost frontier (points to its raw capture through `captureArtifact`) |

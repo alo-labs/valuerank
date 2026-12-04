@@ -372,6 +372,28 @@ TRACK_LEADS = {
 }
 
 
+# The Bug Hunt ranking (owner request, 2026-12-04): the whole live Bug Hunt Bench board rescored as planted plus unplanted
+# bugs fixed (O163), a fourth home page tab after the three ValueRank rankings. It replaces the one-off /bughunt/ page.
+BUG_HUNT_PATH = "/rankings/bug-hunt/"
+BUG_HUNT_LEAD = ("Every live Bug Hunt Bench row, any model, harness and effort, ranked on bugs fixed: the planted bugs plus the"
+                 " genuine unplanted bugs it fixed, counted equally as in the Bug Hunt leaf (O163). It ranks the board itself, with"
+                 " no value score; cost is the board's own figure per run.")
+BUG_HUNT_COST_KINDS = {
+    "list": "List-rate estimate", "bill": "Billed", "floor": "Lower bound (floor)", "free": "Served free", "unknown": "Cost not published",
+}
+
+
+def bug_hunt_view(board: dict) -> dict:
+    """The Bug Hunt ranking's page and tab document: the rescored board (``data/bug_hunt_board.json``) with its labels."""
+
+    return {
+        **board,
+        "short": "Bug Hunt", "label": "Bug Hunt ranking", "lead": BUG_HUNT_LEAD, "href": BUG_HUNT_PATH,
+        "costKindLabels": BUG_HUNT_COST_KINDS,
+        "unpricedRows": [row["id"] for row in board["rows"] if not (row["costUsd"] or 0) > 0],
+    }
+
+
 def build_bundle(data: Path = DATA, track: str | None = None) -> Bundle:
     """The site bundle. With no track, the leading ranking's bundle, carrying every other ranking in ``extras["tracks"]``;
     a configuration ranked only in another ranking takes its model page from that ranking (O53)."""
@@ -382,6 +404,7 @@ def build_bundle(data: Path = DATA, track: str | None = None) -> Bundle:
     primary = build_bundle(data, q.DEFAULT_TRACK)
     others = {other: build_bundle(data, other) for other in q.TRACKS if other != q.DEFAULT_TRACK}
     primary.extras["tracks"] = others
+    primary.extras["bugHunt"] = bug_hunt_view(json.loads((data / "bug_hunt_board.json").read_text()))
     for slug, doc in primary.models.items():
         home = q.DEFAULT_TRACK
         if not doc["summary"]["rankingEligible"]:
@@ -990,6 +1013,7 @@ def index_page(bundle: Bundle) -> dict:
         "rankingsJson": rankings,
         # O226: the home page leaderboard has a tab per ranking, the ValueRank ranking first.
         "tracks": [_home_track(key, bundle if key == q.DEFAULT_TRACK else bundle.extras["tracks"][key]) for key in q.TRACKS],
+        "bugHunt": _home_bug_hunt(bundle.extras["bugHunt"]),
     }
 
 
@@ -1012,6 +1036,23 @@ def _home_track(track: str, bundle: Bundle) -> dict:
                     "quality": m["quality"], "cost": m["cost"], "grade": m["grade"]} for m in order[:HOME_ROWS]],
         "json": None if track == q.DEFAULT_TRACK else rankings,
     }
+
+
+def _home_bug_hunt(view: dict) -> dict:
+    """The Bug Hunt tab: its first rows for the table and every priced row's point for the chart beside them."""
+
+    points = [{key: row[key] for key in ("id", "vendor", "harness", "planted", "unplanted", "total", "costUsd", "costKind", "frontier")}
+              for row in view["rows"] if (row["costUsd"] or 0) > 0]
+    return {
+        **{key: view[key] for key in ("short", "label", "lead", "href", "liveRows", "frontierRows", "boardUpdated", "readAt", "source", "costKindLabels")},
+        "rows": view["rows"][:HOME_ROWS],
+        "json": {"rows": points},
+    }
+
+
+def bug_hunt_page(bundle: Bundle) -> dict:
+    view = bundle.extras["bugHunt"]
+    return {"bugHunt": view, "bugHuntJson": {"rows": [row for row in view["rows"] if (row["costUsd"] or 0) > 0]}}
 
 
 COLUMN_ORDER = (
@@ -1204,6 +1245,7 @@ def data_page(bundle: Bundle) -> dict:
         ("/data/plans.json", "Subscription routes, their evidence and every candidate's API and Plan basket cost.", schema(bundle.plans)),
         ("/data/benchmarks.json", "Quality-leaf sources and coverage, the admitted cost basket and the Artificial Analysis frontier.", schema(bundle.benchmarks)),
         ("/data/benchmarks/terminal-bench-4.json", "Terminal-Bench 4.1 official rows, provider claims and cohort mapping.", schema(bundle.tb4)),
+        ("/data/rankings-bug-hunt.json", "The Bug Hunt ranking: every live Bug Hunt Bench row rescored as planted plus unplanted bugs fixed, with its rank, cost and frontier flag.", schema(bundle.extras["bugHunt"])),
         ("/data/changelog.json", "Versions, newest first, with recorded ranks and rank changes between consecutive releases.", schema(bundle.changelog)),
         ("/data/livebench.json", "Matched LiveBench rows (no longer scored; owner decision O26), with cost per successful task.", schema(bundle.livebench)),
     ]

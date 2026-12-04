@@ -498,7 +498,7 @@ def test_data_page(bundle):
     page = viewmodel.data_page(bundle)
     assert [f["path"] for f in page["files"]] == [
         "/data/rankings.json", "/data/rankings-max.json", "/data/rankings-aicd.json", "/data/models/<slug>.json", "/data/plans.json",
-        "/data/benchmarks.json", "/data/benchmarks/terminal-bench-4.json", "/data/changelog.json", "/data/livebench.json",
+        "/data/benchmarks.json", "/data/benchmarks/terminal-bench-4.json", "/data/rankings-bug-hunt.json", "/data/changelog.json", "/data/livebench.json",
     ]
     assert all(f["description"] and f["schema"] for f in page["files"])
 
@@ -510,7 +510,7 @@ def test_export_writes_every_public_file_deterministically(data, tmp_path):
     first = export.export_public_data(data, tmp_path / "one")
     second = export.export_public_data(data, tmp_path / "two")
     relative = sorted(p.relative_to(tmp_path / "one").as_posix() for p in first)
-    assert len(first) == 39 and "plans.json" in relative and "rankings-max.json" in relative  # 8 site documents and 31 model documents
+    assert len(first) == 40 and "plans.json" in relative and "rankings-bug-hunt.json" in relative  # 9 site documents and 31 model documents
     for left, right in zip(sorted(first), sorted(second)):
         assert left.read_bytes() == right.read_bytes()
     text = (tmp_path / "one" / "rankings.json").read_text()
@@ -613,3 +613,27 @@ def test_pages_carry_positioning_and_plan_basis_notes(bundle, scores):
     assert [e["plan"] for e in viewmodel.model_page(bundle, "gpt-6-1-sol")["allowanceEvidence"]] == ["ChatGPT Pro 200"]
     no_routes = next(slug for slug, document in bundle.models.items() if not document["plans"])
     assert viewmodel.model_page(bundle, no_routes)["allowanceEvidence"] == []
+
+
+# --- Bug Hunt ranking ------------------------------------------------------------------------------
+
+
+def test_bug_hunt_ranking_tab_and_page(bundle, data):
+    """The fourth home tab and /rankings/bug-hunt/ carry the rescored board (data/bug_hunt_board.json) unchanged."""
+
+    board = json.loads((data / "bug_hunt_board.json").read_text())
+    view = bundle.extras["bugHunt"]
+    assert view["rows"] == board["rows"] and view["href"] == viewmodel.BUG_HUNT_PATH == "/rankings/bug-hunt/"
+    assert view["label"] == "Bug Hunt ranking" and view["short"] == "Bug Hunt"
+    assert view["unpricedRows"] == [row["id"] for row in board["rows"] if not (row["costUsd"] or 0) > 0]
+    assert set(view["costKindLabels"]) >= {row["costKind"] for row in board["rows"]}
+    tab = viewmodel.index_page(bundle)["bugHunt"]
+    assert tab["rows"] == board["rows"][: viewmodel.HOME_ROWS] and tab["liveRows"] == board["liveRows"]
+    assert len(tab["json"]["rows"]) == board["pricedRows"] and all(point["costUsd"] > 0 for point in tab["json"]["rows"])
+    assert sum(point["frontier"] for point in tab["json"]["rows"]) == board["frontierRows"]
+    page = viewmodel.bug_hunt_page(bundle)
+    assert page["bugHunt"] is view and [row["id"] for row in page["bugHuntJson"]["rows"]] == [point["id"] for point in tab["json"]["rows"]]
+    # Ranked on planted plus unplanted, best first; a tie shares the better rank.
+    totals = [row["total"] for row in board["rows"]]
+    assert totals == sorted(totals, reverse=True)
+    assert all(row["rank"] == 1 + sum(1 for other in totals if other > row["total"]) for row in board["rows"])

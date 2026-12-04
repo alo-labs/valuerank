@@ -21,14 +21,14 @@ after(async () => {
 
 const AUDITED = [
   '/', '/rankings/', '/rankings/?chart=heatmap', '/models/', '/models/gpt-6-1-sol/', '/plans/', '/benchmarks/',
-  '/benchmarks/terminal-bench-4/', '/methodology/', '/changelog/', '/data/', '/archive/coding-agents-v0.3/',
+  '/benchmarks/terminal-bench-4/', '/rankings/bug-hunt/', '/methodology/', '/changelog/', '/data/', '/archive/coding-agents-v0.3/',
 ];
 const VIEWPORTS = { desktop: { width: 1280, height: 900 }, phone: { width: 375, height: 812 } };
 const BLOCKING = new Set(['serious', 'critical']);
 
 async function audit(page, path) {
   await page.goto(server.baseUrl + path, { waitUntil: 'load' });
-  if (path.startsWith('/rankings/')) await page.waitForSelector('#rankings-body tr[data-slug]');
+  if (path.startsWith('/rankings/') && !path.startsWith('/rankings/bug-hunt/')) await page.waitForSelector('#rankings-body tr[data-slug]');
   const { violations } = await new AxeBuilder({ page }).analyze();
   return violations
     .filter((violation) => BLOCKING.has(violation.impact))

@@ -452,6 +452,35 @@ test('each ranking tab has its own top rows, and the chart follows the selected 
   assert.deepEqual(slugs('common'), ['beta', 'alpha', 'gamma']);
 });
 
+test('the Bug Hunt tab has no ranking body: it hides the value controls and leaves the chart on the last value ranking', async () => {
+  const { add } = await import('../helpers/fake-dom.mjs');
+  const page = indexPage();
+  const doc = page.win.document;
+  const list = page.tabs.common.parentNode;
+  const tab = add(list, 'button', { role: 'tab', 'data-track-tab': 'bughunt', 'aria-controls': 'track-panel-bughunt', 'aria-selected': 'false' });
+  const panel = add(doc.body, 'div', { id: 'track-panel-bughunt', 'data-track-panel': 'bughunt' });
+  const controls = add(doc.body, 'div', { 'data-value-only': '' });
+  const chart = add(doc.body, 'section', { 'data-value-only': '' });
+  const seen = [];
+  doc.addEventListener('vr:statechange', (e) => seen.push(e.detail));
+  initIndex(page.win);
+  page.tabs.max.click();
+  const before = seen.length;
+  tab.click();
+  assert.equal(panel.hidden, false);
+  assert.equal(page.panels.max.hidden, true);
+  assert.equal(controls.hidden, true);
+  assert.equal(chart.hidden, true);
+  assert.equal(seen.length, before, 'the board tab announces no ranking state');
+  page.toggle.api.click();
+  assert.equal(seen.at(-1).track, 'max');
+  page.tabs.common.click();
+  assert.equal(controls.hidden, false);
+  assert.equal(chart.hidden, false);
+  assert.equal(panel.hidden, true);
+  assert.equal(seen.at(-1).track, 'common');
+});
+
 test('ranking tabs follow the arrow, Home and End keys and ignore other keys', () => {
   const page = mountIndex();
   const key = (tab, name) => tab.fire('keydown', { key: name });

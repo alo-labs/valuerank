@@ -31,13 +31,14 @@ ValueRank is a research workspace with a small, reproducible publication pipelin
 | `/plans/` | `valuerank/site/templates/plans.html` | Subscription routes, the worked example and the candidate comparison. |
 | `/benchmarks/` | `valuerank/site/templates/benchmarks.html` | Source registry, coverage and the frontier. |
 | `/benchmarks/terminal-bench-4/` | `valuerank/site/templates/benchmark_tb4.html` | Terminal-Bench 4.0 page. |
+| `/rankings/bug-hunt/` | `valuerank/site/templates/ranking_bughunt.html` | The Bug Hunt ranking: every live Bug Hunt Bench row on planted plus unplanted bugs fixed, against the board's cost. Its top 10 is the home page's fourth tab. |
 | `/methodology/` | `valuerank/site/templates/methodology.html` | Scoring, evidence grades, FAQ and limitations. |
 | `/changelog/` | `valuerank/site/templates/changelog.html` | Release history and rank changes. |
 | `/data/` | `valuerank/site/templates/data.html` | Download page that lists every JSON file with its schema. |
 | `/archive/coding-agents-v0.3/` | `valuerank/site/legacy/coding-agents-v0.3.html`, with an archive banner | Frozen v0.3 snapshot. |
-| `/tb4/`, `/coding-agents/` | `valuerank/site/templates/redirect.html` | Redirect stubs for the old URLs. |
+| `/tb4/`, `/coding-agents/`, `/rankings/common-leaves/`, `/bughunt/` | `valuerank/site/templates/redirect.html` | Redirect stubs for the old URLs. |
 | `/assets/` | Copied from `valuerank/site/assets/` | Stylesheet, ES modules, charts and favicon. |
-| `/data/*.json` | `valuerank/site/export.py` | `rankings.json`, `plans.json`, `benchmarks.json`, `livebench.json`, `changelog.json`, `benchmarks/terminal-bench-4.json` and `models/<slug>.json`. |
+| `/data/*.json` | `valuerank/site/export.py` | `rankings.json`, `plans.json`, `benchmarks.json`, `livebench.json`, `changelog.json`, `benchmarks/terminal-bench-4.json`, `rankings-bug-hunt.json` and `models/<slug>.json`. |
 | `/sitemap.xml`, `/robots.txt` | `valuerank/site/build.py` | The sitemap lists every generated page and the archive page. |
 | `/og/<key>.png`, `/og/models/<slug>.png`, `/og/archive.png` | `scripts/generate-og-cards.mjs` | Share images, one per page, drawn from the public JSON; each page's `og:image` points at its own card. |
 

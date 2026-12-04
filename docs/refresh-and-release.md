@@ -35,6 +35,7 @@ Hand-curated snapshots (record the observation date and source inside each file)
 
 - `data/aa_deepswe.json`: exact-variant mapping decisions for the captured DeepSWE v1.1 configurations (the configurations themselves come from `npm run capture:deepswe`).
 - `data/bug_hunt.json`: the Bug Hunt Bench scoreboard pinned to a commit.
+- `data/bug_hunt_board.json`: the Bug Hunt ranking (the home page's fourth tab and `/rankings/bug-hunt/`). Refresh it on every release, and whenever the owner asks: clone `https://github.com/phuryn/bug-hunt-bench`, save its `data/benchmark.json` (byte-identical to the site's copy), `git ls-remote` output and the UTC read instant under `research/<date>-bug-hunt-ranking/`, then run `python3 -m valuerank.build_bug_hunt_board research/<date>-bug-hunt-ranking/benchmark.json --commit <HEAD sha> --read-at <instant>` and `npm run build:site`. `tests/test_build_bug_hunt_board.py` checks that the committed file is the stage output of the latest such capture directory. The ranking is a view of the whole board; it never changes the Bug Hunt leaf, whose capture follows the release cutoff rules above.
 - `data/aa_reconciliation_inventory.json`: the observed AA frontier (the reconciliation gate rejects inventories older than 7 days).
 - `data/aa_mapping.json`: add or retire roster entries when the frontier changes.
 - `data/provider_claims.json`, `data/plan_cost_routes.json`: provider claims and subscription routes with their evidence.

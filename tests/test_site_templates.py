@@ -16,7 +16,7 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures" / "site" / "templates"
 
 FULL_PAGES = [
     "index", "rankings", "model", "models", "plans", "benchmarks",
-    "benchmark_tb4", "methodology", "changelog", "data",
+    "benchmark_tb4", "ranking_bughunt", "methodology", "changelog", "data",
 ]
 VOID = {"meta", "link", "img", "br", "hr", "input", "source", "col", "wbr"}
 
@@ -168,6 +168,7 @@ def test_untrusted_strings_escaped(pages, name):
 EMBED = {
     "index": ("rankingsJson", "rankings-data"), "rankings": ("rankingsJson", "rankings-data"), "plans": ("plansJson", "page-data"),
     "benchmarks": ("benchmarksJson", "page-data"), "benchmark_tb4": ("tb4Json", "page-data"), "changelog": ("changelogJson", "page-data"),
+    "ranking_bughunt": ("bugHuntJson", "page-data"),
 }
 
 
@@ -356,6 +357,54 @@ def test_tb4_row_without_a_published_cost_renders_not_published(env):
     assert "Not published" in cells and "$3,300" in cells
 
 
+def test_home_bug_hunt_tab(pages):
+    """The Bug Hunt ranking is the fourth home tab: its own table, chart and link, and the value controls are marked."""
+
+    _, dom, page = pages["index"]
+    tabs = [n.attrs["data-track-tab"] for n in dom.find_all("button", role="tab") if "data-track-tab" in n.attrs]
+    assert tabs[-1] == "bughunt" and len(tabs) == len(page["tracks"]) + 1
+    tab = dom.one("button", id="track-tab-bughunt")
+    assert tab.attrs["aria-selected"] == "false" and tab.attrs["tabindex"] == "-1"
+    assert tab.all_text().split() == ["Bug", "Hunt", str(page["bugHunt"]["liveRows"])]
+    panel = dom.one("div", id="track-panel-bughunt")
+    assert "hidden" in panel.attrs and panel.attrs["aria-labelledby"] == "track-tab-bughunt"
+    # It has no ranking body, so the script leaves it to the static rows; its chart has no chart tab of its own.
+    assert not [n for n in panel.walk() if "data-track-body" in n.attrs or "data-chart-tab" in n.attrs]
+    assert [n.attrs["data-chart"] for n in panel.walk() if "data-chart" in n.attrs] == ["bughunt"]
+    body_rows = [n for n in panel.walk() if n.tag == "tr"][1:]
+    assert len(body_rows) == len(page["bugHunt"]["rows"])
+    cells = [n.all_text().strip() for n in body_rows[0].walk() if n.tag == "td"]
+    assert cells == ["1", "Codex CLI", "50.3", "40.0", "90.3", "$4.50"]
+    unpriced = [n.all_text().strip() for n in body_rows[2].walk() if n.tag == "td"]
+    assert unpriced[-1] == "Cost not published"
+    assert "on the cost frontier" in body_rows[0].all_text() and "on the cost frontier" not in body_rows[1].all_text()
+    assert any(n.attrs.get("href") == "/rankings/bug-hunt/" for n in panel.walk() if n.tag == "a")
+    data = dom.one("script", id="bughunt-data")
+    assert json.loads(data.all_text()) == page["bugHunt"]["json"] and "<" not in data.all_text()
+    marked = [n for n in dom.root.walk() if "data-value-only" in n.attrs]
+    assert {n.tag for n in marked} == {"div", "p", "details", "section"}
+    assert any(n.attrs.get("aria-labelledby") == "chart-title" for n in marked if n.tag == "section")
+
+
+def test_bug_hunt_ranking_page(pages, env):
+    _, dom, page = pages["ranking_bughunt"]
+    for sid in ("score-vs-cost", "all-rows"):
+        assert dom.one("section", id=sid)
+    assert dom.one("div", **{"data-chart": "bughunt"})
+    rows = [n for n in dom.one("section", id="all-rows").walk() if n.tag == "tr"][1:]
+    assert len(rows) == len(page["bugHunt"]["rows"])
+    first = [n.all_text().strip() for n in rows[0].walk() if n.tag == "td"]
+    assert first == ["1", "Codex CLI", "50.3", "40.0", "90.3", "1", "$4.50", "Frontier"]
+    assert "3 runs" in rows[0].all_text() and "1 run" in rows[1].all_text()
+    assert [n.all_text().strip() for n in rows[3].walk() if n.tag == "td"][6] == "Served free"
+    assert "2 rows without a positive cost are listed below but not plotted." in dom.one("section", id="score-vs-cost").all_text()
+    for unpriced, text in ((["One"], "1 row without a positive cost is listed below"), ([], None)):
+        changed = load("ranking_bughunt")
+        changed["bugHunt"]["unpricedRows"] = unpriced
+        html = env.get_template("ranking_bughunt.html").render(site=load("_site"), page=changed)
+        assert (text in html) if text else ("without a positive cost" not in html)
+
+
 def test_redirect_stub(env):
     _, dom, page = render(env, "redirect")
     meta = [n for n in dom.find_all("meta") if n.attrs.get("http-equiv", "").lower() == "refresh"]
@@ -504,8 +553,9 @@ def test_answer_page_rows_follow_the_tracks(pages):
         grade = [n for n in row.walk() if n.tag == "td" and n.attrs.get("data-col") == "grade"]
         assert grade and f"badge-{m['grade']}" in "".join(n.attrs.get("class", "") for n in grade[0].walk())
     tabs = [n for n in dom.one("div", **{"class": "track-tabs"}).walk() if n.tag == "button"]
-    assert [t.attrs["data-track-tab"] for t in tabs] == [t["key"] for t in page["tracks"]]
-    assert [t.attrs["aria-selected"] for t in tabs] == ["true" if t["default"] else "false" for t in page["tracks"]]
+    # The Bug Hunt ranking's tab follows the value rankings' (test_home_bug_hunt_tab).
+    assert [t.attrs["data-track-tab"] for t in tabs] == [t["key"] for t in page["tracks"]] + ["bughunt"]
+    assert [t.attrs["aria-selected"] for t in tabs] == ["true" if t["default"] else "false" for t in page["tracks"]] + ["false"]
     embeds = dom.find_all("script", **{"data-track-data": True})
     assert [e.attrs["data-track-data"] for e in embeds] == [t["key"] for t in page["tracks"] if t["json"]]
     assert not dom.find_all("section", id="evidence-notes")

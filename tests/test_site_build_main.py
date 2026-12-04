@@ -24,6 +24,8 @@ CORE_CARD_KEYS = {
     "/methodology/": "methodology",
     "/changelog/": "changelog",
     "/data/": "data",
+    # The Bug Hunt ranking shares the rankings card (build.OG_CARDS).
+    "/rankings/bug-hunt/": "rankings",
 }
 
 
@@ -80,6 +82,9 @@ def test_public_data_assets_redirects_archive_and_sitemap_are_written(generated)
     assert (generated / "assets" / "js" / "app.js").is_file()
     assert 'url=/benchmarks/terminal-bench-4/' in (generated / "tb4" / "index.html").read_text()
     assert 'url=/archive/coding-agents-v0.3/' in (generated / "coding-agents" / "index.html").read_text()
+    # The one-off /bughunt/ page is gone; its address forwards to the Bug Hunt ranking.
+    assert 'url=/rankings/bug-hunt/' in (generated / "bughunt" / "index.html").read_text()
+    assert json.loads((generated / "data" / "rankings-bug-hunt.json").read_text())["label"] == "Bug Hunt ranking"
     archived = (generated / "archive" / "coding-agents-v0.3" / "index.html").read_text()
     assert "archive-banner" in archived and "2026-10-18" in archived
     sitemap = (generated / "sitemap.xml").read_text()
@@ -91,8 +96,10 @@ def test_catalogue_gives_every_page_a_key_and_its_boot_module(generated):
     from valuerank.site import viewmodel
 
     pages = {path: page for path, _template, page in build.pages(viewmodel.build_bundle())}
-    # 11 core pages and one page per roster model (31 configurations in the 2026-12-03 release).
-    assert len(pages) == 42 and "/models/" in pages and "/rankings/ai-coding-daily/" in pages
+    # 12 core pages (with the Bug Hunt ranking) and one page per roster model (31 configurations in the 2026-12-03 release).
+    assert len(pages) == 43 and "/models/" in pages and "/rankings/ai-coding-daily/" in pages
+    assert pages["/rankings/bug-hunt/"]["scripts"] == ["/assets/js/pages/bughunt.js"] and pages["/rankings/bug-hunt/"]["key"] == "bughunt"
+    assert pages["/rankings/bug-hunt/"]["ogImage"] == build.BASE_URL + "/og/rankings.png"
     assert pages["/rankings/ai-coding-daily/"]["scripts"] == ["/assets/js/pages/rankings.js"] and pages["/rankings/ai-coding-daily/"]["heading"] == "AI Coding Daily ranking"
     assert pages["/"]["scripts"] == ["/assets/js/pages/index.js"]
     assert pages["/rankings/"]["scripts"] == ["/assets/js/pages/rankings.js"]
@@ -161,7 +168,7 @@ def test_module_entry_point_generates_into_a_copy(repo_copy, monkeypatch, capsys
         runpy.run_module("valuerank.site.build", run_name="__main__", alter_sys=True)
 
     assert exit_info.value.code == 0
-    assert json.loads(capsys.readouterr().out)["pages"] == 42
+    assert json.loads(capsys.readouterr().out)["pages"] == 43
     assert (repo_copy / "site" / "rankings" / "index.html").is_file()
 
 
