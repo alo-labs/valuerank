@@ -42,12 +42,12 @@ describe('answer page', () => {
     assert.equal(await page.locator('h1 [data-basis-only="api"]').isVisible(), false);
     assert.equal(await page.evaluate(() => document.documentElement.dataset.basis), 'plan');
     assert.equal(await page.locator('[data-pick]:visible').count(), 3);
-    // O219/O224: one row per configuration ranked on the Plan basis (5 of the 6 ranked since O223/O145; Gemini 4 Carbon
-    // has no eligible plan route), and all 6 on the API basis.
-    assert.equal(await page.locator('#index-body tr').count(), 5);
+    // O219/O224: one row per configuration ranked on the Plan basis (6 of the 7 ranked since O225; Gemini 4 Carbon
+    // has no eligible plan route), and all 7 on the API basis.
+    assert.equal(await page.locator('#index-body tr').count(), 6);
     assert.equal(await query(page), '');
     await page.locator('#basis-toggle [data-basis="api"]').click();
-    assert.equal(await page.locator('#index-body tr').count(), 6);
+    assert.equal(await page.locator('#index-body tr').count(), 7);
     assert.deepEqual(errors, []);
     await context.close();
   });
@@ -102,7 +102,7 @@ describe('evidence footnotes', () => {
   test('the answer page has no Evidence column and its notes follow the basis', async () => {
     const { page, context, errors } = await open('/');
     assert.equal(await page.locator('#answer-table thead th', { hasText: 'Evidence' }).count(), 0);
-    assert.equal(await page.locator('#index-evidence li').count(), 5); // O224: Plan basis (Gemini 4 Carbon has no Plan row)
+    assert.equal(await page.locator('#index-evidence li').count(), 6); // O224: Plan basis (Gemini 4 Carbon has no Plan row)
     assert.equal(await notesMatchRows(page, '#index-body', '#index-evidence'), true);
     await page.locator('#basis-toggle [data-basis="api"]').click();
     assert.equal(await notesMatchRows(page, '#index-body', '#index-evidence'), true);
@@ -157,9 +157,9 @@ describe('evidence footnotes', () => {
 describe('rankings instrument', () => {
   test('filters, sorting, columns and comparison all live in the URL', async () => {
     const { page, context, errors } = await open('/rankings/');
-    // O53/O219/O224: the max-effort ranking's Plan basis has one row per configuration ranked on it, on its most favorable plan (5), then
+    // O53/O219/O224: the max-effort ranking's Plan basis has one row per configuration ranked on it, on its most favorable plan (6), then
     // the configuration ranked only on the API basis (Gemini 4 Carbon, no eligible plan route), then every roster
-    // model it does not rank (25, of the 31-configuration cohort since O223/O145).
+    // model it does not rank (24, of the 31-configuration cohort since O223/O145 and O225).
     assert.equal(await page.locator('#rankings-body tr').count(), 31);
 
     await page.locator('#filters input[name="provider"][value="OpenAI"]').check();
@@ -295,7 +295,7 @@ describe('charts, model, plans and listing pages', () => {
     await page.locator('#models-table a.model-name', { hasText: /^GPT-6\.1 Sol \(max\)$/ }).click();
     await page.waitForURL(/\/models\/gpt-6-1-sol\/$/);
     assert.equal(await page.locator('h1').innerText(), 'GPT-6.1 Sol (max)');
-    assert.equal(await page.locator('#dimension-table tbody tr').count(), 11); // the max-effort ranking's eleven leaves (O55, O61, O210; O220 excluded GDPval-AA and AA-LCR, O221 Code Migration)
+    assert.equal(await page.locator('#dimension-table tbody tr').count(), 10); // the max-effort ranking's ten leaves (O55, O61, O210; O220 excluded GDPval-AA and AA-LCR, O225 Vibe Code Bench, O221 Code Migration)
     assert.equal(await page.locator('nav[aria-label="Primary"] a[aria-current="page"]').innerText(), 'Models');
     await context.close();
   });
