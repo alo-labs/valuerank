@@ -7,7 +7,7 @@ export const DEFAULT_COLUMNS = ['rank', 'name', 'overall', 'quality', 'cost', 'g
 const CORE = [
   { key: 'rank', label: 'Rank', defaultDir: 'asc' },
   { key: 'name', label: 'Model', defaultDir: 'asc' },
-  { key: 'overall', label: 'Overall', defaultDir: 'desc' },
+  { key: 'overall', label: 'Value', defaultDir: 'desc' },
   { key: 'quality', label: 'Quality', defaultDir: 'desc' },
   { key: 'cost', label: 'Cost', defaultDir: 'asc' },
   // Data only: kept in the view state, URL, sort and export, but never drawn as a table column (evidence is footnoted).

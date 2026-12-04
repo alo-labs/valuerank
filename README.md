@@ -166,27 +166,6 @@ Benchmark sampling noise (O39, an independent-task approximation): two values mu
 
 **Workload cross-check warning (E41):** the ranking's basket-cost order agrees weakly with Terminal-Bench 4.1's cost per solved task (τ_b 0.43 on 16 configurations, below the pre-registered 0.5, a policy choice), so cost on the basket and cost per solved coding task can order configurations differently.
 
-**Configurations ranked in both this ranking and the ValueRank ranking (16): basket cost in each.** The two rankings admit different baskets (O57, E254), so one configuration has two basket costs; each ranking scores its own, and neither is the other's.
-
-| Configuration | API basket cost, ValueRank ranking (USD) | API basket cost, AI Coding Daily ranking (USD) |
-|---|---:|---:|
-| GPT-6.2 Astra (high) | $1,768.79 | $1,768.79 |
-| Gemini 4 Neon (high) | $2,729.37 | $2,729.37 |
-| Gemini 4 Neon (xhigh) | $4,519.00 | $4,519.00 |
-| GPT-6.2 Astra (medium) | $1,385.56 | $1,385.56 |
-| GPT-6.2 Sol (high) | $484.85 | $484.85 |
-| Gemini 4 Neon (medium) | $1,487.26 | $1,487.26 |
-| GPT-6.2 Sol (medium) | $376.68 | $376.68 |
-| GPT-6.1 Sol (medium) | $360.71 | $360.71 |
-| GPT-6.1 Terra (xhigh) | $330.42 | $330.42 |
-| GPT-6.2 Sol (low) | $216.88 | $216.88 |
-| GPT-6.1 Terra (high) | $236.92 | $236.92 |
-| Claude Haiku 5.5 (medium) | $66.79 | $66.79 |
-| GPT-6.1 Terra (medium) | $174.91 | $174.91 |
-| GPT-6 Luna (xhigh) | $76.38 | $76.38 |
-| GPT-6 Luna (high) | $56.84 | $56.84 |
-| GPT-6 Luna (medium) | $36.52 | $36.52 |
-
 Cohort configurations without this ranking's full set (15): Claude Fable 5.2 (high), Claude Fable 5.2 (max), Claude Fable 5.2 (xhigh), Claude Haiku 5.5 (low), Claude Haiku 5.5 (xhigh), Claude Opus 5.5, GPT-6 Luna (low), GPT-6.1 Sol (max), GPT-6.2 Astra (max), GPT-6.2 Astra (xhigh), GPT-6.2 Sol (max), GPT-6.2 Sol (xhigh), Gemini 4 Carbon, Muse Ember (max), Muse Ember (xhigh).
 
 ### What the evidence supports

@@ -901,7 +901,8 @@ def cross_ranking_costs(facts, track, other):
     """Reviewer 77: the configurations this ranking and the ValueRank ranking both rank carry one basket cost in each, because
     the rankings admit different baskets (O57, E254); both are printed side by side so the two values are never read as one cost."""
 
-    if track == q.DEFAULT_TRACK:
+    # A ranking on the same basket as the ValueRank ranking (the AI Coding Daily ranking today) has nothing to set beside it.
+    if track == q.DEFAULT_TRACK or facts.v3.get("mainWorkload") == other.v3.get("mainWorkload"):
         return ""
     here = {row["id"]: row for row in other.v3["rows"]}
     shared = [row for row in facts.v3["rows"] if row["id"] in here]

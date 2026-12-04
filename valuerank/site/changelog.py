@@ -26,7 +26,9 @@ VERSION_DATES = {"v1.5.0": "2026-09-06", "v2.0.0": "2026-10-19", "v3.0.0": "2026
 # O226: a release whose headline ranking differs from the previous release's; its ranks are not compared with that release's.
 RANKING_CHANGES = {"v3.9.0": ("The headline ranking changed (owner decision O226): from v3.9.0 it is the ValueRank ranking (the common-leaf ranking "
                               "until then), and the ranks recorded up to v3.8.0 are the max-effort ranking's (now the Frontier Leaders ranking), "
-                              "so this release's ranks are not compared with v3.8.0's.")}
+                              "so this release's ranks are not compared with v3.8.0's. "
+                             "The data file /data/rankings.json now holds the ValueRank ranking; the Frontier Leaders ranking is /data/rankings-max.json, "
+                             "and /data/rankings-common.json is withdrawn.")}
 
 _KEY = re.compile(r"^v(\d)(\d)(\d)$")
 

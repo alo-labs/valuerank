@@ -52,7 +52,7 @@
 <section class="hero home-hero" aria-labelledby="page-title">
   <p class="eyebrow">ValueRank <span class="mono">v3.9.0</span> · software engineering and DevOps</p>
   <h1 id="page-title" class="hero-title">Which AI model gives the most software-engineering value for the money?</h1>
-  <p class="lead">ValueRank scores 31 frontier model configurations on coding, debugging and terminal benchmarks (60% of quality) and on what a fixed software-development task basket costs to run, at API rates or on a subscription. Value is 75% quality and 25% cost. Missing evidence is shown as missing, never filled in.</p>
+  <p class="lead">ValueRank covers 31 frontier model configurations and ranks them on coding, debugging and terminal benchmarks (60% of quality) and on what a fixed software-development task basket costs to run, at API rates or on a subscription. Value is 75% quality and 25% cost. Missing evidence is shown as missing, never filled in.</p>
   <p class="hero-today"><span class="hero-today-label">Today</span>
     <span data-basis-only="plan">GPT-6.2 Sol (medium) leads the Plan ranking at 57.6; GPT-6.2 Astra (xhigh) leads on quality.</span>
     <span data-basis-only="api">GPT-6.2 Astra (xhigh) leads the API ranking at 55.6 and also leads on quality.</span>
@@ -95,7 +95,7 @@
     <span data-basis-only="plan">The basket&#39;s API cost divided by a subscription route&#39;s Value Multiple at full utilisation, one row per configuration, on its most favorable plan (O48, O219); a configuration with no eligible route is not ranked on this basis (O224).</span>
     <span data-basis-only="api">AA&#39;s published cost to run the SDLC basket once at API rates: seven Intelligence Index SDLC evaluations, plus the Coding Agent Index where the ranking admits it.</span>
   </p>
-  <div class="track-tabs" role="tablist" aria-label="Ranking">    <button type="button" role="tab" id="track-tab-common" aria-controls="track-panel-common" data-track-tab="common" aria-selected="true">ValueRank <span class="tab-count">29</span></button>    <button type="button" role="tab" id="track-tab-max" aria-controls="track-panel-max" data-track-tab="max" aria-selected="false" tabindex="-1">Frontier Leaders <span class="tab-count">7</span></button>    <button type="button" role="tab" id="track-tab-aicd" aria-controls="track-panel-aicd" data-track-tab="aicd" aria-selected="false" tabindex="-1">AI Coding Daily <span class="tab-count">16</span></button>  </div>  <div class="track-panel" role="tabpanel" tabindex="0" id="track-panel-common" aria-labelledby="track-tab-common" data-track-panel="common">
+  <div class="track-tabs" role="tablist" aria-label="Ranking">    <button type="button" role="tab" id="track-tab-common" aria-controls="track-panel-common" data-track-tab="common" aria-selected="true">ValueRank <span class="tab-count">29</span></button>    <button type="button" role="tab" id="track-tab-max" aria-controls="track-panel-max" data-track-tab="max" aria-selected="false" tabindex="-1">Frontier Leaders <span class="tab-count">7</span></button>    <button type="button" role="tab" id="track-tab-aicd" aria-controls="track-panel-aicd" data-track-tab="aicd" aria-selected="false" tabindex="-1">AI Coding Daily <span class="tab-count">16</span></button>  </div>  <div class="track-panel" role="tabpanel" id="track-panel-common" aria-labelledby="track-tab-common" data-track-panel="common">
     <p class="track-lead"><strong>ValueRank ranking.</strong> Every configuration with Artificial Analysis&#39; leaves and Bug Hunt, at any effort, scored on the benchmarks the other two rankings share, so cheap efforts are ranked beside top ones.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="ValueRank ranking, top 10; scrolls sideways on small screens">
       <table id="answer-table" class="data-table table-cards home-table" data-basis="plan">
@@ -175,9 +175,9 @@
       </table>
     </div>
     <p class="track-more"><a class="btn btn-ghost" href="/rankings/">All 29 in the ValueRank ranking: filter, compare and export</a></p>
-  </div>  <div class="track-panel" role="tabpanel" tabindex="0" id="track-panel-max" aria-labelledby="track-tab-max" data-track-panel="max">
+  </div>  <div class="track-panel" role="tabpanel" id="track-panel-max" aria-labelledby="track-tab-max" data-track-panel="max">
     <p class="track-lead"><strong>Frontier Leaders ranking.</strong> The configurations LiveBench 2.0 has run, one per model family, normally at its top effort, scored on the shared benchmarks plus LiveBench 2.0 Overall.</p>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Frontier Leaders ranking, top 7; scrolls sideways on small screens">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Frontier Leaders ranking, top 6; scrolls sideways on small screens">
       <table class="data-table table-cards home-table" data-basis="plan">
         <caption class="sr-only">Frontier Leaders ranking: the top models by <span data-basis-label>Plan ranking</span></caption>
         <thead><tr><th scope="col" class="num" data-col="rank">Rank</th><th scope="col" class="" data-col="name">Model</th><th scope="col" class="num" data-col="overall">Value</th><th scope="col" class="num" data-col="quality">Quality</th><th scope="col" class="num" data-col="cost">Cost <small class="unit" data-cost-unit>USD per basket run</small></th><th scope="col" class="" data-col="grade">Evidence</th></tr></thead>
@@ -223,18 +223,11 @@
   <td data-col="quality" data-label="Quality" class="num">68.4</td>
   <td data-col="cost" data-label="Cost" class="num">$436.63</td>
   <td data-col="grade" data-label="Evidence"><span class="badge badge-measured" title="Measured by the benchmark owner or in a controlled account measurement.">Measured</span></td>
-</tr>          <tr data-slug="gemini-4-carbon">
-  <td data-col="rank" data-label="Rank" class="num"><span class="na" title="Not ranked">&ndash;</span></td>
-  <th scope="row" data-col="name" data-label="Model" class="cell-model"><span class="model-id"><a class="model-name" href="/models/gemini-4-carbon/">Gemini 4 Carbon</a><span class="model-dev">Google DeepMind</span></span></th>
-  <td data-col="overall" data-label="Value" class="num"><span class="na" title="No value">&ndash;</span></td>
-  <td data-col="quality" data-label="Quality" class="num">64.2</td>
-  <td data-col="cost" data-label="Cost" class="num"><span class="na" title="No value">&ndash;</span></td>
-  <td data-col="grade" data-label="Evidence"><span class="badge badge-measured" title="Measured by the benchmark owner or in a controlled account measurement.">Measured</span></td>
 </tr>        </tbody>
       </table>
     </div>
     <p class="track-more"><a class="btn btn-ghost" href="/rankings/frontier-leaders/">All 7 in the Frontier Leaders ranking: filter, compare and export</a></p>
-  </div>  <div class="track-panel" role="tabpanel" tabindex="0" id="track-panel-aicd" aria-labelledby="track-tab-aicd" data-track-panel="aicd">
+  </div>  <div class="track-panel" role="tabpanel" id="track-panel-aicd" aria-labelledby="track-tab-aicd" data-track-panel="aicd">
     <p class="track-lead"><strong>AI Coding Daily ranking.</strong> The configurations AI Coding Daily has tested, mostly at high and medium effort, scored on the shared benchmarks plus AI Coding Daily.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="AI Coding Daily ranking, top 10; scrolls sideways on small screens">
       <table class="data-table table-cards home-table" data-basis="plan">
@@ -328,7 +321,7 @@
 
 <section class="block" aria-labelledby="chart-title">
   <h2 id="chart-title" class="section-title">Quality against cost</h2>
-  <p class="muted">For the ranking selected above. Models on the frontier give the most quality for their cost; nothing else is both cheaper and better.</p>
+  <p class="muted">For the ranking selected in the leaderboard tabs. Models on the frontier give the most quality for their cost; nothing else is both cheaper and better.</p>
   <div class="chart-card">
   <div class="chart-tabs" role="tablist" aria-label="Chart view">    <button type="button" role="tab" id="tab-pareto" aria-controls="panel-pareto" data-chart-tab="pareto" aria-selected="true">Pareto frontier</button>  </div>  <div class="chart-panel" role="tabpanel" tabindex="0" id="panel-pareto" aria-labelledby="tab-pareto" data-chart-panel="pareto">
     <div class="chart" data-chart="pareto" data-chart-summary-target="pareto-summary" role="img" aria-label="Scatter chart of quality score against cost for each ranked model, with the Pareto frontier highlighted">
@@ -350,7 +343,7 @@
 
 <section class="block" aria-labelledby="legend-title">
   <h2 id="legend-title" class="section-title">How much to trust each number</h2>
-  <p class="muted">The Evidence column gives the weakest grade of any value inside a model's score. Weaker grades are shown plainly, never blended in silently.</p>
+  <p class="muted">The Evidence column gives the weakest grade among the values behind a model's quality and API cost; each Plan route's own grade is on the model page. Weaker grades are shown plainly, never blended in silently.</p>
   <ul class="badge-legend">  <li><span class="badge badge-measured" title="Measured by the benchmark owner or in a controlled account measurement.">Measured</span> <span>Measured by the benchmark owner or in a controlled account measurement.</span></li>  <li><span class="badge badge-claim" title="Published by the model provider for the exact benchmark version and evaluated variant.">Provider claim</span> <span>Published by the model provider for the exact benchmark version and evaluated variant.</span></li>  <li><span class="badge badge-estimate" title="Owner estimate or projection anchored to a measurement.">Modelled</span> <span>Owner estimate or projection anchored to a measurement.</span></li>  <li><span class="badge badge-assumption" title="Explicitly authorised assumption with no measurement.">Assumption</span> <span>Explicitly authorised assumption with no measurement.</span></li>  <li><span class="badge badge-missing" title="No eligible value; excluded from the score and the score is renormalised.">Missing</span> <span>No eligible value; excluded from the score and the score is renormalised.</span></li></ul>
 </section>
   </main>

@@ -18,11 +18,11 @@ Scoring rules (methodology v3; every number comes from the ``v3`` section of ``d
 --------------------------------------------------------------------------------------------------
 * ``slug`` is the model id with dots replaced by hyphens (``gpt-6.1-sol`` -> ``gpt-6-1-sol``).
 * Value on a basis = ``COST_WEIGHT_PCT``% of the cost score + the rest of the quality score. The cost
-  score is log-scaled against frozen anchors; cost is the SDLC basket (AA's published cost to run seven
-  Intelligence Index SDLC evaluations and the Coding Agent Index once, USD per basket run), divided on
+  score is log-scaled against frozen anchors; cost is the SDLC basket (AA's published cost to run the
+  Intelligence Index SDLC evaluations and, where the ranking admits it, the Coding Agent Index once, USD per basket run), divided on
   the Plan basis by a subscription route's Value Multiple (one row per configuration and plan). Quality is the weighted mean of
-  the ranking's benchmark leaves on fixed 0-100 anchors over the leaves observed for the exact configuration; two rankings
-  (``quality.TRACKS``, O53) each rank the configurations with their complete leaf set.
+  the ranking's benchmark leaves on fixed 0-100 anchors over the leaves observed for the exact configuration; three rankings
+  (``quality.TRACKS``, O53, O226) each rank the configurations with their complete leaf set.
 * A configuration without a cost score has no value score; ranks are competition ranks (ties share the
   better rank). The site's JavaScript recomputes the same rule when the cost weight moves.
 * Historic ranks predate the plan basis; see ``valuerank.site.changelog``.
@@ -941,7 +941,8 @@ def _home_track(track: str, bundle: Bundle) -> dict:
     rankings = bundle.rankings
     basis = rankings["defaultBasis"]
     ranked = [m for m in rankings["models"] if m["rankingEligible"]]
-    order = sorted(ranked, key=lambda m: (m["rank"][basis] is None, m["rank"][basis] or 0, m["rank"]["api"] or 0))
+    # Rows without a rank on the default basis (no Plan route, O224) are left out, as the script leaves them out.
+    order = sorted((m for m in ranked if m["rank"][basis] is not None), key=lambda m: (m["rank"][basis], m["rank"]["api"] or 0))
     return {
         "key": track, "short": q.TRACK_SHORT[track], "label": q.TRACK_LABELS[track], "lead": TRACK_LEADS[track], "href": TRACK_PATHS[track],
         "default": track == q.DEFAULT_TRACK, "ranked": len(ranked), "leaves": len(q.TRACKS[track]),

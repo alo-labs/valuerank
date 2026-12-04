@@ -10,7 +10,7 @@ import { compareRows, bestIndexes } from './compare.js';
 import { fmtUsd, fmtPct, fmtScore, gradeLabel, gradeDescription } from './format.js';
 
 const MAX_COMPARE = 4;
-const LEFT_ALIGNED = ['name', 'developer', 'coverage'];
+const LEFT_ALIGNED = ['name', 'developer', 'coverage', 'grade'];
 const DEFAULT_MODEL_BASE = '/models/';
 
 const dash = '—';
