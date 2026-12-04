@@ -2600,7 +2600,7 @@ def test_harness_cost_stress_removes_each_agents_effect_and_reranks(monkeypatch)
 def test_livebench_records_must_carry_the_release_weights():
     """O122: the coding-specific share reads LiveBench's release weights, so a record on other weights stops the build."""
 
-    good = {"modelId": "m", "leaf": q.LIVEBENCH, "weights": dict(q.LIVEBENCH_CATEGORY_WEIGHTS)}
+    good = {"modelId": "m", "leaf": q.LIVEBENCH, "weights": dict(q.LIVEBENCH_CATEGORY_WEIGHTS), "categories": {name: 80.0 for name in q.LIVEBENCH_CATEGORY_WEIGHTS}}
     sources = {q.LIVEBENCH: {"publisher": "LiveBench"}}
     assert ("m", q.LIVEBENCH) in v.track_records({"sweTracks": {"sources": sources, "records": [good]}})
     with pytest.raises(ValueError, match="differ from the release"):
