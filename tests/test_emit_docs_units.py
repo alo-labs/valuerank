@@ -737,3 +737,25 @@ def test_rank_text_shows_a_subset_rows_own_workload_rank():
 
     assert ed.rank_text(3) == 3 and ed.rank_text(None) == ed.DASH and ed.rank_text(None, {"rank": None}) == ed.DASH
     assert ed.rank_text(None, {"rankWithinWorkload": 1}) == "1 (own workload, O184)"
+
+
+def test_allowance_range_lines_name_exact_measurements_and_say_when_no_route_is_priced():
+    from valuerank import emit_docs as emitter
+
+    allowances = {"plans": [
+        {"plan": "P", "provider": "X", "planFeeUsd": 200, "measurements": [
+            {"measurer": "A", "evidenceClass": "controlled_account_measurement", "reportDate": "2030-01-05",
+             "weeklyEquivalentUsd": {"low": 1700, "high": 1700}, "impliedMonthlyMultiple": {"low": 34.0, "high": 34.0}}]},
+        {"plan": "Orphan", "provider": "Y", "planFeeUsd": 10, "measurements": [
+            {"measurer": "B", "evidenceClass": "single_seat_measurement", "reportDate": "2030-01-01",
+             "weeklyEquivalentUsd": {"low": 4, "high": 4}, "impliedMonthlyMultiple": {"low": 1.6, "high": 1.6}}]},
+    ]}
+    routes = {"routes": [
+        {"id": "m", "plan": "P", "planLabel": "P · exact", "valueMultiple": 34.5, "evidenceClass": "controlled_account_workload_projection"},
+        {"id": "t", "plan": "P", "planLabel": "P · transfer", "valueMultiple": 34.5, "evidenceClass": "user_assumption"},
+    ]}
+    lines = emitter.allowance_range_lines(allowances, routes).splitlines()
+    assert lines[0] == "- P: $1,700 per week (34× the $200 fee) from 1 measurer, 2030-01-05. ValueRank prices 2 routes on this plan; measured: P · exact at 34.5×."
+    assert lines[1] == "- Orphan: $4 per week (1.6× the $10 fee) from 1 measurer, 2030-01-01. No ValueRank route is priced on this plan."
+    only_transfer = {"routes": routes["routes"][1:]}
+    assert emitter.allowance_range_lines(allowances, only_transfer).splitlines()[0].endswith("ValueRank prices 1 route on this plan.")

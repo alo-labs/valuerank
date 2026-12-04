@@ -2,6 +2,7 @@
 {%- from "partials/badge.html" import badge, legend -%}
 {%- from "partials/footnotes.html" import fn_name, fn_item, fn_section -%}
 {%- from "partials/fmt.html" import num, usd, rank -%}
+{%- from "partials/positioning.html" import positioning, allowance_range, allowance_table, allowance_footnotes -%}
 {% block content %}
 {%- set routes_by_id = {} -%}
 {%- for r in page.plansJson.routes %}{% if routes_by_id.update({r.id: r}) %}{% endif %}{% endfor -%}
@@ -11,10 +12,12 @@
   <p class="lead">A flat monthly fee can be a much cheaper way to use a model than paying per token. ValueRank prices the same SDLC basket both ways: at API rates, and on a subscription by dividing that API cost by the plan's Value Multiple, so plan and API-only models can be ranked together.</p>
 </header>
 
+{{ positioning(page.positioning) }}
+
 <section class="block" id="worked-example" aria-labelledby="example-title">
   <h2 id="example-title" class="section-title">How the number is built</h2>
   <ol class="steps">
-    <li><strong>API cost of the basket.</strong> Artificial Analysis publishes what it cost to run each evaluation on the model at API rates. The SDLC basket adds up the Intelligence Index's software-development evaluations and, where the ranking admits it, the Coding Agent Index.</li>
+    <li><strong>API cost of the basket.</strong> Artificial Analysis publishes what it cost to run each evaluation on the model at API rates. The SDLC basket adds up the Intelligence Index's software-development evaluations and, where the ranking admits it, the Coding Agent Index. {{ page.basisNotes.failureRate }}</li>
     <li><strong>Divide by the Value Multiple.</strong> The Value Multiple is how many dollars of API-priced work one subscription dollar buys at full use of the plan. Each route says whether its multiple is a measured capacity, observed consumption or an owner-authorised transfer from another model.</li>
     <li><strong>The result is the plan cost of one basket run.</strong> It is scored on a log scale against frozen anchors, like the API cost.</li>
   </ol>
@@ -36,7 +39,7 @@
     </table>
   </div>
   <div class="callout callout-info">
-    <p><strong>What this does and does not claim.</strong> It prices one run of the basket on a plan at full utilisation, not what your own usage will cost. Each Value Multiple was measured on its own workload; {% if page.plansJson.identificationYield.exploratory %}none is yet identified on the basket, so the Plan ranking is exploratory{% else %}routes identified on the basket are marked{% endif %}. Assumptions are flagged on every route.</p>
+    <p><strong>What this does and does not claim.</strong> It prices one run of the basket on a plan at full utilisation, not what your own usage will cost. {{ page.basisNotes.unitClaim }} Each Value Multiple was measured on its own workload; {% if page.plansJson.identificationYield.exploratory %}none is yet identified on the basket, so the Plan ranking is exploratory{% else %}routes identified on the basket are marked{% endif %}. Assumptions are flagged on every route.</p>
   </div>
 </section>
 
@@ -81,6 +84,17 @@
   </details>
 </section>
 
+<section class="block" id="allowance-evidence" aria-labelledby="allowance-title">
+  <h2 id="allowance-title" class="section-title">Allowance measurements by measurer</h2>
+  <p class="muted">Where other parties have measured what a plan's allowance is worth at API list rates, their figures are shown here as dated ranges with an evidence class, footnoted like the routes. They are context for the routes ValueRank prices on the plan, never their numerator. Weekly equivalents and implied multiples are the research analyst's arithmetic.</p>
+  {%- for entry in page.plansJson.allowanceEvidence %}
+  <h3 class="subhead">{{ entry.plan }}</h3>
+  {{ allowance_range(entry, routes_by_id) }}
+  {{ allowance_table(entry, loop.index, fn.n) }}
+  {%- set fn.n = fn.n + (entry.measurements | length) %}
+  {%- endfor %}
+</section>
+
 <section class="block" id="candidates" aria-labelledby="candidates-title">
   <h2 id="candidates-title" class="section-title">Every candidate side by side</h2>
   {%- set y = page.plansJson.identificationYield %}
@@ -103,6 +117,7 @@
       </tbody>
     </table>
   </div>
+  <p class="note" id="upstream-note">{{ page.basisNotes.aaDependence }}</p>
 </section>
 
 <section class="block" aria-labelledby="legend-title">
@@ -110,7 +125,7 @@
   {{ legend() }}
 </section>
 
-{% call fn_section("Evidence for each route in the routes tables, numbered as in the tables.") %}
+{% call fn_section("Evidence for each route in the routes tables and each allowance measurement, numbered as in the tables.") %}
   {%- set fn = namespace(n=0) %}
   {%- for provider, routes in page.routesByProvider.items() %}
   <h3 class="subhead">{{ provider }}</h3>
@@ -120,6 +135,13 @@
     {% call fn_item("route-" ~ fn.n, r.planLabel) %}{{ badge(r.grade, hint=r.evidenceLabel) }} <span class="fn-text">{{ r.evidenceLabel }}</span>{% endcall %}
     {%- endfor %}
   </ol>
+  {%- endfor %}
+  {%- for entry in page.plansJson.allowanceEvidence %}
+  <h3 class="subhead">{{ entry.plan }} allowance measurements</h3>
+  <ol class="footnotes" start="{{ fn.n + 1 }}">
+    {{ allowance_footnotes(entry, loop.index) }}
+  </ol>
+  {%- set fn.n = fn.n + (entry.measurements | length) %}
   {%- endfor %}
 {% endcall %}
 {% endblock %}

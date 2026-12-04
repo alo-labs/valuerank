@@ -144,8 +144,14 @@
     "notQuantified": [
       "benchmark repeatability (published confidence intervals, run-to-run ranges): not quantified in v1 scenario shares"
     ],
-    "costVarianceShare": {"api": 0.8, "plan": 0.6},
-    "barLadder": ["quality 40.0", "quality 60.0"],
+    "costVarianceShare": {
+      "api": 0.8,
+      "plan": 0.6
+    },
+    "barLadder": [
+      "quality 40.0",
+      "quality 60.0"
+    ],
     "barLevel": "quality 50.0 (the displayed quality of Alpha <b>x</b> One at freeze)",
     "barPolicy": "lower median of non-provisional ranked configurations with a displayed quality"
   },
@@ -161,5 +167,32 @@
       "anchorRatio": 1000.0
     }
   },
-  "basketVersion": "SDLC basket v1"
+  "basketVersion": "SDLC basket v1",
+  "positioning": {
+    "claim": "Claim <b>x</b> sentence.",
+    "conflictOfInterest": "Conflict-of-interest sentence.",
+    "neighbours": [
+      {
+        "family": "Family A",
+        "sites": "Site A",
+        "difference": "does A"
+      },
+      {
+        "family": "Family B",
+        "sites": "Site B and Site C",
+        "difference": "do B"
+      }
+    ],
+    "contrast": "Contrast sentence about ValueRank.",
+    "differs": "How-differs paragraph naming Site A, Site B and Site C."
+  },
+  "basisNotes": {
+    "aaIndexVersion": "Example Index v0.1",
+    "observedAt": "2030-01-01",
+    "unitClaim": "Unit claim sentence.",
+    "failureRate": "Failure-rate sentence.",
+    "aaDependence": "Depends on Example Index v0.1 observed 2030-01-01.",
+    "maximumRule": "Maximum-rule sentence."
+  },
+  "licensing": "Licensing-status sentence."
 }

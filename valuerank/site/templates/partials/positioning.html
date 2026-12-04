@@ -1,0 +1,59 @@
+{#- Positioning block and independent allowance evidence, shared by the plans, model and methodology pages.
+    Tables carry no Evidence column (owner request 2026-10-21): each measurement's grade is footnoted through
+    fn_name / fn_item, numbered on from the page's route footnotes. -#}
+{%- from "partials/badge.html" import badge -%}
+{%- from "partials/fmt.html" import num, usd -%}
+{%- from "partials/footnotes.html" import fn_name, fn_item -%}
+{%- macro positioning(pos) -%}
+<section class="block" id="positioning" aria-labelledby="positioning-title">
+  <h2 id="positioning-title" class="section-title">What ValueRank claims</h2>
+  <p>{{ pos.claim }}</p>
+  <p class="note">{{ pos.conflictOfInterest }}</p>
+  <h3 class="subhead">How ValueRank differs</h3>
+  <ul class="plain-list">
+    {%- for n in pos.neighbours %}
+    <li><strong>{{ n.family }}.</strong> {{ n.sites }} {{ n.difference }}.</li>
+    {%- endfor %}
+  </ul>
+  <p>{{ pos.contrast }}</p>
+</section>
+{%- endmacro -%}
+{%- macro span(r, money=false) -%}
+{%- if money -%}{{ usd(r.low, 0) }}{% if r.low != r.high %} to {{ usd(r.high, 0) }}{% endif %}
+{%- else -%}{{ num(r.low, 1) }}&times;{% if r.low != r.high %} to {{ num(r.high, 1) }}&times;{% endif %}{%- endif -%}
+{%- endmacro -%}
+{#- The plan's measured range, then the routes ValueRank prices on that plan among routes_by_id (every route on the
+    plans page; the model's own routes on a model page), naming the measured ones. -#}
+{%- macro allowance_range(entry, routes_by_id) -%}
+{%- set on_plan = entry.routeIds | select("in", routes_by_id) | list -%}
+{%- set measured = entry.measuredRoutes | selectattr("id", "in", routes_by_id) | list -%}
+<p class="note" data-allowance-range="{{ entry.plan }}"><strong>{{ entry.plan }}</strong> ({{ entry.provider }}, {{ usd(entry.planFeeUsd, 0) }} fee): independent measurements put the allowance at {{ span(entry.range.weeklyUsd, true) }} per week, {{ span(entry.range.monthlyMultiple) }} the fee, from {{ entry.range.measurerCount }} measurer{{ "" if entry.range.measurerCount == 1 else "s" }} dated {{ entry.range.earliest }}{% if entry.range.earliest != entry.range.latest %} to {{ entry.range.latest }}{% endif %}.
+  {%- if on_plan %} ValueRank prices {{ on_plan | length }} route{{ "" if on_plan | length == 1 else "s" }} on this plan{% if measured %}; measured: {% for r in measured %}{{ r.planLabel }} at {{ num(r.valueMultiple, 2) }}&times;{{ ", " if not loop.last else "" }}{% endfor %}{% endif %}.{% else %} No ValueRank route is priced on this plan.{% endif %}</p>
+{%- endmacro -%}
+{#- One table per plan; footnote numbers continue from ``start`` and the ids are allow-<plan index>-<row>. -#}
+{%- macro allowance_table(entry, plan_index, start) -%}
+<div class="table-wrap" tabindex="0" role="region" aria-label="{{ entry.plan }} allowance measurements">
+  <table class="data-table">
+    <caption class="sr-only">Independent measurements of the {{ entry.plan }} allowance</caption>
+    <thead><tr><th scope="col" class="col-model">Measurer</th><th scope="col">Reported figure</th><th scope="col" class="col-num">Weekly equivalent (USD)</th><th scope="col" class="col-num">Implied monthly multiple</th><th scope="col">Window or date</th><th scope="col">Method and priced model</th></tr></thead>
+    <tbody>
+      {%- for m in entry.measurements %}
+      <tr>
+        <th scope="row" class="cell-model"><span class="model-id">{% call fn_name("allow-" ~ plan_index ~ "-" ~ loop.index, start + loop.index, m.measurer) %}{% if m.sourceUrl %}<a class="model-name" href="{{ m.sourceUrl }}" rel="noopener">{{ m.measurer }}</a>{% else %}<span class="model-name">{{ m.measurer }}</span>{% endif %}{% endcall %}<span class="model-dev">{{ m.planLabelAsReported }}</span></span></th>
+        <td>{{ m.reportedFigure }}{% if m.note %}<br><span class="muted small">{{ m.note }}</span>{% endif %}</td>
+        <td class="cell-num">{{ span(m.weeklyEquivalentUsd, true) }}</td>
+        <td class="cell-num">{{ span(m.impliedMonthlyMultiple) }}</td>
+        <td>{% if m.window %}{{ m.window.start }} to {{ m.window.end }}<br><span class="muted small">reported {{ m.reportDate }}</span>{% else %}{{ m.reportDate }}{% endif %}</td>
+        <td>{{ m.method }}<br><span class="muted small">Priced model: {{ m.pricedModel }}</span></td>
+      </tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+</div>
+{%- endmacro -%}
+{#- The footnote entries for one plan's measurements, in the same order and with the same ids as the table. -#}
+{%- macro allowance_footnotes(entry, plan_index) -%}
+{%- for m in entry.measurements %}
+{% call fn_item("allow-" ~ plan_index ~ "-" ~ loop.index, m.measurer) %}{{ badge(m.grade, hint=m.evidenceLabel) }} <span class="fn-text">{{ m.evidenceLabel }}{% if m.sourceGrade %}, research source grade {{ m.sourceGrade }}{% endif %}</span> <span class="muted small">{{ m.reportDate }}</span>{% if m.sourceUrl %} <a href="{{ m.sourceUrl }}" rel="noopener">Source</a>{% endif %}{% endcall %}
+{%- endfor %}
+{%- endmacro -%}

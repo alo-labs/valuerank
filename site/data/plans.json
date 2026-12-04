@@ -1,5 +1,9 @@
 {
   "asOf": "2026-12-03",
+  "upstream": {
+    "aaIndexVersion": "Artificial Analysis Intelligence Index v5.0",
+    "observedAt": "2026-12-03"
+  },
   "policy": {
     "announcedChanges": {
       "rule": "Provider announcements of changes that take effect after the release cutoff: recorded when seen, flag nothing until in force, then recorded as a typed change (O77, O99) at the release at which they take effect (reviewer 78).",
@@ -5336,5 +5340,320 @@
       "claude-opus-5-5",
       "gpt-6-1-sol"
     ]
-  }
+  },
+  "allowanceEvidence": [
+    {
+      "plan": "Claude Max 20x",
+      "provider": "Anthropic",
+      "planFeeUsd": 200,
+      "routeIds": [
+        "claude-max20x-opus55-semianalysis",
+        "claude-max20x-fable51-semianalysis",
+        "claude-max20x-claude-opus-5-common-opus55-assumption",
+        "claude-max20x-claude-fable-5-common-opus55-assumption",
+        "claude-max20x-claude-opus-4.8-common-opus55-assumption",
+        "claude-max20x-claude-sonnet-5-common-opus55-assumption",
+        "claude-max20x-claude-haiku-5-5-common-opus55-assumption",
+        "claude-max20x-claude-sonnet-5-5-common-opus55-assumption",
+        "claude-max20x-claude-haiku-5-5-max-common-opus55-assumption",
+        "claude-max20x-claude-haiku-5-5-high-common-opus55-assumption",
+        "claude-max20x-claude-haiku-5-5-medium-common-opus55-assumption",
+        "claude-max20x-claude-haiku-5-5-low-common-opus55-assumption",
+        "claude-max20x-claude-sonnet-5-5-xhigh-common-opus55-assumption",
+        "claude-max20x-claude-sonnet-5-5-high-common-opus55-assumption",
+        "claude-max20x-claude-sonnet-5-5-medium-common-opus55-assumption",
+        "claude-max20x-claude-sonnet-5-5-low-common-opus55-assumption",
+        "claude-max20x-claude-opus-5-5-high-common-opus55-assumption",
+        "claude-max20x-claude-opus-5-5-xhigh-common-opus55-assumption",
+        "claude-max20x-claude-opus-5-5-medium-common-opus55-assumption",
+        "claude-max20x-claude-fable-5-2-common-opus55-assumption",
+        "claude-max20x-claude-fable-5-2-high-common-opus55-assumption",
+        "claude-max20x-claude-fable-5-2-xhigh-common-opus55-assumption",
+        "claude-max20x-opus55-user-reports"
+      ],
+      "measuredRoutes": [
+        {
+          "id": "claude-max20x-opus55-semianalysis",
+          "planLabel": "Claude Max $200 · Opus 5.5",
+          "valueMultiple": 58.63
+        },
+        {
+          "id": "claude-max20x-fable51-semianalysis",
+          "planLabel": "Claude Max $200 · Fable 5.1",
+          "valueMultiple": 12.425
+        }
+      ],
+      "range": {
+        "weeklyUsd": {
+          "low": 1751,
+          "high": 2930
+        },
+        "monthlyMultiple": {
+          "low": 35.0,
+          "high": 58.6
+        },
+        "measurerCount": 4,
+        "earliest": "2026-03-26",
+        "latest": "2026-10-12"
+      },
+      "measurements": [
+        {
+          "measurer": "Wokey",
+          "evidenceClass": "controlled_account_measurement",
+          "evidenceLabel": "Controlled account measurement",
+          "grade": "measured",
+          "sourceGrade": "C2",
+          "reportedFigure": "about $1,751 per week",
+          "planLabelAsReported": "Claude Max 20x",
+          "method": "Median of account medians across at least five subscription accounts behind the measurer's gateway, priced at official API rates; remeasured weekly",
+          "pricedModel": "not stated",
+          "window": {
+            "start": "2026-10-05",
+            "end": "2026-10-12"
+          },
+          "reportDate": "2026-10-12",
+          "weeklyEquivalentUsd": {
+            "low": 1751,
+            "high": 1751
+          },
+          "impliedMonthlyMultiple": {
+            "low": 35.0,
+            "high": 35.0
+          },
+          "sourceUrl": "https://wokey.ai/claude-usage-limits",
+          "note": null
+        },
+        {
+          "measurer": "Hacker News post (aray07)",
+          "evidenceClass": "single_seat_measurement",
+          "evidenceLabel": "Single-seat measurement",
+          "grade": "estimate",
+          "sourceGrade": "C3",
+          "reportedFigure": "about $1,949 per week",
+          "planLabelAsReported": "Claude Max 20x",
+          "method": "Header-capturing proxy over 11 sessions; quota described as price-weighted; the author's own tool",
+          "pricedModel": "not stated",
+          "window": null,
+          "reportDate": "2026-03-26",
+          "weeklyEquivalentUsd": {
+            "low": 1949,
+            "high": 1949
+          },
+          "impliedMonthlyMultiple": {
+            "low": 39.0,
+            "high": 39.0
+          },
+          "sourceUrl": "https://news.ycombinator.com/item?id=47536655",
+          "note": "Six months older than the other measurements; limits move without notice."
+        },
+        {
+          "measurer": "RemakeBench",
+          "evidenceClass": "controlled_account_measurement",
+          "evidenceLabel": "Controlled account measurement",
+          "grade": "measured",
+          "sourceGrade": "B2",
+          "reportedFigure": "about $2,155 per week",
+          "planLabelAsReported": "Claude Max 20x (the account's plan string reads Pro)",
+          "method": "One account running Opus 5.5 in Claude Code for one week; logged API-equivalent spend divided by the app-reported 58% of the weekly quota",
+          "pricedModel": "Opus 5.5",
+          "window": {
+            "start": "2026-09-24",
+            "end": "2026-10-01"
+          },
+          "reportDate": "2026-09-25",
+          "weeklyEquivalentUsd": {
+            "low": 2136,
+            "high": 2174
+          },
+          "impliedMonthlyMultiple": {
+            "low": 43.1,
+            "high": 43.1
+          },
+          "sourceUrl": "https://remakebench.com/capacity/plans/claude-max-20x",
+          "note": "The $2,136 to $2,174 range reflects rounding of the displayed 58%, not repeated measurements."
+        },
+        {
+          "measurer": "SemiAnalysis",
+          "evidenceClass": "controlled_account_measurement",
+          "evidenceLabel": "Controlled account measurement",
+          "grade": "measured",
+          "sourceGrade": "B2",
+          "reportedFigure": "about $11,726 per month of Opus 5.5, 58.6 times the fee",
+          "planLabelAsReported": "Claude Max 20x",
+          "method": "Controlled token-type meter measurement on subscription accounts, priced at API rates, with an agentic workload projection",
+          "pricedModel": "Opus 5.5",
+          "window": null,
+          "reportDate": "2026-10-06",
+          "weeklyEquivalentUsd": {
+            "low": 2710,
+            "high": 2930
+          },
+          "impliedMonthlyMultiple": {
+            "low": 58.6,
+            "high": 58.6
+          },
+          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+          "note": "The primary article is partly paywalled. This is the measurement ValueRank's Claude routes use."
+        }
+      ]
+    },
+    {
+      "plan": "ChatGPT Pro 200",
+      "provider": "OpenAI",
+      "planFeeUsd": 200,
+      "routeIds": [
+        "chatgpt-pro200-gpt61sol-semianalysis",
+        "chatgpt-pro200-gpt6astra-semianalysis",
+        "chatgpt-pro200-gpt-5.6-sol-common-gpt-assumption",
+        "chatgpt-pro200-gpt-5.6-luna-common-gpt-assumption",
+        "chatgpt-pro200-gpt-5.5-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6-sol-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6-luna-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.1-sol-xhigh-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.1-sol-high-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.1-sol-medium-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.1-sol-low-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6-luna-low-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6-luna-medium-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6-luna-high-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.1-terra-low-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.1-terra-medium-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.1-terra-high-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.1-terra-xhigh-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.1-terra-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6-luna-xhigh-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6-astra-high-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6-astra-xhigh-common-gpt-assumption",
+        "chatgpt-pro200-gpt-5.6-luna-low-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.2-sol-low-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.2-sol-medium-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.2-sol-high-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.2-sol-xhigh-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.2-sol-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.2-astra-medium-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.2-astra-high-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.2-astra-xhigh-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.2-astra-common-gpt-assumption"
+      ],
+      "measuredRoutes": [
+        {
+          "id": "chatgpt-pro200-gpt61sol-semianalysis",
+          "planLabel": "ChatGPT Pro 200 $200 · GPT-6.1 Sol",
+          "valueMultiple": 10.42
+        },
+        {
+          "id": "chatgpt-pro200-gpt6astra-semianalysis",
+          "planLabel": "ChatGPT Pro 200 $200 · GPT-6 Astra",
+          "valueMultiple": 14.485
+        }
+      ],
+      "range": {
+        "weeklyUsd": {
+          "low": 480,
+          "high": 2200
+        },
+        "monthlyMultiple": {
+          "low": 10.42,
+          "high": 44.0
+        },
+        "measurerCount": 4,
+        "earliest": "2026-07-18",
+        "latest": "2026-10-06"
+      },
+      "measurements": [
+        {
+          "measurer": "Hacker News comment (Tiberium)",
+          "evidenceClass": "single_seat_measurement",
+          "evidenceLabel": "Single-seat measurement",
+          "grade": "estimate",
+          "sourceGrade": "D4",
+          "reportedFigure": "about $2,200 per week on GPT-5.6 Sol; method not given",
+          "planLabelAsReported": "Pro 20x $200",
+          "method": "Not given",
+          "pricedModel": "GPT-5.6 Sol",
+          "window": null,
+          "reportDate": "2026-07-18",
+          "weeklyEquivalentUsd": {
+            "low": 2200,
+            "high": 2200
+          },
+          "impliedMonthlyMultiple": {
+            "low": 44.0,
+            "high": 44.0
+          },
+          "sourceUrl": "https://news.ycombinator.com/item?id=48963639",
+          "note": "Predates the September 29 allocation change; the plan was then labelled 20x."
+        },
+        {
+          "measurer": "RemakeBench",
+          "evidenceClass": "controlled_account_measurement",
+          "evidenceLabel": "Controlled account measurement",
+          "grade": "measured",
+          "sourceGrade": "B2",
+          "reportedFigure": "about $1,532 per week",
+          "planLabelAsReported": "OpenAI Pro 20x",
+          "method": "Capacity Index weekly allowance table; monthly values are the weekly figure times four",
+          "pricedModel": "not stated",
+          "window": null,
+          "reportDate": "2026-09-25",
+          "weeklyEquivalentUsd": {
+            "low": 1532,
+            "high": 1532
+          },
+          "impliedMonthlyMultiple": {
+            "low": 30.6,
+            "high": 30.6
+          },
+          "sourceUrl": "https://remakebench.com/capacity",
+          "note": "Measured under the 20x label before the September 29 allocation change."
+        },
+        {
+          "measurer": "Inventive HQ",
+          "evidenceClass": "single_seat_measurement",
+          "evidenceLabel": "Single-seat measurement",
+          "grade": "estimate",
+          "sourceGrade": "C3",
+          "reportedFigure": "about $650 per week ($6.41 to $6.70 per 1% of the weekly meter); a grandfathered $200 plan about $1,300 per week until October 29",
+          "planLabelAsReported": "Pro $200 (new 10x tier)",
+          "method": "Session logs and usage-bar percentages on the author's own account; the author sells a usage-tracking tool",
+          "pricedModel": "not stated",
+          "window": null,
+          "reportDate": "2026-10-04",
+          "weeklyEquivalentUsd": {
+            "low": 641,
+            "high": 670
+          },
+          "impliedMonthlyMultiple": {
+            "low": 12.8,
+            "high": 13.4
+          },
+          "sourceUrl": "https://inventivehq.com/blog/codex-subscription-usage-measured",
+          "note": "The grandfathered allocation is excluded from the range."
+        },
+        {
+          "measurer": "SemiAnalysis",
+          "evidenceClass": "controlled_account_measurement",
+          "evidenceLabel": "Controlled account measurement",
+          "grade": "measured",
+          "sourceGrade": "B2",
+          "reportedFigure": "about $2,084 per month of GPT-6.1 Sol, 10.4 times the fee",
+          "planLabelAsReported": "ChatGPT Pro 200",
+          "method": "Controlled token-type meter measurement on subscription accounts, priced at API rates, with an agentic workload projection",
+          "pricedModel": "GPT-6.1 Sol",
+          "window": null,
+          "reportDate": "2026-10-06",
+          "weeklyEquivalentUsd": {
+            "low": 480,
+            "high": 520
+          },
+          "impliedMonthlyMultiple": {
+            "low": 10.42,
+            "high": 10.42
+          },
+          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+          "note": "Current post-September 29 allocation. This is the measurement ValueRank's GPT-6.1 Sol route on this plan uses."
+        }
+      ]
+    }
+  ]
 }
