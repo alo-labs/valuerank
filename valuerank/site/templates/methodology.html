@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {%- from "partials/badge.html" import legend -%}
 {%- from "partials/fmt.html" import num, usd -%}
+{%- from "partials/positioning.html" import positioning -%}
 {% block content %}
 {%- set w = page.workedExample -%}
 <header class="page-head">
@@ -11,16 +12,21 @@
 
 <nav class="toc" aria-label="On this page">
   <ul>
+    <li><a href="#positioning">What ValueRank claims</a></li>
     <li><a href="#cost">Cost: the SDLC basket</a></li>
+    <li><a href="#plan-basis">Plan basis</a></li>
     <li><a href="#weights">Quality leaves and weights</a></li>
     <li><a href="#uncertainty">What the uncertainty outputs cover</a></li>
     <li><a href="#model-inclusion">Model inclusion</a></li>
     <li><a href="#worked-example">Worked example</a></li>
     <li><a href="#evidence-grades">Evidence grades</a></li>
     <li><a href="#limitations">Limitations</a></li>
+    <li><a href="#licensing">Licensing</a></li>
     <li><a href="#faq">Questions</a></li>
   </ul>
 </nav>
+
+{{ positioning(page.positioning) }}
 
 {%- set m = page.method -%}
 <section class="block" id="cost" aria-labelledby="cost-title">
@@ -28,6 +34,14 @@
   <p>The cost figure is the <strong>{{ m.costLabel }}</strong>: Artificial Analysis' published cost of running {{ m.basket.admitted | map(attribute="label") | join(", ") }} once at API rates ({{ m.basket.version }}).{% if m.basket.pending %} Pending capture: {{ m.basket.pending | map(attribute="label") | join(", ") }}.{% endif %} A configuration missing a component is scored on its own subset of the basket, flagged, and never compared as if it had run the whole basket.</p>
   <p>The cost score is 100 &times; (ln c<sub>H</sub> &minus; ln c) / (ln c<sub>H</sub> &minus; ln c<sub>L</sub>), clipped to 0&ndash;100, against anchors frozen with anchor version <span class="mono">{{ m.anchorVersion }}</span>: API anchors {{ usd(m.anchors.api.low, 2) }} to {{ usd(m.anchors.api.high, 2) }} per basket run. At these anchors, doubling the cost costs {{ num(m.exchangeRate.api.valuePointsPerCostDoubling, 2) }} value points, which {{ num(m.exchangeRate.api.qualityPointsPerCostDoubling, 2) }} quality points offset.</p>
   <p>On the Plan basis the basket's API cost is divided by the selected subscription route's Value Multiple at full utilisation; a configuration without an eligible route has no Plan cost and is not ranked on the Plan basis (owner decision O224).{% if m.planExploratory %} No Value Multiple is yet identified on the basket itself, so the Plan ranking is labelled exploratory.{% endif %}</p>
+</section>
+
+<section class="block" id="plan-basis" aria-labelledby="plan-basis-title">
+  <h2 id="plan-basis-title" class="section-title">Plan basis: what the unit claims</h2>
+  <p>{{ page.basisNotes.unitClaim }}</p>
+  <p>{{ page.basisNotes.failureRate }}</p>
+  <p>{{ page.basisNotes.aaDependence }}</p>
+  <p>{{ page.basisNotes.maximumRule }} The measurements are listed by measurer on the <a href="/plans/#allowance-evidence">plans page</a>.</p>
 </section>
 
 <section class="block" id="weights" aria-labelledby="weights-title">
@@ -111,6 +125,11 @@
   <ul class="plain-list">
     {%- for l in page.limitations %}<li>{{ l }}</li>{% endfor %}
   </ul>
+</section>
+
+<section class="block" id="licensing" aria-labelledby="licensing-title">
+  <h2 id="licensing-title" class="section-title">Upstream data licensing</h2>
+  <p>{{ page.licensing }}</p>
 </section>
 
 <section class="block" id="faq" aria-labelledby="faq-title">

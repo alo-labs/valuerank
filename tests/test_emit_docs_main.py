@@ -12,6 +12,7 @@ import pytest
 from test_emit_docs_support import committed, edit_json, emit
 from valuerank import emit_docs
 from valuerank import paths
+from valuerank import positioning
 
 
 @pytest.fixture
@@ -539,3 +540,42 @@ def test_a_basis_without_blockers_names_none(repo_copy, pinned_clock):
     api_sentence = next(line for line in readme.splitlines() if line.startswith("- API basis, main workload"))
     assert "Competing without a label" not in api_sentence
     assert "**API basis, main workload: frontier.** Not evaluable:" in (repo_copy / "scores.md").read_text()
+
+
+# --- landscape handoff (research/2026-10-17): positioning, plan-basis caveats, allowance evidence by measurer ---
+
+
+def test_readme_and_methodology_state_the_narrow_claim_with_its_conflict_of_interest(emitted):
+    readme = (emitted / "README.md").read_text()
+    methodology = (emitted / "methodology.md").read_text()
+    for text in (readme, methodology):
+        assert positioning.CLAIM in text and positioning.CONFLICT_OF_INTEREST in text
+        assert "**How ValueRank differs.**" in text
+        for neighbour in positioning.NEIGHBOURS:
+            assert neighbour["sites"] in text
+    assert "## What ValueRank claims" in readme
+    assert readme.index("## What ValueRank claims") < readme.index("## Current result")
+    objective = methodology.split("## Objective and claim scope", 1)[1].split("\n## ", 1)[0]
+    assert positioning.CLAIM in objective
+    assert "## Upstream data licensing" in methodology and positioning.LICENSING_STATUS in methodology
+
+
+def test_plan_basis_caveats_and_allowance_ranges_are_published(emitted):
+    readme = (emitted / "README.md").read_text()
+    methodology = (emitted / "methodology.md").read_text()
+    scores = json.loads(committed("data/scores.json"))
+    note = positioning.aa_dependence_note(scores["frontierSelection"]["indexVersion"], scores["observedAt"][:10])
+    assert "v5.0.2" in note and "Coding Agent Index" not in note and "2026-12-03" in note
+    for text in (readme, methodology):
+        assert positioning.PLAN_UNIT_CLAIM in text and positioning.FAILURE_RATE_CAVEAT in text and note in text
+    assert positioning.MAXIMUM_RULE in methodology
+    measurements = json.loads(committed("data/plan_allowance_measurements.json"))["plans"]
+    assert "### Allowance measurements by measurer" in readme
+    rows = table_rows(readme, "| Plan | Measurer |")
+    assert len(rows) == sum(len(plan["measurements"]) for plan in measurements)
+    assert rows[0].startswith("| Claude Max 20x | Wokey | Controlled account measurement (research source grade C2) | about $1,751 per week | $1,751 | 35.0× | 2026-10-05 to 2026-10-12 |")
+    assert "- Claude Max 20x: $1,751 to $2,930 per week (35.0× to 58.6× the $200 fee) across 3 measurers, 2026-09-25 to 2026-10-12; 1 further figure is listed but not in the range (past ValueRank's 90-day evidence expiry and 30-day grace). All four were measured before Anthropic's 2026-10-30 change to Max 20x." in readme
+    assert "measured on the exact model: Claude Max $200 · Opus 5.5 at 58.63×" in readme
+    assert readme.index("### Allowance measurements by measurer") > readme.index("- **fault window**")
+    assert "- ChatGPT Pro 200: $480 to $670 per week (10.4× to 13.4× the $200 fee) across 2 measurers, 2026-10-04 to 2026-10-06; 2 further figures are listed but not in the range (measured before the September 29 allocation change)" in readme
+    assert readme.count("No ranked Plan row is priced on this plan") == 2
