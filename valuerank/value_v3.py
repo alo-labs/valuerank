@@ -47,7 +47,7 @@ from valuerank.clock import utcnow
 from valuerank.paths import DATA, ROOT
 from valuerank.plan_costs import COST_WEIGHT_PCT
 
-METHODOLOGY_VERSION = "3.7.0"
+METHODOLOGY_VERSION = "3.8.0"
 BASKET_VERSION = "SDLC basket v1"
 BETA = COST_WEIGHT_PCT / 100.0
 BASES = ("api", "plan")
@@ -88,7 +88,6 @@ LIVEBENCH_CATEGORY_TASKS = {"long_agentic": 18, "reasoning": 4, "coding": 29, "b
 SAMPLING_ASSUMPTIONS = (
     "tasks are independent and each leaf's score is a mean over its published task count (a binomial leaf drawn from its Jeffreys posterior Beta(k + 1/2, n - k + 1/2), O142; plug-in SDs with the proportion (k + 1/2) / (n + 1), I28); attempts averaged within a task and tasks shared across models are ignored, so the noise is approximate",
     f"AA-Omniscience: each of {SAMPLING_TASKS['omniscience']:,} questions scores +1, 0 or -1, with the shares from AA's accuracy and hallucination rate",
-    "Vals Vibe Code Bench: Vals' published standard error per record, read as the leaf's SD",
     "AI Coding Daily: judged points over its seven graded projects read as a binomial share of 80 points (an assumption; the board publishes no error)",
 )
 MEASUREMENT_STREAM = "S1M"  # E162/E165: S1 plus conventional range sensitivity inside published 95% intervals (Terminal-Bench today)
@@ -627,7 +626,8 @@ def source_clocks(documents: dict) -> list[dict]:
     tracks = documents.get("sweTracks") or {}
     clocks = [{"source": f"{source['publisher']}: {source['benchmark']}", "artifact": "data/swe_tracks.json",
                "capturedAt": source.get("capturedAt") or tracks.get("capturedAt"), "sourceUpdated": source.get("updated")}
-              for source in (tracks.get("sources") or {}).values()]
+              # O225: a board whose every leaf has left the rankings (Vals: O221, O225) is evidence, not a quality source.
+              for key, source in (tracks.get("sources") or {}).items() if key in q.ALL_LEAVES]
     scoreboard = documents.get("bugHuntScoreboard") or {}
     if scoreboard:
         clocks.append({"source": "Bug Hunt Bench scoreboard", "artifact": "data/bug_hunt_scoreboard.json", "capturedAt": scoreboard.get("capturedAt"),
@@ -1654,7 +1654,7 @@ def bar_levels(assembled: dict) -> tuple[list[str], list[dict]]:
 # E160: the registered rule that selects each workload's anchor references (separate from workload admission).
 ANCHOR_POLICY = {
     "policyId": "complete-evidence-panel",
-    "version": 10,  # a10: re-frozen for O223 (the 2026-12-03 re-capture: the cohort moves to the new cutoff and O145 drops the 14 retained configurations, so every ranked population changes); a9: re-frozen for O224 (no API-cost fallback: a configuration without an eligible Plan route has no Plan row; the Plan rule text changes, its reference population does not); a8: re-frozen for O222 (GPT-6.2 Sol and Astra gain their O45 ChatGPT routes, so their Plan rows leave the API-cost fallback); a7: re-frozen for O221 (Code Migration leaves the max-effort ranking, whose ranked population grows); a6: re-frozen for O220 (GDPval-AA and AA-LCR leave every ranking, so the ranked populations grow); a5: re-frozen for O219 (the Plan anchors over one row per configuration, on its most favorable plan); a4: O170's 0-100 Bug Hunt scale
+    "version": 11,  # a11: re-frozen for O225 (Vibe Code Bench leaves the max-effort ranking, whose leaf weights and ranked population change); a10: re-frozen for O223 (the 2026-12-03 re-capture: the cohort moves to the new cutoff and O145 drops the 14 retained configurations, so every ranked population changes); a9: re-frozen for O224 (no API-cost fallback: a configuration without an eligible Plan route has no Plan row; the Plan rule text changes, its reference population does not); a8: re-frozen for O222 (GPT-6.2 Sol and Astra gain their O45 ChatGPT routes, so their Plan rows leave the API-cost fallback); a7: re-frozen for O221 (Code Migration leaves the max-effort ranking, whose ranked population grows); a6: re-frozen for O220 (GDPval-AA and AA-LCR leave every ranking, so the ranked populations grow); a5: re-frozen for O219 (the Plan anchors over one row per configuration, on its most favorable plan); a4: O170's 0-100 Bug Hunt scale
     "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
     "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions are scored on these anchors and flagged, and are outside the Plan clip gate; a configuration without an eligible route has no Plan row (O224)",
     "minimumReferences": 2,

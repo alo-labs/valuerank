@@ -29,15 +29,14 @@ def evidence(track: str) -> dict:
 
 def test_track_records_attach_their_source_and_score_only_in_their_ranking():
     max_effort, aicd = evidence("max"), evidence("aicd")
-    assert set(max_effort["observations"]) == {"vibeCode"} and set(aicd["observations"]) == {"aiCodingDaily"}
-    vibe = max_effort["provenance"]["vibeCode"]
-    assert max_effort["observations"]["vibeCode"].z == 90.0 and vibe["stderr"] == 1.5 and vibe["source"] == "Vals AI: Vibe Code Bench v1.1"
-    assert vibe["evidence"] == {"artifact": "data/swe_tracks.json", "locator": "records[modelId=a, leaf=vibeCode].value", "publishedValue": 90.0}
+    # O225: Vibe Code Bench is no leaf of any ranking, so its record scores nowhere.
+    assert set(max_effort["observations"]) == set() and set(aicd["observations"]) == {"aiCodingDaily"}
     assert aicd["observations"]["aiCodingDaily"].z == pytest.approx(75.0) and aicd["provenance"]["aiCodingDaily"]["match"] == "owner (O54)"
     assert v.track_records({}) == {}
 
 
 def test_a_published_standard_error_is_the_leaf_noise():
+    # E256: a leaf whose source publishes a standard error takes it as its SD (Vibe Code Bench until O225; none today).
     assert v.sampling_sd("vibeCode", q.Observation(90.0), {"stderr": 1.5}) == 1.5
     # E264, O67: LiveBench 2.0 Overall is the release's weighted mean of seven categories (unit weights here), each a binomial share of its published task count.
     categories = {name: 50.0 for name in v.LIVEBENCH_CATEGORY_TASKS}
@@ -59,15 +58,14 @@ def test_each_ranking_keeps_its_own_files_and_summary():
 
 
 def test_a_publisher_of_one_leaf_is_its_own_source_branch():
-    """E258: since O221 dropped Code Migration, Vals AI publishes one leaf in the max-effort ranking, so like Bug Hunt and
-    LiveBench 2.0 Overall (O61) it is a single-leaf source whose leave-one-out branch carries both labels; Artificial
-    Analysis keeps its multi-leaf source branch."""
+    """E258: Bug Hunt and LiveBench 2.0 Overall (O61) are single-leaf sources whose leave-one-out branch carries both labels
+    (Vals AI was one from O221 until O225 dropped its last leaf); Artificial Analysis keeps its multi-leaf source branch."""
 
     branches = {branch["id"]: branch for branch in v.deletion_branches()}
     assert "leave-source-out:Vals AI" not in branches and "leave-source-out:LiveBench" not in branches
     assert branches["leave-source-out:Artificial Analysis"]["labels"] == ["leave-one-source-out"]
     assert branches["leave-out:livebench2Overall"]["labels"] == ["leave-one-benchmark-out", "leave-one-source-out"]
-    assert branches["leave-out:vibeCode"]["labels"] == ["leave-one-benchmark-out", "leave-one-source-out"]
+    assert "leave-out:vibeCode" not in branches
     assert branches["leave-out:bugHunt"]["labels"] == ["leave-one-benchmark-out", "leave-one-source-out"]
     with q.active_track("aicd"):
         assert set(v.source_leaves()) == {"Artificial Analysis"}

@@ -8,13 +8,13 @@
   "summary": {
     "rank": {
       "api": 3,
-      "plan": 5
+      "plan": 6
     },
     "overall": {
-      "api": 62.4390827180879,
-      "plan": 52.830997038218285
+      "api": 62.03113473885268,
+      "plan": 52.42304905898306
     },
-    "quality": 68.9893054134898,
+    "quality": 68.4453747745095,
     "qualityRank": 1,
     "coverage": {
       "pct": 100.0,
@@ -33,7 +33,7 @@
       "key": "frontierCode",
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
-      "weightPct": 12.5,
+      "weightPct": 13.7755,
       "value": 0.453801767676768,
       "decimals": 3,
       "unit": "AA score (0-1)",
@@ -51,7 +51,7 @@
       "key": "livebench2Overall",
       "label": "LiveBench 2.0 Overall",
       "category": "Software engineering",
-      "weightPct": 12.5,
+      "weightPct": 13.7755,
       "value": 84.87,
       "decimals": 1,
       "unit": "LiveBench's weighted Overall of seven category scores (0-100)",
@@ -62,6 +62,24 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": "gpt-6.2-astra / LiveBench's own, one run per model at its top effort",
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "terminalBench",
+      "label": "Terminal-Bench 4.1 (AA run)",
+      "category": "Software engineering",
+      "weightPct": 10.102,
+      "value": 64.6464646464647,
+      "decimals": 1,
+      "unit": "% resolved",
+      "normalized": 64.6464646464647,
+      "source": {
+        "name": "Artificial Analysis Terminal-Bench 4.1 run (mini-SWE-agent)",
+        "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
+      },
+      "observedAt": "2026-12-03",
+      "evaluatedVariant": "mini-SWE-agent",
       "note": null,
       "grade": "measured"
     },
@@ -80,24 +98,6 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": null,
-      "note": null,
-      "grade": "measured"
-    },
-    {
-      "key": "terminalBench",
-      "label": "Terminal-Bench 4.1 (AA run)",
-      "category": "Software engineering",
-      "weightPct": 9.1667,
-      "value": 64.6464646464647,
-      "decimals": 1,
-      "unit": "% resolved",
-      "normalized": 64.6464646464647,
-      "source": {
-        "name": "Artificial Analysis Terminal-Bench 4.1 run (mini-SWE-agent)",
-        "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
-      },
-      "observedAt": "2026-12-03",
-      "evaluatedVariant": "mini-SWE-agent",
       "note": null,
       "grade": "measured"
     },
@@ -123,7 +123,7 @@
       "key": "bugHunt",
       "label": "Bug Hunt Bench",
       "category": "Software engineering",
-      "weightPct": 6.6667,
+      "weightPct": 7.3469,
       "value": 122.7,
       "decimals": 1,
       "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
@@ -152,24 +152,6 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": null,
-      "note": null,
-      "grade": "measured"
-    },
-    {
-      "key": "vibeCode",
-      "label": "Vibe Code Bench v1.1 (Vals)",
-      "category": "Software engineering",
-      "weightPct": 4.1667,
-      "value": 78.567,
-      "decimals": 1,
-      "unit": "% of test workflows passed",
-      "normalized": 78.567,
-      "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
-        "url": "https://www.vals.ai/benchmarks/vibe-code"
-      },
-      "observedAt": "2026-12-03",
-      "evaluatedVariant": "openai/gpt-6.2-astra / OpenHands, the same for every model",
       "note": null,
       "grade": "measured"
     },
@@ -361,8 +343,8 @@
       "planIntervalEligible": false,
       "usdPerRun": 436.6308135424042,
       "selected": true,
-      "planRank": 5,
-      "planValue": 52.830997038218285
+      "planRank": 6,
+      "planValue": 52.42304905898306
     },
     {
       "id": "chatgpt-pro100-gpt-6.2-astra-common-gpt-assumption",
@@ -488,20 +470,20 @@
       {
         "stratum": "S1T",
         "kernel": "primary",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
         "top1": 0.0,
-        "top3": 0.9734,
-        "frontier": 0.9799
+        "top3": 0.9681,
+        "frontier": 0.9759
       },
       {
         "stratum": "S1T",
         "kernel": "recentred",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.0,
-        "top3": 0.9708,
-        "frontier": 0.9781
+        "top1": 0.0004,
+        "top3": 0.9695,
+        "frontier": 0.977
       }
     ],
     "plan": [
@@ -553,7 +535,7 @@
       {
         "stratum": "S1T",
         "kernel": "primary",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)",
         "top1": null,
         "top3": null,
@@ -562,7 +544,7 @@
       {
         "stratum": "S1T",
         "kernel": "recentred",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), Vals' published standard errors and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)",
         "top1": null,
         "top3": null,
@@ -607,7 +589,15 @@
       "date": "2026-12-03",
       "rank": {
         "api": 3,
-        "plan": 5
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.8.0",
+      "date": "2026-12-04",
+      "rank": {
+        "api": 3,
+        "plan": 6
       }
     }
   ],
@@ -628,11 +618,11 @@
       "rankingEligible": true,
       "rank": {
         "api": 3,
-        "plan": 5
+        "plan": 6
       },
       "overall": {
-        "api": 62.4390827180879,
-        "plan": 52.830997038218285
+        "api": 62.03113473885268,
+        "plan": 52.42304905898306
       }
     },
     {

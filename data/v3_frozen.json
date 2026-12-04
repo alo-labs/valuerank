@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "methodologyVersion": "3.7.0",
-  "anchorVersion": "v3-2026-12-03-a10",
+  "methodologyVersion": "3.8.0",
+  "anchorVersion": "v3-2026-12-03-a11",
   "frozenAt": "2026-12-03",
   "basketVersion": "SDLC basket v1",
   "mainWorkload": "2774ca1a24867d8c",
@@ -69,29 +69,29 @@
   "barReferences": [
     {
       "id": "bar:median-quality",
-      "level": 64.60474148432122,
-      "levelConfiguration": "gpt-6.2-sol",
-      "levelSd": 1.5309641037429096,
+      "level": 64.03643730826738,
+      "levelConfiguration": "claude-fable-5-2-xhigh",
+      "levelSd": 1.5604134517555701,
       "rule": "lower-median displayed quality of the non-provisional cohort configurations at freeze (E192; headline bar)"
     },
     {
       "id": "bar:lower-quartile-quality",
-      "level": 62.414596644986666,
+      "level": 61.733307073416725,
       "levelConfiguration": "gpt-6.1-sol",
-      "levelSd": 1.537037482472308,
+      "levelSd": 1.6636549803197773,
       "rule": "lower-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
     },
     {
       "id": "bar:upper-quartile-quality",
-      "level": 64.90578174927332,
+      "level": 64.16462230985607,
       "levelConfiguration": "gemini-4-carbon",
-      "levelSd": 1.4481757485104572,
+      "levelSd": 1.5643457838478887,
       "rule": "upper-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
     }
   ],
   "anchorPolicy": {
     "policyId": "complete-evidence-panel",
-    "version": 10,
+    "version": 11,
     "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
     "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions are scored on these anchors and flagged, and are outside the Plan clip gate; a configuration without an eligible route has no Plan row (O224)",
     "minimumReferences": 2,
@@ -113,6 +113,7 @@
     "lifetime": "fixed for the anchor version; replaced only by a versioned re-freeze that publishes old- and new-bar results on the common evaluable panel",
     "selectionCutoff": "2026-12-03",
     "population": [
+      "claude-fable-5-2-xhigh",
       "claude-opus-5-5",
       "gemini-4-carbon",
       "gemini-4-neon",
@@ -123,17 +124,17 @@
     "bars": [
       {
         "id": "bar:median-quality",
-        "level": 64.60474148432122,
-        "levelConfiguration": "gpt-6.2-sol"
+        "level": 64.03643730826738,
+        "levelConfiguration": "claude-fable-5-2-xhigh"
       },
       {
         "id": "bar:lower-quartile-quality",
-        "level": 62.414596644986666,
+        "level": 61.733307073416725,
         "levelConfiguration": "gpt-6.1-sol"
       },
       {
         "id": "bar:upper-quartile-quality",
-        "level": 64.90578174927332,
+        "level": 64.16462230985607,
         "levelConfiguration": "gemini-4-carbon"
       }
     ]

@@ -1131,7 +1131,7 @@ def test_plan_anchors_freeze_over_measured_plan_rows_only():
     assert v.plan_measured({"plan": {"notRanked": None, "grade": "controlled"}}) and v.plan_measured({"plan": {"notRanked": None, "grade": "reports"}})
     assert not v.plan_measured({"plan": {"notRanked": None, "grade": "assumption"}}) and not v.plan_measured({"plan": {"notRanked": pr.NOT_RANKED_NO_ROUTE}})
     result, frozen = scored()
-    assert frozen["anchorVersion"] == f"v3-2026-10-19-a{v.ANCHOR_POLICY['version']}" == "v3-2026-10-19-a10"
+    assert frozen["anchorVersion"] == f"v3-2026-10-19-a{v.ANCHOR_POLICY['version']}" == "v3-2026-10-19-a11"
     # A non-main workload whose references are b (measured) and c (no route): one measured Plan reference.
     rows = {row["id"]: row for row in result["rows"]}
     for row_id in ("b", "c"):
@@ -1863,7 +1863,7 @@ def test_sampling_noise_per_leaf_and_rank_separability():
     api = separability["api"]
     assert set(separability["valueSd"]) == {"a", "b", "c"} and api["adjacentPairs"] == 1 and api["crossWorkloadAdjacentPairs"] >= 1
     assert api["crossWorkloadAdjacentPairs"] + 1 >= 2 and (api["medianSeparation"] is None) == (api["adjacentPairs"] == 0)
-    assert len(separability["assumptions"]) == len(v.SAMPLING_ASSUMPTIONS) == 4
+    assert len(separability["assumptions"]) == len(v.SAMPLING_ASSUMPTIONS) == 3  # O225 removed the Vals standard-error assumption
     lone = v.rank_separability({"rows": result["rows"][:1]}, {"a": {basis: {"value": 1.0} for basis in v.BASES}})
     assert {key: lone["api"][key] for key in ("adjacentPairs", "separableAdjacentPairs", "medianSeparation")} == {"adjacentPairs": 0, "separableAdjacentPairs": 0, "medianSeparation": None}
     assert lone["api"]["bands"] == {"a": [1, 1]}
@@ -1997,7 +1997,8 @@ def test_non_aa_sources_have_a_capture_clock():
                       (dict(clock, capturedAt="2026-10-24", sourceUpdated=None), "O60")):
         with pytest.raises(ValueError, match=rule):
             v.check_source_clocks([bad], day, cutoff)
-    documents = {"sweTracks": {"capturedAt": "2026-10-23T07:58:31Z", "sources": {"x": {"publisher": "P", "benchmark": "B", "updated": "2026-10-20"}}},
+    documents = {"sweTracks": {"capturedAt": "2026-10-23T07:58:31Z", "sources": {"livebench2Overall": {"publisher": "P", "benchmark": "B", "updated": "2026-10-20"},
+                                                                         "vibeCode": {"publisher": "Q", "benchmark": "retired (O225)"}}},
                  "bugHuntScoreboard": {"capturedAt": "2026-10-23T05:37:06Z", "sourceUpdated": "2026-10-19"}, "tb4": {},
                  "leafEvidence": {"cognitionCapture": {"file": "data/c.json", "capturedOn": "2026-10-23", "lastModified": "2026-10-22T22:28:12Z"}}}
     clocks = v.source_clocks(documents)

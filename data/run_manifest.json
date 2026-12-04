@@ -56,11 +56,11 @@
     "Claude Opus 5.5 is mapped to Claude Max 20x using Anthropic's current plan and model availability pages; its 40.0x route value is an inherited independent high-water estimate, not a model-specific usage measurement."
   ],
   "scoring": {
-    "version": "v3.7.0",
-    "publishDate": "December 3, 2026",
+    "version": "v3.8.0",
+    "publishDate": "December 4, 2026",
     "observedAt": "2026-12-03T06:46:36Z",
     "cohortN": 31,
-    "scoredN": 21,
+    "scoredN": 22,
     "otherPlottedEffortN": 20,
     "frontierRequiredModelN": 8,
     "frontierSelection": {
@@ -539,7 +539,9 @@
       "GPT-6 Luna (medium)",
       "GPT-6 Luna (high)",
       "Claude Haiku 5.5 (medium)",
+      "GPT-6.1 Terra (medium)",
       "GPT-6.2 Sol (low)",
+      "GPT-6.1 Terra (high)",
       "GPT-6.2 Sol (medium)",
       "GPT-6.2 Sol (high)",
       "GPT-6.2 Sol (max)",
@@ -552,36 +554,36 @@
       {
         "rank": 1,
         "name": "GPT-6.2 Astra (high)",
-        "overallScore": 70.1,
-        "qualityScore": 81.7
+        "overallScore": 70.4,
+        "qualityScore": 81.0
       },
       {
         "rank": 2,
         "name": "GPT-6.2 Astra (max)",
-        "overallScore": 69.2,
-        "qualityScore": 86.5
+        "overallScore": 69.7,
+        "qualityScore": 85.8
       },
       {
         "rank": 3,
         "name": "Gemini 4 Neon (high)",
-        "overallScore": 65.6,
-        "qualityScore": 80.5
+        "overallScore": 65.8,
+        "qualityScore": 79.5
       },
       {
         "rank": 4,
         "name": "Gemini 4 Neon (xhigh)",
-        "overallScore": 62.3,
-        "qualityScore": 81.7
+        "overallScore": 63.0,
+        "qualityScore": 81.0
       },
       {
         "rank": 5,
-        "name": "Gemini 4 Carbon",
-        "overallScore": 61.9,
-        "qualityScore": 81.8
+        "name": "GPT-6.2 Astra (medium)",
+        "overallScore": 62.0,
+        "qualityScore": 67.8
       }
     ],
     "bugHuntEmphasis": {
-      "matchedN": 21,
+      "matchedN": 22,
       "cohortN": 31,
       "benchmarkWeightPct": 28.8462,
       "sourceCommit": "d13ba73c108df1183a120223249d247a200639d3",
@@ -589,31 +591,31 @@
         {
           "rank": 1,
           "name": "GPT-6.2 Astra (high)",
-          "score": 68.8,
+          "score": 69.6,
           "fixedOf105": 59.6
         },
         {
           "rank": 2,
           "name": "GPT-6.2 Astra (max)",
-          "score": 68.5,
+          "score": 69.5,
           "fixedOf105": 62.7
         },
         {
           "rank": 3,
           "name": "Gemini 4 Neon (high)",
-          "score": 63.6,
+          "score": 64.6,
           "fixedOf105": 57.6
         },
         {
           "rank": 4,
           "name": "Gemini 4 Neon (xhigh)",
-          "score": 62.7,
+          "score": 63.9,
           "fixedOf105": 60.4
         },
         {
           "rank": 5,
           "name": "GPT-6.2 Astra (medium)",
-          "score": 61.5,
+          "score": 62.3,
           "fixedOf105": 50.3
         }
       ]
@@ -720,9 +722,9 @@
         "scoreboard": "https://github.com/phuryn/bug-hunt-bench/blob/9089dc552a2b4eb94749c4da34d2cb872c7e0b43/results/combined-scoreboard.csv",
         "runNotes": "https://github.com/phuryn/bug-hunt-bench/blob/9089dc552a2b4eb94749c4da34d2cb872c7e0b43/results/run-notes.md"
       },
-      "matchedN": 21,
+      "matchedN": 22,
       "cohortN": 31,
-      "coveragePct": 67.74,
+      "coveragePct": 70.97,
       "basePrioritySum": 48,
       "benchmarkPriority": 30,
       "totalPriority": 78,
@@ -1091,7 +1093,7 @@
           "modelId": "gpt-6.2-astra-high",
           "name": "GPT-6.2 Astra (high)",
           "fixedOf105": 59.6,
-          "emphasisScore": 68.8,
+          "emphasisScore": 69.6,
           "primaryRank": 1
         },
         {
@@ -1099,7 +1101,7 @@
           "modelId": "gpt-6.2-astra",
           "name": "GPT-6.2 Astra (max)",
           "fixedOf105": 62.7,
-          "emphasisScore": 68.5,
+          "emphasisScore": 69.5,
           "primaryRank": 2
         },
         {
@@ -1107,7 +1109,7 @@
           "modelId": "gemini-4-neon-high",
           "name": "Gemini 4 Neon (high)",
           "fixedOf105": 57.6,
-          "emphasisScore": 63.6,
+          "emphasisScore": 64.6,
           "primaryRank": 3
         },
         {
@@ -1115,7 +1117,7 @@
           "modelId": "gemini-4-neon",
           "name": "Gemini 4 Neon (xhigh)",
           "fixedOf105": 60.4,
-          "emphasisScore": 62.7,
+          "emphasisScore": 63.9,
           "primaryRank": 4
         },
         {
@@ -1123,15 +1125,15 @@
           "modelId": "gpt-6.2-astra-medium",
           "name": "GPT-6.2 Astra (medium)",
           "fixedOf105": 50.3,
-          "emphasisScore": 61.5,
-          "primaryRank": 6
+          "emphasisScore": 62.3,
+          "primaryRank": 5
         },
         {
           "rank": 6,
           "modelId": "gpt-6.2-sol",
           "name": "GPT-6.2 Sol (max)",
           "fixedOf105": 54.7,
-          "emphasisScore": 60.7,
+          "emphasisScore": 61.4,
           "primaryRank": 7
         },
         {
@@ -1139,7 +1141,7 @@
           "modelId": "gpt-6.2-sol-high",
           "name": "GPT-6.2 Sol (high)",
           "fixedOf105": 49.7,
-          "emphasisScore": 59.7,
+          "emphasisScore": 60.1,
           "primaryRank": 8
         },
         {
@@ -1147,23 +1149,23 @@
           "modelId": "gemini-4-carbon",
           "name": "Gemini 4 Carbon",
           "fixedOf105": 57.3,
-          "emphasisScore": 58.5,
-          "primaryRank": 5
+          "emphasisScore": 59.7,
+          "primaryRank": 6
         },
         {
           "rank": 9,
           "modelId": "gpt-6.2-sol-medium",
           "name": "GPT-6.2 Sol (medium)",
           "fixedOf105": 45.7,
-          "emphasisScore": 54.9,
+          "emphasisScore": 55.3,
           "primaryRank": 9
         },
         {
           "rank": 10,
-          "modelId": "gpt-6.1-sol",
-          "name": "GPT-6.1 Sol (max)",
-          "fixedOf105": 44.3,
-          "emphasisScore": 51.1,
+          "modelId": "claude-fable-5-2-xhigh",
+          "name": "Claude Fable 5.2 (xhigh)",
+          "fixedOf105": 49,
+          "emphasisScore": 52.4,
           "primaryRank": 10
         },
         {
@@ -1171,88 +1173,96 @@
           "modelId": "gemini-4-neon-medium",
           "name": "Gemini 4 Neon (medium)",
           "fixedOf105": 44,
-          "emphasisScore": 51.0,
-          "primaryRank": 12
+          "emphasisScore": 51.8,
+          "primaryRank": 13
         },
         {
           "rank": 12,
-          "modelId": "gpt-6.1-sol-medium",
-          "name": "GPT-6.1 Sol (medium)",
-          "fixedOf105": 29,
-          "emphasisScore": 50.9,
+          "modelId": "gpt-6.1-sol",
+          "name": "GPT-6.1 Sol (max)",
+          "fixedOf105": 44.3,
+          "emphasisScore": 51.7,
           "primaryRank": 11
         },
         {
           "rank": 13,
-          "modelId": "claude-opus-5-5",
-          "name": "Claude Opus 5.5",
-          "fixedOf105": 41.7,
-          "emphasisScore": 46.8,
-          "primaryRank": 13
+          "modelId": "gpt-6.1-sol-medium",
+          "name": "GPT-6.1 Sol (medium)",
+          "fixedOf105": 29,
+          "emphasisScore": 51.3,
+          "primaryRank": 12
         },
         {
           "rank": 14,
-          "modelId": "gpt-6.2-sol-low",
-          "name": "GPT-6.2 Sol (low)",
-          "fixedOf105": 36,
-          "emphasisScore": 45.0,
-          "primaryRank": 15
-        },
-        {
-          "rank": 15,
-          "modelId": "gpt-6.1-terra-xhigh",
-          "name": "GPT-6.1 Terra (xhigh)",
-          "fixedOf105": 11.3,
-          "emphasisScore": 43.6,
+          "modelId": "claude-opus-5-5",
+          "name": "Claude Opus 5.5",
+          "fixedOf105": 41.7,
+          "emphasisScore": 48.1,
           "primaryRank": 14
         },
         {
-          "rank": 16,
-          "modelId": "gpt-6.1-terra-high",
-          "name": "GPT-6.1 Terra (high)",
-          "fixedOf105": 9.7,
-          "emphasisScore": 41.7,
+          "rank": 15,
+          "modelId": "gpt-6.2-sol-low",
+          "name": "GPT-6.2 Sol (low)",
+          "fixedOf105": 36,
+          "emphasisScore": 45.2,
           "primaryRank": 16
         },
         {
+          "rank": 16,
+          "modelId": "gpt-6.1-terra-xhigh",
+          "name": "GPT-6.1 Terra (xhigh)",
+          "fixedOf105": 11.3,
+          "emphasisScore": 44.0,
+          "primaryRank": 15
+        },
+        {
           "rank": 17,
+          "modelId": "gpt-6.1-terra-high",
+          "name": "GPT-6.1 Terra (high)",
+          "fixedOf105": 9.7,
+          "emphasisScore": 42.0,
+          "primaryRank": 17
+        },
+        {
+          "rank": 18,
           "modelId": "claude-haiku-5-5-medium",
           "name": "Claude Haiku 5.5 (medium)",
           "fixedOf105": 12.0,
+          "emphasisScore": 40.5,
+          "primaryRank": 19
+        },
+        {
+          "rank": 19,
+          "modelId": "gpt-6-luna-xhigh",
+          "name": "GPT-6 Luna (xhigh)",
+          "fixedOf105": 14.0,
           "emphasisScore": 40.4,
           "primaryRank": 18
         },
         {
-          "rank": 18,
-          "modelId": "gpt-6-luna-xhigh",
-          "name": "GPT-6 Luna (xhigh)",
-          "fixedOf105": 14.0,
-          "emphasisScore": 40.2,
-          "primaryRank": 17
-        },
-        {
-          "rank": 19,
+          "rank": 20,
           "modelId": "gpt-6.1-terra-medium",
           "name": "GPT-6.1 Terra (medium)",
           "fixedOf105": 7.3,
-          "emphasisScore": 37.4,
-          "primaryRank": 19
-        },
-        {
-          "rank": 20,
-          "modelId": "gpt-6-luna-high",
-          "name": "GPT-6 Luna (high)",
-          "fixedOf105": 9.0,
-          "emphasisScore": 34.1,
+          "emphasisScore": 37.6,
           "primaryRank": 20
         },
         {
           "rank": 21,
+          "modelId": "gpt-6-luna-high",
+          "name": "GPT-6 Luna (high)",
+          "fixedOf105": 9.0,
+          "emphasisScore": 34.2,
+          "primaryRank": 21
+        },
+        {
+          "rank": 22,
           "modelId": "gpt-6-luna-medium",
           "name": "GPT-6 Luna (medium)",
           "fixedOf105": 4.0,
           "emphasisScore": 29.7,
-          "primaryRank": 21
+          "primaryRank": 22
         }
       ]
     },

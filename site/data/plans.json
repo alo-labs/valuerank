@@ -926,11 +926,11 @@
     "claudeApplication": "User authorizes (2026-10-18, Option 2) applying Opus 5.5's measured SemiAnalysis Claude plan multiples to every other Claude model. Opus 5.5 keeps its exact measured routes; the shared routes are labelled user assumptions, carry the recorded caution that allowances are model-specific (Fable 5.1 measured 12.4-12.7x on the same plans), and are superseded by any exact measurement for the listed model. Claude Fable 5.1 (retained 2026-10-21, owner decision O31) has exact SemiAnalysis measurements on Max 5x (12.73x) and Max 20x (12.425x), which replace the shared routes for it; it has no Pro route, because the source records Fable as unavailable on Pro, so there is no Pro allowance to measure or assume. Owner decision O33 (2026-10-21) ranks Claude Haiku 5.5 (max, high, medium, low) and Claude Sonnet 5.5 (xhigh, high, medium, low) as their own rows; as other Claude models in the roster they take the shared assumption routes. Owner decision O88 (2026-10-28): Opus 5.5's other efforts (xhigh, high, medium) take its figure as a same-model measurement from another effort (measured evidence under O90), not as the shared assumption; the multiple is the same."
   },
   "identificationYield": {
-    "rows": 5,
+    "rows": 6,
     "pointIdentified": 0,
     "setIdentified": 0,
-    "unidentified": 5,
-    "configurations": 5,
+    "unidentified": 6,
+    "configurations": 6,
     "configurationBalancedYield": 0.0,
     "exploratory": true
   },
@@ -4619,10 +4619,31 @@
   ],
   "candidates": [
     {
+      "slug": "claude-fable-5-2-xhigh",
+      "name": "Claude Fable 5.2 (xhigh)",
+      "rank": {
+        "api": 6,
+        "plan": 5
+      },
+      "apiUsd": 15655.237756438804,
+      "planUsd": 273.4539346102848,
+      "notRanked": null,
+      "routeId": "claude-max5x-claude-fable-5-2-xhigh-common-opus55-assumption",
+      "flags": [
+        "workload-unmatched",
+        "owner-named transfer (assumption)",
+        "possibly-superseded",
+        "valuation basis unverified"
+      ],
+      "measuredOnly": {
+        "status": "no measured route"
+      }
+    },
+    {
       "slug": "claude-opus-5-5",
       "name": "Claude Opus 5.5",
       "rank": {
-        "api": 6,
+        "api": 7,
         "plan": 4
       },
       "apiUsd": 11109.815873733918,
@@ -4641,7 +4662,7 @@
         "faultWindow": null,
         "costUsd": 188.62166169327534,
         "costScore": 41.521254238064216,
-        "value": 56.48048068489293,
+        "value": 55.67304277882664,
         "rank": 4
       }
     },
@@ -4684,7 +4705,7 @@
         "faultWindow": null,
         "costUsd": 240.88487112728012,
         "costScore": 30.691726899768394,
-        "value": 58.87216445669807,
+        "value": 58.3531928604577,
         "rank": 3
       }
     },
@@ -4712,7 +4733,7 @@
         "faultWindow": "OpenAI support e-mail quoted by Vanja Petreski: Pro 200 → Pro 500 upgrades kept the previous plan's allowance until corrected on 2026-10-16",
         "costUsd": 133.29026979156993,
         "costScore": 56.89547378102757,
-        "value": 61.03481592899689,
+        "value": 60.52384875031944,
         "rank": 2
       }
     },
@@ -4721,7 +4742,7 @@
       "name": "GPT-6.2 Astra (max)",
       "rank": {
         "api": 3,
-        "plan": 5
+        "plan": 6
       },
       "apiUsd": 4703.387123478778,
       "planUsd": 436.6308135424042,
@@ -4741,7 +4762,7 @@
         "faultWindow": null,
         "costUsd": 574.2118095280791,
         "costScore": 0.0,
-        "value": 51.74197906011735,
+        "value": 51.33403108088213,
         "rank": 5
       }
     },
@@ -4768,7 +4789,7 @@
         "faultWindow": null,
         "costUsd": 100.70510148110847,
         "costScore": 69.30827310023163,
-        "value": 65.78062438829883,
+        "value": 65.1624250673566,
         "rank": 1
       }
     }
