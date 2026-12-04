@@ -709,7 +709,7 @@ def _model_doc(source: dict, entry: dict, row: dict | None, inputs: dict, curren
 
 def _allowance_evidence(inputs: dict) -> list[dict]:
     """Independent allowance measurements per plan (research Tables 3 and 3b), graded, with the dated range and the
-    ids of the routes priced on that plan. Context beside the routes, never the Plan-basis numerator."""
+    ids of the routes priced on that plan. Shown for comparison: only the SemiAnalysis rows are route figures."""
 
     routes = {route["id"]: route for route in inputs["routes"]["routes"]}
     return [
@@ -725,6 +725,7 @@ def _allowance_evidence(inputs: dict) -> list[dict]:
                 if routes[route_id].get("evidenceClass") in plan_routes.CONTROLLED_KINDS
             ],
             "range": allowance_range(plan),
+            "asOfNote": inputs["allowances"].get("asOfNote"),
             "measurements": [
                 {
                     "measurer": m["measurer"],
@@ -742,6 +743,7 @@ def _allowance_evidence(inputs: dict) -> list[dict]:
                     "impliedMonthlyMultiple": m["impliedMonthlyMultiple"],
                     "sourceUrl": m.get("sourceUrl"),
                     "note": m.get("note"),
+                    "supersededBy": m.get("supersededBy"),
                 }
                 for m in plan["measurements"]
             ],
@@ -756,7 +758,7 @@ def _plans(inputs: dict, entries: dict, v3: dict) -> dict:
     measured = {slugify(model_id): row for model_id, row in v3["measuredOnlyPlanView"]["rows"].items()}
     return {
         "asOf": routes.get("asOf"),
-        "upstream": {"aaIndexVersion": scores["benchmarkVersion"], "observedAt": scores["observedAt"][:10]},
+        "upstream": {"aaIndexVersion": positioning.index_version(scores), "observedAt": scores["observedAt"][:10]},
         "policy": routes["evidencePolicy"],
         "identificationYield": v3["identificationYield"],
         "routes": [

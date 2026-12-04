@@ -755,7 +755,7 @@ def test_allowance_range_lines_name_exact_measurements_and_say_when_no_route_is_
         {"id": "t", "plan": "P", "planLabel": "P · transfer", "valueMultiple": 34.5, "evidenceClass": "user_assumption"},
     ]}
     lines = emitter.allowance_range_lines(allowances, routes).splitlines()
-    assert lines[0] == "- P: $1,700 per week (34× the $200 fee) from 1 measurer, 2030-01-05. ValueRank prices 2 routes on this plan; measured: P · exact at 34.5×."
+    assert lines[0] == "- P: $1,700 per week (34.0× the $200 fee) from 1 measurer, 2030-01-05. ValueRank prices 2 routes on this plan; measured on the exact model: P · exact at 34.50×."
     assert lines[1] == "- Orphan: $4 per week (1.6× the $10 fee) from 1 measurer, 2030-01-01. No ValueRank route is priced on this plan."
     only_transfer = {"routes": routes["routes"][1:]}
     assert emitter.allowance_range_lines(allowances, only_transfer).splitlines()[0].endswith("ValueRank prices 1 route on this plan.")

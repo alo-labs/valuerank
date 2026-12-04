@@ -2,10 +2,11 @@
   "schemaVersion": "valuerank-plan-allowance-measurements/v1",
   "asOf": "2026-10-17",
   "source": "research/2026-10-17-value-ranking-sites-landscape/research_report.md, Tables 3 and 3b (F4), with the analyst's arithmetic for weekly equivalents and implied multiples.",
-  "note": "Independent measurements of what a subscription allowance is worth at API list rates, shown as dated ranges by measurer beside the plan routes. They are context, not the Plan-basis numerator: routes keep the evidence selected under AGENTS.md. Weekly equivalents and implied monthly multiples are the research analyst's arithmetic (a month is 4 or 4.33 weeks; implied monthly multiple is the weekly figure times four divided by the fee). Measurements use different methods, dates and priced models, so none replicates another. SemiAnalysis dates follow data/plan_cost_routes.json (publication 2026-10-06); the research bibliography lists 2026-10-05.",
+  "note": "Independent measurements of what a subscription allowance is worth at API list rates, shown as dated ranges by measurer beside the plan routes. They are shown for comparison: the SemiAnalysis rows are the figures ValueRank's routes use; the others never enter a route. Weekly equivalents and implied monthly multiples are the research analyst's arithmetic (a month is 4 or 4.33 weeks; implied monthly multiple is the weekly figure times four divided by the fee). Measurements use different methods, dates and priced models, so none replicates another. SemiAnalysis dates follow data/plan_cost_routes.json (publication 2026-10-06); the research bibliography lists 2026-10-05. A row marked supersededBy was measured under an allocation that has since changed; it is listed but left out of the plan's range. A window's report date is its end where the research gives only the window.",
   "evidenceClasses": {
     "controlled_account_measurement": "Controlled, account-based measurement (research class 1): meter movement on real subscription accounts priced at API rates.",
-    "single_seat_measurement": "Single-seat or single-author measurement (research class 2): one person's own account, logs or recollection."
+    "single_seat_measurement": "Single-seat or single-author measurement (research class 2): one person's own account, logs or recollection.",
+    "unverified_report": "Unverified report: a figure posted without a method, shown for completeness and not in the plan's range."
   },
   "plans": [
     {
@@ -21,10 +22,19 @@
           "planLabelAsReported": "Claude Max 20x",
           "method": "Median of account medians across at least five subscription accounts behind the measurer's gateway, priced at official API rates; remeasured weekly",
           "pricedModel": "not stated",
-          "window": {"start": "2026-10-05", "end": "2026-10-12"},
+          "window": {
+            "start": "2026-10-05",
+            "end": "2026-10-12"
+          },
           "reportDate": "2026-10-12",
-          "weeklyEquivalentUsd": {"low": 1751, "high": 1751},
-          "impliedMonthlyMultiple": {"low": 35.0, "high": 35.0},
+          "weeklyEquivalentUsd": {
+            "low": 1751,
+            "high": 1751
+          },
+          "impliedMonthlyMultiple": {
+            "low": 35.0,
+            "high": 35.0
+          },
           "sourceUrl": "https://wokey.ai/claude-usage-limits",
           "note": null
         },
@@ -38,10 +48,16 @@
           "pricedModel": "not stated",
           "window": null,
           "reportDate": "2026-03-26",
-          "weeklyEquivalentUsd": {"low": 1949, "high": 1949},
-          "impliedMonthlyMultiple": {"low": 39.0, "high": 39.0},
+          "weeklyEquivalentUsd": {
+            "low": 1949,
+            "high": 1949
+          },
+          "impliedMonthlyMultiple": {
+            "low": 39.0,
+            "high": 39.0
+          },
           "sourceUrl": "https://news.ycombinator.com/item?id=47536655",
-          "note": "Six months older than the other measurements; limits move without notice."
+          "note": "Six months older than the other measurements, and past ValueRank's 90-day evidence expiry and 30-day grace; limits move without notice."
         },
         {
           "measurer": "RemakeBench",
@@ -51,25 +67,40 @@
           "planLabelAsReported": "Claude Max 20x (the account's plan string reads Pro)",
           "method": "One account running Opus 5.5 in Claude Code for one week; logged API-equivalent spend divided by the app-reported 58% of the weekly quota",
           "pricedModel": "Opus 5.5",
-          "window": {"start": "2026-09-24", "end": "2026-10-01"},
-          "reportDate": "2026-09-25",
-          "weeklyEquivalentUsd": {"low": 2136, "high": 2174},
-          "impliedMonthlyMultiple": {"low": 43.1, "high": 43.1},
+          "window": {
+            "start": "2026-09-24",
+            "end": "2026-10-01"
+          },
+          "reportDate": "2026-10-01",
+          "weeklyEquivalentUsd": {
+            "low": 2136,
+            "high": 2174
+          },
+          "impliedMonthlyMultiple": {
+            "low": 43.1,
+            "high": 43.1
+          },
           "sourceUrl": "https://remakebench.com/capacity/plans/claude-max-20x",
           "note": "The $2,136 to $2,174 range reflects rounding of the displayed 58%, not repeated measurements."
         },
         {
           "measurer": "SemiAnalysis",
           "evidenceClass": "controlled_account_measurement",
-          "sourceGrade": "B2",
+          "sourceGrade": "C3 summary of a B2 primary, partly paywalled",
           "reportedFigure": "about $11,726 per month of Opus 5.5, 58.6 times the fee",
           "planLabelAsReported": "Claude Max 20x",
           "method": "Controlled token-type meter measurement on subscription accounts, priced at API rates, with an agentic workload projection",
           "pricedModel": "Opus 5.5",
           "window": null,
           "reportDate": "2026-10-06",
-          "weeklyEquivalentUsd": {"low": 2710, "high": 2930},
-          "impliedMonthlyMultiple": {"low": 58.6, "high": 58.6},
+          "weeklyEquivalentUsd": {
+            "low": 2710,
+            "high": 2930
+          },
+          "impliedMonthlyMultiple": {
+            "low": 58.6,
+            "high": 58.6
+          },
           "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
           "note": "The primary article is partly paywalled. This is the measurement ValueRank's Claude routes use."
         }
@@ -82,7 +113,7 @@
       "measurements": [
         {
           "measurer": "Hacker News comment (Tiberium)",
-          "evidenceClass": "single_seat_measurement",
+          "evidenceClass": "unverified_report",
           "sourceGrade": "D4",
           "reportedFigure": "about $2,200 per week on GPT-5.6 Sol; method not given",
           "planLabelAsReported": "Pro 20x $200",
@@ -90,10 +121,17 @@
           "pricedModel": "GPT-5.6 Sol",
           "window": null,
           "reportDate": "2026-07-18",
-          "weeklyEquivalentUsd": {"low": 2200, "high": 2200},
-          "impliedMonthlyMultiple": {"low": 44.0, "high": 44.0},
+          "weeklyEquivalentUsd": {
+            "low": 2200,
+            "high": 2200
+          },
+          "impliedMonthlyMultiple": {
+            "low": 44.0,
+            "high": 44.0
+          },
           "sourceUrl": "https://news.ycombinator.com/item?id=48963639",
-          "note": "Predates the September 29 allocation change; the plan was then labelled 20x."
+          "note": "Method not given. Predates the September 29 allocation change, when the plan was labelled 20x, and is past ValueRank's 90-day evidence expiry and 30-day grace.",
+          "supersededBy": "the September 29 allocation change"
         },
         {
           "measurer": "RemakeBench",
@@ -105,10 +143,17 @@
           "pricedModel": "not stated",
           "window": null,
           "reportDate": "2026-09-25",
-          "weeklyEquivalentUsd": {"low": 1532, "high": 1532},
-          "impliedMonthlyMultiple": {"low": 30.6, "high": 30.6},
+          "weeklyEquivalentUsd": {
+            "low": 1532,
+            "high": 1532
+          },
+          "impliedMonthlyMultiple": {
+            "low": 30.6,
+            "high": 30.6
+          },
           "sourceUrl": "https://remakebench.com/capacity",
-          "note": "Measured under the 20x label before the September 29 allocation change."
+          "note": "Measured under the 20x label before the September 29 allocation change.",
+          "supersededBy": "the September 29 allocation change"
         },
         {
           "measurer": "Inventive HQ",
@@ -120,27 +165,40 @@
           "pricedModel": "not stated",
           "window": null,
           "reportDate": "2026-10-04",
-          "weeklyEquivalentUsd": {"low": 641, "high": 670},
-          "impliedMonthlyMultiple": {"low": 12.8, "high": 13.4},
+          "weeklyEquivalentUsd": {
+            "low": 641,
+            "high": 670
+          },
+          "impliedMonthlyMultiple": {
+            "low": 12.8,
+            "high": 13.4
+          },
           "sourceUrl": "https://inventivehq.com/blog/codex-subscription-usage-measured",
           "note": "The grandfathered allocation is excluded from the range."
         },
         {
           "measurer": "SemiAnalysis",
           "evidenceClass": "controlled_account_measurement",
-          "sourceGrade": "B2",
+          "sourceGrade": "C3 summary of a B2 primary, partly paywalled",
           "reportedFigure": "about $2,084 per month of GPT-6.1 Sol, 10.4 times the fee",
           "planLabelAsReported": "ChatGPT Pro 200",
           "method": "Controlled token-type meter measurement on subscription accounts, priced at API rates, with an agentic workload projection",
           "pricedModel": "GPT-6.1 Sol",
           "window": null,
           "reportDate": "2026-10-06",
-          "weeklyEquivalentUsd": {"low": 480, "high": 520},
-          "impliedMonthlyMultiple": {"low": 10.42, "high": 10.42},
+          "weeklyEquivalentUsd": {
+            "low": 480,
+            "high": 520
+          },
+          "impliedMonthlyMultiple": {
+            "low": 10.42,
+            "high": 10.42
+          },
           "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-          "note": "Current post-September 29 allocation. This is the measurement ValueRank's GPT-6.1 Sol route on this plan uses."
+          "note": "Current post-September 29 allocation, measured inside an acknowledged accounting-fault window (O91, O92). This is the measurement ValueRank's GPT-6.1 Sol route on this plan uses."
         }
       ]
     }
-  ]
+  ],
+  "asOfNote": "Snapshot of 2026-10-17, before Anthropic's 2026-10-30 change to Max 20x; not refreshed since."
 }

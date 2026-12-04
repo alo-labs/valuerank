@@ -583,7 +583,7 @@ def test_model_page_plan_section_carries_the_caveats_and_the_allowance_range(env
     exact = [{"id": "r1", "planLabel": "Pro $200", "valueMultiple": 10.7}, {"id": "r-absent", "planLabel": "Other", "valueMultiple": 3.0}]
     _, measured = render_with(env, "model", lambda p: p["allowanceEvidence"][0].update(measuredRoutes=exact))
     summary = measured.one(**{"data-allowance-range": "Alpha Pro"}).all_text()
-    assert "measured: Pro $200 at 10.70×" in summary and "Other" not in summary
+    assert "measured on the exact model: Pro $200 at 10.70×" in summary and "Other" not in summary
     # a model whose plans no measurer has studied says so instead of showing nothing
     html = env.get_template("model.html").render(site=load("_site"), page={**page, "allowanceEvidence": []})
     assert "No independent allowance measurement" in html and "data-allowance-range" not in html

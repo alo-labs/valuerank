@@ -571,7 +571,7 @@ def test_a_configuration_the_valuerank_ranking_leaves_out_takes_its_page_from_an
 
 def test_plans_document_carries_upstream_and_allowance_evidence(bundle, scores):
     plans = bundle.plans
-    assert plans["upstream"] == {"aaIndexVersion": scores["benchmarkVersion"], "observedAt": scores["observedAt"][:10]}
+    assert plans["upstream"] == {"aaIndexVersion": scores["frontierSelection"]["indexVersion"], "observedAt": scores["observedAt"][:10]}
     entries = plans["allowanceEvidence"]
     assert [e["plan"] for e in entries] == ["Claude Max 20x", "ChatGPT Pro 200"]
     claude, gpt = entries
@@ -585,18 +585,20 @@ def test_plans_document_carries_upstream_and_allowance_evidence(bundle, scores):
     assert len(claude["routeIds"]) == sum(1 for route in routes if route.get("plan") == "Claude Max 20x")
     assert claude["range"] == {
         "weeklyUsd": {"low": 1751, "high": 2930}, "monthlyMultiple": {"low": 35.0, "high": 58.6},
-        "measurerCount": 4, "earliest": "2026-03-26", "latest": "2026-10-12",
+        "measurerCount": 4, "earliest": "2026-03-26", "latest": "2026-10-12", "supersededCount": 0, "supersededBy": None,
     }
+    assert gpt["range"]["supersededCount"] == 2 and gpt["range"]["monthlyMultiple"] == {"low": 10.42, "high": 13.4}
+    assert claude["asOfNote"].startswith("Snapshot of 2026-10-17, before Anthropic's 2026-10-30 change")
     grades = {m["measurer"]: m["grade"] for m in claude["measurements"]}
     assert grades["Wokey"] == "measured" and grades["Hacker News post (aray07)"] == "estimate"
     for entry in entries:
         for m in entry["measurements"]:
             assert {"evidenceClass", "evidenceLabel", "grade", "sourceGrade", "reportedFigure", "planLabelAsReported", "method",
-                    "pricedModel", "window", "reportDate", "weeklyEquivalentUsd", "impliedMonthlyMultiple", "sourceUrl", "note"} <= set(m)
+                    "pricedModel", "window", "reportDate", "weeklyEquivalentUsd", "impliedMonthlyMultiple", "sourceUrl", "note", "supersededBy"} <= set(m)
 
 
 def test_pages_carry_positioning_and_plan_basis_notes(bundle, scores):
-    expected_notes = positioning.basis_notes(scores["benchmarkVersion"], scores["observedAt"][:10])
+    expected_notes = positioning.basis_notes(scores["frontierSelection"]["indexVersion"], scores["observedAt"][:10])
     plans = viewmodel.plans_page(bundle)
     methodology = viewmodel.methodology_page(bundle)
     assert plans["basisNotes"] == expected_notes == methodology["basisNotes"]

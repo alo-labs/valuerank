@@ -86,7 +86,7 @@
 
 <section class="block" id="allowance-evidence" aria-labelledby="allowance-title">
   <h2 id="allowance-title" class="section-title">Allowance measurements by measurer</h2>
-  <p class="muted">Where other parties have measured what a plan's allowance is worth at API list rates, their figures are shown here as dated ranges with an evidence class, footnoted like the routes. They are context for the routes ValueRank prices on the plan, never their numerator. Weekly equivalents and implied multiples are the research analyst's arithmetic.</p>
+  <p class="muted">Where other parties have measured what a plan's allowance is worth at API list rates, their figures are shown here for comparison as dated ranges with an evidence class, footnoted like the routes. The SemiAnalysis rows are the figures ValueRank's routes use; the others never enter a route. Allowances are model-specific, so a range measured on Opus 5.5 or an unstated model does not bound a route on another model. Weekly equivalents and implied multiples are the research analyst's arithmetic.</p>
   {%- for entry in page.plansJson.allowanceEvidence %}
   <h3 class="subhead">{{ entry.plan }}</h3>
   {{ allowance_range(entry, routes_by_id) }}

@@ -5,9 +5,8 @@ The wording follows the decision record and handoff of
 narrow, it carries its conflict-of-interest note wherever it appears, and the
 plan basis is presented with the unit it measures, the failure-rate caveat beside
 the API cost, the dependence on one upstream, and the reason the Plan ranking
-takes a configuration's most favourable plan tier rather than a median of
-competing measurements. ``LICENSING_STATUS`` states the open reuse-terms check
-recorded in ``AGENTS.md``; it is a statement of status, not legal advice.
+ranks a configuration on its lowest-cost plan. ``LICENSING_STATUS`` states the owner's
+position on upstream terms (owner decision O229); it is a statement of status, not legal advice.
 """
 
 from __future__ import annotations
@@ -18,12 +17,14 @@ RESEARCH_SOURCE_COUNT = 131
 
 CLAIM = (
     "ValueRank is the only site we found that joins per-variant benchmark quality to subscription-plan cost "
-    "in one ranked figure, with every number graded as measured, claimed, estimated or assumed."
+    "in one ranked figure, with an evidence grade beside every figure. The Plan ranking that carries this join is "
+    "exploratory: no Value Multiple is yet identified on the basket."
 )
 CONFLICT_OF_INTEREST = (
-    f"That claim is self-assessed: the landscape search behind it ({RESEARCH_DATE}, {RESEARCH_SOURCE_COUNT} graded sources) "
-    "was commissioned by ValueRank's owner, and it holds only for the sites that search found. It is not a claim to be "
-    "the only value ranking; at least thirteen sites rank models on API price-performance and two publish measured plan allowances."
+    f"That claim is self-assessed: the landscape search behind it ({RESEARCH_DATE}, {RESEARCH_SOURCE_COUNT} graded sources, "
+    "not repeated since) was commissioned by ValueRank's owner, and it holds only for the sites that search found. It is not a "
+    "claim to be the only value ranking: the search found at least thirteen sites that rank models on API price-performance "
+    "(twelve tabled, plus LM Market Cap), and two sites that maintain dated plan-allowance measurements."
 )
 NEIGHBOURS = (
     {
@@ -39,47 +40,60 @@ NEIGHBOURS = (
     {
         "family": "Plan-allowance measurers",
         "sites": "Wokey and RemakeBench",
-        "difference": "measure what a subscription allowance is worth at API rates, but do not join it to a model-level quality figure",
+        "difference": "measure what a subscription allowance is worth at API rates; Wokey measures allowances only, and RemakeBench "
+                      "shows quality evidence beside its allowance table but publishes no ranked figure joining them",
     },
 )
 VALUERANK_CONTRAST = (
     "ValueRank prices the same measured SDLC basket at API rates and on each subscription plan's measured or stated allowance, "
-    "keeps every value pinned to the exact model configuration and date, and shows the evidence grade beside it."
+    "pins every benchmark value to the exact configuration and date, labels every plan multiple that is transferred from another "
+    "model or effort, and shows the evidence grade beside each figure."
 )
 HOW_VALUERANK_DIFFERS = "; ".join(f"{item['sites']} {item['difference']}" for item in NEIGHBOURS) + ". " + VALUERANK_CONTRAST
 
 PLAN_UNIT_CLAIM = (
-    "The plan unit is an API-equivalent allowance at list rates, measured on a cache-heavy workload and taken at full utilisation. "
-    "It is not a cash saving, it is model-specific, and it can change without a price change."
+    "The plan unit is API-priced usage per dollar of fee at full use of the plan. What it rests on differs by route and is "
+    "printed on each: a measured capacity, observed consumption, an owner-named transfer or a published quota. The SemiAnalysis "
+    "figures were measured on agentic, cache-heavy sessions. It is not a cash saving, it is model-specific, and it can change "
+    "without a price change."
 )
 FAILURE_RATE_CAVEAT = (
-    "The API cost is Artificial Analysis' published spend to run the basket's evaluations at API rates. It covers every attempt, "
-    "failed ones included, and is not divided by the number of successes; LiveBench's cost per successful task is a different unit."
+    "The API cost is Artificial Analysis' published spend to run the basket's evaluations at API rates. Its definition does not "
+    "condition on success, so the cost includes failed attempts and is not a cost per successful task."
 )
 MAXIMUM_RULE = (
-    "Each configuration is ranked once, on its single most favourable plan tier (owner decision O219), with that plan's route chosen "
-    "by the official comparator. The choice is between plan tiers, each carrying one admitted measurement, not between competing "
-    "estimates of one plan, so taking the most favourable tier does not average noisy estimates upward. Independent measurements of "
-    "one plan disagree by up to 1.7 times, so the measured range is published beside the route, and a route's plan cost moves by the "
-    "same factor as its multiple. A median of competing measurements is not used because the eligible routes are not repeated "
-    "measurements of one quantity."
+    "Each configuration is ranked once, on the plan whose selected route gives the lowest Plan cost (owner decision O219). Taking "
+    "the lowest of several plan costs favours the configuration when the multiples are uncertain; the tiers of one provider differ "
+    "by a few percent, less than measurements of one plan disagree, so the choice of tier is not established by the evidence. The "
+    "other plans are published beside the row. Other parties' measurements exist for two plans, Claude Max 20x and ChatGPT Pro 200; "
+    "no ranked Plan row is currently priced on either, so they show how far such measurements differ, not a range for any ranked "
+    "route."
 )
 LICENSING_STATUS = (
-    "Open licensing check. Artificial Analysis' Website Terms of Use, revised 2026-09-15, grant a personal, noncommercial licence "
-    "to site content, bar scraping and commercial exploitation, and require attribution for the free API; LiveBench states no data "
-    "licence. Whether ValueRank's publication of Artificial Analysis cost and Index figures falls under those terms is unresolved. "
-    "Confirming it with Artificial Analysis, and asking LiveBench for its data licence, is recorded in AGENTS.md as a required "
-    "action before any commercial framing of the site. This is a statement of status, not legal advice."
+    "ValueRank's owner states that ValueRank is a non-commercial endeavour for public benefit and complies with Artificial "
+    "Analysis' terms (owner statement of 2026-10-18, not independently verified). Artificial Analysis' Website Terms of Use, "
+    "revised 2026-09-15, grant a personal, noncommercial licence to site content, bar scraping and commercial exploitation, and "
+    "require attribution for the free API; LiveBench states no data licence. ValueRank reads Artificial Analysis' figures from "
+    "its public pages (chart tooltips and page data, captured with a browser) and links each value to its source. This is a "
+    "statement of status, not legal advice."
 )
+
+
+def index_version(scores: dict) -> str:
+    """The Intelligence Index version of the capture (scores.json ``frontierSelection.indexVersion``, e.g. ``5.0.2``);
+    without a frontier capture, the version at the end of ``benchmarkVersion``."""
+
+    return (scores.get("frontierSelection") or {}).get("indexVersion") or scores["benchmarkVersion"].rsplit(" v", 1)[-1]
 
 
 def aa_dependence_note(index_version: str, observed_at: str) -> str:
-    """The upstream-dependence note, naming the Index version and snapshot date of this publication."""
+    """The upstream-dependence note, naming the Intelligence Index version of the capture and its observation date."""
 
     return (
-        f"Every API cost and Intelligence Index value comes from one upstream, Artificial Analysis ({index_version} and its "
-        f"Coding Agent Index), snapshot observed {observed_at}. Five of the twelve price-performance aggregators surveyed on "
-        f"{RESEARCH_DATE} inherit the same upstream, so agreement with them is not independent confirmation."
+        f"The basket's API cost, 8 of the ValueRank ranking's 9 quality leaves and the cohort itself come from one upstream, "
+        f"Artificial Analysis (Intelligence Index v{index_version}, Coding Agent Index v2.1), observed {observed_at}. Five of the "
+        f"twelve tabled price-performance aggregators surveyed on {RESEARCH_DATE} inherit the same upstream, so agreement with them "
+        "is not independent confirmation."
     )
 
 

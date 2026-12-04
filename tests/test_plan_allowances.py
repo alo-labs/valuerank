@@ -45,8 +45,23 @@ def test_loader_rejects_malformed_documents(tmp_path):
 def test_allowance_range_spans_measurers_and_dates():
     assert pa.allowance_range(ENTRY) == {
         "weeklyUsd": {"low": 1000, "high": 1800}, "monthlyMultiple": {"low": 20.0, "high": 36.0},
-        "measurerCount": 2, "earliest": "2029-12-01", "latest": "2030-01-05",
+        "measurerCount": 2, "earliest": "2029-12-01", "latest": "2030-01-05", "supersededCount": 0, "supersededBy": None,
     }
+
+
+def test_superseded_measurements_are_listed_but_left_out_of_the_range():
+    old = {"measurer": "Old", "evidenceClass": "unverified_report", "reportDate": "2029-01-01", "supersededBy": "the 2029-06 change",
+           "weeklyEquivalentUsd": {"low": 5000, "high": 5000}, "impliedMonthlyMultiple": {"low": 100.0, "high": 100.0}}
+    plan = {**ENTRY, "measurements": [*ENTRY["measurements"], old]}
+    span = pa.allowance_range(plan)
+    assert span["weeklyUsd"] == {"low": 1000, "high": 1800} and span["earliest"] == "2029-12-01"
+    assert span["supersededCount"] == 1 and span["supersededBy"] == "the 2029-06 change"
+    assert pa.range_sentence(plan).endswith("2029-12-01 to 2030-01-05; 1 earlier figure, from before the 2029-06 change, is listed but not in the range")
+    two = {**ENTRY, "measurements": [*ENTRY["measurements"], old, {**old, "measurer": "Older"}]}
+    assert pa.range_sentence(two).endswith("; 2 earlier figures, from before the 2029-06 change, are listed but not in the range")
+    every = {**ENTRY, "measurements": [old]}
+    assert pa.allowance_range(every)["supersededCount"] == 0 and pa.allowance_range(every)["measurerCount"] == 1
+    assert pa.class_label("unverified_report") == "Unverified report (method not given)"
 
 
 def test_class_labels():
@@ -64,11 +79,11 @@ def test_route_ids_for_plan_match_on_the_plan_name():
 def test_format_span_collapses_equal_bounds():
     assert pa.format_span({"low": 1000, "high": 1700}, money=True) == "$1,000 to $1,700"
     assert pa.format_span({"low": 1751, "high": 1751}, money=True) == "$1,751"
-    assert pa.format_span({"low": 20.0, "high": 34.5}) == "20× to 34.5×"
-    assert pa.format_span({"low": 10.42, "high": 10.42}) == "10.42×"
+    assert pa.format_span({"low": 20.0, "high": 34.5}) == "20.0× to 34.5×"
+    assert pa.format_span({"low": 10.42, "high": 10.42}) == "10.4×"
 
 
 def test_range_sentence_collapses_equal_bounds_and_counts_measurers():
-    assert pa.range_sentence(ENTRY) == "P: $1,000 to $1,800 per week (20× to 36× the $200 fee) across 2 measurers, 2029-12-01 to 2030-01-05"
+    assert pa.range_sentence(ENTRY) == "P: $1,000 to $1,800 per week (20.0× to 36.0× the $200 fee) across 2 measurers, 2029-12-01 to 2030-01-05"
     single = {**ENTRY, "measurements": ENTRY["measurements"][1:]}
-    assert pa.range_sentence(single) == "P: $1,000 per week (20× the $200 fee) from 1 measurer, 2029-12-01"
+    assert pa.range_sentence(single) == "P: $1,000 per week (20.0× the $200 fee) from 1 measurer, 2029-12-01"

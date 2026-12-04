@@ -2,9 +2,10 @@
 
 ``data/plan_allowance_measurements.json`` holds, per subscription plan, the
 measurements other parties have published of what the plan's allowance is worth
-at API list rates (research Tables 3 and 3b). They are context for the Plan
-basis, not its numerator: the routes in ``data/plan_cost_routes.json`` keep the
-evidence selected under ``AGENTS.md``. This module loads the snapshot, derives
+at API list rates (research Tables 3 and 3b), shown for comparison: the
+SemiAnalysis rows are the figures ValueRank's routes in ``data/plan_cost_routes.json``
+use; the others never enter a route. A measurement marked ``supersededBy`` was taken
+under an allocation that has since changed: it is listed but left out of the range. This module loads the snapshot, derives
 the dated range per plan and matches each plan to the routes priced on it.
 """
 
@@ -20,6 +21,7 @@ DEFAULT_PATH = DATA / "plan_allowance_measurements.json"
 CLASS_LABELS = {
     "controlled_account_measurement": "Controlled account measurement",
     "single_seat_measurement": "Single-seat measurement",
+    "unverified_report": "Unverified report (method not given)",
 }
 
 _REQUIRED = ("measurer", "evidenceClass", "reportDate", "weeklyEquivalentUsd", "impliedMonthlyMultiple")
@@ -59,10 +61,18 @@ def class_label(evidence_class: str | None) -> str:
     return CLASS_LABELS.get(evidence_class, evidence_class.replace("_", " "))
 
 
-def allowance_range(plan: dict) -> dict:
-    """The span of the plan's measurements: weekly USD, implied monthly multiple, measurer count and dates."""
+def current_measurements(plan: dict) -> list[dict]:
+    """The plan's measurements under its current allocation (none marked ``supersededBy``); all of them if every one is."""
 
-    measurements = plan["measurements"]
+    current = [m for m in plan["measurements"] if not m.get("supersededBy")]
+    return current or plan["measurements"]
+
+
+def allowance_range(plan: dict) -> dict:
+    """The span of the plan's current measurements: weekly USD, implied monthly multiple, measurer count and dates,
+    with the number of superseded measurements left out of it."""
+
+    measurements = current_measurements(plan)
     return {
         "weeklyUsd": {
             "low": min(m["weeklyEquivalentUsd"]["low"] for m in measurements),
@@ -75,6 +85,8 @@ def allowance_range(plan: dict) -> dict:
         "measurerCount": len(measurements),
         "earliest": min(m["reportDate"] for m in measurements),
         "latest": max(m["reportDate"] for m in measurements),
+        "supersededCount": len(plan["measurements"]) - len(measurements),
+        "supersededBy": next((m["supersededBy"] for m in plan["measurements"] if m.get("supersededBy")), None),
     }
 
 
@@ -89,9 +101,9 @@ def _span(low, high, fmt) -> str:
 
 
 def format_span(value_range: dict, money: bool = False) -> str:
-    """``$1,000 to $1,700`` for a money range, ``20× to 34×`` for a multiple; a single value when the bounds agree."""
+    """``$1,000 to $1,700`` for a money range, ``20.0× to 34.0×`` for a multiple (one decimal, as on the site); a single value when the bounds agree."""
 
-    fmt = (lambda value: f"${value:,.0f}") if money else (lambda value: f"{value:g}×")
+    fmt = (lambda value: f"${value:,.0f}") if money else (lambda value: f"{value:.1f}×")
     return _span(value_range["low"], value_range["high"], fmt)
 
 
@@ -104,4 +116,8 @@ def range_sentence(plan: dict) -> str:
     count = span["measurerCount"]
     measurers = f"across {count} measurers" if count != 1 else "from 1 measurer"
     dates = _span(span["earliest"], span["latest"], str)
-    return f"{plan['plan']}: {weekly} per week ({multiple} the ${plan['planFeeUsd']:,.0f} fee) {measurers}, {dates}"
+    earlier = ""
+    if span["supersededCount"]:
+        count = span["supersededCount"]
+        earlier = f"; {count} earlier figure{'' if count == 1 else 's'}, from before {span['supersededBy']}, {'is' if count == 1 else 'are'} listed but not in the range"
+    return f"{plan['plan']}: {weekly} per week ({multiple} the ${plan['planFeeUsd']:,.0f} fee) {measurers}, {dates}{earlier}"

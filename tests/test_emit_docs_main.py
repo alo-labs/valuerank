@@ -557,15 +557,15 @@ def test_readme_and_methodology_state_the_narrow_claim_with_its_conflict_of_inte
     assert readme.index("## What ValueRank claims") < readme.index("## Current result")
     objective = methodology.split("## Objective and claim scope", 1)[1].split("\n## ", 1)[0]
     assert positioning.CLAIM in objective
-    assert "## Open licensing check" in methodology and positioning.LICENSING_STATUS in methodology
+    assert "## Upstream data licensing" in methodology and positioning.LICENSING_STATUS in methodology
 
 
 def test_plan_basis_caveats_and_allowance_ranges_are_published(emitted):
     readme = (emitted / "README.md").read_text()
     methodology = (emitted / "methodology.md").read_text()
     scores = json.loads(committed("data/scores.json"))
-    note = positioning.aa_dependence_note(scores["benchmarkVersion"], scores["observedAt"][:10])
-    assert "v5.0" in note and "2026-12-03" in note
+    note = positioning.aa_dependence_note(scores["frontierSelection"]["indexVersion"], scores["observedAt"][:10])
+    assert "v5.0.2" in note and "Coding Agent Index v2.1" in note and "2026-12-03" in note
     for text in (readme, methodology):
         assert positioning.PLAN_UNIT_CLAIM in text and positioning.FAILURE_RATE_CAVEAT in text and note in text
     assert positioning.MAXIMUM_RULE in methodology
@@ -573,7 +573,8 @@ def test_plan_basis_caveats_and_allowance_ranges_are_published(emitted):
     assert "### Independent allowance measurements" in readme
     rows = table_rows(readme, "| Plan | Measurer |")
     assert len(rows) == sum(len(plan["measurements"]) for plan in measurements)
-    assert rows[0].startswith("| Claude Max 20x | Wokey | Controlled account measurement (research source grade C2) | about $1,751 per week | $1,751 | 35× | 2026-10-05 to 2026-10-12 (reported 2026-10-12) |")
-    assert "- Claude Max 20x: $1,751 to $2,930 per week (35× to 58.6× the $200 fee) across 4 measurers, 2026-03-26 to 2026-10-12." in readme
-    assert "measured: Claude Max $200 · Opus 5.5 at 58.63×" in readme
-    assert readme.index("### Independent allowance measurements") > readme.index("### Plan ranking")
+    assert rows[0].startswith("| Claude Max 20x | Wokey | Controlled account measurement (research source grade C2) | about $1,751 per week | $1,751 | 35.0× | 2026-10-05 to 2026-10-12 (reported 2026-10-12) |")
+    assert "- Claude Max 20x: $1,751 to $2,930 per week (35.0× to 58.6× the $200 fee) across 4 measurers, 2026-03-26 to 2026-10-12." in readme
+    assert "measured on the exact model: Claude Max $200 · Opus 5.5 at 58.63×" in readme
+    assert readme.index("### Independent allowance measurements") > readme.index("- **fault window**")
+    assert "- ChatGPT Pro 200: $480 to $670 per week (10.4× to 13.4× the $200 fee) across 2 measurers, 2026-10-04 to 2026-10-06; 2 earlier figures" in readme
