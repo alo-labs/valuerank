@@ -1,0 +1,239 @@
+{
+ "batch": "rigorous-2",
+ "note": "Rigorous pass. Disputed = either verifier (path D: data files and repository, file verify/<slug>-<range>.json; path R: rendered pages, file verify/second/<slug>-<range>.json) changed the rater's level or was uncertain. Both verifier views are given.",
+ "items": [
+  {
+   "slug": "macroscopebench",
+   "id": "A4",
+   "item": "The harness or agent scaffold used for each result is stated",
+   "weight": "must",
+   "rater": {
+    "level": "native",
+    "url": "https://macroscope.com/blog/macroscopebench",
+    "quote": "For the model comparisons published in Fireworks' Specialized Intelligence Index, we use the same prompt, tool schema, harness and judge configuration across all models and runs.",
+    "rendered": true,
+    "note": "The harness is stated as one fixed Macroscope review harness (prompt, tool schema, judge configuration) for all models, and every llms.txt row carries a harness_version hash. Docs claim more than the data: the \"same harness across all models and runs\" claim sits beside 7 distinct harness_version hashes over the 67 rows (41 on 4d954b..., 19 on 3df6e0..., 2+2+1+1+1 others, e.g. GPT-6.1 Terra and Gemini 4 Argon rows). The harness is proprietary and unnamed beyond the hash; rated on stated-per-result, flagged."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://macroscope.com/benchmark/llms.txt",
+    "quote": "It measures known-bug recall and raw bug-detection precision using a fixed prompt, tool set, and evaluation harness.",
+    "rendered": false,
+    "reason": "Every result runs on Macroscope's one fixed review harness (method post: same prompt, tool schema, harness and judge configuration across all models and runs) and every llms.txt row carries a harness_version hash. Flag (not a level change): the data show 7 distinct harness_version hashes (most rows 4d954b..., the November additions 3df6e0..., GPT-6.1 Terra a86f0b/61912a, Gemini 4 Argon 9ac484/5f0b0e, Muse Wonder ed9744), which sits uneasily with the 'same harness' claim; the harness is proprietary and unnamed beyond the hash. Stated per result: native."
+   },
+   "verifier_rendered_path": {
+    "verdict": "changed",
+    "new_level": "partial",
+    "url": "https://macroscope.com/blog/macroscopebench",
+    "quote": "For the model comparisons published in Fireworks' Specialized Intelligence Index, we use the same prompt, tool schema, harness and judge configuration across all models and runs.",
+    "rendered": true,
+    "reason": "On the rendered board no row and no text names or describes the harness. The only statement is in the method post (documentation). It covers the Fireworks index comparisons (not explicitly the 67-row macroscope.com board), and the harness is unnamed and proprietary. The release notes record a 2026-10-16 code-review pipeline change ('multi-step agentic approach instead of AST walkers'), and the board's own cost definitions point to the review pipeline, so there is no stated harness version per result. The rater also flagged 7 distinct harness_version hashes in the data file against the 'same harness' claim; I did not use that file. Rule: partial = only in documentation. Judgement call: a reader who accepts one blanket 'same harness' sentence as stating it for every row would keep native."
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "C6",
+   "item": "The board shows its benchmark version and warns that scores compare only within one version",
+   "weight": "nice",
+   "rater": {
+    "level": "partial",
+    "url": "https://macroscope.com/benchmark/llms.txt",
+    "quote": "Every hash covers the same 195 records, 144 catalogued bugs, severity split, and k; only the hashed bytes differ. Any other dataset ID is filtered off the page.",
+    "rendered": false,
+    "note": "No version label on the board and no warning that scores compare only within one version. llms.txt gives per-row dataset_id and harness_version hashes and states that other dataset IDs are filtered off the page, which identifies the revision only in machine form. Judgement call between partial and none."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://macroscope.com/benchmark/llms.txt",
+    "quote": "Any other dataset ID is filtered off the page.",
+    "rendered": false,
+    "reason": "No version label or within-version warning on the board; only machine-form revision identifiers (dataset_id, harness_version hashes) in the data file. Partial is generous but defensible as 'shown only in machine form'."
+   },
+   "verifier_rendered_path": {
+    "verdict": "changed",
+    "new_level": "none",
+    "url": "https://macroscope.com/benchmark",
+    "quote": null,
+    "rendered": true,
+    "reason": "No benchmark version is shown anywhere on the rendered board (all views and the JSON-LD checked) and no warning that scores compare only within one version. The only revision marker is in the data file, which speaks of an unnamed \"current benchmark revision\" published under two dataset-ID content hashes; a content hash shared out as two values is not a version label, and the core of the item (board shows its version) is absent, so partial is not supported (rule 1, rule 8). Content guide only says to compare the same task, effort and severity view."
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "C24",
+   "item": "Stated terms let a public, non-commercial site republish the board's scores with attribution",
+   "weight": "should",
+   "rater": {
+    "level": "partial",
+    "url": "https://macroscope.com/blog/macroscopebench",
+    "quote": "We are excited to share more about MacroscopeBench and make it available for people to reference as part of the Fireworks Specialized Intelligence Index.",
+    "rendered": true,
+    "note": "No website terms or data licence exist (macroscope.com/terms 404; JSON-LD Dataset has no license). The post makes the board 'available for people to reference'; a free machine-readable copy is offered. The only terms (app.macroscope.com/terms, 2026-10-20) are a customer agreement: 'THIS AGREEMENT SETS FORTH THE LEGALLY BINDING CONTRACT BETWEEN MACROSCOPE AND CUSTOMER' and 4.5 'ALL RIGHTS NOT EXPRESSLY GRANTED HEREUNDER ARE RESERVED BY MACROSCOPE.' Reading A (licence file, class P): readers are not bound, attributed republication not barred, but no written grant, hence partial not native. Reading B: no public grant, would be none (Fail). Flag for owner; not legal advice."
+   },
+   "verifier_data_path": {
+    "verdict": "changed",
+    "new_level": "none",
+    "url": "https://macroscope.com/blog/macroscopebench",
+    "quote": "make it available for people to reference as part of the Fireworks Specialized Intelligence Index.",
+    "rendered": true,
+    "reason": "The item needs stated terms that let a public site republish scores with attribution. No such terms exist: no licence or attribution clause in the post, board, llms.txt (either file) or JSON-LD; the only terms are a customer agreement. 'Available for people to reference' is not a republication grant, and rule 8 needs text that shows the capability. The licence file itself calls this ambiguous with no written grant; partial rests on an absence of prohibition, which the item wording does not reward. Flag for the owner."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://macroscope.com/blog/macroscopebench",
+    "quote": "We are excited to share more about MacroscopeBench and make it available for people to reference as part of the Fireworks Specialized Intelligence Index.",
+    "rendered": true,
+    "reason": "No data licence or website terms; app.macroscope.com/terms (read rendered) binds paying Customers only and does not address readers of the public board. The only public statement is an invitation to reference. Partial confirmed as a judgement call that depends on the owner licence ambiguity (licence file readings A/B); on a strict reading of \"stated terms\" this would be none. Same evidence as rater (shared blind spot)."
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "C25",
+   "item": "There is a stated rule or route for adding new models (e.g. an intake rule, a request contact, new-model flags)",
+   "weight": "nice",
+   "rater": {
+    "level": "partial",
+    "url": "https://macroscope.com/content/ai-code-review-benchmark-best-models",
+    "quote": "New models are run through MacroscopeBench as they ship, and the live leaderboard reflects the current set of configurations.",
+    "rendered": true,
+    "note": "A general intake statement (new models run as they ship), backed by dated release notes of additions. Missing: no criteria for which models qualify and no request route; some shipped models in Macroscope's own Check Run Agents list (e.g. kimi-k3-1-pro) are not on the board."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://macroscope.com/content/ai-code-review-benchmark-best-models",
+    "quote": "New models are run through MacroscopeBench as they ship, and the live leaderboard reflects the current set of configurations.",
+    "rendered": true,
+    "reason": "General intake statement only; no criteria or request route, and not every shipped model or effort appears. Partial stands."
+   },
+   "verifier_rendered_path": {
+    "verdict": "changed",
+    "new_level": "native",
+    "url": "https://macroscope.com/content/ai-code-review-benchmark-best-models",
+    "quote": "New models are run through MacroscopeBench as they ship, and the live leaderboard reflects the current set of configurations.",
+    "rendered": true,
+    "reason": "The item asks for a stated rule OR route (an intake rule is one example, rule 1 \"or\" clause). A stated intake rule exists on a project page: new models are run as they ship and the live board reflects the current set; the same guide adds that a new model goes through MacroscopeBench before reaching customers. A request route and selection criteria are not required by the wording. Caveat: the rule is not applied exhaustively (some Check Run Agent models are absent from the board)."
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "C82",
+   "item": "The evidence behind each result is published (e.g. run records, protocol, calibration files)",
+   "weight": "nice",
+   "rater": {
+    "level": "none",
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "note": "No evidence behind results (run records, protocol, calibration files) is published; only aggregates and hashes. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory)."
+   },
+   "verifier_data_path": {
+    "verdict": "changed",
+    "new_level": "partial",
+    "url": "https://macroscope.com/blog/macroscopebench",
+    "quote": "For each task, we check out the repository at the evaluated commit and use the code reviewer being tested to review the diff between that commit and its parent.",
+    "rendered": true,
+    "reason": "The item's examples include a protocol (one example suffices, rule 1). The run protocol is published as prose (checkout, diff, two judges, three runs, cost and latency definitions), and llms.txt adds per-row benchmark, dataset and harness identifiers. Missing: run records, prompts and judge configuration. Partial, not none; judgement call."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "C85",
+   "item": "Published figures can be recomputed from the published data (e.g. a reproduction script that needs no model calls)",
+   "weight": "nice",
+   "rater": {
+    "level": "none",
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "note": "No reproduction script; Score is a mean of per-run F1s, which cannot be recomputed exactly from the published mean recall and precision. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory)."
+   },
+   "verifier_data_path": {
+    "verdict": "changed",
+    "new_level": "partial",
+    "url": "https://macroscope.com/benchmark/llms.txt",
+    "quote": "Overall Score: the final benchmark export's supplied f1Score, converted to a percentage for display",
+    "rendered": false,
+    "reason": "Recomputed from the data file: for all 67 rows, Score equals the harmonic mean of recall_average_trial_pct and precision_pct (max difference 0.009 points). So the headline figure can be recomputed from published data without model calls. Missing: no script, and recall, precision, cost and signal-to-noise cannot be recomputed (no per-task data). The rater's claim that Score cannot be recomputed is contradicted by the data."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "Nothing found. Score is a mean of per-run F1s; not recomputable from published means. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "E6",
+   "item": "New models keep being added to the current version after its task set is frozen",
+   "weight": "should",
+   "rater": {
+    "level": "partial",
+    "url": "https://docs.macroscope.com/changelog",
+    "quote": "MacroscopeBench now publishes Claude Sonnet 5.5 at low, medium, and high reasoning.",
+    "rendered": true,
+    "note": "New models keep being added to the current revision (Sonnet 5.5 on 2026-11-27). Missing: the task set is not declared frozen."
+   },
+   "verifier_data_path": {
+    "verdict": "changed",
+    "new_level": "native",
+    "url": "https://macroscope.com/benchmark/llms.txt",
+    "quote": "Every hash covers the same 195 records, 144 catalogued bugs, severity split, and k; only the hashed bytes differ.",
+    "rendered": false,
+    "reason": "Models keep being added to the current task set: Claude Sonnet 5.5 (changelog 27 Nov) and the other 18 November rows carry dataset ID cd4560..., the same content hash as the launch rows (e.g. Claude Opus 5.5 max), and the file states every hash covers the same 195 records. The task set is shown unchanged by hash; the rater's missing part ('not declared frozen') is not a separate requirement of the item wording. Judgement call."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://macroscope.com/content/ai-code-review-benchmark-best-models",
+    "quote": "New models are run through MacroscopeBench as they ship, and the live leaderboard reflects the current set of configurations.",
+    "rendered": true,
+    "reason": "New models added through 2026-11-27 on the same 195-record set; task set never declared frozen. Partial."
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "D3",
+   "item": "Each result row carries its own date (e.g. run date, publication date or a dated changelog entry), so a row dated on a release-cutoff day can be identified",
+   "weight": "should",
+   "lead_flag": "Both verifiers confirmed partial. Flagged for one reading across products: in rigorous-1 (VulcanBench) D3 was ruled native because each row links to a report with a dated entry. Apply the same reading here: does each MacroscopeBench row carry, or link to, a dated publication record?",
+   "rater": {
+    "level": "partial",
+    "url": "https://docs.macroscope.com/changelog",
+    "quote": "MacroscopeBench now publishes Claude Sonnet 5.5 at low, medium, and high reasoning.",
+    "rendered": true,
+    "note": "No per-row date on the board or in llms.txt (api_version 2026-09-11 on every row is not a run date). Dated release notes cover some rows (Sonnet 5.5, GPT-6.2, Gemini 4 Neon/Hydrogen low and medium, Fable 5.2, GPT-6.1 Sol); others (GPT-6.1 Terra, Gemini 4 Argon, Neon/Hydrogen high, launch set) have none."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://docs.macroscope.com/changelog",
+    "quote": "now publishes Claude Sonnet 5.5 at `low`, `medium`, and `high` reasoning.",
+    "rendered": false,
+    "reason": "No per-row date in the data file (api_version is constant). Mapping harness hashes to changelog dates: the 41 rows on 4d954bee match the 2 Oct entry ('41 scored configurations'), the 19 rows on 3df6e0f2 match the November entries, but 9 rows have no dated entry. Partial stands."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://docs.macroscope.com/changelog",
+    "quote": null,
+    "rendered": true,
+    "reason": "No per-row date on board; dated release notes cover only some additions. Partial."
+   }
+  }
+ ]
+}

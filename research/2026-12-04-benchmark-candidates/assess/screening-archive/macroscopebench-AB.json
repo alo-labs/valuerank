@@ -1,0 +1,411 @@
+{
+ "product": "MacroscopeBench",
+ "slug": "macroscopebench",
+ "grade": "screening",
+ "version_or_commit": "Live board at https://macroscope.com/benchmark read 2026-12-04 (67 rows, no board date; method post dated 2026-09-23)",
+ "range": "AB",
+ "items": [
+  {
+   "id": "A1",
+   "level": "native",
+   "addon": false,
+   "note": "All 67 rows on the board (Highest reasoning toggle off) give a model name with version and an effort label (low/medium/high/xhigh/max), e.g. 'Claude Opus 5.5 / max effort'. Board shows no date; the method post is dated September 23, 2026.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Claude Opus 5.5 max effort 83.9 83.8% 84.0%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A2",
+   "level": "partial",
+   "addon": false,
+   "note": "Public static page, text capturable in a browser (67 rows), but the board itself shows no date or 'last updated'; og:description only says 'continuously updated'. The only date is the method post (2026-09-23), which embeds the same live board. No CSV/JSON download seen.",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "September 23, 2026",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A3",
+   "level": "native",
+   "addon": false,
+   "note": "Score is the harmonic mean of recall and precision, shown on a 0-100 scale (e.g. 83.9).",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Score: The harmonic mean of known-bug recall and overall bug detection precision.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A4",
+   "level": "partial",
+   "addon": false,
+   "note": "Harness is Macroscope's own fixed review harness, stated only in the method post (same prompt, tool schema, harness and judge for all models); rows do not name a harness and the harness is not published.",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "we use the same prompt, tool schema, harness and judge configuration across all models and runs.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A5",
+   "level": "native",
+   "addon": false,
+   "note": "Run by the board owner, Macroscope (a code-review product company, not a model vendor), 3 runs per model averaged. Dataset is proprietary.",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "MacroscopeBench is a proprietary benchmark that we built to allow us to assess real-world code review performance across different models and code review systems.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A6",
+   "level": "native",
+   "addon": false,
+   "note": "Tasks: review the diff of a real open-source commit that introduced a bug later fixed (144 bug commits + 51 control commits in the index subset; full set 12,000+ bugs, 1,500+ repos, 14 languages); scored by two LLM judges.",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "we check out the repository at the evaluated commit and use the code reviewer being tested to review the diff between that commit and its parent.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A7",
+   "level": "unverified",
+   "addon": false,
+   "note": "No date or update log on the board; cannot confirm an update within 30 days before 2026-12-04 from the owner's pages. Post dated 2026-09-23 is older than 30 days. og:description claims 'continuously updated'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A8",
+   "level": "native",
+   "addon": false,
+   "note": "Top score 83.9 (Claude Opus 5.5 max), next 83.2, 82.3, 81.7; frontier rows spread over about 70-84, well below 100, so not saturated.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Claude Opus 5.5 max effort 83.9 83.8% 84.0%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A9",
+   "level": "native",
+   "addon": false,
+   "note": "Owned and run by Macroscope and syndicated to the Fireworks Specialized Intelligence Index; no sign it is an Artificial Analysis evaluation.",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "With MacroscopeBench now the only trusted benchmark for code review on the Fireworks' Specialized Intelligence Index",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B1",
+   "level": "partial",
+   "addon": false,
+   "note": "No GPT-6.2 Astra xhigh row; same model version appears at high, medium and low only. Relied on row 'GPT-6.2 Astra / high effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.2 Astra high effort 83.2 77.4% 90.0%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B2",
+   "level": "partial",
+   "addon": false,
+   "note": "No GPT-6.2 Astra max row; same model version appears at high, medium and low only. Relied on row 'GPT-6.2 Astra / high effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.2 Astra high effort 83.2 77.4% 90.0%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B3",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.2 Astra / high effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.2 Astra high effort 83.2 77.4% 90.0%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B4",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.2 Astra / medium effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.2 Astra medium effort 81.4 74.5% 89.8%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B5",
+   "level": "partial",
+   "addon": false,
+   "note": "No GPT-6.2 Sol max row; same model version appears at high, medium and low only. Relied on row 'GPT-6.2 Sol / high effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.2 Sol high effort 81.7 73.8% 91.6%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B6",
+   "level": "partial",
+   "addon": false,
+   "note": "No GPT-6.2 Sol xhigh row; same model version appears at high, medium and low only. Relied on row 'GPT-6.2 Sol / high effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.2 Sol high effort 81.7 73.8% 91.6%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B7",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.2 Sol / high effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.2 Sol high effort 81.7 73.8% 91.6%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B8",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.2 Sol / medium effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.2 Sol medium effort 80.0 70.6% 92.3%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B9",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.2 Sol / low effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.2 Sol low effort 73.0 62.5% 87.6%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B10",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.1 Sol / max effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.1 Sol max effort 78.5 69.2% 90.7%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B11",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.1 Sol / medium effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.1 Sol medium effort 73.5 61.6% 91.3%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B12",
+   "level": "partial",
+   "addon": false,
+   "note": "No GPT-6.1 Terra xhigh row; same model version appears at high, medium and low only. Relied on row 'GPT-6.1 Terra / high effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.1 Terra high effort 82.3 75.0% 91.2%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B13",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.1 Terra / high effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.1 Terra high effort 82.3 75.0% 91.2%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B14",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.1 Terra / medium effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.1 Terra medium effort 81.2 73.6% 90.6%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B15",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6 Luna / xhigh effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6 Luna xhigh effort 68.2 56.3% 86.6%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B16",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6 Luna / high effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6 Luna high effort 65.6 53.0% 86.0%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B17",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6 Luna / medium effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6 Luna medium effort 62.4 50.9% 80.5%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B18",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6 Luna / low effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6 Luna low effort 44.7 38.0% 54.5%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B19",
+   "level": "partial",
+   "addon": false,
+   "note": "No Gemini 4 Neon xhigh row; same model version appears at high, medium and low only. Relied on row 'Gemini 4 Neon / high effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Gemini 4 Neon high effort 80.2 75.2% 86.0%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B20",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'Gemini 4 Neon / high effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Gemini 4 Neon high effort 80.2 75.2% 86.0%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B21",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'Gemini 4 Neon / medium effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Gemini 4 Neon medium effort 78.9 72.2% 86.8%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B22",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Gemini 4 Carbon at any effort among the 67 board rows (searched the full table with Highest reasoning off). Other Gemini 4 rows are Neon, Hydrogen and Argon.",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B23",
+   "level": "partial",
+   "addon": false,
+   "note": "No Claude Fable 5.2 max row; same model version appears at xhigh, high, medium and low only. Relied on row 'Claude Fable 5.2 / xhigh effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Claude Fable 5.2 xhigh effort 78.5 70.4% 88.8%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B24",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'Claude Fable 5.2 / xhigh effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Claude Fable 5.2 xhigh effort 78.5 70.4% 88.8%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B25",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'Claude Fable 5.2 / high effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Claude Fable 5.2 high effort 76.0 66.9% 87.9%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B26",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'Claude Opus 5.5 / max effort'.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Claude Opus 5.5 max effort 83.9 83.8% 84.0%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B27",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Claude Haiku 5.5 at any effort among the 67 board rows (searched the full table with Highest reasoning off). Claude rows are Opus 5.5, Opus 5, Fable 5.2 and Sonnet 5.5 only.",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B28",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Claude Haiku 5.5 at any effort among the 67 board rows (searched the full table with Highest reasoning off). Claude rows are Opus 5.5, Opus 5, Fable 5.2 and Sonnet 5.5 only.",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B29",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Claude Haiku 5.5 at any effort among the 67 board rows (searched the full table with Highest reasoning off). Claude rows are Opus 5.5, Opus 5, Fable 5.2 and Sonnet 5.5 only.",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B30",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Muse Ember at any effort among the 67 board rows (searched the full table with Highest reasoning off). Only Muse row is 'Muse Wonder / low effort' (a different model).",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B31",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Muse Ember at any effort among the 67 board rows (searched the full table with Highest reasoning off). Only Muse row is 'Muse Wonder / low effort' (a different model).",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  }
+ ],
+ "blocked": [],
+ "security_notes": []
+}

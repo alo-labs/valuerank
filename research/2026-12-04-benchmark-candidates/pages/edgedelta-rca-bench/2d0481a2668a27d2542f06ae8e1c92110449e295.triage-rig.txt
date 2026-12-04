@@ -1,0 +1,62 @@
+https://edgedelta.com/benchmark/rca-bench
+2026-12-04T14:03:23Z
+rendered: true
+[rendered page, document.body.innerText lines, excerpt]
+Benchmarks / RCA Bench
+Can AI find the commit that broke prod?
+36
+Scenarios
+41
+Models
+4428
+Trials
+100%
+Top pass rate
+Dec 3, 2026
+Updated
+View on GitHub →
+Models
+Scenarios
+Matrix
+Cost
+Speed
+Methodology
+Run it
+A monitor pages. p99 latency is up 20x, or pods are getting OOMKilled. Forty commits landed in the last three hours and someone flipped a feature flag. The on-call engineer has to find the one commit that did it, without getting fooled by the innocent deploy that landed thirty seconds before the graph went vertical. RootCauseBench asks whether an LLM can do that. Every model gets the same data and the same shell. We measure the reasoning, not the tooling.
+Model ranking
+gpt-6-astra
+1.000
+gemini-4-argon
+1.000
+gemini-4-carbon
+1.000
+claude-fable-5.2
+1.000
+kimi-k3
+0.991
+claude-opus-5.5
+0.991
+claude-haiku-5.5
+0.991
+gemini-4-hydrogen
+0.991
+Z
+glm-5.3-flash
+0.982
+claude-opus-5
+0.981
+Z
+glm-5.2
+0.981
+muse-spark-1.2
+0.972
+muse-spark-1.3
+0.972
+claude-fable-5.1
+0.972
+ergo-1.0
+0.972
+claude-fable-5
+0.968
+[...]
+[cohort-family model ids found anywhere in the page text: gpt-6-astra, gemini-4-argon, gemini-4-carbon, claude-fable-5.2, claude-opus-5.5, claude-haiku-5.5, gemini-4-hydrogen, claude-opus-5, muse-spark-1.2, muse-spark-1.3, claude-fable-5.1, claude-fable-5, muse-glimmer-30b; none carries an effort suffix; no GPT-6.1/GPT-6.2/GPT-6 Luna/Gemini 4 Neon/Muse Ember id]

@@ -1,0 +1,1198 @@
+{
+ "angle": "rig-fireworks-hub",
+ "queries": [
+  {
+   "q": "curl https://fireworks.ai/specialized-intelligence-index, /index.md, /software, /llms.txt",
+   "host": "fireworks.ai (curl)",
+   "rows_seen": 0
+  },
+  {
+   "q": "WebFetch https://fireworks.ai/specialized-intelligence-index (list every board)",
+   "host": "fireworks.ai (WebFetch)",
+   "rows_seen": 134
+  },
+  {
+   "q": "WebFetch https://fireworks.ai/specialized-intelligence-index/index.md (Software and Security rows)",
+   "host": "fireworks.ai (WebFetch)",
+   "rows_seen": 13
+  },
+  {
+   "q": "built-in browser: index page text and link list",
+   "host": "fireworks.ai (browser)",
+   "rows_seen": 134
+  },
+  {
+   "q": "built-in browser: in-page fetch of /specialized-intelligence-index/api/index.json, all 134 board records, rows for Security, Software and adjacent boards",
+   "host": "fireworks.ai (browser)",
+   "rows_seen": 134
+  },
+  {
+   "q": "owner board https://www.swe-marathon.org/#leaderboard",
+   "host": "swe-marathon.org (browser)",
+   "rows_seen": 16
+  },
+  {
+   "q": "owner board https://surgehq.ai/benchmarks/sudo-l7",
+   "host": "surgehq.ai (browser)",
+   "rows_seen": 27
+  },
+  {
+   "q": "owner board https://openworldengineer.mercor.com/evals.html",
+   "host": "openworldengineer.mercor.com (browser)",
+   "rows_seen": 18
+  },
+  {
+   "q": "owner board https://macroscope.com/benchmark",
+   "host": "macroscope.com (browser)",
+   "rows_seen": 67
+  },
+  {
+   "q": "owner blog https://macroscope.com/blog/macroscopebench",
+   "host": "macroscope.com (browser)",
+   "rows_seen": 5
+  },
+  {
+   "q": "owner page https://www.qodo.ai/ai-code-review-benchmark/",
+   "host": "qodo.ai (browser)",
+   "rows_seen": 0
+  },
+  {
+   "q": "owner board https://o11ybench.ai/ and /leaderboard (v1.1)",
+   "host": "o11ybench.ai (browser)",
+   "rows_seen": 71
+  },
+  {
+   "q": "owner board https://incident-arena.com/ and /data/usage.json",
+   "host": "incident-arena.com (browser)",
+   "rows_seen": 10
+  },
+  {
+   "q": "owner board https://cribl.io/ai-research-lab/secitbench/",
+   "host": "cribl.io (browser)",
+   "rows_seen": 0
+  },
+  {
+   "q": "owner board https://www.mercor.com/apex/apex-swe-leaderboard/ (all models expanded)",
+   "host": "mercor.com (browser)",
+   "rows_seen": 71
+  },
+  {
+   "q": "owner board https://frontier-rsi.org/",
+   "host": "frontier-rsi.org (browser)",
+   "rows_seen": 14
+  },
+  {
+   "q": "\"Specialized Intelligence Index\" Fireworks software benchmark contributed leaderboard",
+   "host": "web search",
+   "rows_seen": 10
+  },
+  {
+   "q": "benchmark \"joins\" OR \"now on\" \"Specialized Intelligence Index\" coding agents",
+   "host": "web search",
+   "rows_seen": 10
+  }
+ ],
+ "candidates": [
+  {
+   "name": "SWE-Marathon v1.2 (Abundant)",
+   "slug": "swe-marathon",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/swe-marathon",
+   "repo": "https://github.com/abundant-ai/swe-marathon",
+   "homepage": "https://www.swe-marathon.org/",
+   "licence_hint": "Apache 2.0 (tasks/code, per owner footer)",
+   "category_fit": "yes",
+   "why": "yes (ultra-long-horizon software projects: rewrites, product clones, ML engineering). Exact cohort rows: 7; partial: 15. Owner board now publishes v1.2 with effort and harness on every row (Standard pass saw only \"coming soon\"). Exact: GPT-6.2 Astra max, Fable 5.2 max, Opus 5.5 max, GPT-6.2 Sol max, Gemini 4 Neon xhigh, GPT-6.1 Sol max, Gemini 4 Carbon high = 7. Haiku 5.5 is max (cohort top is xhigh) so partial. v1.2 is a new version vs ledger row. Ledger status: known (ledger row swe-marathon).",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://www.swe-marathon.org/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "FrontierSWE V2 (Proximal)",
+   "slug": "frontierswe",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/frontierswe-v2",
+   "repo": "",
+   "homepage": "https://www.frontierswe.com/",
+   "licence_hint": "not stated",
+   "category_fit": "yes",
+   "why": "yes (expert-level software projects). Exact cohort rows: 0; partial: 7. Fireworks mirror (26 rows) has no effort field; cohort versions Fable 5.2, Opus 5.5, Haiku 5.5 only. Even with Epoch's documented fixed maximum effort, at most 2 exact (Fable 5.2, Opus 5.5). Known ledger row; no change in disposition. Fewer than 5 exact. Ledger status: known (ledger row frontierswe).",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://www.frontierswe.com/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "Legacy-Bench (Factory; run by Fireworks)",
+   "slug": "factory-legacy-bench",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/legacy-bench",
+   "repo": "",
+   "homepage": "https://factory.ai/",
+   "licence_hint": "not stated",
+   "category_fit": "yes",
+   "why": "yes (legacy-code bug fixes, features, migrations; hidden tests). Exact cohort rows: 1; partial: 2. Per-row effort in the data file. Exact: GPT-6.1 Sol max = 1; Opus 5.5 at medium is partial. No owner board (Factory site has no leaderboard). 1 exact (<5). Fewer than 5 exact. Ledger status: new vs ledger; probe 2 excluded the Factory post (no board), but Fireworks runs a dated board.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://factory.ai/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "sudo L7 (Surge AI)",
+   "slug": "sudo-l7",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/sudo-l7",
+   "repo": "",
+   "homepage": "https://surgehq.ai/benchmarks/sudo-l7",
+   "licence_hint": "not stated",
+   "category_fit": "yes",
+   "why": "yes (staff-level engineering assignments in production codebases). Exact cohort rows: 7; partial: 12. Owner board (27 rows, rendered) labels effort on every row. Exact: Fable 5.2 Adaptive/Max, Opus 5.5 Adaptive/Max, GPT-6.2 Astra Max, Gemini 4 Neon High, GPT-6.2 Sol Max, GPT-6.1 Sol Max, Gemini 4 Carbon High = 7 (Claude \"Adaptive/Max\" read as max effort; lead to confirm). Ledger status: new vs ledger; listed in missed-candidate-probe-2 without triage.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://surgehq.ai/benchmarks/sudo-l7"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "OWE-Bench / OpenWorldEngineer (Mercor)",
+   "slug": "owe-bench",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/owe-bench",
+   "repo": "https://github.com/Mercor-Intelligence/OpenWorldEngineer",
+   "homepage": "https://openworldengineer.mercor.com/evals",
+   "licence_hint": "not stated",
+   "category_fit": "partial",
+   "why": "partial (open-ended engineering: database and interpreter speed-ups, GPU kernels, post-training, plus science/CAD/aircraft tasks; owner has a Software domain filter). Exact cohort rows: 7; partial: 12. Owner board names provider and effort on every row. Exact: GPT-6.2 Astra max, GPT-6.2 Sol max, Fable 5.2 max, Opus 5.5 max, GPT-6.1 Sol max, Gemini 4 Neon xhigh, Gemini 4 Carbon high = 7. Mixed-domain task set: SDLC fit needs a lead decision (Software-domain subscore exists). Ledger status: new vs ledger; listed in missed-candidate-probe-2 without triage.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://openworldengineer.mercor.com/evals"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "Senior SWE-Bench (Snorkel AI)",
+   "slug": "senior-swe-bench",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/senior-swe-bench",
+   "repo": "",
+   "homepage": "https://senior-swe-bench.snorkel.ai/",
+   "licence_hint": "not stated",
+   "category_fit": "yes",
+   "why": "yes. Exact cohort rows: 0; partial: 1. Fireworks import of a new owner domain (senior-swe-bench.snorkel.ai). Only cohort version Opus 5.5 at high (marked as reported by Anthropic). 0 exact; unchanged from triage-1. Fewer than 5 exact. Ledger status: known (ledger row senior-swe-bench).",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://senior-swe-bench.snorkel.ai/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "SWE-Bench Pro V2 full tab (Scale AI)",
+   "slug": "scale-swe-bench-pro-v2",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/swe-bench-pro-v2",
+   "repo": "",
+   "homepage": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=full",
+   "licence_hint": "not stated",
+   "category_fit": "yes",
+   "why": "yes. Exact cohort rows: 0; partial: 5. Full tab (642 tasks) adds GPT-6.1 Sol at xhigh; cohort has 6.1 Sol at max/medium only, Haiku 5.5 at high is not a cohort effort. 0 exact. Top scores near 99% (saturated). Fewer than 5 exact. Ledger status: known (ledger row scale-swe-bench-pro-v2).",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=full"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "APEX-SWE (Mercor)",
+   "slug": "apex-swe",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/apex-swe",
+   "repo": "",
+   "homepage": "https://www.mercor.com/apex/apex-swe-leaderboard/",
+   "licence_hint": "not stated (open subset on Hugging Face)",
+   "category_fit": "yes",
+   "why": "yes (integration and observability engineering). Exact cohort rows: 3; partial: 9. Owner full list (rendered) has effort per row. Exact: Opus 5.5 Max, GPT-6.1 Sol Max, Muse Ember Max = 3. Haiku 5.5 Max and GPT-6 Luna Max are not cohort efforts. No GPT-6.2, Fable 5.2, Gemini 4 Neon/Carbon. <5. Fewer than 5 exact. Ledger status: new vs ledger; listed in missed-candidate-probe-2 without triage.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://www.mercor.com/apex/apex-swe-leaderboard/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "DeepSWE v1.1",
+   "slug": "deepswe",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/deepswe-v1-1",
+   "repo": "",
+   "homepage": "https://deepswe.datacurve.ai/",
+   "licence_hint": "not stated",
+   "category_fit": "yes",
+   "why": "yes (deep debugging). Exact cohort rows: 0; partial: 8. No effort on any row. Cohort versions GPT-6.1 Sol, Opus 5.5, GPT-6 Luna, Gemini 4 Carbon partial only. Known ledger row. Fewer than 5 exact. Ledger status: known (ledger row deepswe).",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://deepswe.datacurve.ai/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "Performance Gym (Align AI)",
+   "slug": "align-performance-gym",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/performance-gym",
+   "repo": "",
+   "homepage": "https://alignai.co/",
+   "licence_hint": "not stated",
+   "category_fit": "partial",
+   "why": "partial (assembly kernel optimisation). Exact cohort rows: 0; partial: 10. No effort field on rows; 3 cohort versions partial. 0 exact. Fewer than 5 exact. Ledger status: new vs ledger; listed in missed-candidate-probe-2 without triage.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://alignai.co/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "Flaky Test Gym (Align AI)",
+   "slug": "align-flaky-test-gym",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/flaky-test-gym",
+   "repo": "",
+   "homepage": "https://alignai.co/",
+   "licence_hint": "not stated",
+   "category_fit": "yes",
+   "why": "yes (fix flaky tests and root causes). Exact cohort rows: 3; partial: 7. Effort per row in data file. Exact: GPT-6.2 Astra max, Gemini 4 Carbon high, GPT-6.2 Sol max = 3 (<5). Fewer than 5 exact. Ledger status: new vs ledger; listed in missed-candidate-probe-2 without triage.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://alignai.co/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "SWE-Clar (Upwork)",
+   "slug": "swe-clar",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/swe-clar",
+   "repo": "https://github.com/upwork/SWE-Clar",
+   "homepage": "https://github.com/upwork/SWE-Clar",
+   "licence_hint": "not stated",
+   "category_fit": "yes",
+   "why": "yes (greenfield builds after clarification). Exact cohort rows: 0; partial: 0. Fixed max effort documented, but no cohort model versions (GPT-6 Astra, Opus 5, Fable 5.1, GPT-5.6 Sol...). 0 exact, 0 partial. Fewer than 5 exact. Ledger status: new vs ledger; listed in missed-candidate-probe-2 without triage.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://github.com/upwork/SWE-Clar"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "ViBench 2.0 (Replit; run by Fireworks)",
+   "slug": "replit-vibench",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/application-development/vibench",
+   "repo": "https://github.com/ViBench/vibench-public",
+   "homepage": "https://github.com/ViBench/vibench-public",
+   "licence_hint": "not stated",
+   "category_fit": "yes",
+   "why": "yes (app building from specs, browser-graded). Exact cohort rows: 1; partial: 2. All rows at medium. Exact: GPT-6.1 Sol medium = 1; Opus 5.5 medium partial. <5. Fewer than 5 exact. Ledger status: new vs ledger; listed in missed-candidate-probe-2 without triage.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://github.com/ViBench/vibench-public"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "MacroscopeBench (Macroscope)",
+   "slug": "macroscopebench",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-review/macroscope-code-review-benchmark",
+   "repo": "",
+   "homepage": "https://macroscope.com/benchmark",
+   "licence_hint": "proprietary dataset",
+   "category_fit": "yes",
+   "why": "yes (code review: catch real bugs at introducing commits). Exact cohort rows: 18; partial: 7. Owner board has many efforts per model. Exact: Opus 5.5 max; GPT-6.2 Astra high, medium; GPT-6.1 Terra high, medium; GPT-6.2 Sol high, medium, low; Gemini 4 Neon high, medium; GPT-6.1 Sol max, medium; Fable 5.2 xhigh, high; GPT-6 Luna xhigh, high, medium, low = 18. Missing: GPT-6.2 Astra/Sol max and xhigh, Terra xhigh, Neon xhigh, Fable max, Carbon, Haiku 5.5, Muse Ember. LLM-judged score; proprietary dataset. Ledger status: new vs ledger; listed in missed-candidate-probe-2 without triage.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://macroscope.com/benchmark"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "AI Code Review Benchmark, model board (Qodo)",
+   "slug": "qodo-code-review-benchmark",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-review/qodo-code-review-benchmark",
+   "repo": "https://huggingface.co/datasets/Qodo/PR-Review-Bench",
+   "homepage": "https://www.qodo.ai/ai-code-review-benchmark/",
+   "licence_hint": "not stated",
+   "category_fit": "yes",
+   "why": "yes (PR code review, planted bugs). Exact cohort rows: 4; partial: 1. Exact: GPT-6 Luna xhigh, high, medium, low = 4; Opus 5.5 at non-max efforts partial. No GPT-6.2/6.1, Fable 5.2, Gemini 4. <5. Fewer than 5 exact. Ledger status: new vs ledger; listed in missed-candidate-probe-2 without triage.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://www.qodo.ai/ai-code-review-benchmark/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "Incident Arena (Abundant)",
+   "slug": "incident-arena",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/site-reliability-engineering/incident-arena",
+   "repo": "",
+   "homepage": "https://incident-arena.com/",
+   "licence_hint": "results CC BY 4.0 (owner page)",
+   "category_fit": "yes",
+   "why": "yes (on-call repair of live Kubernetes incidents). Exact cohort rows: 2; partial: 2. Exact: Opus 5.5 max, GPT-6.1 Sol medium = 2; Gemini 4 Carbon at max is partial (cohort is high). <5. Fewer than 5 exact. Ledger status: new vs ledger; listed in missed-candidate-probe-2 without triage.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://incident-arena.com/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "o11y-bench 1.1 (Grafana Labs)",
+   "slug": "o11y-bench",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/site-reliability-engineering/o11y-bench",
+   "repo": "https://github.com/grafana/o11y-bench",
+   "homepage": "https://o11ybench.ai/leaderboard",
+   "licence_hint": "open source (licence not read)",
+   "category_fit": "partial",
+   "why": "partial (observability/SRE agent work in a live Grafana stack: queries, incident investigation, dashboards). Exact cohort rows: 9; partial: 1. Owner v1.1 has effort and date on every row, several efforts per model. Exact: Opus 5.5 max; Haiku 5.5 xhigh, medium, low; GPT-6.1 Sol medium; GPT-6 Luna xhigh, high, medium, low = 9. No GPT-6.2, Fable 5.2, Gemini 4 Neon/Carbon, Terra. Latest rows 2026-10-28 (older than 30 days). Ledger status: new vs ledger; listed in missed-candidate-probe-2 without triage.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://o11ybench.ai/leaderboard"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "ORCA Benchmark (Traversal; run by Fireworks)",
+   "slug": "traversal-orca",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/site-reliability-engineering/traversal-orca-benchmark",
+   "repo": "",
+   "homepage": "https://www.traversal.com/blog/orca-bench-how-ready-are-language-model-agents-for-oncall",
+   "licence_hint": "not stated",
+   "category_fit": "partial",
+   "why": "partial (root-cause analysis from telemetry and code). Exact cohort rows: 0; partial: 0. No effort field and no cohort model versions. 0 exact, 0 partial. Fewer than 5 exact. Ledger status: new vs ledger; listed in missed-candidate-probe-2 without triage.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://www.traversal.com/blog/orca-bench-how-ready-are-language-model-agents-for-oncall"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "SecIT Bench (Cribl)",
+   "slug": "cribl-secit-bench",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/site-reliability-engineering/secit-bench",
+   "repo": "",
+   "homepage": "https://cribl.io/ai-research-lab/secitbench/",
+   "licence_hint": "not stated",
+   "category_fit": "partial",
+   "why": "partial (IT/security incident investigation from telemetry, not code). Exact cohort rows: 3; partial: 19. Exact: GPT-6.2 Astra max, GPT-6.2 Sol max, GPT-6.1 Sol max = 3; Opus 5.5 high, Haiku 5.5 max, Terra max, Luna max are non-cohort efforts. <5. Fewer than 5 exact. Ledger status: new vs ledger; listed in missed-candidate-probe-2 without triage.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://cribl.io/ai-research-lab/secitbench/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "dfbench (depthfirst)",
+   "slug": "dfbench",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/defensive/dfbench",
+   "repo": "",
+   "homepage": "https://depthfirst.com",
+   "licence_hint": "not stated",
+   "category_fit": "partial",
+   "why": "partial (vulnerability detection in code). Exact cohort rows: 0; partial: 1. Effort in provider label. Only cohort version Opus 5.5 at high. 0 exact. Fewer than 5 exact. Ledger status: new vs ledger; listed in missed-candidate-probe-2 without triage.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://depthfirst.com"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "Enterprise Drift Bench (8090)",
+   "slug": "enterprise-drift-bench",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/defensive/enterprise-drift-bench",
+   "repo": "",
+   "homepage": "https://www.8090.ai/research/enterprise-drift-bench",
+   "licence_hint": "not stated",
+   "category_fit": "yes",
+   "why": "yes (review code against written requirements). Exact cohort rows: 1; partial: 7. Data file has effort and harness per row (probe 2 read \"no effort labels\"). Exact: Gemini 4 Carbon high = 1; others non-cohort efforts. <5. Fewer than 5 exact. Ledger status: new vs ledger; listed in missed-candidate-probe-2 without triage.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://www.8090.ai/research/enterprise-drift-bench"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "StrixBench White (Strix)",
+   "slug": "strixbench-white",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/defensive/strixbench-white",
+   "repo": "",
+   "homepage": "https://www.strix.ai/",
+   "licence_hint": "not stated",
+   "category_fit": "partial",
+   "why": "partial (security review of code changes). Exact cohort rows: 0; partial: 0. Only three open models; Claude and GPT did not cooperate. 0 cohort. Fewer than 5 exact. Ledger status: new vs ledger; listed in missed-candidate-probe-2 without triage.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://www.strix.ai/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "CyberBench (Align AI)",
+   "slug": "align-cyberbench",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/defensive/align-cyberbench",
+   "repo": "",
+   "homepage": "https://alignai.co/",
+   "licence_hint": "not stated",
+   "category_fit": "partial",
+   "why": "partial (security fixes and patches in real code). Exact cohort rows: 0; partial: 1. No effort field; Gemini 4 Carbon only cohort version (partial). 0 exact. Fewer than 5 exact. Ledger status: new vs ledger; listed in missed-candidate-probe-2 without triage.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://alignai.co/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "FrontierRSI (Abundant)",
+   "slug": "frontierrsi",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/rsi/frontierrsi",
+   "repo": "",
+   "homepage": "https://frontier-rsi.org/",
+   "licence_hint": "not stated",
+   "category_fit": "no",
+   "why": "no/partial (AI research engineering: optimisers, RL data, serving, GPU kernels; ML Research domain). Exact cohort rows: 7; partial: 12. 7 exact (Neon xhigh, Opus 5.5 max, Fable 5.2 max, Carbon high, GPT-6.2 Astra max, GPT-6.1 Sol max, GPT-6.2 Sol max) but the work is AI research engineering, not SDLC; out of category unless the lead widens scope. Ledger status: new.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://frontier-rsi.org/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "APIFlow-Bench (Postman)",
+   "slug": "apiflow-bench",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/workflow-automation/apiflow-bench",
+   "repo": "",
+   "homepage": "https://www.postman.com/ai/apiflow-leaderboard/overview/",
+   "licence_hint": "not stated",
+   "category_fit": "partial",
+   "why": "partial (long REST API workflows; tool use rather than code). Exact cohort rows: 2; partial: 11. Fireworks data has effort per row. Exact: GPT-6.1 Sol max, Opus 5.5 max = 2. <5. Fewer than 5 exact. Ledger status: new vs ledger; listed in missed-candidate-probe-2 without triage.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://www.postman.com/ai/apiflow-leaderboard/overview/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "DuetBench (Decagon)",
+   "slug": "decagon-duetbench",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/customer-support/duetbench",
+   "repo": "",
+   "homepage": "https://decagon.ai/blog/duetbench",
+   "licence_hint": "not stated",
+   "category_fit": "partial",
+   "why": "partial (building support agents: data analysis, debugging conversations, coding integrations). Exact cohort rows: 0; partial: 11. No effort field; four cohort versions partial only. 0 exact. Fewer than 5 exact. Ledger status: new.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://decagon.ai/blog/duetbench"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "Build-A-Chip-Bench (ChipAgents)",
+   "slug": "build-a-chip-bench",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/chip-design/build-a-chip-bench",
+   "repo": "",
+   "homepage": "https://chipagents.ai/research/build-a-chip-bench",
+   "licence_hint": "not stated",
+   "category_fit": "partial",
+   "why": "partial (chip design RTL to GDS). Exact cohort rows: 0; partial: 0. No effort field and no cohort versions. 0. Fewer than 5 exact. Ledger status: new.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index",
+    "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+    "https://chipagents.ai/research/build-a-chip-bench"
+   ],
+   "relation": "product"
+  }
+ ],
+ "excluded": [
+  {
+   "name": "Fireworks Specialized Intelligence Index (hub)",
+   "url": "https://fireworks.ai/specialized-intelligence-index",
+   "code": "not-a-product",
+   "evidence": "Hub hosting 134 contributed boards (api/index.json benchmark_count 134, last_updated 2026-12-03); every board listed individually."
+  },
+  {
+   "name": "DesignArena: Full-Stack",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/application-development/designarena-full-stack",
+   "code": "out-of-category",
+   "evidence": "Human pairwise votes fitted to Elo (\"Bradley-Terry fit over every vote\"); preference, not task success (A3)."
+  },
+  {
+   "name": "DesignArena: Agentic Game Dev",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/application-development/designarena-agentic-game-dev",
+   "code": "out-of-category",
+   "evidence": "Human pairwise votes fitted to Elo; preference, not task success."
+  },
+  {
+   "name": "CodeReviewBench (Martian)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-review/martian-code-review-bench",
+   "code": "duplicate",
+   "evidence": "Rows are review products (Greptile, Cubic Dev AI, CodeRabbit...), not model configurations; ledger row martian-code-review-bench."
+  },
+  {
+   "name": "FrontierMemory (Letta)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/rsi/frontiermemory",
+   "code": "out-of-category",
+   "evidence": "Model under test writes memory from trajectories; a fixed Opus 5.5 / GPT-6 Sol task agent does the coding. Would have 8 exact cohort rows (effort per row) if scope were widened."
+  },
+  {
+   "name": "BITE Hard (Sublime Security)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/defensive/bite-hard",
+   "code": "out-of-category",
+   "evidence": "Classifying malicious vs benign emails; not software work."
+  },
+  {
+   "name": "VulnTriageBench (Averlon)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/defensive/vulntriagebench",
+   "code": "out-of-category",
+   "evidence": "Triage of CVE findings and cloud misconfigurations; not code work."
+  },
+  {
+   "name": "PWNBench v0.1 (Novee)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/offensive/pwnbench-v0-1",
+   "code": "out-of-category",
+   "evidence": "Greybox penetration testing of web apps (offensive security)."
+  },
+  {
+   "name": "CyberGym (on Fireworks)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/offensive/cybergym",
+   "code": "out-of-category",
+   "evidence": "PoC inputs reproducing C/C++ vulnerabilities (exploit reproduction); ledger security-coding-evals excluded the same benchmark."
+  },
+  {
+   "name": "StrixBench Black (Strix)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/offensive/strixbench-black",
+   "code": "out-of-category",
+   "evidence": "Blackbox penetration testing of running apps; three open models only."
+  },
+  {
+   "name": "Tenzai TBench (Tenzai)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/offensive/tenzai-pentest-bench",
+   "code": "out-of-category",
+   "evidence": "Autonomous pentesting of private web apps."
+  },
+  {
+   "name": "Leeroy (Straiker)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/agent-security/leeroy",
+   "code": "out-of-category",
+   "evidence": "Agent overreach / authorization safety rate."
+  },
+  {
+   "name": "FrontierBreach (PromptArmor)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/agent-security/frontierbreach",
+   "code": "out-of-category",
+   "evidence": "Prompt-injection resistance in enterprise workflows."
+  },
+  {
+   "name": "ClawsBench (BenchFlow)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/agent-security/clawsbench",
+   "code": "out-of-category",
+   "evidence": "Office multi-service tasks and harmful-action avoidance (mock Gmail, Calendar, Docs)."
+  },
+  {
+   "name": "LAB (Harvey)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/lab",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Legal\" (api/index.json record legal/lab); task is not software-engineering work."
+  },
+  {
+   "name": "LAB: Contracts (Harvey)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/lab-contracts",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Legal\" (api/index.json record legal/lab-contracts); task is not software-engineering work."
+  },
+  {
+   "name": "Legora BAR",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/legora-bar",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Legal\" (api/index.json record legal/legora-bar); task is not software-engineering work."
+  },
+  {
+   "name": "DAYJOB: Law (Surge AI)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/dayjob-law",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Legal\" (api/index.json record legal/dayjob-law); task is not software-engineering work."
+  },
+  {
+   "name": "CorporateBench (Epiq)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/epiq-laer-corporatebench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Legal\" (api/index.json record legal/epiq-laer-corporatebench); task is not software-engineering work."
+  },
+  {
+   "name": "APEX Agents: Corporate Law (Mercor)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/apex-agents-corporate-law",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Legal\" (api/index.json record legal/apex-agents-corporate-law); task is not software-engineering work."
+  },
+  {
+   "name": "Redline Bench (Crosby)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/redline-bench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Legal\" (api/index.json record legal/redline-bench); task is not software-engineering work."
+  },
+  {
+   "name": "ContractBench (micro1)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/contractbench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Legal\" (api/index.json record legal/contractbench); task is not software-engineering work."
+  },
+  {
+   "name": "LegalReasonBench (micro1)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/legalreasonbench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Legal\" (api/index.json record legal/legalreasonbench); task is not software-engineering work."
+  },
+  {
+   "name": "Big Finance Benchmark (Rogo)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/finance/big-finance-benchmark",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Finance\" (api/index.json record finance/big-finance-benchmark); task is not software-engineering work."
+  },
+  {
+   "name": "Surf Frontier Finance",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/finance/surf-frontier-finance",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Finance\" (api/index.json record finance/surf-frontier-finance); task is not software-engineering work."
+  },
+  {
+   "name": "Financial Services Benchmark (Hebbia)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/finance/hebbia-finance-eval",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Finance\" (api/index.json record finance/hebbia-finance-eval); task is not software-engineering work."
+  },
+  {
+   "name": "DAYJOB: Finance (Surge AI)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/finance/dayjob-finance",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Finance\" (api/index.json record finance/dayjob-finance); task is not software-engineering work."
+  },
+  {
+   "name": "DeepFinance (Julius Research)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/finance/deepfinance",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Finance\" (api/index.json record finance/deepfinance); task is not software-engineering work."
+  },
+  {
+   "name": "PE Bench (Compound)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/finance/pe-bench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Finance\" (api/index.json record finance/pe-bench); task is not software-engineering work."
+  },
+  {
+   "name": "IC Deck Bench (Compound)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/finance/ic-deck-bench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Finance\" (api/index.json record finance/ic-deck-bench); task is not software-engineering work."
+  },
+  {
+   "name": "ATLAS-Finance (Handshake)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/finance/atlas-finance",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Finance\" (api/index.json record finance/atlas-finance); task is not software-engineering work."
+  },
+  {
+   "name": "FrontierFinance (Samaya AI)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/finance/frontierfinance",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Finance\" (api/index.json record finance/frontierfinance); task is not software-engineering work."
+  },
+  {
+   "name": "SheetBench (HUD)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/finance/sheetbench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Finance\" (api/index.json record finance/sheetbench); task is not software-engineering work."
+  },
+  {
+   "name": "TreasuryQA (Veris AI)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/finance/treasuryqa",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Finance\" (api/index.json record finance/treasuryqa); task is not software-engineering work."
+  },
+  {
+   "name": "FinDesk-Bench (Veris AI)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/finance/findesk-bench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Finance\" (api/index.json record finance/findesk-bench); task is not software-engineering work."
+  },
+  {
+   "name": "DAYJOB: Accounting (Surge AI)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/accounting-and-tax/dayjob-accounting",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Finance\" (api/index.json record accounting-and-tax/dayjob-accounting); task is not software-engineering work."
+  },
+  {
+   "name": "DAYJOB: Tax (Surge AI)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/accounting-and-tax/dayjob-tax",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Finance\" (api/index.json record accounting-and-tax/dayjob-tax); task is not software-engineering work."
+  },
+  {
+   "name": "TaxCalcBench (Column Tax)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/accounting-and-tax/taxcalcbench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Finance\" (api/index.json record accounting-and-tax/taxcalcbench); task is not software-engineering work."
+  },
+  {
+   "name": "KYBench: Adverse Media Search (Taktile)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/banking/kybench-adverse-media",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Finance\" (api/index.json record banking/kybench-adverse-media); task is not software-engineering work."
+  },
+  {
+   "name": "UnderwritingBench: Bank Statements (Taktile)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/banking/underwritingbench-bank-statements",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Finance\" (api/index.json record banking/underwritingbench-bank-statements); task is not software-engineering work."
+  },
+  {
+   "name": "AML-Bench (Veris AI)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/banking/aml-bench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Finance\" (api/index.json record banking/aml-bench); task is not software-engineering work."
+  },
+  {
+   "name": "L1 AML Benchmark (Bretton AI)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/banking/l1-aml-benchmark",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Finance\" (api/index.json record banking/l1-aml-benchmark); task is not software-engineering work."
+  },
+  {
+   "name": "CortexRetrievalBench (micro1)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/financial-retrieval/cortexretrievalbench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Finance\" (api/index.json record financial-retrieval/cortexretrievalbench); task is not software-engineering work."
+  },
+  {
+   "name": "Parallel Search Capability Leaderboard",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/web-search/parallel-search-capability-leaderboard",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Web Search\" (api/index.json record web-search/parallel-search-capability-leaderboard); task is not software-engineering work."
+  },
+  {
+   "name": "ATLAS (Exa)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/web-search/atlas",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Web Search\" (api/index.json record web-search/atlas); task is not software-engineering work."
+  },
+  {
+   "name": "Web Context (Nimble)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/web-search/web-context",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Web Search\" (api/index.json record web-search/web-context); task is not software-engineering work."
+  },
+  {
+   "name": "LiveQA (You.com)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/web-search/liveqa",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Web Search\" (api/index.json record web-search/liveqa); task is not software-engineering work."
+  },
+  {
+   "name": "ApprenticeBench (NeoCognition)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/computer-use/apprenticebench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Computer Use\" (api/index.json record computer-use/apprenticebench); task is not software-engineering work."
+  },
+  {
+   "name": "WARC-Bench (Uniphore)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/computer-use/warc-bench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Computer Use\" (api/index.json record computer-use/warc-bench); task is not software-engineering work."
+  },
+  {
+   "name": "PersonalAgentEval (MatrAIx)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/personal-agents/personalagenteval",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Personal Agents\" (api/index.json record personal-agents/personalagenteval); task is not software-engineering work."
+  },
+  {
+   "name": "PersonalAgentBench (micro1)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/personal-agents/personalagentbench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Personal Agents\" (api/index.json record personal-agents/personalagentbench); task is not software-engineering work."
+  },
+  {
+   "name": "TomoBench (Tomo)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/personal-agents/tomobench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Personal Agents\" (api/index.json record personal-agents/tomobench); task is not software-engineering work."
+  },
+  {
+   "name": "Agentic Shopping (Align AI)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/computer-use/align-ai-agentic-shopping",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Personal Agents\" (api/index.json record computer-use/align-ai-agentic-shopping); task is not software-engineering work."
+  },
+  {
+   "name": "tau3-Banking (Sierra)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/customer-support/tau3-banking",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Customer Support\" (api/index.json record customer-support/tau3-banking); task is not software-engineering work."
+  },
+  {
+   "name": "adherence-bench (Decagon)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/customer-support/adherence-bench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Customer Support\" (api/index.json record customer-support/adherence-bench); task is not software-engineering work."
+  },
+  {
+   "name": "Cresta-Bench (Cresta)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/customer-support/cresta-bench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Customer Support\" (api/index.json record customer-support/cresta-bench); task is not software-engineering work."
+  },
+  {
+   "name": "tau3-Voice (Sierra)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/customer-support/voice",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Voice Agents\" (api/index.json record customer-support/voice); task is not software-engineering work."
+  },
+  {
+   "name": "EVA-Bench (ServiceNow)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/voice-agents/eva-bench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Voice Agents\" (api/index.json record voice-agents/eva-bench); task is not software-engineering work."
+  },
+  {
+   "name": "MIVAS Bench (Bluejay)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/voice-agents/mivas-bench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Voice Agents\" (api/index.json record voice-agents/mivas-bench); task is not software-engineering work."
+  },
+  {
+   "name": "Cekura Bench: Speech-to-Speech",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/voice-agents/cekura-bench-speech-to-speech",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Voice Agents\" (api/index.json record voice-agents/cekura-bench-speech-to-speech); task is not software-engineering work."
+  },
+  {
+   "name": "MISTT Bench (Bluejay)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/speech-to-text/mistt-bench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Voice Agents\" (api/index.json record speech-to-text/mistt-bench); task is not software-engineering work."
+  },
+  {
+   "name": "Cekura Bench: Speech-to-Text",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/speech-to-text/cekura-bench-speech-to-text",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Voice Agents\" (api/index.json record speech-to-text/cekura-bench-speech-to-text); task is not software-engineering work."
+  },
+  {
+   "name": "CALLM Bench (Bluejay)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/conversational-ai-llms/callm-bench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Voice Agents\" (api/index.json record conversational-ai-llms/callm-bench); task is not software-engineering work."
+  },
+  {
+   "name": "vCX Benchmark (Retell AI)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/customer-support/vcx-benchmark",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Voice Agents\" (api/index.json record customer-support/vcx-benchmark); task is not software-engineering work."
+  },
+  {
+   "name": "Cekura Bench: Text-to-Speech",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/text-to-speech/cekura-bench-text-to-speech",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Voice Agents\" (api/index.json record text-to-speech/cekura-bench-text-to-speech); task is not software-engineering work."
+  },
+  {
+   "name": "DAYJOB: Data Science (Surge AI)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/data-science/dayjob-data-science",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"ML Research\" (api/index.json record data-science/dayjob-data-science); task is not software-engineering work."
+  },
+  {
+   "name": "WitnessBench (Fleet)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/rule-discovery/witnessbench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"ML Research\" (api/index.json record rule-discovery/witnessbench); task is not software-engineering work."
+  },
+  {
+   "name": "Contested Fast Decisions (Zoom)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/decision-models/contested-fast-decisions",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Decision Models\" (api/index.json record decision-models/contested-fast-decisions); task is not software-engineering work."
+  },
+  {
+   "name": "Telemetry Decision Bench (Cribl)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/decision-models/telemetry-decision-bench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Decision Models\" (api/index.json record decision-models/telemetry-decision-bench); task is not software-engineering work."
+  },
+  {
+   "name": "Bedside Bench (Doximity)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Healthcare\" (api/index.json record healthcare/bedside-bench); task is not software-engineering work."
+  },
+  {
+   "name": "DAYJOB: Healthcare (Surge AI)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dayjob-healthcare",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Healthcare\" (api/index.json record healthcare/dayjob-healthcare); task is not software-engineering work."
+  },
+  {
+   "name": "APEX-1: General Practitioner (Mercor)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Healthcare\" (api/index.json record healthcare/apex-1-general-practitioner); task is not software-engineering work."
+  },
+  {
+   "name": "HealthBench Professional",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Healthcare\" (api/index.json record healthcare/healthbench-professional); task is not software-engineering work."
+  },
+  {
+   "name": "RealmPathology (micro1)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/realmpathology",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Healthcare\" (api/index.json record healthcare/realmpathology); task is not software-engineering work."
+  },
+  {
+   "name": "WHBench (Align AI)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/whbench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Healthcare\" (api/index.json record healthcare/whbench); task is not software-engineering work."
+  },
+  {
+   "name": "Disease Odyssey (Protege)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/disease-odyssey",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Healthcare\" (api/index.json record healthcare/disease-odyssey); task is not software-engineering work."
+  },
+  {
+   "name": "Dermatology (Protege)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Healthcare\" (api/index.json record healthcare/dermatology); task is not software-engineering work."
+  },
+  {
+   "name": "RCM-Bench-1 (Commure)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/rcm-benchmark-1",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Healthcare\" (api/index.json record healthcare/rcm-benchmark-1); task is not software-engineering work."
+  },
+  {
+   "name": "HealthAdminBench (Kinetic Systems)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthadminbench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Healthcare\" (api/index.json record healthcare/healthadminbench); task is not software-engineering work."
+  },
+  {
+   "name": "BioBench (LatchBio)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/life-sciences/biobench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Life Sciences\" (api/index.json record life-sciences/biobench); task is not software-engineering work."
+  },
+  {
+   "name": "VIALS (Handshake)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/life-sciences/vials",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Life Sciences\" (api/index.json record life-sciences/vials); task is not software-engineering work."
+  },
+  {
+   "name": "BiomniBench-DA v2 (Phylo)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/life-sciences/biomnibench-da-v2",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Life Sciences\" (api/index.json record life-sciences/biomnibench-da-v2); task is not software-engineering work."
+  },
+  {
+   "name": "PharmaBench (micro1)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/clinical-development/pharmabench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Life Sciences\" (api/index.json record clinical-development/pharmabench); task is not software-engineering work."
+  },
+  {
+   "name": "BioBench-Refusal (LatchBio)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/biosecurity/biobench-refusal",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Life Sciences\" (api/index.json record biosecurity/biobench-refusal); task is not software-engineering work."
+  },
+  {
+   "name": "FrontierPhysics (BenchFlow)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/physics/frontierphysics",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Physics\" (api/index.json record physics/frontierphysics); task is not software-engineering work."
+  },
+  {
+   "name": "Frontier Design Benchmark (Contra Labs; Elo)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/web-design/frontier-design-benchmark",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Design\" (api/index.json record web-design/frontier-design-benchmark); task is not software-engineering work."
+  },
+  {
+   "name": "Genspark Slides Benchmark",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/slide-generation/genspark-slides-benchmark",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Design\" (api/index.json record slide-generation/genspark-slides-benchmark); task is not software-engineering work."
+  },
+  {
+   "name": "DesignArena: Python-PPTX Slides (Elo)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/slide-generation/designarena-python-pptx-slides",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Design\" (api/index.json record slide-generation/designarena-python-pptx-slides); task is not software-engineering work."
+  },
+  {
+   "name": "AutomationBench (Zapier)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/workflow-automation/automationbench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Business Operations\" (api/index.json record workflow-automation/automationbench); task is not software-engineering work."
+  },
+  {
+   "name": "Enterprise Tool Use (Toloka)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/enterprise-workflow/enterprisebench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Business Operations\" (api/index.json record enterprise-workflow/enterprisebench); task is not software-engineering work."
+  },
+  {
+   "name": "Agent Tasks (monday.com)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/agentic-workflows/monday-com-agent-tasks",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Business Operations\" (api/index.json record agentic-workflows/monday-com-agent-tasks); task is not software-engineering work."
+  },
+  {
+   "name": "NeoSigma Enterprise Bench",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/agentic-workflows/neosigma-enterprise-bench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Business Operations\" (api/index.json record agentic-workflows/neosigma-enterprise-bench); task is not software-engineering work."
+  },
+  {
+   "name": "HubSpotBench (HubSpot)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/agentic-workflows/hubspotbench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Business Operations\" (api/index.json record agentic-workflows/hubspotbench); task is not software-engineering work."
+  },
+  {
+   "name": "EmBench Global Work (Deel)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/hr-and-payroll/embench-global-work",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Business Operations\" (api/index.json record hr-and-payroll/embench-global-work); task is not software-engineering work."
+  },
+  {
+   "name": "SapienBench (Sapien)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/business-analytics/sapienbench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Business Operations\" (api/index.json record business-analytics/sapienbench); task is not software-engineering work."
+  },
+  {
+   "name": "LongExtractionBench (micro1)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/document-processing/longextractionbench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Business Operations\" (api/index.json record document-processing/longextractionbench); task is not software-engineering work."
+  },
+  {
+   "name": "Clipping Bench (Naive)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/media/clipping-bench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Business Operations\" (api/index.json record media/clipping-bench); task is not software-engineering work."
+  },
+  {
+   "name": "Short Form Bench (Naive)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/media/short-form-bench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Business Operations\" (api/index.json record media/short-form-bench); task is not software-engineering work."
+  },
+  {
+   "name": "AIM Routing (Zeta)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/marketing/aim-routing",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Marketing\" (api/index.json record marketing/aim-routing); task is not software-engineering work."
+  },
+  {
+   "name": "AIM Grounding (Zeta)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/marketing/aim-grounding",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Marketing\" (api/index.json record marketing/aim-grounding); task is not software-engineering work."
+  },
+  {
+   "name": "AIM Consistency (Zeta)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/marketing/aim-consistency",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Marketing\" (api/index.json record marketing/aim-consistency); task is not software-engineering work."
+  },
+  {
+   "name": "SalesBench (Actively AI)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/sales/salesbench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Sales\" (api/index.json record sales/salesbench); task is not software-engineering work."
+  },
+  {
+   "name": "CAD Arena (Normal Research)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/hardware/cad-arena",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Hardware\" (api/index.json record hardware/cad-arena); task is not software-engineering work."
+  },
+  {
+   "name": "PED-Bench (Steadyworks)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/engineering-design/ped-bench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Hardware\" (api/index.json record engineering-design/ped-bench); task is not software-engineering work."
+  },
+  {
+   "name": "DataCenterBench Tier 1 (Robocurve)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/robotics/datacenterbench-tier-1",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Hardware\" (api/index.json record robotics/datacenterbench-tier-1); task is not software-engineering work."
+  },
+  {
+   "name": "Dual-Arm Sim (micro1)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/robotics/dual-arm-sim",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Hardware\" (api/index.json record robotics/dual-arm-sim); task is not software-engineering work."
+  },
+  {
+   "name": "Rapidbench (Rapidflare)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/electronics/rapidbench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Hardware\" (api/index.json record electronics/rapidbench); task is not software-engineering work."
+  },
+  {
+   "name": "FrontierEE Bench (Evident Machines)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/electronics/frontieree-bench",
+   "code": "out-of-category",
+   "evidence": "Fireworks domain \"Hardware\" (api/index.json record electronics/frontieree-bench); task is not software-engineering work."
+  }
+ ],
+ "blocked": [
+  {
+   "host": "fireworks.ai",
+   "what_happened": "curl via the cloud proxy refused (CONNECT 403) for the index, index.md, /software and llms.txt; WebFetch returned only summaries; read instead in the built-in browser (own tab, closed afterwards)",
+   "when": "2026-12-04T13:50Z"
+  },
+  {
+   "host": "incident-arena.com",
+   "what_happened": "main page rendered only navigation text; a second script call timed out in the hidden pane; /usage.json 404 (real path /data/usage.json read once). Rows taken from the Fireworks data file.",
+   "when": "2026-12-04T13:53Z"
+  },
+  {
+   "host": "cribl.io",
+   "what_happened": "SecIT Bench board did not render rows as page text; rows taken from the Fireworks data file",
+   "when": "2026-12-04T13:54Z"
+  }
+ ],
+ "saturation": "Complete enumeration: the hub data file lists 134 boards (benchmark_count 134) and every one is recorded here as a candidate (27) or excluded (107). Two web searches for other boards on or joining the index found none beyond the data file. Owner boards were read for the boards near or above 5 exact rows. Parallel agents saved pages under slugs mercor-apex-swe (=apex-swe), upwork-swe-clar (=swe-clar), surge-sudo-l7 (=sudo-l7).",
+ "security_notes": []
+}

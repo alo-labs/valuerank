@@ -1,0 +1,1024 @@
+{
+ "angle": "rig-aggregator-upstream",
+ "queries": [
+  {
+   "q": "fetch llm-stats.com/benchmarks/category/code",
+   "host": "llm-stats.com (WebFetch)",
+   "rows_seen": 43
+  },
+  {
+   "q": "fetch llm-stats.com/benchmarks",
+   "host": "llm-stats.com (WebFetch)",
+   "rows_seen": 20
+  },
+  {
+   "q": "fetch llm-stats.com/sitemap.xml",
+   "host": "llm-stats.com (WebFetch)",
+   "rows_seen": 1
+  },
+  {
+   "q": "fetch llm-stats.com/sitemap/benchmarks.xml (truncated after 'omnibench')",
+   "host": "llm-stats.com (WebFetch)",
+   "rows_seen": 507
+  },
+  {
+   "q": "site:llm-stats.com/benchmarks swe benchmark leaderboard",
+   "host": "websearch",
+   "rows_seen": 10
+  },
+  {
+   "q": "fetch llm-stats.com/benchmarks/category/agents",
+   "host": "llm-stats.com (WebFetch)",
+   "rows_seen": 9
+  },
+  {
+   "q": "site:llm-stats.com/benchmarks code review OR repository OR pull request OR terminal OR webdev",
+   "host": "websearch",
+   "rows_seen": 16
+  },
+  {
+   "q": "site:llm-stats.com/benchmarks agentic coding benchmark 2026 new",
+   "host": "websearch",
+   "rows_seen": 10
+  },
+  {
+   "q": "fetch llm-stats.com/benchmarks/{swe-review,apex-swe,swe-perf,frontier-bench-v0.1,pinchbench,swe-mm}",
+   "host": "llm-stats.com (WebFetch)",
+   "rows_seen": 6
+  },
+  {
+   "q": "raw.githubusercontent.com JonathanChavezTamales/llm-leaderboard README (deprecated data repo)",
+   "host": "raw.githubusercontent.com",
+   "rows_seen": 1
+  },
+  {
+   "q": "api.github.com search repositories llm-stats",
+   "host": "api.github.com",
+   "rows_seen": 10
+  },
+  {
+   "q": "fetch benchlm.ai/coding",
+   "host": "benchlm.ai (WebFetch)",
+   "rows_seen": 47
+  },
+  {
+   "q": "fetch benchlm.ai/benchmarks (WebFetch, truncated)",
+   "host": "benchlm.ai (WebFetch)",
+   "rows_seen": 120
+  },
+  {
+   "q": "benchlm.ai/benchmarks full link dump (browser)",
+   "host": "benchlm.ai (browser)",
+   "rows_seen": 868
+  },
+  {
+   "q": "benchlm.ai detail pages x32 (browser same-origin fetch)",
+   "host": "benchlm.ai (browser)",
+   "rows_seen": 32
+  },
+  {
+   "q": "fetch codesota.com/agentic",
+   "host": "codesota.com (WebFetch)",
+   "rows_seen": 12
+  },
+  {
+   "q": "fetch epoch.ai/benchmarks + /benchmarks/search (browser)",
+   "host": "epoch.ai",
+   "rows_seen": 20
+  },
+  {
+   "q": "fetch epoch.ai/benchmarks/use-this-data",
+   "host": "epoch.ai (WebFetch)",
+   "rows_seen": 6
+  },
+  {
+   "q": "site:epoch.ai/benchmarks coding OR software OR terminal OR SWE",
+   "host": "websearch",
+   "rows_seen": 17
+  },
+  {
+   "q": "fetch surgehq.ai/benchmarks/sudo-l7 (browser)",
+   "host": "surgehq.ai",
+   "rows_seen": 27
+  },
+  {
+   "q": "fetch surgehq.ai/blog/sudo-l7",
+   "host": "surgehq.ai (WebFetch)",
+   "rows_seen": 1
+  },
+  {
+   "q": "fetch kaggle api openclaw-foundation/shellbench leaderboard",
+   "host": "kaggle.com (WebFetch)",
+   "rows_seen": 5
+  },
+  {
+   "q": "fetch openclaw.ai/blog/shellbench-december-update",
+   "host": "openclaw.ai (WebFetch)",
+   "rows_seen": 3
+  },
+  {
+   "q": "fetch mercor.com/apex/apex-swe-leaderboard (browser, expanded)",
+   "host": "mercor.com",
+   "rows_seen": 66
+  },
+  {
+   "q": "fetch mercor.com ots-held-out-swe-bench-verified-leaderboard (browser)",
+   "host": "mercor.com",
+   "rows_seen": 46
+  },
+  {
+   "q": "fetch maxbittker.github.io/runebench (browser)",
+   "host": "github.io",
+   "rows_seen": 36
+  },
+  {
+   "q": "api.github.com search repositories runebench",
+   "host": "api.github.com",
+   "rows_seen": 6
+  },
+  {
+   "q": "fetch index.openhands.dev/api/leaderboard (browser)",
+   "host": "index.openhands.dev",
+   "rows_seen": 33
+  },
+  {
+   "q": "fetch gbaeval.com/results/leaderboard.json (browser)",
+   "host": "gba-eval.com",
+   "rows_seen": 28
+  },
+  {
+   "q": "fetch scarfbench.info/leaderboard (browser)",
+   "host": "scarfbench.info",
+   "rows_seen": 5
+  },
+  {
+   "q": "fetch kaggle api ibm-research/scarfbench leaderboard",
+   "host": "kaggle.com (WebFetch)",
+   "rows_seen": 11
+  },
+  {
+   "q": "kaggle.com/benchmarks coding agent benchmark leaderboard High Reasoning",
+   "host": "websearch",
+   "rows_seen": 10
+  },
+  {
+   "q": "fetch blog.donweb.com cli-bench kaggle",
+   "host": "donweb.com (WebFetch)",
+   "rows_seen": 6
+  },
+  {
+   "q": "fetch unlap.ai/maxxbench",
+   "host": "unlap.ai (WebFetch)",
+   "rows_seen": 21
+  },
+  {
+   "q": "fetch frontier-cs.org (WebFetch + browser)",
+   "host": "frontier-cs.org",
+   "rows_seen": 26
+  },
+  {
+   "q": "fetch lab.einsia.ai/swe-refactor-bench/leaderboard",
+   "host": "einsia.ai (WebFetch)",
+   "rows_seen": 26
+  },
+  {
+   "q": "fetch afterquery.com/leaderboard/ide-bench",
+   "host": "afterquery.com (WebFetch)",
+   "rows_seen": 15
+  },
+  {
+   "q": "fetch afterquery.com/leaderboard/app-bench",
+   "host": "afterquery.com (WebFetch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "fetch edge-bench.org",
+   "host": "edge-bench.org (WebFetch)",
+   "rows_seen": 0
+  },
+  {
+   "q": "fetch portal.nousresearch.com/bench",
+   "host": "nousresearch.com (WebFetch)",
+   "rows_seen": 18
+  },
+  {
+   "q": "fetch toloka.ai/arena",
+   "host": "toloka.ai (WebFetch)",
+   "rows_seen": 0
+  },
+  {
+   "q": "fetch explorationbench.com",
+   "host": "explorationbench.com (WebFetch)",
+   "rows_seen": 0
+  },
+  {
+   "q": "fetch tokenwave.ai (NL2Repo-Pro)",
+   "host": "tokenwave.ai (WebFetch)",
+   "rows_seen": 4
+  },
+  {
+   "q": "fetch bench.matrix.openharmony.cn",
+   "host": "openharmony.cn (WebFetch)",
+   "rows_seen": 0
+  },
+  {
+   "q": "fetch agenticrl-bench.env-lab.ai/leaderboard",
+   "host": "env-lab.ai (WebFetch)",
+   "rows_seen": 14
+  },
+  {
+   "q": "fetch llmrun.dev",
+   "host": "llmrun.dev (WebFetch)",
+   "rows_seen": 1
+  },
+  {
+   "q": "fetch siliconreport.com/benchmarks/best-ai-for-coding",
+   "host": "siliconreport.com (WebFetch)",
+   "rows_seen": 3
+  },
+  {
+   "q": "fetch vellum.ai/llm-leaderboard -> llmleaderboard.com",
+   "host": "llmleaderboard.com (WebFetch)",
+   "rows_seen": 95
+  },
+  {
+   "q": "llmleaderboard.com benchmark detail pages x10 (browser)",
+   "host": "llmleaderboard.com (browser)",
+   "rows_seen": 10
+  },
+  {
+   "q": "fetch respan.ai/models/benchmarks (menu)",
+   "host": "respan.ai (WebFetch)",
+   "rows_seen": 180
+  },
+  {
+   "q": "fetch benchmarklist.com/benchmarks/review_bench",
+   "host": "benchmarklist.com (WebFetch)",
+   "rows_seen": 14
+  },
+  {
+   "q": "fetch benchmarklist.com/benchmarks",
+   "host": "benchmarklist.com (WebFetch)",
+   "rows_seen": 13
+  },
+  {
+   "q": "benchmarklist.com ?ability=coding_agents listing + 21 detail pages (browser)",
+   "host": "benchmarklist.com (browser)",
+   "rows_seen": 121
+  },
+  {
+   "q": "raw.githubusercontent.com Infatoshi/kernelbench.com cuda leaderboard.json",
+   "host": "raw.githubusercontent.com",
+   "rows_seen": 33
+  },
+  {
+   "q": "raw.githubusercontent.com laiso/ts-bench latest-results.json",
+   "host": "raw.githubusercontent.com",
+   "rows_seen": 8
+  },
+  {
+   "q": "fetch kernelbench.com",
+   "host": "kernelbench.com (WebFetch)",
+   "rows_seen": 29
+  },
+  {
+   "q": "fetch developer.android.com/bench (browser, both tabs)",
+   "host": "developer.android.com",
+   "rows_seen": 55
+  },
+  {
+   "q": "fetch toptal.com expertcrowd-swe-benchmark (browser)",
+   "host": "toptal.com",
+   "rows_seen": 7
+  },
+  {
+   "q": "fetch convex.dev/llm-leaderboard/no-guidelines (WebFetch + browser)",
+   "host": "convex.dev",
+   "rows_seen": 34
+  },
+  {
+   "q": "raw.githubusercontent.com get-convex/convex-evals README",
+   "host": "raw.githubusercontent.com",
+   "rows_seen": 1
+  },
+  {
+   "q": "fetch zli12321.github.io/LHTB/leaderboard.html",
+   "host": "github.io (WebFetch)",
+   "rows_seen": 0
+  },
+  {
+   "q": "fetch wolfbench.ai",
+   "host": "wolfbench.ai (WebFetch)",
+   "rows_seen": 5
+  },
+  {
+   "q": "GSO software optimization benchmark leaderboard 2026 (search budget exhausted)",
+   "host": "websearch",
+   "rows_seen": 0
+  },
+  {
+   "q": "Vision2Web benchmark leaderboard 2026 (search budget exhausted)",
+   "host": "websearch",
+   "rows_seen": 0
+  },
+  {
+   "q": "CodeArena leaderboard 2026 (search budget exhausted)",
+   "host": "websearch",
+   "rows_seen": 0
+  },
+  {
+   "q": "fetch vision2web-bench.github.io",
+   "host": "github.io (WebFetch)",
+   "rows_seen": 0
+  },
+  {
+   "q": "fetch gso-bench.github.io",
+   "host": "github.io (WebFetch)",
+   "rows_seen": 0
+  },
+  {
+   "q": "fetch scicode-bench.github.io/leaderboard",
+   "host": "github.io (WebFetch)",
+   "rows_seen": 20
+  },
+  {
+   "q": "fetch spider2-sql.github.io",
+   "host": "github.io (WebFetch)",
+   "rows_seen": 11
+  },
+  {
+   "q": "raw.githubusercontent.com tongye98/Awesome-Code-Benchmark README",
+   "host": "raw.githubusercontent.com",
+   "rows_seen": 250
+  },
+  {
+   "q": "fetch swebenchmobile.com",
+   "host": "swebenchmobile.com (WebFetch)",
+   "rows_seen": 5
+  },
+  {
+   "q": "fetch ramp.nexa-lang.com",
+   "host": "nexa-lang.com (WebFetch)",
+   "rows_seen": 0
+  },
+  {
+   "q": "fetch openrouter.ai/rankings",
+   "host": "openrouter.ai (WebFetch)",
+   "rows_seen": 2
+  },
+  {
+   "q": "fetch openrouter.ai/benchmarks",
+   "host": "openrouter.ai (WebFetch)",
+   "rows_seen": 14
+  },
+  {
+   "q": "fetch datalearner.com coding leaderboard",
+   "host": "datalearner.com (WebFetch)",
+   "rows_seen": 8
+  },
+  {
+   "q": "curl llm-stats/benchlm/epoch/codesota/llmrun/siliconreport/openrouter/datalearner/klu/vellum (proxy test)",
+   "host": "proxy",
+   "rows_seen": 0
+  }
+ ],
+ "candidates": [
+  {
+   "name": "sudo L7 (Surge AI)",
+   "slug": "surge-sudo-l7",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "repo": null,
+   "homepage": "https://surgehq.ai/blog/sudo-l7",
+   "licence_hint": "unknown (© 2026 Surge AI; task set on request)",
+   "category_fit": "yes",
+   "why": "60 senior-engineering coding-agent tasks; every row names model and effort (Adaptive/Max, Max, High, xHigh); 7 exact cohort rows.",
+   "discovered_via": [
+    "https://benchlm.ai/benchmarks",
+    "https://benchlm.ai/benchmarks/sudo-l7"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "Android Bench 2.0 (Google, long-horizon tasks)",
+   "slug": "android-bench",
+   "url": "https://developer.android.com/bench",
+   "repo": null,
+   "homepage": "https://developer.android.com/bench/methodology",
+   "licence_hint": "unknown",
+   "category_fit": "yes",
+   "why": "30 long-horizon Android engineering tasks; rows carry reasoning level and agent; latest results Nov 25, 2026; 5 exact cohort rows. Run by Google's Android team (a model vendor running all labs' models).",
+   "discovered_via": [
+    "https://benchmarklist.com/benchmarks/?ability=coding_agents",
+    "https://benchmarklist.com/benchmarks/android_bench_2/",
+    "https://llm-stats.com/sitemap/benchmarks.xml (androidbench)"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "KernelBench CUDA (kernelbench.com)",
+   "slug": "kernelbench-cuda",
+   "url": "https://kernelbench.com/",
+   "repo": "https://github.com/Infatoshi/kernelbench.com",
+   "homepage": "https://kernelbench.com/",
+   "licence_hint": "unknown",
+   "category_fit": "partial",
+   "why": "Independent GPU-kernel board (3 CUDA problems) with per-row effort in its public leaderboard.json; runs to 2026-12-02; 5 exact cohort rows. Live successor board on the site whose Hard board the ledger has as abandoned.",
+   "discovered_via": [
+    "https://benchmarklist.com/benchmarks/?ability=coding_agents",
+    "https://benchmarklist.com/benchmarks/kernelbench_cuda/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "RuneBench / runescape-bench",
+   "slug": "runebench",
+   "url": "https://maxbittker.github.io/runebench/",
+   "repo": "https://github.com/MaxBittker/runebench",
+   "homepage": "https://maxbittker.github.io/runebench/",
+   "licence_hint": "unknown",
+   "category_fit": "no",
+   "why": "Coding agents play RuneScape by writing TypeScript against an SDK; many effort-labelled rows (6 exact) but the task is gameplay, not SDLC work.",
+   "discovered_via": [
+    "https://benchlm.ai/benchmarks",
+    "https://benchlm.ai/benchmarks/runescapebench"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "APEX-SWE (Mercor)",
+   "slug": "mercor-apex-swe",
+   "url": "https://www.mercor.com/apex/apex-swe-leaderboard/",
+   "repo": "https://github.com/Mercor-Intelligence/apex-swe",
+   "homepage": "https://www.mercor.com/blog/introducing-apex-swe/",
+   "licence_hint": "unknown (eval harness open; tasks private)",
+   "category_fit": "yes",
+   "why": "Mercor's own integration/observability SWE benchmark; effort on every row; no GPT-6.2, Fable 5.2 or Gemini 4 rows; 3 exact.",
+   "discovered_via": [
+    "https://llm-stats.com/benchmarks/apex-swe",
+    "https://benchlm.ai/benchmarks",
+    "https://benchlm.ai/benchmarks/mercorapexsweterminus2"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "SWE-bench Verified Extended (Mercor)",
+   "slug": "mercor-swe-bench-verified-extended",
+   "url": "https://www.mercor.com/apex/mercor-extended/ots-held-out-swe-bench-verified-leaderboard/",
+   "repo": null,
+   "homepage": "https://www.mercor.com/apex/",
+   "licence_hint": "unknown",
+   "category_fit": "yes",
+   "why": "Mercor run of SWE-bench Verified plus 50 held-out Mercor tasks; effort per row; 2 exact.",
+   "discovered_via": [
+    "https://benchlm.ai/benchmarks",
+    "https://benchlm.ai/benchmarks/mercorsweverifiedextended"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "ShellBench (OpenClaw Foundation, Kaggle)",
+   "slug": "openclaw-shellbench",
+   "url": "https://www.kaggle.com/benchmarks/openclaw-foundation/shellbench",
+   "repo": null,
+   "homepage": "https://openclaw.ai/blog/shellbench-december-update",
+   "licence_hint": "unknown (20 public tasks on Hugging Face)",
+   "category_fit": "partial",
+   "why": "100 everyday shell-agent requests; Kaggle rows all 'High Reasoning'; 3 exact.",
+   "discovered_via": [
+    "https://benchlm.ai/benchmarks",
+    "https://benchlm.ai/benchmarks/shellbench"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "ScarfBench (IBM Research)",
+   "slug": "scarfbench",
+   "url": "https://www.kaggle.com/benchmarks/ibm-research/scarfbench",
+   "repo": "https://github.com/scarfbench/benchmark",
+   "homepage": "https://scarfbench.info/leaderboard/",
+   "licence_hint": "Apache-2.0 (per BenchLM link)",
+   "category_fit": "yes",
+   "why": "Java framework migration; Kaggle board names effort per row; 2 exact.",
+   "discovered_via": [
+    "https://benchlm.ai/benchmarks",
+    "https://benchlm.ai/benchmarks/scarfbench"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "MaxxBench (unLAP)",
+   "slug": "maxxbench",
+   "url": "https://unlap.ai/maxxbench/",
+   "repo": "https://github.com/unlap-labs/maxxbench",
+   "homepage": "https://maxxbench.unlap.ai/",
+   "licence_hint": "unknown",
+   "category_fit": "yes",
+   "why": "Mutated DeepSWE tasks; effort per row; 2 exact.",
+   "discovered_via": [
+    "https://benchlm.ai/benchmarks",
+    "https://benchlm.ai/benchmarks/maxxbench"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "AgenticRL-Bench (Eigent AI)",
+   "slug": "agenticrl-bench",
+   "url": "https://agenticrl-bench.env-lab.ai/leaderboard",
+   "repo": "https://github.com/eigent-ai/agenticrl-bench",
+   "homepage": "https://agenticrl-bench.env-lab.ai/blog/agentic-rl-bench",
+   "licence_hint": "unknown",
+   "category_fit": "partial",
+   "why": "Coding agents on agentic-RL engineering work; owner board names effort and harness; 3 exact.",
+   "discovered_via": [
+    "https://benchlm.ai/benchmarks",
+    "https://benchlm.ai/benchmarks/agenticrl-bench"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "FrontierCS 2",
+   "slug": "frontiercs-2",
+   "url": "https://frontier-cs.org/",
+   "repo": "https://github.com/FrontierCS/FrontierCS-2",
+   "homepage": "https://frontier-cs.org/",
+   "licence_hint": "unknown",
+   "category_fit": "partial",
+   "why": "48 CS R&D tasks rebuilt from papers; all cohort families present but no effort labels; 0 exact.",
+   "discovered_via": [
+    "https://benchlm.ai/benchmarks",
+    "https://benchlm.ai/benchmarks/frontiercs-2",
+    "https://llm-stats.com/sitemap/benchmarks.xml (frontiercs)"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "GBA-Eval",
+   "slug": "gba-eval",
+   "url": "https://gbaeval.com/",
+   "repo": "https://gbaeval.com/results/leaderboard.json",
+   "homepage": "https://gbaeval.com/",
+   "licence_hint": "unknown",
+   "category_fit": "partial",
+   "why": "Agents build a Game Boy Advance emulator; no effort field; 0 exact.",
+   "discovered_via": [
+    "https://benchlm.ai/benchmarks",
+    "https://benchlm.ai/benchmarks/gbaeval",
+    "https://benchmarklist.com/benchmarks/gba_eval/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "Convex Coding Evals",
+   "slug": "convex-evals",
+   "url": "https://www.convex.dev/evals/coding/no-guidelines",
+   "repo": "https://github.com/get-convex/convex-evals",
+   "homepage": "https://www.convex.dev/llm-leaderboard",
+   "licence_hint": "unknown",
+   "category_fit": "partial",
+   "why": "Writing Convex backends; every cohort model present (Nov 18, 2026 version) but no effort label and none documented; 0 exact, 31 partial.",
+   "discovered_via": [
+    "https://benchmarklist.com/benchmarks/?ability=coding_agents",
+    "https://benchmarklist.com/benchmarks/convex_no_guidelines_111/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "OpenHands Index",
+   "slug": "openhands-index",
+   "url": "https://index.openhands.dev/home",
+   "repo": "https://github.com/OpenHands/openhands-index-results",
+   "homepage": "https://index.openhands.dev/about",
+   "licence_hint": "unknown",
+   "category_fit": "yes",
+   "why": "Composite of SWE-bench, SWE-bench Multimodal, Commit0, SWT-bench, GAIA in OpenHands; newest model June 2026; no cohort rows, no effort.",
+   "discovered_via": [
+    "https://benchlm.ai/benchmarks",
+    "https://benchlm.ai/benchmarks/openhandsindex",
+    "https://benchmarklist.com/benchmarks/openhands_index/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "SWE Refactor Bench (Einsia)",
+   "slug": "swe-refactor-bench",
+   "url": "https://lab.einsia.ai/swe-refactor-bench/leaderboard/",
+   "repo": "https://github.com/Einsia/SWE-Refactor-Bench",
+   "homepage": "https://lab.einsia.ai/swe-refactor-bench/",
+   "licence_hint": "unknown",
+   "category_fit": "yes",
+   "why": "Long-horizon refactoring; full effort sweeps (none..max) per model, but only Opus 5, GPT-5.6 Sol/Luna, Sonnet 5 and open models; 0 cohort rows.",
+   "discovered_via": [
+    "https://benchlm.ai/benchmarks",
+    "https://benchlm.ai/benchmarks/swe-refactor-bench"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "NL2Repo-Pro (TokenWave AI)",
+   "slug": "nl2repo-pro",
+   "url": "https://tokenwave.ai/",
+   "repo": null,
+   "homepage": "https://tokenwave.ai/",
+   "licence_hint": "unknown",
+   "category_fit": "yes",
+   "why": "Library-building from layered requirements; 4 rows, no effort.",
+   "discovered_via": [
+    "https://benchlm.ai/benchmarks",
+    "https://benchlm.ai/benchmarks/nl2repo-pro"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "ExpertCrowd-SWE (Toptal)",
+   "slug": "expertcrowd-swe",
+   "url": "https://www.toptal.com/expertcrowd/benchmarks/expertcrowd-swe-benchmark",
+   "repo": null,
+   "homepage": "https://huggingface.co/datasets/ExpertCrowd/ec-swe",
+   "licence_hint": "unknown",
+   "category_fit": "yes",
+   "why": "100 issue-resolution tasks; 7 models 'with extended reasoning enabled'; only cohort model Opus 5.5.",
+   "discovered_via": [
+    "https://benchmarklist.com/benchmarks/?ability=coding_agents",
+    "https://benchmarklist.com/benchmarks/expertcrowd_swe/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "BridgeBench",
+   "slug": "bridgebench",
+   "url": "https://www.bridgebench.ai/leaderboard",
+   "repo": null,
+   "homepage": "https://www.bridgebench.ai/blog/how-the-leaderboard-works",
+   "licence_hint": "unknown",
+   "category_fit": "partial",
+   "why": "Comparative coding ratings; method not disclosed (per BenchLM); no effort labels.",
+   "discovered_via": [
+    "https://benchlm.ai/benchmarks",
+    "https://benchlm.ai/benchmarks/bridgebench"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "GSO (software optimization)",
+   "slug": "gso",
+   "url": "https://gso-bench.github.io/",
+   "repo": null,
+   "homepage": "https://gso-bench.github.io/",
+   "licence_hint": "unknown",
+   "category_fit": "yes",
+   "why": "102 repo-level optimization tasks, Opt@1; leaderboard rows load client-side and were not read; latest changelog 2026-09-27.",
+   "discovered_via": [
+    "https://www.respan.ai/models/benchmarks/gso-opt-1-gso"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "IDE-Bench (AfterQuery)",
+   "slug": "idebench",
+   "url": "https://www.afterquery.com/leaderboard/ide-bench",
+   "repo": "https://github.com/AfterQuery/ide-bench",
+   "homepage": "https://www.ide-bench.com/",
+   "licence_hint": "unknown",
+   "category_fit": "yes",
+   "why": "Stale board (Claude 4.5 era models); no effort.",
+   "discovered_via": [
+    "https://benchlm.ai/benchmarks",
+    "https://benchlm.ai/benchmarks/idebench"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "App-Bench (AfterQuery)",
+   "slug": "appbench",
+   "url": "https://www.afterquery.com/leaderboard/app-bench",
+   "repo": null,
+   "homepage": "https://appbench.ai/",
+   "licence_hint": "unknown",
+   "category_fit": "yes",
+   "why": "Web-app generation by tools; tested as of December 2025.",
+   "discovered_via": [
+    "https://benchlm.ai/benchmarks",
+    "https://benchlm.ai/benchmarks/appbench"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "EdgeBench (ByteDance Seed)",
+   "slug": "edgebench",
+   "url": "https://edge-bench.org/",
+   "repo": "https://github.com/ByteDance-Seed/EdgeBench",
+   "homepage": "https://edge-bench.org/",
+   "licence_hint": "unknown",
+   "category_fit": "partial",
+   "why": "134 day-long tasks; July 2026 paper table; no cohort rows visible.",
+   "discovered_via": [
+    "https://benchlm.ai/benchmarks",
+    "https://benchlm.ai/benchmarks/edgebench"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "WolfBench",
+   "slug": "wolfbench",
+   "url": "https://wolfbench.ai/",
+   "repo": null,
+   "homepage": "https://wolfbench.ai/",
+   "licence_hint": "unknown",
+   "category_fit": "yes",
+   "why": "Terminal-Bench 2.0 consistency metrics; dated 2026-09-10; GPT-5.6-era models only.",
+   "discovered_via": [
+    "https://benchmarklist.com/benchmarks/?ability=coding_agents",
+    "https://benchmarklist.com/benchmarks/wolfbench/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "Long-Horizon Terminal-Bench (LHTB)",
+   "slug": "long-horizon-terminal-bench",
+   "url": "https://zli12321.github.io/LHTB/leaderboard.html",
+   "repo": "https://github.com/zli12321/LHTB",
+   "homepage": "https://zli12321.github.io/LHTB/",
+   "licence_hint": "unknown",
+   "category_fit": "yes",
+   "why": "46 terminal tasks; leaderboard table empty in static page.",
+   "discovered_via": [
+    "https://benchmarklist.com/benchmarks/long_horizon_terminal_bench/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "Vision2Web",
+   "slug": "vision2web",
+   "url": "https://vision2web-bench.github.io/",
+   "repo": null,
+   "homepage": "https://vision2web-bench.github.io/",
+   "licence_hint": "unknown",
+   "category_fit": "yes",
+   "why": "Web building from visual prototypes; board says no results yet.",
+   "discovered_via": [
+    "https://llmleaderboard.com/benchmarks/vision2web",
+    "https://www.respan.ai/models/benchmarks"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "SWE-Bench Mobile",
+   "slug": "swe-bench-mobile",
+   "url": "https://swebenchmobile.com",
+   "repo": null,
+   "homepage": "https://swebenchmobile.com",
+   "licence_hint": "unknown",
+   "category_fit": "yes",
+   "why": "5 rows, 2025-era models only.",
+   "discovered_via": [
+    "https://raw.githubusercontent.com/tongye98/Awesome-Code-Benchmark/main/README.md"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "cli-bench-one-shot (Kaggle port of cli-bench)",
+   "slug": "cli-bench-one-shot",
+   "url": "https://blog.donweb.com/benchmark-agentes-codigo-cli-bench-kaggle/",
+   "repo": null,
+   "homepage": null,
+   "licence_hint": "Apache-2.0 (per article)",
+   "category_fit": "yes",
+   "why": "6 one-shot code tasks; no effort; only Opus 5.5 from cohort.",
+   "discovered_via": [
+    "https://blog.donweb.com/benchmark-agentes-codigo-cli-bench-kaggle/"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "OpenWorldEngineer-Bench (Mercor)",
+   "slug": "mercor-openworldengineer",
+   "url": "https://www.mercor.com/apex/open-world-engineer-leaderboard/",
+   "repo": "https://github.com/Mercor-Intelligence/OpenWorldEngineer",
+   "homepage": "https://openworldengineer.mercor.com/",
+   "licence_hint": "unknown",
+   "category_fit": "no",
+   "why": "26 long physical-engineering design tasks (e.g. aircraft design); effort per row; 7 exact by BenchLM mirror, but not software engineering.",
+   "discovered_via": [
+    "https://benchlm.ai/benchmarks",
+    "https://benchlm.ai/benchmarks/openworldengineer-bench"
+   ],
+   "relation": "product"
+  }
+ ],
+ "excluded": [
+  {
+   "name": "Hermes Index (Nous Research)",
+   "url": "https://portal.nousresearch.com/bench",
+   "code": "out-of-category",
+   "evidence": "General agent index (Hermes Bench skills/research/memory/tool use + TerminalBench + SkillsBench); effort fixed 'high where the model offers it'."
+  },
+  {
+   "name": "Toloka Arena",
+   "url": "https://toloka.ai/arena",
+   "code": "out-of-category",
+   "evidence": "Enterprise tool use and decision tasks; 'Agentic Coding (coming soon)'."
+  },
+  {
+   "name": "MyPCBench",
+   "url": "https://mypcbench.com/leaderboard",
+   "code": "out-of-category",
+   "evidence": "Personal desktop tasks (calendars, travel, shopping), per llmleaderboard.com."
+  },
+  {
+   "name": "Design Arena Agentic Web Dev",
+   "url": "https://intelligence.ai/leaderboard/webapps",
+   "code": "out-of-category",
+   "evidence": "Preference Elo, like Code Arena WebDev (already out-of-category in ledger)."
+  },
+  {
+   "name": "CVDP (Mercor run)",
+   "url": "https://www.mercor.com/apex/oss-benchmarks/oss-cvdp-leaderboard/",
+   "code": "out-of-category",
+   "evidence": "Hardware design and verification (NVIDIA CVDP), not software engineering."
+  },
+  {
+   "name": "Mercor APEX-SWE Inspect harness board",
+   "url": "https://www.mercor.com/apex/apex-swe-leaderboard/",
+   "code": "duplicate",
+   "evidence": "Second harness view of APEX-SWE (24 configs); no cohort rows per BenchLM; listed under mercor-apex-swe."
+  },
+  {
+   "name": "Internal Research Debugging / KernelGen 1P / NanoGPT / MLE-Bench Revised / PostTrainBench Lite (OpenAI system card)",
+   "url": "https://llmleaderboard.com/benchmarks/internal-research-debugging",
+   "code": "no-public-source",
+   "evidence": "Vendor self-report from https://deploymentsafety.openai.com/gpt-6-2-astra-sol; no independent board."
+  },
+  {
+   "name": "CodeArena (Qwen launch results)",
+   "url": "https://llmleaderboard.com/benchmarks/codearena",
+   "code": "no-public-source",
+   "evidence": "Web-dev preference ratings from the Qwen4-Max launch post only."
+  },
+  {
+   "name": "Frontier-Bench v0.1",
+   "url": "https://llm-stats.com/benchmarks/frontier-bench-v0.1",
+   "code": "no-public-source",
+   "evidence": "Single self-reported row (Claude Opus 5) from a vendor report; no owner board."
+  },
+  {
+   "name": "SWE-Review / SWE-Perf / SWE-MM (llm-stats entries)",
+   "url": "https://llm-stats.com/benchmarks/swe-review",
+   "code": "no-public-source",
+   "evidence": "Each has one self-reported vendor row (MiniMax M2.1 / Qwen3.8-27B); no owner board linked."
+  },
+  {
+   "name": "PinchBench",
+   "url": "https://llm-stats.com/benchmarks/pinchbench",
+   "code": "no-public-source",
+   "evidence": "8 self-reported vendor rows, no cohort models, no owner board linked on llm-stats."
+  },
+  {
+   "name": "Vendor-internal coding benches listed by aggregators (Kimi Code Bench v2/3.0, DSBench FullStack/Hard, VIBE-Pro, VIBE V2, QwenReactBench, CC-Bench v2, MiMo Coding Bench, Meta Internal Coding Bench, Natural2Code, OctoCodingBench, SVG-Bench, PMPP-Hard, PatchEval report)",
+   "url": "https://benchlm.ai/benchmarks",
+   "code": "no-public-source",
+   "evidence": "BenchLM/llm-stats/benchmarklist label these provider or launch-report numbers; no independent board."
+  },
+  {
+   "name": "Agents' Last Exam (CLI) / Cookie-Bench / 3DCodeBench / BlenderWorld",
+   "url": "https://benchlm.ai/benchmarks",
+   "code": "other",
+   "evidence": "Compiled from vendor launch posts or papers with 1-7 lab-reported rows; not a public board (3D/visual tasks out of scope)."
+  },
+  {
+   "name": "ExplorationBench AlienCode",
+   "url": "https://explorationbench.com/",
+   "code": "out-of-category",
+   "evidence": "Program-synthesis exploration puzzle (hidden-semantics language), not SDLC; chart rows not readable."
+  },
+  {
+   "name": "OpenHarmony Bench v1.2",
+   "url": "https://bench.matrix.openharmony.cn/",
+   "code": "other",
+   "evidence": "Owner page renders title only; BenchLM: 7 models led by Qwen4 Max; no cohort rows seen."
+  },
+  {
+   "name": "Claw-Eval / ZClawBench / Kimi Claw / QwenClawBench / MM-ClawBench",
+   "url": "https://benchlm.ai/benchmarks/claw-eval",
+   "code": "out-of-category",
+   "evidence": "OpenClaw-style personal-agent task suites, mostly vendor-reported."
+  },
+  {
+   "name": "Spider 2.0 (Lite/Snow/DBT)",
+   "url": "https://spider2-sql.github.io/",
+   "code": "other",
+   "evidence": "Text-to-SQL submissions board; no cohort model rows, no effort labels."
+  },
+  {
+   "name": "SciCode owner leaderboard",
+   "url": "https://scicode-bench.github.io/leaderboard/",
+   "code": "abandoned",
+   "evidence": "Newest rows o3-mini era; no 2026 models."
+  },
+  {
+   "name": "RAMP (nexa-lang)",
+   "url": "https://ramp.nexa-lang.com/",
+   "code": "other",
+   "evidence": "Top-5 table did not load; no cohort rows confirmed; not pursued after search budget ran out."
+  },
+  {
+   "name": "ts-bench",
+   "url": "https://raw.githubusercontent.com/laiso/ts-bench/main/public/data/latest-results.json",
+   "code": "abandoned",
+   "evidence": "5 Exercism TypeScript tasks; last results 2026-04-05; no cohort models."
+  },
+  {
+   "name": "ContextBench / ProjDevBench / ABC-Bench / GitTaskBench / ArchBench / GeoCode / DevBench / Long Code Arena / MLX Benchmark v2 / SWE-fficiency / codegolf v2.2 / CFEval",
+   "url": "https://benchmarklist.com/benchmarks/?ability=coding_agents",
+   "code": "other",
+   "evidence": "Academic or vendor-reported entries on benchmarklist with no cohort model rows on the pages checked."
+  },
+  {
+   "name": "Awesome-Code-Benchmark 2026 entries (HWE-Bench, SpecBench, RepoGenesis, SWE-Refactor, SWE-ContextBench, RepoMod-Bench, SWE-QA-Pro, SWE-STEPS, RepoZero, VISTA, Claw-SWE-Bench, Dialogue SWE-Bench, CI-Repair-Bench, SWE-PRBench, etc.)",
+   "url": "https://raw.githubusercontent.com/tongye98/Awesome-Code-Benchmark/main/README.md",
+   "code": "no-public-source",
+   "evidence": "Paper-only entries without a leaderboard link in the list (papers angle covers them)."
+  },
+  {
+   "name": "benchmarklist.com",
+   "url": "https://benchmarklist.com/benchmarks/",
+   "code": "not-a-product",
+   "evidence": "Aggregator (2,766 benchmarks); leads only."
+  },
+  {
+   "name": "llmleaderboard.com (Vellum LLM leaderboard redirect)",
+   "url": "https://llmleaderboard.com/",
+   "code": "not-a-product",
+   "evidence": "Aggregator; leads only."
+  },
+  {
+   "name": "respan.ai benchmark pages",
+   "url": "https://www.respan.ai/models/benchmarks/terminal-bench",
+   "code": "not-a-product",
+   "evidence": "Aggregator; leads only."
+  },
+  {
+   "name": "OpenRouter rankings and benchmarks",
+   "url": "https://openrouter.ai/benchmarks",
+   "code": "out-of-category",
+   "evidence": "Usage rankings; own benchmarks are media, search, GPQA, tau2; no coding task-success board."
+  },
+  {
+   "name": "Kaggle Benchmarks (host)",
+   "url": "https://www.kaggle.com/benchmarks/ibm-research/scarfbench",
+   "code": "not-a-product",
+   "evidence": "Hosting platform for ShellBench, ScarfBench, AgenticRL-Bench; candidates listed separately."
+  },
+  {
+   "name": "LiveBench Agentic / Agentic Coding",
+   "url": "https://llmleaderboard.com/benchmarks/livebench-agentic",
+   "code": "duplicate",
+   "evidence": "Category of LiveBench 2.0, already a ValueRank leaf (ledger livebench-2-0)."
+  },
+  {
+   "name": "VulcanBench CII v1",
+   "url": "https://github.com/morganlinton/VulcanBench/blob/main/docs/results/cii-v1-2026-08/README.md",
+   "code": "duplicate",
+   "evidence": "Index from the VulcanBench owner (ledger vulcanbench); 3 models."
+  },
+  {
+   "name": "Agent Index (llmleaderboard composite)",
+   "url": "https://llmleaderboard.com/benchmarks/agent-index",
+   "code": "not-a-product",
+   "evidence": "Aggregator composite of other benchmarks."
+  }
+ ],
+ "blocked": [
+  {
+   "host": "llm-stats.com, benchlm.ai, epoch.ai, codesota.com, llmrun.dev, siliconreport.com, openrouter.ai, datalearner.com, klu.ai, vellum.ai, huggingface.co (curl)",
+   "what_happened": "Cloud proxy CONNECT 403 'no rule or network setting allows this host' for curl; used WebFetch and the built-in browser instead.",
+   "when": "2026-12-04T13:45Z"
+  },
+  {
+   "host": "llm-stats.com/sitemap/benchmarks.xml (WebFetch)",
+   "what_happened": "Fetched text truncated after slug 'omnibench' (507 slugs read); slugs o-z not read.",
+   "when": "2026-12-04T13:50Z"
+  },
+  {
+   "host": "websearch",
+   "what_happened": "Shared per-turn WebSearch budget (200 calls) exhausted; later lookups used only aggregator pages and known owner URLs.",
+   "when": "2026-12-04T14:10Z"
+  },
+  {
+   "host": "kaggle.com (rendered pages)",
+   "what_happened": "Benchmark page rendered only a cookie banner and a script timed out; used Kaggle leaderboard API via WebFetch instead.",
+   "when": "2026-12-04T13:58Z"
+  },
+  {
+   "host": "api.github.com (repo endpoints)",
+   "what_happened": "'GitHub access to this repository is not enabled for this session' for repo commits; search API and raw.githubusercontent.com worked.",
+   "when": "2026-12-04T13:55Z"
+  },
+  {
+   "host": "epoch.ai/data/benchmark_data.zip",
+   "what_happened": "Not downloaded (curl blocked; browser fetch timed out); Epoch hub only re-lists benchmarks already in the ledger via site search.",
+   "when": "2026-12-04T14:05Z"
+  }
+ ],
+ "saturation": "Not saturated. Walked llm-stats (code category, sitemap a-o, 6 detail pages), BenchLM (all 868 directory links, 32 detail pages), BenchmarkList (Coding Agents listing, ~40 detail pages), llmleaderboard.com (Vellum), respan.ai, Epoch hub, CodeSOTA, llmrun, SiliconReport, DataLearner, OpenRouter, and the Awesome-Code-Benchmark list. Not covered: llm-stats slugs after 'omnibench', BenchmarkList coding entries 101-126 and its other subcategory pages, Klu, AIMultiple (already in ledger), Hugging Face leaderboard collections (blocked). The last ~15 lookups still yielded new boards (Android Bench, KernelBench CUDA, Convex, ExpertCrowd), so new candidates were still appearing when the web-search budget ran out.",
+ "security_notes": []
+}

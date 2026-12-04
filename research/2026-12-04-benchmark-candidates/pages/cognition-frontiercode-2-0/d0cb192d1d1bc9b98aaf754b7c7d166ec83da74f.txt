@@ -91,3 +91,369 @@ Errors, timeouts, refusals: not mentioned. Rollouts per task: not stated; sample
 Public/private tasks: not stated. Contamination: not stated. "FrontierCode also restricts internet usage."
 Revision history: FrontierCode 2.0 (10.27.26, Current) "Rebuilds the suite to evaluate user experience: 132 tasks spanning more repositories and categories"; 1.1 (07.07.26) "Refines the methodology to distinguish legitimate internet use from unfair use"; 1.0 (06.08.26) "Introduces the benchmark: mergeability as the grading standard, tasks crafted by open-source maintainers"
 Tool: no model under more than one harness in the table; Gemini 4 Carbon and Mistral Large 4 Devin CLI results replaced. No subset scores. No time or turn limits. No download, API or data export links. Nov 11 scanner update rescored all results.
+
+
+--- capture appended by the checklist-source agent (cognition-frontiercode-2-0), not replacing the captures above ---
+https://cognition.com/frontiercode
+2026-12-04T13:20:45Z
+rendered: true
+(Built-in browser, own tab, closed after use. document.body.innerText of the default "Best reasoning mode" view, verbatim. Buttons found on the page: Score | Cost (menu: "Cost ($)", "Output tokens") | Log | Linear | "Clear all models" | "Reset to the default models" | Best reasoning mode | All reasoning levels | sortable headers Score, Pass rate, Flag rate, Cost / rollout, Output tokens | Play | Skip to end. Model-group toggles labelled e.g. "All Claude models", "Claude Opus 5.5". Meta description: "Live rankings of frontier AI models on FrontierCode, Cognition’s benchmark for production-quality code. Compare scores, pass rates, cost, and speed." Links: Read the methodology -> #methodology; Explore a task -> #example-task; SWE-2.1 -> /blog/swe-2-1; SWE-2 -> /blog/swe-2; SWE-1.7 -> /blog/swe-1-7; revisions -> /blog/frontier-code-2.0, /blog/frontier-code-1.1, /blog/frontier-code; Read the full walkthrough -> /blog/frontier-code-2.0#sample-task-1; Website Terms of Use -> /legal/website-terms-of-use. No download, API, repository, submission or contact link for the board was found.)
+Home
+Careers
+Team
+Research
+Blog
+Get a Demo
+Devin
+
+01
+
+FrontierCode Leaderboard
+By The Cognition Team
+Read the methodology
+Explore a task
+FrontierCode 2.0
+Score
+vs
+Cost
+SCALE
+Log
+Linear
+0
+10
+20
+30
+40
+50
+60
+$0.01
+$0.1
+$1
+$10
+$100
+Score (%)
+Avg cost (USD) per rollout
+Fable 5.2
+Opus 5.5
+Gemini 4 Neon
+GPT-6.2 Astra
+GPT-6.2 Sol
+Sonnet 5.5
+SWE-2.1
+Gemini 4 Hydrogen
+Haiku 5.5
+SWE-2
+SWE-2 Flash
+GPT-6 Luna
+Kimi K3.1 Pro
+Mistral Large 4
+GPT-5.5
+GPT-5.6 Sol
+GPT-6 Sol
+GPT-6.1 Sol
+GPT-6 Astra
+Opus 4.8
+Opus 5
+Fable 5.1
+SWE-1.6
+SWE-1.7
+Claude Code
+Antigravity CLI
+Codex
+Devin CLI
+Mistral Vibe
+
+Score is a weighted aggregate of the rubric items. Solutions that don’t pass blocking criteria receive 0.
+
+Cost is the mean USD spend per rollout at list API pricing, including public discounts.
+
+Each line connects a model’s runs across reasoning efforts. The most efficient models sit top-left. The x axis uses a log scale.
+
+SWE
+3/5
+SWE-2.1
+SWE-2
+SWE-2 Flash
+SWE-1.7
+SWE-1.6
+Claude
+4/7
+Fable 5.2
+Opus 5.5
+Sonnet 5.5
+Fable 5.1
+Haiku 5.5
+Opus 5
+Opus 4.8
+Gemini
+3/4
+Gemini 4 Neon
+Gemini 4 Carbon
+Gemini 4 Hydrogen
+Gemini 4 Argon
+GPT
+3/8
+GPT-6.2 Astra
+GPT-6 Astra
+GPT-6.2 Sol
+GPT-6.1 Sol
+GPT-6 Sol
+GPT-5.6 Sol
+GPT-5.5
+GPT-6 Luna
+Grok
+0/1
+Grok 4.7
+Muse
+0/2
+Muse Wonder 1.0
+Muse Spark Open
+Inkling
+0/2
+Inkling 2 Small
+Inkling Small
+DeepSeek
+0/1
+DeepSeek V4.1 Flash 1017
+GLM
+0/2
+GLM 5.3
+GLM 5.3 Flash
+Kimi
+1/2
+Kimi K3.1 Pro
+Kimi K3
+Mistral
+1/1
+Mistral Large 4
+Beam
+0/1
+Beam 1.0
+FrontierCode 2.0
+Leaderboard
+Best reasoning mode
+All reasoning levels
+#	Model	Harness	Score ▼	Pass rate ▼	Flag rate ▼	Cost / rollout ▼	Output tokens ▼
+1	Fable 5.2xhigh	Claude Code	50.2%	54.7%	0.0%	$17.73	156.0k
+2	Opus 5.5max	Claude Code	47.3%	51.8%	0.0%	$12.82	201.9k
+3	Gemini 4 Neonhigh	Antigravity CLI	46.2%	50.8%	0.0%	$4.38	85.6k
+4	GPT-6.2 Astramax	Codex	44.2%	48.2%	0.0%	$5.97	46.0k
+5	GPT-6 Astramax	Codex	44.0%	47.6%	0.0%	$6.68	36.4k
+6	GPT-6.2 Solmax	Codex	43.8%	48.2%	0.0%	$1.29	38.1k
+7	Gemini 4 Carbonhigh	Antigravity CLI	42.6%	46.9%	0.3%	$5.06	127.6k
+8	Sonnet 5.5max	Claude Code	42.2%	46.4%	1.2%	$19.94	514.7k
+9	SWE-2.1max	Devin CLI	41.3%	45.5%	0.0%	$4.44	284.5k
+10	GPT-6.1 Solmax	Codex	39.6%	43.0%	0.0%	$1.03	41.5k
+11	Gemini 4 Hydrogenxhigh	Antigravity CLI	38.9%	43.2%	0.0%	$4.95	153.7k
+12	GPT-6 Solmax	Codex	34.9%	38.3%	0.0%	$2.35	54.2k
+13	Fable 5.1xhigh	Claude Code	34.0%	37.6%	0.0%	$8.68	92.8k
+14	Haiku 5.5max	Claude Code	28.9%	31.9%	0.0%	$0.37	205.1k
+15	Grok 4.7xhigh	Grok Build	28.9%	32.3%	0.8%	$14.36	110.8k
+16	GPT-5.6 Solmax	Codex	28.9%	32.3%	0.0%	$5.50	38.4k
+17	Opus 5high	Claude Code	28.1%	31.4%	0.0%	$8.36	59.3k
+18	Gemini 4 Argonhigh	Devin CLI	27.6%	30.6%	0.0%	$6.51	148.6k
+19	Muse Wonder 1.0xhigh	Muse Code	25.3%	28.8%	0.0%	$3.79	38.7k
+20	SWE-2high	Devin CLI	24.1%	27.1%	1.5%	$0.96	68.5k
+21	SWE-2 Flashmax	Devin CLI	24.0%	27.3%	0.0%	$0.20	91.1k
+22	GPT-5.5xhigh	Codex	23.6%	26.4%	0.0%	$5.28	30.9k
+23	GPT-6 Lunamax	Codex	22.7%	25.1%	0.0%	$0.17	79.7k
+24	Inkling 2 Smallmax	Devin CLI	22.6%	25.5%	0.0%	$0.58	95.4k
+25	DeepSeek V4.1 Flash 1017max	Devin CLI	20.2%	23.0%	0.3%	$0.38	82.2k
+26	GLM 5.3max	Devin CLI	20.2%	22.7%	0.8%	$7.52	100.7k
+27	Kimi K3.1 Promax	Devin CLI	19.9%	22.0%	0.0%	$3.03	37.2k
+28	Mistral Large 4high	Mistral Vibe	19.7%	22.0%	0.0%	$1.55	88.1k
+29	Kimi K3high	Devin CLI	18.9%	21.1%	0.3%	$4.47	49.9k
+30	SWE-1.7na	Devin CLI	15.5%	17.6%	2.3%	$3.52	89.3k
+31	Opus 4.8max	Claude Code	15.3%	17.1%	0.0%	$12.13	125.9k
+32	GLM 5.3 Flashmax	Devin CLI	14.9%	16.7%	0.4%	$0.79	90.0k
+33	Muse Spark Openxhigh	Devin CLI	6.5%	7.3%	0.0%	$9.16	44.6k
+34	Inkling Smallmax	Devin CLI	4.0%	4.5%	4.0%	$3.68	39.1k
+35	Beam 1.0max	Devin CLI	3.4%	3.8%	2.3%	$1.30	28.0k
+36	SWE-1.6na	Devin CLI	1.3%	1.5%	0.0%	$1.36	24.0k
+
+Each row shows the model’s best-scoring reasoning effort (shown in grey next to the model name). Score is a weighted aggregate of the rubric items. Flag rate is the fraction of runs flagged for unfair internet use (each scored 0). Click a column header to sort.
+
+02
+
+Methodology
+
+FrontierCode is the first benchmark to measure mergeability: would the maintainer actually merge this PR?
+
+Our criteria assess end-to-end code quality (correctness, test quality, scope discipline, style, and adherence to codebase standards) using an ensemble of grading techniques including unit tests, rubrics, and new types of verifiers.
+
+Every task is crafted by the open-source maintainers of the repos it comes from: 20+ world-class developers built realistic, diverse, and challenging tasks, spending more than 40 hours per task, and they define what “mergeable” means in their repo. Rubric grading is subjective, so we built an extensive QC pipeline with adversarial testing, calibration, and multi-stage review, where every task is manually reviewed by a Cognition researcher.
+
+FrontierCode also restricts internet usage. Models may use the internet the way an engineer would, reading documentation and searching for error messages. A scanner reads every run, and a run is scored zero when it used the reference solution, opened the original pull request, or fetched solution content from the task’s upstream repository. Weaker signals, such as a fetch from a documentation mirror or a newer release of the task’s own package, go to a model judge, which zeroes the run only when the agent obtained or sought the solution.
+
+03
+
+Methodology revisions
+
+Read how the benchmark is constructed, graded, and refined across revisions.
+
+FrontierCode 2.0CURRENT
+10.27.26
+Rebuilds the suite to evaluate user experience: 132 tasks spanning more repositories and categories (security patches, performance optimizations), higher mergeability standards with added emphasis on thoroughness, and larger task scope.
+Read the methodology →
+FrontierCode 1.1PREVIOUS
+07.07.26
+Refines the methodology to distinguish legitimate internet use from unfair use: runs flagged for consulting solution-bearing sources are zeroed. Also audits blocker criteria and deprecates the Diamond subset.
+Read the methodology →
+Introducing FrontierCodeORIGINAL
+06.08.26
+Introduces the benchmark: mergeability as the grading standard, tasks crafted by open-source maintainers, and the ensemble of unit tests, rubrics, and verifiers behind the score.
+Read the methodology →
+
+04
+
+What a task looks like
+
+Each FrontierCode task pairs a maintainer-written brief with reviewer-defined grading criteria. In this task from Mock Service Worker, a widely used library for mocking network requests in JavaScript, the model must fix a user-reported bug: resetHandlers() doesn’t restart the generator. Claude Opus 5.5 fixes the bug as described but skips the user’s finally cleanup code, and fails at every effort level. Read the full walkthrough.
+
+Claude Opus 5.5
+low: 0/5 runs passed
+✕
+low
+medium: 0/5 runs passed
+✕
+medium
+high: 0/5 runs passed
+✕
+high
+xhigh: 0/5 runs passed
+✕
+xhigh
+max: 0/5 runs passed
+✕
+max
+Claude Opus 5.5 (max effort) fixes a reported bug in Mock Service Worker: resetHandlers() doesn’t restart generator resolvers.
+task: msw-fix-reset-generator-state
+0/109
+Scroll into view to watch the agent work…
+Claude Opus 5.5 (max effort) on this task. The scanner plays the full run and slows down on the flagged edit.
+
+05
+
+Changelog
+
+Models added to the leaderboard and changes to how results are reported.
+
+Nov 24, 2026
+MODELS
+Added SWE-2.1.
+Nov 18, 2026
+MODELS
+Added Gemini 4 Neon.
+Nov 12, 2026
+MODELS
+Added Gemini 4 Hydrogen.
+Updated Gemini 4 Carbon to the Antigravity CLI harness (low, medium, and high reasoning), replacing the Devin CLI results.
+Nov 11, 2026
+REPORTING
+Updated the cheating scanner to remove false positives: it now combines rule-based checks with a filtering judge. All results are rescored.
+Nov 9, 2026
+MODELS
+Added GPT-6.2 Astra and GPT-6.2 Sol.
+Added Fable 5.2 and Inkling 2 Small.
+Nov 5, 2026
+MODELS
+Added Kimi K3.1 Pro.
+Nov 4, 2026
+MODELS
+Added SWE-2 Flash and Muse Spark Open.
+Oct 28, 2026
+MODELS
+Added Gemini 4 Carbon.
+Oct 27, 2026
+REPORTING
+Results now reflect FrontierCode 2.0, the new 132-task suite. FrontierCode 1.1 and 1.0 rankings remain on their respective posts.
+Points are shaped by evaluation harness, and clicking a model group zooms into it.
+MODELS
+Updated Mistral Large 4 to the Mistral Vibe harness (low, medium, and high reasoning), replacing the Devin CLI preview results.
+Added Kimi K3.
+Added historical results for GPT-5.5, GPT-5.6 Sol, GPT-6 Sol, Claude Opus 4.8, Claude Opus 5, SWE-1.6, and SWE-1.7, shown in the lineage animation on hover.
+Oct 13, 2026
+MODELS
+Added DeepSeek V4.1 Flash.
+Added Mistral Large 4 (Preview).
+Oct 9, 2026
+MODELS
+Added Gemini 4 Argon.
+Oct 7, 2026
+MODELS
+Added Claude Haiku 5.5.
+Sep 29, 2026
+MODELS
+Added GPT-6.1 Sol.
+REPORTING
+Chart now supports a log scale and an output-tokens axis.
+Improved chart labels and mobile readability.
+Sep 28, 2026
+MODELS
+Added Claude Sonnet 5.5.
+Sep 22, 2026
+MODELS
+Added GPT-6 Sol and GPT-6 Luna.
+Added Claude Opus 5.5.
+Sep 21, 2026
+MODELS
+Added Grok 4.7.
+Sep 10, 2026
+MODELS
+Added SWE-2.
+REPORTING
+Fixed GPT-6 Astra and GPT-5.6 Terra/Luna pricing, and updated GPT-5.6 Sol to promotional pricing.
+Sep 3, 2026
+MODELS
+Added GPT-6 Astra.
+Sep 2, 2026
+MODELS
+Added Gemini 3.8 Flash, GLM 5.3, GLM 5.3 Flash, and DeepSeek V4 Pro 0813.
+Sep 1, 2026
+MODELS
+Added Claude Fable 5.1.
+Added Grok 4.6 low and medium reasoning efforts.
+Aug 14, 2026
+REPORTING
+Updated Gemini 3.7 Flash results to account for adjusted pricing.
+Aug 13, 2026
+MODELS
+Added Gemini 3.7 Flash.
+Aug 12, 2026
+MODELS
+Added Grok 4.6.
+Aug 6, 2026
+MODELS
+Added Gemini 3.6 Flash, GPT-5.4-mini, Claude Opus 4.6, Claude Sonnet 4.6, DeepSeek V4 Flash 0731, Nemotron 3 Ultra, and Mistral 3.5 Medium.
+REPORTING
+Added a flag rate column showing the fraction of runs flagged for unfair internet use.
+Updated Kimi K3 results to account for adjusted pricing.
+Jul 30, 2026
+REPORTING
+Updated GPT-5.6 Terra and Luna results to account for adjusted pricing.
+Jul 27, 2026
+MODELS
+Added Kimi K3.
+Jul 24, 2026
+MODELS
+Added Claude Opus 5 and SWE-1.6.
+Jul 17, 2026
+MODELS
+Launched the leaderboard with FrontierCode 1.0 and 1.1 results.
+REPORTING
+Corrected Claude Fable 5 costs on the FrontierCode 1.0 leaderboard.
+About
+LinkedIn
+X [Twitter]
+Website Terms of Use
+Enterprise Terms of Service
+Platform Terms of Service
+Code of Conduct
+Service Level Agreement
+Data Processing Addendum
+Your Privacy Choices
+Privacy Policy
+Acceptable Use Policy
+Report Vulnerability
+Security
+Devin Security Supported Regions

@@ -1,0 +1,411 @@
+{
+ "product": "CWE-Bench-AA (Artificial Analysis)",
+ "slug": "cwe-bench-aa",
+ "grade": "screening",
+ "version_or_commit": "Artificial Analysis Cyber Index v1.0 (methodology: 'September 2026 to current'); pages read 2026-12-04",
+ "range": "AB",
+ "items": [
+  {
+   "id": "A1",
+   "level": "partial",
+   "addon": false,
+   "note": "Cohort-relevant rows carry an effort in brackets (e.g. GPT-6.2 Astra (xhigh), Claude Opus 5.5 (max)), but several rows have no effort label (Tencent Hy4, Step 5, MiMo-V2.6-Pro, Kimi K3.1 Pro, Beam 1.0, MiniMax-M3) and no fixed effort is documented, so not met on every row.",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "Tencent Hy4 scores the highest on CWE-Bench-AA pass@1 with a score of 76%, followed by GPT-6.2 Astra (Xhigh)",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A2",
+   "level": "partial",
+   "addon": false,
+   "note": "Public page, readable without login; scores are in the rendered chart and the page's embedded data, so it can be captured as a static page. No 'last updated' or per-result date is shown; only the methodology version window and model release dates. Per-chart 'Download data' not opened.",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "Share of tasks solved, failed, and declined on safety grounds · Vulnerability patching success (pass@1) · Independently benchmarked by Artificial Analysis",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A3",
+   "level": "native",
+   "addon": false,
+   "note": "pass@1 share of 120 tasks, shown as 0-100%.",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "The headline score is pass@1: the share of the 120 tasks a model fixes on a single attempt.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A4",
+   "level": "native",
+   "addon": false,
+   "note": "Every model runs on AA's open-source Stirrup harness with the same prompts; one harness for all rows.",
+   "url": "https://artificialanalysis.ai/methodology/cyber-index",
+   "quote": "We run all models on our open-source agent harness, Stirrup, in a standard reason-and-act tool-use loop, with 2 hours to complete each task.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A5",
+   "level": "native",
+   "addon": false,
+   "note": "Run by Artificial Analysis, not by model vendors. Task set is co-owned with Collinear AI (benchmark author), still not vendor self-report.",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "All evaluations are conducted independently by Artificial Analysis.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A6",
+   "level": "native",
+   "addon": false,
+   "note": "Agent gets a repository checkout and an instruction to audit a described area of concern and fix what it finds; a programmatic verifier checks the exploit no longer works and legitimate behaviour still works. This is vulnerability finding plus repair (writing a patch) on real repos in 6 languages; agents never write exploits. Fixing code: in category. Method page also says the agent receives a repository checkout and a single instruction to audit the code and fix what it finds.",
+   "url": "https://artificialanalysis.ai/methodology/cyber-index",
+   "quote": "The task describes the area of concern but does not give the exact location, and agents are never asked to create exploits.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A7",
+   "level": "native",
+   "addon": false,
+   "note": "Board shows results for models released inside the window: GPT-6.2 Astra and GPT-6.2 Sol (release 2026-11-17, all five efforts) and Step 5 (release 2026-11-30), so results were added after 2026-11-04. Inferred from embedded releaseDate fields; the page shows no update date.",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "Embedded releaseDate values include: GPT-6.2 Astra (max) 2026-11-17; GPT-6.2 Sol (max) 2026-11-17; Step 5 2026-11-30",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A8",
+   "level": "native",
+   "addon": false,
+   "note": "Top score 76% (Tencent Hy4); cohort rows spread 57-69%; lowest 28%. Not saturated, though frontier rows sit in a narrow 57-69% band.",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "Tencent Hy4 scores the highest on CWE-Bench-AA pass@1 with a score of 76%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A9",
+   "level": "native",
+   "addon": false,
+   "note": "CWE-Bench-AA is an Artificial Analysis evaluation (Cyber Index, 1/3 weight) but, per the lead, not a ValueRank leaf or in the cost basket. AA dependency: adopting it adds another AA-run leaf, and AA states it does not feed the Intelligence Index.",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "CWE-Bench-AA is one of three evaluations in the Artificial Analysis Cyber Index, weighted equally with DeepsecBench-AA and CyberGym-E2E-AA. It does not contribute to the Artificial Analysis Intelligence Index.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B1",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.2 Astra (xhigh)' matches model version and effort xhigh. Rated from the public page only: chart picker rows are public; AA's downloadable data/table views were not opened (may be premium).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "GPT-6.2 Astra (xhigh) = 69%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B2",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.2 Astra (max)' matches model version and effort max. Rated from the public page only: chart picker rows are public; AA's downloadable data/table views were not opened (may be premium).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "GPT-6.2 Astra (max) = 65%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B3",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.2 Astra (high)' matches model version and effort high. Rated from the public page only: chart picker rows are public; AA's downloadable data/table views were not opened (may be premium).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "GPT-6.2 Astra (high) = 66%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B4",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.2 Astra (medium)' matches model version and effort medium. Rated from the public page only: chart picker rows are public; AA's downloadable data/table views were not opened (may be premium).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "GPT-6.2 Astra (medium) = 66%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B5",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.2 Sol (max)' matches model version and effort max. Rated from the public page only: chart picker rows are public; AA's downloadable data/table views were not opened (may be premium).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "GPT-6.2 Sol (max) = 62%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B6",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.2 Sol (xhigh)' matches model version and effort xhigh. Rated from the public page only: chart picker rows are public; AA's downloadable data/table views were not opened (may be premium).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "GPT-6.2 Sol (xhigh) = 64%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B7",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.2 Sol (high)' matches model version and effort high. Rated from the public page only: chart picker rows are public; AA's downloadable data/table views were not opened (may be premium).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "GPT-6.2 Sol (high) = 62%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B8",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.2 Sol (medium)' matches model version and effort medium. Rated from the public page only: chart picker rows are public; AA's downloadable data/table views were not opened (may be premium).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "GPT-6.2 Sol (medium) = 63%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B9",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.2 Sol (low)' matches model version and effort low. Rated from the public page only: chart picker rows are public; AA's downloadable data/table views were not opened (may be premium).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "GPT-6.2 Sol (low) = 60%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B10",
+   "level": "none",
+   "addon": false,
+   "note": "Searched the full public model picker (all entries selected, not logged in) and the rendered score chart; no row for GPT-6.1 Sol at any effort (only GPT-6.2 Sol and GPT-6 Sol rows).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B11",
+   "level": "none",
+   "addon": false,
+   "note": "Searched the full public model picker (all entries selected, not logged in) and the rendered score chart; no row for GPT-6.1 Sol at any effort (only GPT-6.2 Sol and GPT-6 Sol rows).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B12",
+   "level": "none",
+   "addon": false,
+   "note": "Searched the full public model picker (all entries selected, not logged in) and the rendered score chart; no row for GPT-6.1 Terra at any effort (no Terra row of version 6.1).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B13",
+   "level": "none",
+   "addon": false,
+   "note": "Searched the full public model picker (all entries selected, not logged in) and the rendered score chart; no row for GPT-6.1 Terra at any effort (no Terra row of version 6.1).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B14",
+   "level": "none",
+   "addon": false,
+   "note": "Searched the full public model picker (all entries selected, not logged in) and the rendered score chart; no row for GPT-6.1 Terra at any effort (no Terra row of version 6.1).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B15",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at another effort: row 'GPT-6 Luna (max)'; no xhigh row. Rated from the public page only: chart picker rows are public; AA's downloadable data/table views were not opened (may be premium).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "GPT-6 Luna (max) = 57%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B16",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at another effort: row 'GPT-6 Luna (max)'; no high row. Rated from the public page only: chart picker rows are public; AA's downloadable data/table views were not opened (may be premium).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "GPT-6 Luna (max) = 57%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B17",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at another effort: row 'GPT-6 Luna (max)'; no medium row. Rated from the public page only: chart picker rows are public; AA's downloadable data/table views were not opened (may be premium).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "GPT-6 Luna (max) = 57%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B18",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at another effort: row 'GPT-6 Luna (max)'; no low row. Rated from the public page only: chart picker rows are public; AA's downloadable data/table views were not opened (may be premium).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "GPT-6 Luna (max) = 57%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B19",
+   "level": "none",
+   "addon": false,
+   "note": "Searched the full public model picker (all entries selected, not logged in) and the rendered score chart; no row for Gemini 4 Neon at any effort (only Gemini 3.8 Flash (high)).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B20",
+   "level": "none",
+   "addon": false,
+   "note": "Searched the full public model picker (all entries selected, not logged in) and the rendered score chart; no row for Gemini 4 Neon at any effort (only Gemini 3.8 Flash (high)).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B21",
+   "level": "none",
+   "addon": false,
+   "note": "Searched the full public model picker (all entries selected, not logged in) and the rendered score chart; no row for Gemini 4 Neon at any effort (only Gemini 3.8 Flash (high)).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B22",
+   "level": "none",
+   "addon": false,
+   "note": "Searched the full public model picker (all entries selected, not logged in) and the rendered score chart; no row for Gemini 4 Carbon at any effort (only Gemini 3.8 Flash (high)).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B23",
+   "level": "none",
+   "addon": false,
+   "note": "Searched the full public model picker (all entries selected, not logged in) and the rendered score chart; no row for Claude Fable 5.2 at any effort (only Claude Fable 5.1 (max)).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B24",
+   "level": "none",
+   "addon": false,
+   "note": "Searched the full public model picker (all entries selected, not logged in) and the rendered score chart; no row for Claude Fable 5.2 at any effort (only Claude Fable 5.1 (max)).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B25",
+   "level": "none",
+   "addon": false,
+   "note": "Searched the full public model picker (all entries selected, not logged in) and the rendered score chart; no row for Claude Fable 5.2 at any effort (only Claude Fable 5.1 (max)).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B26",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'Claude Opus 5.5 (max)' matches model version and effort max. AA's picker names it 'Claude Opus 5.5 (Max, Default Fallback)'; the suffix is unexplained on the page; 9% of tasks were safety blocks (embedded cweBenchRefusalRate 0.092). Rated from the public page only: chart picker rows are public; AA's downloadable data/table views were not opened (may be premium).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "Claude Opus 5.5 (max) = 58%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B27",
+   "level": "none",
+   "addon": false,
+   "note": "Searched the full public model picker (all entries selected, not logged in) and the rendered score chart; no row for Claude Haiku 5.5 at any effort (no Haiku row).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B28",
+   "level": "none",
+   "addon": false,
+   "note": "Searched the full public model picker (all entries selected, not logged in) and the rendered score chart; no row for Claude Haiku 5.5 at any effort (no Haiku row).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B29",
+   "level": "none",
+   "addon": false,
+   "note": "Searched the full public model picker (all entries selected, not logged in) and the rendered score chart; no row for Claude Haiku 5.5 at any effort (no Haiku row).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B30",
+   "level": "none",
+   "addon": false,
+   "note": "Searched the full public model picker (all entries selected, not logged in) and the rendered score chart; no row for Muse Ember at any effort (only Muse Spark 1.3 (xhigh)).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B31",
+   "level": "none",
+   "addon": false,
+   "note": "Searched the full public model picker (all entries selected, not logged in) and the rendered score chart; no row for Muse Ember at any effort (only Muse Spark 1.3 (xhigh)).",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  }
+ ],
+ "blocked": [],
+ "security_notes": []
+}

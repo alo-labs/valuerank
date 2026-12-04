@@ -1,0 +1,45 @@
+https://arxiv.org/html/2611.30517
+2026-12-04T14:18:00Z
+rendered: true
+[Built-in browser, rendered text of the arXiv HTML (v3, 02 Dec 2026), excerpts used; nothing reworded]
+
+License: CC BY 4.0
+arXiv:2611.30517v3 [cs.SE] 02 Dec 2026
+sudo L7: Can Coding Agents Act Like Staff Engineers?
+Surge AI
+...
+Task: repository snapshot and an underspecified request written by a staff-level engineer; rubric hidden from the agent
+Attempt: model in its developer's harness or in OpenCode, at its highest available reasoning setting; 5-hour limit; network: model endpoint only; 3 attempts per task
+Agentic grader: GPT-6 Sol (high reasoning) in Codex reads, inspects and runs
+...
+Codebases: 25 repositories: 17 private production repositories from three companies (38 tasks) and 8 open-source projects (22 tasks)
+Main language: Ruby 21, TypeScript 17, Python 13, JavaScript 9, Terraform 1
+Work type: feature implementation 28, debugging and fixes 25, refactoring and migration 3, code review 2, architecture and analysis 1, testing and operations 1
+...
+4 Evaluation protocol
+We report the public leaderboard as of November 2026 (Surge AI, 2026b) and take every pass rate in this paper from it, so that each can be checked against the board.1 Each of the 19 models made three independent attempts at every task, at the highest reasoning setting available (Table 3). Models ran in their developers' own agent harnesses where the benchmark supports one, such as Claude Code for Claude models and Codex for GPT models, and otherwise in the open-source OpenCode harness, for example for the Kimi and GLM models. Attempts have a five-hour limit and can reach only the model's inference endpoint. Web search and web fetch are off, ...
+5 Results
+Table 3: The sudo L7 leaderboard, snapshot of 13 November 2026 (Surge AI, 2026b). Each row is a model in its harness (Section 4). Pass rate (the leaderboard's "Score"): share of attempts in which every crux and critical criterion passes, averaged over the 60 tasks (three attempts each). Spacing marks the score groups of Section 5. Reasoning: as listed on the leaderboard; Qwen 3.8 Max ran in Qwen Code, to which the benchmark passes no reasoning setting. Ties share a rank. †This rate is not a whole number of passing attempts out of 180, so it was computed over fewer attempts than the others (Section 4); the leaderboard does not say how many.
+Rank Model Developer Reasoning Pass rate (%)
+1 Claude Fable 5.2 Anthropic Adaptive/Max 52.2
+2 Claude Sonnet 5.5 Anthropic Adaptive/Max 50.6
+3 Claude Opus 5.5 Anthropic Adaptive/Max 46.1
+4 GPT-6.1 Sol OpenAI Max 33.9
+5 Claude Fable 5.1 Anthropic Adaptive/Max 32.2
+6 GPT-6 Astra OpenAI Max 31.1
+7 MiniMax M3.1 Flash MiniMax Max 18.9
+8 Kimi K3.1 Pro Moonshot AI Max 16.7
+8 Qwen 3.8 Max Alibaba Cloud xHigh 16.7
+10 Muse Wonder 1.0 Meta Max 16.1
+10 Gemini 4 Argon Google High 16.1
+12 Hy4 Preview Tencent High 15.6
+13 Inkling 2 Small† Thinking Machines xHigh 14.1
+14 Mistral Large 4 Mistral AI High 13.9
+15 Muse Spark 1.3 Meta Max 12.8
+16 Grok 4.7 xAI xHigh 12.2
+16 Kimi K3 Moonshot AI Max 12.2
+18 Gemini 3.8 Flash Google High 10.6
+19 GLM 5.3 Zhipu AI Max 9.4
+No agent passes much more than half its attempts.
+
+[Observation] The 13 Nov snapshot (19 rows) lacks GPT 6.2 Astra Max, Gemini 4 Neon High, GPT 6.2 Sol Max, Gemini 4 Hydrogen xHigh, Gemini 4 Carbon High, Hy4 High, Qwen 4 Max xHigh and Amazon Ergo 1.0 Max, all of which are on the live board on 2026-12-04 (27 rows). So rows were added after 13 Nov 2026. The paper text contains no definition of "Adaptive/Max" beyond "highest available reasoning setting".

@@ -1,0 +1,77 @@
+https://vulcanbench.com/benchmarks/01-cost-pilot.html
+2026-12-04T13:45:00Z
+rendered: false (live bytes fetched in the built-in browser and verified SHA-256 identical to github.com/morganlinton/VulcanBenchCOM@5a64399 benchmarks/01-cost-pilot.html; text extracted from that HTML, scripts and styles removed, JSON-LD kept)
+Claude Sonnet 5 vs Opus 4.8 benchmark | Report 01 | VulcanBench
+[JSON-LD]
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Claude Sonnet 5 vs Opus 4.8 benchmark | Report 01",
+ "description": "The pilot run that established cost as the live axis: both frontier models solve every real, decontaminated bug, and the gap is entirely economic.",
+ "url": "https://vulcanbench.com/benchmarks/01-cost-pilot.html",
+ "mainEntityOfPage": "https://vulcanbench.com/benchmarks/01-cost-pilot.html",
+ "image": "https://vulcanbench.com/assets/cards/report1-cost-pilot.png",
+ "datePublished": "2026-07-01",
+ "dateModified": "2026-07-01",
+ "author": {
+ "@type": "Organization",
+ "name": "VulcanBench",
+ "url": "https://vulcanbench.com/"
+ },
+ "publisher": {
+ "@type": "Organization",
+ "name": "VulcanBench",
+ "logo": {
+ "@type": "ImageObject",
+ "url": "https://vulcanbench.com/assets/logo.png"
+ }
+ }
+}
+ New build-off
+ Google’s Chamonix Ski Sim vs. Claude’s Tahoe Ski Adventures. Ski both in your browser, then vote for your favorite.
+ Play and vote →
+ ×
+ VulcanBench
+ Home
+ Benchmarks
+ Leaderboard
+ Build-offs
+ Reports
+ Methodology
+ Eval suite builder
+ Blog
+Technical Report No. 01
+Sonnet 5 vs Opus 4.8
+Claude Sonnet 5 vs Opus 4.8 on four decontaminated post-cutoff bug-fix pull requests
+2026-07-01 · 4 tasks · 24 runs · deterministic grading
+ Abstract.
+The pilot that established the benchmark's thesis: once tasks are real and decontaminated, correctness saturates. Both
+ models solve all four real bugs, including a subtle set-algebra bug, so functional pass or fail no longer separates the
+ frontier. What remains is cost, and it varies 3.4x, concentrated in large-repository navigation.
+ Card. Cost per task at equal (100 percent) correctness. The gap is concentrated in the 76k-line repository.
+Findings
+1.
+Correctness is saturated. Both models solve every real, decontaminated bug at 100 percent, even the subtle one. Functional pass or fail no longer separates the frontier.
+2.
+Cost is the live axis. Same answers, 3.4x the spend: Sonnet 5 $19.88 versus Opus 4.8 $5.89. On the 76k-line repository, Sonnet cost $15.15 versus $2.08, a 7x gap, thrashing where Opus stayed efficient.
+3.
+The gap flips by scale. On small tasks Sonnet is often cheaper; on large-repository navigation Opus wins decisively. This motivated treating economics as a first-class result in every run that followed.
+Method
+Four real bug-fix pull requests (sqlglot, packaging x2, more-itertools) merged February to June 2026, after model
+ cutoffs, so the fix is novel. The repository is sliced at the pull request's base commit; the model sees a terse issue
+ and the real code, graded deterministically by the pull request's own failing test. Docker sandbox, high effort, three
+ runs per task.
+ Read the full report (PDF)
+ Share on X
+ Download model card
+ Download evals card
+ View the repository
+← All benchmarks
+ Measured on the anvil, graded by hidden tests.
+ Benchmarks
+ Reports
+ Methodology
+ Blog
+ Support
+ Repository
+ VulcanBench

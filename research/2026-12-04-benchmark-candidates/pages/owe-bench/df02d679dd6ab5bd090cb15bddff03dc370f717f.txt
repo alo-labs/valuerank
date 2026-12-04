@@ -1,0 +1,63 @@
+https://www.mercor.com/apex/open-world-engineer-leaderboard/
+2026-12-04T14:25:00Z
+rendered: true
+[Built-in browser, rendered body text after clicking "View results for all models"; plus the page's embedded __NEXT_DATA__ leaderboard rows (model_name | model_id | effort | scores | release_date). Nothing reworded.]
+
+Home / APEX / OpenWorldEngineer
+OpenWorldEngineer (OWE-Bench)
+Engineers and researchers build on what their field already knows, and their work has to hold up on cases they never saw. OpenWorldEngineer tests AI agents the same way, on ultra long-horizon problems.
+Evaluate my AI | Visit website
+26 Tasks | 4 Domains | 4–18 h Per attempt | 150M Tokens per attempt | 67.2% Highest score
+The OpenWorldEngineer leaderboard
+We built OpenWorldEngineer to evaluate whether agents can make substantial contributions to full engineering projects. Every task requires significant work beyond the best public methods: agents must adapt existing work, solve the remaining challenges, and turn their decisions into measurable improvements.
+Scores reflect how far an agent advances the project toward a defined objective. Each attempt is rescaled so the untouched baseline scores 0% and the task's ceiling scores 100%, so both incremental gains and major breakthroughs count. Final evaluation runs on held-out cases the agent never sees.
+There are 26 tasks across 4 domains: science, software, ML, and engineering. Every task is built by a domain expert with a master's or PhD in their field, 10+ years of experience, or both. The benchmark is open source.
+Mean@8 averages each task's attempts, then the tasks, with a 95% interval across tasks. Best@8 averages each task's best attempt. Elo rates the models head to head on every task, with the task baseline anchored at 1000.
+Mean@8 Best@8 Elo | Data | Code | Website
+Model Score
+GPT-6.2 AstraMax 67.2% ±8.7%
+Fable 5.2Max 54.6% ±8.4%
+GPT-6 AstraMax 44.2% ±7.7%
+Opus 5.5Max 41.6% ±5.6%
+GPT-6.1 SolMax 41.2% ±6.9%
+Sonnet 5.5Max 39.0% ±8.2%
+Gemini 4 NeonxHigh 38.1% ±7.0%
+Gemini 4 CarbonHigh 32.8% ±5.6%
+Fable 5.1Max 29.1% ±5.0%
+Gemini 4 ArgonHigh 24.1% ±5.8%
+Kimi K3.1 ProMax 13.6% ±3.8%
+Muse Wonder 1.0Max 12.7% ±4.3%
+DeepSeek-V4.1-FlashMax 12.4% ±3.1%
+GLM-5.3Max 11.8% ±3.4%
+Grok 4.7xHigh 7.0% ±2.6%
+BeamMax 3.3% ±1.2%
+InklingMax 1.1% ±0.7%
+View less
+Domains in OpenWorldEngineer
+Science: Chemistry (reaction kinetics from lab records, quantum-chemistry integral kernels) and earth science (earthquake relocation, atmospheric dispersion, storm surge, satellite gap filling) | GPT-6.2 Astra 59.7% Fable 5.2 40.2% GPT-6 Astra 39.4%
+Software: Data engineering (streaming ETL, a Parquet lakehouse, a join engine), databases (a SPARQL store, SQL change replay), languages (a bytecode VM, function layout) and systems (an embedded graphics renderer) | GPT-6.2 Astra 64.8% Fable 5.2 62.2% Opus 5.5 49.7%
+ML: Kernels (attention on B300 and H100, wave-propagation stencils), training (post-training, context extension, representation learning) and inference (speculative decoding) | GPT-6.2 Astra 64.3% Fable 5.2 54.6% Sonnet 5.5 47.8%
+Engineering: CAD (scan to CAD, drawing to CAD, free-form reconstruction), structural design (reinforced concrete frames) and aerospace (aircraft design) | GPT-6.2 Astra 83.3% Fable 5.2 59.6% GPT-6 Astra 57.3%
+
+[Embedded __NEXT_DATA__ leaderboard.rows: model_name | model_id | effort | score | release_date]
+Opus 5.5 | claude-opus-5-5 | max | mean-8 41.6, best-8 58.4, elo 1987 | 2026-09-22
+GPT-6.1 Sol | gpt-6-1-sol | max | mean-8 41.2, best-8 57.1, elo 1981 | 2026-09-29
+Sonnet 5.5 | claude-sonnet-5-5 | max | mean-8 39, best-8 52.7, elo 1929 | 2026-09-28
+Gemini 4 Argon | gemini-4-argon | high | mean-8 24.1, best-8 42.2, elo 1694 | 2026-09-30
+GLM-5.3 | glm-5-3 | max | mean-8 11.8, best-8 21, elo 1410 | 2026-08-14
+Grok 4.7 | grok-4.7 | xhigh | mean-8 7, best-8 13.8, elo 1246 | 2026-09-21
+Fable 5.1 | claude-fable-5.1 | max | mean-8 29.1, best-8 45.6, elo 1759 | 2026-09-01
+GPT-6 Astra | gpt-6-astra-max | max | mean-8 44.2, best-8 58.3, elo 2026 | 2026-09-03
+Gemini 4 Carbon | gemini-4-carbon | high | mean-8 32.8, best-8 51, elo 1829 | (blank)
+Kimi K3.1 Pro | kimi-k3.1-pro | max | mean-8 13.6, best-8 20.6, elo 1434 | (blank)
+DeepSeek-V4.1-Flash | deepseek-v4-1-flash | max | mean-8 12.4, best-8 23.4, elo 1418 | 2026-09-09
+Beam | beam-1-0-max | max | mean-8 3.3, best-8 8.9, elo 1163 | 2026-10-05
+Inkling | inkling-max | max | mean-8 1.1, best-8 3.8, elo 1072 | 2026-07-15
+Fable 5.2 | claude-fable-5-2 | max | mean-8 54.6, best-8 68.3, elo 2181 | 2026-11-09
+Muse Wonder 1.0 | muse-wonder-1-0-max | max | mean-8 12.7, best-8 23.6, elo 1431 | 2026-10-12
+GPT-6.2 Astra | responses/aurora-alpha | max | mean-8 67.2, best-8 78.7, elo 2387 | (blank)
+Gemini 4 Neon | gemini-4-neon | xhigh | mean-8 38.1, best-8 61.7, elo 1944 | (blank)
+leaderboard.harnesses: [] (empty)
+domains: Science numTasks 6; Software numTasks 8; ML numTasks 7; Engineering numTasks 5 (date fields empty)
+
+[Observations] No "last updated" date shown on the board; the only dates in the page data are per-model "release_date" values (latest 2026-11-09 for Fable 5.2). No harness named per row (harnesses array empty). Interval shown is a 95% interval across tasks.

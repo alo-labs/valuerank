@@ -1,0 +1,224 @@
+{
+ "product": "ValueRank leaf rules (the user's own requirements)",
+ "slug": "valuerank-leaf-rules",
+ "edition_read": "AGENTS.md and handoff on main at v3.10.0",
+ "version_or_date": "2026-12-04",
+ "capabilities": [
+  {
+   "cap_id": "valuerank-leaf-rules-001",
+   "text": "Results are published per exact model version and reasoning effort, so no result has to be transferred across efforts or versions",
+   "group_hint": "fit as a ValueRank leaf",
+   "edition": "v3.10.0",
+   "paid_or_gated": "n/a",
+   "unusual": false,
+   "url": "https://github.com/alo-labs/valuerank/blob/main/AGENTS.md",
+   "quote": "Do not transfer benchmark results between reasoning efforts or model versions.",
+   "rendered": false
+  },
+  {
+   "cap_id": "valuerank-leaf-rules-002",
+   "text": "A leaf is taken first from the benchmark's own primary source, then from another party that ran the same version on the exact configuration, then from the model provider",
+   "group_hint": "fit as a ValueRank leaf",
+   "edition": "v3.10.0",
+   "paid_or_gated": "n/a",
+   "unusual": false,
+   "url": "https://github.com/alo-labs/valuerank/blob/main/AGENTS.md",
+   "quote": "A leaf comes, in order, from AA (or the benchmark's own primary source), from another party that ran the same benchmark version on the exact configuration",
+   "rendered": false
+  },
+  {
+   "cap_id": "valuerank-leaf-rules-003",
+   "text": "The board can be re-read in full at every release cutoff, and a changed board re-read in full",
+   "group_hint": "fit as a ValueRank leaf",
+   "edition": "v3.10.0",
+   "paid_or_gated": "n/a",
+   "unusual": false,
+   "url": "https://github.com/alo-labs/valuerank/blob/main/AGENTS.md",
+   "quote": "every board a ranking uses is re-read, a changed board in full",
+   "rendered": false
+  },
+  {
+   "cap_id": "valuerank-leaf-rules-004",
+   "text": "The board's last update is dated, so a capture can be shown to predate the release cutoff",
+   "group_hint": "fit as a ValueRank leaf",
+   "edition": "v3.10.0",
+   "paid_or_gated": "n/a",
+   "unusual": false,
+   "url": "https://github.com/alo-labs/valuerank/blob/main/AGENTS.md",
+   "quote": "a capture taken after the cutoff stands only when the source's own last update is dated before the cutoff's day",
+   "rendered": false
+  },
+  {
+   "cap_id": "valuerank-leaf-rules-005",
+   "text": "A row dated on the cutoff day can be identified and disclosed",
+   "group_hint": "fit as a ValueRank leaf",
+   "edition": "v3.10.0",
+   "paid_or_gated": "n/a",
+   "unusual": false,
+   "url": "https://github.com/alo-labs/valuerank/blob/main/AGENTS.md",
+   "quote": "a row dated on the cutoff's day under it is disclosed",
+   "rendered": false
+  },
+  {
+   "cap_id": "valuerank-leaf-rules-006",
+   "text": "The board publishes a task count usable to approximate sampling noise",
+   "group_hint": "fit as a ValueRank leaf",
+   "edition": "v3.10.0",
+   "paid_or_gated": "n/a",
+   "unusual": false,
+   "url": "https://github.com/alo-labs/valuerank/blob/main/AGENTS.md",
+   "quote": "A task-sampling stream approximates benchmark noise from each leaf's published task count",
+   "rendered": false
+  },
+  {
+   "cap_id": "valuerank-leaf-rules-007",
+   "text": "The score sits on, or rescales to, fixed 0-100 anchors",
+   "group_hint": "fit as a ValueRank leaf",
+   "edition": "v3.10.0",
+   "paid_or_gated": "n/a",
+   "unusual": false,
+   "url": "https://github.com/alo-labs/valuerank/blob/main/AGENTS.md",
+   "quote": "each on fixed 0-100 anchors",
+   "rendered": false
+  },
+  {
+   "cap_id": "valuerank-leaf-rules-008",
+   "text": "The board updates often enough to be captured within 30 days of each release cutoff",
+   "group_hint": "fit as a ValueRank leaf",
+   "edition": "v3.10.0",
+   "paid_or_gated": "n/a",
+   "unusual": false,
+   "url": "https://github.com/alo-labs/valuerank/blob/main/AGENTS.md",
+   "quote": "Every non-AA quality source is captured at most 30 days before the release cutoff",
+   "rendered": false
+  },
+  {
+   "cap_id": "valuerank-leaf-rules-009",
+   "text": "Every value can carry attribution and a direct source link",
+   "group_hint": "fit as a ValueRank leaf",
+   "edition": "v3.10.0",
+   "paid_or_gated": "n/a",
+   "unusual": false,
+   "url": "https://github.com/alo-labs/valuerank/blob/main/AGENTS.md",
+   "quote": "keep attribution and a direct source link on every Artificial Analysis and LiveBench value",
+   "rendered": false
+  },
+  {
+   "cap_id": "valuerank-leaf-rules-010",
+   "text": "Each configuration the cohort plots (every plotted effort) can be matched to its own row",
+   "group_hint": "fit as a ValueRank leaf",
+   "edition": "v3.10.0",
+   "paid_or_gated": "n/a",
+   "unusual": false,
+   "url": "https://github.com/alo-labs/valuerank/blob/main/AGENTS.md",
+   "quote": "each plotted effort its own row",
+   "rendered": false
+  },
+  {
+   "cap_id": "valuerank-leaf-rules-011",
+   "text": "A missing configuration can be shown missing after a logged, exhaustive search",
+   "group_hint": "fit as a ValueRank leaf",
+   "edition": "v3.10.0",
+   "paid_or_gated": "n/a",
+   "unusual": false,
+   "url": "https://github.com/alo-labs/valuerank/blob/main/AGENTS.md",
+   "quote": "after an exhaustive search logged within 7 days of the release cutoff",
+   "rendered": false
+  },
+  {
+   "cap_id": "valuerank-leaf-rules-012",
+   "text": "Notes and footnotes on the board can be registered and classified before a build",
+   "group_hint": "fit as a ValueRank leaf",
+   "edition": "v3.10.0",
+   "paid_or_gated": "n/a",
+   "unusual": false,
+   "url": "https://github.com/alo-labs/valuerank/blob/main/AGENTS.md",
+   "quote": "Classify every footnote the Intelligence Index chart capture records",
+   "rendered": false
+  },
+  {
+   "cap_id": "valuerank-leaf-rules-013",
+   "text": "The leaf is not an evaluation already priced in the cost basket",
+   "group_hint": "fit as a ValueRank leaf",
+   "edition": "v3.10.0",
+   "paid_or_gated": "n/a",
+   "unusual": false,
+   "url": "https://github.com/alo-labs/valuerank/blob/main/planning/handoffs/HANDOFF-2026-11-29.md",
+   "quote": "FrontierCode 2.0 and Terminal-Bench each being priced twice",
+   "rendered": false
+  },
+  {
+   "cap_id": "valuerank-leaf-rules-014",
+   "text": "A coding-specific part of the leaf can be identified for each ranking's coding share",
+   "group_hint": "fit as a ValueRank leaf",
+   "edition": "v3.10.0",
+   "paid_or_gated": "n/a",
+   "unusual": false,
+   "url": "https://github.com/alo-labs/valuerank/blob/main/AGENTS.md",
+   "quote": "Each ranking prints the coding-specific part of its software-engineering share",
+   "rendered": false
+  },
+  {
+   "cap_id": "valuerank-leaf-rules-015",
+   "text": "An uncontaminated benchmark may weigh no less than any single AA leaf",
+   "group_hint": "fit as a ValueRank leaf",
+   "edition": "v3.10.0",
+   "paid_or_gated": "n/a",
+   "unusual": false,
+   "url": "https://github.com/alo-labs/valuerank/blob/main/AGENTS.md",
+   "quote": "as an uncontaminated benchmark it weighs no less than any single AA leaf",
+   "rendered": false
+  },
+  {
+   "cap_id": "valuerank-leaf-rules-016",
+   "text": "A note-sourced value, rather than a board row, needs its own owner decision",
+   "group_hint": "fit as a ValueRank leaf",
+   "edition": "v3.10.0",
+   "paid_or_gated": "n/a",
+   "unusual": false,
+   "url": "https://github.com/alo-labs/valuerank/blob/main/AGENTS.md",
+   "quote": "any other note-sourced value needs its own owner decision",
+   "rendered": false
+  },
+  {
+   "cap_id": "valuerank-leaf-rules-017",
+   "text": "Republishing terms fit a public, non-commercial site",
+   "group_hint": "fit as a ValueRank leaf",
+   "edition": "v3.10.0",
+   "paid_or_gated": "n/a",
+   "unusual": false,
+   "url": "https://github.com/alo-labs/valuerank/blob/main/AGENTS.md",
+   "quote": "ValueRank is a non-commercial endeavour for public benefit",
+   "rendered": false
+  },
+  {
+   "cap_id": "valuerank-leaf-rules-018",
+   "text": "No quality floor is applied; partial coverage leads to exclusion, not imputation",
+   "group_hint": "fit as a ValueRank leaf",
+   "edition": "v3.10.0",
+   "paid_or_gated": "n/a",
+   "unusual": false,
+   "url": "https://github.com/alo-labs/valuerank/blob/main/AGENTS.md",
+   "quote": "there is no quality floor",
+   "rendered": false
+  },
+  {
+   "cap_id": "valuerank-leaf-rules-019",
+   "text": "Configurations without the leaf become unranked in that ranking",
+   "group_hint": "fit as a ValueRank leaf",
+   "edition": "v3.10.0",
+   "paid_or_gated": "n/a",
+   "unusual": false,
+   "url": "https://github.com/alo-labs/valuerank/blob/main/AGENTS.md",
+   "quote": "Only configurations with every leaf of a ranking are ranked in it",
+   "rendered": false
+  }
+ ],
+ "toc_pages_read": [
+  "https://github.com/alo-labs/valuerank/blob/main/AGENTS.md",
+  "https://github.com/alo-labs/valuerank/blob/main/planning/handoffs/HANDOFF-2026-11-29.md"
+ ],
+ "blocked": [],
+ "security_notes": [],
+ "notes": "Written by the lead from the project's own rules (user needs first, per stage 05). Quotes are verbatim from the files on main."
+}

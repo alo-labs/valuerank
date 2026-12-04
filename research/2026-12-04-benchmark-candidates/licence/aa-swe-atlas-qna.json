@@ -1,0 +1,41 @@
+{
+ "slug": "aa-swe-atlas-qna",
+ "kind": "Artificial Analysis evaluation on a hosted board; task data Apache-2.0",
+ "class": "P",
+ "reading_used": "A",
+ "readings": {
+  "A": {
+   "class": "P",
+   "why": "Data Platform Terms 2.3 (all tiers) allow brief public citations of individual data points with the attribution 'Source: Artificial Analysis (artificialanalysis.ai)'. ValueRank already uses AA data under the owner's stated position O229 (non-commercial, public benefit, complies with AA's terms)."
+  },
+  "B": {
+   "class": "Fail",
+   "why": "The Website Terms of Use (revised 2026-09-15) grant personal, noncommercial use and 2.2(d) bars republishing any part of the site; Data Platform Terms 2.3 bars reproducing data in tabular or machine-readable form, and 2.5 (read as a tool paraphrase) restricts use in third-party products that rank AI models without consent."
+  }
+ },
+ "quotes": [
+  {
+   "quote": "solely for your own personal, noncommercial use.",
+   "url": "https://artificialanalysis.ai/terms-of-use"
+  },
+  {
+   "quote": "share charts and visualizations publicly, subject to the attribution requirements in Section 5;",
+   "url": "https://artificialanalysiscdn.com/legal/ProDataPlatformTerms.pdf (2.3(b))"
+  },
+  {
+   "quote": "do not reproduce Data in a structured, tabular, or machine-readable format.",
+   "url": "https://artificialanalysiscdn.com/legal/ProDataPlatformTerms.pdf (2.3(c))"
+  },
+  {
+   "quote": "Source: Artificial Analysis (artificialanalysis.ai)",
+   "url": "https://artificialanalysiscdn.com/legal/ProDataPlatformTerms.pdf (5.1)"
+  }
+ ],
+ "restrictions": "Per-configuration rows by API need a Pro+ key; chart data downloads are Pro. The free API's redistribution is 'Internal use only with attribution'. Task data (Hugging Face and Scale repository) is Apache-2.0, which covers tasks, not scores.",
+ "pinned_ref": "Coding Agent Index v2.1 (2026-11-14); SWE-Atlas-QnA-AA component since Index v2.0 (2026-10-23); Website Terms 2026-09-15; Data Platform Terms v1.1 2026-08-19",
+ "sublicence_scan": true,
+ "sub_licences": "Task dataset Apache-2.0 (AA Hugging Face copy and Scale's upstream repository); scores covered only by AA's site and data platform terms.",
+ "ambiguity": "Flagged for the owner: the same position (O229) already governs ValueRank's other AA leaves; whether the Data Platform Terms bind a visitor without an account is not stated. Rated on reading A. Not legal advice.",
+ "read_on": "2026-12-04",
+ "source": "inventory/aa-swe-atlas-qna.json"
+}

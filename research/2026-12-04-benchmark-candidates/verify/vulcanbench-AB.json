@@ -1,0 +1,410 @@
+{
+ "slug": "vulcanbench",
+ "range": "AB",
+ "items": [
+  {
+   "id": "A1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "rank,model,lab,harness,effort,best_effort,n,combined_33",
+   "rendered": false,
+   "reason": "All 100 CSV rows (VulcanBenchCOM main) carry a versioned model name (21 models, e.g. GPT-6.2 Astra, Fable 5.2, Gemini 4 Neon) and a non-empty effort from low/medium/high/extra-high/max. Effort labels are defined in harness/effort.py, which maps each label to the provider value actually sent (extra-high = xhigh for codex, claude-code and agy). Report pages give model ids (claude-fable-5-2, gpt-6.2-astra, gemini-4-neon). Caveat: Claude rows ran with Claude Code's refusal fallback on, so some rows partly measure another model (Opus 5.5 max: 47.8% of replies by Opus 4.8, disclosed); naming is still exact."
+  },
+  {
+   "id": "A2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "The chart needs JavaScript; the CSV carries every column.",
+   "rendered": false,
+   "reason": "Board page source (leaderboard.html, shows 'Updated 2026-11-24') links assets/data/swe-v4-board.csv, a 100-row static CSV in the public site repository, fetched anonymously from raw.githubusercontent.com. The CSV has no date column; the date is on the page and in benchmarks.html report labels."
+  },
+  {
+   "id": "A3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "Combined score is 50% functional correctness, 8.5% lint and complexity, 8.5% security and 33% Code quality",
+   "rendered": false,
+   "reason": "Fixed-weight composite on 0-100 (CSV combined_33 ranges 39.51 to 93.85); not a relative rating. Some columns use a different judge panel and are flagged 'not strictly comparable', which bears on comparability, not on the scale."
+  },
+  {
+   "id": "A4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "Haiku 5.5 ran in Claude Code 2.1.293 to 2.1.296",
+   "rendered": false,
+   "reason": "Every CSV row has a harness column (Claude Code, Codex, Cursor, Antigravity, Muse Code, DeepSeek Harness 0.2.1-rc.2, Mirror CLI 0.1.1); board notes and report pages give CLI versions per column (e.g. Codex CLI 0.166.0 for GPT-6.2 Sol/Astra, Claude Code 2.1.321 for Fable 5.2, Antigravity CLI 1.5.12 for Gemini 4 Neon)."
+  },
+  {
+   "id": "A5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/DECISIONS.md",
+   "quote": "The Wonder Full sweep on VulcanBench Frontier v4 (bench tag `bench/2026-10-13-musewonder-full-frontier-v4`) runs on the owner's Muse Code subscription",
+   "rendered": false,
+   "reason": "Read the harness repo rather than the methodology page: DECISIONS.md records the owner running sweeps on his own subscriptions (Muse Code, Claude Ultra for Fable 5.2), the board notes every model ran on a subscription or metered key held by VulcanBench, and README states VulcanBench is not affiliated with or sponsored by any model provider. No vendor-submitted row found; 'Meta submission' on the board refers to the judged code, not a vendor-supplied result."
+  },
+  {
+   "id": "A6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/README.md",
+   "quote": "VulcanBench is an open-source harness for measuring how well LLM coding agents do real software engineering work.",
+   "rendered": false,
+   "reason": "Frontier v4 (tasks/coding-intelligence-index-v4/suite.json, version 2.0.0, 23 tasks such as legacy-settlecore-binary-parity) consists of legacy binary-parity repair tasks: the agent changes a codebase until hidden tests pass, and the patch is also scored for quality, lint and security (docs/frontier-v5/ROLLOUT.md: 'Frontier v4's 23 tasks are all legacy binary parity tasks'). That is writing and fixing code. Quote wraps across lines in the README."
+  },
+  {
+   "id": "A7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks.html",
+   "quote": "November 24, 2026 · 115 runs · Code quality protocol v3.33",
+   "rendered": false,
+   "reason": "benchmarks.html dates the newest Frontier v4 column (GPT-6.2 Astra, protocol v3.33) November 24, 2026, and its five rows are in the CSV (protocol code-quality-maintenance-v3.33); further columns on 2026-11-21 (Gemini 4 Neon) and 2026-11-19 (GPT-6.2 Sol). All within 30 days of 2026-12-04. v4 is still the site's current suite: the v5 board had not replaced it on the site (site repo HEAD 2026-11-24)."
+  },
+  {
+   "id": "A8",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/DECISIONS.md",
+   "quote": "Frontier v4 (`coding-intelligence-index-v4`, 23 tasks) is recorded as saturated at the current frontier.",
+   "rendered": false,
+   "reason": "Independent source (DECISIONS.md 2026-10-06; the rater cited ROLLOUT.md): the owner records v4 as saturated on functional correctness (GPT-6 Astra and Fable 5.1 23/23). The CSV confirms passed=23 for most frontier rows. The 0-100 combined score still spreads frontier models (Fable 5.2 max 93.85, SE 0.42; GPT-6.2 Astra max 89.42; GPT-6.2 Sol xhigh 89.01; Gemini 4 Neon high 87.87), but only through the judged Code quality share, with mixed judge panels. Met in part: partial."
+  },
+  {
+   "id": "A9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/README.md",
+   "quote": "VulcanBench is an independent evaluation harness and is not affiliated with, sponsored by, or endorsed by any model provider.",
+   "rendered": false,
+   "reason": "VulcanBench is an independent open-source board run by its owner, not an Artificial Analysis evaluation; it is not among ValueRank's AA leaves or cost basket (FrontierCode, Terminal-Bench, AA-Briefcase, AutomationBench-AA, GDP.pdf, Terminal-Bench-Science, Coding Agent Index, ITBench-AA)."
+  },
+  {
+   "id": "B1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "29,GPT-6.2 Astra,OpenAI,Codex,extra-high,False,23,89.0531",
+   "rendered": false,
+   "reason": "Board CSV row: GPT-6.2 Astra at board effort 'extra-high', which harness/effort.py sends as 'xhigh' for the codex provider (\"extra-high\": \"xhigh\"); same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "23,GPT-6.2 Astra,OpenAI,Codex,max,True,23,89.4201",
+   "rendered": false,
+   "reason": "Board CSV row: GPT-6.2 Astra at board effort 'max'; same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "25,GPT-6.2 Astra,OpenAI,Codex,high,False,23,89.2617",
+   "rendered": false,
+   "reason": "Board CSV row: GPT-6.2 Astra at board effort 'high'; same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "32,GPT-6.2 Astra,OpenAI,Codex,medium,False,23,88.8873",
+   "rendered": false,
+   "reason": "Board CSV row: GPT-6.2 Astra at board effort 'medium'; same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "35,GPT-6.2 Sol,OpenAI,Codex,max,False,23,88.7438",
+   "rendered": false,
+   "reason": "Board CSV row: GPT-6.2 Sol at board effort 'max'; same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "30,GPT-6.2 Sol,OpenAI,Codex,extra-high,True,23,89.0059",
+   "rendered": false,
+   "reason": "Board CSV row: GPT-6.2 Sol at board effort 'extra-high', which harness/effort.py sends as 'xhigh' for the codex provider (\"extra-high\": \"xhigh\"); same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "33,GPT-6.2 Sol,OpenAI,Codex,high,False,23,88.8619",
+   "rendered": false,
+   "reason": "Board CSV row: GPT-6.2 Sol at board effort 'high'; same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "31,GPT-6.2 Sol,OpenAI,Codex,medium,False,23,88.9414",
+   "rendered": false,
+   "reason": "Board CSV row: GPT-6.2 Sol at board effort 'medium'; same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "38,GPT-6.2 Sol,OpenAI,Codex,low,False,23,88.4360",
+   "rendered": false,
+   "reason": "Board CSV row: GPT-6.2 Sol at board effort 'low'; same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B10",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "41,GPT-6.1 Sol,OpenAI,Codex,max,False,23,88.3478",
+   "rendered": false,
+   "reason": "Board CSV row: GPT-6.1 Sol at board effort 'max'; same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B11",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "59,GPT-6.1 Sol,OpenAI,Codex,medium,False,23,86.4410",
+   "rendered": false,
+   "reason": "Board CSV row: GPT-6.1 Sol at board effort 'medium'; same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B12",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "69,GPT-6.1 Terra,OpenAI,Codex,extra-high,False,23,83.6751",
+   "rendered": false,
+   "reason": "Board CSV row: GPT-6.1 Terra at board effort 'extra-high', which harness/effort.py sends as 'xhigh' for the codex provider (\"extra-high\": \"xhigh\"); same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B13",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "77,GPT-6.1 Terra,OpenAI,Codex,high,False,23,79.1898",
+   "rendered": false,
+   "reason": "Board CSV row: GPT-6.1 Terra at board effort 'high'; same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B14",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "76,GPT-6.1 Terra,OpenAI,Codex,medium,False,23,80.0953",
+   "rendered": false,
+   "reason": "Board CSV row: GPT-6.1 Terra at board effort 'medium'; same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B15",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "79,GPT-6 Luna,OpenAI,Codex,extra-high,True,21,78.7864",
+   "rendered": false,
+   "reason": "Board CSV row: GPT-6 Luna at board effort 'extra-high', which harness/effort.py sends as 'xhigh' for the codex provider (\"extra-high\": \"xhigh\"); same model version and same effort as the cohort configuration, so native. Row judged on 21 of 23 runs (2 timeouts disclosed; timeout-as-0 figure 71.94). Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B16",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "92,GPT-6 Luna,OpenAI,Codex,high,False,23,57.3514",
+   "rendered": false,
+   "reason": "Board CSV row: GPT-6 Luna at board effort 'high'; same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B17",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "96,GPT-6 Luna,OpenAI,Codex,medium,False,23,45.7192",
+   "rendered": false,
+   "reason": "Board CSV row: GPT-6 Luna at board effort 'medium'; same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B18",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "99,GPT-6 Luna,OpenAI,Codex,low,False,23,40.8310",
+   "rendered": false,
+   "reason": "Board CSV row: GPT-6 Luna at board effort 'low'; same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B19",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "49,Gemini 4 Neon,Google,Antigravity,extra-high,False,22,87.7024",
+   "rendered": false,
+   "reason": "Board CSV row: Gemini 4 Neon at board effort 'extra-high', which harness/effort.py sends as 'xhigh' for the agy (Antigravity) provider (\"extra-high\": \"xhigh\"); same model version and same effort as the cohort configuration, so native. Row judged on 22 of 23 runs. Gemini report: 'Extra-high is Antigravity’s xhigh', model slug gemini-4-neon-xhigh. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B20",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "47,Gemini 4 Neon,Google,Antigravity,high,True,23,87.8685",
+   "rendered": false,
+   "reason": "Board CSV row: Gemini 4 Neon at board effort 'high'; same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B21",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "51,Gemini 4 Neon,Google,Antigravity,medium,False,23,87.4833",
+   "rendered": false,
+   "reason": "Board CSV row: Gemini 4 Neon at board effort 'medium'; same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B22",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": null,
+   "rendered": false,
+   "reason": "No Gemini 4 Carbon anywhere in my evidence path: 0 rows in the board CSV (21 models listed), no match (word-boundary regex) in leaderboard.html, benchmarks.html, llms.txt, feed.xml, sitemap.xml or the site README, and none in the harness README, CHANGELOG, docs/results/README.md, docs/DECISIONS.md, docs/frontier-v5 plans or harness/pricing.py model keys (meta: muse-spark-1.2/1.3, muse-wonder-1.0 only; gemini: gemini-4-neon only). Repository code search (GitHub API) is blocked (403), so the full tree was not searched; the board CSV is the edition of record. The only Google model on the board is Gemini 4 Neon."
+  },
+  {
+   "id": "B23",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "1,Fable 5.2,Anthropic,Claude Code,max,True,23,93.8460",
+   "rendered": false,
+   "reason": "Board CSV row: Fable 5.2 at board effort 'max'; same model version and same effort as the cohort configuration, so native. Fable 5.2 report: every reply came from claude-fable-5-2 (fallback never answered). Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B24",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "2,Fable 5.2,Anthropic,Claude Code,extra-high,False,23,93.2460",
+   "rendered": false,
+   "reason": "Board CSV row: Fable 5.2 at board effort 'extra-high', which harness/effort.py sends as 'xhigh' for the claude-code provider (\"extra-high\": \"xhigh\"); same model version and same effort as the cohort configuration, so native. Fable 5.2 report: every reply came from claude-fable-5-2. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B25",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "4,Fable 5.2,Anthropic,Claude Code,high,False,23,92.7612",
+   "rendered": false,
+   "reason": "Board CSV row: Fable 5.2 at board effort 'high'; same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B26",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "17,Opus 5.5,Anthropic,Claude Code,max,False,23,90.2197",
+   "rendered": false,
+   "reason": "Board CSV row: Opus 5.5 at board effort 'max'; same model version and same effort as the cohort configuration, so native. Caveat for the lead: the Opus 5.5 report says Opus 4.8 (refusal fallback) wrote 47.8% of replies at max and 'max is close to an even blend'; the row is labelled and published as Opus 5.5 max, like AA's 'Default Fallback' configuration, so native stands on the item wording. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B27",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "12,Haiku 5.5,Anthropic,Claude Code,extra-high,False,22,91.8273",
+   "rendered": false,
+   "reason": "Board CSV row: Haiku 5.5 at board effort 'extra-high', which harness/effort.py sends as 'xhigh' for the claude-code provider (\"extra-high\": \"xhigh\"); same model version and same effort as the cohort configuration, so native. Row judged on 22 of 23 runs; Haiku report states no reply came from another model. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B28",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "68,Haiku 5.5,Anthropic,Claude Code,medium,False,22,84.0300",
+   "rendered": false,
+   "reason": "Board CSV row: Haiku 5.5 at board effort 'medium'; same model version and same effort as the cohort configuration, so native. Row judged on 22 of 23 runs (safety-classifier stop). Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B29",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "64,Haiku 5.5,Anthropic,Claude Code,low,False,23,84.4242",
+   "rendered": false,
+   "reason": "Board CSV row: Haiku 5.5 at board effort 'low'; same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+  },
+  {
+   "id": "B30",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": null,
+   "rendered": false,
+   "reason": "No Muse Ember anywhere in my evidence path: 0 rows in the board CSV (21 models listed), no match (word-boundary regex) in leaderboard.html, benchmarks.html, llms.txt, feed.xml, sitemap.xml or the site README, and none in the harness README, CHANGELOG, docs/results/README.md, docs/DECISIONS.md, docs/frontier-v5 plans or harness/pricing.py model keys (meta: muse-spark-1.2/1.3, muse-wonder-1.0 only; gemini: gemini-4-neon only). Repository code search (GitHub API) is blocked (403), so the full tree was not searched; the board CSV is the edition of record. The only Meta model on the board is Muse Wonder Full (muse-wonder-full-1.0-contributor), a different model."
+  },
+  {
+   "id": "B31",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": null,
+   "rendered": false,
+   "reason": "No Muse Ember anywhere in my evidence path: 0 rows in the board CSV (21 models listed), no match (word-boundary regex) in leaderboard.html, benchmarks.html, llms.txt, feed.xml, sitemap.xml or the site README, and none in the harness README, CHANGELOG, docs/results/README.md, docs/DECISIONS.md, docs/frontier-v5 plans or harness/pricing.py model keys (meta: muse-spark-1.2/1.3, muse-wonder-1.0 only; gemini: gemini-4-neon only). Repository code search (GitHub API) is blocked (403), so the full tree was not searched; the board CSV is the edition of record. The only Meta model on the board is Muse Wonder Full, a different model."
+  }
+ ],
+ "blocked": [
+  "api.github.com (repository tree and code search) returned 403 through the proxy; repository files were read by known path from raw.githubusercontent.com only, so a full-tree search for Muse Ember / Gemini 4 Carbon was not possible."
+ ],
+ "security_notes": []
+}

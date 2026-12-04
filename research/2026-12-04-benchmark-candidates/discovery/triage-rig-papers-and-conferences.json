@@ -1,0 +1,464 @@
+{
+ "rows": [
+  {
+   "slug": "surge-sudo-l7",
+   "owner_url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-fable-5-2",
+    "claude-opus-5-5",
+    "gpt-6.2-astra",
+    "gemini-4-neon-high",
+    "gpt-6.2-sol",
+    "gpt-6.1-sol",
+    "gemini-4-carbon"
+   ],
+   "cohort_partial": [
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gpt-6.1-sol-medium",
+    "gemini-4-neon",
+    "gemini-4-neon-medium",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high"
+   ],
+   "last_update": "2026-12-03 (SII mirror 'Last updated Dec 3, 2026'); paper snapshot 2026-11-13",
+   "runner": "Surge AI (benchmark owner, independent of model vendors); models in developers' harnesses where supported, else OpenCode",
+   "sdlc_fit": "yes (staff-level software engineering judgment on real codebases)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://surgehq.ai/benchmarks/sudo-l7",
+    "note": "7 exact cohort rows: Fable 5.2 and Opus 5.5 'Adaptive/Max' read as max, GPT-6.2 Astra/Sol and GPT-6.1 Sol 'Max', Gemini 4 Neon 'High' (=gemini-4-neon-high), Gemini 4 Carbon 'High'. Keeps 7 of 29 VR rows, 6 of 8 Frontier Leaders rows (misses gemini-4-neon xhigh and claude-fable-5-2-xhigh), 1 of 15 AICD. One effort per model. Harness differs by vendor.",
+    "quote": "Claude Opus 5.5 | Adaptive/Max | 46.1% ... GPT 6.2 Sol | Max | 36.1%"
+   }
+  },
+  {
+   "slug": "bench-the-weights",
+   "owner_url": "https://www.benchtheweights.com/",
+   "effort_per_row": "some",
+   "cohort_exact": [
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "gpt-6.1-sol",
+    "claude-fable-5-2",
+    "claude-opus-5-5"
+   ],
+   "cohort_partial": [
+    "gemini-4-carbon",
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gpt-6.1-sol-medium",
+    "gemini-4-neon",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-medium",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low"
+   ],
+   "last_update": "2026-11-24 ('Updated 24 Nov 2026'; per-row run dates 22 Sep to 18 Nov 2026)",
+   "runner": "benchmark authors (paper arXiv 2611.37936); vendor CLI harnesses (Codex, Claude Code, Antigravity)",
+   "sdlc_fit": "partial (debugging neural-network training code; ML engineering rather than general SDLC)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://www.benchtheweights.com/",
+    "note": "No effort column; one documented fixed effort: 'highest reasoning effort' in each vendor's agent. Under the corrected convention (bare id = top cohort effort: max for most, xhigh for Gemini 4 Neon and Haiku 5.5, high for Gemini 4 Carbon), 'highest' matches only where the vendor's highest level is the cohort top level. Exact = 5 max-top models whose highest level is max: GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Sol, Fable 5.2, Opus 5.5. Gemini 4 Carbon, Gemini 4 Neon, Haiku 5.5, GPT-6.1 Terra and GPT-6 Luna kept partial: the board does not say whether their vendor's highest is max or the cohort top level. Keeps 5 of 29 VR, 5 of 8 FL (misses gemini-4-neon, gemini-4-carbon, claude-fable-5-2-xhigh), 0 of 15 AICD. Still meets the 5-row screen, barely. Low discrimination at the bottom (6 rows at 0%).",
+    "quote": "every model at its highest reasoning effort in its vendor's own coding agent"
+   }
+  },
+  {
+   "slug": "ibragim-personal-coding-evals",
+   "owner_url": "https://ibragim.dev/leaderboard/",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6.1-sol-medium",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low"
+   ],
+   "cohort_partial": [
+    "claude-opus-5-5",
+    "gpt-6.1-sol",
+    "gpt-6-luna-low"
+   ],
+   "last_update": "2026-10-17 (single table date; 48 days before snapshot)",
+   "runner": "individual (Ibragim Badertdinov); Harbor 0.21.0 with Pi, Codex, Claude Code, Oh My Pi, DeepSeek harnesses",
+   "sdlc_fit": "partial (10 tasks from one engineer's own work; 'Not a general best coding model ranking')",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://ibragim.dev/leaderboard/",
+    "note": "7 exact on the Pi harness: GPT-6 Luna xhigh/high/medium, GPT-6.1 Sol medium, Haiku 5.5 xhigh/medium/low. Keeps 7 of 29 VR, 0 of 8 FL, 4 of 15 AICD (luna xhigh/high/medium, haiku medium). Caveats: personal benchmark, 10 tasks x 3 runs, 16 of 34 configs at 100% (ceiling), no GPT-6.2/Gemini 4/Fable rows, last update older than 30 days.",
+    "quote": "Pi | Haiku 5.5 | low | 93.3% | 100% | $0.0069"
+   }
+  },
+  {
+   "slug": "qodo-code-review-benchmark",
+   "owner_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-review/qodo-code-review-benchmark",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low"
+   ],
+   "cohort_partial": [
+    "claude-opus-5-5"
+   ],
+   "last_update": "2026-10-28 (SII mirror)",
+   "runner": "Qodo (code-review tool vendor, independent of model vendors)",
+   "sdlc_fit": "yes (code review)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-review/qodo-code-review-benchmark",
+    "note": "Effort on every row (35 rows) but only GPT-6 Luna is a cohort version at cohort efforts (4 exact); Opus 5.5 at low/medium/high/xhigh only (cohort is max). No GPT-6.2, Gemini 4, Fable 5.2, Haiku 5.5 rows. Fewer than 5.",
+    "quote": "GPT-6 Luna | xhigh | 41.7%"
+   }
+  },
+  {
+   "slug": "frontiercs-2",
+   "owner_url": "https://www.kaggle.com/benchmarks/frontiercs/frontiercs-2",
+   "effort_per_row": "some",
+   "cohort_exact": [
+    "claude-opus-5-5",
+    "gemini-4-carbon",
+    "gpt-6.1-terra-xhigh"
+   ],
+   "cohort_partial": [
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gemini-4-neon",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-medium"
+   ],
+   "last_update": "2026-11-22 (Kaggle 'Updated 22 November 2026'); frontier-cs.org 'December 3, 2026'",
+   "runner": "FrontierCS team (UC Berkeley), externally sourced on Kaggle",
+   "sdlc_fit": "partial (open-ended CS R&D from papers)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.kaggle.com/benchmarks/frontiercs/frontiercs-2",
+    "note": "Effort only in some harness labels: Claude Code (max) for Opus 5.5, Antigravity CLI (high) for Gemini 4 Carbon, Codex CLI (xhigh) for GPT-6.1 Terra and GPT-6.1 Sol. GPT-6.2 Astra/Sol and Gemini 4 Neon unlabelled. 3 exact.",
+    "quote": "2 Claude Opus 5.5 Claude Code (max) 58.3% 28 / 48"
+   }
+  },
+  {
+   "slug": "ibm-scarfbench",
+   "owner_url": "https://www.kaggle.com/benchmarks/ibm-research/scarfbench",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-opus-5-5",
+    "gpt-6.1-sol"
+   ],
+   "cohort_partial": [
+    "gpt-6.1-sol-medium"
+   ],
+   "last_update": "2026-10-17 (Kaggle 'Updated 17 October 2026')",
+   "runner": "IBM Research on Kaggle; vendor CLI harnesses",
+   "sdlc_fit": "yes (enterprise Java framework migration)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.kaggle.com/benchmarks/ibm-research/scarfbench",
+    "note": "Effort in every model label; cohort versions only Opus 5.5 (Max) and GPT-6.1 Sol (Max). 2 exact.",
+    "quote": "Claude Opus 5.5 (Max) ... GPT-6.1 Sol (Max)"
+   }
+  },
+  {
+   "slug": "genxr-bench",
+   "owner_url": "https://whuang37.github.io/genxr-bench/",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gemini-4-neon-high",
+    "gemini-4-carbon"
+   ],
+   "cohort_partial": [
+    "gemini-4-neon",
+    "gemini-4-neon-medium",
+    "claude-opus-5-5",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium"
+   ],
+   "last_update": "November 2026 (changelog re-evaluated 17 configurations)",
+   "runner": "benchmark authors (UCLA, Google XR Labs et al.)",
+   "sdlc_fit": "partial (XR SDK engineering and XR app generation)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://whuang37.github.io/genxr-bench/",
+    "note": "Per-row effort tags; cohort exact: gemini-4-neon [high], gemini-4-carbon [high]. Opus 5.5 at [med], GPT-6.1 Sol at [xhigh]. 2 exact. Google-affiliated authors; Gemini rows lead.",
+    "quote": "gemini-4-neon [high] 75.5% 94.3% 65.7%"
+   }
+  },
+  {
+   "slug": "replit-vibench-2",
+   "owner_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/application-development/vibench",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "claude-opus-5-5"
+   ],
+   "last_update": "2026-10-28",
+   "runner": "Fireworks runs for Replit (owner)",
+   "sdlc_fit": "yes (long-horizon app building)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/application-development/vibench",
+    "note": "No effort column; blog 'All builders run at medium effort' conflicts with SII default 'REASONING_EFFORT max', so rows kept partial. Cohort versions: GPT-6.1 Sol, Opus 5.5 only. 0 exact (at most 1 if medium accepted).",
+    "quote": "All builders run at medium effort and temperature 1.0"
+   }
+  },
+  {
+   "slug": "mercor-owe-bench",
+   "owner_url": "https://www.mercor.com/apex/open-world-engineer-leaderboard/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-fable-5-2",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "claude-opus-5-5",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium"
+   ],
+   "last_update": "2026-11-11 (blog chart 'Latest update')",
+   "runner": "Mercor (owner); offline independent verifier",
+   "sdlc_fit": "partial (software plus physical engineering and science tasks)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.mercor.com/apex/open-world-engineer-leaderboard/",
+    "note": "No effort on any row (only 'gpt-6-astra-max' slug for a non-cohort model). 0 exact.",
+    "quote": "Each attempt is rescaled so the untouched baseline scores 0% and the task's ceiling scores 100%."
+   }
+  },
+  {
+   "slug": "klavis-multistep-swe",
+   "owner_url": "https://multistepswe.com/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-opus-5-5",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium"
+   ],
+   "last_update": "2026-11-06 (paper date; no board date)",
+   "runner": "Klavis AI (owner)",
+   "sdlc_fit": "yes (multi-step repository work)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://multistepswe.com/",
+    "note": "9 model+harness rows, no effort. 0 exact.",
+    "quote": "Claude Opus 5.5 Claude Code 18.5%"
+   }
+  },
+  {
+   "slug": "longtail-swe",
+   "owner_url": "https://longtail-swe.com/",
+   "effort_per_row": "yes",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-opus-5-5",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium"
+   ],
+   "last_update": "Nov 2026 ('Released Nov 2026')",
+   "runner": "Nebius SWE-rebench team",
+   "sdlc_fit": "yes (issue resolution, 13 languages)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://longtail-swe.com/",
+    "note": "Effort per row but cohort versions only at high (Opus 5.5 high, GPT 6.1 Sol high). 0 exact.",
+    "quote": "Opus 5.5 | high | SWE-agent-like scaffold | 82.0 ±1.2"
+   }
+  },
+  {
+   "slug": "distdebug-bench",
+   "owner_url": "https://distdebug.com",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-opus-5-5"
+   ],
+   "last_update": "Nov 2026 (row label 'Added Nov 2026')",
+   "runner": "OrderLab (owner)",
+   "sdlc_fit": "yes (distributed-systems debugging)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://distdebug.com",
+    "note": "Top-five table, no effort. 0 exact.",
+    "quote": "Top five configurations by block coverage."
+   }
+  },
+  {
+   "slug": "terminalworld",
+   "owner_url": "https://terminalworld.ai/multimodal",
+   "effort_per_row": "yes",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium"
+   ],
+   "last_update": "2026-11-30 (paper); no board date",
+   "runner": "TerminalWorld authors",
+   "sdlc_fit": "yes (terminal tasks)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://terminalworld.ai/multimodal",
+    "note": "All rows 'High reasoning effort'; only cohort version GPT-6.1 Sol (high). 0 exact.",
+    "quote": "Pixel observations · High reasoning effort"
+   }
+  },
+  {
+   "slug": "toptal-expertcrowd-swe",
+   "owner_url": "https://www.toptal.com/expertcrowd/benchmarks/expertcrowd-swe-benchmark",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-opus-5-5"
+   ],
+   "last_update": "2026-10-05",
+   "runner": "Toptal (owner)",
+   "sdlc_fit": "yes",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.toptal.com/expertcrowd/benchmarks/expertcrowd-swe-benchmark",
+    "note": "Effort 'high, xhigh, or max' not per row; cohort version only Opus 5.5. 0 exact.",
+    "quote": "with reasoning set high, xhigh, or max"
+   }
+  },
+  {
+   "slug": "factory-legacy-bench",
+   "owner_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/legacy-bench",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-opus-5-5",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium"
+   ],
+   "last_update": "2026-11-06 (SII); owner docs April 2026",
+   "runner": "Factory (tool vendor)",
+   "sdlc_fit": "yes (legacy code maintenance)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/legacy-bench",
+    "note": "No effort column. 0 exact.",
+    "quote": "On Legacy-Bench, contributed by Factory"
+   }
+  },
+  {
+   "slug": "mercor-apex-swe",
+   "owner_url": "https://www.mercor.com/apex/apex-swe-leaderboard/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-opus-5-5",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium"
+   ],
+   "last_update": "2026-10-20 (SII)",
+   "runner": "Mercor",
+   "sdlc_fit": "yes",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.mercor.com/apex/apex-swe-leaderboard/",
+    "note": "No effort column. 0 exact.",
+    "quote": "APEX-SWE leaderboard by Mercor"
+   }
+  },
+  {
+   "slug": "upwork-swe-clar",
+   "owner_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/swe-clar",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "2026-10-28 (SII)",
+   "runner": "Upwork",
+   "sdlc_fit": "yes",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/swe-clar",
+    "note": "Fixed max effort documented but no cohort model versions (GPT-6 Astra, Opus 5, GPT-5.6 Sol...). 0.",
+    "quote": "Upwork ran every model once at its maximum reasoning effort."
+   }
+  },
+  {
+   "slug": "co-design-bench",
+   "owner_url": "https://codesignbench.github.io/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "2026-10-19 (site data generated)",
+   "runner": "benchmark authors",
+   "sdlc_fit": "partial",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://codesignbench.github.io/",
+    "note": "No effort; no cohort versions. 0.",
+    "quote": "gpt-6-astra 0.699 26.4"
+   }
+  },
+  {
+   "slug": "ascendinfrabench",
+   "owner_url": "https://ascendinfrabench.github.io/",
+   "effort_per_row": "yes",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "2026-09-14 (latest harness collection)",
+   "runner": "benchmark authors",
+   "sdlc_fit": "partial (NPU infrastructure engineering)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://ascendinfrabench.github.io/",
+    "note": "No cohort versions. 0.",
+    "quote": "GPT-6 Astra | max | Codex 0.154.0 | 1.63x"
+   }
+  },
+  {
+   "slug": "contextbench",
+   "owner_url": "https://contextbench.github.io/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "2026-10-23",
+   "runner": "benchmark authors",
+   "sdlc_fit": "partial (context retrieval)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://contextbench.github.io/",
+    "note": "Agent+model systems, no effort, no cohort single-model rows. 0.",
+    "quote": "Results were updated on 23 Oct 2026"
+   }
+  }
+ ]
+}

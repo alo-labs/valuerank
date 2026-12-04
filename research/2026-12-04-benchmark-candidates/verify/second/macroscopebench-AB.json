@@ -1,0 +1,410 @@
+{
+ "slug": "macroscopebench",
+ "range": "AB",
+ "items": [
+  {
+   "id": "A1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Claude Opus 5.5 max effort 83.9 83.8% 84.0% 3.01 $11.58 10m 8s",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). Every one of the 67 rendered rows has a model name with version and an explicit effort sub-label (low/medium/high/xhigh/max effort). Minor: 'Muse Wonder' carries no version number; chart labels shorten names but table rows are full. Native on every row."
+  },
+  {
+   "id": "A2",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://docs.macroscope.com/changelog",
+   "quote": "November 27, 2026 Claude Sonnet 5.5 Joins MacroscopeBench MacroscopeBench now publishes Claude Sonnet 5.5 at low, medium, and high reasoning.",
+   "rendered": true,
+   "reason": "Board is public, no login, a static HTML table that can be captured. But the rendered board has no date: no last-updated line, no per-row date, no <time> element, and the Dataset JSON-LD has no dateModified. Dates exist only in the release notes, and those cover only some rows: GPT-6.1 Terra (3 rows), Gemini 4 Argon (3), Muse Wonder (1), and the Gemini 4 Neon and Hydrogen high rows have no dated 'joins MacroscopeBench' note (the 2026-11-20 note says Neon and Hydrogen were published at low and medium only). Dated only in documentation and only partly, so partial."
+  },
+  {
+   "id": "A3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Score: The harmonic mean of known-bug recall and overall bug detection precision.",
+   "rendered": true,
+   "reason": "Rendered scores are F1 values on 0-100 (44.7 to 83.9), with recall and precision shown as percentages. Fixed scale, not Elo."
+  },
+  {
+   "id": "A4",
+   "original_level": "native",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "For the model comparisons published in Fireworks' Specialized Intelligence Index, we use the same prompt, tool schema, harness and judge configuration across all models and runs.",
+   "rendered": true,
+   "reason": "On the rendered board no row and no text names or describes the harness. The only statement is in the method post (documentation). It covers the Fireworks index comparisons (not explicitly the 67-row macroscope.com board), and the harness is unnamed and proprietary. The release notes record a 2026-10-16 code-review pipeline change ('multi-step agentic approach instead of AST walkers'), and the board's own cost definitions point to the review pipeline, so there is no stated harness version per result. The rater also flagged 7 distinct harness_version hashes in the data file against the 'same harness' claim; I did not use that file. Rule: partial = only in documentation. Judgement call: a reader who accepts one blanket 'same harness' sentence as stating it for every row would keep native."
+  },
+  {
+   "id": "A5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "For each task, we check out the repository at the evaluated commit and use the code reviewer being tested to review the diff between that commit and its parent.",
+   "rendered": true,
+   "reason": "Macroscope (a code-review company, not a model lab) runs every configuration on its own harness and judges; no row is vendor-submitted. Caveat: Macroscope resells inference for these models and tunes its product on the board."
+  },
+  {
+   "id": "A6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "MacroscopeBench tests whether code reviewers catch real bugs at the commits that introduced them.",
+   "rendered": true,
+   "reason": "Reviewing code to find real bugs that were later fixed is SDLC work."
+  },
+  {
+   "id": "A7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://docs.macroscope.com/changelog",
+   "quote": "November 27, 2026 Claude Sonnet 5.5 Joins MacroscopeBench MacroscopeBench now publishes Claude Sonnet 5.5 at low, medium, and high reasoning.",
+   "rendered": true,
+   "reason": "Dated release notes from 2026-11-27 and 2026-11-20 are within 30 days of 2026-12-04, and the three Claude Sonnet 5.5 rows are on the rendered board. The date comes from the release notes, not from the board."
+  },
+  {
+   "id": "A8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Claude Opus 5.5 max effort 83.9 83.8% 84.0%",
+   "rendered": true,
+   "reason": "Top rendered score 83.9, then 83.2, 82.3 and 81.7. The range is 44.7 to 83.9, so it is not saturated near 100 and frontier rows are spread out."
+  },
+  {
+   "id": "A9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "MacroscopeBench is a proprietary benchmark that we built to allow us to assess real-world code review performance across different models and code review systems.",
+   "rendered": true,
+   "reason": "Macroscope's own benchmark, republished on Fireworks' index; the board and method post show no Artificial Analysis link. Shared blind spot: neither of us checked AA's own pages (out of the evidence path)."
+  },
+  {
+   "id": "B1",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.2 Astra high effort 83.2 77.4% 90.0%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). GPT-6.2 Astra appears only at high, medium and low effort; there is no xhigh row."
+  },
+  {
+   "id": "B2",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.2 Astra high effort 83.2 77.4% 90.0%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). GPT-6.2 Astra appears only at high, medium and low effort; there is no max row."
+  },
+  {
+   "id": "B3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.2 Astra high effort 83.2 77.4% 90.0%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). Exact rendered row: GPT-6.2 Astra at high effort."
+  },
+  {
+   "id": "B4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.2 Astra medium effort 81.4 74.5% 89.8%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). Exact rendered row: GPT-6.2 Astra at medium effort."
+  },
+  {
+   "id": "B5",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.2 Sol high effort 81.7 73.8% 91.6%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). GPT-6.2 Sol appears only at high, medium and low effort; there is no max row."
+  },
+  {
+   "id": "B6",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.2 Sol high effort 81.7 73.8% 91.6%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). GPT-6.2 Sol appears only at high, medium and low effort; there is no xhigh row."
+  },
+  {
+   "id": "B7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.2 Sol high effort 81.7 73.8% 91.6%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). Exact rendered row: GPT-6.2 Sol at high effort."
+  },
+  {
+   "id": "B8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.2 Sol medium effort 80.0 70.6% 92.3%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). Exact rendered row: GPT-6.2 Sol at medium effort."
+  },
+  {
+   "id": "B9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.2 Sol low effort 73.0 62.5% 87.6%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). Exact rendered row: GPT-6.2 Sol at low effort."
+  },
+  {
+   "id": "B10",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.1 Sol max effort 78.5 69.2% 90.7%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). Exact rendered row: GPT-6.1 Sol at max effort. The board has all five efforts for GPT-6.1 Sol."
+  },
+  {
+   "id": "B11",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.1 Sol medium effort 73.5 61.6% 91.3%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). Exact rendered row: GPT-6.1 Sol at medium effort."
+  },
+  {
+   "id": "B12",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.1 Terra high effort 82.3 75.0% 91.2%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). GPT-6.1 Terra appears only at high, medium and low effort; there is no xhigh row. No release note announces the Terra rows."
+  },
+  {
+   "id": "B13",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.1 Terra high effort 82.3 75.0% 91.2%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). Exact rendered row: GPT-6.1 Terra at high effort."
+  },
+  {
+   "id": "B14",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6.1 Terra medium effort 81.2 73.6% 90.6%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). Exact rendered row: GPT-6.1 Terra at medium effort."
+  },
+  {
+   "id": "B15",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6 Luna xhigh effort 68.2 56.3% 86.6%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). Exact rendered row: GPT-6 Luna at xhigh effort. The board has max, xhigh, high, medium and low for GPT-6 Luna."
+  },
+  {
+   "id": "B16",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6 Luna high effort 65.6 53.0% 86.0%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). Exact rendered row: GPT-6 Luna at high effort."
+  },
+  {
+   "id": "B17",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6 Luna medium effort 62.4 50.9% 80.5%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). Exact rendered row: GPT-6 Luna at medium effort."
+  },
+  {
+   "id": "B18",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "GPT-6 Luna low effort 44.7 38.0% 54.5%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). Exact rendered row: GPT-6 Luna at low effort."
+  },
+  {
+   "id": "B19",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Gemini 4 Neon high effort 80.2 75.2% 86.0%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). The cohort's bare Gemini 4 Neon id is xhigh. The board has Neon only at high, medium and low effort; there is no xhigh row."
+  },
+  {
+   "id": "B20",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Gemini 4 Neon high effort 80.2 75.2% 86.0%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). Exact rendered row: Gemini 4 Neon at high effort. Note: the 2026-11-20 release note says Neon was published at low and medium only, but the high row is on the live board."
+  },
+  {
+   "id": "B21",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Gemini 4 Neon medium effort 78.9 72.2% 86.8%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). Exact rendered row: Gemini 4 Neon at medium effort."
+  },
+  {
+   "id": "B22",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). No row for Gemini 4 Carbon at any effort in the all-efforts view, in the Highest reasoning view, or under the Critical severity filter. No MacroscopeBench release note (2026-09-25 to 2026-11-27) mentions it. The board's Gemini 4 rows are Argon, Neon and Hydrogen only. No public code exists to search."
+  },
+  {
+   "id": "B23",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Claude Fable 5.2 xhigh effort 78.5 70.4% 88.8%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). Claude Fable 5.2 appears only at xhigh, high, medium and low effort; there is no max row. The 2026-11-13 release note lists the same four efforts."
+  },
+  {
+   "id": "B24",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Claude Fable 5.2 xhigh effort 78.5 70.4% 88.8%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). Exact rendered row: Claude Fable 5.2 at xhigh effort."
+  },
+  {
+   "id": "B25",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Claude Fable 5.2 high effort 76.0 66.9% 87.9%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). Exact rendered row: Claude Fable 5.2 at high effort."
+  },
+  {
+   "id": "B26",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Claude Opus 5.5 max effort 83.9 83.8% 84.0%",
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). Exact rendered row: Claude Opus 5.5 at max effort. The board has all five efforts for Opus 5.5."
+  },
+  {
+   "id": "B27",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). No row for Claude Haiku 5.5 at any effort in the all-efforts view, in the Highest reasoning view, or under the Critical severity filter. No MacroscopeBench release note (2026-09-25 to 2026-11-27) mentions it. The board's Claude rows are Opus 5.5, Opus 5, Fable 5.2 and Sonnet 5.5 only. No public code exists to search."
+  },
+  {
+   "id": "B28",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). No row for Claude Haiku 5.5 at any effort in the all-efforts view, in the Highest reasoning view, or under the Critical severity filter. No MacroscopeBench release note (2026-09-25 to 2026-11-27) mentions it. The board's Claude rows are Opus 5.5, Opus 5, Fable 5.2 and Sonnet 5.5 only. No public code exists to search."
+  },
+  {
+   "id": "B29",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). No row for Claude Haiku 5.5 at any effort in the all-efforts view, in the Highest reasoning view, or under the Critical severity filter. No MacroscopeBench release note (2026-09-25 to 2026-11-27) mentions it. The board's Claude rows are Opus 5.5, Opus 5, Fable 5.2 and Sonnet 5.5 only. No public code exists to search."
+  },
+  {
+   "id": "B30",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). No row for Muse Ember at any effort in the all-efforts view, in the Highest reasoning view, or under the Critical severity filter. No MacroscopeBench release note (2026-09-25 to 2026-11-27) mentions it. The only Muse row is 'Muse Wonder' (low), a different model. The 2026-10-23 release note adds 'ember-1, built on Kimi K3' to Check Run Agents, which is not Muse Ember and not on the board. No public code exists to search."
+  },
+  {
+   "id": "B31",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). No row for Muse Ember at any effort in the all-efforts view, in the Highest reasoning view, or under the Critical severity filter. No MacroscopeBench release note (2026-09-25 to 2026-11-27) mentions it. The only Muse row is 'Muse Wonder' (low), a different model. The 2026-10-23 release note adds 'ember-1, built on Kimi K3' to Check Run Agents, which is not Muse Ember and not on the board. No public code exists to search."
+  }
+ ],
+ "blocked": [
+  "curl/WebFetch not used: the lead's notes say the proxy returns 403 for macroscope.com. All pages were read in the built-in browser. My first tab (tab-33) was closed by someone else mid-task, and once showed benchmark/llms.txt instead of the board (probably another agent acting on it). Every page I quote was re-read in my own later tabs (tab-35 and tab-38, both closed): the board's 67 rows were identical, and the method post and changelog were re-read there. The changelog page text is saved in part (entries 2026-11-27 back to 2026-09-11, about 12k of 58k characters), with a note at the top of the file."
+ ],
+ "security_notes": []
+}

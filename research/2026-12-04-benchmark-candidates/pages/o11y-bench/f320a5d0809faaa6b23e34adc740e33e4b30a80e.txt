@@ -1,0 +1,116 @@
+https://o11ybench.ai/leaderboard/
+2026-12-04T13:48:50Z
+rendered: true
+Title: Leaderboard | o11y-bench
+URL: https://o11ybench.ai/leaderboard/
+Source element: <main>
+---
+Leaderboard
+
+Ranked by Pass^3. Every task is run three times.
+
+o11y-bench 1.1
+o11y-bench 1.0
+Scores aren't comparable across versions: 1.1 uses an outcome-based LLM judge and adds a task.
+Pass^3
+Task passes only if all three attempts pass.
+Pass@3
+Task passes if any of the three attempts passes.
+
+Timeouts (10 min per attempt), crashes and run errors count as failed attempts.
+
+Effort
+All
+off
+low
+medium
+high
+xhigh
+max
+Open weight only
+Pass^3 vs. cost
+
+Each point is a model at one effort level. The dotted line is the Pareto frontier: no other run is both cheaper and higher scoring. Up and left is better.
+
+[... scatter plot axis labels omitted ...]
+
+Rankings
+#	Model	Effort	Pass^3	Pass@3	Solved	Cost / trial	Tokens / trial	Date
+[rows below: each row's cells joined on one line with tabs; page renders rank, model, then effort and metrics]
+1	claude-opus-5-5	medium	93.8%	98.4%	60/64	$0.264	232k	2026-10-22
+2	claude-sonnet-5-5	xhigh	90.6%	96.9%	58/64	$0.290	338k	2026-10-23
+3	claude-sonnet-5-5	high	89.1%	100.0%	57/64	$0.106	199k	2026-10-20
+4	claude-haiku-5-5	xhigh	87.5%	100.0%	56/64	$0.058	438k	2026-10-27
+5	gemini-4-argon	low	87.5%	98.4%	56/64	$0.268	335k	2026-10-23
+6	gpt-6-astra	low	87.5%	96.9%	56/64	$0.195	92.4k	2026-10-22
+7	gpt-6.1-sol	medium	87.5%	95.3%	56/64	$0.037	103k	2026-10-22
+8	claude-opus-5-5	max	87.5%	92.2%	56/64	$1.691	637k	2026-10-22
+9	claude-haiku-5-5	high	85.9%	100.0%	55/64	$0.018	283k	2026-10-27
+10	claude-opus-5-5	low	85.9%	98.4%	55/64	$0.126	164k	2026-10-22
+11	gpt-6-astra	medium	85.9%	93.8%	55/64	$0.244	105k	2026-10-22
+12	muse-spark-openOPEN	high	85.9%	93.8%	55/64	~$0.121	355k	2026-10-24
+13	gpt-6.1-sol	xhigh	85.9%	92.2%	55/64	$0.062	130k	2026-10-23
+14	gpt-6.1-sol	high	85.9%	92.2%	55/64	$0.051	121k	2026-10-22
+15	claude-opus-5-5	high	84.4%	98.4%	54/64	$0.344	267k	2026-10-22
+16	gpt-6.1-sol	low	84.4%	96.9%	54/64	$0.030	91.6k	2026-10-22
+17	gemini-4-argon	medium	84.4%	96.9%	54/64	$0.220	305k	2026-10-23
+18	claude-sonnet-5-5	max	84.4%	96.9%	54/64	$1.336	854k	2026-10-23
+19	gpt-6-luna	xhigh	84.4%	93.8%	54/64	$0.007	213k	2026-10-23
+20	claude-opus-5-5	xhigh	84.4%	93.8%	54/64	$0.656	380k	2026-10-22
+21	gpt-6-astra	xhigh	84.4%	90.6%	54/64	$0.356	127k	2026-10-22
+22	claude-haiku-5-5	max	82.8%	95.3%	53/64	$0.224	805k	2026-10-28
+23	gpt-6-astra	high	82.8%	93.8%	53/64	$0.310	120k	2026-10-22
+24	kimi-k3OPEN	max	81.3%	96.9%	52/64	~$0.087	191k	2026-10-23
+25	mistral-large-4-0OPEN	high	81.3%	95.3%	52/64	$0.052	286k	2026-10-27
+26	glm-5.3OPEN	max	81.3%	95.3%	52/64	~$0.030	257k	2026-10-23
+27	gemini-4-argon	high	81.3%	93.8%	52/64	$0.370	693k	2026-10-24
+28	deepseek-v4.1-flash-1017OPEN	max	81.3%	85.9%	52/64	~$0.030	917k	2026-10-23
+29	muse-spark-openOPEN	xhigh	79.7%	96.9%	51/64	~$0.119	365k	2026-10-24
+30	deepseek-v4.1-flash-1017OPEN	low	79.7%	93.8%	51/64	~$0.013	332k	2026-10-23
+31	claude-haiku-5-5	medium	78.1%	100.0%	50/64	$0.010	218k	2026-10-20
+32	mistral-large-4-0OPEN	low	78.1%	96.9%	50/64	$0.053	291k	2026-10-27
+33	qwen3.8-max	xhigh	78.1%	93.8%	50/64	~$0.248	456k	2026-10-24
+34	gpt-6-luna	high	76.6%	100.0%	49/64	$0.005	147k	2026-10-23
+35	glm-5.3OPEN	high	76.6%	98.4%	49/64	~$0.019	210k	2026-10-23
+36	kimi-k3OPEN	high	76.6%	96.9%	49/64	~$0.074	200k	2026-10-22
+37	grok-4.7	high	76.6%	93.8%	49/64	$0.167	228k	2026-10-24
+38	gpt-6-luna	medium	75.0%	96.9%	48/64	$0.004	135k	2026-10-23
+39	claude-sonnet-5-5	medium	75.0%	96.9%	48/64	$0.064	157k	2026-10-23
+40	grok-4.7	xhigh	75.0%	92.2%	48/64	$0.192	264k	2026-10-24
+41	deepseek-v4.1-flash-1017OPEN	high	75.0%	84.4%	48/64	~$0.015	356k	2026-10-23
+42	qwen3.8-max	low	73.4%	98.4%	47/64	~$0.142	297k	2026-10-24
+43	qwen3.8-max	medium	73.4%	95.3%	47/64	~$0.143	282k	2026-10-24
+44	claude-sonnet-5-5	low	71.9%	95.3%	46/64	$0.059	149k	2026-10-23
+45	grok-4.7	medium	70.3%	96.9%	45/64	$0.135	190k	2026-10-24
+46	muse-spark-openOPEN	medium	70.3%	92.2%	45/64	~$0.087	260k	2026-10-24
+47	claude-haiku-5-5	low	68.8%	100.0%	44/64	$0.007	192k	2026-10-27
+48	grok-4.7	low	68.8%	96.9%	44/64	$0.089	132k	2026-10-24
+49	kimi-k3OPEN	low	68.8%	93.8%	44/64	~$0.039	126k	2026-10-22
+50	qwen3.8-max	off	65.6%	96.9%	42/64	~$0.103	245k	2026-10-24
+51	muse-spark-openOPEN	low	65.6%	93.8%	42/64	~$0.060	197k	2026-10-24
+52	gpt-5.6-luna	low	65.6%	89.1%	42/64	$0.005	94.7k	2026-10-20
+53	qwen3.8-27bOPEN	low	64.1%	95.3%	41/64	$0.064	323k	2026-10-27
+54	glm-5.3OPEN	low	64.1%	93.8%	41/64	~$0.013	157k	2026-10-23
+55	minimax-m3.1-flashOPEN	high	64.1%	89.1%	41/64	~$0.027	775k	2026-10-27
+56	claude-haiku-5-5	off	62.5%	92.2%	40/64	$0.008	211k	2026-10-27
+57	qwen3.8-27bOPEN	high	60.9%	87.5%	39/64	$0.072	366k	2026-10-27
+58	gpt-6-luna	low	56.3%	93.8%	36/64	$0.002	99.7k	2026-10-23
+59	gemma-4-31b-itOPEN	low	56.3%	82.8%	36/64	$0.015	265k	2026-10-27
+60	gpt-5.4-mini	low	54.7%	92.2%	35/64	$0.023	124k	2026-10-20
+61	deepseek-v4.1-flash-1017OPEN	off	54.7%	82.8%	35/64	~$0.009	281k	2026-10-23
+62	gemma-4-31b-itOPEN	high	53.1%	85.9%	34/64	$0.014	247k	2026-10-27
+63	minimax-m3.1-flashOPEN	low	51.6%	95.3%	33/64	~$0.015	478k	2026-10-27
+64	qwen3.6-27bOPEN	high	51.6%	87.5%	33/64	$0.048	252k	2026-10-27
+65	gpt-6-luna	off	48.4%	95.3%	31/64	$0.005	253k	2026-10-23
+66	qwen3.6-35b-a3bOPEN	high	43.8%	78.1%	28/64	$0.023	307k	2026-10-27
+67	qwen3.6-27bOPEN	low	40.6%	89.1%	26/64	$0.043	256k	2026-10-27
+68	qwen3.6-35b-a3bOPEN	low	29.7%	81.3%	19/64	$0.029	369k	2026-10-27
+69	grok-4.7	max	26.6%	92.2%	17/64	$0.142	192k	2026-10-24
+70	claude-haiku-4-5	off	26.6%	62.5%	17/64	$0.080	202k	2026-10-20
+71	gpt-5.4-nano	off	10.9%	32.8%	7/64	$0.005	111k	2026-10-20
+
+~ Estimated from OpenRouter list prices: the run (Fireworks or self-hosted) reported no cost. — No list price available.
+
+[... By category table omitted ...]
+
+Open-weight models ran viaOpenRouterorFireworks; some also ran self-hosted.

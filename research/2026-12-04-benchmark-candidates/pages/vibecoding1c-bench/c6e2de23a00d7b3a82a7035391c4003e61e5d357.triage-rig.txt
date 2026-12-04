@@ -1,0 +1,47 @@
+https://vibecoding1c.ru/bench
+2026-12-04T13:55:49Z
+rendered: true
+Title: Лучшая нейросеть для 1С — бенчмарк LLM на задачах разработки
+URL: https://vibecoding1c.ru/bench
+Source element: <body>
+---
+Бенчмарк LLM для вайбкодинга в 1С
+
+Рейтинг ИИ-моделей по задачам разработки на 1С:Предприятии. 48 моделей решают одни и те же 17 задач: запросы, оптимизация, механизмы платформы, управляемые формы, СКД и архитектура. Каждое решение получает оценку от 0 до 10, максимум — 170 баллов. Колонка «С MCP» — та же модель с подключёнными MCP-серверами для 1С.
+
+Версия бенчмарка V2 · данные на 4 декабря 2026 · недавно добавлены: MiniMax M4, Amazon Ergo 1.0, GigaChat 4
+
+Чтобы посмотреть расшифровку оценок, а также результаты по каждой задаче вместе с артефактами для каждой модели, используйте интерактивную версию.
+
+Рейтинг
+Интерактивная версия
+Сумма оценок по 17 задачам без MCP и с MCP. Цена — за 1 млн токенов, вход / выход.
+Место	Модель	Оценка из 170	С MCP	Задач	Токенов	Цена, $
+[each row's cells joined on one line; the provider name follows the model name on the page]
+1	Claude Opus 5.5 Anthropic	150	157	17	4 555 612	$4 / $20
+2	GPT 6.2 Astra OpenAI	148	155	17	3 087 044	$8 / $40
+3	Grok 4.7 xAI	146	155	17	9 335 528	$2 / $6
+4	Gemini 4 Neon Google	143	150	17	8 204 208	$3 / $15
+5	Claude Opus 5 Anthropic	142	154	17	5 148 494	$5 / $25
+5	Gemini 4 Hydrogen Google	142	152	17	10 229 738	$1.5 / $7.5
+7	DeepSeek V4.1 Flash DeepSeek	141	150	17	2 891 604	$0.15 / $0.6
+7	Claude Fable 5.2 Anthropic	141	147	17	7 755 244	$8 / $40
+9	GPT 6.2 Sol OpenAI	137	153	17	3 972 221	$2 / $10
+10	GPT 6 Astra OpenAI	136	155	17	4 546 781	$10 / $50
+11	Gemini 4 Argon Google / OpenRouter	135	146	17	8 472 400	$2 / $10
+12	Grok 4.6 xAI / Cursor	134	145	17	5 122 470	$2 / $6
+12	Claude Sonnet 5.5 Anthropic	134	145	17	8 912 703	$2 / $10
+14	GPT 6.1 Sol OpenAI	133	145	17	3 033 246	$2 / $10
+15	GPT 6.1 Terra OpenAI	129	138	17	3 489 535	$1 / $5
+16	Claude Opus 4.8 Anthropic	125	136	17	5 986 321	$5 / $25
+17	Kimi K3.1 Pro Moonshot AI	123	130	17	13 469 531	$3 / $15
+18	Kimi K3 Moonshot AI	122	150	17	2 696 998	$3 / $15
+19	GLM 5.4 Z.AI Coding Plan	121	150	17	5 076 442	$0.9333 / $2.9333
+20	Claude Fable 5.1 Anthropic	120	137	17	4 286 755	$10 / $50
+20	Gemini 4 Carbon Google / Cursor	120	130	17	15 112 161	$2 / $10
+20	Amazon Ergo 1.0 OpenRouter	120	141	17	5 031 843	$1 / $3
+[... rows 23-30 (no cohort model) omitted ...]
+31	GPT 6 Luna OpenAI	99	122	17	5 287 690	$0.1 / $0.5
+[... rows 32-48 (no cohort model) omitted ...]
+
+«—» в колонке «С MCP» значит, что с MCP модель прошла не все задачи. Модели с одинаковой суммой и числом задач делят место.

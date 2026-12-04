@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "slug": "opencompass-benchmark-board",
+   "owner_url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-fable-5-2",
+    "gpt-6.2-astra",
+    "gemini-4-neon",
+    "gemini-4-carbon",
+    "gpt-6.2-sol",
+    "claude-opus-5-5",
+    "gpt-6.1-sol"
+   ],
+   "cohort_partial": [
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "gpt-6.1-sol-medium"
+   ],
+   "last_update": "2026-12-02 (board banner; V3.0)",
+   "runner": "OpenCompass 司南 (Shanghai AI Laboratory), independent; 'final results by 司南 unified scheme', vendor self-tests only for verification",
+   "sdlc_fit": "yes for the 编程 dimension (SWE-bench Pro Verified 15% + Terminal-Bench 4.0 10%); the headline 综合得分 also mixes knowledge work, science and general, so the leaf would be the 编程 sub-score only",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+    "note": "7 exact rows, one effort per model, effort label in every model name. valuerank keeps 7/29; frontier-leaders keeps 7/8; ai-coding-daily keeps 1/15 (loses claude-fable-5-2-xhigh in Frontier Leaders). Caveats: 编程 is a composite of two benchmarks; Terminal-Bench component is 4.0 not 4.1; no harness stated; reuse terms (服务协议) not read; rows rendered only in a browser. Pages saved under pages/opencompass-benchmark-board/.",
+    "quote": "2026-12-02 司南基准评测榜单新增 GPT-6.2 Astra、GPT-6.2 Sol、Gemini 4 Neon、Grok 4.7 和 Qwen4-Max，现覆盖 30 款模型。"
+   }
+  },
+  {
+   "slug": "vibecoding1c-bench",
+   "owner_url": "https://vibecoding1c.ru/bench",
+   "effort_per_row": "no",
+   "cohort_exact": [
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "gpt-6.1-sol",
+    "claude-opus-5-5",
+    "claude-fable-5-2"
+   ],
+   "cohort_partial": [
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "gpt-6.1-sol-medium",
+    "gemini-4-neon",
+    "gemini-4-carbon",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-medium",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low"
+   ],
+   "last_update": "2026-12-04 (page: 'данные на 4 декабря 2026', V2)",
+   "runner": "independent individual (Oleg, comol85); each model in its vendor CLI; solutions scored 0-10 by the Hermes agent with GPT 5.6 Sol, some scores corrected by hand",
+   "sdlc_fit": "yes (1C:Enterprise development tasks: queries, optimisation, platform mechanisms, forms, СКД, architecture)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://habr.com/en/articles/1063244/",
+    "note": "Board has no effort column; the V2 methodology article (2026-07-27) documents one fixed effort, 'maximum available'. Read as top effort for the 5 models whose top cohort effort is max: valuerank keeps 5/29; frontier-leaders keeps 5/8; ai-coding-daily keeps 0/15. Gemini 4 Neon and Carbon (Carbon via Cursor), GPT 6.1 Terra and GPT 6 Luna kept partial because 'maximum available' may not equal their top cohort effort. Exactness rests on an article, not the board: verify. LLM judge with manual corrections; no reuse terms. Also found by missed-candidate-probe-2 (same slug).",
+    "quote": "Во всех моделях бенчмарка использовался максимально доступный reasoning effort"
+   }
+  },
+  {
+   "slug": "llm2014-zhizhi-benchmark",
+   "owner_url": "https://llm2014.github.io/llm_benchmark/#category=code_v3&dataset=code_v3%7C2026-12%7C0",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-opus-5-5",
+    "gpt-6.2-astra",
+    "gemini-4-neon",
+    "gpt-6.1-sol",
+    "claude-haiku-5-5"
+   ],
+   "cohort_partial": [
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "gpt-6.1-sol-medium",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low"
+   ],
+   "last_update": "2026-12 monthly ranking (dataset label; README: board updates when a model is tested, archived month-end)",
+   "runner": "independent individual (llm2014 / toyama nao), private rolling task set; harness per row (Claude Code, Codex CLI, OpenCode CLI ...)",
+   "sdlc_fit": "partial (Agentic tab: multi-file app builds, optimisation and 'Fix broken codebase without hint'; graded A-F per project with no aggregate score)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://llm2014.github.io/llm_benchmark/#category=code_v3&dataset=code_v3%7C2026-12%7C0",
+    "note": "Meets the mechanical rule (5 exact rows, effort in every row): valuerank keeps 5/29; frontier-leaders keeps 4/8; ai-coding-daily keeps 1/15. Weak leaf: no single score per row; many cells 'Skip', 'Pass' (not retested) or 'Pending'; personal, private tasks; no licence. GPT-6.2 Sol, Fable 5.2 and Gemini 4 Carbon appear only in the out-of-category Logic tab.",
+    "quote": "Opus 5.5 (max) ... Claude Code | GPT-6.2 Astra (max) ... Codex CLI | Haiku 5.5 (xhigh) ... Claude Code"
+   }
+  },
+  {
+   "slug": "maxxbench",
+   "owner_url": "https://maxxbench.unlap.ai/",
+   "effort_per_row": "some",
+   "cohort_exact": [
+    "claude-opus-5-5"
+   ],
+   "cohort_partial": [
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low"
+   ],
+   "last_update": "2026-12-03 (BenchLM 'data verified')",
+   "runner": "benchmark owner (unLAP), per BenchLM 'Run by MaxxBench'",
+   "sdlc_fit": "yes (mutated DeepSWE feature-implementation tasks)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://benchlm.ai/benchmarks/maxxbench",
+    "note": "Read through BenchLM only (owner board not fetched). 1 exact row (Opus 5.5 max); GPT-6 Luna with no effort (partial). Fewer than 5 exact. Not a regional find; listed because it is not in the ledger.",
+    "quote": "Claude Opus 5.5 | max | 76.4%"
+   }
+  },
+  {
+   "slug": "1c-code-bench",
+   "owner_url": "https://1cbench.github.io/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "not stated (Habr write-up 2026-05-29)",
+   "runner": "Sber team (per Habr company blog), independent of model vendors",
+   "sdlc_fit": "partial (1C code generation with compile and test validation)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://1cbench.github.io/",
+    "note": "10 rows, newest Gemini 3 Pro, Claude Opus 4.6, GPT-5.5; no cohort model versions; no effort labels.",
+    "quote": "Код должен компилироваться и выполняться без ошибок."
+   }
+  },
+  {
+   "slug": "mera-code-swe-mera-ai-alliance-russia",
+   "owner_url": "https://mera.a-ai.ru/ru/code/leaderboard",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low"
+   ],
+   "last_update": "not stated; rows include 2026 models (GPT6-Luna, DeepSeek-V4-Pro, GLM-5.1, Qwen3.8-27B)",
+   "runner": "MERA team (AI Alliance Russia) for most rows; some team submissions (GigaChat, Avito, RCC MSU)",
+   "sdlc_fit": "partial (code generation, unit tests, Java test gen, code review, linting; SWE-MERA issue resolution board is separate and stops at 2025-06 tasks)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://mera.a-ai.ru/ru/code/leaderboard",
+    "note": "New evidence vs ledger (excluded:abandoned): board renders and is active in 2026, so 'abandoned' should become 'other'. Only cohort-family row is GPT6-Luna with no effort (partial for 4 Luna configs); 0 exact.",
+    "quote": "5 GPT6-Luna MERA 0.498 0.568"
+   }
+  }
+ ]
+}

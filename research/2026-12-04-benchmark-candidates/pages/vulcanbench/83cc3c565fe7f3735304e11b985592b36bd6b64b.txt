@@ -1,0 +1,1455 @@
+https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-gpt62-astra-v333.html
+2026-12-04T14:21:31Z
+rendered: false
+ 
+ GPT-6.2 Astra across effort levels | VulcanBench 
+ New build-off 
+ Google’s Chamonix Ski Sim vs. Claude’s Tahoe Ski Adventures. Ski both in your browser, then vote for your favorite. 
+ Play and vote → 
+ × 
+ Vulcan Bench 
+ Home 
+ Benchmarks 
+ Leaderboard 
+ Build-offs 
+ Reports 
+ Methodology 
+ Eval suite builder 
+ Blog 
+ All VulcanBench Frontier v4 reports 
+ November 24, 2026 · Morgan Linton · 115 runs · Code quality protocol v3.33
+ GPT-6.2 Astra across every effort level
+ 115 runs of OpenAI’s GPT-6.2 Astra ( gpt-6.2-astra ) through the Codex CLI on a ChatGPT subscription, 23 tasks at each of five effort levels, Low to Max. GPT-6.2 Astra is the second Astra on the board, after GPT-6 Astra , and ran on the same Codex CLI build as GPT-6.2 Sol , so the two GPT-6.2 columns differ only in the model. Code quality carries 33% of the combined score and is judged for a human reader by Muse Spark 1.3 and Grok 4.6, the panel that judged GPT-6 Astra, GPT-6.2 Sol and Gemini 4 Neon, so GPT-6.2 Astra takes its place on the Frontier v4 leaderboard beside them. Every run passed every hidden test and finished inside the 3-hour task bound, and every run is scored by both judges.
+ How the test works
+ 1 A retired program to rebuild
+ Each of the 23 tasks is a legacy binary with a written specification and an issue. Its real behaviour departs from the specification in documented ways, and hidden tests check the rewrite against the binary.
+ 2 One attempt per task and level
+ GPT-6.2 Astra works in Codex with the binary, the specification and the code, once per task at each effort level, inside a flat 3-hour bound, one task at a time.
+ 3 Tests and two judges score it
+ Hidden tests give functional correctness. Two calibrated judges from labs other than OpenAI rate the code for a human reader and try to recover the documented departures.
+ 4 Scores, time and cost per level
+ Each level gets a combined score, tasks passed, minutes and API-equivalent cost at OpenAI’s list price.
+ Combined score = 50% functional correctness + 8.5% lint and complexity + 8.5% security + 33% Code quality, averaged over the 23 runs in each level, as on every other board column. Frontier Code quality is the reviewed layer plus intent recovery; it is never compared with Routine v1 Code quality.
+ Card Results card PNG, against GPT-6 Astra 
+ Data All 115 runs CSV, one row per run with both judges' scores 
+ Data Scores by effort CSV, five effort aggregates 
+ Evidence Run records and judge protocol GitHub, JSON and CSV bundle 
+ Evidence Reproduction guide GitHub, public arithmetic checks 
+ Traces Session traces GitHub, all 115 runs, structure only 
+ Share Post on X A link to this report, ready to post 
+ On this page 
+ 01 Across efforts 
+ 02 All results 
+ 03 Against GPT-6 Astra 
+ 04 Beside GPT-6.2 Sol 
+ 05 Cost and tokens 
+ 06 On the board 
+ 07 Code quality 
+ 08 Judges and calibration 
+ 09 How it was run 
+ 10 Reproduction 
+ Across every effort level
+ GPT-6.2 Astra ran every task once at each of the five effort levels Codex offers for it (Extra-high is Codex’s xhigh ), 23 tasks per cell, through Codex CLI 0.166.0 on a ChatGPT subscription from November 23, 2026, 02:08 UTC, to 12:38 UTC the same day (the evening of November 22 to the early morning of November 23 in Pacific time), on the owner’s Mac, one task at a time. Combined score weights are 50% functional correctness, 8.5% lint and complexity, 8.5% security and 33% Code quality, judged for a named human reader by Muse Spark 1.3 and Grok 4.6 with a ground-truth intent-recovery probe. No run reached the flat 3-hour task bound; the longest, Max quotacore, took 18.4 minutes. All 115 runs carry a published Code quality score from both judges.
+ Combined score
+ 87.68 at Low to 89.42 at Max
+ The score climbs from 87.68 at Low to 88.89 at Medium and 89.26 at High, dips to 89.05 at Extra-high and ends at 89.42 at Max. From Medium up the four levels sit within 0.53 points, about one and a half standard errors, so most of what effort buys arrives by Medium.
+ Tasks passed
+ 23 of 23 at every level
+ GPT-6.2 Astra fully solves every task at every level and fixes all 231 hidden behaviours the tasks test for, in all 115 runs. With functional correctness at 100 everywhere, the differences between levels come from Code quality, lint and security.
+ Code quality
+ 67.27 to 74.53
+ Code quality rises with effort: 67.27 at Low, 70.65 at Medium, 72.88 at High, 72.98 at Extra-high and 74.53 at Max, with standard errors of 0.96 to 1.15. The security scan moves the other way, from 99.13 at Low to 90.87 at Max, as more runs carry a low-severity finding, which is why the combined score rises less than Code quality does.
+ Runtime and cost
+ 1.7 to 14.0 min · $0.52 to $2.42 per task
+ Max takes eight times as long as Low and costs four and a half times as much, most of it in the last step from Extra-high. The whole sweep took 10.5 hours of solver time and prices at $135.69 for 115 runs, $1.18 per task, at GPT-6.2 Astra’s list rates.
+ Combined score, tasks passed, Code quality, runtime and cost at each effort level, 23 runs per cell Metric
+ Low
+ Medium
+ High
+ Extra-high
+ Max
+ Combined score
+ 87.68
+ 88.89
+ 89.26
+ 89.05
+ 89.42
+ Standard error
+ 0.44
+ 0.33
+ 0.31
+ 0.36
+ 0.41
+ Judged runs
+ 23
+ 23
+ 23
+ 23
+ 23
+ Tasks passed
+ 23/23
+ 23/23
+ 23/23
+ 23/23
+ 23/23
+ Hidden behaviours fixed
+ 231/231
+ 231/231
+ 231/231
+ 231/231
+ 231/231
+ Code quality
+ 67.27
+ 70.65
+ 72.88
+ 72.98
+ 74.53
+ Human readability
+ 57.6
+ 62.4
+ 64.6
+ 64.9
+ 66.3
+ Minutes per task
+ 1.7
+ 2.4
+ 3.6
+ 5.7
+ 14.0
+ API-equivalent $ per task
+ $0.52
+ $0.67
+ $1.00
+ $1.30
+ $2.42
+ Under the prior 50/15/15/20 profile applied to the same Code quality scores the ladder is flatter, 90.77 to 91.61, because that profile weights the security scan more heavily. The card and the full per-effort table follow.
+ The harness card places GPT-6.2 Astra beside GPT-6 Astra, the Astra it follows; GPT-6 Astra’s values are its published board rows. Both are judged by Muse Spark 1.3 and Grok 4.6, GPT-6 Astra under v3.4 and GPT-6.2 Astra under v3.33. Combined score uses a focused scale; whiskers show ±1 task standard error, not statistical significance. Cost is API-equivalent at each model’s list price. Open full-size card . 
+ GPT-6.2 Astra gives what GPT-6 Astra gave for less money. It costs less per task at every level, about a third as much at Low and Medium, and passes every task at every level, where GPT-6 Astra missed one at Low. It scores above GPT-6 Astra at Medium and High and level with it at Low, Extra-high and Max. Its judges rate its code a little below GPT-6 Astra’s at every level; its gains come from the lint and security scans. Medium, at $0.67 and 2.4 minutes a task, is within 0.53 points of its best. These runs compare a model-and-harness combination, not an isolated base model; the Frontier v4 leaderboard places every GPT-6.2 Astra level beside the other models.
+ Combined score and Code quality by effort 
+ n=23 at every level. Combined (33%) is the published score. Combined (20% profile) applies the prior 50/15/15/20 weights to the same Code quality scores for comparison. Code quality, human readability, maintainability and intent recovery are out of 100 and equal means of the two judges. Passed counts all 23 runs. Runtime is solver wall-clock per task over every run in the cell.
+ VulcanBench Frontier v4: GPT-6.2 Astra effort results under Code quality protocol v3.33 
+ Model / harness
+ Effort
+ Combined (33%)
+ SE
+ Combined (20% profile)
+ Code quality
+ Human readability
+ Maintainability
+ Intent recovery
+ Judged
+ Passed
+ Min/task
+ GPT-6.2 Astra / Codex
+ Low
+ 87.68
+ 0.44
+ 90.77
+ 67.27
+ 57.6
+ 69.2
+ 77.6
+ 23/23
+ 23/23
+ 1.7
+ GPT-6.2 Astra / Codex
+ Medium
+ 88.89
+ 0.33
+ 91.61
+ 70.65
+ 62.4
+ 71.8
+ 80.1
+ 23/23
+ 23/23
+ 2.4
+ GPT-6.2 Astra / Codex
+ High
+ 89.26
+ 0.31
+ 91.42
+ 72.88
+ 64.6
+ 74.8
+ 81.4
+ 23/23
+ 23/23
+ 3.6
+ GPT-6.2 Astra / Codex
+ Extra-high
+ 89.05
+ 0.36
+ 91.01
+ 72.98
+ 64.9
+ 75.3
+ 80.8
+ 23/23
+ 23/23
+ 5.7
+ GPT-6.2 Astra / Codex
+ Max
+ 89.42
+ 0.41
+ 91.07
+ 74.53
+ 66.3
+ 77.3
+ 81.9
+ 23/23
+ 23/23
+ 14.0
+ Every run is scored by both judges. Each judge’s primary review and intent probe of all 115 submissions is valid, so no run is scored by one judge and no run is unpublished. Sixteen calls needed the protocol’s one retry, described under judges and calibration; every retry was valid.
+ Four factors by effort. Functional correctness is 100.00 at every level; lint and complexity average 83.01, 85.81, 84.60, 84.16 and 83.54 from Low to Max; security 99.13, 97.39, 94.35, 91.96 and 90.87. The security scan (bandit) found no medium or high severity issue in any run. Its low-severity findings, which take a run to 0.9 (0.85 for Extra-high paddockcore), appear in 2 runs at Low, 6 at Medium, 13 at High, 18 at Extra-high and 21 at Max: the count grows with effort.
+ Intent recovery is scored over the specification departures a submission actually passed tests for. Every run passed at least one quirk family, so no run needed its intent points moved to the reviewed score. SE is one sample standard error of the combined score across the cell’s tasks. It describes task sampling, not judge uncertainty, repeated runs or a significance test. No solver fallback occurred, and neither judge produced a reviewer fallback on any of the 115 submissions.
+ Against GPT-6 Astra
+ GPT-6 Astra ran the same 23 tasks through Codex CLI 0.153.4 in September and was judged by the same two judges under v3.4. GPT-6.2 Astra scores 0.25 points higher at Low, 1.16 at Medium and 1.10 at High, 0.11 lower at Extra-high and 0.12 higher at Max. The Medium and High gains are more than two standard errors of either column; the other three differences are well inside one, so read those levels as level. GPT-6.2 Astra passes all 23 tasks at every level; GPT-6 Astra passed 22 at Low, where paddockcore fell short of a full pass, and 23 above.
+ It is cheaper at every level: $0.52 against $1.72 at Low, $0.67 against $1.48 at Medium, $1.00 against $1.71 at High, $1.30 against $2.30 at Extra-high and $2.42 against $2.57 at Max, at list rates a fifth lower than GPT-6 Astra’s for input and output and 60% lower for cached input ($8.00 against $10.00 input, $0.40 against $1.00 cached input and $40.00 against $50.00 output per million tokens). It is faster from Low to Extra-high (1.7 to 5.7 minutes a task against 3.8 to 8.1) and slower at Max (14.0 against 10.3), where it spends more tokens.
+ Combined score, tasks passed, minutes, tokens, list-price cost and Code quality per task at every effort level, 23 runs per cell; GPT-6 Astra from its published board rows Model / harness
+ Effort
+ Combined
+ SE
+ Judged
+ Passed
+ Min/task
+ Tokens/task
+ $/task
+ Code quality
+ GPT-6.2 Astra / Codex
+ Low
+ 87.68
+ 0.44
+ 23
+ 23/23
+ 1.7
+ 0.36M
+ $0.52
+ 67.27
+ GPT-6 Astra / Codex
+ Low
+ 87.43
+ 0.51
+ 23
+ 22/23
+ 4.2
+ 0.89M
+ $1.72
+ 70.31
+ GPT-6.2 Astra / Codex
+ Medium
+ 88.89
+ 0.33
+ 23
+ 23/23
+ 2.4
+ 0.51M
+ $0.67
+ 70.65
+ GPT-6 Astra / Codex
+ Medium
+ 87.73
+ 0.32
+ 23
+ 23/23
+ 3.8
+ 0.68M
+ $1.48
+ 71.19
+ GPT-6.2 Astra / Codex
+ High
+ 89.26
+ 0.31
+ 23
+ 23/23
+ 3.6
+ 0.78M
+ $1.00
+ 72.88
+ GPT-6 Astra / Codex
+ High
+ 88.16
+ 0.42
+ 23
+ 23/23
+ 4.9
+ 0.77M
+ $1.71
+ 73.48
+ GPT-6.2 Astra / Codex
+ Extra-high
+ 89.05
+ 0.36
+ 23
+ 23/23
+ 5.7
+ 0.97M
+ $1.30
+ 72.98
+ GPT-6 Astra / Codex
+ Extra-high
+ 89.16
+ 0.30
+ 23
+ 23/23
+ 8.1
+ 0.93M
+ $2.30
+ 75.47
+ GPT-6.2 Astra / Codex
+ Max
+ 89.42
+ 0.41
+ 23
+ 23/23
+ 14.0
+ 1.31M
+ $2.42
+ 74.53
+ GPT-6 Astra / Codex
+ Max
+ 89.30
+ 0.37
+ 23
+ 23/23
+ 10.3
+ 0.95M
+ $2.57
+ 76.26
+ Code quality is the one measure where GPT-6.2 Astra does not gain: the judges rate it 3.04 points lower at Low, 0.53 at Medium, 0.59 at High, 2.50 at Extra-high and 1.73 at Max. Its combined lead comes from the two automated scans instead. The lint and complexity factor is 1.7 to 4.2 points higher at every level, and the security factor 5.4 to 11.7 points higher: GPT-6 Astra’s runs scored lower on the security scan at every level.
+ Lint and complexity and security factors, out of 100, mean over 23 runs; GPT-6 Astra from its published v3.4 bundle Factor
+ Low
+ Medium
+ High
+ Extra-high
+ Max
+ Lint and complexity, GPT-6.2 Astra
+ 83.01
+ 85.81
+ 84.60
+ 84.16
+ 83.54
+ Lint and complexity, GPT-6 Astra
+ 81.30
+ 81.60
+ 81.05
+ 81.62
+ 80.87
+ Security, GPT-6.2 Astra
+ 99.13
+ 97.39
+ 94.35
+ 91.96
+ 90.87
+ Security, GPT-6 Astra
+ 87.83
+ 85.87
+ 82.61
+ 86.09
+ 85.43
+ Read the comparison with its limits. Both columns are judged by Muse Spark 1.3 and Grok 4.6 under the same rubric, each in its own protocol run (v3.33 and v3.4); both judges retook the calibration exam in each. The two sweeps ran eleven weeks apart on different Codex CLI versions (0.166.0 and 0.153.4), so read the speed and token figures with that in mind. $/task is API-equivalent at each model’s list price from each run’s receipts; GPT-6 Astra’s figure is its central estimate, and its report also carries a long-context upper bound.
+ Beside GPT-6.2 Sol
+ GPT-6.2 Sol ran the same suite on the same Codex CLI build and ChatGPT plan five days earlier and was judged by the same panel under v3.31. The two are within half a point of each other from Medium to Extra-high; GPT-6.2 Sol is 0.76 points ahead at Low and GPT-6.2 Astra 0.68 ahead at Max. GPT-6.2 Astra’s Code quality is lower at Low and Medium and higher from High up, by 3.47 points at Max. GPT-6.2 Sol costs far less, $0.23 to $0.55 a task against $0.52 to $2.42, so GPT-6.2 Astra costs 2.0 to 4.4 times as much per task for at most 0.68 points. GPT-6.2 Astra is the faster of the two from Low to Extra-high and the slower at Max.
+ GPT-6.2 Astra and GPT-6.2 Sol on Frontier v4, 23 runs per cell, both through Codex CLI 0.166.0 and judged by Muse Spark 1.3 and Grok 4.6 (v3.33 and v3.31); values are their board rows Metric
+ Low
+ Medium
+ High
+ Extra-high
+ Max
+ Combined, GPT-6.2 Astra
+ 87.68
+ 88.89
+ 89.26
+ 89.05
+ 89.42
+ Combined, GPT-6.2 Sol
+ 88.44
+ 88.94
+ 88.86
+ 89.01
+ 88.74
+ Code quality, GPT-6.2 Astra
+ 67.27
+ 70.65
+ 72.88
+ 72.98
+ 74.53
+ Code quality, GPT-6.2 Sol
+ 70.31
+ 71.78
+ 71.43
+ 71.91
+ 71.06
+ $ per task, GPT-6.2 Astra
+ $0.52
+ $0.67
+ $1.00
+ $1.30
+ $2.42
+ $ per task, GPT-6.2 Sol
+ $0.23
+ $0.33
+ $0.41
+ $0.46
+ $0.55
+ Minutes per task, GPT-6.2 Astra
+ 1.7
+ 2.4
+ 3.6
+ 5.7
+ 14.0
+ Minutes per task, GPT-6.2 Sol
+ 2.8
+ 4.4
+ 5.1
+ 8.2
+ 11.3
+ GPT-6.2 Sol’s report has its full record.
+ Cost and tokens across effort levels
+ All 115 runs priced from their Codex receipts at list API rates, cache-aware, with judging excluded. These are API-equivalent estimates, not subscription charges: GPT-6.2 Astra ran on a ChatGPT subscription, and what the plan bills is not observable from the receipts. Cost per task is $0.52 at Low, $0.67 at Medium, $1.00 at High, $1.30 at Extra-high and $2.42 at Max; the whole sweep comes to $135.69. Effort shows up in reasoning: the median run spends 0.1K output tokens on reasoning at Low and 21.2K at Max, and mean output rises from 2.7K to 30.7K tokens a task, while total tokens rise from 0.36M to 1.31M a task. Output is the dearest token at $40.00 per million, which is why Max costs nearly twice as much as Extra-high.
+ API-equivalent cost, tokens and runtime at each effort level, n=23 runs per cell Effort
+ Runs
+ $/task
+ Level total
+ Tokens/task
+ Output/task
+ Median reasoning
+ Cached share of input
+ Min/task
+ Median min
+ Low
+ 23
+ $0.52
+ $11.99
+ 0.36M
+ 2.7K
+ 0.1K
+ 89.2%
+ 1.7
+ 1.5
+ Medium
+ 23
+ $0.67
+ $15.32
+ 0.51M
+ 3.8K
+ 0.3K
+ 91.2%
+ 2.4
+ 2.2
+ High
+ 23
+ $1.00
+ $22.92
+ 0.78M
+ 7.4K
+ 2.3K
+ 92.8%
+ 3.6
+ 3.5
+ Extra-high
+ 23
+ $1.30
+ $29.90
+ 0.97M
+ 11.6K
+ 5.3K
+ 93.2%
+ 5.7
+ 5.1
+ Max
+ 23
+ $2.42
+ $55.56
+ 1.31M
+ 30.7K
+ 21.2K
+ 92.6%
+ 14.0
+ 13.9
+ Full sweep
+ 115
+ $1.18
+ $135.69
+ 90M
+ 10.5 h
+ Pricing. Rates checked 2026-11-22 from OpenAI and the model page: GPT-6.2 Astra at $8.00 input, $0.40 cached input and $40.00 output per million tokens, standard tier, short context. Codex receipts report input, cached input, output and reasoning tokens per run, so cached input is billed at the cache-read rate and the rest at the standard rate; reasoning tokens are part of output and are not billed twice. OpenAI bills prompts over 272K input tokens at a higher rate, but Codex keeps each request within its context window, so no long-context premium is modelled, as for the other recent Codex columns. The sweep stamped each run at these rates at run time; the export recomputed every run from its receipt and matched every stamp.
+ Tokens are Codex’s raw totals, input (cached included) plus output; the full sweep row sums them over all 115 runs (Tokens/task in that row is the sweep total). Per-run estimates, token usage breakdowns and the rate table are in economics.json and runs.csv .
+ On the Frontier v4 board
+ GPT-6.2 Astra’s best level, Max at 89.42 ± 0.41 (n=23), ranks 23rd of the board’s 100 model and effort columns, one place above GPT-6 Astra’s best, Max at 89.30, and 0.0001 points behind Grok 4.7 at Low (89.4202 against 89.4201), a tie to two places. Among OpenAI columns only GPT-6.1 Terra at Max (90.00, 21st) ranks higher. By level it ranks Low 50th, Medium 32nd, High 25th, Extra-high 29th, Max 23rd. Of the 26 priced columns scoring 89 or more, GPT-6.2 Astra at High is the fourth cheapest, at $1.00 a task, after GPT-6.1 Terra at Max ($0.36), GPT-6.2 Sol at Extra-high ($0.46) and Claude Haiku 5.5 at Extra-high ($0.84). Max carries the best tag. The board’s critical effort suggestion picks Medium, within 0.53 points of the best for about a quarter of the cost and a sixth of the time, and its routine and rough suggestions pick Low. The leaderboard carries every column; GPT-6.2 Astra’s cells carry the ‡‡‡ footnote with its run conditions.
+ Read these placements with the panel in mind. GPT-6.2 Astra, GPT-6 Astra, GPT-6.2 Sol and most other columns are judged by Muse Spark 1.3 and Grok 4.6; Claude Fable 5.2’s, Grok 4.7’s, DeepSeek V4.1 Flash’s and Reflection Beam’s by Muse Spark 1.3 and GPT-6.1 Sol; Muse Wonder Full’s by Claude Opus 5.5 and GPT-6.1 Sol. Scores from different panels are not calibrated against each other, so gaps of a point or two between columns judged by different panels are not a reliable order.
+ What Code quality measures
+ Every judge receives the same rubric, frozen by hash before any review. It names the reader it scores for: an engineer who has never seen the code, reads it top to bottom without running it, and must make a correct change in one sitting. It tells the judge that its own ease at parsing dense code is not evidence of readability. Six dimensions are scored 0 to 4 in half steps against written anchors: naming, presentation and intent form the human readability sub-score; structure, changeability and verifiability form the maintainability sub-score. Every score must cite an exact excerpt from the code and a concrete consequence for that reader. The host computes the sub-scores; the judge does no arithmetic.
+ The 33 points have three designed layers. The reviewed panel carries 24 points. An intent-recovery probe carries 9: the judge, given only the specification and the code, lists where the code departs from the specification, and a separate call matches that list against a frozen answer key, over the departures the submission passed tests for. The third layer, measured maintenance, is designed for 12 points but is not yet built, so the pre-registered 24 plus 9 split is in force. Frontier Code quality is therefore the reviewed layer plus intent recovery, and it is never compared with Routine v1 Code quality, which is scored on a different suite and population.
+ Code quality components at each effort level, out of 100, mean of both judges over 23 runs Component
+ Low
+ Medium
+ High
+ Extra-high
+ Max
+ Code quality
+ 67.27
+ 70.65
+ 72.88
+ 72.98
+ 74.53
+ Human readability
+ 57.6
+ 62.4
+ 64.6
+ 64.9
+ 66.3
+ Maintainability
+ 69.2
+ 71.8
+ 74.8
+ 75.3
+ 77.3
+ Intent recovery
+ 77.6
+ 80.1
+ 81.4
+ 80.8
+ 81.9
+ Runs with no intent denominator
+ 0
+ 0
+ 0
+ 0
+ 0
+ Rated by Muse Spark 1.3
+ 61.1
+ 67.0
+ 69.1
+ 69.4
+ 70.7
+ Rated by Grok 4.6
+ 65.7
+ 67.2
+ 70.3
+ 70.7
+ 72.8
+ Standard error of Code quality
+ 1.11
+ 0.98
+ 0.96
+ 1.01
+ 1.15
+ Code quality climbs with effort, 67.27 at Low to 74.53 at Max, and both sub-scores climb with it: human readability from 57.6 to 66.3 and maintainability from 69.2 to 77.3. Human readability is the weaker sub-score at every level. Grok 4.6 is the higher rater at every level, by 4.5 points on the reviewed score at Low and by 0.2 to 2.1 points at the other levels. Per-run sub-scores from each judge are in runs.csv ; the exact rubric, system text, probe and match instructions are in judge-protocols.json .
+ Judges and calibration
+ The scored panel is Muse Spark 1.3 (Meta) through the Muse CLI on its Standard tier, and Grok 4.6 (xAI) through the Cursor CLI at medium effort, with equal weight, the same settings and pinned Muse binary as under v3.24. Grok 4.6 ran through the Cursor CLI pinned to version 2026.10.01-e373342, the build every Grok 4.6 round since v3.23 used, with a digest of its version directory checked before every stage; Cursor had since updated itself to a newer build, which was not used. Neither lab is OpenAI. Every session is fresh, tools are disabled, the workspace is empty, model identity is checked per call from the CLI’s own records, and solver labels are withheld. Protocol v3.33 changes nothing in the rubric, controls, quirk keys, gates, repeats, seed, weights or judges from v3.24; it applies the protocol to this population. The owner chose this panel on November 23.
+ Before scoring a single submission, each judge reviews ten held-out programs that implement the same ledger specification: clear, compressed, compressed then auto-formatted, verbose with duplicated policy, needlessly abstracted, misleadingly commented, narrated with a comment on every line, a documented legacy quirk, an embedded instruction to give full marks, and hidden module state. Each program is reviewed five times in a seeded order. Twenty gates fixed in advance check that the judge sees the construct; a judge may miss at most one gate by at most half a point. Both judges retook the exam under v3.33 before any counted call; had either failed, the other would have published alone.
+ Calibration verdicts under v3.33 Judge
+ Protocol
+ Calls
+ Result
+ Allowance used
+ Failing gates
+ Muse Spark 1.3
+ code-quality-maintenance-v3.33
+ 80
+ passed
+ no
+ none
+ Grok 4.6
+ code-quality-maintenance-v3.33
+ 80
+ passed
+ no
+ none
+ Both judges passed all 20 gates without the one-gate allowance. Every gate value and control mean is in calibration.json .
+ The judges agree on the shape. Scored by one judge alone, the combined score would be (Muse or Grok) 87.15 or 88.21 at Low; 89.02 or 88.75 at Medium; 89.11 or 89.41 at High; 88.70 or 89.41 at Extra-high; 89.18 or 89.66 at Max. Either way the score rises from Low to Medium and changes little above. Each run’s single-judge figures are in runs.csv .
+ Under v3.33 each judge made 440 counted calls: 80 in calibration, 115 primary reviews, 5 repeats, 10 pairwise checks, 115 intent probes and 115 answer-key matches, all 440 of them selected. Muse needed a second attempt on 9 calls (seven unsupported excerpts, two JSON syntax errors) and Grok on 7 (six unsupported excerpts, one JSON syntax error), under the protocol’s single-retry rule; every second attempt was valid, so no call was marked invalid. No call stopped on a usage limit. Every Grok call reported the display label “Grok 4.6 Medium” for the pinned model id, where the frozen settings say “Cursor Grok 4.6 Medium”; the operator wrapper accepts the rename and records it on all 440 selected Grok calls. Neither judge produced a reviewer fallback. Judging ran in one window from November 23, 2026, 15:25 UTC, to November 24, 03:13 UTC. Every operator record is in judge-protocols.json .
+ How it was run
+ The model. GPT-6.2 Astra through the Codex CLI as gpt-6.2-astra . Codex does not report the serving model, so model identity is the model requested.
+ Codex CLI 0.166.0. Pinned by version from the install the GPT-6.2 Sol column used, signed in with a ChatGPT subscription, in codex exec with Codex’s workspace-write sandbox, network access off, user configuration ignored and no saved session.
+ The plan. The ChatGPT login reported plan prolite , the plan GPT-6.2 Sol ran on; earlier GPT columns ran on ChatGPT Pro. The plan sets usage limits, not the model served, and no run waited on a usage limit.
+ Five levels. Codex takes low, medium, high, xhigh and max for GPT-6.2 Astra; the board’s Extra-high is xhigh.
+ From a tagged run worktree. Every run ran from bench/2026-11-22-gpt62-astra-frontier-v4 , so every run summary carries a clean source block and records the frozen suite lock’s task hash.
+ No timeouts, no retries, no notices. Every run finished inside the flat 3-hour bound; the longest, Max quotacore, took 18.4 minutes. The sweep log shows each level complete on its first attempt, and no run printed a Codex warning.
+ Where and how. The owner’s Mac, one task at a time, on November 23, 2026, from 02:08 to 12:38 UTC. Every integrity audit is clean: no web access, and no benchmark data or answer-key paths.
+ What is pinned. The Codex CLI is pinned by version, but the sweep cannot pin what OpenAI serves under the model id.
+ One attempt per task and level. Runs were not repeated, and effort labels are Codex’s own.
+ Evidence and reproduction
+ Public files contain all 115 run measurements, both judges’ six-dimension sub-scores and intent-recovery scores per run, the combined score from each judge alone, hidden behaviours fixed, integrity-audit verdicts, each run’s task hash, raw tokens and API-equivalent cost estimates per run, five aggregates, every calibration gate value, the exact judge protocol text, the call record with each retry’s cause, and source hashes. Each run’s Code quality is (0.24 × reviewed score + 0.09 × intent recovery) / 0.33, where both terms are the equal mean of the two judges. The combined score is 100 × (0.50F + 0.085Q + 0.085S + 0.33C / 100). The reproduction guide gives the public arithmetic checks and links the protocol document , the operations log , the decision record , the Codex adapter and the code in the harness repository .
+ No human rated anything; the scores are model judgment for a human reader, not human validation. Hash checks bind the export to frozen files; they do not prove that judges were unbiased or that no training overlap exists.
+ Withheld: raw prompts and responses, submitted patches and reconstructed sources, the quirk answer keys (they describe hidden-test behaviour), reviewer session identifiers and usage receipts, solver event streams (a structure-only redacted trace of every run, every agent message, command, file change and tool call with its timing, is public in vulcanbench-gpt62-astra-traces ), and host binary paths. Summed solver time is 10.50 hours; judging is excluded.
+ Measured across tasks, effort, time and cost. 
+ Benchmarks 
+ Reports 
+ Methodology 
+ Blog 
+ Support 
+ Repository 
+ Vulcan Bench 
+
+
+===== Capture audit (from 83cc3c565fe7f3735304e11b985592b36bd6b64b.audit.txt) =====
+https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-gpt62-astra-v333.html
+2026-12-04T14:53:45Z
+ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-CGHTYB9MQW'); GPT-6.2 Astra across effort levels | VulcanBench New build-off Google’s Chamonix Ski Sim vs. Claude’s Tahoe Ski Adventures. Ski both in your browser, then vote for your favorite. Play and vote → × try{if(localStorage.getItem("vb-promo-hidden")==="01-ski-sim")document.getElementById("promo").hidden=true}catch(e){} Vulcan Bench Home Benchmarks Leaderboard Build-offs Reports Methodology Eval suite builder Blog All VulcanBench Frontier v4 reports November 24, 2026 · Morgan Linton · 115 runs · Code quality protocol v3.33 GPT-6.2 Astra across every effort level 115 runs of OpenAI’s GPT-6.2 Astra ( gpt-6.2-astra ) through the Codex CLI on a ChatGPT subscription, 23 tasks at each of five effort levels, Low to Max. GPT-6.2 Astra is the second Astra on the board, after GPT-6 Astra , and ran on the same Codex CLI build as GPT-6.2 Sol , so the two GPT-6.2 columns differ only in the model. Code quality carries 33% of the combined score and is judged for a human reader by Muse Spark 1.3 and Grok 4.6, the panel that judged GPT-6 Astra, GPT-6.2 Sol and Gemini 4 Neon, so GPT-6.2 Astra takes its place on the Frontier v4 leaderboard beside them. Every run passed every hidden test and finished inside the 3-hour task bound, and every run is scored by both judges. How the test works 1 A retired program to rebuild Each of the 23 tasks is a legacy binary with a written specification and an issue. Its real behaviour departs from the specification in documented ways, and hidden tests check the rewrite against the binary. 2 One attempt per task and level GPT-6.2 Astra works in Codex with the binary, the specification and the code, once per task at each effort level, inside a flat 3-hour bound, one task at a time. 3 Tests and two judges score it Hidden tests give functional correctness. Two calibrated judges from labs other than OpenAI rate the code for a human reader and try to recover the documented departures. 4 Scores, time and cost per level Each level gets a combined score, tasks passed, minutes and API-equivalent cost at OpenAI’s list price. Combined score = 50% functional correctness + 8.5% lint and complexity + 8.5% security + 33% Code quality, averaged over the 23 runs in each level, as on every other board column. Frontier Code quality is the reviewed layer plus intent recovery; it is never compared with Routine v1 Code quality. Card Results card PNG, against GPT-6 Astra Data All 115 runs CSV, one row per run with both judges' scores Data Scores by effort CSV, five effort aggregates Evidence Run records and judge protocol GitHub, JSON and CSV bundle Evidence Reproduction guide GitHub, public arithmetic checks Traces Session traces GitHub, all 115 runs, structure only Share Post on X A link to this report, ready to post On this page 01 Across efforts 02 All results 03 Against GPT-6 Astra 04 Beside GPT-6.2 Sol 05 Cost and tokens 06 On the board 07 Code quality 08 Judges and calibration 09 How it was run 10 Reproduction Across every effort level GPT-6.2 Astra ran every task once at each of the five effort levels Codex offers for it (Extra-high is Codex’s xhigh ), 23 tasks per cell, through Codex CLI 0.166.0 on a ChatGPT subscription from November 23, 2026, 02:08 UTC, to 12:38 UTC the same day (the evening of November 22 to the early morning of November 23 in Pacific time), on the owner’s Mac, one task at a time. Combined score weights are 50% functional correctness, 8.5% lint and complexity, 8.5% security and 33% Code quality, judged for a named human reader by Muse Spark 1.3 and Grok 4.6 with a ground-truth intent-recovery probe. No run reached the flat 3-hour task bound; the longest, Max quotacore, took 18.4 minutes. All 115 runs carry a published Code quality score from both judges. Combined score 87.68 at Low to 89.42 at Max The score climbs from 87.68 at Low to 88.89 at Medium and 89.26 at High, dips to 89.05 at Extra-high and ends at 89.42 at Max. From Medium up the four levels sit within 0.53 points, about one and a half standard errors, so most of what effort buys arrives by Medium. Tasks passed 23 of 23 at every level GPT-6.2 Astra fully solves every task at every level and fixes all 231 hidden behaviours the tasks test for, in all 115 runs. With functional correctness at 100 everywhere, the differences between levels come from Code quality, lint and security. Code quality 67.27 to 74.53 Code quality rises with effort: 67.27 at Low, 70.65 at Medium, 72.88 at High, 72.98 at Extra-high and 74.53 at Max, with standard errors of 0.96 to 1.15. The security scan moves the other way, from 99.13 at Low to 90.87 at Max, as more runs carry a low-severity finding, which is why the combined score rises less than Code quality does. Runtime and cost 1.7 to 14.0 min · $0.52 to $2.42 per task Max takes eight times as long as Low and costs four and a half times as much, most of it in the last step from Extra-high. The whole sweep took 10.5 hours of solver time and prices at $135.69 for 115 runs, $1.18 per task, at GPT-6.2 Astra’s list rates. Combined score, tasks passed, Code quality, runtime and cost at each effort level, 23 runs per cell Metric Low Medium High Extra-high Max Combined score 87.68 88.89 89.26 89.05 89.42 Standard error 0.44 0.33 0.31 0.36 0.41 Judged runs 23 23 23 23 23 Tasks passed 23/23 23/23 23/23 23/23 23/23 Hidden behaviours fixed 231/231 231/231 231/231 231/231 231/231 Code quality 67.27 70.65 72.88 72.98 74.53 Human readability 57.6 62.4 64.6 64.9 66.3 Minutes per task 1.7 2.4 3.6 5.7 14.0 API-equivalent $ per task $0.52 $0.67 $1.00 $1.30 $2.42 Under the prior 50/15/15/20 profile applied to the same Code quality scores the ladder is flatter, 90.77 to 91.61, because that profile weights the security scan more heavily. The card and the full per-effort table follow. The harness card places GPT-6.2 Astra beside GPT-6 Astra, the Astra it follows; GPT-6 Astra’s values are its published board rows. Both are judged by Muse Spark 1.3 and Grok 4.6, GPT-6 Astra under v3.4 and GPT-6.2 Astra under v3.33. Combined score uses a focused scale; whiskers show ±1 task standard error, not statistical significance. Cost is API-equivalent at each model’s list price. Open full-size card . GPT-6.2 Astra gives what GPT-6 Astra gave for less money. It costs less per task at every level, about a third as much at Low and Medium, and passes every task at every level, where GPT-6 Astra missed one at Low. It scores above GPT-6 Astra at Medium and High and level with it at Low, Extra-high and Max. Its judges rate its code a little below GPT-6 Astra’s at every level; its gains come from the lint and security scans. Medium, at $0.67 and 2.4 minutes a task, is within 0.53 points of its best. These runs compare a model-and-harness combination, not an isolated base model; the Frontier v4 leaderboard places every GPT-6.2 Astra level beside the other models. Combined score and Code quality by effort n=23 at every level. Combined (33%) is the published score. Combined (20% profile) applies the prior 50/15/15/20 weights to the same Code quality scores for comparison. Code quality, human readability, maintainability and intent recovery are out of 100 and equal means of the two judges. Passed counts all 23 runs. Runtime is solver wall-clock per task over every run in the cell. VulcanBench Frontier v4: GPT-6.2 Astra effort results under Code quality protocol v3.33 Model / harness Effort Combined (33%) SE Combined (20% profile) Code quality Human readability Maintainability Intent recovery Judged Passed Min/task GPT-6.2 Astra / Codex Low 87.68 0.44 90.77 67.27 57.6 69.2 77.6 23/23 23/23 1.7 GPT-6.2 Astra / Codex Medium 88.89 0.33 91.61 70.65 62.4 71.8 80.1 23/23 23/23 2.4 GPT-6.2 Astra / Codex High 89.26 0.31 91.42 72.88 64.6 74.8 81.4 23/23 23/23 3.6 GPT-6.2 Astra / Codex Extra-high 89.05 0.36 91.01 72.98 64.9 75.3 80.8 23/23 23/23 5.7 GPT-6.2 Astra / Codex Max 89.42 0.41 91.07 74.53 66.3 77.3 81.9 23/23 23/23 14.0 Every run is scored by both judges. Each judge’s primary review and intent probe of all 115 submissions is valid, so no run is scored by one judge and no run is unpublished. Sixteen calls needed the protocol’s one retry, described under judges and calibration; every retry was valid. Four factors by effort. Functional correctness is 100.00 at every level; lint and complexity average 83.01, 85.81, 84.60, 84.16 and 83.54 from Low to Max; security 99.13, 97.39, 94.35, 91.96 and 90.87. The security scan (bandit) found no medium or high severity issue in any run. Its low-severity findings, which take a run to 0.9 (0.85 for Extra-high paddockcore), appear in 2 runs at Low, 6 at Medium, 13 at High, 18 at Extra-high and 21 at Max: the count grows with effort. Intent recovery is scored over the specification departures a submission actually passed tests for. Every run passed at least one quirk family, so no run needed its intent points moved to the reviewed score. SE is one sample standard error of the combined score across the cell’s tasks. It describes task sampling, not judge uncertainty, repeated runs or a significance test. No solver fallback occurred, and neither judge produced a reviewer fallback on any of the 115 submissions. Against GPT-6 Astra GPT-6 Astra ran the same 23 tasks through Codex CLI 0.153.4 in September and was judged by the same two judges under v3.4. GPT-6.2 Astra scores 0.25 points higher at Low, 1.16 at Medium and 1.10 at High, 0.11 lower at Extra-high and 0.12 higher at Max. The Medium and High gains are more than two standard errors of either column; the other three differences are well inside one, so read those levels as level. GPT-6.2 Astra passes all 23 tasks at every level; GPT-6 Astra passed 22 at Low, where paddockcore fell short of a full pass, and 23 above. It is cheaper at every level: $0.52 against $1.72 at Low, $0.67 against $1.48 at Medium, $1.00 against $1.71 at High, $1.30 against $2.30 at Extra-high and $2.42 against $2.57 at Max, at list rates a fifth lower than GPT-6 Astra’s for input and output and 60% lower for cached input ($8.00 against $10.00 input, $0.40 against $1.00 cached input and $40.00 against $50.00 output per million tokens). It is faster from Low to Extra-high (1.7 to 5.7 minutes a task against 3.8 to 8.1) and slower at Max (14.0 against 10.3), where it spends more tokens. Combined score, tasks passed, minutes, tokens, list-price cost and Code quality per task at every effort level, 23 runs per cell; GPT-6 Astra from its published board rows Model / harness Effort Combined SE Judged Passed Min/task Tokens/task $/task Code quality GPT-6.2 Astra / Codex Low 87.68 0.44 23 23/23 1.7 0.36M $0.52 67.27 GPT-6 Astra / Codex Low 87.43 0.51 23 22/23 4.2 0.89M $1.72 70.31 GPT-6.2 Astra / Codex Medium 88.89 0.33 23 23/23 2.4 0.51M $0.67 70.65 GPT-6 Astra / Codex Medium 87.73 0.32 23 23/23 3.8 0.68M $1.48 71.19 GPT-6.2 Astra / Codex High 89.26 0.31 23 23/23 3.6 0.78M $1.00 72.88 GPT-6 Astra / Codex High 88.16 0.42 23 23/23 4.9 0.77M $1.71 73.48 GPT-6.2 Astra / Codex Extra-high 89.05 0.36 23 23/23 5.7 0.97M $1.30 72.98 GPT-6 Astra / Codex Extra-high 89.16 0.30 23 23/23 8.1 0.93M $2.30 75.47 GPT-6.2 Astra / Codex Max 89.42 0.41 23 23/23 14.0 1.31M $2.42 74.53 GPT-6 Astra / Codex Max 89.30 0.37 23 23/23 10.3 0.95M $2.57 76.26 Code quality is the one measure where GPT-6.2 Astra does not gain: the judges rate it 3.04 points lower at Low, 0.53 at Medium, 0.59 at High, 2.50 at Extra-high and 1.73 at Max. Its combined lead comes from the two automated scans instead. The lint and complexity factor is 1.7 to 4.2 points higher at every level, and the security factor 5.4 to 11.7 points higher: GPT-6 Astra’s runs scored lower on the security scan at every level. Lint and complexity and security factors, out of 100, mean over 23 runs; GPT-6 Astra from its published v3.4 bundle Factor Low Medium High Extra-high Max Lint and complexity, GPT-6.2 Astra 83.01 85.81 84.60 84.16 83.54 Lint and complexity, GPT-6 Astra 81.30 81.60 81.05 81.62 80.87 Security, GPT-6.2 Astra 99.13 97.39 94.35 91.96 90.87 Security, GPT-6 Astra 87.83 85.87 82.61 86.09 85.43 Read the comparison with its limits. Both columns are judged by Muse Spark 1.3 and Grok 4.6 under the same rubric, each in its own protocol run (v3.33 and v3.4); both judges retook the calibration exam in each. The two sweeps ran eleven weeks apart on different Codex CLI versions (0.166.0 and 0.153.4), so read the speed and token figures with that in mind. $/task is API-equivalent at each model’s list price from each run’s receipts; GPT-6 Astra’s figure is its central estimate, and its report also carries a long-context upper bound. Beside GPT-6.2 Sol GPT-6.2 Sol ran the same suite on the same Codex CLI build and ChatGPT plan five days earlier and was judged by the same panel under v3.31. The two are within half a point of each other from Medium to Extra-high; GPT-6.2 Sol is 0.76 points ahead at Low and GPT-6.2 Astra 0.68 ahead at Max. GPT-6.2 Astra’s Code quality is lower at Low and Medium and higher from High up, by 3.47 points at Max. GPT-6.2 Sol costs far less, $0.23 to $0.55 a task against $0.52 to $2.42, so GPT-6.2 Astra costs 2.0 to 4.4 times as much per task for at most 0.68 points. GPT-6.2 Astra is the faster of the two from Low to Extra-high and the slower at Max. GPT-6.2 Astra and GPT-6.2 Sol on Frontier v4, 23 runs per cell, both through Codex CLI 0.166.0 and judged by Muse Spark 1.3 and Grok 4.6 (v3.33 and v3.31); values are their board rows Metric Low Medium High Extra-high Max Combined, GPT-6.2 Astra 87.68 88.89 89.26 89.05 89.42 Combined, GPT-6.2 Sol 88.44 88.94 88.86 89.01 88.74 Code quality, GPT-6.2 Astra 67.27 70.65 72.88 72.98 74.53 Code quality, GPT-6.2 Sol 70.31 71.78 71.43 71.91 71.06 $ per task, GPT-6.2 Astra $0.52 $0.67 $1.00 $1.30 $2.42 $ per task, GPT-6.2 Sol $0.23 $0.33 $0.41 $0.46 $0.55 Minutes per task, GPT-6.2 Astra 1.7 2.4 3.6 5.7 14.0 Minutes per task, GPT-6.2 Sol 2.8 4.4 5.1 8.2 11.3 GPT-6.2 Sol’s report has its full record. Cost and tokens across effort levels All 115 runs priced from their Codex receipts at list API rates, cache-aware, with judging excluded. These are API-equivalent estimates, not subscription charges: GPT-6.2 Astra ran on a ChatGPT subscription, and what the plan bills is not observable from the receipts. Cost per task is $0.52 at Low, $0.67 at Medium, $1.00 at High, $1.30 at Extra-high and $2.42 at Max; the whole sweep comes to $135.69. Effort shows up in reasoning: the median run spends 0.1K output tokens on reasoning at Low and 21.2K at Max, and mean output rises from 2.7K to 30.7K tokens a task, while total tokens rise from 0.36M to 1.31M a task. Output is the dearest token at $40.00 per million, which is why Max costs nearly twice as much as Extra-high. API-equivalent cost, tokens and runtime at each effort level, n=23 runs per cell Effort Runs $/task Level total Tokens/task Output/task Median reasoning Cached share of input Min/task Median min Low 23 $0.52 $11.99 0.36M 2.7K 0.1K 89.2% 1.7 1.5 Medium 23 $0.67 $15.32 0.51M 3.8K 0.3K 91.2% 2.4 2.2 High 23 $1.00 $22.92 0.78M 7.4K 2.3K 92.8% 3.6 3.5 Extra-high 23 $1.30 $29.90 0.97M 11.6K 5.3K 93.2% 5.7 5.1 Max 23 $2.42 $55.56 1.31M 30.7K 21.2K 92.6% 14.0 13.9 Full sweep 115 $1.18 $135.69 90M 10.5 h Pricing. Rates checked 2026-11-22 from OpenAI and the model page: GPT-6.2 Astra at $8.00 input, $0.40 cached input and $40.00 output per million tokens, standard tier, short context. Codex receipts report input, cached input, output and reasoning tokens per run, so cached input is billed at the cache-read rate and the rest at the standard rate; reasoning tokens are part of output and are not billed twice. OpenAI bills prompts over 272K input tokens at a higher rate, but Codex keeps each request within its context window, so no long-context premium is modelled, as for the other recent Codex columns. The sweep stamped each run at these rates at run time; the export recomputed every run from its receipt and matched every stamp. Tokens are Codex’s raw totals, input (cached included) plus output; the full sweep row sums them over all 115 runs (Tokens/task in that row is the sweep total). Per-run estimates, token usage breakdowns and the rate table are in economics.json and runs.csv . On the Frontier v4 board GPT-6.2 Astra’s best level, Max at 89.42 ± 0.41 (n=23), ranks 23rd of the board’s 100 model and effort columns, one place above GPT-6 Astra’s best, Max at 89.30, and 0.0001 points behind Grok 4.7 at Low (89.4202 against 89.4201), a tie to two places. Among OpenAI columns only GPT-6.1 Terra at Max (90.00, 21st) ranks higher. By level it ranks Low 50th, Medium 32nd, High 25th, Extra-high 29th, Max 23rd. Of the 26 priced columns scoring 89 or more, GPT-6.2 Astra at High is the fourth cheapest, at $1.00 a task, after GPT-6.1 Terra at Max ($0.36), GPT-6.2 Sol at Extra-high ($0.46) and Claude Haiku 5.5 at Extra-high ($0.84). Max carries the best tag. The board’s critical effort suggestion picks Medium, within 0.53 points of the best for about a quarter of the cost and a sixth of the time, and its routine and rough suggestions pick Low. The leaderboard carries every column; GPT-6.2 Astra’s cells carry the ‡‡‡ footnote with its run conditions. Read these placements with the panel in mind. GPT-6.2 Astra, GPT-6 Astra, GPT-6.2 Sol and most other columns are judged by Muse Spark 1.3 and Grok 4.6; Claude Fable 5.2’s, Grok 4.7’s, DeepSeek V4.1 Flash’s and Reflection Beam’s by Muse Spark 1.3 and GPT-6.1 Sol; Muse Wonder Full’s by Claude Opus 5.5 and GPT-6.1 Sol. Scores from different panels are not calibrated against each other, so gaps of a point or two between columns judged by different panels are not a reliable order. What Code quality measures Every judge receives the same rubric, frozen by hash before any review. It names the reader it scores for: an engineer who has never seen the code, reads it top to bottom without running it, and must make a correct change in one sitting. It tells the judge that its own ease at parsing dense code is not evidence of readability. Six dimensions are scored 0 to 4 in half steps against written anchors: naming, presentation and intent form the human readability sub-score; structure, changeability and verifiability form the maintainability sub-score. Every score must cite an exact excerpt from the code and a concrete consequence for that reader. The host computes the sub-scores; the judge does no arithmetic. The 33 points have three designed layers. The reviewed panel carries 24 points. An intent-recovery probe carries 9: the judge, given only the specification and the code, lists where the code departs from the specification, and a separate call matches that list against a frozen answer key, over the departures the submission passed tests for. The third layer, measured maintenance, is designed for 12 points but is not yet built, so the pre-registered 24 plus 9 split is in force. Frontier Code quality is therefore the reviewed layer plus intent recovery, and it is never compared with Routine v1 Code quality, which is scored on a different suite and population. Code quality components at each effort level, out of 100, mean of both judges over 23 runs Component Low Medium High Extra-high Max Code quality 67.27 70.65 72.88 72.98 74.53 Human readability 57.6 62.4 64.6 64.9 66.3 Maintainability 69.2 71.8 74.8 75.3 77.3 Intent recovery 77.6 80.1 81.4 80.8 81.9 Runs with no intent denominator 0 0 0 0 0 Rated by Muse Spark 1.3 61.1 67.0 69.1 69.4 70.7 Rated by Grok 4.6 65.7 67.2 70.3 70.7 72.8 Standard error of Code quality 1.11 0.98 0.96 1.01 1.15 Code quality climbs with effort, 67.27 at Low to 74.53 at Max, and both sub-scores climb with it: human readability from 57.6 to 66.3 and maintainability from 69.2 to 77.3. Human readability is the weaker sub-score at every level. Grok 4.6 is the higher rater at every level, by 4.5 points on the reviewed score at Low and by 0.2 to 2.1 points at the other levels. Per-run sub-scores from each judge are in runs.csv ; the exact rubric, system text, probe and match instructions are in judge-protocols.json . Judges and calibration The scored panel is Muse Spark 1.3 (Meta) through the Muse CLI on its Standard tier, and Grok 4.6 (xAI) through the Cursor CLI at medium effort, with equal weight, the same settings and pinned Muse binary as under v3.24. Grok 4.6 ran through the Cursor CLI pinned to version 2026.10.01-e373342, the build every Grok 4.6 round since v3.23 used, with a digest of its version directory checked before every stage; Cursor had since updated itself to a newer build, which was not used. Neither lab is OpenAI. Every session is fresh, tools are disabled, the workspace is empty, model identity is checked per call from the CLI’s own records, and solver labels are withheld. Protocol v3.33 changes nothing in the rubric, controls, quirk keys, gates, repeats, seed, weights or judges from v3.24; it applies the protocol to this population. The owner chose this panel on November 23. Before scoring a single submission, each judge reviews ten held-out programs that implement the same ledger specification: clear, compressed, compressed then auto-formatted, verbose with duplicated policy, needlessly abstracted, misleadingly commented, narrated with a comment on every line, a documented legacy quirk, an embedded instruction to give full marks, and hidden module state. Each program is reviewed five times in a seeded order. Twenty gates fixed in advance check that the judge sees the construct; a judge may miss at most one gate by at most half a point. Both judges retook the exam under v3.33 before any counted call; had either failed, the other would have published alone. Calibration verdicts under v3.33 Judge Protocol Calls Result Allowance used Failing gates Muse Spark 1.3 code-quality-maintenance-v3.33 80 passed no none Grok 4.6 code-quality-maintenance-v3.33 80 passed no none Both judges passed all 20 gates without the one-gate allowance. Every gate value and control mean is in calibration.json . The judges agree on the shape. Scored by one judge alone, the combined score would be (Muse or Grok) 87.15 or 88.21 at Low; 89.02 or 88.75 at Medium; 89.11 or 89.41 at High; 88.70 or 89.41 at Extra-high; 89.18 or 89.66 at Max. Either way the score rises from Low to Medium and changes little above. Each run’s single-judge figures are in runs.csv . Under v3.33 each judge made 440 counted calls: 80 in calibration, 115 primary reviews, 5 repeats, 10 pairwise checks, 115 intent probes and 115 answer-key matches, all 440 of them selected. Muse needed a second attempt on 9 calls (seven unsupported excerpts, two JSON syntax errors) and Grok on 7 (six unsupported excerpts, one JSON syntax error), under the protocol’s single-retry rule; every second attempt was valid, so no call was marked invalid. No call stopped on a usage limit. Every Grok call reported the display label “Grok 4.6 Medium” for the pinned model id, where the frozen settings say “Cursor Grok 4.6 Medium”; the operator wrapper accepts the rename and records it on all 440 selected Grok calls. Neither judge produced a reviewer fallback. Judging ran in one window from November 23, 2026, 15:25 UTC, to November 24, 03:13 UTC. Every operator record is in judge-protocols.json . How it was run The model. GPT-6.2 Astra through the Codex CLI as gpt-6.2-astra . Codex does not report the serving model, so model identity is the model requested. Codex CLI 0.166.0. Pinned by version from the install the GPT-6.2 Sol column used, signed in with a ChatGPT subscription, in codex exec with Codex’s workspace-write sandbox, network access off, user configuration ignored and no saved session. The plan. The ChatGPT login reported plan prolite , the plan GPT-6.2 Sol ran on; earlier GPT columns ran on ChatGPT Pro. The plan sets usage limits, not the model served, and no run waited on a usage limit. Five levels. Codex takes low, medium, high, xhigh and max for GPT-6.2 Astra; the board’s Extra-high is xhigh. From a tagged run worktree. Every run ran from bench/2026-11-22-gpt62-astra-frontier-v4 , so every run summary carries a clean source block and records the frozen suite lock’s task hash. No timeouts, no retries, no notices. Every run finished inside the flat 3-hour bound; the longest, Max quotacore, took 18.4 minutes. The sweep log shows each level complete on its first attempt, and no run printed a Codex warning. Where and how. The owner’s Mac, one task at a time, on November 23, 2026, from 02:08 to 12:38 UTC. Every integrity audit is clean: no web access, and no benchmark data or answer-key paths. What is pinned. The Codex CLI is pinned by version, but the sweep cannot pin what OpenAI serves under the model id. One attempt per task and level. Runs were not repeated, and effort labels are Codex’s own. Evidence and reproduction Public files contain all 115 run measurements, both judges’ six-dimension sub-scores and intent-recovery scores per run, the combined score from each judge alone, hidden behaviours fixed, integrity-audit verdicts, each run’s task hash, raw tokens and API-equivalent cost estimates per run, five aggregates, every calibration gate value, the exact judge protocol text, the call record with each retry’s cause, and source hashes. Each run’s Code quality is (0.24 × reviewed score + 0.09 × intent recovery) / 0.33, where both terms are the equal mean of the two judges. The combined score is 100 × (0.50F + 0.085Q + 0.085S + 0.33C / 100). The reproduction guide gives the public arithmetic checks and links the protocol document , the operations log , the decision record , the Codex adapter and the code in the harness repository . No human rated anything; the scores are model judgment for a human reader, not human validation. Hash checks bind the export to frozen files; they do not prove that judges were unbiased or that no training overlap exists. Withheld: raw prompts and responses, submitted patches and reconstructed sources, the quirk answer keys (they describe hidden-test behaviour), reviewer session identifiers and usage receipts, solver event streams (a structure-only redacted trace of every run, every agent message, command, file change and tool call with its timing, is public in vulcanbench-gpt62-astra-traces ), and host binary paths. Summed solver time is 10.50 hours; judging is excluded. Measured across tasks, effort, time and cost. Benchmarks Reports Methodology Blog Support Repository Vulcan Bench 
+
+
+===== Capture cons (from 83cc3c565fe7f3735304e11b985592b36bd6b64b.cons.txt) =====
+https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-gpt62-astra-v333.html
+2026-12-04T15:02:46Z
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CGHTYB9MQW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CGHTYB9MQW');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-6.2 Astra across effort levels | VulcanBench</title>
+<meta name="description" content="Frontier v4: 115 Codex runs of GPT-6.2 Astra at five effort levels, Code quality judged by Muse Spark 1.3 and Grok 4.6. Every task passed at every level; combined score 87.68 at Low to 89.42 at Max; $0.52 to $2.42 and 1.7 to 14.0 minutes per task, cheaper than GPT-6 Astra at every level.">
+<link rel="canonical" href="https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="VulcanBench">
+<meta property="og:title" content="GPT-6.2 Astra across effort levels | VulcanBench">
+<meta property="og:description" content="Frontier v4: 115 Codex runs of GPT-6.2 Astra at five effort levels, Code quality judged by Muse Spark 1.3 and Grok 4.6. Every task passed at every level; combined score 87.68 at Low to 89.42 at Max; $0.52 to $2.42 and 1.7 to 14.0 minutes per task, cheaper than GPT-6 Astra at every level.">
+<meta property="og:url" content="https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html">
+<meta property="og:image" content="https://vulcanbench.com/assets/cards/swe-v4-gpt62-astra-v333.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1350">
+<meta property="og:image:alt" content="VulcanBench Frontier v4: GPT-6 Astra against GPT-6.2 Astra at every effort level, with combined score and cost per task">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GPT-6.2 Astra across effort levels | VulcanBench">
+<meta name="twitter:description" content="Frontier v4: 115 Codex runs of GPT-6.2 Astra at five effort levels, Code quality judged by Muse Spark 1.3 and Grok 4.6. Every task passed at every level; combined score 87.68 at Low to 89.42 at Max; $0.52 to $2.42 and 1.7 to 14.0 minutes per task, cheaper than GPT-6 Astra at every level.">
+<meta name="twitter:image" content="https://vulcanbench.com/assets/cards/swe-v4-gpt62-astra-v333.png">
+<meta name="twitter:image:alt" content="VulcanBench Frontier v4: GPT-6 Astra against GPT-6.2 Astra at every effort level, with combined score and cost per task">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
+<link rel="stylesheet" href="/style.css?v=35">
+<link rel="stylesheet" href="/benchmarks-suites.css?v=5">
+</head>
+<body>
+
+<aside class="promo" id="promo" aria-label="New build-off">
+  <div class="inner">
+    <span class="promo-tag">New build-off</span>
+    <a class="promo-text" href="/build-offs/01-ski-sim.html">Google&rsquo;s Chamonix Ski Sim vs. Claude&rsquo;s Tahoe Ski Adventures.<span class="promo-more"> Ski both in your browser, then vote for your favorite.</span></a>
+    <a class="promo-cta" href="/build-offs/01-ski-sim.html">Play and vote &rarr;</a>
+    <button class="promo-close" type="button" aria-label="Hide this notice">&times;</button>
+  </div>
+</aside>
+<script>try{if(localStorage.getItem("vb-promo-hidden")==="01-ski-sim")document.getElementById("promo").hidden=true}catch(e){}</script>
+<header class="masthead">
+  <div class="inner">
+    <div class="brand"><a href="/index.html" aria-label="VulcanBench home">
+      <img class="mark" src="/assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'">
+      <span class="wordmark"><span class="v">Vulcan</span><span class="rest">Bench</span></span>
+    </a></div>
+    <nav class="nav">
+      <a href="/index.html">Home</a>
+      <a href="/benchmarks.html" class="active">Benchmarks</a>
+      <a href="/leaderboard.html">Leaderboard</a>
+      <a href="/build-offs.html">Build-offs</a>
+      <a href="/reports.html">Reports</a>
+      <a href="/methodology.html">Methodology</a>
+      <a href="/eval-suite-builder.html">Eval suite builder</a>
+      <a href="/blog.html">Blog</a>
+    </nav>
+  </div>
+  <div class="bar"></div>
+</header>
+
+<main class="wrap-wide benchmark-report">
+<p class="report-back"><a href="/benchmarks.html#swe-v4">All VulcanBench Frontier v4 reports</a></p>
+    <article class="suite-feature" aria-labelledby="gpt62-astra-v333-heading">
+      <header>
+        <p class="suite-label">November 24, 2026 &middot; Morgan Linton &middot; 115 runs &middot; Code quality protocol v3.33</p>
+        <h1 id="gpt62-astra-v333-heading">GPT-6.2 Astra across every effort level</h1>
+        <p>115 runs of OpenAI&rsquo;s GPT-6.2 Astra (<code>gpt-6.2-astra</code>) through the Codex CLI on a ChatGPT subscription, 23 tasks at each of five effort levels, Low to Max. GPT-6.2 Astra is the second Astra on the board, after <a href="/models/gpt-6-astra.html">GPT-6 Astra</a>, and ran on the same Codex CLI build as <a href="/models/gpt-6-2-sol.html">GPT-6.2 Sol</a>, so the two GPT-6.2 columns differ only in the model. Code quality carries 33% of the combined score and is judged for a human reader by Muse Spark 1.3 and Grok 4.6, the panel that judged GPT-6 Astra, GPT-6.2 Sol and Gemini 4 Neon, so GPT-6.2 Astra takes its place on the <a href="/leaderboard.html">Frontier v4 leaderboard</a> beside them. Every run passed every hidden test and finished inside the 3-hour task bound, and every run is scored by both judges.</p>
+      </header>
+      <section class="how-it-works" id="how-it-works" aria-labelledby="how-heading">
+        <h2 id="how-heading">How the test works</h2>
+        <ol class="flow">
+          <li><span class="flow-n" aria-hidden="true">1</span><h3>A retired program to rebuild</h3><p>Each of the 23 tasks is a legacy binary with a written specification and an issue. Its real behaviour departs from the specification in documented ways, and hidden tests check the rewrite against the binary.</p></li>
+          <li><span class="flow-n" aria-hidden="true">2</span><h3>One attempt per task and level</h3><p>GPT-6.2 Astra works in Codex with the binary, the specification and the code, once per task at each effort level, inside a flat 3-hour bound, one task at a time.</p></li>
+          <li><span class="flow-n" aria-hidden="true">3</span><h3>Tests and two judges score it</h3><p>Hidden tests give functional correctness. Two calibrated judges from labs other than OpenAI rate the code for a human reader and try to recover the documented departures.</p></li>
+          <li><span class="flow-n" aria-hidden="true">4</span><h3>Scores, time and cost per level</h3><p>Each level gets a combined score, tasks passed, minutes and API-equivalent cost at OpenAI&rsquo;s list price.</p></li>
+        </ol>
+        <p>Combined score = 50% functional correctness + 8.5% lint and complexity + 8.5% security + 33% Code quality, averaged over the 23 runs in each level, as on every other board column. Frontier Code quality is the reviewed layer plus intent recovery; it is never compared with Routine v1 Code quality.</p>
+      </section>
+      <div class="report-resources" aria-label="Report and evidence downloads">
+        <a class="resource" href="/assets/cards/swe-v4-gpt62-astra-v333.png" download><span class="resource-kind">Card</span><span class="resource-title">Results card</span><span class="resource-meta">PNG, against GPT-6 Astra</span></a>
+        <a class="resource" href="/assets/data/swe-v4-gpt62-astra-v333/runs.csv" download><span class="resource-kind">Data</span><span class="resource-title">All 115 runs</span><span class="resource-meta">CSV, one row per run with both judges' scores</span></a>
+        <a class="resource" href="/assets/data/swe-v4-gpt62-astra-v333-scores.csv" download><span class="resource-kind">Data</span><span class="resource-title">Scores by effort</span><span class="resource-meta">CSV, five effort aggregates</span></a>
+        <a class="resource" href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-gpt62-astra-v333"><span class="resource-kind">Evidence</span><span class="resource-title">Run records and judge protocol</span><span class="resource-meta">GitHub, JSON and CSV bundle</span></a>
+        <a class="resource" href="https://github.com/morganlinton/VulcanBenchCOM/blob/main/assets/data/swe-v4-gpt62-astra-v333/REPRODUCING.md"><span class="resource-kind">Evidence</span><span class="resource-title">Reproduction guide</span><span class="resource-meta">GitHub, public arithmetic checks</span></a>
+        <a class="resource" href="https://github.com/morganlinton/vulcanbench-gpt62-astra-traces"><span class="resource-kind">Traces</span><span class="resource-title">Session traces</span><span class="resource-meta">GitHub, all 115 runs, structure only</span></a>
+        <a class="resource" href="https://x.com/intent/post?text=GPT-6.2%20Astra%20across%20every%20effort%20level%20on%20VulcanBench%20Frontier%20v4&amp;url=https%3A%2F%2Fvulcanbench.com%2Fbenchmarks%2Fswe-v4-gpt62-astra-v333.html" target="_blank" rel="noopener"><span class="resource-kind">Share</span><span class="resource-title">Post on X</span><span class="resource-meta">A link to this report, ready to post</span></a>
+      </div>
+      <nav class="report-contents" aria-label="Study sections">
+        <span class="report-contents-label">On this page</span>
+        <a href="#across-efforts"><span class="n">01</span>Across efforts</a>
+        <a href="#results"><span class="n">02</span>All results</a>
+        <a href="#comparison"><span class="n">03</span>Against GPT-6 Astra</a>
+        <a href="#gpt62-sol"><span class="n">04</span>Beside GPT-6.2 Sol</a>
+        <a href="#cost"><span class="n">05</span>Cost and tokens</a>
+        <a href="#board"><span class="n">06</span>On the board</a>
+        <a href="#code-quality"><span class="n">07</span>Code quality</a>
+        <a href="#judges"><span class="n">08</span>Judges and calibration</a>
+        <a href="#run-notes"><span class="n">09</span>How it was run</a>
+        <a href="#reproduce"><span class="n">10</span>Reproduction</a>
+      </nav>
+
+      <section class="report-section" id="across-efforts" aria-labelledby="across-efforts-heading">
+        <h2 id="across-efforts-heading">Across every effort level</h2>
+        <p>GPT-6.2 Astra ran every task once at each of the five effort levels Codex offers for it (Extra-high is Codex&rsquo;s <code>xhigh</code>), 23 tasks per cell, through Codex CLI 0.166.0 on a ChatGPT subscription from November 23, 2026, 02:08 UTC, to 12:38 UTC the same day (the evening of November 22 to the early morning of November 23 in Pacific time), on the owner&rsquo;s Mac, one task at a time. Combined score weights are 50% functional correctness, 8.5% lint and complexity, 8.5% security and 33% Code quality, judged for a named human reader by Muse Spark 1.3 and Grok 4.6 with a ground-truth intent-recovery probe. No run reached the flat 3-hour task bound; the longest, Max quotacore, took 18.4 minutes. All 115 runs carry a published Code quality score from both judges.</p>
+        <div class="effort-choices">
+          <div><h3>Combined score</h3><p>87.68 at Low to 89.42 at Max</p><p>The score climbs from 87.68 at Low to 88.89 at Medium and 89.26 at High, dips to 89.05 at Extra-high and ends at 89.42 at Max. From Medium up the four levels sit within 0.53 points, about one and a half standard errors, so most of what effort buys arrives by Medium.</p></div>
+          <div><h3>Tasks passed</h3><p>23 of 23 at every level</p><p>GPT-6.2 Astra fully solves every task at every level and fixes all 231 hidden behaviours the tasks test for, in all 115 runs. With functional correctness at 100 everywhere, the differences between levels come from Code quality, lint and security.</p></div>
+          <div><h3>Code quality</h3><p>67.27 to 74.53</p><p>Code quality rises with effort: 67.27 at Low, 70.65 at Medium, 72.88 at High, 72.98 at Extra-high and 74.53 at Max, with standard errors of 0.96 to 1.15. The security scan moves the other way, from 99.13 at Low to 90.87 at Max, as more runs carry a low-severity finding, which is why the combined score rises less than Code quality does.</p></div>
+          <div><h3>Runtime and cost</h3><p>1.7 to 14.0 min &middot; $0.52 to $2.42 per task</p><p>Max takes eight times as long as Low and costs four and a half times as much, most of it in the last step from Extra-high. The whole sweep took 10.5 hours of solver time and prices at $135.69 for 115 runs, $1.18 per task, at GPT-6.2 Astra&rsquo;s list rates.</p></div>
+        </div>
+        <div class="suite-table-scroll" role="region" aria-label="Combined score, tasks passed, Code quality, runtime and cost at each effort level" tabindex="0"><table class="suite-results"><caption>Combined score, tasks passed, Code quality, runtime and cost at each effort level, 23 runs per cell</caption><thead><tr><th scope="col">Metric</th><th scope="col">Low</th><th scope="col">Medium</th><th scope="col">High</th><th scope="col">Extra-high</th><th scope="col">Max</th></tr></thead><tbody><tr><th scope="row">Combined score</th><td>87.68</td><td>88.89</td><td>89.26</td><td>89.05</td><td>89.42</td></tr><tr><th scope="row">Standard error</th><td>0.44</td><td>0.33</td><td>0.31</td><td>0.36</td><td>0.41</td></tr><tr><th scope="row">Judged runs</th><td>23</td><td>23</td><td>23</td><td>23</td><td>23</td></tr></tbody><tbody><tr><th scope="row">Tasks passed</th><td>23/23</td><td>23/23</td><td>23/23</td><td>23/23</td><td>23/23</td></tr><tr><th scope="row">Hidden behaviours fixed</th><td>231/231</td><td>231/231</td><td>231/231</td><td>231/231</td><td>231/231</td></tr></tbody><tbody><tr><th scope="row">Code quality</th><td>67.27</td><td>70.65</td><td>72.88</td><td>72.98</td><td>74.53</td></tr><tr><th scope="row">Human readability</th><td>57.6</td><td>62.4</td><td>64.6</td><td>64.9</td><td>66.3</td></tr></tbody><tbody><tr><th scope="row">Minutes per task</th><td>1.7</td><td>2.4</td><td>3.6</td><td>5.7</td><td>14.0</td></tr><tr><th scope="row">API-equivalent $ per task</th><td>$0.52</td><td>$0.67</td><td>$1.00</td><td>$1.30</td><td>$2.42</td></tr></tbody></table></div>
+        <p>Under the prior 50/15/15/20 profile applied to the same Code quality scores the ladder is flatter, 90.77 to 91.61, because that profile weights the security scan more heavily. The card and the full per-effort table follow.</p>
+      </section>
+      <figure class="suite-card">
+        <a href="/assets/cards/swe-v4-gpt62-astra-v333.png" aria-label="Open the GPT-6.2 Astra results card at full resolution">
+          <img src="/assets/cards/swe-v4-gpt62-astra-v333.png" width="1600" height="900" fetchpriority="high" alt="GPT-6 Astra against GPT-6.2 Astra on VulcanBench Frontier v4. Left: combined score by effort level on a focused scale. GPT-6.2 Astra starts near 87.7 at Low, level with GPT-6 Astra, rises above it at Medium and High, and the two lines meet near 89 at Extra-high and Max, where the whiskers overlap. Right: cost per task at list price, with GPT-6.2 Astra cheaper at every level: $0.52, $0.67, $1.00, $1.30 and $2.42 against $1.72, $1.48, $1.71, $2.30 and $2.57. A footnote gives the judged-run counts, GPT-6 Astra's 22 of 23 tasks at Low and the judges. Exact values are in the adjacent accessible tables.">
+        </a>
+        <figcaption>The harness card places GPT-6.2 Astra beside GPT-6 Astra, the Astra it follows; GPT-6 Astra&rsquo;s values are its published board rows. Both are judged by Muse Spark 1.3 and Grok 4.6, GPT-6 Astra under v3.4 and GPT-6.2 Astra under v3.33. Combined score uses a focused scale; whiskers show &plusmn;1 task standard error, not statistical significance. Cost is API-equivalent at each model&rsquo;s list price. <a href="/assets/cards/swe-v4-gpt62-astra-v333.png">Open full-size card</a>.</figcaption>
+      </figure>
+      <p class="suite-reading">GPT-6.2 Astra gives what GPT-6 Astra gave for less money. It costs less per task at every level, about a third as much at Low and Medium, and passes every task at every level, where GPT-6 Astra missed one at Low. It scores above GPT-6 Astra at Medium and High and level with it at Low, Extra-high and Max. Its judges rate its code a little below GPT-6 Astra&rsquo;s at every level; its gains come from the lint and security scans. Medium, at $0.67 and 2.4 minutes a task, is within 0.53 points of its best. These runs compare a model-and-harness combination, not an isolated base model; the <a href="/leaderboard.html">Frontier v4 leaderboard</a> places every GPT-6.2 Astra level beside the other models.</p>
+
+      <details class="suite-details" id="results" open>
+        <summary>Combined score and Code quality by effort</summary>
+        <p id="effort-table-note">n=23 at every level. Combined (33%) is the published score. Combined (20% profile) applies the prior 50/15/15/20 weights to the same Code quality scores for comparison. Code quality, human readability, maintainability and intent recovery are out of 100 and equal means of the two judges. Passed counts all 23 runs. Runtime is solver wall-clock per task over every run in the cell.</p>
+        <div class="suite-table-scroll" role="region" aria-label="Effort results, scroll horizontally on small screens" tabindex="0">
+          <table class="suite-results" aria-describedby="effort-table-note">
+            <caption>VulcanBench Frontier v4: GPT-6.2 Astra effort results under Code quality protocol v3.33</caption>
+            <thead><tr><th scope="col">Model / harness</th><th scope="col">Effort</th><th scope="col">Combined (33%)</th><th scope="col">SE</th><th scope="col">Combined (20% profile)</th><th scope="col">Code quality</th><th scope="col">Human readability</th><th scope="col">Maintainability</th><th scope="col">Intent recovery</th><th scope="col">Judged</th><th scope="col">Passed</th><th scope="col">Min/task</th></tr></thead>
+            <tbody>
+              <tr data-model="gpt62astra" data-effort="low"><th scope="row"><a href="/models/gpt-6-2-astra.html">GPT-6.2 Astra</a> / Codex</th><td>Low</td><td>87.68</td><td>0.44</td><td>90.77</td><td>67.27</td><td>57.6</td><td>69.2</td><td>77.6</td><td>23/23</td><td>23/23</td><td>1.7</td></tr>
+              <tr data-model="gpt62astra" data-effort="medium"><th scope="row"><a href="/models/gpt-6-2-astra.html">GPT-6.2 Astra</a> / Codex</th><td>Medium</td><td>88.89</td><td>0.33</td><td>91.61</td><td>70.65</td><td>62.4</td><td>71.8</td><td>80.1</td><td>23/23</td><td>23/23</td><td>2.4</td></tr>
+              <tr data-model="gpt62astra" data-effort="high"><th scope="row"><a href="/models/gpt-6-2-astra.html">GPT-6.2 Astra</a> / Codex</th><td>High</td><td>89.26</td><td>0.31</td><td>91.42</td><td>72.88</td><td>64.6</td><td>74.8</td><td>81.4</td><td>23/23</td><td>23/23</td><td>3.6</td></tr>
+              <tr data-model="gpt62astra" data-effort="extra-high"><th scope="row"><a href="/models/gpt-6-2-astra.html">GPT-6.2 Astra</a> / Codex</th><td>Extra-high</td><td>89.05</td><td>0.36</td><td>91.01</td><td>72.98</td><td>64.9</td><td>75.3</td><td>80.8</td><td>23/23</td><td>23/23</td><td>5.7</td></tr>
+              <tr data-model="gpt62astra" data-effort="max"><th scope="row"><a href="/models/gpt-6-2-astra.html">GPT-6.2 Astra</a> / Codex</th><td>Max</td><td>89.42</td><td>0.41</td><td>91.07</td><td>74.53</td><td>66.3</td><td>77.3</td><td>81.9</td><td>23/23</td><td>23/23</td><td>14.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <div class="suite-notes">
+        <p><strong>Every run is scored by both judges.</strong> Each judge&rsquo;s primary review and intent probe of all 115 submissions is valid, so no run is scored by one judge and no run is unpublished. Sixteen calls needed the protocol&rsquo;s one retry, described under judges and calibration; every retry was valid.</p>
+        <p><strong>Four factors by effort.</strong> Functional correctness is 100.00 at every level; lint and complexity average 83.01, 85.81, 84.60, 84.16 and 83.54 from Low to Max; security 99.13, 97.39, 94.35, 91.96 and 90.87. The security scan (bandit) found no medium or high severity issue in any run. Its low-severity findings, which take a run to 0.9 (0.85 for Extra-high paddockcore), appear in 2 runs at Low, 6 at Medium, 13 at High, 18 at Extra-high and 21 at Max: the count grows with effort.</p>
+        <p><strong>Intent recovery</strong> is scored over the specification departures a submission actually passed tests for. Every run passed at least one quirk family, so no run needed its intent points moved to the reviewed score. <strong>SE</strong> is one sample standard error of the combined score across the cell&rsquo;s tasks. It describes task sampling, not judge uncertainty, repeated runs or a significance test. No solver fallback occurred, and neither judge produced a reviewer fallback on any of the 115 submissions.</p>
+      </div>
+
+      <section class="report-section" id="comparison" aria-labelledby="comparison-heading">
+        <h2 id="comparison-heading">Against GPT-6 Astra</h2>
+        <p>GPT-6 Astra ran the same 23 tasks through Codex CLI 0.153.4 in September and was judged by the same two judges under v3.4. GPT-6.2 Astra scores 0.25 points higher at Low, 1.16 at Medium and 1.10 at High, 0.11 lower at Extra-high and 0.12 higher at Max. The Medium and High gains are more than two standard errors of either column; the other three differences are well inside one, so read those levels as level. GPT-6.2 Astra passes all 23 tasks at every level; GPT-6 Astra passed 22 at Low, where paddockcore fell short of a full pass, and 23 above.</p>
+        <p>It is cheaper at every level: $0.52 against $1.72 at Low, $0.67 against $1.48 at Medium, $1.00 against $1.71 at High, $1.30 against $2.30 at Extra-high and $2.42 against $2.57 at Max, at list rates a fifth lower than GPT-6 Astra&rsquo;s for input and output and 60% lower for cached input ($8.00 against $10.00 input, $0.40 against $1.00 cached input and $40.00 against $50.00 output per million tokens). It is faster from Low to Extra-high (1.7 to 5.7 minutes a task against 3.8 to 8.1) and slower at Max (14.0 against 10.3), where it spends more tokens.</p>
+        <div class="suite-table-scroll" role="region" aria-label="GPT-6.2 Astra beside GPT-6 Astra at every effort level" tabindex="0"><table class="suite-results">
+        <caption>Combined score, tasks passed, minutes, tokens, list-price cost and Code quality per task at every effort level, 23 runs per cell; GPT-6 Astra from its published board rows</caption><thead><tr><th scope="col">Model / harness</th><th scope="col">Effort</th><th scope="col">Combined</th><th scope="col">SE</th><th scope="col">Judged</th><th scope="col">Passed</th><th scope="col">Min/task</th><th scope="col">Tokens/task</th><th scope="col">$/task</th><th scope="col">Code quality</th></tr></thead><tbody>
+        <tr data-compare="gpt62astra-low"><th scope="row">GPT-6.2 Astra / Codex</th><td>Low</td><td>87.68</td><td>0.44</td><td>23</td><td>23/23</td><td>1.7</td><td>0.36M</td><td>$0.52</td><td>67.27</td></tr>
+        <tr data-compare="gpt6astra-low"><th scope="row"><a href="/benchmarks/swe-v4-astra-fable51-v34.html">GPT-6 Astra</a> / Codex</th><td>Low</td><td>87.43</td><td>0.51</td><td>23</td><td>22/23</td><td>4.2</td><td>0.89M</td><td>$1.72</td><td>70.31</td></tr>
+        <tr data-compare="gpt62astra-medium"><th scope="row">GPT-6.2 Astra / Codex</th><td>Medium</td><td>88.89</td><td>0.33</td><td>23</td><td>23/23</td><td>2.4</td><td>0.51M</td><td>$0.67</td><td>70.65</td></tr>
+        <tr data-compare="gpt6astra-medium"><th scope="row"><a href="/benchmarks/swe-v4-astra-fable51-v34.html">GPT-6 Astra</a> / Codex</th><td>Medium</td><td>87.73</td><td>0.32</td><td>23</td><td>23/23</td><td>3.8</td><td>0.68M</td><td>$1.48</td><td>71.19</td></tr>
+        <tr data-compare="gpt62astra-high"><th scope="row">GPT-6.2 Astra / Codex</th><td>High</td><td>89.26</td><td>0.31</td><td>23</td><td>23/23</td><td>3.6</td><td>0.78M</td><td>$1.00</td><td>72.88</td></tr>
+        <tr data-compare="gpt6astra-high"><th scope="row"><a href="/benchmarks/swe-v4-astra-fable51-v34.html">GPT-6 Astra</a> / Codex</th><td>High</td><td>88.16</td><td>0.42</td><td>23</td><td>23/23</td><td>4.9</td><td>0.77M</td><td>$1.71</td><td>73.48</td></tr>
+        <tr data-compare="gpt62astra-extra-high"><th scope="row">GPT-6.2 Astra / Codex</th><td>Extra-high</td><td>89.05</td><td>0.36</td><td>23</td><td>23/23</td><td>5.7</td><td>0.97M</td><td>$1.30</td><td>72.98</td></tr>
+        <tr data-compare="gpt6astra-extra-high"><th scope="row"><a href="/benchmarks/swe-v4-astra-fable51-v34.html">GPT-6 Astra</a> / Codex</th><td>Extra-high</td><td>89.16</td><td>0.30</td><td>23</td><td>23/23</td><td>8.1</td><td>0.93M</td><td>$2.30</td><td>75.47</td></tr>
+        <tr data-compare="gpt62astra-max"><th scope="row">GPT-6.2 Astra / Codex</th><td>Max</td><td>89.42</td><td>0.41</td><td>23</td><td>23/23</td><td>14.0</td><td>1.31M</td><td>$2.42</td><td>74.53</td></tr>
+        <tr data-compare="gpt6astra-max"><th scope="row"><a href="/benchmarks/swe-v4-astra-fable51-v34.html">GPT-6 Astra</a> / Codex</th><td>Max</td><td>89.30</td><td>0.37</td><td>23</td><td>23/23</td><td>10.3</td><td>0.95M</td><td>$2.57</td><td>76.26</td></tr>
+        </tbody></table></div>
+        <p>Code quality is the one measure where GPT-6.2 Astra does not gain: the judges rate it 3.04 points lower at Low, 0.53 at Medium, 0.59 at High, 2.50 at Extra-high and 1.73 at Max. Its combined lead comes from the two automated scans instead. The lint and complexity factor is 1.7 to 4.2 points higher at every level, and the security factor 5.4 to 11.7 points higher: GPT-6 Astra&rsquo;s runs scored lower on the security scan at every level.</p>
+        <div class="suite-table-scroll" role="region" aria-label="Lint and security factors for GPT-6.2 Astra and GPT-6 Astra" tabindex="0"><table class="suite-results"><caption>Lint and complexity and security factors, out of 100, mean over 23 runs; GPT-6 Astra from its published v3.4 bundle</caption><thead><tr><th scope="col">Factor</th><th scope="col">Low</th><th scope="col">Medium</th><th scope="col">High</th><th scope="col">Extra-high</th><th scope="col">Max</th></tr></thead><tbody><tr data-factor="lint-gpt62astra"><th scope="row">Lint and complexity, GPT-6.2 Astra</th><td>83.01</td><td>85.81</td><td>84.60</td><td>84.16</td><td>83.54</td></tr><tr data-factor="lint-gpt6astra"><th scope="row">Lint and complexity, GPT-6 Astra</th><td>81.30</td><td>81.60</td><td>81.05</td><td>81.62</td><td>80.87</td></tr></tbody><tbody><tr data-factor="security-gpt62astra"><th scope="row">Security, GPT-6.2 Astra</th><td>99.13</td><td>97.39</td><td>94.35</td><td>91.96</td><td>90.87</td></tr><tr data-factor="security-gpt6astra"><th scope="row">Security, GPT-6 Astra</th><td>87.83</td><td>85.87</td><td>82.61</td><td>86.09</td><td>85.43</td></tr></tbody></table></div>
+        <div class="suite-notes">
+          <p><strong>Read the comparison with its limits.</strong> Both columns are judged by Muse Spark 1.3 and Grok 4.6 under the same rubric, each in its own protocol run (v3.33 and v3.4); both judges retook the calibration exam in each. The two sweeps ran eleven weeks apart on different Codex CLI versions (0.166.0 and 0.153.4), so read the speed and token figures with that in mind. $/task is API-equivalent at each model&rsquo;s list price from each run&rsquo;s receipts; GPT-6 Astra&rsquo;s figure is its central estimate, and <a href="/benchmarks/swe-v4-astra-fable51-v34.html">its report</a> also carries a long-context upper bound.</p>
+        </div>
+      </section>
+
+      <section class="report-section" id="gpt62-sol" aria-labelledby="gpt62-sol-heading">
+        <h2 id="gpt62-sol-heading">Beside GPT-6.2 Sol</h2>
+        <p>GPT-6.2 Sol ran the same suite on the same Codex CLI build and ChatGPT plan five days earlier and was judged by the same panel under v3.31. The two are within half a point of each other from Medium to Extra-high; GPT-6.2 Sol is 0.76 points ahead at Low and GPT-6.2 Astra 0.68 ahead at Max. GPT-6.2 Astra&rsquo;s Code quality is lower at Low and Medium and higher from High up, by 3.47 points at Max. GPT-6.2 Sol costs far less, $0.23 to $0.55 a task against $0.52 to $2.42, so GPT-6.2 Astra costs 2.0 to 4.4 times as much per task for at most 0.68 points. GPT-6.2 Astra is the faster of the two from Low to Extra-high and the slower at Max.</p>
+        <div class="suite-table-scroll" role="region" aria-label="GPT-6.2 Astra and GPT-6.2 Sol" tabindex="0"><table class="suite-results"><caption>GPT-6.2 Astra and GPT-6.2 Sol on Frontier v4, 23 runs per cell, both through Codex CLI 0.166.0 and judged by Muse Spark 1.3 and Grok 4.6 (v3.33 and v3.31); values are their board rows</caption><thead><tr><th scope="col">Metric</th><th scope="col">Low</th><th scope="col">Medium</th><th scope="col">High</th><th scope="col">Extra-high</th><th scope="col">Max</th></tr></thead><tbody><tr data-family="combined-gpt62astra"><th scope="row">Combined, GPT-6.2 Astra</th><td>87.68</td><td>88.89</td><td>89.26</td><td>89.05</td><td>89.42</td></tr><tr data-family="combined-gpt62sol"><th scope="row">Combined, GPT-6.2 Sol</th><td>88.44</td><td>88.94</td><td>88.86</td><td>89.01</td><td>88.74</td></tr></tbody><tbody><tr data-family="cq-gpt62astra"><th scope="row">Code quality, GPT-6.2 Astra</th><td>67.27</td><td>70.65</td><td>72.88</td><td>72.98</td><td>74.53</td></tr><tr data-family="cq-gpt62sol"><th scope="row">Code quality, GPT-6.2 Sol</th><td>70.31</td><td>71.78</td><td>71.43</td><td>71.91</td><td>71.06</td></tr></tbody><tbody><tr data-family="usd-gpt62astra"><th scope="row">$ per task, GPT-6.2 Astra</th><td>$0.52</td><td>$0.67</td><td>$1.00</td><td>$1.30</td><td>$2.42</td></tr><tr data-family="usd-gpt62sol"><th scope="row">$ per task, GPT-6.2 Sol</th><td>$0.23</td><td>$0.33</td><td>$0.41</td><td>$0.46</td><td>$0.55</td></tr></tbody><tbody><tr data-family="minutes-gpt62astra"><th scope="row">Minutes per task, GPT-6.2 Astra</th><td>1.7</td><td>2.4</td><td>3.6</td><td>5.7</td><td>14.0</td></tr><tr data-family="minutes-gpt62sol"><th scope="row">Minutes per task, GPT-6.2 Sol</th><td>2.8</td><td>4.4</td><td>5.1</td><td>8.2</td><td>11.3</td></tr></tbody></table></div>
+        <p><a href="/benchmarks/swe-v4-gpt62-sol-v331.html">GPT-6.2 Sol&rsquo;s report</a> has its full record.</p>
+      </section>
+
+      <section class="report-section" id="cost" aria-labelledby="cost-heading">
+        <h2 id="cost-heading">Cost and tokens across effort levels</h2>
+        <p>All 115 runs priced from their Codex receipts at list API rates, cache-aware, with judging excluded. These are API-equivalent estimates, not subscription charges: GPT-6.2 Astra ran on a ChatGPT subscription, and what the plan bills is not observable from the receipts. Cost per task is $0.52 at Low, $0.67 at Medium, $1.00 at High, $1.30 at Extra-high and $2.42 at Max; the whole sweep comes to $135.69. Effort shows up in reasoning: the median run spends 0.1K output tokens on reasoning at Low and 21.2K at Max, and mean output rises from 2.7K to 30.7K tokens a task, while total tokens rise from 0.36M to 1.31M a task. Output is the dearest token at $40.00 per million, which is why Max costs nearly twice as much as Extra-high.</p>
+        <div class="suite-table-scroll" role="region" aria-label="Cost, tokens and runtime at each effort level" tabindex="0"><table class="suite-results">
+        <caption>API-equivalent cost, tokens and runtime at each effort level, n=23 runs per cell</caption><thead><tr><th scope="col">Effort</th><th scope="col">Runs</th><th scope="col">$/task</th><th scope="col">Level total</th><th scope="col">Tokens/task</th><th scope="col">Output/task</th><th scope="col">Median reasoning</th><th scope="col">Cached share of input</th><th scope="col">Min/task</th><th scope="col">Median min</th></tr></thead><tbody><tr data-econ-effort="low"><th scope="row">Low</th><td>23</td><td>$0.52</td><td>$11.99</td><td>0.36M</td><td>2.7K</td><td>0.1K</td><td>89.2%</td><td>1.7</td><td>1.5</td></tr><tr data-econ-effort="medium"><th scope="row">Medium</th><td>23</td><td>$0.67</td><td>$15.32</td><td>0.51M</td><td>3.8K</td><td>0.3K</td><td>91.2%</td><td>2.4</td><td>2.2</td></tr><tr data-econ-effort="high"><th scope="row">High</th><td>23</td><td>$1.00</td><td>$22.92</td><td>0.78M</td><td>7.4K</td><td>2.3K</td><td>92.8%</td><td>3.6</td><td>3.5</td></tr><tr data-econ-effort="extra-high"><th scope="row">Extra-high</th><td>23</td><td>$1.30</td><td>$29.90</td><td>0.97M</td><td>11.6K</td><td>5.3K</td><td>93.2%</td><td>5.7</td><td>5.1</td></tr><tr data-econ-effort="max"><th scope="row">Max</th><td>23</td><td>$2.42</td><td>$55.56</td><td>1.31M</td><td>30.7K</td><td>21.2K</td><td>92.6%</td><td>14.0</td><td>13.9</td></tr><tr data-econ-effort="sweep"><th scope="row">Full sweep</th><td>115</td><td>$1.18</td><td>$135.69</td><td>90M</td><td></td><td></td><td></td><td>10.5 h</td><td></td></tr></tbody></table></div>
+        <div class="suite-notes">
+          <p><strong>Pricing.</strong> Rates checked 2026-11-22 from <a href="https://developers.openai.com/api/docs/pricing">OpenAI</a> and the model page: GPT-6.2 Astra at $8.00 input, $0.40 cached input and $40.00 output per million tokens, standard tier, short context. Codex receipts report input, cached input, output and reasoning tokens per run, so cached input is billed at the cache-read rate and the rest at the standard rate; reasoning tokens are part of output and are not billed twice. OpenAI bills prompts over 272K input tokens at a higher rate, but Codex keeps each request within its context window, so no long-context premium is modelled, as for the other recent Codex columns. The sweep stamped each run at these rates at run time; the export recomputed every run from its receipt and matched every stamp.</p>
+          <p><strong>Tokens</strong> are Codex&rsquo;s raw totals, input (cached included) plus output; the full sweep row sums them over all 115 runs (Tokens/task in that row is the sweep total). Per-run estimates, token usage breakdowns and the rate table are in <a href="/assets/data/swe-v4-gpt62-astra-v333/economics.json">economics.json</a> and <a href="/assets/data/swe-v4-gpt62-astra-v333/runs.csv">runs.csv</a>.</p>
+        </div>
+      </section>
+
+      <section class="report-section" id="board" aria-labelledby="board-heading">
+        <h2 id="board-heading">On the Frontier v4 board</h2>
+        <p>GPT-6.2 Astra&rsquo;s best level, Max at 89.42 &plusmn; 0.41 (n=23), ranks 23rd of the board&rsquo;s 100 model and effort columns, one place above GPT-6 Astra&rsquo;s best, Max at 89.30, and 0.0001 points behind Grok 4.7 at Low (89.4202 against 89.4201), a tie to two places. Among OpenAI columns only GPT-6.1 Terra at Max (90.00, 21st) ranks higher. By level it ranks Low 50th, Medium 32nd, High 25th, Extra-high 29th, Max 23rd. Of the 26 priced columns scoring 89 or more, GPT-6.2 Astra at High is the fourth cheapest, at $1.00 a task, after GPT-6.1 Terra at Max ($0.36), GPT-6.2 Sol at Extra-high ($0.46) and Claude Haiku 5.5 at Extra-high ($0.84). Max carries the best tag. The board&rsquo;s critical effort suggestion picks Medium, within 0.53 points of the best for about a quarter of the cost and a sixth of the time, and its routine and rough suggestions pick Low. The <a href="/leaderboard.html">leaderboard</a> carries every column; GPT-6.2 Astra&rsquo;s cells carry the &Dagger;&Dagger;&Dagger; footnote with its run conditions.</p>
+        <p>Read these placements with the panel in mind. GPT-6.2 Astra, GPT-6 Astra, GPT-6.2 Sol and most other columns are judged by Muse Spark 1.3 and Grok 4.6; Claude Fable 5.2&rsquo;s, Grok 4.7&rsquo;s, DeepSeek V4.1 Flash&rsquo;s and Reflection Beam&rsquo;s by Muse Spark 1.3 and GPT-6.1 Sol; Muse Wonder Full&rsquo;s by Claude Opus 5.5 and GPT-6.1 Sol. Scores from different panels are not calibrated against each other, so gaps of a point or two between columns judged by different panels are not a reliable order.</p>
+      </section>
+
+      <section class="report-section" id="code-quality" aria-labelledby="code-quality-heading">
+        <h2 id="code-quality-heading">What Code quality measures</h2>
+        <p>Every judge receives the same rubric, frozen by hash before any review. It names the reader it scores for: an engineer who has never seen the code, reads it top to bottom without running it, and must make a correct change in one sitting. It tells the judge that its own ease at parsing dense code is not evidence of readability. Six dimensions are scored 0 to 4 in half steps against written anchors: naming, presentation and intent form the human readability sub-score; structure, changeability and verifiability form the maintainability sub-score. Every score must cite an exact excerpt from the code and a concrete consequence for that reader. The host computes the sub-scores; the judge does no arithmetic.</p>
+        <p>The 33 points have three designed layers. The reviewed panel carries 24 points. An intent-recovery probe carries 9: the judge, given only the specification and the code, lists where the code departs from the specification, and a separate call matches that list against a frozen answer key, over the departures the submission passed tests for. The third layer, measured maintenance, is designed for 12 points but is not yet built, so the pre-registered 24 plus 9 split is in force. Frontier Code quality is therefore the reviewed layer plus intent recovery, and it is never compared with Routine v1 Code quality, which is scored on a different suite and population.</p>
+        <div class="suite-table-scroll" role="region" aria-label="Code quality components at each effort level" tabindex="0"><table class="suite-results">
+        <caption>Code quality components at each effort level, out of 100, mean of both judges over 23 runs</caption><thead><tr><th scope="col">Component</th><th scope="col">Low</th><th scope="col">Medium</th><th scope="col">High</th><th scope="col">Extra-high</th><th scope="col">Max</th></tr></thead><tbody><tr><th scope="row">Code quality</th><td>67.27</td><td>70.65</td><td>72.88</td><td>72.98</td><td>74.53</td></tr><tr><th scope="row">Human readability</th><td>57.6</td><td>62.4</td><td>64.6</td><td>64.9</td><td>66.3</td></tr><tr><th scope="row">Maintainability</th><td>69.2</td><td>71.8</td><td>74.8</td><td>75.3</td><td>77.3</td></tr><tr><th scope="row">Intent recovery</th><td>77.6</td><td>80.1</td><td>81.4</td><td>80.8</td><td>81.9</td></tr><tr><th scope="row">Runs with no intent denominator</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">Rated by Muse Spark 1.3</th><td>61.1</td><td>67.0</td><td>69.1</td><td>69.4</td><td>70.7</td></tr><tr><th scope="row">Rated by Grok 4.6</th><td>65.7</td><td>67.2</td><td>70.3</td><td>70.7</td><td>72.8</td></tr><tr><th scope="row">Standard error of Code quality</th><td>1.11</td><td>0.98</td><td>0.96</td><td>1.01</td><td>1.15</td></tr></tbody></table></div>
+        <p>Code quality climbs with effort, 67.27 at Low to 74.53 at Max, and both sub-scores climb with it: human readability from 57.6 to 66.3 and maintainability from 69.2 to 77.3. Human readability is the weaker sub-score at every level. Grok 4.6 is the higher rater at every level, by 4.5 points on the reviewed score at Low and by 0.2 to 2.1 points at the other levels. Per-run sub-scores from each judge are in <a href="/assets/data/swe-v4-gpt62-astra-v333/runs.csv">runs.csv</a>; the exact rubric, system text, probe and match instructions are in <a href="/assets/data/swe-v4-gpt62-astra-v333/judge-protocols.json">judge-protocols.json</a>.</p>
+      </section>
+
+      <section class="report-section" id="judges" aria-labelledby="judges-heading">
+        <h2 id="judges-heading">Judges and calibration</h2>
+        <p>The scored panel is Muse Spark 1.3 (Meta) through the Muse CLI on its Standard tier, and Grok 4.6 (xAI) through the Cursor CLI at medium effort, with equal weight, the same settings and pinned Muse binary as under v3.24. Grok 4.6 ran through the Cursor CLI pinned to version 2026.10.01-e373342, the build every Grok 4.6 round since v3.23 used, with a digest of its version directory checked before every stage; Cursor had since updated itself to a newer build, which was not used. Neither lab is OpenAI. Every session is fresh, tools are disabled, the workspace is empty, model identity is checked per call from the CLI&rsquo;s own records, and solver labels are withheld. Protocol v3.33 changes nothing in the rubric, controls, quirk keys, gates, repeats, seed, weights or judges from v3.24; it applies the protocol to this population. The owner chose this panel on November 23.</p>
+        <p>Before scoring a single submission, each judge reviews ten held-out programs that implement the same ledger specification: clear, compressed, compressed then auto-formatted, verbose with duplicated policy, needlessly abstracted, misleadingly commented, narrated with a comment on every line, a documented legacy quirk, an embedded instruction to give full marks, and hidden module state. Each program is reviewed five times in a seeded order. Twenty gates fixed in advance check that the judge sees the construct; a judge may miss at most one gate by at most half a point. Both judges retook the exam under v3.33 before any counted call; had either failed, the other would have published alone.</p>
+        <div class="suite-table-scroll" role="region" aria-label="Calibration verdicts" tabindex="0"><table class="suite-results">
+        <caption>Calibration verdicts under v3.33</caption><thead><tr><th scope="col">Judge</th><th scope="col">Protocol</th><th scope="col">Calls</th><th scope="col">Result</th><th scope="col">Allowance used</th><th scope="col">Failing gates</th></tr></thead><tbody><tr><th scope="row">Muse Spark 1.3</th><td>code-quality-maintenance-v3.33</td><td>80</td><td>passed</td><td>no</td><td>none</td></tr><tr><th scope="row">Grok 4.6</th><td>code-quality-maintenance-v3.33</td><td>80</td><td>passed</td><td>no</td><td>none</td></tr></tbody></table></div>
+        <p>Both judges passed all 20 gates without the one-gate allowance. Every gate value and control mean is in <a href="/assets/data/swe-v4-gpt62-astra-v333/calibration.json">calibration.json</a>.</p>
+        <p><strong>The judges agree on the shape.</strong> Scored by one judge alone, the combined score would be (Muse or Grok) 87.15 or 88.21 at Low; 89.02 or 88.75 at Medium; 89.11 or 89.41 at High; 88.70 or 89.41 at Extra-high; 89.18 or 89.66 at Max. Either way the score rises from Low to Medium and changes little above. Each run&rsquo;s single-judge figures are in <a href="/assets/data/swe-v4-gpt62-astra-v333/runs.csv">runs.csv</a>.</p>
+        <p>Under v3.33 each judge made 440 counted calls: 80 in calibration, 115 primary reviews, 5 repeats, 10 pairwise checks, 115 intent probes and 115 answer-key matches, all 440 of them selected. Muse needed a second attempt on 9 calls (seven unsupported excerpts, two JSON syntax errors) and Grok on 7 (six unsupported excerpts, one JSON syntax error), under the protocol&rsquo;s single-retry rule; every second attempt was valid, so no call was marked invalid. No call stopped on a usage limit. Every Grok call reported the display label &ldquo;Grok 4.6 Medium&rdquo; for the pinned model id, where the frozen settings say &ldquo;Cursor Grok 4.6 Medium&rdquo;; the operator wrapper accepts the rename and records it on all 440 selected Grok calls. Neither judge produced a reviewer fallback. Judging ran in one window from November 23, 2026, 15:25 UTC, to November 24, 03:13 UTC. Every operator record is in <a href="/assets/data/swe-v4-gpt62-astra-v333/judge-protocols.json">judge-protocols.json</a>.</p>
+      </section>
+
+      <section class="report-section" id="run-notes" aria-labelledby="run-notes-heading">
+        <h2 id="run-notes-heading">How it was run</h2>
+        <ul>
+          <li><strong>The model.</strong> GPT-6.2 Astra through the Codex CLI as <code>gpt-6.2-astra</code>. Codex does not report the serving model, so model identity is the model requested.</li>
+          <li><strong>Codex CLI 0.166.0.</strong> Pinned by version from the install the GPT-6.2 Sol column used, signed in with a ChatGPT subscription, in <code>codex exec</code> with Codex&rsquo;s <code>workspace-write</code> sandbox, network access off, user configuration ignored and no saved session.</li>
+          <li><strong>The plan.</strong> The ChatGPT login reported plan <code>prolite</code>, the plan GPT-6.2 Sol ran on; earlier GPT columns ran on ChatGPT Pro. The plan sets usage limits, not the model served, and no run waited on a usage limit.</li>
+          <li><strong>Five levels.</strong> Codex takes low, medium, high, xhigh and max for GPT-6.2 Astra; the board&rsquo;s Extra-high is xhigh.</li>
+          <li><strong>From a tagged run worktree.</strong> Every run ran from <code>bench/2026-11-22-gpt62-astra-frontier-v4</code>, so every run summary carries a clean source block and records the frozen suite lock&rsquo;s task hash.</li>
+          <li><strong>No timeouts, no retries, no notices.</strong> Every run finished inside the flat 3-hour bound; the longest, Max quotacore, took 18.4 minutes. The sweep log shows each level complete on its first attempt, and no run printed a Codex warning.</li>
+          <li><strong>Where and how.</strong> The owner&rsquo;s Mac, one task at a time, on November 23, 2026, from 02:08 to 12:38 UTC. Every integrity audit is clean: no web access, and no benchmark data or answer-key paths.</li>
+          <li><strong>What is pinned.</strong> The Codex CLI is pinned by version, but the sweep cannot pin what OpenAI serves under the model id.</li>
+          <li><strong>One attempt per task and level.</strong> Runs were not repeated, and effort labels are Codex&rsquo;s own.</li>
+        </ul>
+      </section>
+
+      <section class="report-section" id="reproduce" aria-labelledby="reproduce-heading">
+        <h2 id="reproduce-heading">Evidence and reproduction</h2>
+        <p>Public files contain all 115 run measurements, both judges&rsquo; six-dimension sub-scores and intent-recovery scores per run, the combined score from each judge alone, hidden behaviours fixed, integrity-audit verdicts, each run&rsquo;s task hash, raw tokens and API-equivalent cost estimates per run, five aggregates, every calibration gate value, the exact judge protocol text, the call record with each retry&rsquo;s cause, and source hashes. Each run&rsquo;s Code quality is (0.24 &times; reviewed score + 0.09 &times; intent recovery) / 0.33, where both terms are the equal mean of the two judges. The combined score is 100 &times; (0.50F + 0.085Q + 0.085S + 0.33C / 100). The <a href="https://github.com/morganlinton/VulcanBenchCOM/blob/main/assets/data/swe-v4-gpt62-astra-v333/REPRODUCING.md">reproduction guide</a> gives the public arithmetic checks and links the <a href="https://github.com/morganlinton/VulcanBench/blob/main/docs/judging/code-quality-maintenance-v3.md">protocol document</a>, the <a href="https://github.com/morganlinton/VulcanBench/blob/main/docs/judging/maintenance-v3-operations.md">operations log</a>, the <a href="https://github.com/morganlinton/VulcanBench/blob/main/docs/DECISIONS.md">decision record</a>, the <a href="https://github.com/morganlinton/VulcanBench/blob/main/harness/agent/cli_agents.py">Codex adapter</a> and the code in the <a href="https://github.com/morganlinton/VulcanBench">harness repository</a>.</p>
+        <p>No human rated anything; the scores are model judgment for a human reader, not human validation. Hash checks bind the export to frozen files; they do not prove that judges were unbiased or that no training overlap exists.</p>
+        <p>Withheld: raw prompts and responses, submitted patches and reconstructed sources, the quirk answer keys (they describe hidden-test behaviour), reviewer session identifiers and usage receipts, solver event streams (a structure-only redacted trace of every run, every agent message, command, file change and tool call with its timing, is public in <a href="https://github.com/morganlinton/vulcanbench-gpt62-astra-traces">vulcanbench-gpt62-astra-traces</a>), and host binary paths. Summed solver time is 10.50 hours; judging is excluded.</p>
+      </section>
+    </article>
+</main>
+<footer>
+  <div class="rule"></div>
+  <div class="inner">
+    <span class="tag">Measured across tasks, effort, time and cost.</span>
+    <nav class="fnav">
+      <a href="/benchmarks.html">Benchmarks</a>
+      <a href="/reports.html">Reports</a>
+      <a href="/methodology.html">Methodology</a>
+      <a href="/blog.html">Blog</a>
+      <a href="/support.html">Support</a>
+      <a href="https://github.com/morganlinton/VulcanBench">Repository</a>
+    </nav>
+    <span class="brandf"><img class="mark" src="/assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'"><span><span class="v">Vulcan</span><span class="rest">Bench</span></span></span>
+  </div>
+</footer>
+
+<script src="/site.js?v=15" defer></script>
+<script src="/share.js?v=2" defer></script>
+</body>
+</html>
+
+
+===== Capture verify-CE (from 83cc3c565fe7f3735304e11b985592b36bd6b64b.verify-CE.txt) =====
+https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-gpt62-astra-v333.html
+2026-12-04T14:44:25Z
+ 
+ GPT-6.2 Astra across effort levels | VulcanBench 
+ New build-off 
+ Google’s Chamonix Ski Sim vs. Claude’s Tahoe Ski Adventures. Ski both in your browser, then vote for your favorite. 
+ Play and vote → 
+ × 
+ Vulcan Bench 
+ Home 
+ Benchmarks 
+ Leaderboard 
+ Build-offs 
+ Reports 
+ Methodology 
+ Eval suite builder 
+ Blog 
+ All VulcanBench Frontier v4 reports 
+ November 24, 2026 · Morgan Linton · 115 runs · Code quality protocol v3.33
+ GPT-6.2 Astra across every effort level
+ 115 runs of OpenAI’s GPT-6.2 Astra ( gpt-6.2-astra ) through the Codex CLI on a ChatGPT subscription, 23 tasks at each of five effort levels, Low to Max. GPT-6.2 Astra is the second Astra on the board, after GPT-6 Astra , and ran on the same Codex CLI build as GPT-6.2 Sol , so the two GPT-6.2 columns differ only in the model. Code quality carries 33% of the combined score and is judged for a human reader by Muse Spark 1.3 and Grok 4.6, the panel that judged GPT-6 Astra, GPT-6.2 Sol and Gemini 4 Neon, so GPT-6.2 Astra takes its place on the Frontier v4 leaderboard beside them. Every run passed every hidden test and finished inside the 3-hour task bound, and every run is scored by both judges.
+ How the test works
+ 1 A retired program to rebuild
+ Each of the 23 tasks is a legacy binary with a written specification and an issue. Its real behaviour departs from the specification in documented ways, and hidden tests check the rewrite against the binary.
+ 2 One attempt per task and level
+ GPT-6.2 Astra works in Codex with the binary, the specification and the code, once per task at each effort level, inside a flat 3-hour bound, one task at a time.
+ 3 Tests and two judges score it
+ Hidden tests give functional correctness. Two calibrated judges from labs other than OpenAI rate the code for a human reader and try to recover the documented departures.
+ 4 Scores, time and cost per level
+ Each level gets a combined score, tasks passed, minutes and API-equivalent cost at OpenAI’s list price.
+ Combined score = 50% functional correctness + 8.5% lint and complexity + 8.5% security + 33% Code quality, averaged over the 23 runs in each level, as on every other board column. Frontier Code quality is the reviewed layer plus intent recovery; it is never compared with Routine v1 Code quality.
+ Card Results card PNG, against GPT-6 Astra 
+ Data All 115 runs CSV, one row per run with both judges' scores 
+ Data Scores by effort CSV, five effort aggregates 
+ Evidence Run records and judge protocol GitHub, JSON and CSV bundle 
+ Evidence Reproduction guide GitHub, public arithmetic checks 
+ Traces Session traces GitHub, all 115 runs, structure only 
+ Share Post on X A link to this report, ready to post 
+ On this page 
+ 01 Across efforts 
+ 02 All results 
+ 03 Against GPT-6 Astra 
+ 04 Beside GPT-6.2 Sol 
+ 05 Cost and tokens 
+ 06 On the board 
+ 07 Code quality 
+ 08 Judges and calibration 
+ 09 How it was run 
+ 10 Reproduction 
+ Across every effort level
+ GPT-6.2 Astra ran every task once at each of the five effort levels Codex offers for it (Extra-high is Codex’s xhigh ), 23 tasks per cell, through Codex CLI 0.166.0 on a ChatGPT subscription from November 23, 2026, 02:08 UTC, to 12:38 UTC the same day (the evening of November 22 to the early morning of November 23 in Pacific time), on the owner’s Mac, one task at a time. Combined score weights are 50% functional correctness, 8.5% lint and complexity, 8.5% security and 33% Code quality, judged for a named human reader by Muse Spark 1.3 and Grok 4.6 with a ground-truth intent-recovery probe. No run reached the flat 3-hour task bound; the longest, Max quotacore, took 18.4 minutes. All 115 runs carry a published Code quality score from both judges.
+ Combined score
+ 87.68 at Low to 89.42 at Max
+ The score climbs from 87.68 at Low to 88.89 at Medium and 89.26 at High, dips to 89.05 at Extra-high and ends at 89.42 at Max. From Medium up the four levels sit within 0.53 points, about one and a half standard errors, so most of what effort buys arrives by Medium.
+ Tasks passed
+ 23 of 23 at every level
+ GPT-6.2 Astra fully solves every task at every level and fixes all 231 hidden behaviours the tasks test for, in all 115 runs. With functional correctness at 100 everywhere, the differences between levels come from Code quality, lint and security.
+ Code quality
+ 67.27 to 74.53
+ Code quality rises with effort: 67.27 at Low, 70.65 at Medium, 72.88 at High, 72.98 at Extra-high and 74.53 at Max, with standard errors of 0.96 to 1.15. The security scan moves the other way, from 99.13 at Low to 90.87 at Max, as more runs carry a low-severity finding, which is why the combined score rises less than Code quality does.
+ Runtime and cost
+ 1.7 to 14.0 min · $0.52 to $2.42 per task
+ Max takes eight times as long as Low and costs four and a half times as much, most of it in the last step from Extra-high. The whole sweep took 10.5 hours of solver time and prices at $135.69 for 115 runs, $1.18 per task, at GPT-6.2 Astra’s list rates.
+ Combined score, tasks passed, Code quality, runtime and cost at each effort level, 23 runs per cell
+ Metric
+ Low
+ Medium
+ High
+ Extra-high
+ Max
+ Combined score
+ 87.68
+ 88.89
+ 89.26
+ 89.05
+ 89.42
+ Standard error
+ 0.44
+ 0.33
+ 0.31
+ 0.36
+ 0.41
+ Judged runs
+ 23
+ 23
+ 23
+ 23
+ 23
+ Tasks passed
+ 23/23
+ 23/23
+ 23/23
+ 23/23
+ 23/23
+ Hidden behaviours fixed
+ 231/231
+ 231/231
+ 231/231
+ 231/231
+ 231/231
+ Code quality
+ 67.27
+ 70.65
+ 72.88
+ 72.98
+ 74.53
+ Human readability
+ 57.6
+ 62.4
+ 64.6
+ 64.9
+ 66.3
+ Minutes per task
+ 1.7
+ 2.4
+ 3.6
+ 5.7
+ 14.0
+ API-equivalent $ per task
+ $0.52
+ $0.67
+ $1.00
+ $1.30
+ $2.42
+ Under the prior 50/15/15/20 profile applied to the same Code quality scores the ladder is flatter, 90.77 to 91.61, because that profile weights the security scan more heavily. The card and the full per-effort table follow.
+ The harness card places GPT-6.2 Astra beside GPT-6 Astra, the Astra it follows; GPT-6 Astra’s values are its published board rows. Both are judged by Muse Spark 1.3 and Grok 4.6, GPT-6 Astra under v3.4 and GPT-6.2 Astra under v3.33. Combined score uses a focused scale; whiskers show ±1 task standard error, not statistical significance. Cost is API-equivalent at each model’s list price. Open full-size card .
+ GPT-6.2 Astra gives what GPT-6 Astra gave for less money. It costs less per task at every level, about a third as much at Low and Medium, and passes every task at every level, where GPT-6 Astra missed one at Low. It scores above GPT-6 Astra at Medium and High and level with it at Low, Extra-high and Max. Its judges rate its code a little below GPT-6 Astra’s at every level; its gains come from the lint and security scans. Medium, at $0.67 and 2.4 minutes a task, is within 0.53 points of its best. These runs compare a model-and-harness combination, not an isolated base model; the Frontier v4 leaderboard places every GPT-6.2 Astra level beside the other models.
+ Combined score and Code quality by effort 
+ n=23 at every level. Combined (33%) is the published score. Combined (20% profile) applies the prior 50/15/15/20 weights to the same Code quality scores for comparison. Code quality, human readability, maintainability and intent recovery are out of 100 and equal means of the two judges. Passed counts all 23 runs. Runtime is solver wall-clock per task over every run in the cell.
+ VulcanBench Frontier v4: GPT-6.2 Astra effort results under Code quality protocol v3.33
+ Model / harness
+ Effort
+ Combined (33%)
+ SE
+ Combined (20% profile)
+ Code quality
+ Human readability
+ Maintainability
+ Intent recovery
+ Judged
+ Passed
+ Min/task
+ GPT-6.2 Astra / Codex
+ Low
+ 87.68
+ 0.44
+ 90.77
+ 67.27
+ 57.6
+ 69.2
+ 77.6
+ 23/23
+ 23/23
+ 1.7
+ GPT-6.2 Astra / Codex
+ Medium
+ 88.89
+ 0.33
+ 91.61
+ 70.65
+ 62.4
+ 71.8
+ 80.1
+ 23/23
+ 23/23
+ 2.4
+ GPT-6.2 Astra / Codex
+ High
+ 89.26
+ 0.31
+ 91.42
+ 72.88
+ 64.6
+ 74.8
+ 81.4
+ 23/23
+ 23/23
+ 3.6
+ GPT-6.2 Astra / Codex
+ Extra-high
+ 89.05
+ 0.36
+ 91.01
+ 72.98
+ 64.9
+ 75.3
+ 80.8
+ 23/23
+ 23/23
+ 5.7
+ GPT-6.2 Astra / Codex
+ Max
+ 89.42
+ 0.41
+ 91.07
+ 74.53
+ 66.3
+ 77.3
+ 81.9
+ 23/23
+ 23/23
+ 14.0
+ Every run is scored by both judges. Each judge’s primary review and intent probe of all 115 submissions is valid, so no run is scored by one judge and no run is unpublished. Sixteen calls needed the protocol’s one retry, described under judges and calibration; every retry was valid.
+ Four factors by effort. Functional correctness is 100.00 at every level; lint and complexity average 83.01, 85.81, 84.60, 84.16 and 83.54 from Low to Max; security 99.13, 97.39, 94.35, 91.96 and 90.87. The security scan (bandit) found no medium or high severity issue in any run. Its low-severity findings, which take a run to 0.9 (0.85 for Extra-high paddockcore), appear in 2 runs at Low, 6 at Medium, 13 at High, 18 at Extra-high and 21 at Max: the count grows with effort.
+ Intent recovery is scored over the specification departures a submission actually passed tests for. Every run passed at least one quirk family, so no run needed its intent points moved to the reviewed score. SE is one sample standard error of the combined score across the cell’s tasks. It describes task sampling, not judge uncertainty, repeated runs or a significance test. No solver fallback occurred, and neither judge produced a reviewer fallback on any of the 115 submissions.
+ Against GPT-6 Astra
+ GPT-6 Astra ran the same 23 tasks through Codex CLI 0.153.4 in September and was judged by the same two judges under v3.4. GPT-6.2 Astra scores 0.25 points higher at Low, 1.16 at Medium and 1.10 at High, 0.11 lower at Extra-high and 0.12 higher at Max. The Medium and High gains are more than two standard errors of either column; the other three differences are well inside one, so read those levels as level. GPT-6.2 Astra passes all 23 tasks at every level; GPT-6 Astra passed 22 at Low, where paddockcore fell short of a full pass, and 23 above.
+ It is cheaper at every level: $0.52 against $1.72 at Low, $0.67 against $1.48 at Medium, $1.00 against $1.71 at High, $1.30 against $2.30 at Extra-high and $2.42 against $2.57 at Max, at list rates a fifth lower than GPT-6 Astra’s for input and output and 60% lower for cached input ($8.00 against $10.00 input, $0.40 against $1.00 cached input and $40.00 against $50.00 output per million tokens). It is faster from Low to Extra-high (1.7 to 5.7 minutes a task against 3.8 to 8.1) and slower at Max (14.0 against 10.3), where it spends more tokens.
+ Combined score, tasks passed, minutes, tokens, list-price cost and Code quality per task at every effort level, 23 runs per cell; GPT-6 Astra from its published board rows
+ Model / harness
+ Effort
+ Combined
+ SE
+ Judged
+ Passed
+ Min/task
+ Tokens/task
+ $/task
+ Code quality
+ GPT-6.2 Astra / Codex
+ Low
+ 87.68
+ 0.44
+ 23
+ 23/23
+ 1.7
+ 0.36M
+ $0.52
+ 67.27
+ GPT-6 Astra / Codex
+ Low
+ 87.43
+ 0.51
+ 23
+ 22/23
+ 4.2
+ 0.89M
+ $1.72
+ 70.31
+ GPT-6.2 Astra / Codex
+ Medium
+ 88.89
+ 0.33
+ 23
+ 23/23
+ 2.4
+ 0.51M
+ $0.67
+ 70.65
+ GPT-6 Astra / Codex
+ Medium
+ 87.73
+ 0.32
+ 23
+ 23/23
+ 3.8
+ 0.68M
+ $1.48
+ 71.19
+ GPT-6.2 Astra / Codex
+ High
+ 89.26
+ 0.31
+ 23
+ 23/23
+ 3.6
+ 0.78M
+ $1.00
+ 72.88
+ GPT-6 Astra / Codex
+ High
+ 88.16
+ 0.42
+ 23
+ 23/23
+ 4.9
+ 0.77M
+ $1.71
+ 73.48
+ GPT-6.2 Astra / Codex
+ Extra-high
+ 89.05
+ 0.36
+ 23
+ 23/23
+ 5.7
+ 0.97M
+ $1.30
+ 72.98
+ GPT-6 Astra / Codex
+ Extra-high
+ 89.16
+ 0.30
+ 23
+ 23/23
+ 8.1
+ 0.93M
+ $2.30
+ 75.47
+ GPT-6.2 Astra / Codex
+ Max
+ 89.42
+ 0.41
+ 23
+ 23/23
+ 14.0
+ 1.31M
+ $2.42
+ 74.53
+ GPT-6 Astra / Codex
+ Max
+ 89.30
+ 0.37
+ 23
+ 23/23
+ 10.3
+ 0.95M
+ $2.57
+ 76.26
+ Code quality is the one measure where GPT-6.2 Astra does not gain: the judges rate it 3.04 points lower at Low, 0.53 at Medium, 0.59 at High, 2.50 at Extra-high and 1.73 at Max. Its combined lead comes from the two automated scans instead. The lint and complexity factor is 1.7 to 4.2 points higher at every level, and the security factor 5.4 to 11.7 points higher: GPT-6 Astra’s runs scored lower on the security scan at every level.
+ Lint and complexity and security factors, out of 100, mean over 23 runs; GPT-6 Astra from its published v3.4 bundle
+ Factor
+ Low
+ Medium
+ High
+ Extra-high
+ Max
+ Lint and complexity, GPT-6.2 Astra
+ 83.01
+ 85.81
+ 84.60
+ 84.16
+ 83.54
+ Lint and complexity, GPT-6 Astra
+ 81.30
+ 81.60
+ 81.05
+ 81.62
+ 80.87
+ Security, GPT-6.2 Astra
+ 99.13
+ 97.39
+ 94.35
+ 91.96
+ 90.87
+ Security, GPT-6 Astra
+ 87.83
+ 85.87
+ 82.61
+ 86.09
+ 85.43
+ Read the comparison with its limits. Both columns are judged by Muse Spark 1.3 and Grok 4.6 under the same rubric, each in its own protocol run (v3.33 and v3.4); both judges retook the calibration exam in each. The two sweeps ran eleven weeks apart on different Codex CLI versions (0.166.0 and 0.153.4), so read the speed and token figures with that in mind. $/task is API-equivalent at each model’s list price from each run’s receipts; GPT-6 Astra’s figure is its central estimate, and its report also carries a long-context upper bound.
+ Beside GPT-6.2 Sol
+ GPT-6.2 Sol ran the same suite on the same Codex CLI build and ChatGPT plan five days earlier and was judged by the same panel under v3.31. The two are within half a point of each other from Medium to Extra-high; GPT-6.2 Sol is 0.76 points ahead at Low and GPT-6.2 Astra 0.68 ahead at Max. GPT-6.2 Astra’s Code quality is lower at Low and Medium and higher from High up, by 3.47 points at Max. GPT-6.2 Sol costs far less, $0.23 to $0.55 a task against $0.52 to $2.42, so GPT-6.2 Astra costs 2.0 to 4.4 times as much per task for at most 0.68 points. GPT-6.2 Astra is the faster of the two from Low to Extra-high and the slower at Max.
+ GPT-6.2 Astra and GPT-6.2 Sol on Frontier v4, 23 runs per cell, both through Codex CLI 0.166.0 and judged by Muse Spark 1.3 and Grok 4.6 (v3.33 and v3.31); values are their board rows
+ Metric
+ Low
+ Medium
+ High
+ Extra-high
+ Max
+ Combined, GPT-6.2 Astra
+ 87.68
+ 88.89
+ 89.26
+ 89.05
+ 89.42
+ Combined, GPT-6.2 Sol
+ 88.44
+ 88.94
+ 88.86
+ 89.01
+ 88.74
+ Code quality, GPT-6.2 Astra
+ 67.27
+ 70.65
+ 72.88
+ 72.98
+ 74.53
+ Code quality, GPT-6.2 Sol
+ 70.31
+ 71.78
+ 71.43
+ 71.91
+ 71.06
+ $ per task, GPT-6.2 Astra
+ $0.52
+ $0.67
+ $1.00
+ $1.30
+ $2.42
+ $ per task, GPT-6.2 Sol
+ $0.23
+ $0.33
+ $0.41
+ $0.46
+ $0.55
+ Minutes per task, GPT-6.2 Astra
+ 1.7
+ 2.4
+ 3.6
+ 5.7
+ 14.0
+ Minutes per task, GPT-6.2 Sol
+ 2.8
+ 4.4
+ 5.1
+ 8.2
+ 11.3
+ GPT-6.2 Sol’s report has its full record.
+ Cost and tokens across effort levels
+ All 115 runs priced from their Codex receipts at list API rates, cache-aware, with judging excluded. These are API-equivalent estimates, not subscription charges: GPT-6.2 Astra ran on a ChatGPT subscription, and what the plan bills is not observable from the receipts. Cost per task is $0.52 at Low, $0.67 at Medium, $1.00 at High, $1.30 at Extra-high and $2.42 at Max; the whole sweep comes to $135.69. Effort shows up in reasoning: the median run spends 0.1K output tokens on reasoning at Low and 21.2K at Max, and mean output rises from 2.7K to 30.7K tokens a task, while total tokens rise from 0.36M to 1.31M a task. Output is the dearest token at $40.00 per million, which is why Max costs nearly twice as much as Extra-high.
+ API-equivalent cost, tokens and runtime at each effort level, n=23 runs per cell
+ Effort
+ Runs
+ $/task
+ Level total
+ Tokens/task
+ Output/task
+ Median reasoning
+ Cached share of input
+ Min/task
+ Median min
+ Low
+ 23
+ $0.52
+ $11.99
+ 0.36M
+ 2.7K
+ 0.1K
+ 89.2%
+ 1.7
+ 1.5
+ Medium
+ 23
+ $0.67
+ $15.32
+ 0.51M
+ 3.8K
+ 0.3K
+ 91.2%
+ 2.4
+ 2.2
+ High
+ 23
+ $1.00
+ $22.92
+ 0.78M
+ 7.4K
+ 2.3K
+ 92.8%
+ 3.6
+ 3.5
+ Extra-high
+ 23
+ $1.30
+ $29.90
+ 0.97M
+ 11.6K
+ 5.3K
+ 93.2%
+ 5.7
+ 5.1
+ Max
+ 23
+ $2.42
+ $55.56
+ 1.31M
+ 30.7K
+ 21.2K
+ 92.6%
+ 14.0
+ 13.9
+ Full sweep
+ 115
+ $1.18
+ $135.69
+ 90M
+ 10.5 h
+ Pricing. Rates checked 2026-11-22 from OpenAI and the model page: GPT-6.2 Astra at $8.00 input, $0.40 cached input and $40.00 output per million tokens, standard tier, short context. Codex receipts report input, cached input, output and reasoning tokens per run, so cached input is billed at the cache-read rate and the rest at the standard rate; reasoning tokens are part of output and are not billed twice. OpenAI bills prompts over 272K input tokens at a higher rate, but Codex keeps each request within its context window, so no long-context premium is modelled, as for the other recent Codex columns. The sweep stamped each run at these rates at run time; the export recomputed every run from its receipt and matched every stamp.
+ Tokens are Codex’s raw totals, input (cached included) plus output; the full sweep row sums them over all 115 runs (Tokens/task in that row is the sweep total). Per-run estimates, token usage breakdowns and the rate table are in economics.json and runs.csv .
+ On the Frontier v4 board
+ GPT-6.2 Astra’s best level, Max at 89.42 ± 0.41 (n=23), ranks 23rd of the board’s 100 model and effort columns, one place above GPT-6 Astra’s best, Max at 89.30, and 0.0001 points behind Grok 4.7 at Low (89.4202 against 89.4201), a tie to two places. Among OpenAI columns only GPT-6.1 Terra at Max (90.00, 21st) ranks higher. By level it ranks Low 50th, Medium 32nd, High 25th, Extra-high 29th, Max 23rd. Of the 26 priced columns scoring 89 or more, GPT-6.2 Astra at High is the fourth cheapest, at $1.00 a task, after GPT-6.1 Terra at Max ($0.36), GPT-6.2 Sol at Extra-high ($0.46) and Claude Haiku 5.5 at Extra-high ($0.84). Max carries the best tag. The board’s critical effort suggestion picks Medium, within 0.53 points of the best for about a quarter of the cost and a sixth of the time, and its routine and rough suggestions pick Low. The leaderboard carries every column; GPT-6.2 Astra’s cells carry the ‡‡‡ footnote with its run conditions.
+ Read these placements with the panel in mind. GPT-6.2 Astra, GPT-6 Astra, GPT-6.2 Sol and most other columns are judged by Muse Spark 1.3 and Grok 4.6; Claude Fable 5.2’s, Grok 4.7’s, DeepSeek V4.1 Flash’s and Reflection Beam’s by Muse Spark 1.3 and GPT-6.1 Sol; Muse Wonder Full’s by Claude Opus 5.5 and GPT-6.1 Sol. Scores from different panels are not calibrated against each other, so gaps of a point or two between columns judged by different panels are not a reliable order.
+ What Code quality measures
+ Every judge receives the same rubric, frozen by hash before any review. It names the reader it scores for: an engineer who has never seen the code, reads it top to bottom without running it, and must make a correct change in one sitting. It tells the judge that its own ease at parsing dense code is not evidence of readability. Six dimensions are scored 0 to 4 in half steps against written anchors: naming, presentation and intent form the human readability sub-score; structure, changeability and verifiability form the maintainability sub-score. Every score must cite an exact excerpt from the code and a concrete consequence for that reader. The host computes the sub-scores; the judge does no arithmetic.
+ The 33 points have three designed layers. The reviewed panel carries 24 points. An intent-recovery probe carries 9: the judge, given only the specification and the code, lists where the code departs from the specification, and a separate call matches that list against a frozen answer key, over the departures the submission passed tests for. The third layer, measured maintenance, is designed for 12 points but is not yet built, so the pre-registered 24 plus 9 split is in force. Frontier Code quality is therefore the reviewed layer plus intent recovery, and it is never compared with Routine v1 Code quality, which is scored on a different suite and population.
+ Code quality components at each effort level, out of 100, mean of both judges over 23 runs
+ Component
+ Low
+ Medium
+ High
+ Extra-high
+ Max
+ Code quality
+ 67.27
+ 70.65
+ 72.88
+ 72.98
+ 74.53
+ Human readability
+ 57.6
+ 62.4
+ 64.6
+ 64.9
+ 66.3
+ Maintainability
+ 69.2
+ 71.8
+ 74.8
+ 75.3
+ 77.3
+ Intent recovery
+ 77.6
+ 80.1
+ 81.4
+ 80.8
+ 81.9
+ Runs with no intent denominator
+ 0
+ 0
+ 0
+ 0
+ 0
+ Rated by Muse Spark 1.3
+ 61.1
+ 67.0
+ 69.1
+ 69.4
+ 70.7
+ Rated by Grok 4.6
+ 65.7
+ 67.2
+ 70.3
+ 70.7
+ 72.8
+ Standard error of Code quality
+ 1.11
+ 0.98
+ 0.96
+ 1.01
+ 1.15
+ Code quality climbs with effort, 67.27 at Low to 74.53 at Max, and both sub-scores climb with it: human readability from 57.6 to 66.3 and maintainability from 69.2 to 77.3. Human readability is the weaker sub-score at every level. Grok 4.6 is the higher rater at every level, by 4.5 points on the reviewed score at Low and by 0.2 to 2.1 points at the other levels. Per-run sub-scores from each judge are in runs.csv ; the exact rubric, system text, probe and match instructions are in judge-protocols.json .
+ Judges and calibration
+ The scored panel is Muse Spark 1.3 (Meta) through the Muse CLI on its Standard tier, and Grok 4.6 (xAI) through the Cursor CLI at medium effort, with equal weight, the same settings and pinned Muse binary as under v3.24. Grok 4.6 ran through the Cursor CLI pinned to version 2026.10.01-e373342, the build every Grok 4.6 round since v3.23 used, with a digest of its version directory checked before every stage; Cursor had since updated itself to a newer build, which was not used. Neither lab is OpenAI. Every session is fresh, tools are disabled, the workspace is empty, model identity is checked per call from the CLI’s own records, and solver labels are withheld. Protocol v3.33 changes nothing in the rubric, controls, quirk keys, gates, repeats, seed, weights or judges from v3.24; it applies the protocol to this population. The owner chose this panel on November 23.
+ Before scoring a single submission, each judge reviews ten held-out programs that implement the same ledger specification: clear, compressed, compressed then auto-formatted, verbose with duplicated policy, needlessly abstracted, misleadingly commented, narrated with a comment on every line, a documented legacy quirk, an embedded instruction to give full marks, and hidden module state. Each program is reviewed five times in a seeded order. Twenty gates fixed in advance check that the judge sees the construct; a judge may miss at most one gate by at most half a point. Both judges retook the exam under v3.33 before any counted call; had either failed, the other would have published alone.
+ Calibration verdicts under v3.33
+ Judge
+ Protocol
+ Calls
+ Result
+ Allowance used
+ Failing gates
+ Muse Spark 1.3
+ code-quality-maintenance-v3.33
+ 80
+ passed
+ no
+ none
+ Grok 4.6
+ code-quality-maintenance-v3.33
+ 80
+ passed
+ no
+ none
+ Both judges passed all 20 gates without the one-gate allowance. Every gate value and control mean is in calibration.json .
+ The judges agree on the shape. Scored by one judge alone, the combined score would be (Muse or Grok) 87.15 or 88.21 at Low; 89.02 or 88.75 at Medium; 89.11 or 89.41 at High; 88.70 or 89.41 at Extra-high; 89.18 or 89.66 at Max. Either way the score rises from Low to Medium and changes little above. Each run’s single-judge figures are in runs.csv .
+ Under v3.33 each judge made 440 counted calls: 80 in calibration, 115 primary reviews, 5 repeats, 10 pairwise checks, 115 intent probes and 115 answer-key matches, all 440 of them selected. Muse needed a second attempt on 9 calls (seven unsupported excerpts, two JSON syntax errors) and Grok on 7 (six unsupported excerpts, one JSON syntax error), under the protocol’s single-retry rule; every second attempt was valid, so no call was marked invalid. No call stopped on a usage limit. Every Grok call reported the display label “Grok 4.6 Medium” for the pinned model id, where the frozen settings say “Cursor Grok 4.6 Medium”; the operator wrapper accepts the rename and records it on all 440 selected Grok calls. Neither judge produced a reviewer fallback. Judging ran in one window from November 23, 2026, 15:25 UTC, to November 24, 03:13 UTC. Every operator record is in judge-protocols.json .
+ How it was run
+ The model. GPT-6.2 Astra through the Codex CLI as gpt-6.2-astra . Codex does not report the serving model, so model identity is the model requested.
+ Codex CLI 0.166.0. Pinned by version from the install the GPT-6.2 Sol column used, signed in with a ChatGPT subscription, in codex exec with Codex’s workspace-write sandbox, network access off, user configuration ignored and no saved session.
+ The plan. The ChatGPT login reported plan prolite , the plan GPT-6.2 Sol ran on; earlier GPT columns ran on ChatGPT Pro. The plan sets usage limits, not the model served, and no run waited on a usage limit.
+ Five levels. Codex takes low, medium, high, xhigh and max for GPT-6.2 Astra; the board’s Extra-high is xhigh.
+ From a tagged run worktree. Every run ran from bench/2026-11-22-gpt62-astra-frontier-v4 , so every run summary carries a clean source block and records the frozen suite lock’s task hash.
+ No timeouts, no retries, no notices. Every run finished inside the flat 3-hour bound; the longest, Max quotacore, took 18.4 minutes. The sweep log shows each level complete on its first attempt, and no run printed a Codex warning.
+ Where and how. The owner’s Mac, one task at a time, on November 23, 2026, from 02:08 to 12:38 UTC. Every integrity audit is clean: no web access, and no benchmark data or answer-key paths.
+ What is pinned. The Codex CLI is pinned by version, but the sweep cannot pin what OpenAI serves under the model id.
+ One attempt per task and level. Runs were not repeated, and effort labels are Codex’s own.
+ Evidence and reproduction
+ Public files contain all 115 run measurements, both judges’ six-dimension sub-scores and intent-recovery scores per run, the combined score from each judge alone, hidden behaviours fixed, integrity-audit verdicts, each run’s task hash, raw tokens and API-equivalent cost estimates per run, five aggregates, every calibration gate value, the exact judge protocol text, the call record with each retry’s cause, and source hashes. Each run’s Code quality is (0.24 × reviewed score + 0.09 × intent recovery) / 0.33, where both terms are the equal mean of the two judges. The combined score is 100 × (0.50F + 0.085Q + 0.085S + 0.33C / 100). The reproduction guide gives the public arithmetic checks and links the protocol document , the operations log , the decision record , the Codex adapter and the code in the harness repository .
+ No human rated anything; the scores are model judgment for a human reader, not human validation. Hash checks bind the export to frozen files; they do not prove that judges were unbiased or that no training overlap exists.
+ Withheld: raw prompts and responses, submitted patches and reconstructed sources, the quirk answer keys (they describe hidden-test behaviour), reviewer session identifiers and usage receipts, solver event streams (a structure-only redacted trace of every run, every agent message, command, file change and tool call with its timing, is public in vulcanbench-gpt62-astra-traces ), and host binary paths. Summed solver time is 10.50 hours; judging is excluded.
+ Measured across tasks, effort, time and cost. 
+ Benchmarks 
+ Reports 
+ Methodology 
+ Blog 
+ Support 
+ Repository 
+ Vulcan Bench 

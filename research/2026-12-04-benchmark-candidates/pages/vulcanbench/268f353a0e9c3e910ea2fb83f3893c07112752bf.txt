@@ -1,0 +1,103 @@
+https://vulcanbench.com/benchmarks/14-grok-46-effort.html
+2026-12-04T13:45:00Z
+rendered: false (live bytes fetched in the built-in browser and verified SHA-256 identical to github.com/morganlinton/VulcanBenchCOM@5a64399 benchmarks/14-grok-46-effort.html; text extracted from that HTML, scripts and styles removed, JSON-LD kept)
+Grok 4.6 reasoning-effort benchmark | Report 14 | VulcanBench
+[JSON-LD]
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Grok 4.6 reasoning-effort benchmark | Report 14",
+ "description": "Grok 4.6 peaks mid-knob on VulcanBench v3: 87.0% pass@1 at medium effort, 73.9% at its shipped default. Failures shift from wrong answers to unfinished runs.",
+ "url": "https://vulcanbench.com/benchmarks/14-grok-46-effort.html",
+ "mainEntityOfPage": "https://vulcanbench.com/benchmarks/14-grok-46-effort.html",
+ "image": "https://vulcanbench.com/assets/cards/report14-grok-46.png",
+ "datePublished": "2026-08-13",
+ "dateModified": "2026-08-13",
+ "author": {
+ "@type": "Organization",
+ "name": "VulcanBench",
+ "url": "https://vulcanbench.com/"
+ },
+ "publisher": {
+ "@type": "Organization",
+ "name": "VulcanBench",
+ "logo": {
+ "@type": "ImageObject",
+ "url": "https://vulcanbench.com/assets/logo.png"
+ }
+ }
+}
+ New build-off
+ Google’s Chamonix Ski Sim vs. Claude’s Tahoe Ski Adventures. Ski both in your browser, then vote for your favorite.
+ Play and vote →
+ ×
+ VulcanBench
+ Home
+ Benchmarks
+ Leaderboard
+ Build-offs
+ Reports
+ Methodology
+ Eval suite builder
+ Blog
+Technical Report No. 14
+Grok 4.6 across the effort knob
+xAI’s newest model debuts on the full v3 suite: twenty-three real merged post-cutoff PRs across five languages, at low, medium, high, and xhigh effort, one attempt per task.
+2026-08-12 · 23 tasks · 92 runs · 4 effort levels · v3 suite · $52.70
+ Abstract.
+The best setting is one flag away from the worst: 87.0% pass@1 at medium, 73.9% at high, and high is what an unset request runs at.
+ The curve is non-monotone (82.6 → 87.0 → 73.9 → 78.3): the new xhigh level, introduced with 4.6, recovers less than half the drop from the medium peak.
+ As effort rises, failures change kind: at low all four are finished-but-wrong; at high and xhigh, four at each level are runs cut off by a budget, the conversion Report No. 12 documented for Qwen3.8-Max.
+ On this suite Grok 4.6 does not clear its predecessor: Report No. 07 measured Grok 4.5 at 91.3% under the same single-attempt protocol.
+ Card. Shades darken low → xhigh. Accuracy peaks at medium; unfinished runs appear only above low. Both panels are zero-based.
+Results
+Accuracy peaks mid-knob. The shipped default is the worst measured setting.
+Accuracy peaks mid-knob. The shipped default is the worst measured setting
+ | Effort | pass@1 | Solved | Wrong | Unfinished | Cost | Tokens/task | Time/task | $/solved
+ | low | 82.6% | 19/23 | 4 | 0 | $4.15 | 79 K | 4.8 min | $0.22
+ | medium | 87.0% | 20/23 | 1 | 2 | $15.76 | 322 K | 14.2 min | $0.79
+ | high (default) | 73.9% | 17/23 | 2 | 4 | $12.56 | 258 K | 16.3 min | $0.74
+ | xhigh | 78.3% | 18/23 | 1 | 4 | $20.24 | 418 K | 15.8 min | $1.12
+One attempt per task per configuration, network-isolated Docker sandboxes, deterministic hidden-test grading. Wrong = a finished run that failed the hidden tests; unfinished = cut off at a step or wall-clock budget (one low run hit a budget and its partial diff still passed; it counts as solved). Grok 4.6 priced at $2/$6 per million input/output tokens, <200K-input tier. xAI’s documented effort enum is low/medium/high/xhigh; high is the default when the field is unset, and reasoning cannot be disabled.
+1.
+The shipped default is the worst measured setting. An unset request runs at high: 73.9%, thirteen points under medium, at 3.3× the token volume of low and 16.3 minutes per task. One request flag, reasoning_effort: "medium", moves an integration from the worst column to the best.
+2.
+The knob is non-monotone, and the new top level does not fix it. Accuracy rises from low to medium, falls eleven points at high, and recovers only four at xhigh. Reasoning volume rises the whole way, median tokens per run climb 31K → 111K → 166K → 249K, so the extra deliberation past medium buys negative returns.
+3.
+Effort converts wrong answers into unfinished runs. Wrong answers fall 4 → 1 → 2 → 1 while budget-cut runs climb 0 → 2 → 4 → 4. The pattern matches Report No. 12’s Qwen3.8-Max result in miniature: past its sweet spot the model does not get sloppier, it stops finishing.
+4.
+The regression sits in solvable work. Sixteen tasks are solved at every setting, and the two never solved, pennylane-trotter-fragmented and sqlglot-canonicalize-internal-names, are the same pair every model in Reports No. 12 and 13 also fails. Of the five tasks that move, three are solved at low or medium and lost at high and xhigh.
+5.
+It does not clear Grok 4.5, and the margin of this report is wide. Report No. 07 measured 4.5 at 91.3% (21/23) at medium and high under the same single-attempt protocol; 4.6’s best column is 87.0%. Single-attempt standard errors are ±7 to 9 points and the medium-vs-high gap is roughly 1.1× the pair’s combined uncertainty: suggestive, not settled. A three-attempt top-up of medium and high is queued.
+Breakdown
+The five tasks that moved; the other eighteen scored identically at every setting.
+The five tasks that moved; the other eighteen scored identically at every setting
+ | Task | low | medium | high | xhigh
+ | semver-truncate | 0/1 | 1/1 | 1/1 | 1/1
+ | aiohttp-upgrade-deferred | 0/1 | 1/1 | 0/1 | 0/1
+ | flask-teardown-robust | 1/1 | 1/1 | 0/1 | 0/1
+ | networkx-leiden-communities | 1/1 | 1/1 | 0/1 | 0/1
+ | sqlglot-qualify-lateral-star | 1/1 | 0/1 | 0/1 | 1/1
+Cells are solved/attempted. Sixteen tasks were solved at all four settings; never solved at any: pennylane-trotter-fragmented and sqlglot-canonicalize-internal-names. With one attempt per cell, individual flips can be run-to-run variance; the aggregate shape, not any single cell, is the result.
+Method & notes
+VulcanBench v3: 23 tasks from real merged post-cutoff PRs (Python 9, TypeScript 4, Rust 4, Go 3, JavaScript 3), network-isolated
+ Docker sandboxes, deterministic hidden-test grading, one attempt per task per configuration, and the suite’s fixed step, time,
+ and cost budgets, unchanged since Report No. 07. Model judges were disabled for scoring. Runs executed 2026-08-12 against
+ xAI’s production API. Caveats: single-attempt columns carry ±7 to 9-point standard errors, wider than the three-attempt columns of Reports No. 12 and 13, so per-task flips can be variance rather than stable
+ behavior; the comparison to Grok 4.5 spans reports run six weeks apart; and requests above 200K input tokens bill at double rate,
+ which per-run receipts do not expose, so costs are lower bounds on the largest repositories. Runtime includes provider latency.
+ A companion study, Report No. 15, runs the same model at the same four effort
+ levels through Cursor’s harness and finds the high-effort collapse measured here disappears inside it. Report No. 16 adds xAI’s own Grok Build CLI, where the same knob rises monotonically to 92.8%.
+ Read the full report (PDF)
+ Share on X
+ Download model card
+ View the repository
+← All benchmarks
+ Measured on the anvil, graded by hidden tests.
+ Benchmarks
+ Reports
+ Methodology
+ Blog
+ Support
+ Repository
+ VulcanBench

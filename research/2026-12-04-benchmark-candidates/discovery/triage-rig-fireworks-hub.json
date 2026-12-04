@@ -1,0 +1,713 @@
+{
+ "angle": "rig-fireworks-hub",
+ "rows": [
+  {
+   "slug": "swe-marathon",
+   "owner_url": "https://www.swe-marathon.org/#leaderboard",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "gpt-6.1-sol",
+    "gemini-4-neon",
+    "gemini-4-carbon",
+    "claude-fable-5-2",
+    "claude-opus-5-5"
+   ],
+   "cohort_partial": [
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gpt-6.1-sol-medium",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low"
+   ],
+   "last_update": "no date on owner board (v1.2 CURRENT); Fireworks import last_updated 2026-12-03",
+   "runner": "owner (Abundant): \"All evals were conducted by Abundant.\"; harness per row (Codex, Claude Code, Antigravity CLI)",
+   "sdlc_fit": "yes (ultra-long-horizon software projects: rewrites, product clones, ML engineering)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://www.swe-marathon.org/#leaderboard",
+    "note": "Owner board now publishes v1.2 with effort and harness on every row (Standard pass saw only \"coming soon\"). Exact: GPT-6.2 Astra max, Fable 5.2 max, Opus 5.5 max, GPT-6.2 Sol max, Gemini 4 Neon xhigh, GPT-6.1 Sol max, Gemini 4 Carbon high = 7. Haiku 5.5 is max (cohort top is xhigh) so partial. v1.2 is a new version vs ledger row.",
+    "quote": "GPT-6.2 Astra [max] [Codex] 80.8% ... (max) indicates reasoning effort. All evals were conducted by Abundant."
+   }
+  },
+  {
+   "slug": "frontierswe",
+   "owner_url": "https://www.frontierswe.com/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-fable-5-2",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "claude-opus-5-5",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low"
+   ],
+   "last_update": "2026-11-18 (Fireworks import of owner mean@5 board)",
+   "runner": "owner (Proximal); Fireworks reproduces without rerunning",
+   "sdlc_fit": "yes (expert-level software projects)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.frontierswe.com/",
+    "note": "Fireworks mirror (26 rows) has no effort field; cohort versions Fable 5.2, Opus 5.5, Haiku 5.5 only. Even with Epoch's documented fixed maximum effort, at most 2 exact (Fable 5.2, Opus 5.5). Known ledger row; no change in disposition. Fewer than 5 exact.",
+    "quote": "The Specialized Intelligence Index reproduces Proximal's own published mean@5 leaderboard without rerunning it."
+   }
+  },
+  {
+   "slug": "factory-legacy-bench",
+   "owner_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/legacy-bench",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gpt-6.1-sol"
+   ],
+   "cohort_partial": [
+    "gpt-6.1-sol-medium",
+    "claude-opus-5-5"
+   ],
+   "last_update": "2026-12-02 (Fireworks data file; HTML page may show an earlier date)",
+   "runner": "Fireworks (independent; task set held privately with Fireworks)",
+   "sdlc_fit": "yes (legacy-code bug fixes, features, migrations; hidden tests)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/legacy-bench",
+    "note": "Per-row effort in the data file. Exact: GPT-6.1 Sol max = 1; Opus 5.5 at medium is partial. No owner board (Factory site has no leaderboard). 1 exact (<5). Fewer than 5 exact.",
+    "quote": "Claude Opus 5.5 | 62 | effort=medium ... GPT-6.1 Sol | 55 | effort=max"
+   }
+  },
+  {
+   "slug": "sudo-l7",
+   "owner_url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "gpt-6.1-sol",
+    "gemini-4-neon-high",
+    "gemini-4-carbon",
+    "claude-fable-5-2",
+    "claude-opus-5-5"
+   ],
+   "cohort_partial": [
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gpt-6.1-sol-medium",
+    "gemini-4-neon",
+    "gemini-4-neon-medium",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high"
+   ],
+   "last_update": "no date on owner board; arXiv 2611.30517 snapshot 2026-11-13; Fireworks import 2026-12-03",
+   "runner": "owner (Surge AI), each model in its developer's coding agent (Claude Code, Codex, Antigravity CLI, OpenCode)",
+   "sdlc_fit": "yes (staff-level engineering assignments in production codebases)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://surgehq.ai/benchmarks/sudo-l7",
+    "note": "Owner board (27 rows, rendered) labels effort on every row. Exact: Fable 5.2 Adaptive/Max, Opus 5.5 Adaptive/Max, GPT-6.2 Astra Max, Gemini 4 Neon High, GPT-6.2 Sol Max, GPT-6.1 Sol Max, Gemini 4 Carbon High = 7 (Claude \"Adaptive/Max\" read as max effort; lead to confirm).",
+    "quote": "Fable 5.2 Adaptive/Max 52.2% ... GPT 6.2 Sol Max 36.1% ... GEMINI 4 Carbon High 30.6%"
+   }
+  },
+  {
+   "slug": "owe-bench",
+   "owner_url": "https://openworldengineer.mercor.com/evals",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "gpt-6.1-sol",
+    "gemini-4-neon",
+    "gemini-4-carbon",
+    "claude-fable-5-2",
+    "claude-opus-5-5"
+   ],
+   "cohort_partial": [
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gpt-6.1-sol-medium",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high"
+   ],
+   "last_update": "no date on owner board; Fireworks import 2026-12-03; web frozen at 2026-10-01",
+   "runner": "owner (Mercor): \"Mercor builds and runs it\"",
+   "sdlc_fit": "partial (open-ended engineering: database and interpreter speed-ups, GPU kernels, post-training, plus science/CAD/aircraft tasks; owner has a Software domain filter)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://openworldengineer.mercor.com/evals",
+    "note": "Owner board names provider and effort on every row. Exact: GPT-6.2 Astra max, GPT-6.2 Sol max, Fable 5.2 max, Opus 5.5 max, GPT-6.1 Sol max, Gemini 4 Neon xhigh, Gemini 4 Carbon high = 7. Mixed-domain task set: SDLC fit needs a lead decision (Software-domain subscore exists).",
+    "quote": "GPT-6.2 Astra OPENAI \u00b7 MAX EFFORT 67.2%\u00b1 8.7 ... Gemini 4 Carbon GOOGLE \u00b7 HIGH EFFORT 32.8%"
+   }
+  },
+  {
+   "slug": "senior-swe-bench",
+   "owner_url": "https://senior-swe-bench.snorkel.ai/agents?f_behavior=no_cheating",
+   "effort_per_row": "yes",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-opus-5-5"
+   ],
+   "last_update": "2026-11-13 (Fireworks import)",
+   "runner": "owner (Snorkel AI) published results",
+   "sdlc_fit": "yes",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://senior-swe-bench.snorkel.ai/agents?f_behavior=no_cheating",
+    "note": "Fireworks import of a new owner domain (senior-swe-bench.snorkel.ai). Only cohort version Opus 5.5 at high (marked as reported by Anthropic). 0 exact; unchanged from triage-1. Fewer than 5 exact.",
+    "quote": "Claude Opus 5.5 | 39.33 | effort=high"
+   }
+  },
+  {
+   "slug": "scale-swe-bench-pro-v2",
+   "owner_url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=full",
+   "effort_per_row": "yes",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low"
+   ],
+   "last_update": "2026-11-13 (Fireworks import of the full tab)",
+   "runner": "owner (Scale AI) ran the models",
+   "sdlc_fit": "yes",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=full",
+    "note": "Full tab (642 tasks) adds GPT-6.1 Sol at xhigh; cohort has 6.1 Sol at max/medium only, Haiku 5.5 at high is not a cohort effort. 0 exact. Top scores near 99% (saturated). Fewer than 5 exact.",
+    "quote": "GPT-6.1 Sol | 96.11 | mini-swe-agent | reasoning=xhigh"
+   }
+  },
+  {
+   "slug": "apex-swe",
+   "owner_url": "https://www.mercor.com/apex/apex-swe-leaderboard/",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gpt-6.1-sol",
+    "claude-opus-5-5",
+    "muse-ember"
+   ],
+   "cohort_partial": [
+    "gpt-6.1-sol-medium",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low",
+    "muse-ember-xhigh"
+   ],
+   "last_update": "no date on owner board; Fireworks import 2026-10-20",
+   "runner": "owner (Mercor), Terminus-2 harness",
+   "sdlc_fit": "yes (integration and observability engineering)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.mercor.com/apex/apex-swe-leaderboard/",
+    "note": "Owner full list (rendered) has effort per row. Exact: Opus 5.5 Max, GPT-6.1 Sol Max, Muse Ember Max = 3. Haiku 5.5 Max and GPT-6 Luna Max are not cohort efforts. No GPT-6.2, Fable 5.2, Gemini 4 Neon/Carbon. <5. Fewer than 5 exact.",
+    "quote": "Opus 5.5Max 67.6% ... Muse EmberMax 52.9% ... GPT-6.1 SolMax 46.9%"
+   }
+  },
+  {
+   "slug": "deepswe",
+   "owner_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/deepswe-v1-1",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low",
+    "gemini-4-carbon",
+    "claude-opus-5-5"
+   ],
+   "last_update": "2026-12-03 (Fireworks)",
+   "runner": "not stated on Fireworks (no contributor); owner Datacurve per ledger",
+   "sdlc_fit": "yes (deep debugging)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/deepswe-v1-1",
+    "note": "No effort on any row. Cohort versions GPT-6.1 Sol, Opus 5.5, GPT-6 Luna, Gemini 4 Carbon partial only. Known ledger row. Fewer than 5 exact.",
+    "quote": "Gemini 4 Carbon | 75.52 (no effort field)"
+   }
+  },
+  {
+   "slug": "align-performance-gym",
+   "owner_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/performance-gym",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gemini-4-carbon"
+   ],
+   "last_update": "2026-12-03",
+   "runner": "owner (Align AI) built it and ran the models; board only on Fireworks",
+   "sdlc_fit": "partial (assembly kernel optimisation)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/performance-gym",
+    "note": "No effort field on rows; 3 cohort versions partial. 0 exact. Fewer than 5 exact.",
+    "quote": "GPT-6.2 Astra | 88.52 (no effort field)"
+   }
+  },
+  {
+   "slug": "align-flaky-test-gym",
+   "owner_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/flaky-test-gym",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "gemini-4-carbon"
+   ],
+   "cohort_partial": [
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low"
+   ],
+   "last_update": "2026-12-03",
+   "runner": "owner (Align AI); board only on Fireworks",
+   "sdlc_fit": "yes (fix flaky tests and root causes)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/flaky-test-gym",
+    "note": "Effort per row in data file. Exact: GPT-6.2 Astra max, Gemini 4 Carbon high, GPT-6.2 Sol max = 3 (<5). Fewer than 5 exact.",
+    "quote": "GPT-6.2 Astra and GPT-6.2 Sol ran in the same Codex CLI set-up at max effort"
+   }
+  },
+  {
+   "slug": "swe-clar",
+   "owner_url": "https://github.com/upwork/SWE-Clar",
+   "effort_per_row": "yes",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "2026-10-28",
+   "runner": "owner (Upwork); \"Upwork ran every model once at its maximum reasoning effort\"",
+   "sdlc_fit": "yes (greenfield builds after clarification)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://github.com/upwork/SWE-Clar",
+    "note": "Fixed max effort documented, but no cohort model versions (GPT-6 Astra, Opus 5, Fable 5.1, GPT-5.6 Sol...). 0 exact, 0 partial. Fewer than 5 exact.",
+    "quote": "Upwork ran every model once at its maximum reasoning effort."
+   }
+  },
+  {
+   "slug": "replit-vibench",
+   "owner_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/application-development/vibench",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gpt-6.1-sol-medium"
+   ],
+   "cohort_partial": [
+    "gpt-6.1-sol",
+    "claude-opus-5-5"
+   ],
+   "last_update": "2026-10-28",
+   "runner": "Fireworks runs it (independent) on all 17 apps",
+   "sdlc_fit": "yes (app building from specs, browser-graded)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/application-development/vibench",
+    "note": "All rows at medium. Exact: GPT-6.1 Sol medium = 1; Opus 5.5 medium partial. <5. Fewer than 5 exact.",
+    "quote": "GPT-6.1 Sol | 64.7 | reasoning=medium"
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "owner_url": "https://macroscope.com/benchmark",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-medium",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "claude-opus-5-5"
+   ],
+   "cohort_partial": [
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.1-terra-xhigh",
+    "gemini-4-neon",
+    "claude-fable-5-2"
+   ],
+   "last_update": "no date on owner board (67 model-effort rows incl. GPT-6.2); blog 2026-09-22; Fireworks import (44 rows) 2026-11-26",
+   "runner": "owner (Macroscope, a code-review tool vendor) runs all models with the same prompt, harness and judge; 3 runs each",
+   "sdlc_fit": "yes (code review: catch real bugs at introducing commits)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://macroscope.com/benchmark",
+    "note": "Owner board has many efforts per model. Exact: Opus 5.5 max; GPT-6.2 Astra high, medium; GPT-6.1 Terra high, medium; GPT-6.2 Sol high, medium, low; Gemini 4 Neon high, medium; GPT-6.1 Sol max, medium; Fable 5.2 xhigh, high; GPT-6 Luna xhigh, high, medium, low = 18. Missing: GPT-6.2 Astra/Sol max and xhigh, Terra xhigh, Neon xhigh, Fable max, Carbon, Haiku 5.5, Muse Ember. LLM-judged score; proprietary dataset.",
+    "quote": "Claude Opus 5.5 max effort 83.9 ... GPT-6.2 Sol low effort 73.0 ... GPT-6 Luna low effort 44.7"
+   }
+  },
+  {
+   "slug": "qodo-code-review-benchmark",
+   "owner_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-review/qodo-code-review-benchmark",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low"
+   ],
+   "cohort_partial": [
+    "claude-opus-5-5"
+   ],
+   "last_update": "2026-10-28 (Fireworks)",
+   "runner": "owner (Qodo) supplied; model rows appear only on Fireworks (Qodo page shows tools)",
+   "sdlc_fit": "yes (PR code review, planted bugs)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-review/qodo-code-review-benchmark",
+    "note": "Exact: GPT-6 Luna xhigh, high, medium, low = 4; Opus 5.5 at non-max efforts partial. No GPT-6.2/6.1, Fable 5.2, Gemini 4. <5. Fewer than 5 exact.",
+    "quote": "GPT-6 Luna \u00b7 xhigh 41.7 ... GPT-6 Luna \u00b7 low 26.5"
+   }
+  },
+  {
+   "slug": "incident-arena",
+   "owner_url": "https://incident-arena.com/",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gpt-6.1-sol-medium",
+    "claude-opus-5-5"
+   ],
+   "cohort_partial": [
+    "gpt-6.1-sol",
+    "gemini-4-carbon"
+   ],
+   "last_update": "2026-12-03 (Fireworks); owner data pricing checkedAt 2026-09-23",
+   "runner": "owner (Abundant) on SRE-World; results CC BY 4.0",
+   "sdlc_fit": "yes (on-call repair of live Kubernetes incidents)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://incident-arena.com/",
+    "note": "Exact: Opus 5.5 max, GPT-6.1 Sol medium = 2; Gemini 4 Carbon at max is partial (cohort is high). <5. Fewer than 5 exact.",
+    "quote": "Claude Opus 5.5 | 63.57 | effort=max | Claude Code"
+   }
+  },
+  {
+   "slug": "o11y-bench",
+   "owner_url": "https://o11ybench.ai/leaderboard",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gpt-6.1-sol-medium",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low",
+    "claude-opus-5-5",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low"
+   ],
+   "cohort_partial": [
+    "gpt-6.1-sol"
+   ],
+   "last_update": "2026-10-28 (latest row date on owner v1.1 board); Fireworks import 2026-12-02",
+   "runner": "owner (Grafana Labs), open-source harness; dated rows",
+   "sdlc_fit": "partial (observability/SRE agent work in a live Grafana stack: queries, incident investigation, dashboards)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://o11ybench.ai/leaderboard",
+    "note": "Owner v1.1 has effort and date on every row, several efforts per model. Exact: Opus 5.5 max; Haiku 5.5 xhigh, medium, low; GPT-6.1 Sol medium; GPT-6 Luna xhigh, high, medium, low = 9. No GPT-6.2, Fable 5.2, Gemini 4 Neon/Carbon, Terra. Latest rows 2026-10-28 (older than 30 days).",
+    "quote": "claude-haiku-5-5 | xhigh | 87.5% | ... | 2026-10-27"
+   }
+  },
+  {
+   "slug": "traversal-orca",
+   "owner_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/site-reliability-engineering/traversal-orca-benchmark",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "2026-11-04",
+   "runner": "Fireworks-run evaluation of a 324-task subset (independent)",
+   "sdlc_fit": "partial (root-cause analysis from telemetry and code)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/site-reliability-engineering/traversal-orca-benchmark",
+    "note": "No effort field and no cohort model versions. 0 exact, 0 partial. Fewer than 5 exact.",
+    "quote": "This board publishes results for thirteen models from a Fireworks-run evaluation"
+   }
+  },
+  {
+   "slug": "cribl-secit-bench",
+   "owner_url": "https://cribl.io/ai-research-lab/secitbench/",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "gpt-6.1-sol"
+   ],
+   "cohort_partial": [
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gpt-6.1-sol-medium",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-medium",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low",
+    "claude-opus-5-5",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low"
+   ],
+   "last_update": "2026-12-02 (Fireworks); owner board did not render text",
+   "runner": "owner (Cribl), Pydantic AI harness",
+   "sdlc_fit": "partial (IT/security incident investigation from telemetry, not code)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://cribl.io/ai-research-lab/secitbench/",
+    "note": "Exact: GPT-6.2 Astra max, GPT-6.2 Sol max, GPT-6.1 Sol max = 3; Opus 5.5 high, Haiku 5.5 max, Terra max, Luna max are non-cohort efforts. <5. Fewer than 5 exact.",
+    "quote": "GPT-6.2 Astra | 81.88 | harness=Pydantic AI; effort=max"
+   }
+  },
+  {
+   "slug": "dfbench",
+   "owner_url": "https://depthfirst.com",
+   "effort_per_row": "yes",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-opus-5-5"
+   ],
+   "last_update": "2026-11-13",
+   "runner": "owner (depthfirst), its own harness; board only on Fireworks",
+   "sdlc_fit": "partial (vulnerability detection in code)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://depthfirst.com",
+    "note": "Effort in provider label. Only cohort version Opus 5.5 at high. 0 exact. Fewer than 5 exact.",
+    "quote": "Opus 5.5 | Anthropic \u00b7 high | 54.9"
+   }
+  },
+  {
+   "slug": "enterprise-drift-bench",
+   "owner_url": "https://www.8090.ai/research/enterprise-drift-bench",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gemini-4-carbon"
+   ],
+   "cohort_partial": [
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low",
+    "claude-opus-5-5"
+   ],
+   "last_update": "2026-11-23",
+   "runner": "owner (8090 Labs); mixed harnesses per row",
+   "sdlc_fit": "yes (review code against written requirements)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.8090.ai/research/enterprise-drift-bench",
+    "note": "Data file has effort and harness per row (probe 2 read \"no effort labels\"). Exact: Gemini 4 Carbon high = 1; others non-cohort efforts. <5. Fewer than 5 exact.",
+    "quote": "Gemini 4 Carbon | 51.8 | effort=high; harness=DeepSeek harness"
+   }
+  },
+  {
+   "slug": "strixbench-white",
+   "owner_url": "https://www.strix.ai/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "2026-12-03",
+   "runner": "owner (Strix)",
+   "sdlc_fit": "partial (security review of code changes)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.strix.ai/",
+    "note": "Only three open models; Claude and GPT did not cooperate. 0 cohort. Fewer than 5 exact.",
+    "quote": "Claude and GPT did not cooperate with Strix's experiments, so only open models are scored."
+   }
+  },
+  {
+   "slug": "align-cyberbench",
+   "owner_url": "https://alignai.co/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "gemini-4-carbon"
+   ],
+   "last_update": "2026-12-03",
+   "runner": "owner (Align AI), all models in Claude Code",
+   "sdlc_fit": "partial (security fixes and patches in real code)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://alignai.co/",
+    "note": "No effort field; Gemini 4 Carbon only cohort version (partial). 0 exact. Fewer than 5 exact.",
+    "quote": "Gemini 4 Carbon | 36.6 (no effort field)"
+   }
+  },
+  {
+   "slug": "frontierrsi",
+   "owner_url": "https://frontier-rsi.org/",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "gpt-6.1-sol",
+    "gemini-4-neon",
+    "gemini-4-carbon",
+    "claude-fable-5-2",
+    "claude-opus-5-5"
+   ],
+   "cohort_partial": [
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gpt-6.1-sol-medium",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high"
+   ],
+   "last_update": "no date on owner board; Fireworks import 2026-12-03",
+   "runner": "owner (Abundant), harness per row",
+   "sdlc_fit": "no/partial (AI research engineering: optimisers, RL data, serving, GPU kernels; ML Research domain)",
+   "recommended": "excluded:out-of-category",
+   "evidence": {
+    "url": "https://frontier-rsi.org/",
+    "note": "7 exact (Neon xhigh, Opus 5.5 max, Fable 5.2 max, Carbon high, GPT-6.2 Astra max, GPT-6.1 Sol max, GPT-6.2 Sol max) but the work is AI research engineering, not SDLC; out of category unless the lead widens scope.",
+    "quote": "Gemini 4 Neon Antigravity CLI xhigh 32.5% ... GPT-6.2 Sol Codex max 19.4%"
+   }
+  },
+  {
+   "slug": "apiflow-bench",
+   "owner_url": "https://www.postman.com/ai/apiflow-leaderboard/overview/",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gpt-6.1-sol",
+    "claude-opus-5-5"
+   ],
+   "cohort_partial": [
+    "gpt-6.1-sol-medium",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-medium",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low"
+   ],
+   "last_update": "2026-12-03 (Fireworks; owner board per probe 2 dated 2026-11-10)",
+   "runner": "owner (Postman)",
+   "sdlc_fit": "partial (long REST API workflows; tool use rather than code)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.postman.com/ai/apiflow-leaderboard/overview/",
+    "note": "Fireworks data has effort per row. Exact: GPT-6.1 Sol max, Opus 5.5 max = 2. <5. Fewer than 5 exact.",
+    "quote": "GPT-6.1 Sol | 63.64 | effort=max"
+   }
+  },
+  {
+   "slug": "decagon-duetbench",
+   "owner_url": "https://decagon.ai/blog/duetbench",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gemini-4-carbon",
+    "claude-opus-5-5"
+   ],
+   "last_update": "2026-12-02",
+   "runner": "owner (Decagon), Duet harness",
+   "sdlc_fit": "partial (building support agents: data analysis, debugging conversations, coding integrations)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://decagon.ai/blog/duetbench",
+    "note": "No effort field; four cohort versions partial only. 0 exact. Fewer than 5 exact.",
+    "quote": "GPT-6.2 Astra | 89.8 (no effort field)"
+   }
+  },
+  {
+   "slug": "build-a-chip-bench",
+   "owner_url": "https://chipagents.ai/research/build-a-chip-bench",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "2026-10-28",
+   "runner": "owner (ChipAgents)",
+   "sdlc_fit": "partial (chip design RTL to GDS)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://chipagents.ai/research/build-a-chip-bench",
+    "note": "No effort field and no cohort versions. 0. Fewer than 5 exact.",
+    "quote": "Claude Fable 5.1 | 23.5"
+   }
+  }
+ ]
+}

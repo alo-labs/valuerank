@@ -1,85 +1,341 @@
 {
- "product": "FrontierCode 2.0 (Cognition's own leaderboard)",
+ "product": "FrontierCode 2.0 leaderboard (Cognition)",
  "slug": "cognition-frontiercode-2-0",
  "repo": null,
  "version_pin": {
-  "edition": "FrontierCode 2.0 (132 tasks), default 'Best reasoning mode' view",
+  "kind": "hosted results board, no public code",
+  "edition": "FrontierCode 2.0 (132-task suite), labelled CURRENT, dated 10.27.26 on the board's Methodology revisions list",
   "benchmark_version_date": "2026-10-27",
-  "last_updated_shown": "2026-11-24 (latest changelog entry: 'Added SWE-2.1.'); no page-level last-updated date",
+  "board_state": "latest changelog entry Nov 24, 2026 ('Added SWE-2.1.'); latest reporting change Nov 11, 2026 ('All results are rescored.'); no page-level last-updated date and no per-row dates",
+  "views": {
+   "best_reasoning_mode": "default; 36 rows, one per model at its best-scoring effort",
+   "all_reasoning_levels": "toggle; 144 rows, one per (model, reasoning effort) run"
+  },
+  "previous_versions": "FrontierCode 1.1 (2026-07-07) and 1.0 (2026-06-08): 'FrontierCode 1.1 and 1.0 rankings remain on their respective posts.'",
   "read_on": "2026-12-04",
+  "read_method": "built-in browser (rendered), own tab, closed; curl to cognition.com refused by the cloud proxy (403)",
   "url": "https://cognition.com/frontiercode"
  },
  "licence": {
-  "code": "not applicable (a results board)",
-  "reuse_terms": "Website Terms of Use (last updated May 13, 2024): \"No part of the Site and no Content or Marks may be copied, reproduced, aggregated, republished,\" ... \"without our express prior written permission.\" Content is \"for your information and personal use only.\" https://cognition.com/legal/website-terms-of-use"
+  "code": "not applicable: a results board with no public repository, task set or data files",
+  "results_terms_source": "https://cognition.com/legal/website-terms-of-use",
+  "results_terms_last_updated": "2024-05-13 ('Last updated: May 13, 2024')",
+  "results_specific_licence": "none found: no data licence, CC licence, attribution clause or reuse terms on the board or the three methodology posts",
+  "quotes": [
+   {
+    "quote": "The Content and the Marks are provided on the Site “AS IS” for your information and personal use only.",
+    "url": "https://cognition.com/legal/website-terms-of-use (section 3.1)"
+   },
+   {
+    "quote": "republished, uploaded, posted, publicly displayed, encoded, translated, transmitted, distributed, sold, licensed, or otherwise exploited for any commercial purpose whatsoever, without our express prior written permission.",
+    "url": "https://cognition.com/legal/website-terms-of-use (section 3.1)"
+   },
+   {
+    "quote": "We reserve all rights not expressly granted to you in and to the Site, the Content and the Marks.",
+    "url": "https://cognition.com/legal/website-terms-of-use (section 3.1)"
+   }
+  ],
+  "public_noncommercial_republication_with_attribution": "ambiguous",
+  "reading_a": "The copy/republish/publicly-display prohibition in 3.1 is qualified by 'for any commercial purpose whatsoever', so a non-commercial site's republication is not expressly prohibited.",
+  "reading_b": "Content is provided 'for your information and personal use only' and all rights not expressly granted are reserved; no clause grants public (non-personal) republication, so republishing the scores on a public site has no grant.",
+  "g3_class_candidates": "Reading A: closest to P only if non-commercial republication is treated as permitted, but no attribution or reuse grant is written; Reading B: Fail (no public grant). Flag for the owner; not legal advice. Whether bare scores are protectable content was not assessed.",
+  "correction_to_standard_inventory": "The Standard inventory quoted 3.1 with an ellipsis that dropped the qualifier 'for any commercial purpose whatsoever'; the full sentence is read here from the rendered page."
  },
- "enterprise_map": [],
- "entitlement_map": [],
+ "enterprise_map": [
+  {
+   "path_or_feature": "Results tables (both views)",
+   "licence_or_status": "public, free, no login; covered only by the Website Terms of Use",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "The Content and the Marks are provided on the Site “AS IS” for your information and personal use only."
+  },
+  {
+   "path_or_feature": "Results data files (CSV/JSON/API)",
+   "licence_or_status": "not published: no download link, data file or public API found on the board; rows render client-side (Next.js, Sanity CMS)",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "Each row is one (model, reasoning effort) run; “#” still ranks models by their best effort."
+  },
+  {
+   "path_or_feature": "Task set, reference solutions and grading rubrics",
+   "licence_or_status": "not public (held back to avoid contamination); one sample task shown",
+   "url": "https://cognition.com/blog/frontier-code",
+   "quote": "While we don’t currently plan to release the tasks publicly to avoid contamination, we are opening up our evaluation to all model creators,"
+  },
+  {
+   "path_or_feature": "Evaluation access for model creators",
+   "licence_or_status": "stated as open to model creators; no public submission route or terms found",
+   "url": "https://cognition.com/blog/frontier-code",
+   "quote": "we are opening up our evaluation to all model creators, in the hope that we can push the frontier even further in the coming months."
+  },
+  {
+   "path_or_feature": "FrontierCode 1.1 and 1.0 rankings",
+   "licence_or_status": "moved off the board to the version posts (charts only in the rendered text)",
+   "url": "https://cognition.com/frontiercode",
+   "quote": "FrontierCode 1.1 and 1.0 rankings remain on their respective posts."
+  }
+ ],
+ "entitlement_map": [
+  {
+   "feature": "Per-effort rows ('All reasoning levels')",
+   "path": "client-side button 'All reasoning levels' on https://cognition.com/frontiercode (URL does not change)",
+   "check": "none: a public UI toggle; no login, plan, licence key or paywall observed",
+   "default_behaviour": "default view 'Best reasoning mode' shows 36 rows (best-scoring effort per model); clicking the toggle shows 144 per-effort rows",
+   "url": "https://cognition.com/frontiercode"
+  }
+ ],
  "docs_toc": [
   {
-   "title": "FrontierCode Leaderboard | Cognition (board, changelog, methodology anchor, example task)",
+   "title": "FrontierCode Leaderboard (board, section 01)",
    "url": "https://cognition.com/frontiercode"
   },
   {
-   "title": "FrontierCode 2.0 methodology post (2026.10.27)",
+   "title": "Methodology (section 02)",
+   "url": "https://cognition.com/frontiercode#methodology"
+  },
+  {
+   "title": "Methodology revisions (section 03)",
+   "url": "https://cognition.com/frontiercode"
+  },
+  {
+   "title": "What a task looks like (section 04, msw-fix-reset-generator-state)",
+   "url": "https://cognition.com/frontiercode#example-task"
+  },
+  {
+   "title": "Changelog (section 05)",
+   "url": "https://cognition.com/frontiercode"
+  },
+  {
+   "title": "FrontierCode 2.0 (2026.10.27)",
    "url": "https://cognition.com/blog/frontier-code-2.0"
   },
   {
-   "title": "FrontierCode 1.1 methodology post (2026.07.07)",
-   "url": "https://cognition.com/blog/frontier-code-1.1"
+   "title": "FrontierCode 2.0: Results",
+   "url": "https://cognition.com/blog/frontier-code-2.0#results"
   },
   {
-   "title": "Introducing FrontierCode (1.0, 2026.06.08)",
-   "url": "https://cognition.com/blog/frontier-code"
+   "title": "FrontierCode 2.0: What FrontierCode measures",
+   "url": "https://cognition.com/blog/frontier-code-2.0#what-frontiercode-measures"
   },
   {
-   "title": "Sample task walkthrough",
+   "title": "FrontierCode 2.0: How we built FrontierCode 2.0 / Evaluating thoroughness / How reasoning effort affects performance (H3, no anchors captured)",
+   "url": "https://cognition.com/blog/frontier-code-2.0"
+  },
+  {
+   "title": "FrontierCode 2.0: Sample Task 1: Mock Service Worker",
    "url": "https://cognition.com/blog/frontier-code-2.0#sample-task-1"
   },
   {
-   "title": "Website Terms of Use",
+   "title": "FrontierCode 2.0: Sample Task 2: PostHog (anchor not captured)",
+   "url": "https://cognition.com/blog/frontier-code-2.0"
+  },
+  {
+   "title": "FrontierCode 2.0: Acknowledgments",
+   "url": "https://cognition.com/blog/frontier-code-2.0"
+  },
+  {
+   "title": "FrontierCode 1.1 (2026.07.07): Results; Getting Internet Use Right; Refined blocker criteria; Deprecating FrontierCode Diamond; References",
+   "url": "https://cognition.com/blog/frontier-code-1.1"
+  },
+  {
+   "title": "Introducing FrontierCode (2026.06.08): Raising the bar; Results; Why we built FrontierCode; How we built FrontierCode; Conclusion; References",
+   "url": "https://cognition.com/blog/frontier-code"
+  },
+  {
+   "title": "Research hub (links the board and FrontierCode 2.0)",
+   "url": "https://cognition.com/research"
+  },
+  {
+   "title": "Website Terms of Use (governs site content)",
    "url": "https://cognition.com/legal/website-terms-of-use"
+  },
+  {
+   "title": "Introducing SWE-2.1 (Cognition model on the board; linked, not opened)",
+   "url": "https://cognition.com/blog/swe-2-1"
+  },
+  {
+   "title": "Introducing SWE-2 (linked, not opened)",
+   "url": "https://cognition.com/blog/swe-2"
+  },
+  {
+   "title": "SWE-1.7 (linked, not opened)",
+   "url": "https://cognition.com/blog/swe-1-7"
   }
  ],
  "release_notes": [
   {
-   "title": "On-page changelog (Jul 17, 2026 to Nov 24, 2026)",
-   "url": "https://cognition.com/frontiercode"
+   "title": "On-board changelog, 28 dated entries Jul 17 to Nov 24, 2026",
+   "url": "https://cognition.com/frontiercode",
+   "entries": [
+    {
+     "date": "2026-11-24",
+     "entry": "Added SWE-2.1."
+    },
+    {
+     "date": "2026-11-18",
+     "entry": "Added Gemini 4 Neon."
+    },
+    {
+     "date": "2026-11-12",
+     "entry": "Added Gemini 4 Hydrogen. Updated Gemini 4 Carbon to the Antigravity CLI harness (low, medium, and high reasoning), replacing the Devin CLI results."
+    },
+    {
+     "date": "2026-11-11",
+     "entry": "REPORTING: Updated the cheating scanner to remove false positives: it now combines rule-based checks with a filtering judge. All results are rescored."
+    },
+    {
+     "date": "2026-11-09",
+     "entry": "Added GPT-6.2 Astra and GPT-6.2 Sol. Added Fable 5.2 and Inkling 2 Small."
+    },
+    {
+     "date": "2026-11-05",
+     "entry": "Added Kimi K3.1 Pro."
+    },
+    {
+     "date": "2026-11-04",
+     "entry": "Added SWE-2 Flash and Muse Spark Open."
+    },
+    {
+     "date": "2026-10-28",
+     "entry": "Added Gemini 4 Carbon."
+    },
+    {
+     "date": "2026-10-27",
+     "entry": "REPORTING: Results now reflect FrontierCode 2.0, the new 132-task suite (plus harness-shaped points; Mistral Large 4 moved to Mistral Vibe; Added Kimi K3; historical results added)."
+    },
+    {
+     "date": "2026-10-13",
+     "entry": "Added DeepSeek V4.1 Flash. Added Mistral Large 4 (Preview)."
+    },
+    {
+     "date": "2026-10-09",
+     "entry": "Added Gemini 4 Argon."
+    },
+    {
+     "date": "2026-10-07",
+     "entry": "Added Claude Haiku 5.5."
+    },
+    {
+     "date": "2026-09-29",
+     "entry": "Added GPT-6.1 Sol. REPORTING: log scale and output-tokens axis; chart labels and mobile readability."
+    },
+    {
+     "date": "2026-09-28",
+     "entry": "Added Claude Sonnet 5.5."
+    },
+    {
+     "date": "2026-09-22",
+     "entry": "Added GPT-6 Sol and GPT-6 Luna. Added Claude Opus 5.5."
+    },
+    {
+     "date": "2026-09-21",
+     "entry": "Added Grok 4.7."
+    },
+    {
+     "date": "2026-09-10",
+     "entry": "Added SWE-2. REPORTING: Fixed GPT-6 Astra and GPT-5.6 Terra/Luna pricing, and updated GPT-5.6 Sol to promotional pricing."
+    },
+    {
+     "date": "2026-09-03",
+     "entry": "Added GPT-6 Astra."
+    },
+    {
+     "date": "2026-09-02",
+     "entry": "Added Gemini 3.8 Flash, GLM 5.3, GLM 5.3 Flash, and DeepSeek V4 Pro 0813."
+    },
+    {
+     "date": "2026-09-01",
+     "entry": "Added Claude Fable 5.1. Added Grok 4.6 low and medium reasoning efforts."
+    },
+    {
+     "date": "2026-08-14",
+     "entry": "REPORTING: Updated Gemini 3.7 Flash results to account for adjusted pricing."
+    },
+    {
+     "date": "2026-08-13",
+     "entry": "Added Gemini 3.7 Flash."
+    },
+    {
+     "date": "2026-08-12",
+     "entry": "Added Grok 4.6."
+    },
+    {
+     "date": "2026-08-06",
+     "entry": "Added seven models; REPORTING: added a flag rate column; updated Kimi K3 results for adjusted pricing."
+    },
+    {
+     "date": "2026-07-30",
+     "entry": "REPORTING: Updated GPT-5.6 Terra and Luna results to account for adjusted pricing."
+    },
+    {
+     "date": "2026-07-27",
+     "entry": "Added Kimi K3."
+    },
+    {
+     "date": "2026-07-24",
+     "entry": "Added Claude Opus 5 and SWE-1.6."
+    },
+    {
+     "date": "2026-07-17",
+     "entry": "Launched the leaderboard with FrontierCode 1.0 and 1.1 results. REPORTING: Corrected Claude Fable 5 costs on the FrontierCode 1.0 leaderboard."
+    }
+   ]
   },
   {
-   "title": "Revision history: FrontierCode 2.0 (10.27.26), 1.1 (07.07.26), 1.0 (06.08.26)",
-   "url": "https://cognition.com/frontiercode"
+   "title": "FrontierCode 2.0 methodology post",
+   "date": "2026-10-27",
+   "url": "https://cognition.com/blog/frontier-code-2.0"
+  },
+  {
+   "title": "FrontierCode 1.1 methodology post",
+   "date": "2026-07-07",
+   "url": "https://cognition.com/blog/frontier-code-1.1"
+  },
+  {
+   "title": "Introducing FrontierCode (1.0)",
+   "date": "2026-06-08",
+   "url": "https://cognition.com/blog/frontier-code"
   }
  ],
  "official_modules": [],
  "tree": [
   {
-   "path": "Best reasoning mode (default view)",
-   "purpose": "one row per model at its best-scoring effort: model, effort, harness, score, pass rate, flag rate, cost/rollout, output tokens"
+   "path": "https://cognition.com/frontiercode section 01 Leaderboard",
+   "purpose": "score-vs-cost chart (log/linear, model-group filter) and table: #, Model+effort, Harness, Score, Pass rate, Flag rate, Cost / rollout, Output tokens"
   },
   {
-   "path": "All reasoning levels (toggle)",
-   "purpose": "chart of each model's runs across efforts; per-effort rows not readable by the fetch tool (needs a browser)"
+   "path": "view: Best reasoning mode (default)",
+   "purpose": "36 rows, one per model at best-scoring effort; harnesses: Devin CLI 15, Codex 8, Claude Code 7, Antigravity CLI 3, Grok Build 1, Mistral Vibe 1, Muse Code 1"
   },
   {
-   "path": "#methodology",
-   "purpose": "method summary and revision history"
+   "path": "view: All reasoning levels",
+   "purpose": "144 rows, one per (model, effort); harnesses: Devin CLI 48, Codex 39, Claude Code 35, Antigravity CLI 11, Grok Build 4, Muse Code 4, Mistral Vibe 3; one row ('Inkling 2 Small') has no effort label; 'na' effort for SWE-1.7 and SWE-1.6"
   },
   {
-   "path": "#example-task",
-   "purpose": "worked example task"
+   "path": "chart model groups",
+   "purpose": "SWE (5), Claude (7), Gemini (4), GPT (8), Grok (1), Muse (2), Inkling (2), DeepSeek (1), GLM (2), Kimi (2), Mistral (1), Beam (1)"
   },
   {
-   "path": "Changelog",
-   "purpose": "dated model additions and reporting changes"
+   "path": "https://cognition.com/frontiercode#methodology section 02",
+   "purpose": "mergeability grading, maintainer-built tasks, internet-use scanner and model judge"
+  },
+  {
+   "path": "section 03 Methodology revisions",
+   "purpose": "links to 2.0 (CURRENT), 1.1 (PREVIOUS), 1.0 (ORIGINAL) posts"
+  },
+  {
+   "path": "https://cognition.com/frontiercode#example-task section 04",
+   "purpose": "one worked task with 5 runs per effort and an animated trajectory"
+  },
+  {
+   "path": "section 05 Changelog",
+   "purpose": "28 dated entries tagged MODELS or REPORTING"
   }
  ],
  "blocked": [
   {
    "url": "https://cognition.com/frontiercode",
-   "reason": "curl blocked by the cloud proxy (403); WebFetch extract only. The 'All reasoning levels' view is client-side and its per-effort rows could not be read; needs a browser capture."
+   "reason": "curl: CONNECT tunnel refused by the cloud agent proxy (403); same for /blog/frontier-code-2.0, /legal/website-terms-of-use, /robots.txt, /sitemap.xml. Not a site rate limit. All pages read in the built-in browser instead."
   }
  ],
  "security_notes": [],
- "notes": "Hosted results board, no public repository, no data download, no paid tier seen, so enterprise and entitlement maps are empty. Maturity facts from the board's dates only: created = changelog 'Launched the leaderboard' Jul 17, 2026 (benchmark post 2026-06-08); no releases, contributors, stars or pulls (null/0)."
+ "notes": "Hosted board with no repository, task release, data file or API, so the licence map is the Website Terms of Use and the enterprise map records what is not public. No text directed at agents was seen. Maintainers: the board and the 2.0 post are bylined 'By The Cognition Team'; no individual maintainer is named on the board. The 1.1 post names 13 research authors (Eric Lu, Ben Pan, Fermi Ma, Alex Lombardi, Deniz Birlikci, Sam Lee, Ray Wang, Rohan Choudhury, TC Qin, Carlo Baronio, Jacob Teo, Joon Hee Lee, Silas Alberti) and the 1.0 post 10; the 2.0 acknowledgments list 13 external task authors (5 pod leads). Conflict of interest: Cognition ranks its own models (SWE-2.1, SWE-2, SWE-2 Flash, SWE-1.7, SWE-1.6) and runs 15 of 36 best-effort rows (48 of 144 per-effort rows) in its own Devin CLI harness; vendor models run in their vendor CLIs. Row count differs from the Standard-pass excerpt note (148 rows); this capture counts 144 per-effort data rows. Page captures saved with the suffix .inventory-rigorous.txt beside earlier captures of the same URLs (not overwritten); the research hub capture is new (16ffec7a...txt). Earlier saved files for the '#all-reasoning-levels' URL (992b1df7...) were not re-captured separately: that view has no URL of its own and its rows are in Part B of the board capture."
 }

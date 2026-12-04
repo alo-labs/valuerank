@@ -1,0 +1,5 @@
+
+## Run-specific notes from the lead (Amendment 3)
+- This product is a benchmark leaderboard, not software. The "licence map" means the stated terms for reusing the board's RESULTS (data files, CSV/JSON, page tables): quote the licence or terms of use that cover the results, and say whether a public non-commercial site may republish the scores with attribution. Record ambiguity as such.
+- Maturity for a hosted board: put each dated board update or changelog entry from the last 12 months in `releases` (tag = the update label or date, prerelease false), the latest dated update in `last_commit_at`, and the people the board names as maintainers in `contributors` (commits_12m = number of dated updates you can attribute to them, else 0). Give `created_at` as the earliest dated public evidence of the board (first post, first release, first changelog entry) and say what it is in `notes`. Never leave `created_at` null if any dated evidence exists.
+- The earlier Standard inventory is at `inventory/archive-standard/<slug>.json`; you may read it for leads, but re-read every fact from source.

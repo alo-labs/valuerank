@@ -1,0 +1,411 @@
+{
+ "product": "Hex DataBench",
+ "slug": "hex-databench",
+ "grade": "screening",
+ "version_or_commit": "DataBench v1.1, board last updated 2026-11-12",
+ "range": "AB",
+ "items": [
+  {
+   "id": "A1",
+   "level": "native",
+   "addon": false,
+   "note": "Every board row is 'model version · effort' (Low/Medium/High/XHigh/Max); board names model families without the 'Claude' prefix for most Anthropic rows (e.g. 'Opus 5.5').",
+   "url": "https://hex.tech/databench/",
+   "quote": "1 Opus 5.5 · Max 70.5% $3.57 115.1K 677.2s",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A2",
+   "level": "native",
+   "addon": false,
+   "note": "Public static-rendered page (rows present in HTML), dated 'Last updated' plus dated changelog entries.",
+   "url": "https://hex.tech/databench/",
+   "quote": "Last updated: November 12, 2026",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A3",
+   "level": "native",
+   "addon": false,
+   "note": "Score is a percentage pass rate on 0-100.",
+   "url": "https://hex.tech/databench/",
+   "quote": "Model | Score | Cost/Task | Tokens/Task | Median latency/Task",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A4",
+   "level": "partial",
+   "addon": false,
+   "note": "Harness stated only in the launch blog, once for all rows: the agent runs inside Hex's own workspace (Hex agent) and is judged with Hex Evals; the agent scaffold is not named on the board or per row.",
+   "url": "https://hex.tech/blog/databench-agentic-analytics-benchmark/",
+   "quote": "Everything runs in the Hex workspace of a synthetic business called Shorelane Commerce, and is executed & judged using the native Evals functionality.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A5",
+   "level": "native",
+   "addon": false,
+   "note": "Run and judged by Hex (the board owner, a data-analytics product vendor, not a model vendor); judge is an LLM (GPT-5.6 Sol, majority of three).",
+   "url": "https://hex.tech/blog/databench-agentic-analytics-benchmark/",
+   "quote": "Every task is evaluated by an LLM judge that has access to the thread, the artifacts it creates, a ground-truth \"expected\" dataset where relevant",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A6",
+   "level": "none",
+   "addon": false,
+   "note": "What the agent does: given a vague business question (e.g. collections call list, whether to approve +30% paid media), it explores a synthetic company's data warehouse in a Hex workspace (semantic models plus raw tables), runs queries (SQL; ground truth is SQL), and returns an analytical answer or recommendation, sometimes an artifact. The rubric scores analytical reasoning, tool use, evidence quality and the final recommendation, not code correctness; the owner explicitly contrasts it with coding/SWE benchmarks. Query writing is instrumental, not the measured work, so this is agentic data analysis, not SDLC work. Borderline: a lenient reading (SQL is code) could give partial.",
+   "url": "https://hex.tech/blog/databench-agentic-analytics-benchmark/",
+   "quote": "There are no linters, no test suite, no formalization language.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A7",
+   "level": "native",
+   "addon": false,
+   "note": "Latest dated update 2026-11-12, within 30 days before 2026-12-04 (changelog: new models added).",
+   "url": "https://hex.tech/databench/",
+   "quote": "Additional model results on DataBench v1.1 November 12, 2026",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A8",
+   "level": "native",
+   "addon": false,
+   "note": "Top score 70.5%, wide spread (8.7% to 70.5%); not saturated.",
+   "url": "https://hex.tech/databench/",
+   "quote": "1 Opus 5.5 · Max 70.5%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A9",
+   "level": "native",
+   "addon": false,
+   "note": "Hex's own private benchmark, not an Artificial Analysis evaluation.",
+   "url": "https://hex.tech/blog/databench-agentic-analytics-benchmark/",
+   "quote": "To find out, we created a new frontier benchmark for agentic analytics: DataBench.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B1",
+   "level": "none",
+   "addon": false,
+   "note": "No row for this model version: DOM search of the board found no 'GPT-6.2' string; board rows checked in full (86 rows). Board has GPT-6 Astra / GPT-6 Sol / GPT-6.1 Sol only, which are other versions.",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B2",
+   "level": "none",
+   "addon": false,
+   "note": "No row for this model version: DOM search of the board found no 'GPT-6.2' string; board rows checked in full (86 rows). Board has GPT-6 Astra / GPT-6 Sol / GPT-6.1 Sol only, which are other versions.",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B3",
+   "level": "none",
+   "addon": false,
+   "note": "No row for this model version: DOM search of the board found no 'GPT-6.2' string; board rows checked in full (86 rows). Board has GPT-6 Astra / GPT-6 Sol / GPT-6.1 Sol only, which are other versions.",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B4",
+   "level": "none",
+   "addon": false,
+   "note": "No row for this model version: DOM search of the board found no 'GPT-6.2' string; board rows checked in full (86 rows). Board has GPT-6 Astra / GPT-6 Sol / GPT-6.1 Sol only, which are other versions.",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B5",
+   "level": "none",
+   "addon": false,
+   "note": "No row for this model version: DOM search of the board found no 'GPT-6.2' string; board rows checked in full (86 rows). Board has GPT-6 Astra / GPT-6 Sol / GPT-6.1 Sol only, which are other versions.",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B6",
+   "level": "none",
+   "addon": false,
+   "note": "No row for this model version: DOM search of the board found no 'GPT-6.2' string; board rows checked in full (86 rows). Board has GPT-6 Astra / GPT-6 Sol / GPT-6.1 Sol only, which are other versions.",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B7",
+   "level": "none",
+   "addon": false,
+   "note": "No row for this model version: DOM search of the board found no 'GPT-6.2' string; board rows checked in full (86 rows). Board has GPT-6 Astra / GPT-6 Sol / GPT-6.1 Sol only, which are other versions.",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B8",
+   "level": "none",
+   "addon": false,
+   "note": "No row for this model version: DOM search of the board found no 'GPT-6.2' string; board rows checked in full (86 rows). Board has GPT-6 Astra / GPT-6 Sol / GPT-6.1 Sol only, which are other versions.",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B9",
+   "level": "none",
+   "addon": false,
+   "note": "No row for this model version: DOM search of the board found no 'GPT-6.2' string; board rows checked in full (86 rows). Board has GPT-6 Astra / GPT-6 Sol / GPT-6.1 Sol only, which are other versions.",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B10",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.1 Sol · Max'.",
+   "url": "https://hex.tech/databench/",
+   "quote": "8 GPT-6.1 Sol · Max 57.0% $0.50 16.3K 365s",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B11",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.1 Sol · Medium'.",
+   "url": "https://hex.tech/databench/",
+   "quote": "6 GPT-6.1 Sol · Medium 58.0% $0.25 4.3K 109.5s",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B12",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.1 Terra · XHigh' (one repetition per changelog).",
+   "url": "https://hex.tech/databench/",
+   "quote": "22 GPT-6.1 Terra · XHigh 50.0% $0.27 19.3K 326.9s",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B13",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.1 Terra · High'.",
+   "url": "https://hex.tech/databench/",
+   "quote": "20 GPT-6.1 Terra · High 51.0% $0.19 13.3K 264.5s",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B14",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6.1 Terra · Medium'.",
+   "url": "https://hex.tech/databench/",
+   "quote": "29 GPT-6.1 Terra · Medium 44.0% $0.15 10.7K 222.4s",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B15",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6 Luna · XHigh'.",
+   "url": "https://hex.tech/databench/",
+   "quote": "27 GPT-6 Luna · XHigh 46.0% $0.04 19.3K 188.7s",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B16",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6 Luna · High'.",
+   "url": "https://hex.tech/databench/",
+   "quote": "26 GPT-6 Luna · High 46.0% $0.03 15.5K 175.4s",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B17",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6 Luna · Medium'.",
+   "url": "https://hex.tech/databench/",
+   "quote": "30 GPT-6 Luna · Medium 42.7% $0.02 9.1K 116.6s",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B18",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'GPT-6 Luna · Low'.",
+   "url": "https://hex.tech/databench/",
+   "quote": "39 GPT-6 Luna · Low 30.3% $0.01 2.6K 63.5s",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B19",
+   "level": "none",
+   "addon": false,
+   "note": "No row for this model version: DOM search of the board found no 'Gemini' string; board rows checked in full (86 rows). No Google model on the board at all.",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B20",
+   "level": "none",
+   "addon": false,
+   "note": "No row for this model version: DOM search of the board found no 'Gemini' string; board rows checked in full (86 rows). No Google model on the board at all.",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B21",
+   "level": "none",
+   "addon": false,
+   "note": "No row for this model version: DOM search of the board found no 'Gemini' string; board rows checked in full (86 rows). No Google model on the board at all.",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B22",
+   "level": "none",
+   "addon": false,
+   "note": "No row for this model version: DOM search of the board found no 'Gemini' string; board rows checked in full (86 rows). No Google model on the board at all.",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B23",
+   "level": "none",
+   "addon": false,
+   "note": "No Fable 5.2 row on the board (only Fable 5 and Fable 5.1 rows). The 2026-11-12 changelog says Fable 5.2 was added, but no Fable 5.2 row is published; announced-only does not count.",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B24",
+   "level": "none",
+   "addon": false,
+   "note": "No Fable 5.2 row on the board (only Fable 5 and Fable 5.1 rows). The 2026-11-12 changelog says Fable 5.2 was added, but no Fable 5.2 row is published; announced-only does not count.",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B25",
+   "level": "none",
+   "addon": false,
+   "note": "No Fable 5.2 row on the board (only Fable 5 and Fable 5.1 rows). The 2026-11-12 changelog says Fable 5.2 was added, but no Fable 5.2 row is published; announced-only does not count.",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B26",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'Opus 5.5 · Max' (Anthropic group lists 'Opus 5.5').",
+   "url": "https://hex.tech/databench/",
+   "quote": "1 Opus 5.5 · Max 70.5% $3.57 115.1K 677.2s",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B27",
+   "level": "partial",
+   "addon": false,
+   "note": "No XHigh row for Claude Haiku 5.5; same version at High/Medium/Low. Relied on row 'Claude Haiku 5.5 · High'.",
+   "url": "https://hex.tech/databench/",
+   "quote": "44 Claude Haiku 5.5 · High 28.0% $0.06 28.8K 85.2s",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B28",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'Claude Haiku 5.5 · Medium'.",
+   "url": "https://hex.tech/databench/",
+   "quote": "43 Claude Haiku 5.5 · Medium 28.0% $0.03 16.2K 58.4s",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B29",
+   "level": "native",
+   "addon": false,
+   "note": "Row 'Claude Haiku 5.5 · Low'.",
+   "url": "https://hex.tech/databench/",
+   "quote": "52 Claude Haiku 5.5 · Low 23.0% $0.02 10.4K 42.3s",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B30",
+   "level": "none",
+   "addon": false,
+   "note": "No row for this model version: DOM search of the board found no 'Muse' string; board rows checked in full (86 rows). No Muse Ember row.",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B31",
+   "level": "none",
+   "addon": false,
+   "note": "No row for this model version: DOM search of the board found no 'Muse' string; board rows checked in full (86 rows). No Muse Ember row.",
+   "url": "",
+   "quote": "",
+   "rendered": false,
+   "gated": false
+  }
+ ],
+ "blocked": [],
+ "security_notes": []
+}

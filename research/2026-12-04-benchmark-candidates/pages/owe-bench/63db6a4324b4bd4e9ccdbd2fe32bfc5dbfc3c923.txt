@@ -1,0 +1,38 @@
+https://www.mercor.com/apex/open-world-engineer-leaderboard/software/
+2026-12-04T14:28:00Z
+rendered: true
+[Built-in browser, rendered body text of the Software domain page (reached via "View more" on the Software domain card). Nothing reworded; sample-task text abridged.]
+
+Home / APEX / OpenWorldEngineer / Software
+OpenWorldEngineer: Software
+Data engineering (streaming ETL, a Parquet lakehouse, a join engine), databases (a SPARQL store, SQL change replay), languages (a bytecode VM, function layout) and systems (an embedded graphics renderer)
+Evaluate my AI
+APEX-Accounting APEX-Agents APEX-SWE APEX-1 OpenWorldEngineer Engineering ML Science Software
+Benchmark OpenWorldEngineer | Domain Software | Pass Mean@8
+GPT-6.2 AstraMax 64.8%
+Fable 5.2Max 62.2%
+Opus 5.5Max 49.7%
+GPT-6 AstraMax 44.3%
+GPT-6.1 SolMax 43.1%
+Sonnet 5.5Max 42.2%
+Fable 5.1Max 36.6%
+Gemini 4 NeonxHigh 33.8%
+Gemini 4 CarbonHigh 31.5%
+Gemini 4 ArgonHigh 22.1%
+Kimi K3.1 ProMax 16.1%
+DeepSeek-V4.1-FlashMax 14.7%
+GLM-5.3Max 14.6%
+Muse Wonder 1.0Max 14.2%
+Grok 4.7xHigh 8.4%
+BeamMax 3.6%
+InklingMax 1.4%
+GPT-6.2 AstraMax Score: 64.8% | 8 tasks | Software | Mean@8
+Sample task (1 out of 8)
+This sample task is provided for illustration only. Each model's trajectory is its best of eight attempts on this task, so it may not reflect its overall performance within this domain. Domain scores average every task in the domain.
+The task
+Make an exact join-analytics engine use less CPU time. It reads one database and a batch of conjunctive queries on standard input and writes grouped aggregates to standard output. The deliverable is a static Linux ELF64 executable of at most 256 MiB, at /app/engine. ...
+What the agent starts with
+The agent gets the working indexed C++ starter, a build helper for optimized static binaries, and a specification of the input and output protocol, the input bounds and each database's scoring target. It also gets the published workload generator and sandbox code for public development data (scoring uses private databases), an evaluator for public feedback on any family, and 4 CPUs, 8 GB, g++ and public internet access.
+No rubric data available for this model.
+
+[Observation] Software domain = 8 of 26 tasks (31%). The other 18 are Science 6, ML 7, Engineering 5. Same 17 model rows and effort labels as the overall board. No date or harness shown.

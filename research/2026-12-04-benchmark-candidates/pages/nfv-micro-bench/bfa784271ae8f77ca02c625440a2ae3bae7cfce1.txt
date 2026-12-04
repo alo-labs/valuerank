@@ -1,0 +1,252 @@
+https://raw.githubusercontent.com/microsoft/neuro-formal-verification/HEAD/paper/LEADERBOARD.md
+2026-12-04T14:02:03Z
+rendered: false
+<!-- Copyright (c) Microsoft Corporation.
+Licensed under the MIT License. -->
+
+# nfv-micro-bench leaderboard
+
+The [leaderboard](https://microsoft.github.io/neuro-formal-verification/)
+compares results on the frozen **206 Python programs, docstrings and complete
+postconditions** in [nfv-micro-bench](README.md). It refreshes from persistent
+Actions-owned statistics whenever the nightly benchmark completes, including
+failed runs with archived partial statistics. Publication does not run inference.
+
+## Results and ranking
+
+The current prototype implementation lists **model-conditional** results from
+the native Dafny/Lean PR reviewer (`NFV`). Backend filters preserve global ranks; expandable evidence details
+disclose the pipeline, commit, date and budgets. `verified` means an NFV proof of
+the complete supplied model property, `refuted` an NFV refutation of that property,
+and `abstain` neither. Internal `correct`/`incorrect` prediction identifiers are preserved.
+Results concern translated models under stated assumptions, not confirmed source
+bugs or proofs of source correctness. Source mappings are provenance, not proof
+of semantic equivalence.
+
+Only completed 206-entry native PR-reviewer runs with matching recorded budgets
+enter the default ranking, for either backend: six syntax repairs, five verification
+repairs, ten refutation repairs across five witness candidates, 60 seconds per
+verifier call, 240 seconds per model call and 1,800 seconds per program, with
+assumption minimization disabled. Missing or different budgets are ineligible,
+not inferred from current defaults. Each tool/backend/model uses
+its **best historical completed full run**, selected by F1, then coverage and
+recency (with newer successful attempts breaking otherwise identical ties).
+Scores are never aggregated across runs or attempts. Partial runs,
+interrupted attempts and pilots cannot displace that result. The selected date, NFV commit
+and budgets remain visible; best historical scores do not measure only the
+latest implementation.
+The page and downloadable data retain only one selected default-budget result per
+tool/backend/model configuration, with no run-history listing. Older runs,
+pilots and failures remain in Actions and the persistent Discussion archives.
+Raw verdict counts remain available in the downloadable data and linked
+statistics rather than the leaderboard table.
+Completion means every entry reached either a native outcome or a terminal
+infrastructure failure, not that every request succeeded. Infrastructure failures
+are shown separately, remain in the full 206-entry accuracy/coverage/F1 denominator,
+and are excluded from decisive accuracy; they are not formal abstentions.
+Such runs retain a failed Actions status even after publishing complete statistics.
+New runs record a shared request policy of 64,000 output tokens, including
+reasoning, at medium effort through the configured Copilot provider. Requested
+headroom does not establish that different providers honor the same output limit.
+
+An **extended-budget Lean bucket for Opus 5.5 and GPT-5.6** appears below the official default ranking when a
+completed native run matches its separately recorded profile: twelve draft
+repairs, twelve verification repairs, twelve refutation repairs for one witness,
+120 seconds per verifier call, 1,200 seconds per model call and 9,000 seconds per
+entry, with assumption minimization disabled. Each model's best full run is selected by
+the same F1, coverage and recency rules, but never displaces a default-budget
+result. The bucket is explicitly supplementary, outside the official leaderboard
+and default budget; the download keeps
+it separately under `extended_leaderboard` and records `extended_review_budgets`.
+This is not an import of the historical core-runner experiment or a guarantee of
+equivalent modeling, proof search or cost.
+
+Ranking uses **F1**, then decisive coverage and recency. For this benchmark,
+**recall = agreement** with inherited labels over all 206 entries and
+**precision = decisive accuracy** (agreement among non-abstentions).
+F1 is their harmonic mean: `2 * precision * recall / (precision + recall)`.
+F1 is zero when no results agree or none are decisive; precision is N/A when
+none are decisive. These are benchmark-specific definitions, not per-class
+precision/recall. Inherited labels are not independently proved
+ground truth; disagreements need investigation. Matching budgets do not establish
+equivalent source modeling across NFV commits or backends. Wall time includes worker
+queueing. Estimated USD costs convert recorded credits at **100 AIC = $1**;
+they are not an invoice, and missing costs are unavailable, not zero.
+Download `leaderboard.json` for the same selected records, derived metrics,
+estimated USD costs and original accounting.
+
+The nightly Actions workflow runs `gpt-5.6-sol` with **Dafny at 08:17 UTC**
+and **Lean at 09:17 UTC**. Each run
+resolves the latest trusted `dev` to one immutable NFV SHA. It evaluates all
+206 entries with the shared repair/time budgets, without changing the PR
+reviewer's `NFV_MODEL`. The cron time selects the scheduled backend; manual runs
+select the `backend` input (Dafny by default), independently of the PR reviewer's
+`NFV_BACKEND`. Other models and extended budgets require separately approved
+manual runs. GitHub may delay scheduled starts; non-cancelling
+concurrency queues overlapping sweeps (up to 100 pending runs) without replacing
+an earlier queued run. Two full sweeps spend personal inference and threat-detection
+credits daily; see [maintainer operations](../workflow/MAINTAINER.md#nightly-nfv-micro-bench).
+
+### Native Lean reference result
+
+The [206-entry Opus/Lean run](https://github.com/microsoft/neuro-formal-verification/actions/runs/46968712157)
+uses NFV `46400398f5ceb6ef14251600bc67e58b05906c5d`, the shared repair/time
+profile above, and the recorded 64k/medium request policy.
+
+| Model | F1 | Accuracy | Precision | Coverage | Infra failures | Recorded est. USD |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| claude-opus-5.5 | 82.63% | 76.21% | 90.23% | 84.47% | 5 | $41.85 |
+
+All 206 entries settled: 68 NFV proofs, 106 NFV refutations, 25 model-validation
+failures, two resource-exhausted outcomes and five terminal infrastructure
+failures. There are 157 label agreements among 174 decisive predictions.
+The infrastructure failures remain in the denominator; no entry is unfinished.
+All dispositions, native acceptance evidence and failure artifacts were
+independently replayed. Actions is unsuccessful because infrastructure failures
+occurred, not because the sweep was interrupted. The 26 response-usage ledgers
+record 4,184.73278 AIC; recorded usage is not an invoice or a guarantee of
+accounting for an aborted request without a final usage event.
+
+### Native Lean budget comparison
+
+These completed native sweeps use the frozen dataset and recorded 64k/medium
+request policy. The two extended runs share reviewer revision
+`700d3bcce381407ff4150adfc777dbf293e8bc0f`; the two default GPT runs share
+`c514951f72b7a240dbc240373e54f32d329177d4`.
+
+| Model / statistics | Budget | F1 | Accuracy | Precision | Coverage | Infra failures | Recorded est. USD |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Opus 5.5](https://github.com/microsoft/neuro-formal-verification/discussions/111#discussioncomment-20094858) | Extended | 81.72% | 73.79% | 91.57% | 80.58% | 3 | $64.85 |
+| [GPT-5.6](https://github.com/microsoft/neuro-formal-verification/discussions/111#discussioncomment-20096860) | Extended | 71.81% | 58.74% | 92.37% | 63.59% | 0 | $39.86 |
+| [GPT-6.2](https://github.com/microsoft/neuro-formal-verification/discussions/111#discussioncomment-20092521) | Default | 66.27% | 53.88% | 86.05% | 62.62% | 0 | $12.84 |
+| [GPT-5.6](https://github.com/microsoft/neuro-formal-verification/discussions/111#discussioncomment-20093402) | Default | 66.25% | 51.46% | 92.98% | 55.34% | 0 | $26.50 |
+
+Every sweep settled all 206 entries with none unfinished. Native acceptance
+records, case-bound infrastructure failures and all expected response-usage
+ledgers were independently replayed against the published statistics; this was
+evidence validation, not fresh local Lean kernel execution. Extended Opus records
+6,484.83114 AIC, extended GPT-5.6 3,986.24872 AIC, default GPT-6.2 1,283.52825 AIC
+and default GPT-5.6 2,650.46428 AIC, including inference and threat detection.
+The extended profile improves GPT-5.6 F1 by 5.56 percentage points in these runs,
+but Opus F1 is 0.91 points below its default-budget reference above. Different
+runs and reviewer revisions do not isolate the causal effect of budget.
+
+The following diagnostic counts contrast these extended runs with the selected
+default-budget Dafny/Lean runs. Infrastructure failures are separate from
+abstentions; validation failures include translation and witness acceptance,
+not solely Lean type errors.
+
+| Model / backend | Budget | Validation failures | Proof search exhausted | Abstentions | Infra failures |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Opus 5.5 / Dafny | Default | 10 | 10 | 20 | 0 |
+| Opus 5.5 / Lean | Default | 25 | 2 | 27 | 5 |
+| Opus 5.5 / Lean | Extended | 35 | 2 | 37 | 3 |
+| GPT-5.6 / Dafny | Default | 30 | 13 | 43 | 0 |
+| GPT-5.6 / Lean | Default | 78 | 14 | 92 | 0 |
+| GPT-5.6 / Lean | Extended | 66 | 9 | 75 | 0 |
+| GPT-6.2 / Dafny | Default | 70 | 6 | 76 | 0 |
+| GPT-6.2 / Lean | Default | 75 | 2 | 77 | 0 |
+
+Extended Opus's 35 validation failures comprise 23 translation refusals
+(10 primarily floating-point semantics, 10 dynamic list element types and
+three Unicode semantics) and 12 invalid witness responses (eight malformed JSON,
+four non-concrete values). Its other two abstentions exhausted proof search.
+Extended GPT-5.6 has 65 translation refusals, one failure to establish a feasible
+input for the frozen domain, and nine proof-search abstentions. These are
+recorded diagnostics, not proofs that faithful modeling is impossible.
+The other runs' broad validation counts do not establish the same detailed causes.
+Default comparison run IDs are `46723838807` (Opus/Dafny), `46968712157`
+(Opus/Lean), `46723840141` (GPT-5.6/Dafny), `46981267011` (GPT-5.6/Lean),
+`46723839122` (GPT-6.2/Dafny) and `46981259410` (GPT-6.2/Lean); their statistics
+remain linked from the leaderboard archives.
+
+## Tool integrations
+
+**New-tool submissions are not currently open.** There is no tool-proposal issue
+form or public submission entry point. External-tool ingestion is not implemented.
+Rankings accept only NFV's Dafny/Lean PR-review evidence pipeline.
+Native Lean proofs use kernel/axiom checks and separate input-domain or
+concrete-witness evidence. Core-runner experiments use a different protocol and
+are not imported or relabeled as native reviewer results. The site reads the
+persistent native statistics archives, not local development-run bundles.
+Other backends need explicit admission/checker support; a new
+backend string alone cannot enter the ranking. The site rejects unsupported
+tool/backend records.
+
+The proposed contract below is retained for maintainer integration work, not as
+an invitation to submit a tool. Integrations require reviewed immutable releases,
+label-blind inference, complete checksummed evidence including unsuccessful
+attempts, and independent rechecking with pinned tools.
+
+### Proposed adapter and evidence contract
+
+Use a command with explicit input and output locations, for example:
+
+```text
+your-tool run --input cases.json --output results/
+```
+
+The tool receives label-blinded cases containing `case_id`, `source`,
+`docstring`, `entry_point` and the complete `postcondition`. This is the
+proposed adapter contract, not an installed NFV adapter CLI.
+Retain the public dataset hash and the scorer's ID mapping outside inference.
+
+```text
+results/
+  manifest.json
+  results.jsonl
+  cases/<case-id>/
+    model.dfy or Model.lean
+    source-map.json
+    assumptions.json
+    witness.json
+    checker.log
+```
+
+`manifest.json` identifies the dataset hash, tool commit/image, backend and
+verifier versions, model/configuration, limits, timestamps, usage and hashes
+of evidence files. `results.jsonl` has exactly one record per entry with
+`case_id`, `label` (`verified`, `refuted`, `abstain`), evidence paths and
+abstention/failure reason where applicable. Paths must be relative to the bundle.
+Distinguish infrastructure failures from an ordinary inability to prove a claim.
+
+Every decisive result needs the translated program, exact formalization of the
+**whole** supplied postcondition, and a reproducible proof-checking command.
+Keep all conjuncts and quantifier grouping. A refutation must prove its negation
+on an explicitly inhabited domain and include a checked concrete witness;
+verification failure is not refutation. Record termination/exception semantics
+and unsupported Python features. No `sorry`, arbitrary axioms, unchecked
+assumptions, admitted obligations or proof-bypassing verifier options are allowed.
+
+Additional preconditions are permitted only when disclosed and accompanied by
+a checked input-domain witness. Identify **original-domain** and
+**strengthened-domain** claims separately; restricting inputs must not be presented
+as full-domain verification. Freeze computation, contracts and assumptions before
+proof search. The current native track is model-conditional and does not certify
+original-domain coverage; those stricter tracks require additional admission
+checks before launch.
+
+Every original source line must have an exact, hash-bound mapping to formal
+computation/declarations/specifications or an explicit non-executable
+classification for comments, docstrings and blank lines. Record synthetic
+helpers and proof annotations separately, and map the postcondition to the
+formal goal. Mappings cannot replace a semantic correspondence assessment.
+
+Maintainer-run integrations require reviewed immutable releases on isolated,
+disposable workers with bounded resources, controlled network access and no
+repository secrets exposed to submitted tools. Proof checking and publication
+remain separate. Never execute submitted PR code in a privileged workflow.
+Authors can self-run without approval; maintainer-funded inference requires
+explicit authorization.
+
+## Evidence retention
+
+Archived aggregate statistics persist in Discussions and are revalidated before
+site generation. Native Actions evidence currently expires after seven days;
+statistics artifacts expire after 30 days. Links to expired artifacts are not
+claims of fresh proof replay. Download artifacts before expiry. Future external
+integrations require durable evidence hosting; aggregate historical statistics alone
+do not establish compliance with a new checker or stricter track.
+
+Retain the [dataset license](DATA_LICENSE.md), [attribution](DATA_PROVENANCE.md)
+and incorporated upstream notices when redistributing benchmark material.

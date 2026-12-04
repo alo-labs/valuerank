@@ -1,0 +1,100 @@
+https://vulcanbench.com/build-offs/01-ski-sim.html
+2026-12-04T13:45:00Z
+rendered: false (live bytes fetched in the built-in browser and verified SHA-256 identical to github.com/morganlinton/VulcanBenchCOM@5a64399 build-offs/01-ski-sim.html; text extracted from that HTML, scripts and styles removed, JSON-LD kept)
+Ski simulators: Chamonix Ski Sim and Tahoe Ski Adventures | VulcanBench Build-offs
+[JSON-LD]
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "@id": "https://vulcanbench.com/build-offs/01-ski-sim.html#article",
+ "headline": "Ski simulators: Chamonix Ski Sim and Tahoe Ski Adventures",
+ "description": "Build-off 01: Google's Chamonix Ski Sim, a sample app built with Gemini in Google AI Studio, beside Tahoe Ski Adventures, built by Claude Fable 5.2 in Claude Code after being shown it. Play both in your browser and vote for the one you prefer. A reader poll, not a benchmark; how each was made is disclosed.",
+ "datePublished": "2026-11-22T14:00:00+00:00",
+ "dateModified": "2026-11-23T03:00:00+00:00",
+ "mainEntityOfPage": "https://vulcanbench.com/build-offs/01-ski-sim.html",
+ "image": "https://vulcanbench.com/assets/og-image.png",
+ "author": {"@type": "Person", "@id": "https://vulcanbench.com/#morgan", "name": "Morgan Linton", "url": "https://www.morganlinton.com/", "sameAs": ["https://www.morganlinton.com/", "https://github.com/morganlinton"]},
+ "publisher": {"@id": "https://vulcanbench.com/#org"}
+}
+ VulcanBench
+ Home
+ Benchmarks
+ Leaderboard
+ Build-offs
+ Reports
+ Methodology
+ Eval suite builder
+ Blog
+ Home
+ /
+ Build-offs
+ /
+ Ski simulators
+Build-off No. 01
+Ski simulators: Chamonix Ski Sim and Tahoe Ski Adventures
+Two browser ski games, each built by a model. Play both, then vote for the one you prefer.
+2026-11-22 · Morgan Linton · browser games · 2 entries · reader vote
+A build-off takes an open-ended brief, lets each model build a complete working thing, and puts the results side by side for you to try. This is the first one: two skiing games that run in a browser. VulcanBench does not score either one. Play both, then vote for the one you would rather have shipped.
+Chamonix Ski Sim
+ Google · Gemini · Google AI Studio
+A free-ski simulator set on the Vallée Blanche in the Mont Blanc massif. Its own controls list a helmet view, a time-of-day setting, a scout view, replays, avalanches and switch riding.
+ Play Chamonix Ski Sim
+Opens in Google AI Studio in a new tab. It may ask you to sign in with a Google account.
+Tahoe Ski Adventures
+ VulcanBench · Claude Fable 5.2 · Claude Code
+A ski game on an invented, procedurally generated mountain that looks down on Lake Tahoe, with place names borrowed from the resorts around it. A 43-gate race with medal times and a ghost of your best run, a free-ride mode with other skiers, tricks and avalanches, and four weather settings.
+ Play Tahoe Ski Adventures
+Opens on this site in a new tab. No sign-in. Your best times are kept in your browser only.
+Both games show their controls on screen and both are built for a keyboard or a touch screen. Give each a few runs before you make up your mind.
+Cast your vote
+Once you have played both, pick the one you would rather have shipped. The tally appears after you vote, so the running count does not steer you.
+ Chamonix Ski Sim
+ Tahoe Ski Adventures
+Chamonix Ski Sim
+Tahoe Ski Adventures
+This is a reader poll, not a measurement: see why this is not a benchmark. One vote per network address, and you can change yours.
+What to look for
+There is no rubric. These are the questions I would ask of both:
+The first minute. Can you work out how to start and steer without reading anything?
+The skiing. Does carving, speed and falling feel like something you can learn and get better at?
+The mountain. How does it look and sound, and does it hold up when you stop and look around?
+The second run. Is there a reason to go again?
+The rough edges. What broke, stuttered or confused you, and on what device?
+How each entry was made
+The two entries were not made under the same conditions, and much less is known about one of them. Everything below about Chamonix Ski Sim comes from its public app page. Everything about Tahoe Ski Adventures comes from the session and the repository it was built in.
+ | | Chamonix Ski Sim | Tahoe Ski Adventures
+ | Published by | Google, as a sample app in Google AI Studio | VulcanBench
+ | Model | Gemini. The version is not stated on the app page. | Claude Fable 5.2 (claude-fable-5-2)
+ | Tool | Google AI Studio | Claude Code. Built on November 21, 2026. Its graphics and its skier were reworked on November 22, after it was first published here.
+ | Brief | Not published | “Google made this ski simulator in Gemini, can you build something similar in Fable?” and later, “I’m off to bed, do everything you can overnight so I wake up to a game I can compare to what Google shared” The day after, for the graphics rework: “can we make the graphics on the tahoe ski adventure even better?” A second request the same day asked for the skier to be fixed and made to look more like a person, and for more realistic skis.
+ | Saw the other entry | No. It came first. | Yes. Fable 5.2 was given the link and looked at Chamonix Ski Sim before and during the build.
+ | Human involvement | Not published | No person wrote or edited code. I unblocked the browser once so it could open Google’s app, and asked for the commit and the pull request. The name, the Tahoe place names and the switch to feet and miles per hour are my choices: Fable 5.2 called the game Fall Line, set it on a fictional French peak and measured it in metres. I also asked for the graphics rework; what to change was left to Fable 5.2. And I played the published game and reported that the skier’s legs came apart from the boots in turns, which Fable 5.2 then fixed.
+ | Attempts | Not published | One build, not the best of several. It has been revised since: see the notes.
+ | Time, tokens and cost | Not published | Not recorded. Its first 15 commits run from 20:19 to 21:18 Pacific time on November 21; the work before the first commit was not timed, and neither was the graphics rework.
+ | Testing before release | Not published | Automated only: scripted runs, an autopilot that finishes the race, and a review pass by the same model that found twelve bugs, all fixed. No person played it during the build; the fault in the skier’s legs was found only when I played it after publication. The graphics rework was checked the same way, including that the course and an autopilot run came out identical before and after.
+ | Built with | See the Code tab on its app page | three.js 0.187 and plain JavaScript, bundled with Vite. No image or sound files: the terrain, scenery and audio are generated in code.
+Why this is not a benchmark
+The conditions differ. Chamonix Ski Sim is a published showcase. Its brief, the number of attempts behind it and how much a person edited it are not public. Tahoe Ski Adventures was built afterwards, by a model that had seen it and was asked for something similar, and it has had two further rounds of graphics work since it was first published here, one of them prompted by a fault I found while playing it.
+They are not the same game. Tahoe Ski Adventures is not a copy. Despite its name, its Tahoe place names and the lake in its view, its mountain is invented, where Google’s is set on a real one, and it adds a gate race that Google’s does not have. The features do not line up one to one.
+One sample each. A single build from each side, with no repeat runs, no fixed task and no rubric, says little about what either model does on average.
+The vote is a show of hands. Voters choose themselves, they know which model built which game, and nothing checks that they played both. One vote per network address is a courtesy limit that is easy to get around. The tally says which game this page’s readers preferred, and nothing more general about either model.
+VulcanBench is not neutral here. I commissioned one of the two entries, and Claude Fable 5.2, the model that built it, also drafted this page. I have kept the page to facts and to links so that the judging stays with you.
+A controlled version would give every model the same brief, the same tools and the same time, with no sight of the other entries, and then collect votes on unlabelled builds. This build-off does none of that. Treat it as two demos side by side.
+Notes
+Tahoe Ski Adventures on this site. The playable build is served from this site and is the build Fable 5.2 wrote, with six later changes, each made by Fable 5.2 at my request. Nine long dashes in its on-screen text were replaced with colons and hyphens to meet this site’s writing rule. It was renamed: Fable 5.2 called it Fall Line, and it was published here under that name on November 22, 2026, before I renamed it Tahoe Ski Adventures later that day. And its place names were re-themed: Fable 5.2 had set it on a fictional French peak, and the sections of the run, the lifts and the signs now carry Lake Tahoe names. Along the way, board lettering that read mirrored on one side of the piste was fixed. After that came two changes that go beyond naming. Its graphics were reworked on November 22, 2026: the far peaks and the sea of cloud below them gave way to a view of the lake and the ranges beyond it, the valley walls were reshaded as granite and snow, and the trees were remodelled. And it now opens in feet and miles per hour, where it used to open in metres and kilometres per hour; the other units are still on the title screen. Last, the skier was remodelled the same day, after I played the game and saw its legs come apart from its boots in turns: the legs now follow the boots, and the figure, boots, bindings, skis and poles were rebuilt. The course, the physics and the medal times did not change, and votes cast under the old name carry over. Any vote cast before these reworks was for the game as it looked then. It bundles three.js under the MIT License; the notice is in THIRD_PARTY_LICENSES.txt.
+The resort names. Sections and lifts in Tahoe Ski Adventures are named for four Lake Tahoe ski resorts: Northstar, Diamond Peak, Mt. Rose and Kirkwood. The names are a nod to those places and nothing more. The game is not affiliated with, sponsored by or endorsed by any of those resorts, and its terrain does not model theirs.
+The vote. A vote stores your choice, the time, and a keyed hash of your network address that is used only to keep it to one vote per address. The address itself is not stored and the hash cannot be turned back into it without a key that stays on the server. No account and no cookie are involved; your browser remembers your choice so the page can show it again.
+Chamonix Ski Sim. It is Google’s app and Google hosts it, so it may change or move after this page was written. The description above is from its app page as it stood on November 22, 2026.
+ All build-offs →
+ Share on X
+ Read the benchmarks
+← All build-offs
+ Measured across tasks, effort, time and cost.
+ Benchmarks
+ Reports
+ Leaderboard
+ Methodology
+ Blog
+ Support
+ Repository
+ VulcanBench

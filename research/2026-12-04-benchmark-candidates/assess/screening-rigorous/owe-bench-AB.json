@@ -1,0 +1,411 @@
+{
+ "product": "OWE-Bench / OpenWorldEngineer (Mercor)",
+ "slug": "owe-bench",
+ "grade": "screening",
+ "version_or_commit": "Boards read 2026-12-04: mercor.com/apex board (17 rows) and openworldengineer.mercor.com/evals (18 rows, adds GPT-6.2 Sol); both undated. Paper arXiv 2611.30017v2 (1 Dec 2026, 14 models). B items rated on the Software domain view (8 of 26 tasks).",
+ "range": "AB",
+ "items": [
+  {
+   "id": "A1",
+   "level": "native",
+   "addon": false,
+   "note": "Every row on both owner boards shows a model version plus an effort label (Max, xHigh, High); the owner site spells it out ('OPENAI · MAX EFFORT'). Page data carries an effort field for each of the 17 apex rows. Kimi 'K3.1' = K3.1 Pro per the paper.",
+   "url": "https://openworldengineer.mercor.com/evals.html",
+   "quote": "1 GPT-6.2 Astra OPENAI · MAX EFFORT 67.2%± 8.7 $191 9.7 h",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A2",
+   "level": "partial",
+   "addon": false,
+   "note": "Both owner boards are public and capturable (mercor.com/apex is a Next.js page with the rows embedded as JSON; data on Hugging Face, code on GitHub under Apache-2.0). Neither board shows a 'last updated' date; the only dates in the page data are per-model release_date fields. Dates come from the paper, arXiv 2611.30017 v1 23 Nov and v2 1 Dec 2026 (14 models). Partial: public and capturable but undated.",
+   "url": "https://arxiv.org/abs/2611.30017",
+   "quote": "[Submitted on 23 Nov 2026 (v1), last revised 1 Dec 2026 (this version, v2)]",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A3",
+   "level": "native",
+   "addon": false,
+   "note": "Main score Mean@8 is normalized 0-100% (baseline 0%, ceiling 100%) with a 95% interval. Elo is offered as a second view but is not the default.",
+   "url": "https://www.mercor.com/apex/open-world-engineer-leaderboard/",
+   "quote": "Each attempt is rescaled so the untouched baseline scores 0% and the task's ceiling scores 100%, so both incremental gains and major breakthroughs count.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A4",
+   "level": "partial",
+   "addon": false,
+   "note": "No harness shown on either board (the apex page's harnesses array is empty). The paper names one harness for all 14 models it covers (a fork of FrontierSWE's Proximus harness). The later board rows (GPT-6.2 Astra, GPT-6.2 Sol, Gemini 4 Neon) are not covered by any harness statement I found. Documentation only, so partial.",
+   "url": "https://arxiv.org/html/2611.30017",
+   "quote": "Agents ran in a fork of the Proximus harness from FrontierSWE [96], with artifact submission, image viewing, and search and page fetch over the 1 October 2026 snapshot.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A5",
+   "level": "native",
+   "addon": false,
+   "note": "Mercor (a data and evaluation company, not a model vendor) runs every model itself, 8 attempts per task, with a deterministic verifier in a separate container. No vendor-submitted rows are indicated.",
+   "url": "https://arxiv.org/html/2611.30017",
+   "quote": "Fourteen models each ran eight independent trials per task, 2,912 trials in all",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A6",
+   "level": "partial",
+   "addon": false,
+   "note": "Disputed item. Overall: 26 tasks in 4 domains. Software 8/26 (31%): data engineering (streaming ETL, Parquet lakehouse, join engine), databases (SPARQL store, SQL change replay), languages (bytecode VM, function layout), systems (LVGL renderer); mostly performance work on code. The other 18 (69%) are ML 7 (GPU kernels, post-training, speculative decoding), Science 6 (seismic, storm surge, quantum-chemistry kernels) and physical Engineering 5 (CAD, concrete frames, aircraft design). Paper counts ML 6 / SC 7. All 26 produce code or programs, but only the software domain is SWE as such. Partial overall. The owners publish a separate Software score (apex /software/ page and a Software filter on openworldengineer.mercor.com/evals) for the same 18 models, which I would rate native for A6. B items are rated on that software subset.",
+   "url": "https://openworldengineer.mercor.com/how-it-works.html",
+   "quote": "EXAMPLE TASKS Function Page Layout 4 h, LVGL Renderer Speedup 16 h, MicroPython VM Speedup 16 h. All 8 tasks",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A7",
+   "level": "native",
+   "addon": false,
+   "note": "Inferred: the paper (v1 23 Nov, v2 1 Dec 2026) lists 14 models with Fable 5.2 best at 54.6%. On 2026-12-04 the boards show GPT-6.2 Astra (67.2%), Gemini 4 Neon and (owner site) GPT-6.2 Sol, none in the paper, so rows were added after 23 Nov, within 30 days. The page data also has Fable 5.2 release_date 2026-11-09. No board date is shown.",
+   "url": "https://www.mercor.com/apex/open-world-engineer-leaderboard/",
+   "quote": "GPT-6.2 AstraMax 67.2% ±8.7%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A8",
+   "level": "native",
+   "addon": false,
+   "note": "Top overall 67.2% (GPT-6.2 Astra); software subset top 64.8%, with frontier rows spread 31-65%. Not saturated. Caveat: software-only intervals are wide (±10-18 points on 8 tasks), so neighbours often overlap.",
+   "url": "https://openworldengineer.mercor.com/evals.html",
+   "quote": "1 GPT-6.2 Astra OPENAI · MAX EFFORT 64.8%± 14.2 $214 10.3 h",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A9",
+   "level": "native",
+   "addon": false,
+   "note": "OWE-Bench is Mercor's own benchmark ('A MERCOR BENCHMARK, BUILT ON HARBOR'); no Artificial Analysis involvement is stated.",
+   "url": "https://www.mercor.com/apex/open-world-engineer-leaderboard/",
+   "quote": "There are 26 tasks across 4 domains: science, software, ML, and engineering.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B1",
+   "level": "partial",
+   "addon": false,
+   "note": "Software view (openworldengineer.mercor.com/evals, filter Software; same rows on mercor.com/apex .../software/). Row 'GPT-6.2 Astra · MAX EFFORT' only; same version at another effort (max, not xhigh).",
+   "url": "https://openworldengineer.mercor.com/evals.html",
+   "quote": "1 GPT-6.2 Astra OPENAI · MAX EFFORT 64.8%± 14.2 $214 10.3 h",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B2",
+   "level": "native",
+   "addon": false,
+   "note": "Software view (openworldengineer.mercor.com/evals, filter Software; same rows on mercor.com/apex .../software/). Row 'GPT-6.2 Astra · MAX EFFORT', software 64.8% (overall 67.2%).",
+   "url": "https://openworldengineer.mercor.com/evals.html",
+   "quote": "1 GPT-6.2 Astra OPENAI · MAX EFFORT 64.8%± 14.2 $214 10.3 h",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B3",
+   "level": "partial",
+   "addon": false,
+   "note": "Software view (openworldengineer.mercor.com/evals, filter Software; same rows on mercor.com/apex .../software/). Only the max row for GPT-6.2 Astra; same version at another effort.",
+   "url": "https://openworldengineer.mercor.com/evals.html",
+   "quote": "1 GPT-6.2 Astra OPENAI · MAX EFFORT 64.8%± 14.2 $214 10.3 h",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B4",
+   "level": "partial",
+   "addon": false,
+   "note": "Software view (openworldengineer.mercor.com/evals, filter Software; same rows on mercor.com/apex .../software/). Only the max row for GPT-6.2 Astra; same version at another effort.",
+   "url": "https://openworldengineer.mercor.com/evals.html",
+   "quote": "1 GPT-6.2 Astra OPENAI · MAX EFFORT 64.8%± 14.2 $214 10.3 h",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B5",
+   "level": "native",
+   "addon": false,
+   "note": "Software view (openworldengineer.mercor.com/evals, filter Software; same rows on mercor.com/apex .../software/). Row 'GPT-6.2 Sol · MAX EFFORT', software 58.6% (overall 55.2%), on the owner's site openworldengineer.mercor.com (18 rows). Not on the mercor.com/apex board (17 rows) or in the paper. Native on the owner's own site; the lead should note the two owner boards differ by this row.",
+   "url": "https://openworldengineer.mercor.com/evals.html",
+   "quote": "3 GPT-6.2 Sol OPENAI · MAX EFFORT 58.6%± 12.5 $70.5 10.3 h",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B6",
+   "level": "partial",
+   "addon": false,
+   "note": "Software view (openworldengineer.mercor.com/evals, filter Software; same rows on mercor.com/apex .../software/). Only the max row for GPT-6.2 Sol (owner site); same version at another effort.",
+   "url": "https://openworldengineer.mercor.com/evals.html",
+   "quote": "3 GPT-6.2 Sol OPENAI · MAX EFFORT 58.6%± 12.5 $70.5 10.3 h",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B7",
+   "level": "partial",
+   "addon": false,
+   "note": "Software view (openworldengineer.mercor.com/evals, filter Software; same rows on mercor.com/apex .../software/). Only the max row for GPT-6.2 Sol (owner site); same version at another effort.",
+   "url": "https://openworldengineer.mercor.com/evals.html",
+   "quote": "3 GPT-6.2 Sol OPENAI · MAX EFFORT 58.6%± 12.5 $70.5 10.3 h",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B8",
+   "level": "partial",
+   "addon": false,
+   "note": "Software view (openworldengineer.mercor.com/evals, filter Software; same rows on mercor.com/apex .../software/). Only the max row for GPT-6.2 Sol (owner site); same version at another effort.",
+   "url": "https://openworldengineer.mercor.com/evals.html",
+   "quote": "3 GPT-6.2 Sol OPENAI · MAX EFFORT 58.6%± 12.5 $70.5 10.3 h",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B9",
+   "level": "partial",
+   "addon": false,
+   "note": "Software view (openworldengineer.mercor.com/evals, filter Software; same rows on mercor.com/apex .../software/). Only the max row for GPT-6.2 Sol (owner site); same version at another effort.",
+   "url": "https://openworldengineer.mercor.com/evals.html",
+   "quote": "3 GPT-6.2 Sol OPENAI · MAX EFFORT 58.6%± 12.5 $70.5 10.3 h",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B10",
+   "level": "native",
+   "addon": false,
+   "note": "Software view (openworldengineer.mercor.com/evals, filter Software; same rows on mercor.com/apex .../software/). Row 'GPT-6.1 Sol · MAX EFFORT', software 43.1% (overall 41.2%); also on the apex board and in the paper.",
+   "url": "https://openworldengineer.mercor.com/evals.html",
+   "quote": "6 GPT-6.1 Sol OPENAI · MAX EFFORT 43.1%± 13.1 $59.8 9.8 h",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B11",
+   "level": "partial",
+   "addon": false,
+   "note": "Software view (openworldengineer.mercor.com/evals, filter Software; same rows on mercor.com/apex .../software/). Only the max row for GPT-6.1 Sol; same version at another effort.",
+   "url": "https://openworldengineer.mercor.com/evals.html",
+   "quote": "6 GPT-6.1 Sol OPENAI · MAX EFFORT 43.1%± 13.1 $59.8 9.8 h",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B12",
+   "level": "none",
+   "addon": false,
+   "note": "No GPT-6.1 Terra row on either owner board (18 and 17 rows) or in the paper's 14-model table. Same result in the overall and Software views.",
+   "url": "",
+   "quote": "",
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B13",
+   "level": "none",
+   "addon": false,
+   "note": "No GPT-6.1 Terra row on either owner board or in the paper. Same result in the overall and Software views.",
+   "url": "",
+   "quote": "",
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B14",
+   "level": "none",
+   "addon": false,
+   "note": "No GPT-6.1 Terra row on either owner board or in the paper. Same result in the overall and Software views.",
+   "url": "",
+   "quote": "",
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B15",
+   "level": "none",
+   "addon": false,
+   "note": "No GPT-6 Luna row (the only GPT-6 row is GPT-6 Astra, a different model). Same result in the overall and Software views.",
+   "url": "",
+   "quote": "",
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B16",
+   "level": "none",
+   "addon": false,
+   "note": "No GPT-6 Luna row on either owner board. Same result in the overall and Software views.",
+   "url": "",
+   "quote": "",
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B17",
+   "level": "none",
+   "addon": false,
+   "note": "No GPT-6 Luna row on either owner board. Same result in the overall and Software views.",
+   "url": "",
+   "quote": "",
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B18",
+   "level": "none",
+   "addon": false,
+   "note": "No GPT-6 Luna row on either owner board. Same result in the overall and Software views.",
+   "url": "",
+   "quote": "",
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B19",
+   "level": "native",
+   "addon": false,
+   "note": "Software view (openworldengineer.mercor.com/evals, filter Software; same rows on mercor.com/apex .../software/). Row 'Gemini 4 Neon · XHIGH EFFORT', software 33.8% (overall 38.1%).",
+   "url": "https://openworldengineer.mercor.com/evals.html",
+   "quote": "9 Gemini 4 Neon GOOGLE · XHIGH EFFORT 33.8%± 17.7 $125 7.1 h",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B20",
+   "level": "partial",
+   "addon": false,
+   "note": "Software view (openworldengineer.mercor.com/evals, filter Software; same rows on mercor.com/apex .../software/). Only the xhigh row for Gemini 4 Neon; same version at another effort.",
+   "url": "https://openworldengineer.mercor.com/evals.html",
+   "quote": "9 Gemini 4 Neon GOOGLE · XHIGH EFFORT 33.8%± 17.7 $125 7.1 h",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B21",
+   "level": "partial",
+   "addon": false,
+   "note": "Software view (openworldengineer.mercor.com/evals, filter Software; same rows on mercor.com/apex .../software/). Only the xhigh row for Gemini 4 Neon; same version at another effort.",
+   "url": "https://openworldengineer.mercor.com/evals.html",
+   "quote": "9 Gemini 4 Neon GOOGLE · XHIGH EFFORT 33.8%± 17.7 $125 7.1 h",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B22",
+   "level": "native",
+   "addon": false,
+   "note": "Software view (openworldengineer.mercor.com/evals, filter Software; same rows on mercor.com/apex .../software/). Row 'Gemini 4 Carbon · HIGH EFFORT', software 31.5% (overall 32.8%).",
+   "url": "https://openworldengineer.mercor.com/evals.html",
+   "quote": "10 Gemini 4 Carbon GOOGLE · HIGH EFFORT 31.5%± 10.7 $72.3 8.2 h",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B23",
+   "level": "native",
+   "addon": false,
+   "note": "Software view (openworldengineer.mercor.com/evals, filter Software; same rows on mercor.com/apex .../software/). Row 'Claude Fable 5.2 · MAX EFFORT' (apex label 'Fable 5.2Max'; plain Max, not 'Adaptive/Max'), software 62.2% (overall 54.6%).",
+   "url": "https://openworldengineer.mercor.com/evals.html",
+   "quote": "2 Claude Fable 5.2 ANTHROPIC · MAX EFFORT 62.2%± 16.1 $152 9.4 h",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B24",
+   "level": "partial",
+   "addon": false,
+   "note": "Software view (openworldengineer.mercor.com/evals, filter Software; same rows on mercor.com/apex .../software/). Only the max row for Claude Fable 5.2; same version at another effort.",
+   "url": "https://openworldengineer.mercor.com/evals.html",
+   "quote": "2 Claude Fable 5.2 ANTHROPIC · MAX EFFORT 62.2%± 16.1 $152 9.4 h",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B25",
+   "level": "partial",
+   "addon": false,
+   "note": "Software view (openworldengineer.mercor.com/evals, filter Software; same rows on mercor.com/apex .../software/). Only the max row for Claude Fable 5.2; same version at another effort.",
+   "url": "https://openworldengineer.mercor.com/evals.html",
+   "quote": "2 Claude Fable 5.2 ANTHROPIC · MAX EFFORT 62.2%± 16.1 $152 9.4 h",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B26",
+   "level": "native",
+   "addon": false,
+   "note": "Software view (openworldengineer.mercor.com/evals, filter Software; same rows on mercor.com/apex .../software/). Row 'Claude Opus 5.5 · MAX EFFORT' (plain Max), software 49.7% (overall 41.6%).",
+   "url": "https://openworldengineer.mercor.com/evals.html",
+   "quote": "4 Claude Opus 5.5 ANTHROPIC · MAX EFFORT 49.7%± 9.9 $142 8.7 h",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B27",
+   "level": "none",
+   "addon": false,
+   "note": "No Claude Haiku 5.5 row (Claude rows: Fable 5.2, Opus 5.5, Sonnet 5.5, Fable 5.1). Same result in the overall and Software views.",
+   "url": "",
+   "quote": "",
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B28",
+   "level": "none",
+   "addon": false,
+   "note": "No Claude Haiku 5.5 row on either owner board. Same result in the overall and Software views.",
+   "url": "",
+   "quote": "",
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B29",
+   "level": "none",
+   "addon": false,
+   "note": "No Claude Haiku 5.5 row on either owner board. Same result in the overall and Software views.",
+   "url": "",
+   "quote": "",
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B30",
+   "level": "none",
+   "addon": false,
+   "note": "No Muse Ember row (the only Meta row is Muse Wonder 1.0, max). Same result in the overall and Software views.",
+   "url": "",
+   "quote": "",
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "B31",
+   "level": "none",
+   "addon": false,
+   "note": "No Muse Ember row on either owner board. Same result in the overall and Software views.",
+   "url": "",
+   "quote": "",
+   "rendered": null,
+   "gated": false
+  }
+ ],
+ "blocked": [],
+ "security_notes": []
+}

@@ -1,0 +1,41 @@
+https://arxiv.org/html/2611.30017
+2026-12-04T14:43:00Z
+rendered: true
+[Built-in browser, rendered arXiv HTML v2 (01 Dec 2026), excerpts used; nothing reworded]
+
+License: CC BY 4.0
+arXiv:2611.30017v2 [cs.AI] 01 Dec 2026
+OWE-Bench: A long-horizon benchmark for measuring real-world engineering
+...
+Results / Protocol and model coverage
+Fourteen models each ran eight independent trials per task, 2,912 trials in all (Table 1; ...). The label Kimi K3.1 denotes Kimi K3.1 Pro, and DeepSeek V4.1 Flash denotes the 1017 checkpoint; Gemini 4 Carbon used the model identifier gemini-4-carbon. Agents ran in a fork of the Proximus harness from FrontierSWE [96], with artifact submission, image viewing, and search and page fetch over the 1 October 2026 snapshot. All other network access was disabled, and the default prompt informed the agent that search was available. A model's score averages each task's eight trials and weights tasks equally.
+...
+Table 1: Mean and best-of-eight scores, with time and cost. ...
+Model Mean 95% CI Best At 0% Time Cost
+Claude Fable 5.2 54.6 46.2–63.0 68.3 0 86 105.08
+GPT-6 Astra 44.2 36.5–51.9 58.3 0 95 234.63
+Claude Opus 5.5 41.6 36.0–47.1 58.4 0 75 75.70
+GPT-6.1 Sol 41.2 34.3–48.0 57.1 0 95 52.12
+Claude Sonnet 5.5 39.0 30.8–47.2 52.7 1 82 38.65
+Gemini 4 Carbon 32.8 27.2–38.3 51.0 0 92 195.51
+Claude Fable 5.1 29.1 24.1–34.1 45.6 0 65 87.70
+Gemini 4 Argon 24.1 18.3–29.9 42.2 1 78 49.44
+Kimi K3.1 13.6 9.7–17.4 20.6 1 61 21.16
+DeepSeek V4.1 Flash 12.4 9.3–15.4 23.4 1 56 1.37
+GLM-5.3 11.8 8.4–15.2 21.0 1 74 24.83
+Grok 4.7 7.0 4.4–9.6 13.8 3 63 146.28
+Beam 1.0 3.3 2.1–4.5 8.9 3 32 1.47
+Inkling 1.1 0.5–1.8 3.8 6 8 3.26
+...
+Models are Claude Opus 5.5 and GPT-6.1 Sol at maximum effort, configured as on the leaderboard.
+...
+Table 9: Mean normalized scores by domain, in points. Each task averages eight trials, and tasks are weighted equally within each domain. SW: software engineering (8 tasks); PE: physical engineering (5); ML: machine learning (6); SC: scientific computing (7). Models follow the overall leaderboard order.
+Model SW PE ML SC
+Claude Fable 5.2 62.2 59.6 60.2 37.4
+GPT-6 Astra 44.3 57.3 43.2 35.7
+Claude Opus 5.5 49.7 40.8 45.8 29.3
+GPT-6.1 Sol 43.1 54.4 43.4 27.5
+...
+Related work: ... FrontierSWE gives agents up to 20 hours on performance engineering, scientific computing and ML research [96] ...
+
+[Observations] The paper (v2, 1 Dec 2026) covers 14 models; GPT-6.2 Astra, GPT-6.2 Sol and Gemini 4 Neon appear on the owner boards on 2026-12-04 but not in the paper, so rows were added after 23 Nov (v1) and apparently after the v2 text. Paper domain counts (ML 6, SC 7) differ from the website (ML 7, Science 6); software is 8 in both. The paper names one harness for all 14 models; the later rows have no harness statement.

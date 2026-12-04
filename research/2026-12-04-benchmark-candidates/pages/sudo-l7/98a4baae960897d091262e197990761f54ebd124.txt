@@ -1,0 +1,40 @@
+https://surgehq.ai/blog/sudo-l7
+2026-12-04T14:13:00Z
+rendered: true
+[Built-in browser, rendered text of <main>, abridged to the passages used; nothing reworded]
+
+THE SURGE AI BLOG
+sudo L7: Do Coding Agents Have the Taste and Judgment of Staff Engineers?
+OCTOBER 8, 2026
+Summary
+Coding agents are getting very good at being L3s. Give them a well-defined ticket, and they can write excellent code.
+...
+sudo L7 is our new coding benchmark that tests whether agents can make those calls too. Across 60 tasks, agents must do more than write working code. They need to understand messy systems, spot hidden risks, make sound engineering decisions, and know when technically correct code is still the wrong thing to ship.
+The results show how far agents still have to go: Opus 5.5 and Sonnet 5.5 lead at 45%, trailed by Astra at 32%. The biggest differences often lie in the professional judgment and behaviors that make someone a good engineer.
+...
+Introducing sudo L7
+sudo L7 is our benchmark for staff-level software engineering: writing code, but also the professional judgment and behavior around it.
+It contains 60 tasks authored by professional software engineers. Tasks are primarily grounded in private production repositories from real companies, alongside open-source projects.
+...
+Sometimes the output is code. Sometimes it's architectural analysis, a rollout plan, or an explanation of why the obvious implementation creates a larger problem.
+All that is software engineering too.
+Tasks span production software across backend, frontend, security, reliability, and architecture, with codebases in Python, TypeScript, JavaScript, Ruby, and other technologies.
+...
+How do frontier agents perform?
+Claude Opus 5.5 and Sonnet 5.5 lead sudo L7, each succeeding on roughly 45% of assignments. GPT-6 Astra follows at approximately 32%.
+Even the strongest coding agents fall short on more than half of these assignments.
+Methodology: grading more than "does it pass?"
+...
+sudo L7 uses expert-authored rubrics across eight dimensions of software engineering behavior, evaluating everything from functional correctness to architectural judgment, verification, and communication.
+...
+For each task, an expert engineer writes task-specific criteria and the context needed to evaluate them. Grader models assess the agent's work against those criteria, using unit tests, static analysis, and other executable checks as evidence where appropriate.
+...
+What does better engineering cost?
+Opus 5.5 and Sonnet 5.5 achieve nearly identical results, succeeding on 45% of assignments. But Opus costs about $10 per task, compared with $14 for Sonnet.
+GPT-6.1 Sol offers a different tradeoff: it succeeds on 30% of assignments at just over $1 per task. That's close to GPT-6 Astra's 32%, at one-fifth the cost.
+...
+To learn more or request access to the benchmark set, reach out to benchmarks@surgehq.ai or explore the sudo L7 leaderboard.
+...
+More Posts (dates as listed): DAYJOB: Accounting DECEMBER 3, 2026; Newtonometry DECEMBER 1, 2026; Glimmers of RSI: Coding Agents Are on an Exponential Curve NOVEMBER 24, 2026; Gemini 4 Neon Scores #1 on the Tuesday@Work Index, Overtaking Claude NOVEMBER 18, 2026; DAYJOB: Law NOVEMBER 18, 2026; The Smallest Claude is a Better Software Engineer Than the Biggest GPT NOVEMBER 13, 2026
+
+[Observation] The blog (8 Oct 2026) reports Opus 5.5 and Sonnet 5.5 at about 45% and Astra at 32%; the live board now shows Fable 5.2 52.2, Sonnet 5.5 50.6, Opus 5.5 46.1, GPT 6.2 Astra 38.3, so the board has been updated since the blog, but the board itself carries no date. No harness is named in the blog.

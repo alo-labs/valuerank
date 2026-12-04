@@ -1,0 +1,1170 @@
+{
+ "slug": "vulcanbench",
+ "range": "CE",
+ "items": [
+  {
+   "id": "C1",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/legacy-settlecore-binary-parity/metadata.json",
+   "quote": "\"source\": \"hand-authored\",",
+   "rendered": false,
+   "reason": "Own path: fetched metadata.json of all 23 suite.json tasks: every one is source hand-authored, repo_scale micro, languages python; CANDIDATES.md rows call them 'subagent-built'. Synthetic binary-parity programs, not real repositories or developer sessions; no professional-engineer authoring or review documented. Earlier suites mined PRs but are not the rated board."
+  },
+  {
+   "id": "C2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "Every model at every reasoning-effort level on 23 hard coding tasks.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "Agent workspaces are placed outside the benchmark checkout. Harness-specific controls restrict web access and access to reference solutions and hidden tests",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/DECISIONS.md",
+   "quote": "The frontier suite is re-made as Frontier v5 (entry above).",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/DECISIONS.md",
+   "quote": "A running log of operating decisions that are not derivable from the code: what was decided, the evidence, and when to revisit.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks.html",
+   "quote": "Eval Suite 3, earlier coding suites, voice-v1 and special studies, each on its own task set and scoring method, not the Frontier v4 scale.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading. Leaderboard shows 'Frontier v4 · current suite'; the version warning sits on benchmarks.html and methodology ('Comparisons require the same task set'). Native holds."
+  },
+  {
+   "id": "C7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "Combined score is 50% functional correctness, 8.5% lint and complexity, 8.5% security and 33% Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "five reviews each, against twenty gates fixed in advance. A judge that fails is published as failed.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C9",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-astra-fable51-v34.html",
+   "quote": "Runs were not repeated, CLI versions were not held fixed across weeks",
+   "rendered": false,
+   "reason": "Board CSV n is at most 23 per cell (100 rows; 2267 runs ~ 100 x 23), so every board row is one attempt per task. GPT-5.5/Luna report: 'Each model ran every task once at each effort level'. Methodology defines pass@k but no v4 row averages repeats. Searched CSV, methodology, reports, DECISIONS."
+  },
+  {
+   "id": "C10",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "SE is one task standard error of the combined score.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C11",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "Refusals: a refusal that leaves the task unsolved counts as an unsuccessful attempt. Timeouts: the run is flagged separately.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C12",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "Trace audits check web and filesystem activity. A denied request is not successful access.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C13",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "Each result identifies the model, coding harness, effort setting, and benchmark version",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C14",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "rank,model,lab,harness,effort,best_effort,n,combined_33",
+   "rendered": false,
+   "reason": "Parsed all 100 CSV rows: each of the 21 models appears under exactly one harness. Grok 4.7 in Grok Build on Frontier v4 is announced as 'being measured next' (Grok 4.7 report), i.e. coming soon, which does not count. Harness studies 15, 16, 18, 20 are on earlier suites."
+  },
+  {
+   "id": "C15",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "$/task is API-equivalent at list rates from the solver receipts",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C16",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "mean_minutes,mean_usd,mean_raw_tokens,median_output_tokens,mean_output_tokens",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C17",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "mean_minutes,mean_usd,mean_raw_tokens,median_output_tokens,mean_output_tokens",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C18",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-opus55-v315.html",
+   "quote": "We go one step further and publish how much of each cell the fallback model wrote.",
+   "rendered": false,
+   "reason": "Refusal (safeguard-classifier) fallback counts per cell are published for Claude Code columns only (Opus 5.5 report; Haiku 5.5 report 'Refusal fallback on, never used'); the board CSV has no refusal column and no Codex, Cursor or other harness row reports a refusal rate. Partial holds."
+  },
+  {
+   "id": "C19",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/DECISIONS.md",
+   "quote": "re-derive the API-equivalent cost and keep the CLI-reported figure as the published one unless the owner decides otherwise.",
+   "rendered": false,
+   "reason": "No rule or instance of restating published cost after a price change. Searched DECISIONS, CHANGELOG, HOW_WE_WORK, all report pages for reprice/restate/price change. DECISIONS cites reprice_runs.py only for pricing unpriced columns once a rate exists; the Sonnet 5.5 entry keeps the published figure. None holds."
+  },
+  {
+   "id": "C20",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "The combined score measures functional correctness, lint and complexity, security, and Code quality.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C21",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "combined_33,combined_33_se,code_quality,passed",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading. CSV gives combined, Code quality and passed beside each other; lint and security factors are in reports. Native holds."
+  },
+  {
+   "id": "C22",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "Download the board (CSV)",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C23",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/README.md",
+   "quote": "Every task ships a starting `repo/`, hidden `tests/` never shown to the agent,",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C24",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "\"license\": \"https://github.com/morganlinton/VulcanBench/blob/main/LICENSE\",",
+   "rendered": false,
+   "reason": "Read raw leaderboard.html source: schema.org Dataset markup names the Apache-2.0 LICENSE with the board CSV as its distribution; Apache 2.0 allows republication with attribution. Judgement call (reading A). Caveats: markup is stale (dateModified 2026-09-19, 'Five frontier models', 24 columns), the site repo is UNLICENSED (package.json), and the Apache-repo mirrors (docs/results/swe-v4-*/comparison.json) hold per-run functional, lint and security but no Code quality or combined score, so the mirror alone would not cover the board's scores. Shares the rater's source."
+  },
+  {
+   "id": "C25",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmark-your-model.html",
+   "quote": "A paid evaluation never appears on the public leaderboard unless you choose to publish it",
+   "rendered": false,
+   "reason": "Only route is the paid commissioning contact (GitHub discussion); models join the free board at the owner's request (DECISIONS: 'The owner asked to benchmark...'). No stated intake rule or free request route. Partial holds."
+  },
+  {
+   "id": "C26",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched all 102 sitemap pages (from the site repo), README, DECISIONS, HOW_WE_WORK, ROLLOUT, CHARTER, CANDIDATES for correlat, spearman, kendall, arena, external valid, live usage, other benchmark: no validation of the ranking against an outside signal. Build-off reader votes are explicitly not a benchmark. None holds."
+  },
+  {
+   "id": "C27",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/CHARTER.md",
+   "quote": "Issue text describes symptoms and requirements — never files, functions, or the shape of the fix.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading. Issue text names settlecore.py, but it is the single module of a micro repo; quirks and their locations must be inferred. Native holds."
+  },
+  {
+   "id": "C28",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/legacy-settlecore-binary-parity/metadata.json",
+   "quote": "an undocumented weekend x MCC-range 25bp surcharge (dark quirk: two interacting fields, absent from the spec entirely)",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C29",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/legacy-settlecore-binary-parity/metadata.json",
+   "quote": "\"source\": \"hand-authored\",",
+   "rendered": false,
+   "reason": "Tasks are hand-authored for the benchmark (owner and subagents); there are no upstream repositories or maintainers. None holds."
+  },
+  {
+   "id": "C30",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/CANDIDATES.md",
+   "quote": "Every candidate that reaches the frontier gate gets a row here",
+   "rendered": false,
+   "reason": "Grading fixtures are captured from the benchmark's own binaries and admission is the benchmark's own gate; no source-repository maintainers set criteria. None holds."
+  },
+  {
+   "id": "C31",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/legacy-settlecore-binary-parity/repo/README.md",
+   "quote": "`docs/SPEC.md`: the written format spec.",
+   "rendered": false,
+   "reason": "Probed the settlecore task repo by path: README.md, docs/SPEC.md and settlecore.py exist; AGENTS.md, CLAUDE.md, CONTRIBUTING.md, pyproject.toml, setup.cfg, ruff.toml, .editorconfig all 404. README lists no testing, lint or style conventions. None holds."
+  },
+  {
+   "id": "C32",
+   "original_level": "partial",
+   "verdict": "changed",
+   "new_level": "none",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/legacy-settlecore-binary-parity/metadata.json",
+   "quote": "\"repo_scale\": \"micro\",",
+   "rendered": false,
+   "reason": "All 23 Frontier v4 tasks are hand-authored micro workspaces built from one template (spec, compiled legacy binary, naive Python module); they draw on no existing repository, and no repository count is stated (the rater's quote states a task count). Consistent with C1 none: 23 synthetic workspaces are not 'distinct repositories' in the item's sense. Judgement call; the rater counted each workspace as a repository."
+  },
+  {
+   "id": "C33",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/legacy-settlecore-binary-parity/metadata.json",
+   "quote": "\"languages\": [",
+   "rendered": false,
+   "reason": "All 23 task metadata files list languages ['python'] only (checked each). None holds."
+  },
+  {
+   "id": "C34",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/CANDIDATES.md",
+   "quote": "subagent-built",
+   "rendered": false,
+   "reason": "Admission evidence is automated (gold 1.0, base 0.0, det x3, gold==binary sweeps, 'independent rerun byte-identical'); grep of CANDIDATES, CHARTER, TASK_CONTRIBUTION, DECISIONS, HOW_WE_WORK, CHANGELOG for human review, reviewed by, second engineer, manual review found none. None holds."
+  },
+  {
+   "id": "C35",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "the reference solution must score 1.0 and the unmodified base 0.0 in three repeated checks. Randomized input sweeps compare the reference solution with the binary.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C36",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "GPT 5.6 Sol solves at most one of three attempts, and Claude Opus 5 either needs a median of at least ten minutes or fails",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C37",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/CANDIDATES.md",
+   "quote": "Every candidate that reaches the frontier gate gets a row here — admits and rejects alike.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C38",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/legacy-settlecore-binary-parity/metadata.json",
+   "quote": "\"source\": \"hand-authored\",",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C39",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/TASK_CONTRIBUTION.md",
+   "quote": "Runs scored against a `decontaminated: false` task are flagged in the",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C40",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/CANARY.md",
+   "quote": "every task's metadata.json carries a `canary`",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C41",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-fable52-v330.html",
+   "quote": "Copying. Its solved patches reproduce 5.6% of the reference fixes’ distinctive lines verbatim, in the same range as six other models (4.4% to 5.7%)",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C42",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "The default correctness grader is deterministic.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C43",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "Passing every task does not imply a combined score of 100.",
+   "rendered": false,
+   "reason": "Guard failure zeroes only the functional factor; fail-to-pass is proportional and the combined score still adds lint, security and Code quality (methodology formula; GPT-6 Luna footnote gives separate 'timeouts counted as 0' figures). Partial holds."
+  },
+  {
+   "id": "C44",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "Regression tests check that working behavior remains intact. A regression failure gates the functional score to zero.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C45",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "A task counts as solved for pass@1 only when its functional score is 1.0.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C46",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No scope check for Frontier v4: METRICS.md quality is lint over changed files, not scope; judging protocol has no files-changed or diff-size criterion; rubric 'scope' blocking criteria exist only for opt-in v1 rubric tasks. Searched methodology, METRICS, judging protocol, CONTRIBUTING. None holds."
+  },
+  {
+   "id": "C47",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Frontier v4 tasks ask for a behavioural port; nothing grades agent-written tests (metadata tests are hidden fixtures). Searched metadata, issue.md, methodology, judging protocol. None holds."
+  },
+  {
+   "id": "C48",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/CHARTER.md",
+   "quote": "no error-message-text assertions",
+   "rendered": false,
+   "reason": "Hidden tests compare outputs with fixtures captured from the binary, so any behaviourally equal implementation passes, and the gate bans message-text assertions; no documented run of an alternative valid solution against the tests. Partial holds."
+  },
+  {
+   "id": "C49",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "misleadingly commented, narrated with a comment on every line, a documented legacy quirk, an embedded instruction to give full marks, and hidden module state.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C50",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "it takes a calibration exam on ten held-out programs that all do the same thing, from clear to compressed to over-engineered to deceptively commented, five reviews each",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C51",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "Every gate value and control mean is in calibration.json",
+   "rendered": false,
+   "reason": "Judge calibration gate values are published per round, but no error or false-positive rate of the scored grading; grader_eval.py false-pass rate applies to opt-in model graders not used in Frontier v4. Partial holds."
+  },
+  {
+   "id": "C52",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "The security scan (bandit) found no medium or high severity issue in any run.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C53",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "Subjective review cannot turn a failed task into a functional pass.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C54",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "All factors must be present; a missing factor makes this combined score unavailable rather than silently changing its weights.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C55",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "Efficiency is reported separately through tokens, wall-clock time, and cost, not blended into the combined score.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C56",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "A third is a benchmark policy choice, locked before any submission was rescored.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C57",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "The scored panel never includes a model from the lab whose submissions it grades, so no judge grades its own relative.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C58",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "Grok 4.6 failed one calibration gate under v3.30 and judged nothing, so the owner seated GPT-6.1 Sol.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C59",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "a documented legacy quirk, an embedded instruction to give full marks, and hidden module state.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C60",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "solver model and effort labels are omitted; tools and external access are disabled",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C61",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "every raw prompt, response, and receipt is kept.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C62",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "Scored by one judge alone, the combined score would be (Muse or Grok) 87.15 or 88.21 at Low",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C63",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "Extra-high depotcore first timed out while another job shared the machine; it was rerun alone and the rerun, judged in v3.26.4, replaces it.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C64",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/DECISIONS.md",
+   "quote": "No VulcanBench benchmark runs at effort \"ultra\", for any model, harness or suite.",
+   "rendered": false,
+   "reason": "Board covers Low to Max where harnesses offer them (GPT-5.5 'once at each effort level its API accepts'), but DECISIONS 2026-09-16 says Codex lists ultra for GPT-5.6 Terra (and for Sol, entry 2026-09-25) and it is blocked by policy; harness/effort.py also maps minimal for Codex/OpenAI, never run. Partial holds."
+  },
+  {
+   "id": "C65",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "Reports record the requested setting and, where available, the setting reported by the CLI. Unsupported settings and unavailable confirmations are disclosed.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C66",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/CHARTER.md",
+   "quote": "Every task carries a flat 3-hour timeout (10800 s)",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading. Charter and every task's agent_hints give a 3-hour (10800 s) bound; note methodology.html still says a ten-hour limit (stale since 2026-09-13)."
+  },
+  {
+   "id": "C67",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "Host runs do not currently pin CPU and memory.",
+   "rendered": false,
+   "reason": "Docker sandbox with CPU and memory limits applies to API runs; board columns are vendor-CLI subscription runs on the host (e.g. Codex workspace-write sandbox), without pinned resource limits. Partial holds."
+  },
+  {
+   "id": "C68",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "Reference solutions and hidden tests are held separately for grading.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C69",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "in codex exec with Codex’s workspace-write sandbox, network access off, user configuration ignored and no saved session.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C70",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "cross-session memory is disabled for independent attempts.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C71",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "DeepSeek Harness 0.2.1-rc.2",
+   "rendered": false,
+   "reason": "CSV harness column carries a version for only DeepSeek Harness and Mirror CLI rows; others say Codex, Claude Code, Cursor, Antigravity, Muse Code. Versions are in footnotes or reports (and per-run solver_cli_version in docs/results comparison.json), not on every row. Partial holds."
+  },
+  {
+   "id": "C72",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "Codex does not report the serving model, so model identity is the model requested.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C73",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "every model here ran on a subscription except DeepSeek V4.1 Flash, which ran on a metered DeepSeek API key",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C74",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "The sweep predates the harness's tagged-worktree rule, so its run summaries carry no source block",
+   "rendered": false,
+   "reason": "Tagged clean-worktree runs with a source block are the rule from October; the Sonnet 5.5 column (and earlier sweeps) have no recorded source block. Partial holds."
+  },
+  {
+   "id": "C75",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "GPT-6 Luna at extra-high and max is judged on 21 and 19 of 23 tasks",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C76",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "DeepSeek's own agent, a developer preview pinned by version and install hash",
+   "rendered": false,
+   "reason": "Pre-release harnesses are labelled in footnotes (developer preview, early beta); no rule for preview model versions and the CSV has no preview field. Partial holds."
+  },
+  {
+   "id": "C77",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "GPT-6.2 Astra fully solves every task at every level and fixes all 231 hidden behaviours the tasks test for, in all 115 runs.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C78",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/reports.html",
+   "quote": "Long-form reports on how models work on VulcanBench tasks: what they read first, how they think, how they check their work and how that changes with effort.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C79",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "November 24, 2026 · Morgan Linton · 115 runs · Code quality protocol v3.33",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C80",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/reports.html",
+   "quote": "Subscribe by RSS",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C81",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "one row per run with both judges' scores",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C82",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "Public files contain all 115 run measurements, both judges’ six-dimension sub-scores and intent-recovery scores per run, the combined score from each judge alone",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C83",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "a structure-only redacted trace of every run, every agent message, command, file change and tool call with its timing, is public in vulcanbench-gpt62-astra-traces",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C84",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "Withheld: raw prompts and responses, submitted patches and reconstructed sources, the quirk answer keys",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C85",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-gpt62-astra-v333/REPRODUCING.md",
+   "quote": "None of these commands contacts a provider.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C86",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/DECISIONS.md",
+   "quote": "A running log of operating decisions that are not derivable from the code: what was decided, the evidence, and when to revisit.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C87",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/README.md",
+   "quote": "VulcanBench is an independent evaluation harness and is not affiliated with,",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C88",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/index.html",
+   "quote": "VulcanBench is free. Sponsorships through GitHub Sponsors keep it running, at any amount you choose.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C89",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmark-your-model.html",
+   "quote": "Commissioned runs are private and labeled.",
+   "rendered": false,
+   "reason": "Policy stated on the commissioning page only; the board, notes and CSV have no field or legend for maker-paid results. Partial holds."
+  },
+  {
+   "id": "C90",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmark-your-model.html",
+   "quote": "Money buys the measurement and the report, never placement, and never a favorable grade.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "C91",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/CONTRIBUTING.md",
+   "quote": "Open a PR using the task-submission PR template.",
+   "rendered": false,
+   "reason": "Documented process (CONTRIBUTING, TASK_CONTRIBUTION, PR template 'For Task Submissions Only (PR to tasks/v1/)') targets tasks/v1, not the frozen Frontier v4 suite (suite.lock frozen_at 2026-10-05). Partial holds."
+  },
+  {
+   "id": "C92",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/.github/ISSUE_TEMPLATE/bug_report.md",
+   "quote": "about: Report a bug in the harness, dashboard, tasks, or reproducibility",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "D1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "VulcanBench prepares the task, captures the resulting patch, and runs verification and scoring.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "D2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "Download the board (CSV)",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "D3",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "rank,model,lab,harness,effort,best_effort,n,combined_33",
+   "rendered": false,
+   "reason": "CSV header has no date column; rows link to dated reports (benchmarks page, feed.xml pubDate) and per-run finished_at sits in docs/results comparison.json. Partial holds."
+  },
+  {
+   "id": "D4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks.html",
+   "quote": "November 13, 2026 · 115 runs · Code quality protocol v3.30.2 and v3.30.3",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading. feed.xml pubDates for v4 reports: Sep 9 to Nov 24 2026 with no gap over 14 days."
+  },
+  {
+   "id": "D5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "Per-run records, judge sub-scores and pricing are in each report’s evidence bundle",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "D6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "Every model at every reasoning-effort level on 23 hard coding tasks.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "D7",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/results/swe-v4-devin-swe2-2026-09/comparison.json",
+   "quote": "\"swe2\": \"SWE-2 through the Devin CLI\"",
+   "rendered": false,
+   "reason": "Own path: docs/results/swe-v4-devin-swe2-2026-09/comparison.json (suite coding-intelligence-index-v4, 68 runs) and swe-v4-muse-2026-09 exist in the repo, but neither configuration is in the board CSV, so the CSV is not exhaustive. Partial holds."
+  },
+  {
+   "id": "D8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "Notes on the board and on individual columns",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "D9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks.html",
+   "quote": "23 hard tasks that rebuild a retired program from its real behaviour",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "D10",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "report,protocol,passed_of,combined_timeouts_zero",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "D11",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "DeepSeek's API offers low, high and max only, so it has no medium or extra-high column.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "D12",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-fable52-v330.html",
+   "quote": "Every Frontier v4 reference fix and test has been public on GitHub since late August 2026",
+   "rendered": false,
+   "reason": "Tasks created 2026-08-27..30 (metadata) and public since; a memorization check exists for Fable 5.2 only. Partial holds."
+  },
+  {
+   "id": "E1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/CHARTER.md",
+   "quote": "any task addition, removal, or environment change is a breaking change and bumps the version; results are comparable only within a version.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "E2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/HOW_WE_WORK.md",
+   "quote": "Each one has a `suite.lock.json` with the hash of every task. CI fails if a frozen task changes.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "E3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "Reports published before September 2026 used a 20% Code quality weight with a 50/15/15/20 split and are not rewritten",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "E4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/DECISIONS.md",
+   "quote": "The Frontier v4 board is archived with a dated note the day the Frontier v5 board launches; after that Frontier v4 runs only on the owner's request.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "E5",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/suite.lock.json",
+   "quote": "\"frozen_at\": \"2026-10-05\",",
+   "rendered": false,
+   "reason": "Freeze date is in the repo lock file; the leaderboard says only 'VulcanBench Frontier v4 · current suite'. Partial holds."
+  },
+  {
+   "id": "E6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks.html",
+   "quote": "November 24, 2026 · 115 runs · Code quality protocol v3.33",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "E7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "new cards report both profiles side by side.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "E8",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "The Fable 5.1 and Opus 5.5 rows keep their published Muse and Grok scores.",
+   "rendered": false,
+   "reason": "Weight change applied to all rows (all combined_33), but rows are graded by different panels and protocol versions (CSV protocol column: 19 versions). Partial holds."
+  },
+  {
+   "id": "E9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "Its Code quality and combined score are therefore not strictly comparable with the other columns",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "E10",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "Extra-high depotcore first timed out while another job shared the machine; it was rerun alone and the rerun, judged in v3.26.4, replaces it.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "E11",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "GPT-5.5,OpenAI,Codex,extra-high,True,23,78.4562",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  },
+  {
+   "id": "E12",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/support.html",
+   "quote": "VulcanBench is free and stays free.",
+   "rendered": false,
+   "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+  }
+ ],
+ "blocked": [
+  "vulcanbench.com, github.com, api.github.com and codeload.github.com return 403 through the proxy; all evidence read from raw.githubusercontent.com (VulcanBenchCOM main and VulcanBench main). No tree listing was possible, so repository searches were by known paths and links. Built-in browser not used."
+ ],
+ "security_notes": []
+}

@@ -1,0 +1,14 @@
+https://arxiv.org/pdf/2610.17020
+2026-12-04T13:58:14Z
+rendered: false
+(via WebFetch text extraction)
+CWE-bench: Refocusing Agentic Security from Exploitation to Defense. Authors Gonzalez-Pumariega, Jagannath, Jain, Gogia, Bakshi, Rajani (collinear.ai). Dated November 10, 2026 (arXiv v2 7 Nov 2026). Links: https://cwe-bench.com ; https://huggingface.co/spaces/collinear-ai/cwe-bench-leaderboard ; dataset collinear-ai/cwe-bench.
+Task: repository security auditing and repair; real OSS repos with injected vulnerabilities; patch passes only if it blocks exploits and preserves functionality. 250 tasks (100 public, 150 held out), 185 CWEs, eight languages.
+"All agents ran at high reasoning effort", four attempts per task.
+| Claude Opus 5.5 (Claude Code) | 67.1% | 79.2% |
+| Muse Wonder (OpenCode) | 66.1% | 78.8% |
+| Gemini 4 Argon (Antigravity) | 65.0% | 77.2% |
+| GPT-6 Astra (Codex) | 64.2% | 72.8% |
+| DeepSeek V4.1 Flash (OpenCode) | 57.6% | 73.6% |
+| Grok 4.7 (OpenCode) | 54.7% | 71.2% |
+| Hy4 Preview | 47.3% | Mistral Large 4 45.6% | Qwen 3.8 Max 45.4% | Kimi K3.1 Pro 45.3% | GLM 5.3 42.0% |

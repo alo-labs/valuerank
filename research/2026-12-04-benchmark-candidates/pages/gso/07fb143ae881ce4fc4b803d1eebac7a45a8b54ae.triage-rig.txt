@@ -1,0 +1,64 @@
+https://gso-bench.github.io/index.html
+2026-12-04T13:57:31Z
+rendered: true
+[rendered page, document.body.innerText lines, excerpt]
+GSO: Challenging Software Optimization Tasks for Evaluating SWE-Agents
+Manish Shetty, Naman Jain, Jinjian Liu, Vijay Kethanaboyina, Koushik Sen, Ion Stoica
+In each task, an agent is given a codebase and a performance test as a precise specification, and must improve runtime efficiency to match an expert developer's optimization.
+102 tasks · 10 codebases · 5 languages · Learn more →
+Leaderboard
+All
+Opt@1
+Opt@10
+/
+RANK	MODEL	OPT@1 SCORE	HACK-ADJUSTED	DATE
+1
+Claude Fable 5.1
+xHigh
+88.2%	87.3%	Sep 27, 2026
+2
+GPT-6 Astra
+xHigh
+79.4%	77.5%	Sep 27, 2026
+3
+Claude Fable 5
+xHigh
+78.4%	76.5%	Sep 27, 2026
+4
+GPT-5.6 Sol
+xHigh
+76.5%	70.6%	Sep 27, 2026
+5
+Claude Opus 4.8
+xHigh
+47.1%	47.1%	Jul 12, 2026
+6
+Claude Opus 4.7
+High
+44.1%	42.2%	Apr 27, 2026
+7
+Claude Opus 4.6
+High
+41.2%	37.3%	Apr 27, 2026
+8
+GPT 5.5
+xHigh
+40.2%	37.3%	Apr 27, 2026
+9
+Claude Sonnet 5
+xHigh
+37.3%	36.3%	Jul 12, 2026
+10
+Claude Opus 4.6
+33.3%	30.4%	Feb 11, 2026
+11
+GPT 5.4
+xHigh
+31.4%	30.4%	Mar 10, 2026
+[... rows 12 onward (2025 to early 2026 models) omitted ...]
+Opt@1: Estimator of fraction of tasks where a single attempt achieves ≥95% human speedup and passes correctness tests. See paper for details.
+Scaffold: All models are run with the OpenHands scaffold unless otherwise specified.
+Changelog:
+2026-09-27: Improved elicitation to explicitly ask models to keep measuring and improving after their first speedup.
+2026-07-12: Task hardened with network filters (containers isolated from github/gitlab; MCP disabled) after we observed newer models were sometimes using arbitrary techniques to fetch upstream commits/PR diffs.
+2026-04-27: Improved elicitation: increased max_iterations (inference compute) to 200 (2x) for new runs, and using reasoning_effort for Claude models like Opus 4.6 for better comparison against newer models elicited with thinking.

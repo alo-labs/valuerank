@@ -1,0 +1,52 @@
+https://hex.tech/blog/databench-agentic-analytics-benchmark/
+2026-12-04T14:07:00Z
+rendered: true
+Title: Introducing DataBench | Hex
+(excerpt of main element innerText via built-in browser, 23,636 characters in full; passages used for ratings kept verbatim)
+BLOG
+Introducing DataBench
+A frontier benchmark for complex data work and analytical reasoning
+Izzy Miller
+Research
+August 13, 2026
+
+[...]
+To find out, we created a new frontier benchmark for agentic analytics: DataBench.
+[...]
+The cursed domain
+I have always maintained that data analytics is a uniquely difficult domain for agents to operate in. I've previously written at length about what makes agentic analytics so challenging:
+Easy questions look hard. Hard questions look easy. Many questions are impossible to answer; to even try is to fail. Bugs are usually silent and subtle. Innocuous assumptions (LLM's favorite!) make or break analyses. There are no linters, no test suite, no formalization language. [...]
+But there has been a tension between this claim and what the leading industry benchmarks seem to indicate. Sonnet 4.5 sits at a comfortable 90% on Spider 2.0. Claude Haiku 4.5 can get 89% on DABstep. [...]
+Even in a well-modeled semantically rich environment, these kinds of tasks require traversing broad swaths of the warehouse and making hundreds of decisions about definitions, context semantics, data quality, user intent, and analytical best practices.
+[...]
+Performance on DataBench
+DataBench v1 covers 100 realistic analytical tasks split across Q&A and Open-Ended prompts. Everything runs in the Hex workspace of a synthetic business called Shorelane Commerce, and is executed & judged using the native Evals functionality.
+[...]
+In one task we ask for the current USD pipeline "as of January 15" for a historical report — and the warehouse's current state has drifted confusingly since that date. The user does not frame it as a complex problem or ask for a reconstruction, but the model still decides the question requires a rewind, carefully replays stage-transition history all the way back to the cutoff, and lands within rounding error of our the ground truth SQL. 29 of 32 model configs pull this off!
+[...]
+Frontier models do not like to throw in the towel
+When we compare DataBench's result curves to coding benchmarks like CursorBench (see below), we see much less uniform improvement from test-time scaling and model size. [...]
+This is what makes agentic analytics so uniquely challenging: there is no test suite and no formal or even informal verifiability. On a complex SWE task, it is hard to imagine spending more time and effort to get a worse outcome. Maybe you plateau, but you don't regress, and the coding benchmarks show this very clearly.
+Analytics does not work this way. [...]
+Task details
+There are 100 tasks in DataBench v1 and every single one of them is carefully crafted to not just be a "translate these requirements into SQL" prompt. Instead, we send ambiguous questions with open ended possibilities for answers, and place the agent in a warehouse filled with golden semantically modeled data as well as dangerous (but sometimes necessary) raw tables.
+[...]
+Q&A tasks are straightforward but not over-specified analytical queries:
+"What was conversion by device and browser for our campaigns?"
+"Finance wants to know how order volume and booked value are trending by channel."
+[...]
+Open-ended tasks require the agent to go a step further, either creating an artifact or making a call for the user instead of just providing a direct quantitative answer to a question:
+"Our ad agency wants us to increase paid media by 30% based on the ROAS numbers they're tracking. Would you approve it? If not, how could we allocate better?"
+"Should we keep giving two months free on annual plans at our next renewal interval?"
+[...]
+Rubrics
+Every task is evaluated by an LLM judge that has access to the thread, the artifacts it creates, a ground-truth "expected" dataset where relevant, and a comprehensive rubric for evaluation.
+[...] We make the somewhat unusual choice of providing very detailed rubric guidance and using a frontier model for the judge — 5.6 Sol — which is told to exercise judgment per the rubric.
+[...] To knock the noise down, every verdict is the majority of three judge runs (though they agreed with each other 96% of the time).
+Environment
+Everything runs in the Shorelane environment, the same workspace and warehouse we use for internal development and evals. Shorelane Commerce is a fake B2B2C office-supplies platform doing ~$129M a year [...]
+Six years of data, millions of rows, dozens of tables, over 30,000 handcrafted lines of generators, dbt models, docs, events, and stakeholder personas with their own histories. [...]
+What comes next
+[...]
+It is helpful for our internal development signal to keep DataBench private so the tasks don't get trained on, but we do have plans to open-source the Shorelane analytical environment. [...]
+Keep an eye on http://hex.tech/databench to see the latest results as we run new models and update the benchmark!

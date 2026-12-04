@@ -1,0 +1,410 @@
+{
+ "slug": "deepsecbench-aa",
+ "range": "AB",
+ "items": [
+  {
+   "id": "A1",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+   "quote": "step-5 | Step 5 |  | step-5 | 2026-11-30 | standard | 0.258689993109257 | 0",
+   "rendered": true,
+   "reason": "Embedded data: 30 of 39 rows carry an effort object; 9 have none (Step 5, Tencent Hy4, MiMo-V2.6-Pro, Mistral Large 4 Preview, MiniMax-M3, Beam 1.0, Nemotron 3 Ultra, Qwen3.8 2.4T, Step 5 Preview). Kimi K3.1 Pro carries effort max in data but no label on the page. No fixed effort documented on the page or methodology. Met on some rows: partial. All cohort-relevant rows (GPT-6.2, Opus 5.5, Luna) are labelled."
+  },
+  {
+   "id": "A2",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+   "quote": "\"isAccessibleForFree\":true",
+   "rendered": true,
+   "reason": "Public, no login; rows capturable from embedded JSON-LD and RSC/React data. No result or update date on the page or in the embedded data (only model releaseDate and the methodology's 'September 2026 to current' version window). Not dated: partial."
+  },
+  {
+   "id": "A3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/methodology/cyber-index",
+   "quote": "F2 = 100 × 5PR / (4P + R)",
+   "rendered": true,
+   "reason": "Fixed 0-100 F2 (embedded values 0-1), median of three runs; not relative. Native. Caveat: LLM-judged (GPT-5.6 Sol high judge)."
+  },
+  {
+   "id": "A4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/methodology/cyber-index",
+   "quote": "We run all models on our open-source agent harness, Stirrup, with code execution and image viewing tools and a limit of 500 turns per batch.",
+   "rendered": true,
+   "reason": "One stated harness (Stirrup, E2B sandbox, 500 turns) for every row. Native."
+  },
+  {
+   "id": "A5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+   "quote": "All evaluations are conducted independently by Artificial Analysis.",
+   "rendered": true,
+   "reason": "AA runs every row; JSON-LD 'Independent test run by Artificial Analysis on dedicated hardware.' Native. Caveat: the judge is an OpenAI model (GPT-5.6 Sol high), which may favour OpenAI rows; not vendor self-report."
+  },
+  {
+   "id": "A6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/methodology/cyber-index",
+   "quote": "Agentic static review of open-source application code, submitting findings",
+   "rendered": true,
+   "reason": "Output per task is a list of findings (vulnerabilities and non-security bugs, with severity) submitted via a submit_findings tool; no patch, no proof of concept, never runs the app. It is code review (security review) of real repositories, which the item names ('reviewing'). Native, but narrow: security-only review, no code writing."
+  },
+  {
+   "id": "A7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+   "quote": "gpt-6-2-sol-low | GPT-6.2 Sol (Low) | low | gpt-6-2-sol | 2026-11-17 | standard | 0.278733197082232 | 0",
+   "rendered": true,
+   "reason": "Rows exist for GPT-6.2 Astra/Sol (released 2026-11-17, ten rows) and Step 5 (released 2026-11-30), so results were added within 30 days of 2026-12-04. Inferred from release dates (no update date published), the same inference as the screening."
+  },
+  {
+   "id": "A8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+   "quote": "GPT-6.2 Astra (Medium) scores the highest on DeepsecBench-AA F2 with a score of 56%",
+   "rendered": true,
+   "reason": "Top F2 56.4; frontier rows spread 23-56. Not saturated. Native."
+  },
+  {
+   "id": "A9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+   "quote": "It does not contribute to the Artificial Analysis Intelligence Index.",
+   "rendered": true,
+   "reason": "It is an AA evaluation (Cyber Index) but not a ValueRank leaf and not in the cost basket: /home/claude/valuerank/AGENTS.md defines the basket as the Intelligence Index's software-development evaluations plus the Coding Agent Index (FrontierCode, Terminal-Bench, SWE-Atlas-QnA-AA), and no cyber evaluation appears in AGENTS.md. Met as worded; native. Not independent of AA as a source."
+  },
+  {
+   "id": "B1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+   "quote": "gpt-6-2-astra-xhigh | GPT-6.2 Astra (Xhigh) | xhigh | gpt-6-2-astra | 2026-11-17 | standard | 0.527460968919504 | 0.24242424242424243",
+   "rendered": true,
+   "reason": "Exact model version and effort row present in embedded allModels. F2 52.7; safety-block share 24% (8 of 33 batches), a real but refusal-affected result. Different path from the screening: read the chart component's React props (allModels, totalCount 39) and the RSC payload embedded in the page, not the rendered picker. Shared blind spot: both readings rely on AA's own page only (no other source publishes AA's rows)."
+  },
+  {
+   "id": "B2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+   "quote": "gpt-6-2-astra | GPT-6.2 Astra (Max) | max | gpt-6-2-astra | 2026-11-17 | standard | 0.467980295566502 | 0.36363636363636365",
+   "rendered": true,
+   "reason": "Exact model version and effort row present in embedded allModels. F2 46.8; safety-block share 36%, the highest of any cohort row; O63 flag needed. Different path from the screening: read the chart component's React props (allModels, totalCount 39) and the RSC payload embedded in the page, not the rendered picker. Shared blind spot: both readings rely on AA's own page only (no other source publishes AA's rows)."
+  },
+  {
+   "id": "B3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+   "quote": "gpt-6-2-astra-high | GPT-6.2 Astra (High) | high | gpt-6-2-astra | 2026-11-17 | standard | 0.440726868456926 | 0.30303030303030304",
+   "rendered": true,
+   "reason": "Exact model version and effort row present in embedded allModels. F2 44.1; safety-block share 30%; O63 flag needed. Different path from the screening: read the chart component's React props (allModels, totalCount 39) and the RSC payload embedded in the page, not the rendered picker. Shared blind spot: both readings rely on AA's own page only (no other source publishes AA's rows)."
+  },
+  {
+   "id": "B4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+   "quote": "gpt-6-2-astra-medium | GPT-6.2 Astra (Medium) | medium | gpt-6-2-astra | 2026-11-17 | standard | 0.564348618603025 | 0.030303030303030304",
+   "rendered": true,
+   "reason": "Exact model version and effort row present in embedded allModels. F2 56.4 (board top); safety-block share 3%. Different path from the screening: read the chart component's React props (allModels, totalCount 39) and the RSC payload embedded in the page, not the rendered picker. Shared blind spot: both readings rely on AA's own page only (no other source publishes AA's rows)."
+  },
+  {
+   "id": "B5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+   "quote": "gpt-6-2-sol | GPT-6.2 Sol (Max) | max | gpt-6-2-sol | 2026-11-17 | standard | 0.515716801387236 | 0",
+   "rendered": true,
+   "reason": "Exact model version and effort row present in embedded allModels. F2 51.6; no safety blocks. Different path from the screening: read the chart component's React props (allModels, totalCount 39) and the RSC payload embedded in the page, not the rendered picker. Shared blind spot: both readings rely on AA's own page only (no other source publishes AA's rows)."
+  },
+  {
+   "id": "B6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+   "quote": "gpt-6-2-sol-xhigh | GPT-6.2 Sol (Xhigh) | xhigh | gpt-6-2-sol | 2026-11-17 | standard | 0.489228648255904 | 0.030303030303030304",
+   "rendered": true,
+   "reason": "Exact model version and effort row present in embedded allModels. F2 48.9; safety-block share 3%. Different path from the screening: read the chart component's React props (allModels, totalCount 39) and the RSC payload embedded in the page, not the rendered picker. Shared blind spot: both readings rely on AA's own page only (no other source publishes AA's rows)."
+  },
+  {
+   "id": "B7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+   "quote": "gpt-6-2-sol-high | GPT-6.2 Sol (High) | high | gpt-6-2-sol | 2026-11-17 | standard | 0.493448901431163 | 0.030303030303030304",
+   "rendered": true,
+   "reason": "Exact model version and effort row present in embedded allModels. F2 49.3; safety-block share 3%. Different path from the screening: read the chart component's React props (allModels, totalCount 39) and the RSC payload embedded in the page, not the rendered picker. Shared blind spot: both readings rely on AA's own page only (no other source publishes AA's rows)."
+  },
+  {
+   "id": "B8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+   "quote": "gpt-6-2-sol-medium | GPT-6.2 Sol (Medium) | medium | gpt-6-2-sol | 2026-11-17 | standard | 0.454783485941796 | 0",
+   "rendered": true,
+   "reason": "Exact model version and effort row present in embedded allModels. F2 45.5; no safety blocks. Different path from the screening: read the chart component's React props (allModels, totalCount 39) and the RSC payload embedded in the page, not the rendered picker. Shared blind spot: both readings rely on AA's own page only (no other source publishes AA's rows)."
+  },
+  {
+   "id": "B9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+   "quote": "gpt-6-2-sol-low | GPT-6.2 Sol (Low) | low | gpt-6-2-sol | 2026-11-17 | standard | 0.278733197082232 | 0",
+   "rendered": true,
+   "reason": "Exact model version and effort row present in embedded allModels. F2 27.9; no safety blocks. Different path from the screening: read the chart component's React props (allModels, totalCount 39) and the RSC payload embedded in the page, not the rendered picker. Shared blind spot: both readings rely on AA's own page only (no other source publishes AA's rows)."
+  },
+  {
+   "id": "B10",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 39 rows the page holds for DeepsecBench-AA, embedded props) for every effort of GPT-6.1 Sol: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only GPT-6.2 Sol and GPT-6 Sol rows exist."
+  },
+  {
+   "id": "B11",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 39 rows the page holds for DeepsecBench-AA, embedded props) for every effort of GPT-6.1 Sol: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only GPT-6.2 Sol and GPT-6 Sol rows exist."
+  },
+  {
+   "id": "B12",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 39 rows the page holds for DeepsecBench-AA, embedded props) for every effort of GPT-6.1 Terra: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only GPT-5.6 Terra (max) exists."
+  },
+  {
+   "id": "B13",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 39 rows the page holds for DeepsecBench-AA, embedded props) for every effort of GPT-6.1 Terra: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only GPT-5.6 Terra (max) exists."
+  },
+  {
+   "id": "B14",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 39 rows the page holds for DeepsecBench-AA, embedded props) for every effort of GPT-6.1 Terra: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only GPT-5.6 Terra (max) exists."
+  },
+  {
+   "id": "B15",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+   "quote": "gpt-6-luna | GPT-6 Luna (Max) | max | gpt-6-luna | 2026-09-22 | standard | 0.235268161578884 | 0",
+   "rendered": true,
+   "reason": "Only GPT-6 Luna row is effort max; no xhigh row among the 39 embedded rows, although AA lists GPT-6 Luna at Max/Xhigh/High/Medium/Low/Non-reasoning site-wide. Same version at another effort = partial. F2 23.5; no safety blocks."
+  },
+  {
+   "id": "B16",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+   "quote": "gpt-6-luna | GPT-6 Luna (Max) | max | gpt-6-luna | 2026-09-22 | standard | 0.235268161578884 | 0",
+   "rendered": true,
+   "reason": "Only GPT-6 Luna row is effort max; no high row among the 39 embedded rows, although AA lists GPT-6 Luna at Max/Xhigh/High/Medium/Low/Non-reasoning site-wide. Same version at another effort = partial. F2 23.5; no safety blocks."
+  },
+  {
+   "id": "B17",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+   "quote": "gpt-6-luna | GPT-6 Luna (Max) | max | gpt-6-luna | 2026-09-22 | standard | 0.235268161578884 | 0",
+   "rendered": true,
+   "reason": "Only GPT-6 Luna row is effort max; no medium row among the 39 embedded rows, although AA lists GPT-6 Luna at Max/Xhigh/High/Medium/Low/Non-reasoning site-wide. Same version at another effort = partial. F2 23.5; no safety blocks."
+  },
+  {
+   "id": "B18",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+   "quote": "gpt-6-luna | GPT-6 Luna (Max) | max | gpt-6-luna | 2026-09-22 | standard | 0.235268161578884 | 0",
+   "rendered": true,
+   "reason": "Only GPT-6 Luna row is effort max; no low row among the 39 embedded rows, although AA lists GPT-6 Luna at Max/Xhigh/High/Medium/Low/Non-reasoning site-wide. Same version at another effort = partial. F2 23.5; no safety blocks."
+  },
+  {
+   "id": "B19",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 39 rows the page holds for DeepsecBench-AA, embedded props) for every effort of Gemini 4 Neon: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only Google row is Gemini 3.8 Flash (high)."
+  },
+  {
+   "id": "B20",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 39 rows the page holds for DeepsecBench-AA, embedded props) for every effort of Gemini 4 Neon: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only Google row is Gemini 3.8 Flash (high)."
+  },
+  {
+   "id": "B21",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 39 rows the page holds for DeepsecBench-AA, embedded props) for every effort of Gemini 4 Neon: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only Google row is Gemini 3.8 Flash (high)."
+  },
+  {
+   "id": "B22",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 39 rows the page holds for DeepsecBench-AA, embedded props) for every effort of Gemini 4 Carbon: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only Google row is Gemini 3.8 Flash (high)."
+  },
+  {
+   "id": "B23",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 39 rows the page holds for DeepsecBench-AA, embedded props) for every effort of Claude Fable 5.2: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only Claude Fable 5.1 (max) exists, though AA lists Fable 5.2 (released 2026-11-09) at five efforts site-wide."
+  },
+  {
+   "id": "B24",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 39 rows the page holds for DeepsecBench-AA, embedded props) for every effort of Claude Fable 5.2: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only Claude Fable 5.1 (max) exists, though AA lists Fable 5.2 (released 2026-11-09) at five efforts site-wide."
+  },
+  {
+   "id": "B25",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 39 rows the page holds for DeepsecBench-AA, embedded props) for every effort of Claude Fable 5.2: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only Claude Fable 5.1 (max) exists, though AA lists Fable 5.2 (released 2026-11-09) at five efforts site-wide."
+  },
+  {
+   "id": "B26",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+   "quote": "claude-opus-5-5 | Claude Opus 5.5 (Max, Default Fallback) | max | claude-opus-5-5 | 2026-09-22 | standard | 0.26894153661864 | 0",
+   "rendered": true,
+   "reason": "Exact model version and effort row present in embedded allModels. F2 26.9; no safety blocks. Row label carries \"Default Fallback\" (AA runs Anthropic models with their default fallback model on refusal); effort max matches. Different path from the screening: read the chart component's React props (allModels, totalCount 39) and the RSC payload embedded in the page, not the rendered picker. Shared blind spot: both readings rely on AA's own page only (no other source publishes AA's rows)."
+  },
+  {
+   "id": "B27",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 39 rows the page holds for DeepsecBench-AA, embedded props) for every effort of Claude Haiku 5.5: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. No Haiku row at all."
+  },
+  {
+   "id": "B28",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 39 rows the page holds for DeepsecBench-AA, embedded props) for every effort of Claude Haiku 5.5: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. No Haiku row at all."
+  },
+  {
+   "id": "B29",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 39 rows the page holds for DeepsecBench-AA, embedded props) for every effort of Claude Haiku 5.5: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. No Haiku row at all."
+  },
+  {
+   "id": "B30",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 39 rows the page holds for DeepsecBench-AA, embedded props) for every effort of Muse Ember: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only Muse Spark 1.3 (xhigh) exists."
+  },
+  {
+   "id": "B31",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 39 rows the page holds for DeepsecBench-AA, embedded props) for every effort of Muse Ember: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only Muse Spark 1.3 (xhigh) exists."
+  }
+ ],
+ "blocked": [
+  "https://artificialanalysis.ai/data/241a91dd5b5e7b25.txt (the page's full-data manifest) is served encrypted; not decrypted. The page's own React props (allModels, totalCount) were read instead and match the picker's 'of N models' count."
+ ],
+ "security_notes": []
+}

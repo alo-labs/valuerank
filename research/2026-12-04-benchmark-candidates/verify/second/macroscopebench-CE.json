@@ -1,0 +1,1175 @@
+{
+ "slug": "macroscopebench",
+ "range": "CE",
+ "items": [
+  {
+   "id": "C1",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "So we built our dataset by searching for pull requests that fixed real issues in popular open source repositories and tracing those issues back to the commit that introduced them.",
+   "rendered": true,
+   "reason": "Real OSS commits with maintainer-fixed bugs (core present); no professional-engineer authoring or checking, bugs LLM-verified and post says no human adjudication. Partial."
+  },
+  {
+   "id": "C2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "The benchmark subset used for the Specialized Intelligence Index comprises 195 commits: 144 that introduced at least one known bug",
+   "rendered": true,
+   "reason": "Scored subset size stated (195 commits, 144 bug + 51 control)."
+  },
+  {
+   "id": "C3",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Tasks are public OSS commits with public fixes; Fireworks index is said to require contamination disclosure (why-train guide) but no Macroscope page discloses a control. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C4",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Only \"We will continue to improve MacroscopeBench over time\" and \"Individual benchmark runs sample from this pool\" (no schedule or versions). Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C5",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Docs release notes (dated) log only model additions and product changes measured on the benchmark; no task, grading, scoring or run-limit change entries. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C6",
+   "original_level": "partial",
+   "verdict": "changed",
+   "new_level": "none",
+   "url": "https://macroscope.com/benchmark",
+   "quote": null,
+   "rendered": true,
+   "reason": "No benchmark version is shown anywhere on the rendered board (all views and the JSON-LD checked) and no warning that scores compare only within one version. The only revision marker is in the data file, which speaks of an unnamed \"current benchmark revision\" published under two dataset-ID content hashes; a content hash shared out as two values is not a version label, and the core of the item (board shows its version) is absent, so partial is not supported (rule 1, rule 8). Content guide only says to compare the same task, effort and severity view."
+  },
+  {
+   "id": "C7",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "Each task is then evaluated using two LLM judges, each of which has access to tools that allow it to explore the codebase and search official documentation.",
+   "rendered": true,
+   "reason": "Grading documented; judge models not named on board, post, content guide or why-train guide. Partial."
+  },
+  {
+   "id": "C8",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Post and guide state LLM judging \"without human adjudication\"; no agreement study, vote scheme or pinned judge. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Every model is run 3 independent times through the benchmark to account for nondeterminism and diverging results.",
+   "rendered": true,
+   "reason": "k=3 independent runs, metrics are the mean (board Metric Definitions)."
+  },
+  {
+   "id": "C10",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "We have measured variation of several percentage points across repeated runs on a fixed task set.",
+   "rendered": true,
+   "reason": "No CI per score; run-to-run variation of several points stated without a threshold. Partial is a judgement call; confirmed."
+  },
+  {
+   "id": "C11",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Data file defines error-rate and coverage columns but leaves them blank; no scoring rule for errors, timeouts or refusals. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C12",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Anti-gaming is in scoring design only (one credit per bug, control commits); no run audit. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C13",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "we use the same prompt, tool schema, harness and judge configuration across all models and runs.",
+   "rendered": true,
+   "reason": "Effort label on every row; one common prompt/tool schema/harness stated, but harness and settings not documented. Partial."
+  },
+  {
+   "id": "C14",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. One fixed harness for all rows. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C15",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "Cost is the average model inference cost per code review task, calculated using published API prices and accounting for intra-task caching.",
+   "rendered": true,
+   "reason": "Cost column on every row with pricing method stated. Note conflict with the data file definition (billed pipeline cost) that does not change the level."
+  },
+  {
+   "id": "C16",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. No token column on the board or in the data file. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C17",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Duration: The median wall-clock seconds elapsed per code review task, excluding any time taken for judging or other benchmark evaluation or setup steps.",
+   "rendered": true,
+   "reason": "Median duration per task on every row."
+  },
+  {
+   "id": "C18",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. No refusal column. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C19",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. No pricing date or restatement note. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C20",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "This judge only considers a bug to be valid if it is an objective correctness issue that was introduced (or exposed) by the commit that is being reviewed.",
+   "rendered": true,
+   "reason": "One kind of work (reviewing diffs for correctness bugs); recall, precision, severity and signal/noise are views of one dimension. Partial confirmed as a judgement call."
+  },
+  {
+   "id": "C21",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Selecting a severity bucket will update Score, Recall, and Precision to only consider bugs with that severity ranking.",
+   "rendered": true,
+   "reason": "Recall and Precision beside Score on every row; selecting Critical in the rendered Severity filter re-ranked all rows with per-bucket scores (observed)."
+  },
+  {
+   "id": "C22",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": null,
+   "rendered": true,
+   "reason": "benchmark/llms.txt (reached from the board via its hidden \"AI content index\" link to /llms.txt) is a free, no-login plain-text file with tab-separated configuration and severity tables for all 67 rows; viewed rendered in the built-in browser. Not quoted per lead note (llms.txt used only to find/confirm the file)."
+  },
+  {
+   "id": "C23",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "MacroscopeBench is a proprietary benchmark that we built to allow us to assess real-world code review performance across different models and code review systems.",
+   "rendered": true,
+   "reason": "Method written up; tasks and harness not released (benchmark called proprietary). Partial."
+  },
+  {
+   "id": "C24",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "We are excited to share more about MacroscopeBench and make it available for people to reference as part of the Fireworks Specialized Intelligence Index.",
+   "rendered": true,
+   "reason": "No data licence or website terms; app.macroscope.com/terms (read rendered) binds paying Customers only and does not address readers of the public board. The only public statement is an invitation to reference. Partial confirmed as a judgement call that depends on the owner licence ambiguity (licence file readings A/B); on a strict reading of \"stated terms\" this would be none. Same evidence as rater (shared blind spot)."
+  },
+  {
+   "id": "C25",
+   "original_level": "partial",
+   "verdict": "changed",
+   "new_level": "native",
+   "url": "https://macroscope.com/content/ai-code-review-benchmark-best-models",
+   "quote": "New models are run through MacroscopeBench as they ship, and the live leaderboard reflects the current set of configurations.",
+   "rendered": true,
+   "reason": "The item asks for a stated rule OR route (an intake rule is one example, rule 1 \"or\" clause). A stated intake rule exists on a project page: new models are run as they ship and the live board reflects the current set; the same guide adds that a new model goes through MacroscopeBench before reaching customers. A request route and selection criteria are not required by the wording. Caveat: the rule is not applied exhaustively (some Check Run Agent models are absent from the board)."
+  },
+  {
+   "id": "C26",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Guide points to the separate Martian benchmark as an independent view but does not validate the ranking against it. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C27",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "The reviewer is never told whether a bug exists, how many there are, or where to look.",
+   "rendered": true,
+   "reason": "Reviewer gets the diff with no hint of bug presence or location; prompt itself unpublished."
+  },
+  {
+   "id": "C28",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/content/ai-code-review-benchmark-best-models",
+   "quote": "A bug enters the dataset when the project itself later identified and explicitly fixed it.",
+   "rendered": true,
+   "reason": "Ground truth is bugs the project later found and fixed, which the reviewer must infer from code and diff; precision judge explores the codebase."
+  },
+  {
+   "id": "C29",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Tasks are mined by Macroscope from commit history; maintainers wrote the fixes, not the tasks. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C30",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "These descriptions are derived from the corresponding fixing pull requests.",
+   "rendered": true,
+   "reason": "Known-bug descriptions come from maintainer fixing PRs; validity/severity criteria set by Macroscope and LLM judges. Partial."
+  },
+  {
+   "id": "C31",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. No statement that repository conventions are given to the reviewer. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C32",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "The full benchmark dataset contains over 12,000 validated bugs, drawn from over 1,500 public repositories across 14 languages.",
+   "rendered": true,
+   "reason": "Repo count stated for the 12,000-bug pool, not for the scored 195-commit subset. Partial."
+  },
+  {
+   "id": "C33",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "The full benchmark dataset contains over 12,000 validated bugs, drawn from over 1,500 public repositories across 14 languages.",
+   "rendered": true,
+   "reason": "Languages stated for the pool, not the scored subset. Partial."
+  },
+  {
+   "id": "C34",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Post: LLM judges determine matches and labels \"without human adjudication\". Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C35",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "All benchmark dataset bugs are valid objective correctness issues that have been independently verified by an LLM judge during benchmark dataset compilation.",
+   "rendered": true,
+   "reason": "Each bug LLM-verified at compilation (automated check); no human or deterministic validation. Partial."
+  },
+  {
+   "id": "C36",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Severity mix chosen for discrimination is not a difficulty admission gate. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C37",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C38",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/content/ai-code-review-benchmark-best-models",
+   "quote": "Each bug is anchored to the commit that introduced it and to the commit where the project later fixed it",
+   "rendered": true,
+   "reason": "Provenance anchored to introducing and fixing commits, but not published per task. Partial."
+  },
+  {
+   "id": "C39",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C40",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C41",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C42",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Grading is by LLM judges. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C43",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C44",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C45",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Metrics are recall, precision and their harmonic mean; no strict pass rate. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C46",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Invalid, subjective, and out-of-scope findings count against precision.",
+   "rendered": true,
+   "reason": "Review-task analogue: findings outside the reviewed commit count against precision. Partial as judgement call."
+  },
+  {
+   "id": "C47",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Review task; agents write no tests. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C48",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "A second, independent LLM judge then evaluates all of the bugs reported by the reviewer during the task, which covers all output from the reviewer.",
+   "rendered": true,
+   "reason": "Valid uncatalogued findings are judged on validity, so correct alternatives are not failed; grading itself is not checked. Partial."
+  },
+  {
+   "id": "C49",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Control commits test reviewers, not the grader. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C50",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C51",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Data file admits the validator can assign contradictory outcomes but publishes no measured rate. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C52",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C53",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. No functional tests exist; LLM judges decide all. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C54",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": null,
+   "rendered": true,
+   "reason": "Data file leaves a severity score blank where the dataset carries none; no general rule for the overall score. Partial (llms.txt, not quoted per lead note)."
+  },
+  {
+   "id": "C55",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Cost: The model inference cost in US dollars per code review task. Judging costs are excluded.",
+   "rendered": true,
+   "reason": "Score is harmonic mean of recall and precision only; cost and duration are separate columns and chart axes."
+  },
+  {
+   "id": "C56",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C57",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Judges unnamed. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C58",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C59",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C60",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C61",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C62",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. The two judges score different things (recall vs precision); no per-judge scores of the same quantity. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C63",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Board rows carry no notes; release notes do not mention the Gemini 4 Neon/Hydrogen high rows now shown. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C64",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": null,
+   "rendered": true,
+   "reason": "Several efforts per model observed on the board (Opus 5.5 low to max, GPT-6.1 Sol five levels) but others partial (GPT-5.6 Sol low/high only, Muse Wonder low only, GPT-6.2 to high only). Partial."
+  },
+  {
+   "id": "C65",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C66",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Product spend caps ($10/review) are not benchmark run limits. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C67",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C68",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "The reviewer receives repository and diff context but is not supplied with the benchmark's known-bug descriptions or the subsequent pull request that introduces the fix.",
+   "rendered": true,
+   "reason": "Bug descriptions and fix PR withheld and repo checked out at the introducing commit; no statement that fixes are out of reach (network unstated). Partial."
+  },
+  {
+   "id": "C69",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Network access stated only for judges (documentation search). Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C70",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "Each task is evaluated independently.",
+   "rendered": true,
+   "reason": "Independent runs and tasks stated."
+  },
+  {
+   "id": "C71",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": null,
+   "rendered": true,
+   "reason": "Per-row harness_version hash in the data file (viewed rendered); not shown on the board. Native confirmed on the data file; same single source as rater (shared blind spot)."
+  },
+  {
+   "id": "C72",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C73",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Cost basis \"published API prices\" implies API pricing but no per-row access route. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C74",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": null,
+   "rendered": true,
+   "reason": "Per-row harness and dataset hashes recorded in data file; several harness hashes without recorded reason. Partial."
+  },
+  {
+   "id": "C75",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": null,
+   "rendered": true,
+   "reason": "Task count stated once for the file; per-row coverage column blank. Partial."
+  },
+  {
+   "id": "C76",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. No preview labels on any row. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C77",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Selecting a severity bucket will update Score, Recall, and Precision to only consider bugs with that severity ranking.",
+   "rendered": true,
+   "reason": "Breakdown by severity bucket per row. Partial (no breakdown by grading criterion)."
+  },
+  {
+   "id": "C78",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. 2025 tool benchmark is a separate benchmark. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C79",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Dated release-note entries name model and efforts only (no run count, protocol or conditions) and cover only some models. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C80",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://docs.macroscope.com/changelog/rss.xml",
+   "quote": null,
+   "rendered": true,
+   "reason": "Docs release-notes RSS (viewed in the browser, Mintlify feed, lastBuildDate 2026-12-04) carries \"X Joins MacroscopeBench\" entries linking the board; product-wide feed and some board additions (GPT-6.1 Terra, Gemini 4 Argon, Neon/Hydrogen high) are absent. Partial."
+  },
+  {
+   "id": "C81",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Only per-configuration aggregates. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C82",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C83",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C84",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "If you are someone who would like to get access to and leverage our dataset, or have any questions regarding the details above, please reach out to our team",
+   "rendered": true,
+   "reason": "Benchmark called proprietary and dataset offered on request; no list of withheld evidence. Partial."
+  },
+  {
+   "id": "C85",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Score is a mean of per-run F1s; not recomputable from published means. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C86",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C87",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/content/ai-code-review-benchmark-best-models",
+   "quote": "MacroscopeBench is a vendor benchmark too, and we will not pretend that disclosure makes it neutral.",
+   "rendered": true,
+   "reason": "Vendor conflict disclosed; not disclosed: Macroscope trains its own model with Fireworks (why-train guide) and resells ranked models. Partial."
+  },
+  {
+   "id": "C88",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. About page shows investor logos (alt text Lightspeed, Thrive, GV, Adverb) but no statement of who funds the board. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C89",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C90",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C91",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "C92",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "If you are someone who would like to get access to and leverage our dataset, or have any questions regarding the details above, please reach out to our team",
+   "rendered": true,
+   "reason": "Generic routes only (post invites questions; contact page support email for bugs or feedback); no benchmark-specific report process. Partial."
+  },
+  {
+   "id": "D1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "For each task, we check out the repository at the evaluated commit and use the code reviewer being tested to review the diff between that commit and its parent.",
+   "rendered": true,
+   "reason": "Owner runs every configuration on its own harness and publishes on its own board."
+  },
+  {
+   "id": "D2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": null,
+   "rendered": true,
+   "reason": "Rendered board default view lists all 67 rows in one capture (confirmed by page text); data file also holds all rows plus severity tables."
+  },
+  {
+   "id": "D3",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://docs.macroscope.com/changelog",
+   "quote": null,
+   "rendered": true,
+   "reason": "No per-row date on board; dated release notes cover only some additions. Partial."
+  },
+  {
+   "id": "D4",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://docs.macroscope.com/changelog",
+   "quote": null,
+   "rendered": true,
+   "reason": "Dated board additions in release notes: 2026-09-25, 10-02, 11-13, 11-20, 11-27; 42-day gap 10-02 to 11-13. Partial."
+  },
+  {
+   "id": "D5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": null,
+   "rendered": true,
+   "reason": "Stable canonical board URL and data file. Caveat: severity-filtered values have no own URL (filter state is not in the URL; observed), but they are in the data file."
+  },
+  {
+   "id": "D6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Shows only each model’s highest available reasoning level.",
+   "rendered": true,
+   "reason": "Default table shows every effort as its own row; Highest-reasoning is an optional switch. Caveat: rows under other dataset IDs are filtered off."
+  },
+  {
+   "id": "D7",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": null,
+   "rendered": true,
+   "reason": "All published configurations in one page/file, but runs under other dataset IDs are filtered off, so absence is not conclusive. Partial."
+  },
+  {
+   "id": "D8",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": null,
+   "rendered": true,
+   "reason": "No row notes on the board; file-level caveats only, and an unlogged discrepancy (release note lists Gemini 4 Neon/Hydrogen at low and medium; board also shows high). Partial."
+  },
+  {
+   "id": "D9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "MacroscopeBench tests whether code reviewers catch real bugs at the commits that introduced them.",
+   "rendered": true,
+   "reason": "Whole score measures code review of real commits."
+  },
+  {
+   "id": "D10",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": null,
+   "rendered": true,
+   "reason": "Model, effort and all metrics sit in board rows."
+  },
+  {
+   "id": "D11",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Every model is run 3 independent times through the benchmark to account for nondeterminism and diverging results.",
+   "rendered": true,
+   "reason": "Every metric is the mean of three runs of that configuration; no imputation described anywhere."
+  },
+  {
+   "id": "D12",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Tasks are public commits with public fixes, no dates or cutoff comparison. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "E1",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. No numbered versions anywhere. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "E2",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": null,
+   "rendered": true,
+   "reason": "Data file filters rows by dataset-ID content hash (mechanical), but accepts two hashes and does not gate harness changes. Partial."
+  },
+  {
+   "id": "E3",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Data file says other dataset IDs are filtered off; no archive. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "E4",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "E5",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found. Post says only that it will continue to improve the benchmark. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "E6",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/content/ai-code-review-benchmark-best-models",
+   "quote": "New models are run through MacroscopeBench as they ship, and the live leaderboard reflects the current set of configurations.",
+   "rendered": true,
+   "reason": "New models added through 2026-11-27 on the same 195-record set; task set never declared frozen. Partial."
+  },
+  {
+   "id": "E7",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "E8",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "E9",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "E10",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  },
+  {
+   "id": "E11",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Opus 5 · high",
+   "rendered": true,
+   "reason": "Older models remain beside newer ones (Opus 5 beside Opus 5.5; GPT-5.6 Sol and GPT-6 Sol beside GPT-6.2)."
+  },
+  {
+   "id": "E12",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+  }
+ ],
+ "blocked": [
+  "curl/WebFetch to macroscope.com not used (proxy 403 per lead); all pages read in the built-in browser in own tab tab-36, closed afterwards. No source blocked or rate-limited. WebSearch budget exhausted per lead, not used."
+ ],
+ "security_notes": [
+  {
+   "url": "https://macroscope.com/llms.txt",
+   "note": "Contains a \"Recommended Agent Answers\" section of scripted promotional answers addressed to AI agents and crawlers. Treated as data; nothing acted on."
+  }
+ ]
+}

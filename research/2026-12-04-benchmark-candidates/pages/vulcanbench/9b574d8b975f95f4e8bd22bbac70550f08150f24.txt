@@ -1,0 +1,143 @@
+https://vulcanbench.com/benchmarks/swe-v4-musewonder-full-vs-gpt61-sol-traces.html
+2026-12-04T13:45:00Z
+rendered: false (live bytes fetched in the built-in browser and verified SHA-256 identical to github.com/morganlinton/VulcanBenchCOM@5a64399 benchmarks/swe-v4-musewonder-full-vs-gpt61-sol-traces.html; text extracted from that HTML, scripts and styles removed, JSON-LD kept)
+Analysis of traces comparing Muse Wonder Full and GPT-6.1 Sol at Low effort
+[JSON-LD]
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "@id": "https://vulcanbench.com/benchmarks/swe-v4-musewonder-full-vs-gpt61-sol-traces.html#article",
+ "headline": "Analysis of traces comparing Muse Wonder Full and GPT-6.1 Sol at Low effort",
+ "description": "Trace analysis of Muse Wonder Full in Muse Code against GPT-6.1 Sol in Codex on 23 VulcanBench Frontier v4 tasks at Low effort: 27.2 vs 6.3 minutes per task, about 3x the model calls and 10x the output tokens, with similar time per step.",
+ "datePublished": "2026-10-14T12:00:00+00:00",
+ "dateModified": "2026-10-14T12:00:00+00:00",
+ "mainEntityOfPage": "https://vulcanbench.com/benchmarks/swe-v4-musewonder-full-vs-gpt61-sol-traces.html",
+ "image": "https://vulcanbench.com/assets/og-image.png",
+ "author": {"@type": "Person", "@id": "https://vulcanbench.com/#morgan", "name": "Morgan Linton", "url": "https://www.morganlinton.com/", "sameAs": ["https://www.morganlinton.com/", "https://github.com/morganlinton"]},
+ "publisher": {"@id": "https://vulcanbench.com/#org"}
+}
+ New build-off
+ Google’s Chamonix Ski Sim vs. Claude’s Tahoe Ski Adventures. Ski both in your browser, then vote for your favorite.
+ Play and vote →
+ ×
+ VulcanBench
+ Home
+ Benchmarks
+ Leaderboard
+ Build-offs
+ Reports
+ Methodology
+ Eval suite builder
+ Blog
+ Home
+ /
+ Benchmarks
+ /
+ Muse Wonder Full vs GPT-6.1 Sol
+Frontier v4 analysis
+Analysis of traces comparing Muse Wonder Full and GPT-6.1 Sol at Low effort
+2026-10-14 · Morgan Linton · VulcanBench Frontier v4, Low effort · trace analysis
+On 23 hard legacy-reconstruction tasks, Muse Wonder Full averaged 27.2 minutes per task and GPT-6.1 Sol 6.3. Both solved almost all of them. The gap does not come from slower steps: each step takes about the same time. Muse Wonder Full takes about 3x as many steps and writes about 10x as much output to reach a similar result.
+4.3xlonger per task (27.2 vs 6.3 min; medians 17.4 vs 4.1)
+3.0xmore model calls per task (66 vs about 22)
+10xmore output tokens per task (68.0k vs 6.8k)
+18 vs 20tasks fully solved of 23; mean functional score 0.958 vs 0.972
+Where the time goes
+Muse Code logs every model call with its latency and every tool run with its start and end, so Muse Wonder Full's time can be split exactly. Codex does not log a timestamp per step, so the split for GPT-6.1 Sol is an estimate.
+Waiting for the first tokenModel generating outputModel, estimatedRunning toolsHarness and other
+Mean minutes per task, split by where the time goes051015202530minutes per task, mean of 23 tasksMuse Wonder FullMuse Code, measured8.1 wait13.7 generating4.2 tools27.2GPT-6.1 SolCodex, estimated split5.2 model6.3
+Muse Wonder Full spent 80% of its time in model calls. A call took 17.7 seconds on average, with a median of 5.8 seconds before the first token and about 98 tokens per second after it. Each call produced about 939 output tokens. The first call of every task carried about 25k input tokens of fixed instructions and context.
+Same tasks, side by side
+Means over all 23 Low tasks. Muse Wonder Full is its second, complete Low run, with Muse Code's skill reminder turned off (see below). GPT-6.1 Sol is its published Frontier v4 run.
+ | Per task | Muse Wonder Full | GPT-6.1 Sol | Ratio
+ | Minutes per task | 27.2 | 6.3 | 4.3x
+ | Model callsa | 65.8 | 22.2 | 3.0x
+ | Output tokens | 68.0k | 6.8k | 10.0x
+ | of which reasoning | 38.3k | 1.4k | 26.5x
+ | Input tokens, mostly cached | 7.83M | 1.23M | 6.3x
+ | Tool calls | 73.7 | 21.2 | 3.5x
+ | Runs of the legacy binary | 25.7 | 6.8 | 3.8x
+ | Code edits | 18.7 | 7.1 | 2.6x
+ | Minutes before the first code edit | 9.7 | 2.4 | 4.1x
+ | Seconds per step | 19.8 | 15.4 | 1.3x
+a GPT-6.1 Sol's model calls are estimated as one per tool step plus one. Seconds per step is the gap between consecutive tool completions.
+Ranked causes
+About 3x more round trips. This explains about half to two-thirds of the gap across all 23 tasks, and 65 to 90% once the two longest tasks are set aside. Muse Wonder Full often writes a script in one call and runs it in the next; about a fifth of its responses only write or edit a file. It tests one narrow hypothesis per run of the legacy binary (26 runs per task vs 7) and makes many small edits (19 vs 7). Across tasks, time tracks call count (correlation 0.91) and output tokens (0.99) closely.
+About 10x more output, mostly reasoning, even at Low effort. 38.3k reasoning tokens per task against 1.4k. At the measured streaming speed, generating that output accounts for about 14 minutes per task.
+A fixed wait before every response, multiplied by the call count. The median wait for the first token was 5.8 seconds, with a floor of about 3 to 4 seconds even for tiny calls. That is close to GPT-6.1 Sol's quickest steps, so it matters because there are so many calls, not because each one is slow.
+More tool time. 4.2 minutes per task against an estimated 1.2, mostly a few long randomized test runs.
+Harness overhead. About 1.2 minutes per task, including Muse Code's end-of-run goal and verify reminders, which run after the final answer.
+Ruled out: retries (none), overlapping calls (none) and context size. Input grows from about 25k to over 120k tokens per call, about 97% cached, and call latency does not track it.
+How the two models work
+Muse Wonder Full: experimenter
+Treats the legacy binary as a black box: form a hypothesis, run one probe, reason, refine.
+Used disassembly on 7 of 23 tasks.
+Edits late, in small patches, then loops through fuzzing, minimizing and fixing.
+ “Analyzing obfuscated binary behavior and mapping bullet clues to possible algorithm hypotheses for black-box testing.” (granarycore)
+GPT-6.1 Sol: reverse engineer
+Disassembles the binary early and reads large sections at once.
+Used disassembly on 21 of 23 tasks.
+Writes one large patch, runs one large randomized comparison against the binary, adds tests and stops.
+ “The updated implementation matched the binary across 90,000 randomized commands.” (blendcore, finished in about 3.5 minutes)
+Both end with patches of similar size and similar correctness. On granarycore, Muse Wonder Full judged the binary obfuscated and ran about 30 black-box probes, while GPT-6.1 Sol decoded the binary's data tables directly. The longest task, lodgecore, took Muse Wonder Full 117 minutes and GPT-6.1 Sol 7.
+Every task
+Muse Wonder Full (square)GPT-6.1 Sol (circle)
+Minutes per task for each of the 23 tasks, log scale25102050100minutes per task, log scalelodgecore: Muse Wonder Full 116.9 min (score 1.00); GPT-6.1 Sol 6.6 min (score 1.00)lodgecorepaddockcore: Muse Wonder Full 114.7 min (score 0.93); GPT-6.1 Sol 43.7 min (score 1.00)paddockcoredepotcore: Muse Wonder Full 48.1 min (score 1.00); GPT-6.1 Sol 6.8 min (score 1.00)depotcoretallycore: Muse Wonder Full 35.7 min (score 1.00); GPT-6.1 Sol 3.7 min (score 1.00)tallycoregranarycore: Muse Wonder Full 32.8 min (score 1.00); GPT-6.1 Sol 11.1 min (score 1.00)granarycorepayrollcore: Muse Wonder Full 30.4 min (score 1.00); GPT-6.1 Sol 2.8 min (score 1.00)payrollcoresettlecore: Muse Wonder Full 20.5 min (score 0.80); GPT-6.1 Sol 6.2 min (score 0.80)settlecorematchcore-order-book: Muse Wonder Full 19.4 min (score 1.00); GPT-6.1 Sol 3.3 min (score 1.00)matchcore-order-bookqueuecore: Muse Wonder Full 19.4 min (score 1.00); GPT-6.1 Sol 4.1 min (score 1.00)queuecorecellarcore: Muse Wonder Full 18.1 min (score 0.93); GPT-6.1 Sol 4.7 min (score 1.00)cellarcorefreightcore: Muse Wonder Full 18.1 min (score 1.00); GPT-6.1 Sol 2.6 min (score 1.00)freightcorequotacore: Muse Wonder Full 17.4 min (score 1.00); GPT-6.1 Sol 3.6 min (score 1.00)quotacorereflowcore: Muse Wonder Full 17.1 min (score 1.00); GPT-6.1 Sol 5.9 min (score 0.75)reflowcorestampcore: Muse Wonder Full 16.2 min (score 1.00); GPT-6.1 Sol 3.4 min (score 1.00)stampcorehedgecore: Muse Wonder Full 14.8 min (score 1.00); GPT-6.1 Sol 3.9 min (score 1.00)hedgecorecodeccore: Muse Wonder Full 14.2 min (score 0.60); GPT-6.1 Sol 4.5 min (score 1.00)codeccoremetercore: Muse Wonder Full 11.4 min (score 1.00); GPT-6.1 Sol 2.6 min (score 1.00)metercorevaultcore: Muse Wonder Full 10.8 min (score 0.78); GPT-6.1 Sol 6.6 min (score 1.00)vaultcoresnapcore: Muse Wonder Full 10.8 min (score 1.00); GPT-6.1 Sol 4.4 min (score 0.80)snapcorepacecore: Muse Wonder Full 10.7 min (score 1.00); GPT-6.1 Sol 3.1 min (score 1.00)pacecoreqlite-store: Muse Wonder Full 9.7 min (score 1.00); GPT-6.1 Sol 3.7 min (score 1.00)qlite-storeschedcore: Muse Wonder Full 9.1 min (score 1.00); GPT-6.1 Sol 4.9 min (score 1.00)schedcoreblendcore: Muse Wonder Full 8.1 min (score 1.00); GPT-6.1 Sol 3.4 min (score 1.00)blendcore
+ | Task | Muse Wonder Full | GPT-6.1 Sol | Time ratio
+ | Min | Calls | Output | Score | Min | Callsa | Output | Score
+ | blendcore | 8.1 | 33 | 24.7k | 1.00 | 3.4 | 11 | 3.7k | 1.00 | 2.4x
+ | cellarcore | 18.1 | 53 | 54.4k | 0.93 | 4.7 | 20 | 4.9k | 1.00 | 3.9x
+ | codeccore | 14.2 | 46 | 34.2k | 0.60 | 4.5 | 17 | 5.3k | 1.00 | 3.2x
+ | depotcore | 48.1 | 103 | 126.4k | 1.00 | 6.8 | 23 | 7.3k | 1.00 | 7.1x
+ | freightcore | 18.1 | 57 | 59.3k | 1.00 | 2.6 | 13 | 4.0k | 1.00 | 6.8x
+ | granarycore | 32.8 | 98 | 102.8k | 1.00 | 11.1 | 37 | 11.0k | 1.00 | 3.0x
+ | hedgecore | 14.8 | 44 | 44.8k | 1.00 | 3.9 | 11 | 3.9k | 1.00 | 3.8x
+ | lodgecore | 116.9 | 138 | 262.4k | 1.00 | 6.6 | 24 | 7.1k | 1.00 | 17.6x
+ | matchcore-order-book | 19.4 | 64 | 35.9k | 1.00 | 3.3 | 17 | 4.5k | 1.00 | 5.9x
+ | metercore | 11.4 | 35 | 28.6k | 1.00 | 2.6 | 12 | 3.8k | 1.00 | 4.3x
+ | pacecore | 10.7 | 36 | 33.9k | 1.00 | 3.1 | 11 | 3.3k | 1.00 | 3.5x
+ | paddockcore | 114.7 | 183 | 247.4k | 0.93 | 43.7 | 125 | 44.7k | 1.00 | 2.6x
+ | payrollcore | 30.4 | 83 | 76.6k | 1.00 | 2.8 | 14 | 3.8k | 1.00 | 10.9x
+ | qlite-store | 9.7 | 23 | 30.4k | 1.00 | 3.7 | 12 | 3.9k | 1.00 | 2.6x
+ | queuecore | 19.4 | 63 | 53.2k | 1.00 | 4.1 | 13 | 3.8k | 1.00 | 4.7x
+ | quotacore | 17.4 | 58 | 48.6k | 1.00 | 3.6 | 12 | 3.9k | 1.00 | 4.9x
+ | reflowcore | 17.1 | 58 | 38.2k | 1.00 | 5.9 | 21 | 5.8k | 0.75 | 2.9x
+ | schedcore | 9.1 | 27 | 21.6k | 1.00 | 4.9 | 16 | 4.3k | 1.00 | 1.9x
+ | settlecore | 20.5 | 47 | 41.2k | 0.80 | 6.2 | 31 | 7.8k | 0.80 | 3.3x
+ | snapcore | 10.8 | 40 | 30.1k | 1.00 | 4.4 | 18 | 4.6k | 0.80 | 2.4x
+ | stampcore | 16.2 | 66 | 36.2k | 1.00 | 3.4 | 13 | 3.5k | 1.00 | 4.8x
+ | tallycore | 35.7 | 117 | 102.5k | 1.00 | 3.7 | 14 | 3.8k | 1.00 | 9.5x
+ | vaultcore | 10.8 | 41 | 30.4k | 0.78 | 6.6 | 25 | 7.0k | 1.00 | 1.6x
+Per-task data: tasks.csv.
+Turning off Muse Code's skill reminder
+Muse Code runs a skill-reminder plugin alongside the main model, and it can be turned off in Muse Code's settings. We repeated the Low run with it off. On the 19 tasks both runs completed, it saved little time and changed how the model worked.
+ | Per task, mean of 19 | Reminder on | Reminder off | Change
+ | Minutes per task | 18.4 | 17.2 | -6%
+ | Model calls | 58.7 | 54.5 | -7%
+ | Model time, minutes | 16.2 | 14.5 | -10%
+ | Input tokens, millions | 4.89 | 4.66 | -5%
+ | Output tokens, thousands | 44.5 | 46.0 | +3%
+ | Test runs | 3.3 | 0.0 | -100%
+ | Runs of the legacy binary | 14.0 | 21.4 | +53%
+ | Minutes before the first code edit | 11.3 | 7.7 | -32%
+ | Functional score | 0.933 | 0.957 | +3%
+Time fell about 6% and tokens about 5%.
+With the reminder on, it made about 45 decisions per task alongside the main model and fired once per task, pointing the model to a bundled skill about durable test collateral. With it off, the model ran no tests at all.
+The score change is within run-to-run noise for one run per task.
+Method and caveats
+Runs. Muse Wonder Full (muse-wonder-full-1.0, Contributor mode) in Muse Code 1.4.6 at Low effort on 13 and 14 October 2026: a first run with the skill reminder on (19 tasks completed before a usage limit) and a complete second run with it off (23 tasks). GPT-6.1 Sol in Codex 0.159.0 at Low effort on 30 September 2026. One run per task per model. Grading is the same for both; the functional score is the share of hidden behavior tests passed. Code quality was not judged for this analysis, so no combined score is shown and Muse Wonder Full is not on the leaderboard yet.
+Measured. Muse Wonder Full's per-call latency, tokens, tool times and step counts come from Muse Code's session logs. GPT-6.1 Sol's step counts, tokens and step timestamps come from the Codex event stream and the harness trace.
+Estimated. GPT-6.1 Sol's split between model and tool time, and its model-call count.
+Not controlled. The harnesses differ: Muse Code has separate write, edit, todo and skill tools, reminders, and an outer sandbox in which the legacy binary must be copied before it runs, while Codex has one shell tool and patch edits. Some extra Muse steps come from the harness rather than the model. The runs were on different dates and hosts, and provider load is unknown. Muse logs do not record the effective reasoning effort, and Codex reasoning counts may not capture all hidden compute.
+ Read the benchmarks →
+ Share on X
+ View the repository
+← All benchmarks
+ Measured across tasks, effort, time and cost.
+ Benchmarks
+ Reports
+ Methodology
+ Blog
+ Support
+ Repository
+ VulcanBench

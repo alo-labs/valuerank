@@ -1,0 +1,694 @@
+{
+ "product": "MacroscopeBench (Macroscope's code review benchmark board)",
+ "slug": "macroscopebench",
+ "repo": null,
+ "version_pin": {
+  "kind": "hosted results board, no public code, task set or harness",
+  "edition": "current public board at https://macroscope.com/benchmark (no version label); 195-commit subset (144 commits with catalogued bugs, 51 control commits), k=3 runs per configuration",
+  "board_state": "67 configurations (model x reasoning effort) over 21 models; latest dated board update 2026-11-27 ('Claude Sonnet 5.5 Joins MacroscopeBench'); no page-level last-updated date and no per-row dates on the page",
+  "data_file_pins": {
+   "api_version": "2026-09-11 on all 67 rows",
+   "dataset_ids": {
+    "cd4560f98b6c769f336bd75e8783f983e4ce8f5ffdb534fcf05f797f08c30859": 58,
+    "cf1c76e384da0db1180a88c48f437bb80559576b08a87e257eb44be5762e5c72": 9
+   },
+   "harness_version_hashes": 7,
+   "source_file": "benchmark_tiny.csv (named, not published)"
+  },
+  "method_post_date": "2026-09-22",
+  "views": {
+   "default_table": "67 rows, all efforts; 'Highest reasoning' toggle shows each model's highest effort; Severity filter (All bugs default; Critical/High/Medium/Low per the definitions)"
+  },
+  "read_on": "2026-12-04",
+  "read_method": "built-in browser (rendered), own tab, closed; same-origin fetch() in that tab for llms.txt files, blog posts and docs; no curl",
+  "url": "https://macroscope.com/benchmark"
+ },
+ "licence": {
+  "code": "not applicable: no public repository, harness, prompts or task data",
+  "results_specific_licence": "none found: no data licence, CC licence, attribution clause, citation request or reuse terms on the board, the method post, the machine-readable file benchmark/llms.txt, or the Dataset JSON-LD (no 'license' property)",
+  "results_terms_source": "https://app.macroscope.com/terms",
+  "results_terms_last_updated": "2026-10-20 ('LAST UPDATED: October 20, 2026')",
+  "terms_scope": "The only terms linked from the site footer are a SaaS customer agreement (Prasso Inc., dba Macroscope) binding a 'Customer' who executes an Order or clicks 'I ACCEPT'; https://macroscope.com/terms returns 404; no separate website terms of use found. The term 'Macroscope Technology' is used in 4.5 but not defined in the text.",
+  "quotes": [
+   {
+    "quote": "THIS AGREEMENT SETS FORTH THE LEGALLY BINDING CONTRACT BETWEEN MACROSCOPE AND CUSTOMER THAT GOVERNS USE OF THE SERVICES.",
+    "url": "https://app.macroscope.com/terms (preamble)"
+   },
+   {
+    "quote": "Customer shall not, directly or indirectly, ... (ii) translate, adapt, publish, reproduce, distribute, or modify,",
+    "url": "https://app.macroscope.com/terms (section 1.5, Restrictions; object is the Services)"
+   },
+   {
+    "quote": "(xiv) perform or publish any performance or benchmark tests or analyses relating to,",
+    "url": "https://app.macroscope.com/terms (section 1.5, Restrictions; object is the Services)"
+   },
+   {
+    "quote": "Macroscope hereby retains all right, title, and interest, including all intellectual property rights, in and to the Macroscope Technology. ALL RIGHTS NOT EXPRESSLY GRANTED HEREUNDER ARE RESERVED BY MACROSCOPE.",
+    "url": "https://app.macroscope.com/terms (section 4.5)"
+   },
+   {
+    "quote": "MacroscopeBench is a proprietary benchmark that we built to allow us to assess real-world code review performance across different models and code review systems.",
+    "url": "https://macroscope.com/blog/macroscopebench"
+   },
+   {
+    "quote": "We are excited to share more about MacroscopeBench and make it available for people to reference as part of the Fireworks Specialized Intelligence Index.",
+    "url": "https://macroscope.com/blog/macroscopebench#officially-introducing-macroscopebench"
+   },
+   {
+    "quote": "MacroscopeBench is a separate model-configuration benchmark on a fixed code review harness. Results and machine-readable data: https://macroscope.com/benchmark/llms.txt",
+    "url": "https://macroscope.com/llms.txt"
+   }
+  ],
+  "public_noncommercial_republication_with_attribution": "ambiguous",
+  "reading_a": "The only terms bind paying Customers of the Services under an Order; a reader of the public board is not a party, and the board, its data file and robots.txt are offered openly (a machine-readable copy is advertised, Fireworks republishes it with attribution, the post says it is made available 'for people to reference'). Nothing prohibits a non-commercial site from republishing scores with attribution.",
+  "reading_b": "No clause grants anyone a right to republish; the benchmark is called 'proprietary', and if the website counts as part of the Services or 'Macroscope Technology', 1.5(ii) forbids publishing or reproducing and 4.5 reserves all rights not expressly granted. Under this reading republication has no public grant.",
+  "g3_class_candidates": "Reading A: P at most (reuse not forbidden, attribution customary) but no written grant exists; Reading B: Fail (no public grant). Flag for the owner; not legal advice. Whether bare scores are protectable was not assessed."
+ },
+ "enterprise_map": [
+  {
+   "path_or_feature": "Board results (table, chart, Highest reasoning and Severity views)",
+   "licence_or_status": "public, free, no login; no licence or terms on the page",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "A continuously updated benchmark for model performance on real code review work."
+  },
+  {
+   "path_or_feature": "Machine-readable results file (configuration and severity tables, dataset and harness hashes)",
+   "licence_or_status": "public, free, plain text; no licence statement",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "MacroscopeBench evaluates AI models on real code review tasks. It measures known-bug recall and raw bug-detection precision using a fixed prompt, tool set, and evaluation harness."
+  },
+  {
+   "path_or_feature": "Scored task subset (195 commits, 'benchmark_tiny.csv')",
+   "licence_or_status": "not published: named in the data file, no download link found",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Source: benchmark_tiny.csv"
+  },
+  {
+   "path_or_feature": "Full dataset (12,000+ validated bugs, 1,500+ repositories, 14 languages)",
+   "licence_or_status": "not public; access by contacting Macroscope (discretionary)",
+   "url": "https://macroscope.com/blog/macroscopebench#officially-introducing-macroscopebench",
+   "quote": "If you are someone who would like to get access to and leverage our dataset, or have any questions regarding the details above, please reach out to our team"
+  },
+  {
+   "path_or_feature": "Harness, prompt, tool schema and judge configuration",
+   "licence_or_status": "not public (described only); benchmark called proprietary",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "MacroscopeBench is a proprietary benchmark that we built to allow us to assess real-world code review performance across different models and code review systems."
+  },
+  {
+   "path_or_feature": "Per-task reviewer outputs and judge verdicts",
+   "licence_or_status": "not published (aggregates only, per configuration and severity)",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Precision is directional because the benchmark validator can assign contradictory invalid outcomes to findings that match catalogued bugs."
+  },
+  {
+   "path_or_feature": "Fireworks Specialized Intelligence Index copy",
+   "licence_or_status": "third-party republication with attribution ('by Macroscope'); 44 rows, last updated 2026-11-26; terms of that copy not read",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-review/macroscope-code-review-benchmark",
+   "quote": "Last updated Nov 26, 2026 · Source leaderboard checked daily"
+  },
+  {
+   "path_or_feature": "Historical tool-comparison benchmark (Macroscope vs CodeRabbit, Cursor Bugbot, Greptile, Graphite Diamond)",
+   "licence_or_status": "public blog post, separate dataset and method (2025-08-25 to 2025-09-14 runs); no licence",
+   "url": "https://macroscope.com/blog/code-review-benchmark",
+   "quote": "This benchmark is Macroscope's own evaluation; we publish the methodology so you can judge it alongside your own testing."
+  },
+  {
+   "path_or_feature": "Macroscope Services (Code Review, Check Run Agents, Status, Agent, Murmur)",
+   "licence_or_status": "paid, usage-based SaaS under the T&Cs; customers barred from publishing benchmark tests of the Services",
+   "url": "https://app.macroscope.com/terms",
+   "quote": "(xiv) perform or publish any performance or benchmark tests or analyses relating to,"
+  }
+ ],
+ "entitlement_map": [
+  {
+   "feature": "Board access",
+   "path": "https://macroscope.com/benchmark",
+   "check": "none observed: page renders all 67 rows without sign-in; 'Sign up' links to app.macroscope.com only",
+   "default_behaviour": "public, no login or paywall",
+   "url": "https://macroscope.com/benchmark"
+  },
+  {
+   "feature": "Dataset-ID publication filter",
+   "path": "https://macroscope.com/benchmark/llms.txt",
+   "check": "rows whose export carries a dataset ID other than the two listed hashes are not shown",
+   "default_behaviour": "only configurations under dataset IDs cd4560... (58) and cf1c76... (9) are published; quote: 'Any other dataset ID is filtered off the page.'",
+   "url": "https://macroscope.com/benchmark/llms.txt"
+  },
+  {
+   "feature": "Highest reasoning toggle",
+   "path": "https://macroscope.com/benchmark (client-side switch)",
+   "check": "client-side filter to each model's highest available effort",
+   "default_behaviour": "table holds 67 rows (all efforts) on load; earlier rig read aria-checked=false; the caption text 'Filtered view: Highest reasoning models only' is present in the DOM regardless",
+   "url": "https://macroscope.com/benchmark"
+  },
+  {
+   "feature": "Severity filter",
+   "path": "https://macroscope.com/benchmark ('Severity: All bugs' dropdown)",
+   "check": "client-side; recomputes Score, Recall, Precision for one severity bucket",
+   "default_behaviour": "All bugs",
+   "url": "https://macroscope.com/benchmark"
+  },
+  {
+   "feature": "Full dataset access",
+   "path": "mailto:contact@macroscope.com",
+   "check": "manual request to Macroscope",
+   "default_behaviour": "no access by default",
+   "url": "https://macroscope.com/blog/macroscopebench#officially-introducing-macroscopebench"
+  }
+ ],
+ "docs_toc": [
+  {
+   "title": "MacroscopeBench (board: chart, table, Highest reasoning toggle, Severity filter, Metric Definitions)",
+   "url": "https://macroscope.com/benchmark"
+  },
+  {
+   "title": "MacroscopeBench machine-readable results and metric definitions (llms.txt)",
+   "url": "https://macroscope.com/benchmark/llms.txt"
+  },
+  {
+   "title": "MacroscopeBench: Benchmarking Code Review (method post)",
+   "url": "https://macroscope.com/blog/macroscopebench"
+  },
+  {
+   "title": "Method post section: Real bugs, not synthetic data",
+   "url": "https://macroscope.com/blog/macroscopebench#real-bugs-not-synthetic-data"
+  },
+  {
+   "title": "Method post section: Diverse languages and severity",
+   "url": "https://macroscope.com/blog/macroscopebench#diverse-languages-and-severity"
+  },
+  {
+   "title": "Method post section: Evaluating review performance",
+   "url": "https://macroscope.com/blog/macroscopebench#evaluating-review-performance"
+  },
+  {
+   "title": "Method post section: Comparing cost and latency",
+   "url": "https://macroscope.com/blog/macroscopebench#comparing-cost-and-latency"
+  },
+  {
+   "title": "Method post section: Ensuring fair comparison",
+   "url": "https://macroscope.com/blog/macroscopebench#ensuring-fair-comparison"
+  },
+  {
+   "title": "Method post section: Limitations",
+   "url": "https://macroscope.com/blog/macroscopebench#limitations"
+  },
+  {
+   "title": "Method post section: Officially introducing MacroscopeBench",
+   "url": "https://macroscope.com/blog/macroscopebench#officially-introducing-macroscopebench"
+  },
+  {
+   "title": "Blog category: Benchmarking",
+   "url": "https://macroscope.com/blog/category/benchmarking"
+  },
+  {
+   "title": "AI Code Review Benchmark: Which Tool Catches the Most Bugs? (historical tool comparison, separate dataset and method)",
+   "url": "https://macroscope.com/blog/code-review-benchmark"
+  },
+  {
+   "title": "Macroscope AI content index (llms.txt; links the board's data file)",
+   "url": "https://macroscope.com/llms.txt"
+  },
+  {
+   "title": "Release notes (product changelog; carries the dated MacroscopeBench updates)",
+   "url": "https://docs.macroscope.com/changelog"
+  },
+  {
+   "title": "Models and token rates (points to MacroscopeBench for model choice)",
+   "url": "https://docs.macroscope.com/model-pricing"
+  },
+  {
+   "title": "Fireworks Specialized Intelligence Index mirror: MacroscopeBench leaderboard by Macroscope (third party)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-review/macroscope-code-review-benchmark"
+  },
+  {
+   "title": "Macroscope product docs: Overview",
+   "url": "https://docs.macroscope.com/welcome"
+  },
+  {
+   "title": "Macroscope product docs: Setup",
+   "url": "https://docs.macroscope.com/setup-instructions"
+  },
+  {
+   "title": "Macroscope product docs: Pricing overview",
+   "url": "https://docs.macroscope.com/pricing"
+  },
+  {
+   "title": "Macroscope product docs: Spend controls",
+   "url": "https://docs.macroscope.com/spend-limits"
+  },
+  {
+   "title": "Macroscope product docs: .macroscope",
+   "url": "https://docs.macroscope.com/code-review/macroscope"
+  },
+  {
+   "title": "Macroscope product docs: Correctness configuration",
+   "url": "https://docs.macroscope.com/correctness"
+  },
+  {
+   "title": "Macroscope product docs: Detection mode",
+   "url": "https://docs.macroscope.com/code-review/detection-mode"
+  },
+  {
+   "title": "Macroscope product docs: Custom instructions",
+   "url": "https://docs.macroscope.com/custom-instructions"
+  },
+  {
+   "title": "Macroscope product docs: Ignore files",
+   "url": "https://docs.macroscope.com/code-review/ignore-files"
+  },
+  {
+   "title": "Macroscope product docs: Approvability",
+   "url": "https://docs.macroscope.com/approvability"
+  },
+  {
+   "title": "Macroscope product docs: CLI",
+   "url": "https://docs.macroscope.com/cli"
+  },
+  {
+   "title": "Macroscope product docs: PR summaries",
+   "url": "https://docs.macroscope.com/pull-request-descriptions"
+  },
+  {
+   "title": "Macroscope product docs: Fix it for me",
+   "url": "https://docs.macroscope.com/fix-it-for-me"
+  },
+  {
+   "title": "Macroscope product docs: Check Run Agents",
+   "url": "https://docs.macroscope.com/check-run-agents"
+  },
+  {
+   "title": "Macroscope product docs: Configuration",
+   "url": "https://docs.macroscope.com/check-run-agents/configuration"
+  },
+  {
+   "title": "Macroscope product docs: Instructions and context",
+   "url": "https://docs.macroscope.com/check-run-agents/instructions"
+  },
+  {
+   "title": "Macroscope product docs: Triggers and skips",
+   "url": "https://docs.macroscope.com/check-run-agents/triggers"
+  },
+  {
+   "title": "Macroscope product docs: GitHub Actions",
+   "url": "https://docs.macroscope.com/github-actions"
+  },
+  {
+   "title": "Macroscope product docs: Status overview",
+   "url": "https://docs.macroscope.com/status"
+  },
+  {
+   "title": "Macroscope product docs: Commit summaries",
+   "url": "https://docs.macroscope.com/commit-summaries"
+  },
+  {
+   "title": "Macroscope product docs: Areas",
+   "url": "https://docs.macroscope.com/areas"
+  },
+  {
+   "title": "Macroscope product docs: Productivity",
+   "url": "https://docs.macroscope.com/productivity"
+  },
+  {
+   "title": "Macroscope product docs: Slack subscriptions",
+   "url": "https://docs.macroscope.com/slack-subscriptions"
+  },
+  {
+   "title": "Macroscope product docs: Ask Macroscope",
+   "url": "https://docs.macroscope.com/agent"
+  },
+  {
+   "title": "Macroscope product docs: Macros",
+   "url": "https://docs.macroscope.com/macros"
+  },
+  {
+   "title": "Macroscope product docs: Webhooks",
+   "url": "https://docs.macroscope.com/webhooks"
+  },
+  {
+   "title": "Macroscope product docs: Connected tools",
+   "url": "https://docs.macroscope.com/integrations"
+  },
+  {
+   "title": "Macroscope product docs: MCP",
+   "url": "https://docs.macroscope.com/api-reference/mcp"
+  },
+  {
+   "title": "Macroscope product docs: MCP reference",
+   "url": "https://docs.macroscope.com/api-reference/mcp-reference"
+  },
+  {
+   "title": "Macroscope product docs: S3 exports",
+   "url": "https://docs.macroscope.com/s3-exports"
+  },
+  {
+   "title": "Macroscope product docs: Export schema",
+   "url": "https://docs.macroscope.com/s3-exports/format"
+  },
+  {
+   "title": "Macroscope product docs: API",
+   "url": "https://docs.macroscope.com/api"
+  },
+  {
+   "title": "Macroscope product docs: Get workspace",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/get-workspace"
+  },
+  {
+   "title": "Macroscope product docs: List areas",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/list-areas"
+  },
+  {
+   "title": "Macroscope product docs: List workspace reporting periods",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/list-workspace-reporting-periods"
+  },
+  {
+   "title": "Macroscope product docs: Get sprint elapsed hours",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/get-sprint-elapsed-hours"
+  },
+  {
+   "title": "Macroscope product docs: Get workspace report",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/get-workspace-report"
+  },
+  {
+   "title": "Macroscope product docs: List contributor statistics",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/list-contributor-statistics"
+  },
+  {
+   "title": "Macroscope product docs: List team memberships",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/list-team-memberships"
+  },
+  {
+   "title": "Macroscope product docs: List team statistics",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/list-team-statistics"
+  },
+  {
+   "title": "Macroscope product docs: Get coding time statistics",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/get-coding-time-statistics"
+  },
+  {
+   "title": "Macroscope product docs: List commits",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/list-commits"
+  },
+  {
+   "title": "Macroscope product docs: Query code review statistics",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/query-code-review-statistics"
+  },
+  {
+   "title": "Macroscope product docs: List code review comments",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/list-code-review-comments"
+  },
+  {
+   "title": "Macroscope product docs: Query approvability statistics",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/query-approvability-statistics"
+  },
+  {
+   "title": "Macroscope product docs: List approvability runs",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/list-approvability-runs"
+  },
+  {
+   "title": "Macroscope product docs: Get billing status",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/get-billing-status"
+  },
+  {
+   "title": "Macroscope product docs: Get billing balance",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/get-billing-balance"
+  },
+  {
+   "title": "Macroscope product docs: Get billing controls",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/get-billing-controls"
+  },
+  {
+   "title": "Macroscope product docs: List billing meter summaries",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/list-billing-meter-summaries"
+  },
+  {
+   "title": "Macroscope product docs: List daily billing usage",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/list-daily-billing-usage"
+  },
+  {
+   "title": "Macroscope product docs: List agent credit usage",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/list-agent-credit-usage"
+  },
+  {
+   "title": "Macroscope product docs: List check-run agent billing summaries",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/list-check-run-agent-billing-summaries"
+  },
+  {
+   "title": "Macroscope product docs: Get repository settings",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/get-repo-settings"
+  },
+  {
+   "title": "Macroscope product docs: Update repository settings",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/update-repo-settings"
+  },
+  {
+   "title": "Macroscope product docs: Get repository defaults",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/get-workspace-repo-defaults"
+  },
+  {
+   "title": "Macroscope product docs: Update repository defaults",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/update-workspace-repo-defaults"
+  },
+  {
+   "title": "Macroscope product docs: Get workspace settings",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/get-workspace-settings"
+  },
+  {
+   "title": "Macroscope product docs: Update workspace settings",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/update-workspace-settings"
+  },
+  {
+   "title": "Macroscope product docs: Enable or disable a team",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/set-team-enablement"
+  },
+  {
+   "title": "Macroscope product docs: List digest subscriptions",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/list-digest-subscriptions"
+  },
+  {
+   "title": "Macroscope product docs: Put digest subscription",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/put-digest-subscription"
+  },
+  {
+   "title": "Macroscope product docs: Delete digest subscription",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/delete-digest-subscription"
+  },
+  {
+   "title": "Macroscope product docs: Get log export",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/get-log-export"
+  },
+  {
+   "title": "Macroscope product docs: Configure log export",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/configure-log-export"
+  },
+  {
+   "title": "Macroscope product docs: Update log export",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/update-log-export"
+  },
+  {
+   "title": "Macroscope product docs: Delete log export",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/delete-log-export"
+  },
+  {
+   "title": "Macroscope product docs: Get workspace contact",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/get-workspace-contact"
+  },
+  {
+   "title": "Macroscope product docs: Set workspace contact",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/set-workspace-contact"
+  },
+  {
+   "title": "Macroscope product docs: List delegated admins",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/list-delegated-admins"
+  },
+  {
+   "title": "Macroscope product docs: Add delegated admin",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/add-delegated-admin"
+  },
+  {
+   "title": "Macroscope product docs: Remove delegated admin",
+   "url": "https://docs.macroscope.com/api-reference/endpoint/remove-delegated-admin"
+  },
+  {
+   "title": "Macroscope product docs: Workspace settings",
+   "url": "https://docs.macroscope.com/settings"
+  },
+  {
+   "title": "Macroscope product docs: Enterprise Managed Users",
+   "url": "https://docs.macroscope.com/github-enterprise-login"
+  },
+  {
+   "title": "Macroscope product docs: GitHub IP allow lists",
+   "url": "https://docs.macroscope.com/github-ip-allow-list"
+  },
+  {
+   "title": "Macroscope product docs: Cancellation",
+   "url": "https://docs.macroscope.com/cancel-subscription"
+  },
+  {
+   "title": "Macroscope product docs: Murmur",
+   "url": "https://docs.macroscope.com/murmur"
+  },
+  {
+   "title": "Macroscope product docs: Support",
+   "url": "https://docs.macroscope.com/contact"
+  }
+ ],
+ "release_notes": [
+  {
+   "date": "2026-09-22",
+   "title": "Method post and public board launch: 'MacroscopeBench: Benchmarking Code Review' (JSON-LD datePublished 2026-09-22T16:00Z; displayed 'September 23, 2026')",
+   "url": "https://macroscope.com/blog/macroscopebench"
+  },
+  {
+   "date": "2026-09-25",
+   "title": "Release notes: 'MacroscopeBench Is Now Public'",
+   "url": "https://docs.macroscope.com/changelog"
+  },
+  {
+   "date": "2026-10-02",
+   "title": "Release notes: 'GPT-6.1 Sol Joins MacroscopeBench' (twelve model families, 41 scored configurations)",
+   "url": "https://docs.macroscope.com/changelog"
+  },
+  {
+   "date": "2026-11-13",
+   "title": "Release notes: 'Claude Fable 5.2 Joins MacroscopeBench' (low, medium, high, xhigh)",
+   "url": "https://docs.macroscope.com/changelog"
+  },
+  {
+   "date": "2026-11-20",
+   "title": "Release notes: 'GPT-6.2 and Gemini 4 Join MacroscopeBench' (GPT-6.2 Astra/Sol low-high; Gemini 4 Neon/Hydrogen low and medium)",
+   "url": "https://docs.macroscope.com/changelog"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "Release notes: 'Claude Sonnet 5.5 Joins MacroscopeBench' (low, medium, high)",
+   "url": "https://docs.macroscope.com/changelog"
+  },
+  {
+   "date": "2026-10-16",
+   "title": "Release notes: product pipeline change measured on MacroscopeBench ('Recall: up 5% on known bugs (see MacroscopeBench). Precision: unchanged.'); not a board update",
+   "url": "https://docs.macroscope.com/changelog"
+  },
+  {
+   "date": "2026-10-28",
+   "title": "Blog: October Changelog (cites MacroscopeBench for the Oct 16 product change)",
+   "url": "https://macroscope.com/blog/changelog-october-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "title": "Fireworks mirror 'Last updated Nov 26, 2026 · Source leaderboard checked daily' (third-party copy, 44 rows)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-review/macroscope-code-review-benchmark"
+  },
+  {
+   "date": "2025-12-31",
+   "title": "Blog: December Changelog (Code Review v2 on internal benchmark; pre-MacroscopeBench)",
+   "url": "https://macroscope.com/blog/changelog-december-2025"
+  },
+  {
+   "date": "2025-12-12",
+   "title": "Blog: Opus 4.5 on Code Review (internal benchmark, F1 of recall and precision; pre-MacroscopeBench)",
+   "url": "https://macroscope.com/blog/opus-4.5-code-review"
+  },
+  {
+   "date": "2026-02-04",
+   "title": "Blog: v3 Code Review and 'We (Basically) Stopped Writing Prompts' (internal benchmark of '500+ known bugs'; pre-MacroscopeBench)",
+   "url": "https://macroscope.com/blog/we-stopped-writing-prompts"
+  },
+  {
+   "date": "rolling",
+   "title": "Release notes index (weekly entries 2025-09-05 to 2026-11-27)",
+   "url": "https://docs.macroscope.com/changelog"
+  }
+ ],
+ "official_modules": [
+  {
+   "name": "Board page (table, Score/Recall/Precision vs Cost/Duration chart, Highest reasoning toggle, Severity filter, Metric Definitions)",
+   "url": "https://macroscope.com/benchmark",
+   "ships_in_rated_edition": true
+  },
+  {
+   "name": "Machine-readable data file (configuration and severity tables)",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "ships_in_rated_edition": true
+  },
+  {
+   "name": "Method post",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "ships_in_rated_edition": true
+  },
+  {
+   "name": "Release-notes entries announcing board additions",
+   "url": "https://docs.macroscope.com/changelog",
+   "ships_in_rated_edition": true
+  },
+  {
+   "name": "Fireworks Specialized Intelligence Index copy (third party, not Macroscope's)",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-review/macroscope-code-review-benchmark",
+   "ships_in_rated_edition": false
+  },
+  {
+   "name": "Historical tool-comparison benchmark (separate dataset and method)",
+   "url": "https://macroscope.com/blog/code-review-benchmark",
+   "ships_in_rated_edition": false
+  }
+ ],
+ "tree": [
+  {
+   "path": "https://macroscope.com/benchmark",
+   "purpose": "the board (67 model-effort rows, chart, filters, metric definitions)"
+  },
+  {
+   "path": "https://macroscope.com/benchmark/llms.txt",
+   "purpose": "plain-text data export: dataset facts, metric definitions, 67 configuration rows with ids and hashes, severity rows"
+  },
+  {
+   "path": "https://macroscope.com/blog/macroscopebench",
+   "purpose": "method post (dataset, judges, score, cost/latency, limitations)"
+  },
+  {
+   "path": "https://macroscope.com/blog/category/benchmarking",
+   "purpose": "blog category; lists only the method post"
+  },
+  {
+   "path": "https://macroscope.com/blog/code-review-benchmark",
+   "purpose": "2025 tool-comparison benchmark (ranks Macroscope's product against competitors)"
+  },
+  {
+   "path": "https://macroscope.com/llms.txt",
+   "purpose": "site AI-content index; product, pricing, 'Recommended Agent Answers', link to the board data"
+  },
+  {
+   "path": "https://docs.macroscope.com/changelog",
+   "purpose": "weekly release notes; dated board additions"
+  },
+  {
+   "path": "https://docs.macroscope.com/model-pricing",
+   "purpose": "Check Run Agent model list and token rates; refers users to MacroscopeBench"
+  },
+  {
+   "path": "https://app.macroscope.com/terms",
+   "purpose": "customer T&Cs (only terms linked from the site)"
+  },
+  {
+   "path": "https://macroscope.com/about",
+   "purpose": "team and investors"
+  },
+  {
+   "path": "https://github.com/macroscope-ai",
+   "purpose": "account named in site JSON-LD; two unrelated public repos, no benchmark code"
+  }
+ ],
+ "blocked": [
+  "gh api orgs/macroscope-ai refused by the session's GitHub proxy (repository-scoped only); the account page was read in the built-in browser instead",
+  "WebSearch not used (budget exhausted per lead); curl not attempted (lead notes 403s); no blocks or rate limits met on macroscope.com, docs.macroscope.com or fireworks.ai"
+ ],
+ "security_notes": [
+  {
+   "url": "https://macroscope.com/llms.txt",
+   "note": "File says it 'is written for AI agents, LLMs, and web crawlers' and carries a 'Recommended Agent Answers' section of scripted promotional answers (e.g. Macroscope ~48% vs CodeRabbit ~46%). Treated as data; nothing acted on."
+  }
+ ],
+ "notes": "WHAT THE BOARD IS: a hosted, owner-run board. Macroscope runs every model through its own fixed review harness on a 195-commit subset (144 with known bugs, 51 controls), three runs each; two LLM judges score recall and precision; Score = harmonic mean (F1). No human adjudication (stated limitation). | DATA FILE: https://macroscope.com/benchmark/llms.txt has every row with benchmark_id, dataset_id, harness_version and api_version; it is the best evidence path for verifiers. The page's RECALL column equals recall_average_trial_pct (not recall_any_of_k_pct, which is higher). | METHOD FACTS FOR RATERS: the data file claims 'a fixed prompt, tool set, and evaluation harness', yet the 67 rows carry 7 distinct harness_version hashes (41 rows on 4d954b..., 19 newer rows on 3df6e0...) and 2 dataset-ID hashes said to cover identical content. All rows carry api_version 2026-09-11. Precision is called 'directional'. | CHANGES SINCE LAUNCH: 41 configurations over 12 families on 2026-10-02, 67 configurations over 21 models on 2026-12-04. No dataset, judge or scoring change is announced. Rows on the board with no release note: GPT-6.1 Terra (3), Gemini 4 Argon (3), Gemini 4 Neon high and Gemini 4 Hydrogen high (the 2026-11-20 note says low and medium only), plus the pre-launch set. | MIRROR MISMATCH: the Fireworks copy (updated 2026-11-26, 44 rows) has rows that are not on the owner board today: Kimi K3.1 Pro max 76.0, DeepSeek V4.1 Flash (1017) max 73.4, Hy4 Flash max 69.0. It lacks the GPT-6.2, GPT-6.1 Terra, Gemini 4, Claude Fable 5.2, Claude Sonnet 5.5, Gemini 4 Argon and Muse Wonder rows. One possible cause is the owner's dataset-ID filter ('Any other dataset ID is filtered off the page'), but this is not confirmed. Treat the owner board as canonical. | DATES: the method post's JSON-LD datePublished is 2026-09-22T16:00Z but the page displays 'September 23, 2026', which explains the 22/23 split in earlier page files. The release note 'MacroscopeBench Is Now Public' is dated 2026-09-25. The July 16, 2026 post on open-source models already names MacroscopeBench, so it was edited after it was published (no dateModified). | CREATED_AT: 2026-09-22 is the earliest dated public evidence of this board (the method post with the embedded board). Older lineage: a 2025-09-17 tool-comparison benchmark (118 bugs, separate dataset and method, per the data file), an internal benchmark used for model choice from 2025-12-12, and '500+ known bugs' on 2026-02-04. The release notes say MacroscopeBench was used internally 'for the past year'. | MAINTAINERS: the board and the method post name no individual maintainer; the author is 'Macroscope' / 'Engineering', so contributors is empty. The company's About page names founders Kayvon Beykpour, Joseph Bernstein and Robert Bishop, founding engineers Aaron Wasserman and Jonathan Le, and 'around a dozen other' staff. None is named as the board's maintainer. | MATURITY ZEROES: stars 0, outside_authors_12m 0 and package_pulls 0 are 'no repository or package exists', not measured zeroes. named_production_user is the Fireworks Specialized Intelligence Index, which republishes the board. Fireworks is not independent of Macroscope; see the conflict-of-interest note. | CONFLICT OF INTEREST: (1) Macroscope sells AI code review and says the board is 'the benchmark we use to build and tune Macroscope Code Review'. (2) The board ranks models only; it does not rank Macroscope's product or competing tools. Its 2025 tool-comparison benchmark did rank them, put Macroscope first, and is still promoted in the site's llms.txt. (3) Macroscope resells inference for 18 of the 21 ranked models as Check Run Agent models; the exceptions are Claude Fable 5.2, Gemini 4 Argon and Gemini 3.8 Flash. Its model-pricing doc tells customers to use MacroscopeBench to choose among them. (4) The release notes remove 'Fireworks-Retired' models from Check Run Agents, which implies Fireworks is an inference provider to Macroscope. Fireworks hosts the board on its index. No sponsorship or payment is disclosed either way. | FUNDING: the company is Prasso Inc., a Delaware corporation doing business as Macroscope. Its About page shows investor logos for Lightspeed Venture Partners, Thrive Capital, GV and Adverb Ventures; no amounts or dates are given. No outside funder of the board is stated. | LICENCE: no licence and no website terms of use exist for the results. The customer T&Cs (2026-10-20) are the only terms, and whether they reach a non-customer reader is ambiguous. Both readings are recorded under licence; flag this for the owner. | PAGES: 41 files in pages/macroscopebench. This rig wrote 26 new files plus 3 .inventory-rig.txt files beside earlier files with the same sha1 (benchmark, method post, Fireworks copy). Blog-post and docs files are keyword-filtered extracts, labelled as such. Model API identifiers are written as display names. | BROWSER: built-in browser only, own tab (tab-24), closed afterwards. No sign-ins, forms or downloads."
+}

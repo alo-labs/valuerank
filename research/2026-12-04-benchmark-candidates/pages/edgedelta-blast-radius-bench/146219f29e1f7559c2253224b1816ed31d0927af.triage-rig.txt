@@ -1,0 +1,32 @@
+https://edgedelta.com/benchmark/blast-radius-bench
+2026-12-04T14:03:37Z
+rendered: true
+[rendered page, document.body.innerText lines, excerpt]
+Benchmarks / Blast Radius Bench
+Can AI reconstruct the failure chain?
+17
+Scenarios
+41
+Models
+2091
+Trials
+71%
+Top pass rate
+Dec 3, 2026
+Updated
+View on GitHub →
+Models
+Scenarios
+Matrix
+Cost
+Speed
+Methodology
+Run it
+A cascading incident hands you traces, metrics, logs, k8s events, and a service dependency graph. One service failed first. Its failure propagated along call edges, but in causal terms a slow callee backs up its caller, so propagation runs opposite to the request flow. The service that pages is usually the last victim at the edge, not the source. Can the model reconstruct the chain, or does it blame the loudest box and invert the arrows? This is a neutral benchmark of the models, not of any vendor's product.
+Model ranking
+claude-fable-5.2
+0.735
+gemini-4-carbon
+0.732
+[...]
+[distinct cohort-family model ids in the page text: claude-fable-5.2, gemini-4-carbon, gpt-6-astra, gemini-4-argon, gemini-4-hydrogen, claude-opus-5.5, muse-spark-1.3, claude-fable-5, muse-glimmer-30b, claude-fable-5.1, muse-spark-1.2, claude-opus-5, claude-haiku-5.5, claude-sonnet-4.6, claude-opus-4.8, claude-haiku-4.5; none carries an effort suffix; the only "thinking" text is the model id kimi-k2-thinking]

@@ -1,0 +1,76 @@
+https://vulcanbench.com/benchmarks/02-effort-sweep.html
+2026-12-04T13:45:00Z
+rendered: false (live bytes fetched in the built-in browser and verified SHA-256 identical to github.com/morganlinton/VulcanBenchCOM@5a64399 benchmarks/02-effort-sweep.html; text extracted from that HTML, scripts and styles removed, JSON-LD kept)
+Sonnet 5 vs Opus 4.8 across effort | Report 02 | VulcanBench
+[JSON-LD]
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Claude Sonnet 5 vs Opus 4.8 reasoning-effort benchmark | Report 02",
+ "description": "Does more reasoning effort pay off? A 936-run sweep of Sonnet 5 and Opus 4.8 across low, medium, and high effort.",
+ "url": "https://vulcanbench.com/benchmarks/02-effort-sweep.html",
+ "mainEntityOfPage": "https://vulcanbench.com/benchmarks/02-effort-sweep.html",
+ "image": "https://vulcanbench.com/assets/cards/report2-effort-sweep.png",
+ "datePublished": "2026-06-30",
+ "dateModified": "2026-06-30",
+ "author": {
+ "@type": "Organization",
+ "name": "VulcanBench",
+ "url": "https://vulcanbench.com/"
+ },
+ "publisher": {
+ "@type": "Organization",
+ "name": "VulcanBench",
+ "logo": {
+ "@type": "ImageObject",
+ "url": "https://vulcanbench.com/assets/logo.png"
+ }
+ }
+}
+ New build-off
+ Google’s Chamonix Ski Sim vs. Claude’s Tahoe Ski Adventures. Ski both in your browser, then vote for your favorite.
+ Play and vote →
+ ×
+ VulcanBench
+ Home
+ Benchmarks
+ Leaderboard
+ Build-offs
+ Reports
+ Methodology
+ Eval suite builder
+ Blog
+Technical Report No. 02
+Sonnet 5 vs Opus 4.8
+A cost-versus-correctness sweep of Sonnet 5 and Opus 4.8 across low, medium, and high effort
+2026-06-30 · 52 tasks · 936 runs · deterministic grading
+ Abstract.
+Holding the task set fixed and sweeping the reasoning-effort dial turns a saturated benchmark into a discriminating one
+ for free: the low-effort dropoffs below the high-effort ceiling are the signal. Sonnet 5 scales cleanly with effort, from
+ 97 percent at low to 100 percent at high, and matches Opus 4.8's accuracy at roughly 60 percent of the cost per run. Opus
+ stays flat across effort, so extra thinking buys it nothing on this suite.
+ Card. Cost versus accuracy across six cells. Sonnet 5 climbs with effort; every Opus cell is dominated.
+Findings
+1.
+Sonnet 5 at high effort solves all 52 tasks, the only cell to ace the suite, and does so more cheaply than Opus at high effort.
+2.
+Effort scales Sonnet, not Opus. Sonnet climbs 97 to 100 percent as effort rises; Opus holds at 97 to 98 percent regardless, so the extra thinking budget is wasted on it here.
+3.
+The effort dial is a free discriminator. Rather than authoring harder tasks, starving the thinking budget re-introduces separation on a suite the frontier had otherwise saturated.
+Method
+Two models across three effort levels, three repeats each, over the 52-task v1 suite, graded deterministically in a
+ Docker sandbox. 936 runs total. The full report is available below.
+ Read the full report (PDF)
+ Share on X
+ Download model card
+ Download evals card
+ View the repository
+← All benchmarks
+ Measured on the anvil, graded by hidden tests.
+ Benchmarks
+ Reports
+ Methodology
+ Blog
+ Support
+ Repository
+ VulcanBench

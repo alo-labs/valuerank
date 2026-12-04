@@ -1,0 +1,41 @@
+{
+ "slug": "vulcanbench",
+ "kind": "results board with public code and data files",
+ "class": "O",
+ "reading_used": "A",
+ "readings": {
+  "A": {
+   "class": "O",
+   "why": "The leaderboard page's schema.org Dataset markup names the harness repository's Apache 2.0 LICENSE as the board dataset's licence and lists the board CSV as its distribution; the results for listed reports are mirrored under docs/results/ in the Apache 2.0 harness repository."
+  },
+  "B": {
+   "class": "Fail",
+   "why": "The site repository that serves the CSV has no LICENSE file and its package.json says UNLICENSED, so no human-readable grant covers the site's data files; reuse of scores would rest on citation only. The Dataset markup is dated 2026-09-19 and stale ('Five frontier models')."
+  }
+ },
+ "quotes": [
+  {
+   "quote": "\"license\": \"https://github.com/morganlinton/VulcanBench/blob/main/LICENSE\"",
+   "url": "https://vulcanbench.com/leaderboard.html (Dataset markup)"
+  },
+  {
+   "quote": "Apache 2.0 (see LICENSE and NOTICE).",
+   "url": "https://github.com/morganlinton/VulcanBench/blob/main/README.md"
+  },
+  {
+   "quote": "meant to be read, indexed, and cited",
+   "url": "https://vulcanbench.com/robots.txt"
+  },
+  {
+   "quote": "\"license\": \"UNLICENSED\"",
+   "url": "https://github.com/morganlinton/VulcanBenchCOM/blob/main/package.json"
+  }
+ ],
+ "restrictions": "NOTICE and README bar using run artifacts (traces, patches) to train competing models; tasks/CANARY.md asks that benchmark data never appear in training corpora. Neither restricts republishing scores.",
+ "pinned_ref": "VulcanBenchCOM 5a64399e7d91340f8380e18b6181fed996a9227a (board 2026-11-24); harness v0.10.0 (HEAD b5945bc90f77 read 2026-12-04)",
+ "sublicence_scan": true,
+ "sub_licences": "Harness, dashboard, backend and desktop are all Apache-2.0; grep found no licence-key, entitlement or paywall checks. build-offs/play/THIRD_PARTY_LICENSES.txt lists third-party code for a demo game only. The eval suite builder is a waitlist, not shipped.",
+ "ambiguity": "Flagged for the owner: whether the board CSV served from the unlicensed site repository is covered by the Apache 2.0 grant named in the Dataset markup. Rated on reading A. Not legal advice.",
+ "read_on": "2026-12-04",
+ "source": "inventory/vulcanbench.json"
+}

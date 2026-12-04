@@ -1,0 +1,197 @@
+https://docs.macroscope.com/changelog
+2026-12-04T14:45:00Z
+rendered: false
+[verify-CE; Markdown source https://docs.macroscope.com/changelog.md (content-type text/markdown, 73,096 chars) fetched with same-origin fetch() in my own built-in browser tab (tab-37) on docs.macroscope.com. Below: the first 14,500 chars verbatim (entries November 27, 2026 back to September 25, 2026, the whole MacroscopeBench era). Older entries (September 18, 2026 back to 2025) are product release notes; the only benchmark mentions in them are copied at the end. A search of the whole file and of https://docs.macroscope.com/llms-full.txt (534,641 chars) for 'bench' found 27 hits, all within the entries shown here.]
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.macroscope.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Release notes
+
+**November 27, 2026**
+
+**Claude Sonnet 5.5 Joins MacroscopeBench**
+
+[MacroscopeBench](https://macroscope.com/benchmark) now publishes Claude Sonnet 5.5 at `low`, `medium`, and `high` reasoning.
+
+**November 20, 2026**
+
+**MCP Server for the Macroscope API**
+
+The Macroscope API is now available over MCP, so MCP clients and coding agents can read your workspace's reports, statistics, comments, commits, Approvability data, and billing. Connect with a workspace API key, or sign in to Macroscope in your browser. Clients connected by sign-in appear on the [Connected Apps](https://app.macroscope.com/settings/connected-apps) page of your account settings, where you can revoke them. The tools are read-only. [Learn more about the MCP server](https://docs.macroscope.com/api-reference/mcp).
+
+**Macroscope CLI Works with Pi, Hermes Agent, and OpenHands**
+
+The [Macroscope CLI](https://docs.macroscope.com/cli.md) now integrates with Pi, Hermes Agent, and the OpenHands CLI, alongside Claude Code, Codex, Cursor, and OpenCode. Choose integrations during install or later with `macroscope update --tools`. To run a review in each new tool:
+
+* **Pi**: `/skill:macroscope-codereview`
+* **Hermes Agent**: `/macroscope-codereview`
+* **OpenHands CLI**: ask it to use the `macroscope-codereview` skill
+
+**New Models in Check Run Agents**
+
+Check Run Agents now support OpenAI's `gpt-6-2-astra` and `gpt-6-2-sol` (`reasoning: low`, `medium`, `high`, `xhigh`, or `max`), Google's `gemini-4-neon` and `gemini-4-hydrogen` (`reasoning: low`, `medium`, `high`, or `xhigh`), Moonshot's `kimi-k3-1-pro` (`reasoning: low`, `medium`, `high`, or `max`), and `deepseek-v4-1-flash-1017`, a dated build of DeepSeek V4.1 Flash (`reasoning: low`, `high`, or `xhigh`). See [Check Run Agent models and pricing](https://docs.macroscope.com/model-pricing.md#available-models).
+
+**GPT-6.2 and Gemini 4 Join MacroscopeBench**
+
+[MacroscopeBench](https://macroscope.com/benchmark) now publishes GPT-6.2 Astra and GPT-6.2 Sol at `low`, `medium`, and `high` reasoning, and Gemini 4 Neon and Gemini 4 Hydrogen at `low` and `medium` reasoning.
+
+**November 13, 2026**
+
+**Persistent Threads for Check Run Agents**
+
+Add `thread: persistent` to a Check Run Agent's front matter to keep its conversation across pushes. After a completed review, the next commit resumes the same conversation with the new head's context and diff, so the agent can follow up on its earlier findings instead of starting over. The default, `thread: fresh`, still starts each run from scratch. [Learn more about persistent threads](https://docs.macroscope.com/check-run-agents/configuration.md#persistent-threads).
+
+**New Model in Check Run Agents**
+
+Check Run Agents now support MiniMax's `minimax-m3-1-flash` (`reasoning: low`, `medium`, `high`, `xhigh`, or `max`). See [Check Run Agent models and pricing](https://docs.macroscope.com/model-pricing.md#available-models).
+
+**Claude Fable 5.2 Joins MacroscopeBench**
+
+[MacroscopeBench](https://macroscope.com/benchmark) now publishes Claude Fable 5.2 at `low`, `medium`, `high`, and `xhigh` reasoning.
+
+**Bonus Credits on Prepaid Top-ups**
+
+A one-time top-up of \$1,000 or more in [**Settings → Billing**](https://app.macroscope.com/settings/billing) now earns 10% extra credits.
+
+**November 6, 2026**
+
+**Set Approvability Mode and Preview Mode in** `approvability.md`
+
+The front matter of `.macroscope/approvability.md` now accepts `mode: strict` or `mode: permissive`, and `preview: true` or `preview: false`. An explicit value overrides the repo's [Approvability Mode](https://docs.macroscope.com/approvability.md#approvability-mode) or [Preview Mode](https://docs.macroscope.com/approvability.md#preview-mode) setting, so the policy can live alongside your code. [Learn more about the supported fields](https://docs.macroscope.com/approvability.md#supported-fields).
+
+**Approvability Can Use Check Run Agent Results**
+
+Approvability now sees the result each of your Check Run Agents recorded for the PR's current head and base, so custom eligibility rules can reference them by title, for example "approve only if Security Review passed". An agent that hasn't finished is treated as unknown, not as passing. [Learn more about waiting for other checks](https://docs.macroscope.com/approvability.md#waiting-for-other-checks).
+
+**Correctness Can Use MCP Connectors**
+
+Add `tools: [mcp]` to the front matter of `.macroscope/correctness/correctness.md` to let Correctness call your workspace's [MCP connectors](https://docs.macroscope.com/integrations.md#mcp-connectors) while reviewing. [Learn more about MCP connectors in Correctness](https://docs.macroscope.com/custom-instructions.md#mcp-connectors).
+
+**Check Run Agents Skip Unchanged Diffs**
+
+When a label such as an **Always Review PR Label** is added after a Check Run Agent has already reviewed the same diff, the check now reuses its previous verdict and concludes "Diff unchanged" instead of running and billing again. A required check keeps its earlier result. `@macroscope-app` mentions, GitHub reruns, and new pushes still run a fresh review. [Learn more about triggers and skips](https://docs.macroscope.com/check-run-agents/triggers.md#unchanged-diffs).
+
+**Fable Models No Longer Available in Check Run Agents**
+
+Claude Fable models are no longer available in Check Run Agents. Checks that still name `claude-fable-5` or `claude-fable-5-1` end with an error until switched to another [available model](https://docs.macroscope.com/model-pricing.md#available-models).
+
+**October 30, 2026**
+
+**New Approvability Mode Setting**
+
+Approvability has a new **Approvability Mode** setting that controls how readily the agent approves PRs. Workspace admins can set it per repo, in bulk, or under **Defaults** in [**Settings → Repos → Approvability → Approvability Mode**](https://app.macroscope.com/settings#Repos). There are two modes:
+
+* **Permissive** (default) favors automatic approval when verifiable evidence shows a PR is safe, even if it touches sensitive areas of the codebase.
+* **Strict** is closer to the previous behavior and requires human review when meaningful risk or uncertainty remains after considering safeguards.
+
+Custom policies in `.macroscope/approvability.md` take priority in both modes. [Learn more about Approvability Mode](https://docs.macroscope.com/approvability.md#approvability-mode).
+
+**Approvability Can Use MCP Connectors**
+
+Add `tools: [mcp]` to the front matter of `.macroscope/approvability.md` to let Approvability call your workspace's [MCP connectors](https://docs.macroscope.com/integrations.md#mcp-connectors). Connectors restricted to specific users and personal connections aren't used. [Learn more about using MCP connectors with Approvability](https://docs.macroscope.com/integrations.md#mcp-in-automated-agents).
+
+**New Models in Check Run Agents**
+
+Check Run Agents now support `gpt-6-1-terra` (`reasoning: off`, `low`, `medium`, `high`, `xhigh`, or `max`) and Meta's `muse-wonder-1-0` (`reasoning: low`, `medium`, `high`, `xhigh`, or `max`). See [Check Run Agent models and pricing](https://docs.macroscope.com/model-pricing.md#available-models).
+
+Note: `claude-sonnet-4-5` is no longer available in Check Run Agents; checks that still name it are skipped until switched to another available model.
+
+**October 23, 2026**
+
+**New Approvability Dashboard**
+
+The new **Approvability Dashboard** under [**Code Review → Approvability**](https://app.macroscope.com/code-review) shows high-level approval stats and every PR Approvability evaluated, with its verdict and the agent's reasoning. Filter by repo, date range, or verdict, search PRs, and export to CSV.
+
+**Approvability Preview Mode**
+
+Turn on **Preview Mode** in [Approvability settings](https://app.macroscope.com/settings?setup=approvability#Repos) to see which PRs Macroscope would approve without submitting real approvals. A passing PR shows **Would Approve** with a `neutral` check. Workspace admins can set it per repo, in bulk, or under **Defaults**.
+
+**Manual Invocation Only for Approvability**
+
+Approvability now has three run modes, set per repo under [**Settings → Repos → Features**](https://app.macroscope.com/settings?setup=approvability#Repos): **Always run**, **Manual invocation only** (runs only when you request it with `@macroscope-app` or an **Always Review PR Label**), and **Never run**. Repos that had Approvability on are now **Always run**, and repos that had it off are now **Never run**.
+
+**Share** `.macroscope` **Configuration with a Policy Repo**
+
+Pick a **Policy Repo** under [**Settings → Repos → Policy Inheritance**](https://app.macroscope.com/settings#Repos) and linked repos inherit its `.macroscope/` files; a repo's own files take priority. Workspace admins can set it per repo, in bulk, or under **Defaults**.
+
+**New Model in Check Run Agents**
+
+Check Run Agents now support `ember-1`, built on Kimi K3, with a 1M-token context and `reasoning: off`, `low`, `high`, or `xhigh`.
+
+**October 16, 2026**
+
+**Faster, More Accurate Code Review**
+
+Code review now gathers context with a multi-step agentic approach instead of AST walkers. Compared to the previous pipeline:
+
+* **Latency:** 14% faster on average.
+* **Recall:** up 5% on known bugs (see [MacroscopeBench](https://macroscope.com/benchmark)).
+* **Precision:** unchanged.
+
+**Check Run Agents Follow Default Ignore Rules**
+
+In repos without a custom [`ignore.md`](https://docs.macroscope.com/code-review/ignore-files), [Check Run Agents](https://docs.macroscope.com/check-run-agents) now skip the same files [Correctness](https://docs.macroscope.com/correctness.md) review skips:
+
+* **Test files** are not reviewed unless you [opt them in](https://docs.macroscope.com/code-review/ignore-files.md#reviewing-test-code).
+* **Files on the [default ignore list](https://docs.macroscope.com/code-review/ignore-files.md#ignore-rules)**, such as `.json`, are not reviewed.
+
+To override these defaults, add a custom `ignore.md`. To override them for a single Check Run Agent, see the `ignoreTests` below or use the `include`[ and ](https://docs.macroscope.com/check-run-agents/configuration.md#file-scope)`exclude`[ settings](https://docs.macroscope.com/check-run-agents/configuration.md#file-scope) in the agent's frontmatter.
+
+**New** `ignoreTests `**Option for Check Run Agents**
+
+Check Run Agent frontmatter supports a new `ignoreTests` option. Set `ignoreTests: false` to have a single Check Run Agent review test files, even if they’re ignored repo-wide.
+
+**New** `onlyApprove` **Option for Approvability**
+
+[Approvability](https://docs.macroscope.com/approvability.md) frontmatter supports a new `onlyApprove` option that limits Approvability to specific paths. If a PR changes any path outside these patterns, Approvability skips it. [Learn more about limiting approval scope](https://docs.macroscope.com/approvability.md#limiting-approval-scope).
+
+**Auto Rerun for Approvability**
+
+A new **Auto Rerun** toggle under [**Settings → Repos**](https://app.macroscope.com/settings#Repos) controls whether [Approvability](https://docs.macroscope.com/approvability.md#correctness) reruns automatically when the last blocking review thread on a PR is resolved. It is on by default.
+
+**October 9, 2026**
+
+**Fix It For Me PRs Now Request Reviewers**
+
+When you ask Macroscope to fix something from a GitHub comment, the PR it opens now requests your review automatically. If the fix PR is stacked on the original PR's branch, the original PR's author is requested too. [Learn more about Fix it for me](https://docs.macroscope.com/fix-it-for-me.md#reviewers).
+
+**See When a Check Run Agent's Instructions Last Changed**
+
+In the Code Review activity log, hover a Check Run Agent's name on one of its comments to see the commit that last changed its file, and when, next to the config commit the comment was generated from. Use it to tell whether a comment came from the current instructions. Comments posted before this release show only the config commit. [Learn more about the activity log](https://docs.macroscope.com/correctness.md#code-review-activity-log).
+
+**October 2, 2026**
+
+**New Default Repo Settings Available**
+
+Skip PRs by Author, Skip PRs by Labels, Skip PRs by Target Branches, and Always Review PR Labels are now available under [**Settings → Repos → Defaults**](https://app.macroscope.com/settings#Repos). Values set here apply to every newly linked repository by default; existing repos keep their current settings and can override defaults individually.
+
+**New Models in Check Run Agents**
+
+Check Run Agents now support `claude-sonnet-5-5` and `gpt-6-1-sol`. [Learn more about Check Run Agent models and pricing](https://docs.macroscope.com/model-pricing.md#available-models).
+
+**GPT-6.1 Sol Joins MacroscopeBench**
+
+[MacroscopeBench](https://macroscope.com/benchmark) now publishes GPT-6.1 Sol at all five of its reasoning levels, bringing the benchmark to twelve model families and 41 scored configurations.
+
+**September 25, 2026**
+
+**MacroscopeBench Is Now Public**
+
+[MacroscopeBench](https://macroscope.com/benchmark), the benchmark we've used internally for the past year to tune our code review, is now public: 12,000+ validated bugs from 1,500+ open source repos across 14 languages, each replayed at the introducing commit and scored on recall, precision, signal-to-noise, cost, and latency. It's now the code review benchmark on [Fireworks AI's Specialized Intelligence Index](https://fireworks.ai/specialized-intelligence-index/#benchmark/code-review%2Fmacroscope-code-review-benchmark).
+
+[Read the blog post](https://macroscope.com/blog/macroscopebench).
+
+**New Models in Check Run Agents**
+
+Check Run Agents now support `claude-opus-5-5` (1M-token context; effort `low`, `medium`, `high`), `gpt-6-sol`, `gpt-6-luna`, and `deepseek-v4-1-flash`. [Learn more about Check Run Agent models and pricing](https://docs.macroscope.com/model-pricing.md#reasoning-and-effort).
+
+**Four Fireworks-Retired Models Removed from Check Run Agents**
+
+`deepseek-v4-flash`, `deepseek-v4-pro`, `glm-5-2`, and `kimi-k2-7-code` are no longer available in Check Run Agents. A check that still names one of them is skipped ("model not available") until you update it. [Learn more about Check Run Agent models and pricing](https://docs.macroscope.com/model-pricing.md).
+
+[... entries September 18, 2026 and older not copied; benchmark mentions in them:]
+
+**June 26, 2026** **New Code Review Pipeline** We've released a new version of Code Review that finds substantially more bugs. In our benchmarks it surfaces: * 71% more critical issues * 27% more high-severity issues * 50% more medium-severity issues * 31% more valid issues overall ...
+
+**February 6, 2026** **V3 Code Review** We released a new version of Macroscope Code Review. Based on our benchmark, v3 leaves 22% fewer comments overall, with 64% fewer nitpicks in Python and 80% fewer in TypeScript, and demonstrates a step-change improvement in precision from 75% to 98%. ...

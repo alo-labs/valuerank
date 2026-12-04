@@ -1,0 +1,410 @@
+{
+ "slug": "sudo-l7",
+ "range": "AB",
+ "items": [
+  {
+   "id": "A1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "Claude Fable 5.2 (Adaptive/Max) | Fable 5.2 (Adaptive/Max) | 52.2",
+   "rendered": true,
+   "reason": "Different path: the page's embedded CMS items (name and variant fields) for all 27 sudo-l7 rows each carry a versioned model name and an effort label (Adaptive/Max, Max reasoning, High reasoning, xHigh reasoning). Caveat: paper says Qwen 3.8 Max got no reasoning setting despite its xHigh label (non-cohort row)."
+  },
+  {
+   "id": "A2",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://arxiv.org/html/2611.30517v3",
+   "quote": "Table 3: The sudo L7 leaderboard, snapshot of 13 November 2026 (Surge AI, 2026b).",
+   "rendered": true,
+   "reason": "Board is public and capturable (static Webflow HTML with CMS rows), but neither the rendered board nor the embedded CMS items carry any date (items hold only rank, name, variant, score, sync-id). Dates only from the paper's snapshot and HTTP Last-Modified. Partial stands."
+  },
+  {
+   "id": "A3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://arxiv.org/html/2611.30517v3",
+   "quote": "Pass rate (the leaderboard's \"Score\"): share of attempts in which every crux and critical criterion passes, averaged over the 60 tasks (three attempts each).",
+   "rendered": true,
+   "reason": "Percentage pass rate 0-100; board shows e.g. 52.2 %."
+  },
+  {
+   "id": "A4",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://arxiv.org/html/2611.30517v3",
+   "quote": "Models ran in their developers' own agent harnesses where the benchmark supports one, such as Claude Code for Claude models and Codex for GPT models",
+   "rendered": true,
+   "reason": "Owner board shows no harness: CMS items have no harness field and the rendered DOM has no harness tags (a CSS comment plans them). The paper states a rule, not a per-row harness (Gemini, Muse, Grok, Hy unnamed). Fireworks import lists harness per row, but that is a third-party copy, so partial (documentation only) stands."
+  },
+  {
+   "id": "A5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://arxiv.org/html/2611.30517v3",
+   "quote": "Each of the 19 models made three independent attempts at every task, at the highest reasoning setting available (Table 3).",
+   "rendered": true,
+   "reason": "Surge AI (not a model vendor) runs all attempts and grades them with its own grader; Fireworks: 'Surge AI owns and runs the benchmark'. No vendor-submitted rows found. Caveat: grader GPT-6 Sol is an OpenAI model (paper discusses self-preference), which does not make results vendor-reported."
+  },
+  {
+   "id": "A6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://arxiv.org/html/2611.30517v3",
+   "quote": "We present sudo L7, a benchmark of 60 software-engineering tasks written by staff-level engineers, mostly in private production codebases",
+   "rendered": true,
+   "reason": "Table 1 work types: feature implementation 28, debugging and fixes 25, refactoring/migration 3, code review 2, architecture 1, testing/operations 1."
+  },
+  {
+   "id": "A7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "4 | GPT 6.2 Astra (Max) | 6.2 Astra (Max reasoning) | 38.3",
+   "rendered": true,
+   "reason": "Board now has 27 CMS rows; the paper's 13 Nov 2026 snapshot has 19. Eight rows (GPT 6.2 Astra, GPT 6.2 Sol, Gemini 4 Neon, Hydrogen, Carbon, Hy4, Qwen 4 Max, Amazon Ergo 1.0) were added after 13 Nov, inside the 30-day window. Fireworks import last_updated 2026-12-03 already has 6.2 Astra. Inferred, not stamped."
+  },
+  {
+   "id": "A8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "1 | Claude Fable 5.2 (Adaptive/Max) | Fable 5.2 (Adaptive/Max) | 52.2",
+   "rendered": true,
+   "reason": "Top 52.2%, far from ceiling; paper shows top-group gaps to others exceed conservative intervals."
+  },
+  {
+   "id": "A9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://arxiv.org/html/2611.30517v3",
+   "quote": "We present sudo L7, a benchmark of 60 software-engineering tasks written by staff-level engineers, mostly in private production codebases",
+   "rendered": true,
+   "reason": "Surge AI's own benchmark; no Artificial Analysis involvement on board, paper or Fireworks entry."
+  },
+  {
+   "id": "B1",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "4 | GPT 6.2 Astra (Max) | 6.2 Astra (Max reasoning) | 38.3",
+   "rendered": true,
+   "reason": "Cohort wants xhigh; the only GPT 6.2 Astra row in the 27 sudo-l7 CMS items is '6.2 Astra (Max reasoning)'. Same model, other effort: partial. Path: embedded CMS data plus paper and Fireworks cross-check (screening read rendered text)."
+  },
+  {
+   "id": "B2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "4 | GPT 6.2 Astra (Max) | 6.2 Astra (Max reasoning) | 38.3",
+   "rendered": true,
+   "reason": "Embedded CMS row '6.2 Astra (Max reasoning)' is the only GPT 6.2 Astra row; effort max matches the cohort. Path: embedded CMS data plus paper and Fireworks cross-check (screening read rendered text)."
+  },
+  {
+   "id": "B3",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "4 | GPT 6.2 Astra (Max) | 6.2 Astra (Max reasoning) | 38.3",
+   "rendered": true,
+   "reason": "Cohort wants high; the only GPT 6.2 Astra row in the 27 sudo-l7 CMS items is '6.2 Astra (Max reasoning)'. Same model, other effort: partial. Path: embedded CMS data plus paper and Fireworks cross-check (screening read rendered text)."
+  },
+  {
+   "id": "B4",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "4 | GPT 6.2 Astra (Max) | 6.2 Astra (Max reasoning) | 38.3",
+   "rendered": true,
+   "reason": "Cohort wants medium; the only GPT 6.2 Astra row in the 27 sudo-l7 CMS items is '6.2 Astra (Max reasoning)'. Same model, other effort: partial. Path: embedded CMS data plus paper and Fireworks cross-check (screening read rendered text)."
+  },
+  {
+   "id": "B5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "6 | GPT 6.2 Sol (Max) | 6.2 Sol (Max reasoning) | 36.1",
+   "rendered": true,
+   "reason": "Embedded CMS row '6.2 Sol (Max reasoning)' is the only GPT 6.2 Sol row; effort max matches the cohort. Path: embedded CMS data plus paper and Fireworks cross-check (screening read rendered text)."
+  },
+  {
+   "id": "B6",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "6 | GPT 6.2 Sol (Max) | 6.2 Sol (Max reasoning) | 36.1",
+   "rendered": true,
+   "reason": "Cohort wants xhigh; the only GPT 6.2 Sol row in the 27 sudo-l7 CMS items is '6.2 Sol (Max reasoning)'. Same model, other effort: partial. Path: embedded CMS data plus paper and Fireworks cross-check (screening read rendered text)."
+  },
+  {
+   "id": "B7",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "6 | GPT 6.2 Sol (Max) | 6.2 Sol (Max reasoning) | 36.1",
+   "rendered": true,
+   "reason": "Cohort wants high; the only GPT 6.2 Sol row in the 27 sudo-l7 CMS items is '6.2 Sol (Max reasoning)'. Same model, other effort: partial. Path: embedded CMS data plus paper and Fireworks cross-check (screening read rendered text)."
+  },
+  {
+   "id": "B8",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "6 | GPT 6.2 Sol (Max) | 6.2 Sol (Max reasoning) | 36.1",
+   "rendered": true,
+   "reason": "Cohort wants medium; the only GPT 6.2 Sol row in the 27 sudo-l7 CMS items is '6.2 Sol (Max reasoning)'. Same model, other effort: partial. Path: embedded CMS data plus paper and Fireworks cross-check (screening read rendered text)."
+  },
+  {
+   "id": "B9",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "6 | GPT 6.2 Sol (Max) | 6.2 Sol (Max reasoning) | 36.1",
+   "rendered": true,
+   "reason": "Cohort wants low; the only GPT 6.2 Sol row in the 27 sudo-l7 CMS items is '6.2 Sol (Max reasoning)'. Same model, other effort: partial. Path: embedded CMS data plus paper and Fireworks cross-check (screening read rendered text)."
+  },
+  {
+   "id": "B10",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "7 | GPT 6.1 Sol (Max) | 6.1 Sol (Max reasoning) | 33.9",
+   "rendered": true,
+   "reason": "Embedded CMS row '6.1 Sol (Max reasoning)' is the only GPT 6.1 Sol row; effort max matches the cohort. Path: embedded CMS data plus paper and Fireworks cross-check (screening read rendered text)."
+  },
+  {
+   "id": "B11",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "7 | GPT 6.1 Sol (Max) | 6.1 Sol (Max reasoning) | 33.9",
+   "rendered": true,
+   "reason": "Cohort wants medium; the only GPT 6.1 Sol row in the 27 sudo-l7 CMS items is '6.1 Sol (Max reasoning)'. Same model, other effort: partial. Path: embedded CMS data plus paper and Fireworks cross-check (screening read rendered text)."
+  },
+  {
+   "id": "B12",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": "none",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "",
+   "rendered": true,
+   "reason": "No GPT-6.1 Terra row among the 27 sudo-l7 CMS items, in paper Table 3 (19 rows) or in the Fireworks import (25 rows). 'Terra' appears in the HTML only as GPT 5.6 Terra (xHigh) in the healthcare list."
+  },
+  {
+   "id": "B13",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": "none",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "",
+   "rendered": true,
+   "reason": "No GPT-6.1 Terra row among the 27 sudo-l7 CMS items, in paper Table 3 (19 rows) or in the Fireworks import (25 rows). 'Terra' appears in the HTML only as GPT 5.6 Terra (xHigh) in the healthcare list."
+  },
+  {
+   "id": "B14",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": "none",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "",
+   "rendered": true,
+   "reason": "No GPT-6.1 Terra row among the 27 sudo-l7 CMS items, in paper Table 3 (19 rows) or in the Fireworks import (25 rows). 'Terra' appears in the HTML only as GPT 5.6 Terra (xHigh) in the healthcare list."
+  },
+  {
+   "id": "B15",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": "none",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "",
+   "rendered": true,
+   "reason": "No GPT-6 Luna row among the 27 sudo-l7 CMS items, in paper Table 3 (19 rows) or in the Fireworks import (25 rows). 'Luna' appears only as GPT 6 Luna (Max) in other Surge boards' hidden lists (e.g. gdp-xlsx), not sudo-l7."
+  },
+  {
+   "id": "B16",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": "none",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "",
+   "rendered": true,
+   "reason": "No GPT-6 Luna row among the 27 sudo-l7 CMS items, in paper Table 3 (19 rows) or in the Fireworks import (25 rows). 'Luna' appears only as GPT 6 Luna (Max) in other Surge boards' hidden lists (e.g. gdp-xlsx), not sudo-l7."
+  },
+  {
+   "id": "B17",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": "none",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "",
+   "rendered": true,
+   "reason": "No GPT-6 Luna row among the 27 sudo-l7 CMS items, in paper Table 3 (19 rows) or in the Fireworks import (25 rows). 'Luna' appears only as GPT 6 Luna (Max) in other Surge boards' hidden lists (e.g. gdp-xlsx), not sudo-l7."
+  },
+  {
+   "id": "B18",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": "none",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "",
+   "rendered": true,
+   "reason": "No GPT-6 Luna row among the 27 sudo-l7 CMS items, in paper Table 3 (19 rows) or in the Fireworks import (25 rows). 'Luna' appears only as GPT 6 Luna (Max) in other Surge boards' hidden lists (e.g. gdp-xlsx), not sudo-l7."
+  },
+  {
+   "id": "B19",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "4 | Gemini 4 Neon (High) | 4 Neon (High reasoning) | 38.3",
+   "rendered": true,
+   "reason": "Cohort wants xhigh; the only Gemini 4 Neon row in the 27 sudo-l7 CMS items is '4 Neon (High reasoning)'. Same model, other effort: partial. The paper's 'highest available' statement covers only its 19-row 13 Nov snapshot, which predates the Neon row; the board label High governs. Path: embedded CMS data plus paper and Fireworks cross-check (screening read rendered text)."
+  },
+  {
+   "id": "B20",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "4 | Gemini 4 Neon (High) | 4 Neon (High reasoning) | 38.3",
+   "rendered": true,
+   "reason": "Embedded CMS row '4 Neon (High reasoning)' is the only Gemini 4 Neon row; effort high matches the cohort. Path: embedded CMS data plus paper and Fireworks cross-check (screening read rendered text)."
+  },
+  {
+   "id": "B21",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "4 | Gemini 4 Neon (High) | 4 Neon (High reasoning) | 38.3",
+   "rendered": true,
+   "reason": "Cohort wants medium; the only Gemini 4 Neon row in the 27 sudo-l7 CMS items is '4 Neon (High reasoning)'. Same model, other effort: partial. Path: embedded CMS data plus paper and Fireworks cross-check (screening read rendered text)."
+  },
+  {
+   "id": "B22",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "11 | Gemini 4 Carbon (High) | 4 Carbon (High reasoning) | 30.6",
+   "rendered": true,
+   "reason": "Embedded CMS row '4 Carbon (High reasoning)' is the only Gemini 4 Carbon row; effort high matches the cohort. Path: embedded CMS data plus paper and Fireworks cross-check (screening read rendered text)."
+  },
+  {
+   "id": "B23",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "1 | Claude Fable 5.2 (Adaptive/Max) | Fable 5.2 (Adaptive/Max) | 52.2",
+   "rendered": true,
+   "reason": "Embedded CMS row 'Fable 5.2 (Adaptive/Max)' is the only Claude Fable 5.2 row; effort max matches the cohort. 'Adaptive/Max' read as max effort: the paper (Figure 1, Section 4) states every board model ran 'at the highest reasoning setting available', and its Table 3 lists this exact row (same score) as Adaptive/Max; max is Claude's highest effort level, so Adaptive/Max = adaptive thinking at max effort. The board itself does not define the label; Fireworks' import (data supplied by Surge) records reasoning 'adaptive/max'. Path: embedded CMS data plus paper and Fireworks cross-check (screening read rendered text)."
+  },
+  {
+   "id": "B24",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "1 | Claude Fable 5.2 (Adaptive/Max) | Fable 5.2 (Adaptive/Max) | 52.2",
+   "rendered": true,
+   "reason": "Cohort wants xhigh; the only Claude Fable 5.2 row in the 27 sudo-l7 CMS items is 'Fable 5.2 (Adaptive/Max)'. Same model, other effort: partial. Adaptive/Max is max effort (paper: highest available setting), so xhigh/high are other efforts. Path: embedded CMS data plus paper and Fireworks cross-check (screening read rendered text)."
+  },
+  {
+   "id": "B25",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "1 | Claude Fable 5.2 (Adaptive/Max) | Fable 5.2 (Adaptive/Max) | 52.2",
+   "rendered": true,
+   "reason": "Cohort wants high; the only Claude Fable 5.2 row in the 27 sudo-l7 CMS items is 'Fable 5.2 (Adaptive/Max)'. Same model, other effort: partial. Adaptive/Max is max effort (paper: highest available setting), so xhigh/high are other efforts. Path: embedded CMS data plus paper and Fireworks cross-check (screening read rendered text)."
+  },
+  {
+   "id": "B26",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "3 | Claude Opus 5.5 (Adaptive/Max) | Opus 5.5 (Adaptive/Max) | 46.1",
+   "rendered": true,
+   "reason": "Embedded CMS row 'Opus 5.5 (Adaptive/Max)' is the only Claude Opus 5.5 row; effort max matches the cohort. 'Adaptive/Max' read as max effort: the paper (Figure 1, Section 4) states every board model ran 'at the highest reasoning setting available', and its Table 3 lists this exact row (same score) as Adaptive/Max; max is Claude's highest effort level, so Adaptive/Max = adaptive thinking at max effort. The board itself does not define the label; Fireworks' import (data supplied by Surge) records reasoning 'adaptive/max'. Path: embedded CMS data plus paper and Fireworks cross-check (screening read rendered text)."
+  },
+  {
+   "id": "B27",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": "none",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "",
+   "rendered": true,
+   "reason": "No Claude Haiku 5.5 row among the 27 sudo-l7 CMS items, in paper Table 3 (19 rows) or in the Fireworks import (25 rows). 'Haiku' has 0 hits in the whole HTML."
+  },
+  {
+   "id": "B28",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": "none",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "",
+   "rendered": true,
+   "reason": "No Claude Haiku 5.5 row among the 27 sudo-l7 CMS items, in paper Table 3 (19 rows) or in the Fireworks import (25 rows). 'Haiku' has 0 hits in the whole HTML."
+  },
+  {
+   "id": "B29",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": "none",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "",
+   "rendered": true,
+   "reason": "No Claude Haiku 5.5 row among the 27 sudo-l7 CMS items, in paper Table 3 (19 rows) or in the Fireworks import (25 rows). 'Haiku' has 0 hits in the whole HTML."
+  },
+  {
+   "id": "B30",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": "none",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "",
+   "rendered": true,
+   "reason": "No Muse Ember row among the 27 sudo-l7 CMS items, in paper Table 3 (19 rows) or in the Fireworks import (25 rows). 'Muse Ember 1.0 (Max)' appears only in other Surge boards' hidden lists (e.g. accounting); sudo-l7 Meta rows are Muse Wonder 1.0 and Muse Spark 1.3."
+  },
+  {
+   "id": "B31",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": "none",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "quote": "",
+   "rendered": true,
+   "reason": "No Muse Ember row among the 27 sudo-l7 CMS items, in paper Table 3 (19 rows) or in the Fireworks import (25 rows). 'Muse Ember 1.0 (Max)' appears only in other Surge boards' hidden lists (e.g. accounting); sudo-l7 Meta rows are Muse Wonder 1.0 and Muse Spark 1.3."
+  }
+ ],
+ "blocked": [
+  "Direct curl to surgehq.ai, arxiv.org and fireworks.ai failed from the container; all read in the built-in browser instead. No source refused the browser."
+ ],
+ "security_notes": []
+}

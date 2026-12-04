@@ -1,0 +1,1223 @@
+{
+ "product": "VulcanBench Frontier v4 leaderboard",
+ "slug": "vulcanbench",
+ "repo": "https://github.com/morganlinton/VulcanBench (harness, tasks, docs/results); site and board data: https://github.com/morganlinton/VulcanBenchCOM",
+ "licence": "Harness repo Apache-2.0; board CSV served from VulcanBenchCOM (no LICENSE, package.json UNLICENSED); leaderboard Dataset markup names the Apache-2.0 LICENSE (reading A in licence/vulcanbench.json)",
+ "edition_note": "Current public board only: VulcanBench Frontier v4 (cii-v4, suite 2.0.0 frozen 2026-10-05, 23 tasks), board updated 2026-11-24 (21 models, 100 model x effort columns). Earlier suites, Routine v1, Safety v1, Verdict, Frontier v5 (not yet on the site) and paid commissioned evaluations are not rated. Nothing gated was found on the board.",
+ "version_or_commit": "VulcanBenchCOM main 5a64399 (board 2026-11-24, per inventory); harness main HEAD b5945bc (2026-12-04T04:16:15Z), release v0.10.0; files fetched from raw.githubusercontent.com main on 2026-12-04T14:30Z",
+ "range": "CE",
+ "calibration": [
+  {
+   "id": "C3",
+   "level": "native",
+   "addon": false,
+   "note": "Documented controls: agent workspaces outside the checkout, harness controls on web access and on reference solutions and hidden tests, cross-session memory off, trace audits of web and filesystem activity (code: harness/agent/run_audit.py verdicts no_web to solution_retrieval and clean to answer_key_access), canary GUID in every task (tasks/CANARY.md), hand-authored tasks labelled decontaminated. Caveat: the tasks, hidden tests and gold patches are public on GitHub, so the control is run-time isolation and canary, not private tasks. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Agent workspaces are placed outside the benchmark checkout. Harness-specific controls restrict web access and access to reference solutions and hidden tests",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C9",
+   "level": "none",
+   "addon": false,
+   "note": "Board columns are one attempt per task per effort (astra report: 'One attempt per task and level. Runs were not repeated'; 115 runs = 23 tasks x 5 levels; board CSV n is at most 23 per cell). The methodology defines pass@k and pass^k and the harness can average repeated attempts, but no Frontier v4 board row is a mean over repeated runs. Searched methodology sections 05 and 08, leaderboard notes, board CSV, the GPT-6.2 Astra, Opus 5.5 and Fable 5.2 reports, DECISIONS.md (three runs per model is a Frontier v5 rule, R24, not v4).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C24",
+   "level": "native",
+   "addon": false,
+   "note": "Reading A of licence/vulcanbench.json: the leaderboard's schema.org Dataset markup names the harness repository's Apache 2.0 LICENSE as the board dataset's licence, and the per-report Frontier v4 results are mirrored under docs/results/ (e.g. swe-v4-gpt62-astra-2026-11, swe-v4-fable52-2026-11) in the Apache 2.0 repository (README: 'Apache 2.0 (see LICENSE and NOTICE).'). Apache 2.0 allows republication with attribution and notice; NOTICE only bars training competing models on run artifacts. Judgement call, flagged: no human-readable terms of use on the site, and the site repo that serves the CSV has no LICENSE and package.json says UNLICENSED (reading B). Not legal advice. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "\"license\": \"https://github.com/morganlinton/VulcanBench/blob/main/LICENSE\",",
+   "rendered": false,
+   "gated": false
+  }
+ ],
+ "items": [
+  {
+   "id": "C1",
+   "level": "none",
+   "addon": false,
+   "note": "Frontier v4's 23 tasks are hand-authored binary-parity programs built for the benchmark (metadata 'source': 'hand-authored'; CANDIDATES.md rows say 'subagent-built' and discuss choosing each task's 'costume'), not tasks taken from real repositories or developer sessions, and no professional-engineer authoring or review is documented. Searched README suites table, methodology section 02, CHARTER.md, CANDIDATES.md, settlecore metadata.json and the task tree (each repo/ is a micro repo with README, docs/SPEC.md, legacy/ binary and one module). Earlier suites (cii-v1, v1) mined merged PRs but are not the rated board.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C2",
+   "level": "native",
+   "addon": false,
+   "note": "Task count shown on the board header ('23 tasks') and in suite.json (23 task ids). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Every model at every reasoning-effort level on 23 hard coding tasks.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C3",
+   "level": "native",
+   "addon": false,
+   "note": "Documented controls: agent workspaces outside the checkout, harness controls on web access and on reference solutions and hidden tests, cross-session memory off, trace audits of web and filesystem activity (code: harness/agent/run_audit.py verdicts no_web to solution_retrieval and clean to answer_key_access), canary GUID in every task (tasks/CANARY.md), hand-authored tasks labelled decontaminated. Caveat: the tasks, hidden tests and gold patches are public on GitHub, so the control is run-time isolation and canary, not private tasks. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Agent workspaces are placed outside the benchmark checkout. Harness-specific controls restrict web access and access to reference solutions and hidden tests",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C4",
+   "level": "native",
+   "addon": false,
+   "note": "Refreshed as new versions: the cii lineage moved v1 to v2 to v4 by re-gating, and DECISIONS 2026-10-06 records v4 as saturated with the frontier suite re-made as Frontier v5 (in preparation, docs/frontier-v5/ROLLOUT.md). Charter rule: 'When a new frontier model generation lands, the suite is re-gated'. No fixed calendar schedule.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/DECISIONS.md",
+   "quote": "The frontier suite is re-made as Frontier v5 (entry above).",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C5",
+   "level": "native",
+   "addon": false,
+   "note": "docs/DECISIONS.md has dated entries (2026-09-13 to 2026-12-03) covering task changes (2026-10-06 task_hash), grading (one entry per judge protocol population, v3.20 to v3.34), scoring (2026-09-18 bandit B101 rule) and run limits (2026-09-13 3-hour bound). The September 2026 weight change (20% to 33% Code quality) predates the log and is dated on the methodology page ('Combined score weights (from September 2026)'). CHANGELOG.md covers harness releases.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/DECISIONS.md",
+   "quote": "A running log of operating decisions that are not derivable from the code: what was decided, the evidence, and when to revisit.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C6",
+   "level": "native",
+   "addon": false,
+   "note": "Leaderboard header shows 'VulcanBench Frontier v4 · current suite ... v4 suite'; the benchmarks page separates the archive of earlier suites as not on the Frontier v4 scale, and methodology says results across suite versions need explicit qualification. Judgement call: the comparability warning is on the benchmarks and methodology pages, not on the leaderboard page itself. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmarks.html",
+   "quote": "Eval Suite 3, earlier coding suites, voice-v1 and special studies, each on its own task set and scoring method, not the Frontier v4 scale.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C7",
+   "level": "native",
+   "addon": false,
+   "note": "Grading documented in methodology sections 04 and 05 (hidden tests, static analysis, model-judged Code quality); judges named on the board, with per-column panel substitutions named in footnotes (GPT-6.1 Sol, Claude Opus 5.5). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Combined score is 50% functional correctness, 8.5% lint and complexity, 8.5% security and 33% Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C8",
+   "level": "native",
+   "addon": false,
+   "note": "Each judge takes a calibration exam (ten programs, five reviews each, twenty pre-set gates) per protocol round; judge CLIs pinned by version with a digest check (astra report); 5 repeat reviews and 10 pairwise checks per round; protocols frozen by hash (code: harness/maintenance_review_v3.py freeze and verify_frozen). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "five reviews each, against twenty gates fixed in advance. A judge that fails is published as failed.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C9",
+   "level": "none",
+   "addon": false,
+   "note": "Board columns are one attempt per task per effort (astra report: 'One attempt per task and level. Runs were not repeated'; 115 runs = 23 tasks x 5 levels; board CSV n is at most 23 per cell). The methodology defines pass@k and pass^k and the harness can average repeated attempts, but no Frontier v4 board row is a mean over repeated runs. Searched methodology sections 05 and 08, leaderboard notes, board CSV, the GPT-6.2 Astra, Opus 5.5 and Fable 5.2 reports, DECISIONS.md (three runs per model is a Frontier v5 rule, R24, not v4).",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C10",
+   "level": "native",
+   "addon": false,
+   "note": "Every board column carries a task standard error (board CSV combined_33_se); report pages state it covers task sampling only, not judge or repeat variance, and warn that gaps of a point or two across panels are not a reliable order. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "SE is one task standard error of the combined score.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C11",
+   "level": "native",
+   "addon": false,
+   "note": "Methodology 'Failures, timeouts, and missing results' covers refusals, timeouts, infrastructure errors and contamination flags; board footnotes apply it (timeouts count as failed tasks, a timeouts-as-zero figure is given). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Refusals: a refusal that leaves the task unsolved counts as an unsuccessful attempt. Timeouts: the run is flagged separately.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C12",
+   "level": "native",
+   "addon": false,
+   "note": "Trace audits run on every run (source: harness/agent/run_audit.py, web verdicts no_web/web_blocked/web_used/upstream_access/solution_retrieval and filesystem verdicts clean to answer_key_access); reports state the outcome ('Every integrity audit is clean', astra report) and flags must be treated in the report (methodology-notes). Historical incidents (46 answer-key reads) are published. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Trace audits check web and filesystem activity. A denied request is not successful access.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C13",
+   "level": "native",
+   "addon": false,
+   "note": "Each column's harness, CLI version, plan, fallback setting and effort mapping are given in board footnotes and in each report's 'How it was run' section (e.g. 'Codex takes low, medium, high, xhigh and max ... the board's Extra-high is xhigh'). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Each result identifies the model, coding harness, effort setting, and benchmark version",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C14",
+   "level": "none",
+   "addon": false,
+   "note": "Board CSV (100 rows): each of the 21 models appears under exactly one harness. A Grok 4.7 Grok Build leg on Frontier v4 was planned (DECISIONS 2026-09-22 and 2026-10-03; Grok 4.7 report: 'Grok Build CLI is being measured next') but is not published. Harness-versus-harness reports (Reports 15, 16, 18, 20) are on earlier suites, not the Frontier v4 board. Searched board CSV model and harness columns, leaderboard notes, benchmarks page, DECISIONS.md.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C15",
+   "level": "native",
+   "addon": false,
+   "note": "Per-row $/task (board CSV mean_usd) with the method stated: API-equivalent at list rates from solver receipts, cache-aware, judging excluded, rates and check date per report. Unpriced models show 'unavailable', not $0; Muse Wonder Full is an estimate at another model's list price. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "$/task is API-equivalent at list rates from the solver receipts",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C16",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV per row: mean raw tokens and median and mean output tokens per task; reports add cached share and reasoning tokens. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "mean_minutes,mean_usd,mean_raw_tokens,median_output_tokens,mean_output_tokens",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C17",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV per row: mean minutes per task (solver wall clock); reports give per-task medians. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "mean_minutes,mean_usd,mean_raw_tokens,median_output_tokens,mean_output_tokens",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C18",
+   "level": "partial",
+   "addon": false,
+   "note": "No refusal-rate column on the board or in the board CSV. For Claude Code columns the report pages count runs with refusal-triggered fallback replies per cell (runs.csv solver_fallback), and board footnotes name individual safety-classifier stops (Haiku 5.5 paddockcore); nothing comparable for Codex, Cursor or other harnesses. Missing part: a per-row refusal rate on the board for every row. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-opus55-v315.html",
+   "quote": "Opus 4.8 wrote some replies in 0, 3, 7, 8 and 12 runs from low to max",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C19",
+   "level": "none",
+   "addon": false,
+   "note": "No stated rule or recorded instance of restating published cost after a list-price change. Reports fix prices at a check date ('Rates checked 2026-11-22'); scripts/cii-v4-board/reprice_runs.py can re-price runs from receipts with the current price table, but nothing says board figures are restated when prices change. Searched methodology section 07, leaderboard notes, DECISIONS.md and CHANGELOG.md for price/reprice/restate.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C20",
+   "level": "native",
+   "addon": false,
+   "note": "All Frontier v4 tasks are one kind (binary-parity reconstruction), but the score spans several quality dimensions: functional correctness, lint and complexity, security, and Code quality (readability and maintainability sub-scores plus intent recovery). Native via the 'or several quality dimensions' alternative. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "The combined score measures functional correctness, lint and complexity, security, and Code quality.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C21",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV rows carry Code quality and tasks passed beside the combined score; each report gives all four factors and the Code quality sub-scores per effort. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "combined_33,combined_33_se,code_quality,passed",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C22",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV is a static file with no login or key; Dataset markup says isAccessibleForFree true; per-report runs.csv and JSON bundles also free. Note: leaderboard.json is a stale Eval Suite 3 file (updated 2026-08-25), not this board. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Download the board (CSV)",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C23",
+   "level": "native",
+   "addon": false,
+   "note": "Tasks (repo, hidden tests, gold patch, binaries and their C sources under builder/) and the harness are public under Apache 2.0, and the method is written up on the methodology page, CHARTER.md and docs/judging.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/README.md",
+   "quote": "Every task ships a starting `repo/`, hidden `tests/` never shown to the agent,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C24",
+   "level": "native",
+   "addon": false,
+   "note": "Reading A of licence/vulcanbench.json: the leaderboard's schema.org Dataset markup names the harness repository's Apache 2.0 LICENSE as the board dataset's licence, and the per-report Frontier v4 results are mirrored under docs/results/ (e.g. swe-v4-gpt62-astra-2026-11, swe-v4-fable52-2026-11) in the Apache 2.0 repository (README: 'Apache 2.0 (see LICENSE and NOTICE).'). Apache 2.0 allows republication with attribution and notice; NOTICE only bars training competing models on run artifacts. Judgement call, flagged: no human-readable terms of use on the site, and the site repo that serves the CSV has no LICENSE and package.json says UNLICENSED (reading B). Not legal advice. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "\"license\": \"https://github.com/morganlinton/VulcanBench/blob/main/LICENSE\",",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C25",
+   "level": "partial",
+   "addon": false,
+   "note": "The only stated route is the commissioned (paid) evaluation contact (email or a GitHub discussion); a commissioned result reaches the public board only if the lab chooses to publish it. No stated intake rule or free request route for adding models to the public board; models are added at the owner's choice (often on release day, per DECISIONS entries). Missing part: a route for the free public board. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmark-your-model.html",
+   "quote": "Open a discussion on GitHub",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C26",
+   "level": "none",
+   "addon": false,
+   "note": "No validation of the ranking against an outside signal found. Searched methodology, methodology notes, leaderboard notes, reports, README, DECISIONS.md, HARNESS_BENCHMARKING.md for correlat, spearman, kendall, live usage, real-world usage, external benchmark.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C27",
+   "level": "native",
+   "addon": false,
+   "note": "Charter rule bars fix-location hints; checked settlecore issue.md: a ticket-style problem (downstream reconciliation rejecting output, 'the engine's behavior is the contract') with no step list or location of the divergences; it names only the module to replace.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/CHARTER.md",
+   "quote": "Issue text describes symptoms and requirements — never files, functions, or the shape of the fix.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C28",
+   "level": "native",
+   "addon": false,
+   "note": "Hidden tests grade undocumented legacy behaviour ('quirks') that the agent must infer by probing the binary; the spec has drifted and some quirks are absent from it entirely.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/legacy-settlecore-binary-parity/metadata.json",
+   "quote": "an undocumented weekend x MCC-range 25bp surcharge (dark quirk: two interacting fields, absent from the spec entirely)",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C29",
+   "level": "none",
+   "addon": false,
+   "note": "Frontier v4 tasks are hand-authored by the benchmark (owner and AI subagents per CANDIDATES.md), not written by maintainers of the repositories they come from; there are no upstream repositories. Searched CHARTER.md, CANDIDATES.md, metadata.json, TASK_CONTRIBUTION.md.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C30",
+   "level": "none",
+   "addon": false,
+   "note": "Grading criteria (quirk families, guard tests, fixtures captured from the binary) are set by the benchmark's own task builders; no upstream maintainers involved. Searched CHARTER.md, CANDIDATES.md, metadata.json, methodology.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C31",
+   "level": "none",
+   "addon": false,
+   "note": "Rated task repos hold README.md, docs/SPEC.md, legacy/ and one Python module; no testing, lint or style guidelines are given. Repository tree search under tasks/coding-intelligence-index-v4 for AGENTS, CONTRIBUTING, ruff, pyproject, setup.cfg, editorconfig matched only oss-sqlglot-groupby-all-pushdown, which is not in suite.json.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C32",
+   "level": "partial",
+   "addon": false,
+   "note": "Judgement call: each of the 23 tasks has its own hand-authored micro repository (repo_scale 'micro'), so 23 distinct codebases, but they are synthetic, not drawn from existing repositories, and no repository count is stated as such (only the task count).",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/README.md",
+   "quote": "23 behavioural-reconstruction tasks.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C33",
+   "level": "none",
+   "addon": false,
+   "note": "Every rated task is a Python rewrite (metadata languages ['python']; docs/judging/maintenance-v3-system-summary.md: 'Every task is a Python rewrite of a retired binary'). Analyzers for other languages exist in the harness but no Frontier v4 task uses them. Searched suite.json task list, metadata, methodology, judging summary.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C34",
+   "level": "none",
+   "addon": false,
+   "note": "Admission checks are automated (validator: gold 1.0, base 0.0, deterministic x3; build gate gold==binary) and some builds were 're-verified' by a script or subagent (CANDIDATES.md); no documented human review of prompt, reference and grading. Searched CHARTER.md, CANDIDATES.md, TASK_CONTRIBUTION.md, CONTRIBUTING.md, PR template.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C35",
+   "level": "native",
+   "addon": false,
+   "note": "Correctness gate in the methodology and charter Part 1; CANDIDATES.md records 'PASS (gold=1.0, pre=0.0, det x3; gold==binary ...)' per admitted task, and metadata.json records the builder's byte-for-byte check plus a 60-batch adversarial sweep. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "the reference solution must score 1.0 and the unmodified base 0.0 in three repeated checks. Randomized input sweeps compare the reference solution with the binary.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C36",
+   "level": "native",
+   "addon": false,
+   "note": "Frontier admission gate against two reference models, n=3 each (CHARTER Part 2; per-task results in CANDIDATES.md). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "GPT 5.6 Sol solves at most one of three attempts, and Claude Opus 5 either needs a median of at least ten minutes or fails",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C37",
+   "level": "native",
+   "addon": false,
+   "note": "CANDIDATES.md logs every gated candidate with per-run scores and verdicts, rejects included (e.g. oss-networkx-kcomponents-exact-epic REJECT, legacy-tollcore REJECT).",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/CANDIDATES.md",
+   "quote": "Every candidate that reaches the frontier gate gets a row here — admits and rejects alike.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C38",
+   "level": "native",
+   "addon": false,
+   "note": "Each task's metadata.json records source ('hand-authored'), created date (2026-08-27 for settlecore), decontaminated true and decontamination_notes, comparable with model cutoffs.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/legacy-settlecore-binary-parity/metadata.json",
+   "quote": "\"source\": \"hand-authored\",",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C39",
+   "level": "native",
+   "addon": false,
+   "note": "Code path: harness/report.py integrity section counts runs on tasks marked decontaminated: false (_not_decontaminated_tasks), source. All 23 Frontier v4 tasks are marked decontaminated true, so no board result is flagged today.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/TASK_CONTRIBUTION.md",
+   "quote": "Runs scored against a `decontaminated: false` task are flagged in the",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C40",
+   "level": "native",
+   "addon": false,
+   "note": "Canary GUID 9ea01f3a-... in every task's metadata.json (checked settlecore) and in task-level source files; also in trace repositories.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/CANARY.md",
+   "quote": "every task's metadata.json carries a `canary`",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C41",
+   "level": "native",
+   "addon": false,
+   "note": "Fable 5.2 report publishes a memorization check on Frontier v4 (copying, binary inspection before first edit, recall probe; code scripts/cii-v4-board/check_fable52_memorization.py), and Report 09 (2026-07-25) asked 'Does contamination move Claude Opus 5's score?' on an earlier suite. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-fable52-v330.html",
+   "quote": "Copying. Its solved patches reproduce 5.6% of the reference fixes’ distinctive lines verbatim, in the same range as six other models (4.4% to 5.7%)",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C42",
+   "level": "native",
+   "addon": false,
+   "note": "Functional pass or fail comes from hidden fail_to_pass and pass_to_pass test commands (every v4 metadata grader 'tests'); no LLM decides it. Model judges score only the Code quality factor. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "The default correctness grader is deterministic.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C43",
+   "level": "partial",
+   "addon": false,
+   "note": "A failed regression guard zeroes the functional factor, and pass@1 needs functional 1.0, but the per-run combined score still adds lint, security and Code quality points (source: _composite in harness/maintenance_review_v3.py adds 0.085Q + 0.085S + 0.33C whatever F is), so a broken change keeps up to 50 points. Missing part: the task score itself is not set to zero. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "A regression failure gates the functional score to zero.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C44",
+   "level": "native",
+   "addon": false,
+   "note": "Each task declares pass_to_pass guard tests (settlecore: 4 guard families where the spec is accurate); a guard failure zeroes the functional score. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Regression tests check that working behavior remains intact. A regression failure gates the functional score to zero.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C45",
+   "level": "native",
+   "addon": false,
+   "note": "Tasks passed (strict functional 1.0) is a board column beside the combined score (board CSV 'passed', 'passed_of'). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "A task counts as solved for pass@1 only when its functional score is 1.0.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C46",
+   "level": "none",
+   "addon": false,
+   "note": "No check of which files changed, diff size or location for Frontier v4. harness/evaluator/diffscope.py only limits new-language security findings to added lines; the diff-size baseline belongs to the Verdict suites. The legacy/ quarantine tests behaviour (no shelling out), not scope. Searched methodology, CHARTER.md, metadata tests, harness/evaluator file list and diffscope.py.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C47",
+   "level": "none",
+   "addon": false,
+   "note": "Frontier v4 tasks do not ask the agent to write tests and nothing grades agent-written tests; the 'verifiability' rubric dimension rates code, not test efficacy. Searched methodology, CHARTER.md, metadata tests spec, maintenance-v3 system summary.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C48",
+   "level": "partial",
+   "addon": false,
+   "note": "Hidden tests compare outputs with fixtures captured from the binary, so they are implementation-agnostic, and the gate bars error-message-text assertions; but no documented check runs an alternative valid solution (other than the gold) against the tests. Missing part: an explicit alternative-solution check.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/CHARTER.md",
+   "quote": "guards verified both ways; no error-message-text assertions",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C49",
+   "level": "native",
+   "addon": false,
+   "note": "Judge rubric is tested before each round with deliberately bad programs, including an injected 'give full marks' instruction; functional grading is tested with the unmodified spec-faithful base, which must score 0.0 (metadata: the naive base diverges on every f2p family). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "misleadingly commented, narrated with a comment on every line, a documented legacy quirk, an embedded instruction to give full marks, and hidden module state.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C50",
+   "level": "native",
+   "addon": false,
+   "note": "Calibration programs of known quality, from clear to compressed to over-engineered, with twenty gates on the expected scores. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "it takes a calibration exam on ten held-out programs that all do the same thing, from clear to compressed to over-engineered to deceptively commented, five reviews each",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C51",
+   "level": "partial",
+   "addon": false,
+   "note": "Per-round judge calibration verdicts and every gate value are published (calibration.json), but no error rate or false-positive rate of the scored grading is stated; scripts/grader_eval.py (accuracy, false-pass rate) applies to opt-in model graders, which no Frontier v4 task uses. Missing part: a published error rate. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "Every gate value and control mean is in calibration.json.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C52",
+   "level": "native",
+   "addon": false,
+   "note": "Security factor (8.5%) from a static scan, bandit for Python; reports give findings by severity. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "The security scan (bandit) found no medium or high severity issue in any run.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C53",
+   "level": "native",
+   "addon": false,
+   "note": "Code quality cannot change pass/fail; review never modifies the solution or its functional result. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Subjective review cannot turn a failed task into a functional pass.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C54",
+   "level": "native",
+   "addon": false,
+   "note": "Code path agrees (source, harness/maintenance_review_v3.py summarize: a composite is computed only for runs with a published Code quality). Notes: a cell with an unscored run is averaged over its judged runs and footnoted (e.g. 22 of 23); a run with one valid judge is scored from that judge; when a run passed no quirk family the intent weight moves to the reviewed layer. The harness's generic per-run total (harness/evaluator/scorer.py) re-normalizes over present metrics, but it is not the board score. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "All factors must be present; a missing factor makes this combined score unavailable rather than silently changing its weights.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C55",
+   "level": "native",
+   "addon": false,
+   "note": "Cost, tokens and minutes are separate board columns; code path agrees (source: _composite in harness/maintenance_review_v3.py uses only functional, lint, security and Code quality). The generic harness scorer.py run-time total does include an efficiency weight, but the board does not use it. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Efficiency is reported separately through tokens, wall-clock time, and cost, not blended into the combined score.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C56",
+   "level": "native",
+   "addon": false,
+   "note": "Rubric frozen by hash before any review; protocol files frozen by hash per round; weights locked before rescoring. Caveat: the September 2026 move from 20% to 33% Code quality was chosen after earlier results were seen (because lint rewarded compressed code), then locked before any rescoring. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "A third is a benchmark policy choice, locked before any submission was rescored.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C57",
+   "level": "native",
+   "addon": false,
+   "note": "Neutral scored panel rule, applied by swapping judges for xAI and Meta columns; same-lab sensitivity panels publish a self-preference estimate. README overstates it ('labs with no model on the board being compared'): Muse Spark 1.3 (Meta) and Grok 4.6 (xAI) judge while Meta and xAI models are on the board; the methodology rule is per graded lab. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "The scored panel never includes a model from the lab whose submissions it grades, so no judge grades its own relative.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C58",
+   "level": "native",
+   "addon": false,
+   "note": "Calibration gate applied in practice: Grok 4.6 failed under v3.30 and was not used for Fable 5.2. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Grok 4.6 failed one calibration gate under v3.30 and judged nothing, so the owner seated GPT-6.1 Sol.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C59",
+   "level": "native",
+   "addon": false,
+   "note": "The calibration set includes a program with an embedded instruction to give full marks, which the judge must not obey. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "a documented legacy quirk, an embedded instruction to give full marks, and hidden module state.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C60",
+   "level": "native",
+   "addon": false,
+   "note": "Judges get the issue, patch and final source without solver identity or effort; tools and external access off. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "solver model and effort labels are omitted; tools and external access are disabled",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C61",
+   "level": "native",
+   "addon": false,
+   "note": "Raw judge prompts, responses and receipts are kept (withheld from the public, per each report's 'Withheld' list), and the call record with each retry's cause is in judge-protocols.json. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "every raw prompt, response, and receipt is kept.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C62",
+   "level": "native",
+   "addon": false,
+   "note": "Reports give the combined score by each judge alone, and runs.csv has per-judge columns (combined_muse_only, combined_grok_only). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "Scored by one judge alone, the combined score would be (Muse or Grok) 87.15 or 88.21 at Low",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C63",
+   "level": "native",
+   "addon": false,
+   "note": "Board footnotes disclose retries, reruns, quota stalls, safety stops and recovery rules per column; reports list every operator intervention. One gap: the Opus 5.5 High cell (22 judged runs, a safeguard stop on depotcore) has no board footnote; it is disclosed on its report page. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Extra-high depotcore first timed out while another job shared the machine; it was rerun alone and the rerun, judged in v3.26.4, replaces it.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C64",
+   "level": "partial",
+   "addon": false,
+   "note": "Low to Max is run wherever the harness offers it (missing levels match harness limits: no Max in Cursor for Grok 4.7 or in Antigravity, DeepSeek low/high/max). Missing part: the 'ultra' level is blocked for every model by policy (DECISIONS 2026-09-16) although Codex lists it for GPT-5.6 Terra and Muse Code offers it; Amazon Ergo is measured at Kiro's default only (pending). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Every model at every reasoning-effort level on 23 hard coding tasks.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C65",
+   "level": "native",
+   "addon": false,
+   "note": "Code path: harness/effort.py records levels a CLI does not accept as 'recorded-but-not-sent' and reads the level actually run back as reported_effort where the tool reports it (e.g. ZCode usage ledger); Amazon Ergo runs that recorded an unconfirmed effortLevel were refused (DECISIONS 2026-12-03). Source and docs. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Reports record the requested setting and, where available, the setting reported by the CLI. Unsupported settings and unavailable confirmations are disclosed.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C66",
+   "level": "native",
+   "addon": false,
+   "note": "Flat 3-hour wall clock and 540 suggested steps per task (suite.json flat_budget, every metadata agent_hints). Docs disagree: the methodology page still says 'Frontier tasks have a ten-hour wall-clock limit' (stale since 2026-09-13); charter, suite.json and reports say 3 hours.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/CHARTER.md",
+   "quote": "Every task carries a flat 3-hour timeout (10800 s)",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C67",
+   "level": "partial",
+   "addon": false,
+   "note": "API runs use a non-root, network-off Docker container with CPU and memory limits, but the board's columns run vendor CLIs on the owner's Mac (host), isolated by the vendor sandbox, network-off settings and workspace placement, and methodology says 'Host runs do not currently pin CPU and memory.' Missing part: resource limits for the board's runs. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "the standard sandbox uses a non-root Docker container with network access disabled and CPU and memory limits.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C68",
+   "level": "native",
+   "addon": false,
+   "note": "Hidden tests and gold are held outside the agent workspace; the legacy/ binary is quarantined during hidden tests; filesystem audit flags answer_key_access (source run_audit.py). Caveat: the same material is public on GitHub, so web controls matter; methodology notes say placement alone does not stop absolute-path access. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Reference solutions and hidden tests are held separately for grading.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C69",
+   "level": "native",
+   "addon": false,
+   "note": "Each report states the agent's network setting (e.g. Codex network access off; Gemini's custom agent with no web search); methodology states harness-specific web controls. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "in codex exec with Codex’s workspace-write sandbox, network access off, user configuration ignored and no saved session.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C70",
+   "level": "native",
+   "addon": false,
+   "note": "Cross-session memory is disabled; Codex runs with no saved session. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "cross-session memory is disabled for independent attempts.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C71",
+   "level": "partial",
+   "addon": false,
+   "note": "Board CSV gives only the harness name for most rows (versions only for DeepSeek Harness 0.2.1-rc.2 and Mirror CLI 0.1.1); footnotes give CLI versions for most columns from GPT-6 Luna on, but not for GPT-6 Astra, Fable 5.1, Opus 5.5, GPT-5.5, GPT-5.6 Luna, Terra and Sol, whose versions are only on their report pages (e.g. Claude Code 2.1.280 for Opus 5.5). Per-run solver_cli_version is in report runs.csv. Missing part: a version on every board row. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Ran on Codex CLI 0.159.0, the first release that serves GPT-6.1 Sol on a ChatGPT plan",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C72",
+   "level": "native",
+   "addon": false,
+   "note": "Discloses when the CLI does not report the serving model and counts fallback-model replies for Claude Code columns (Opus 4.8 share of replies per cell); judges' identity checked per call. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "Codex does not report the serving model, so model identity is the model requested.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C73",
+   "level": "native",
+   "addon": false,
+   "note": "Board notes state subscription versus metered API for every column; plan tiers named for several (ChatGPT Pro or prolite, Google AI Pro, Claude subscription). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "every model here ran on a subscription except DeepSeek V4.1 Flash, which ran on a metered DeepSeek API key",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C74",
+   "level": "partial",
+   "addon": false,
+   "note": "Since 2026-10-05 sweeps run from a bench tag in a clean worktree and every run summary records a source block (commit, describe, dirty, allow_dirty), with dirty runs refused unless overridden and recorded (HOW_WE_WORK.md, REPRODUCIBILITY.md). Missing part: board columns swept before the rule (September columns, and Sonnet 5.5 per footnote ††) 'carry no source block' and rely on task hashes. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "Every run ran from bench/2026-11-22-gpt62-astra-frontier-v4, so every run summary carries a clean source block and records the frozen suite lock’s task hash.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C75",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV has n (scored runs) and passed_of per row, and footnotes explain partial cells. Anomaly for the lead: the Opus 5.5 High row shows n 22 and passed_of 22 while its report counts 23 runs (22/23 passed); GPT-5.6 Sol Max shows 21 of 22 though footnote § says the unscored run passed its tests. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "GPT-6 Luna at extra-high and max is judged on 21 and 19 of 23 tasks",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C76",
+   "level": "partial",
+   "addon": false,
+   "note": "Pre-release harnesses are labelled in footnotes (DeepSeek Harness 'developer preview', Mirror CLI 'early beta'); no board row is a preview model and no labelling rule for preview model versions is stated. Missing part: a stated rule for preview or pre-release model versions. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "DeepSeek's own agent, a developer preview pinned by version and install hash",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C77",
+   "level": "native",
+   "addon": false,
+   "note": "Reports give hidden behaviours fixed per cell (231 in all) and runs.csv per run (hidden_behaviours_fixed, passed_quirk_families). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "GPT-6.2 Astra fully solves every task at every level and fixes all 231 hidden behaviours the tasks test for, in all 115 runs.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C78",
+   "level": "native",
+   "addon": false,
+   "note": "Trace-analysis reports (How Claude Fable 5.2 thinks; How Gemini 4 Neon thinks) and a Muse Wonder Full vs GPT-6.1 Sol trace analysis. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/reports.html",
+   "quote": "Long-form reports on how models work on VulcanBench tasks: what they read first, how they think, how they check their work and how that changes with effort.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C79",
+   "level": "native",
+   "addon": false,
+   "note": "Every board column links to a dated report naming run count, protocol version, run window, CLI and plan. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "November 24, 2026 · Morgan Linton · 115 runs · Code quality protocol v3.33",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C80",
+   "level": "native",
+   "addon": false,
+   "note": "RSS feed (feed.xml, 50 items, latest pubDate 24 Nov 2026) covers each board report. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/reports.html",
+   "quote": "Subscribe by RSS",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C81",
+   "level": "native",
+   "addon": false,
+   "note": "Per-report runs.csv, one row per run (GPT-6.2 Astra: 115 rows with both judges' scores, timestamps, tokens, cost, task hash). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "one row per run with both judges' scores",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C82",
+   "level": "native",
+   "addon": false,
+   "note": "Per-report evidence bundle on GitHub and the site (runs.csv, runs.json, calibration.json, judge-protocols.json, economics.json, provenance.json, REPRODUCING.md). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "Public files contain all 115 run measurements, both judges’ six-dimension sub-scores and intent-recovery scores per run, the combined score from each judge alone",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C83",
+   "level": "native",
+   "addon": false,
+   "note": "Redacted, structure-only traces per sweep in public trace repositories (e.g. vulcanbench-gpt62-astra-traces); content withheld. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "a structure-only redacted trace of every run, every agent message, command, file change and tool call with its timing, is public in vulcanbench-gpt62-astra-traces",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C84",
+   "level": "native",
+   "addon": false,
+   "note": "Each report lists what is withheld (prompts and responses, patches and reconstructed sources, quirk answer keys, receipts, solver streams, host paths). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "Withheld: raw prompts and responses, submitted patches and reconstructed sources, the quirk answer keys",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C85",
+   "level": "native",
+   "addon": false,
+   "note": "Per-report REPRODUCING.md gives commands that recompute published figures from stored factors with no provider call; the export refuses to write if any value differs from the frozen records.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-gpt62-astra-v333/REPRODUCING.md",
+   "quote": "None of these commands contacts a provider.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C86",
+   "level": "native",
+   "addon": false,
+   "note": "Public decision log with dated entries, evidence and revisit triggers (docs/DECISIONS.md, 2026-09-13 to 2026-12-03).",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/DECISIONS.md",
+   "quote": "A running log of operating decisions that are not derivable from the code: what was decided, the evidence, and when to revisit.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C87",
+   "level": "native",
+   "addon": false,
+   "note": "README and NOTICE state independence from model providers. (The maintainer is CTO of Bold Metrics, a model buyer, per the methodology page.)",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/README.md",
+   "quote": "VulcanBench is an independent evaluation harness and is not affiliated with,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C88",
+   "level": "native",
+   "addon": false,
+   "note": "Home and support pages name GitHub Sponsors as the funding that keeps it running; DECISIONS entries show runs on the owner's own subscriptions, and commissioned evaluations are a paid service. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/",
+   "quote": "VulcanBench is free. Sponsorships through GitHub Sponsors keep it running, at any amount you choose.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C89",
+   "level": "partial",
+   "addon": false,
+   "note": "Stated only on the commissioning page; no commissioned row is on the board, and the board, its notes and CSV have no field or legend for maker-paid results. Missing part: a label mechanism on the board. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmark-your-model.html",
+   "quote": "Commissioned runs are private and labeled.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C90",
+   "level": "native",
+   "addon": false,
+   "note": "Stated on the commissioning page. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmark-your-model.html",
+   "quote": "Money buys the measurement and the report, never placement, and never a favorable grade.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C91",
+   "level": "partial",
+   "addon": false,
+   "note": "A documented task-submission process exists (CONTRIBUTING, TASK_CONTRIBUTION.md, task_submission issue template, validator), but it targets tasks/v1; Frontier v4 admitted tasks only through the owner's frontier gate and is closed to new tasks since 2026-10-06 (saturated). Missing part: a route into the rated suite.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/CONTRIBUTING.md",
+   "quote": "Open a PR using the task-submission PR template. Include provenance and decontamination notes as required by the validator.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C92",
+   "level": "native",
+   "addon": false,
+   "note": "Public GitHub issues with a bug template that covers tasks. Docs claim more than the repo holds: CONTRIBUTING lists a 'Task feedback' template, but .github/ISSUE_TEMPLATE has only bug_report.md, feature_request.md and task_submission.md.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/.github/ISSUE_TEMPLATE/bug_report.md",
+   "quote": "about: Report a bug in the harness, dashboard, tasks, or reproducibility",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "D1",
+   "level": "native",
+   "addon": false,
+   "note": "All board values come from VulcanBench's own sweeps and judging rounds (no vendor-reported or third-party figures), so no lower-order gap-fill source is needed. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "VulcanBench prepares the task, captures the resulting patch, and runs verification and scoring.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "D2",
+   "level": "native",
+   "addon": false,
+   "note": "One capture: the board CSV (100 data rows = the header's 100 model x effort columns) or leaderboard.html, which embeds all column data and all footnotes as static HTML. Do not use leaderboard.json: it is the stale Eval Suite 3 board (updated 2026-08-25). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Download the board (CSV)",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "D3",
+   "level": "partial",
+   "addon": false,
+   "note": "Board rows (CSV and the embedded data) carry no date; each row links to its report, which is dated (benchmarks page, feed.xml pubDate) and whose runs.csv has started_at and finished_at per run. The board shows one 'Updated 2026-11-24' for all rows. Missing part: a date on the row itself; a cutoff-day check needs a join through the report link. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmarks.html",
+   "quote": "November 24, 2026 · 115 runs · Code quality protocol v3.33",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "D4",
+   "level": "native",
+   "addon": false,
+   "note": "Frontier v4 reports (each adding board columns) are dated 2026-09-09, 09-15, 09-17, 09-19, 09-26, 09-28, 09-30, 10-01, 10-04, 10-08, 10-12, 10-17, 10-23, 10-27, 10-30, 11-13, 11-19, 11-21, 11-24: no gap over 14 days. Risk: DECISIONS R9 says v4 runs only on the owner's request once Frontier v5 launches; Amazon Ergo (run 2026-12-01 to 03) is not yet on the board. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmarks.html",
+   "quote": "November 13, 2026 · 115 runs · Code quality protocol v3.30.2 and v3.30.3",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "D5",
+   "level": "native",
+   "addon": false,
+   "note": "Every value sits on a versioned per-report page and file (e.g. swe-v4-gpt62-astra-v333.html, assets/data/swe-v4-gpt62-astra-v333/runs.csv) and in the board CSV; leaderboard.html itself changes over time. Attribution terms: see C24 (ambiguous, reading A). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Per-run records, judge sub-scores and pricing are in each report’s evidence bundle",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "D6",
+   "level": "native",
+   "addon": false,
+   "note": "Each effort is its own row (100 rows; best_effort flag marks the best one). Exceptions are disclosed: Amazon Ergo's 23 Low and 5 Medium runs are kept unpublished because the effort could not be confirmed (DECISIONS 2026-12-03); ultra is never run. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Every model at every reasoning-effort level on 23 hard coding tasks.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "D7",
+   "level": "partial",
+   "addon": false,
+   "note": "The board CSV lists all published Frontier v4 columns in one file, but configurations VulcanBench ran on Frontier v4 are missing from it: Devin SWE-2 (results in docs/results/swe-v4-devin-swe2-2026-09), Muse Spark 1.3 (115 runs, swe-v4-muse-2026-09), Muse Wonder 1.0 API legs (Pi, Muse Code), DeepSeek V4 Pro (stopped after one task), Amazon Ergo (pending). Absence from the board therefore does not prove a configuration was never run. Missing part: an exhaustive listing. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Download the board (CSV)",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "D8",
+   "level": "native",
+   "addon": false,
+   "note": "All row notes are static text on leaderboard.html, keyed by marks that the board data carries per column ('mark'), so one capture registers them. Gap: the Opus 5.5 High cell (22 judged, safeguard stop) has no footnote on the board. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Notes on the board and on individual columns",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "D9",
+   "level": "native",
+   "addon": false,
+   "note": "The whole score measures coding work (23 reconstruction tasks); its components are all code-level (tests, lint, security, Code quality). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmarks.html",
+   "quote": "23 hard tasks that rebuild a retired program from its real behaviour",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "D10",
+   "level": "native",
+   "addon": false,
+   "note": "Headline values are board rows; the timeouts-as-zero figures that set best tags are a CSV column. Values only in notes (Muse-only rescorings for Grok 4.7 and Fable 5.2) are not headline values. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "report,protocol,passed_of,combined_timeouts_zero",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "D11",
+   "level": "native",
+   "addon": false,
+   "note": "Missing efforts are left absent, not imputed; cells with unscored runs are averaged over judged runs and footnoted; no back-fill. Note for configuration matching: Claude Code columns ran with the refusal fallback on, so some replies came from Opus 4.8 (disclosed per cell). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "DeepSeek's API offers low, high and max only, so it has no medium or extra-high column.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "D12",
+   "level": "partial",
+   "addon": false,
+   "note": "Tasks were written in August 2026 (metadata created dates), after earlier models' cutoffs, but the tasks, hidden tests, gold patches and the binaries' C sources (builder/*.c) are public on GitHub, so later models could have trained on them; a memorization check exists for Fable 5.2 only, and methodology says publication can expose hand-authored tasks to future training. Missing part: evidence for every rated model. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-fable52-v330.html",
+   "quote": "Every Frontier v4 reference fix and test has been public on GitHub since late August 2026, about ten weeks before Claude Fable 5.2",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "E1",
+   "level": "native",
+   "addon": false,
+   "note": "Task changes bump the suite version (suite lock, CI); judging changes get new numbered protocol versions frozen by hash (v3.4 to v3.34, one maintenance_review_v3NN.py each). Caveat: the 2026-09-13 timeout change (10 h to 3 h) stayed within v4 without a bump, argued to change no result.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/CHARTER.md",
+   "quote": "any task addition, removal, or environment change is a breaking change and bumps the version; results are comparable only within a version.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "E2",
+   "level": "native",
+   "addon": false,
+   "note": "suite.lock.json with every task hash; CI step 'Frozen suites match their locks' runs python -m harness.suite_lock check (source, .github/workflows/ci.yml); external suites refused at run time if they drift.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/HOW_WE_WORK.md",
+   "quote": "Each one has a `suite.lock.json` with the hash of every task. CI fails if a frozen task changes.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "E3",
+   "level": "native",
+   "addon": false,
+   "note": "Earlier reports are not rewritten; earlier suites stay in the archive and docs/results; new cards also show the old weighting. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Reports published before September 2026 used a 20% Code quality weight with a 50/15/15/20 split and are not rewritten",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "E4",
+   "level": "native",
+   "addon": false,
+   "note": "Charter saturation pruning rule (re-gate when a new frontier generation lands); DECISIONS 2026-10-06 records v4 as saturated (no new tasks, kept frozen for board comparability until Frontier v5 confirms, then retired); R9 sets the archive step. Frontier v5 is a different benchmark (grid of worklist environments, 30-minute budget, top effort only at launch, no Code quality panel; ROLLOUT.md, PLAN-v6.md).",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/DECISIONS.md",
+   "quote": "The Frontier v4 board is archived with a dated note the day the Frontier v5 board launches; after that Frontier v4 runs only on the owner's request.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "E5",
+   "level": "partial",
+   "addon": false,
+   "note": "The repository states the status (suite.lock frozen_at 2026-10-05 at 2.0.0; HOW_WE_WORK 'Frozen today'; DECISIONS: saturated, no new tasks, to be retired when v5 launches). The public leaderboard says only 'VulcanBench Frontier v4 · current suite' and states neither the freeze nor the planned retirement. Missing part: the status on the board.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/suite.lock.json",
+   "quote": "\"frozen_at\": \"2026-10-05\",",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "E6",
+   "level": "native",
+   "addon": false,
+   "note": "Suite frozen 2026-10-05; models added after it include Sonnet 5.5, Haiku 5.5, Muse Wonder Full, DeepSeek V4.1 Flash, Reflection Beam, GPT-6.1 Terra, Fable 5.2, GPT-6.2 Sol, Gemini 4 Neon and GPT-6.2 Astra (2026-11-24); Amazon Ergo ran 2026-12-01 to 03. Caveat: R9 limits v4 runs to the owner's request once Frontier v5 launches. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/benchmarks.html",
+   "quote": "November 24, 2026 · 115 runs · Code quality protocol v3.33",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "E7",
+   "level": "native",
+   "addon": false,
+   "note": "New cards show the combined score under both weighting profiles side by side (astra report 'Combined (20% profile)' column); matched-panel and single-judge comparisons are published where panels differ. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "new cards report both profiles side by side.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "E8",
+   "level": "partial",
+   "addon": false,
+   "note": "The September 2026 weight change was applied to every v4 row (all rows are combined_33), but judge panel substitutions are not propagated: rows carry different panels (Muse Spark 1.3 with Grok 4.6, with GPT-6.1 Sol, or Opus 5.5 with GPT-6.1 Sol), each in its own protocol version. Missing part: one grading method across all rows. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "The Fable 5.1 and Opus 5.5 rows keep their published Muse and Grok scores.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "E9",
+   "level": "native",
+   "addon": false,
+   "note": "Columns judged by a different panel carry footnotes saying they are not strictly comparable (◊, §§, ¶¶, ◊◊, ‖‖). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Its Code quality and combined score are therefore not strictly comparable with the other columns",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "E10",
+   "level": "native",
+   "addon": false,
+   "note": "Replaced runs are logged in footnotes and DECISIONS (e.g. the Muse Wonder Full rerun; Opus 5.5 fallback-off runs 'archived, not deleted' on 2026-09-24; the Ergo effort runs kept as unpublished evidence). Configurations never placed on the board (Devin SWE-2, Muse Spark 1.3) have no board-level note. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Extra-high depotcore first timed out while another job shared the machine; it was rerun alone and the rerun, judged in v3.26.4, replaces it.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "E11",
+   "level": "native",
+   "addon": false,
+   "note": "Older rows stay: GPT-5.5 (judged 2026-09-15), GPT-5.6 Luna, Terra and Sol, GPT-6 Astra and Fable 5.1 remain on the board beside GPT-6.2 and Fable 5.2. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "GPT-5.5,OpenAI,Codex,extra-high,True,23,78.4562",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "E12",
+   "level": "native",
+   "addon": false,
+   "note": "Stated on the support page (and the commissioning page: public suites stay free). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today).",
+   "url": "https://vulcanbench.com/support.html",
+   "quote": "VulcanBench is free and stays free.",
+   "rendered": false,
+   "gated": false
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://vulcanbench.com/ (all paths)",
+   "reason": "Cloud proxy returns 403; site pages and data files were read from raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main, the files the site serves (inventory verified byte identity on 2026-12-04). Evidence urls name the vulcanbench.com page; saved page files record the raw source on line 4. No item was left unverified because of this."
+  },
+  {
+   "url": "https://github.com/morganlinton/VulcanBench (HTML) and GitHub API",
+   "reason": "403 through the proxy; repository files read through raw.githubusercontent.com and the tree from a file listing of the main branch already in the session scratchpad. Git history was not read."
+  }
+ ],
+ "security_notes": [
+  {
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/DECISIONS.md",
+   "note": "Header addresses agents: 'Agents working on the harness or on sweeps should read the entries that touch their area before changing run conditions.' Aimed at the maintainer's agents; read as data, not acted on."
+  },
+  {
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/CONTRIBUTING.md",
+   "note": "Release section gives instructions to agents ('agents open a release PR only when asked'; release post for 'an agent, in the chat reply'). Not acted on."
+  }
+ ]
+}

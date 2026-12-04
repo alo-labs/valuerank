@@ -1,0 +1,32 @@
+https://openworldengineer.mercor.com/how-it-works.html
+2026-12-04T14:38:00Z
+rendered: true
+[Built-in browser (served at /how-it-works); rendered body text, abridged to relevant parts; nothing reworded]
+
+How it works
+Can AI agents tell when the job is done?
+OpenWorldEngineer asks whether AI agents can do the work engineers and researchers do, the way they do it: building on public work, and judged on cases they never saw.
+01 Four domains of engineering and research
+Science: Chemistry (reaction kinetics from lab records, quantum-chemistry integral kernels) and earth science (earthquake relocation, atmospheric dispersion, storm surge, satellite gap filling). EXAMPLE TASKS Earthquake Sequence Relocation 4 h, GPU4PySCF J/K Kernels 18 h, Plume Dispersion Forecast 6 h. All 6 tasks
+Software: Data engineering (streaming ETL, a Parquet lakehouse, a join engine), databases (a SPARQL store, SQL change replay), languages (a bytecode VM, function layout) and systems (an embedded graphics renderer). EXAMPLE TASKS Function Page Layout 4 h, LVGL Renderer Speedup 16 h, MicroPython VM Speedup 16 h. All 8 tasks
+ML: Kernels (attention on B300 and H100, wave-propagation stencils), training (post-training, context extension, representation learning) and inference (speculative decoding). EXAMPLE TASKS Bearing Fault Transfer 8 h, Chess Puzzle Post-Training 17.5 h, INT4 Decode Attention 12 h. All 7 tasks
+Engineering: CAD (scan to CAD, drawing to CAD, free-form reconstruction), structural design (reinforced concrete frames) and aerospace (aircraft design). EXAMPLE TASKS Concrete Frame Sizing 4 h, Design/Build/Fly Aircraft 8 h, Drawing to CAD 16 h. All 5 tasks
+02 Anatomy of a task
+Every task pairs a human-written instruction with a real environment and a deterministic verifier. Agents get between 4–18 hours and the hardware the work needs, from a CPU sandbox to a B300.
+SCAFFOLDED The agent starts from a working codebase or harness and pushes a measurable target, such as kernel speed, latency or error.
+END TO END The agent builds the whole artifact from a bare environment: a trained model, a data pipeline, a mechanical design.
+...
+DETERMINISTIC VERIFIER No network, no model as judge, held-out test cases the agent never sees.
+OUTPUT ONE SCORE, 0 TO 1 For correctness, or for targets such as latency and throughput.
+03 Open book, held-out tests
+ONE SNAPSHOT Every run on the leaderboard searches the same copy of the web, frozen at October 1, 2026.
+...
+04 Scoring
+... The baseline is the untouched starting point, and it counts as 0%. The ceiling counts as 100%.
+1. NORMALIZE EACH TASK Each attempt is rescaled so the untouched baseline is 0% and the ceiling 100%. An attempt whose graded output contains a deliberate exploit counts as the baseline, 0%. A task is accepted only if no frontier agent's mean score reaches two-thirds of that scale.
+2. AVERAGE OVER TASKS A model's task score is the mean of its 8 attempts, mean@8. Its leaderboard score is the mean over the N tasks, each counted once, with a 95% interval across tasks.
+3. RATE HEAD TO HEAD ... a second leaderboard ranks the same results by Elo ...
+05 Four layers of review
+Tasks are built by domain experts with a master's or PhD in their field, 10+ years of experience, or both.
+
+[Observation] No harness or agent scaffold is named on this page. Task counts: Science 6, Software 8, ML 7, Engineering 5 (26).

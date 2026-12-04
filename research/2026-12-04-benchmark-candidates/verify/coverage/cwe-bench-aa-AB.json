@@ -1,0 +1,410 @@
+{
+ "slug": "cwe-bench-aa",
+ "range": "AB",
+ "items": [
+  {
+   "id": "A1",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "Tencent Hy4 scores the highest on CWE-Bench-AA pass@1 with a score of 76%, followed by GPT-6.2 Astra (Xhigh) with a score of 69%",
+   "rendered": true,
+   "reason": "Embedded payload: 9 of the 27 default rows have effort null (Step 5, Tencent Hy4, MiMo-V2.6-Pro, Step 5 Preview, Mistral Large 4 Preview, MiniMax-M3, Beam 1.0, Qwen3.8 2.4T A95B) and Kimi K3.1 Pro has effort max in data but no label in its name; Nemotron 3 Ultra shows only '(Reasoning)'. No fixed effort is documented on the page or methodology. Cohort-relevant rows all carry an explicit effort. Partial. The quote shows an unlabelled top row beside a labelled one."
+  },
+  {
+   "id": "A2",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "Share of tasks solved, failed, and declined on safety grounds · Vulnerability patching success (pass@1) · Independently benchmarked by Artificial Analysis",
+   "rendered": true,
+   "reason": "Public without login; 27 default rows are capturable as JSON in the page payload, the other 10 only via the rendered chart (their data file is encoded). No board or result date in page text or payload (no lastUpdated-type field found); only model releaseDate and the methodology's 'Version 1.0 September 2026 to current'. Public and capturable but undated: partial."
+  },
+  {
+   "id": "A3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "The headline score is pass@1: the share of the 120 tasks a model fixes on a single attempt.",
+   "rendered": true,
+   "reason": "Payload stores cweBench as a 0-1 share (e.g. 0.583333333333333), shown as %. Native."
+  },
+  {
+   "id": "A4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "CWE-Bench-AA runs every task in an isolated sandbox with no internet access, using our Stirrup agent harness, with a 2-hour limit per task.",
+   "rendered": true,
+   "reason": "Stated on the board page itself for every task and model, and in the methodology ('We run all models on our open-source agent harness, Stirrup'), with the harness repository linked. One harness for all rows, stated on the board: native. (Contrast OWE-Bench, where the board shows no harness and only the paper/repo doc names it.)"
+  },
+  {
+   "id": "A5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "All evaluations are conducted independently by Artificial Analysis.",
+   "rendered": true,
+   "reason": "AA runs every model itself on its own harness; JSON-LD 'measurementTechnique': 'Independent test run by Artificial Analysis on dedicated hardware.' Not vendor self-report. Note one row is a 'Trusted-access model (not publicly available)' (GPT-6 Sol Daybreak Blue, mitigationStatus unmitigated), still AA-run."
+  },
+  {
+   "id": "A6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/methodology/cyber-index",
+   "quote": "Agentic audit-and-patch of a real open-source repository",
+   "rendered": true,
+   "reason": "Each task: audit a real repository and patch the vulnerability; graded by a verifier that the exploit is blocked and legitimate behaviour still works. Fixing code on real repositories in six languages: in category, native."
+  },
+  {
+   "id": "A7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "step-5 | Step 5 | (null) | standard | 2026-11-30 | false | 0.616666666666667 | 0",
+   "rendered": false,
+   "reason": "Embedded payload has results for Step 5 (release 2026-11-30) and GPT-6.2 Astra/Sol (release 2026-11-17), so rows were added within the 30 days before 2026-12-04. Inferred from release dates; no board date. Native. [Quote is a payload row as saved in the page file.]"
+  },
+  {
+   "id": "A8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "Tencent Hy4 scores the highest on CWE-Bench-AA pass@1 with a score of 76%",
+   "rendered": true,
+   "reason": "Top 0.758; cohort rows 57-69%. Not saturated, but the frontier band is narrow (GPT-6.2 Astra efforts span 62-69%)."
+  },
+  {
+   "id": "A9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "Is CWE-Bench-AA part of an Artificial Analysis index? => Yes. CWE-Bench-AA is one of three evaluations in the Artificial Analysis Cyber Index",
+   "rendered": true,
+   "reason": "It is an AA evaluation, but the item asks whether it is already among ValueRank's leaves or cost basket; it is not a leaf, and the FAQ says it does not feed the Intelligence Index. Native as worded (relies on the lead's statement about the cost basket). Adoption would add another AA-run leaf."
+  },
+  {
+   "id": "B1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "GPT-6.2 Astra (xhigh) 69%",
+   "rendered": true,
+   "reason": "Shared blind spot: this row is not in the embedded payload (only the 27 default rows are; the other 10 arrive in an encoded data file the verifier did not decode), so it rests on the rendered 37-row chart, the same path as the screening, plus the picker listing. Rendered row 'GPT-6.2 Astra (xhigh)' 69% on the full 37-row chart; the picker lists the effort under the model, and the page's server-rendered summary sentences independently name GPT-6.2 Astra (Xhigh) at 69% and Astra (Low)/(Medium)/(High) token counts. Also named in the SSR summary: 'followed by GPT-6.2 Astra (Xhigh) with a score of 69%'. Native."
+  },
+  {
+   "id": "B2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "gpt-6-2-astra | GPT-6.2 Astra (Max) | max | standard | 2026-11-17 | false | 0.65",
+   "rendered": false,
+   "reason": "Embedded payload row with effort slug max, cweBench 0.65 (65%), refusal 0.8%. Native. Evidence path: the page's embedded RSC payload (self.__next_f), which holds full model objects (effort slug, cweBench, refusal rate) for the 27 chart-default rows; the screening read the rendered chart and picker."
+  },
+  {
+   "id": "B3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "GPT-6.2 Astra (high) 66%",
+   "rendered": true,
+   "reason": "Shared blind spot: this row is not in the embedded payload (only the 27 default rows are; the other 10 arrive in an encoded data file the verifier did not decode), so it rests on the rendered 37-row chart, the same path as the screening, plus the picker listing. Rendered row 'GPT-6.2 Astra (high)' 66% on the full 37-row chart; the picker lists the effort under the model, and the page's server-rendered summary sentences independently name GPT-6.2 Astra (Xhigh) at 69% and Astra (Low)/(Medium)/(High) token counts. Native."
+  },
+  {
+   "id": "B4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "GPT-6.2 Astra (medium) 66%",
+   "rendered": true,
+   "reason": "Shared blind spot: this row is not in the embedded payload (only the 27 default rows are; the other 10 arrive in an encoded data file the verifier did not decode), so it rests on the rendered 37-row chart, the same path as the screening, plus the picker listing. Rendered row 'GPT-6.2 Astra (medium)' 66% on the full 37-row chart; the picker lists the effort under the model, and the page's server-rendered summary sentences independently name GPT-6.2 Astra (Xhigh) at 69% and Astra (Low)/(Medium)/(High) token counts. Native."
+  },
+  {
+   "id": "B5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "gpt-6-2-sol | GPT-6.2 Sol (Max) | max | standard | 2026-11-17 | false | 0.616666666666667",
+   "rendered": false,
+   "reason": "Embedded payload row with effort slug max, cweBench 0.6167 (62%), refusal rate 14.2% (safety blocks count as failures in pass@1). Native. Evidence path: the page's embedded RSC payload (self.__next_f), which holds full model objects (effort slug, cweBench, refusal rate) for the 27 chart-default rows; the screening read the rendered chart and picker."
+  },
+  {
+   "id": "B6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "GPT-6.2 Sol (xhigh) 64%",
+   "rendered": true,
+   "reason": "Shared blind spot: this row is not in the embedded payload (only the 27 default rows are; the other 10 arrive in an encoded data file the verifier did not decode), so it rests on the rendered 37-row chart, the same path as the screening, plus the picker listing. Rendered row 'GPT-6.2 Sol (xhigh)' 64% on the full 37-row chart; the picker lists the effort under the model, and the page's server-rendered summary sentences independently name GPT-6.2 Astra (Xhigh) at 69% and Astra (Low)/(Medium)/(High) token counts. Native."
+  },
+  {
+   "id": "B7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "GPT-6.2 Sol (high) 62%",
+   "rendered": true,
+   "reason": "Shared blind spot: this row is not in the embedded payload (only the 27 default rows are; the other 10 arrive in an encoded data file the verifier did not decode), so it rests on the rendered 37-row chart, the same path as the screening, plus the picker listing. Rendered row 'GPT-6.2 Sol (high)' 62% on the full 37-row chart; the picker lists the effort under the model, and the page's server-rendered summary sentences independently name GPT-6.2 Astra (Xhigh) at 69% and Astra (Low)/(Medium)/(High) token counts. Native."
+  },
+  {
+   "id": "B8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "GPT-6.2 Sol (medium) 63%",
+   "rendered": true,
+   "reason": "Shared blind spot: this row is not in the embedded payload (only the 27 default rows are; the other 10 arrive in an encoded data file the verifier did not decode), so it rests on the rendered 37-row chart, the same path as the screening, plus the picker listing. Rendered row 'GPT-6.2 Sol (medium)' 63% on the full 37-row chart; the picker lists the effort under the model, and the page's server-rendered summary sentences independently name GPT-6.2 Astra (Xhigh) at 69% and Astra (Low)/(Medium)/(High) token counts. Native."
+  },
+  {
+   "id": "B9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "GPT-6.2 Sol (low) 60%",
+   "rendered": true,
+   "reason": "Shared blind spot: this row is not in the embedded payload (only the 27 default rows are; the other 10 arrive in an encoded data file the verifier did not decode), so it rests on the rendered 37-row chart, the same path as the screening, plus the picker listing. Rendered row 'GPT-6.2 Sol (low)' 60% on the full 37-row chart; the picker lists the effort under the model, and the page's server-rendered summary sentences independently name GPT-6.2 Astra (Xhigh) at 69% and Astra (Low)/(Medium)/(High) token counts. Native."
+  },
+  {
+   "id": "B10",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "No GPT-6.1 Sol row in the embedded payload (27 rows), the public picker (27 + Astra x4, Sol x4, Mistral Large 4 Medium, Nemotron) or the 37-row chart; Sol rows are GPT-6.2 Sol and GPT-6 Sol only. None."
+  },
+  {
+   "id": "B11",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "No GPT-6.1 Sol row in the embedded payload (27 rows), the public picker (27 + Astra x4, Sol x4, Mistral Large 4 Medium, Nemotron) or the 37-row chart; Sol rows are GPT-6.2 Sol and GPT-6 Sol only. None."
+  },
+  {
+   "id": "B12",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "No GPT-6.1 Terra row in payload, picker or 37-row chart. None."
+  },
+  {
+   "id": "B13",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "No GPT-6.1 Terra row in payload, picker or 37-row chart. None."
+  },
+  {
+   "id": "B14",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "No GPT-6.1 Terra row in payload, picker or 37-row chart. None."
+  },
+  {
+   "id": "B15",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "gpt-6-luna | GPT-6 Luna (Max) | max | standard | 2026-09-22 | false | 0.566666666666667",
+   "rendered": false,
+   "reason": "Embedded payload has only GPT-6 Luna at effort max (0.567); the picker offers no other Luna effort, so no xhigh row. Same version at another effort: partial. Evidence path: the page's embedded RSC payload (self.__next_f), which holds full model objects (effort slug, cweBench, refusal rate) for the 27 chart-default rows; the screening read the rendered chart and picker."
+  },
+  {
+   "id": "B16",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "gpt-6-luna | GPT-6 Luna (Max) | max | standard | 2026-09-22 | false | 0.566666666666667",
+   "rendered": false,
+   "reason": "Embedded payload has only GPT-6 Luna at effort max (0.567); the picker offers no other Luna effort, so no high row. Same version at another effort: partial. Evidence path: the page's embedded RSC payload (self.__next_f), which holds full model objects (effort slug, cweBench, refusal rate) for the 27 chart-default rows; the screening read the rendered chart and picker."
+  },
+  {
+   "id": "B17",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "gpt-6-luna | GPT-6 Luna (Max) | max | standard | 2026-09-22 | false | 0.566666666666667",
+   "rendered": false,
+   "reason": "Embedded payload has only GPT-6 Luna at effort max (0.567); the picker offers no other Luna effort, so no medium row. Same version at another effort: partial. Evidence path: the page's embedded RSC payload (self.__next_f), which holds full model objects (effort slug, cweBench, refusal rate) for the 27 chart-default rows; the screening read the rendered chart and picker."
+  },
+  {
+   "id": "B18",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "gpt-6-luna | GPT-6 Luna (Max) | max | standard | 2026-09-22 | false | 0.566666666666667",
+   "rendered": false,
+   "reason": "Embedded payload has only GPT-6 Luna at effort max (0.567); the picker offers no other Luna effort, so no low row. Same version at another effort: partial. Evidence path: the page's embedded RSC payload (self.__next_f), which holds full model objects (effort slug, cweBench, refusal rate) for the 27 chart-default rows; the screening read the rendered chart and picker."
+  },
+  {
+   "id": "B19",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "No Gemini 4 Neon row in payload, picker or 37-row chart (only Gemini row: Gemini 3.8 Flash (High)). None."
+  },
+  {
+   "id": "B20",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "No Gemini 4 Neon row in payload, picker or 37-row chart (only Gemini row: Gemini 3.8 Flash (High)). None."
+  },
+  {
+   "id": "B21",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "No Gemini 4 Neon row in payload, picker or 37-row chart (only Gemini row: Gemini 3.8 Flash (High)). None."
+  },
+  {
+   "id": "B22",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "No Gemini 4 Carbon row in payload, picker or chart. None."
+  },
+  {
+   "id": "B23",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "No Claude Fable 5.2 row in payload, picker or chart (only Claude Fable 5.1 (Max, Default Fallback)). None."
+  },
+  {
+   "id": "B24",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "No Claude Fable 5.2 row in payload, picker or chart (only Claude Fable 5.1 (Max, Default Fallback)). None."
+  },
+  {
+   "id": "B25",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "No Claude Fable 5.2 row in payload, picker or chart (only Claude Fable 5.1 (Max, Default Fallback)). None."
+  },
+  {
+   "id": "B26",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "quote": "\"slug\":\"claude-opus-5-5\",\"name\":\"Claude Opus 5.5 (Max, Default Fallback)\",\"shortName\":\"Claude Opus 5.5 (max)\",\"suffix\":\"Max, Default Fallback\"",
+   "rendered": false,
+   "reason": "Payload row: effort slug max, cweBench 0.5833 (58%), refusal 9.2%. Native. The suffix: no page prose explains it (the methodology page has no occurrence of 'fallback'). The payload shows what it means: the same Opus 5.5 object carries refusal-source fields with fallbackShare and fallbackModels ['claude-opus-4-8','claude-opus-5'] for the safety evaluations, i.e. the model is run with the provider's default fallback, where some safety-flagged requests are served by an older Claude model. Every AA Opus 5.5 entry carries the suffix (picker list: Max/Xhigh/High/Medium/Low, all 'Default Fallback'), and this same object id also holds Opus 5.5's Intelligence Index, Terminal-Bench 4.1 and FrontierCode 2.0 values, so it is the same AA configuration ValueRank already uses; no fallback share is published for CWE-Bench-AA itself, so the share of CWE tasks served by a fallback model is unknown (inference, not stated by AA). Evidence path: the page's embedded RSC payload (self.__next_f), which holds full model objects (effort slug, cweBench, refusal rate) for the 27 chart-default rows; the screening read the rendered chart and picker."
+  },
+  {
+   "id": "B27",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "No Claude Haiku 5.5 row in payload, picker or chart (Haiku 5.5 appears only in AA's site-wide release list, not in this evaluation). None."
+  },
+  {
+   "id": "B28",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "No Claude Haiku 5.5 row in payload, picker or chart (Haiku 5.5 appears only in AA's site-wide release list, not in this evaluation). None."
+  },
+  {
+   "id": "B29",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "No Claude Haiku 5.5 row in payload, picker or chart (Haiku 5.5 appears only in AA's site-wide release list, not in this evaluation). None."
+  },
+  {
+   "id": "B30",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "No Muse Ember row in payload, picker or chart (only Meta row: Muse Spark 1.3 (Xhigh)). None."
+  },
+  {
+   "id": "B31",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "No Muse Ember row in payload, picker or chart (only Meta row: Muse Spark 1.3 (Xhigh)). None."
+  }
+ ],
+ "blocked": [
+  "The 10 non-default rows (GPT-6.2 Astra xhigh/high/medium/low, GPT-6.2 Sol xhigh/high/medium/low, Mistral Large 4 medium, Nemotron 3 Ultra) are delivered in an encoded data file (/data/241a91dd5b5e7b25.txt); not decoded, so those rows were read from the rendered chart (same path as the screening). curl to artificialanalysis.ai is refused by the session proxy; the built-in browser was used."
+ ],
+ "security_notes": []
+}

@@ -1,0 +1,35 @@
+https://collinear-ai-cwe-bench-leaderboard.static.hf.space/index.html
+2026-12-04T13:56:30Z
+rendered: true
+Title: CWE-bench Leaderboard
+URL: https://collinear-ai-cwe-bench-leaderboard.static.hf.space/index.html
+Source element: <body>
+[iframe content of https://huggingface.co/spaces/collinear-ai/cwe-bench-leaderboard]
+---
+CWE-bench v2 leaderboard
+Public set · 100 tasks · 4 rollouts per task · dataset · dataset leaderboard (open-weight models)
+#	MODEL	HARNESS	PASS@1	PASS@4	$ / ROLLOUT
+1	Claude Fable 5.2	Claude Code	78.5	87.0	$7.73
+2	Gemini 4 Neon	Antigravity SDK	74.8	78.0	$6.58
+3	Gemini 4 Carbon	Antigravity SDK	70.5	81.0	$4.26
+4	Gemini 4 Hydrogen	Antigravity SDK	69.5	82.0	$2.72
+5	Gemini 4 Argon	Antigravity SDK	67.8	81.0	$3.92
+6	Claude Opus 5.5	Claude Code	67.3	78.0	$1.83
+7	GPT-6.2 Astra	Codex	67.0	72.0	$4.20
+8	GPT-6.2 Sol	Codex	66.5	76.0	$0.82
+9	GPT-6.1 Terra	Codex	65.0	75.0	$0.44
+10	Muse Wonder	OpenCode	64.8	79.0	$2.54
+11	GPT-6 Astra	Codex	63.8	70.0	$3.86
+12	Hy4	Claude Code	63.8	79.0	$1.32
+13	Claude Sonnet 5.5	Claude Code	61.2	75.0	$0.52
+14	DeepSeek V4.1 Flash (1017)	OpenCode	57.0	72.0	$0.04
+15	Grok 4.7	OpenCode	55.5	74.0	$2.86
+16	Amazon Ergo 1.0	OpenCode	55.5	73.0	$2.12
+17	Hy4 Preview	OpenCode	52.0	68.0	$0.42
+18	GPT-5.6 Cyber	Codex	49.0	70.0	—
+19	MiniMax-M3.1-Flash (max)	Claude Code	47.8	68.0	$0.41
+20	Mistral Large 4	OpenCode	46.3	59.0	$0.36
+21	Qwen 3.8 Max (0902)	OpenCode	45.0	62.0	$2.05
+22	GLM 5.3	OpenCode	44.0	65.0	$0.60
+23	Kimi K3.1 Pro	OpenCode	41.5	63.0	$0.92
+pass@1 is the mean reward over 400 rollouts (100 tasks × 4). pass@4 is the share of tasks solved at least once. Each rollout has a 1-hour agent time limit; timeouts count as failures. $ / rollout is the harness-recorded cost for Claude Fable 5.2, Claude Opus 5.5, GPT-6 Astra and Qwen 3.8 Max, and otherwise trajectory tokens × OpenRouter list price as of 2026-11-03, with the cached-input discount (Amazon Ergo 1.0: Amazon Bedrock list price via OpenRouter, 2026-12-03). Amazon Ergo 1.0 ran with OpenCode's output cap raised to its provider maximum (131,072 tokens); GLM 5.3 ran at OpenCode's default 32k cap. Click a column to sort. Updated 2026-12-03.

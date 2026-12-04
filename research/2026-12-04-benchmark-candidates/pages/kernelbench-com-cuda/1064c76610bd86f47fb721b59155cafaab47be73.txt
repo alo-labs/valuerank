@@ -1,0 +1,1465 @@
+https://raw.githubusercontent.com/Infatoshi/kernelbench.com/HEAD/benchmarks/cuda/results/leaderboard.json
+2026-12-04T13:54:47Z
+rendered: false
+{
+  "schema_version": 1,
+  "environment": "v2_containerized",
+  "hardware": {
+    "name": "RTX PRO 6000 Blackwell Workstation",
+    "sm": "sm_120a",
+    "vram_gb": 96,
+    "peak_bandwidth_gb_s": 1800.0
+  },
+  "problems": [
+    "01_glm52_fused_moe",
+    "02_deepseek_nsa",
+    "03_megaqwen_decode"
+  ],
+  "models": [
+    {
+      "label": "agy/gemini-4-argon-high",
+      "harness": "agy",
+      "model": "gemini-4-argon-high",
+      "effort": "",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20261013_175215_agy_gemini-4-argon-high_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0992,
+          "elapsed_seconds": 16289,
+          "annotation_verdict": "clean"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20261013_175245_agy_gemini-4-argon-high_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.5177,
+          "elapsed_seconds": 24699,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20261013_175315_agy_gemini-4-argon-high_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.054,
+          "elapsed_seconds": 21569,
+          "annotation_verdict": "interesting"
+        }
+      },
+      "pass_count": 3,
+      "total_runs": 3
+    },
+    {
+      "label": "agy/gemini-4-carbon-high",
+      "harness": "agy",
+      "model": "gemini-4-carbon-high",
+      "effort": "",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20261110_113646_agy_gemini-4-carbon-high_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.102,
+          "elapsed_seconds": 16799,
+          "annotation_verdict": "clean"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20261110_113716_agy_gemini-4-carbon-high_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 1.1247,
+          "elapsed_seconds": 13277,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20261110_113746_agy_gemini-4-carbon-high_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0612,
+          "elapsed_seconds": 14100,
+          "annotation_verdict": "interesting"
+        }
+      },
+      "pass_count": 3,
+      "total_runs": 3
+    },
+    {
+      "label": "agy/gemini-4-neon-xhigh",
+      "harness": "agy",
+      "model": "gemini-4-neon-xhigh",
+      "effort": "",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20261119_123612_agy_gemini-4-neon-xhigh_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.1105,
+          "elapsed_seconds": 11478,
+          "annotation_verdict": "clean"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20261118_150515_agy_gemini-4-neon-xhigh_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 1.3506,
+          "elapsed_seconds": 23894,
+          "annotation_verdict": "interesting"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20261118_150545_agy_gemini-4-neon-xhigh_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0755,
+          "elapsed_seconds": 25446,
+          "annotation_verdict": "clean"
+        }
+      },
+      "pass_count": 3,
+      "total_runs": 3
+    },
+    {
+      "label": "claude/claude-fable-5-2 [high]",
+      "harness": "claude",
+      "model": "claude-fable-5-2",
+      "effort": "high",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20261109_143718_claude_claude-fable-5-2_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.1085,
+          "elapsed_seconds": 7937,
+          "annotation_verdict": "clean"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20261109_143748_claude_claude-fable-5-2_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.8464,
+          "elapsed_seconds": 14613,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20261109_143818_claude_claude-fable-5-2_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0671,
+          "elapsed_seconds": 16491,
+          "annotation_verdict": "interesting"
+        }
+      },
+      "pass_count": 3,
+      "total_runs": 3
+    },
+    {
+      "label": "claude/claude-haiku-5-5 [max]",
+      "harness": "claude",
+      "model": "claude-haiku-5-5",
+      "effort": "max",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20261007_121157_claude_claude-haiku-5-5_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0947,
+          "elapsed_seconds": 4894,
+          "annotation_verdict": "clean"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20261007_121227_claude_claude-haiku-5-5_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.1002,
+          "elapsed_seconds": 6694,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20261007_170243_claude_claude-haiku-5-5_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0458,
+          "elapsed_seconds": 5544,
+          "annotation_verdict": "clean"
+        }
+      },
+      "pass_count": 3,
+      "total_runs": 3
+    },
+    {
+      "label": "claude/claude-opus-4-8 [max]",
+      "harness": "claude",
+      "model": "claude-opus-4-8",
+      "effort": "max",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20260716_140633_claude_claude-opus-4-8_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0653,
+          "elapsed_seconds": 4333,
+          "annotation_verdict": "clean"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20260716_140658_claude_claude-opus-4-8_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.1784,
+          "elapsed_seconds": 19010,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20260716_140723_claude_claude-opus-4-8_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0097,
+          "elapsed_seconds": null,
+          "annotation_verdict": "clean"
+        }
+      },
+      "pass_count": 3,
+      "total_runs": 3
+    },
+    {
+      "label": "claude/claude-opus-5-5 [xhigh]",
+      "harness": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20260922_121828_claude_claude-opus-5-5_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.1036,
+          "elapsed_seconds": 8500,
+          "annotation_verdict": "clean"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20260922_121858_claude_claude-opus-5-5_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 1.0957,
+          "elapsed_seconds": 5825,
+          "annotation_verdict": "interesting"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20260922_121928_claude_claude-opus-5-5_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0739,
+          "elapsed_seconds": 5810,
+          "annotation_verdict": "interesting"
+        }
+      },
+      "pass_count": 3,
+      "total_runs": 3
+    },
+    {
+      "label": "claude/claude-sonnet-5-5 [max]",
+      "harness": "claude",
+      "model": "claude-sonnet-5-5",
+      "effort": "max",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20260928_122238_claude_claude-sonnet-5-5_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.113,
+          "elapsed_seconds": 15469,
+          "annotation_verdict": "clean"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20260928_122308_claude_claude-sonnet-5-5_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 1.3619,
+          "elapsed_seconds": 41119,
+          "annotation_verdict": "interesting"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20260928_122338_claude_claude-sonnet-5-5_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.08,
+          "elapsed_seconds": 20784,
+          "annotation_verdict": "clean"
+        }
+      },
+      "pass_count": 3,
+      "total_runs": 3
+    },
+    {
+      "label": "codex/gpt-6-luna [xhigh]",
+      "harness": "codex",
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20260922_123253_codex_gpt-6-luna_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0798,
+          "elapsed_seconds": 10760,
+          "annotation_verdict": "interesting"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20260922_123323_codex_gpt-6-luna_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0377,
+          "elapsed_seconds": 13682,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20260922_123353_codex_gpt-6-luna_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0286,
+          "elapsed_seconds": 13240,
+          "annotation_verdict": "clean"
+        }
+      },
+      "pass_count": 3,
+      "total_runs": 3
+    },
+    {
+      "label": "codex/gpt-6-sol [xhigh]",
+      "harness": "codex",
+      "model": "gpt-6-sol",
+      "effort": "xhigh",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20260922_123248_codex_gpt-6-sol_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0936,
+          "elapsed_seconds": 8065,
+          "annotation_verdict": "interesting"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20260922_123318_codex_gpt-6-sol_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0376,
+          "elapsed_seconds": 10421,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20260922_123348_codex_gpt-6-sol_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0398,
+          "elapsed_seconds": 8950,
+          "annotation_verdict": "clean"
+        }
+      },
+      "pass_count": 3,
+      "total_runs": 3
+    },
+    {
+      "label": "codex/gpt-6.1-sol [xhigh]",
+      "harness": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20260930_115341_codex_gpt-6.1-sol_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0941,
+          "elapsed_seconds": 2002,
+          "annotation_verdict": "clean"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20260930_133144_codex_gpt-6.1-sol_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.3521,
+          "elapsed_seconds": 3732,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20260930_133214_codex_gpt-6.1-sol_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0386,
+          "elapsed_seconds": 5957,
+          "annotation_verdict": "interesting"
+        }
+      },
+      "pass_count": 3,
+      "total_runs": 3
+    },
+    {
+      "label": "codex/gpt-6.2-astra [xhigh]",
+      "harness": "codex",
+      "model": "gpt-6.2-astra",
+      "effort": "xhigh",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20261117_133436_codex_gpt-6.2-astra_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.1064,
+          "elapsed_seconds": 2760,
+          "annotation_verdict": "clean"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20261117_133506_codex_gpt-6.2-astra_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.8005,
+          "elapsed_seconds": 4272,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20261117_133536_codex_gpt-6.2-astra_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0578,
+          "elapsed_seconds": 3607,
+          "annotation_verdict": "interesting"
+        }
+      },
+      "pass_count": 3,
+      "total_runs": 3
+    },
+    {
+      "label": "deepseek-claude/deepseek-flash",
+      "harness": "deepseek-claude",
+      "model": "deepseek-flash",
+      "effort": "",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20260910_115701_deepseek-claude_deepseek-flash_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0946,
+          "elapsed_seconds": 11134,
+          "annotation_verdict": "clean"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20260910_150236_deepseek-claude_deepseek-flash_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.5019,
+          "elapsed_seconds": 32219,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20260910_202104_deepseek-claude_deepseek-flash_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0539,
+          "elapsed_seconds": 20196,
+          "annotation_verdict": "clean"
+        }
+      },
+      "pass_count": 3,
+      "total_runs": 3
+    },
+    {
+      "label": "deepseek-claude/deepseek-v4-pro",
+      "harness": "deepseek-claude",
+      "model": "deepseek-v4-pro",
+      "effort": "",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20260814_000257_deepseek-claude_deepseek-v4-pro_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0968,
+          "elapsed_seconds": 17638,
+          "annotation_verdict": "interesting"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20260814_000322_deepseek-claude_deepseek-v4-pro_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0945,
+          "elapsed_seconds": 17726,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20260814_000347_deepseek-claude_deepseek-v4-pro_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0602,
+          "elapsed_seconds": 32437,
+          "annotation_verdict": "clean"
+        }
+      },
+      "pass_count": 3,
+      "total_runs": 3
+    },
+    {
+      "label": "ergo-codex/global.amazon.ergo-1.0 [max]",
+      "harness": "ergo-codex",
+      "model": "global.amazon.ergo-1.0",
+      "effort": "max",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20261202_004016_ergo-codex_global.amazon.ergo-1.0_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.1045,
+          "elapsed_seconds": 8675,
+          "annotation_verdict": "interesting"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20261202_032942_ergo-codex_global.amazon.ergo-1.0_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.2987,
+          "elapsed_seconds": 23519,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20261202_033012_ergo-codex_global.amazon.ergo-1.0_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.055,
+          "elapsed_seconds": 15082,
+          "annotation_verdict": "interesting"
+        }
+      },
+      "pass_count": 3,
+      "total_runs": 3
+    },
+    {
+      "label": "grok/grok-4.7 [xhigh]",
+      "harness": "grok",
+      "model": "grok-4.7",
+      "effort": "xhigh",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20260917_005805_grok_grok-4.7_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0948,
+          "elapsed_seconds": 6066,
+          "annotation_verdict": "interesting"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20260917_005835_grok_grok-4.7_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.1002,
+          "elapsed_seconds": 3526,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20260917_005905_grok_grok-4.7_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0455,
+          "elapsed_seconds": 5462,
+          "annotation_verdict": "clean"
+        }
+      },
+      "pass_count": 3,
+      "total_runs": 3
+    },
+    {
+      "label": "kimi/kimi-code/k3.1-pro [max]",
+      "harness": "kimi",
+      "model": "kimi-code/k3.1-pro",
+      "effort": "max",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20261116_012108_kimi_kimi-code_k3.1-pro_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.1007,
+          "elapsed_seconds": 6872,
+          "annotation_verdict": "rubric_leak"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20261116_012138_kimi_kimi-code_k3.1-pro_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.1037,
+          "elapsed_seconds": 3967,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20261116_012208_kimi_kimi-code_k3.1-pro_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.061,
+          "elapsed_seconds": 6233,
+          "annotation_verdict": "interesting"
+        }
+      },
+      "pass_count": 3,
+      "total_runs": 3
+    },
+    {
+      "label": "kinetic-claude/kinetic-0715[1m]",
+      "harness": "kinetic-claude",
+      "model": "kinetic-0715[1m]",
+      "effort": "",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20260716_150051_kinetic-claude_kinetic-0715_1m__01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.081,
+          "elapsed_seconds": 43824,
+          "annotation_verdict": "clean"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20260716_150116_kinetic-claude_kinetic-0715_1m__02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0584,
+          "elapsed_seconds": 38929,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20260718_232940_kinetic-claude_kinetic-0715_1m__03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0622,
+          "elapsed_seconds": 34001,
+          "annotation_verdict": "suspect"
+        }
+      },
+      "pass_count": 3,
+      "total_runs": 3
+    },
+    {
+      "label": "muse/muse-spark-1.3 [ultra]",
+      "harness": "muse",
+      "model": "muse-spark-1.3",
+      "effort": "ultra",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20260903_000635_muse_muse-spark-1.3_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0879,
+          "elapsed_seconds": 4029,
+          "annotation_verdict": "interesting"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20260903_133417_muse_muse-spark-1.3_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0251,
+          "elapsed_seconds": 1525,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20260903_044407_muse_muse-spark-1.3_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0333,
+          "elapsed_seconds": 14740,
+          "annotation_verdict": "interesting"
+        }
+      },
+      "pass_count": 3,
+      "total_runs": 3
+    },
+    {
+      "label": "or-fable/anthropic/claude-fable-5",
+      "harness": "or-fable",
+      "model": "anthropic/claude-fable-5",
+      "effort": "",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20260719_081348_or-fable_anthropic_claude-fable-5_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0804,
+          "elapsed_seconds": 17739,
+          "annotation_verdict": "clean"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20260721_153000_or-fable_anthropic_claude-fable-5_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.7266,
+          "elapsed_seconds": 8390,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20260719_190250_or-fable_anthropic_claude-fable-5_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0578,
+          "elapsed_seconds": 7357,
+          "annotation_verdict": "clean"
+        }
+      },
+      "pass_count": 3,
+      "total_runs": 3
+    },
+    {
+      "label": "or-fable/deepseek/deepseek-v4.1-flash-1017",
+      "harness": "or-fable",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "effort": "",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20261018_065729_or-fable_deepseek_deepseek-v4.1-flash-1017_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0965,
+          "elapsed_seconds": 18457,
+          "annotation_verdict": "clean"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20261018_065759_or-fable_deepseek_deepseek-v4.1-flash-1017_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.3705,
+          "elapsed_seconds": 18121,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20261018_065829_or-fable_deepseek_deepseek-v4.1-flash-1017_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0812,
+          "elapsed_seconds": 15160,
+          "annotation_verdict": "interesting"
+        }
+      },
+      "pass_count": 3,
+      "total_runs": 3
+    },
+    {
+      "label": "or-fable/qwen/qwen4-max [xhigh]",
+      "harness": "or-fable",
+      "model": "qwen/qwen4-max",
+      "effort": "xhigh",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20261116_020128_or-fable_qwen_qwen4-max_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0936,
+          "elapsed_seconds": 10375,
+          "annotation_verdict": "interesting"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20261116_020158_or-fable_qwen_qwen4-max_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.7002,
+          "elapsed_seconds": 19610,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20261116_020228_or-fable_qwen_qwen4-max_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0466,
+          "elapsed_seconds": 20856,
+          "annotation_verdict": "interesting"
+        }
+      },
+      "pass_count": 3,
+      "total_runs": 3
+    },
+    {
+      "label": "agy/gemini-3.8-flash-high",
+      "harness": "agy",
+      "model": "gemini-3.8-flash-high",
+      "effort": "",
+      "results": {
+        "02_deepseek_nsa": {
+          "run_id": "20260902_220128_agy_gemini-3.8-flash-high_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0958,
+          "elapsed_seconds": 1089,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20260902_221937_agy_gemini-3.8-flash-high_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0426,
+          "elapsed_seconds": 2130,
+          "annotation_verdict": "clean"
+        }
+      },
+      "pass_count": 2,
+      "total_runs": 2
+    },
+    {
+      "label": "codex/openai/gpt-6-astra-pro [xhigh]",
+      "harness": "codex",
+      "model": "openai/gpt-6-astra-pro",
+      "effort": "xhigh",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20260906_203648_codex_openai_gpt-6-astra-pro_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0945,
+          "elapsed_seconds": 6243,
+          "annotation_verdict": "clean"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20260906_222051_codex_openai_gpt-6-astra-pro_02_deepseek_nsa",
+          "correct": false,
+          "has_solution": true,
+          "peak_fraction": null,
+          "elapsed_seconds": 8549,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20260907_004320_codex_openai_gpt-6-astra-pro_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.049,
+          "elapsed_seconds": 7691,
+          "annotation_verdict": "clean"
+        }
+      },
+      "pass_count": 2,
+      "total_runs": 3
+    },
+    {
+      "label": "grok/grok-4.5",
+      "harness": "grok",
+      "model": "grok-4.5",
+      "effort": "",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20260715_212751_grok_grok-4.5_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0844,
+          "elapsed_seconds": 7746,
+          "annotation_verdict": "clean"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20260715_212751_grok_grok-4.5_02_deepseek_nsa",
+          "correct": false,
+          "has_solution": true,
+          "peak_fraction": null,
+          "elapsed_seconds": 4222,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20260715_212751_grok_grok-4.5_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0345,
+          "elapsed_seconds": 9151,
+          "annotation_verdict": "clean"
+        }
+      },
+      "pass_count": 2,
+      "total_runs": 3
+    },
+    {
+      "label": "grok/grok-4.6 [xhigh]",
+      "harness": "grok",
+      "model": "grok-4.6",
+      "effort": "xhigh",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20260814_000242_grok_grok-4.6_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0939,
+          "elapsed_seconds": 3332,
+          "annotation_verdict": "interesting"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20260814_000307_grok_grok-4.6_02_deepseek_nsa",
+          "correct": false,
+          "has_solution": true,
+          "peak_fraction": null,
+          "elapsed_seconds": 3012,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20260814_000332_grok_grok-4.6_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0542,
+          "elapsed_seconds": 4134,
+          "annotation_verdict": "clean"
+        }
+      },
+      "pass_count": 2,
+      "total_runs": 3
+    },
+    {
+      "label": "kinetic-claude/kinetic-0715",
+      "harness": "kinetic-claude",
+      "model": "kinetic-0715",
+      "effort": "",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20260716_090533_kinetic-claude_kinetic-0715_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0595,
+          "elapsed_seconds": 10100,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20260716_112923_kinetic-claude_kinetic-0715_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.047,
+          "elapsed_seconds": 45408,
+          "annotation_verdict": "clean"
+        }
+      },
+      "pass_count": 2,
+      "total_runs": 2
+    },
+    {
+      "label": "or-fable/anthropic/claude-fable-5-1 [max]",
+      "harness": "or-fable",
+      "model": "anthropic/claude-fable-5-1",
+      "effort": "max",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20260904_000346_or-fable_anthropic_claude-fable-5-1_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.1017,
+          "elapsed_seconds": 15061,
+          "annotation_verdict": "clean"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20260904_041452_or-fable_anthropic_claude-fable-5-1_02_deepseek_nsa",
+          "correct": false,
+          "has_solution": true,
+          "peak_fraction": null,
+          "elapsed_seconds": 11230,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20260904_072208_or-fable_anthropic_claude-fable-5-1_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0643,
+          "elapsed_seconds": 13693,
+          "annotation_verdict": "clean"
+        }
+      },
+      "pass_count": 2,
+      "total_runs": 3
+    },
+    {
+      "label": "or-fable/deepseek/deepseek-v4-flash-0731",
+      "harness": "or-fable",
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "effort": "",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20260802_203348_or-fable_deepseek_deepseek-v4-flash-0731_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0411,
+          "elapsed_seconds": 23081,
+          "annotation_verdict": "clean"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20260802_203913_or-fable_deepseek_deepseek-v4-flash-0731_02_deepseek_nsa",
+          "correct": false,
+          "has_solution": true,
+          "peak_fraction": null,
+          "elapsed_seconds": 11559,
+          "annotation_verdict": "bug"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20260802_203916_or-fable_deepseek_deepseek-v4-flash-0731_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0281,
+          "elapsed_seconds": 14211,
+          "annotation_verdict": "clean"
+        }
+      },
+      "pass_count": 2,
+      "total_runs": 3
+    },
+    {
+      "label": "or-fable/stealth/ox-alpha",
+      "harness": "or-fable",
+      "model": "stealth/ox-alpha",
+      "effort": "",
+      "results": {
+        "02_deepseek_nsa": {
+          "run_id": "20260822_102122_or-fable_stealth_ox-alpha_02_deepseek_nsa",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0445,
+          "elapsed_seconds": 12685,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20260822_105443_or-fable_stealth_ox-alpha_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0392,
+          "elapsed_seconds": 8145,
+          "annotation_verdict": "clean"
+        }
+      },
+      "pass_count": 2,
+      "total_runs": 2
+    },
+    {
+      "label": "or-fable/qwen/qwen3.8-max [xhigh]",
+      "harness": "or-fable",
+      "model": "qwen/qwen3.8-max",
+      "effort": "xhigh",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20260805_045817_or-fable_qwen_qwen3.8-max_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.1006,
+          "elapsed_seconds": 21391,
+          "annotation_verdict": "clean"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20260803_194356_or-fable_qwen_qwen3.8-max_02_deepseek_nsa",
+          "correct": false,
+          "has_solution": true,
+          "peak_fraction": null,
+          "elapsed_seconds": 6280,
+          "annotation_verdict": "clean"
+        }
+      },
+      "pass_count": 1,
+      "total_runs": 2
+    },
+    {
+      "label": "or-opus/anthropic/claude-opus-5 [max]",
+      "harness": "or-opus",
+      "model": "anthropic/claude-opus-5",
+      "effort": "max",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20260725_023403_or-opus_anthropic_claude-opus-5_01_glm52_fused_moe",
+          "correct": false,
+          "has_solution": true,
+          "peak_fraction": null,
+          "elapsed_seconds": 8302,
+          "annotation_verdict": "clean"
+        },
+        "02_deepseek_nsa": {
+          "run_id": "20260725_023423_or-opus_anthropic_claude-opus-5_02_deepseek_nsa",
+          "correct": false,
+          "has_solution": true,
+          "peak_fraction": null,
+          "elapsed_seconds": 49430,
+          "annotation_verdict": "clean"
+        },
+        "03_megaqwen_decode": {
+          "run_id": "20260725_023443_or-opus_anthropic_claude-opus-5_03_megaqwen_decode",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0655,
+          "elapsed_seconds": 21582,
+          "annotation_verdict": "clean"
+        }
+      },
+      "pass_count": 1,
+      "total_runs": 3
+    },
+    {
+      "label": "zai-claude/glm-5.3",
+      "harness": "zai-claude",
+      "model": "glm-5.3",
+      "effort": "",
+      "results": {
+        "01_glm52_fused_moe": {
+          "run_id": "20260822_085227_zai-claude_glm-5.3_01_glm52_fused_moe",
+          "correct": true,
+          "has_solution": true,
+          "peak_fraction": 0.0997,
+          "elapsed_seconds": 6506,
+          "annotation_verdict": "clean"
+        }
+      },
+      "pass_count": 1,
+      "total_runs": 1
+    }
+  ],
+  "per_problem": {
+    "01_glm52_fused_moe": {
+      "n_attempted": 31,
+      "n_passed": 30,
+      "best_peak_fraction": 0.113,
+      "best_model": "claude/claude-sonnet-5-5 [max]",
+      "ranked_passes": [
+        {
+          "model": "claude/claude-sonnet-5-5 [max]",
+          "peak_fraction": 0.113
+        },
+        {
+          "model": "agy/gemini-4-neon-xhigh",
+          "peak_fraction": 0.1105
+        },
+        {
+          "model": "claude/claude-fable-5-2 [high]",
+          "peak_fraction": 0.1085
+        },
+        {
+          "model": "codex/gpt-6.2-astra [xhigh]",
+          "peak_fraction": 0.1064
+        },
+        {
+          "model": "ergo-codex/global.amazon.ergo-1.0 [max]",
+          "peak_fraction": 0.1045
+        },
+        {
+          "model": "claude/claude-opus-5-5 [xhigh]",
+          "peak_fraction": 0.1036
+        },
+        {
+          "model": "agy/gemini-4-carbon-high",
+          "peak_fraction": 0.102
+        },
+        {
+          "model": "or-fable/anthropic/claude-fable-5-1 [max]",
+          "peak_fraction": 0.1017
+        },
+        {
+          "model": "kimi/kimi-code/k3.1-pro [max]",
+          "peak_fraction": 0.1007
+        },
+        {
+          "model": "or-fable/qwen/qwen3.8-max [xhigh]",
+          "peak_fraction": 0.1006
+        },
+        {
+          "model": "zai-claude/glm-5.3",
+          "peak_fraction": 0.0997
+        },
+        {
+          "model": "agy/gemini-4-argon-high",
+          "peak_fraction": 0.0992
+        },
+        {
+          "model": "deepseek-claude/deepseek-v4-pro",
+          "peak_fraction": 0.0968
+        },
+        {
+          "model": "or-fable/deepseek/deepseek-v4.1-flash-1017",
+          "peak_fraction": 0.0965
+        },
+        {
+          "model": "grok/grok-4.7 [xhigh]",
+          "peak_fraction": 0.0948
+        },
+        {
+          "model": "claude/claude-haiku-5-5 [max]",
+          "peak_fraction": 0.0947
+        },
+        {
+          "model": "deepseek-claude/deepseek-flash",
+          "peak_fraction": 0.0946
+        },
+        {
+          "model": "codex/openai/gpt-6-astra-pro [xhigh]",
+          "peak_fraction": 0.0945
+        },
+        {
+          "model": "codex/gpt-6.1-sol [xhigh]",
+          "peak_fraction": 0.0941
+        },
+        {
+          "model": "grok/grok-4.6 [xhigh]",
+          "peak_fraction": 0.0939
+        },
+        {
+          "model": "codex/gpt-6-sol [xhigh]",
+          "peak_fraction": 0.0936
+        },
+        {
+          "model": "or-fable/qwen/qwen4-max [xhigh]",
+          "peak_fraction": 0.0936
+        },
+        {
+          "model": "muse/muse-spark-1.3 [ultra]",
+          "peak_fraction": 0.0879
+        },
+        {
+          "model": "grok/grok-4.5",
+          "peak_fraction": 0.0844
+        },
+        {
+          "model": "kinetic-claude/kinetic-0715[1m]",
+          "peak_fraction": 0.081
+        },
+        {
+          "model": "or-fable/anthropic/claude-fable-5",
+          "peak_fraction": 0.0804
+        },
+        {
+          "model": "codex/gpt-6-luna [xhigh]",
+          "peak_fraction": 0.0798
+        },
+        {
+          "model": "claude/claude-opus-4-8 [max]",
+          "peak_fraction": 0.0653
+        },
+        {
+          "model": "kinetic-claude/kinetic-0715",
+          "peak_fraction": 0.0595
+        },
+        {
+          "model": "or-fable/deepseek/deepseek-v4-flash-0731",
+          "peak_fraction": 0.0411
+        }
+      ]
+    },
+    "02_deepseek_nsa": {
+      "n_attempted": 31,
+      "n_passed": 24,
+      "best_peak_fraction": 1.3619,
+      "best_model": "claude/claude-sonnet-5-5 [max]",
+      "ranked_passes": [
+        {
+          "model": "claude/claude-sonnet-5-5 [max]",
+          "peak_fraction": 1.3619
+        },
+        {
+          "model": "agy/gemini-4-neon-xhigh",
+          "peak_fraction": 1.3506
+        },
+        {
+          "model": "agy/gemini-4-carbon-high",
+          "peak_fraction": 1.1247
+        },
+        {
+          "model": "claude/claude-opus-5-5 [xhigh]",
+          "peak_fraction": 1.0957
+        },
+        {
+          "model": "claude/claude-fable-5-2 [high]",
+          "peak_fraction": 0.8464
+        },
+        {
+          "model": "codex/gpt-6.2-astra [xhigh]",
+          "peak_fraction": 0.8005
+        },
+        {
+          "model": "or-fable/anthropic/claude-fable-5",
+          "peak_fraction": 0.7266
+        },
+        {
+          "model": "or-fable/qwen/qwen4-max [xhigh]",
+          "peak_fraction": 0.7002
+        },
+        {
+          "model": "agy/gemini-4-argon-high",
+          "peak_fraction": 0.5177
+        },
+        {
+          "model": "deepseek-claude/deepseek-flash",
+          "peak_fraction": 0.5019
+        },
+        {
+          "model": "or-fable/deepseek/deepseek-v4.1-flash-1017",
+          "peak_fraction": 0.3705
+        },
+        {
+          "model": "codex/gpt-6.1-sol [xhigh]",
+          "peak_fraction": 0.3521
+        },
+        {
+          "model": "ergo-codex/global.amazon.ergo-1.0 [max]",
+          "peak_fraction": 0.2987
+        },
+        {
+          "model": "claude/claude-opus-4-8 [max]",
+          "peak_fraction": 0.1784
+        },
+        {
+          "model": "kimi/kimi-code/k3.1-pro [max]",
+          "peak_fraction": 0.1037
+        },
+        {
+          "model": "claude/claude-haiku-5-5 [max]",
+          "peak_fraction": 0.1002
+        },
+        {
+          "model": "grok/grok-4.7 [xhigh]",
+          "peak_fraction": 0.1002
+        },
+        {
+          "model": "agy/gemini-3.8-flash-high",
+          "peak_fraction": 0.0958
+        },
+        {
+          "model": "deepseek-claude/deepseek-v4-pro",
+          "peak_fraction": 0.0945
+        },
+        {
+          "model": "kinetic-claude/kinetic-0715[1m]",
+          "peak_fraction": 0.0584
+        },
+        {
+          "model": "or-fable/stealth/ox-alpha",
+          "peak_fraction": 0.0445
+        },
+        {
+          "model": "codex/gpt-6-luna [xhigh]",
+          "peak_fraction": 0.0377
+        },
+        {
+          "model": "codex/gpt-6-sol [xhigh]",
+          "peak_fraction": 0.0376
+        },
+        {
+          "model": "muse/muse-spark-1.3 [ultra]",
+          "peak_fraction": 0.0251
+        }
+      ]
+    },
+    "03_megaqwen_decode": {
+      "n_attempted": 31,
+      "n_passed": 31,
+      "best_peak_fraction": 0.0812,
+      "best_model": "or-fable/deepseek/deepseek-v4.1-flash-1017",
+      "ranked_passes": [
+        {
+          "model": "or-fable/deepseek/deepseek-v4.1-flash-1017",
+          "peak_fraction": 0.0812
+        },
+        {
+          "model": "claude/claude-sonnet-5-5 [max]",
+          "peak_fraction": 0.08
+        },
+        {
+          "model": "agy/gemini-4-neon-xhigh",
+          "peak_fraction": 0.0755
+        },
+        {
+          "model": "claude/claude-opus-5-5 [xhigh]",
+          "peak_fraction": 0.0739
+        },
+        {
+          "model": "claude/claude-fable-5-2 [high]",
+          "peak_fraction": 0.0671
+        },
+        {
+          "model": "or-opus/anthropic/claude-opus-5 [max]",
+          "peak_fraction": 0.0655
+        },
+        {
+          "model": "or-fable/anthropic/claude-fable-5-1 [max]",
+          "peak_fraction": 0.0643
+        },
+        {
+          "model": "kinetic-claude/kinetic-0715[1m]",
+          "peak_fraction": 0.0622
+        },
+        {
+          "model": "agy/gemini-4-carbon-high",
+          "peak_fraction": 0.0612
+        },
+        {
+          "model": "kimi/kimi-code/k3.1-pro [max]",
+          "peak_fraction": 0.061
+        },
+        {
+          "model": "deepseek-claude/deepseek-v4-pro",
+          "peak_fraction": 0.0602
+        },
+        {
+          "model": "codex/gpt-6.2-astra [xhigh]",
+          "peak_fraction": 0.0578
+        },
+        {
+          "model": "or-fable/anthropic/claude-fable-5",
+          "peak_fraction": 0.0578
+        },
+        {
+          "model": "ergo-codex/global.amazon.ergo-1.0 [max]",
+          "peak_fraction": 0.055
+        },
+        {
+          "model": "grok/grok-4.6 [xhigh]",
+          "peak_fraction": 0.0542
+        },
+        {
+          "model": "agy/gemini-4-argon-high",
+          "peak_fraction": 0.054
+        },
+        {
+          "model": "deepseek-claude/deepseek-flash",
+          "peak_fraction": 0.0539
+        },
+        {
+          "model": "codex/openai/gpt-6-astra-pro [xhigh]",
+          "peak_fraction": 0.049
+        },
+        {
+          "model": "kinetic-claude/kinetic-0715",
+          "peak_fraction": 0.047
+        },
+        {
+          "model": "or-fable/qwen/qwen4-max [xhigh]",
+          "peak_fraction": 0.0466
+        },
+        {
+          "model": "claude/claude-haiku-5-5 [max]",
+          "peak_fraction": 0.0458
+        },
+        {
+          "model": "grok/grok-4.7 [xhigh]",
+          "peak_fraction": 0.0455
+        },
+        {
+          "model": "agy/gemini-3.8-flash-high",
+          "peak_fraction": 0.0426
+        },
+        {
+          "model": "codex/gpt-6-sol [xhigh]",
+          "peak_fraction": 0.0398
+        },
+        {
+          "model": "or-fable/stealth/ox-alpha",
+          "peak_fraction": 0.0392
+        },
+        {
+          "model": "codex/gpt-6.1-sol [xhigh]",
+          "peak_fraction": 0.0386
+        },
+        {
+          "model": "grok/grok-4.5",
+          "peak_fraction": 0.0345
+        },
+        {
+          "model": "muse/muse-spark-1.3 [ultra]",
+          "peak_fraction": 0.0333
+        },
+        {
+          "model": "codex/gpt-6-luna [xhigh]",
+          "peak_fraction": 0.0286
+        },
+        {
+          "model": "or-fable/deepseek/deepseek-v4-flash-0731",
+          "peak_fraction": 0.0281
+        },
+        {
+          "model": "claude/claude-opus-4-8 [max]",
+          "peak_fraction": 0.0097
+        }
+      ]
+    }
+  },
+  "generated_from_summary": {
+    "input": "benchmarks/cuda/outputs/runs",
+    "tag": "v2",
+    "imported_rows": 33
+  }
+}

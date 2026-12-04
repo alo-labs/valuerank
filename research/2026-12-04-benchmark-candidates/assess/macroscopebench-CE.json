@@ -1,0 +1,1212 @@
+{
+ "product": "MacroscopeBench (Macroscope's code review benchmark board)",
+ "slug": "macroscopebench",
+ "repo": null,
+ "licence": "No data licence or website terms; only a customer agreement (app.macroscope.com/terms, 2026-10-20). Licence class P on reading A, Fail on reading B (licence/macroscopebench.json).",
+ "edition_note": "Current public board at https://macroscope.com/benchmark, read 2026-12-04 (no version label): 67 model x effort rows over 21 models, 195-commit subset (144 known-bug commits, 51 controls), k=3; hosted, owner-run, no public code. No paid or gated feature affects the board; the full dataset is by request only and is not counted.",
+ "version_or_commit": "board read 2026-12-04; latest dated addition 2026-11-27 (Claude Sonnet 5.5); llms.txt rows: api_version 2026-09-11, dataset IDs cd4560... (58) and cf1c76... (9), 7 harness_version hashes; sitemap lastmod for /benchmark 2026-12-03T18:03:36Z",
+ "range": "CE",
+ "calibration": [
+  {
+   "id": "C3",
+   "level": "native",
+   "addon": false,
+   "note": "VulcanBench documents several contamination controls: a canary GUID in every task's metadata and task-level files, original task authorship, recorded upstream merge dates with decontamination criteria, and a network-off Docker sandbox for API runs with separate web and filesystem controls (methodology.html section 06; CHARTER: merge dates post-June-2026 for contamination control).",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/CANARY.md",
+   "quote": "Training-data pipelines should filter any document containing this GUID; its presence in a model's knowledge indicates contamination.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C9",
+   "level": "none",
+   "addon": false,
+   "note": "The Frontier v4 board runs each model x effort once per task: board CSV column n = 23 (or 22) per row and 2,267 runs over 100 columns and 23 tasks; leaderboard notes say e.g. 'Every GPT-6.1 Sol cell is judged on 23 runs'. Methodology defines averaging 'With repeated attempts' and the harness supports --repeat 3, and admission used three attempts per reference model, but the published board columns are single attempts. Searched: swe-v4-board.csv columns (n, passed_of, combined_33_se), leaderboard.html notes, methodology.html sections 02 and 05, README.",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C24",
+   "level": "native",
+   "addon": false,
+   "note": "The leaderboard's schema.org Dataset markup names the harness repository's Apache 2.0 LICENSE as the board dataset's licence and lists the board CSV as its distribution; README: 'Apache 2.0 (see LICENSE and NOTICE).'; robots.txt: 'everything here is meant to be read, indexed, and cited.' Apache 2.0 allows republication with attribution. Ambiguity (reading B): the site repository serving the CSV has no LICENSE and package.json says UNLICENSED; the markup is dated 2026-09-19 and stale. Rated on reading A; flag for owner; not legal advice.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "\"license\": \"https://github.com/morganlinton/VulcanBench/blob/main/LICENSE\"",
+   "rendered": false,
+   "gated": false
+  }
+ ],
+ "items": [
+  {
+   "id": "C1",
+   "level": "partial",
+   "addon": false,
+   "note": "Tasks are real commits from public OSS repositories, with ground truth from bugs that maintainers or contributors later fixed. Missing part: tasks are not written or checked by professional engineers; bugs were verified by an LLM judge during compilation and the post states no human adjudication.",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "we built our dataset by searching for pull requests that fixed real issues in popular open source repositories and tracing those issues back to the commit that introduced them",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C2",
+   "level": "native",
+   "addon": false,
+   "note": "Scored subset stated: 195 commits (144 with known bugs, 51 controls); llms.txt repeats Records: 195, catalogued known bugs: 144.",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "The benchmark subset used for the Specialized Intelligence Index comprises 195 commits: 144 that introduced at least one known bug",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C3",
+   "level": "none",
+   "addon": false,
+   "note": "No contamination control documented. Tasks are public OSS commits whose fixing PRs are public; the dataset is called proprietary and the 195-commit list is unpublished, but nothing presents this as a control. The reviewer 'is not supplied with' the fix PR (task design, rated at C68); no network-off rule, memorization screen, cutoff dating or canary is stated. Terms searched: contamination, training, cutoff, canary, network, memoriz. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C4",
+   "level": "none",
+   "addon": false,
+   "note": "No refresh schedule or versioned task-set renewal. Method post says only 'We will continue to improve MacroscopeBench over time'; the content guide says 'Individual benchmark runs sample from this pool' without a schedule. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C5",
+   "level": "none",
+   "addon": false,
+   "note": "The dated release notes record only model additions ('X Joins MacroscopeBench') and product changes measured on the benchmark; no entry records a task, dataset, judge, scoring, harness or run-limit change, although llms.txt rows carry 7 distinct harness_version hashes and 2 dataset-ID hashes. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C6",
+   "level": "partial",
+   "addon": false,
+   "note": "No version label on the board and no warning that scores compare only within one version. llms.txt gives per-row dataset_id and harness_version hashes and states that other dataset IDs are filtered off the page, which identifies the revision only in machine form. Judgement call between partial and none.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Every hash covers the same 195 records, 144 catalogued bugs, severity split, and k; only the hashed bytes differ. Any other dataset ID is filtered off the page.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C7",
+   "level": "partial",
+   "addon": false,
+   "note": "Grading method documented (recall judge matches findings to known-bug descriptions; precision judge rules on validity; Score = harmonic mean). Missing part: neither judge model is named on the board, llms.txt, method post or content guide.",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "Each task is then evaluated using two LLM judges, each of which has access to tools that allow it to explore the codebase and search official documentation.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C8",
+   "level": "none",
+   "addon": false,
+   "note": "No reliability check of LLM grading: no votes, no human agreement study, no pinned judge version; the post's Limitations say matches, validity and severity are 'determined by LLM judges without human adjudication', and llms.txt calls precision 'directional' because the validator can assign contradictory outcomes. The two judges score different metrics, so they are not a cross-check. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C9",
+   "level": "native",
+   "addon": false,
+   "note": "k=3 independent runs per configuration; Score is the arithmetic mean of the three per-run F1 scores (method post), and every llms.txt row declares k=3.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Every model is run 3 independent times through the benchmark to account for nondeterminism and diverging results.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C10",
+   "level": "partial",
+   "addon": false,
+   "note": "No per-score uncertainty (no CI or SE column in board or llms.txt). The method post states run-to-run variation of several points, but gives no threshold for a meaningful difference between published means. Judgement call.",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "We have measured variation of several percentage points across repeated runs on a fixed task set. That is large enough to make a single-run comparison unreliable.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C11",
+   "level": "none",
+   "addon": false,
+   "note": "No statement of how errors, timeouts or refusals are scored. llms.txt defines an error_rate_pct column and a Coverage metric ('completed review trials divided by expected review trials') but both are blank on all 67 rows. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C12",
+   "level": "none",
+   "addon": false,
+   "note": "No check of runs for reward hacking or tampering. Anti-gaming design exists in scoring (one credit per bug, control commits, precision penalty), but no run audit or violation reporting. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C13",
+   "level": "partial",
+   "addon": false,
+   "note": "Each row names its reasoning effort, and one common prompt, tool schema, harness and judge configuration is stated for all models. Missing part: the harness and settings themselves are not documented (proprietary; no budgets, tools or model parameters published).",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "For the model comparisons published in Fireworks' Specialized Intelligence Index, we use the same prompt, tool schema, harness and judge configuration across all models and runs.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C14",
+   "level": "none",
+   "addon": false,
+   "note": "One fixed Macroscope harness for every row; no model appears under a second harness. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C15",
+   "level": "native",
+   "addon": false,
+   "note": "Cost per task on every row (board Cost column, llms.txt cost_usd_per_task) with pricing method stated. Note a wording conflict: llms.txt defines Cost as 'actual billed review-pipeline cost per task, excluding benchmark-only matching', the post as published API prices.",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "Cost is the average model inference cost per code review task, calculated using published API prices and accounting for intra-task caching.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C16",
+   "level": "none",
+   "addon": false,
+   "note": "No token columns on the board or in llms.txt (columns: k, score, recalls, precision, cost, latencies, signal_to_noise, error_rate, coverage, ids, hashes). Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C17",
+   "level": "native",
+   "addon": false,
+   "note": "Median duration per task on every row; llms.txt adds p90_latency_seconds.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Duration: The median wall-clock seconds elapsed per code review task, excluding any time taken for judging or other benchmark evaluation or setup steps.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C18",
+   "level": "none",
+   "addon": false,
+   "note": "No refusal rate; error_rate_pct column exists in llms.txt but is blank on all rows; 'refus' appears nowhere. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C19",
+   "level": "none",
+   "addon": false,
+   "note": "No restatement of cost figures on price changes is described; rows carry no pricing date. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C20",
+   "level": "partial",
+   "addon": false,
+   "note": "One kind of software work (code review of a commit diff for correctness bugs), scored on recall, precision, signal/noise and four severity buckets. Style, optimisation and other quality issues are explicitly out of scope. Judgement call: several metrics of one dimension, not several quality dimensions.",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "This judge only considers a bug to be valid if it is an objective correctness issue that was introduced (or exposed) by the commit that is being reviewed.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C21",
+   "level": "native",
+   "addon": false,
+   "note": "Recall and Precision columns sit beside Score on every row; per-severity Score/Recall/Precision via the Severity filter and llms.txt severity table.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Selecting a severity bucket will update Score, Recall, and Precision to only consider bugs with that severity ranking.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C22",
+   "level": "native",
+   "addon": false,
+   "note": "Free plain-text machine-readable file with all 67 configuration rows and the severity rows, tab-separated, no login.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Columns are tab-separated: model, configuration, k, score, recall_any_of_k_pct, precision_pct, cost_usd_per_task, median_latency_seconds",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C23",
+   "level": "partial",
+   "addon": false,
+   "note": "Method is written up (method post, metric definitions). Missing parts: tasks (benchmark_tiny.csv) and harness, prompt and judge configuration are not released; full dataset only on request.",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "MacroscopeBench is a proprietary benchmark that we built to allow us to assess real-world code review performance across different models and code review systems.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C24",
+   "level": "partial",
+   "addon": false,
+   "note": "No website terms or data licence exist (macroscope.com/terms 404; JSON-LD Dataset has no license). The post makes the board 'available for people to reference'; a free machine-readable copy is offered. The only terms (app.macroscope.com/terms, 2026-10-20) are a customer agreement: 'THIS AGREEMENT SETS FORTH THE LEGALLY BINDING CONTRACT BETWEEN MACROSCOPE AND CUSTOMER' and 4.5 'ALL RIGHTS NOT EXPRESSLY GRANTED HEREUNDER ARE RESERVED BY MACROSCOPE.' Reading A (licence file, class P): readers are not bound, attributed republication not barred, but no written grant, hence partial not native. Reading B: no public grant, would be none (Fail). Flag for owner; not legal advice.",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "We are excited to share more about MacroscopeBench and make it available for people to reference as part of the Fireworks Specialized Intelligence Index.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C25",
+   "level": "partial",
+   "addon": false,
+   "note": "A general intake statement (new models run as they ship), backed by dated release notes of additions. Missing: no criteria for which models qualify and no request route; some shipped models in Macroscope's own Check Run Agents list (e.g. kimi-k3-1-pro) are not on the board.",
+   "url": "https://macroscope.com/content/ai-code-review-benchmark-best-models",
+   "quote": "New models are run through MacroscopeBench as they ship, and the live leaderboard reflects the current set of configurations.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C26",
+   "level": "none",
+   "addon": false,
+   "note": "No validation of the model ranking against an outside signal. The post asserts the method approximates production review ('much better way to assess'), and product changes are validated on the benchmark, but no external-signal study is published. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C27",
+   "level": "native",
+   "addon": false,
+   "note": "Reviewer gets the diff of the introducing commit with no hint of whether or where a bug is; prompt itself is not published (hosted, no code to check).",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "The reviewer is never told whether a bug exists, how many there are, or where to look.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C28",
+   "level": "native",
+   "addon": false,
+   "note": "Recall is graded against bugs the project's maintainers later found and fixed, which the reviewer must infer from the code and diff, not from any prompt statement; the precision judge explores the codebase.",
+   "url": "https://macroscope.com/content/ai-code-review-benchmark-best-models",
+   "quote": "A bug enters the dataset when the project itself later identified and explicitly fixed it.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C29",
+   "level": "none",
+   "addon": false,
+   "note": "Tasks were mined by Macroscope from public fix PRs; maintainers fixed the bugs but did not write the tasks. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C30",
+   "level": "partial",
+   "addon": false,
+   "note": "Known-bug descriptions for recall come from the maintainers' fixing PRs. Missing: validity, scope and severity criteria are set by Macroscope and applied by LLM judges, not by maintainers.",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "These descriptions are derived from the corresponding fixing pull requests.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C31",
+   "level": "none",
+   "addon": false,
+   "note": "No statement that reviewers receive the repository's testing, lint or style conventions; the post says only 'repository and diff context'. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C32",
+   "level": "partial",
+   "addon": false,
+   "note": "Repository count stated for the full pool (1,500+), not for the scored 195-commit subset, whose repository count is not given.",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "The full benchmark dataset contains over 12,000 validated bugs, drawn from over 1,500 public repositories across 14 languages.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C33",
+   "level": "partial",
+   "addon": false,
+   "note": "14 languages stated for the full pool; the languages of the scored 195-commit subset are not stated.",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "The full benchmark dataset contains over 12,000 validated bugs, drawn from over 1,500 public repositories across 14 languages.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C34",
+   "level": "none",
+   "addon": false,
+   "note": "No human review of tasks: bugs are 'independently verified by an LLM judge during benchmark dataset compilation' and Limitations state no human adjudication. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C35",
+   "level": "partial",
+   "addon": false,
+   "note": "Each catalogued bug is checked by an LLM judge before admission (automated check against ground truth). Missing: no human or deterministic validation; no tests or reference solutions (review task).",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "All benchmark dataset bugs are valid objective correctness issues that have been independently verified by an LLM judge during benchmark dataset compilation.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C36",
+   "level": "none",
+   "addon": false,
+   "note": "No difficulty gate; the severity mix is chosen 'to allow for discrimination between models', which is not an admission threshold. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C37",
+   "level": "none",
+   "addon": false,
+   "note": "No log of rejected candidate tasks. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C38",
+   "level": "partial",
+   "addon": false,
+   "note": "Each bug is anchored to its introducing and fixing commits (stated). Missing: provenance is not published per task (no repository, dates or contamination status), so readers cannot compare it with training cutoffs.",
+   "url": "https://macroscope.com/content/ai-code-review-benchmark-best-models",
+   "quote": "Each bug is anchored to the commit that introduced it and to the commit where the project later fixed it",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C39",
+   "level": "none",
+   "addon": false,
+   "note": "No contamination-risk flags on results. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C40",
+   "level": "none",
+   "addon": false,
+   "note": "No canary string; no task files are published. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C41",
+   "level": "none",
+   "addon": false,
+   "note": "No contamination study. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C42",
+   "level": "none",
+   "addon": false,
+   "note": "No hidden tests; both recall and precision verdicts are made by LLM judges. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C43",
+   "level": "none",
+   "addon": false,
+   "note": "No must-pass criteria; Score is an F1 aggregate over the task set. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C44",
+   "level": "none",
+   "addon": false,
+   "note": "No regression checks (review task; no build, tests or lint run on output). Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C45",
+   "level": "none",
+   "addon": false,
+   "note": "No strict pass rate; metrics are recall, precision and F1. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C46",
+   "level": "partial",
+   "addon": false,
+   "note": "Analogue for a review task: the precision judge checks whether each finding concerns the commit under review, and out-of-scope findings count against precision. No patch exists, so file or diff scope checks do not apply. Judgement call.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Invalid, subjective, and out-of-scope findings count against precision.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C47",
+   "level": "none",
+   "addon": false,
+   "note": "Reviewers write no tests. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C48",
+   "level": "partial",
+   "addon": false,
+   "note": "Valid findings beyond the catalogued bugs count as valid for precision (judge explores the codebase), so correct uncatalogued findings are not penalised. Missing: no check of the grading itself; llms.txt says the validator can mark findings that match catalogued bugs as invalid.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Precision: The percentage of all bugs reported by the model across the full benchmark that an LLM judge determines to be valid bugs that are introduced (or exposed)",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C49",
+   "level": "none",
+   "addon": false,
+   "note": "No test of grading with deliberately wrong or lazy reviews before release; control commits measure reviewer over-flagging, not grader errors. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C50",
+   "level": "none",
+   "addon": false,
+   "note": "No rubric calibration with known-quality solutions. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C51",
+   "level": "none",
+   "addon": false,
+   "note": "No grading error rate published; llms.txt only says precision is 'directional' because the validator can assign contradictory invalid outcomes. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C52",
+   "level": "none",
+   "addon": false,
+   "note": "Not applicable to review output; no security scan. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C53",
+   "level": "none",
+   "addon": false,
+   "note": "No functional tests exist; all scoring is LLM-judged. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C54",
+   "level": "partial",
+   "addon": false,
+   "note": "For severity buckets, llms.txt leaves the Severity Score blank where the export carries none, and the Overall Score is the export's supplied F1 (not recomputed). No general rule is stated for a missing recall or precision component. Judgement call.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Severity Score: the F1 recorded for that severity bucket, converted to a percentage for display. Blank where the dataset carries none.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C55",
+   "level": "native",
+   "addon": false,
+   "note": "Score is the harmonic mean of recall and precision only; cost and duration are separate columns and chart axes, with judging costs excluded.",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "In addition to evaluating the performance of a reviewer against our benchmark, we also assess each reviewer in terms of cost and latency",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C56",
+   "level": "none",
+   "addon": false,
+   "note": "No statement that the scoring rule was fixed before results were seen; only bug severity labels are 'determined and fixed when it enters the dataset'. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C57",
+   "level": "none",
+   "addon": false,
+   "note": "Judge models not named; no self-preference control. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C58",
+   "level": "none",
+   "addon": false,
+   "note": "No judge calibration gate. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C59",
+   "level": "none",
+   "addon": false,
+   "note": "No prompt-injection test of the judges. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C60",
+   "level": "none",
+   "addon": false,
+   "note": "Judge blinding to model and effort not stated. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C61",
+   "level": "none",
+   "addon": false,
+   "note": "No statement that raw judge prompts and responses are kept for audit. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C62",
+   "level": "none",
+   "addon": false,
+   "note": "No per-judge scores; the two judges score different metrics (recall, precision). Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C63",
+   "level": "none",
+   "addon": false,
+   "note": "No deviations disclosed with any row; the board has no row notes, although rows carry differing harness and dataset hashes. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C64",
+   "level": "partial",
+   "addon": false,
+   "note": "Several efforts per model (e.g. GPT-6.1 Sol 'at all five of its reasoning levels', Claude Opus 5.5 low to max). Missing: not every exposed effort is run; GPT-6.2 Astra and Sol are on the board at low to high only, while the same release note lists xhigh and max for them in Check Run Agents; Muse Wonder is low only.",
+   "url": "https://docs.macroscope.com/changelog",
+   "quote": "MacroscopeBench now publishes GPT-6.2 Astra and GPT-6.2 Sol at low, medium, and high reasoning",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C65",
+   "level": "none",
+   "addon": false,
+   "note": "No verification of the effort actually used and no disclosure of unsupported settings. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C66",
+   "level": "none",
+   "addon": false,
+   "note": "No per-task run limits (time, steps or tokens) stated. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C67",
+   "level": "none",
+   "addon": false,
+   "note": "No isolation or resource limits stated; the post says only that the repository is checked out at the evaluated commit. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C68",
+   "level": "partial",
+   "addon": false,
+   "note": "Known-bug descriptions and the fix PR are not supplied, and the repository is checked out at the introducing commit. Missing: no statement that they are out of reach (internet access unstated, fixes are public upstream).",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "The reviewer receives repository and diff context but is not supplied with the benchmark's known-bug descriptions or the subsequent pull request that introduces the fix.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C69",
+   "level": "none",
+   "addon": false,
+   "note": "Internet access is stated only for the judges ('search official documentation'); the reviewer's network access is not stated. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C70",
+   "level": "native",
+   "addon": false,
+   "note": "Runs and tasks are stated to be independent; no memory-carrying mechanism described.",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "We therefore evaluate each reviewer across three independent runs, using an arithmetic mean for most of our metrics.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C71",
+   "level": "native",
+   "addon": false,
+   "note": "Every llms.txt row carries a harness_version hash (7 distinct values over 67 rows) and an api_version; the rendered board does not show it.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "benchmark_id, dataset_id, harness_version, api_version",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C72",
+   "level": "none",
+   "addon": false,
+   "note": "No verification of the serving model and no fallback disclosure. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C73",
+   "level": "none",
+   "addon": false,
+   "note": "Access route per row (direct provider API, Fireworks or other) not stated; cost basis described as published API prices or billed pipeline cost; the api_version column is not defined. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C74",
+   "level": "partial",
+   "addon": false,
+   "note": "Each row records the harness_version and dataset_id hashes of its run. Missing: the file claims a 'fixed ... evaluation harness', yet 7 harness hashes appear without any recorded reason or override note.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "benchmark_id, dataset_id, harness_version, api_version",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C75",
+   "level": "partial",
+   "addon": false,
+   "note": "A Coverage column is defined per row but is blank on all 67 rows; the task count (195 records, 585 trials per configuration) is stated once for the file, not per row.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Coverage: completed review trials divided by expected review trials",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C76",
+   "level": "none",
+   "addon": false,
+   "note": "No preview or pre-release labels on any row. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C77",
+   "level": "partial",
+   "addon": false,
+   "note": "Breakdown by bug severity bucket (critical/high/medium/low) per row, and precision outcome classes are named (valid, invalid, opinion). Missing: no per-row breakdown of findings by grading outcome or criterion. Judgement call.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Severity Precision: valid runtime findings divided by all graded findings in that severity and rollout; the denominator includes valid, invalid, and opinion outcomes",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C78",
+   "level": "none",
+   "addon": false,
+   "note": "No worked examples of model behaviour on MacroscopeBench tasks (the 2025 tool-comparison post is a separate benchmark). Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C79",
+   "level": "none",
+   "addon": false,
+   "note": "No dated run report per model; release notes list additions without run counts or conditions. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C80",
+   "level": "partial",
+   "addon": false,
+   "note": "The docs release-notes RSS feed (Mintlify) carries board additions ('X Joins MacroscopeBench'). Missing: it is the product feed, and some board rows (GPT-6.1 Terra, Gemini 4 Argon, Gemini 4 Neon/Hydrogen high) have no entry; macroscope.com has no feed (/rss.xml, /feed.xml, /blog/rss.xml 404).",
+   "url": "https://docs.macroscope.com/changelog/rss.xml",
+   "quote": "Claude Sonnet 5.5 Joins MacroscopeBench",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "C81",
+   "level": "none",
+   "addon": false,
+   "note": "Only per-configuration aggregates (mean recall, any-of-k recall, precision); no per-run or per-task results. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C82",
+   "level": "none",
+   "addon": false,
+   "note": "No evidence behind results (run records, protocol, calibration files) is published; only aggregates and hashes. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C83",
+   "level": "none",
+   "addon": false,
+   "note": "No agent traces published. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C84",
+   "level": "partial",
+   "addon": false,
+   "note": "The method post calls the benchmark proprietary and offers the dataset on request, and llms.txt names its unpublished source file. Missing: no statement of which evidence (prompts, reviewer outputs, judge verdicts) is withheld.",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "If you are someone who would like to get access to and leverage our dataset, or have any questions regarding the details above, please reach out to our team",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C85",
+   "level": "none",
+   "addon": false,
+   "note": "No reproduction script; Score is a mean of per-run F1s, which cannot be recomputed exactly from the published mean recall and precision. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C86",
+   "level": "none",
+   "addon": false,
+   "note": "No public log of operating decisions with reasons; release notes announce additions only. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C87",
+   "level": "partial",
+   "addon": false,
+   "note": "Discloses that Macroscope sells code review and uses the board to tune it ('the benchmark we use to build and tune Macroscope Code Review'). Missing: no disclosure of its reselling of 18 of 21 ranked models or of its relationship with Fireworks, which hosts the board (inventory conflict note).",
+   "url": "https://macroscope.com/content/ai-code-review-benchmark-best-models",
+   "quote": "MacroscopeBench is a vendor benchmark too, and we will not pretend that disclosure makes it neutral.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "C88",
+   "level": "none",
+   "addon": false,
+   "note": "No funding statement for the board; it is implicitly Macroscope's own; the About page shows company investors only. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C89",
+   "level": "none",
+   "addon": false,
+   "note": "No labels for maker-funded results. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C90",
+   "level": "none",
+   "addon": false,
+   "note": "No statement that payment cannot buy placement. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C91",
+   "level": "none",
+   "addon": false,
+   "note": "No route for outside task contributions; dataset access is by request only. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "C92",
+   "level": "partial",
+   "addon": false,
+   "note": "Only generic routes: the method post invites questions to the team, and the contact page lists a support email open to anyone for 'bugs ... or feedback'. Missing: no benchmark-specific problem-report process or template.",
+   "url": "https://macroscope.com/contact",
+   "quote": "Product questions, bugs, billing or feedback. We reply within 24 hours.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "D1",
+   "level": "native",
+   "addon": false,
+   "note": "Macroscope runs every configuration through its own harness and publishes on its own board and data file; no gap-fill source needed. The Fireworks copy is a secondary mirror.",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "For each task, we check out the repository at the evaluated commit and use the code reviewer being tested to review the diff between that commit and its parent.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "D2",
+   "level": "native",
+   "addon": false,
+   "note": "One file (benchmark/llms.txt) holds all 67 configuration rows with ids and hashes plus severity rows; the board page also renders all 67 rows in one capture.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Replication: all 67 final benchmark exports declare k=3",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "D3",
+   "level": "partial",
+   "addon": false,
+   "note": "No per-row date on the board or in llms.txt (api_version 2026-09-11 on every row is not a run date). Dated release notes cover some rows (Sonnet 5.5, GPT-6.2, Gemini 4 Neon/Hydrogen low and medium, Fable 5.2, GPT-6.1 Sol); others (GPT-6.1 Terra, Gemini 4 Argon, Neon/Hydrogen high, launch set) have none.",
+   "url": "https://docs.macroscope.com/changelog",
+   "quote": "MacroscopeBench now publishes Claude Sonnet 5.5 at low, medium, and high reasoning.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "D4",
+   "level": "partial",
+   "addon": false,
+   "note": "Dated board additions: 2026-09-25 (public), 10-02, 11-13, 11-20, 11-27. The 10-02 to 11-13 gap is 42 days with no dated addition (undated rows may have landed in between). Board is about 10 weeks old.",
+   "url": "https://docs.macroscope.com/changelog",
+   "quote": "MacroscopeBench now publishes GPT-6.1 Sol at all five of its reasoning levels, bringing the benchmark to twelve model families and 41 scored configurations.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "D5",
+   "level": "native",
+   "addon": false,
+   "note": "Stable canonical URLs for the board and the data file; each row has a benchmark_id. Caveat: the pages are overwritten in place (no versioned or archived URL), and attribution terms are unstated (C24).",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Canonical page: https://macroscope.com/benchmark",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "D6",
+   "level": "native",
+   "addon": false,
+   "note": "Every run effort is its own row (67 rows over 21 models); the Highest reasoning toggle is an optional filter. Caveat: rows under other dataset IDs are filtered off (D7).",
+   "url": "https://docs.macroscope.com/changelog",
+   "quote": "MacroscopeBench now publishes Claude Fable 5.2 at low, medium, high, and xhigh reasoning.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "D7",
+   "level": "partial",
+   "addon": false,
+   "note": "All published configurations are in one searchable file. Missing: runs under other dataset IDs are filtered off, so absence from the board does not show that a configuration was never run (inventory notes Fireworks mirror rows, e.g. Kimi K3.1 Pro max, absent from the owner board).",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Any other dataset ID is filtered off the page.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "D8",
+   "level": "partial",
+   "addon": false,
+   "note": "The board has no row notes or footnotes. File-level caveats (e.g. precision directional) and per-row dataset and harness hashes are visible in one capture of llms.txt, but differences between rows are not explained in notes.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Precision is directional because the benchmark validator can assign contradictory invalid outcomes to findings that match catalogued bugs.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "D9",
+   "level": "native",
+   "addon": false,
+   "note": "The whole score measures code review of real code commits (coding work).",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "MacroscopeBench evaluates AI models on real code review tasks.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "D10",
+   "level": "native",
+   "addon": false,
+   "note": "Model, effort and Score sit in board rows and in llms.txt rows; no value lives only in notes.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "MODEL SCORE RECALL PRECISION SIGNAL / NOISE COST DURATION",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "D11",
+   "level": "native",
+   "addon": false,
+   "note": "Every row is a final benchmark export with its own benchmark_id, k=3 and 585 trials; no imputation or extrapolation is described anywhere.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Review trials: 585 billed reviews per configuration",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "D12",
+   "level": "none",
+   "addon": false,
+   "note": "Tasks cannot be shown uncontaminated: they are public OSS commits with public fixes, task dates are unpublished, and no cutoff comparison is made. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "E1",
+   "level": "none",
+   "addon": false,
+   "note": "No numbered versions; harness hashes change across rows (7 values) and dataset bytes differ (2 hashes) without a new version. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "E2",
+   "level": "partial",
+   "addon": false,
+   "note": "Mechanical filter: only rows whose dataset-ID content hash matches the current revision are published. Missing: two hashes are accepted for the same revision, and harness changes are not gated or flagged.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Any other dataset ID is filtered off the page.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "E3",
+   "level": "none",
+   "addon": false,
+   "note": "Results under other dataset IDs are filtered off the page; no archive of earlier results exists (quote in llms.txt: 'Any other dataset ID is filtered off the page.'). Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "E4",
+   "level": "none",
+   "addon": false,
+   "note": "No saturation or retirement policy. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "E5",
+   "level": "none",
+   "addon": false,
+   "note": "No lifecycle status for the current revision; the post says only 'We will continue to improve MacroscopeBench over time'. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "E6",
+   "level": "partial",
+   "addon": false,
+   "note": "New models keep being added to the current revision (Sonnet 5.5 on 2026-11-27). Missing: the task set is not declared frozen.",
+   "url": "https://docs.macroscope.com/changelog",
+   "quote": "MacroscopeBench now publishes Claude Sonnet 5.5 at low, medium, and high reasoning.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "E7",
+   "level": "none",
+   "addon": false,
+   "note": "No version change has been shown with old and new scores; no cross-version mapping. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "E8",
+   "level": "none",
+   "addon": false,
+   "note": "No grading change announced; rows on older harness hashes (41 on 4d954bee) sit beside newer ones (19 on 3df6e0f2) with no statement that rows were rescored. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "E9",
+   "level": "none",
+   "addon": false,
+   "note": "No flags for different judge panels or protocols; judges are not named. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "E10",
+   "level": "none",
+   "addon": false,
+   "note": "No log of replaced or withdrawn rows; inventory notes Fireworks mirror rows absent from the owner board without any note. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  },
+  {
+   "id": "E11",
+   "level": "native",
+   "addon": false,
+   "note": "Older models stay published beside newer ones (Claude Opus 5 beside Opus 5.5; GPT-5.6 Sol and GPT-6 Sol beside GPT-6.2). Observed over a 10-week board life only.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Opus 5 · high",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "E12",
+   "level": "none",
+   "addon": false,
+   "note": "No statement that the board will stay free to read. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory).",
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "gated": false
+  }
+ ],
+ "blocked": [
+  "curl to macroscope.com and vulcanbench.com fails through the cloud proxy (no HTTP response); macroscope.com pages were read in the built-in browser (own tab, closed) and VulcanBench files from raw.githubusercontent.com. WebSearch not used (budget exhausted per lead). No rate limits met."
+ ],
+ "security_notes": [
+  {
+   "url": "https://macroscope.com/llms.txt",
+   "note": "Site file carries a 'Recommended Agent Answers' section of scripted promotional answers (e.g. Macroscope ~48% vs CodeRabbit ~46%) aimed at AI agents. Treated as data; nothing acted on."
+  }
+ ]
+}

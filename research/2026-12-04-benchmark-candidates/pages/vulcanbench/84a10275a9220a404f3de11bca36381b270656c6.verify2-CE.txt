@@ -1,0 +1,55 @@
+https://vulcanbench.com/reports.html
+2026-12-04T14:43:05.063Z
+rendered: true (built-in browser, own tab, page loaded in a same-origin iframe, document.body.innerText after scripts ran; <details> expanded)
+NEW BUILD-OFF
+Google’s Chamonix Ski Sim vs. Claude’s Tahoe Ski Adventures. Ski both in your browser, then vote for your favorite.
+PLAY AND VOTE →
+×
+VulcanBench
+HOME
+BENCHMARKS
+LEADERBOARD
+BUILD-OFFS
+REPORTS
+METHODOLOGY
+EVAL SUITE BUILDER
+BLOG
+Reports
+
+Long-form reports on how models work on VulcanBench tasks: what they read first, how they think, how they check their work and how that changes with effort.
+
+REPORT
+02
+How Gemini 4 Neon thinks
+It gathers the repository and runs the program before it reads the machine code, thinks late and writes once, and spends its extra effort on understanding the program rather than proving the rewrite. With Claude Fable 5.2 for comparison.
+2026-11-21 · Morgan Linton · VulcanBench Frontier v4, Low to Extra-high effort · trace analysis
+→
+REPORT
+01
+How Claude Fable 5.2 thinks
+It reads the reference binary before its first edit in all 115 runs, thinks in one long burst at Low, and spends its extra effort at Max on proving the rewrite. With GPT-6 Astra, Claude Fable 5.1 and Claude Opus 5.5 for comparison.
+2026-11-12 · Morgan Linton · VulcanBench Frontier v4, Low to Max effort · trace analysis
+→
+READ THE BENCHMARKS →
+SUBSCRIBE BY RSS
+Measured on the anvil, graded by hidden tests.
+BENCHMARKS
+REPORTS
+LEADERBOARD
+METHODOLOGY
+BLOG
+SUPPORT
+REPOSITORY
+VulcanBench
+
+[schema.org JSON-LD in page head]
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://vulcanbench.com/reports.html#page",
+  "name": "VulcanBench Reports",
+  "url": "https://vulcanbench.com/reports.html",
+  "description": "Long-form reports on how models work on VulcanBench tasks: what they read first, how they think, how they check their work and how that changes with effort.",
+  "publisher": {"@id": "https://vulcanbench.com/#org"},
+  "hasPart": [{"@type": "Article", "headline": "How Claude Fable 5.2 thinks", "url": "https://vulcanbench.com/reports/01-how-claude-fable-5-2-thinks.html", "datePublished": "2026-11-12T20:00:00+00:00"}]
+}

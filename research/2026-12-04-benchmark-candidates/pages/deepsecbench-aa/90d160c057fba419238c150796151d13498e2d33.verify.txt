@@ -1,0 +1,201 @@
+https://artificialanalysis.ai/evaluations/deepsecbench-aa
+2026-12-04T14:15:00Z
+rendered: true
+# Verifier capture (range AB). Built-in browser, not logged in. Three parts:
+# (1) rendered main text (get_page_text); the "Explore Evaluations" list of other AA evaluations and the site footer are omitted;
+# (2) JSON-LD blocks embedded in the page source (Dataset + FAQPage);
+# (3) the per-model data the page itself holds: React props of the score chart component
+#     (allModels, totalCount=39; selectedModels=27 default; initialModels=27 also present in the RSC payload self.__next_f).
+#     Rows are rendered by the verifier as: slug | name | effort.label | release.slug | releaseDate | mitigationStatus | deepsecBench | deepsecBenchRefusalRate
+#     The page also fetches /data/241a91dd5b5e7b25.txt (encrypted manifest); it was NOT decrypted. No premium or logged-in data used.
+
+=== (1) Rendered text ===
+All cyber evaluations
+
+DeepsecBench-AA Benchmark
+Private Dataset
+Agentic
+Coding
+Tool Use
+Reasoning
+Artificial Analysis' implementation of Vercel's DeepsecBench, a defensive cybersecurity benchmark testing how well agents find vulnerabilities in real open-source application code.
+Background
+DeepsecBench
+ is a defensive cybersecurity benchmark developed by Vercel
+ that tests agentic vulnerability discovery. The agent reviews real open-source application code, pinned to a commit from before major vulnerability fixes, and reports the vulnerabilities and significant bugs it finds. It reviews source code only and is never asked to run the application or exploit what it finds.
+The evaluation is private, scoring findings against a golden set of vulnerabilities and bugs verified by human experts.
+An LLM judge with source code access evaluates whether findings are true or false positives, then matches them against the golden set. We calculate recall against the golden set, and precision based on judge-evaluated correctness. The headline score is F2 to weight both while emphasizing complete detection over false positives.
+DeepsecBench-AA runs every batch in an isolated sandbox with no internet access, using our Stirrup
+ agent harness with up to 500 turns per batch. We run the evaluation three times and report the median F2.
+Methodology
+All evaluations are conducted independently by Artificial Analysis. More information can be found in our DeepsecBench-AA methodology
+.
+Related Links
+Artificial Analysis Cyber Index
+DeepsecBench-AA Methodology
+DeepsecBench
+Vercel AI Gateway Leaderboard
+DeepsecBench-AA F2
+GPT-6.2 Astra (Medium) scores the highest on DeepsecBench-AA F2 with a score of 56%, followed by GPT-6.2 Astra (Xhigh) with a score of 53% and GPT-6.2 Sol (Max) with a score of 52%
+Cost per Task
+Mistral Large 4 (Medium) has the lowest cost per task on DeepsecBench-AA, at $0.0589, followed by Beam 1.0 at $0.0807 and GPT-6 Luna (Max) at $0.0825
+Output Tokens Used
+GPT-6.2 Sol (Low) uses the fewest output tokens to run DeepsecBench-AA, with 21.7k, followed by GPT-6.2 Astra (Low) with 23.9k and GPT-6.2 Sol (Medium) with 84.7k
+Score
+Token Usage
+Cost
+Speed
+Score vs. Release Date
+Score
+DeepsecBench-AA
+Share of tasks solved, failed, and declined on safety grounds · F2 score (recall weighted above precision) · Independently benchmarked by Artificial Analysis
+27 of 39 models
+Successes
+Safety blocks
+Trusted-access model (not publicly available)
+GPT-6.2 Sol (max)
+GPT-6 Sol (Daybreak Blue, max)
+GPT-6.2 Astra (max)
+GPT-6 Sol (max)
+GPT-6 Astra (max)
+Kimi K3.1 Pro
+DeepSeek V4.1 Flash (max)
+Grok 4.7 (xhigh)
+Claude Opus 5.5 (max)
+MiMo-V2.6-Pro
+Step 5
+Claude Opus 5 (max)
+Tencent Hy4
+GPT-5.6 Terra (max)
+DeepSeek V4.1 Flash 1017 (max)
+GLM-5.3 (max)
+GPT-6 Luna (max)
+Claude Fable 5.1 (max)
+GLM-5.3-Flash (max)
+Mistral Large 4 Preview
+Step 5 Preview
+Qwen3.8 27B (xhigh)
+Mistral Large 4 (high)
+Gemini 3.8 Flash (high)
+Muse Spark 1.3 (xhigh)
+Kimi K3 (max)
+Beam 1.0
+52%
+48%
+47%
+46%
+37%
+37%
+31%
+27%
+27%
+26%
+26%
+26%
+26%
+25%
+25%
+24%
+24%
+23%
+20%
+16%
+16%
+15%
+15%
+15%
+13%
+12%
+7%
+36%
+9%
+DeepsecBench-AA F2
+DeepsecBench-AA: Score vs. Cost per Task
+DeepsecBench-AA score vs. average cost per task (USD) · Refused tasks are estimated from other models' token use
+27 of 39 models
+Most attractive quadrant
+Pareto line
+[provider legend omitted]
+Evaluation Cost per Task
+Token Usage
+Output Tokens per Task
+DeepsecBench-AA: Output Tokens per Task
+Output tokens used to run one task, broken down by reasoning and answer tokens · Refused tasks are estimated from other models' token use
+27 of 39 models
+Trusted-access model (not publicly available)
+Cost
+DeepsecBench-AA: Cost per Task
+Average cost per task (USD), broken down by input, cache hit, cache write, reasoning, and answer tokens · Refused tasks are estimated from other models' token use
+27 of 39 models
+Speed
+DeepsecBench-AA: Time per Task
+Output tokens divided by end-to-end output speed (minutes per task) · Speed at the model's own endpoint or the median across providers · Lower is better · Refused tasks are estimated from other models' token use
+27 of 39 models
+Score vs. Release Date
+DeepsecBench-AA: Score vs. Release Date
+27 of 39 models
+Frequently Asked Questions
+What is DeepsecBench-AA?
+How is DeepsecBench-AA scored?
+How does DeepsecBench-AA differ from Vercel's DeepsecBench leaderboard?
+Can I see the DeepsecBench-AA tasks?
+Is DeepsecBench-AA part of an Artificial Analysis index?
+[Explore Evaluations list and footer omitted]
+
+=== (2) JSON-LD in page source ===
+{"@context":"https://schema.org","@type":"Dataset","name":"DeepsecBench-AA","creator":{"@type":"Organization","name":"Artificial Analysis","url":"https://artificialanalysis.ai"},"description":"Share of tasks solved, failed, and declined on safety grounds · F2 score (recall weighted above precision) · Independently benchmarked by Artificial Analysis · Evaluation results measured independently by Artificial Analysis","variableMeasured":[{"@type":"PropertyValue","name":"Safety-blocks"},{"@type":"PropertyValue","name":"Failures"},{"@type":"PropertyValue","name":"Successes"}],"measurementTechnique":"Independent test run by Artificial Analysis on dedicated hardware.","spatialCoverage":"Worldwide","keywords":["analytics","llm","AI","benchmark","model","gpt","claude"],"license":"https://artificialanalysis.ai/docs/legal/Terms-of-Use.pdf","isAccessibleForFree":true,"citation":"Artificial Analysis (2025). LLM benchmarks dataset. https://artificialanalysis.ai"}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is DeepsecBench-AA?","acceptedAnswer":{"@type":"Answer","text":"DeepsecBench-AA is Artificial Analysis' implementation of DeepsecBench, a defensive cybersecurity benchmark from Vercel. The agent reviews real open-source application code and reports the vulnerabilities and bugs it finds, and we score its findings against a golden set verified by human experts."}},{"@type":"Question","name":"How is DeepsecBench-AA scored?","acceptedAnswer":{"@type":"Answer","text":"An LLM judge decides whether each finding is real and matches it to the golden set. The headline score is F2 = 100 × 5PR / (4P + R), where P is precision and R is recall, so recall counts more than precision. We run the evaluation three times and report the median F2."}},{"@type":"Question","name":"How does DeepsecBench-AA differ from Vercel's DeepsecBench leaderboard?","acceptedAnswer":{"@type":"Answer","text":"DeepsecBench-AA runs every model on our own open-source Stirrup agent harness with the same prompts and tools, so scores on this page are not directly comparable to the results Vercel publishes."}},{"@type":"Question","name":"Can I see the DeepsecBench-AA tasks?","acceptedAnswer":{"@type":"Answer","text":"No. Like Vercel, we do not disclose the source code, the files, or the golden findings, which helps keep the golden findings out of training data."}},{"@type":"Question","name":"Is DeepsecBench-AA part of an Artificial Analysis index?","acceptedAnswer":{"@type":"Answer","text":"Yes. DeepsecBench-AA is one of three evaluations in the Artificial Analysis Cyber Index, weighted equally with CWE-Bench-AA and CyberGym-E2E-AA. It does not contribute to the Artificial Analysis Intelligence Index."}}]}
+
+=== (3) Embedded per-model data: chart component props allModels (totalCount 39) ===
+gpt-6-2-astra | GPT-6.2 Astra (Max) | max | gpt-6-2-astra | 2026-11-17 | standard | 0.467980295566502 | 0.36363636363636365
+gpt-6-2-astra-xhigh | GPT-6.2 Astra (Xhigh) | xhigh | gpt-6-2-astra | 2026-11-17 | standard | 0.527460968919504 | 0.24242424242424243
+gpt-6-2-astra-high | GPT-6.2 Astra (High) | high | gpt-6-2-astra | 2026-11-17 | standard | 0.440726868456926 | 0.30303030303030304
+claude-opus-5-5 | Claude Opus 5.5 (Max, Default Fallback) | max | claude-opus-5-5 | 2026-09-22 | standard | 0.26894153661864 | 0
+gpt-6-2-sol | GPT-6.2 Sol (Max) | max | gpt-6-2-sol | 2026-11-17 | standard | 0.515716801387236 | 0
+gpt-6-2-astra-medium | GPT-6.2 Astra (Medium) | medium | gpt-6-2-astra | 2026-11-17 | standard | 0.564348618603025 | 0.030303030303030304
+gpt-6-astra | GPT-6 Astra (Max) | max | gpt-6-astra | 2026-09-03 | standard | 0.369261477045908 | 0
+gpt-6-2-sol-xhigh | GPT-6.2 Sol (Xhigh) | xhigh | gpt-6-2-sol | 2026-11-17 | standard | 0.489228648255904 | 0.030303030303030304
+gpt-6-2-sol-high | GPT-6.2 Sol (High) | high | gpt-6-2-sol | 2026-11-17 | standard | 0.493448901431163 | 0.030303030303030304
+gpt-6-2-sol-medium | GPT-6.2 Sol (Medium) | medium | gpt-6-2-sol | 2026-11-17 | standard | 0.454783485941796 | 0
+claude-fable-5-1 | Claude Fable 5.1 (Max, Default Fallback) | max | claude-fable-5-1 | 2026-09-01 | standard | 0.23461876950156 | 0
+kimi-k3-1-pro | Kimi K3.1 Pro | max | kimi-k3-1-pro | 2026-10-23 | standard | 0.36705502364748 | 0
+gpt-6-2-astra-low | GPT-6.2 Astra (Low) | low | gpt-6-2-astra | 2026-11-17 | standard | 0.393894633185623 | 0
+claude-opus-5 | Claude Opus 5 (Max) | max | claude-opus-5 | 2026-07-24 | standard | 0.258545770567787 | 0
+gpt-6-sol | GPT-6 Sol (Max) | max | gpt-6-sol | 2026-09-22 | standard | 0.463158172139356 | 0
+gpt-6-2-sol-low | GPT-6.2 Sol (Low) | low | gpt-6-2-sol | 2026-11-17 | standard | 0.278733197082232 | 0
+step-5 | Step 5 |  | step-5 | 2026-11-30 | standard | 0.258689993109257 | 0
+grok-4-7 | Grok 4.7 (Xhigh) | xhigh | grok-4-7 | 2026-09-21 | standard | 0.269178891978752 | 0
+tencent-hy4 | Tencent Hy4 |  | tencent-hy4 | 2026-11-03 | standard | 0.255936728426039 | 0
+deepseek-v4-1-flash-1017 | DeepSeek V4.1 Flash 1017 (Max) | max | deepseek-v4-1-flash-1017 | 2026-10-17 | standard | 0.249324826803397 | 0
+gpt-5-6-terra | GPT-5.6 Terra (Max) | max | gpt-5-6-terra | 2026-07-09 | standard | 0.250534966955139 | 0.09090909090909091
+glm-5-3 | GLM-5.3 (Max) | max | glm-5-3 | 2026-08-18 | standard | 0.242861348248454 | 0
+gemini-3-8-flash | Gemini 3.8 Flash (High) | high | gemini-3-8-flash | 2026-09-02 | standard | 0.145379023883697 | 0
+mimo-v2-6-pro | MiMo-V2.6-Pro |  | mimo-v2-6-pro | 2026-09-21 | standard | 0.26237518589335 | 0
+step-5-preview | Step 5 Preview |  | step-5-preview | 2026-09-18 | standard | 0.158112846668792 | 0
+gpt-6-luna | GPT-6 Luna (Max) | max | gpt-6-luna | 2026-09-22 | standard | 0.235268161578884 | 0
+glm-5-3-flash | GLM-5.3-Flash (Max) | max | glm-5-3-flash | 2026-08-26 | standard | 0.198915233995969 | 0
+mistral-large-4 | Mistral Large 4 (High) | high | mistral-large-4 | 2026-10-29 | standard | 0.1496138996139 | 0
+mistral-large-4-preview | Mistral Large 4 Preview |  | mistral-large-4-preview | 2026-10-06 | standard | 0.160214245442586 | 0
+mistral-large-4-medium | Mistral Large 4 (Medium) | medium | mistral-large-4 | 2026-10-29 | standard | 0.0894998537584089 | 0
+qwen3-8-27b | Qwen3.8 27B (Xhigh) | xhigh | qwen3-8-27b | 2026-08-14 | standard | 0.154908668430904 | 0
+minimax-m3 | MiniMax-M3 |  | minimax-m3 | 2026-06-01 | standard | 0.0106990014265335 | 0
+reflection-beam | Beam 1.0 |  | reflection-beam | 2026-10-16 | standard | 0.0689289501590668 | 0
+nvidia-nemotron-3-ultra-550b-a55b | Nemotron 3 Ultra 550B A55B (Reasoning) |  | nemotron-3-ultra-550b-a55b | 2026-06-04 | standard | 0.010482180293501 | 0
+qwen3-8-2-4t-a95b | Qwen3.8 2.4T A95B |  | qwen3-8-2-4t-a95b | 2026-08-12 | standard | 0.094607964382884 | 0.24242424242424243
+gpt-6-sol-daybreak-blue | GPT-6 Sol (Daybreak Blue, max) | max | gpt-6-sol-daybreak-blue | 2026-09-22 | unmitigated | 0.481238141533251 | 0
+muse-spark-1-3-xhigh | Muse Spark 1.3 (Xhigh) | xhigh | muse-spark-1-3 | 2026-09-02 | standard | 0.125391849529781 | 0
+deepseek-v4-1-flash | DeepSeek V4.1 Flash (Max) | max | deepseek-v4-1-flash | 2026-09-10 | standard | 0.31199859972578 | 0
+kimi-k3 | Kimi K3 (Max) | max | kimi-k3 | 2026-07-16 | standard | 0.124543341082697 | 0
+
+=== (3b) Site-wide release list in the same page (nav props "releases", 548 entries), cohort-relevant entries: slug | name | releaseDate | modelNames ===
+claude-fable-5-2 | Claude Fable 5.2 | 2026-11-09 | Claude Fable 5.2 (Max, Default Fallback); Claude Fable 5.2 (Xhigh, Default Fallback); Claude Fable 5.2 (High, Default Fallback); Claude Fable 5.2 (Medium, Default Fallback); Claude Fable 5.2 (Low, Default Fallback)
+claude-opus-5-5 | Claude Opus 5.5 | 2026-09-22 | Claude Opus 5.5 (Max, Default Fallback); Claude Opus 5.5 (Xhigh, Default Fallback); Claude Opus 5.5 (High, Default Fallback); Claude Opus 5.5 (Medium, Default Fallback); Claude Opus 5.5 (Low, Default Fallback)
+claude-haiku-5-5 | Claude Haiku 5.5 | 2026-10-07 | Claude Haiku 5.5 (Max); Claude Haiku 5.5 (Xhigh); Claude Haiku 5.5 (High); Claude Haiku 5.5 (Medium); Claude Haiku 5.5 (Low)
+gpt-6-2-astra | GPT-6.2 Astra | 2026-11-17 | GPT-6.2 Astra (Max); GPT-6.2 Astra (Xhigh); GPT-6.2 Astra (High); GPT-6.2 Astra (Medium); GPT-6.2 Astra (Low)
+gpt-6-2-sol | GPT-6.2 Sol | 2026-11-17 | GPT-6.2 Sol (Max); GPT-6.2 Sol (Xhigh); GPT-6.2 Sol (High); GPT-6.2 Sol (Medium); GPT-6.2 Sol (Low)
+gpt-6-1-sol | GPT-6.1 Sol | 2026-09-29 | GPT-6.1 Sol (Max); GPT-6.1 Sol (Xhigh); GPT-6.1 Sol (High); GPT-6.1 Sol (Medium); GPT-6.1 Sol (Low)
+gpt-6-1-terra | GPT-6.1 Terra | 2026-10-26 | GPT-6.1 Terra (Max); GPT-6.1 Terra (Xhigh); GPT-6.1 Terra (High); GPT-6.1 Terra (Medium); GPT-6.1 Terra (Non-reasoning); GPT-6.1 Terra (Low)
+gpt-6-luna | GPT-6 Luna | 2026-09-22 | GPT-6 Luna (Max); GPT-6 Luna (Xhigh); GPT-6 Luna (High); GPT-6 Luna (Medium); GPT-6 Luna (Low); GPT-6 Luna (Non-reasoning)
+gemini-4-neon | Gemini 4 Neon | 2026-11-18 | Gemini 4 Neon (Xhigh); Gemini 4 Neon (High); Gemini 4 Neon (Medium); Gemini 4 Neon (Low)
+gemini-4-carbon | Gemini 4 Carbon | 2026-10-28 | Gemini 4 Carbon (High); Gemini 4 Carbon (Medium); Gemini 4 Carbon (Low)
+muse-ember | Muse Ember | 2026-11-09 | Muse Ember (Max); Muse Ember (Xhigh)

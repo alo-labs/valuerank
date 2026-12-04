@@ -1,0 +1,726 @@
+{
+ "rows": [
+  {
+   "slug": "surge-sudo-l7",
+   "owner_url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-fable-5-2",
+    "claude-opus-5-5",
+    "gpt-6.2-astra",
+    "gemini-4-neon-high",
+    "gpt-6.2-sol",
+    "gpt-6.1-sol",
+    "gemini-4-carbon"
+   ],
+   "cohort_partial": [
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gemini-4-neon",
+    "gemini-4-neon-medium",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gpt-6.1-sol-medium"
+   ],
+   "last_update": "board undated; blog dated 2026-11-24 (also shows 2026-10-08); BenchLM capture 2026-12-03",
+   "runner": "Surge AI (data and evaluation company, not a model vendor); harness not stated",
+   "sdlc_fit": "yes (senior engineering judgment for coding agents, 60 tasks)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://surgehq.ai/benchmarks/sudo-l7",
+    "note": "7 exact: Fable 5.2 Adaptive/Max, Opus 5.5 Adaptive/Max, GPT 6.2 Astra Max, Gemini 4 Neon High, GPT 6.2 Sol Max, GPT 6.1 Sol Max, Gemini 4 Carbon High. No Haiku 5.5, GPT-6.1 Terra, GPT-6 Luna or Muse Ember rows. Board page itself shows no date; reuse terms not stated.",
+    "quote": "4 GEMINI 4 Neon High 38.3%"
+   }
+  },
+  {
+   "slug": "android-bench",
+   "owner_url": "https://developer.android.com/bench",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-fable-5-2",
+    "claude-opus-5-5",
+    "gpt-6.1-sol",
+    "gemini-4-neon-high",
+    "gemini-4-carbon"
+   ],
+   "cohort_partial": [
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "gpt-6.1-sol-medium",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-medium",
+    "gemini-4-neon",
+    "gemini-4-neon-medium",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low"
+   ],
+   "last_update": "2026-11-25 (\"Latest results as of November 25th\")",
+   "runner": "Google Android Developers team (runs all labs' models in their own agents; Google is also a model vendor)",
+   "sdlc_fit": "yes (long-horizon Android engineering: UI, migrations, multi-file builds)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://developer.android.com/bench",
+    "note": "5 exact: Claude Fable 5.2 (max), Claude Opus 5.5 (max), GPT 6.1 Sol (max), Gemini 4 Neon (high), Gemini 4 Carbon (high). Partial: GPT 6.1 Terra (max), Claude Haiku 5.5 (max), GPT 6 Luna (default). No GPT-6.2 or Muse Ember rows. Independence flag: vendor-run board that includes its own Gemini rows. The separate 1.0 tab is stale (August 11) with no effort.",
+    "quote": "Android Bench results now include reasoning level used."
+   }
+  },
+  {
+   "slug": "kernelbench-cuda",
+   "owner_url": "https://kernelbench.com/",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gemini-4-carbon",
+    "gemini-4-neon",
+    "claude-fable-5-2-high",
+    "gpt-6-luna-xhigh",
+    "gpt-6.2-astra-xhigh"
+   ],
+   "cohort_partial": [
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "claude-fable-5-2",
+    "claude-fable-5-2-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "claude-opus-5-5",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium"
+   ],
+   "last_update": "newest run id 2026-12-02 (leaderboard.json in repo)",
+   "runner": "independent individual (Elliot Arledge)",
+   "sdlc_fit": "partial (GPU kernel optimisation, 3 CUDA problems)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/Infatoshi/kernelbench.com/master/benchmarks/cuda/results/leaderboard.json",
+    "note": "5 exact from the public data file: gemini-4-carbon-high, gemini-4-neon-xhigh, claude-fable-5-2 [high], gpt-6-luna [xhigh], gpt-6.2-astra [xhigh]. Partial: claude-opus-5-5 [xhigh], claude-haiku-5-5 [max], gpt-6.1-sol [xhigh]. The front-page CUDA table omits the Luna, Haiku and GPT-6.1 Sol rows that the JSON holds. Only 3 tasks; fit is partial (the ledger treats Stanford KernelBench as out-of-category and kernelbench-hard as abandoned). The sibling KernelBenchMega board has 4 exact (Neon xhigh, Carbon high, Fable 5.2 high, GPT-6.2 Astra xhigh).",
+    "quote": "\"label\": \"agy/gemini-4-carbon-high\""
+   }
+  },
+  {
+   "slug": "runebench",
+   "owner_url": "https://maxbittker.github.io/runebench/",
+   "effort_per_row": "some",
+   "cohort_exact": [
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-xhigh",
+    "claude-fable-5-2-xhigh",
+    "gpt-6-luna-high"
+   ],
+   "cohort_partial": [
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-medium",
+    "claude-fable-5-2",
+    "claude-fable-5-2-high",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-medium",
+    "claude-opus-5-5",
+    "gemini-4-neon",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low",
+    "muse-ember",
+    "muse-ember-xhigh"
+   ],
+   "last_update": "repo pushed 2026-11-20",
+   "runner": "independent individual (Max Bittker)",
+   "sdlc_fit": "no (game-playing via a TypeScript SDK, not SDLC work)",
+   "recommended": "excluded:out-of-category",
+   "evidence": {
+    "url": "https://maxbittker.github.io/runebench/",
+    "note": "6 exact effort-labelled rows (GPT-6.2 Sol xh/hi, GPT-6.2 Astra hi/xh, Fable 5.2 xh, GPT-6 Luna hi); unlabelled rows (e.g. 'GPT-6.2 Sol', 'Opus 5.5') have no documented default. Excluded because the task is RuneScape gameplay. 'Best of 1', wide error margins.",
+    "quote": "Runebench evaluates AI coding agents on their ability to play RuneScape via a typescript sdk"
+   }
+  },
+  {
+   "slug": "mercor-apex-swe",
+   "owner_url": "https://www.mercor.com/apex/apex-swe-leaderboard/",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-opus-5-5",
+    "muse-ember",
+    "gpt-6.1-sol"
+   ],
+   "cohort_partial": [
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low",
+    "gpt-6.1-sol-medium",
+    "muse-ember-xhigh"
+   ],
+   "last_update": "undated on page; BenchLM capture 2026-12-03",
+   "runner": "Mercor (benchmark owner; evaluates labs' models in Terminus-2 and Inspect harnesses)",
+   "sdlc_fit": "yes (integration and observability SWE tasks)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.mercor.com/apex/apex-swe-leaderboard/",
+    "note": "3 exact (Opus 5.5 Max, Muse Ember Max, GPT-6.1 Sol Max); Haiku 5.5 Max and GPT-6 Luna Max are partial. No GPT-6.2, Fable 5.2, Gemini 4 Neon/Carbon or GPT-6.1 Terra rows. Fewer than 5.",
+    "quote": "Muse EmberMax 52.9% ±6.1%"
+   }
+  },
+  {
+   "slug": "mercor-swe-bench-verified-extended",
+   "owner_url": "https://www.mercor.com/apex/mercor-extended/ots-held-out-swe-bench-verified-leaderboard/",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-opus-5-5",
+    "gpt-6.1-sol"
+   ],
+   "cohort_partial": [
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low",
+    "gpt-6.1-sol-medium"
+   ],
+   "last_update": "undated; BenchLM capture 2026-12-03",
+   "runner": "Mercor (independent run, 500 public + 50 held-out tasks)",
+   "sdlc_fit": "yes (issue resolution)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.mercor.com/apex/mercor-extended/ots-held-out-swe-bench-verified-leaderboard/",
+    "note": "2 exact (Opus 5.5 Max, GPT-6.1 Sol Max); Haiku 5.5 Max and GPT-6 Luna Max partial. Same model set as APEX-SWE. Fewer than 5.",
+    "quote": "Opus 5.5Max ... Score on this Mercor-extended benchmark: 66.0%"
+   }
+  },
+  {
+   "slug": "openclaw-shellbench",
+   "owner_url": "https://www.kaggle.com/benchmarks/openclaw-foundation/shellbench",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gemini-4-carbon",
+    "claude-fable-5-2-high",
+    "gpt-6-luna-high"
+   ],
+   "cohort_partial": [
+    "claude-fable-5-2",
+    "claude-fable-5-2-xhigh",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "claude-opus-5-5"
+   ],
+   "last_update": "2026-11-24 (evaluation date); blog 2026-12-03",
+   "runner": "OpenClaw Foundation with collaborators; Kaggle-hosted",
+   "sdlc_fit": "partial (100 everyday shell-agent requests)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.kaggle.com/api/v1/benchmarks/openclaw-foundation/shellbench/leaderboard",
+    "note": "Every Kaggle row is 'High Reasoning', so only high-effort cohort configs are exact: Gemini 4 Carbon, Fable 5.2 high, GPT-6 Luna high (3). GPT-6.1 Sol and Opus 5.5 high are partial. GPT-6.2 rows appear only in the blog's harness averages without effort. Fewer than 5.",
+    "quote": "GPT-6.1 Sol High Reasoning 64.33%"
+   }
+  },
+  {
+   "slug": "scarfbench",
+   "owner_url": "https://www.kaggle.com/benchmarks/ibm-research/scarfbench",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-opus-5-5",
+    "gpt-6.1-sol"
+   ],
+   "cohort_partial": [
+    "gpt-6.1-sol-medium"
+   ],
+   "last_update": "2026-10-17 (evaluation dates)",
+   "runner": "IBM Research (benchmark owner), Kaggle-hosted",
+   "sdlc_fit": "yes (Java framework migration)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.kaggle.com/api/v1/benchmarks/ibm-research/scarfbench/leaderboard",
+    "note": "2 exact (Claude Opus 5.5 Max Reasoning, GPT-6.1 Sol Max Reasoning). Owner site scarfbench.info still shows an older 5-row table. Fewer than 5.",
+    "quote": "Claude Opus 5.5 | Max Reasoning | Claude Code 2.1.280 | 70.55%"
+   }
+  },
+  {
+   "slug": "maxxbench",
+   "owner_url": "https://unlap.ai/maxxbench/",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-opus-5-5",
+    "muse-ember"
+   ],
+   "cohort_partial": [
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low",
+    "muse-ember-xhigh"
+   ],
+   "last_update": "undated (latest research post 2026-11-19); BenchLM 2026-12-04",
+   "runner": "unLAP (independent)",
+   "sdlc_fit": "yes (mutated DeepSWE issue tasks)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://unlap.ai/maxxbench/",
+    "note": "2 exact (Claude Opus 5.5 max, Muse Ember 1.0 max); Haiku 5.5 max and GPT-6 Luna max partial. Mostly previous-generation models. Fewer than 5.",
+    "quote": "Claude Opus 5.5 | max | 76.4%"
+   }
+  },
+  {
+   "slug": "agenticrl-bench",
+   "owner_url": "https://agenticrl-bench.env-lab.ai/leaderboard",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-opus-5-5",
+    "gemini-4-carbon",
+    "claude-fable-5-2"
+   ],
+   "cohort_partial": [
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gemini-4-neon",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low"
+   ],
+   "last_update": "2026-11-14 (owner board); Kaggle evaluations to 2026-11-22",
+   "runner": "Eigent AI / Env-Lab (benchmark owner)",
+   "sdlc_fit": "partial (coding agents on agentic-RL engineering)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://agenticrl-bench.env-lab.ai/leaderboard",
+    "note": "Owner board: 3 exact (Opus 5.5 max, Gemini 4 Carbon high, Fable 5.2 max). The Kaggle board adds GPT-6.1 Sol, GPT-6.2 Astra/Sol and Gemini 4 Neon without effort (partial). Only 19 tasks. Fewer than 5.",
+    "quote": "Claude Opus 5.5 (max, Claude Code) | 14.0%"
+   }
+  },
+  {
+   "slug": "frontiercs-2",
+   "owner_url": "https://frontier-cs.org/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "claude-opus-5-5",
+    "gemini-4-neon",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "gemini-4-carbon",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-medium",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium"
+   ],
+   "last_update": "2026-12-03",
+   "runner": "FrontierCS team (Berkeley/Princeton), independent",
+   "sdlc_fit": "partial (CS research engineering)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://frontier-cs.org/",
+    "note": "Rows name the harness (Codex CLI, Antigravity, Claude Code) but no effort anywhere on the page; 0 exact.",
+    "quote": "Last updated: December 3, 2026"
+   }
+  },
+  {
+   "slug": "gba-eval",
+   "owner_url": "https://gbaeval.com/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-opus-5-5",
+    "claude-fable-5-2",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium"
+   ],
+   "last_update": "2026-11-14 (graded_at)",
+   "runner": "independent",
+   "sdlc_fit": "partial (build a GBA emulator)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://gbaeval.com/results/leaderboard.json",
+    "note": "No effort field in the data file; cohort models present: Opus 5.5, Fable 5.2, GPT-6.1 Sol. 0 exact.",
+    "quote": "\"label\":\"Claude Opus 5.5\" ... \"graded_at\":\"2026-11-14T01:35:31Z\""
+   }
+  },
+  {
+   "slug": "convex-evals",
+   "owner_url": "https://www.convex.dev/evals/coding/no-guidelines",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-fable-5-2",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gemini-4-neon",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "claude-opus-5-5",
+    "gemini-4-carbon",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-medium",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low",
+    "muse-ember",
+    "muse-ember-xhigh",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low"
+   ],
+   "last_update": "2026-11-18 (benchmark version)",
+   "runner": "Convex (platform vendor, not a model vendor); models via OpenRouter",
+   "sdlc_fit": "partial (Convex backend code generation)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.convex.dev/evals/coding/no-guidelines",
+    "note": "Every cohort model version appears, but no row has an effort label and the repo documents no effort setting for coding evals; all 31 cohort configs are partial at best, 0 exact.",
+    "quote": "18 November 2026 (current)"
+   }
+  },
+  {
+   "slug": "openhands-index",
+   "owner_url": "https://index.openhands.dev/home",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "newest entry release 2026-06-09; BenchLM snapshot 2026-11-16",
+   "runner": "OpenHands (All Hands AI)",
+   "sdlc_fit": "yes",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://index.openhands.dev/api/leaderboard",
+    "note": "33 entries, none a cohort model version; no effort field. 0 exact, 0 partial.",
+    "quote": "\"language_model\":\"claude-fable-5\""
+   }
+  },
+  {
+   "slug": "swe-refactor-bench",
+   "owner_url": "https://lab.einsia.ai/swe-refactor-bench/leaderboard/",
+   "effort_per_row": "yes",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "undated; BenchLM snapshot 2026-12-01",
+   "runner": "Navers Lab (Einsia)",
+   "sdlc_fit": "yes (long-horizon refactoring)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://lab.einsia.ai/swe-refactor-bench/leaderboard/",
+    "note": "Full effort sweeps per model, but only Opus 5, GPT-5.6 Sol/Luna, Sonnet 5 and open models; no cohort versions. Worth watching if it adds GPT-6.2/Fable 5.2 sweeps.",
+    "quote": "claude-opus-5 | Anthropic | xhigh | 47.0"
+   }
+  },
+  {
+   "slug": "nl2repo-pro",
+   "owner_url": "https://tokenwave.ai/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-opus-5-5",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium"
+   ],
+   "last_update": "undated; BenchLM read 2026-12-03",
+   "runner": "TokenWave AI",
+   "sdlc_fit": "yes",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://tokenwave.ai/",
+    "note": "4 rows, no effort labels; 0 exact.",
+    "quote": "1 | Claude-Opus-5.5 | Claude Code | 61.7"
+   }
+  },
+  {
+   "slug": "expertcrowd-swe",
+   "owner_url": "https://www.toptal.com/expertcrowd/benchmarks/expertcrowd-swe-benchmark",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-opus-5-5"
+   ],
+   "last_update": "2026-10-13",
+   "runner": "Toptal ExpertCrowd with HUD",
+   "sdlc_fit": "yes (issue resolution, 100 tasks)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.toptal.com/expertcrowd/benchmarks/expertcrowd-swe-benchmark",
+    "note": "Seven models 'with extended reasoning enabled' (no level); only cohort model is Opus 5.5. 0 exact.",
+    "quote": "Each model attempted every task five times with extended reasoning enabled."
+   }
+  },
+  {
+   "slug": "bridgebench",
+   "owner_url": "https://www.bridgebench.ai/leaderboard",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-opus-5-5",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low"
+   ],
+   "last_update": "2026-10-19 (BenchLM data verified)",
+   "runner": "BridgeBench (method undisclosed per BenchLM)",
+   "sdlc_fit": "partial",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://benchlm.ai/benchmarks/bridgebench",
+    "note": "Owner page not fetched; BenchLM mirror shows ratings without effort and notes the method is not disclosed. 0 exact.",
+    "quote": "BridgeBench does not disclose its prop"
+   }
+  },
+  {
+   "slug": "gso",
+   "owner_url": "https://gso-bench.github.io/",
+   "effort_per_row": "unknown",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "latest changelog 2026-09-27",
+   "runner": "GSO team (independent)",
+   "sdlc_fit": "yes (repo-level performance optimisation)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://gso-bench.github.io/",
+    "note": "Leaderboard rows load client-side and were not read (search budget exhausted before a data file could be located). Unverified; worth a rendered read.",
+    "quote": "Loading leaderboard..."
+   }
+  },
+  {
+   "slug": "idebench",
+   "owner_url": "https://www.afterquery.com/leaderboard/ide-bench",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "undated (Claude 4.5 / GPT-5.2 era rows)",
+   "runner": "AfterQuery",
+   "sdlc_fit": "yes",
+   "recommended": "excluded:abandoned",
+   "evidence": {
+    "url": "https://www.afterquery.com/leaderboard/ide-bench",
+    "note": "No cohort model versions; no effort labels.",
+    "quote": "Claude Sonnet 4.5 (Anthropic) | 87.5%"
+   }
+  },
+  {
+   "slug": "appbench",
+   "owner_url": "https://www.afterquery.com/leaderboard/app-bench",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "tools tested as of December 2025",
+   "runner": "AfterQuery",
+   "sdlc_fit": "partial (web-app builders compared as products)",
+   "recommended": "excluded:abandoned",
+   "evidence": {
+    "url": "https://www.afterquery.com/leaderboard/app-bench",
+    "note": "Stale; no cohort model versions.",
+    "quote": "Claude Code (Opus 4.5) (Anthropic): 67.5%"
+   }
+  },
+  {
+   "slug": "edgebench",
+   "owner_url": "https://edge-bench.org/",
+   "effort_per_row": "unknown",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "2026-07-02",
+   "runner": "ByteDance Seed",
+   "sdlc_fit": "partial",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://edge-bench.org/",
+    "note": "Table rows not in static page; BenchLM shows 5 models from the July release; no cohort rows seen.",
+    "quote": "Aggregate model leaderboard from Table 2"
+   }
+  },
+  {
+   "slug": "wolfbench",
+   "owner_url": "https://wolfbench.ai/",
+   "effort_per_row": "yes",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "2026-09-10",
+   "runner": "independent individual (Wolfram Ravenwolf)",
+   "sdlc_fit": "yes (Terminal-Bench 2.0 runs)",
+   "recommended": "excluded:abandoned",
+   "evidence": {
+    "url": "https://wolfbench.ai/",
+    "note": "Effort labels present but only GPT-5.6/GPT-5.5/Opus 4.7-era models; no update since September.",
+    "quote": "GPT-5.6 Sol: WI 84.6, reasoning \"max\""
+   }
+  },
+  {
+   "slug": "long-horizon-terminal-bench",
+   "owner_url": "https://zli12321.github.io/LHTB/leaderboard.html",
+   "effort_per_row": "unknown",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "unknown",
+   "runner": "LHTB authors; community submissions",
+   "sdlc_fit": "yes",
+   "recommended": "excluded:no-public-source",
+   "evidence": {
+    "url": "https://zli12321.github.io/LHTB/leaderboard.html",
+    "note": "Leaderboard table has headers only in the static page; no rows readable.",
+    "quote": "The seed entries are our Terminus-2 baselines; the board grows as the community submits."
+   }
+  },
+  {
+   "slug": "vision2web",
+   "owner_url": "https://vision2web-bench.github.io/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "unknown",
+   "runner": "Vision2Web authors",
+   "sdlc_fit": "yes (web building from prototypes)",
+   "recommended": "excluded:no-public-source",
+   "evidence": {
+    "url": "https://vision2web-bench.github.io/",
+    "note": "Board empty ('No results yet for this season').",
+    "quote": "No results yet for this season"
+   }
+  },
+  {
+   "slug": "swe-bench-mobile",
+   "owner_url": "https://swebenchmobile.com",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "undated (2025-era models)",
+   "runner": "SWE-Bench Mobile authors",
+   "sdlc_fit": "yes",
+   "recommended": "excluded:abandoned",
+   "evidence": {
+    "url": "https://swebenchmobile.com",
+    "note": "5 rows (Opus 4.5, Sonnet 4.5, GLM 4.6); no cohort models.",
+    "quote": "Cursor | Opus 4.5 | 12.0%"
+   }
+  },
+  {
+   "slug": "cli-bench-one-shot",
+   "owner_url": "https://blog.donweb.com/benchmark-agentes-codigo-cli-bench-kaggle/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-opus-5-5"
+   ],
+   "last_update": "2026-10-10 (Kaggle port)",
+   "runner": "independent individual",
+   "sdlc_fit": "yes (6 one-shot code tasks)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://blog.donweb.com/benchmark-agentes-codigo-cli-bench-kaggle/",
+    "note": "6 tasks, no effort, only Opus 5.5 from the cohort.",
+    "quote": "\"Opus 5.5\" (claude-opus-5-5-default) 6/6"
+   }
+  },
+  {
+   "slug": "mercor-openworldengineer",
+   "owner_url": "https://www.mercor.com/apex/open-world-engineer-leaderboard/",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "claude-fable-5-2",
+    "claude-opus-5-5",
+    "gpt-6.1-sol",
+    "gemini-4-neon",
+    "gemini-4-carbon"
+   ],
+   "cohort_partial": [
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "gpt-6.1-sol-medium",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium"
+   ],
+   "last_update": "Release 1.0 preview, Mercor data of November 2026 (BenchLM)",
+   "runner": "Mercor",
+   "sdlc_fit": "no (physical engineering design tasks, e.g. aircraft design)",
+   "recommended": "excluded:out-of-category",
+   "evidence": {
+    "url": "https://benchlm.ai/benchmarks/openworldengineer-bench",
+    "note": "Read from the BenchLM mirror only (owner page not fetched): 7 effort-labelled cohort rows (GPT-6.2 Astra/Sol max, Fable 5.2 max, Opus 5.5 max, GPT-6.1 Sol max, Gemini 4 Neon xhigh, Gemini 4 Carbon high). Excluded because the work is physical engineering, not software.",
+    "quote": "Gemini 4 NeonGooglexhigh reasoning95% interval 31.1 to 45.1"
+   }
+  }
+ ]
+}

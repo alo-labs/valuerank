@@ -1,0 +1,419 @@
+{
+ "product": "OpenCompass 司南 benchmark board V3.0, 编程 (Programming) sub-score",
+ "slug": "opencompass-benchmark-board",
+ "grade": "screening",
+ "version_or_commit": "司南基准评测榜单 V3.0, updated 2026-12-02 (data file id 20261202163736)",
+ "range": "AB",
+ "items": [
+  {
+   "id": "A1",
+   "level": "partial",
+   "addon": false,
+   "note": "Cohort-relevant rows carry an effort suffix in the model name, e.g. Claude Fable 5.2 (max), Gemini 4 Carbon (high). Four of 30 rows have none (Ling-3.2-flash, MiniMax-M3, MiMo-V2.6-Pro, Ling-3.1-flash), and no page states that the suffix is the reasoning effort or how it was set.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "1 Claude Fable 5.2 (max) 闭源 · Anthropic 2026-11-09 2026/11/18 - 73.38 79.97 66.91 79.1 67.52",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A2",
+   "level": "native",
+   "addon": false,
+   "note": "Board header is dated, each row has a 评测时间 (evaluation date), and the data sits in static JSON files on the CDN. Capture is technically easy, but see the 服务协议 note: clauses 3.4.2 and 4.6 restrict redisplay and automated copying.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "2026-12-02 更新 · 司南基准评测榜单V3.0",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A3",
+   "level": "native",
+   "addon": false,
+   "note": "编程 is a weighted score (编程加权分) of two percent-scale benchmarks: 0.6 x SWE-bench Pro Verified + 0.4 x Terminal-Bench 4.0 (checked on Fable 5.2: 0.6*70.72+0.4*61.2=66.91). On the 0-100 scale.",
+   "url": "https://cdn.opencompass.org.cn/assets/lm/data-lm-ability_benchmark.json?id=20261202163736",
+   "quote": "{\"key\":\"claude-fable-5-2\",\"Average\":66.91,\"SWE-bench Pro Verified\":70.72,\"Terminal-Bench 4.0\":61.2}",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A4",
+   "level": "none",
+   "addon": false,
+   "note": "No harness or agent scaffold is stated for SWE-bench Pro Verified or Terminal-Bench 4.0. Searched: the board, 评测维度说明 (rule-versions), 榜单规则 (rule), the data and column JSON (no harness, scaffold, agent, framework, Terminus, OpenHands, SWE-agent or effort keys), and the dataset JSON files.",
+   "url": "https://rank.opencompass.org.cn/rule-versions?type=benchmark",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A5",
+   "level": "partial",
+   "addon": false,
+   "note": "OpenCompass (Shanghai AI Lab) selects models and runs a unified scheme, but vendors may apply and must supply credentials and suggested parameters. Vendor self-tests are only a reference. Final results are those OpenCompass 'completed or confirmed' (完成或确认), so some rows could be vendor-run numbers that OpenCompass confirmed. Rows are not labelled by run source.",
+   "url": "https://rank.opencompass.org.cn/rule?type=benchmark",
+   "quote": "厂商自测结果仅作为评测核验与复现参考，最终榜单结果以司南按照统一评测方案完成或确认的结果为准。",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A6",
+   "level": "native",
+   "addon": false,
+   "note": "The 编程 leaf is SWE-bench Pro Verified (repo issue resolution, 15% of total) plus Terminal-Bench 4.0 (terminal agent tasks, 10%). The headline score is not SWE-specific; only the 编程 sub-score is the candidate.",
+   "url": "https://rank.opencompass.org.cn/rule-versions?type=benchmark",
+   "quote": "编程（占比 25%） 考察模型在真实软件工程及终端环境中的代码生成、问题定位、调试修改与工程执行能力。",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A7",
+   "level": "native",
+   "addon": false,
+   "note": "2026-12-02 update added GPT-6.2 Astra, GPT-6.2 Sol, Gemini 4 Neon, Grok 4.7 and Qwen4-Max. The board's first release was 2026-11-18, so it has a short history (2 updates).",
+   "url": "https://cdn.opencompass.org.cn/assets/lm/history-lm-ability-benchmark.json",
+   "quote": "\"id\": \"2026-12-02-benchmark-five-models\", \"date\": \"2026-12-02\"",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A8",
+   "level": "native",
+   "addon": false,
+   "note": "编程 top is 66.91 (Fable 5.2 max). Cohort rows span 54.95 to 66.91, but the top six sit within 3.65 points (63.26-66.91), so separation at the frontier is narrow, though not at the ceiling.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "GPT-6.2 Astra (max) 闭源 · OpenAI 2026-11-17 2026/12/02 - 73.35 77.89 65.94 80.34 69.24",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A9",
+   "level": "native",
+   "addon": false,
+   "note": "An OpenCompass (Shanghai AI Lab) board, not an Artificial Analysis evaluation. Overlap note: it contains Terminal-Bench 4.0 run by OpenCompass, a different version and runner from ValueRank's Terminal-Bench 4.1 AA leaf.",
+   "url": "https://rank.opencompass.org.cn/rule-versions?type=benchmark",
+   "quote": "编程（25%） Terminal-Bench 4.0 10% 考察模型在终端环境中完成软件工程、系统管理、数据处理、模型训练、安全等智能体任务能力。 否 是",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B1",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.2 Astra (xhigh): only the row GPT-6.2 Astra (max) exists, 编程 65.94.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "GPT-6.2 Astra (max) 闭源 · OpenAI 2026-11-17 2026/12/02 - 73.35 77.89 65.94 80.34 69.24",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B2",
+   "level": "native",
+   "addon": false,
+   "note": "Row GPT-6.2 Astra (max), 编程 65.94.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "GPT-6.2 Astra (max) 闭源 · OpenAI 2026-11-17 2026/12/02 - 73.35 77.89 65.94 80.34 69.24",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B3",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.2 Astra (high): only the (max) row exists.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "GPT-6.2 Astra (max) 闭源 · OpenAI 2026-11-17 2026/12/02 - 73.35 77.89 65.94 80.34 69.24",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B4",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.2 Astra (medium): only the (max) row exists.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "GPT-6.2 Astra (max) 闭源 · OpenAI 2026-11-17 2026/12/02 - 73.35 77.89 65.94 80.34 69.24",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B5",
+   "level": "native",
+   "addon": false,
+   "note": "Row GPT-6.2 Sol (max), 编程 63.26.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "GPT-6.2 Sol (max) 闭源 · OpenAI 2026-11-17 2026/12/02 - 68.16 75.51 63.26 71.81 62.08",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B6",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.2 Sol (xhigh): only the (max) row exists.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "GPT-6.2 Sol (max) 闭源 · OpenAI 2026-11-17 2026/12/02 - 68.16 75.51 63.26 71.81 62.08",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B7",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.2 Sol (high): only the (max) row exists.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "GPT-6.2 Sol (max) 闭源 · OpenAI 2026-11-17 2026/12/02 - 68.16 75.51 63.26 71.81 62.08",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B8",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.2 Sol (medium): only the (max) row exists.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "GPT-6.2 Sol (max) 闭源 · OpenAI 2026-11-17 2026/12/02 - 68.16 75.51 63.26 71.81 62.08",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B9",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.2 Sol (low): only the (max) row exists.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "GPT-6.2 Sol (max) 闭源 · OpenAI 2026-11-17 2026/12/02 - 68.16 75.51 63.26 71.81 62.08",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B10",
+   "level": "native",
+   "addon": false,
+   "note": "Row GPT-6.1 Sol (max), 编程 54.95.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "GPT-6.1 Sol (max) 闭源 · OpenAI 2026-09-29 2026/11/18 - 62.38 79.16 54.95 64.61 50.79",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B11",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.1 Sol (medium): only the (max) row exists.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "GPT-6.1 Sol (max) 闭源 · OpenAI 2026-09-29 2026/11/18 - 62.38 79.16 54.95 64.61 50.79",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B12",
+   "level": "none",
+   "addon": false,
+   "note": "No GPT-6.1 Terra row among the 30 rows (all read) or in the data JSON.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B13",
+   "level": "none",
+   "addon": false,
+   "note": "No GPT-6.1 Terra row.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B14",
+   "level": "none",
+   "addon": false,
+   "note": "No GPT-6.1 Terra row.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B15",
+   "level": "none",
+   "addon": false,
+   "note": "No GPT-6 Luna row (GPT-6 Astra (max) is a different model).",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B16",
+   "level": "none",
+   "addon": false,
+   "note": "No GPT-6 Luna row.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B17",
+   "level": "none",
+   "addon": false,
+   "note": "No GPT-6 Luna row.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B18",
+   "level": "none",
+   "addon": false,
+   "note": "No GPT-6 Luna row.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B19",
+   "level": "native",
+   "addon": false,
+   "note": "Row Gemini 4 Neon (xhigh), 编程 64.14.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "Gemini 4 Neon (xhigh) 闭源 · Google DeepMind 2026-11-18 2026/12/02 - 70.97 80.87 64.14 74.71 64.16",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B20",
+   "level": "partial",
+   "addon": false,
+   "note": "Gemini 4 Neon (high): only the (xhigh) row exists.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "Gemini 4 Neon (xhigh) 闭源 · Google DeepMind 2026-11-18 2026/12/02 - 70.97 80.87 64.14 74.71 64.16",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B21",
+   "level": "partial",
+   "addon": false,
+   "note": "Gemini 4 Neon (medium): only the (xhigh) row exists.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "Gemini 4 Neon (xhigh) 闭源 · Google DeepMind 2026-11-18 2026/12/02 - 70.97 80.87 64.14 74.71 64.16",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B22",
+   "level": "native",
+   "addon": false,
+   "note": "Row Gemini 4 Carbon (high), 编程 65.74.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "Gemini 4 Carbon (high) 闭源 · Google DeepMind 2026-10-28 2026/11/18 - 69.05 78.58 65.74 70.88 61",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B23",
+   "level": "native",
+   "addon": false,
+   "note": "Row Claude Fable 5.2 (max), 编程 66.91.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "Claude Fable 5.2 (max) 闭源 · Anthropic 2026-11-09 2026/11/18 - 73.38 79.97 66.91 79.1 67.52",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B24",
+   "level": "partial",
+   "addon": false,
+   "note": "Claude Fable 5.2 (xhigh): only the (max) row exists.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "Claude Fable 5.2 (max) 闭源 · Anthropic 2026-11-09 2026/11/18 - 73.38 79.97 66.91 79.1 67.52",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B25",
+   "level": "partial",
+   "addon": false,
+   "note": "Claude Fable 5.2 (high): only the (max) row exists.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "Claude Fable 5.2 (max) 闭源 · Anthropic 2026-11-09 2026/11/18 - 73.38 79.97 66.91 79.1 67.52",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B26",
+   "level": "native",
+   "addon": false,
+   "note": "Row Claude Opus 5.5 (max), 编程 65.35.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "Claude Opus 5.5 (max) 闭源 · Anthropic 2026-09-22 2026/11/18 - 66.09 75.98 65.35 70.73 52.31",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B27",
+   "level": "none",
+   "addon": false,
+   "note": "No Claude Haiku 5.5 row at any effort (Anthropic rows are Fable 5.2, Opus 5.5 and Sonnet 5.5 only).",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B28",
+   "level": "none",
+   "addon": false,
+   "note": "No Claude Haiku 5.5 row.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B29",
+   "level": "none",
+   "addon": false,
+   "note": "No Claude Haiku 5.5 row.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B30",
+   "level": "none",
+   "addon": false,
+   "note": "No Muse Ember or other Muse row.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B31",
+   "level": "none",
+   "addon": false,
+   "note": "No Muse Ember row.",
+   "url": "https://rank.opencompass.org.cn/leaderboard/llm#ability?class=benchmark",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  }
+ ],
+ "blocked": [
+  "get_page_text returned only the footer on the board, rule and policy pages (client-rendered); text was read via document.body.innerText in the same rendered tab instead."
+ ],
+ "security_notes": [],
+ "facts": {
+  "programming_composition": "编程 = 25% of headline; within it SWE-bench Pro Verified 15% of total (60% of 编程; marked as 司南自建 = yes, open = yes) and Terminal-Bench 4.0 10% of total (40%; external, open). Verified: Average = 0.6*SWE + 0.4*TB on the data file.",
+  "component_scores_published": "Yes, per model in ProgrammingTable of the data JSON and on the 编程 tab.",
+  "reuse_terms": "OpenCompass开放平台服务协议 (effective 2022-08-16), linked as 服务协议 from the footer: 2.4 bars using the platform's resources for commercial purposes; 3.4.2 bars editing, arranging or compiling platform content and displaying it outside the source pages without written permission; 4.6 bars using robots, crawlers or automated means to copy or download pages or content; footer says All Rights Reserved. No open licence for the results was found. On this reading, republishing 编程 scores on ValueRank would need written permission (likely Fail, or I if permission is granted). This is not legal advice.",
+  "policy_url": "https://opencompass.org.cn/policy"
+ }
+}

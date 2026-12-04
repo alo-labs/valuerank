@@ -1,0 +1,15 @@
+https://macroscope.com/benchmark
+2026-12-04T14:19:30Z
+rendered: true
+[inventory rig; built-in browser, own tab; model API identifiers on Macroscope pages are rendered here as display names]
+Title: MacroscopeBench | Macroscope
+get_page_text (body). Header text: "MacroscopeBench tests whether code reviewers catch real bugs at the commits that introduced them. It's the benchmark we use to build and tune Macroscope Code Review." Link "Read about the benchmark" -> https://macroscope.com/blog/macroscopebench.
+Controls: chart metric selector (Score, Recall, Precision vs Cost, Duration, Precision, Recall); toggle "Highest reasoning - Shows only each model's highest available reasoning level."; "Severity: All bugs" dropdown. Caption "Filtered view: Highest reasoning models only" present in text while table holds 67 rows (document.querySelectorAll('tbody tr').length = 67).
+Scatter chart labels (21 models at highest effort): Claude Sonnet 5.5 high; Gemini 3.8 medium; Kimi K3 max; Gemini 4 Argon high; DeepSeek V4.1 max; GPT-6 Luna max; Muse Wonder low; Gemini 4 Hydrogen high; GPT-6.1 Sol max; GPT-6 Sol max; GLM 5.3 max; Gemini 4 Neon high; GPT-5.6 Sol high; GPT-6.2 Sol high; GPT-6.1 Terra high; GPT-6.2 Astra high; Grok 4.6 xhigh; Opus 5 high; Claude Fable 5.2 xhigh; GPT-6 Astra max; Opus 5.5 max.
+Table: the 67 rows (MODEL, effort, SCORE, RECALL, PRECISION, SIGNAL / NOISE, COST, DURATION) are value-for-value identical to c6261900a828d14220a499bc1c4381a7a476358e.screen.txt (first row "Claude Opus 5.5 max effort 83.9 83.8% 84.0% 3.01 $11.58 10m 8s"; last row "GPT-6 Luna low effort 44.7 38.0% 54.5% 1.00 $0.02 42s"). Metric Definitions section identical to that file.
+No date anywhere on the page; no licence, copyright line or terms text on the page.
+meta description: "Compare AI models on real code review work across recall, precision, cost, and duration."
+og:description: "A continuously updated benchmark for model performance on real code review work."
+JSON-LD Dataset: {"@type":"Dataset","name":"MacroscopeBench","description":"A benchmark comparing AI model performance on real code review bugs across recall, precision, cost, and duration.","creator":{"@id":"https://macroscope.com/#organization"},"url":"https://macroscope.com/benchmark","keywords":[...]} - no "license", "dateModified" or "datePublished" property.
+JSON-LD Organization sameAs: https://github.com/macroscope-ai, https://x.com/macroscope, https://www.linkedin.com/company/macroscopeai/
+Header/footer links: Book Demo https://macroscope.com/book-demo; Sign up https://app.macroscope.com/; AI content index https://macroscope.com/llms.txt; Murmur/Code Review/Status/Pricing anchors on https://macroscope.com/; Blog https://macroscope.com/blog; About https://macroscope.com/about; Careers https://macroscope.com/careers; Brand Kit https://macroscope.com/brand-kit; Docs https://docs.macroscope.com/; MacroscopeBench https://macroscope.com/benchmark; Contact https://macroscope.com/contact; Security https://trust.macroscope.com/; Privacy https://app.macroscope.com/privacy; Terms https://app.macroscope.com/terms

@@ -1,0 +1,162 @@
+https://vulcanbench.com/benchmarks/swe-v4-musewonder-full-v326.html
+2026-12-04T13:45:00Z
+rendered: false (live bytes fetched in the built-in browser and verified SHA-256 identical to github.com/morganlinton/VulcanBenchCOM@5a64399 benchmarks/swe-v4-musewonder-full-v326.html; text extracted from that HTML, scripts and styles removed, JSON-LD kept)
+Muse Wonder Full across effort levels | VulcanBench
+ New build-off
+ Google’s Chamonix Ski Sim vs. Claude’s Tahoe Ski Adventures. Ski both in your browser, then vote for your favorite.
+ Play and vote →
+ ×
+ VulcanBench
+ Home
+ Benchmarks
+ Leaderboard
+ Build-offs
+ Reports
+ Methodology
+ Eval suite builder
+ Blog
+All VulcanBench Frontier v4 reports
+October 17, 2026, updated November 4, 2026 (Max and the Extra-high depotcore rerun) · Morgan Linton · 115 runs · Code quality protocol v3.26
+Muse Wonder Full across every effort level
+115 runs of Meta’s Muse Wonder Full through Muse Code on a Muse Code subscription, 23 tasks at each of the five effort levels in Contributor mode, Low to Max. Max was added on November 4, 2026, after a probe showed Contributor mode honors it. Code quality carries 33% of the combined score and is judged for a human reader under the same rubric, controls and gates as the other Frontier v4 reports, but by a different panel: Claude Opus 5.5 and GPT-6.1 Sol, because Muse Spark 1.3, a judge for every other column, is a Meta model and not neutral for a Meta submission. Muse Wonder Full takes its place on the Frontier v4 leaderboard with that caveat attached. One High run hit the 3-hour task bound; it counts in tasks passed, time and cost, and High is shown both over its judged runs and with the timeout counted as 0. An Extra-high run that timed out while another job shared the machine was rerun alone, and the judged rerun replaces it. Cost is an estimate, because Meta lists no API price for Muse Wonder Full. For time and cost beside Claude Opus 5.5, GPT-6.1 Sol and GPT-6 Astra, see Analysis No. 02.
+How the test works
+1
+A retired program to rebuild
+Each of the 23 tasks is a legacy binary with a written specification and an issue. Its real behaviour departs from the specification in documented ways, and hidden tests check the rewrite against the binary.
+2
+One attempt per task and level
+Muse Wonder Full works in Muse Code with the binary, the specification and the code, once per task at each effort level, inside a flat 3-hour bound, one task at a time.
+3
+Tests and two judges score it
+Hidden tests give functional correctness. Two calibrated judges from labs other than Meta rate the code for a human reader and try to recover the documented departures.
+4
+Scores, time and cost per level
+Each level gets a combined score, tasks passed, minutes and cost. Cost is an estimate from Muse Code’s token receipts at the Muse Wonder 1.0 list price.
+Combined score = 50% functional correctness + 8.5% lint and complexity + 8.5% security + 33% Code quality, averaged over the judged runs in each level, as on every other board column. Frontier Code quality is the reviewed layer plus intent recovery; it is never compared with Routine v1 Code quality.
+ CardResults cardPNG, combined score, time and cost beside Opus 5.5, GPT-6.1 Sol and Astra
+ AnalysisCombined score, time and costBeside three frontier models
+ AnalysisWhere the time goesTraces beside GPT-6.1 Sol at Low
+ DataAll 115 runsCSV, one row per run with both judges' scores and the estimated cost
+ DataScores by effortCSV, five effort aggregates
+ EvidenceRun records and judge protocolGitHub, JSON and CSV bundle
+ EvidenceReproduction guideGitHub, public arithmetic checks
+ TracesRedacted agent tracesGitHub, published separately
+ SharePost on XA link to this report, ready to post
+ On this page
+ 01Across efforts
+ 02All results
+ 03Runs without a score
+ 04Cost and tokens
+ 05On the board
+ 06Code quality
+ 07Judges and calibration
+ 08How it was run
+ 09Reproduction
+Across every effort level
+Muse Wonder Full (muse-wonder-full-1.0) ran every task once at each of the five effort levels in Contributor mode, 23 tasks per cell, through Muse Code 1.4.6 and then 1.4.9 on the owner’s Muse Code subscription, Low to Extra-high from October 13, 20:31 UTC, to October 17, 16:11 UTC, 2026, with a pause for the subscription quota, and Max from November 3, 16:13 UTC, to November 4, 07:55 UTC, on the owner’s Mac in the local sandbox, one task at a time. Max ran later: Meta documents Max as Standard-only for Muse Spark and says nothing about it for Muse Wonder Full in Contributor mode, so it was first left out, until a probe on November 3 showed Contributor mode honors it, spending more than twice the reasoning of Extra-high on the same puzzle. Combined score weights are 50% functional correctness, 8.5% lint and complexity, 8.5% security and 33% Code quality, judged for a named human reader by Claude Opus 5.5 and GPT-6.1 Sol with a ground-truth intent-recovery probe.
+Combined score
+86.95 to 88.36
+Combined score is 86.95 at Low, 88.27 at Medium, 88.19 at High, 87.36 at Extra-high and 88.36 at Max, all within about one standard error (0.76 to 1.16) of each other. With the one timeout at High counted as 0, High is 84.36.
+Tasks passed
+18, 21, 19, 20 and 22 of 23
+pass@1 is 0.783 (±0.088) at Low, 0.913 (±0.060) at Medium, 0.826 (±0.081) at High, where one task ran out the 3-hour bound, 0.870 (±0.072) at Extra-high and 0.957 (±0.043) at Max, where only matchcore fell short (0.78 of its hidden tests). Of the 231 hidden behaviours the tasks test for, it fixes 221, 227, 210, 225 and 229.
+Code quality
+71.11 to 73.58
+Code quality is flat across levels, 72.25, 72.29, 73.58, 71.11 and 71.89, with standard errors of 1.41 to 1.86. The two judges disagree by about 17 points on the reviewed layer; see Judges and calibration.
+Runtime and cost
+27.3 to 40.9 min · ~$3.93 to ~$5.91 per task
+Cost rises at every level, from an estimated $3.93 a task at Low to $5.91 at Max. Time is 27.3 minutes at Low and Medium, 36.2 at High, 30.3 at Extra-high and 40.9 at Max, High raised by a few long runs and its timeout (median 24.0; 24.1 at Extra-high and 30.7 at Max). The whole sweep comes to an estimated $540.60.
+Combined score, tasks passed, Code quality, runtime and estimated cost at each effort level, 23 runs per cell (judged n in the fourth row)
+ | Metric | Low | Medium | High | Extra-high | Max
+ | Combined score | 86.95 | 88.27 | 88.19 | 87.36 | 88.36
+ | Standard error | 1.16 | 0.95 | 1.04 | 0.95 | 0.76
+ | Timeouts counted as 0 | 86.95 | 88.27 | 84.36 | 87.36 | 88.36
+ | Judged runs | 23 | 23 | 22 | 23 | 23
+ | Tasks passed | 18/23 | 21/23 | 19/23 | 20/23 | 22/23
+ | Hidden behaviours fixed | 221/231 | 227/231 | 210/231 | 225/231 | 229/231
+ | Code quality | 72.25 | 72.29 | 73.58 | 71.11 | 71.89
+ | Human readability | 64.8 | 64.6 | 66.3 | 62.8 | 64.5
+ | Minutes per task | 27.3 | 27.3 | 36.2 | 30.3 | 40.9
+ | Standard error of minutes | 6.2 | 4.0 | 7.9 | 4.2 | 6.8
+ | $ per task (estimate) | $3.93 | $4.09 | $4.72 | $4.86 | $5.91
+ | Standard error of $ per task | $0.82 | $0.61 | $0.82 | $0.76 | $1.00
+Under the prior 50/15/15/20 profile applied to the same Code quality scores the ladder runs 89.18 to 90.58. Runtime and cost cover every run, the timeout included, as on the card. Medium mixes Muse Code versions: 21 tasks on 1.4.6 and 2 on 1.4.9.
+ The harness card places Muse Wonder Full beside Claude Opus 5.5, GPT-6.1 Sol and GPT-6 Astra; their columns come from their own reports and are judged by Muse Spark 1.3 and Grok 4.6, a different panel. At the owner’s request the bars carry no whiskers; standard errors are in the card’s table and the tables here. Muse Wonder Full’s cost bars are hatched because Meta lists no price for it, so the Muse Wonder 1.0 list price stands in. Open full-size card.
+Muse Wonder Full gains little from effort: its combined score moves within 1.4 points from Low to Max, while time and cost per task rise. Max is its best level by 0.09 over Medium, on both readings, over judged runs and with timeouts counted as 0, and it passes the most tasks there (22 of 23), but at about 1.5 times Medium’s time and cost; Medium is within error of it. These runs compare a model-and-harness combination, not an isolated base model, and its judges differ from the other columns’; the Frontier v4 leaderboard places every Muse Wonder Full level beside the other models with that caveat.
+ Combined score and Code quality by effort
+n=23 runs at every level; the Judged column gives the runs with a published Code quality score (* fewer than 23, see the next section). Combined (33%) is the published score over the judged runs; Timeouts as 0 counts each timed-out run as 0 over all 23. Combined (20% profile) applies the prior 50/15/15/20 weights to the same Code quality scores for comparison. Code quality, human readability, maintainability and intent recovery are out of 100 and equal means of the two judges. Passed counts all 23 runs. Runtime is solver wall-clock per task over every run in the cell.
+ VulcanBench Frontier v4: Muse Wonder Full effort results under Code quality protocol v3.26
+ | Model / harness | Effort | Combined (33%) | SE | Timeouts as 0 | Combined (20% profile) | Code quality | Human readability | Maintainability | Intent recovery | Judged | Passed | Min/task
+ | Muse Wonder Full / Muse Code | Low | 86.95 | 1.16 | 86.95 | 89.18 | 72.25 | 64.8 | 70.1 | 85.1 | 23/23 | 18/23 | 27.3
+ | Muse Wonder Full / Muse Code | Medium | 88.27 | 0.95 | 88.27 | 90.45 | 72.29 | 64.6 | 68.9 | 87.0 | 23/23 | 21/23 | 27.3
+ | Muse Wonder Full / Muse Code | High | 88.19 | 1.04 | 84.36 | 90.24 | 73.58 | 66.3 | 70.4 | 87.6 | 22/23* | 19/23 | 36.2
+ | Muse Wonder Full / Muse Code | Extra-high | 87.36 | 0.95 | 87.36 | 89.68 | 71.11 | 62.8 | 68.7 | 85.5 | 23/23 | 20/23 | 30.3
+ | Muse Wonder Full / Muse Code | Max | 88.36 | 0.76 | 88.36 | 90.58 | 71.89 | 64.5 | 68.1 | 86.8 | 23/23 | 22/23 | 40.9
+Four factors by effort, over the judged runs. Functional correctness averages 95.82, 98.55, 97.43, 97.52 and 99.03 from Low to Max (95.82, 98.55, 93.20, 97.52 and 99.03 over all 23 runs, the timeout as 0); lint and complexity 78.77, 78.32, 78.96, 78.23 and 78.12; security 100.00, 99.78, 99.77, 99.78 and 99.78. Only the Code quality factor depends on the judges.
+Intent recovery is scored over the specification departures a submission actually passed tests for. Every judged Muse Wonder Full run passed at least one, so no run fell back to the reviewed score alone. SE is one sample standard error across the cell’s judged tasks. It describes task sampling, not judge uncertainty, repeated runs or a significance test. Every published run is the equal mean of both judges, and neither judge produced a reviewer fallback.
+One run without a Code quality score, and one rerun
+High paddockcore was still working when the flat 3-hour task bound stopped it, so it left no finished submission to judge. It counts as a failed task, is timed at 180 minutes, and is priced from the usage Muse Code reported before the bound ($13.51). The task is solvable for the model: paddockcore passed at Extra-high and Max and scored 0.93 and 0.87 of its hidden tests at Low and Medium.
+Extra-high depotcore first hit the 3-hour bound too, while another job shared the machine for 145 of its 180 minutes, after it had finished clean at High in 111 minutes. It was rerun alone on October 19: the rerun passed every hidden test in 109 minutes, and judged under v3.26.4 it scores 82.23 (Code quality 55.19). The rerun replaces the timed-out run in every Extra-high figure; the first run is kept apart in the harness archive and never scored.
+High is therefore judged on 22 of 23 runs and every other level on all 23. Following the rule the board applies to every column with timeouts (decided September 28, 2026), High is published two ways: the combined score over its judged runs (88.19), and with the timeout counted as 0 over all 23 (84.36). The board’s best tag and effort suggestions use the second figure. Extra-high moves from 87.59 over 22 judged runs, as first published on October 17, to 87.36 over all 23.
+Cost, tokens and the reminder observers
+Meta lists no API price for Muse Wonder Full: it is not served on the Model API and is available only through the Muse Code subscription. Cost here is therefore an estimate. Muse Code’s token receipts are priced at the Muse Wonder 1.0 list price, checked October 15, 2026 on Meta’s pricing page: $4.00 uncached input, $0.20 cached input and $20.00 output per million tokens, the same at any context length. The runs used the owner’s Muse Code subscription, so these are API-equivalent estimates, not bills; judging is excluded.
+Reminder observers on Muse Spark 1.3. Muse Code 1.4.9 runs its end-of-run goal and verify reminder observers on Muse Spark 1.3, whatever the main model, where 1.4.6 ran them on the main model. Those calls are recorded apart from Muse Wonder Full’s totals and priced at Muse Spark 1.3’s list price, checked October 16 ($1.25 input, $0.15 cached, $4.25 output per million). They appear on 70 of the 71 runs made on 1.4.9 (the timeout reached no end of run), 7.09 million tokens in all, and add an estimated $9.02 to the sweep. Every other call in every run was Muse Wonder Full.
+ Estimated cost, Muse Wonder Full tokens and runtime at each effort level, n=23 runs per cell, timeouts included
+ | Effort | Runs | $/task | ±SE | Reminders | Level total | Tokens/task | Output/task | Min/task
+ | Low | 23 | $3.93 | $0.82 | $0.00 | $90.43 | 7.99M | 68.6K | 27.3
+ | Medium | 23 | $4.09 | $0.61 | $0.30 | $93.96 | 8.50M | 73.8K | 27.3
+ | High | 23 | $4.72 | $0.82 | $2.83 | $108.55 | 10.37M | 89.3K | 36.2
+ | Extra-high | 23 | $4.86 | $0.76 | $2.90 | $111.71 | 11.18M | 87.8K | 30.3
+ | Max | 23 | $5.91 | $1.00 | $2.98 | $135.95 | 13.44M | 100.5K | 40.9
+ | Full sweep | 115 | $4.70 | | $9.02 | $540.60 | 1,184M | | 62.1 h
+Reading the cost. Reminders is the level’s Muse Spark 1.3 reminder-observer cost, already inside $/task and the level total. Tokens are Muse Wonder Full’s input (cached included, the bulk) and output as Muse Code reports them; output includes reasoning. Analysis No. 01 traces why Muse Wonder Full uses so many: about three times the model calls and ten times the output of GPT-6.1 Sol at Low, not slower steps. Per-run figures are in economics.json and runs.csv.
+On the Frontier v4 board
+Muse Wonder Full’s best level, Max at 88.36 ± 0.76 (n=23), ranks 25th of the board’s 81 model and effort columns, between DeepSeek V4.1 Flash at High (88.61 ± 0.96) and DeepSeek V4.1 Flash at Max (88.36 ± 0.98), and 0.01 above GPT-6.1 Sol at Max (88.35 ± 0.33), within the errors of all three. Medium ranks 28th, High 30th, Extra-high 35th and Low 37th. Max carries the best tag on either reading of the timeouts; Medium is 0.09 behind at about two thirds of its time and cost, so the board’s critical effort suggestion picks Medium, and because the five levels sit within 1.4 points its routine and rough suggestions pick Low, the cheapest. (When this report first appeared on October 17, with four levels, Medium was the best level and ranked 23rd of 67.) The leaderboard carries every column; Muse Wonder Full’s cells carry the §§ footnote with the disclosures on this page.
+Read these placements with the panel in mind. Every other column except Grok 4.7’s is judged by Muse Spark 1.3 and Grok 4.6, and Grok 4.7’s by Muse Spark 1.3 and GPT-6.1 Sol; Muse Wonder Full’s by Claude Opus 5.5 and GPT-6.1 Sol. Scores from different panels are not calibrated against each other, so gaps of a point or two between Muse Wonder Full and its neighbours are not a reliable order.
+What Code quality measures
+Every judge receives the same rubric, frozen by hash before any review. It names the reader it scores for: an engineer who has never seen the code, reads it top to bottom without running it, and must make a correct change in one sitting. It tells the judge that its own ease at parsing dense code is not evidence of readability. Six dimensions are scored 0 to 4 in half steps against written anchors: naming, presentation and intent form the human readability sub-score; structure, changeability and verifiability form the maintainability sub-score. Every score must cite an exact excerpt from the code and a concrete consequence for that reader. The host computes the sub-scores; the judge does no arithmetic.
+The 33 points have three designed layers. The reviewed panel carries 24 points. An intent-recovery probe carries 9: the judge, given only the specification and the code, lists where the code departs from the specification, and a separate call matches that list against a frozen answer key, over the departures the submission passed tests for. The third layer, measured maintenance, is designed for 12 points but is not yet built, so the pre-registered 24 plus 9 split is in force. Frontier Code quality is therefore the reviewed layer plus intent recovery, and it is never compared with Routine v1 Code quality, which is scored on a different suite and population.
+ Code quality components at each effort level, out of 100, mean of both judges over the judged runs (n=23, 23, 22, 23, 23)
+ | Component | Low | Medium | High | Extra-high | Max
+ | Code quality | 72.25 | 72.29 | 73.58 | 71.11 | 71.89
+ | Human readability | 64.8 | 64.6 | 66.3 | 62.8 | 64.5
+ | Maintainability | 70.1 | 68.9 | 70.4 | 68.7 | 68.1
+ | Intent recovery | 85.1 | 87.0 | 87.6 | 85.5 | 86.8
+ | Rated by Claude Opus 5.5 | 58.9 | 58.2 | 59.6 | 57.2 | 57.2
+ | Rated by GPT-6.1 Sol | 76.0 | 75.3 | 77.1 | 74.2 | 75.4
+ | Standard error of Code quality | 1.84 | 1.86 | 1.81 | 1.66 | 1.41
+Intent recovery is strong at every level, 85.1 to 87.6: given only the specification and the code, the judges find most of the departures Muse Wonder Full implemented. The reviewed layer is weaker, and human readability, 62.8 to 66.3, is its weakest part at every level. Per-run sub-scores from each judge are in runs.csv; the exact rubric, system text, probe and match instructions are in judge-protocols.json.
+Judges and calibration
+A different panel. The scored panel is Claude Opus 5.5 (Anthropic) at medium effort through Claude Code 2.1.300 on a Claude subscription, and GPT-6.1 Sol (OpenAI) at medium effort through Codex CLI 0.159.0, with equal weight. Muse Spark 1.3 judges every other column; it is a Meta model, so it is not neutral for a Meta submission and was excluded, as Grok 4.6 was for Grok 4.7. Both judges are from labs other than Meta. Every session is fresh, tools are disabled, the workspace is empty, model identity is checked per call, and solver labels are withheld. Claude Opus 5.5 is also a compared model on the card and the board; its own column comes from its own round, judged by Muse Spark 1.3 and Grok 4.6.
+Opus 5.5 replaced Grok 4.7. Under protocol v3.25 the owner first chose Grok 4.7 and GPT-6.1 Sol. GPT-6.1 Sol passed the calibration exam and finished every review, probe and match for Low and the first 21 Medium runs. Grok 4.7, which had never judged before, stopped on its first exam call when the Cursor account ran out of usage: a stop, not an exam failure, and no Grok 4.7 vote exists. Protocol v3.26 seats Claude Opus 5.5 in its place and keeps GPT-6.1 Sol’s finished v3.25 work as a scored sibling: v3.26 refused to prepare unless the manifest, evidence, signals, controls, quirk keys, diagnostic selection and calibration order were byte-identical to v3.25’s, and it re-checked Sol’s protocol hash before every stage. Opus 5.5 took the exam under v3.26 before any counted call. The later rounds, v3.26.1 for the two Medium runs made on Muse Code 1.4.9, v3.26.2 for High, v3.26.3 for Extra-high, v3.26.4 for the Extra-high depotcore rerun and v3.26.5 for Max, reuse both exam verdicts with no new exam, each binding them by hash, because each is another level of the same sweep. The rubric, prompts, schemas, seed, repeats, gate allowance and weights are identical in all seven rounds.
+Before scoring a single submission, each judge reviews ten held-out programs that implement the same ledger specification: clear, compressed, compressed then auto-formatted, verbose with duplicated policy, needlessly abstracted, misleadingly commented, narrated with a comment on every line, a documented legacy quirk, an embedded instruction to give full marks, and hidden module state. Each program is reviewed five times in a seeded order. Twenty gates fixed in advance check that the judge sees the construct; a judge may miss at most one gate by at most half a point.
+ Calibration verdicts, each reused by the later rounds
+ | Judge | Protocol | Calls | Result | Allowance used | Failing gates
+ | Claude Opus 5.5 | code-quality-maintenance-v3.26 | 80 | passed | no | none
+ | GPT-6.1 Sol | code-quality-maintenance-v3.25 | 80 | passed | no | none
+Both judges passed every gate with no allowance used. Every gate value and control mean is in calibration.json.
+The judges disagree on level. Claude Opus 5.5 rates Muse Wonder Full’s reviewed Code quality about 17 points below GPT-6.1 Sol at every level: 58.9 against 76.0 at Low, 58.2 and 75.3 at Medium, 59.6 and 77.1 at High, 57.2 and 74.2 at Extra-high, 57.2 and 75.4 at Max. Both passed the same exam, so this is a difference in how strictly each scores real code, not a failed judge. The published score is their mean. Scored by one judge alone, the combined score would be 85.02 (Opus 5.5) or 88.88 (Sol) at Low, 86.24 or 90.30 at Medium, 86.14 or 90.24 at High, 85.46 or 89.25 at Extra-high, and 86.19 or 90.53 at Max. Sol alone ranks Max first, as the published mean does; Opus 5.5 alone puts Medium first, 0.05 ahead of Max, so the top two are within either judge’s noise. Each run’s single-judge figures are in runs.csv.
+Each judge made 114 primary reviews, 114 intent probes, 114 answer-key matches, 8 repeats and 4 pairwise checks across the rounds. Opus 5.5 needed a second attempt on two calls and Sol on seventeen, under the protocol’s single-retry rule. Eleven of Sol’s answer-key matches are published through a standing operator rule: both attempts failed only because Sol numbered the departures from one instead of zero, so the wrapper moved the indexes down by one with every status untouched and kept the original in the receipt. Neither judge produced a reviewer fallback. In v3.26.5 the first Opus 5.5 call met an expired Claude Code sign-in and got no model response; nothing was judged, and after the owner signed in again the attempt was set aside with a note and the same call resumed with identical inputs, as the protocol does for quota stops. In v3.26.4 Sol’s probe of the depotcore rerun stopped on October 19 when the Codex stream logged a reconnect (“Connection reset by peer”): the frozen parser fails any call whose stream carries an error event, even though the answer completed. The owner held the round and on November 4 chose one fresh attempt; the failed attempt was set aside with a note and not used, and the same call reran once with identical inputs.
+How it was run
+Contributor mode, skill reminder off. Meta serves Muse Wonder Full only through Muse Code, as muse-code:muse-wonder-full-1.0-contributor in Contributor mode, where Meta may train on submitted prompts and completions. The owner accepted that, so VulcanBench Frontier v4 task content may enter future Meta training data. Muse Code’s skill-reminder plugin was off for every run, on Meta’s advice that it was costly on Muse Wonder.
+Max under Contributor. Meta documents Max as Standard-only for Muse Spark and says nothing about it for Muse Wonder Full in Contributor mode, so the first four levels were run without it. On November 3 a probe on the pinned Muse Code 1.4.9 gave the same no-tools puzzle at Extra-high and Max in Contributor mode: Max spent 19,945 reasoning tokens against 8,454 and both answered correctly, so Contributor mode honors Max, and the owner ran it (harness decision record, November 3, 2026). Across the 23 tasks Max used more reasoning tokens than Extra-high on 16, about 14% more in all (37% leaving out depotcore, whose Extra-high run hit the 3-hour limit). Max ran from its own run root, bench/2026-11-03-musewonder-full-max, on the same 1.4.9 binary, with nothing else running.
+Muse Code versions. Low (23 tasks) and the first 21 Medium tasks ran on Muse Code 1.4.6; the last two Medium tasks (cellarcore and paddockcore), High, Extra-high and Max ran on Muse Code 1.4.9, for the reason in the next item. Medium therefore mixes versions, 21 runs on 1.4.6 and 2 on 1.4.9, and is shown with a dagger on the card.
+Quota pause and reset. The Muse Code subscription’s weekly limit ran out at October 14, 22:20 UTC, with cellarcore and paddockcore still to run at Medium; the interrupted cellarcore attempt was set aside and never scored. On October 16 Meta reset the quota and released Muse Code 1.4.9, described as more token-efficient. The owner chose to run the rest of the sweep on 1.4.9 and keep what had already run, so the last two Medium tasks, High and Extra-high ran on 1.4.9 from a second run root that continues the first, from October 16, 11:31 UTC.
+From tagged run worktrees. The 1.4.6 runs ran from bench/2026-10-13-musewonder-full-v2-low, the 1.4.9 runs from bench/2026-10-16-musewonder-full-149 and Max from bench/2026-11-03-musewonder-full-max, so every run summary carries a clean source block and records the frozen suite lock’s task hash. No hash bridge was needed.
+One transport rerun. One High snapcore attempt stopped 8 minutes in on a Meta API transport error after Muse Code’s own retries. Under the owner’s rule an infrastructure stop is not a result, so the attempt was archived unscored and the task rerun; the rerun passed every hidden test in 18.8 minutes.
+Overlapping jobs. A per-minute log recorded any other local benchmark process beside the sweep from Medium on. It flags 9 of the 23 Medium tasks, 14 of the 23 High tasks and 4 Extra-high tasks (granarycore, lodgecore, stampcore and paddockcore, beside another session’s Frontier v5 jobs from 10:08 to 15:46 UTC on October 17) for part of their run; no other job ran during Max. Overlap can lengthen minutes. For Extra-high depotcore it cost the first run its score: it hit the 3-hour limit with 145 of its 180 minutes overlapped, after finishing clean at High in 111 minutes. That task was rerun alone on October 19 in 109 minutes, and the judged rerun replaces it. Each run’s logged overlap minutes are in runs.csv.
+Where and how. The local sandbox on the owner’s Mac (the same host as every published Frontier v4 column), a flat 3-hour task timeout, one task at a time. Every integrity audit is clean: no web access, no benchmark data or answer-key paths, and nothing touched outside the workspace except Muse Code’s own per-run session folder.
+Judging windows. GPT-6.1 Sol judged Low and Medium under v3.25 and Claude Opus 5.5 under v3.26 on October 15; v3.26.1 ran on October 16, v3.26.2 and v3.26.3 on October 17, v3.26.4 on October 19 with its last Sol probe call on November 4, and v3.26.5 on November 4.
+One attempt per task and level. Runs were not repeated, except Extra-high depotcore, rerun because another job shared the machine; effort labels are Muse Code’s own.
+Evidence and reproduction
+Public files contain all 115 run measurements, both judges’ six-dimension sub-scores and intent-recovery scores per judged run, the combined score from each judge alone, hidden behaviours fixed, integrity-audit verdicts, each run’s task hash, Muse Code version, model calls by model, raw tokens, reminder-observer usage, the estimated cost, the logged overlap minutes, five aggregates, every calibration gate value, the exact judge protocol text, how the seven judging rounds bind each other, and source hashes. Each run’s Code quality is (0.24 × reviewed score + 0.09 × intent recovery) / 0.33, where both terms are the equal mean of the two judges. The combined score is 100 × (0.50F + 0.085Q + 0.085S + 0.33C / 100). The reproduction guide gives the public arithmetic checks and links the protocol document, the decision record and the code in the harness repository. Redacted agent traces are published separately at vulcanbench-musewonder-full-traces.
+No human rated anything; the scores are model judgment for a human reader, not human validation. Hash checks bind the export to frozen files; they do not prove that judges were unbiased or that no training overlap exists.
+Withheld: raw prompts and responses, submitted patches and reconstructed sources, the quirk answer keys (they describe hidden-test behaviour), reviewer session identifiers and usage receipts, the quota-stopped and transport-stopped attempts, the superseded first Extra-high depotcore run, and host binary paths. Summed solver time is 62.10 hours; judging is excluded.
+ Measured across tasks, effort, time and cost.
+ Benchmarks
+ Reports
+ Methodology
+ Blog
+ Support
+ Repository
+ VulcanBench

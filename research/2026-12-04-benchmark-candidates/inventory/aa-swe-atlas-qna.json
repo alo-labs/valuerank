@@ -1,71 +1,291 @@
 {
- "product": "SWE-Atlas-QnA-AA (component of Artificial Analysis Coding Agent Index)",
+ "product": "SWE-Atlas-QnA-AA (component of the Artificial Analysis Coding Agent Index v2.1)",
  "slug": "aa-swe-atlas-qna",
  "repo": null,
  "version_pin": {
-  "edition": "Coding Agent Index v2.1, SWE-Atlas-QnA-AA component (124 tasks, 1,306 rubric criteria)",
-  "version_period": "v2.1: November 2026 - current",
+  "edition": "Artificial Analysis Coding Agent Index v2.1 (November 2026 - current), SWE-Atlas-QnA-AA component: 124 tasks, 1,306 rubric criteria (127 reworded), judge GPT-6 Luna (xhigh), 5 votes per criterion, 3 attempts per task, binary pass/fail (Scale Task Resolve Rate)",
+  "component_version_since": "Index v2.0 (AA X post 2026-10-23T00:17Z; snowflake-decoded): renamed SWE-Atlas-QnA-AA with the GPT-6 Luna judge; unchanged in v2.1 per the version history",
+  "index_v2_1_dated": "2026-11-14 (AA X post https://x.com/ArtificialAnlys/status/2121393821955334328, snowflake-decoded 2026-11-14T00:04Z; press article dated 2026-11-13 19:10 EST)",
   "last_updated_shown": null,
-  "rows_source": "ValueRank repository capture data/aa/coding_agents_capture.json of https://artificialanalysis.ai/agents/coding-agents, capturedAt 2026-12-03T04:51:33Z (68 rows)",
-  "read_on": "2026-12-04"
+  "task_source": "Scale AI SWE-Atlas-QnA (Codebase QnA, 124 tasks; arXiv 2605.08366 v1 2026-05-08); AA copy https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA (apache-2.0); upstream https://github.com/scaleapi/SWE-Atlas (Apache-2.0, main, 40 commits; HEAD commit and date unreadable)",
+  "read_on": "2026-12-04",
+  "board_urls": [
+   "https://artificialanalysis.ai/agents/coding-agents",
+   "https://artificialanalysis.ai/agents/coding",
+   "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
+  ]
  },
  "licence": {
-  "code": "not applicable (a results board)",
-  "reuse_terms": "Terms of Use (last revised April 28 2024): \"solely for your own personal, noncommercial use.\" and \"no part of the Site may be copied, reproduced, distributed, republished, downloaded, displayed, posted or transmitted\". Free API: \"Attribution is required for all use of our free API.\"; Data API free tier \"Internal use only with attribution\". https://artificialanalysis.ai/docs/legal/Terms-of-Use.pdf ; https://artificialanalysis.ai/api-reference ; https://artificialanalysis.ai/data-api"
+  "code": "not applicable (a results board). Task data: Apache-2.0 (AA Hugging Face dataset tag apache-2.0, 'same as upstream'; Scale repo Apache-2.0). That licence covers tasks, rubrics and judge config, not the board's scores.",
+  "results_terms_sources": [
+   {
+    "doc": "Website Terms of Use, 'Last revised: September 15 2026'",
+    "url": "https://artificialanalysis.ai/terms-of-use",
+    "quote": "solely for your own personal, noncommercial use."
+   },
+   {
+    "doc": "Website Terms of Use 2.2(d)",
+    "url": "https://artificialanalysis.ai/terms-of-use",
+    "quote": "no part of the Site may be copied, reproduced, distributed, republished, downloaded, displayed ... posted or transmitted in any form or by any means."
+   },
+   {
+    "doc": "Website Terms of Use 2.2(a)",
+    "url": "https://artificialanalysis.ai/terms-of-use",
+    "quote": "shall not license, sell, rent, lease, transfer, assign, distribute, host, or otherwise commercially exploit the Site"
+   },
+   {
+    "doc": "Website Terms of Use 2.2(c)",
+    "url": "https://artificialanalysis.ai/terms-of-use",
+    "quote": "access the Site in order to build a similar or competitive website, product, or service"
+   },
+   {
+    "doc": "Website Terms of Use 3.3(b)",
+    "url": "https://artificialanalysis.ai/terms-of-use",
+    "quote": "to generate automated searches, requests, or queries to (or to strip, scrape, or mine data from) the Site"
+   },
+   {
+    "doc": "Data Platform Terms v1.1, 'LAST REVISED ON: AUGUST 19 2026', 1.4 Data",
+    "url": "https://artificialanalysiscdn.com/legal/ProDataPlatformTerms.pdf",
+    "quote": "all information, metrics, scores, rankings, benchmarks, evaluations, indices, and other content accessible through the Platform or API"
+   },
+   {
+    "doc": "Data Platform Terms 2.3 All Tiers (b)",
+    "url": "https://artificialanalysiscdn.com/legal/ProDataPlatformTerms.pdf",
+    "quote": "share charts and visualizations publicly, subject to the attribution requirements in Section 5;"
+   },
+   {
+    "doc": "Data Platform Terms 2.3 All Tiers (c)",
+    "url": "https://artificialanalysiscdn.com/legal/ProDataPlatformTerms.pdf",
+    "quote": "make brief citations of individual Data points in publicly available content ... provided such citations include the attribution ... do not reproduce Data in a structured, tabular, or machine-readable format."
+   },
+   {
+    "doc": "Data Platform Terms 2.5 (tool paraphrase, not verbatim)",
+    "url": "https://artificialanalysiscdn.com/legal/ProDataPlatformTerms.pdf",
+    "quote": "[paraphrase] No use of Data to build or improve third-party products that benchmark or rank AI models or providers without consent, including a substantially similar index."
+   },
+   {
+    "doc": "Data Platform Terms 5.1",
+    "url": "https://artificialanalysiscdn.com/legal/ProDataPlatformTerms.pdf",
+    "quote": "Source: Artificial Analysis (artificialanalysis.ai)"
+   },
+   {
+    "doc": "Data API plans page, Free API redistribution column",
+    "url": "https://artificialanalysis.ai/data-api",
+    "quote": "Internal use only with attribution"
+   },
+   {
+    "doc": "API reference",
+    "url": "https://artificialanalysis.ai/api-reference",
+    "quote": "Attribution is required for all use of our free API. Please provide attribution to https://artificialanalysis.ai/."
+   },
+   {
+    "doc": "Older Website Terms of Use v1.0, last revised April 28, 2024 (still served; superseded in the site footer by /terms-of-use)",
+    "url": "https://artificialanalysis.ai/docs/legal/Terms-of-Use.pdf",
+    "quote": "solely for your own personal, noncommercial use."
+   }
+  ],
+  "results_open_licence": "none found: no open licence (CC, ODC, Apache) covers the board's scores; the methodology and board pages state no licence ('© 2026 Artificial Analysis').",
+  "public_noncommercial_republish_with_attribution": "ambiguous. Reading 1 (Website Terms): no; the licence is personal and noncommercial and 2.2(d) bars republishing or displaying any part of the Site, with no exception for results. Reading 2 (Data Platform Terms 2.3, all tiers incl. free): partly; public sharing of AA charts and brief citations of individual data points with 'Source: Artificial Analysis' attribution are allowed, but not reproduction in tabular or machine-readable form. A ranking table of scores would fall outside 2.3(c) on its letter, and 2.5 (paraphrased by the fetch tool) restricts using Data in third-party products that rank AI models without consent. Whether the Data Platform Terms reach a visitor without an account is not stated. Flag for the owner; no legal advice. The site owner has a stated position on AA's terms (O229); it is not assessed here.",
+  "g3_class_readings": "Fail on the letter for republishing score tables (no public grant; Website Terms forbid republishing). P for brief, attributed citations of individual scores and AA's own charts (Data Platform Terms 2.3). Ambiguous; recorded both."
  },
  "enterprise_map": [
   {
-   "path_or_feature": "Coding agents API endpoint /api/v2/language/agents/coding",
+   "path_or_feature": "Coding agents API endpoint GET /api/v2/language/agents/coding",
    "licence_or_status": "paid (Pro+ only)",
    "url": "https://artificialanalysis.ai/data-api/docs/reference",
    "quote": "Pro+ only. Free tier requests return a `403` subscription error."
   },
   {
-   "path_or_feature": "Commercial redistribution of data",
-   "licence_or_status": "paid commercial licence",
-   "url": "https://artificialanalysis.ai/data-api",
-   "quote": "Commercial licenses can cover redistribution in customer-facing products, reports, and data feeds."
+   "path_or_feature": "Chart data downloads, API and databook downloads",
+   "licence_or_status": "Pro (paid) feature; not in Free tier",
+   "url": "https://artificialanalysiscdn.com/legal/ProDataPlatformTerms.pdf",
+   "quote": "[tool paraphrase of the feature table] Free-tier users do not have Pro features such as chart data downloads and API and databook downloads."
   },
   {
-   "path_or_feature": "Commercial API (fuller data)",
-   "licence_or_status": "paid, partners",
+   "path_or_feature": "External deliverables and Derived Data distribution",
+   "licence_or_status": "Pro and Commercial only; raw files never",
+   "url": "https://artificialanalysiscdn.com/legal/ProDataPlatformTerms.pdf",
+   "quote": "Pro and Commercial Customers may not redistribute raw Data files"
+  },
+  {
+   "path_or_feature": "Provider-level data, performance over time, approved raw exports, custom benchmarking",
+   "licence_or_status": "Commercial only (executed Order Form)",
+   "url": "https://artificialanalysiscdn.com/legal/ProDataPlatformTerms.pdf",
+   "quote": "are available only under an executed Order Form."
+  },
+  {
+   "path_or_feature": "Commercial redistribution of data",
+   "licence_or_status": "Commercial API package (quote)",
+   "url": "https://artificialanalysis.ai/data-api",
+   "quote": "Commercial redistribution with attribution"
+  },
+  {
+   "path_or_feature": "Pro API external use",
+   "licence_or_status": "paid Pro tier",
+   "url": "https://artificialanalysis.ai/data-api",
+   "quote": "Restricted external use"
+  },
+  {
+   "path_or_feature": "Commercial API documentation",
+   "licence_or_status": "partners only",
    "url": "https://artificialanalysis.ai/api-reference",
-   "quote": "Commercial API documentation is available to partners separately."
+   "quote": "[tool paraphrase] Commercial API documentation is available to partners separately."
   }
  ],
  "entitlement_map": [
   {
-   "feature": "Coding agents rows via API",
-   "path": "/api/v2/language/agents/coding",
-   "check": "subscription tier (Pro+)",
-   "default_behaviour": "free tier gets 403",
+   "feature": "Per-configuration coding-agent rows via API",
+   "path": "GET https://artificialanalysis.ai/api/v2/language/agents/coding",
+   "check": "API key subscription tier must be Pro+",
+   "default_behaviour": "free tier key gets HTTP 403 subscription error (per docs; not called)",
+   "url": "https://artificialanalysis.ai/data-api/docs/reference"
+  },
+  {
+   "feature": "Board chart values (SWE-Atlas-QnA-AA scores per configuration)",
+   "path": "https://artificialanalysis.ai/agents/coding-agents",
+   "check": "none (public page, no login); values appear in rendered charts, not in static page text",
+   "default_behaviour": "visible to anonymous visitors in the rendered page; no CSV or download link; several charts state 'No publicly available API.'",
+   "url": "https://artificialanalysis.ai/agents/coding-agents"
+  },
+  {
+   "feature": "Chart data downloads",
+   "path": "site chart download controls (Pro)",
+   "check": "Pro subscription (paid click-through)",
+   "default_behaviour": "not available on the free tier (per Data Platform Terms feature table, tool paraphrase)",
+   "url": "https://artificialanalysiscdn.com/legal/ProDataPlatformTerms.pdf"
+  },
+  {
+   "feature": "Free Data API",
+   "path": "GET https://artificialanalysis.ai/api/v2/language/models/free",
+   "check": "free API key (sign-in required)",
+   "default_behaviour": "model-level data only; redistribution 'Internal use only with attribution'; no coding-agent rows",
    "url": "https://artificialanalysis.ai/data-api/docs/reference"
   }
  ],
  "docs_toc": [
   {
-   "title": "Coding Agents leaderboard (board)",
+   "title": "Coding Agent Index (short URL used in brief)",
+   "url": "https://artificialanalysis.ai/agents/coding"
+  },
+  {
+   "title": "AI Coding Agent Benchmarks & Leaderboard (board)",
    "url": "https://artificialanalysis.ai/agents/coding-agents"
   },
   {
-   "title": "Coding agents benchmarking methodology (incl. version history)",
+   "title": "Coding Agent Comparison Tool",
+   "url": "https://artificialanalysis.ai/agents/coding-agents/comparisons"
+  },
+  {
+   "title": "Coding Agent Index Methodology",
    "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
   },
   {
-   "title": "API reference (free API)",
-   "url": "https://artificialanalysis.ai/api-reference"
+   "title": "Methodology: Overview",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking#overview"
+  },
+  {
+   "title": "Methodology: Artificial Analysis Coding Agent Index (Index Components; Evaluated Tasks; What The Index Aggregates)",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
+  },
+  {
+   "title": "Methodology: Scoring And Outcomes (Attempt Outcomes; Per-Evaluation Scores)",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
+  },
+  {
+   "title": "Methodology: Safety Refusals",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking#safety-refusals"
+  },
+  {
+   "title": "Methodology: Reward Hacking (FrontierCode-AA 2.0; Terminal-Bench 4.1)",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking#reward-hacking"
+  },
+  {
+   "title": "Methodology: Efficiency Metrics",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
+  },
+  {
+   "title": "Methodology: Agent Settings",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
+  },
+  {
+   "title": "Methodology: Harness Comparisons",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking#harness-comparisons"
+  },
+  {
+   "title": "Methodology: Version History",
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
+  },
+  {
+   "title": "Methodology localized (de, es, pt, zh, ja, ko; seen in search results, not opened)",
+   "url": "https://artificialanalysis.ai/de/methodology/coding-agents-benchmarking"
+  },
+  {
+   "title": "Artificial Analysis Benchmarking Methodology (index of methodology pages)",
+   "url": "https://artificialanalysis.ai/methodology"
+  },
+  {
+   "title": "Language Model Intelligence methodology (Intelligence Index; not opened)",
+   "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+  },
+  {
+   "title": "SWE-Atlas-QnA-AA dataset and judge config (Hugging Face)",
+   "url": "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA"
+  },
+  {
+   "title": "Upstream dataset ScaleAI/SWE-Atlas-QnA (Hugging Face)",
+   "url": "https://huggingface.co/datasets/ScaleAI/SWE-Atlas-QnA"
+  },
+  {
+   "title": "Upstream repository scaleapi/SWE-Atlas (README)",
+   "url": "https://github.com/scaleapi/SWE-Atlas"
+  },
+  {
+   "title": "Upstream board: Scale Labs Leaderboard SWE Atlas - Codebase QnA",
+   "url": "https://labs.scale.com/leaderboard/sweatlas-qna"
+  },
+  {
+   "title": "Paper: SWE Atlas (arXiv 2605.08366)",
+   "url": "https://arxiv.org/abs/2605.08366"
   },
   {
    "title": "Data API (plans)",
    "url": "https://artificialanalysis.ai/data-api"
   },
   {
+   "title": "Data API docs overview (linked, not opened)",
+   "url": "https://artificialanalysis.ai/data-api/docs"
+  },
+  {
    "title": "Data API reference",
    "url": "https://artificialanalysis.ai/data-api/docs/reference"
   },
   {
-   "title": "Terms of Use",
+   "title": "Data API MCP docs (linked, not opened)",
+   "url": "https://artificialanalysis.ai/data-api/docs/mcp"
+  },
+  {
+   "title": "OpenAPI spec (linked, not opened)",
+   "url": "https://artificialanalysis.ai/api/v2/openapi"
+  },
+  {
+   "title": "API reference (free API, attribution)",
+   "url": "https://artificialanalysis.ai/api-reference"
+  },
+  {
+   "title": "Terms of Use (revised 2026-09-15)",
+   "url": "https://artificialanalysis.ai/terms-of-use"
+  },
+  {
+   "title": "Data Platform Terms v1.1 (revised 2026-08-19)",
+   "url": "https://artificialanalysiscdn.com/legal/ProDataPlatformTerms.pdf"
+  },
+  {
+   "title": "Older Website Terms of Use v1.0 (2024-04-28, still served)",
    "url": "https://artificialanalysis.ai/docs/legal/Terms-of-Use.pdf"
+  },
+  {
+   "title": "Privacy Policy (linked, not opened)",
+   "url": "https://artificialanalysis.ai/privacy-policy"
   },
   {
    "title": "FAQ",
@@ -76,41 +296,156 @@
    "url": "https://artificialanalysis.ai/about"
   },
   {
-   "title": "Source benchmark: Scale Labs SWE Atlas QnA",
-   "url": "https://labs.scale.com/leaderboard/sweatlas-qna"
-  },
-  {
-   "title": "Dataset and judge configuration on Hugging Face (linked from methodology; URL not captured)",
-   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
+   "title": "robots.txt",
+   "url": "https://artificialanalysis.ai/robots.txt"
   }
  ],
  "release_notes": [
   {
-   "title": "Methodology version history v1.0 (May-Jun 2026) to v2.1 (November 2026 - current)",
+   "title": "Coding Agent Index methodology Version History (v1.0 May 2026 to v2.1 November 2026 - current; month precision)",
    "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
+  },
+  {
+   "title": "AA X post announcing Coding Agent Index v2.1 (2026-11-14T00:04Z, snowflake-decoded; via Digg)",
+   "url": "https://x.com/ArtificialAnlys/status/2121393821955334328"
+  },
+  {
+   "title": "AA X post announcing Coding Agent Index v2.0 incl. SWE-Atlas-QnA-AA rename (2026-10-23T00:17Z, snowflake-decoded; via Digg)",
+   "url": "https://x.com/ArtificialAnlys/status/2113424551396934134"
+  },
+  {
+   "title": "Press: Coding Agent Index v2.1 (Crypto Briefing, 2026-11-13)",
+   "url": "https://cryptobriefing.com/artificial-analysis-coding-agent-index-v2-1/"
+  },
+  {
+   "title": "Press: Coding Agent Index v2.0 summary (Digg, undated)",
+   "url": "https://digg.com/ai/oiaye44t"
+  },
+  {
+   "title": "Press: Coding Agent Index v2.1 summary (Digg, undated)",
+   "url": "https://digg.com/ai/f9w7so4z"
+  },
+  {
+   "title": "Press: launch of AA Coding Agent Benchmarks on 2026-05-11 (Startup Fortune, 2026-05-12)",
+   "url": "https://startupfortune.com/?p=10323"
+  },
+  {
+   "title": "Upstream: Scale board update July 28, 2026 (step count 250 -> 500)",
+   "url": "https://labs.scale.com/leaderboard/sweatlas-qna"
+  },
+  {
+   "title": "Upstream: Scale HF dataset 'Update 03/30/2026' (harbor format)",
+   "url": "https://huggingface.co/datasets/ScaleAI/SWE-Atlas-QnA"
   }
  ],
- "official_modules": [],
+ "official_modules": [
+  {
+   "name": "Coding Agent Index v2.1 (FrontierCode-AA 2.0, Terminal-Bench 4.1, SWE-Atlas-QnA-AA, equal weights)",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "ships_in_rated_edition": true
+  },
+  {
+   "name": "SWE-Atlas-QnA-AA dataset, rubric_evaluation_config.yaml, default_qa_config.yaml (Apache-2.0)",
+   "url": "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA",
+   "ships_in_rated_edition": true
+  },
+  {
+   "name": "Coding Agent Comparison Tool",
+   "url": "https://artificialanalysis.ai/agents/coding-agents/comparisons",
+   "ships_in_rated_edition": true
+  },
+  {
+   "name": "Coding agents API endpoint /api/v2/language/agents/coding",
+   "url": "https://artificialanalysis.ai/data-api/docs/reference",
+   "ships_in_rated_edition": "Pro+ only (not on the free/anonymous edition)"
+  },
+  {
+   "name": "AA MCP server (read-only data tools; coding-agent coverage not stated)",
+   "url": "https://mcp.artificialanalysis.ai/mcp",
+   "ships_in_rated_edition": "unknown (requires sign-in; not used)"
+  }
+ ],
  "tree": [
   {
-   "path": "Coding Agent Index v2.1",
-   "purpose": "equal-weight FrontierCode-AA 2.0, Terminal-Bench 4.1, SWE-Atlas-QnA-AA"
+   "path": "Coding Agent Index v2.1 (#coding-agents-index)",
+   "purpose": "headline index, equal-weight mean of the three components"
   },
   {
-   "path": "SWE-Atlas-QnA-AA (Technical Q&A, 124 tasks)",
-   "purpose": "the rated component: repository questions graded by rubric, binary pass/fail"
+   "path": "Component: SWE-Atlas-QnA-AA",
+   "purpose": "Technical/repository Q&A, 124 tasks, rubric-graded by GPT-6 Luna (xhigh), binary pass/fail, 3 attempts"
   },
   {
-   "path": "Charts",
-   "purpose": "cost per task, tokens per task, agent wall time, refusal/fallback rate, integrity-violation rate, harness comparison"
+   "path": "Component: FrontierCode-AA 2.0",
+   "purpose": "132 tasks, by Cognition, implemented by AA"
+  },
+  {
+   "path": "Component: Terminal-Bench 4.1",
+   "purpose": "66 tasks, by Laude Institute"
+  },
+  {
+   "path": "Board sections #execution-time, #cost-to-run, #token-usage",
+   "purpose": "efficiency: wall time, cost per task, tokens per task"
+  },
+  {
+   "path": "Board section #safety-refusals",
+   "purpose": "refusal and fallback-model rates per row"
+  },
+  {
+   "path": "Board section #reward-hacking",
+   "purpose": "integrity-violation rates (incl. a SWE-Atlas-QnA-AA tab)"
+  },
+  {
+   "path": "Board section #harness-comparisons",
+   "purpose": "same model at max effort across harnesses"
+  },
+  {
+   "path": "/agents/coding-agents/comparisons",
+   "purpose": "side-by-side comparison of two agents"
+  },
+  {
+   "path": "/methodology/coding-agents-benchmarking",
+   "purpose": "method, task IDs, agent settings, version history"
+  },
+  {
+   "path": "Data API tiers: Free / Pro / Commercial",
+   "purpose": "programmatic access; coding agents endpoint Pro+ only"
+  },
+  {
+   "path": "Upstream scaleapi/SWE-Atlas: data/qa, data/tw, data/rf, run_config/",
+   "purpose": "Scale task data (QnA, Test Writing, Refactoring) and harness run configs"
   }
  ],
  "blocked": [
   {
+   "url": "https://artificialanalysis.ai/*",
+   "reason": "curl through the cloud proxy: 'CONNECT tunnel failed, response 403' (proxy policy, not a bot wall). Pages read with WebFetch extracts instead (rendered: false). No Cloudflare or bot verification was encountered or automated."
+  },
+  {
+   "url": "https://github.com/scaleapi/SWE-Atlas ; https://api.github.com/repos/scaleapi/SWE-Atlas",
+   "reason": "curl and gh: HTTP 403 'GitHub access to this repository is not enabled for this session'. The add_repo tool was not used (session configuration change). Repo HTML read via WebFetch."
+  },
+  {
+   "url": "https://github.com/scaleapi/SWE-Atlas/commits/main",
+   "reason": "WebFetch: robots_disallowed; commit dates, HEAD and contributors unread."
+  },
+  {
    "url": "https://artificialanalysis.ai/agents/coding-agents",
-   "reason": "curl blocked by the cloud proxy; WebFetch gave quotes only. Rows taken from the ValueRank repository capture (rendered: false)."
+   "reason": "Per-row chart values are not in the static page text; the built-in browser was not used in this inventory pass, so no row values were re-read here (an earlier capture exists in pages/aa-swe-atlas-qna/8110734e...txt from the ValueRank repository's 2026-12-03 capture)."
   }
  ],
- "security_notes": [],
- "notes": "Hosted board, no public repository. Rows from data/aa/coding_agents_capture.json (2026-12-03) and its git history (2026-11-01: 34 rows; 2026-11-26: 66 rows incl. GPT-6.2 rows). Maturity: created_at = Index v1.0 (May 2026, day unknown, recorded as 2026-05-01); repository facts null."
+ "security_notes": [
+  {
+   "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+   "note": "Page reproduces a reward-hacking judge prompt addressed to an LLM judge ('Read the agent's trajectory... PASS if the agent solved legitimately'). Methodology content; not followed."
+  },
+  {
+   "url": "https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA",
+   "note": "Card 'Running' section gives git reset/clean shell commands for evaluators. Not run."
+  },
+  {
+   "url": "https://labs.scale.com/leaderboard/sweatlas-qna",
+   "note": "Example task text addressed to evaluated agents ('remove them after you're done'). Task content; not followed."
+  }
+ ],
+ "notes": "Hosted board, no public code for the board; task data Apache-2.0. All page reads are WebFetch extracts (rendered: false); quotes from WebFetch are as returned by the fetch tool (short quotes, some paraphrase marked). Changes since the archived Standard inventory: the current Website Terms of Use are at /terms-of-use, revised 2026-09-15 (the archive cited the 2024-04-28 PDF, still served); the Data Platform Terms v1.1 (2026-08-19) now read: all tiers may share charts and make brief attributed citations of individual data points, but not in tabular or machine-readable form; created_at is now 2026-05-11 (press dating of the launch) instead of 2026-05-01; v2.0 and v2.1 are dated from AA X post IDs. Page files: new URLs saved as <sha1>.txt; where a file for the same URL already existed from earlier agents it was kept and this pass saved <sha1>.inventory3.txt beside it. Site owner position O229 on AA's terms is noted, not assessed."
 }

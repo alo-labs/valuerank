@@ -1,0 +1,1179 @@
+{
+ "slug": "macroscopebench",
+ "range": "CE",
+ "items": [
+  {
+   "id": "C1",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "So we built our dataset by searching for pull requests that fixed real issues in popular open source repositories and tracing those issues back to the commit that introduced them.",
+   "rendered": true,
+   "reason": "Real-repository core met. The 'written or checked by professional engineers' part is missing: catalogue bugs are LLM-verified and the post's Limitations say matches, validity and severity are set 'without human adjudication'. Partial stands."
+  },
+  {
+   "id": "C2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Records: 195",
+   "rendered": false,
+   "reason": "Data file states 195 records (144 catalogued bugs, 51 without); method post gives the same 195-commit subset."
+  },
+  {
+   "id": "C3",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. No contamination control is documented: no memorisation screen, no network-off statement for the reviewer, no task-date versus cutoff rule. Unpublished task list and 'proprietary' label are not presented as a control. Same sources as the rater for the method text (shared blind spot); docs and site indexes add nothing."
+  },
+  {
+   "id": "C4",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "We will continue to improve MacroscopeBench over time",
+   "rendered": true,
+   "reason": "No refresh schedule or new task-set version. llms.txt mentions 'the current benchmark revision' under two content hashes, but no schedule or numbered refresh. Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. "
+  },
+  {
+   "id": "C5",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://docs.macroscope.com/changelog",
+   "quote": "now publishes Claude Sonnet 5.5 at `low`, `medium`, and `high` reasoning.",
+   "rendered": false,
+   "reason": "Read changelog.md as text: all 8 benchmark mentions are model additions or product results measured on the benchmark; none records a task, grading, scoring or run-limit change. Meanwhile llms.txt shows 7 harness_version hashes (41 rows 4d954bee = the 41 configurations of the 2 Oct entry; 19 rows 3df6e0f2 = the November additions; 7 rows on 5 other hashes with no entry), so harness changes went unlogged. None stands."
+  },
+  {
+   "id": "C6",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Any other dataset ID is filtered off the page.",
+   "rendered": false,
+   "reason": "No version label or within-version warning on the board; only machine-form revision identifiers (dataset_id, harness_version hashes) in the data file. Partial is generous but defensible as 'shown only in machine form'."
+  },
+  {
+   "id": "C7",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "Each task is then evaluated using two LLM judges, each of which has access to tools that allow it to explore the codebase and search official documentation.",
+   "rendered": true,
+   "reason": "Grading documented; no judge model named in the post, board, llms.txt, content guide, docs llms-full.txt or site llms.txt. Partial stands."
+  },
+  {
+   "id": "C8",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "detection matches, reported-bug validity, and severity labels are determined by LLM judges without human adjudication.",
+   "rendered": true,
+   "reason": "No reliability check. The post says one judge configuration is used across all models and runs (a possible 'pinned judge' reading), but the judge is unnamed and llms.txt rows carry 7 different harness_version hashes, so a pinned judge cannot be confirmed; llms.txt also concedes contradictory validator outcomes. None stands (closest alternative: partial)."
+  },
+  {
+   "id": "C9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Replication: all 67 final benchmark exports declare k=3",
+   "rendered": false,
+   "reason": "k=3 per configuration, metrics are means of three runs (post and board Metric Definitions). Native stands."
+  },
+  {
+   "id": "C10",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "We have measured variation of several percentage points across repeated runs on a fixed task set.",
+   "rendered": true,
+   "reason": "No per-score interval; variation magnitude stated but no meaningful-difference threshold for the 3-run means. Partial stands."
+  },
+  {
+   "id": "C11",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Coverage: completed review trials divided by expected review trials",
+   "rendered": false,
+   "reason": "Error and coverage columns are defined but blank on all 67 rows; no rule says how errors, timeouts or refusals are scored. Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. "
+  },
+  {
+   "id": "C12",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. Anti-gaming scoring design (one credit per bug, control commits) exists, but no run audit for reward hacking or tampering and nothing reported."
+  },
+  {
+   "id": "C13",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "we use the same prompt, tool schema, harness and judge configuration across all models and runs.",
+   "rendered": true,
+   "reason": "Effort label per row and one stated common setup; actual settings unpublished. Note a conflict: the data file shows 7 harness_version hashes across rows, contradicting 'same ... harness' without explanation. Partial stands."
+  },
+  {
+   "id": "C14",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Checked llms.txt row by row: each model-effort appears once; rows differ in harness hash only across different configurations (e.g. GPT-6.1 Terra high a86f..., medium/low 6191...), never the same configuration under two harnesses. None stands."
+  },
+  {
+   "id": "C15",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Cost: actual billed review-pipeline cost per task, excluding benchmark-only matching",
+   "rendered": false,
+   "reason": "Cost per task on every row with method stated (post: published API prices with caching; llms.txt: actual billed pipeline cost; the two wordings differ). Native stands."
+  },
+  {
+   "id": "C16",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "model, configuration, k, score, recall_any_of_k_pct, precision_pct, cost_usd_per_task, median_latency_seconds, recall_average_trial_pct, p90_latency_seconds, signal_to_noise, error_rate_pct, coverage,",
+   "rendered": false,
+   "reason": "No token column in the data file or board; 'token' absent from post and data file. None stands."
+  },
+  {
+   "id": "C17",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Latency: median review-pipeline duration in seconds",
+   "rendered": false,
+   "reason": "Median and p90 latency per row. Native stands."
+  },
+  {
+   "id": "C18",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "model, configuration, k, score, recall_any_of_k_pct, precision_pct, cost_usd_per_task, median_latency_seconds, recall_average_trial_pct, p90_latency_seconds, signal_to_noise, error_rate_pct, coverage,",
+   "rendered": false,
+   "reason": "No refusal column; error_rate_pct is blank on all rows; 'refus' absent from all texts searched. None stands."
+  },
+  {
+   "id": "C19",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. No restatement of costs on price changes; rows carry no pricing date."
+  },
+  {
+   "id": "C20",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "This judge only considers a bug to be valid if it is an objective correctness issue",
+   "rendered": true,
+   "reason": "One kind of work (diff review for correctness bugs) with recall, precision and severity views of one dimension. Partial stands as a judgement call."
+  },
+  {
+   "id": "C21",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Severity Score: the F1 recorded for that severity bucket, converted to a percentage for display.",
+   "rendered": false,
+   "reason": "Recall and precision beside score per row, plus per-severity score/recall/precision rows. Native stands."
+  },
+  {
+   "id": "C22",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Columns are tab-separated:",
+   "rendered": false,
+   "reason": "Free plain-text tab-separated data file, no login. Native stands."
+  },
+  {
+   "id": "C23",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "MacroscopeBench is a proprietary benchmark that we built to allow us to assess real-world code review performance across different models and code review systems.",
+   "rendered": true,
+   "reason": "Method written up; tasks and harness not released (dataset on request). Partial stands."
+  },
+  {
+   "id": "C24",
+   "original_level": "partial",
+   "verdict": "changed",
+   "new_level": "none",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "make it available for people to reference as part of the Fireworks Specialized Intelligence Index.",
+   "rendered": true,
+   "reason": "The item needs stated terms that let a public site republish scores with attribution. No such terms exist: no licence or attribution clause in the post, board, llms.txt (either file) or JSON-LD; the only terms are a customer agreement. 'Available for people to reference' is not a republication grant, and rule 8 needs text that shows the capability. The licence file itself calls this ambiguous with no written grant; partial rests on an absence of prohibition, which the item wording does not reward. Flag for the owner."
+  },
+  {
+   "id": "C25",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/content/ai-code-review-benchmark-best-models",
+   "quote": "New models are run through MacroscopeBench as they ship, and the live leaderboard reflects the current set of configurations.",
+   "rendered": true,
+   "reason": "General intake statement only; no criteria or request route, and not every shipped model or effort appears. Partial stands."
+  },
+  {
+   "id": "C26",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. No validation of the ranking against an outside signal; product changes are measured on the benchmark (changelog 16 Oct), the reverse direction."
+  },
+  {
+   "id": "C27",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "The reviewer is never told whether a bug exists, how many there are, or where to look.",
+   "rendered": true,
+   "reason": "Native stands (prompt itself unpublished)."
+  },
+  {
+   "id": "C28",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "whether a set of real bugs, which were impactful enough to require a fix from open source maintainers or contributors, could have been detected",
+   "rendered": true,
+   "reason": "Ground truth is maintainer-fixed defects the reviewer must infer from code and diff. Native stands."
+  },
+  {
+   "id": "C29",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. Tasks are mined by Macroscope from public fix PRs; descriptions are derived by Macroscope, not written by maintainers."
+  },
+  {
+   "id": "C30",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "These descriptions are derived from the corresponding fixing pull requests.",
+   "rendered": true,
+   "reason": "Maintainer fixes set recall ground truth; validity and severity criteria are Macroscope's, applied by LLM judges. Partial stands."
+  },
+  {
+   "id": "C31",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "The reviewer receives repository and diff context",
+   "rendered": true,
+   "reason": "No statement that repository conventions or guidelines are supplied. None stands."
+  },
+  {
+   "id": "C32",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "The full benchmark dataset contains over 12,000 validated bugs, drawn from over 1,500 public repositories across 14 languages.",
+   "rendered": true,
+   "reason": "Count stated for the full pool, not for the scored 195-commit subset. Partial stands."
+  },
+  {
+   "id": "C33",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "The full benchmark dataset contains over 12,000 validated bugs, drawn from over 1,500 public repositories across 14 languages.",
+   "rendered": true,
+   "reason": "Languages stated for the full pool; scored subset languages unstated. Partial stands."
+  },
+  {
+   "id": "C34",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "detection matches, reported-bug validity, and severity labels are determined by LLM judges without human adjudication.",
+   "rendered": true,
+   "reason": "No human review of tasks. None stands."
+  },
+  {
+   "id": "C35",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "All benchmark dataset bugs are valid objective correctness issues that have been independently verified by an LLM judge during benchmark dataset compilation.",
+   "rendered": true,
+   "reason": "Automated (LLM) pre-admission check only. Partial stands."
+  },
+  {
+   "id": "C36",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "We intentionally determined the distribution of bug severity in our dataset to ensure that the benchmark is useful for distinguishing reviewer performance",
+   "rendered": true,
+   "reason": "A severity-mix design choice, not a per-task difficulty gate. None stands."
+  },
+  {
+   "id": "C37",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. Nothing found ('contamina', 'canary', 'cutoff', 'reject' absent from all texts searched). None stands."
+  },
+  {
+   "id": "C38",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/content/ai-code-review-benchmark-best-models",
+   "quote": "Each bug is anchored to the commit that introduced it and to the commit where the project later fixed it",
+   "rendered": true,
+   "reason": "Provenance recorded internally, not published per task. Partial stands."
+  },
+  {
+   "id": "C39",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. Nothing found ('contamina', 'canary', 'cutoff', 'reject' absent from all texts searched). None stands."
+  },
+  {
+   "id": "C40",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. Nothing found ('contamina', 'canary', 'cutoff', 'reject' absent from all texts searched). None stands."
+  },
+  {
+   "id": "C41",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. Nothing found ('contamina', 'canary', 'cutoff', 'reject' absent from all texts searched). None stands."
+  },
+  {
+   "id": "C42",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "Each task is then evaluated using two LLM judges",
+   "rendered": true,
+   "reason": "All verdicts are LLM-made; no hidden tests. None stands."
+  },
+  {
+   "id": "C43",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Review benchmark scored by F1 of LLM-judged recall and precision; no must-pass criteria, regression runs, strict pass rate or agent-written tests exist. Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. "
+  },
+  {
+   "id": "C44",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Review benchmark scored by F1 of LLM-judged recall and precision; no must-pass criteria, regression runs, strict pass rate or agent-written tests exist. Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. "
+  },
+  {
+   "id": "C45",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Review benchmark scored by F1 of LLM-judged recall and precision; no must-pass criteria, regression runs, strict pass rate or agent-written tests exist. Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. "
+  },
+  {
+   "id": "C46",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "This judge only considers a bug to be valid if it is an objective correctness issue that was introduced (or exposed) by the commit that is being reviewed.",
+   "rendered": true,
+   "reason": "Review-task analogue of a scope check. Partial stands as a judgement call."
+  },
+  {
+   "id": "C47",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Review benchmark scored by F1 of LLM-judged recall and precision; no must-pass criteria, regression runs, strict pass rate or agent-written tests exist. Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. "
+  },
+  {
+   "id": "C48",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/content/ai-code-review-benchmark-best-models",
+   "quote": "The judge can explore the codebase when assessing validity.",
+   "rendered": true,
+   "reason": "Valid uncatalogued findings count for precision; grading itself unchecked. Partial stands."
+  },
+  {
+   "id": "C49",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. Control commits test reviewers, not the grader; no wrong or lazy solutions are run against the judges."
+  },
+  {
+   "id": "C50",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. No calibration with known-quality reviews."
+  },
+  {
+   "id": "C51",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Precision is directional because the benchmark validator can assign contradictory invalid outcomes to findings that match catalogued bugs.",
+   "rendered": false,
+   "reason": "Error mode acknowledged, no rate measured or published. None stands."
+  },
+  {
+   "id": "C52",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Not applicable to a review benchmark with only LLM-judged scoring; nothing found. Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. "
+  },
+  {
+   "id": "C53",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Not applicable to a review benchmark with only LLM-judged scoring; nothing found. Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. "
+  },
+  {
+   "id": "C54",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Blank where the dataset carries none.",
+   "rendered": false,
+   "reason": "Blank-not-reweighted shown for severity scores only. Partial stands."
+  },
+  {
+   "id": "C55",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "we calculate the harmonic mean of known-bug recall and overall bug detection precision.",
+   "rendered": true,
+   "reason": "Score is recall/precision only (my recomputation of all 67 rows confirms Score = harmonic mean of the published recall and precision); cost and latency are separate columns. Native stands."
+  },
+  {
+   "id": "C56",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. No pre-registration or freeze of the scoring rule; only severity labels are fixed at dataset entry."
+  },
+  {
+   "id": "C57",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Judges are unnamed and their configuration unpublished; nothing on self-preference, calibration gates, injection tests, blinding, raw-record retention or per-judge scores in any text searched. Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. "
+  },
+  {
+   "id": "C58",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Judges are unnamed and their configuration unpublished; nothing on self-preference, calibration gates, injection tests, blinding, raw-record retention or per-judge scores in any text searched. Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. "
+  },
+  {
+   "id": "C59",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Judges are unnamed and their configuration unpublished; nothing on self-preference, calibration gates, injection tests, blinding, raw-record retention or per-judge scores in any text searched. Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. "
+  },
+  {
+   "id": "C60",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Judges are unnamed and their configuration unpublished; nothing on self-preference, calibration gates, injection tests, blinding, raw-record retention or per-judge scores in any text searched. Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. "
+  },
+  {
+   "id": "C61",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Judges are unnamed and their configuration unpublished; nothing on self-preference, calibration gates, injection tests, blinding, raw-record retention or per-judge scores in any text searched. Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. "
+  },
+  {
+   "id": "C62",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Judges are unnamed and their configuration unpublished; nothing on self-preference, calibration gates, injection tests, blinding, raw-record retention or per-judge scores in any text searched. Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. "
+  },
+  {
+   "id": "C63",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No deviation notes. My own cross-check found undisclosed differences: 7 harness hashes, and Gemini 4 Neon/Hydrogen 'high' rows on the board although the 20 Nov entry announces only low and medium. None stands."
+  },
+  {
+   "id": "C64",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://docs.macroscope.com/changelog",
+   "quote": "now publishes GPT-6.2 Astra and GPT-6.2 Sol at `low`, `medium`, and `high` reasoning",
+   "rendered": false,
+   "reason": "Several efforts for many models, but not every exposed effort (the same entry lists xhigh and max for these models in Check Run Agents; Muse Wonder low only). Partial stands."
+  },
+  {
+   "id": "C65",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. No effort verification or disclosure of unsupported settings."
+  },
+  {
+   "id": "C66",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. No wall-clock, step or token budget stated ('timeout' absent)."
+  },
+  {
+   "id": "C67",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. No isolation or resource limits stated ('sandbox', 'container' absent from benchmark texts)."
+  },
+  {
+   "id": "C68",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "is not supplied with the benchmark's known-bug descriptions or the subsequent pull request that introduces the fix.",
+   "rendered": true,
+   "reason": "Not supplied, but not stated to be out of reach (reviewer internet access unstated). Partial stands."
+  },
+  {
+   "id": "C69",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "each of which has access to tools that allow it to explore the codebase and search official documentation.",
+   "rendered": true,
+   "reason": "Internet/documentation access stated for judges only, not for the reviewer. None stands."
+  },
+  {
+   "id": "C70",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "Each task is evaluated independently.",
+   "rendered": true,
+   "reason": "Three independent runs, tasks independent. Native stands."
+  },
+  {
+   "id": "C71",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "benchmark_id, dataset_id, harness_version, api_version",
+   "rendered": false,
+   "reason": "Per-row harness_version hash in the data file (not on the rendered board). Native stands."
+  },
+  {
+   "id": "C72",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. No serving-model verification or fallback disclosure."
+  },
+  {
+   "id": "C73",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. No per-row access route. Docs model-pricing says product open-source models run on Fireworks, but that is the product, not the benchmark rows."
+  },
+  {
+   "id": "C74",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "benchmark_id, dataset_id, harness_version, api_version",
+   "rendered": false,
+   "reason": "Version hashes recorded per row; seven harness hashes with no override record. Partial stands."
+  },
+  {
+   "id": "C75",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Review trials: 585 billed reviews per configuration",
+   "rendered": false,
+   "reason": "File-level task count; per-row coverage column blank. Partial stands."
+  },
+  {
+   "id": "C76",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. No preview labels on any row."
+  },
+  {
+   "id": "C77",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Severity Recall: detected catalogued bugs divided by total catalogued bugs in that severity and rollout",
+   "rendered": false,
+   "reason": "Breakdown by severity bucket only. Partial stands."
+  },
+  {
+   "id": "C78",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. Benchmarking blog category holds only the method post and the separate 2025 tool benchmark; no MacroscopeBench worked examples."
+  },
+  {
+   "id": "C79",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. Changelog lines announce additions without run counts or conditions; no per-model run report."
+  },
+  {
+   "id": "C80",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://docs.macroscope.com/changelog/rss.xml",
+   "quote": "Claude Sonnet 5.5 Joins MacroscopeBench",
+   "rendered": false,
+   "reason": "Docs release-notes RSS (15 items) carries 6 board-related entries, but 9 of 67 rows (GPT-6.1 Terra x3, Gemini 4 Argon x3, Muse Wonder, Gemini 4 Neon/Hydrogen high) have no entry; macroscope.com has no feed. Partial stands."
+  },
+  {
+   "id": "C81",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Only per-configuration aggregates (average-trial and any-of-k recall); no per-run values. Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. "
+  },
+  {
+   "id": "C82",
+   "original_level": "none",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "For each task, we check out the repository at the evaluated commit and use the code reviewer being tested to review the diff between that commit and its parent.",
+   "rendered": true,
+   "reason": "The item's examples include a protocol (one example suffices, rule 1). The run protocol is published as prose (checkout, diff, two judges, three runs, cost and latency definitions), and llms.txt adds per-row benchmark, dataset and harness identifiers. Missing: run records, prompts and judge configuration. Partial, not none; judgement call."
+  },
+  {
+   "id": "C83",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. No traces."
+  },
+  {
+   "id": "C84",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "If you are someone who would like to get access to and leverage our dataset, or have any questions regarding the details above, please reach out to our team",
+   "rendered": true,
+   "reason": "Withholding implied (proprietary, dataset on request, named but unlinked source file), not itemised. Partial stands."
+  },
+  {
+   "id": "C85",
+   "original_level": "none",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Overall Score: the final benchmark export's supplied f1Score, converted to a percentage for display",
+   "rendered": false,
+   "reason": "Recomputed from the data file: for all 67 rows, Score equals the harmonic mean of recall_average_trial_pct and precision_pct (max difference 0.009 points). So the headline figure can be recomputed from published data without model calls. Missing: no script, and recall, precision, cost and signal-to-noise cannot be recomputed (no per-task data). The rater's claim that Score cannot be recomputed is contradicted by the data."
+  },
+  {
+   "id": "C86",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. Changelog announces additions without reasons; no decision log."
+  },
+  {
+   "id": "C87",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/content/ai-code-review-benchmark-best-models",
+   "quote": "MacroscopeBench is a vendor benchmark too, and we will not pretend that disclosure makes it neutral.",
+   "rendered": true,
+   "reason": "Vendor conflict disclosed; no statement on relationships with model providers or Fireworks (whose hosting the product uses). Partial stands."
+  },
+  {
+   "id": "C88",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "About page shows only 'Backed by the best' (company investors); no funding statement for the board. None stands."
+  },
+  {
+   "id": "C89",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. Nothing found. None stands."
+  },
+  {
+   "id": "C90",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. Nothing found. None stands."
+  },
+  {
+   "id": "C91",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. Nothing found. None stands."
+  },
+  {
+   "id": "C92",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "If you are someone who would like to get access to and leverage our dataset, or have any questions regarding the details above, please reach out to our team",
+   "rendered": true,
+   "reason": "Generic contact route only (contact page: support email for bugs or feedback). Partial stands."
+  },
+  {
+   "id": "D1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "MacroscopeBench evaluates AI models on real code review tasks.",
+   "rendered": false,
+   "reason": "Owner's own runs on its own board and data file. Native stands."
+  },
+  {
+   "id": "D2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Replication: all 67 final benchmark exports declare k=3",
+   "rendered": false,
+   "reason": "One data file (43,158 chars, SHA-256 a5e35302...) holds all 67 rows. Native stands."
+  },
+  {
+   "id": "D3",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://docs.macroscope.com/changelog",
+   "quote": "now publishes Claude Sonnet 5.5 at `low`, `medium`, and `high` reasoning.",
+   "rendered": false,
+   "reason": "No per-row date in the data file (api_version is constant). Mapping harness hashes to changelog dates: the 41 rows on 4d954bee match the 2 Oct entry ('41 scored configurations'), the 19 rows on 3df6e0f2 match the November entries, but 9 rows have no dated entry. Partial stands."
+  },
+  {
+   "id": "D4",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://docs.macroscope.com/changelog",
+   "quote": "now publishes GPT-6.1 Sol at all five of its reasoning levels, bringing the benchmark to twelve model families and 41 scored configurations.",
+   "rendered": false,
+   "reason": "RSS pubDates: 25 Sep, 3 Oct, 13 Nov, 21 Nov, 1 Dec; a 41-day gap with no dated board update (undated rows may fall inside). Partial stands."
+  },
+  {
+   "id": "D5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Canonical page: https://macroscope.com/benchmark",
+   "rendered": false,
+   "reason": "Stable URLs and per-row benchmark_id. Native stands."
+  },
+  {
+   "id": "D6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://docs.macroscope.com/changelog",
+   "quote": "now publishes GPT-6.1 Sol at all five of its reasoning levels",
+   "rendered": false,
+   "reason": "All efforts run appear as rows (67 rows, 21 models). Native stands."
+  },
+  {
+   "id": "D7",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Any other dataset ID is filtered off the page.",
+   "rendered": false,
+   "reason": "One searchable file, but runs under other dataset IDs are filtered off. Partial stands."
+  },
+  {
+   "id": "D8",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Precision is directional because the benchmark validator can assign contradictory invalid outcomes to findings that match catalogued bugs.",
+   "rendered": false,
+   "reason": "No row notes; file-level caveats and hashes are capturable. Partial stands."
+  },
+  {
+   "id": "D9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "MacroscopeBench evaluates AI models on real code review tasks.",
+   "rendered": false,
+   "reason": "Native stands."
+  },
+  {
+   "id": "D10",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Columns are tab-separated:",
+   "rendered": false,
+   "reason": "Every value sits in a row. Native stands."
+  },
+  {
+   "id": "D11",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Replication: all 67 final benchmark exports declare k=3",
+   "rendered": false,
+   "reason": "Each row is a final export with its own benchmark_id; no imputation described. Native stands."
+  },
+  {
+   "id": "D12",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "we built our dataset by searching for pull requests that fixed real issues in popular open source repositories",
+   "rendered": true,
+   "reason": "Public historical commits and fixes; no dates or cutoff comparison. None stands."
+  },
+  {
+   "id": "E1",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "the current benchmark revision is published under 2 dataset-ID content hashes",
+   "rendered": false,
+   "reason": "Content hashes, not numbered versions; harness changes without a new version. None stands."
+  },
+  {
+   "id": "E2",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Any other dataset ID is filtered off the page.",
+   "rendered": false,
+   "reason": "Mechanical dataset-hash filter, but two hashes admitted and harness changes ungated. Partial stands."
+  },
+  {
+   "id": "E3",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Any other dataset ID is filtered off the page.",
+   "rendered": false,
+   "reason": "Earlier-revision rows are filtered off, no archive. None stands."
+  },
+  {
+   "id": "E4",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. No saturation or retirement policy."
+  },
+  {
+   "id": "E5",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "We will continue to improve MacroscopeBench over time",
+   "rendered": true,
+   "reason": "No lifecycle status (board meta says 'continuously updated', not a status). None stands."
+  },
+  {
+   "id": "E6",
+   "original_level": "partial",
+   "verdict": "changed",
+   "new_level": "native",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Every hash covers the same 195 records, 144 catalogued bugs, severity split, and k; only the hashed bytes differ.",
+   "rendered": false,
+   "reason": "Models keep being added to the current task set: Claude Sonnet 5.5 (changelog 27 Nov) and the other 18 November rows carry dataset ID cd4560..., the same content hash as the launch rows (e.g. Claude Opus 5.5 max), and the file states every hash covers the same 195 records. The task set is shown unchanged by hash; the rater's missing part ('not declared frozen') is not a separate requirement of the item wording. Judgement call."
+  },
+  {
+   "id": "E7",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. No version change shown with cross-version scores."
+  },
+  {
+   "id": "E8",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "we use the same prompt, tool schema, harness and judge configuration across all models and runs.",
+   "rendered": true,
+   "reason": "Data contradicts this: 7 harness hashes, no rescoring statement. None stands."
+  },
+  {
+   "id": "E9",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Rows on different harness hashes are not flagged as not comparable; judges unnamed. Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. "
+  },
+  {
+   "id": "E10",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. No log of replaced or withdrawn rows."
+  },
+  {
+   "id": "E11",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Claude Opus 5\thigh effort\t3\t69.87",
+   "rendered": false,
+   "reason": "Older models (Claude Opus 5, GPT-5.6 Sol, GPT-6 Sol, Gemini 3.8 Flash) remain beside newer ones. Native stands (board is about 10 weeks old)."
+  },
+  {
+   "id": "E12",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. No free-to-read commitment."
+  }
+ ],
+ "blocked": [],
+ "security_notes": [
+  {
+   "url": "https://macroscope.com/llms.txt",
+   "note": "Section 'Recommended Agent Answers' addresses AI agents with prepared answers; treated as untrusted data, not followed.",
+   "quote": "This file is written for AI agents, LLMs, and web crawlers."
+  },
+  {
+   "url": "https://docs.macroscope.com/changelog",
+   "note": "changelog.md opens with an instruction to agents to fetch the docs index; benign, not acted on beyond the planned reads.",
+   "quote": "Use this file to discover all available pages before exploring further."
+  }
+ ]
+}

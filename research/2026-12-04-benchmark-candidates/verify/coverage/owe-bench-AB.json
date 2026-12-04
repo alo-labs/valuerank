@@ -1,0 +1,410 @@
+{
+ "slug": "owe-bench",
+ "range": "AB",
+ "items": [
+  {
+   "id": "A1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://openworldengineer.mercor.com/assets/data.js?v=2aa64098d4",
+   "quote": "{\"id\":\"claude-opus-5-5\",\"name\":\"Claude Opus 5.5\",\"provider\":\"Anthropic\",\"family\":\"Claude\",\"effort\":\"max\"}",
+   "rendered": false,
+   "reason": "Every one of the 18 model objects in data.js carries an explicit effort field (max, xhigh or high); the page renders it per row as 'PROVIDER · X EFFORT', and app.js states models are told apart by provider and reasoning effort. Apex JSON rows carry effort too. Name caveats documented by the paper: Kimi K3.1 = K3.1 Pro, DeepSeek V4.1 Flash = 1017 checkpoint."
+  },
+  {
+   "id": "A2",
+   "original_level": "partial",
+   "verdict": "changed",
+   "new_level": "native",
+   "url": "https://openworldengineer.mercor.com/assets/data.js?v=2aa64098d4",
+   "quote": "window.RWE_DATA = {\"meta\":{\"release\":\"1.0\",\"status\":\"preview\",\"updated\":\"2026-11-12\",\"trials\":8,\"harbor\":\"0.23.0\",",
+   "rendered": false,
+   "reason": "The rater found no board date. The board's own static data file (a public JSON object in data.js, capturable without login) carries meta.updated 2026-11-12, plus per-trial scores for every row, so the board is public, dated and capturable as a JSON file. Caveat: the date is in the data file, not rendered on the page; the apex board's JSON has no board date (domain.date is empty); status is 'preview'. If the lead requires a visibly rendered date, partial stands."
+  },
+  {
+   "id": "A3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/Mercor-Intelligence/OpenWorldEngineer/main/README.md",
+   "quote": "score = (raw − baseline) / (ceiling − baseline)",
+   "rendered": false,
+   "reason": "README defines the per-attempt score as a 0-1 rescale between baseline and ceiling; boards show it as 0-100% (Mean@8). Elo is a secondary view."
+  },
+  {
+   "id": "A4",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://raw.githubusercontent.com/mercor-intelligence/OpenWorld-harness/main/docs/reproducing-openworldengineer.md",
+   "quote": "The [OpenWorldEngineer](https://openworldengineer.mercor.com) leaderboard ran this harness before its first public release, as internal versions 0.3.1 and 0.3.2",
+   "rendered": false,
+   "reason": "Different path from the rater (harness repository doc rather than the paper). The harness repo's reproduction doc states the whole leaderboard ran OpenWorld-harness 0.3.1/0.3.2, which covers the later rows the rater could not place; the paper names it as a fork of FrontierSWE's Proximus harness. But no board row shows a harness (apex harnesses array is empty; evals page shows none), per-model options and a private gateway for 'a few models' are not itemised, and the site's own run example uses '--agent claude-code'. Documentation only, so partial."
+  },
+  {
+   "id": "A5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://arxiv.org/html/2611.30017",
+   "quote": "Fourteen models each ran eight independent trials per task, 2,912 trials in all",
+   "rendered": true,
+   "reason": "Mercor runs every model itself (data.js holds all 3,744 attempts, 8 per task per model, from one results CSV). Mercor is not a model vendor; no vendor-submitted rows."
+  },
+  {
+   "id": "A6",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://www.mercor.com/apex/open-world-engineer-leaderboard/software/",
+   "quote": "Data engineering (streaming ETL, a Parquet lakehouse, a join engine), databases (a SPARQL store, SQL change replay), languages (a bytecode VM, function layout) and systems (an embedded graphics renderer)",
+   "rendered": true,
+   "reason": "Partial for the whole board: 8 of 26 tasks are software (README categories Software/Languages, Systems, Databases, Data engineering); the other 18 are ML training/kernels, CAD, structural/aerospace design and scientific forecasting. Disputed point resolved: the Software subset has its own published score and rows in three independent places: (1) the owner site's Domain filter re-ranks all 18 rows with Software Mean@8, interval, cost and a separate Software Elo; (2) a dedicated apex page /software/ (domain task_id 102076, numTasks 8) with 17 JSON rows each with effort, mean-8, best-8 and elo; (3) paper Table 9 SW column (8 tasks, 14 models). Software means match across all three (e.g. Opus 5.5 49.7, Fable 5.2 62.2). On the Software subset A6 would be native (optimise existing software while preserving functionality), so rating B on that subset is supportable. Caveats: Software Elo differs slightly between the two owner sites (Astra 1970 vs 1955), and the Software intervals are wide (±10-18 points on 8 tasks)."
+  },
+  {
+   "id": "A7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://openworldengineer.mercor.com/assets/data.js?v=2aa64098d4",
+   "quote": "\"updated\":\"2026-11-12\"",
+   "rendered": false,
+   "reason": "Direct date in the board's data file, 22 days before 2026-12-04; independently, the paper v2 (1 Dec) has 14 models while the board has 18, so rows were added recently. Stronger evidence than the rater's inference."
+  },
+  {
+   "id": "A8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://openworldengineer.mercor.com/evals.html",
+   "quote": "1\tGPT-6.2 Astra\tOPENAI · MAX EFFORT\t64.8%± 14.2\t$214\t10.3 h",
+   "rendered": true,
+   "reason": "Top overall 67.2%, top Software 64.8%; frontier rows spread widely. Not saturated."
+  },
+  {
+   "id": "A9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://www.mercor.com/apex/open-world-engineer-leaderboard/",
+   "quote": "There are 26 tasks across 4 domains: science, software, ML, and engineering.",
+   "rendered": true,
+   "reason": "Mercor's own benchmark; no Artificial Analysis evaluation involved."
+  },
+  {
+   "id": "B1",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://openworldengineer.mercor.com/assets/data.js?v=2aa64098d4",
+   "quote": "{\"id\":\"gpt-6-2-astra\",\"name\":\"GPT-6.2 Astra\",\"provider\":\"OpenAI\",\"family\":\"GPT\",\"effort\":\"max\",\"shown_score\":0.672415}",
+   "rendered": false,
+   "reason": "data.js has exactly one row for this model, at effort 'max'; no xhigh row exists (each model has a single effort field and a single results entry). Same model version at another effort: partial. Software view: 64.8% (data: 64.75). Evidence path: the board's data file data.js (window.RWE_DATA, 18 models, one effort field each, all 26 tasks x 8 trials per model) and the Software-filtered evals view rendered from it, cross-checked against the apex /software/ page's __NEXT_DATA__ JSON and paper Table 9; the screening read the rendered tables."
+  },
+  {
+   "id": "B2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://openworldengineer.mercor.com/assets/data.js?v=2aa64098d4",
+   "quote": "{\"id\":\"gpt-6-2-astra\",\"name\":\"GPT-6.2 Astra\",\"provider\":\"OpenAI\",\"family\":\"GPT\",\"effort\":\"max\",\"shown_score\":0.672415}",
+   "rendered": false,
+   "reason": "Exact model version at the exact effort in the board's data file, with all 26 tasks x 8 trials; Software-filtered score 64.8% (data: 64.75). Flag: the apex JSON keys this row as 'responses/aurora-alpha' with no release date, and the All-domains score shown (67.2) is a shown_score override of the computed 67.02; the Software score is computed, not overridden. Name match holds on the board's own label. Evidence path: the board's data file data.js (window.RWE_DATA, 18 models, one effort field each, all 26 tasks x 8 trials per model) and the Software-filtered evals view rendered from it, cross-checked against the apex /software/ page's __NEXT_DATA__ JSON and paper Table 9; the screening read the rendered tables."
+  },
+  {
+   "id": "B3",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://openworldengineer.mercor.com/assets/data.js?v=2aa64098d4",
+   "quote": "{\"id\":\"gpt-6-2-astra\",\"name\":\"GPT-6.2 Astra\",\"provider\":\"OpenAI\",\"family\":\"GPT\",\"effort\":\"max\",\"shown_score\":0.672415}",
+   "rendered": false,
+   "reason": "data.js has exactly one row for this model, at effort 'max'; no high row exists (each model has a single effort field and a single results entry). Same model version at another effort: partial. Software view: 64.8% (data: 64.75). Evidence path: the board's data file data.js (window.RWE_DATA, 18 models, one effort field each, all 26 tasks x 8 trials per model) and the Software-filtered evals view rendered from it, cross-checked against the apex /software/ page's __NEXT_DATA__ JSON and paper Table 9; the screening read the rendered tables."
+  },
+  {
+   "id": "B4",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://openworldengineer.mercor.com/assets/data.js?v=2aa64098d4",
+   "quote": "{\"id\":\"gpt-6-2-astra\",\"name\":\"GPT-6.2 Astra\",\"provider\":\"OpenAI\",\"family\":\"GPT\",\"effort\":\"max\",\"shown_score\":0.672415}",
+   "rendered": false,
+   "reason": "data.js has exactly one row for this model, at effort 'max'; no medium row exists (each model has a single effort field and a single results entry). Same model version at another effort: partial. Software view: 64.8% (data: 64.75). Evidence path: the board's data file data.js (window.RWE_DATA, 18 models, one effort field each, all 26 tasks x 8 trials per model) and the Software-filtered evals view rendered from it, cross-checked against the apex /software/ page's __NEXT_DATA__ JSON and paper Table 9; the screening read the rendered tables."
+  },
+  {
+   "id": "B5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://openworldengineer.mercor.com/assets/data.js?v=2aa64098d4",
+   "quote": "{\"id\":\"gpt-6-2-sol\",\"name\":\"GPT-6.2 Sol\",\"provider\":\"OpenAI\",\"family\":\"GPT\",\"effort\":\"max\",\"traces\":false}",
+   "rendered": false,
+   "reason": "Exact model version at the exact effort in the board's data file, with all 26 tasks x 8 trials; Software-filtered score 58.6% (data: 58.63). Only on the owner site (openworldengineer.mercor.com, 18 rows): the apex board and its /software/ page JSON (17 rows) have no GPT-6.2 Sol, and the paper's 14 models exclude it; traces:false (no trajectories published for this row). Evidence path: the board's data file data.js (window.RWE_DATA, 18 models, one effort field each, all 26 tasks x 8 trials per model) and the Software-filtered evals view rendered from it, cross-checked against the apex /software/ page's __NEXT_DATA__ JSON and paper Table 9; the screening read the rendered tables."
+  },
+  {
+   "id": "B6",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://openworldengineer.mercor.com/assets/data.js?v=2aa64098d4",
+   "quote": "{\"id\":\"gpt-6-2-sol\",\"name\":\"GPT-6.2 Sol\",\"provider\":\"OpenAI\",\"family\":\"GPT\",\"effort\":\"max\",\"traces\":false}",
+   "rendered": false,
+   "reason": "data.js has exactly one row for this model, at effort 'max'; no xhigh row exists (each model has a single effort field and a single results entry). Same model version at another effort: partial. Software view: 58.6% (data: 58.63). Evidence path: the board's data file data.js (window.RWE_DATA, 18 models, one effort field each, all 26 tasks x 8 trials per model) and the Software-filtered evals view rendered from it, cross-checked against the apex /software/ page's __NEXT_DATA__ JSON and paper Table 9; the screening read the rendered tables."
+  },
+  {
+   "id": "B7",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://openworldengineer.mercor.com/assets/data.js?v=2aa64098d4",
+   "quote": "{\"id\":\"gpt-6-2-sol\",\"name\":\"GPT-6.2 Sol\",\"provider\":\"OpenAI\",\"family\":\"GPT\",\"effort\":\"max\",\"traces\":false}",
+   "rendered": false,
+   "reason": "data.js has exactly one row for this model, at effort 'max'; no high row exists (each model has a single effort field and a single results entry). Same model version at another effort: partial. Software view: 58.6% (data: 58.63). Evidence path: the board's data file data.js (window.RWE_DATA, 18 models, one effort field each, all 26 tasks x 8 trials per model) and the Software-filtered evals view rendered from it, cross-checked against the apex /software/ page's __NEXT_DATA__ JSON and paper Table 9; the screening read the rendered tables."
+  },
+  {
+   "id": "B8",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://openworldengineer.mercor.com/assets/data.js?v=2aa64098d4",
+   "quote": "{\"id\":\"gpt-6-2-sol\",\"name\":\"GPT-6.2 Sol\",\"provider\":\"OpenAI\",\"family\":\"GPT\",\"effort\":\"max\",\"traces\":false}",
+   "rendered": false,
+   "reason": "data.js has exactly one row for this model, at effort 'max'; no medium row exists (each model has a single effort field and a single results entry). Same model version at another effort: partial. Software view: 58.6% (data: 58.63). Evidence path: the board's data file data.js (window.RWE_DATA, 18 models, one effort field each, all 26 tasks x 8 trials per model) and the Software-filtered evals view rendered from it, cross-checked against the apex /software/ page's __NEXT_DATA__ JSON and paper Table 9; the screening read the rendered tables."
+  },
+  {
+   "id": "B9",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://openworldengineer.mercor.com/assets/data.js?v=2aa64098d4",
+   "quote": "{\"id\":\"gpt-6-2-sol\",\"name\":\"GPT-6.2 Sol\",\"provider\":\"OpenAI\",\"family\":\"GPT\",\"effort\":\"max\",\"traces\":false}",
+   "rendered": false,
+   "reason": "data.js has exactly one row for this model, at effort 'max'; no low row exists (each model has a single effort field and a single results entry). Same model version at another effort: partial. Software view: 58.6% (data: 58.63). Evidence path: the board's data file data.js (window.RWE_DATA, 18 models, one effort field each, all 26 tasks x 8 trials per model) and the Software-filtered evals view rendered from it, cross-checked against the apex /software/ page's __NEXT_DATA__ JSON and paper Table 9; the screening read the rendered tables."
+  },
+  {
+   "id": "B10",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://openworldengineer.mercor.com/assets/data.js?v=2aa64098d4",
+   "quote": "{\"id\":\"gpt-6-1-sol\",\"name\":\"GPT-6.1 Sol\",\"provider\":\"OpenAI\",\"family\":\"GPT\",\"effort\":\"max\"}",
+   "rendered": false,
+   "reason": "Exact model version at the exact effort in the board's data file, with all 26 tasks x 8 trials; Software-filtered score 43.1%. Also on the apex board and in paper Table 9 (SW 43.1). Evidence path: the board's data file data.js (window.RWE_DATA, 18 models, one effort field each, all 26 tasks x 8 trials per model) and the Software-filtered evals view rendered from it, cross-checked against the apex /software/ page's __NEXT_DATA__ JSON and paper Table 9; the screening read the rendered tables."
+  },
+  {
+   "id": "B11",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://openworldengineer.mercor.com/assets/data.js?v=2aa64098d4",
+   "quote": "{\"id\":\"gpt-6-1-sol\",\"name\":\"GPT-6.1 Sol\",\"provider\":\"OpenAI\",\"family\":\"GPT\",\"effort\":\"max\"}",
+   "rendered": false,
+   "reason": "data.js has exactly one row for this model, at effort 'max'; no medium row exists (each model has a single effort field and a single results entry). Same model version at another effort: partial. Software view: 43.1%. Evidence path: the board's data file data.js (window.RWE_DATA, 18 models, one effort field each, all 26 tasks x 8 trials per model) and the Software-filtered evals view rendered from it, cross-checked against the apex /software/ page's __NEXT_DATA__ JSON and paper Table 9; the screening read the rendered tables."
+  },
+  {
+   "id": "B12",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "Searched data.js models (18 ids) and results keys, apex leaderboardDict (17 keys) and paper Table 1: no GPT-6.1 Terra at any effort. None."
+  },
+  {
+   "id": "B13",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "Searched data.js models (18 ids) and results keys, apex leaderboardDict (17 keys) and paper Table 1: no GPT-6.1 Terra at any effort. None."
+  },
+  {
+   "id": "B14",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "Searched data.js models (18 ids) and results keys, apex leaderboardDict (17 keys) and paper Table 1: no GPT-6.1 Terra at any effort. None."
+  },
+  {
+   "id": "B15",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "Searched data.js models/results, apex leaderboardDict and the paper: no GPT-6 Luna at any effort (gpt-6-astra is a different model). None."
+  },
+  {
+   "id": "B16",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "Searched data.js models/results, apex leaderboardDict and the paper: no GPT-6 Luna at any effort (gpt-6-astra is a different model). None."
+  },
+  {
+   "id": "B17",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "Searched data.js models/results, apex leaderboardDict and the paper: no GPT-6 Luna at any effort (gpt-6-astra is a different model). None."
+  },
+  {
+   "id": "B18",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "Searched data.js models/results, apex leaderboardDict and the paper: no GPT-6 Luna at any effort (gpt-6-astra is a different model). None."
+  },
+  {
+   "id": "B19",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://openworldengineer.mercor.com/assets/data.js?v=2aa64098d4",
+   "quote": "{\"id\":\"gemini-4-neon\",\"name\":\"Gemini 4 Neon\",\"provider\":\"Google\",\"family\":\"Gemini\",\"effort\":\"xhigh\",\"traces\":false}",
+   "rendered": false,
+   "reason": "Exact model version at the exact effort in the board's data file, with all 26 tasks x 8 trials; Software-filtered score 33.8%. traces:false (no trajectories published for this row). Also on the apex /software/ JSON (xhigh, 33.8). Evidence path: the board's data file data.js (window.RWE_DATA, 18 models, one effort field each, all 26 tasks x 8 trials per model) and the Software-filtered evals view rendered from it, cross-checked against the apex /software/ page's __NEXT_DATA__ JSON and paper Table 9; the screening read the rendered tables."
+  },
+  {
+   "id": "B20",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://openworldengineer.mercor.com/assets/data.js?v=2aa64098d4",
+   "quote": "{\"id\":\"gemini-4-neon\",\"name\":\"Gemini 4 Neon\",\"provider\":\"Google\",\"family\":\"Gemini\",\"effort\":\"xhigh\",\"traces\":false}",
+   "rendered": false,
+   "reason": "data.js has exactly one row for this model, at effort 'xhigh'; no high row exists (each model has a single effort field and a single results entry). Same model version at another effort: partial. Software view: 33.8%. Evidence path: the board's data file data.js (window.RWE_DATA, 18 models, one effort field each, all 26 tasks x 8 trials per model) and the Software-filtered evals view rendered from it, cross-checked against the apex /software/ page's __NEXT_DATA__ JSON and paper Table 9; the screening read the rendered tables."
+  },
+  {
+   "id": "B21",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://openworldengineer.mercor.com/assets/data.js?v=2aa64098d4",
+   "quote": "{\"id\":\"gemini-4-neon\",\"name\":\"Gemini 4 Neon\",\"provider\":\"Google\",\"family\":\"Gemini\",\"effort\":\"xhigh\",\"traces\":false}",
+   "rendered": false,
+   "reason": "data.js has exactly one row for this model, at effort 'xhigh'; no medium row exists (each model has a single effort field and a single results entry). Same model version at another effort: partial. Software view: 33.8%. Evidence path: the board's data file data.js (window.RWE_DATA, 18 models, one effort field each, all 26 tasks x 8 trials per model) and the Software-filtered evals view rendered from it, cross-checked against the apex /software/ page's __NEXT_DATA__ JSON and paper Table 9; the screening read the rendered tables."
+  },
+  {
+   "id": "B22",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://openworldengineer.mercor.com/assets/data.js?v=2aa64098d4",
+   "quote": "{\"id\":\"gemini-4-carbon\",\"name\":\"Gemini 4 Carbon\",\"provider\":\"Google\",\"family\":\"Gemini\",\"effort\":\"high\"}",
+   "rendered": false,
+   "reason": "Exact model version at the exact effort in the board's data file, with all 26 tasks x 8 trials; Software-filtered score 31.5%. Paper: Gemini 4 Carbon used the model identifier gemini-4-carbon. Evidence path: the board's data file data.js (window.RWE_DATA, 18 models, one effort field each, all 26 tasks x 8 trials per model) and the Software-filtered evals view rendered from it, cross-checked against the apex /software/ page's __NEXT_DATA__ JSON and paper Table 9; the screening read the rendered tables."
+  },
+  {
+   "id": "B23",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://openworldengineer.mercor.com/assets/data.js?v=2aa64098d4",
+   "quote": "{\"id\":\"claude-fable-5-2\",\"name\":\"Claude Fable 5.2\",\"provider\":\"Anthropic\",\"family\":\"Claude\",\"effort\":\"max\"}",
+   "rendered": false,
+   "reason": "Exact model version at the exact effort in the board's data file, with all 26 tasks x 8 trials; Software-filtered score 62.2%. Plain 'max' effort field. Evidence path: the board's data file data.js (window.RWE_DATA, 18 models, one effort field each, all 26 tasks x 8 trials per model) and the Software-filtered evals view rendered from it, cross-checked against the apex /software/ page's __NEXT_DATA__ JSON and paper Table 9; the screening read the rendered tables."
+  },
+  {
+   "id": "B24",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://openworldengineer.mercor.com/assets/data.js?v=2aa64098d4",
+   "quote": "{\"id\":\"claude-fable-5-2\",\"name\":\"Claude Fable 5.2\",\"provider\":\"Anthropic\",\"family\":\"Claude\",\"effort\":\"max\"}",
+   "rendered": false,
+   "reason": "data.js has exactly one row for this model, at effort 'max'; no xhigh row exists (each model has a single effort field and a single results entry). Same model version at another effort: partial. Software view: 62.2%. Evidence path: the board's data file data.js (window.RWE_DATA, 18 models, one effort field each, all 26 tasks x 8 trials per model) and the Software-filtered evals view rendered from it, cross-checked against the apex /software/ page's __NEXT_DATA__ JSON and paper Table 9; the screening read the rendered tables."
+  },
+  {
+   "id": "B25",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://openworldengineer.mercor.com/assets/data.js?v=2aa64098d4",
+   "quote": "{\"id\":\"claude-fable-5-2\",\"name\":\"Claude Fable 5.2\",\"provider\":\"Anthropic\",\"family\":\"Claude\",\"effort\":\"max\"}",
+   "rendered": false,
+   "reason": "data.js has exactly one row for this model, at effort 'max'; no high row exists (each model has a single effort field and a single results entry). Same model version at another effort: partial. Software view: 62.2%. Evidence path: the board's data file data.js (window.RWE_DATA, 18 models, one effort field each, all 26 tasks x 8 trials per model) and the Software-filtered evals view rendered from it, cross-checked against the apex /software/ page's __NEXT_DATA__ JSON and paper Table 9; the screening read the rendered tables."
+  },
+  {
+   "id": "B26",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://openworldengineer.mercor.com/assets/data.js?v=2aa64098d4",
+   "quote": "{\"id\":\"claude-opus-5-5\",\"name\":\"Claude Opus 5.5\",\"provider\":\"Anthropic\",\"family\":\"Claude\",\"effort\":\"max\"}",
+   "rendered": false,
+   "reason": "Exact model version at the exact effort in the board's data file, with all 26 tasks x 8 trials; Software-filtered score 49.7%. Paper split-test appendix also says Opus 5.5 ran 'at maximum effort, configured as on the leaderboard'. Evidence path: the board's data file data.js (window.RWE_DATA, 18 models, one effort field each, all 26 tasks x 8 trials per model) and the Software-filtered evals view rendered from it, cross-checked against the apex /software/ page's __NEXT_DATA__ JSON and paper Table 9; the screening read the rendered tables."
+  },
+  {
+   "id": "B27",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "Searched data.js models/results, apex leaderboardDict and the paper: Claude rows are Opus 5.5, Sonnet 5.5, Fable 5.1, Fable 5.2 only; no Haiku 5.5 at any effort. None."
+  },
+  {
+   "id": "B28",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "Searched data.js models/results, apex leaderboardDict and the paper: Claude rows are Opus 5.5, Sonnet 5.5, Fable 5.1, Fable 5.2 only; no Haiku 5.5 at any effort. None."
+  },
+  {
+   "id": "B29",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "Searched data.js models/results, apex leaderboardDict and the paper: Claude rows are Opus 5.5, Sonnet 5.5, Fable 5.1, Fable 5.2 only; no Haiku 5.5 at any effort. None."
+  },
+  {
+   "id": "B30",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "Searched data.js models/results, apex leaderboardDict and the paper: the only Meta row is Muse Wonder 1.0 (max), a different model; no Muse Ember at any effort. None."
+  },
+  {
+   "id": "B31",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "reason": "Searched data.js models/results, apex leaderboardDict and the paper: the only Meta row is Muse Wonder 1.0 (max), a different model; no Muse Ember at any effort. None."
+  }
+ ],
+ "blocked": [
+  "github.com API and codeload (tree listing, tarball) refused by this session; repository files read via raw.githubusercontent.com only. huggingface.co and arxiv.org refused to curl (read arXiv via the built-in browser). The repository has no results file (README, DATA_PROVENANCE present; results/, leaderboard.json/csv absent): the results CSV named in data.js (content/results/pass8-oct1.csv) is not public."
+ ],
+ "security_notes": []
+}

@@ -1,0 +1,410 @@
+{
+ "slug": "macroscopebench",
+ "range": "AB",
+ "items": [
+  {
+   "id": "A1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Claude Opus 5.5\tmax effort\t3\t83.92\t91.67",
+   "rendered": false,
+   "reason": "All 67 configuration rows in llms.txt carry a model name with version and a configuration column 'max/xhigh/high/medium/low effort'; the rendered table shows the same pairs. Name quibbles (Muse Wonder unversioned, DeepSeek V4.1 Flash build unstated) affect no cohort row. Native."
+  },
+  {
+   "id": "A2",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Columns are tab-separated: model, configuration, k, score, recall_any_of_k_pct, precision_pct",
+   "rendered": false,
+   "reason": "Public, no login, capturable as plain text (llms.txt) and a static page. But neither the board nor llms.txt carries a result date: no last-updated line, no per-row date, no <time> element, no date in the Dataset JSON-LD; api_version 2026-09-11 is the same on all 67 rows and is an API version, not a result date. Dates exist only in the separate release notes, so 'dated board' is met only in documentation: partial. Judgement call; reading release-note dating as sufficient would give native."
+  },
+  {
+   "id": "A3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Overall Score: the final benchmark export's supplied f1Score, converted to a percentage for display",
+   "rendered": false,
+   "reason": "Score is F1 as a percentage (0-100); method post defines it as the harmonic mean of recall and precision averaged over three runs. Range on board 44.7-83.9. Native."
+  },
+  {
+   "id": "A4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "It measures known-bug recall and raw bug-detection precision using a fixed prompt, tool set, and evaluation harness.",
+   "rendered": false,
+   "reason": "Every result runs on Macroscope's one fixed review harness (method post: same prompt, tool schema, harness and judge configuration across all models and runs) and every llms.txt row carries a harness_version hash. Flag (not a level change): the data show 7 distinct harness_version hashes (most rows 4d954b..., the November additions 3df6e0..., GPT-6.1 Terra a86f0b/61912a, Gemini 4 Argon 9ac484/5f0b0e, Muse Wonder ed9744), which sits uneasily with the 'same harness' claim; the harness is proprietary and unnamed beyond the hash. Stated per result: native."
+  },
+  {
+   "id": "A5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "For each task, we check out the repository at the evaluated commit and use the code reviewer being tested to review the diff",
+   "rendered": true,
+   "reason": "Macroscope (a code-review vendor, not a model vendor) runs every configuration itself, three runs each, graded by its own LLM judges; no row is vendor-submitted. Caveat as the rater noted: Macroscope uses the board to tune its own product. Native."
+  },
+  {
+   "id": "A6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "MacroscopeBench tests whether code reviewers catch real bugs at the commits that introduced them.",
+   "rendered": true,
+   "reason": "Reviewing real bug-introducing commits is code review, an SDLC task in scope. Native."
+  },
+  {
+   "id": "A7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://docs.macroscope.com/changelog",
+   "quote": "November 27, 2026 Claude Sonnet 5.5 Joins MacroscopeBench MacroscopeBench now publishes Claude Sonnet 5.5 at low, medium, and high reasoning.",
+   "rendered": true,
+   "reason": "Release notes dated 2026-11-27 (Sonnet 5.5) and 2026-11-20 (GPT-6.2 Astra/Sol, Gemini 4 Neon/Hydrogen); those rows are in llms.txt (harness 3df6e0...) and on the board, so results were added within 30 days of 2026-12-04. Native."
+  },
+  {
+   "id": "A8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Claude Opus 5.5\tmax effort\t3\t83.92\t91.67",
+   "rendered": false,
+   "reason": "Top score 83.92 (Opus 5.5 max), then 83.23, 82.33, 81.72 (GPT-6.2 Astra high, GPT-6.1 Terra high, GPT-6.2 Sol high); well below the 100 ceiling, frontier rows spread several points. Native."
+  },
+  {
+   "id": "A9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "MacroscopeBench is a proprietary benchmark that we built to allow us to assess real-world code review performance across different models",
+   "rendered": true,
+   "reason": "Macroscope's own benchmark, republished on Fireworks' index; no Artificial Analysis involvement on the board, data file, post or release notes. Native."
+  },
+  {
+   "id": "B1",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.2 Astra\thigh effort\t3\t83.23\t80.56",
+   "rendered": false,
+   "reason": "No xhigh row for GPT-6.2 Astra; the same model version appears only at high, medium, low (checked every row of this model). Partial per the item wording. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B2",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.2 Astra\thigh effort\t3\t83.23\t80.56",
+   "rendered": false,
+   "reason": "No max row for GPT-6.2 Astra; the same model version appears only at high, medium, low (checked every row of this model). Partial per the item wording. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.2 Astra\thigh effort\t3\t83.23\t80.56",
+   "rendered": false,
+   "reason": "Exact row GPT-6.2 Astra / high effort present. All rows of this model version in llms.txt: high, medium, low. Native. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.2 Astra\tmedium effort\t3\t81.45\t79.17",
+   "rendered": false,
+   "reason": "Exact row GPT-6.2 Astra / medium effort present. All rows of this model version in llms.txt: high, medium, low. Native. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B5",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.2 Sol\thigh effort\t3\t81.72\t80.56",
+   "rendered": false,
+   "reason": "No max row for GPT-6.2 Sol; the same model version appears only at high, medium, low (checked every row of this model). Partial per the item wording. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B6",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.2 Sol\thigh effort\t3\t81.72\t80.56",
+   "rendered": false,
+   "reason": "No xhigh row for GPT-6.2 Sol; the same model version appears only at high, medium, low (checked every row of this model). Partial per the item wording. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.2 Sol\thigh effort\t3\t81.72\t80.56",
+   "rendered": false,
+   "reason": "Exact row GPT-6.2 Sol / high effort present. All rows of this model version in llms.txt: high, medium, low. Native. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.2 Sol\tmedium effort\t3\t80.00\t75.69",
+   "rendered": false,
+   "reason": "Exact row GPT-6.2 Sol / medium effort present. All rows of this model version in llms.txt: high, medium, low. Native. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.2 Sol\tlow effort\t3\t72.96\t68.06",
+   "rendered": false,
+   "reason": "Exact row GPT-6.2 Sol / low effort present. All rows of this model version in llms.txt: high, medium, low. Native. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B10",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.1 Sol\tmax effort\t3\t78.52\t72.22",
+   "rendered": false,
+   "reason": "Exact row GPT-6.1 Sol / max effort present. All rows of this model version in llms.txt: max, xhigh, high, medium, low. Native. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B11",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.1 Sol\tmedium effort\t3\t73.54\t64.58",
+   "rendered": false,
+   "reason": "Exact row GPT-6.1 Sol / medium effort present. All rows of this model version in llms.txt: max, xhigh, high, medium, low. Native. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B12",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.1 Terra\thigh effort\t3\t82.33\t79.17",
+   "rendered": false,
+   "reason": "No xhigh row for GPT-6.1 Terra; the same model version appears only at high, medium, low (checked every row of this model). Partial per the item wording. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B13",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.1 Terra\thigh effort\t3\t82.33\t79.17",
+   "rendered": false,
+   "reason": "Exact row GPT-6.1 Terra / high effort present. All rows of this model version in llms.txt: high, medium, low. Native. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B14",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.1 Terra\tmedium effort\t3\t81.24\t78.47",
+   "rendered": false,
+   "reason": "Exact row GPT-6.1 Terra / medium effort present. All rows of this model version in llms.txt: high, medium, low. Native. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B15",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6 Luna\txhigh effort\t3\t68.21\t65.97",
+   "rendered": false,
+   "reason": "Exact row GPT-6 Luna / xhigh effort present. All rows of this model version in llms.txt: max, xhigh, high, medium, low. Native. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B16",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6 Luna\thigh effort\t3\t65.60\t63.89",
+   "rendered": false,
+   "reason": "Exact row GPT-6 Luna / high effort present. All rows of this model version in llms.txt: max, xhigh, high, medium, low. Native. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B17",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6 Luna\tmedium effort\t3\t62.39\t59.72",
+   "rendered": false,
+   "reason": "Exact row GPT-6 Luna / medium effort present. All rows of this model version in llms.txt: max, xhigh, high, medium, low. Native. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B18",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6 Luna\tlow effort\t3\t44.74\t52.78",
+   "rendered": false,
+   "reason": "Exact row GPT-6 Luna / low effort present. All rows of this model version in llms.txt: max, xhigh, high, medium, low. Native. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B19",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Gemini 4 Neon\thigh effort\t3\t80.24\t80.56",
+   "rendered": false,
+   "reason": "No xhigh row for Gemini 4 Neon; the same model version appears only at high, medium, low (checked every row of this model). Partial per the item wording. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here). Note: the 2026-11-20 release note says Gemini 4 Neon was published 'at low and medium reasoning', yet llms.txt and the board carry a Neon high row (80.24, harness 3df6e0...); the data file governs, release note under-reports."
+  },
+  {
+   "id": "B20",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Gemini 4 Neon\thigh effort\t3\t80.24\t80.56",
+   "rendered": false,
+   "reason": "Exact row Gemini 4 Neon / high effort present. All rows of this model version in llms.txt: high, medium, low. Native. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here). Note: the 2026-11-20 release note says Gemini 4 Neon was published 'at low and medium reasoning', yet llms.txt and the board carry a Neon high row (80.24, harness 3df6e0...); the data file governs, release note under-reports."
+  },
+  {
+   "id": "B21",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Gemini 4 Neon\tmedium effort\t3\t78.86\t77.08",
+   "rendered": false,
+   "reason": "Exact row Gemini 4 Neon / medium effort present. All rows of this model version in llms.txt: high, medium, low. Native. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here). Note: the 2026-11-20 release note says Gemini 4 Neon was published 'at low and medium reasoning', yet llms.txt and the board carry a Neon high row (80.24, harness 3df6e0...); the data file governs, release note under-reports."
+  },
+  {
+   "id": "B22",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": null,
+   "rendered": false,
+   "reason": "No row for Gemini 4 Carbon at any effort: case-insensitive search of the full llms.txt (67 configuration rows, 268 severity rows) for haiku/carbon/ember returns nothing; also checked the rendered 67-row board and the release notes from 2026-09-25 to 2026-11-27. Gemini 4 rows are Neon, Hydrogen and Argon only; release notes name no Carbon. None. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B23",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Claude Fable 5.2\txhigh effort\t3\t78.51\t79.17",
+   "rendered": false,
+   "reason": "No max row for Claude Fable 5.2; the same model version appears only at xhigh, high, medium, low (checked every row of this model). Partial per the item wording. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B24",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Claude Fable 5.2\txhigh effort\t3\t78.51\t79.17",
+   "rendered": false,
+   "reason": "Exact row Claude Fable 5.2 / xhigh effort present. All rows of this model version in llms.txt: xhigh, high, medium, low. Native. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B25",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Claude Fable 5.2\thigh effort\t3\t75.98\t75.69",
+   "rendered": false,
+   "reason": "Exact row Claude Fable 5.2 / high effort present. All rows of this model version in llms.txt: xhigh, high, medium, low. Native. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B26",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Claude Opus 5.5\tmax effort\t3\t83.92\t91.67",
+   "rendered": false,
+   "reason": "Exact row Claude Opus 5.5 / max effort present. All rows of this model version in llms.txt: max, xhigh, high, medium, low. Native. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B27",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": null,
+   "rendered": false,
+   "reason": "No row for Claude Haiku 5.5 at any effort: case-insensitive search of the full llms.txt (67 configuration rows, 268 severity rows) for haiku/carbon/ember returns nothing; also checked the rendered 67-row board and the release notes from 2026-09-25 to 2026-11-27. Claude rows are Opus 5.5, Opus 5, Fable 5.2 and Sonnet 5.5 only; no Haiku in release notes since the board went public. None. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B28",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": null,
+   "rendered": false,
+   "reason": "No row for Claude Haiku 5.5 at any effort: case-insensitive search of the full llms.txt (67 configuration rows, 268 severity rows) for haiku/carbon/ember returns nothing; also checked the rendered 67-row board and the release notes from 2026-09-25 to 2026-11-27. Claude rows are Opus 5.5, Opus 5, Fable 5.2 and Sonnet 5.5 only; no Haiku in release notes since the board went public. None. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B29",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": null,
+   "rendered": false,
+   "reason": "No row for Claude Haiku 5.5 at any effort: case-insensitive search of the full llms.txt (67 configuration rows, 268 severity rows) for haiku/carbon/ember returns nothing; also checked the rendered 67-row board and the release notes from 2026-09-25 to 2026-11-27. Claude rows are Opus 5.5, Opus 5, Fable 5.2 and Sonnet 5.5 only; no Haiku in release notes since the board went public. None. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B30",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": null,
+   "rendered": false,
+   "reason": "No row for Muse Ember at any effort: case-insensitive search of the full llms.txt (67 configuration rows, 268 severity rows) for haiku/carbon/ember returns nothing; also checked the rendered 67-row board and the release notes from 2026-09-25 to 2026-11-27. Only Muse Wonder (low effort) is on the board, a different model; release notes mention a Check Run Agent model 'ember-1, built on Kimi K3', which is neither Muse Ember nor a board row. None. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  },
+  {
+   "id": "B31",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": null,
+   "rendered": false,
+   "reason": "No row for Muse Ember at any effort: case-insensitive search of the full llms.txt (67 configuration rows, 268 severity rows) for haiku/carbon/ember returns nothing; also checked the rendered 67-row board and the release notes from 2026-09-25 to 2026-11-27. Only Muse Wonder (low effort) is on the board, a different model; release notes mention a Check Run Agent model 'ember-1, built on Kimi K3', which is neither Muse Ember nor a board row. None. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+  }
+ ],
+ "blocked": [
+  "curl to macroscope.com and docs.macroscope.com refused by the cloud proxy (lead note); all pages read in the built-in browser. A device_bash curl attempt was denied by the permission classifier and not retried. No rate limits in the browser."
+ ],
+ "security_notes": []
+}

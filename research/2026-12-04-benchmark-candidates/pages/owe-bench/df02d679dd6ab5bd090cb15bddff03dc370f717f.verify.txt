@@ -1,0 +1,35 @@
+https://www.mercor.com/apex/open-world-engineer-leaderboard/
+2026-12-04T14:22:00Z
+rendered: true
+[Verifier capture: props.pageProps.leaderboard.rows from the embedded __NEXT_DATA__ JSON (17 rows; the string "6.2 Sol" does not occur anywhere in pageProps), then an excerpt of document.body.innerText.]
+claude-opus-5-5 | Opus 5.5 | max | {"mean-8":41.6,"best-8":58.4,"elo":1987} | 2026-09-22
+gpt-6-1-sol | GPT-6.1 Sol | max | {"mean-8":41.2,"best-8":57.1,"elo":1981} | 2026-09-29
+claude-sonnet-5-5 | Sonnet 5.5 | max | {"mean-8":39,"best-8":52.7,"elo":1929} | 2026-09-28
+gemini-4-argon | Gemini 4 Argon | high | {"mean-8":24.1,"best-8":42.2,"elo":1694} | 2026-09-30
+glm-5-3 | GLM-5.3 | max | {"mean-8":11.8,"best-8":21,"elo":1410} | 2026-08-14
+grok-4.7 | Grok 4.7 | xhigh | {"mean-8":7,"best-8":13.8,"elo":1246} | 2026-09-21
+claude-fable-5.1 | Fable 5.1 | max | {"mean-8":29.1,"best-8":45.6,"elo":1759} | 2026-09-01
+gpt-6-astra-max | GPT-6 Astra | max | {"mean-8":44.2,"best-8":58.3,"elo":2026} | 2026-09-03
+gemini-4-carbon | Gemini 4 Carbon | high | {"mean-8":32.8,"best-8":51,"elo":1829} |
+kimi-k3.1-pro | Kimi K3.1 Pro | max | {"mean-8":13.6,"best-8":20.6,"elo":1434} |
+deepseek-v4-1-flash | DeepSeek-V4.1-Flash | max | {"mean-8":12.4,"best-8":23.4,"elo":1418} | 2026-09-09
+beam-1-0-max | Beam | max | {"mean-8":3.3,"best-8":8.9,"elo":1163} | 2026-10-05
+inkling-max | Inkling | max | {"mean-8":1.1,"best-8":3.8,"elo":1072} | 2026-07-15
+claude-fable-5-2 | Fable 5.2 | max | {"mean-8":54.6,"best-8":68.3,"elo":2181} | 2026-11-09
+muse-wonder-1-0-max | Muse Wonder 1.0 | max | {"mean-8":12.7,"best-8":23.6,"elo":1431} | 2026-10-12
+responses/aurora-alpha | GPT-6.2 Astra | max | {"mean-8":67.2,"best-8":78.7,"elo":2387} |
+gemini-4-neon | Gemini 4 Neon | xhigh | {"mean-8":38.1,"best-8":61.7,"elo":1944} |
+leaderboard.harnesses = [] ; passes Mean@8, Best@8, Elo.
+
+--- body text excerpt ---
+OpenWorldEngineer (OWE-Bench)
+Engineers and researchers build on what their field already knows, and their work has to hold up on cases they never saw. OpenWorldEngineer tests AI agents the same way, on ultra long-horizon problems.
+26 Tasks 4 Domains 4–18 h Per attempt 150M Tokens per attempt 67.2% Highest score
+There are 26 tasks across 4 domains: science, software, ML, and engineering. Every task is built by a domain expert with a master's or PhD in their field, 10+ years of experience, or both. The benchmark is open source.
+Mean@8 averages each task's attempts, then the tasks, with a 95% interval across tasks. Best@8 averages each task's best attempt. Elo rates the models head to head on every task, with the task baseline anchored at 1000.
+GPT-6.2 AstraMax 67.2% ±8.7% / Fable 5.2Max 54.6% ±8.4% / GPT-6 AstraMax 44.2% ±7.7% / Opus 5.5Max 41.6% ±5.6% / GPT-6.1 SolMax 41.2% ±6.9% / View results for all models
+Domains in OpenWorldEngineer
+Science ... GPT-6.2 Astra 59.7% Fable 5.2 40.2% GPT-6 Astra 39.4%
+Software Data engineering (streaming ETL, a Parquet lakehouse, a join engine), databases (a SPARQL store, SQL change replay), languages (a bytecode VM, function layout) and systems (an embedded graphics renderer) View more GPT-6.2 Astra 64.8% Fable 5.2 62.2% Opus 5.5 49.7%
+ML ... GPT-6.2 Astra 64.3% Fable 5.2 54.6% Sonnet 5.5 47.8%
+Engineering ... GPT-6.2 Astra 83.3% Fable 5.2 59.6% GPT-6 Astra 57.3%
