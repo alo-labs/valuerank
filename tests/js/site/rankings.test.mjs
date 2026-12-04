@@ -293,7 +293,7 @@ test('compare drawer needs two models, then shows a side-by-side table and write
   assert.deepEqual([...table.querySelectorAll('thead th')].map((t) => t.textContent).slice(1), ['Alpha', 'Beta', ]);
   const bodyRows = [...table.querySelectorAll('tbody tr')];
   const labels = bodyRows.map((r) => r.querySelector('th').textContent);
-  assert.deepEqual(labels, ['Value', 'Quality', 'Cost', 'Alpha bench', 'Beta bench']);
+  assert.deepEqual(labels, ['Overall', 'Quality', 'Cost', 'Alpha bench', 'Beta bench']);
   const a = bodyRows[3];
   assert.deepEqual([...a.querySelectorAll('td')].map((t) => t.textContent), ['80.0', '84.0']);
   assert.equal(a.querySelectorAll('td')[1].classList.contains('is-best'), true);

@@ -713,9 +713,12 @@ def test_workload_cross_check_is_printed_suppressed_or_absent_and_shared_costs_n
     computed = dict(suppressed, panel=["a"], n=9, tau=0.4, interval=None, warning="low agreement")
     assert "τ_b 0.40, low agreement; panel (9): a." in ed.workload_cross_check_text(Labels, computed)
     assert ed.crosscheck_warning({}) == "" and "below the pre-registered 0.5" in ed.crosscheck_warning({"diagnostics": {"workloadCrossCheck": computed}})
-    facts = SimpleNamespace(v3={"rows": [{"id": "x", "cost": {"costUsd": 1.0}}]})
-    other = SimpleNamespace(v3={"rows": [{"id": "y", "cost": {"costUsd": 2.0}}]})
+    facts = SimpleNamespace(v3={"rows": [{"id": "x", "cost": {"costUsd": 1.0}}], "mainWorkload": "w1"})
+    other = SimpleNamespace(v3={"rows": [{"id": "y", "cost": {"costUsd": 2.0}}], "mainWorkload": "w2"})
     assert ed.cross_ranking_costs(facts, "aicd", other) == "" and ed.cross_ranking_costs(facts, "common", other) == ""
+    # O226 review M5: a ranking on the ValueRank ranking's own basket has nothing to set beside it.
+    same = SimpleNamespace(v3={"rows": [{"id": "y", "cost": {"costUsd": 2.0}}], "mainWorkload": "w1"})
+    assert ed.cross_ranking_costs(SimpleNamespace(v3={**facts.v3, "rows": same.v3["rows"]}), "aicd", same) == ""
 
 
 def test_cost_removal_rows_state_an_unavailable_recalibration():
