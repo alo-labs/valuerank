@@ -1,6 +1,7 @@
 // Terminal-Bench 4.0: resolution rate against total cost with the Pareto frontier (log x axis).
 import { emptySpec, finite, frontierIds, makeSpec, renderSpec, resolveOptions } from './common.js';
-import { DOMINATED_COLOR, FRONTIER_COLOR, FONT_FAMILY, frontierRing } from './theme.js';
+import { FONT_FAMILY } from './theme.js';
+import { frontierLine, providerOf, providerTraces } from './providers.js';
 
 export function buildTb4(data, options) {
   const opts = resolveOptions(options);
@@ -11,13 +12,14 @@ export function buildTb4(data, options) {
 
   const ids = frontierIds(rows, (r) => r.model, (r) => r.costUsd, (r) => r.resolutionRatePct, 'lower');
   const frontier = rows.filter((r) => ids.has(r.model)).sort((a, b) => a.costUsd - b.costUsd);
-  const dominated = rows.filter((r) => !ids.has(r.model));
   const custom = (r) => [r.baseModel, r.agent, r.resolutionRatePct, r.uncertaintyPct, r.tokens, r.rankLabel, r.model];
   const hover = '<b>%{customdata[0]}</b><br>Resolution: %{customdata[2]:.1f}% ± %{customdata[3]:.1f}%<br>Cost: $%{x:,.0f}<br>Agent: %{customdata[1]}<br>Tokens: %{customdata[4]}<br>Rank: %{customdata[5]}<br>Variant: %{customdata[6]}';
   const traces = [
-    { x: dominated.map((r) => r.costUsd), y: dominated.map((r) => r.resolutionRatePct), mode: 'markers', type: 'scatter', name: 'Official rows', marker: { size: 11, color: DOMINATED_COLOR, opacity: 0.65 }, customdata: dominated.map(custom), hovertemplate: `${hover}<extra></extra>` },
-    { x: frontier.map((r) => r.costUsd), y: frontier.map((r) => r.resolutionRatePct), mode: 'markers', type: 'scatter', name: 'Pareto frontier', marker: { size: 15, color: FRONTIER_COLOR, line: { width: 2, color: frontierRing(tokens) } }, customdata: frontier.map(custom), hovertemplate: `${hover}<extra>Frontier</extra>` },
-    { x: frontier.map((r) => r.costUsd), y: frontier.map((r) => r.resolutionRatePct), mode: 'lines', type: 'scatter', name: 'frontier-curve', line: { shape: 'spline', dash: 'dot', color: '#94a3b8', width: 2 }, hoverinfo: 'skip', showlegend: false },
+    frontierLine(frontier.map((r) => r.costUsd), frontier.map((r) => r.resolutionRatePct), tokens),
+    ...providerTraces(rows, {
+      x: (r) => r.costUsd, y: (r) => r.resolutionRatePct, provider: (r) => providerOf(r.baseModel, r.model),
+      frontier: (r) => ids.has(r.model), custom, hover,
+    }, tokens),
   ];
   const best = Math.max(...rows.map((r) => r.resolutionRatePct));
   const axis = { gridcolor: tokens.grid, zeroline: false };

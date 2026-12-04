@@ -2,7 +2,8 @@
 // The Plan basis plots the Plan cost (the basket's API cost divided by the route's Value Multiple), the API
 // basis the API cost, so the axis always shows the cost the frontier is drawn on (viewmodel.pareto_set).
 import { baseLayout, costText, emptySpec, finite, makeSpec, nameOf, pick, renderSpec, resolveOptions } from './common.js';
-import { FRONTIER_COLOR, axisWith, developerColor, frontierRing } from './theme.js';
+import { axisWith } from './theme.js';
+import { frontierLine, providerOf, providerTraces } from './providers.js';
 
 /** USD per basket run on the basis: the Plan cost on the Plan basis, the API cost on the API basis. */
 export const basisCostUsd = (model, basis) => (basis === 'api' ? model.cost?.apiUsd : model.cost?.planUsd) ?? null;
@@ -36,26 +37,16 @@ export function buildPareto(models, options) {
 
   const isFrontier = (m) => Boolean(pick(m.pareto, basis));
   const frontier = rows.filter(isFrontier).sort((a, b) => x(a) - x(b));
-  const dominated = rows.filter((m) => !isFrontier(m));
   const score = (m) => pick(m.costDims, basis);
   const custom = (m) => [m.name, pick(m.overall, basis), costText(m, basis), finite(score(m)) ? score(m).toFixed(1) : '—'];
-  const hover = `<b>%{customdata[0]}</b><br>Quality: %{y:.1f}<br>${costLabel}: %{customdata[2]}<br>${costLabel} score: %{customdata[3]}<br>Overall: %{customdata[1]}`;
+  const hover = `<b>%{customdata[0]}</b><br>Quality: %{y:.1f}<br>${costLabel}: %{customdata[2]}<br>${costLabel} score: %{customdata[3]}<br>Overall: %{customdata[1]:.2f}`;
   const traces = [
-    {
-      x: dominated.map(x), y: dominated.map((m) => m.quality), mode: 'markers', type: 'scatter', name: 'Dominated',
-      marker: { size: 11, color: dominated.map((m) => developerColor(m.developer)), opacity: 0.55 },
-      customdata: dominated.map(custom), hovertemplate: `${hover}<extra></extra>`, showlegend: true,
-    },
-    {
-      x: frontier.map(x), y: frontier.map((m) => m.quality), mode: 'markers', type: 'scatter', name: 'Pareto frontier',
-      marker: { size: 14, color: FRONTIER_COLOR, line: { width: 2, color: frontierRing(tokens) } },
-      customdata: frontier.map(custom), hovertemplate: `${hover}<extra>Frontier</extra>`, showlegend: true,
-    },
-    {
-      // Straight segments: a spline bulges past the frontier points it joins.
-      x: frontier.map(x), y: frontier.map((m) => m.quality), mode: 'lines', type: 'scatter', name: 'frontier-curve',
-      line: { dash: 'dot', color: '#94a3b8', width: 2 }, hoverinfo: 'skip', showlegend: false,
-    },
+    // Straight segments: a spline bulges past the frontier points it joins. Drawn first, under the dots.
+    frontierLine(frontier.map(x), frontier.map((m) => m.quality), tokens),
+    // Each provider in its Artificial Analysis colour; frontier models are the larger, green-ringed dots.
+    ...providerTraces(rows, {
+      x, y: (m) => m.quality, provider: (m) => providerOf(m.developer, m.name), frontier: isFrontier, custom, hover,
+    }, tokens),
   ];
   const quality = rows.map((m) => m.quality);
   const base = baseLayout(opts, `ValueRank Pareto frontier: quality vs ${costLabel}`);

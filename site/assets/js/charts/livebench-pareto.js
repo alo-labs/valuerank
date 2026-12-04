@@ -1,6 +1,7 @@
 // LiveBench overall score against cost per successful task (log x axis).
 import { baseLayout, emptySpec, finite, makeSpec, renderSpec, resolveOptions } from './common.js';
-import { DOMINATED_COLOR, FRONTIER_COLOR, axisWith, frontierRing } from './theme.js';
+import { axisWith } from './theme.js';
+import { frontierLine, providerOf, providerTraces } from './providers.js';
 
 export function buildLivebenchPareto(data, options) {
   const opts = resolveOptions(options);
@@ -10,13 +11,14 @@ export function buildLivebenchPareto(data, options) {
 
   const cost = (m) => m.costPerSuccessfulTaskUsd;
   const frontier = rows.filter((m) => m.pareto).sort((a, b) => cost(a) - cost(b));
-  const dominated = rows.filter((m) => !m.pareto);
   const custom = (m) => [m.name, m.livebenchModel, m.instructionFollowingScore, cost(m)];
   const hover = '<b>%{customdata[0]}</b><br>Overall Score: %{y:.2f}<br>Instruction Following: %{customdata[2]:.2f}<br>Cost Per Successful Task: $%{customdata[3]:.4f}<br>LiveBench variant: %{customdata[1]}';
   const traces = [
-    { x: dominated.map(cost), y: dominated.map((m) => m.overallScore), mode: 'markers', type: 'scatter', name: 'Dominated', marker: { size: 11, color: DOMINATED_COLOR, opacity: 0.65 }, customdata: dominated.map(custom), hovertemplate: `${hover}<extra></extra>` },
-    { x: frontier.map(cost), y: frontier.map((m) => m.overallScore), mode: 'markers', type: 'scatter', name: 'Pareto frontier', marker: { size: 14, color: FRONTIER_COLOR, line: { width: 2, color: frontierRing(opts.tokens) } }, customdata: frontier.map(custom), hovertemplate: `${hover}<extra>Frontier</extra>` },
-    { x: frontier.map(cost), y: frontier.map((m) => m.overallScore), mode: 'lines', type: 'scatter', name: 'frontier-curve', line: { shape: 'spline', dash: 'dot', color: '#94a3b8', width: 2 }, hoverinfo: 'skip', showlegend: false },
+    frontierLine(frontier.map(cost), frontier.map((m) => m.overallScore), opts.tokens),
+    ...providerTraces(rows, {
+      x: cost, y: (m) => m.overallScore, provider: (m) => providerOf(m.developer, m.name, m.livebenchModel),
+      frontier: (m) => Boolean(m.pareto), custom, hover,
+    }, opts.tokens, { dot: 11, frontier: 14 }),
   ];
   const scores = rows.map((m) => m.overallScore);
   const base = baseLayout(opts, 'LiveBench overall score vs cost per successful task');

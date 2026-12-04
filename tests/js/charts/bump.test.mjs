@@ -33,10 +33,14 @@ test('current ranks of the active basis close the series and label the line ends
   assert.equal(plan.layout.xaxis.categoryarray.length, 3);
 });
 
-test('styling follows the developer colour and top-three emphasis', () => {
+test('styling follows the provider colour and top-three emphasis, with a provider legend', () => {
   const spec = buildBump(input, baseOptions);
   const beta = spec.traces.find((t) => t.name === 'beta');
-  assert.equal(beta.line.color, '#d4a574');
+  assert.equal(beta.line.color, '#cc785c');
+  assert.equal(beta.legendgroup, 'Anthropic');
+  assert.equal(spec.traces[0].showlegend, false, 'legend entries come last: the first trace sets the axis type');
+  assert.equal(spec.layout.xaxis.type, 'category');
+  assert.deepEqual(spec.traces.filter((t) => t.showlegend).map((t) => t.name), ['Anthropic', 'DeepSeek', 'OpenAI', 'Other']);
   assert.equal(beta.line.width, 2.5);
   const delta = spec.traces.find((t) => t.name === 'delta');
   assert.equal(delta.line.width, 1.5);
@@ -46,7 +50,7 @@ test('styling follows the developer colour and top-three emphasis', () => {
 
 test('a single version and an empty changelog are handled', () => {
   const one = buildBump({ versions: [{ version: 'v9', rankChanges: [] }], models }, baseOptions);
-  assert.equal(one.traces.length, 4);
+  assert.equal(one.traces.filter((t) => !t.showlegend).length, 4);
   assert.match(buildBump({ versions: [], models }, baseOptions).empty, /No version history/);
   assert.match(buildBump(undefined, undefined).empty, /No version history/);
   assert.match(one.summary, /v9/);
@@ -64,6 +68,6 @@ test('the oldest version may carry a change, a missing rankChanges list is toler
   assert.deepEqual(rankHistory(second, [], 'plan').ranks.get('alpha'), [4, 3]);
   const retired = { ...models[0], rank: { plan: null, api: null } };
   const spec = buildBump({ versions: second, models: [retired] }, baseOptions);
-  assert.equal(spec.traces[0].line.width, 1.5);
+  assert.equal(spec.traces.find((t) => !t.showlegend).line.width, 1.5);
   assert.equal(spec.layout.annotations.length, 0);
 });
