@@ -1,11 +1,163 @@
 {
   "versions": [
     {
+      "version": "v3.11.0",
+      "date": "December 8, 2026",
+      "models": 28,
+      "dimensions": 11,
+      "summary": "28 models ranked on 11 dimensions; GPT-6.2 Astra (xhigh) is first on the API basis.",
+      "rankChanges": [
+        {
+          "slug": "gpt-6-2-sol-high",
+          "name": "GPT-6.2 Sol (high)",
+          "from": 5,
+          "to": 4
+        },
+        {
+          "slug": "gpt-6-2-sol-xhigh",
+          "name": "GPT-6.2 Sol (xhigh)",
+          "from": 7,
+          "to": 5
+        },
+        {
+          "slug": "gpt-6-2-sol-medium",
+          "name": "GPT-6.2 Sol (medium)",
+          "from": 8,
+          "to": 6
+        },
+        {
+          "slug": "gpt-6-2-astra",
+          "name": "GPT-6.2 Astra (max)",
+          "from": 4,
+          "to": 7
+        },
+        {
+          "slug": "gpt-6-2-astra-medium",
+          "name": "GPT-6.2 Astra (medium)",
+          "from": 6,
+          "to": 8
+        },
+        {
+          "slug": "gpt-6-1-sol-medium",
+          "name": "GPT-6.1 Sol (medium)",
+          "from": 14,
+          "to": 13
+        },
+        {
+          "slug": "gpt-6-2-sol-low",
+          "name": "GPT-6.2 Sol (low)",
+          "from": 16,
+          "to": 14
+        },
+        {
+          "slug": "claude-fable-5-2-high",
+          "name": "Claude Fable 5.2 (high)",
+          "from": 17,
+          "to": 16
+        },
+        {
+          "slug": "claude-fable-5-2-xhigh",
+          "name": "Claude Fable 5.2 (xhigh)",
+          "from": 18,
+          "to": 17
+        },
+        {
+          "slug": "gpt-6-1-terra-xhigh",
+          "name": "GPT-6.1 Terra (xhigh)",
+          "from": 19,
+          "to": 18
+        },
+        {
+          "slug": "gpt-6-1-terra-high",
+          "name": "GPT-6.1 Terra (high)",
+          "from": 20,
+          "to": 19
+        },
+        {
+          "slug": "claude-opus-5-5",
+          "name": "Claude Opus 5.5",
+          "from": 21,
+          "to": 20
+        },
+        {
+          "slug": "gpt-6-1-terra-medium",
+          "name": "GPT-6.1 Terra (medium)",
+          "from": 22,
+          "to": 21
+        },
+        {
+          "slug": "claude-haiku-5-5",
+          "name": "Claude Haiku 5.5 (xhigh)",
+          "from": 23,
+          "to": 22
+        },
+        {
+          "slug": "gpt-6-luna-xhigh",
+          "name": "GPT-6 Luna (xhigh)",
+          "from": 24,
+          "to": 23
+        },
+        {
+          "slug": "claude-haiku-5-5-medium",
+          "name": "Claude Haiku 5.5 (medium)",
+          "from": 26,
+          "to": 24
+        },
+        {
+          "slug": "claude-haiku-5-5-low",
+          "name": "Claude Haiku 5.5 (low)",
+          "from": 28,
+          "to": 26
+        },
+        {
+          "slug": "gpt-6-luna-low",
+          "name": "GPT-6 Luna (low)",
+          "from": 29,
+          "to": 28
+        }
+      ],
+      "ranks": {
+        "claude-fable-5-2": 15,
+        "claude-fable-5-2-high": 16,
+        "claude-fable-5-2-xhigh": 17,
+        "claude-haiku-5-5": 22,
+        "claude-haiku-5-5-low": 26,
+        "claude-haiku-5-5-medium": 24,
+        "claude-opus-5-5": 20,
+        "gemini-4-neon": 11,
+        "gemini-4-neon-high": 10,
+        "gemini-4-neon-medium": 12,
+        "gpt-6-luna-high": 25,
+        "gpt-6-luna-low": 28,
+        "gpt-6-luna-medium": 27,
+        "gpt-6-luna-xhigh": 23,
+        "gpt-6-1-sol": 9,
+        "gpt-6-1-sol-medium": 13,
+        "gpt-6-1-terra-high": 19,
+        "gpt-6-1-terra-medium": 21,
+        "gpt-6-1-terra-xhigh": 18,
+        "gpt-6-2-astra": 7,
+        "gpt-6-2-astra-high": 2,
+        "gpt-6-2-astra-medium": 8,
+        "gpt-6-2-astra-xhigh": 1,
+        "gpt-6-2-sol": 3,
+        "gpt-6-2-sol-high": 4,
+        "gpt-6-2-sol-low": 14,
+        "gpt-6-2-sol-medium": 6,
+        "gpt-6-2-sol-xhigh": 5
+      },
+      "note": "Two owner decisions add a leaf; every ranking's ranks stay comparable with v3.10.0's. O230: VulcanBench (Frontier v4, archived by its publisher on 2026-12-05) joins every ranking at 10 of the 60 software-engineering points, the other coding leaves sharing the rest in proportion. Gemini 4 Carbon has no VulcanBench row and leaves every ranking; Frontier Leaders drops to 7 configurations, below the 8 its like-for-like workload check needs, so that ranking's interval labels are withheld again (O187). O231: Argo-Bench joins the AI Coding Daily ranking at 5 of the 20 general-professional-work points; Gemini 4 Neon (xhigh) has no Argo-Bench row and leaves that ranking. Anchors re-frozen as a13.",
+      "added": [],
+      "removed": [
+        "gemini-4-carbon"
+      ]
+    },
+    {
       "version": "v3.10.0",
       "date": "December 4, 2026",
       "models": 29,
-      "dimensions": 10,
-      "summary": "29 models ranked on 10 dimensions; GPT-6.2 Astra (xhigh) is first on the API basis.",
+      "dimensions": null,
+      "summary": "29 models ranked; GPT-6.2 Astra (xhigh) first.",
       "rankChanges": [],
       "ranks": {
         "claude-fable-5-2": 15,

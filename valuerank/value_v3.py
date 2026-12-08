@@ -47,7 +47,7 @@ from valuerank.clock import utcnow
 from valuerank.paths import DATA, ROOT
 from valuerank.plan_costs import COST_WEIGHT_PCT
 
-METHODOLOGY_VERSION = "3.10.0"
+METHODOLOGY_VERSION = "3.11.0"
 BASKET_VERSION = "SDLC basket v1"
 BETA = COST_WEIGHT_PCT / 100.0
 BASES = ("api", "plan")
@@ -80,6 +80,9 @@ SAMPLING_TASKS = {
     # O53-O55, O228: AI Coding Daily's eight graded projects (judged points read as a binomial share, an assumption). Vals
     # publishes a standard error per record, which the stream reads instead; LiveBench 2.0 Overall is read per category.
     "aiCodingDaily": 8,
+    # O230: VulcanBench publishes a standard error per row, which the stream reads instead; O231: Argo-Bench's mean task
+    # score over 210 tasks read as a binomial share (an assumption; the board states one range for its 95% intervals, ±2 to 8 points, and no row's own error).
+    "vulcanBench": 23, "argoBench": 210,
 }
 # O61, E264, O67, E311: LiveBench 2.0 Overall is the release's weighted mean of seven category means, so its SD is the weighted
 # mean of seven category variance bounds p(1 - p)/n (exact for binary outcomes, an upper bound for fractional part scores). Counts are LiveBench's published task counts; Reasoning and Data Analysis publish only their parts (4
@@ -89,6 +92,7 @@ SAMPLING_ASSUMPTIONS = (
     "tasks are independent and each leaf's score is a mean over its published task count (a binomial leaf drawn from its Jeffreys posterior Beta(k + 1/2, n - k + 1/2), O142; plug-in SDs with the proportion (k + 1/2) / (n + 1), I28); attempts averaged within a task and tasks shared across models are ignored, so the noise is approximate",
     f"AA-Omniscience: each of {SAMPLING_TASKS['omniscience']:,} questions scores +1, 0 or -1, with the shares from AA's accuracy and hallucination rate",
     "AI Coding Daily: judged points over its eight graded projects read as a binomial share of 90 points (an assumption; the board publishes no error)",
+    "Argo-Bench: the mean task score over its 210 tasks read as a binomial share (an assumption; the board states one range for its 95% intervals, ±2 to 8 points, and no row's own error); VulcanBench's published standard error is read as it stands",
 )
 MEASUREMENT_STREAM = "S1M"  # E162/E165: S1 plus conventional range sensitivity inside published 95% intervals (Terminal-Bench today)
 # E165: Terminal-Bench documents a 95% confidence interval (its leaderboard whiskers; accuracy_ci95_half_width with
@@ -1671,7 +1675,7 @@ def bar_levels(assembled: dict) -> tuple[list[str], list[dict]]:
 # E160: the registered rule that selects each workload's anchor references (separate from workload admission).
 ANCHOR_POLICY = {
     "policyId": "complete-evidence-panel",
-    "version": 12,  # a12: re-frozen for O227 and O228 (Claude Fable 5.2 (max) enters the LiveBench leaf from its site note, and the AI Coding Daily leaf becomes 90 points with Improve-Speed, so leaf scores and the ranked populations change); a11: re-frozen for O225 (Vibe Code Bench leaves the max-effort ranking, whose leaf weights and ranked population change); a10: re-frozen for O223 (the 2026-12-03 re-capture: the cohort moves to the new cutoff and O145 drops the 14 retained configurations, so every ranked population changes); a9: re-frozen for O224 (no API-cost fallback: a configuration without an eligible Plan route has no Plan row; the Plan rule text changes, its reference population does not); a8: re-frozen for O222 (GPT-6.2 Sol and Astra gain their O45 ChatGPT routes, so their Plan rows leave the API-cost fallback); a7: re-frozen for O221 (Code Migration leaves the max-effort ranking, whose ranked population grows); a6: re-frozen for O220 (GDPval-AA and AA-LCR leave every ranking, so the ranked populations grow); a5: re-frozen for O219 (the Plan anchors over one row per configuration, on its most favorable plan); a4: O170's 0-100 Bug Hunt scale
+    "version": 13,  # a13: re-frozen for O230 and O231 (VulcanBench joins every ranking and Argo-Bench the AI Coding Daily ranking, so leaf weights and the ranked populations change); a12: re-frozen for O227 and O228 (Claude Fable 5.2 (max) enters the LiveBench leaf from its site note, and the AI Coding Daily leaf becomes 90 points with Improve-Speed, so leaf scores and the ranked populations change); a11: re-frozen for O225 (Vibe Code Bench leaves the max-effort ranking, whose leaf weights and ranked population change); a10: re-frozen for O223 (the 2026-12-03 re-capture: the cohort moves to the new cutoff and O145 drops the 14 retained configurations, so every ranked population changes); a9: re-frozen for O224 (no API-cost fallback: a configuration without an eligible Plan route has no Plan row; the Plan rule text changes, its reference population does not); a8: re-frozen for O222 (GPT-6.2 Sol and Astra gain their O45 ChatGPT routes, so their Plan rows leave the API-cost fallback); a7: re-frozen for O221 (Code Migration leaves the max-effort ranking, whose ranked population grows); a6: re-frozen for O220 (GDPval-AA and AA-LCR leave every ranking, so the ranked populations grow); a5: re-frozen for O219 (the Plan anchors over one row per configuration, on its most favorable plan); a4: O170's 0-100 Bug Hunt scale
     "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
     "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions are scored on these anchors and flagged, and are outside the Plan clip gate; a configuration without an eligible route has no Plan row (O224)",
     "minimumReferences": 2,
@@ -2039,7 +2043,8 @@ LEAVE_OUT_MIN_WEIGHT = 0.40
 
 
 # E258: the publisher of each independently run leaf; a publisher with two or more leaves in a ranking is a multi-leaf source.
-LEAF_PUBLISHERS = {"vibeCode": "Vals AI", "codeMigration": "Vals AI", "livebench2Overall": "LiveBench"}
+LEAF_PUBLISHERS = {"vibeCode": "Vals AI", "codeMigration": "Vals AI", "livebench2Overall": "LiveBench",
+                   "vulcanBench": "VulcanBench", "argoBench": "TextQL"}
 
 
 def source_leaves() -> dict:

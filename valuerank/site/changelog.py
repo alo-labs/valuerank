@@ -5,7 +5,7 @@ carries ``ranks`` ({slug: rank}, API basis, only models with a record) next to i
 model id with dots replaced by hyphens.
 ``model_history(history, current, model_id)`` returns one model's ``history`` list for ``models/<slug>.json``.
 
-``history`` is the ranking-history document (keys ``v150``, ``v190`` ... map model id to a rank).
+``history`` is the ranking-history document (keys ``v150``, ``v190``, ``v3100`` ... map model id to a rank).
 ``current`` describes the published release: ``version``, ``dateIso``, ``dateHuman``, ``modelCount``,
 ``dimensionCount`` and ``ranks`` (model id -> ``{"api", "plan"}`` for ranked models only).
 
@@ -20,8 +20,8 @@ from __future__ import annotations
 import datetime as dt
 import re
 
-# Release dates that are stated in the repository (the v1.5.0 page header; valuerank/release.py at v2.0.0, v3.0.0, v3.1.0, v3.2.0, v3.3.0, v3.4.0, v3.5.0, v3.6.0, v3.7.0, v3.8.0 and v3.9.0); all others are unknown.
-VERSION_DATES = {"v1.5.0": "2026-09-06", "v2.0.0": "2026-10-19", "v3.0.0": "2026-10-19", "v3.1.0": "2026-11-26", "v3.2.0": "2026-11-27", "v3.3.0": "2026-12-01", "v3.4.0": "2026-12-02", "v3.5.0": "2026-12-02", "v3.6.0": "2026-12-03", "v3.7.0": "2026-12-03", "v3.8.0": "2026-12-04", "v3.9.0": "2026-12-04"}
+# Release dates that are stated in the repository (the v1.5.0 page header; valuerank/release.py at v2.0.0, v3.0.0, v3.1.0, v3.2.0, v3.3.0, v3.4.0, v3.5.0, v3.6.0, v3.7.0, v3.8.0, v3.9.0 and v3.10.0); all others are unknown.
+VERSION_DATES = {"v1.5.0": "2026-09-06", "v2.0.0": "2026-10-19", "v3.0.0": "2026-10-19", "v3.1.0": "2026-11-26", "v3.2.0": "2026-11-27", "v3.3.0": "2026-12-01", "v3.4.0": "2026-12-02", "v3.5.0": "2026-12-02", "v3.6.0": "2026-12-03", "v3.7.0": "2026-12-03", "v3.8.0": "2026-12-04", "v3.9.0": "2026-12-04", "v3.10.0": "2026-12-04"}
 
 # O226: a release whose headline ranking differs from the previous release's; its ranks are not compared with that release's.
 RANKING_CHANGES = {"v3.9.0": ("The headline ranking changed (owner decision O226): from v3.9.0 it is the ValueRank ranking (the common-leaf ranking "
@@ -30,15 +30,23 @@ RANKING_CHANGES = {"v3.9.0": ("The headline ranking changed (owner decision O226
                              "The data file /data/rankings.json now holds the ValueRank ranking; the Frontier Leaders ranking is /data/rankings-max.json, "
                              "and /data/rankings-common.json is withdrawn.")}
 
-# A release's own note when its headline ranking is unchanged (its ranks stay comparable with the previous release's).
+# A release's own note when its headline ranking is the same ranking as the previous release's (its ranks stay comparable with that release's).
 RELEASE_NOTES = {"v3.10.0": ("Two owner decisions; the ValueRank ranking is unchanged. O227: Claude Fable 5.2 (max) takes the LiveBench 2.0 Overall "
                              "that LiveBench published in a note (84.2, no board row or category scores, flagged as a site-note leaf) and enters "
                              "the Frontier Leaders ranking, which now has 8 configurations; at 8 its like-for-like workload check can run, so that "
                              "ranking's interval labels are issued again (O187). O228: the AI Coding Daily leaf adds the board's Improve-Speed "
                              "project and is out of 90 points; GPT-6.1 Sol (medium) has no Improve-Speed result and leaves that ranking. "
-                             "Anchors re-frozen as a12.")}
+                             "Anchors re-frozen as a12."),
+                 "v3.11.0": ("Two owner decisions add a leaf; every ranking's ranks stay comparable with v3.10.0's. O230: VulcanBench "
+                             "(Frontier v4, archived by its publisher on 2026-12-05) joins every ranking at 10 of the 60 software-engineering "
+                             "points, the other coding leaves sharing the rest in proportion. Gemini 4 Carbon has no VulcanBench row and leaves "
+                             "every ranking; Frontier Leaders drops to 7 configurations, below the 8 its like-for-like workload check needs, "
+                             "so that ranking's interval labels are withheld again (O187). O231: Argo-Bench joins the AI Coding Daily ranking "
+                             "at 5 of the 20 general-professional-work points; Gemini 4 Neon (xhigh) has no Argo-Bench row and leaves that "
+                             "ranking. Anchors re-frozen as a13.")}
 
-_KEY = re.compile(r"^v(\d)(\d)(\d)$")
+# A history key is "v" plus major, minor and patch with no separators (v190, v3100); major and patch are one digit.
+_KEY = re.compile(r"^v(\d)(\d+)(\d)$")
 
 
 def slugify(model_id: str) -> str:
@@ -58,7 +66,7 @@ def _human(iso: str | None) -> str | None:
 
 
 def _records(history: dict) -> list[tuple[str, dict[str, int]]]:
-    keys = sorted(key for key in history if _KEY.match(key))
+    keys = sorted((key for key in history if _KEY.match(key)), key=lambda key: tuple(int(part) for part in _KEY.match(key).groups()))
     return [(_label(key), history[key]) for key in keys]
 
 

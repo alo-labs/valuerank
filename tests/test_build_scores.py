@@ -1341,9 +1341,9 @@ def test_near_family_without_overlap_coverage_still_ranks(world):
         "Near-frontier AA family (within 3 Index points of the rendered frontier)"]
     # O136: FrontierCode 2.0 is read from the AA page (cloned for the fixture), so only the non-AA leaves are missing.
     assert model["rankingExclusionReasons"] == [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no Bug Hunt Bench; "
-        "Frontier Leaders ranking: no Bug Hunt Bench, LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench, "
-        "AI Coding Daily (excl. bug finding)"]
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no Bug Hunt Bench, VulcanBench Frontier v4 (archived); "
+        "Frontier Leaders ranking: no Bug Hunt Bench, LiveBench 2.0 Overall, VulcanBench Frontier v4 (archived); AI Coding Daily ranking: no Bug Hunt Bench, "
+        "AI Coding Daily (excl. bug finding), VulcanBench Frontier v4 (archived), Argo-Bench v1.4.3 (TextQL)"]
     assert (model["aaFrontierTier"], model["aaFrontierConfiguration"], model["aaFrontierIntelligenceGap"]) == ("near", "GPT-5.5 (medium)", 1)
     assert model["aaFrontierFootnote"] == "note for gpt-5-5"
     assert out["scores.json"]["cohort"]["n"] == base_cohort_n + 1

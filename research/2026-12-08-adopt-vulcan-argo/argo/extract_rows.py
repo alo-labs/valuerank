@@ -1,0 +1,38 @@
+"""Extract Argo-Bench's leaderboard rows from the captured data chunk into rows.json (O231).
+
+    python3 research/2026-12-08-adopt-vulcan-argo/argo/extract_rows.py
+"""
+
+import json
+import re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+EFFORTS = {"low": "low", "medium": "medium", "high": "high", "xhigh": "xhigh"}  # "default" is no cohort effort
+SETTINGS = {"low": "Low", "medium": "Medium", "high": "High", "xhigh": "Extra high"}
+
+
+def main() -> None:
+    capture = json.loads((HERE / "capture.json").read_text())
+    chunk = next(item for item in capture["files"] if item["file"].endswith(".js"))
+    text = (HERE / chunk["file"]).read_text()
+    literal = re.search(r"JSON\.parse\('(\[\{\"id\".*?\}\])'\)", text, re.S).group(1)
+    models = json.loads(literal.encode().decode("unicode_escape") if "\\u" in literal else literal)
+    updated = re.findall(r"20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d", text)
+    rows = []
+    for model in models:
+        for rung in model["rungs"]:
+            if rung["effort"] not in EFFORTS:
+                continue
+            rows.append({"model": model["name"], "id": model["id"], "effort": EFFORTS[rung["effort"]], "setting": SETTINGS[rung["effort"]],
+                         "score": round(rung["score"], 4), "solved": round(rung["solved"], 4), "cost": rung["cost"], "n": rung["n"]})
+    out = {"source": f"{chunk['url']} (sha256 {chunk['sha256'][:12]}, fetched {chunk['fetched_at_utc']})",
+           "capturedAt": chunk["fetched_at_utc"], "boardUpdated": updated[0][:10] if updated else None,
+           "updatedBasis": f"the board data's own update time {updated[0]} (v1.4.3; the changelog dates it Nov 2026)" if updated else "v1.4.3, Nov 2026",
+           "models": len(models), "rows": rows}
+    (HERE / "rows.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    print(len(models), "models,", len(rows), "rows; updated", out["boardUpdated"])
+
+
+if __name__ == "__main__":
+    main()

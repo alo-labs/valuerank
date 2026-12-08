@@ -58,8 +58,8 @@ def test_the_manifest_covers_both_rankings_and_the_external_facts():
     manifest = f.named_figures(SCORES)
     assert {"max.weight.livebench2Overall", "aicd.weight.aiCodingDaily", "max.share.independent", "cohort.plotted", "excluded.names",
             "aa.firstVertex", "max.beyondAnchors.api", "mimoCeilings.tiers"} <= set(manifest)
-    assert manifest["max.weight.livebench2Overall"] == "18.37" and manifest["max.share.independent"] == "28%"  # O225 weights
-    assert manifest["aicd.weight.aiCodingDaily"] == "10"  # a whole weight prints without decimals
+    assert manifest["max.weight.livebench2Overall"] == "15.31" and manifest["max.share.independent"] == "33%"  # O230 weights
+    assert manifest["aicd.weight.aiCodingDaily"] == "8.33" and manifest["aicd.weight.argoBench"] == "5"  # a whole weight prints without decimals
     assert all(isinstance(value, str) for value in manifest.values())
 
 
@@ -258,7 +258,7 @@ def test_subset_strata_and_excluded_missing_leaves_render_from_the_build(tmp_pat
         section["incompleteEvidence"] = []
     # Reviewer 78 H: with nothing in neither ranking, a consistent copy's cohort is the ranked rows alone, so the
     # configurations that were excluded leave the captured cohort too (or the coverage figures do not close).
-    with pytest.raises(f.FigureError, match=r"coverage does not close: 29 ranked \+ 0 in neither != cohort 31"):
+    with pytest.raises(f.FigureError, match=r"coverage does not close: 28 ranked \+ 0 in neither != cohort 31"):
         f.named_figures(empty)
     data = tmp_path / "data"
     shutil.copytree(DATA, data, ignore=shutil.ignore_patterns("site", "*.html"))
@@ -269,14 +269,15 @@ def test_subset_strata_and_excluded_missing_leaves_render_from_the_build(tmp_pat
     capture["retained"] = [item for item in capture["retained"] if item["sourceUrl"] not in urls]
     (data / "aa_frontier_capture.json").write_text(json.dumps(capture))
     figures = f.named_figures(empty, data)
-    assert figures["cohort.size"] == figures["rankedAny"] == "29" and figures["excluded"] == "0"
+    assert figures["cohort.size"] == figures["rankedAny"] == "28" and figures["excluded"] == "0"
     assert figures["subsetStrata"] == "no ranking has a subset stratum" and figures["excluded.missingCore"] == "none"
     # O226: an excluded configuration whose only missing leaves are another ranking's added leaves is not listed.
     added = json.loads(json.dumps(SCORES))
     for item in added["v3Tracks"]["max"]["incompleteEvidence"]:
         if item["id"] == "muse-ember-xhigh":
             item["missing"] = ["livebench2Overall"]
-    assert f.named_figures(added)["excluded.missingCore"] == "Muse Ember (max) lacks Bug Hunt Bench"
+    assert f.named_figures(added)["excluded.missingCore"] == ("Muse Ember (max) lacks Bug Hunt Bench and VulcanBench Frontier v4 (archived); "
+                                                              "Gemini 4 Carbon (high) lacks VulcanBench Frontier v4 (archived)")
 
 
 def test_excluded_configurations_partition_into_five_classes():
@@ -291,7 +292,7 @@ def test_excluded_configurations_partition_into_five_classes():
     assert figures["excluded.frontierPrimaries"] == "Muse Ember (max)"
     # O226: every other frontier point is ranked in the ValueRank ranking.
     assert figures["excluded.frontierPoints"] == "Muse Ember (xhigh)"
-    assert figures["excluded.nearPrimaries"] == "none"  # O221: Gemini 4 Carbon (high) is ranked
+    assert figures["excluded.nearPrimaries"] == "Gemini 4 Carbon (high)"  # O230: it has no VulcanBench row
     assert figures["excluded.nearPoints"] == "none"  # O226: both are ranked in the ValueRank ranking
     assert figures["excluded.nearFamilyPoints"] == "none"
     # O223/O145: the 14 configurations retained at 2026-11-26 left the cohort, so none is retained.

@@ -41,10 +41,10 @@ def test_dimensions_give_cost_a_fixed_share_and_split_the_rest_by_leaf_weight():
     rows = viewmodel.dimensions()
     assert rows[0]["key"] == viewmodel.COST_KEY and rows[0]["weightPct"] == 25.0 and rows[0]["category"] == "cost"
     leaves = rows[1:]
-    # O226: the default is the ValueRank (common-leaf) ranking's 9 leaves (O220 excluded GDPval-AA and AA-LCR); GDP.pdf (gdpPdf) stays.
-    assert len(leaves) == 9 and "gdpPdf" in {row["key"] for row in leaves} and not {"gdpval", "lcr"} & {row["key"] for row in leaves} and sum(row["weightPct"] for row in leaves) == pytest.approx(75.0, abs=1e-3)  # rounded weights (thirds)
+    # O226: the default is the ValueRank (common-leaf) ranking's 10 leaves (O220 excluded GDPval-AA and AA-LCR; O230 added VulcanBench); GDP.pdf (gdpPdf) stays.
+    assert len(leaves) == 10 and "gdpPdf" in {row["key"] for row in leaves} and not {"gdpval", "lcr"} & {row["key"] for row in leaves} and sum(row["weightPct"] for row in leaves) == pytest.approx(75.0, abs=1e-3)  # rounded weights (thirds)
     frontiercode = next(row for row in leaves if row["key"] == "frontierCode")
-    assert frontiercode["weightPct"] == pytest.approx(18.75) and frontiercode["priority"] == pytest.approx(25.0) and frontiercode["category"] == "code"  # O226
+    assert frontiercode["weightPct"] == pytest.approx(15.625) and frontiercode["priority"] == pytest.approx(125 / 6) and frontiercode["category"] == "code"  # O226, O230
     assert {row["category"] for row in leaves} == {"code", "prod", "rely", "intel"}
 
 
@@ -358,3 +358,14 @@ def test_a_release_note_keeps_rank_changes_comparable(monkeypatch):
     latest = changelog.build_changelog(HISTORY, _current(), NAMES)["versions"][0]
     assert latest["note"] == "Two owner decisions." and plain["note"] is None
     assert latest["rankChanges"] == plain["rankChanges"] != [] and latest["removed"] == plain["removed"]
+
+
+def test_history_keys_with_a_two_digit_minor_sort_after_single_digit_ones():
+    """E363: v3.10.0's history key is v3100; keys are read as one-digit major and patch around any minor and sorted by
+    number, so v3.10.0 follows v3.9.0 (a plain string sort would put it between v3.1.0 and v3.2.0)."""
+
+    history = {"v310": {"a": 3}, "v390": {"a": 2}, "v3100": {"a": 1}, "v320": {"a": 4}, "notes": {}}
+    current = _current(version="v3.11.0", ranks={"a": {"api": 1, "plan": 1}})
+    versions = [item["version"] for item in changelog.build_changelog(history, current, NAMES)["versions"]]
+    assert versions == ["v3.11.0", "v3.10.0", "v3.9.0", "v3.2.0", "v3.1.0"]
+    assert [item["version"] for item in changelog.model_history(history, current, "a")] == ["v3.1.0", "v3.2.0", "v3.9.0", "v3.10.0", "v3.11.0"]

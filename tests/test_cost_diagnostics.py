@@ -55,13 +55,13 @@ def test_basket_readiness_prices_leaves_by_family_and_reports_concentration():
     agents = result["components"][basket.CODING_AGENT_INDEX]
     assert agents["status"] == "admitted" and agents["tasks"] == 322 and agents["missingConfigurations"] == ["b"]
     # O50: Terminal-Bench (11%) runs inside the Coding Agent Index v2.0; its FrontierCode is version 1.1, not the leaf's 2.0 (O136).
-    assert agents["pricedQualityWeight"] == pytest.approx(660 / 49 / 100)  # O225: Terminal-Bench carries 660/49
+    assert agents["pricedQualityWeight"] == pytest.approx(550 / 49 / 100)  # O230: Terminal-Bench carries 550/49
     assert result["components"]["itbench-aa"]["tasks"] == "chart total (no task count)"
     assert result["components"]["itbench-aa"]["missingConfigurations"] == ["a", "b", "s", "z"]
     assert result["components"]["terminal-bench-science"]["tasks"] == 70 and result["components"]["aa-briefcase"]["pricedQualityWeight"] == 0.0
     assert result["pricedLeaves"] == ["automationBench", "frontierCode", "gdpPdf", "tbScience", "terminalBench"]
-    # FrontierCode 2.0 15, Terminal-Bench 11, AutomationBench 40/3, GDP.pdf 20/3 and Terminal-Bench-Science 10/3 percent of quality (O61, O136, O137, O210, O220).
-    assert result["pricedMixCoverage"] == pytest.approx((900 / 49 + 660 / 49 + 40 / 3 + 20 / 3 + 10 / 3) / 100)  # O225 weights
+    # FrontierCode 2.0 750/49, Terminal-Bench 550/49, AutomationBench 40/3, GDP.pdf 20/3 and Terminal-Bench-Science 10/3 percent of quality (O61, O136, O137, O210, O220).
+    assert result["pricedMixCoverage"] == pytest.approx((750 / 49 + 550 / 49 + 40 / 3 + 20 / 3 + 10 / 3) / 100)  # O230 weights
     assert set(result["expenditure"]) == {"a", "b"}  # main workload with a positive cost only
     shares = result["expenditure"]["a"]["shares"]
     assert sum(shares.values()) == pytest.approx(1.0) and result["expenditure"]["a"]["hhi"] == pytest.approx(sum(s * s for s in shares.values()))
@@ -86,9 +86,9 @@ def test_matched_cost_reversals_need_separated_basket_intervals_and_warnings_nee
     rows.append(make_row("unsolved", index_cost=2.0, z=0.0))
     with q.active_track("max"):  # the Frontier Leaders ranking's leaves (O226 made the common-leaf ranking the default)
         result = cd.matched_cost(rows, MAIN)
-    assert result["status"] == "evaluated" and result["pricedQualityWeight"] == pytest.approx(1 - (480 + 900) / 49 / 100)  # O225: all but Bug Hunt and LiveBench 2.0 Overall
-    # O55, O61: LiveBench 2.0 Overall and Bug Hunt run outside every AA cost component (O220 removed GDPval-AA and AA-LCR; O225 the Vals leaf).
-    assert set(result["unpricedLeaves"]) == {"bugHunt", "livebench2Overall"}
+    assert result["status"] == "evaluated" and result["pricedQualityWeight"] == pytest.approx(1 - (400 + 750) / 49 / 100 - 0.1)  # O230: all but Bug Hunt, LiveBench 2.0 Overall and VulcanBench
+    # O55, O61, O230: LiveBench 2.0 Overall, Bug Hunt and VulcanBench run outside every AA cost component (O220 removed GDPval-AA and AA-LCR; O225 the Vals leaf).
+    assert set(result["unpricedLeaves"]) == {"bugHunt", "livebench2Overall", "vulcanBench"}
     assert result["unidentified"] == ["gap", "subset"]
     assert sum(result["definition"]["weights"].values()) == pytest.approx(1.0) and len(result["definition"]["id"]) == 16
     # The r-rows price in opposite orders on C^match and C_W; the wide 'overlap' row never forms a reversal.

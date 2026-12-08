@@ -7,15 +7,15 @@
   "selectedPage": "https://artificialanalysis.ai/models/claude-haiku-5-5-medium",
   "summary": {
     "rank": {
-      "api": 26,
-      "plan": 25
+      "api": 24,
+      "plan": 24
     },
     "overall": {
-      "api": 31.83876409104364,
-      "plan": 40.469362684034195
+      "api": 37.04383412870473,
+      "plan": 45.67443272169529
     },
-    "quality": 20.625816912045597,
-    "qualityRank": 26,
+    "quality": 27.56591029559372,
+    "qualityRank": 24,
     "coverage": {
       "pct": 100.0,
       "costAvailable": true,
@@ -35,7 +35,7 @@
       "key": "frontierCode",
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
-      "weightPct": 18.75,
+      "weightPct": 15.625,
       "value": 0.16091994949495,
       "decimals": 3,
       "unit": "AA score (0-1)",
@@ -53,7 +53,7 @@
       "key": "terminalBench",
       "label": "Terminal-Bench 4.1 (AA run)",
       "category": "Software engineering",
-      "weightPct": 15.0,
+      "weightPct": 12.5,
       "value": 15.151515151515198,
       "decimals": 1,
       "unit": "% resolved",
@@ -64,24 +64,6 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": "mini-SWE-agent",
-      "note": null,
-      "grade": "measured"
-    },
-    {
-      "key": "bugHunt",
-      "label": "Bug Hunt Bench",
-      "category": "Software engineering",
-      "weightPct": 11.25,
-      "value": 16.0,
-      "decimals": 1,
-      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": 11.49425287356322,
-      "source": {
-        "name": "Bug Hunt Bench published runs",
-        "url": "https://bughunt.productcompass.pm/"
-      },
-      "observedAt": "2026-12-02",
-      "evaluatedVariant": "Haiku 5.5 (medium effort) / Claude Code",
       "note": null,
       "grade": "measured"
     },
@@ -100,6 +82,42 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": null,
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "bugHunt",
+      "label": "Bug Hunt Bench",
+      "category": "Software engineering",
+      "weightPct": 9.375,
+      "value": 16.0,
+      "decimals": 1,
+      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
+      "normalized": 11.49425287356322,
+      "source": {
+        "name": "Bug Hunt Bench published runs",
+        "url": "https://bughunt.productcompass.pm/"
+      },
+      "observedAt": "2026-12-02",
+      "evaluatedVariant": "Haiku 5.5 (medium effort) / Claude Code",
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "vulcanBench",
+      "label": "VulcanBench Frontier v4 (archived)",
+      "category": "Software engineering",
+      "weightPct": 7.5,
+      "value": 84.03,
+      "decimals": 1,
+      "unit": "combined score (0-100)",
+      "normalized": 84.03,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "url": "https://vulcanbench.com/leaderboard.html"
+      },
+      "observedAt": "2026-12-03",
+      "evaluatedVariant": "Haiku 5.5 (medium) / Claude Code",
       "note": null,
       "grade": "measured"
     },
@@ -317,8 +335,8 @@
       "planIntervalEligible": false,
       "usdPerRun": 1.1339466466831103,
       "selected": true,
-      "planRank": 25,
-      "planValue": 40.469362684034195
+      "planRank": 24,
+      "planValue": 45.67443272169529
     },
     {
       "id": "claude-max20x-claude-haiku-5-5-medium-common-opus55-assumption",
@@ -385,7 +403,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0
+        "frontier": 1.0
       },
       {
         "stratum": "S1",
@@ -394,7 +412,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0
+        "frontier": 1.0
       },
       {
         "stratum": "S2",
@@ -403,7 +421,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.2535
+        "frontier": 0.9424
       },
       {
         "stratum": "S1",
@@ -412,7 +430,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0
+        "frontier": 1.0
       },
       {
         "stratum": "S1M",
@@ -421,7 +439,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0
+        "frontier": 1.0
       },
       {
         "stratum": "S1T",
@@ -430,7 +448,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.3624
+        "frontier": 0.8804
       },
       {
         "stratum": "S1T",
@@ -439,7 +457,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.3692
+        "frontier": 0.8806
       }
     ],
     "plan": [
@@ -528,7 +546,15 @@
       "date": "2026-12-04",
       "rank": {
         "api": 26,
-        "plan": 25
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.11.0",
+      "date": "2026-12-08",
+      "rank": {
+        "api": 24,
+        "plan": 24
       }
     }
   ],
@@ -548,12 +574,12 @@
       "shown": true,
       "rankingEligible": true,
       "rank": {
-        "api": 26,
-        "plan": 25
+        "api": 24,
+        "plan": 24
       },
       "overall": {
-        "api": 31.83876409104364,
-        "plan": 40.469362684034195
+        "api": 37.04383412870473,
+        "plan": 45.67443272169529
       }
     },
     {
@@ -578,12 +604,12 @@
       "shown": false,
       "rankingEligible": true,
       "rank": {
-        "api": 14,
-        "plan": 14
+        "api": 12,
+        "plan": 12
       },
       "overall": {
-        "api": 40.15696037058467,
-        "plan": 45.382073054985085
+        "api": 43.75548281726367,
+        "plan": 49.442793910463706
       }
     }
   ]

@@ -137,9 +137,9 @@ def test_dirichlet_and_hierarchical_weights_preserve_totals():
     weights = sc.hierarchical_weights(rng)
     assert set(weights) == {leaf.key for leaf in q.LEAVES}
     assert sum(weights.values()) == pytest.approx(100.0)
-    assert sc.nominal_weights()["frontierCode"] == pytest.approx(25.0)  # O226: the ValueRank (common-leaf) ranking is the default
+    assert sc.nominal_weights()["frontierCode"] == pytest.approx(125 / 6)  # O226: the ValueRank ranking is the default; O230: 25 x 50/60
     with q.active_track("max"):
-        assert sc.nominal_weights()["frontierCode"] == pytest.approx(900 / 49)  # O225: 15 x 60/49
+        assert sc.nominal_weights()["frontierCode"] == pytest.approx(750 / 49)  # O230: 900/49 x 50/60
 
 
 def test_hierarchical_weights_keep_the_nominal_means():
@@ -186,7 +186,7 @@ def test_draw_scenario_strata():
     s1 = sc.draw_scenario([partial], "S1", rng)
     assert 0.0 <= s1["p"][1] <= 100.0 and s1["p"][1] != pytest.approx(80.0)
     alternative = sc.draw_scenario([partial], "S1", rng, alternative=True, ranges={"frontierCode": (0, 0), **{leaf.key: (50.0, 50.0) for leaf in q.LEAVES}})
-    assert alternative["p"][1] == pytest.approx(80 * 0.25 + 50 * 0.75)  # O226: the default ValueRank ranking's FrontierCode carries 25%
+    assert alternative["p"][1] == pytest.approx(80 * 125 / 600 + 50 * 475 / 600)  # O230: the default ValueRank ranking's FrontierCode carries 20⅚%
     alternative_default = sc.draw_scenario([partial], "S1", rng, alternative=True)
     assert 0.0 <= alternative_default["p"][1] <= 100.0
     s2 = sc.draw_scenario([full_row("f", 60.0, 100.0)], "S2", rng)

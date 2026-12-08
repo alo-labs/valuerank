@@ -37,6 +37,8 @@ LEAF_FAMILIES = {
     # O53-O55: leaves run outside AA, whose task families no AA cost component prices.
     "livebench2Overall": "livebench-2-overall",
     "aiCodingDaily": "ai-coding-daily",
+    "vulcanBench": "vulcanbench-frontier-v4",  # O230
+    "argoBench": "argo-bench",  # O231
 }
 # Task families inside each target component (E42); the Coding Agent Index pools three families.
 COMPONENT_FAMILIES = {
@@ -63,6 +65,8 @@ UNPRICED_REASONS = {
     "bugHunt": "the owner's runs publish no cost",
     "livebench2Overall": "run by LiveBench, outside every AA cost component",
     "aiCodingDaily": "run by AI Coding Daily, outside every AA cost component",
+    "vulcanBench": "run by VulcanBench in vendor agents, outside every AA cost component",
+    "argoBench": "run by TextQL, outside every AA cost component",
 }
 # Leaves whose score is a solved fraction, so a cost per solved task is defined (not the Omniscience index).
 SOLVED_FRACTION_LEAVES = {"frontierCode", "terminalBench", "hle", "tbScience", "critpt"}
