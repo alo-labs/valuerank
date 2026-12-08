@@ -98,6 +98,9 @@ LEAF_INFO = {
     "codeMigration": {"unit": "% of hidden tests passed", "url": "https://www.vals.ai/benchmarks/code-migration-v1-1"},
     "livebench2Overall": {"unit": "LiveBench's weighted Overall of seven category scores (0-100)", "url": "https://livebench.ai/new"},
     "aiCodingDaily": {"unit": "points of 90", "url": "https://aicodingdaily.com/leaderboard"},
+    # O230, O231 (2026-12-08).
+    "vulcanBench": {"unit": "combined score (0-100)", "url": "https://vulcanbench.com/leaderboard.html"},
+    "argoBench": {"unit": "mean task score (0-100)", "url": "https://argo-bench.com/#leaderboard"},
 }
 # Public source names (the engine's provenance strings are internal and stay in scores.json).
 AA_SOURCE = "Artificial Analysis model page (Intelligence Index v5.0.2)"
@@ -116,6 +119,8 @@ LEAF_NOTES = {
     "codeMigration": "Vals AI's run on one harness (Pi) at each vendor's top effort; Vals' published standard error is the sampling noise.",
     "livebench2Overall": "LiveBench 2.0's own run at each model's top effort (release 2026-11-06, O211); Overall is LiveBench's weighted mean of its seven categories (Long Agentic 2, Coding 1.5, Design 1.5, the others 1), as LiveBench computes it.",
     "aiCodingDaily": "Laravel, React-TS and Python quality, edge-case testing and Improve-Speed (max 90); the bug-finding column is left out because it overlaps Bug Hunt. The harness is chosen per model by AI Coding Daily.",
+    "vulcanBench": "VulcanBench Frontier v4's combined score over 23 coding tasks (50% functional correctness by hidden tests, 33% code quality judged by a model panel, 8.5% lint and complexity, 8.5% security), each cohort model in its vendor's own agent CLI; the v4 board was archived on 2026-12-05 with every column as published (O230). The score is the board's headline, over the tasks a row was judged on: GPT-6 Luna (xhigh) is judged on 21 of 23 because two runs hit the 3-hour bound, and the board's figure counting those as 0 (71.94) is recorded beside it (E364). Its published standard error is the sampling noise.",
+    "argoBench": "Argo-Bench v1.4.3's mean task score out of 100 over 210 enterprise data-science and analytics tasks, graded against a simulation's hidden state, with every model at low to extra-high effort; it measures business decisions from data, not code, and counts as general professional work (O231).",
 }
 # v3 Plan evidence grades shown with the site's grade vocabulary (controlled measurements are measured).
 ROUTE_GRADES = {"controlled": "measured", "reports": "estimate", "assumption": "assumption", "diagnostic": "assumption"}

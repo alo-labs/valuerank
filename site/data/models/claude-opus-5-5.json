@@ -7,15 +7,15 @@
   "selectedPage": "https://artificialanalysis.ai/models/claude-opus-5-5",
   "summary": {
     "rank": {
-      "api": 21,
+      "api": 20,
       "plan": 20
     },
     "overall": {
-      "api": 42.56723274194201,
-      "plan": 47.44436398775702
+      "api": 45.707926189129395,
+      "plan": 50.58505743494441
     },
-    "quality": 53.92968389560293,
-    "qualityRank": 16,
+    "quality": 58.11727515851945,
+    "qualityRank": 15,
     "coverage": {
       "pct": 100.0,
       "costAvailable": true,
@@ -33,7 +33,7 @@
       "key": "frontierCode",
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
-      "weightPct": 18.75,
+      "weightPct": 15.625,
       "value": 0.468989141414141,
       "decimals": 3,
       "unit": "AA score (0-1)",
@@ -51,7 +51,7 @@
       "key": "terminalBench",
       "label": "Terminal-Bench 4.1 (AA run)",
       "category": "Software engineering",
-      "weightPct": 15.0,
+      "weightPct": 12.5,
       "value": 59.09090909090911,
       "decimals": 1,
       "unit": "% resolved",
@@ -62,24 +62,6 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": "mini-SWE-agent",
-      "note": null,
-      "grade": "measured"
-    },
-    {
-      "key": "bugHunt",
-      "label": "Bug Hunt Bench",
-      "category": "Software engineering",
-      "weightPct": 11.25,
-      "value": 50.7,
-      "decimals": 1,
-      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": 36.42241379310345,
-      "source": {
-        "name": "Bug Hunt Bench published runs",
-        "url": "https://bughunt.productcompass.pm/"
-      },
-      "observedAt": "2026-12-02",
-      "evaluatedVariant": "Opus 5.5 (max effort) - mean of 3 / Claude Code",
       "note": null,
       "grade": "measured"
     },
@@ -98,6 +80,42 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": null,
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "bugHunt",
+      "label": "Bug Hunt Bench",
+      "category": "Software engineering",
+      "weightPct": 9.375,
+      "value": 50.7,
+      "decimals": 1,
+      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
+      "normalized": 36.42241379310345,
+      "source": {
+        "name": "Bug Hunt Bench published runs",
+        "url": "https://bughunt.productcompass.pm/"
+      },
+      "observedAt": "2026-12-02",
+      "evaluatedVariant": "Opus 5.5 (max effort) - mean of 3 / Claude Code",
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "vulcanBench",
+      "label": "VulcanBench Frontier v4 (archived)",
+      "category": "Software engineering",
+      "weightPct": 7.5,
+      "value": 90.2197,
+      "decimals": 1,
+      "unit": "combined score (0-100)",
+      "normalized": 90.2197,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "url": "https://vulcanbench.com/leaderboard.html"
+      },
+      "observedAt": "2026-12-03",
+      "evaluatedVariant": "Opus 5.5 (max) / Claude Code",
       "note": null,
       "grade": "measured"
     },
@@ -333,7 +351,7 @@
       "usdPerRun": 119.66674199575854,
       "selected": true,
       "planRank": 20,
-      "planValue": 47.44436398775702
+      "planValue": 50.58505743494441
     },
     {
       "id": "claude-max20x-opus55-semianalysis",
@@ -688,6 +706,14 @@
       "date": "2026-12-04",
       "rank": {
         "api": 21,
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.11.0",
+      "date": "2026-12-08",
+      "rank": {
+        "api": 20,
         "plan": 20
       }
     }
@@ -708,12 +734,12 @@
       "shown": true,
       "rankingEligible": true,
       "rank": {
-        "api": 21,
+        "api": 20,
         "plan": 20
       },
       "overall": {
-        "api": 42.56723274194201,
-        "plan": 47.44436398775702
+        "api": 45.707926189129395,
+        "plan": 50.58505743494441
       }
     },
     {
@@ -723,12 +749,12 @@
       "shown": false,
       "rankingEligible": true,
       "rank": {
-        "api": 7,
+        "api": 6,
         "plan": 4
       },
       "overall": {
-        "api": 50.06808778720882,
-        "plan": 55.67304277882664
+        "api": 52.401203518128135,
+        "plan": 58.00615850974596
       }
     },
     {

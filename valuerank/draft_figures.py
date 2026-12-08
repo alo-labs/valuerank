@@ -319,7 +319,9 @@ def named_figures(scores: dict, data: Path = DATA) -> dict:
     common_only = set(ranked["common"]) - set(ranked["max"]) - set(ranked["aicd"])
     figures["commonOnly"], figures["commonOnly.names"] = len(common_only), order(common_only)
     # I53 L3: the leaves outside both rankings' added sets that excluded configurations lack, grouped by leaf set.
-    added = {leaf.key for track in q.TRACKS for leaf in q.TRACKS[track]} - {leaf.key for leaf in q.COMMON_LEAVES} - {"frontierCode", "terminalBench", "bugHunt"}
+    # O230: a leaf every ranking carries (VulcanBench since O230) is core, so the added leaves are those some ranking lacks.
+    keys = [{leaf.key for leaf in q.TRACKS[track]} for track in q.TRACKS]
+    added = set().union(*keys) - set.intersection(*keys)
     missing = {item["id"]: tuple(sorted(set(item["missing"]) - added)) for item in sections["max"]["incompleteEvidence"] if item["id"] in excluded}
     groups = {}
     for item_id, keys in missing.items():
@@ -773,6 +775,8 @@ ABSENCE_CLAIMS = {
     "deepseek.plan": ("the registry holds no DeepSeek plan and the O71 search covered DeepSeek", _no_deepseek_plan),
     "aa.fitRevision": ("AA's captured pages carry no rating fit revision or freeze status", _no_key("aa/aa_v432_snapshot.json", r"(?i)revision|freeze|frozen")),
     "aicd.error": ("AI Coding Daily rows carry no error", _no_key("research/2026-10-25-board-reread/aicd/leaderboard-allrows-parsed.json", r"(?i)error|stderr|interval|ci\b")),
+    # O231: the board states one range for its 95% intervals (±2 to 8 points), never a row's own error.
+    "argo.rowError": ("Argo-Bench rows carry no error of their own", _no_key("research/2026-12-08-adopt-vulcan-argo/argo/rows.json", r"(?i)error|stderr|interval|ci\b|ci95|lower|upper")),
     "livebench.taskCounts": ("the 2026-10-23 LiveBench release carries no task counts",
                              _no_key("research/2026-10-25-board-reread/livebench/categories-20261023.json", r"(?i)count|tasks|questions")),
     "aa.terminalBenchInterval": ("AA's pages carry no Terminal-Bench 4.1 interval", lambda data: not _leaf_interval_fields(data, ("terminalBench41",))),

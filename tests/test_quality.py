@@ -23,16 +23,31 @@ def test_leaf_weights_sum_to_the_group_shares_and_to_100():
 
 
 def test_source_shares_split_aa_run_and_independent_weight():
-    # O226: the default ranking is the ValueRank (common-leaf) ranking; only Bug Hunt (15%) is independent there.
-    assert q.source_shares() == {"aa": pytest.approx(0.85), "independent": pytest.approx(0.15)}
+    # O226: the default ranking is the ValueRank (common-leaf) ranking; O230: Bug Hunt (12.5%) and VulcanBench (10%) are independent there.
+    assert q.source_shares() == {"aa": pytest.approx(0.775), "independent": pytest.approx(0.225)}
     with q.active_track("max"):
         shares = q.source_shares()
-    # O37: Terminal-Bench is AA's own run; in the max-effort ranking Bug Hunt and LiveBench 2.0 Overall are independent (O55, O61).
-    # O225: Vibe Code Bench left and the SWE leaves scale to 60%, so AA-run weight is 900/49 + 660/49 + 40 = 1 - 1380/4900 of quality.
-    assert shares["aa"] == pytest.approx(1 - 1380 / 4900)
-    assert shares["independent"] == pytest.approx(1380 / 4900)
+    # O37: Terminal-Bench is AA's own run; in the Frontier Leaders ranking Bug Hunt, LiveBench 2.0 Overall and VulcanBench are
+    # independent (O55, O61, O230): 400/49 + 750/49 + 10 = 1640/49 points of quality.
+    assert shares["aa"] == pytest.approx(1 - 1640 / 4900)
+    assert shares["independent"] == pytest.approx(1640 / 4900)
     with q.active_track("aicd"):
-        assert q.source_shares() == {"aa": pytest.approx(0.78), "independent": pytest.approx(0.22)}
+        # Bug Hunt 10, AI Coding Daily 25/3, VulcanBench 10 and Argo-Bench 5 (O231) are independent.
+        assert q.source_shares() == {"aa": pytest.approx(2 / 3), "independent": pytest.approx(1 / 3)}
+
+
+def test_new_leaves_take_their_owner_weights():
+    """O230: VulcanBench takes 10 of software engineering's 60 points in every ranking; O231: Argo-Bench takes 5 of general
+    professional work's 20 in the AI Coding Daily ranking only, GDP.pdf and AutomationBench-AA sharing the rest in proportion."""
+
+    for track, leaves in q.TRACKS.items():
+        weights = {leaf.key: leaf.weight for leaf in leaves}
+        assert weights["vulcanBench"] == 10.0, track
+        assert ("argoBench" in weights) == (track == "aicd"), track
+    with q.active_track("aicd"):
+        assert {key: q.LEAF_BY_KEY[key].weight for key in ("gdpPdf", "automationBench", "argoBench")} == {"gdpPdf": 5.0, "automationBench": 10.0, "argoBench": 5.0}
+        assert q.LEAF_BY_KEY["aiCodingDaily"].weight == pytest.approx(25 / 3)
+    assert q.LEAF_BY_KEY["frontierCode"].weight == pytest.approx(125 / 6) and q.LEAF_BY_KEY["bugHunt"].weight == 12.5
 
 
 def test_each_ranking_weighs_100_percent_with_software_engineering_at_60():
@@ -52,7 +67,7 @@ def test_ai_coding_daily_points_are_scored_out_of_90():
     assert q.aicd_z(60.0).z == pytest.approx(200 / 3) and q.aicd_z(90.0).z == 100.0 and q.aicd_z(95.0).z == 100.0
     assert q.unclipped_z("aiCodingDaily", 99.0) == pytest.approx(110.0)
     # A leaf outside the active ranking keeps its own nominal weight in the clipping audit.
-    assert q.clip_audit("aiCodingDaily", 30.0)["weight"] == 10.0
+    assert q.clip_audit("aiCodingDaily", 30.0)["weight"] == pytest.approx(25 / 3)  # O230
 
 
 def test_observation_bounds_are_clipped_to_the_domain():
@@ -114,7 +129,7 @@ def test_summarize_full_coverage_row():
     assert summary.displayed == pytest.approx(50.0)
     assert (summary.lower, summary.upper) == (pytest.approx(50.0), pytest.approx(50.0))
     assert summary.provisional is False and summary.provisional_reasons == ()
-    assert summary.swe_leaves == 4 and summary.swe_weight == pytest.approx(0.6)  # O221, O225: Code Migration and Vibe Code Bench left
+    assert summary.swe_leaves == 5 and summary.swe_weight == pytest.approx(0.6)  # O221, O225: Code Migration and Vibe Code Bench left; O230: VulcanBench joined
 
 
 def test_summarize_renormalises_over_observed_leaves_and_bounds_missing_ones():
@@ -127,8 +142,8 @@ def test_summarize_renormalises_over_observed_leaves_and_bounds_missing_ones():
         assert summary.coverage == pytest.approx(expected_coverage)
         weighted = sum(leaf.weight * observations[leaf.key].z for leaf in q.LEAVES if leaf.key in observations)
         assert summary.displayed == pytest.approx(weighted / (100 * expected_coverage))
-        assert summary.lower == pytest.approx((weighted - 480 / 49 * 1.0) / 100)  # O225: Bug Hunt carries 480/49
-        assert summary.upper == pytest.approx((weighted + 480 / 49 * 1.0 + (10 / 3) * 100) / 100)
+        assert summary.lower == pytest.approx((weighted - 400 / 49 * 1.0) / 100)  # O230: Bug Hunt carries 400/49
+        assert summary.upper == pytest.approx((weighted + 400 / 49 * 1.0 + (10 / 3) * 100) / 100)
         assert summary.provisional is False
         # O170: a missing Bug Hunt leaf is bounded by 100 like every other leaf (E302's 210 retired).
         del observations["bugHunt"]
@@ -144,21 +159,30 @@ def test_provisional_rule_reports_every_failed_condition():
         summary = q.summarize(observations)
     assert summary.provisional is True
     assert summary.provisional_reasons == (
-        "coverage 19% below 70%",
+        "coverage 15% below 70%",
         "1 SWE leaves observed (need 2)",
-        "observed SWE weight 12% below 40%",
-        "FrontierCode 2.0 missing",
-    )
+        "observed SWE weight 10% below 40%",
+    )  # O230: FrontierCode weighs 17.5 in this ranking, below the 20-point required-leaf line, so its absence is not a reason here
 
 
 def test_provisional_when_only_frontiercode_is_missing():
+    observations = full_observations()  # the ValueRank ranking (O226)
+    del observations["frontierCode"]
+    summary = q.summarize(observations)
+    assert summary.coverage == pytest.approx(1 - 125 / 600)
+    # Coverage clears 70%, but the other SWE leaves carry only 39⅙% of quality, and FrontierCode weighs 20⅚% (O230).
+    assert summary.provisional_reasons == ("observed SWE weight 39% below 40%", "FrontierCode 2.0 missing")
+
+
+def test_a_missing_frontiercode_is_not_required_in_the_ai_coding_daily_ranking():
+    """O230: FrontierCode weighs 17.5 there, below the 20-point required-leaf line, so its absence alone is no provisional reason."""
+
     with q.active_track("aicd"):
+        assert q.LEAF_BY_KEY["frontierCode"].weight < q.REQUIRED_LEAF_WEIGHT
         observations = full_observations()
         del observations["frontierCode"]
         summary = q.summarize(observations)
-    assert summary.coverage == pytest.approx(0.79)
-    # Coverage clears 70%, but the other SWE leaves carry only 39% of quality, and FrontierCode weighs 21% (O55).
-    assert summary.provisional_reasons == ("observed SWE weight 39% below 40%", "FrontierCode 2.0 missing")
+    assert summary.coverage == pytest.approx(0.825) and summary.provisional is False and summary.provisional_reasons == ()
 
 
 def test_summarize_with_no_observations_has_no_displayed_quality():

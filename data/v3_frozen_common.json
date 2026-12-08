@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "methodologyVersion": "3.10.0",
-  "anchorVersion": "v3-2026-12-03-a12-common",
+  "methodologyVersion": "3.11.0",
+  "anchorVersion": "v3-2026-12-03-a13-common",
   "frozenAt": "2026-12-03",
   "basketVersion": "SDLC basket v1",
   "mainWorkload": "9c122a3ecb672aae",
@@ -23,7 +23,6 @@
           "units": "USD per workload pass",
           "referenceIds": [
             "claude-opus-5-5",
-            "gemini-4-carbon",
             "gemini-4-neon",
             "gemini-4-neon-high",
             "gemini-4-neon-medium",
@@ -48,7 +47,6 @@
           ],
           "referenceCosts": {
             "claude-opus-5-5": 7048.371103550178,
-            "gemini-4-carbon": 5716.86521089418,
             "gemini-4-neon": 4518.996313753299,
             "gemini-4-neon-high": 2729.365288133566,
             "gemini-4-neon-medium": 1487.2619569008632,
@@ -116,29 +114,29 @@
   "barReferences": [
     {
       "id": "bar:median-quality",
-      "level": 55.16048689624782,
-      "levelConfiguration": "gpt-6.2-sol-medium",
-      "levelSd": 1.9465732232561788,
+      "level": 58.11727515851945,
+      "levelConfiguration": "claude-opus-5-5",
+      "levelSd": 1.5407037137017923,
       "rule": "lower-median displayed quality of the non-provisional cohort configurations at freeze (E192; headline bar)"
     },
     {
       "id": "bar:lower-quartile-quality",
-      "level": 36.253188342237806,
-      "levelConfiguration": "gpt-6.1-terra-medium",
-      "levelSd": 1.6802564470521593,
+      "level": 37.007167862585376,
+      "levelConfiguration": "claude-haiku-5-5",
+      "levelSd": 1.4032029237823085,
       "rule": "lower-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
     },
     {
       "id": "bar:upper-quartile-quality",
-      "level": 60.036770456998184,
+      "level": 63.070479704937355,
       "levelConfiguration": "gpt-6.2-sol",
-      "levelSd": 1.9586006483185439,
+      "levelSd": 1.6565783591546528,
       "rule": "upper-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
     }
   ],
   "anchorPolicy": {
     "policyId": "complete-evidence-panel",
-    "version": 12,
+    "version": 13,
     "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
     "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions are scored on these anchors and flagged, and are outside the Plan clip gate; a configuration without an eligible route has no Plan row (O224)",
     "minimumReferences": 2,
@@ -167,7 +165,6 @@
       "claude-haiku-5-5-low",
       "claude-haiku-5-5-medium",
       "claude-opus-5-5",
-      "gemini-4-carbon",
       "gemini-4-neon",
       "gemini-4-neon-high",
       "gemini-4-neon-medium",
@@ -193,17 +190,17 @@
     "bars": [
       {
         "id": "bar:median-quality",
-        "level": 55.16048689624782,
-        "levelConfiguration": "gpt-6.2-sol-medium"
+        "level": 58.11727515851945,
+        "levelConfiguration": "claude-opus-5-5"
       },
       {
         "id": "bar:lower-quartile-quality",
-        "level": 36.253188342237806,
-        "levelConfiguration": "gpt-6.1-terra-medium"
+        "level": 37.007167862585376,
+        "levelConfiguration": "claude-haiku-5-5"
       },
       {
         "id": "bar:upper-quartile-quality",
-        "level": 60.036770456998184,
+        "level": 63.070479704937355,
         "levelConfiguration": "gpt-6.2-sol"
       }
     ]

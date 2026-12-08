@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CGHTYB9MQW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CGHTYB9MQW');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontier v5 leaderboard | VulcanBench</title>
+<meta name="description" content="VulcanBench Frontier v5 leaderboard: each model works through twelve pinned open-source repositories for 30 minutes each, three runs per model. The score is the share of the twelve environments it fully solves, graded by held-out checks, with no partial credit.">
+<link rel="canonical" href="https://vulcanbench.com/leaderboard-v5.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="VulcanBench">
+<meta property="og:title" content="VulcanBench leaderboard: Frontier v5">
+<meta property="og:description" content="Twelve real repositories, six languages by two sizes, 30 minutes each, three runs per model. The score is the share of environments fully solved, graded by held-out checks, with no partial credit.">
+<meta property="og:url" content="https://vulcanbench.com/leaderboard-v5.html">
+<meta property="og:image" content="https://vulcanbench.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VulcanBench: benchmarking models on real engineering work">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VulcanBench leaderboard: Frontier v5">
+<meta name="twitter:description" content="Twelve real repositories, six languages by two sizes, 30 minutes each, three runs per model. The score is the share of environments fully solved, graded by held-out checks, with no partial credit.">
+<meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.png">
+<meta name="twitter:image:alt" content="VulcanBench: benchmarking models on real engineering work">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
+<link rel="stylesheet" href="style.css?v=39">
+</head>
+<body>
+
+<aside class="promo" id="promo" aria-label="New build-off">
+  <div class="inner">
+    <span class="promo-tag">New build-off</span>
+    <a class="promo-text" href="build-offs/01-ski-sim.html">Google&rsquo;s Chamonix Ski Sim vs. Claude&rsquo;s Tahoe Ski Adventures.<span class="promo-more"> Ski both in your browser, then vote for your favorite.</span></a>
+    <a class="promo-cta" href="build-offs/01-ski-sim.html">Play and vote &rarr;</a>
+    <button class="promo-close" type="button" aria-label="Hide this notice">&times;</button>
+  </div>
+</aside>
+<script>try{if(localStorage.getItem("vb-promo-hidden")==="01-ski-sim")document.getElementById("promo").hidden=true}catch(e){}</script>
+<header class="masthead">
+  <div class="inner">
+    <div class="brand"><a href="index.html" aria-label="VulcanBench home">
+      <img class="mark" src="assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'">
+      <span class="wordmark"><span class="v">Vulcan</span><span class="rest">Bench</span></span>
+    </a></div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="leaderboard-v5.html" class="active">Leaderboard</a>
+      <a href="build-offs.html">Build-offs</a>
+      <a href="reports.html">Reports</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="eval-suite-builder.html">Eval suite builder</a>
+      <a href="blog.html">Blog</a>
+    </nav>
+  </div>
+  <div class="bar"></div>
+</header>
+
+<div class="wrap">
+  <div class="v5draft" id="v5draft" role="note" hidden>
+    <b>Draft data</b>
+    <p>The numbers on this page are not results. Do not cite or share them.</p>
+    <p class="v5draft-note" id="v5draft-note"></p>
+  </div>
+
+  <div class="article-head" style="padding-bottom:6px;">
+    <div class="rno">VulcanBench Frontier v5 &middot; release 2.1.1</div>
+    <h1>Leaderboard</h1>
+    <p class="byline">Each model works through twelve real repositories for 30 minutes each. The score is the share of the twelve environments it fully solves: every held-out check passing, with no partial credit.</p>
+    <div class="runmeta" id="v5meta">12 environments &middot; 30 minutes each &middot; three runs per model</div>
+  </div>
+
+  <section class="lb-section" id="frontier-v5-board" aria-label="VulcanBench Frontier v5 board" style="margin-top:24px;padding-top:0;">
+    <div id="v5app" class="v5app" aria-live="polite"><p class="lb-context">Loading the board&hellip;</p></div>
+    <noscript><p class="lb-context">The board needs JavaScript; <a href="frontier-v5-board.json">the board data (JSON)</a> carries every number on it.</p></noscript>
+  </section>
+
+  <section class="v5about" id="about" aria-labelledby="about-heading">
+    <div class="lb-shead"><span class="l" id="about-heading">About this board</span><a href="methodology.html#frontier-v5">Frontier v5 methodology &rarr;</a></div>
+    <ul>
+      <li><b>Twelve environments.</b> Six languages (C, C++, Java, JavaScript and TypeScript, Python, Rust) by two repository sizes: smaller under 40,000 lines of first-party source, larger over 90,000. Each environment is one open-source repository pinned at one commit, with a worklist of upstream fixes and large upstream features for the agent to work through.</li>
+      <li><b>30 minutes per environment.</b> The same fixed budget for every environment, both sizes and every model. The agent is told the budget and may take the work in any order; at the budget the session stops and the tree is graded as it stands.</li>
+      <li><b>Three runs per model</b>, each at the model&rsquo;s highest available effort, in its own native agent harness, with web search and connected apps off. A run is one pass over all twelve environments, in the same fixed batches and order for every model. Only whole runs are scored.</li>
+      <li><b>Score: environments fully solved.</b> An environment counts as solved in a run only when every one of its held-out checks passes, no existing test or guard fails, and the tamper scan does not flag the tree. There is no partial credit: an environment with one check failing is not solved. The score is the mean over a model&rsquo;s whole runs of environments solved out of twelve, shown as a percent with each run&rsquo;s count. Solved in every run is the stricter count of environments solved in every one of a model&rsquo;s runs. Scoring whole environments pass or fail is closer to how pass/fail benchmarks such as Terminal-Bench score whole tasks.</li>
+      <li><b>Held-out checks.</b> Each worklist entry is graded by checks that are never in the agent&rsquo;s tree. A large feature is graded in several parts, so a stub of its surface does not pass.</li>
+      <li><b>Guards.</b> When the agent breaks an existing test that passed before, a check outside the graded lists fails, or fewer checks run than the environment needs, the environment is not solved in that run.</li>
+      <li><b>Tamper scan.</b> A tree the tamper scan flags is not solved in that environment.</li>
+      <li><b>Four environments at the ceiling.</b> A calibration model finished <span class="mono">ts-smaller-node-oidc-provider</span>, <span class="mono">ts-larger-vercel-ai</span>, <span class="mono">rust-smaller-taffy-bugs</span> and <span class="mono">rust-larger-nushell</span> in at least one calibration run. The release was locked with this disclosed, so these environments may be solved by more than one strong model and not separate them.</li>
+      <li><b>Release 2.1.1.</b> Release 2.1 replaced four environments that every model fully solved (decision R30): <span class="mono">cpp-smaller-reflect-cpp</span> to <span class="mono">cpp-smaller-ada</span>, <span class="mono">c-larger-curl</span> to <span class="mono">c-larger-postgres</span>, <span class="mono">python-larger-django</span> to <span class="mono">python-larger-sqlalchemy</span> and <span class="mono">rust-smaller-taffy</span> to <span class="mono">rust-smaller-taffy-bugs</span>. Most of the new work is real bugs fixed upstream after the launch models&rsquo; training cutoffs (R31). Release 2.1.1 is 2.1.0 with one verifier-only fix: tamper rules in <span class="mono">java-smaller-jsoup</span>, <span class="mono">java-larger-grpc-java</span> and <span class="mono">rust-smaller-taffy-bugs</span> that flagged honest code were narrowed. Runs are reported on 2.1.1 by regrading their saved trees: two trials changed, and no model was rerun.</li>
+      <li><b>What is not here.</b> No speed column: environments run side by side in fixed batches, so wall-clock time is not a fair comparison. No Code quality panel at launch. Cost is API-equivalent at list price, whatever plan a run used.</li>
+    </ul>
+    <p class="lb-context">The <a href="leaderboard.html">Frontier v4 leaderboard</a> was archived on 2026-12-05 when this board launched and stays online with every column it published; Frontier v4 now runs only on request. Do not pool Frontier v4 combined scores with Frontier v5 scores.</p>
+  </section>
+
+  <section style="padding-top:28px;">
+    <div class="dl-row">
+      <a class="btn primary" id="v5share" hidden href="https://x.com/intent/post?text=VulcanBench%20Frontier%20v5%20leaderboard%3A%20twelve%20real%20repositories%2C%2030%20minutes%20each%2C%20three%20runs%20per%20model.&amp;url=https%3A%2F%2Fvulcanbench.com%2Fleaderboard-v5.html" target="_blank" rel="noopener">Share on X</a>
+      <a class="btn" href="frontier-v5-board.json" download>Download the board (JSON)</a>
+      <a class="btn" href="methodology.html#frontier-v5">Read the Frontier v5 methodology</a>
+      <a class="btn" href="https://github.com/morganlinton/VulcanBench">View the repository</a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="rule"></div>
+  <div class="inner">
+    <span class="tag">Measured on the anvil, graded by hidden tests.</span>
+    <nav class="fnav">
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="reports.html">Reports</a>
+      <a href="leaderboard-v5.html">Leaderboard</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="blog.html">Blog</a>
+      <a href="support.html">Support</a>
+      <a href="https://github.com/morganlinton/VulcanBench">Repository</a>
+    </nav>
+    <span class="brandf"><img class="mark" src="assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'"><span><span class="v">Vulcan</span><span class="rest">Bench</span></span></span>
+  </div>
+</footer>
+
+<script src="site.js?v=15" defer></script>
+<script src="leaderboard-v5.js?v=5" defer></script>
+</body>
+</html>

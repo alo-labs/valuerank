@@ -7,15 +7,15 @@
   "selectedPage": "https://artificialanalysis.ai/models/claude-fable-5-2-high",
   "summary": {
     "rank": {
-      "api": 17,
+      "api": 16,
       "plan": 14
     },
     "overall": {
-      "api": 45.17897291891594,
-      "plan": 50.15062482463827
+      "api": 48.29684618258714,
+      "plan": 53.26849808830947
     },
-    "quality": 57.11003521669015,
-    "qualityRank": 13,
+    "quality": 61.26719956825175,
+    "qualityRank": 10,
     "coverage": {
       "pct": 100.0,
       "costAvailable": true,
@@ -33,7 +33,7 @@
       "key": "frontierCode",
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
-      "weightPct": 18.75,
+      "weightPct": 15.625,
       "value": 0.491275757575758,
       "decimals": 3,
       "unit": "AA score (0-1)",
@@ -51,7 +51,7 @@
       "key": "terminalBench",
       "label": "Terminal-Bench 4.1 (AA run)",
       "category": "Software engineering",
-      "weightPct": 15.0,
+      "weightPct": 12.5,
       "value": 60.1010101010101,
       "decimals": 1,
       "unit": "% resolved",
@@ -62,24 +62,6 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": "mini-SWE-agent",
-      "note": null,
-      "grade": "measured"
-    },
-    {
-      "key": "bugHunt",
-      "label": "Bug Hunt Bench",
-      "category": "Software engineering",
-      "weightPct": 11.25,
-      "value": 59.5,
-      "decimals": 1,
-      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": 42.74425287356322,
-      "source": {
-        "name": "Bug Hunt Bench published runs",
-        "url": "https://bughunt.productcompass.pm/"
-      },
-      "observedAt": "2026-12-02",
-      "evaluatedVariant": "Fable 5.2 (high effort) - mean of 2 / Claude Code",
       "note": null,
       "grade": "measured"
     },
@@ -98,6 +80,42 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": null,
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "bugHunt",
+      "label": "Bug Hunt Bench",
+      "category": "Software engineering",
+      "weightPct": 9.375,
+      "value": 59.5,
+      "decimals": 1,
+      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
+      "normalized": 42.74425287356322,
+      "source": {
+        "name": "Bug Hunt Bench published runs",
+        "url": "https://bughunt.productcompass.pm/"
+      },
+      "observedAt": "2026-12-02",
+      "evaluatedVariant": "Fable 5.2 (high effort) - mean of 2 / Claude Code",
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "vulcanBench",
+      "label": "VulcanBench Frontier v4 (archived)",
+      "category": "Software engineering",
+      "weightPct": 7.5,
+      "value": 92.7612,
+      "decimals": 1,
+      "unit": "combined score (0-100)",
+      "normalized": 92.7612,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "url": "https://vulcanbench.com/leaderboard.html"
+      },
+      "observedAt": "2026-12-03",
+      "evaluatedVariant": "Fable 5.2 (high) / Claude Code",
       "note": null,
       "grade": "measured"
     },
@@ -325,7 +343,7 @@
       "usdPerRun": 114.32841759656907,
       "selected": true,
       "planRank": 14,
-      "planValue": 50.15062482463827
+      "planValue": 53.26849808830947
     },
     {
       "id": "claude-max20x-claude-fable-5-2-high-common-opus55-assumption",
@@ -499,6 +517,14 @@
       "date": "2026-12-04",
       "rank": {
         "api": 17,
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.11.0",
+      "date": "2026-12-08",
+      "rank": {
+        "api": 16,
         "plan": 14
       }
     }
@@ -519,12 +545,12 @@
       "shown": true,
       "rankingEligible": true,
       "rank": {
-        "api": 17,
+        "api": 16,
         "plan": 14
       },
       "overall": {
-        "api": 45.17897291891594,
-        "plan": 50.15062482463827
+        "api": 48.29684618258714,
+        "plan": 53.26849808830947
       }
     },
     {

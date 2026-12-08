@@ -8,13 +8,13 @@
   "summary": {
     "rank": {
       "api": 2,
-      "plan": 6
+      "plan": 8
     },
     "overall": {
-      "api": 55.33044974543108,
-      "plan": 53.753774013140216
+      "api": 57.169971092305,
+      "plan": 55.59329536001413
     },
-    "quality": 65.30952795179542,
+    "quality": 67.76222308096064,
     "qualityRank": 2,
     "coverage": {
       "pct": 100.0,
@@ -33,7 +33,7 @@
       "key": "frontierCode",
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
-      "weightPct": 18.75,
+      "weightPct": 15.625,
       "value": 0.471319444444444,
       "decimals": 3,
       "unit": "AA score (0-1)",
@@ -51,7 +51,7 @@
       "key": "terminalBench",
       "label": "Terminal-Bench 4.1 (AA run)",
       "category": "Software engineering",
-      "weightPct": 15.0,
+      "weightPct": 12.5,
       "value": 62.121212121212096,
       "decimals": 1,
       "unit": "% resolved",
@@ -62,24 +62,6 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": "mini-SWE-agent",
-      "note": null,
-      "grade": "measured"
-    },
-    {
-      "key": "bugHunt",
-      "label": "Bug Hunt Bench",
-      "category": "Software engineering",
-      "weightPct": 11.25,
-      "value": 135.8,
-      "decimals": 1,
-      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": 97.55747126436783,
-      "source": {
-        "name": "Bug Hunt Bench published runs",
-        "url": "https://bughunt.productcompass.pm/"
-      },
-      "observedAt": "2026-12-02",
-      "evaluatedVariant": "GPT-6.2 Astra (high effort) - mean of 5 / Codex CLI",
       "note": null,
       "grade": "measured"
     },
@@ -98,6 +80,42 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": null,
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "bugHunt",
+      "label": "Bug Hunt Bench",
+      "category": "Software engineering",
+      "weightPct": 9.375,
+      "value": 135.8,
+      "decimals": 1,
+      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
+      "normalized": 97.55747126436783,
+      "source": {
+        "name": "Bug Hunt Bench published runs",
+        "url": "https://bughunt.productcompass.pm/"
+      },
+      "observedAt": "2026-12-02",
+      "evaluatedVariant": "GPT-6.2 Astra (high effort) - mean of 5 / Codex CLI",
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "vulcanBench",
+      "label": "VulcanBench Frontier v4 (archived)",
+      "category": "Software engineering",
+      "weightPct": 7.5,
+      "value": 89.2617,
+      "decimals": 1,
+      "unit": "combined score (0-100)",
+      "normalized": 89.2617,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "url": "https://vulcanbench.com/leaderboard.html"
+      },
+      "observedAt": "2026-12-03",
+      "evaluatedVariant": "GPT-6.2 Astra (high) / Codex",
       "note": null,
       "grade": "measured"
     },
@@ -325,8 +343,8 @@
       "planIntervalEligible": false,
       "usdPerRun": 164.2027404959839,
       "selected": true,
-      "planRank": 6,
-      "planValue": 53.753774013140216
+      "planRank": 8,
+      "planValue": 55.59329536001413
     },
     {
       "id": "chatgpt-pro100-gpt-6.2-astra-high-common-gpt-assumption",
@@ -427,8 +445,8 @@
         "kernel": "primary",
         "targetProfile": "published-record reporting precision + conventional identification of missing leaves + weight-specification stress",
         "unevaluable": null,
-        "top1": 0.0484,
-        "top3": 1.0,
+        "top1": 0.1662,
+        "top3": 0.9993,
         "frontier": 1.0
       },
       {
@@ -454,18 +472,18 @@
         "kernel": "primary",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.3218,
-        "top3": 0.7669,
-        "frontier": 0.9034
+        "top1": 0.2999,
+        "top3": 0.7213,
+        "frontier": 0.9183
       },
       {
         "stratum": "S1T",
         "kernel": "recentred",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.3187,
-        "top3": 0.775,
-        "frontier": 0.907
+        "top1": 0.3116,
+        "top3": 0.7337,
+        "frontier": 0.9216
       }
     ],
     "plan": [
@@ -555,7 +573,15 @@
       "date": "2026-12-04",
       "rank": {
         "api": 2,
-        "plan": 6
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.11.0",
+      "date": "2026-12-08",
+      "rank": {
+        "api": 2,
+        "plan": 8
       }
     }
   ],
@@ -576,11 +602,11 @@
       "rankingEligible": true,
       "rank": {
         "api": 2,
-        "plan": 6
+        "plan": 8
       },
       "overall": {
-        "api": 55.33044974543108,
-        "plan": 53.753774013140216
+        "api": 57.169971092305,
+        "plan": 55.59329536001413
       }
     },
     {
@@ -605,12 +631,12 @@
       "shown": false,
       "rankingEligible": true,
       "rank": {
-        "api": 1,
+        "api": 3,
         "plan": 6
       },
       "overall": {
-        "api": 57.51377200819563,
-        "plan": 55.71287863696466
+        "api": 57.53505510630388,
+        "plan": 54.02006174833185
       }
     }
   ]
