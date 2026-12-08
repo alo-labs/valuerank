@@ -1,8 +1,11 @@
 // Score decomposition: stacked contribution of each category to a model's overall score.
 import { baseLayout, emptySpec, finite, makeSpec, nameOf, pick, renderSpec, resolveOptions, weightSuffix } from './common.js';
-import { CATEGORY_COLORS, FALLBACK_COLOR, axisWith } from './theme.js';
+import { axisWith, categoryColor, textTicks } from './theme.js';
 
 const COST_KEY = 'costComposite';
+
+/** Plot height for `count` horizontal bars: about 26px a row plus room for the title, legend and axis. */
+export const barHeight = (count) => Math.max(360, count * 26 + 150);
 
 /**
  * Points each category adds to the model's overall score (the fixed cost-share rule of
@@ -41,18 +44,21 @@ export function buildDecomposition(models, options) {
   const traces = categoryKeys.map((key) => {
     const name = opts.categories[key] ?? key;
     return {
-      y: rows.map(nameOf), x: parts.map((p) => Math.round(p[key] * 100) / 100), name, type: 'bar', orientation: 'h',
-      marker: { color: CATEGORY_COLORS[key] ?? FALLBACK_COLOR, opacity: 0.9 },
+      y: rows.map(nameOf), x: parts.map((p) => Math.round(p[key] * 100) / 100), name, type: 'bar', orientation: 'h', showlegend: true,
+      // A hairline in the surface colour separates the stacked segments (no outline ink).
+      marker: { color: categoryColor(key, opts.tokens), line: { color: opts.tokens.bg, width: 1.5 } },
       hovertemplate: `<b>${name}</b>: %{x:.2f} pts<extra>%{y}</extra>`,
     };
   });
   const base = baseLayout(opts, `Score decomposition by category (${costLabel})${weightSuffix(opts)}`);
   const layout = {
-    ...base, barmode: 'stack',
-    xaxis: axisWith(base.xaxis, 'Score contribution (points)', { range: [0, 100] }),
-    yaxis: axisWith(base.yaxis, ''),
-    legend: { orientation: 'h', y: -0.16, x: 0, xanchor: 'left', font: { size: 11 } },
-    margin: { ...base.margin, l: 90, b: 90 },
+    ...base, barmode: 'stack', bargap: 0.38,
+    xaxis: axisWith(base.xaxis, 'Score contribution (points)', { range: [0, 100], showline: false, ticks: '' }),
+    // Every model is named: the plot grows with the rows instead of skipping labels.
+    yaxis: axisWith(base.yaxis, '', { showgrid: false, tickfont: textTicks(base.yaxis), dtick: 1 }),
+    legend: { ...base.legend, y: 1, yanchor: 'bottom', traceorder: 'normal' },
+    margin: { ...base.margin, t: 92, b: 48 },
+    height: barHeight(rows.length),
   };
   const leader = rows[rows.length - 1];
   return makeSpec(opts, {

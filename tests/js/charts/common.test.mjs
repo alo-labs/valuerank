@@ -100,6 +100,39 @@ test('renderSpec without labels or geometry stops after newPlot', async () => {
   assert.equal(plotly.of('relayout').length, 0);
 });
 
+test('renderSpec takes the compact layout and drops the toolbar on a narrow container', async () => {
+  const plotly = createFakePlotly();
+  const div = { ...createPlotDiv(), clientWidth: 390 };
+  const spec = { ...labelSpec(), labels: undefined, layout: { title: { text: 'A long chart title: with a subtitle part', font: {} }, margin: { t: 40 } } };
+  await renderSpec(div, spec, {}, plotly);
+  const [call] = plotly.of('newPlot');
+  assert.equal(call.args[2].title.text, 'A long chart title:<br>with a subtitle part');
+  assert.equal(call.args[3].displayModeBar, false);
+  const wide = { ...createPlotDiv(), clientWidth: 1000 };
+  await renderSpec(wide, spec, {}, plotly);
+  const second = plotly.of('newPlot')[1];
+  assert.equal(second.args[2].title.text, spec.layout.title.text);
+  assert.equal(second.args[3], spec.config);
+});
+
+test('renderSpec refits a bottom legend to its drawn height', async () => {
+  const plotly = createFakePlotly();
+  const div = createPlotDiv();
+  div._fullLayout.legend = { _height: 90 };
+  const spec = {
+    ...labelSpec(), labels: undefined,
+    traces: [{ name: 'A', showlegend: true }],
+    layout: { margin: { t: 40, b: 60 }, legend: { y: -0.1, font: { size: 12 } }, xaxis: { title: { text: 'X' } } },
+  };
+  await renderSpec(div, spec, {}, plotly);
+  const [refit] = plotly.of('relayout');
+  assert.deepEqual(refit.args[1], { 'margin.b': 54 + 90 + 8, height: 450 + 54 + 90 + 8 - 89 });
+  const held = createPlotDiv();
+  held._fullLayout.legend = { _height: 27 };
+  await renderSpec(held, spec, {}, plotly);
+  assert.equal(plotly.of('relayout').length, 1, 'no refit when the estimate held');
+});
+
 test('renderSpec shows the empty message instead of plotting', async () => {
   const plotly = createFakePlotly();
   const div = createPlotDiv();

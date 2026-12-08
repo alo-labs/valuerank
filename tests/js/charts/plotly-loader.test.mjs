@@ -17,7 +17,7 @@ test('injects one pinned script and dedupes concurrent calls', async () => {
   assert.equal(first, second);
   assert.equal(doc.appended.length, 1);
   assert.equal(doc.appended[0].src, PLOTLY_URL);
-  assert.match(PLOTLY_URL, /plotly-2\.27\.0\.min\.js$/);
+  assert.match(PLOTLY_URL, /plotly-2\.35\.3\.min\.js$/);
   doc.defaultView.Plotly = { loaded: true };
   doc.appended[0].onload();
   assert.deepEqual(await first, { loaded: true });
@@ -27,7 +27,7 @@ test('rejects on script error and allows a retry', async () => {
   const doc = createFakeDocument();
   const failed = loadPlotly(doc);
   doc.appended[0].onerror();
-  await assert.rejects(failed, /Could not load \/assets\/vendor\/plotly-2\.27\.0\.min\.js/);
+  await assert.rejects(failed, /Could not load \/assets\/vendor\/plotly-2\.35\.3\.min\.js/);
   loadPlotly(doc);
   assert.equal(doc.appended.length, 2);
 });

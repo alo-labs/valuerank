@@ -115,8 +115,21 @@ export function providerColor(provider, tokens) {
   return toHex(mixed);
 }
 
-/** Dot outline that holds at least 3:1 against the chart background in either theme. */
-export const dotOutline = (tokens, width = 1) => ({ width, color: tokens?.dark ? 'rgba(241,245,249,0.8)' : 'rgba(15,23,42,0.65)' });
+/**
+ * Dot outline that holds at least 3:1 against the chart background in either theme. Given the dot's
+ * fill, the ring is a deeper (light theme) or brighter (dark theme) tone of that same colour, so a dot
+ * reads as one shape; without a fill it is the neutral ink ring.
+ */
+export function dotOutline(tokens, width = 1, fill) {
+  const neutral = tokens?.dark ? 'rgba(241,245,249,0.8)' : 'rgba(15,23,42,0.65)';
+  const rgb = parseColor(fill);
+  if (!rgb) return { width, color: neutral };
+  const bg = backgroundOf(tokens);
+  const toward = luminance(bg) < 0.5 ? 255 : 0;
+  let mixed = rgb.map((c) => c + (toward - c) * 0.3);
+  for (let t = 0.35; contrastRatio(mixed, bg) < 3 && t <= 1; t += 0.05) mixed = rgb.map((c) => c + (toward - c) * t);
+  return { width, color: toHex(mixed) };
+}
 
 /** The frontier ring: the same green the frontier labels use, at 3:1 or more on its theme. */
 export const frontierRingColor = (tokens) => (tokens?.dark ? '#34d399' : '#047857');
@@ -144,10 +157,10 @@ export function providerTraces(rows, get, tokens, sizes = {}) {
       marker: {
         size: own.map((r) => (isFrontier(r) ? frontierSize : dot)),
         color: providerColor(provider, tokens),
-        opacity: 0.9,
+        opacity: 0.92,
         line: {
-          width: own.map((r) => (isFrontier(r) ? 3 : 1)),
-          color: own.map((r) => (isFrontier(r) ? frontierRingColor(tokens) : dotOutline(tokens).color)),
+          width: own.map((r) => (isFrontier(r) ? 3 : 1.25)),
+          color: own.map((r) => (isFrontier(r) ? frontierRingColor(tokens) : dotOutline(tokens, 1, providerColor(provider, tokens)).color)),
         },
       },
       customdata: own.map(get.custom),
@@ -158,16 +171,16 @@ export function providerTraces(rows, get, tokens, sizes = {}) {
   return [...dots, ...order.map((provider) => legendEntry(provider, tokens))];
 }
 
-/** The dotted line through the frontier; its legend entry explains the green rings. */
+/** The solid line through the frontier, drawn under the dots; its legend entry explains the green rings. */
 export const frontierLine = (x, y, tokens, shape = 'linear', name = 'Pareto frontier (green-ringed dots)') => ({
-  x, y, mode: 'lines', type: 'scatter', name,
-  line: { shape, dash: 'dot', color: frontierRingColor(tokens), width: 2 }, hoverinfo: 'skip', showlegend: true,
+  x, y, mode: 'lines', type: 'scatter', name, opacity: 0.85,
+  line: { shape, color: frontierRingColor(tokens), width: 2 }, hoverinfo: 'skip', showlegend: true,
 });
 
 /** A legend-only entry (no points): a plain dot in the provider's colour. */
 const legendEntry = (provider, tokens) => ({
   x: [null], y: [null], mode: 'markers', type: 'scatter', name: provider, legendgroup: provider, hoverinfo: 'skip', showlegend: true,
-  marker: { size: 10, color: providerColor(provider, tokens), line: dotOutline(tokens) },
+  marker: { size: 10, color: providerColor(provider, tokens), line: dotOutline(tokens, 1.25, providerColor(provider, tokens)) },
 });
 
 /** Legend-only entries (no points) naming each provider's colour, for charts that draw one trace per model. */

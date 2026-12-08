@@ -443,6 +443,18 @@ th[aria-sort="descending"] .sort-ind::after { content: "\25BC"; color: var(--acc
 .chart[data-chart-status] > .chart-state { display: none; }
 .chart[data-chart-status="error"]::after { content: "The chart could not load. The table above carries the same numbers."; padding: 24px; text-align: center; color: var(--muted); max-width: 40ch; }
 .chart .js-plotly-plot, .chart .plot-container { width: 100%; }
+/* Chart motion and hover: the plot eases in when it draws (and redraws on a basis or theme change); the tooltip
+   floats on a soft shadow with rounded corners; the toolbar stays quiet until hovered. */
+@keyframes chart-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .chart[data-chart-status="ready"] .plot-container { animation: chart-in .45s var(--ease) both; }
+  .chart .scatterlayer .trace .points path, .chart .barlayer .point path { transition: opacity var(--dur) var(--ease); }
+}
+.chart .hoverlayer .hovertext { filter: drop-shadow(0 8px 20px rgba(22,23,26,.14)) drop-shadow(0 1px 2px rgba(22,23,26,.08)); }
+:root[data-theme="dark"] .chart .hoverlayer .hovertext { filter: drop-shadow(0 10px 24px rgba(0,0,0,.55)); }
+.chart .hoverlayer .hovertext path { stroke-linejoin: round; }
+.chart .modebar-btn { border-radius: 4px; }
+.chart .legend .traces { cursor: pointer; }
 
 /* ---------- Model page ---------- */
 .stat-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; margin: 40px 0 0; background: var(--line); border: 1px solid var(--line); border-radius: var(--r-2); overflow: hidden; }

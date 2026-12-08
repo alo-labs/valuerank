@@ -94,7 +94,7 @@ test('theme changes reach the charts as vr:theme and the chart reads the site co
   const charts = bootIndex(page.win);
   lastObserver().show();
   await charts.idle();
-  assert.deepEqual([...new Set(asked)].sort(), ['--border', '--border-strong', '--surface', '--text', '--text-muted']);
+  assert.deepEqual([...new Set(asked)].sort(), ['--border', '--border-faint', '--border-strong', '--surface', '--text', '--text-muted']);
   button.click();
   await charts.idle();
   assert.equal(charts.state().dark, true);

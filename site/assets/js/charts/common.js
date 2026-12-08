@@ -1,6 +1,6 @@
 // Helpers shared by the chart modules: option resolution, accessible summaries
 // and the thin render pipeline (plot, then place collision-safe labels).
-import { themeTokens, plotlyLayout, plotlyTitle, PLOTLY_CONFIG } from './theme.js';
+import { COMPACT_WIDTH, compactLayout, fitLegend, refitLegend, themeTokens, plotlyLayout, titleBlock, PLOTLY_CONFIG } from './theme.js';
 import { buildCollisionSafeLabelAnnotations, createRepairIO, labelLines, readGeometry, repairCollisionSafeLabelAnnotations } from './labels.js';
 
 export const finite = (value) => typeof value === 'number' && Number.isFinite(value);
@@ -35,8 +35,14 @@ export function costText(model, basis) {
 
 export const baseLayout = (opts, title, titleSize) => ({
   ...plotlyLayout(opts.tokens),
-  title: { text: title, font: plotlyTitle(opts.tokens, titleSize) },
+  title: titleBlock(opts.tokens, title, titleSize),
 });
+
+/** True when the chart's container is narrower than the compact breakpoint (a phone). */
+export const isCompact = (container) => {
+  const width = Number(container?.clientWidth);
+  return width > 0 && width < COMPACT_WIDTH;
+};
 
 export function makeSpec(opts, { traces, layout, label, summary, labels, empty }) {
   return { traces, layout, config: PLOTLY_CONFIG, label, summary, labels, empty };
@@ -62,7 +68,15 @@ export async function renderSpec(container, spec, options, plotly) {
     container.textContent = spec.empty;
     return false;
   }
-  await plotly.newPlot(container, spec.traces, spec.layout, spec.config);
+  const compact = isCompact(container);
+  const width = Number(container?.clientWidth) || 900;
+  const layout = fitLegend(compact ? compactLayout(spec.layout) : spec.layout, spec.traces, width);
+  // On a phone the toolbar would sit on the title and zooming is a pinch anyway, so it is left off.
+  const config = compact ? { ...spec.config, displayModeBar: false } : spec.config;
+  await plotly.newPlot(container, spec.traces, layout, config);
+  // The legend's drawn height replaces the estimate, so it never crowds the axis title or leaves a gap.
+  const refit = refitLegend(layout, container._fullLayout?.legend?._height);
+  if (refit) await plotly.relayout(container, refit);
   if (!spec.labels) return true;
   const geometry = readGeometry(container, { dark: spec.labels.dark, measureText: options?.measureText });
   if (!geometry) return true;

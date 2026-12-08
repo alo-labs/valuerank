@@ -22,14 +22,15 @@ test('each ranked model is drawn at its API and Plan position with a connector',
   const legend = spec.traces.filter((t) => t.showlegend).map((t) => t.name);
   assert.deepEqual(legend, ['API ranking', 'Plan ranking', 'Anthropic', 'DeepSeek', 'OpenAI', 'Other']);
   assert.equal(spec.traces.find((t) => t.showlegend && t.name === 'Plan ranking').marker.symbol, 'diamond');
-  assert.equal(buildFrontier2(models, { ...baseOptions, dark: true }).traces.find((t) => t.name === 'API ranking').marker.line.color, 'rgba(241,245,249,0.8)');
+  assert.equal(api.marker.line.color[0], '#161616', 'each ring is a deeper tone of its own dot');
+  assert.equal(buildFrontier2(models, { ...baseOptions, dark: true }).traces.find((t) => t.name === 'API ranking').marker.line.color[0], '#c0c0c0');
 });
 
 test('connector colour is sign-coded by the plan minus api change', () => {
   const spec = buildFrontier2(models, baseOptions);
   const colors = spec.traces.filter((t) => t.mode === 'lines').map((t) => t.line.color);
-  assert.ok(colors.includes('rgba(34,197,94,0.4)'), 'gain');
-  assert.ok(colors.includes('rgba(239,68,68,0.4)'), 'loss');
+  assert.ok(colors.includes('#1d6b42'), 'gain');
+  assert.ok(colors.includes('#a3261f'), 'loss');
 });
 
 test('hover shows both overalls and the plan change; labels sit at the plan point', () => {

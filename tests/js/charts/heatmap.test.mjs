@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildHeatmap } from '../../../valuerank/site/assets/js/charts/heatmap.js';
+import { COLORSCALES, buildHeatmap, cellInk, scaleColor } from '../../../valuerank/site/assets/js/charts/heatmap.js';
 import { models, baseOptions } from './_fixtures.mjs';
 
 test('missing values use the missing colour underlay and a no-data marker', () => {
@@ -28,16 +28,18 @@ test('cost column uses the basis score and rows are sorted by overall descending
   const api = buildHeatmap(models, { ...baseOptions, basis: 'api' }).traces[1];
   assert.equal(api.x[0], 'API cost');
   assert.equal(api.z[api.y.indexOf('alpha')][0], 73.3);
-  assert.deepEqual(api.colorscale[0], [0, '#1e3a8a']);
+  assert.deepEqual(api.colorscale[0], [0, '#eef5fd']);
+  assert.deepEqual(buildHeatmap(models, { ...baseOptions, dark: true }).traces[1].colorscale[0], [0, '#16202d']);
 });
 
 test('category dividers and group labels follow the dimension order', () => {
   const spec = buildHeatmap(models, baseOptions);
-  assert.deepEqual(spec.layout.shapes.map((s) => s.x0), [0.5, 2.5]);
-  const groups = spec.layout.annotations.filter((a) => a.yref === 'paper').map((a) => a.text);
-  assert.deepEqual(groups, ['<b>Cost</b>', '<b>Code/Agentic</b>', '<b>Intelligence</b>']);
+  assert.deepEqual(spec.layout.shapes.map((s) => [s.x0, s.x1]), [[-0.44, 0.44], [0.56, 2.44], [2.56, 3.44]]);
+  const groups = spec.traces.filter((t) => t.showlegend).map((t) => t.name);
+  assert.deepEqual(groups, ['Cost', 'Code/Agentic', 'Intelligence']);
+  assert.deepEqual(spec.traces.filter((t) => t.showlegend).map((t) => t.marker.color), ['#00b894', '#257de0', '#f2a600']);
   const unknown = buildHeatmap(models.slice(0, 1), { ...baseOptions, categories: {} });
-  assert.ok(unknown.layout.annotations.some((a) => a.text === '<b>cost</b>'));
+  assert.ok(unknown.traces.some((t) => t.showlegend && t.name === 'cost'));
 });
 
 test('text colour adapts to the cell value and height is optional', () => {
@@ -45,9 +47,12 @@ test('text colour adapts to the cell value and height is optional', () => {
   const low = spec.layout.annotations.find((a) => a.x === 'DeepSWE' && a.y === 'delta');
   const high = spec.layout.annotations.find((a) => a.x === 'DeepSWE' && a.y === 'beta');
   assert.equal(low.text, '20');
-  assert.match(low.font.color, /255,255,255/);
-  assert.match(high.font.color, /0,0,0/);
+  assert.equal(low.font.color, '#16171a', 'dark ink on a pale cell');
+  assert.equal(high.font.color, '#ffffff', 'white on a deep cell');
   assert.equal(spec.layout.height, 540);
+  assert.equal(buildHeatmap(models, { ...baseOptions, height: 10 }).layout.height, 4 * 24 + 190, 'never too short to name every row');
+  const missing = spec.layout.annotations.find((a) => a.text === '⊘');
+  assert.equal(missing.font.color, '#585c64');
   assert.equal(buildHeatmap(models, { ...baseOptions, height: 'x' }).layout.height, undefined);
   assert.equal(buildHeatmap(models, baseOptions).layout.height, undefined);
 });
@@ -78,6 +83,16 @@ test('full labels and cost weight come from the dimensions when supplied; no dim
 
 test('categories without a palette colour use the neutral group colour', () => {
   const spec = buildHeatmap(models, { basis: 'plan', dimensions: [{ key: 'bug', label: 'Bug', category: 'mystery', weightPct: 10 }] });
-  const note = spec.layout.annotations.find((a) => a.text === '<b>mystery</b>');
-  assert.equal(note.font.color, '#94a3b8');
+  const key = spec.traces.find((t) => t.showlegend && t.name === 'mystery');
+  assert.equal(key.marker.color, '#64748b');
+});
+
+test('the sequential scale interpolates its stops and cell ink follows the cell colour', () => {
+  assert.deepEqual(scaleColor(COLORSCALES.light, 0), [238, 245, 253]);
+  assert.deepEqual(scaleColor(COLORSCALES.light, 100), [14, 61, 126]);
+  assert.deepEqual(scaleColor(COLORSCALES.light, 150), [14, 61, 126], 'clamped');
+  assert.equal(cellInk(COLORSCALES.light, 0), '#16171a');
+  assert.equal(cellInk(COLORSCALES.light, 100), '#ffffff');
+  assert.equal(cellInk(COLORSCALES.dark, 0), '#ffffff');
+  assert.equal(cellInk(COLORSCALES.dark, 100), '#16171a');
 });

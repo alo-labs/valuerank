@@ -1,7 +1,7 @@
 // Version history bump chart: rank by release. Only recorded ranks are drawn; a
 // missing version breaks the line instead of being interpolated.
 import { baseLayout, emptySpec, finite, makeSpec, nameOf, pick, renderSpec, resolveOptions } from './common.js';
-import { axisWith } from './theme.js';
+import { FONT_FAMILY, axisWith } from './theme.js';
 import { providerColor, providerLegend, providerOf } from './providers.js';
 
 /**
@@ -49,7 +49,7 @@ export function buildBump(data, options) {
     const color = providerColor(provider(m), tokens);
     return {
       x: labels, y: ranks.get(m.slug), mode: 'lines+markers', name: nameOf(m), legendgroup: provider(m), showlegend: false, connectgaps: false,
-      line: { color, width: top3 ? 2.5 : 1.5 }, marker: { size: top3 ? 10 : 7, color, symbol: 'circle' }, opacity: top3 ? 1 : 0.65,
+      line: { color, width: top3 ? 2.5 : 1.5, shape: 'linear' }, marker: { size: top3 ? 9 : 6, color, symbol: 'circle', line: { color: tokens.bg, width: 1.5 } }, opacity: top3 ? 1 : 0.55,
       hovertemplate: `<b>${m.name}</b><br>%{x}: rank #%{y}<extra></extra>`,
     };
   });
@@ -59,16 +59,18 @@ export function buildBump(data, options) {
   const base = baseLayout(opts, `Ranking history — ${labels[0]} to ${labels[labels.length - 1]}`);
   const layout = {
     ...base,
-    xaxis: axisWith(base.xaxis, 'Version', { type: 'category', categoryorder: 'array', categoryarray: labels }),
+    xaxis: axisWith(base.xaxis, 'Version', { type: 'category', categoryorder: 'array', categoryarray: labels, showgrid: false }),
     yaxis: axisWith(base.yaxis, 'Rank', {
       range: [maxRank + 0.5, 0.5], autorange: false,
       tickvals: Array.from({ length: maxRank }, (_, i) => i + 1), ticktext: Array.from({ length: maxRank }, (_, i) => `#${i + 1}`),
     }),
-    margin: { ...base.margin, r: 90, b: 96 },
-    legend: { orientation: 'h', y: -0.2 },
+    // Tall enough that every rank row, and the name beside it, has its own line.
+    height: Math.max(420, maxRank * 22 + 200),
+    margin: { ...base.margin, r: 150, b: 96 },
+    legend: { ...base.legend, y: -0.08 },
     annotations: plotted.filter((m) => finite(current(m))).map((m) => ({
-      x: 1.012, y: current(m), xref: 'paper', yref: 'y', text: nameOf(m), showarrow: false, xanchor: 'left', yanchor: 'middle',
-      font: { size: 9, color: '#94a3b8', family: 'Hanken Grotesk, sans-serif' },
+      x: 1.01, y: current(m), xref: 'paper', yref: 'y', text: nameOf(m), showarrow: false, xanchor: 'left', yanchor: 'middle',
+      font: { size: 11, color: tokens.text, family: FONT_FAMILY },
     })),
   };
   return makeSpec(opts, {

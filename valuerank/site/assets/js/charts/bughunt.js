@@ -1,7 +1,7 @@
 // Bug Hunt ranking: bugs fixed (planted plus unplanted, O163) against the board's cost per run, log x axis.
 // The frontier flag comes with each row (valuerank/build_bug_hunt_board.py); rows without a positive cost are not plotted.
-import { emptySpec, finite, makeSpec, renderSpec, resolveOptions } from './common.js';
-import { FONT_FAMILY } from './theme.js';
+import { baseLayout, emptySpec, finite, makeSpec, renderSpec, resolveOptions } from './common.js';
+import { axisWith, dollarTick, logTicks, spikes } from './theme.js';
 import { frontierLine, providerOf, providerTraces } from './providers.js';
 
 const KIND = { list: 'list-rate estimate', bill: 'billed', floor: 'lower bound (floor)' };
@@ -27,13 +27,15 @@ export function buildBugHunt(data, options) {
     }, tokens, { dot: 10, frontier: 14 }),
   ];
   const best = Math.max(...rows.map((r) => r.total));
-  const axis = { gridcolor: tokens.grid, zeroline: false };
+  // The card's own heading names the chart, so the plot carries no title of its own.
+  const base = baseLayout(opts, '');
   const layout = {
-    paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: { family: FONT_FAMILY, color: tokens.text },
-    height: 560, margin: { l: 64, r: 24, t: 28, b: 80 }, hovermode: 'closest',
-    xaxis: { ...axis, type: 'log', title: { text: 'Cost per run (USD, log scale)' }, tickprefix: '$', tickformat: ',.2f' },
-    yaxis: { ...axis, title: { text: 'Bugs fixed (planted + unplanted)' }, range: [0, Math.ceil((best * 1.1) / 10) * 10] },
-    legend: { orientation: 'h', y: -0.18 },
+    ...base,
+    height: 560,
+    margin: { ...base.margin, t: 24, b: 80 },
+    xaxis: axisWith(base.xaxis, 'Cost per run (USD, log scale)', { type: 'log', autorange: false, ...logTicks(rows.map((r) => r.costUsd), dollarTick), ...spikes(tokens) }),
+    yaxis: axisWith(base.yaxis, 'Bugs fixed (planted + unplanted)', { range: [0, Math.ceil((best * 1.1) / 10) * 10], ...spikes(tokens) }),
+    legend: { ...base.legend, y: -0.14 },
   };
   return makeSpec(opts, {
     traces, layout, label,
