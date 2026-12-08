@@ -9,6 +9,7 @@ JSON files, redirect stubs, the archived legacy page, the sitemap and robots.txt
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shutil
@@ -23,16 +24,47 @@ ASSETS_DIR = PACKAGE_DIR / "assets"
 BASE_URL = "https://valuerank.alolabs.dev"
 
 
-def jinja_env(templates_dir: Path = TEMPLATES_DIR) -> Environment:
-    """A strict, autoescaping Jinja environment over the site templates."""
+def asset_versions(assets_dir: Path) -> dict[str, str]:
+    """Map each asset's site path (``/assets/...``) to a short hash of its content.
 
-    return Environment(
+    The pages link stylesheets and scripts as ``path?v=<hash>``. The edge lets browsers keep assets for hours but
+    pages for minutes, so a changed file gets a new address and reaches visitors as soon as the page does."""
+
+    return {
+        "/assets/" + path.relative_to(assets_dir).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+        for path in sorted(assets_dir.rglob("*"))
+        if path.is_file()
+    }
+
+
+def versioned_asset(versions: dict[str, str], path: str) -> str:
+    """``path?v=<hash>`` for a known asset; any other path is returned unchanged."""
+
+    version = versions.get(path)
+    return f"{path}?v={version}" if version else path
+
+
+def import_map(versions: dict[str, str]) -> dict:
+    """An import map sending every JavaScript module to its versioned address, so relative imports between modules
+    pick up a changed file too, not only the page's entry script."""
+
+    return {"imports": {path: versioned_asset(versions, path) for path in versions if path.endswith(".js") and path.startswith("/assets/js/")}}
+
+
+def jinja_env(templates_dir: Path = TEMPLATES_DIR, assets_dir: Path = ASSETS_DIR) -> Environment:
+    """A strict, autoescaping Jinja environment over the site templates, with ``asset(path)`` and ``importMap``."""
+
+    env = Environment(
         loader=FileSystemLoader(str(templates_dir)),
         autoescape=select_autoescape(["html", "xml"]),
         undefined=StrictUndefined,
         trim_blocks=True,
         lstrip_blocks=True,
     )
+    versions = asset_versions(assets_dir)
+    env.globals["asset"] = lambda path: versioned_asset(versions, path)
+    env.globals["importMap"] = import_map(versions)
+    return env
 
 
 def render(env: Environment, template_name: str, context: dict) -> str:
@@ -269,7 +301,7 @@ def remove_stale_model_pages(out_dir: Path, keep: set[str]) -> list[Path]:
 
 def main(*, root: Path = ROOT, data: Path = DATA, out: Path | None = None, templates_dir: Path = TEMPLATES_DIR, assets_dir: Path = ASSETS_DIR) -> int:
     out_dir = root / "site" if out is None else out
-    env = jinja_env(templates_dir)
+    env = jinja_env(templates_dir, assets_dir)
     bundle = viewmodel.build_bundle(data)
     site = site_context(bundle)
 

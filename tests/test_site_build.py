@@ -108,3 +108,24 @@ def test_write_json_is_deterministic_and_ends_with_a_newline(tmp_path):
 
     assert path.read_text() == '{\n  "a": "é",\n  "b": 1\n}\n'
     assert json.loads(path.read_text()) == {"a": "é", "b": 1}
+
+
+def test_assets_are_linked_by_content_hash_and_modules_by_import_map(tmp_path):
+    assets = tmp_path / "assets"
+    write(assets / "css" / "site.css", "body{}")
+    write(assets / "js" / "pages" / "index.js", "import './boot.js';")
+    write(assets / "js" / "pages" / "boot.js", "export {}")
+    write(assets / "vendor" / "lib.js", "/* not a module of ours */")
+    templates = tmp_path / "templates"
+    write(templates / "t.html", '{{ asset("/assets/css/site.css") }} {{ asset("/assets/none.css") }} {{ importMap | tojson }}')
+
+    versions = build.asset_versions(assets)
+    css = versions["/assets/css/site.css"]
+    assert len(css) == 12 and set(versions) == {"/assets/css/site.css", "/assets/js/pages/boot.js", "/assets/js/pages/index.js", "/assets/vendor/lib.js"}
+    out = build.render(build.jinja_env(templates, assets), "t.html", {})
+    assert out.startswith(f"/assets/css/site.css?v={css} /assets/none.css ")
+    imports = json.loads(out.split(" ", 2)[2])["imports"]
+    assert imports == {path: f"{path}?v={versions[path]}" for path in ("/assets/js/pages/boot.js", "/assets/js/pages/index.js")}
+
+    write(assets / "css" / "site.css", "body{color:red}")
+    assert build.asset_versions(assets)["/assets/css/site.css"] != css
