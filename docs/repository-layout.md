@@ -5,7 +5,7 @@ ValueRank is a research workspace with a small, reproducible publication pipelin
 | Path | Kind | Notes |
 |---|---|---|
 | `valuerank/` | Pipeline code | One module per stage, run as `python3 -m valuerank.<stage>` (including `fetch_deepswe`, the DeepSWE chart capture, and `frontier`, the frontier and near-frontier classifier). The Markdown stages use the standard library only. `positioning.py` (shared positioning copy and plan-basis caveats) and `plan_allowances.py` (independent allowance measurements) are imported by both the emitter and the site generator. |
-| `valuerank/site/` | Site generator | `build.py` (orchestrator), `viewmodel.py`, `evidence.py`, `picks.py`, `changelog.py` and `export.py` (view models and public JSON), `templates/` (Jinja2 pages and partials), `assets/` (stylesheet, ES modules, charts, favicon; copied to `site/assets/`) and `legacy/` (the archived coding-agents v0.3 page). Needs Jinja2. |
+| `valuerank/site/` | Site generator | `build.py` (orchestrator), `viewmodel.py`, `evidence.py`, `picks.py`, `changelog.py` and `export.py` (view models and public JSON), `templates/` (Jinja2 pages and partials), `assets/` (the vendored Ālo Labs design system in `alo/`, ValueRank's stylesheet, ES modules, charts and the self-hosted Plotly build in `vendor/`; copied to `site/assets/`) and `legacy/` (the archived coding-agents v0.3 page). Needs Jinja2. |
 | `scripts/` | Browser helpers | Playwright capture and Open Graph rendering (`scripts/README.md`). |
 | `data/` | Canonical inputs and generated outputs | Committed JSON snapshots (`aa_mapping.json`, `bug_hunt.json`, …) and generated files (`scores.json`, `coverage_matrix.json`, `ranking_summary.json`, `run_manifest.json`, …). Browser HTML/text captures under `data/aa/` and `data/snapshots/` are local-only and ignored. |
 | `site/` | Published static site (generated) | Committed GitHub Pages output. Every file is written by `valuerank.site.build` or `scripts/generate-og-cards.mjs`, except `site/CNAME`, which sets the custom domain. Never edit a generated file by hand. |
@@ -37,7 +37,7 @@ ValueRank is a research workspace with a small, reproducible publication pipelin
 | `/data/` | `valuerank/site/templates/data.html` | Download page that lists every JSON file with its schema. |
 | `/archive/coding-agents-v0.3/` | `valuerank/site/legacy/coding-agents-v0.3.html`, with an archive banner | Frozen v0.3 snapshot. |
 | `/tb4/`, `/coding-agents/`, `/rankings/common-leaves/`, `/bughunt/` | `valuerank/site/templates/redirect.html` | Redirect stubs for the old URLs. |
-| `/assets/` | Copied from `valuerank/site/assets/` | Stylesheet, ES modules, charts and favicon. |
+| `/assets/` | Copied from `valuerank/site/assets/` | The Ālo Labs design system (`alo/`: house CSS, fonts, favicon), ValueRank's stylesheet, ES modules, charts and the self-hosted Plotly build (`vendor/`). |
 | `/data/*.json` | `valuerank/site/export.py` | `rankings.json`, `plans.json`, `benchmarks.json`, `livebench.json`, `changelog.json`, `benchmarks/terminal-bench-4.json`, `rankings-bug-hunt.json` and `models/<slug>.json`. |
 | `/sitemap.xml`, `/robots.txt` | `valuerank/site/build.py` | The sitemap lists every generated page and the archive page. |
 | `/og/<key>.png`, `/og/models/<slug>.png`, `/og/archive.png` | `scripts/generate-og-cards.mjs` | Share images, one per page, drawn from the public JSON; each page's `og:image` points at its own card. |

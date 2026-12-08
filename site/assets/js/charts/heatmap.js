@@ -46,7 +46,7 @@ export function buildHeatmap(models, options) {
   const cellNotes = rows.flatMap((m, r) => columns.map((c, k) => {
     const value = z[r][k];
     const color = value === null ? 'rgba(148,163,184,0.9)' : value < 28 ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.72)';
-    return { x: c.label, y: nameOf(m), xref: 'x', yref: 'y', text: value === null ? '⊘' : value.toFixed(0), showarrow: false, font: { size: 9, color, family: 'IBM Plex Mono, monospace' } };
+    return { x: c.label, y: nameOf(m), xref: 'x', yref: 'y', text: value === null ? '⊘' : value.toFixed(0), showarrow: false, font: { size: 9, color, family: 'Geist Mono, monospace' } };
   }));
   const base = baseLayout(opts, `Normalised score matrix (${rows.length} models × ${columns.length} dimensions)`);
   const height = Number(opts.height);
