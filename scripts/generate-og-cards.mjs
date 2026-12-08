@@ -34,7 +34,7 @@ const SHARED_CSS = `
   :root {
     --bg: #f6f5f1; --bg-2: #efeee9; --surface: #ffffff; --text: #16171a; --text-muted: #585c64;
     --border: rgba(22,23,26,.15); --border-faint: rgba(22,23,26,.08);
-    --accent: #b5179e; --accent-fill: #b5179e; --accent-soft: rgba(181,23,158,.11);
+    --accent: #B5179E; --accent-fill: #B5179E; --accent-soft: rgba(181,23,158,.07);
     --g-measured: #1d6b42; --g-measured-bg: #e2eee5;
     --g-claim: #2a5592; --g-claim-bg: #e3eaf3;
     --g-estimate: #7a5200; --g-estimate-bg: #f4ead3;
@@ -77,8 +77,8 @@ const SHARED_CSS = `
     border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 16px; color: var(--text-muted); }
 `;
 
-// The Ālo Labs mark: a ring in the ink with a rising half-disc in ValueRank's accent fill (#b5179e).
-const MARK = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.25" fill="none" stroke="#16171a" stroke-width="1.5"/><path d="M5 14.5a7 7 0 0 1 14 0z" fill="#b5179e"/></svg>`;
+// The Ālo Labs mark: a ring in the ink with a rising half-disc in the house accent fill (#B5179E, alo-exp/design v0.4.0).
+const MARK = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.25" fill="none" stroke="#16171a" stroke-width="1.5"/><path d="M5 14.5a7 7 0 0 1 14 0z" fill="#B5179E"/></svg>`;
 
 const HTML_ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const GRADES = ["measured", "claim", "estimate", "assumption", "missing"];
