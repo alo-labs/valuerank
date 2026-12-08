@@ -4,6 +4,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      skip_verify:
+        # Owner rule (2026-12-08): website-only changes may be published without CI when the owner asks.
+        # Only a manual run can set this; every push to main still runs CI before it deploys.
+        description: "Publish without running CI first (website-only change the owner asked to ship without CI)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -16,10 +23,12 @@ concurrency:
 
 jobs:
   verify:
+    if: ${{ !inputs.skip_verify }}
     uses: ./.github/workflows/ci.yml
 
   build:
     needs: verify
+    if: ${{ !cancelled() && (needs.verify.result == 'success' || (needs.verify.result == 'skipped' && inputs.skip_verify)) }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -38,6 +47,7 @@ jobs:
   # without uploading a second "github-pages" artifact to the same run.
   deploy:
     needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
