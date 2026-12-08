@@ -23,7 +23,7 @@ test('rows without cost or score are ignored and labelled by name', () => {
   const spec = buildLivebenchPareto(livebench, { dark: true });
   assert.equal(spec.labels.points.length, 3);
   assert.deepEqual(spec.labels.points.map((p) => p.label), ['Model A', 'Model B', 'Model C']);
-  assert.equal(spec.traces[1].marker.line.color[0], '#34d399');
+  assert.equal(spec.traces[1].marker.line.width[0], 2);
   assert.match(spec.label, /3 models/);
   assert.match(spec.summary, /Model A/);
 });

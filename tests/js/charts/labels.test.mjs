@@ -109,7 +109,8 @@ test('an isolated point gets an arrowless adjacent label in paper coordinates', 
   assert.equal(a.xref, 'paper');
   assert.equal('visible' in a, false, 'a placed label is not marked hidden');
   assert.ok(Math.abs(a.x - 0.5) < 1e-9 && Math.abs(a.y - 0.5) < 1e-9);
-  assert.equal(a.font.color, '#16171a');
+  assert.equal(a.font.color, '#585c64');
+  assert.equal(a.font.weight, 400);
   assert.equal(a.align, a.xanchor === 'right' ? 'right' : a.xanchor === 'center' ? 'center' : 'left');
   assert.ok(edgeGap(a, geo) <= 5, 'an uncrowded label hugs its marker');
 });
@@ -117,8 +118,9 @@ test('an isolated point gets an arrowless adjacent label in paper coordinates', 
 test('log axes map values through log10 and frontier/dark colours apply', () => {
   const geo = geometry({ dark: true, x: { type: 'log', offset: 50, length: 800, l2p: (v) => (v + 2) * 100 } });
   const [a, b] = buildCollisionSafeLabelAnnotations([{ label: 'F', x: 10, y: 50, frontier: true }, { label: 'N', x: 1000, y: 10 }], geo);
-  assert.equal(a.font.color, '#34d399');
-  assert.equal(b.font.color, '#f1f1ee');
+  assert.equal(a.font.color, '#f1f1ee', 'frontier names in ink');
+  assert.equal(a.font.weight, 600);
+  assert.equal(b.font.color, '#a2a6ad');
   assert.ok(Math.abs(a.x - (300 / 800)) < 1e-9);
   assertWithinCap([a, b], geo);
 });

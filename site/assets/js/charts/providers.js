@@ -131,8 +131,8 @@ export function dotOutline(tokens, width = 1, fill) {
   return { width, color: toHex(mixed) };
 }
 
-/** The frontier ring: the same green the frontier labels use, at 3:1 or more on its theme. */
-export const frontierRingColor = (tokens) => (tokens?.dark ? '#34d399' : '#047857');
+/** The frontier line's light gray (owner ask 2026-12-08: light gray and dotted, not green), one step quieter than the axis text. */
+export const frontierLineColor = (tokens) => (tokens?.dark ? '#7d8188' : '#b4b7bc');
 
 /** Providers in legend order: most points first, then by name. */
 export function providerOrder(providers) {
@@ -159,8 +159,9 @@ export function providerTraces(rows, get, tokens, sizes = {}) {
         color: providerColor(provider, tokens),
         opacity: 0.92,
         line: {
-          width: own.map((r) => (isFrontier(r) ? 3 : 1.25)),
-          color: own.map((r) => (isFrontier(r) ? frontierRingColor(tokens) : dotOutline(tokens, 1, providerColor(provider, tokens)).color)),
+          // Every dot, frontier or not, wears its provider's colour; a frontier dot is larger with a firmer ring.
+          width: own.map((r) => (isFrontier(r) ? 2 : 1.25)),
+          color: dotOutline(tokens, 1, providerColor(provider, tokens)).color,
         },
       },
       customdata: own.map(get.custom),
@@ -171,10 +172,10 @@ export function providerTraces(rows, get, tokens, sizes = {}) {
   return [...dots, ...order.map((provider) => legendEntry(provider, tokens))];
 }
 
-/** The solid line through the frontier, drawn under the dots; its legend entry explains the green rings. */
-export const frontierLine = (x, y, tokens, shape = 'linear', name = 'Pareto frontier (green-ringed dots)') => ({
-  x, y, mode: 'lines', type: 'scatter', name, opacity: 0.85,
-  line: { shape, color: frontierRingColor(tokens), width: 2 }, hoverinfo: 'skip', showlegend: true,
+/** The dotted light-gray line through the frontier, drawn under the dots; its legend entry names the larger dots. */
+export const frontierLine = (x, y, tokens, shape = 'linear', name = 'Pareto frontier (larger dots)') => ({
+  x, y, mode: 'lines', type: 'scatter', name,
+  line: { shape, dash: 'dot', color: frontierLineColor(tokens), width: 2 }, hoverinfo: 'skip', showlegend: true,
 });
 
 /** A legend-only entry (no points): a plain dot in the provider's colour. */

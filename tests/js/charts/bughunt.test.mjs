@@ -39,7 +39,8 @@ test('hover names the cost kind in words, and keeps an unknown kind as given', (
   assert.deepEqual(dots.customdata.map((c) => c[4]), ['list-rate estimate', 'list-rate estimate', 'billed', 'mystery']);
   assert.deepEqual(dots.customdata[1], ['Cheap (low effort)', 'Codex CLI', 7.5, 7.5, 'list-rate estimate', 'Acme']);
   assert.match(dots.hovertemplate[0], /<extra>Other · frontier<\/extra>/);
-  assert.equal(dots.marker.line.color[0], '#34d399');
+  assert.equal(dots.marker.line.width[0], 2, 'a frontier dot keeps its provider colour, with a firmer ring');
+  assert.equal(spec.traces[0].line.dash, 'dot');
   assert.deepEqual(spec.labels.points.filter((p) => p.label).map((p) => p.label), ['Mid (high)', 'Cheap (low)']);
   assert.equal(spec.labels.points.length, 4, 'every plotted row is a dot the labels avoid');
   assert.match(spec.label, /4 Bug Hunt Bench rows/);

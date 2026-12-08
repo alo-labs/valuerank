@@ -26,7 +26,7 @@ test('hover carries agent, uncertainty, tokens and rank; labels use the base mod
   assert.deepEqual(dots.customdata[0], ['A', 'Codex', 58.2, 2.8, '1.5B', '1', 'A (max)']);
   assert.match(dots.hovertemplate[0], /Resolution: %\{customdata\[2\]:\.1f\}% ± /);
   assert.match(dots.hovertemplate[0], /<extra>Other · frontier<\/extra>/);
-  assert.equal(dots.marker.line.color[0], '#34d399');
+  assert.equal(dots.marker.line.width[0], 2);
   assert.deepEqual(spec.labels.points.map((p) => p.label), ['A', 'B', 'C']);
   assert.deepEqual(spec.labels.points.map((p) => p.frontier), [true, true, false]);
   assert.equal(spec.layout.yaxis.ticksuffix, '%');
