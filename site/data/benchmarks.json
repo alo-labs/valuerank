@@ -7,10 +7,10 @@
       "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
       "observedAt": "2026-12-03",
       "role": "quality leaf (Software engineering)",
-      "weightPct": 18.75,
+      "weightPct": 15.625,
       "coverage": {
-        "available": 29,
-        "cohort": 29
+        "available": 28,
+        "cohort": 28
       },
       "unit": "AA score (0-1)",
       "execution": "AA-run",
@@ -23,10 +23,10 @@
       "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
       "observedAt": "2026-12-03",
       "role": "quality leaf (Software engineering)",
-      "weightPct": 15.0,
+      "weightPct": 12.5,
       "coverage": {
-        "available": 29,
-        "cohort": 29
+        "available": 28,
+        "cohort": 28
       },
       "unit": "% resolved",
       "execution": "AA-run",
@@ -39,14 +39,30 @@
       "url": "https://bughunt.productcompass.pm/",
       "observedAt": "2026-12-02",
       "role": "quality leaf (Software engineering)",
-      "weightPct": 11.25,
+      "weightPct": 9.375,
       "coverage": {
-        "available": 29,
-        "cohort": 29
+        "available": 28,
+        "cohort": 28
       },
       "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
       "execution": "independent",
       "notes": "Mean bugs fixed over the owner's published runs for the exact model, effort and harness."
+    },
+    {
+      "id": "vulcanBench",
+      "name": "VulcanBench Frontier v4 (archived)",
+      "owner": "Artificial Analysis",
+      "url": "https://vulcanbench.com/leaderboard.html",
+      "observedAt": "2026-12-03",
+      "role": "quality leaf (Software engineering)",
+      "weightPct": 7.5,
+      "coverage": {
+        "available": 28,
+        "cohort": 28
+      },
+      "unit": "combined score (0-100)",
+      "execution": "independent",
+      "notes": "VulcanBench Frontier v4's combined score over 23 coding tasks (50% functional correctness by hidden tests, 33% code quality judged by a model panel, 8.5% lint and complexity, 8.5% security), each cohort model in its vendor's own agent CLI; the v4 board was archived on 2026-12-05 with every column as published (O230). The score is the board's headline, over the tasks a row was judged on: GPT-6 Luna (xhigh) is judged on 21 of 23 because two runs hit the 3-hour bound, and the board's figure counting those as 0 (71.94) is recorded beside it (E364). Its published standard error is the sampling noise."
     },
     {
       "id": "gdpPdf",
@@ -57,8 +73,8 @@
       "role": "quality leaf (Professional work)",
       "weightPct": 5.0,
       "coverage": {
-        "available": 29,
-        "cohort": 29
+        "available": 28,
+        "cohort": 28
       },
       "unit": "share of tasks fully passed (0-1)",
       "execution": "AA-run",
@@ -73,8 +89,8 @@
       "role": "quality leaf (Professional work)",
       "weightPct": 10.0,
       "coverage": {
-        "available": 29,
-        "cohort": 29
+        "available": 28,
+        "cohort": 28
       },
       "unit": "AA score (0-1)",
       "execution": "AA-run",
@@ -89,8 +105,8 @@
       "role": "quality leaf (Reliability)",
       "weightPct": 7.5,
       "coverage": {
-        "available": 29,
-        "cohort": 29
+        "available": 28,
+        "cohort": 28
       },
       "unit": "AA Omniscience Index (-100 to 100)",
       "execution": "AA-run",
@@ -105,8 +121,8 @@
       "role": "quality leaf (Knowledge and science)",
       "weightPct": 2.5,
       "coverage": {
-        "available": 29,
-        "cohort": 29
+        "available": 28,
+        "cohort": 28
       },
       "unit": "accuracy (0-1)",
       "execution": "AA-run",
@@ -121,8 +137,8 @@
       "role": "quality leaf (Knowledge and science)",
       "weightPct": 2.5,
       "coverage": {
-        "available": 29,
-        "cohort": 29
+        "available": 28,
+        "cohort": 28
       },
       "unit": "% resolved (0-1)",
       "execution": "AA-run",
@@ -137,8 +153,8 @@
       "role": "quality leaf (Knowledge and science)",
       "weightPct": 2.5,
       "coverage": {
-        "available": 29,
-        "cohort": 29
+        "available": 28,
+        "cohort": 28
       },
       "unit": "score (0-1)",
       "execution": "AA-run",
@@ -177,22 +193,22 @@
       {
         "key": "coding-agent-index",
         "label": "Coding Agent Index",
-        "covered": 16,
-        "ranked": 29
+        "covered": 15,
+        "ranked": 28
       },
       {
         "key": "itbench-aa",
         "label": "ITBench-AA",
         "covered": 1,
-        "ranked": 29
+        "ranked": 28
       }
     ],
-    "referencePanelSize": 29,
-    "requiredPanelSize": 20
+    "referencePanelSize": 28,
+    "requiredPanelSize": 19
   },
   "qualitySourceShares": {
-    "aa": 0.85,
-    "independent": 0.15
+    "aa": 0.7749999999999999,
+    "independent": 0.225
   },
   "frontier": {
     "status": "complete",

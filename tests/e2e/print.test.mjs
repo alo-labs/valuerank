@@ -54,7 +54,7 @@ describe('print', () => {
       for (const hidden of ['.site-header', '.nav-links', '[data-theme-toggle]', '.footer-links']) {
         assert.equal(await visible(page, hidden), 0, `${hidden} should not print`);
       }
-      assert.equal(await visible(page, '#dimension-table tbody tr'), 9); // O226: the page's home ranking is the ValueRank ranking, on its nine leaves
+      assert.equal(await visible(page, '#dimension-table tbody tr'), 10); // O226: the page's home ranking is the ValueRank ranking, on its ten leaves since O230
       assert.equal(await visible(page, 'h1'), 1);
       assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(255, 255, 255)');
       await context.close();

@@ -62,6 +62,13 @@ COMMON_LEAVES = (
     Leaf("tbScience", "Terminal-Bench-Science 0.1", "knowledge", 10.0 / 3.0, "aa"),
     Leaf("critpt", "CritPt v2 (hard subset)", "knowledge", 10.0 / 3.0, "aa"),
 )
+# O230 (2026-12-08): VulcanBench Frontier v4, a software-engineering leaf in every ranking, read from the archived v4 board
+# (archived 2026-12-05 when Frontier v5 launched; its last update 2026-11-24 stays as published). O231: Argo-Bench, a
+# general-professional-work leaf in the AI Coding Daily ranking only.
+VULCAN = "vulcanBench"
+VULCAN_LABEL = "VulcanBench Frontier v4 (archived)"
+VULCAN_WEIGHT = 10.0
+ARGO = "argoBench"
 # Owner decisions O53-O55 (2026-10-23): ValueRank publishes two rankings, each over the configurations with its complete
 # leaf set (O36, O52). The max-effort ranking adds LiveBench 2.0 Overall (O61, 2026-10-23; O67, 2026-10-25: LiveBench's
 # weighted Overall of its seven categories from the 2026-10-23 release, all needed in the SDLC, weighted no lower than any single AA leaf, tying FrontierCode) and two Vals boards, run at each vendor's top effort (both
@@ -75,27 +82,37 @@ TRACKS = {
     # O225 (2026-12-04): Vals Vibe Code Bench v1.1 (50/9) leaves the max-effort ranking too (owner: "drop Vibe Code Bench
     # altogether"); software engineering keeps its 60%, the other leaves sharing it in proportion again (x 54/49), so
     # LiveBench still ties FrontierCode (O61).
+    # O230 (2026-12-08): VulcanBench Frontier v4 takes 10 of software engineering's 60 points in every ranking; the other
+    # software-engineering leaves share the remaining 50 in proportion (x 5/6), so LiveBench still ties FrontierCode (O61).
     "max": (
-        Leaf("frontierCode", "FrontierCode 2.0", "swe", 900.0 / 49.0, "aa"),
-        Leaf("terminalBench", "Terminal-Bench 4.1 (AA run)", "swe", 660.0 / 49.0, "aa"),
-        Leaf("bugHunt", "Bug Hunt Bench", "swe", 480.0 / 49.0, "independent"),
-        Leaf("livebench2Overall", "LiveBench 2.0 Overall", "swe", 900.0 / 49.0, "independent"),
+        Leaf("frontierCode", "FrontierCode 2.0", "swe", 750.0 / 49.0, "aa"),
+        Leaf("terminalBench", "Terminal-Bench 4.1 (AA run)", "swe", 550.0 / 49.0, "aa"),
+        Leaf("bugHunt", "Bug Hunt Bench", "swe", 400.0 / 49.0, "independent"),
+        Leaf("livebench2Overall", "LiveBench 2.0 Overall", "swe", 750.0 / 49.0, "independent"),
+        Leaf(VULCAN, VULCAN_LABEL, "swe", VULCAN_WEIGHT, "independent"),
         *COMMON_LEAVES,
     ),
+    # O231 (2026-12-08): Argo-Bench takes 5 of general professional work's 20 points in this ranking only; GDP.pdf and
+    # AutomationBench-AA share the remaining 15 in proportion (x 3/4).
     "aicd": (
-        Leaf("frontierCode", "FrontierCode 2.0", "swe", 21.0, "aa"),
-        Leaf("terminalBench", "Terminal-Bench 4.1 (AA run)", "swe", 17.0, "aa"),
-        Leaf("bugHunt", "Bug Hunt Bench", "swe", 12.0, "independent"),
-        Leaf("aiCodingDaily", "AI Coding Daily (excl. bug finding)", "swe", 10.0, "independent"),
-        *COMMON_LEAVES,
+        Leaf("frontierCode", "FrontierCode 2.0", "swe", 17.5, "aa"),
+        Leaf("terminalBench", "Terminal-Bench 4.1 (AA run)", "swe", 85.0 / 6.0, "aa"),
+        Leaf("bugHunt", "Bug Hunt Bench", "swe", 10.0, "independent"),
+        Leaf("aiCodingDaily", "AI Coding Daily (excl. bug finding)", "swe", 25.0 / 3.0, "independent"),
+        Leaf(VULCAN, VULCAN_LABEL, "swe", VULCAN_WEIGHT, "independent"),
+        Leaf("gdpPdf", "GDP.pdf (AA)", "professional", 5.0, "aa"),
+        Leaf("automationBench", "AutomationBench-AA", "professional", 10.0, "aa"),
+        Leaf(ARGO, "Argo-Bench v1.4.3 (TextQL)", "professional", 5.0, "independent"),
+        *COMMON_LEAVES[2:],
     ),
     # O121 (2026-10-29): the ranking on the leaves AA's runs (and Bug Hunt) share across efforts, so the cheap efforts the
     # other two rankings cannot rank are compared too. Diagnostic until O226 (2026-12-04), which made it the main ValueRank
     # ranking, with labels and release gates like the others.
     "common": (
-        Leaf("frontierCode", "FrontierCode 2.0", "swe", 25.0, "aa"),
-        Leaf("terminalBench", "Terminal-Bench 4.1 (AA run)", "swe", 20.0, "aa"),
-        Leaf("bugHunt", "Bug Hunt Bench", "swe", 15.0, "independent"),
+        Leaf("frontierCode", "FrontierCode 2.0", "swe", 125.0 / 6.0, "aa"),
+        Leaf("terminalBench", "Terminal-Bench 4.1 (AA run)", "swe", 50.0 / 3.0, "aa"),
+        Leaf("bugHunt", "Bug Hunt Bench", "swe", 12.5, "independent"),
+        Leaf(VULCAN, VULCAN_LABEL, "swe", VULCAN_WEIGHT, "independent"),
         *COMMON_LEAVES,
     ),
 }
@@ -309,6 +326,8 @@ LEAF_DOMAINS = {
     "critpt": ("fraction", 0.0, 1.0),
     "livebench2Overall": ("percent", 0.0, 100.0),
     "aiCodingDaily": ("points of 90", 0.0, AICD_POINTS),
+    "vulcanBench": ("percent", 0.0, 100.0),
+    "argoBench": ("percent", 0.0, 100.0),
 }
 
 

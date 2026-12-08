@@ -1,0 +1,28 @@
+{
+  "source": "https://argo-bench.com/",
+  "captured_by": "curl from the owner's Mac (no browser, no login)",
+  "files": [
+    {
+      "url": "https://argo-bench.com/",
+      "file": "index.html",
+      "http_status": 200,
+      "fetched_at_utc": "2026-12-08T10:59:51Z",
+      "bytes": 112592,
+      "sha256": "9bd8d78ba11c2432bc2c55f33b40606486dd845c54dcc016db24c7e07de1a59c"
+    },
+    {
+      "url": "https://argo-bench.com/_app/immutable/chunks/4AJZGNwu.js",
+      "file": "4AJZGNwu.js",
+      "http_status": 200,
+      "fetched_at_utc": "2026-12-08T10:59:53Z",
+      "bytes": 29122,
+      "sha256": "0b865cda876a67727bed1ca3df26165f4d1f51ac5bc19e8fe83a722fe826ef29"
+    }
+  ],
+  "notes": [
+    "Chunk 4AJZGNwu.js holds the leaderboard rows (24 models, JSON.parse literal); it is still the chunk the index page references, so no other chunk was saved.",
+    "The page's Download button exports the chart as a PNG client-side; it links to no JSON or CSV.",
+    "The chunk names its source as reports/final-run-2026-09-25/export-preprint-26/final_results.json (a path, not a URL). Probed https://argo-bench.com/<path>, https://argo-bench.com/final_results.json and raw.githubusercontent.com/TextQLLabs/Argo-Bench/main/<path>: all 404, so not saved.",
+    "Page JSON-LD lists a Parquet warehouse dataset at https://huggingface.co/datasets/textql/Argo-Bench (not JSON/CSV; not downloaded)."
+  ]
+}

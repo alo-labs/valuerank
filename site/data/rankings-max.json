@@ -4,10 +4,10 @@
     "label": "Frontier Leaders ranking",
     "href": "/rankings/frontier-leaders/"
   },
-  "version": "v3.10.0",
-  "publishDate": "December 4, 2026",
+  "version": "v3.11.0",
+  "publishDate": "December 8, 2026",
   "observedAt": "2026-12-03T06:46:36Z",
-  "methodologyVersion": "3.10.0",
+  "methodologyVersion": "3.11.0",
   "basketVersion": "SDLC basket v1",
   "bases": {
     "api": {
@@ -157,8 +157,8 @@
       "label": "FrontierCode 2.0",
       "fullLabel": "FrontierCode 2.0",
       "category": "code",
-      "weightPct": 13.7755,
-      "priority": 18.367346938775512,
+      "weightPct": 11.4796,
+      "priority": 15.306122448979592,
       "higherBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
     },
@@ -167,8 +167,8 @@
       "label": "Terminal-Bench 4.1 (AA run)",
       "fullLabel": "Terminal-Bench 4.1 (AA run)",
       "category": "code",
-      "weightPct": 10.102,
-      "priority": 13.46938775510204,
+      "weightPct": 8.4184,
+      "priority": 11.224489795918368,
       "higherBetter": true,
       "sourceUrl": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
     },
@@ -177,8 +177,8 @@
       "label": "Bug Hunt Bench",
       "fullLabel": "Bug Hunt Bench",
       "category": "code",
-      "weightPct": 7.3469,
-      "priority": 9.795918367346939,
+      "weightPct": 6.1224,
+      "priority": 8.16326530612245,
       "higherBetter": true,
       "sourceUrl": "https://bughunt.productcompass.pm/"
     },
@@ -187,10 +187,20 @@
       "label": "LiveBench 2.0 Overall",
       "fullLabel": "LiveBench 2.0 Overall",
       "category": "code",
-      "weightPct": 13.7755,
-      "priority": 18.367346938775512,
+      "weightPct": 11.4796,
+      "priority": 15.306122448979592,
       "higherBetter": true,
       "sourceUrl": "https://livebench.ai/new"
+    },
+    {
+      "key": "vulcanBench",
+      "label": "VulcanBench Frontier v4 (archived)",
+      "fullLabel": "VulcanBench Frontier v4 (archived)",
+      "category": "code",
+      "weightPct": 7.5,
+      "priority": 10.0,
+      "higherBetter": true,
+      "sourceUrl": "https://vulcanbench.com/leaderboard.html"
     },
     {
       "key": "gdpPdf",
@@ -289,17 +299,18 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 68.05999822440046,
-        "plan": 65.1624250673566
+        "api": 69.8673170020965,
+        "plan": 66.96974384505263
       },
-      "quality": 63.78047572306491,
-      "qualityRank": 6,
+      "quality": 66.1902340933263,
+      "qualityRank": 5,
       "dims": {
         "costComposite": null,
         "frontierCode": 44.3797727272727,
         "terminalBench": 60.1010101010101,
         "bugHunt": 79.52586206896552,
         "livebench2Overall": 80.31,
+        "vulcanBench": 88.7438,
         "gdpPdf": 30.0,
         "automationBench": 71.27833267998683,
         "omniscience": 70.18333333333334,
@@ -316,6 +327,7 @@
         "terminalBench": 60.1010101010101,
         "bugHunt": 110.7,
         "livebench2Overall": 80.31,
+        "vulcanBench": 88.7438,
         "gdpPdf": 0.3,
         "automationBench": 0.7127833267998683,
         "omniscience": 40.36666666666667,
@@ -421,17 +433,18 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 65.17174561322112,
-        "plan": 60.52384875031944
+        "api": 67.08499653484056,
+        "plan": 62.43709967193887
       },
-      "quality": 61.733307073416725,
-      "qualityRank": 7,
+      "quality": 64.28430830224264,
+      "qualityRank": 6,
       "dims": {
         "costComposite": null,
         "frontierCode": 40.6262878787879,
         "terminalBench": 56.565656565656596,
         "bugHunt": 78.73563218390805,
         "livebench2Overall": 81.17,
+        "vulcanBench": 88.3478,
         "gdpPdf": 31.0,
         "automationBench": 64.86844882398171,
         "omniscience": 71.01666666666667,
@@ -448,6 +461,7 @@
         "terminalBench": 56.565656565656596,
         "bugHunt": 109.6,
         "livebench2Overall": 81.17,
+        "vulcanBench": 88.3478,
         "gdpPdf": 0.31,
         "automationBench": 0.6486844882398171,
         "omniscience": 42.03333333333333,
@@ -554,10 +568,10 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 58.91097593454848,
-        "plan": 58.3531928604577
+        "api": 60.405704807781156,
+        "plan": 59.84792173369038
       },
-      "quality": 67.5736815140208,
+      "quality": 69.5666533449977,
       "qualityRank": 2,
       "dims": {
         "costComposite": null,
@@ -565,6 +579,7 @@
         "terminalBench": 65.1515151515151,
         "bugHunt": 78.30459770114943,
         "livebench2Overall": 87.44,
+        "vulcanBench": 87.7024,
         "gdpPdf": 28.000000000000004,
         "automationBench": 79.33804374911678,
         "omniscience": 77.38333333333333,
@@ -581,6 +596,7 @@
         "terminalBench": 65.1515151515151,
         "bugHunt": 109.0,
         "livebench2Overall": 87.44,
+        "vulcanBench": 87.7024,
         "gdpPdf": 0.28,
         "automationBench": 0.7933804374911678,
         "omniscience": 54.766666666666666,
@@ -648,7 +664,7 @@
       "tier": "Expensive",
       "band": {
         "api": [
-          3,
+          4,
           4
         ],
         "plan": [
@@ -677,7 +693,7 @@
       "aaFrontierIntelligenceGap": 3,
       "aaFrontierFootnote": null,
       "rank": {
-        "api": 7,
+        "api": 6,
         "plan": 4
       },
       "rankWithinWorkload": {
@@ -686,17 +702,18 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 50.06808778720882,
-        "plan": 55.67304277882664
+        "api": 52.401203518128135,
+        "plan": 58.00615850974596
       },
-      "quality": 60.390305625747445,
-      "qualityRank": 8,
+      "quality": 63.50112660030654,
+      "qualityRank": 7,
       "dims": {
         "costComposite": null,
         "frontierCode": 46.8989141414141,
         "terminalBench": 59.09090909090911,
         "bugHunt": 36.42241379310345,
         "livebench2Overall": 83.44,
+        "vulcanBench": 90.2197,
         "gdpPdf": 26.200000000000003,
         "automationBench": 69.5386812863607,
         "omniscience": 74.06666666666666,
@@ -713,6 +730,7 @@
         "terminalBench": 59.09090909090911,
         "bugHunt": 50.7,
         "livebench2Overall": 83.44,
+        "vulcanBench": 90.2197,
         "gdpPdf": 0.262,
         "automationBench": 0.6953868128636069,
         "omniscience": 48.13333333333333,
@@ -780,12 +798,12 @@
       "tier": "Expensive",
       "band": {
         "api": [
-          6,
-          8
+          5,
+          7
         ],
         "plan": [
           4,
-          6
+          5
         ]
       },
       "bandExcludesTransfer": false
@@ -809,7 +827,7 @@
       "aaFrontierIntelligenceGap": 0,
       "aaFrontierFootnote": null,
       "rank": {
-        "api": 6,
+        "api": 5,
         "plan": 5
       },
       "rankWithinWorkload": {
@@ -818,17 +836,18 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 50.43978893031759,
-        "plan": 54.29646590066062
+        "api": 52.77668749273628,
+        "plan": 56.63336446307931
       },
-      "quality": 64.03643730826738,
-      "qualityRank": 5,
+      "quality": 67.15230205815897,
+      "qualityRank": 4,
       "dims": {
         "costComposite": null,
         "frontierCode": 47.5810858585859,
         "terminalBench": 61.616161616161605,
         "bugHunt": 47.19827586206897,
         "livebench2Overall": 84.88,
+        "vulcanBench": 93.246,
         "gdpPdf": 21.4,
         "automationBench": 74.16293165236524,
         "omniscience": 82.38333333333333,
@@ -845,6 +864,7 @@
         "terminalBench": 61.616161616161605,
         "bugHunt": 65.7,
         "livebench2Overall": 84.88,
+        "vulcanBench": 93.246,
         "gdpPdf": 0.214,
         "automationBench": 0.7416293165236524,
         "omniscience": 64.76666666666667,
@@ -908,12 +928,12 @@
       "tier": "Expensive",
       "band": {
         "api": [
-          6,
-          8
+          5,
+          7
         ],
         "plan": [
           4,
-          6
+          5
         ]
       },
       "bandExcludesTransfer": true
@@ -946,10 +966,10 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 62.03113473885268,
-        "plan": 52.42304905898306
+        "api": 63.579423601476094,
+        "plan": 53.97133792160648
       },
-      "quality": 68.4453747745095,
+      "quality": 70.50975992467406,
       "qualityRank": 1,
       "dims": {
         "costComposite": null,
@@ -957,6 +977,7 @@
         "terminalBench": 64.6464646464647,
         "bugHunt": 88.14655172413794,
         "livebench2Overall": 84.87,
+        "vulcanBench": 89.4201,
         "gdpPdf": 29.799999999999997,
         "automationBench": 77.24838304241672,
         "omniscience": 75.0,
@@ -973,6 +994,7 @@
         "terminalBench": 64.6464646464647,
         "bugHunt": 122.7,
         "livebench2Overall": 84.87,
+        "vulcanBench": 89.4201,
         "gdpPdf": 0.298,
         "automationBench": 0.7724838304241671,
         "omniscience": 50,
@@ -1039,11 +1061,11 @@
       "band": {
         "api": [
           3,
-          4
+          3
         ],
         "plan": [
-          4,
-          6
+          6,
+          7
         ]
       },
       "bandExcludesTransfer": true
@@ -1067,7 +1089,7 @@
       "aaFrontierIntelligenceGap": 0,
       "aaFrontierFootnote": null,
       "rank": {
-        "api": 8,
+        "api": 7,
         "plan": 7
       },
       "rankWithinWorkload": {
@@ -1076,10 +1098,10 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 49.76207094849266,
-        "plan": 49.76207094849266
+        "api": 51.98297865140142,
+        "plan": 51.98297865140142
       },
-      "quality": 66.34942793132355,
+      "quality": 69.31063820186856,
       "qualityRank": 3,
       "dims": {
         "costComposite": null,
@@ -1087,6 +1109,7 @@
         "terminalBench": 61.616161616161605,
         "bugHunt": 59.41091954022989,
         "livebench2Overall": 84.2,
+        "vulcanBench": 93.846,
         "gdpPdf": 24.2,
         "automationBench": 76.42233832611831,
         "omniscience": 83.38333333333333,
@@ -1103,6 +1126,7 @@
         "terminalBench": 61.616161616161605,
         "bugHunt": 82.7,
         "livebench2Overall": 84.2,
+        "vulcanBench": 93.846,
         "gdpPdf": 0.242,
         "automationBench": 0.7642233832611831,
         "omniscience": 66.76666666666667,
@@ -1168,125 +1192,15 @@
       "tier": "Expensive",
       "band": {
         "api": [
-          6,
-          8
+          5,
+          7
         ],
         "plan": [
-          7,
+          6,
           7
         ]
       },
       "bandExcludesTransfer": true
-    },
-    {
-      "slug": "gemini-4-carbon",
-      "name": "Gemini 4 Carbon",
-      "shortName": "Gem 4 Carbon",
-      "developer": "Google DeepMind",
-      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-carbon",
-      "aaVariant": "high",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 60.1267489305361,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "near",
-      "aaFrontierConfiguration": "Gemini 4 Carbon (high)",
-      "aaFrontierIntelligenceGap": 2,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 5,
-        "plan": null
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 54.46058528646214,
-        "plan": null
-      },
-      "quality": 64.16462230985607,
-      "qualityRank": 4,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 40.560606060606105,
-        "terminalBench": 66.1616161616162,
-        "bugHunt": 59.12356321839081,
-        "livebench2Overall": 83.33,
-        "gdpPdf": 28.4,
-        "automationBench": 77.81660572624064,
-        "omniscience": 76.75,
-        "hle": 69.1,
-        "tbScience": 64.7619047619048,
-        "critpt": 69.0
-      },
-      "costDims": {
-        "api": 25.34847421628035,
-        "plan": null
-      },
-      "raw": {
-        "frontierCode": 0.405606060606061,
-        "terminalBench": 66.1616161616162,
-        "bugHunt": 82.3,
-        "livebench2Overall": 83.33,
-        "gdpPdf": 0.284,
-        "automationBench": 0.7781660572624064,
-        "omniscience": 53.5,
-        "hle": 0.691,
-        "tbScience": 0.647619047619048,
-        "critpt": 0.69
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 8856.381725810556,
-        "planUsd": null,
-        "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
-        "route": null,
-        "subset": false,
-        "partialComponents": [],
-        "workload": "2774ca1a24867d8c",
-        "planFlags": []
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": {
-          "definite": "disproved",
-          "possible": "disproved"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 0.0
-        },
-        "plan": null
-      },
-      "flags": [],
-      "tier": null,
-      "band": {
-        "api": [
-          5,
-          5
-        ],
-        "plan": null
-      },
-      "bandExcludesTransfer": false
     },
     {
       "slug": "claude-fable-5-2-high",
@@ -1324,6 +1238,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -1340,6 +1255,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -1355,6 +1271,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -1432,6 +1349,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -1448,6 +1366,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -1463,6 +1382,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -1540,6 +1460,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -1556,6 +1477,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -1571,6 +1493,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -1648,6 +1571,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -1664,6 +1588,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -1679,6 +1604,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -1756,6 +1682,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -1772,6 +1699,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -1787,6 +1715,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -1864,6 +1793,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -1880,6 +1810,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -1895,6 +1826,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -1972,6 +1904,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -1988,6 +1921,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -2003,6 +1937,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -2080,6 +2015,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -2096,6 +2032,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -2111,6 +2048,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -2188,6 +2126,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -2204,6 +2143,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -2219,6 +2159,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -2296,6 +2237,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -2312,6 +2254,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -2327,6 +2270,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -2404,6 +2348,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -2420,6 +2365,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -2435,6 +2381,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -2512,6 +2459,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -2528,6 +2476,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -2543,6 +2492,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -2620,6 +2570,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -2636,6 +2587,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -2651,6 +2603,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -2728,6 +2681,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -2744,6 +2698,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -2759,6 +2714,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -2836,6 +2792,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -2852,6 +2809,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -2867,6 +2825,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -2944,6 +2903,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -2960,6 +2920,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -2975,6 +2936,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -3052,6 +3014,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -3068,6 +3031,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -3083,6 +3047,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -3160,6 +3125,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -3176,6 +3142,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -3191,6 +3158,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -3268,6 +3236,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -3284,6 +3253,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -3299,6 +3269,118 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
+          "GDP.pdf (AA)",
+          "AutomationBench-AA",
+          "AA-Omniscience v1.1",
+          "HLE-Diamond",
+          "Terminal-Bench-Science 0.1",
+          "CritPt v2 (hard subset)"
+        ],
+        "provisional": null,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": null,
+        "planUsd": null,
+        "notRanked": null,
+        "route": null,
+        "subset": null,
+        "partialComponents": [],
+        "workload": null,
+        "planFlags": []
+      },
+      "grade": "missing",
+      "pareto": {
+        "api": false,
+        "plan": false
+      },
+      "frontierStatus": {
+        "api": null,
+        "plan": null
+      },
+      "scenario": {
+        "api": null,
+        "plan": null
+      },
+      "flags": [],
+      "tier": null,
+      "band": {
+        "api": null,
+        "plan": null
+      },
+      "bandExcludesTransfer": false
+    },
+    {
+      "slug": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "shortName": "Gem 4 Carbon",
+      "developer": "Google DeepMind",
+      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-carbon",
+      "aaVariant": "high",
+      "rankingEligible": false,
+      "exclusionReasons": [
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no VulcanBench Frontier v4 (archived); Frontier Leaders ranking: no VulcanBench Frontier v4 (archived); AI Coding Daily ranking: no AI Coding Daily (excl. bug finding), VulcanBench Frontier v4 (archived)"
+      ],
+      "intelligenceIndex": {
+        "value": 60.1267489305361,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "near",
+      "aaFrontierConfiguration": "Gemini 4 Carbon (high)",
+      "aaFrontierIntelligenceGap": 2,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": null,
+        "plan": null
+      },
+      "overall": {
+        "api": null,
+        "plan": null
+      },
+      "quality": null,
+      "qualityRank": null,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": null,
+        "terminalBench": null,
+        "bugHunt": null,
+        "livebench2Overall": null,
+        "vulcanBench": null,
+        "gdpPdf": null,
+        "automationBench": null,
+        "omniscience": null,
+        "hle": null,
+        "tbScience": null,
+        "critpt": null
+      },
+      "costDims": {
+        "api": null,
+        "plan": null
+      },
+      "raw": {
+        "frontierCode": null,
+        "terminalBench": null,
+        "bugHunt": null,
+        "livebench2Overall": null,
+        "vulcanBench": null,
+        "gdpPdf": null,
+        "automationBench": null,
+        "omniscience": null,
+        "hle": null,
+        "tbScience": null,
+        "critpt": null
+      },
+      "coverage": {
+        "pct": 0.0,
+        "costAvailable": false,
+        "missing": [
+          "FrontierCode 2.0",
+          "Terminal-Bench 4.1 (AA run)",
+          "Bug Hunt Bench",
+          "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -3376,6 +3458,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -3392,6 +3475,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -3407,6 +3491,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -3484,6 +3569,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -3500,6 +3586,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -3515,6 +3602,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -3565,7 +3653,7 @@
       "aaVariant": "max",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no Bug Hunt Bench; Frontier Leaders ranking: no Bug Hunt Bench, LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no Bug Hunt Bench, VulcanBench Frontier v4 (archived); Frontier Leaders ranking: no Bug Hunt Bench, LiveBench 2.0 Overall, VulcanBench Frontier v4 (archived); AI Coding Daily ranking: no Bug Hunt Bench, VulcanBench Frontier v4 (archived), Argo-Bench v1.4.3 (TextQL)"
       ],
       "intelligenceIndex": {
         "value": 36.0920058571983,
@@ -3592,6 +3680,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -3608,6 +3697,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -3623,6 +3713,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -3673,7 +3764,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no Bug Hunt Bench; Frontier Leaders ranking: no Bug Hunt Bench, LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench, AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no Bug Hunt Bench, VulcanBench Frontier v4 (archived); Frontier Leaders ranking: no Bug Hunt Bench, LiveBench 2.0 Overall, VulcanBench Frontier v4 (archived); AI Coding Daily ranking: no Bug Hunt Bench, AI Coding Daily (excl. bug finding), VulcanBench Frontier v4 (archived), Argo-Bench v1.4.3 (TextQL)"
       ],
       "intelligenceIndex": {
         "value": 34.1654659114838,
@@ -3700,6 +3791,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -3716,6 +3808,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -3731,6 +3824,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -3802,17 +3896,18 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 68.05999822440046,
-        "plan": 65.1624250673566
+        "api": 69.8673170020965,
+        "plan": 66.96974384505263
       },
-      "quality": 63.78047572306491,
-      "qualityRank": 6,
+      "quality": 66.1902340933263,
+      "qualityRank": 5,
       "dims": {
         "costComposite": null,
         "frontierCode": 44.3797727272727,
         "terminalBench": 60.1010101010101,
         "bugHunt": 79.52586206896552,
         "livebench2Overall": 80.31,
+        "vulcanBench": 88.7438,
         "gdpPdf": 30.0,
         "automationBench": 71.27833267998683,
         "omniscience": 70.18333333333334,
@@ -3829,6 +3924,7 @@
         "terminalBench": 60.1010101010101,
         "bugHunt": 110.7,
         "livebench2Overall": 80.31,
+        "vulcanBench": 88.7438,
         "gdpPdf": 0.3,
         "automationBench": 0.7127833267998683,
         "omniscience": 40.36666666666667,
@@ -3930,17 +4026,18 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 65.17174561322112,
-        "plan": 60.52384875031944
+        "api": 67.08499653484056,
+        "plan": 62.43709967193887
       },
-      "quality": 61.733307073416725,
-      "qualityRank": 7,
+      "quality": 64.28430830224264,
+      "qualityRank": 6,
       "dims": {
         "costComposite": null,
         "frontierCode": 40.6262878787879,
         "terminalBench": 56.565656565656596,
         "bugHunt": 78.73563218390805,
         "livebench2Overall": 81.17,
+        "vulcanBench": 88.3478,
         "gdpPdf": 31.0,
         "automationBench": 64.86844882398171,
         "omniscience": 71.01666666666667,
@@ -3957,6 +4054,7 @@
         "terminalBench": 56.565656565656596,
         "bugHunt": 109.6,
         "livebench2Overall": 81.17,
+        "vulcanBench": 88.3478,
         "gdpPdf": 0.31,
         "automationBench": 0.6486844882398171,
         "omniscience": 42.03333333333333,
@@ -4070,10 +4168,10 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 58.91097593454848,
-        "plan": 58.3531928604577
+        "api": 60.405704807781156,
+        "plan": 59.84792173369038
       },
-      "quality": 67.5736815140208,
+      "quality": 69.5666533449977,
       "qualityRank": 2,
       "dims": {
         "costComposite": null,
@@ -4081,6 +4179,7 @@
         "terminalBench": 65.1515151515151,
         "bugHunt": 78.30459770114943,
         "livebench2Overall": 87.44,
+        "vulcanBench": 87.7024,
         "gdpPdf": 28.000000000000004,
         "automationBench": 79.33804374911678,
         "omniscience": 77.38333333333333,
@@ -4097,6 +4196,7 @@
         "terminalBench": 65.1515151515151,
         "bugHunt": 109.0,
         "livebench2Overall": 87.44,
+        "vulcanBench": 87.7024,
         "gdpPdf": 0.28,
         "automationBench": 0.7933804374911678,
         "omniscience": 54.766666666666666,
@@ -4153,7 +4253,7 @@
       "tier": "Expensive",
       "band": {
         "api": [
-          3,
+          4,
           4
         ],
         "plan": [
@@ -4189,7 +4289,7 @@
       "aaFrontierIntelligenceGap": 3,
       "aaFrontierFootnote": null,
       "rank": {
-        "api": 7,
+        "api": 6,
         "plan": 4
       },
       "rankWithinWorkload": {
@@ -4198,17 +4298,18 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 50.06808778720882,
-        "plan": 55.67304277882664
+        "api": 52.401203518128135,
+        "plan": 58.00615850974596
       },
-      "quality": 60.390305625747445,
-      "qualityRank": 8,
+      "quality": 63.50112660030654,
+      "qualityRank": 7,
       "dims": {
         "costComposite": null,
         "frontierCode": 46.8989141414141,
         "terminalBench": 59.09090909090911,
         "bugHunt": 36.42241379310345,
         "livebench2Overall": 83.44,
+        "vulcanBench": 90.2197,
         "gdpPdf": 26.200000000000003,
         "automationBench": 69.5386812863607,
         "omniscience": 74.06666666666666,
@@ -4225,6 +4326,7 @@
         "terminalBench": 59.09090909090911,
         "bugHunt": 50.7,
         "livebench2Overall": 83.44,
+        "vulcanBench": 90.2197,
         "gdpPdf": 0.262,
         "automationBench": 0.6953868128636069,
         "omniscience": 48.13333333333333,
@@ -4292,12 +4394,12 @@
       "tier": "Expensive",
       "band": {
         "api": [
-          6,
-          8
+          5,
+          7
         ],
         "plan": [
           4,
-          6
+          5
         ]
       },
       "bandExcludesTransfer": false,
@@ -4328,7 +4430,7 @@
       "aaFrontierIntelligenceGap": 0,
       "aaFrontierFootnote": null,
       "rank": {
-        "api": 6,
+        "api": 5,
         "plan": 5
       },
       "rankWithinWorkload": {
@@ -4337,17 +4439,18 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 50.43978893031759,
-        "plan": 54.29646590066062
+        "api": 52.77668749273628,
+        "plan": 56.63336446307931
       },
-      "quality": 64.03643730826738,
-      "qualityRank": 5,
+      "quality": 67.15230205815897,
+      "qualityRank": 4,
       "dims": {
         "costComposite": null,
         "frontierCode": 47.5810858585859,
         "terminalBench": 61.616161616161605,
         "bugHunt": 47.19827586206897,
         "livebench2Overall": 84.88,
+        "vulcanBench": 93.246,
         "gdpPdf": 21.4,
         "automationBench": 74.16293165236524,
         "omniscience": 82.38333333333333,
@@ -4364,6 +4467,7 @@
         "terminalBench": 61.616161616161605,
         "bugHunt": 65.7,
         "livebench2Overall": 84.88,
+        "vulcanBench": 93.246,
         "gdpPdf": 0.214,
         "automationBench": 0.7416293165236524,
         "omniscience": 64.76666666666667,
@@ -4427,12 +4531,12 @@
       "tier": "Expensive",
       "band": {
         "api": [
-          6,
-          8
+          5,
+          7
         ],
         "plan": [
           4,
-          6
+          5
         ]
       },
       "bandExcludesTransfer": true,
@@ -4472,10 +4576,10 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 62.03113473885268,
-        "plan": 52.42304905898306
+        "api": 63.579423601476094,
+        "plan": 53.97133792160648
       },
-      "quality": 68.4453747745095,
+      "quality": 70.50975992467406,
       "qualityRank": 1,
       "dims": {
         "costComposite": null,
@@ -4483,6 +4587,7 @@
         "terminalBench": 64.6464646464647,
         "bugHunt": 88.14655172413794,
         "livebench2Overall": 84.87,
+        "vulcanBench": 89.4201,
         "gdpPdf": 29.799999999999997,
         "automationBench": 77.24838304241672,
         "omniscience": 75.0,
@@ -4499,6 +4604,7 @@
         "terminalBench": 64.6464646464647,
         "bugHunt": 122.7,
         "livebench2Overall": 84.87,
+        "vulcanBench": 89.4201,
         "gdpPdf": 0.298,
         "automationBench": 0.7724838304241671,
         "omniscience": 50,
@@ -4565,11 +4671,11 @@
       "band": {
         "api": [
           3,
-          4
+          3
         ],
         "plan": [
-          4,
-          6
+          6,
+          7
         ]
       },
       "bandExcludesTransfer": true,
@@ -4600,7 +4706,7 @@
       "aaFrontierIntelligenceGap": 0,
       "aaFrontierFootnote": null,
       "rank": {
-        "api": 8,
+        "api": 7,
         "plan": 7
       },
       "rankWithinWorkload": {
@@ -4609,10 +4715,10 @@
       },
       "rankNote": null,
       "overall": {
-        "api": 49.76207094849266,
-        "plan": 49.76207094849266
+        "api": 51.98297865140142,
+        "plan": 51.98297865140142
       },
-      "quality": 66.34942793132355,
+      "quality": 69.31063820186856,
       "qualityRank": 3,
       "dims": {
         "costComposite": null,
@@ -4620,6 +4726,7 @@
         "terminalBench": 61.616161616161605,
         "bugHunt": 59.41091954022989,
         "livebench2Overall": 84.2,
+        "vulcanBench": 93.846,
         "gdpPdf": 24.2,
         "automationBench": 76.42233832611831,
         "omniscience": 83.38333333333333,
@@ -4636,6 +4743,7 @@
         "terminalBench": 61.616161616161605,
         "bugHunt": 82.7,
         "livebench2Overall": 84.2,
+        "vulcanBench": 93.846,
         "gdpPdf": 0.242,
         "automationBench": 0.7642233832611831,
         "omniscience": 66.76666666666667,
@@ -4701,11 +4809,11 @@
       "tier": "Expensive",
       "band": {
         "api": [
-          6,
-          8
+          5,
+          7
         ],
         "plan": [
-          7,
+          6,
           7
         ]
       },
@@ -4717,116 +4825,6 @@
         "multiple": 57.25,
         "representative": true
       }
-    },
-    {
-      "slug": "gemini-4-carbon",
-      "name": "Gemini 4 Carbon",
-      "shortName": "Gem 4 Carbon",
-      "developer": "Google DeepMind",
-      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-carbon",
-      "aaVariant": "high",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 60.1267489305361,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "near",
-      "aaFrontierConfiguration": "Gemini 4 Carbon (high)",
-      "aaFrontierIntelligenceGap": 2,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 5,
-        "plan": null
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 54.46058528646214,
-        "plan": null
-      },
-      "quality": 64.16462230985607,
-      "qualityRank": 4,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 40.560606060606105,
-        "terminalBench": 66.1616161616162,
-        "bugHunt": 59.12356321839081,
-        "livebench2Overall": 83.33,
-        "gdpPdf": 28.4,
-        "automationBench": 77.81660572624064,
-        "omniscience": 76.75,
-        "hle": 69.1,
-        "tbScience": 64.7619047619048,
-        "critpt": 69.0
-      },
-      "costDims": {
-        "api": 25.34847421628035,
-        "plan": null
-      },
-      "raw": {
-        "frontierCode": 0.405606060606061,
-        "terminalBench": 66.1616161616162,
-        "bugHunt": 82.3,
-        "livebench2Overall": 83.33,
-        "gdpPdf": 0.284,
-        "automationBench": 0.7781660572624064,
-        "omniscience": 53.5,
-        "hle": 0.691,
-        "tbScience": 0.647619047619048,
-        "critpt": 0.69
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 8856.381725810556,
-        "planUsd": null,
-        "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
-        "route": null,
-        "subset": false,
-        "partialComponents": [],
-        "workload": "2774ca1a24867d8c",
-        "planFlags": []
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": {
-          "definite": "disproved",
-          "possible": "disproved"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 0.0
-        },
-        "plan": null
-      },
-      "flags": [],
-      "tier": null,
-      "band": {
-        "api": [
-          5,
-          5
-        ],
-        "plan": null
-      },
-      "bandExcludesTransfer": false
     },
     {
       "slug": "claude-fable-5-2-high",
@@ -4864,6 +4862,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -4880,6 +4879,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -4895,6 +4895,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -4972,6 +4973,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -4988,6 +4990,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -5003,6 +5006,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -5080,6 +5084,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -5096,6 +5101,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -5111,6 +5117,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -5188,6 +5195,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -5204,6 +5212,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -5219,6 +5228,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -5296,6 +5306,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -5312,6 +5323,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -5327,6 +5339,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -5404,6 +5417,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -5420,6 +5434,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -5435,6 +5450,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -5512,6 +5528,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -5528,6 +5545,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -5543,6 +5561,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -5620,6 +5639,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -5636,6 +5656,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -5651,6 +5672,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -5728,6 +5750,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -5744,6 +5767,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -5759,6 +5783,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -5836,6 +5861,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -5852,6 +5878,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -5867,6 +5894,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -5944,6 +5972,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -5960,6 +5989,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -5975,6 +6005,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -6052,6 +6083,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -6068,6 +6100,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -6083,6 +6116,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -6160,6 +6194,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -6176,6 +6211,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -6191,6 +6227,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -6268,6 +6305,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -6284,6 +6322,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -6299,6 +6338,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -6376,6 +6416,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -6392,6 +6433,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -6407,6 +6449,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -6484,6 +6527,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -6500,6 +6544,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -6515,6 +6560,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -6592,6 +6638,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -6608,6 +6655,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -6623,6 +6671,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -6700,6 +6749,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -6716,6 +6766,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -6731,6 +6782,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -6808,6 +6860,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -6824,6 +6877,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -6839,6 +6893,118 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
+          "GDP.pdf (AA)",
+          "AutomationBench-AA",
+          "AA-Omniscience v1.1",
+          "HLE-Diamond",
+          "Terminal-Bench-Science 0.1",
+          "CritPt v2 (hard subset)"
+        ],
+        "provisional": null,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": null,
+        "planUsd": null,
+        "notRanked": null,
+        "route": null,
+        "subset": null,
+        "partialComponents": [],
+        "workload": null,
+        "planFlags": []
+      },
+      "grade": "missing",
+      "pareto": {
+        "api": false,
+        "plan": false
+      },
+      "frontierStatus": {
+        "api": null,
+        "plan": null
+      },
+      "scenario": {
+        "api": null,
+        "plan": null
+      },
+      "flags": [],
+      "tier": null,
+      "band": {
+        "api": null,
+        "plan": null
+      },
+      "bandExcludesTransfer": false
+    },
+    {
+      "slug": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "shortName": "Gem 4 Carbon",
+      "developer": "Google DeepMind",
+      "aaUrl": "https://artificialanalysis.ai/models/gemini-4-carbon",
+      "aaVariant": "high",
+      "rankingEligible": false,
+      "exclusionReasons": [
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no VulcanBench Frontier v4 (archived); Frontier Leaders ranking: no VulcanBench Frontier v4 (archived); AI Coding Daily ranking: no AI Coding Daily (excl. bug finding), VulcanBench Frontier v4 (archived)"
+      ],
+      "intelligenceIndex": {
+        "value": 60.1267489305361,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "near",
+      "aaFrontierConfiguration": "Gemini 4 Carbon (high)",
+      "aaFrontierIntelligenceGap": 2,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": null,
+        "plan": null
+      },
+      "overall": {
+        "api": null,
+        "plan": null
+      },
+      "quality": null,
+      "qualityRank": null,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": null,
+        "terminalBench": null,
+        "bugHunt": null,
+        "livebench2Overall": null,
+        "vulcanBench": null,
+        "gdpPdf": null,
+        "automationBench": null,
+        "omniscience": null,
+        "hle": null,
+        "tbScience": null,
+        "critpt": null
+      },
+      "costDims": {
+        "api": null,
+        "plan": null
+      },
+      "raw": {
+        "frontierCode": null,
+        "terminalBench": null,
+        "bugHunt": null,
+        "livebench2Overall": null,
+        "vulcanBench": null,
+        "gdpPdf": null,
+        "automationBench": null,
+        "omniscience": null,
+        "hle": null,
+        "tbScience": null,
+        "critpt": null
+      },
+      "coverage": {
+        "pct": 0.0,
+        "costAvailable": false,
+        "missing": [
+          "FrontierCode 2.0",
+          "Terminal-Bench 4.1 (AA run)",
+          "Bug Hunt Bench",
+          "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -6916,6 +7082,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -6932,6 +7099,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -6947,6 +7115,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -7024,6 +7193,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -7040,6 +7210,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -7055,6 +7226,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -7105,7 +7277,7 @@
       "aaVariant": "max",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no Bug Hunt Bench; Frontier Leaders ranking: no Bug Hunt Bench, LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no Bug Hunt Bench, VulcanBench Frontier v4 (archived); Frontier Leaders ranking: no Bug Hunt Bench, LiveBench 2.0 Overall, VulcanBench Frontier v4 (archived); AI Coding Daily ranking: no Bug Hunt Bench, VulcanBench Frontier v4 (archived), Argo-Bench v1.4.3 (TextQL)"
       ],
       "intelligenceIndex": {
         "value": 36.0920058571983,
@@ -7132,6 +7304,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -7148,6 +7321,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -7163,6 +7337,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -7213,7 +7388,7 @@
       "aaVariant": "xhigh",
       "rankingEligible": false,
       "exclusionReasons": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no Bug Hunt Bench; Frontier Leaders ranking: no Bug Hunt Bench, LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench, AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no Bug Hunt Bench, VulcanBench Frontier v4 (archived); Frontier Leaders ranking: no Bug Hunt Bench, LiveBench 2.0 Overall, VulcanBench Frontier v4 (archived); AI Coding Daily ranking: no Bug Hunt Bench, AI Coding Daily (excl. bug finding), VulcanBench Frontier v4 (archived), Argo-Bench v1.4.3 (TextQL)"
       ],
       "intelligenceIndex": {
         "value": 34.1654659114838,
@@ -7240,6 +7415,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -7256,6 +7432,7 @@
         "terminalBench": null,
         "bugHunt": null,
         "livebench2Overall": null,
+        "vulcanBench": null,
         "gdpPdf": null,
         "automationBench": null,
         "omniscience": null,
@@ -7271,6 +7448,7 @@
           "Terminal-Bench 4.1 (AA run)",
           "Bug Hunt Bench",
           "LiveBench 2.0 Overall",
+          "VulcanBench Frontier v4 (archived)",
           "GDP.pdf (AA)",
           "AutomationBench-AA",
           "AA-Omniscience v1.1",
@@ -7318,22 +7496,22 @@
       "value": {
         "slug": "gpt-6-2-sol",
         "label": "Best overall value",
-        "reason": "GPT-6.2 Sol (max) has the highest overall score in the API ranking at 68.1, costing $1,179.81 per basket run.",
-        "score": 68.05999822440046,
+        "reason": "GPT-6.2 Sol (max) has the highest overall score in the API ranking at 69.9, costing $1,179.81 per basket run.",
+        "score": 69.8673170020965,
         "unit": "overall"
       },
       "other": {
         "slug": "gpt-6-2-astra",
         "label": "Best quality, any cost",
-        "reason": "GPT-6.2 Astra (max) has the best quality score (68.4) before cost; it ranks #3 in the API ranking.",
-        "score": 68.4453747745095,
+        "reason": "GPT-6.2 Astra (max) has the best quality score (70.5) before cost; it ranks #3 in the API ranking.",
+        "score": 70.50975992467406,
         "unit": "quality"
       },
       "budget": {
         "slug": "gpt-6-1-sol",
         "label": "Best on a budget",
-        "reason": "GPT-6.1 Sol (max) scores best overall (65.2) among the cheapest third, at $1,435.80 per basket run.",
-        "score": 65.17174561322112,
+        "reason": "GPT-6.1 Sol (max) scores best overall (67.1) among the cheapest third, at $1,435.80 per basket run.",
+        "score": 67.08499653484056,
         "unit": "overall"
       }
     },
@@ -7341,22 +7519,22 @@
       "value": {
         "slug": "gpt-6-2-sol",
         "label": "Best overall value",
-        "reason": "GPT-6.2 Sol (max) has the highest overall score in the Plan ranking at 65.2, costing $100.71 per basket run.",
-        "score": 65.1624250673566,
+        "reason": "GPT-6.2 Sol (max) has the highest overall score in the Plan ranking at 67.0, costing $100.71 per basket run.",
+        "score": 66.96974384505263,
         "unit": "overall"
       },
       "other": {
         "slug": "gpt-6-2-astra",
         "label": "Best quality, any cost",
-        "reason": "GPT-6.2 Astra (max) has the best quality score (68.4) before cost; it ranks #6 in the Plan ranking.",
-        "score": 68.4453747745095,
+        "reason": "GPT-6.2 Astra (max) has the best quality score (70.5) before cost; it ranks #6 in the Plan ranking.",
+        "score": 70.50975992467406,
         "unit": "quality"
       },
       "budget": {
         "slug": "gpt-6-1-sol",
         "label": "Best on a budget",
-        "reason": "GPT-6.1 Sol (max) scores best overall (60.5) among the cheapest third, at $133.29 per basket run.",
-        "score": 60.52384875031944,
+        "reason": "GPT-6.1 Sol (max) scores best overall (62.4) among the cheapest third, at $133.29 per basket run.",
+        "score": 62.43709967193887,
         "unit": "overall"
       }
     }

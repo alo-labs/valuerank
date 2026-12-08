@@ -7,25 +7,38 @@
   "selectedPage": "https://artificialanalysis.ai/models/gemini-4-carbon",
   "summary": {
     "rank": {
-      "api": 13,
+      "api": null,
       "plan": null
     },
     "overall": {
-      "api": 46.970554911400725,
+      "api": null,
       "plan": null
     },
-    "quality": 58.94695348579563,
-    "qualityRank": 9,
+    "quality": null,
+    "qualityRank": null,
     "coverage": {
-      "pct": 100.0,
-      "costAvailable": true,
-      "missing": [],
-      "provisional": false,
+      "pct": 0.0,
+      "costAvailable": false,
+      "missing": [
+        "FrontierCode 2.0",
+        "Terminal-Bench 4.1 (AA run)",
+        "Bug Hunt Bench",
+        "VulcanBench Frontier v4 (archived)",
+        "GDP.pdf (AA)",
+        "AutomationBench-AA",
+        "AA-Omniscience v1.1",
+        "HLE-Diamond",
+        "Terminal-Bench-Science 0.1",
+        "CritPt v2 (hard subset)"
+      ],
+      "provisional": null,
       "provisionalReasons": []
     },
-    "grade": "measured",
-    "rankingEligible": true,
-    "exclusionReasons": [],
+    "grade": "missing",
+    "rankingEligible": false,
+    "exclusionReasons": [
+      "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no VulcanBench Frontier v4 (archived); Frontier Leaders ranking: no VulcanBench Frontier v4 (archived); AI Coding Daily ranking: no AI Coding Daily (excl. bug finding), VulcanBench Frontier v4 (archived)"
+    ],
     "flags": []
   },
   "dimensions": [
@@ -33,322 +46,179 @@
       "key": "frontierCode",
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
-      "weightPct": 18.75,
-      "value": 0.405606060606061,
+      "weightPct": 15.625,
+      "value": null,
       "decimals": 3,
       "unit": "AA score (0-1)",
-      "normalized": 40.560606060606105,
-      "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
-        "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
-      },
-      "observedAt": "2026-12-03",
+      "normalized": null,
+      "source": null,
+      "observedAt": null,
       "evaluatedVariant": null,
       "note": null,
-      "grade": "measured"
+      "grade": "missing"
     },
     {
       "key": "terminalBench",
       "label": "Terminal-Bench 4.1 (AA run)",
       "category": "Software engineering",
-      "weightPct": 15.0,
-      "value": 66.1616161616162,
+      "weightPct": 12.5,
+      "value": null,
       "decimals": 1,
       "unit": "% resolved",
-      "normalized": 66.1616161616162,
-      "source": {
-        "name": "Artificial Analysis Terminal-Bench 4.1 run (mini-SWE-agent)",
-        "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
-      },
-      "observedAt": "2026-12-03",
-      "evaluatedVariant": "mini-SWE-agent",
+      "normalized": null,
+      "source": null,
+      "observedAt": null,
+      "evaluatedVariant": null,
       "note": null,
-      "grade": "measured"
-    },
-    {
-      "key": "bugHunt",
-      "label": "Bug Hunt Bench",
-      "category": "Software engineering",
-      "weightPct": 11.25,
-      "value": 82.3,
-      "decimals": 1,
-      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": 59.12356321839081,
-      "source": {
-        "name": "Bug Hunt Bench published runs",
-        "url": "https://bughunt.productcompass.pm/"
-      },
-      "observedAt": "2026-12-02",
-      "evaluatedVariant": "Gemini 4 Carbon (high effort, Antigravity CLI) - mean of 3 / Antigravity CLI",
-      "note": null,
-      "grade": "measured"
+      "grade": "missing"
     },
     {
       "key": "automationBench",
       "label": "AutomationBench-AA",
       "category": "Professional work",
       "weightPct": 10.0,
-      "value": 0.7781660572624064,
+      "value": null,
       "decimals": 3,
       "unit": "AA score (0-1)",
-      "normalized": 77.81660572624064,
-      "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
-        "url": "https://artificialanalysis.ai/evaluations/automationbench-aa"
-      },
-      "observedAt": "2026-12-03",
+      "normalized": null,
+      "source": null,
+      "observedAt": null,
       "evaluatedVariant": null,
       "note": null,
-      "grade": "measured"
+      "grade": "missing"
+    },
+    {
+      "key": "bugHunt",
+      "label": "Bug Hunt Bench",
+      "category": "Software engineering",
+      "weightPct": 9.375,
+      "value": null,
+      "decimals": 1,
+      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
+      "normalized": null,
+      "source": null,
+      "observedAt": null,
+      "evaluatedVariant": null,
+      "note": null,
+      "grade": "missing"
+    },
+    {
+      "key": "vulcanBench",
+      "label": "VulcanBench Frontier v4 (archived)",
+      "category": "Software engineering",
+      "weightPct": 7.5,
+      "value": null,
+      "decimals": 1,
+      "unit": "combined score (0-100)",
+      "normalized": null,
+      "source": null,
+      "observedAt": null,
+      "evaluatedVariant": null,
+      "note": null,
+      "grade": "missing"
     },
     {
       "key": "omniscience",
       "label": "AA-Omniscience v1.1",
       "category": "Reliability",
       "weightPct": 7.5,
-      "value": 53.5,
+      "value": null,
       "decimals": 1,
       "unit": "AA Omniscience Index (-100 to 100)",
-      "normalized": 76.75,
-      "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
-        "url": "https://artificialanalysis.ai/evaluations/omniscience"
-      },
-      "observedAt": "2026-12-03",
+      "normalized": null,
+      "source": null,
+      "observedAt": null,
       "evaluatedVariant": null,
       "note": null,
-      "grade": "measured"
+      "grade": "missing"
     },
     {
       "key": "gdpPdf",
       "label": "GDP.pdf (AA)",
       "category": "Professional work",
       "weightPct": 5.0,
-      "value": 0.284,
+      "value": null,
       "decimals": 3,
       "unit": "share of tasks fully passed (0-1)",
-      "normalized": 28.4,
-      "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
-        "url": "https://artificialanalysis.ai/evaluations/gdp-pdf"
-      },
-      "observedAt": "2026-12-03",
+      "normalized": null,
+      "source": null,
+      "observedAt": null,
       "evaluatedVariant": null,
       "note": null,
-      "grade": "measured"
+      "grade": "missing"
     },
     {
       "key": "hle",
       "label": "HLE-Diamond",
       "category": "Knowledge and science",
       "weightPct": 2.5,
-      "value": 0.691,
+      "value": null,
       "decimals": 3,
       "unit": "accuracy (0-1)",
-      "normalized": 69.1,
-      "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
-        "url": "https://artificialanalysis.ai/evaluations/hle-diamond"
-      },
-      "observedAt": "2026-12-03",
+      "normalized": null,
+      "source": null,
+      "observedAt": null,
       "evaluatedVariant": null,
       "note": null,
-      "grade": "measured"
+      "grade": "missing"
     },
     {
       "key": "tbScience",
       "label": "Terminal-Bench-Science 0.1",
       "category": "Knowledge and science",
       "weightPct": 2.5,
-      "value": 0.647619047619048,
+      "value": null,
       "decimals": 3,
       "unit": "% resolved (0-1)",
-      "normalized": 64.7619047619048,
-      "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
-        "url": "https://artificialanalysis.ai/evaluations/terminal-bench-science"
-      },
-      "observedAt": "2026-12-03",
+      "normalized": null,
+      "source": null,
+      "observedAt": null,
       "evaluatedVariant": null,
       "note": null,
-      "grade": "measured"
+      "grade": "missing"
     },
     {
       "key": "critpt",
       "label": "CritPt v2 (hard subset)",
       "category": "Knowledge and science",
       "weightPct": 2.5,
-      "value": 0.69,
+      "value": null,
       "decimals": 3,
       "unit": "score (0-1)",
-      "normalized": 69.0,
-      "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
-        "url": "https://artificialanalysis.ai/evaluations/critpt-v2"
-      },
-      "observedAt": "2026-12-03",
+      "normalized": null,
+      "source": null,
+      "observedAt": null,
       "evaluatedVariant": null,
       "note": null,
-      "grade": "measured"
+      "grade": "missing"
     }
   ],
   "cost": {
-    "apiUsd": 5716.86521089418,
+    "apiUsd": null,
     "planUsd": null,
-    "notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)",
+    "notRanked": null,
     "route": null,
-    "subset": false,
+    "subset": null,
     "partialComponents": [],
-    "workload": "9c122a3ecb672aae",
+    "workload": null,
     "planFlags": [],
     "costScore": {
-      "api": 11.041359188216015,
+      "api": null,
       "plan": null
     },
-    "components": [
-      {
-        "key": "coding-agent-index",
-        "label": "Coding Agent Index",
-        "costUsd": 3139.5165149163754,
-        "completeness": "confirmed-complete",
-        "source": "AA Coding Agent Index v2.1 cost to run (mean API cost per task) x 322 tasks",
-        "agent": "Antigravity CLI",
-        "admitted": false
-      },
-      {
-        "key": "aa-briefcase",
-        "label": "AA-Briefcase",
-        "costUsd": 742.6768255236547,
-        "completeness": "confirmed-complete",
-        "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
-        "agent": null,
-        "admitted": true
-      },
-      {
-        "key": "gdp-pdf",
-        "label": "GDP.pdf",
-        "costUsd": 84.704612,
-        "completeness": "confirmed-complete",
-        "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
-        "agent": null,
-        "admitted": true
-      },
-      {
-        "key": "automationbench-aa",
-        "label": "AutomationBench-AA",
-        "costUsd": 1241.4099658492232,
-        "completeness": "confirmed-complete",
-        "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
-        "agent": null,
-        "admitted": true
-      },
-      {
-        "key": "terminalbench-4-1",
-        "label": "Terminal-Bench 4.1 (AA Index run)",
-        "costUsd": 663.4969575956231,
-        "completeness": "confirmed-complete",
-        "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
-        "agent": null,
-        "admitted": true
-      },
-      {
-        "key": "frontiercode-2-0",
-        "label": "FrontierCode 2.0",
-        "costUsd": 1586.406229201658,
-        "completeness": "confirmed-complete",
-        "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
-        "agent": null,
-        "admitted": true
-      },
-      {
-        "key": "terminal-bench-science",
-        "label": "Terminal-Bench-Science",
-        "costUsd": 1398.1706207240204,
-        "completeness": "confirmed-complete",
-        "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
-        "agent": null,
-        "admitted": true
-      }
-    ],
+    "components": [],
     "aaCostCaveat": null,
-    "selectionReason": "no eligible route",
+    "selectionReason": null,
     "planAmount": null
   },
   "plans": [],
   "scenarios": {
     "status": "current",
-    "api": [
-      {
-        "stratum": "S0",
-        "kernel": "primary",
-        "targetProfile": "published-record reporting precision",
-        "unevaluable": null,
-        "top1": 0.0,
-        "top3": 0.0,
-        "frontier": 0.0
-      },
-      {
-        "stratum": "S1",
-        "kernel": "primary",
-        "targetProfile": "published-record reporting precision + conventional identification of missing leaves",
-        "unevaluable": null,
-        "top1": 0.0,
-        "top3": 0.0,
-        "frontier": 0.0
-      },
-      {
-        "stratum": "S2",
-        "kernel": "primary",
-        "targetProfile": "published-record reporting precision + conventional identification of missing leaves + weight-specification stress",
-        "unevaluable": null,
-        "top1": 0.0,
-        "top3": 0.0,
-        "frontier": 0.0
-      },
-      {
-        "stratum": "S1",
-        "kernel": "endpoint-heavy",
-        "targetProfile": "published-record reporting precision + conventional identification of missing leaves",
-        "unevaluable": null,
-        "top1": 0.0,
-        "top3": 0.0,
-        "frontier": 0.0
-      },
-      {
-        "stratum": "S1M",
-        "kernel": "primary",
-        "targetProfile": "published-record reporting precision + conventional identification of missing leaves + conventional range sensitivity inside published 95% confidence intervals (no tail model)",
-        "unevaluable": null,
-        "top1": 0.0,
-        "top3": 0.0,
-        "frontier": 0.0
-      },
-      {
-        "stratum": "S1T",
-        "kernel": "primary",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
-        "unevaluable": null,
-        "top1": 0.0,
-        "top3": 0.0,
-        "frontier": 0.0
-      },
-      {
-        "stratum": "S1T",
-        "kernel": "recentred",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
-        "unevaluable": null,
-        "top1": 0.0,
-        "top3": 0.0,
-        "frontier": 0.0
-      }
-    ],
+    "api": [],
     "plan": []
   },
   "intervals": {
-    "api": {
-      "definite": "disproved",
-      "possible": "disproved"
-    },
+    "api": null,
     "plan": null
   },
   "history": [
@@ -423,13 +293,13 @@
       "label": "ValueRank ranking",
       "href": "/rankings/",
       "shown": true,
-      "rankingEligible": true,
+      "rankingEligible": false,
       "rank": {
-        "api": 13,
+        "api": null,
         "plan": null
       },
       "overall": {
-        "api": 46.970554911400725,
+        "api": null,
         "plan": null
       }
     },
@@ -438,13 +308,13 @@
       "label": "Frontier Leaders ranking",
       "href": "/rankings/frontier-leaders/",
       "shown": false,
-      "rankingEligible": true,
+      "rankingEligible": false,
       "rank": {
-        "api": 5,
+        "api": null,
         "plan": null
       },
       "overall": {
-        "api": 54.46058528646214,
+        "api": null,
         "plan": null
       }
     },

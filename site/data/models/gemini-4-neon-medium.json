@@ -8,14 +8,14 @@
   "summary": {
     "rank": {
       "api": 12,
-      "plan": 8
+      "plan": 7
     },
     "overall": {
-      "api": 47.16312456551874,
-      "plan": 52.977331824172715
+      "api": 50.27415635779496,
+      "plan": 56.08836361644893
     },
-    "quality": 53.712806049943964,
-    "qualityRank": 17,
+    "quality": 57.86084843964558,
+    "qualityRank": 16,
     "coverage": {
       "pct": 100.0,
       "costAvailable": true,
@@ -33,7 +33,7 @@
       "key": "frontierCode",
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
-      "weightPct": 18.75,
+      "weightPct": 15.625,
       "value": 0.369268434343434,
       "decimals": 3,
       "unit": "AA score (0-1)",
@@ -51,7 +51,7 @@
       "key": "terminalBench",
       "label": "Terminal-Bench 4.1 (AA run)",
       "category": "Software engineering",
-      "weightPct": 15.0,
+      "weightPct": 12.5,
       "value": 55.050505050505,
       "decimals": 1,
       "unit": "% resolved",
@@ -62,24 +62,6 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": "mini-SWE-agent",
-      "note": null,
-      "grade": "measured"
-    },
-    {
-      "key": "bugHunt",
-      "label": "Bug Hunt Bench",
-      "category": "Software engineering",
-      "weightPct": 11.25,
-      "value": 68.3,
-      "decimals": 1,
-      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": 49.066091954022994,
-      "source": {
-        "name": "Bug Hunt Bench published runs",
-        "url": "https://bughunt.productcompass.pm/"
-      },
-      "observedAt": "2026-12-02",
-      "evaluatedVariant": "Gemini 4 Neon (medium effort, Antigravity CLI 1.5.20) - mean of 3 / Antigravity CLI",
       "note": null,
       "grade": "measured"
     },
@@ -98,6 +80,42 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": null,
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "bugHunt",
+      "label": "Bug Hunt Bench",
+      "category": "Software engineering",
+      "weightPct": 9.375,
+      "value": 68.3,
+      "decimals": 1,
+      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
+      "normalized": 49.066091954022994,
+      "source": {
+        "name": "Bug Hunt Bench published runs",
+        "url": "https://bughunt.productcompass.pm/"
+      },
+      "observedAt": "2026-12-02",
+      "evaluatedVariant": "Gemini 4 Neon (medium effort, Antigravity CLI 1.5.20) - mean of 3 / Antigravity CLI",
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "vulcanBench",
+      "label": "VulcanBench Frontier v4 (archived)",
+      "category": "Software engineering",
+      "weightPct": 7.5,
+      "value": 87.4833,
+      "decimals": 1,
+      "unit": "combined score (0-100)",
+      "normalized": 87.4833,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "url": "https://vulcanbench.com/leaderboard.html"
+      },
+      "observedAt": "2026-12-03",
+      "evaluatedVariant": "Gemini 4 Neon (medium) / Antigravity",
       "note": null,
       "grade": "measured"
     },
@@ -314,8 +332,8 @@
       "planIntervalEligible": false,
       "usdPerRun": 53.24962251703771,
       "selected": true,
-      "planRank": 8,
-      "planValue": 52.977331824172715
+      "planRank": 7,
+      "planValue": 56.08836361644893
     }
   ],
   "scenarios": {
@@ -373,7 +391,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0001
+        "frontier": 0.0
       },
       {
         "stratum": "S1T",
@@ -382,7 +400,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0001
+        "frontier": 0.0003
       }
     ],
     "plan": [
@@ -411,7 +429,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0
+        "frontier": 0.0005
       },
       {
         "stratum": "S1",
@@ -436,18 +454,18 @@
         "kernel": "primary",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.0007,
-        "top3": 0.0164,
-        "frontier": 0.0205
+        "top1": 0.0003,
+        "top3": 0.0179,
+        "frontier": 0.0295
       },
       {
         "stratum": "S1T",
         "kernel": "recentred",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.0005,
-        "top3": 0.0145,
-        "frontier": 0.0229
+        "top1": 0.0003,
+        "top3": 0.0179,
+        "frontier": 0.0279
       }
     ]
   },
@@ -472,7 +490,15 @@
       "date": "2026-12-04",
       "rank": {
         "api": 12,
-        "plan": 8
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.11.0",
+      "date": "2026-12-08",
+      "rank": {
+        "api": 12,
+        "plan": 7
       }
     }
   ],
@@ -493,11 +519,11 @@
       "rankingEligible": true,
       "rank": {
         "api": 12,
-        "plan": 8
+        "plan": 7
       },
       "overall": {
-        "api": 47.16312456551874,
-        "plan": 52.977331824172715
+        "api": 50.27415635779496,
+        "plan": 56.08836361644893
       }
     },
     {
@@ -522,12 +548,12 @@
       "shown": false,
       "rankingEligible": true,
       "rank": {
-        "api": 8,
-        "plan": 5
+        "api": 7,
+        "plan": 4
       },
       "overall": {
-        "api": 50.44690103047077,
-        "plan": 55.868569755207204
+        "api": 51.4295718530809,
+        "plan": 56.38486111512112
       }
     }
   ]

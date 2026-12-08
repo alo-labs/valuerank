@@ -109,9 +109,9 @@ describe('evidence footnotes', () => {
     await page.locator('#track-tab-max').click();
     assert.equal(await page.locator('#track-panel-max').isVisible(), true);
     assert.equal(await page.locator('#answer-table').isVisible(), false);
-    assert.equal(await page.locator('#track-panel-max tbody tr').count(), 7); // O224: Plan basis (Gemini 4 Carbon has no Plan row); O227 adds Claude Fable 5.2 (max)
+    assert.equal(await page.locator('#track-panel-max tbody tr').count(), 7); // Plan basis: O227 added Claude Fable 5.2 (max), O230 removed Gemini 4 Carbon (which had no Plan row)
     await page.locator('#basis-toggle [data-basis="api"]').click();
-    assert.equal(await page.locator('#track-panel-max tbody tr').count(), 8);
+    assert.equal(await page.locator('#track-panel-max tbody tr').count(), 7);
     await page.locator('#track-tab-max').press('ArrowRight');
     assert.equal(await page.locator('#track-tab-aicd').getAttribute('aria-selected'), 'true');
     assert.deepEqual(errors, []);
@@ -187,9 +187,9 @@ describe('evidence footnotes', () => {
 describe('rankings instrument', () => {
   test('filters, sorting, columns and comparison all live in the URL', async () => {
     const { page, context, errors } = await open('/rankings/');
-    // O53/O219/O224: the max-effort ranking's Plan basis has one row per configuration ranked on it, on its most favorable plan (6), then
-    // the configuration ranked only on the API basis (Gemini 4 Carbon, no eligible plan route), then every roster
-    // model it does not rank (24, of the 31-configuration cohort since O223/O145 and O225).
+    // O53/O219/O224: the ranking's Plan basis has one row per configuration ranked on it, on its most favorable plan, then any
+    // configuration ranked only on the API basis (none since O230 removed Gemini 4 Carbon), then every roster model it does
+    // not rank, 31 rows in all (the 31-configuration cohort since O223/O145).
     assert.equal(await page.locator('#rankings-body tr').count(), 31);
 
     await page.locator('#filters input[name="provider"][value="OpenAI"]').check();
@@ -329,7 +329,7 @@ describe('charts, model, plans and listing pages', () => {
     await page.locator('#models-table a.model-name', { hasText: /^GPT-6\.1 Sol \(max\)$/ }).click();
     await page.waitForURL(/\/models\/gpt-6-1-sol\/$/);
     assert.equal(await page.locator('h1').innerText(), 'GPT-6.1 Sol (max)');
-    assert.equal(await page.locator('#dimension-table tbody tr').count(), 9); // O226: the page's home ranking is the ValueRank ranking, on its nine leaves
+    assert.equal(await page.locator('#dimension-table tbody tr').count(), 10); // O226: the page's home ranking is the ValueRank ranking, on its ten leaves since O230
     assert.equal(await page.locator('nav[aria-label="Primary"] a[aria-current="page"]').innerText(), 'Models');
     await context.close();
   });

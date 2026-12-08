@@ -8,14 +8,14 @@
   "summary": {
     "rank": {
       "api": 9,
-      "plan": 11
+      "plan": 10
     },
     "overall": {
-      "api": 51.230236033785054,
-      "plan": 52.12181424481785
+      "api": 53.696315019983246,
+      "plan": 54.58789323101604
     },
-    "quality": 57.31068255678667,
-    "qualityRank": 11,
+    "quality": 60.59878787171758,
+    "qualityRank": 12,
     "coverage": {
       "pct": 100.0,
       "costAvailable": true,
@@ -33,7 +33,7 @@
       "key": "frontierCode",
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
-      "weightPct": 18.75,
+      "weightPct": 15.625,
       "value": 0.406262878787879,
       "decimals": 3,
       "unit": "AA score (0-1)",
@@ -51,7 +51,7 @@
       "key": "terminalBench",
       "label": "Terminal-Bench 4.1 (AA run)",
       "category": "Software engineering",
-      "weightPct": 15.0,
+      "weightPct": 12.5,
       "value": 56.565656565656596,
       "decimals": 1,
       "unit": "% resolved",
@@ -62,24 +62,6 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": "mini-SWE-agent",
-      "note": null,
-      "grade": "measured"
-    },
-    {
-      "key": "bugHunt",
-      "label": "Bug Hunt Bench",
-      "category": "Software engineering",
-      "weightPct": 11.25,
-      "value": 109.6,
-      "decimals": 1,
-      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": 78.73563218390805,
-      "source": {
-        "name": "Bug Hunt Bench published runs",
-        "url": "https://bughunt.productcompass.pm/"
-      },
-      "observedAt": "2026-12-02",
-      "evaluatedVariant": "GPT-6.1 Sol (max effort) - mean of 3 / Codex CLI",
       "note": null,
       "grade": "measured"
     },
@@ -98,6 +80,42 @@
       },
       "observedAt": "2026-12-03",
       "evaluatedVariant": null,
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "bugHunt",
+      "label": "Bug Hunt Bench",
+      "category": "Software engineering",
+      "weightPct": 9.375,
+      "value": 109.6,
+      "decimals": 1,
+      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
+      "normalized": 78.73563218390805,
+      "source": {
+        "name": "Bug Hunt Bench published runs",
+        "url": "https://bughunt.productcompass.pm/"
+      },
+      "observedAt": "2026-12-02",
+      "evaluatedVariant": "GPT-6.1 Sol (max effort) - mean of 3 / Codex CLI",
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "vulcanBench",
+      "label": "VulcanBench Frontier v4 (archived)",
+      "category": "Software engineering",
+      "weightPct": 7.5,
+      "value": 88.3478,
+      "decimals": 1,
+      "unit": "combined score (0-100)",
+      "normalized": 88.3478,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "url": "https://vulcanbench.com/leaderboard.html"
+      },
+      "observedAt": "2026-12-03",
+      "evaluatedVariant": "GPT-6.1 Sol (max) / Codex",
       "note": null,
       "grade": "measured"
     },
@@ -324,8 +342,8 @@
       "planIntervalEligible": false,
       "usdPerRun": 88.25490180763924,
       "selected": true,
-      "planRank": 11,
-      "planValue": 52.12181424481785
+      "planRank": 10,
+      "planValue": 54.58789323101604
     },
     {
       "id": "chatgpt-plus-gpt61sol-semianalysis",
@@ -435,18 +453,18 @@
         "kernel": "primary",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.0024,
-        "top3": 0.026,
-        "frontier": 0.1128
+        "top1": 0.0014,
+        "top3": 0.0201,
+        "frontier": 0.1011
       },
       {
         "stratum": "S1T",
         "kernel": "recentred",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.0019,
-        "top3": 0.0233,
-        "frontier": 0.109
+        "top1": 0.0012,
+        "top3": 0.0178,
+        "frontier": 0.0962
       }
     ],
     "plan": [
@@ -500,9 +518,9 @@
         "kernel": "primary",
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.0,
-        "top3": 0.0055,
-        "frontier": 0.1076
+        "top1": 0.0001,
+        "top3": 0.0011,
+        "frontier": 0.097
       },
       {
         "stratum": "S1T",
@@ -510,8 +528,8 @@
         "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
         "top1": 0.0,
-        "top3": 0.0047,
-        "frontier": 0.11
+        "top3": 0.0009,
+        "frontier": 0.0964
       }
     ]
   },
@@ -640,7 +658,15 @@
       "date": "2026-12-04",
       "rank": {
         "api": 9,
-        "plan": 11
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.11.0",
+      "date": "2026-12-08",
+      "rank": {
+        "api": 9,
+        "plan": 10
       }
     }
   ],
@@ -661,11 +687,11 @@
       "rankingEligible": true,
       "rank": {
         "api": 9,
-        "plan": 11
+        "plan": 10
       },
       "overall": {
-        "api": 51.230236033785054,
-        "plan": 52.12181424481785
+        "api": 53.696315019983246,
+        "plan": 54.58789323101604
       }
     },
     {
@@ -679,8 +705,8 @@
         "plan": 2
       },
       "overall": {
-        "api": 65.17174561322112,
-        "plan": 60.52384875031944
+        "api": 67.08499653484056,
+        "plan": 62.43709967193887
       }
     },
     {

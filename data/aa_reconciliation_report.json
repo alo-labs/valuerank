@@ -110,7 +110,7 @@
       "intelligenceIndexPrecision": "rounded_whole_public_label",
       "rosterDecision": null,
       "primaryRankingGaps": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no Bug Hunt Bench; Frontier Leaders ranking: no Bug Hunt Bench, LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench, AI Coding Daily (excl. bug finding)"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no Bug Hunt Bench, VulcanBench Frontier v4 (archived); Frontier Leaders ranking: no Bug Hunt Bench, LiveBench 2.0 Overall, VulcanBench Frontier v4 (archived); AI Coding Daily ranking: no Bug Hunt Bench, AI Coding Daily (excl. bug finding), VulcanBench Frontier v4 (archived), Argo-Bench v1.4.3 (TextQL)"
       ],
       "metricGap": null,
       "rankStatus": "Unranked: incomplete benchmark evidence (O36)"
@@ -130,7 +130,7 @@
       "intelligenceIndexPrecision": "rounded_whole_public_label",
       "rosterDecision": null,
       "primaryRankingGaps": [
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no Bug Hunt Bench; Frontier Leaders ranking: no Bug Hunt Bench, LiveBench 2.0 Overall; AI Coding Daily ranking: no Bug Hunt Bench"
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no Bug Hunt Bench, VulcanBench Frontier v4 (archived); Frontier Leaders ranking: no Bug Hunt Bench, LiveBench 2.0 Overall, VulcanBench Frontier v4 (archived); AI Coding Daily ranking: no Bug Hunt Bench, VulcanBench Frontier v4 (archived), Argo-Bench v1.4.3 (TextQL)"
       ],
       "metricGap": null,
       "rankStatus": "Unranked: incomplete benchmark evidence (O36)"
@@ -589,9 +589,11 @@
       "valueRankModelId": "gemini-4-carbon",
       "intelligenceIndexPrecision": "rounded_whole_public_label",
       "rosterDecision": null,
-      "primaryRankingGaps": [],
+      "primaryRankingGaps": [
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no VulcanBench Frontier v4 (archived); Frontier Leaders ranking: no VulcanBench Frontier v4 (archived); AI Coding Daily ranking: no AI Coding Daily (excl. bug finding), VulcanBench Frontier v4 (archived)"
+      ],
       "metricGap": null,
-      "rankStatus": "Primary ranked"
+      "rankStatus": "Unranked: incomplete benchmark evidence (O36)"
     },
     {
       "aaId": "claude-opus-5-5",
@@ -684,9 +686,9 @@
       "modelId": "gemini-4-carbon",
       "configurationN": 1,
       "inRoster": true,
-      "primaryRanked": true,
+      "primaryRanked": false,
       "deferred": false,
-      "incompleteEvidence": false
+      "incompleteEvidence": true
     },
     {
       "family": "Claude Opus 5.5",
