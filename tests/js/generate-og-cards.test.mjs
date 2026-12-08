@@ -64,7 +64,8 @@ describe('card set', () => {
     for (const card of cards) {
       assert.match(card.html, /^<!DOCTYPE html>/, card.id);
       assert.match(card.html, /v1\.9\.6/, card.id);
-      assert.match(card.html, /fonts\.googleapis\.com\/css2\?family=IBM\+Plex/, card.id);
+      assert.match(card.html, /font-family: "Hanken Grotesk"; font-weight: 100 900; src: url\("data:font\/woff2;base64,/, card.id); // self-hosted house font, inlined
+      assert.doesNotMatch(card.html, /https?:\/\/(?!valuerank)/, card.id); // nothing from another host
     }
   });
 });
