@@ -50,11 +50,11 @@ export function scoreColor(score) {
 const PALETTE = {
   light: {
     bg: '#ffffff', text: '#585c64', grid: '#ebebea', title: '#16171a', dim: '#d4d4d1', missing: '#efeee9',
-    axis: '#dcdcdb', hover: '#ffffff', good: '#1d6b42', bad: '#a3261f', accent: '#BC0261',
+    axis: '#dcdcdb', hover: '#ffffff', good: '#1d6b42', bad: '#a3261f', accent: '#b5179e',
   },
   dark: {
     bg: '#15171b', text: '#a2a6ad', grid: '#26282c', title: '#f1f1ee', dim: '#3d3f43', missing: '#1c1f24',
-    axis: '#383a3e', hover: '#1c1f24', good: '#5fc48d', bad: '#ff8a80', accent: '#FF689E',
+    axis: '#383a3e', hover: '#1c1f24', good: '#5fc48d', bad: '#ff8a80', accent: '#cf68c0',
   },
 };
 const CSS_VARS = {

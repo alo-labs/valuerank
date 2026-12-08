@@ -1,9 +1,29 @@
 /* ValueRank project stylesheet, on the Ālo Labs design system ("Quiet dark").
    Load order: /assets/alo/css/alo-fonts.css, alo-tokens.css, alo.css (the house, vendored unchanged
    from alo-exp/design), then this file. Every colour here is a house token or one of ValueRank's
-   status and evidence colours below; the house accent is used as it ships. Light is the default for
+   status and evidence colours below, plus ValueRank's own accent (#b5179e, set just below in place of the
+   house accent; the vendored house files stay unchanged). Light is the default for
    every visitor; dark applies only under <html data-theme="dark">. Nothing here reads
    prefers-color-scheme. */
+
+/* ---------- ValueRank accent (owner ask 2026-12-08): #b5179e in both themes ----------
+   Fills (dots, rules, the headline highlight, selection) are #b5179e everywhere, with white on top (5.9:1).
+   Accent text is #b5179e in light (5.9:1 on the surface, 4.5:1 or better on --accent-soft over the page) and a lighter
+   tint of it in dark, #cf68c0 (5.5:1 on the dark surface, 4.7:1 or better on --accent-soft). */
+:root {
+  --accent-fill: #b5179e;
+  --on-accent: #ffffff;
+  --on-accent-large: #ffffff;
+  --accent: #b5179e;
+  --accent-soft: rgba(181, 23, 158, .08);
+}
+:root[data-theme="dark"] {
+  --accent-fill: #b5179e;
+  --on-accent: #ffffff;
+  --on-accent-large: #ffffff;
+  --accent: #cf68c0;
+  --accent-soft: rgba(181, 23, 158, .13);
+}
 
 /* ---------- ValueRank tokens, expressed in the house ones ---------- */
 :root {
