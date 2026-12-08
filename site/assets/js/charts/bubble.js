@@ -1,7 +1,7 @@
 // Speed x quality x cost bubble chart (bubble area follows how costly a model is).
 import { baseLayout, costText, emptySpec, finite, makeSpec, nameOf, pick, renderSpec, resolveOptions } from './common.js';
 import { axisWith, spikes } from './theme.js';
-import { dotOutline, providerColor, providerLegend, providerOf } from './providers.js';
+import { providerColor, providerLegend, providerOf } from './providers.js';
 
 export function buildBubble(models, options) {
   const opts = resolveOptions(options);
@@ -19,7 +19,7 @@ export function buildBubble(models, options) {
   const provider = (m) => providerOf(m.developer, m.name);
   const traces = [...rows.map((m) => ({
     x: [percentile(m)], y: [m.quality], mode: 'markers', name: nameOf(m), showlegend: false,
-    marker: { size: 10 + (costliness(m) / maxCost) * 30, color: providerColor(provider(m), tokens), opacity: 0.72, line: dotOutline(tokens, 1.25, providerColor(provider(m), tokens)) },
+    marker: { size: 10 + (costliness(m) / maxCost) * 30, color: providerColor(provider(m), tokens), opacity: 0.72, line: { width: 0 } },
     legendgroup: provider(m),
     hovertemplate: `<b>${m.name}</b><br>Speed: ${m.speed.toFixed(1)} tok/s<br>Speed percentile score: ${percentile(m).toFixed(1)}<br>Quality: ${m.quality.toFixed(1)}<br>${costLabel}: ${pick(m.costDims, basis).toFixed(1)}<br>${costText(m, basis)}<extra></extra>`,
   })), ...providerLegend(rows.map(provider), tokens)];

@@ -46,7 +46,7 @@ test('styling follows the provider colour and top-three emphasis, with a provide
   assert.equal(delta.line.width, 1.5);
   assert.equal(delta.opacity, 0.55);
   assert.equal(delta.marker.size, 6);
-  assert.equal(delta.marker.line.color, '#ffffff', 'a surface ring keeps crossing markers apart');
+  assert.equal(delta.marker.line.width, 0, 'no outline on a model dot');
   assert.ok(spec.layout.height >= 420);
 });
 

@@ -99,8 +99,7 @@ test('provider traces colour each provider and ring the frontier', () => {
   const [openai, anthropic] = traces;
   assert.deepEqual(openai.x, [1, 3]);
   assert.deepEqual(openai.marker.size, [15, 11]);
-  assert.deepEqual(openai.marker.line.width, [2, 1.25]);
-  assert.equal(openai.marker.line.color, '#161616', 'one ring colour per provider, frontier or not');
+  assert.equal(openai.marker.line.width, 0, 'no outline on any model dot, frontier or not');
   assert.equal(openai.marker.color, '#1f1f1f');
   assert.deepEqual(openai.hovertemplate, ['H<extra>OpenAI · frontier</extra>', 'H<extra>OpenAI</extra>']);
   assert.deepEqual(openai.customdata, [['a'], ['c']]);

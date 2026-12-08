@@ -21,8 +21,7 @@ test('plan basis plots the Plan cost in USD, one AA-coloured trace per provider,
   assert.deepEqual(openai.x, [101.08]);
   assert.equal(openai.marker.color, '#1f1f1f');
   assert.deepEqual(openai.marker.size, [15]);
-  assert.equal(openai.marker.line.color, '#161616', 'the frontier dot keeps its provider colour and ring');
-  assert.deepEqual(openai.marker.line.width, [2]);
+  assert.equal(openai.marker.line.width, 0, 'the frontier dot keeps its provider colour, with no outline');
   assert.equal(byName(spec, 'Anthropic').marker.color, '#cc785c');
   assert.deepEqual(byName(spec, 'Anthropic').x, [62.4]);
   assert.deepEqual(byName(spec, 'Anthropic').marker.size, [11], 'off the plan frontier');

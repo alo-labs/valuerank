@@ -49,7 +49,7 @@ export function buildBump(data, options) {
     const color = providerColor(provider(m), tokens);
     return {
       x: labels, y: ranks.get(m.slug), mode: 'lines+markers', name: nameOf(m), legendgroup: provider(m), showlegend: false, connectgaps: false,
-      line: { color, width: top3 ? 2.5 : 1.5, shape: 'linear' }, marker: { size: top3 ? 9 : 6, color, symbol: 'circle', line: { color: tokens.bg, width: 1.5 } }, opacity: top3 ? 1 : 0.55,
+      line: { color, width: top3 ? 2.5 : 1.5, shape: 'linear' }, marker: { size: top3 ? 9 : 6, color, symbol: 'circle', line: { width: 0 } }, opacity: top3 ? 1 : 0.55,
       hovertemplate: `<b>${m.name}</b><br>%{x}: rank #%{y}<extra></extra>`,
     };
   });

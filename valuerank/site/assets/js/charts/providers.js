@@ -158,11 +158,8 @@ export function providerTraces(rows, get, tokens, sizes = {}) {
         size: own.map((r) => (isFrontier(r) ? frontierSize : dot)),
         color: providerColor(provider, tokens),
         opacity: 0.92,
-        line: {
-          // Every dot, frontier or not, wears its provider's colour; a frontier dot is larger with a firmer ring.
-          width: own.map((r) => (isFrontier(r) ? 2 : 1.25)),
-          color: dotOutline(tokens, 1, providerColor(provider, tokens)).color,
-        },
+        // Every dot, frontier or not, is its provider's colour with no outline (owner ask 2026-12-08); a frontier dot is larger.
+        line: { width: 0 },
       },
       customdata: own.map(get.custom),
       hovertemplate: own.map((r) => `${get.hover}<extra>${isFrontier(r) ? `${provider} · frontier` : provider}</extra>`),
@@ -181,7 +178,7 @@ export const frontierLine = (x, y, tokens, shape = 'linear', name = 'Pareto fron
 /** A legend-only entry (no points): a plain dot in the provider's colour. */
 const legendEntry = (provider, tokens) => ({
   x: [null], y: [null], mode: 'markers', type: 'scatter', name: provider, legendgroup: provider, hoverinfo: 'skip', showlegend: true,
-  marker: { size: 10, color: providerColor(provider, tokens), line: dotOutline(tokens, 1.25, providerColor(provider, tokens)) },
+  marker: { size: 10, color: providerColor(provider, tokens), line: { width: 0 } },
 });
 
 /** Legend-only entries (no points) naming each provider's colour, for charts that draw one trace per model. */
