@@ -3,8 +3,11 @@
 {%- set by = {} -%}
 {%- for m in page.models %}{% if by.update({m.slug: m}) %}{% endif %}{% endfor -%}
 {%- set cur = page.picks[site.defaultBasis] -%}
-<section id="picks" class="picks" aria-labelledby="picks-title">
-  <h2 id="picks-title" class="section-title">Our three picks</h2>
+<section id="picks" class="picks alt" aria-labelledby="picks-title">
+  <div class="sec-head">
+    <h2 id="picks-title" class="section-title">Our three picks</h2>
+    <p class="lead">Three angles on the ValueRank ranking: the best value, the leader on the other cost basis and the best on a budget.</p>
+  </div>
   <div class="pick-grid">
     {%- for kind in ["value", "other", "budget"] %}
     {%- set p = cur[kind] -%}

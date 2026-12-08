@@ -28,7 +28,7 @@ export const normalizeLabel = (value) => String(value ?? '')
   .replace(/\s+/g, ' ')
   .trim();
 
-const LABEL_FONT = 'IBM Plex Sans, sans-serif';
+const LABEL_FONT = 'Hanken Grotesk, sans-serif';
 
 /**
  * A `measureText(line, fontSize)` for readGeometry that measures with a canvas in the labels' font, or
@@ -177,7 +177,7 @@ export function buildCollisionSafeLabelAnnotations(points, geometry, options = {
   const safety = positive(options.safety, 1.15);
   const labelPad = positive(options.labelPad, Math.max(4, fontSize * 0.55));
   const dark = geometry.dark;
-  const textColor = options.textColor ?? (dark ? '#e2e8f0' : '#0f172a');
+  const textColor = options.textColor ?? (dark ? '#f1f1ee' : '#16171a');
   const frontierColor = options.frontierColor ?? (dark ? '#34d399' : '#047857');
 
   const coordinate = (axis, value) => {

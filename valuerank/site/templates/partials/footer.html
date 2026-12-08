@@ -1,16 +1,21 @@
 <footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div>
-      <p class="footer-brand">ValueRank <span class="mono">{{ site.version }}</span></p>
-      <p class="muted">Published {{ site.publishDate }}. Data observed {{ site.observedAt[:10] }}. Every score is traceable to a source, a date and an evidence grade.</p>
+  <div class="wrap">
+    <div class="close">
+      <p class="big">Every score traces to a source, a date and an evidence grade.</p>
+      <div class="actions">
+        <a class="btn" href="/rankings/">Explore the rankings</a>
+        <a class="btn btn--ghost" href="/methodology/">Read the methodology</a>
+      </div>
     </div>
-    <nav aria-label="Footer">
-      <ul class="footer-links">
+    <div class="foot">
+      <span>ValueRank <span class="mono">{{ site.version }}</span> · published {{ site.publishDate }} · data observed {{ site.observedAt[:10] }} · by <span class="house">Ālo Labs</span></span>
+      <nav class="footer-links" aria-label="Footer">
         {%- for item in site.nav %}
-        <li><a href="{{ item.href }}">{{ item.label }}</a></li>
+        <a href="{{ item.href }}">{{ item.label }}</a>
         {%- endfor %}
-        <li><a href="/archive/coding-agents-v0.3/">Archive</a></li>
-      </ul>
-    </nav>
+        <a href="/archive/coding-agents-v0.3/">Archive</a>
+        <a href="https://github.com/alo-labs/valuerank" rel="noopener">Repository</a>
+      </nav>
+    </div>
   </div>
 </footer>

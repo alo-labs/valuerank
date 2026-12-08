@@ -27,7 +27,7 @@ test('rejects on script error and allows a retry', async () => {
   const doc = createFakeDocument();
   const failed = loadPlotly(doc);
   doc.appended[0].onerror();
-  await assert.rejects(failed, /Could not load https:\/\/cdn\.plot\.ly/);
+  await assert.rejects(failed, /Could not load \/assets\/vendor\/plotly-2\.27\.0\.min\.js/);
   loadPlotly(doc);
   assert.equal(doc.appended.length, 2);
 });

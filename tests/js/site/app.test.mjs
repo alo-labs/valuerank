@@ -13,22 +13,22 @@ function themeWin(opts) {
   return { win, btn, html: win.document.documentElement };
 }
 
-test('theme defaults to the system preference when nothing is stored', () => {
+test('theme is light when nothing is stored, whatever the system prefers (house rule)', () => {
   const dark = themeWin({ dark: true });
   initTheme(dark.win);
-  assert.equal(dark.html.getAttribute('data-theme'), 'dark');
+  assert.equal(dark.html.getAttribute('data-theme'), 'light');
   const light = themeWin({ dark: false });
   initTheme(light.win);
   assert.equal(light.html.getAttribute('data-theme'), 'light');
 });
 
-test('a stored theme wins over the system preference; garbage is ignored', () => {
-  const a = themeWin({ dark: true, stored: { [KEY]: 'light' } });
+test('a stored theme wins; garbage is ignored and falls back to light', () => {
+  const a = themeWin({ dark: false, stored: { [KEY]: 'dark' } });
   initTheme(a.win);
-  assert.equal(a.html.getAttribute('data-theme'), 'light');
+  assert.equal(a.html.getAttribute('data-theme'), 'dark');
   const b = themeWin({ dark: true, stored: { [KEY]: 'neon' } });
   initTheme(b.win);
-  assert.equal(b.html.getAttribute('data-theme'), 'dark');
+  assert.equal(b.html.getAttribute('data-theme'), 'light');
 });
 
 test('toggling flips the theme, updates the button and writes exactly one localStorage key', () => {
@@ -49,9 +49,9 @@ test('toggling flips the theme, updates the button and writes exactly one localS
 test('theme still works when storage is blocked and when there is no toggle button', () => {
   const { win, btn, html } = themeWin({ storageThrows: true, dark: true });
   initTheme(win);
-  assert.equal(html.getAttribute('data-theme'), 'dark');
-  btn.click();
   assert.equal(html.getAttribute('data-theme'), 'light');
+  btn.click();
+  assert.equal(html.getAttribute('data-theme'), 'dark');
   const bare = createWindow();
   const t = initTheme(bare);
   t.toggle();
@@ -71,11 +71,15 @@ test('menu button toggles aria-expanded, the open class, and moves focus to the 
   initNav(win);
   btn.click();
   assert.equal(btn.getAttribute('aria-expanded'), 'true');
-  assert.equal(menu.classList.contains('is-open'), true);
+  assert.equal(menu.classList.contains('open'), true);
+  assert.equal(btn.getAttribute('aria-label'), 'Close menu');
+  assert.equal(win.document.body.style.overflow, 'hidden');
   assert.equal(win.document.activeElement, link);
   btn.click();
   assert.equal(btn.getAttribute('aria-expanded'), 'false');
-  assert.equal(menu.classList.contains('is-open'), false);
+  assert.equal(menu.classList.contains('open'), false);
+  assert.equal(btn.getAttribute('aria-label'), 'Open menu');
+  assert.equal(win.document.body.style.overflow, '');
 });
 
 test('Escape closes an open menu and returns focus to the button; other keys and closed menus do nothing', () => {
@@ -88,7 +92,7 @@ test('Escape closes an open menu and returns focus to the button; other keys and
   assert.equal(btn.getAttribute('aria-expanded'), 'true');
   win.document.fire('keydown', { key: 'Escape' });
   assert.equal(btn.getAttribute('aria-expanded'), 'false');
-  assert.equal(menu.classList.contains('is-open'), false);
+  assert.equal(menu.classList.contains('open'), false);
   assert.equal(win.document.activeElement, btn);
 });
 
@@ -148,7 +152,7 @@ test('FAQ expanders toggle aria-expanded and the hidden state of their panel', (
 });
 
 test('initApp wires theme, nav and FAQ together', () => {
-  const win = createWindow({ dark: true });
+  const win = createWindow({ stored: { [KEY]: 'dark' } });
   const nav = add(win.document.body, 'button', { 'data-nav-toggle': '', 'aria-controls': 'n' });
   add(win.document.body, 'nav', { id: 'n' });
   const faq = add(win.document.body, 'button', { 'data-faq-toggle': '', 'aria-controls': 'f', 'aria-expanded': 'false' });
@@ -176,7 +180,7 @@ test('the theme callback hears the initial theme and every toggle as a dark flag
   btn.click();
   btn.click();
   assert.deepEqual(seen, [false, true, false]);
-  const withApp = themeWin({ dark: true });
+  const withApp = themeWin({ stored: { [KEY]: 'dark' } });
   const heard = [];
   const theme = initApp(withApp.win, (dark) => heard.push(dark));
   assert.deepEqual(heard, [true]);

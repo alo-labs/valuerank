@@ -343,11 +343,15 @@ describe('charts, model, plans and listing pages', () => {
     await context.close();
   });
 
-  test('legacy benchmarks pages keep working: Terminal-Bench shows its table and a chart placeholder', async () => {
+  test('legacy benchmarks pages keep working: Terminal-Bench shows its table and draws its chart from the self-hosted Plotly', async () => {
     const { page, context } = await open('/benchmarks/terminal-bench-4/');
+    const offsite = [];
+    page.on('request', (request) => { if (!request.url().startsWith(server.baseUrl)) offsite.push(request.url()); });
     assert.equal(await page.locator('#official-rows tbody tr').count(), 55); // the Terminal-Bench 4.1 leaderboard's rows (data/tb4.json rowN)
     await page.locator('[data-chart="tb4"]').scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => document.querySelector('[data-chart="tb4"]').dataset.chartStatus === 'error');
+    await page.waitForFunction(() => document.querySelector('[data-chart="tb4"]').dataset.chartStatus === 'ready');
+    assert.equal(await page.locator('[data-chart="tb4"] .main-svg').count() > 0, true);
+    assert.deepEqual(offsite, [], 'the page requests nothing from another host (Ālo Labs house rule)');
     await context.close();
   });
 
