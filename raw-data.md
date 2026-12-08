@@ -1135,7 +1135,7 @@ Each routed row's amount with what it measures, how it was derived and which obj
 
 ## Evidence bundle
 
-Bundle hash `a054458b6311d568db142dc6188ac2d243061d8f78c7f3e5b3fda0b181900967`: every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages.
+Bundle hash `79534d8135b806261e1776de52e192fcb22a2ebe68200aa69344cb700ca0f800`: every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages.
 
 | Key | Artifact | SHA-256 | Captured | Extractor |
 |---|---|---|---|---|
@@ -1153,7 +1153,7 @@ Bundle hash `a054458b6311d568db142dc6188ac2d243061d8f78c7f3e5b3fda0b181900967`: 
 | priceRecords | `data/price_records.json` | `0c32e22ffec53a7ad9939927c8016a975c74e8b05d9ee05fe29f920cd1007ae5` | 2026-11-26T13:45:00Z | editorial E141 price-record registry (superseded and promotional tariffs) |
 | leafEvidence | `data/leaf_evidence.json` | `68ec562160e903b8c420a4dda5e1849f4c31d8e147b9c830ff0ca2233e45d8b6` | 2026-12-08 | editorial supplementary leaf evidence and the exhaustive-search log (O36) |
 | cognitionFrontierCode | `data/cognition_frontiercode.json` | `3cdaa39685b20a177424eab2d4cf300a98d128b0355082e232a67fa3edebdaac` | 2026-12-03 | Cognition's FrontierCode leaderboard data (https://cognition.com/data/frontiercode-leaderboard/data.json), captured unchanged (O37) |
-| sweTracks | `data/swe_tracks.json` | `6ee9f2e0e8acf8482574bf193153c5fb37480fc238d1eab130e8e6b436f7ac0d` | 2026-12-03T04:55:23Z | research/2026-10-23-swe-benchmarks/build_swe_tracks.py from the verified coverage captures (O53-O55) |
+| sweTracks | `data/swe_tracks.json` | `ce3b6b83466ed12c7883cc1a2d4fde0903eb6148932047cdd8b3f2706756b4a1` | 2026-12-03T04:55:23Z | research/2026-10-23-swe-benchmarks/build_swe_tracks.py from the verified coverage captures (O53-O55) |
 | planReports | `data/plan_reports.json` | `ba54f85cff4528b0c50b9c1d67f384fb71af0fa3db4ec5954fc745ff6d47ef3e` | 2026-11-30 | editorial table of every O71 user report with the facts E270 needs; the build derives admission from it (O81) |
 | aaPreviousCapture | `data/aa/aa_previous_capture.json` | `26c0419faed1ec96b77b8e28b700425f0f5da1a093dcddabd6f0e12963df66d4` | 2026-11-26T02:59:01Z | valuerank.capture_aa: digest of the model-page capture this one replaced (I60) |
 | fallbackPrices | `data/fallback_prices.json` | `3ab915c9d8ad8a357d7dbcc326dd39a2af64e89b5ef312477d68ea3f3cf50ea9` | 2026-11-01T11:59:15Z | editorial capture of the list API prices of AA's named fallback models (O158 sensitivity only) |

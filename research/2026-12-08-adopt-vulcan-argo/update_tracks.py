@@ -55,6 +55,8 @@ def vulcan_records(ids: dict) -> list[dict]:
                 "effort": VULCAN_EFFORTS[row["effort"]], "harness": row["harness"],
                 "locator": f"{REL}/vulcan/swe-v4-board.csv line {line} (sha256 {board['sha256'][:12]})",
                 "tasks": int(row["n"]), "passed": int(row["passed"]), "protocol": row["protocol"],
+                # E364: the board's own figure with each timed-out run counted as 0 over all 23, where it publishes one.
+                **({"combinedTimeoutsZero": round(float(row["combined_timeouts_zero"]), 4)} if row.get("combined_timeouts_zero") else {}),
                 "url": "https://vulcanbench.com/" + row["report"] if row.get("report") else None,
             })
     return records
@@ -92,7 +94,7 @@ def main() -> None:
         "updatedBasis": "the board's own 'Updated 2026-11-24'; the board was archived on 2026-12-05 with every column as published (O230)",
         "url": "https://vulcanbench.com/leaderboard.html",
         "harness": "each vendor's own agent CLI (Claude Code, Codex, Antigravity), named on each record",
-        "metric": "the board's combined score (combined_33: functional tests, LLM-judged code quality and lint and security, a third each), 0-100, with its published standard error",
+        "metric": "the board's combined score (combined_33: 50% functional correctness by hidden tests, 33% code quality judged by a model panel, 8.5% lint and complexity, 8.5% security), 0-100, over the row's judged tasks, with its published standard error; where runs timed out the board also publishes the score with each timeout counted as 0, recorded beside the value (E364)",
         "unit": "percent",
         "sampling": {"kind": "publishedStandardError", "tasks": 23},
         "capturedAt": next(item["fetchedAt"] for item in vcap["files"] if item["file"] == "swe-v4-board.csv"),
@@ -103,7 +105,7 @@ def main() -> None:
         "updated": acap["boardUpdated"],
         "updatedBasis": acap["updatedBasis"],
         "url": "https://argo-bench.com/#leaderboard",
-        "harness": "TextQL's reference agent, the same for every model",
+        "harness": "the benchmark's published reference agent (warehouse, sandbox and tools); the board names no other agent",
         "metric": "mean task score out of 100 over 210 enterprise data-science tasks (O231)",
         "unit": "percent",
         "sampling": {"kind": "tasks", "tasks": 210, "unit": "tasks (mean task score read as a binomial share, an assumption)"},

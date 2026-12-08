@@ -75,7 +75,7 @@
       "updatedBasis": "the board's own 'Updated 2026-11-24'; the board was archived on 2026-12-05 with every column as published (O230)",
       "url": "https://vulcanbench.com/leaderboard.html",
       "harness": "each vendor's own agent CLI (Claude Code, Codex, Antigravity), named on each record",
-      "metric": "the board's combined score (combined_33: functional tests, LLM-judged code quality and lint and security, a third each), 0-100, with its published standard error",
+      "metric": "the board's combined score (combined_33: 50% functional correctness by hidden tests, 33% code quality judged by a model panel, 8.5% lint and complexity, 8.5% security), 0-100, over the row's judged tasks, with its published standard error; where runs timed out the board also publishes the score with each timeout counted as 0, recorded beside the value (E364)",
       "unit": "percent",
       "sampling": {
         "kind": "publishedStandardError",
@@ -89,7 +89,7 @@
       "updated": "2026-11-20",
       "updatedBasis": "the board data's own update time 2026-11-20T21:21:32+00:00 (v1.4.3; the changelog dates it Nov 2026)",
       "url": "https://argo-bench.com/#leaderboard",
-      "harness": "TextQL's reference agent, the same for every model",
+      "harness": "the benchmark's published reference agent (warehouse, sandbox and tools); the board names no other agent",
       "metric": "mean task score out of 100 over 210 enterprise data-science tasks (O231)",
       "unit": "percent",
       "sampling": {
@@ -1022,6 +1022,7 @@
       "tasks": 21,
       "passed": 11,
       "protocol": "code-quality-maintenance-v3.16",
+      "combinedTimeoutsZero": 71.9354,
       "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt6-luna-v316.html"
     },
     {
@@ -1036,6 +1037,7 @@
       "tasks": 23,
       "passed": 2,
       "protocol": "code-quality-maintenance-v3.16",
+      "combinedTimeoutsZero": 57.3514,
       "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt6-luna-v316.html"
     },
     {
@@ -1050,6 +1052,7 @@
       "tasks": 23,
       "passed": 0,
       "protocol": "code-quality-maintenance-v3.16",
+      "combinedTimeoutsZero": 45.7192,
       "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt6-luna-v316.html"
     },
     {
@@ -1064,6 +1067,7 @@
       "tasks": 23,
       "passed": 0,
       "protocol": "code-quality-maintenance-v3.16",
+      "combinedTimeoutsZero": 40.831,
       "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt6-luna-v316.html"
     },
     {

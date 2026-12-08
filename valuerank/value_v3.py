@@ -80,7 +80,8 @@ SAMPLING_TASKS = {
     # O53-O55, O228: AI Coding Daily's eight graded projects (judged points read as a binomial share, an assumption). Vals
     # publishes a standard error per record, which the stream reads instead; LiveBench 2.0 Overall is read per category.
     "aiCodingDaily": 8,
-    # O230: VulcanBench publishes a standard error per row, which the stream reads instead; O231: Argo-Bench's mean task
+    # O230: VulcanBench publishes a standard error per row, which the stream reads instead (23 is the suite's task count; a row may be
+    # judged on fewer, its n); O231: Argo-Bench's mean task
     # score over 210 tasks read as a binomial share (an assumption; the board states one range for its 95% intervals, ±2 to 8 points, and no row's own error).
     "vulcanBench": 23, "argoBench": 210,
 }

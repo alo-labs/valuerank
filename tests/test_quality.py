@@ -174,6 +174,17 @@ def test_provisional_when_only_frontiercode_is_missing():
     assert summary.provisional_reasons == ("observed SWE weight 39% below 40%", "FrontierCode 2.0 missing")
 
 
+def test_a_missing_frontiercode_is_not_required_in_the_ai_coding_daily_ranking():
+    """O230: FrontierCode weighs 17.5 there, below the 20-point required-leaf line, so its absence alone is no provisional reason."""
+
+    with q.active_track("aicd"):
+        assert q.LEAF_BY_KEY["frontierCode"].weight < q.REQUIRED_LEAF_WEIGHT
+        observations = full_observations()
+        del observations["frontierCode"]
+        summary = q.summarize(observations)
+    assert summary.coverage == pytest.approx(0.825) and summary.provisional is False and summary.provisional_reasons == ()
+
+
 def test_summarize_with_no_observations_has_no_displayed_quality():
     summary = q.summarize({})
     assert summary.displayed is None and summary.coverage == 0.0
