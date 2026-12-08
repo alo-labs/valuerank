@@ -43,7 +43,7 @@ export function buildPareto(models, options) {
   const traces = [
     // Straight segments: a spline bulges past the frontier points it joins. Drawn first, under the dots.
     frontierLine(frontier.map(x), frontier.map((m) => m.quality), tokens),
-    // Each provider in its Artificial Analysis colour; frontier models are the larger, green-ringed dots.
+    // Each provider in its Artificial Analysis colour; frontier models are the larger dots on the dotted line.
     ...providerTraces(rows, {
       x, y: (m) => m.quality, provider: (m) => providerOf(m.developer, m.name), frontier: isFrontier, custom, hover,
     }, tokens),

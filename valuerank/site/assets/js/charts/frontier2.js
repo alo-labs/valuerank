@@ -1,7 +1,7 @@
 // Cost impact: every model at its API and Plan position, joined by a connector.
 import { baseLayout, costText, emptySpec, finite, makeSpec, nameOf, pick, renderSpec, resolveOptions } from './common.js';
 import { axisWith, spikes } from './theme.js';
-import { dotOutline, providerColor, providerLegend, providerOf } from './providers.js';
+import { providerColor, providerLegend, providerOf } from './providers.js';
 
 export function buildFrontier2(models, options) {
   const opts = resolveOptions(options);
@@ -25,8 +25,8 @@ export function buildFrontier2(models, options) {
   });
   const traces = [
     ...connectors,
-    markers('api', 'API ranking', 'circle', { width: 1.25, color: rows.map((m) => dotOutline(tokens, 1.25, providerColor(provider(m), tokens)).color) }),
-    markers('plan', 'Plan ranking', 'diamond', { width: 1.5, color: rows.map((m) => dotOutline(tokens, 1.5, providerColor(provider(m), tokens)).color) }),
+    markers('api', 'API ranking', 'circle', { width: 0 }),
+    markers('plan', 'Plan ranking', 'diamond', { width: 0 }),
     // The two shapes in the legend in a neutral colour (the dots themselves carry the provider colours).
     ...[['API ranking', 'circle'], ['Plan ranking', 'diamond']].map(([name, symbol]) => ({
       x: [null], y: [null], mode: 'markers', type: 'scatter', name, hoverinfo: 'skip', showlegend: true,

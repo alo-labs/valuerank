@@ -22,8 +22,8 @@ test('each ranked model is drawn at its API and Plan position with a connector',
   const legend = spec.traces.filter((t) => t.showlegend).map((t) => t.name);
   assert.deepEqual(legend, ['API ranking', 'Plan ranking', 'Anthropic', 'DeepSeek', 'OpenAI', 'Other']);
   assert.equal(spec.traces.find((t) => t.showlegend && t.name === 'Plan ranking').marker.symbol, 'diamond');
-  assert.equal(api.marker.line.color[0], '#161616', 'each ring is a deeper tone of its own dot');
-  assert.equal(buildFrontier2(models, { ...baseOptions, dark: true }).traces.find((t) => t.name === 'API ranking').marker.line.color[0], '#c0c0c0');
+  assert.equal(api.marker.line.width, 0, 'no outline on a model dot');
+  assert.equal(buildFrontier2(models, { ...baseOptions, dark: true }).traces.find((t) => t.name === 'Plan ranking').marker.line.width, 0);
 });
 
 test('connector colour is sign-coded by the plan minus api change', () => {

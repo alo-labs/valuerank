@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  OTHER_PROVIDER, PROVIDER_COLORS, contrastRatio, dotOutline, frontierLine, frontierRingColor, parseColor,
+  OTHER_PROVIDER, PROVIDER_COLORS, contrastRatio, dotOutline, frontierLine, frontierLineColor, parseColor,
   providerColor, providerLegend, providerOf, providerOrder, providerTraces,
 } from '../../../valuerank/site/assets/js/charts/providers.js';
 import { themeTokens } from '../../../valuerank/site/assets/js/charts/theme.js';
@@ -77,9 +77,9 @@ test('outline and frontier ring follow the theme', () => {
   const deep = dotOutline(dark, 1, '#101010');
   assert.ok(contrastRatio(parseColor(deep.color), parseColor(dark.bg)) >= 3, 'a near-black dot is ringed brighter on the dark theme');
   assert.equal(dotOutline().color, 'rgba(15,23,42,0.65)');
-  assert.equal(frontierRingColor(light), '#047857');
-  assert.equal(frontierRingColor(dark), '#34d399');
-  assert.equal(frontierRingColor(), '#047857');
+  assert.equal(frontierLineColor(light), '#b4b7bc');
+  assert.equal(frontierLineColor(dark), '#7d8188');
+  assert.equal(frontierLineColor(), '#b4b7bc');
 });
 
 test('legend order: most points first, then by name', () => {
@@ -99,8 +99,7 @@ test('provider traces colour each provider and ring the frontier', () => {
   const [openai, anthropic] = traces;
   assert.deepEqual(openai.x, [1, 3]);
   assert.deepEqual(openai.marker.size, [15, 11]);
-  assert.deepEqual(openai.marker.line.width, [3, 1.25]);
-  assert.deepEqual(openai.marker.line.color, ['#047857', '#161616']);
+  assert.equal(openai.marker.line.width, 0, 'no outline on any model dot, frontier or not');
   assert.equal(openai.marker.color, '#1f1f1f');
   assert.deepEqual(openai.hovertemplate, ['H<extra>OpenAI · frontier</extra>', 'H<extra>OpenAI</extra>']);
   assert.deepEqual(openai.customdata, [['a'], ['c']]);
@@ -112,9 +111,10 @@ test('provider traces colour each provider and ring the frontier', () => {
 
 test('frontier line and legend-only entries', () => {
   const line = frontierLine([1, 2], [3, 4], dark);
-  assert.equal(line.line.color, '#34d399');
+  assert.equal(line.line.color, '#7d8188');
+  assert.equal(line.line.dash, 'dot');
   assert.equal(line.line.shape, 'linear');
-  assert.match(line.name, /green-ringed/);
+  assert.match(line.name, /larger dots/);
   assert.equal(line.showlegend, true);
   assert.equal(frontierLine([], [], light, 'hv', 'Cost frontier').name, 'Cost frontier');
   const legend = providerLegend(['Google', 'OpenAI', 'Google'], light);

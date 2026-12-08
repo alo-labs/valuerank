@@ -177,8 +177,9 @@ export function buildCollisionSafeLabelAnnotations(points, geometry, options = {
   const safety = positive(options.safety, 1.15);
   const labelPad = positive(options.labelPad, Math.max(4, fontSize * 0.55));
   const dark = geometry.dark;
-  const textColor = options.textColor ?? (dark ? '#f1f1ee' : '#16171a');
-  const frontierColor = options.frontierColor ?? (dark ? '#34d399' : '#047857');
+  // Frontier names in the ink colour and semibold; the others in the secondary text colour. Text never takes a series colour.
+  const textColor = options.textColor ?? (dark ? '#a2a6ad' : '#585c64');
+  const frontierColor = options.frontierColor ?? (dark ? '#f1f1ee' : '#16171a');
 
   const coordinate = (axis, value) => {
     const numeric = Number(value);
@@ -300,7 +301,7 @@ export function buildCollisionSafeLabelAnnotations(points, geometry, options = {
     align: xanchor === 'right' ? 'right' : xanchor === 'center' ? 'center' : 'left',
     xanchor,
     yanchor,
-    font: { size: fontSize, color: item.onFront ? frontierColor : textColor, family: LABEL_FONT },
+    font: { size: fontSize, color: item.onFront ? frontierColor : textColor, family: LABEL_FONT, weight: item.onFront ? 600 : 400 },
     bgcolor: 'rgba(0,0,0,0)',
     bordercolor: 'rgba(0,0,0,0)',
     borderwidth: 0,

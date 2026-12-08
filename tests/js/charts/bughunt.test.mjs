@@ -24,7 +24,7 @@ test('bugs fixed against a log cost axis, frontier rows ordered by cost with a s
   assert.deepEqual(curve.x, [0.5, 4]);
   assert.deepEqual(curve.y, [15, 70.2]);
   assert.match(curve.name, /^Cost frontier/);
-  assert.equal(curve.line.shape, 'hv');
+  assert.equal(curve.line.shape, 'linear', 'point to point, like the Pareto frontier');
   assert.deepEqual(other.x, [4, 0.5, 20, 9], 'rows without a positive cost are not plotted');
   assert.equal(other.name, 'Other');
   assert.deepEqual(other.marker.size, [14, 14, 10, 10], 'frontier rows are the larger dots');
@@ -39,7 +39,8 @@ test('hover names the cost kind in words, and keeps an unknown kind as given', (
   assert.deepEqual(dots.customdata.map((c) => c[4]), ['list-rate estimate', 'list-rate estimate', 'billed', 'mystery']);
   assert.deepEqual(dots.customdata[1], ['Cheap (low effort)', 'Codex CLI', 7.5, 7.5, 'list-rate estimate', 'Acme']);
   assert.match(dots.hovertemplate[0], /<extra>Other · frontier<\/extra>/);
-  assert.equal(dots.marker.line.color[0], '#34d399');
+  assert.equal(dots.marker.line.width, 0, 'a frontier dot keeps its provider colour, with no outline');
+  assert.equal(spec.traces[0].line.dash, 'dot');
   assert.deepEqual(spec.labels.points.filter((p) => p.label).map((p) => p.label), ['Mid (high)', 'Cheap (low)']);
   assert.equal(spec.labels.points.length, 4, 'every plotted row is a dot the labels avoid');
   assert.match(spec.label, /4 Bug Hunt Bench rows/);

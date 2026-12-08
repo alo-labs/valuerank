@@ -20,7 +20,7 @@ export function buildBugHunt(data, options) {
   const custom = (r) => [r.id, r.harness, r.planted, r.unplanted, KIND[r.costKind] ?? r.costKind, r.vendor];
   const hover = '<b>%{customdata[0]}</b><br>Total: %{y:.1f} = %{customdata[2]:.1f} planted + %{customdata[3]:.1f} unplanted<br>Cost per run: $%{x:,.2f} (%{customdata[4]})<br>Harness: %{customdata[1]}';
   const traces = [
-    frontierLine(frontier.map((r) => r.costUsd), frontier.map((r) => r.total), tokens, 'hv', 'Cost frontier (green-ringed dots)'),
+    frontierLine(frontier.map((r) => r.costUsd), frontier.map((r) => r.total), tokens, 'linear', 'Cost frontier (larger dots)'),
     ...providerTraces(rows, {
       x: (r) => r.costUsd, y: (r) => r.total, provider: (r) => providerOf(r.vendor, r.id),
       frontier: (r) => Boolean(r.frontier), custom, hover,

@@ -21,7 +21,7 @@ test('plan basis plots the Plan cost in USD, one AA-coloured trace per provider,
   assert.deepEqual(openai.x, [101.08]);
   assert.equal(openai.marker.color, '#1f1f1f');
   assert.deepEqual(openai.marker.size, [15]);
-  assert.deepEqual(openai.marker.line.color, ['#047857']);
+  assert.equal(openai.marker.line.width, 0, 'the frontier dot keeps its provider colour, with no outline');
   assert.equal(byName(spec, 'Anthropic').marker.color, '#cc785c');
   assert.deepEqual(byName(spec, 'Anthropic').x, [62.4]);
   assert.deepEqual(byName(spec, 'Anthropic').marker.size, [11], 'off the plan frontier');
@@ -32,8 +32,8 @@ test('plan basis plots the Plan cost in USD, one AA-coloured trace per provider,
 test('api basis plots the API cost in USD', () => {
   const spec = buildPareto(models, { ...baseOptions, basis: 'api', dark: true });
   assert.deepEqual(curveOf(spec).x, [1081.55, 3000], 'frontier line is ordered from cheapest');
-  assert.equal(curveOf(spec).line.color, '#34d399');
-  assert.deepEqual(byName(spec, 'OpenAI').marker.line.color, ['#34d399']);
+  assert.equal(curveOf(spec).line.color, '#7d8188', 'light gray, dotted');
+  assert.equal(curveOf(spec).line.dash, 'dot');
   assert.notEqual(byName(spec, 'OpenAI').marker.color, '#1f1f1f', 'near-black is lifted on the dark theme');
   assert.match(spec.layout.xaxis.title.text, /^API cost, USD per basket run/);
   assert.match(spec.layout.title.text, /API cost/);
