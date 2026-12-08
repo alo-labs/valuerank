@@ -1,0 +1,36 @@
+https://patcheval-leaderboard.vercel.app/
+2026-12-04T14:00:28Z
+rendered: true
+[rendered page, document.body.innerText lines, excerpt]
+PatchEval
+Tasks
+Method
+Run it
+Can the model actually fix the bug?
+20 real Python bug fixes from recent commits. Each model gets the GitHub issue and the code before the fix, works inside the Pi agent, and hidden tests decide if it worked. No LLM judge.
+20 tasks
+28 setups
+25 local · 3 official API
+release pilot-20 r2
+updated 2026-11-27
+All
+Local
+Official API
+# ↓	MODEL 	SOLVED 	FIRST TRY 	LOOPS 	SIZE 	TOK/S 	TIME
+1
+Kintsugi-27BLOCAL
+Kintsugi trellis (2.47-bit)
+18/20
+17	0	10.5 GB	31.3	4.6 h
+2
+Qwen3.8-FlashAPI
+official Qwen API
+17/20
+17	0	API	107.1	6.6 h
+3
+Qwen3.8-27BLOCAL
+GSQ-RCO IQ2_XS
+16/20
+[...]
+PatchEval pilot-20 r2 · data from BenchKit runs · updated 2026-11-27
+[no cohort model version (GPT-6.x, Fable 5.2, Opus 5.5, Haiku 5.5, Gemini 4, Muse Ember) appears in the page text]

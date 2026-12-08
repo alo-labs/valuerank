@@ -1,0 +1,34 @@
+https://www.vals.ai/benchmarks/swarm_speed
+2026-12-04T14:02:59Z
+rendered: true
+[rendered page, document.body.innerText lines, excerpt]
+VALS SWARM SPEED
+Vals Swarm Speed
+UPDATED 11/23/2026
+Evaluating the efficiency of multi-agent teams on long-horizon agentic tasks.
+Tasks reaching the target over time
+Team of four vs a single agent of the same model
+GEMINI 4 NEON
+MODEL:
+GEMINI 4 NEON
+OTHER MODELS (1)
+SETUP:
+TEAM OF 4
+SINGLE AGENT
+[...]
+Gemini 4 Neon
+1.29×
+1.05–1.60×
+3.0×
+[...]
+Gemini 4 Carbon
+1.23×
+1.10–1.39×
+3.0×
+[...]
+Teams of four are 33–34% efficient. Among the models measured, a team reaches the same result 1.2–1.3× sooner (about 20% less time) than a single agent of the same model while using about 3× the tokens to get there. Each team member uses tokens at about the single agent’s rate.
+Teams are consistently faster on software engineering. Every model’s team reaches the result 1.3–1.8× sooner there; in the other categories, the speedup is within the margin of error. On these tasks, agents typically split the program into parts, claim files, and test each other’s code, reporting bugs to whoever owns the file.
+[...]
+Software engineering	23	Port a program to another language, or rebuild a command-line program from its documentation, checked against tests of the original’s behavior.
+[...]
+Everything else is held equal. The team shares a sandbox with the same resources as the single agent’s sandbox, neither setup has internet access, and models run at their highest reasoning effort. Every agent is told its session runs to a fixed time limit, to keep improving until then, and to keep its deliverable in working order throughout.

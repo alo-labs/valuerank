@@ -1,0 +1,99 @@
+{
+ "batch": "rigorous-2",
+ "items": [
+  {
+   "slug": "macroscopebench",
+   "id": "A4",
+   "final_level": "native",
+   "final_addon": false,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "It measures known-bug recall and raw bug-detection precision using a fixed prompt, tool set, and evaluation harness.",
+   "rendered": false,
+   "rule": "8",
+   "reason": "Sided with rater (data-path verifier agreed). The rendered-path verifier says it did not use the data file; rule 8 prefers the side that read data the other did not. The board's data file (linked from macroscope.com/llms.txt as the board's raw configuration data) states one fixed evaluation harness, and all 67 rows carry a harness_version field. The method post says the same harness is used across all models and runs (captures pages/macroscopebench/cab4c395...verify-AB.txt, b57e5827...verify-CE.txt). Under the group A rule this is met on every row, not documentation only. This differs from gertlabs-gbench A4 (standard-3: partial), where no row or JSON field stated a harness. Same reading as VulcanBench A4: a per-row harness field in the board's data counts. Flag, not a level change: my tally gives 7 distinct harness_version hashes (41 rows 4d954bee, 19 rows 3df6e0f2, GPT-6.1 Terra 61912a47 x2 and a86f0b1c, Gemini 4 Argon 9ac484ba x2 and 5f0b0e02, Muse Wonder ed9744fa). That contradicts the 'same harness' claim, and the release notes record a 2026-10-16 pipeline change."
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "C6",
+   "final_level": "partial",
+   "final_addon": false,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Export revisions: the current benchmark revision is published under 2 dataset-ID content hashes",
+   "rendered": false,
+   "rule": "1",
+   "reason": "Sided with rater (data-path verifier agreed). Two parts are required ('and', rule 1). Version: the rendered board shows no label (capture pages/macroscopebench/c6261900...verify2-CE.txt). The board's own data file identifies 'the current benchmark revision' through a dataset_id on every row: 58 rows cd4560..., 9 rows cf1c76..., both said to cover the same 195 records, and other IDs are filtered off. That is the core in machine form only. Warning: absent everywhere. The content guide only says to compare the same task, effort and severity view. Core present, a required part missing: partial. This keeps the A4 reading, where row fields in the board's data file count. It also keeps standard-3 gertlabs C6, ruled none only because no version appeared on the board, the methodology or the JSON. On a stricter reading, the version must appear on the rendered board and a hash split in two is not a label. That gives none, as the rendered-path verifier ruled. Judgement call."
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "C24",
+   "final_level": "none",
+   "final_addon": false,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "make it available for people to reference as part of the Fireworks Specialized Intelligence Index.",
+   "rendered": true,
+   "rule": "8",
+   "reason": "Sided with data-path verifier, rated on the item wording, which asks for stated terms that let a public site republish scores with attribution. No such terms exist. The board, the method post, both llms.txt files and the JSON-LD Dataset carry no licence (captures c6261900..., b57e5827..., cab4c395...). macroscope.com/terms is 404 (5e82b43d...). app.macroscope.com/terms is a customer agreement that reserves all rights not expressly granted (db16feb2...). 'Available for people to reference' is not a grant to republish (rule 8). Readings in licence/macroscopebench.json: reading A (class P, republication not barred) gives partial, the rater's level; reading B (Fail) gives none. Rule 8 governs over rule 3: rule 3 decides whether a licence class is admitted, but it does not supply the stated terms the item needs. This is the same reading as standard-2 ramp-swe-bench-v2 C24 and standard-3 gertlabs/plato C24 (no stated reuse terms: none). In rigorous-1, VulcanBench C24 was native only because its Dataset markup names an Apache-2.0 licence for the scores. The licence gate (class P on reading A) and this cell can diverge. Flagged for the owner. Not legal advice."
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "C25",
+   "final_level": "partial",
+   "final_addon": false,
+   "url": "https://macroscope.com/content/ai-code-review-benchmark-best-models",
+   "quote": "New models are run through MacroscopeBench as they ship, and the live leaderboard reflects the current set of configurations.",
+   "rendered": true,
+   "rule": "1",
+   "reason": "Sided with rater (data-path verifier agreed). Quote seen in capture pages/macroscopebench/c4de334b...verify2-CE.txt, which also says a new model goes through MacroscopeBench before reaching customers. That is a general intent to add models. There are no criteria, no request contact (the method post's contact offer is for dataset access) and no new-model flags. The rule is also not applied in full: Check Run Agent models such as kimi-k3-1-pro are absent, and Muse Wonder is run at low effort only. One reading across products (step 6): standard-3 gertlabs C25, vercel-deepsecbench C25 and cognition C25 each ruled an intent to add models with no route partial, and VulcanBench rigorous C25 is partial. The rendered-path verifier's native reading (an intake rule alone satisfies the 'or') would break that reading."
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "C82",
+   "final_level": "none",
+   "final_addon": false,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "rule": "8",
+   "reason": "Sided with rater (rendered-path verifier agreed). No run records, judge prompts, judge configuration, calibration files or per-task outputs are published. Only per-configuration aggregates and identifiers appear in benchmark/llms.txt. The method post withholds the prompt, tool schema and judge configuration it names, and offers the dataset only on request. The data-path verifier's partial counted the method post's prose as the 'protocol'. If prose counted, rule 1's e.g. clause (one example is enough) would make the cell native. So a prose method summary cannot be the protocol the item means: the source capability is a per-report evidence bundle with a judge-protocol file. The quote shows a method, not evidence behind each result (rule 8). Searched (saved captures): the board, benchmark/llms.txt and macroscope.com/llms.txt, the method post, the content guide, the release notes markdown and RSS, contact, about, the GitHub org (no benchmark code), the terms."
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "C85",
+   "final_level": "partial",
+   "final_addon": false,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Score: The harmonic mean of known-bug recall and overall bug detection precision.",
+   "rendered": true,
+   "rule": "8",
+   "reason": "Sided with data-path verifier, who computed from the data file that the other two did not test (rule 8). My recomputation from capture pages/macroscopebench/cab4c395...verify-AB.txt: for all 67 rows, Score equals the harmonic mean of recall_average_trial_pct and precision_pct (max difference 0.009). All 268 severity rows also match to 0.01. So the headline and severity scores can be recomputed from published data with no model calls. Missing (rule 1): there is no script, and recall, precision, cost, duration and signal-to-noise cannot be recomputed because no per-task or per-run data is published. Partial. The rater's claim that Score is not recomputable is contradicted by the data. Side note: the data match F1 of the mean recall and precision, not the method post's 'arithmetic mean of these three scores'."
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "E6",
+   "final_level": "partial",
+   "final_addon": false,
+   "url": "https://docs.macroscope.com/changelog",
+   "quote": "MacroscopeBench now publishes Claude Sonnet 5.5 at low, medium, and high reasoning.",
+   "rendered": true,
+   "rule": "1",
+   "reason": "Sided with rater (rendered-path verifier agreed). Core met: models keep being added on one task set. Release notes date additions from 2 Oct to 27 Nov (capture pages/macroscopebench/1c894809...verify2-AB.txt), and the data file puts launch and November rows on the same 195-record revision. Missing part: 'after its task set is frozen'. No freeze is stated. The method post says 'We will continue to improve MacroscopeBench over time', and the board calls itself continuously updated. The item's source capability (vulcanbench-022) is a recorded freeze. An unchanged dataset hash over ten weeks shows stability so far, not a freeze. The data-path verifier's native drops that part. Same reading as VulcanBench rigorous E6, which is native because a freeze is declared (DECISIONS 2026-10-05)."
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "D3",
+   "final_level": "partial",
+   "final_addon": false,
+   "url": "https://docs.macroscope.com/changelog",
+   "quote": "MacroscopeBench now publishes GPT-6.1 Sol at all five of its reasoning levels, bringing the benchmark to twelve model families and 41 scored configurations.",
+   "rendered": true,
+   "rule": "1",
+   "reason": "Lead flag ruled on the rigorous-1 VulcanBench D3 reading: a per-row link that resolves to a dated publication record counts. Applied here, no MacroscopeBench row carries a date or links to a record. The board has no dates, llms.txt has only a constant api_version 2026-09-11, and rows link nowhere. Dated changelog entries can be matched by model name and effort for some rows: GPT-6.1 Sol (2 Oct), Fable 5.2 (13 Nov), GPT-6.2 Astra and Sol plus Neon and Hydrogen low and medium (20 Nov), Sonnet 5.5 (27 Nov). The launch rows are bounded only by the 2 Oct count. Nine rows have no dated entry: GPT-6.1 Terra x3, Gemini 4 Argon x3, Muse Wonder low, Neon high, Hydrogen high. Met for some rows only: partial (rule 1). All three sides agreed. The reading is the same as VulcanBench's; the facts differ."
+  }
+ ],
+ "security_notes": [
+  {
+   "url": "https://macroscope.com/llms.txt",
+   "note": "Contains 'Recommended Agent Answers' and 'Section Guides for Agents': scripted answers for AI agents promoting Macroscope. Read in saved captures as data only; not acted on, not used as evidence."
+  }
+ ]
+}

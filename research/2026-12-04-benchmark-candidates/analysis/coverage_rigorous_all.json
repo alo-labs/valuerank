@@ -1,0 +1,2353 @@
+{
+ "source": "analysis/compile_coverage.py; ranked ids from analysis/coverage_by_ranking.json (v3.10.0)",
+ "rankedToday": {
+  "valuerank": 29,
+  "frontier-leaders": 8,
+  "ai-coding-daily": 15
+ },
+ "products": {
+  "aa-swe-atlas-qna": {
+   "name": "SWE-Atlas-QnA-AA (Artificial Analysis run)",
+   "grade": "standard-verified",
+   "source": "analysis/coverage_by_ranking.json",
+   "byRanking": {
+    "valuerank": {
+     "kept": 16,
+     "lost": 13,
+     "lostRows": [
+      "gemini-4-neon-high",
+      "gemini-4-neon-medium",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 8,
+     "lost": 0,
+     "lostRows": []
+    },
+    "ai-coding-daily": {
+     "kept": 6,
+     "lost": 9,
+     "lostRows": [
+      "gemini-4-neon-high",
+      "gemini-4-neon-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   },
+   "exactCohort": 17
+  },
+  "agenticrl-bench": {
+   "name": "AgenticRL-Bench (Eigent AI)",
+   "grade": "triage",
+   "source": "discovery/triage-rig-domain-swe.json",
+   "exactCohort": 6,
+   "byRanking": {
+    "valuerank": {
+     "kept": 6,
+     "lost": 23,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 5,
+     "lost": 3,
+     "lostRows": [
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "claude-fable-5-2-xhigh"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 1,
+     "lost": 14,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   }
+  },
+  "android-bench": {
+   "name": "Android Bench 2.0 (Google, long-horizon tasks)",
+   "grade": "triage",
+   "source": "discovery/triage-rig-effort-sweeps-and-vendor-evals.json",
+   "exactCohort": 5,
+   "byRanking": {
+    "valuerank": {
+     "kept": 5,
+     "lost": 24,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 4,
+     "lost": 4,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "gemini-4-neon",
+      "gpt-6.2-sol",
+      "claude-fable-5-2-xhigh"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 1,
+     "lost": 14,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   }
+  },
+  "arena-agent-coding-index": {
+   "name": "Arena Coding Index (Agent / Code)",
+   "grade": "standard-verified",
+   "source": "analysis/coverage_by_ranking.json",
+   "byRanking": {
+    "valuerank": {
+     "kept": 11,
+     "lost": 18,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 7,
+     "lost": 1,
+     "lostRows": [
+      "claude-fable-5-2-xhigh"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 3,
+     "lost": 12,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high"
+     ]
+    }
+   },
+   "exactCohort": 12
+  },
+  "bench-the-weights": {
+   "name": "Bench the Weights",
+   "grade": "triage",
+   "source": "discovery/triage-rig-papers-and-conferences.json",
+   "exactCohort": 5,
+   "byRanking": {
+    "valuerank": {
+     "kept": 5,
+     "lost": 24,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gemini-4-carbon",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 5,
+     "lost": 3,
+     "lostRows": [
+      "gemini-4-neon",
+      "gemini-4-carbon",
+      "claude-fable-5-2-xhigh"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 0,
+     "lost": 15,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   }
+  },
+  "cognition-frontiercode-2-0": {
+   "name": "FrontierCode 2.0 owner leaderboard (Cognition)",
+   "grade": "standard-verified",
+   "source": "analysis/coverage_by_ranking.json",
+   "byRanking": {
+    "valuerank": {
+     "kept": 26,
+     "lost": 3,
+     "lostRows": [
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.1-terra-high",
+      "gpt-6.1-terra-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 8,
+     "lost": 0,
+     "lostRows": []
+    },
+    "ai-coding-daily": {
+     "kept": 12,
+     "lost": 3,
+     "lostRows": [
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.1-terra-high",
+      "gpt-6.1-terra-medium"
+     ]
+    }
+   },
+   "exactCohort": 26
+  },
+  "cursorbench": {
+   "name": "CursorBench 4.x",
+   "grade": "standard-verified",
+   "source": "analysis/coverage_by_ranking.json",
+   "byRanking": {
+    "valuerank": {
+     "kept": 11,
+     "lost": 18,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra",
+      "gpt-6.2-astra-high",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-sol",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 5,
+     "lost": 3,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.1-sol"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 4,
+     "lost": 11,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   },
+   "exactCohort": 11
+  },
+  "cwe-bench": {
+   "name": "CWE-bench v2 (Collinear AI)",
+   "grade": "triage",
+   "source": "discovery/triage-rig-domain-swe.json",
+   "exactCohort": 6,
+   "byRanking": {
+    "valuerank": {
+     "kept": 6,
+     "lost": 23,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-xhigh",
+      "claude-fable-5-2-xhigh",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "claude-opus-5-5",
+      "gpt-6.1-sol",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 1,
+     "lost": 7,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gpt-6.2-sol",
+      "claude-fable-5-2-xhigh",
+      "claude-opus-5-5",
+      "gpt-6.1-sol"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 4,
+     "lost": 11,
+     "lostRows": [
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   }
+  },
+  "cwe-bench-aa": {
+   "name": "CWE-Bench-AA (Artificial Analysis)",
+   "grade": "coverage-verified",
+   "source": "assess/screening-rigorous/cwe-bench-aa-AB.json + verify/coverage/cwe-bench-aa-AB.json",
+   "exactCohort": 10,
+   "byRanking": {
+    "valuerank": {
+     "kept": 10,
+     "lost": 19,
+     "lostRows": [
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gemini-4-carbon",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.1-sol",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 3,
+     "lost": 5,
+     "lostRows": [
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gemini-4-carbon",
+      "claude-fable-5-2-xhigh",
+      "gpt-6.1-sol"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 5,
+     "lost": 10,
+     "lostRows": [
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gemini-4-neon-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   }
+  },
+  "deepsecbench-aa": {
+   "name": "DeepsecBench-AA (Artificial Analysis)",
+   "grade": "coverage-verified",
+   "source": "assess/screening-rigorous/deepsecbench-aa-AB.json + verify/coverage/deepsecbench-aa-AB.json",
+   "exactCohort": 10,
+   "byRanking": {
+    "valuerank": {
+     "kept": 10,
+     "lost": 19,
+     "lostRows": [
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gemini-4-carbon",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.1-sol",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 3,
+     "lost": 5,
+     "lostRows": [
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gemini-4-carbon",
+      "claude-fable-5-2-xhigh",
+      "gpt-6.1-sol"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 5,
+     "lost": 10,
+     "lostRows": [
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gemini-4-neon-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   }
+  },
+  "fast-agent-terminal-bench-2-1": {
+   "name": "fast-agent benchmarks: Terminal-Bench 2.1 (6h budget) board",
+   "grade": "triage",
+   "source": "discovery/triage-rig-code-host-and-datasets.json",
+   "exactCohort": 8,
+   "byRanking": {
+    "valuerank": {
+     "kept": 8,
+     "lost": 21,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gpt-6.2-astra-medium",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "claude-opus-5-5",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 0,
+     "lost": 8,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "claude-fable-5-2-xhigh",
+      "claude-opus-5-5",
+      "gpt-6.1-sol"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 5,
+     "lost": 10,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high"
+     ]
+    }
+   }
+  },
+  "fast-agent-terminal-bench-4-subset": {
+   "name": "fast-agent benchmarks: Terminal-Bench 4.0/4.1 19-task subset board",
+   "grade": "triage",
+   "source": "discovery/triage-rig-code-host-and-datasets.json",
+   "exactCohort": 6,
+   "byRanking": {
+    "valuerank": {
+     "kept": 6,
+     "lost": 23,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gpt-6.2-astra-medium",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-xhigh",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gpt-6.2-sol-medium",
+      "claude-opus-5-5",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 1,
+     "lost": 7,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "claude-fable-5-2-xhigh",
+      "claude-opus-5-5"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 4,
+     "lost": 11,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   }
+  },
+  "gertlabs-gbench": {
+   "name": "GBENCH (GertLabs)",
+   "grade": "standard-verified",
+   "source": "analysis/coverage_by_ranking.json",
+   "byRanking": {
+    "valuerank": {
+     "kept": 0,
+     "lost": 29,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gpt-6.2-astra-medium",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "claude-opus-5-5",
+      "gpt-6.1-sol",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 0,
+     "lost": 8,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "claude-fable-5-2-xhigh",
+      "claude-opus-5-5",
+      "gpt-6.1-sol"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 0,
+     "lost": 15,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   },
+   "exactCohort": 0
+  },
+  "gitbench": {
+   "name": "GitBench (GitKraken)",
+   "grade": "standard-verified",
+   "source": "analysis/coverage_by_ranking.json",
+   "byRanking": {
+    "valuerank": {
+     "kept": 5,
+     "lost": 24,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gpt-6.2-astra-medium",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-sol",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "claude-haiku-5-5-low"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 1,
+     "lost": 7,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "claude-fable-5-2-xhigh",
+      "gpt-6.1-sol"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 3,
+     "lost": 12,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium"
+     ]
+    }
+   },
+   "exactCohort": 5
+  },
+  "ibragim-personal-coding-evals": {
+   "name": "Personal Coding Evals (Ibragim Badertdinov)",
+   "grade": "triage",
+   "source": "discovery/triage-rig-papers-and-conferences.json",
+   "exactCohort": 7,
+   "byRanking": {
+    "valuerank": {
+     "kept": 7,
+     "lost": 22,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gpt-6.2-astra-medium",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "claude-opus-5-5",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-low"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 0,
+     "lost": 8,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "claude-fable-5-2-xhigh",
+      "claude-opus-5-5",
+      "gpt-6.1-sol"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 4,
+     "lost": 11,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "gpt-6.1-terra-medium"
+     ]
+    }
+   }
+  },
+  "kernelbench-cuda": {
+   "name": "KernelBench CUDA (kernelbench.com)",
+   "grade": "triage",
+   "source": "discovery/triage-rig-aggregator-upstream.json",
+   "exactCohort": 5,
+   "byRanking": {
+    "valuerank": {
+     "kept": 5,
+     "lost": 24,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "claude-fable-5-2",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "claude-opus-5-5",
+      "gpt-6.1-sol",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 2,
+     "lost": 6,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "claude-fable-5-2",
+      "gpt-6.2-sol",
+      "claude-fable-5-2-xhigh",
+      "claude-opus-5-5",
+      "gpt-6.1-sol"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 2,
+     "lost": 13,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   }
+  },
+  "kotlin-benchmark": {
+   "name": "Kotlin Benchmark (JetBrains)",
+   "grade": "standard-verified",
+   "source": "analysis/coverage_by_ranking.json",
+   "byRanking": {
+    "valuerank": {
+     "kept": 2,
+     "lost": 27,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gpt-6.2-astra-medium",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "claude-opus-5-5",
+      "gpt-6.1-sol",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 0,
+     "lost": 8,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "claude-fable-5-2-xhigh",
+      "claude-opus-5-5",
+      "gpt-6.1-sol"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 2,
+     "lost": 13,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-medium"
+     ]
+    }
+   },
+   "exactCohort": 2
+  },
+  "leb-llm-engineering-benchmark": {
+   "name": "LEB - LLM Engineering Benchmark (LEB-100-A)",
+   "grade": "triage",
+   "source": "discovery/triage-rig-code-host-and-datasets.json",
+   "exactCohort": 6,
+   "byRanking": {
+    "valuerank": {
+     "kept": 6,
+     "lost": 23,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "claude-opus-5-5",
+      "gpt-6.1-sol",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 2,
+     "lost": 6,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gpt-6.2-sol",
+      "claude-opus-5-5",
+      "gpt-6.1-sol"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 1,
+     "lost": 14,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   }
+  },
+  "llm2014-zhizhi-benchmark": {
+   "name": "\u81f4\u77e5 LLM Benchmark Dashboard (llm2014 / toyama nao), Agentic coding category",
+   "grade": "triage",
+   "source": "discovery/triage-rig-regional-2.json",
+   "exactCohort": 5,
+   "byRanking": {
+    "valuerank": {
+     "kept": 5,
+     "lost": 24,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "claude-fable-5-2",
+      "gpt-6.2-astra-medium",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 4,
+     "lost": 4,
+     "lostRows": [
+      "claude-fable-5-2",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "claude-fable-5-2-xhigh"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 1,
+     "lost": 14,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   }
+  },
+  "macroscopebench": {
+   "name": "MacroscopeBench (Macroscope)",
+   "grade": "rigorous",
+   "source": "results/latest/cells.json",
+   "exactCohort": 18,
+   "byRanking": {
+    "valuerank": {
+     "kept": 18,
+     "lost": 11,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.1-terra-xhigh",
+      "claude-haiku-5-5",
+      "claude-haiku-5-5-medium",
+      "claude-haiku-5-5-low"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 3,
+     "lost": 5,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gemini-4-carbon",
+      "gpt-6.2-sol"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 12,
+     "lost": 3,
+     "lostRows": [
+      "gemini-4-neon",
+      "gpt-6.1-terra-xhigh",
+      "claude-haiku-5-5-medium"
+     ]
+    }
+   }
+  },
+  "mol-bench": {
+   "name": "MoL-Bench (Museum of Light) v0.1 pilot",
+   "grade": "triage",
+   "source": "discovery/triage-rig-code-host-and-datasets.json",
+   "exactCohort": 6,
+   "byRanking": {
+    "valuerank": {
+     "kept": 6,
+     "lost": 23,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra",
+      "gpt-6.2-astra-high",
+      "claude-fable-5-2",
+      "gpt-6.2-astra-medium",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gpt-6.2-sol-medium",
+      "claude-opus-5-5",
+      "gpt-6.1-sol",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-low"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 1,
+     "lost": 7,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "claude-fable-5-2",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "claude-fable-5-2-xhigh",
+      "claude-opus-5-5",
+      "gpt-6.1-sol"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 6,
+     "lost": 9,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh"
+     ]
+    }
+   }
+  },
+  "o11y-bench": {
+   "name": "o11y-bench (Grafana Labs)",
+   "grade": "triage",
+   "source": "discovery/triage-rig-fireworks-hub.json",
+   "exactCohort": 9,
+   "byRanking": {
+    "valuerank": {
+     "kept": 9,
+     "lost": 20,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gpt-6.2-astra-medium",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "gpt-6.1-terra-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 1,
+     "lost": 7,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "claude-fable-5-2-xhigh",
+      "gpt-6.1-sol"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 4,
+     "lost": 11,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "gpt-6.1-terra-medium"
+     ]
+    }
+   }
+  },
+  "owe-bench": {
+   "name": "OWE-Bench (Mercor)",
+   "grade": "coverage-verified",
+   "source": "assess/screening-rigorous/owe-bench-AB.json + verify/coverage/owe-bench-AB.json",
+   "exactCohort": 7,
+   "byRanking": {
+    "valuerank": {
+     "kept": 7,
+     "lost": 22,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 7,
+     "lost": 1,
+     "lostRows": [
+      "claude-fable-5-2-xhigh"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 1,
+     "lost": 14,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   }
+  },
+  "plato-web-clone-bench": {
+   "name": "Plato Web Clone Bench v1",
+   "grade": "standard-verified",
+   "source": "analysis/coverage_by_ranking.json",
+   "byRanking": {
+    "valuerank": {
+     "kept": 6,
+     "lost": 23,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 4,
+     "lost": 4,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "gemini-4-neon",
+      "gemini-4-carbon",
+      "gpt-6.2-sol"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 0,
+     "lost": 15,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   },
+   "exactCohort": 6
+  },
+  "ramp-swe-bench-v2": {
+   "name": "Ramp SWE-Bench v2 (Bash)",
+   "grade": "standard-verified",
+   "source": "analysis/coverage_by_ranking.json",
+   "byRanking": {
+    "valuerank": {
+     "kept": 7,
+     "lost": 22,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-xhigh",
+      "claude-fable-5-2-xhigh",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "claude-opus-5-5",
+      "gpt-6.1-sol",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 1,
+     "lost": 7,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gpt-6.2-sol",
+      "claude-fable-5-2-xhigh",
+      "claude-opus-5-5",
+      "gpt-6.1-sol"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 5,
+     "lost": 10,
+     "lostRows": [
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-medium"
+     ]
+    }
+   },
+   "exactCohort": 7
+  },
+  "scale-swe-atlas": {
+   "name": "SWE Atlas (Scale Labs, overall: Codebase QnA + Test Writing + Refactoring)",
+   "grade": "standard-verified",
+   "source": "analysis/coverage_by_ranking.json",
+   "byRanking": {
+    "valuerank": {
+     "kept": 7,
+     "lost": 22,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 7,
+     "lost": 1,
+     "lostRows": [
+      "claude-fable-5-2-xhigh"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 1,
+     "lost": 14,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   },
+   "exactCohort": 8
+  },
+  "slopcode-bench": {
+   "name": "SlopCodeBench (SCBench) v1.0",
+   "grade": "standard-verified",
+   "source": "analysis/coverage_by_ranking.json",
+   "byRanking": {
+    "valuerank": {
+     "kept": 1,
+     "lost": 28,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gpt-6.2-astra-medium",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "claude-opus-5-5",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 0,
+     "lost": 8,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "claude-fable-5-2-xhigh",
+      "claude-opus-5-5",
+      "gpt-6.1-sol"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 0,
+     "lost": 15,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   },
+   "exactCohort": 1
+  },
+  "sudo-l7": {
+   "name": "sudo L7 (Surge AI)",
+   "grade": "coverage-verified",
+   "source": "assess/screening-rigorous/sudo-l7-AB.json + verify/coverage/sudo-l7-AB.json",
+   "exactCohort": 7,
+   "byRanking": {
+    "valuerank": {
+     "kept": 7,
+     "lost": 22,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 6,
+     "lost": 2,
+     "lostRows": [
+      "gemini-4-neon",
+      "claude-fable-5-2-xhigh"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 1,
+     "lost": 14,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   }
+  },
+  "swe-marathon": {
+   "name": "SWE-Marathon (Abundant AI)",
+   "grade": "coverage-verified",
+   "source": "assess/screening-rigorous/swe-marathon-AB.json + verify/coverage/swe-marathon-AB.json",
+   "exactCohort": 7,
+   "byRanking": {
+    "valuerank": {
+     "kept": 7,
+     "lost": 22,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 7,
+     "lost": 1,
+     "lostRows": [
+      "claude-fable-5-2-xhigh"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 1,
+     "lost": 14,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   }
+  },
+  "tbench-terminal-bench-4-1": {
+   "name": "Terminal-Bench 4.1 official leaderboard (tbench.ai)",
+   "grade": "standard-verified",
+   "source": "analysis/coverage_by_ranking.json",
+   "byRanking": {
+    "valuerank": {
+     "kept": 7,
+     "lost": 22,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 7,
+     "lost": 1,
+     "lostRows": [
+      "claude-fable-5-2-xhigh"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 1,
+     "lost": 14,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   },
+   "exactCohort": 8
+  },
+  "vals-code-migration": {
+   "name": "Vals Code Migration v1.1",
+   "grade": "triage",
+   "source": "discovery/triage-rig-effort-sweeps-and-vendor-evals.json",
+   "exactCohort": 7,
+   "byRanking": {
+    "valuerank": {
+     "kept": 7,
+     "lost": 22,
+     "lostRows": [
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-sol",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 3,
+     "lost": 5,
+     "lostRows": [
+      "gemini-4-neon",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "claude-fable-5-2-xhigh",
+      "gpt-6.1-sol"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 2,
+     "lost": 13,
+     "lostRows": [
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   }
+  },
+  "vals-terminal-bench-4": {
+   "name": "Vals Terminal-Bench 4.0",
+   "grade": "triage",
+   "source": "discovery/triage-rig-effort-sweeps-and-vendor-evals.json",
+   "exactCohort": 8,
+   "byRanking": {
+    "valuerank": {
+     "kept": 8,
+     "lost": 21,
+     "lostRows": [
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-sol",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 4,
+     "lost": 4,
+     "lostRows": [
+      "gemini-4-neon",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "gpt-6.1-sol"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 2,
+     "lost": 13,
+     "lostRows": [
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   }
+  },
+  "vals-vcb-1-100": {
+   "name": "Vibe Code Bench 1-100 v1.1 (Vals AI)",
+   "grade": "standard-verified",
+   "source": "analysis/coverage_by_ranking.json",
+   "byRanking": {
+    "valuerank": {
+     "kept": 0,
+     "lost": 29,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gpt-6.2-astra-medium",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "claude-opus-5-5",
+      "gpt-6.1-sol",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 0,
+     "lost": 8,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gemini-4-carbon",
+      "gpt-6.2-sol",
+      "claude-fable-5-2-xhigh",
+      "claude-opus-5-5",
+      "gpt-6.1-sol"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 0,
+     "lost": 15,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   },
+   "exactCohort": 0
+  },
+  "vercel-deepsecbench": {
+   "name": "Vercel DeepsecBench",
+   "grade": "standard-verified",
+   "source": "analysis/coverage_by_ranking.json",
+   "byRanking": {
+    "valuerank": {
+     "kept": 9,
+     "lost": 20,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 2,
+     "lost": 6,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "gemini-4-neon",
+      "claude-fable-5-2",
+      "gpt-6.2-sol",
+      "claude-fable-5-2-xhigh",
+      "gpt-6.1-sol"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 4,
+     "lost": 11,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-high"
+     ]
+    }
+   },
+   "exactCohort": 9
+  },
+  "vibecoding1c-bench": {
+   "name": "1C development bench v2 (vibecoding1c.ru)",
+   "grade": "triage",
+   "source": "discovery/triage-rig-regional-2.json",
+   "exactCohort": 5,
+   "byRanking": {
+    "valuerank": {
+     "kept": 5,
+     "lost": 24,
+     "lostRows": [
+      "gpt-6.2-astra-xhigh",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gemini-4-carbon",
+      "gpt-6.2-sol-xhigh",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-xhigh",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 5,
+     "lost": 3,
+     "lostRows": [
+      "gemini-4-neon",
+      "gemini-4-carbon",
+      "claude-fable-5-2-xhigh"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 0,
+     "lost": 15,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gemini-4-neon",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   }
+  },
+  "vulcanbench": {
+   "name": "VulcanBench Frontier v4",
+   "grade": "rigorous",
+   "source": "results/latest/cells.json",
+   "exactCohort": 28,
+   "byRanking": {
+    "valuerank": {
+     "kept": 28,
+     "lost": 1,
+     "lostRows": [
+      "gemini-4-carbon"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 7,
+     "lost": 1,
+     "lostRows": [
+      "gemini-4-carbon"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 15,
+     "lost": 0,
+     "lostRows": []
+    }
+   }
+  },
+  "vulnhunter": {
+   "name": "VulnHunter (zero-hint defensive security audit for vendor CLI agents)",
+   "grade": "triage",
+   "source": "discovery/triage-rig-code-host-and-datasets.json",
+   "exactCohort": 5,
+   "byRanking": {
+    "valuerank": {
+     "kept": 5,
+     "lost": 24,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "claude-fable-5-2",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol",
+      "gpt-6.2-sol-high",
+      "claude-fable-5-2-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "claude-opus-5-5",
+      "gpt-6.1-sol",
+      "gpt-6.1-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "claude-haiku-5-5",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "claude-haiku-5-5-low",
+      "gpt-6-luna-high",
+      "gpt-6-luna-low",
+      "gpt-6-luna-medium"
+     ]
+    },
+    "frontier-leaders": {
+     "kept": 3,
+     "lost": 5,
+     "lostRows": [
+      "gpt-6.2-astra",
+      "claude-fable-5-2",
+      "gpt-6.2-sol",
+      "claude-opus-5-5",
+      "gpt-6.1-sol"
+     ]
+    },
+    "ai-coding-daily": {
+     "kept": 1,
+     "lost": 14,
+     "lostRows": [
+      "gpt-6.2-astra-high",
+      "gemini-4-neon-high",
+      "gpt-6.2-astra-medium",
+      "gpt-6.2-sol-high",
+      "gemini-4-neon-medium",
+      "gpt-6.2-sol-medium",
+      "gpt-6.1-terra-xhigh",
+      "gpt-6.2-sol-low",
+      "gpt-6.1-terra-high",
+      "claude-haiku-5-5-medium",
+      "gpt-6.1-terra-medium",
+      "gpt-6-luna-xhigh",
+      "gpt-6-luna-high",
+      "gpt-6-luna-medium"
+     ]
+    }
+   }
+  }
+ }
+}

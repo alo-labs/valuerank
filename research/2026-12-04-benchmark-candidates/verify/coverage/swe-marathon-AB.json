@@ -1,0 +1,411 @@
+{
+ "slug": "swe-marathon",
+ "range": "AB",
+ "items": [
+  {
+   "id": "A1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "displayLabel:`GPT-6.2 Astra (max)`,reasoningEffort:`max`,modelVariant:`openai/gpt-6.2-astra@max`,scaffold:`Codex`",
+   "rendered": false,
+   "reason": "Every v1.2 data row has name, reasoningEffort and a versioned modelVariant (e.g. meta/muse-wonder-1.0@max); the hand-added MiniMax M4 row also carries reasoningEffort max. Rendered footnote: '(max) indicates reasoning effort'. Different path from the screening: v1.2 leaderboard object in the page's JS bundle (modelVariant/reasoningEffort fields), every modelVariant@effort string in the v1.2 trial data, and the Fireworks index.json import as cross-check (matches all 15 data rows)."
+  },
+  {
+   "id": "A2",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "\"startedAt\":\"2026-11-16 15:00 UTC\",\"status\":\"success\"",
+   "rendered": false,
+   "reason": "Public, capturable static board (data embedded in the JS bundle; repo holds no leaderboard data file: README, CHANGELOG (v1.1 only), scripts). No date is rendered on the board or on per-task views, even with run rows expanded; dates exist only as per-trial startedAt in the bundle (v1.2: 2026-11-12 to 11-26) and none for the MiniMax M4 row. Partial stands."
+  },
+  {
+   "id": "A3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "pass1:80.83333333333334,tokAvg:21.832,nTasks:20,nLoggedTrials:120,minTrialsPerTask:6,pass1Label:`80.8`",
+   "rendered": false,
+   "reason": "pass1 is a percentage (mean per-task pass rate over k=6 binary trials); Fireworks labels it 'Score (pass@1)', unit percent."
+  },
+  {
+   "id": "A4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "reasoningEffort:`xhigh`,modelVariant:`gemini/gemini-4-neon@xhigh`,scaffold:`Antigravity CLI`",
+   "rendered": false,
+   "reason": "scaffold field on every v1.2 row and on the MiniMax M4 row (Codex, Claude Code, Antigravity CLI, Muse Code); scripts/run-benchmark.sh shows Harbor 0.20.0 as the outer harness."
+  },
+  {
+   "id": "A5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "(max) indicates reasoning effort. All evals were conducted by Abundant.",
+   "rendered": true,
+   "reason": "Board states owner-run evals; 15 data rows each have 120 logged trials with trajectories. Caveat for the lead: the MiniMax M4 row (44.0%) is hand-added in the bundle with no trial data, absent from per-task boards and from the Fireworks import; its provenance cannot be checked (MiniMax M4 card cites the board, README 12/2026). Not a cohort row."
+  },
+  {
+   "id": "A6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "20 realistic, multi-hour SWE tasks to challenge frontier coding agents.",
+   "rendered": true,
+   "reason": "Tasks: compiler, Kubernetes, LSP and Next.js rewrites, product clones, kernel and ML engineering, all graded by verifiers on code the agent writes (task prompt read, e.g. zstd-decoder)."
+  },
+  {
+   "id": "A7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "\"startedAt\":\"2026-11-16 15:00 UTC\",\"status\":\"success\"",
+   "rendered": false,
+   "reason": "v1.2 trial dates in the bundle run 2026-11-12 to 2026-11-26, inside 2026-11-04..12-04; Fireworks import last_updated 2026-12-03."
+  },
+  {
+   "id": "A8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "80.8% best pass rate",
+   "rendered": true,
+   "reason": "Top 80.8%, spread to 29.2%; per-task pass rates 4.4% to 100%; not saturated."
+  },
+  {
+   "id": "A9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "SWE-Marathon by Abundant AI",
+   "rendered": true,
+   "reason": "Owner-run by Abundant; Fireworks names contributor Abundant; no Artificial Analysis involvement found."
+  },
+  {
+   "id": "B1",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "name:`GPT-6.2 Astra`,displayLabel:`GPT-6.2 Astra (max)`,reasoningEffort:`max`,modelVariant:`openai/gpt-6.2-astra@max`",
+   "rendered": false,
+   "reason": "Cohort wants xhigh; the only v1.2 row for GPT-6.2 Astra is openai/gpt-6.2-astra@max (no other openai/gpt-6.2-astra variant anywhere in the v1.2 trial data). Same model, other effort: partial. Shared source with screening: same board (different path: bundle data, not rendered text)."
+  },
+  {
+   "id": "B2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "name:`GPT-6.2 Astra`,displayLabel:`GPT-6.2 Astra (max)`,reasoningEffort:`max`,modelVariant:`openai/gpt-6.2-astra@max`",
+   "rendered": false,
+   "reason": "v1.2 data row openai/gpt-6.2-astra@max at the cohort effort; 120 logged trials (6 per task x 20). Same row in Fireworks import (effort max). Shared source with screening: same board (different path: bundle data, not rendered text)."
+  },
+  {
+   "id": "B3",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "name:`GPT-6.2 Astra`,displayLabel:`GPT-6.2 Astra (max)`,reasoningEffort:`max`,modelVariant:`openai/gpt-6.2-astra@max`",
+   "rendered": false,
+   "reason": "Cohort wants high; the only v1.2 row for GPT-6.2 Astra is openai/gpt-6.2-astra@max (no other openai/gpt-6.2-astra variant anywhere in the v1.2 trial data). Same model, other effort: partial. Shared source with screening: same board (different path: bundle data, not rendered text)."
+  },
+  {
+   "id": "B4",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "name:`GPT-6.2 Astra`,displayLabel:`GPT-6.2 Astra (max)`,reasoningEffort:`max`,modelVariant:`openai/gpt-6.2-astra@max`",
+   "rendered": false,
+   "reason": "Cohort wants medium; the only v1.2 row for GPT-6.2 Astra is openai/gpt-6.2-astra@max (no other openai/gpt-6.2-astra variant anywhere in the v1.2 trial data). Same model, other effort: partial. Shared source with screening: same board (different path: bundle data, not rendered text)."
+  },
+  {
+   "id": "B5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "name:`GPT-6.2 Sol`,displayLabel:`GPT-6.2 Sol (max)`,reasoningEffort:`max`,modelVariant:`openai/gpt-6.2-sol@max`",
+   "rendered": false,
+   "reason": "v1.2 data row openai/gpt-6.2-sol@max at the cohort effort; 120 logged trials (6 per task x 20). Same row in Fireworks import (effort max). Shared source with screening: same board (different path: bundle data, not rendered text)."
+  },
+  {
+   "id": "B6",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "name:`GPT-6.2 Sol`,displayLabel:`GPT-6.2 Sol (max)`,reasoningEffort:`max`,modelVariant:`openai/gpt-6.2-sol@max`",
+   "rendered": false,
+   "reason": "Cohort wants xhigh; the only v1.2 row for GPT-6.2 Sol is openai/gpt-6.2-sol@max (no other openai/gpt-6.2-sol variant anywhere in the v1.2 trial data). Same model, other effort: partial. Shared source with screening: same board (different path: bundle data, not rendered text)."
+  },
+  {
+   "id": "B7",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "name:`GPT-6.2 Sol`,displayLabel:`GPT-6.2 Sol (max)`,reasoningEffort:`max`,modelVariant:`openai/gpt-6.2-sol@max`",
+   "rendered": false,
+   "reason": "Cohort wants high; the only v1.2 row for GPT-6.2 Sol is openai/gpt-6.2-sol@max (no other openai/gpt-6.2-sol variant anywhere in the v1.2 trial data). Same model, other effort: partial. Shared source with screening: same board (different path: bundle data, not rendered text)."
+  },
+  {
+   "id": "B8",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "name:`GPT-6.2 Sol`,displayLabel:`GPT-6.2 Sol (max)`,reasoningEffort:`max`,modelVariant:`openai/gpt-6.2-sol@max`",
+   "rendered": false,
+   "reason": "Cohort wants medium; the only v1.2 row for GPT-6.2 Sol is openai/gpt-6.2-sol@max (no other openai/gpt-6.2-sol variant anywhere in the v1.2 trial data). Same model, other effort: partial. Shared source with screening: same board (different path: bundle data, not rendered text)."
+  },
+  {
+   "id": "B9",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "name:`GPT-6.2 Sol`,displayLabel:`GPT-6.2 Sol (max)`,reasoningEffort:`max`,modelVariant:`openai/gpt-6.2-sol@max`",
+   "rendered": false,
+   "reason": "Cohort wants low; the only v1.2 row for GPT-6.2 Sol is openai/gpt-6.2-sol@max (no other openai/gpt-6.2-sol variant anywhere in the v1.2 trial data). Same model, other effort: partial. Shared source with screening: same board (different path: bundle data, not rendered text)."
+  },
+  {
+   "id": "B10",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "name:`GPT-6.1 Sol`,displayLabel:`GPT-6.1 Sol (max)`,reasoningEffort:`max`,modelVariant:`openai/gpt-6.1-sol@max`",
+   "rendered": false,
+   "reason": "v1.2 data row openai/gpt-6.1-sol@max at the cohort effort; 120 logged trials (6 per task x 20). Same row in Fireworks import (effort max). Shared source with screening: same board (different path: bundle data, not rendered text)."
+  },
+  {
+   "id": "B11",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "name:`GPT-6.1 Sol`,displayLabel:`GPT-6.1 Sol (max)`,reasoningEffort:`max`,modelVariant:`openai/gpt-6.1-sol@max`",
+   "rendered": false,
+   "reason": "Cohort wants medium; the only v1.2 row for GPT-6.1 Sol is openai/gpt-6.1-sol@max (no other openai/gpt-6.1-sol variant anywhere in the v1.2 trial data). Same model, other effort: partial. Shared source with screening: same board (different path: bundle data, not rendered text)."
+  },
+  {
+   "id": "B12",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": "none",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "",
+   "rendered": false,
+   "reason": "No GPT-6.1 Terra (xhigh) in the v1.2 leaderboard object or v1.2 trial data (all 15 modelVariants listed), nor in the rendered 16-row board or Fireworks import. Bundle strings 'Ember' 0; 'Terra' only as gpt-5.6-terra in the v1.1 archive."
+  },
+  {
+   "id": "B13",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": "none",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "",
+   "rendered": false,
+   "reason": "No GPT-6.1 Terra (high) in the v1.2 leaderboard object or v1.2 trial data (all 15 modelVariants listed), nor in the rendered 16-row board or Fireworks import. Bundle strings 'Ember' 0; 'Terra' only as gpt-5.6-terra in the v1.1 archive."
+  },
+  {
+   "id": "B14",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": "none",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "",
+   "rendered": false,
+   "reason": "No GPT-6.1 Terra (medium) in the v1.2 leaderboard object or v1.2 trial data (all 15 modelVariants listed), nor in the rendered 16-row board or Fireworks import. Bundle strings 'Ember' 0; 'Terra' only as gpt-5.6-terra in the v1.1 archive."
+  },
+  {
+   "id": "B15",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": "none",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "",
+   "rendered": false,
+   "reason": "No GPT-6 Luna (xhigh) in the v1.2 leaderboard object or v1.2 trial data (all 15 modelVariants listed), nor in the rendered 16-row board or Fireworks import. Bundle strings 'Ember' 0; 'Terra' only as gpt-5.6-terra in the v1.1 archive. The v1.1 ARCHIVE has openai/gpt-6-luna@max, but v1.1 is not the current edition (edition rule: current public version, no transfer across versions)."
+  },
+  {
+   "id": "B16",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": "none",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "",
+   "rendered": false,
+   "reason": "No GPT-6 Luna (high) in the v1.2 leaderboard object or v1.2 trial data (all 15 modelVariants listed), nor in the rendered 16-row board or Fireworks import. Bundle strings 'Ember' 0; 'Terra' only as gpt-5.6-terra in the v1.1 archive."
+  },
+  {
+   "id": "B17",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": "none",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "",
+   "rendered": false,
+   "reason": "No GPT-6 Luna (medium) in the v1.2 leaderboard object or v1.2 trial data (all 15 modelVariants listed), nor in the rendered 16-row board or Fireworks import. Bundle strings 'Ember' 0; 'Terra' only as gpt-5.6-terra in the v1.1 archive."
+  },
+  {
+   "id": "B18",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": "none",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "",
+   "rendered": false,
+   "reason": "No GPT-6 Luna (low) in the v1.2 leaderboard object or v1.2 trial data (all 15 modelVariants listed), nor in the rendered 16-row board or Fireworks import. Bundle strings 'Ember' 0; 'Terra' only as gpt-5.6-terra in the v1.1 archive."
+  },
+  {
+   "id": "B19",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "name:`Gemini 4 Neon`,displayLabel:`Gemini 4 Neon (xhigh)`,reasoningEffort:`xhigh`,modelVariant:`gemini/gemini-4-neon@xhigh`",
+   "rendered": false,
+   "reason": "v1.2 data row gemini/gemini-4-neon@xhigh at the cohort effort; 120 logged trials (6 per task x 20). Same row in Fireworks import (effort xhigh). Shared source with screening: same board (different path: bundle data, not rendered text)."
+  },
+  {
+   "id": "B20",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "name:`Gemini 4 Neon`,displayLabel:`Gemini 4 Neon (xhigh)`,reasoningEffort:`xhigh`,modelVariant:`gemini/gemini-4-neon@xhigh`",
+   "rendered": false,
+   "reason": "Cohort wants high; the only v1.2 row for Gemini 4 Neon is gemini/gemini-4-neon@xhigh (no other gemini/gemini-4-neon variant anywhere in the v1.2 trial data). Same model, other effort: partial. Shared source with screening: same board (different path: bundle data, not rendered text)."
+  },
+  {
+   "id": "B21",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "name:`Gemini 4 Neon`,displayLabel:`Gemini 4 Neon (xhigh)`,reasoningEffort:`xhigh`,modelVariant:`gemini/gemini-4-neon@xhigh`",
+   "rendered": false,
+   "reason": "Cohort wants medium; the only v1.2 row for Gemini 4 Neon is gemini/gemini-4-neon@xhigh (no other gemini/gemini-4-neon variant anywhere in the v1.2 trial data). Same model, other effort: partial. Shared source with screening: same board (different path: bundle data, not rendered text)."
+  },
+  {
+   "id": "B22",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "name:`Gemini 4 Carbon`,displayLabel:`Gemini 4 Carbon (high)`,reasoningEffort:`high`,modelVariant:`gemini/gemini-4-carbon@high`",
+   "rendered": false,
+   "reason": "v1.2 data row gemini/gemini-4-carbon@high at the cohort effort; 120 logged trials (6 per task x 20). Same row in Fireworks import (effort high). Shared source with screening: same board (different path: bundle data, not rendered text)."
+  },
+  {
+   "id": "B23",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "name:`Claude Fable 5.2`,displayLabel:`Claude Fable 5.2 (max)`,reasoningEffort:`max`,modelVariant:`anthropic/claude-fable-5-2@max`",
+   "rendered": false,
+   "reason": "v1.2 data row anthropic/claude-fable-5-2@max at the cohort effort; 120 logged trials (6 per task x 20). Same row in Fireworks import (effort max). Shared source with screening: same board (different path: bundle data, not rendered text)."
+  },
+  {
+   "id": "B24",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "name:`Claude Fable 5.2`,displayLabel:`Claude Fable 5.2 (max)`,reasoningEffort:`max`,modelVariant:`anthropic/claude-fable-5-2@max`",
+   "rendered": false,
+   "reason": "Cohort wants xhigh; the only v1.2 row for Claude Fable 5.2 is anthropic/claude-fable-5-2@max (no other anthropic/claude-fable-5-2 variant anywhere in the v1.2 trial data). Same model, other effort: partial. v1.1 archive had Fable 5.1, not 5.2. Shared source with screening: same board (different path: bundle data, not rendered text)."
+  },
+  {
+   "id": "B25",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "name:`Claude Fable 5.2`,displayLabel:`Claude Fable 5.2 (max)`,reasoningEffort:`max`,modelVariant:`anthropic/claude-fable-5-2@max`",
+   "rendered": false,
+   "reason": "Cohort wants high; the only v1.2 row for Claude Fable 5.2 is anthropic/claude-fable-5-2@max (no other anthropic/claude-fable-5-2 variant anywhere in the v1.2 trial data). Same model, other effort: partial. v1.1 archive had Fable 5.1, not 5.2. Shared source with screening: same board (different path: bundle data, not rendered text)."
+  },
+  {
+   "id": "B26",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": "native",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "name:`Claude Opus 5.5`,displayLabel:`Claude Opus 5.5 (max)`,reasoningEffort:`max`,modelVariant:`anthropic/claude-opus-5-5@max`",
+   "rendered": false,
+   "reason": "v1.2 data row anthropic/claude-opus-5-5@max at the cohort effort; 120 logged trials (6 per task x 20). Same row in Fireworks import (effort max). Shared source with screening: same board (different path: bundle data, not rendered text)."
+  },
+  {
+   "id": "B27",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "name:`Claude Haiku 5.5`,displayLabel:`Claude Haiku 5.5 (max)`,reasoningEffort:`max`,modelVariant:`anthropic/claude-haiku-5-5@max`",
+   "rendered": false,
+   "reason": "Cohort wants xhigh; the only v1.2 row for Claude Haiku 5.5 is anthropic/claude-haiku-5-5@max (no other anthropic/claude-haiku-5-5 variant anywhere in the v1.2 trial data). Same model, other effort: partial. Archive v1.1 also has only claude-haiku-5-5@max. Shared source with screening: same board (different path: bundle data, not rendered text)."
+  },
+  {
+   "id": "B28",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "name:`Claude Haiku 5.5`,displayLabel:`Claude Haiku 5.5 (max)`,reasoningEffort:`max`,modelVariant:`anthropic/claude-haiku-5-5@max`",
+   "rendered": false,
+   "reason": "Cohort wants medium; the only v1.2 row for Claude Haiku 5.5 is anthropic/claude-haiku-5-5@max (no other anthropic/claude-haiku-5-5 variant anywhere in the v1.2 trial data). Same model, other effort: partial. Shared source with screening: same board (different path: bundle data, not rendered text)."
+  },
+  {
+   "id": "B29",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": "partial",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "name:`Claude Haiku 5.5`,displayLabel:`Claude Haiku 5.5 (max)`,reasoningEffort:`max`,modelVariant:`anthropic/claude-haiku-5-5@max`",
+   "rendered": false,
+   "reason": "Cohort wants low; the only v1.2 row for Claude Haiku 5.5 is anthropic/claude-haiku-5-5@max (no other anthropic/claude-haiku-5-5 variant anywhere in the v1.2 trial data). Same model, other effort: partial. Shared source with screening: same board (different path: bundle data, not rendered text)."
+  },
+  {
+   "id": "B30",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": "none",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "",
+   "rendered": false,
+   "reason": "No Muse Ember (max) in the v1.2 leaderboard object or v1.2 trial data (all 15 modelVariants listed), nor in the rendered 16-row board or Fireworks import. Bundle strings 'Ember' 0; 'Terra' only as gpt-5.6-terra in the v1.1 archive. Only Muse rows: meta/muse-wonder-1.0@max (v1.2); muse-spark-1.3, muse-wonder (v1.1 archive)."
+  },
+  {
+   "id": "B31",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": "none",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "",
+   "rendered": false,
+   "reason": "No Muse Ember (xhigh) in the v1.2 leaderboard object or v1.2 trial data (all 15 modelVariants listed), nor in the rendered 16-row board or Fireworks import. Bundle strings 'Ember' 0; 'Terra' only as gpt-5.6-terra in the v1.1 archive."
+  }
+ ],
+ "blocked": [
+  "GitHub API (api.github.com) refused: repository not enabled for this session; repo read via raw.githubusercontent.com and the built-in browser instead.",
+  "Direct curl to www.swe-marathon.org and fireworks.ai failed from the container; both read in the built-in browser."
+ ],
+ "security_notes": []
+}

@@ -1,0 +1,542 @@
+{
+ "rows": [
+  {
+   "slug": "macroscopebench",
+   "owner_url": "https://macroscope.com/benchmark",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-opus-5-5",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-medium",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low"
+   ],
+   "cohort_partial": [
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.1-terra-xhigh",
+    "gemini-4-neon",
+    "claude-fable-5-2"
+   ],
+   "last_update": "owner page undated; Fireworks mirror 'Last updated Nov 26, 2026' shows an older row set without GPT-6.2, so the owner board changed after 2026-11-26",
+   "runner": "owner (Macroscope, a code-review product vendor; 'the benchmark we use to build and tune' its product); 3 runs per configuration; not a model vendor",
+   "sdlc_fit": "yes (code review: catching known bugs in the commits that introduced them)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://macroscope.com/benchmark",
+    "note": "67 model-effort rows. 18 exact cohort rows; missing Haiku 5.5, Gemini 4 Carbon, Muse Ember and the max/xhigh rows of GPT-6.2 Astra/Sol, Fable 5.2 max, Terra xhigh, Neon xhigh. No date on the owner page (A-item risk). Kept at exact effort: ValueRank 18/29, Frontier Leaders 3/8, AI Coding Daily 12/15.",
+    "quote": "| 1 | Claude Opus 5.5 | max | 83.8% | 84.0% | 83.9 | $11.58 |"
+   }
+  },
+  {
+   "slug": "o11y-bench",
+   "owner_url": "https://o11ybench.ai/leaderboard",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-opus-5-5",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low",
+    "gpt-6.1-sol-medium",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low"
+   ],
+   "cohort_partial": [
+    "gpt-6.1-sol"
+   ],
+   "last_update": "2026-10-28 (latest per-row run date; no page date); version 1.1",
+   "runner": "owner (Grafana Labs, an observability vendor); open-weight models via OpenRouter or Fireworks; not a model vendor",
+   "sdlc_fit": "partial (operating production systems: observability queries, incident investigation, dashboard changes; SRE side of SDLC)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://o11ybench.ai/leaderboard",
+    "note": "71 rows with an Effort column. No GPT-6.2, Gemini 4 Neon/Carbon, Fable 5.2, GPT-6.1 Terra or Muse Ember rows; GPT-6.1 Sol has low/medium/high/xhigh but not max. Kept at exact effort: ValueRank 9/29, Frontier Leaders 1/8, AI Coding Daily 4/15.",
+    "quote": "| 8 | claude-opus-5-5 | max | 87.5% | 92.2% | $1.691 | 2026-10-22 |"
+   }
+  },
+  {
+   "slug": "android-bench",
+   "owner_url": "https://developer.android.com/bench",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-fable-5-2",
+    "claude-opus-5-5",
+    "gpt-6.1-sol",
+    "gemini-4-neon-high",
+    "gemini-4-carbon"
+   ],
+   "cohort_partial": [
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "gpt-6.1-sol-medium",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-medium",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low",
+    "gemini-4-neon",
+    "gemini-4-neon-medium"
+   ],
+   "last_update": "2026-11-26 (methodology page 'Last updated'); changelog latest entry 2026-11-18 (Fable 5.2 added)",
+   "runner": "owner (Google Android Developers team; 5 runs per task in provider agents). Google is a model vendor with Gemini rows on the board",
+   "sdlc_fit": "yes (long-horizon Android app engineering: upgrades, features, new apps, ports)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://developer.android.com/bench",
+    "note": "Reasoning level shown in each model name since 2026-10-26. Terra and Haiku rows are at max (not cohort efforts); GPT 6 Luna at 'default'. Exactly 5 exact rows; vendor-run independence should be checked. Kept at exact effort: ValueRank 5/29, Frontier Leaders 4/8, AI Coding Daily 1/15.",
+    "quote": "Claude Fable 5.2 (max) claude-code 40.0 (24.0 — 54.7) 87.7 84.3 $2989.6"
+   }
+  },
+  {
+   "slug": "cwe-bench",
+   "owner_url": "https://cwe-bench.com",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-fable-5-2-high",
+    "gemini-4-neon-high",
+    "gemini-4-carbon",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-sol-high",
+    "gpt-6.1-terra-high"
+   ],
+   "cohort_partial": [
+    "claude-opus-5-5",
+    "claude-fable-5-2",
+    "claude-fable-5-2-xhigh",
+    "gemini-4-neon",
+    "gemini-4-neon-medium",
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.1-terra-medium"
+   ],
+   "last_update": "2026-12-03 ('Results as of December 3, 2026'; version label v2 Nov 2)",
+   "runner": "owner (Collinear AI, benchmark authors) running each model in its vendor harness at high reasoning; not a model vendor",
+   "sdlc_fit": "partial/yes (vulnerability audit and repair in real repositories; patch must keep functionality)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://cwe-bench.com",
+    "note": "Effort is one fixed documented level (high), not a per-row column; counted exact per the preregistration's fixed-effort rule. Opus 5.5 is only at high (cohort is max). New evidence versus the ledger's vendor-cited CWE-bench exclusions. Kept at exact effort: ValueRank 6/29, Frontier Leaders 1/8, AI Coding Daily 4/15.",
+    "quote": "| 1 | Claude Fable 5.2 | Claude Code | High | 75.0% | December 3, 2026 |"
+   }
+  },
+  {
+   "slug": "agenticrl-bench",
+   "owner_url": "https://www.kaggle.com/benchmarks/eigent/agenticrl-bench",
+   "effort_per_row": "some",
+   "cohort_exact": [
+    "gpt-6.1-sol",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "claude-opus-5-5",
+    "gemini-4-carbon",
+    "gemini-4-neon-high"
+   ],
+   "cohort_partial": [
+    "gpt-6.1-sol-medium",
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gemini-4-neon",
+    "gemini-4-neon-medium"
+   ],
+   "last_update": "2026-11-22 (Kaggle board latest evaluation, via BenchLM mirror); Eigent's own board updated 2026-11-14",
+   "runner": "Kaggle runs the board ('Kaggle runs the board itself'); benchmark by Eigent AI; not a model vendor",
+   "sdlc_fit": "partial (fixing incidents and upgrading libraries in RL training stacks; 19 tasks)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://benchlm.ai/benchmarks/agenticrl-bench",
+    "note": "Exact rows rest on a board-level statement of fixed effort per harness, read from BenchLM's mirror; the Kaggle page is JavaScript-only and was not read. Eigent's own board (effort per row) adds Fable 5.2 max but lacks the GPT-6.x and Neon rows. Verify on Kaggle before relying on it. Kept at exact effort: ValueRank 6/29, Frontier Leaders 5/8, AI Coding Daily 1/15.",
+    "quote": "each model in its vendor's coding agent (Codex CLI and Claude Code at max effort, Antigravity CLI at high)"
+   }
+  },
+  {
+   "slug": "scarfbench",
+   "owner_url": "https://www.kaggle.com/benchmarks/ibm-research/scarfbench",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-opus-5-5",
+    "gpt-6.1-sol"
+   ],
+   "cohort_partial": [],
+   "last_update": "2026-10-17 (evaluation window 2026-10-13 to 10-17, via BenchLM mirror)",
+   "runner": "Kaggle reproduced and ran IBM Research's benchmark",
+   "sdlc_fit": "yes (Java framework migration)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://benchlm.ai/benchmarks/scarfbench",
+    "note": "Effort and harness on every row, but only 2 exact cohort rows (fewer than 5). Kept at exact effort: ValueRank 2/29, Frontier Leaders 2/8, AI Coding Daily 0/15.",
+    "quote": "| 2 | Claude Opus 5.5 | max reasoning | Claude Code (2.1.280) | 70.5% |"
+   }
+  },
+  {
+   "slug": "nextjs-evals",
+   "owner_url": "https://www.nextjs.org/evals",
+   "effort_per_row": "some",
+   "cohort_exact": [
+    "gpt-6.1-terra-high",
+    "gpt-6-luna-high"
+   ],
+   "cohort_partial": [
+    "claude-opus-5-5"
+   ],
+   "last_update": "2026-10-30 ('Last run date: October 30, 2026')",
+   "runner": "owner (Vercel); harness per row (Codex, Claude Code, OpenCode)",
+   "sdlc_fit": "yes (Next.js coding tasks)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.nextjs.org/evals",
+    "note": "Effort in parentheses on OpenAI/Anthropic rows only; 2 exact cohort rows. Kept at exact effort: ValueRank 2/29, Frontier Leaders 0/8, AI Coding Daily 2/15.",
+    "quote": "| GPT 6.1 Terra (high) | Codex | 169.36s | $0.080 | 100% | 100% |"
+   }
+  },
+  {
+   "slug": "reactbench",
+   "owner_url": "https://www.reactbench.com/",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-opus-5-5"
+   ],
+   "cohort_partial": [],
+   "last_update": "not stated on page (BenchLM snapshot 2026-12-03)",
+   "runner": "owner (Million); runner not stated",
+   "sdlc_fit": "yes (React coding work)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.reactbench.com/",
+    "note": "Only cohort version is Opus 5.5 (five efforts): 1 exact row. Kept at exact effort: ValueRank 1/29, Frontier Leaders 1/8, AI Coding Daily 0/15.",
+    "quote": "| Opus 5.5 · Max | Max | Anthropic | 54.4% | $5.64 |"
+   }
+  },
+  {
+   "slug": "bird-dii",
+   "owner_url": "https://livesqlbench.ai/data-intelligence-index/",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-opus-5-5"
+   ],
+   "cohort_partial": [
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium"
+   ],
+   "last_update": "2026-11-09 (DII v1.0 Muscle release)",
+   "runner": "owner (HKU BIRD Team), mini-swe-agent reference setup",
+   "sdlc_fit": "partial (data/SQL engineering including DB application debugging)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/bird-bench/Data-Intelligence-Index/main/README.md",
+    "note": "12 models; 1 exact cohort row; GPT-6.1 Sol only at high. Kept at exact effort: ValueRank 1/29, Frontier Leaders 1/8, AI Coding Daily 0/15.",
+    "quote": "| 1 | Claude Opus 5.5 (max) | **71.2** | 80.0 | 60.8 | 68.4 | 85.2 | 70.4 | 79.8 | 54.1 |"
+   }
+  },
+  {
+   "slug": "21st-dev-benchmarks",
+   "owner_url": "https://21st.dev/benchmarks/leaderboard",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-low",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "claude-fable-5-2",
+    "claude-fable-5-2-xhigh",
+    "claude-fable-5-2-high",
+    "claude-opus-5-5",
+    "gemini-4-carbon"
+   ],
+   "last_update": "2026-11-17 (Copy Bench); 2026-11-12 (Design System Bench)",
+   "runner": "not stated (21st.dev)",
+   "sdlc_fit": "yes (front-end UI implementation)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://21st.dev/benchmarks/leaderboard",
+    "note": "No effort labels or runner statement; 0 exact. Kept at exact effort: ValueRank 0/29, Frontier Leaders 0/8, AI Coding Daily 0/15.",
+    "quote": "| 1 | GPT-6.2 Astra | $7.88 | 27 min | 92.4 |"
+   }
+  },
+  {
+   "slug": "vals-cyber",
+   "owner_url": "https://vals.ai/benchmarks/cyber",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "claude-haiku-5-5-low",
+    "claude-opus-5-5",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low"
+   ],
+   "last_update": "2026-11-19 (version 1.1)",
+   "runner": "owner-run (Vals AI, mini-swe-agent)",
+   "sdlc_fit": "partial (PoC reproduction plus vulnerability patching)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://vals.ai/benchmarks/cyber",
+    "note": "49 rows, no effort label on any row; 0 exact. Kept at exact effort: ValueRank 0/29, Frontier Leaders 0/8, AI Coding Daily 0/15.",
+    "quote": "| 6 | Claude Haiku 5.5 | 75.48% | $1.25 |"
+   }
+  },
+  {
+   "slug": "veracode-genai-code-security",
+   "owner_url": "https://www.veracode.com/blog/fall-2026-genai-code-security/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-opus-5-5",
+    "gpt-6-luna-xhigh",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-low"
+   ],
+   "last_update": "2026-10-29",
+   "runner": "owner (Veracode, security vendor)",
+   "sdlc_fit": "partial (security of generated code, function-level)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.veracode.com/blog/fall-2026-genai-code-security/",
+    "note": "Quarterly report, no effort labels; 0 exact. Kept at exact effort: ValueRank 0/29, Frontier Leaders 0/8, AI Coding Daily 0/15.",
+    "quote": "1. Claude Opus 5.5 (Anthropic): 73%"
+   }
+  },
+  {
+   "slug": "qodo-code-review-benchmark",
+   "owner_url": "https://www.qodo.ai/blog/which-llm-should-review-your-code/",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gpt-6-luna-high"
+   ],
+   "cohort_partial": [
+    "claude-opus-5-5"
+   ],
+   "last_update": "2026-10-12 (single post; runs Sep-Oct 2026)",
+   "runner": "owner (Qodo, code-review vendor)",
+   "sdlc_fit": "yes (code review)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://www.qodo.ai/blog/which-llm-should-review-your-code/",
+    "note": "One dated post, not a maintained board; 1 exact row. Kept at exact effort: ValueRank 1/29, Frontier Leaders 0/8, AI Coding Daily 1/15.",
+    "quote": "| GPT-6 Luna | high | 42.2% |"
+   }
+  },
+  {
+   "slug": "flaky-test-gym",
+   "owner_url": "https://fireworks.ai/specialized-intelligence-index/software",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "Fireworks index section updated 2026-12-03; owner board date not read",
+   "runner": "not read (owner per Fireworks)",
+   "sdlc_fit": "yes (fixing flaky tests)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://fireworks.ai/specialized-intelligence-index/software",
+    "note": "Unverified: owner board not read because the shared search/fetch budgets ran out; Fireworks summary shows no per-row effort labels for it, so 0 exact as read. Follow-up candidate. Kept at exact effort: ValueRank 0/29, Frontier Leaders 0/8, AI Coding Daily 0/15.",
+    "quote": "Flaky Test Gym (Align AI) | n/s | GPT-6.2 Astra (91.2)"
+   }
+  },
+  {
+   "slug": "performance-gym",
+   "owner_url": "https://fireworks.ai/specialized-intelligence-index/software",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "Fireworks index section updated 2026-12-03; owner board date not read",
+   "runner": "not read (owner per Fireworks)",
+   "sdlc_fit": "partial (performance optimisation)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://fireworks.ai/specialized-intelligence-index/software",
+    "note": "Unverified: owner board not read because the shared search/fetch budgets ran out; Fireworks summary shows no per-row effort labels for it, so 0 exact as read. Follow-up candidate. Kept at exact effort: ValueRank 0/29, Frontier Leaders 0/8, AI Coding Daily 0/15.",
+    "quote": "Performance Gym (Align AI) | n/s | GPT-6.2 Astra (88.5)"
+   }
+  },
+  {
+   "slug": "align-cyberbench",
+   "owner_url": "https://fireworks.ai/specialized-intelligence-index/index.md",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "Fireworks index section updated 2026-12-03; owner board date not read",
+   "runner": "not read (owner per Fireworks)",
+   "sdlc_fit": "partial (security fixing plus exploitation)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://fireworks.ai/specialized-intelligence-index/index.md",
+    "note": "Unverified: owner board not read because the shared search/fetch budgets ran out; Fireworks summary shows no per-row effort labels for it, so 0 exact as read. Follow-up candidate. Kept at exact effort: ValueRank 0/29, Frontier Leaders 0/8, AI Coding Daily 0/15.",
+    "quote": "CyberBench (Align AI) - \"Fixing, reintroducing, and exploiting security flaws in real code\""
+   }
+  },
+  {
+   "slug": "incident-arena",
+   "owner_url": "https://fireworks.ai/specialized-intelligence-index/software",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "Fireworks index section updated 2026-12-03; owner board date not read",
+   "runner": "not read (owner per Fireworks)",
+   "sdlc_fit": "yes (repairing live Kubernetes incidents)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://fireworks.ai/specialized-intelligence-index/software",
+    "note": "Unverified: owner board not read because the shared search/fetch budgets ran out; Fireworks summary shows no per-row effort labels for it, so 0 exact as read. Follow-up candidate. Kept at exact effort: ValueRank 0/29, Frontier Leaders 0/8, AI Coding Daily 0/15.",
+    "quote": "Incident Arena (Abundant) | 17 | GPT-6 Astra (64.3%)"
+   }
+  },
+  {
+   "slug": "orca-benchmark",
+   "owner_url": "https://fireworks.ai/specialized-intelligence-index/software",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "Fireworks index section updated 2026-12-03; owner board date not read",
+   "runner": "not read (owner per Fireworks)",
+   "sdlc_fit": "partial (incident root-cause analysis)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://fireworks.ai/specialized-intelligence-index/software",
+    "note": "Unverified: owner board not read because the shared search/fetch budgets ran out; Fireworks summary shows no per-row effort labels for it, so 0 exact as read. Follow-up candidate. Kept at exact effort: ValueRank 0/29, Frontier Leaders 0/8, AI Coding Daily 0/15.",
+    "quote": "ORCA Benchmark (Traversal) | 13 | GPT-6 Astra (50.2%)"
+   }
+  },
+  {
+   "slug": "swe-clar",
+   "owner_url": "https://fireworks.ai/specialized-intelligence-index/software",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "Fireworks index section updated 2026-12-03; owner board date not read",
+   "runner": "not read (owner per Fireworks)",
+   "sdlc_fit": "yes (greenfield app building after clarification)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://fireworks.ai/specialized-intelligence-index/software",
+    "note": "Unverified: owner board not read because the shared search/fetch budgets ran out; Fireworks summary shows no per-row effort labels for it, so 0 exact as read. Follow-up candidate. Kept at exact effort: ValueRank 0/29, Frontier Leaders 0/8, AI Coding Daily 0/15.",
+    "quote": "SWE-Clar (Upwork) | 9 | GPT-6 Astra (67.0%)"
+   }
+  },
+  {
+   "slug": "vibench",
+   "owner_url": "https://fireworks.ai/specialized-intelligence-index/software",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "Fireworks index section updated 2026-12-03; owner board date not read",
+   "runner": "not read (owner per Fireworks)",
+   "sdlc_fit": "yes (app building)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://fireworks.ai/specialized-intelligence-index/software",
+    "note": "Unverified: owner board not read because the shared search/fetch budgets ran out; Fireworks summary shows no per-row effort labels for it, so 0 exact as read. Follow-up candidate. Kept at exact effort: ValueRank 0/29, Frontier Leaders 0/8, AI Coding Daily 0/15.",
+    "quote": "ViBench 2.0 (Replit) | 9 | GPT-6.1 Sol (64.7%)"
+   }
+  },
+  {
+   "slug": "secit-bench",
+   "owner_url": "https://fireworks.ai/specialized-intelligence-index/software",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "Fireworks index section updated 2026-12-03; owner board date not read",
+   "runner": "not read (owner per Fireworks)",
+   "sdlc_fit": "unclear (not described)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://fireworks.ai/specialized-intelligence-index/software",
+    "note": "Unverified: owner board not read because the shared search/fetch budgets ran out; Fireworks summary shows no per-row effort labels for it, so 0 exact as read. Follow-up candidate. Kept at exact effort: ValueRank 0/29, Frontier Leaders 0/8, AI Coding Daily 0/15.",
+    "quote": "SecIT Bench (Cribl) | 34 | DeepSeek V4.1 Flash (82.9%)"
+   }
+  },
+  {
+   "slug": "legacy-bench",
+   "owner_url": "https://fireworks.ai/specialized-intelligence-index/software",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "Fireworks index section updated 2026-12-03; owner board date not read",
+   "runner": "not read (owner per Fireworks)",
+   "sdlc_fit": "yes (legacy-language fixing and migration)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://fireworks.ai/specialized-intelligence-index/software",
+    "note": "Unverified: owner board not read because the shared search/fetch budgets ran out; Fireworks summary shows no per-row effort labels for it, so 0 exact as read. Follow-up candidate. Kept at exact effort: ValueRank 0/29, Frontier Leaders 0/8, AI Coding Daily 0/15.",
+    "quote": "Legacy-Bench (Factory) | 14 | Kimi K3.1 Pro (63.0%)"
+   }
+  },
+  {
+   "slug": "designarena",
+   "owner_url": "https://fireworks.ai/specialized-intelligence-index/software",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "Fireworks index section updated 2026-12-03; owner board date not read",
+   "runner": "not read (owner per Fireworks)",
+   "sdlc_fit": "partial (Elo, pairwise)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://fireworks.ai/specialized-intelligence-index/software",
+    "note": "Unverified: owner board not read because the shared search/fetch budgets ran out; Fireworks summary shows no per-row effort labels for it, so 0 exact as read. Follow-up candidate. Kept at exact effort: ValueRank 0/29, Frontier Leaders 0/8, AI Coding Daily 0/15.",
+    "quote": "DesignArena: Agentic Game Dev | 15 | Claude Opus 5.5 (high) (1,408 Elo)"
+   }
+  },
+  {
+   "slug": "enterprise-drift-bench",
+   "owner_url": "https://fireworks.ai/specialized-intelligence-index/index.md",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "Fireworks index section updated 2026-12-03; owner board date not read",
+   "runner": "not read (owner per Fireworks)",
+   "sdlc_fit": "partial (requirements conformance of code)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://fireworks.ai/specialized-intelligence-index/index.md",
+    "note": "Unverified: owner board not read because the shared search/fetch budgets ran out; Fireworks summary shows no per-row effort labels for it, so 0 exact as read. Follow-up candidate. Kept at exact effort: ValueRank 0/29, Frontier Leaders 0/8, AI Coding Daily 0/15.",
+    "quote": "Enterprise Drift Bench (8090)"
+   }
+  }
+ ]
+}

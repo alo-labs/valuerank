@@ -1,0 +1,66 @@
+https://fireworks.ai/specialized-intelligence-index/api/index.json
+2026-12-04T13:58:58Z
+rendered: true
+[built-in browser: page https://fireworks.ai/specialized-intelligence-index/index.md and its machine-readable JSON https://fireworks.ai/specialized-intelligence-index/api/index.json (same-origin fetch). Header: "Native benchmark scores, cost, and duration for open, closed, and specialized language models across domain benchmarks contributed by industry practitioners." "Last updated Dec 3, 2026. Generated 2026-12-03." Domains include "Software: 22 benchmarks". Effort = field raw.effort in the JSON results.]
+== Software-domain boards: contributor | last_updated | reproducibility level | source | rows with effort | exact cohort ids (lead's mapping) ==
+SWE-Marathon | Abundant | 2026-12-03 | public | https://www.swe-marathon.org/#leaderboard | 15/15 | gpt-6.2-astra, claude-fable-5-2, claude-opus-5-5, gpt-6.2-sol, gemini-4-neon, gpt-6.1-sol, gemini-4-carbon
+FrontierSWE V2 | Proximal | 2026-11-18 | provider | https://www.frontierswe.com/ | 0/26 | none
+Legacy-Bench | Factory | 2026-12-02 | fireworks | https://factory.ai/ | 14/14 | gpt-6.1-sol
+sudo L7 | Surge AI | 2026-12-03 | provider | https://surgehq.ai/benchmarks/sudo-l7 | 0/25 | none
+OWE-Bench | Mercor | 2026-12-03 | provider | https://openworldengineer.mercor.com/evals.html | 18/18 | gpt-6.2-astra, gpt-6.2-sol, claude-fable-5-2, claude-opus-5-5, gpt-6.1-sol, gemini-4-neon, gemini-4-carbon
+Senior SWE-Bench | Snorkel AI | 2026-11-13 | provider | senior-swe-bench.snorkel.ai | 10/10 | none
+SWE-Bench Pro V2 | Scale AI | 2026-11-13 | public | labs.scale.com | 0/18 | none
+APEX-SWE | Mercor | 2026-10-20 | provider | mercor.com/apex/apex-swe-leaderboard | 0/11 | none
+DeepSWE v1.1 | (null) | 2026-12-03 | public | (null) | 0/23 | none
+Performance Gym | Align AI | 2026-12-03 | ? | ? | 0/8 | none
+Flaky Test Gym | Align AI | 2026-12-03 | ? | ? | 7/7 | gpt-6.2-astra, gemini-4-carbon, gpt-6.2-sol
+SWE-Clar | Upwork | 2026-10-28 | ? | ? | 0/9 | none
+ViBench 2.0 | Replit | 2026-10-28 | fireworks | https://github.com/ViBench/vibench-public | 0/9 | none
+DesignArena: Full-Stack | DesignArena | 2026-12-02 | provider | designarena.ai/leaderboard/fullstack | 0/15 | none
+DesignArena: Agentic Game Dev | DesignArena | 2026-11-29 | provider | designarena.ai/leaderboard/agentic-game-dev | 0/15 | none
+MacroscopeBench | Macroscope | 2026-11-26 | provider | https://macroscope.com/benchmark | 44/44 | claude-opus-5-5, gpt-6.1-sol, gpt-6.1-sol-medium, gpt-6-luna-xhigh, gpt-6-luna-high, gpt-6-luna-medium, gpt-6-luna-low
+AI Code Review Benchmark | Qodo | 2026-10-28 | provider | https://www.qodo.ai/ai-code-review-benchmark/ | 35/35 | gpt-6-luna-xhigh, gpt-6-luna-high, gpt-6-luna-medium, gpt-6-luna-low
+CodeReviewBench | Martian | 2026-12-03 | ? | ? | 0/15 | none
+Incident Arena | Abundant | 2026-12-03 | ? | ? | 14/17 | claude-opus-5-5, gpt-6.1-sol-medium
+o11y-bench | Grafana Labs | 2026-12-02 | ? | ? | 0/19 | none
+ORCA Benchmark | Traversal | 2026-11-04 | ? | ? | 0/13 | none
+SecIT Bench | Cribl | 2026-12-02 | ? | ? | 34/34 | gpt-6.2-astra, gpt-6.2-sol, gpt-6.1-sol
+== SWE-Marathon (Abundant) last_updated 2026-12-03; repro public; source https://www.swe-marathon.org/#leaderboard; metric Score (pass@1). rank. model | effort | harness | score ==
+1. GPT-6.2 Astra | max | Codex | 80.83
+2. Claude Fable 5.2 | max | Claude Code | 73.33
+3. Claude Opus 5.5 | max | Claude Code | 72.50
+4. GPT-6.2 Sol | max | Codex | 69.17
+5. Claude Sonnet 5.5 | max | Claude Code | 62.50
+6. Gemini 4 Neon | xhigh | Antigravity CLI | 58.33
+7. GPT-6 Astra | max | Codex | 57.50
+8. GPT-6.1 Sol | max | Codex | 56.67
+9. Gemini 4 Carbon | high | Antigravity CLI | 55.83
+10. Gemini 4 Argon | high | Antigravity CLI | 48.33
+11. Gemini 4 Hydrogen | xhigh | Antigravity CLI | 46.67
+12. Claude Haiku 5.5 | max | Claude Code | 43.33
+13. Kimi K3.1 Pro | max | Claude Code | 39.17
+14. Muse Wonder 1.0 | max | Muse Code | 30.00
+15. DeepSeek V4.1 Flash | max | Claude Code | 29.17
+== OWE-Bench (Mercor) last_updated 2026-12-03; repro provider; source https://openworldengineer.mercor.com/evals.html; metric Score (mean@8) ==
+1. GPT-6.2 Astra | max | 67.20
+2. GPT-6.2 Sol | max | 55.20
+3. Claude Fable 5.2 | max | 54.60
+4. GPT-6 Astra | max | 44.20
+5. Claude Opus 5.5 | max | 41.60
+6. GPT-6.1 Sol | max | 41.20
+7. Claude Sonnet 5.5 | max | 39.00
+8. Gemini 4 Neon | xhigh | 38.10
+9. Gemini 4 Carbon | high | 32.80
+10. Claude Fable 5.1 | max | 29.10
+11. Gemini 4 Argon | high | 24.10
+12. Kimi K3.1 Pro | max | 13.60
+13. Muse Wonder 1.0 | max | 12.70
+14. DeepSeek V4.1 Flash | max | 12.40
+15. GLM 5.3 | max | 11.80
+16. Grok 4.7 | xhigh | 7.00
+17. Beam 1.0 | max | 3.30
+18. Inkling | max | 1.10
+== MacroscopeBench (Macroscope) last_updated 2026-11-26; repro provider; source https://macroscope.com/benchmark; metric Score (avg@3) ==
+1. Claude Opus 5.5 · max 83.9; 2. GPT-6 Sol · max 80.3; 3. Claude Opus 5.5 · xhigh 78.9; 4. GPT-6.1 Sol · max 78.5; 5. GPT-6 Astra · max 78.0; 6. GPT-5.6 Sol · high 77.8; 7. GLM 5.3 · max 77.4; 8. GPT-6.1 Sol · xhigh 77.2; 9. GPT-6 Sol · xhigh 77.2; 10. GPT-6.1 Sol · high 76.7; 11. Kimi K3.1 Pro · max 76.0; 12. Grok 4.6 · xhigh 75.9; 13. Grok 4.6 · high 75.1; 14. GPT-6 Sol · high 74.3; 15. GPT-6.1 Sol · medium 73.5; 16. DeepSeek V4.1 Flash (1017) · max 73.4; 17. Claude Opus 5.5 · high 73.1; 18. Kimi K3 · max 72.9; 19. Grok 4.6 · medium 72.8; 20. GPT-6 Luna · max 72.5; 21. DeepSeek V4.1 Flash · max 72.0; 22. Gemini 3.8 Flash · m[...]; 23. DeepSeek V4.1 Flash · low 70.7; 24. GPT-6.1 Sol · low 70.6; 25. DeepSeek V4.1 Flash · high 70.5; 26. Claude Opus 5.5 · medium 70.1; 27. Claude Opus 5 · high 69.9; 28. GLM 5.3 · high 69.4; 29. GPT-6 Sol · medium 69.2; 30. Hy4 Flash · max 69.0; 31. Kimi K3 · high 68.6; 32. GPT-6 Luna · xhigh 68.2; 33. GPT-5.6 Sol · low 66.1; 34. GPT-6 Luna · high 65.6; 35. Claude Opus 5 · medium 65.5; 36. GPT-6 Luna · medium 62.4; 37. GPT-6 Sol · low 61.8; 38. Claude Opus 5.5 · low 61.4; 39. Claude Opus 5 · low 59.4; 40. Grok 4.6 · low 57.1; 41. GLM 5.3 · low 54.6; 42. Kimi K3 · low 53.5; 43. Gemini 3.8 Flash · low 51.3; 44. GPT-6 Luna · low 44.7
+== AI Code Review Benchmark (Qodo) upd 2026-10-28; repro provider; src https://www.qodo.ai/ai-code-review-benchmark/; Score (F1) ==
+Claude Opus 5.5 · high 56.8; Claude Opus 5.5 · medium 56.3; Claude Opus 5.5 · xhigh 54.0; Claude Sonnet 5.5 · xhigh 54.0; Claude Fable 5.1 · high 53.5; Claude Fable 5.1 · low 53.4; GLM 5.3 · high 52.1; Claude Sonnet 5.5 · high 51.7; Claude Fable 5.1 · medium 51.3; DeepSeek V4 Pro 0813 · high 49.9; Kimi K3 · high 49.0; GPT-6 Sol · xhigh 48.9; GPT-6 Sol · medium 48.7; GLM 5.3 · low 48.2; Gemini 3.8 Flash · high 47.0; GPT-6 Sol · high 47.0; Kimi K3 · low 46.9; GPT-6 Astra · high 46.6; GPT-6 Astra · xhigh 45.4; GPT-6 Sol · low 45.2; Claude Opus 5.5 · low 45.1; GPT-6 Astra · medium 43.1; Claude Sonnet 5.5 · medium 42.6; Gemini 3.8 Flash · medium 41.7; GPT-6 Luna · xhigh 41.7; DeepSeek V4 Pro 0813 · low 40.7; GPT-6 Luna · hig[...] (35 rows; exact cohort per JSON: GPT-6 Luna at xhigh, high, medium, low)

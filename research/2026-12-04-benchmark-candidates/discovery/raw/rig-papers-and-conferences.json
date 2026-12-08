@@ -1,0 +1,1437 @@
+{
+ "angle": "rig-papers-and-conferences",
+ "queries": [
+  {
+   "q": "curl export.arxiv.org/api/query (coding agent benchmark); also curl arxiv.org, huggingface.co, api.semanticscholar.org, api.openreview.net",
+   "host": "curl via agent proxy",
+   "rows_seen": 0
+  },
+  {
+   "q": "WebFetch export.arxiv.org/api/query all:\"coding agent\" AND benchmark",
+   "host": "export.arxiv.org",
+   "rows_seen": 0
+  },
+  {
+   "q": "WebFetch arxiv.org/list/cs.SE/recent",
+   "host": "arxiv.org",
+   "rows_seen": 50
+  },
+  {
+   "q": "WebFetch arxiv.org/search ?query=coding+agent+benchmark",
+   "host": "arxiv.org",
+   "rows_seen": 0
+  },
+  {
+   "q": "WebFetch arxiv.org/list/cs.SE/2026-11 (show=2000, then skip=50..300; pagination ignored, only entries 1-50 returned)",
+   "host": "arxiv.org",
+   "rows_seen": 50
+  },
+  {
+   "q": "arxiv 2611 SWE benchmark coding agents leaderboard",
+   "host": "web (WebSearch)",
+   "rows_seen": 9
+  },
+  {
+   "q": "SWE benchmark coding agents leaderboard reasoning effort",
+   "host": "arxiv.org (WebSearch, allowed_domains)",
+   "rows_seen": 10
+  },
+  {
+   "q": "repository-level coding benchmark 2026 leaderboard project page",
+   "host": "arxiv.org (WebSearch, allowed_domains)",
+   "rows_seen": 10
+  },
+  {
+   "q": "long-horizon software engineering benchmark agents GPT-6.2 Opus 5.5",
+   "host": "arxiv.org (WebSearch, allowed_domains)",
+   "rows_seen": 10
+  },
+  {
+   "q": "contamination-free code benchmark live leaderboard coding agents 2026",
+   "host": "arxiv.org (WebSearch, allowed_domains)",
+   "rows_seen": 10
+  },
+  {
+   "q": "test-time compute coding agents reasoning effort low medium high xhigh benchmark",
+   "host": "arxiv.org (WebSearch, allowed_domains)",
+   "rows_seen": 10
+  },
+  {
+   "q": "agentic coding leaderboard benchmark Fable 5.2 Gemini 4 Neon",
+   "host": "arxiv.org (WebSearch, allowed_domains)",
+   "rows_seen": 10
+  },
+  {
+   "q": "benchmark coding agents \"leaderboard\" github.io 2026 November",
+   "host": "arxiv.org (WebSearch, allowed_domains)",
+   "rows_seen": 10
+  },
+  {
+   "q": "code review benchmark LLM agents 2026 leaderboard",
+   "host": "arxiv.org (WebSearch, allowed_domains)",
+   "rows_seen": 10
+  },
+  {
+   "q": "terminal agent benchmark DevOps tasks frontier models 2026",
+   "host": "arxiv.org (WebSearch, allowed_domains)",
+   "rows_seen": 10
+  },
+  {
+   "q": "unit test generation benchmark coding agents 2026 real repositories",
+   "host": "arxiv.org (WebSearch, allowed_domains)",
+   "rows_seen": 10
+  },
+  {
+   "q": "feature development benchmark coding agents pull requests 2026 SWE-bench successor",
+   "host": "arxiv.org (WebSearch, allowed_domains)",
+   "rows_seen": 10
+  },
+  {
+   "q": "debugging benchmark LLM agents real bugs 2026 leaderboard GPT-6",
+   "host": "arxiv.org (WebSearch, allowed_domains)",
+   "rows_seen": 10
+  },
+  {
+   "q": "NeurIPS 2026 Datasets and Benchmarks track coding agent benchmark software engineering",
+   "host": "web (WebSearch)",
+   "rows_seen": 9
+  },
+  {
+   "q": "ICLR 2027 submission openreview SWE benchmark coding agents leaderboard",
+   "host": "web (WebSearch)",
+   "rows_seen": 9
+  },
+  {
+   "q": "huggingface papers coding agent benchmark November 2026 leaderboard",
+   "host": "web (WebSearch)",
+   "rows_seen": 9
+  },
+  {
+   "q": "new coding benchmark paper leaderboard \"reasoning effort\" per model 2026 project page github.io",
+   "host": "web (WebSearch)",
+   "rows_seen": 9
+  },
+  {
+   "q": "ICSE 2027 benchmark LLM coding agents repository-level evaluation",
+   "host": "web (WebSearch)",
+   "rows_seen": 9
+  },
+  {
+   "q": "FSE 2026 ASE 2026 benchmark LLM agents software engineering leaderboard",
+   "host": "web (WebSearch)",
+   "rows_seen": 9
+  },
+  {
+   "q": "WebFetch trendoday.com/hugging-face/papers/2026-11 (HF daily papers mirror)",
+   "host": "trendoday.com",
+   "rows_seen": 15
+  },
+  {
+   "q": "WebFetch trendoday.com/hugging-face/papers/2026-10",
+   "host": "trendoday.com",
+   "rows_seen": 13
+  },
+  {
+   "q": "WebFetch trendoday.com/hugging-face/papers/2026-09",
+   "host": "trendoday.com",
+   "rows_seen": 0
+  },
+  {
+   "q": "WebFetch trendoday.com/hugging-face/papers/2026-12",
+   "host": "trendoday.com",
+   "rows_seen": 11
+  },
+  {
+   "q": "WebFetch nips.cc NeurIPS 2026 Sydney Evaluations & Datasets",
+   "host": "nips.cc",
+   "rows_seen": 2
+  },
+  {
+   "q": "WebFetch paperdigest NeurIPS 2026 papers highlights",
+   "host": "paperdigest.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "\"leaderboard\" new SWE benchmark launched October 2026 coding agents GPT-6.2 Sol",
+   "host": "web (WebSearch)",
+   "rows_seen": 9
+  },
+  {
+   "q": "benchmark paper coding agents \"xhigh\" \"medium\" effort results table Claude Haiku 5.5 GPT-6 Luna",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "SWE-CoWork benchmark coding agents digital employees leaderboard",
+   "host": "web (WebSearch)",
+   "rows_seen": 19
+  },
+  {
+   "q": "OWE-Bench long-horizon real-world engineering leaderboard",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "\"sudo L7\" staff engineers coding agents benchmark leaderboard",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "ViBench 2.0 long-horizon software building leaderboard",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "vibench.ai leaderboard ViBench",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "Fireworks \"Specialized Intelligence Index\" coding benchmarks leaderboard",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "SWE-Recreation benchmark leaderboard",
+   "host": "web (WebSearch)",
+   "rows_seen": 20
+  },
+  {
+   "q": "ExpertCrowd-SWE leaderboard expert-authored engineering tasks",
+   "host": "web (WebSearch)",
+   "rows_seen": 20
+  },
+  {
+   "q": "\"What Effort Level Should I Choose\" economics of reasoning effort LLM agents",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "HarnessTax coding agents harness benchmark leaderboard",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "Multi-step SWE coding agents keep building on their own code leaderboard",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "sudo L7 leaderboard Surge AI staff engineer benchmark results",
+   "host": "web (WebSearch)",
+   "rows_seen": 14
+  },
+  {
+   "q": "Qodo AI Code Review Benchmark leaderboard reasoning effort GPT-6.2",
+   "host": "web (WebSearch)",
+   "rows_seen": 17
+  },
+  {
+   "q": "NL2Repo-Pro leaderboard TokenWave",
+   "host": "web (WebSearch)",
+   "rows_seen": 19
+  },
+  {
+   "q": "CrossSWE cross-repository benchmark leaderboard",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "Longtail-SWE underrepresented languages benchmark leaderboard",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "SWE-Chain chained release-level package upgrades benchmark leaderboard",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "Long-Horizon-Terminal-Bench 2.0 leaderboard",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "PersonaCodeBench leaderboard",
+   "host": "web (WebSearch)",
+   "rows_seen": 23
+  },
+  {
+   "q": "github.io leaderboard coding agents benchmark \"GPT-6.2 Sol\" \"high\" \"medium\" effort",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "benchmark leaderboard \"Haiku 5.5\" \"low\" \"medium\" coding agent results effort",
+   "host": "web (WebSearch)",
+   "rows_seen": 9
+  },
+  {
+   "q": "new software engineering benchmark December 2026 leaderboard launched coding agents",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "\"Codit-Bench\" code auditing bugs LLM leaderboard",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "CSBench project-level system construction computer science benchmark leaderboard",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "FrontierCS 2 benchmark computer science R&D leaderboard",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "fireworks.ai specialized-intelligence-index SWE-Clar Upwork Performance Gym Flaky Test Gym Align",
+   "host": "web (WebSearch)",
+   "rows_seen": 17
+  },
+  {
+   "q": "Legacy-Bench Factory benchmark legacy code coding agents leaderboard",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "\"SWE-bench\" style benchmark released November 2026 project page leaderboard GPT-6.2 Gemini 4 Neon results (arxiv.org blocked)",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "opentrain.ai papers coding agents benchmark leaderboard 2611",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "agentic coding benchmark \"reasoning effort\" sweep paper 2026 \"GPT-6.2 Sol\" low medium high xhigh results",
+   "host": "web (WebSearch)",
+   "rows_seen": 9
+  },
+  {
+   "q": "code migration modernization benchmark coding agents 2026 leaderboard Gemini 4",
+   "host": "web (WebSearch)",
+   "rows_seen": 9
+  },
+  {
+   "q": "Kaggle benchmarks coding agents leaderboard software engineering 2026 \"Updated\" effort Max High",
+   "host": "web (WebSearch)",
+   "rows_seen": 9
+  },
+  {
+   "q": "\"benchmark\" coding agents arXiv November 2026 \"leaderboard\" site:github.io",
+   "host": "web (WebSearch)",
+   "rows_seen": 9
+  },
+  {
+   "q": "SWE-Team-Bench OR SWE-Recreation OR Zero2Repo OR E2E-SWE leaderboard results frontier models",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "performance optimization benchmark coding agents speedup leaderboard November 2026",
+   "host": "web (WebSearch)",
+   "rows_seen": 10
+  },
+  {
+   "q": "\"leaderboard\" \"coding agents\" benchmark 2610 OR 2611 arXiv \"[high]\" OR \"(high)\" GPT-6.2 Gemini 4 Neon effort labels project page",
+   "host": "web (WebSearch)",
+   "rows_seen": 9
+  },
+  {
+   "q": "benchmark coding agents website leaderboard \"Gemini 4 Neon\" \"Claude Haiku 5.5\" \"GPT-6 Luna\"",
+   "host": "web (WebSearch)",
+   "rows_seen": 9
+  },
+  {
+   "q": "PersonaCodeBench persona-driven human-interactive coding agents leaderboard website (not run: shared search budget exhausted)",
+   "host": "web (WebSearch)",
+   "rows_seen": 0
+  },
+  {
+   "q": "Singularity-Bench agents build agents Singularity-Index leaderboard (not run: budget)",
+   "host": "web (WebSearch)",
+   "rows_seen": 0
+  },
+  {
+   "q": "VeriBench formal verification coding agents leaderboard NeurIPS 2026 (not run: budget)",
+   "host": "web (WebSearch)",
+   "rows_seen": 0
+  },
+  {
+   "q": "\"Measuring AI Agents as Teammates\" collaborative intelligence benchmark leaderboard (not run: budget)",
+   "host": "web (WebSearch)",
+   "rows_seen": 0
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2611.30017: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2611.30517 (abs and pdf): abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2611.20218: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2611.26311: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2611.38759: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2611.07166: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2609.38335: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2609.38269: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2611.38050: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2610.34491 (pdf): abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2611.10304: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2611.01484: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2610.14146: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2610.13065: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2611.02566: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2611.03523: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2610.14096: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2610.20344: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2612.05657: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2611.05739: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2610.35138: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2611.16591: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2611.37936: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2610.22507: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2610.16402: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2611.39516: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2611.20882: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2612.01914: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2612.01540: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2612.01019: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2612.00798: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2612.01122: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2611.02440: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2612.03065: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2612.00173: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2611.33639: abstract, links, leaderboard mention",
+   "host": "arxiv.org",
+   "rows_seen": 1
+  },
+  {
+   "q": "WebFetch arxiv.org/abs/2612.01110, 2611.39717 (rate limited)",
+   "host": "arxiv.org",
+   "rows_seen": 0
+  },
+  {
+   "q": "WebFetch/browser mercor.com/apex/open-world-engineer-leaderboard",
+   "host": "mercor.com",
+   "rows_seen": 12
+  },
+  {
+   "q": "WebFetch/browser replit.com/blog/vibench-2",
+   "host": "replit.com",
+   "rows_seen": 13
+  },
+  {
+   "q": "WebFetch/browser ibragim.dev/leaderboard (x2)",
+   "host": "ibragim.dev",
+   "rows_seen": 34
+  },
+  {
+   "q": "WebFetch/browser fireworks.ai SII vibench",
+   "host": "fireworks.ai",
+   "rows_seen": 9
+  },
+  {
+   "q": "WebFetch/browser mercor.com/blog/introducing-owe-bench",
+   "host": "mercor.com",
+   "rows_seen": 7
+  },
+  {
+   "q": "WebFetch/browser multistepswe.com (WebFetch; then rendered)",
+   "host": "multistepswe.com",
+   "rows_seen": 9
+  },
+  {
+   "q": "WebFetch/browser tokenwave-ai.github.io/NL2Repo-Pro-Page (failed)",
+   "host": "tokenwave-ai.github.io",
+   "rows_seen": 0
+  },
+  {
+   "q": "WebFetch/browser fireworks.ai SII sudo-l7",
+   "host": "fireworks.ai",
+   "rows_seen": 25
+  },
+  {
+   "q": "WebFetch/browser surgehq.ai/benchmarks/sudo-17 (failed), /benchmarks/sudo-l7",
+   "host": "surgehq.ai",
+   "rows_seen": 27
+  },
+  {
+   "q": "WebFetch/browser surgehq.ai/blog/sudo-l7",
+   "host": "surgehq.ai",
+   "rows_seen": 4
+  },
+  {
+   "q": "WebFetch/browser letsdatascience sudo L7 news",
+   "host": "letsdatascience",
+   "rows_seen": 4
+  },
+  {
+   "q": "WebFetch/browser fireworks.ai SII legacy-bench",
+   "host": "fireworks.ai",
+   "rows_seen": 13
+  },
+  {
+   "q": "WebFetch/browser fireworks.ai SII apex-swe",
+   "host": "fireworks.ai",
+   "rows_seen": 11
+  },
+  {
+   "q": "WebFetch/browser fireworks.ai SII qodo-code-review-benchmark",
+   "host": "fireworks.ai",
+   "rows_seen": 35
+  },
+  {
+   "q": "WebFetch/browser fireworks.ai SII macroscope / o11y-bench (template placeholders)",
+   "host": "fireworks.ai",
+   "rows_seen": 2
+  },
+  {
+   "q": "WebFetch/browser qodo.ai/ai-code-review-benchmark",
+   "host": "qodo.ai",
+   "rows_seen": 0
+  },
+  {
+   "q": "WebFetch/browser explainx longtail-swe",
+   "host": "explainx",
+   "rows_seen": 0
+  },
+  {
+   "q": "WebFetch/browser longtail-swe.com",
+   "host": "longtail-swe.com",
+   "rows_seen": 11
+  },
+  {
+   "q": "WebFetch/browser distdebug.com",
+   "host": "distdebug.com",
+   "rows_seen": 5
+  },
+  {
+   "q": "WebFetch/browser toptal.com expertcrowd-swe-benchmark",
+   "host": "toptal.com",
+   "rows_seen": 7
+  },
+  {
+   "q": "WebFetch/browser suyoumo.github.io/code-agent-bench",
+   "host": "suyoumo.github.io",
+   "rows_seen": 32
+  },
+  {
+   "q": "WebFetch/browser ark-forge.github.io/genesis/benchmark.html",
+   "host": "ark-forge.github.io",
+   "rows_seen": 44
+  },
+  {
+   "q": "WebFetch/browser terminalworld.ai/multimodal",
+   "host": "terminalworld.ai",
+   "rows_seen": 12
+  },
+  {
+   "q": "WebFetch/browser terminalworld.ai",
+   "host": "terminalworld.ai",
+   "rows_seen": 8
+  },
+  {
+   "q": "WebFetch/browser codesignbench.github.io (+ data/site-data.json)",
+   "host": "codesignbench.github.io",
+   "rows_seen": 10
+  },
+  {
+   "q": "WebFetch/browser ascendinfrabench.github.io",
+   "host": "ascendinfrabench.github.io",
+   "rows_seen": 9
+  },
+  {
+   "q": "WebFetch/browser wyifei26.github.io/CSBench.github.io",
+   "host": "wyifei26.github.io",
+   "rows_seen": 11
+  },
+  {
+   "q": "WebFetch/browser raw.githubusercontent.com FrontierCS-2 README",
+   "host": "raw.githubusercontent.com",
+   "rows_seen": 0
+  },
+  {
+   "q": "WebFetch/browser kaggle.com/benchmarks/frontiercs/frontiercs-2 (WebFetch empty; rendered)",
+   "host": "kaggle.com",
+   "rows_seen": 25
+  },
+  {
+   "q": "WebFetch/browser aiweekly FrontierCS 2 alert",
+   "host": "aiweekly",
+   "rows_seen": 0
+  },
+  {
+   "q": "WebFetch/browser fireworks.ai SII index.md",
+   "host": "fireworks.ai",
+   "rows_seen": 22
+  },
+  {
+   "q": "WebFetch/browser docs.factory.com/benchmarks/legacy-bench",
+   "host": "docs.factory.com",
+   "rows_seen": 12
+  },
+  {
+   "q": "WebFetch/browser fireworks.ai SII swe-clar",
+   "host": "fireworks.ai",
+   "rows_seen": 9
+  },
+  {
+   "q": "WebFetch/browser aicoder.com ScarfBench news (failed)",
+   "host": "aicoder.com",
+   "rows_seen": 0
+  },
+  {
+   "q": "WebFetch/browser red-hat coding-agent-leaderboard hf.space",
+   "host": "red-hat",
+   "rows_seen": 31
+  },
+  {
+   "q": "WebFetch/browser opentrain.ai hf-eval-papers coding page 7",
+   "host": "opentrain.ai",
+   "rows_seen": 20
+  },
+  {
+   "q": "WebFetch/browser research.ibm.com ScarfBench blog",
+   "host": "research.ibm.com",
+   "rows_seen": 10
+  },
+  {
+   "q": "WebFetch/browser kaggle.com/benchmarks/ibm-research/scarfbench (rendered)",
+   "host": "kaggle.com",
+   "rows_seen": 11
+  },
+  {
+   "q": "WebFetch/browser frontier-cs.org (WebFetch and rendered)",
+   "host": "frontier-cs.org",
+   "rows_seen": 4
+  },
+  {
+   "q": "WebFetch/browser formulacode.org",
+   "host": "formulacode.org",
+   "rows_seen": 7
+  },
+  {
+   "q": "WebFetch/browser contextbench.github.io",
+   "host": "contextbench.github.io",
+   "rows_seen": 16
+  },
+  {
+   "q": "WebFetch/browser coda-bench.github.io",
+   "host": "coda-bench.github.io",
+   "rows_seen": 0
+  },
+  {
+   "q": "WebFetch/browser whuang37.github.io/genxr-bench (WebFetch; rendered + DOM table)",
+   "host": "whuang37.github.io",
+   "rows_seen": 17
+  },
+  {
+   "q": "WebFetch/browser vision2web-bench.github.io",
+   "host": "vision2web-bench.github.io",
+   "rows_seen": 0
+  },
+  {
+   "q": "WebFetch/browser livecvebench.github.io",
+   "host": "livecvebench.github.io",
+   "rows_seen": 0
+  },
+  {
+   "q": "WebFetch/browser benchtheweights.com (WebFetch; rendered + DOM table)",
+   "host": "benchtheweights.com",
+   "rows_seen": 19
+  },
+  {
+   "q": "WebFetch/browser everydev.ai swe-cowork llms.txt",
+   "host": "everydev.ai",
+   "rows_seen": 2
+  },
+  {
+   "q": "WebFetch/browser opentrain.ai OWE-Bench paper page",
+   "host": "opentrain.ai",
+   "rows_seen": 2
+  },
+  {
+   "q": "WebFetch/browser tokenwave.ai/project/swe-cowork",
+   "host": "tokenwave.ai",
+   "rows_seen": 2
+  }
+ ],
+ "candidates": [
+  {
+   "name": "sudo L7 (Surge AI)",
+   "slug": "surge-sudo-l7",
+   "url": "https://surgehq.ai/benchmarks/sudo-l7",
+   "repo": "",
+   "homepage": "https://surgehq.ai/blog/sudo-l7",
+   "licence_hint": "not stated",
+   "category_fit": "yes: staff-level software engineering tasks judged on real codebases (agentic coding)",
+   "why": "Owner board labels reasoning per row (Adaptive/Max, Max, High, xHigh); 27 rows incl. GPT-6.2 Astra/Sol Max, Fable 5.2 and Opus 5.5 Adaptive/Max, Gemini 4 Neon High, Gemini 4 Carbon High, GPT-6.1 Sol Max; SII mirror 'Last updated Dec 3, 2026'; paper arXiv 2611.30517.",
+   "discovered_via": [
+    "https://arxiv.org/abs/2611.30517",
+    "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/sudo-l7",
+    "WebSearch: long-horizon software engineering benchmark agents GPT-6.2 Opus 5.5"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "Bench the Weights",
+   "slug": "bench-the-weights",
+   "url": "https://www.benchtheweights.com/",
+   "repo": "",
+   "homepage": "https://www.benchtheweights.com/",
+   "licence_hint": "not stated",
+   "category_fit": "partial: agents debug neural-network training code (debugging, ML engineering)",
+   "why": "Public board 'Updated 24 Nov 2026', 19 rows with per-row run dates; states 'every model at its highest reasoning effort in its vendor's own coding agent' (one documented fixed effort). Rows include GPT-6.2 Astra/Sol, Fable 5.2, Opus 5.5, GPT-6.1 Sol, Gemini 4 Neon/Carbon, Haiku 5.5, GPT-6.1 Terra, GPT-6 Luna. Paper arXiv 2611.37936.",
+   "discovered_via": [
+    "https://arxiv.org/abs/2611.37936",
+    "WebSearch: benchmark coding agents website leaderboard Gemini 4 Neon Claude Haiku 5.5 GPT-6 Luna"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "Personal Coding Evals (Ibragim Badertdinov)",
+   "slug": "ibragim-personal-coding-evals",
+   "url": "https://ibragim.dev/leaderboard/",
+   "repo": "",
+   "homepage": "https://ibragim.dev/leaderboard/",
+   "licence_hint": "not stated",
+   "category_fit": "partial: 10 agentic coding tasks from the author's own engineering work; self-described as not a general ranking",
+   "why": "Effort on every row (34 configurations, several harnesses), many cohort exact rows on the Pi harness; single update date 2026-10-17; 16 configurations tie at 100% pass@1 (ceiling). Author is also a SWE-rebench/Longtail-SWE author (Nebius).",
+   "discovered_via": [
+    "WebSearch: benchmark paper coding agents xhigh medium effort results table Claude Haiku 5.5 GPT-6 Luna"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "Qodo AI Code Review Benchmark",
+   "slug": "qodo-code-review-benchmark",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-review/qodo-code-review-benchmark",
+   "repo": "",
+   "homepage": "https://qodo.ai/ai-code-review-benchmark/",
+   "licence_hint": "not stated (HF dataset linked from owner page)",
+   "category_fit": "yes: code review (precision/recall/F1 on injected defects)",
+   "why": "Rows carry effort (low/medium/high/xhigh/off) for 35 model-effort rows, last updated Oct 28, 2026 on the SII mirror; owner page shows no rows. Tool-vendor run.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index/index.md",
+    "WebSearch: Fireworks Specialized Intelligence Index coding benchmarks leaderboard"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "FrontierCS 2",
+   "slug": "frontiercs-2",
+   "url": "https://www.kaggle.com/benchmarks/frontiercs/frontiercs-2",
+   "repo": "https://raw.githubusercontent.com/FrontierCS/FrontierCS-2/main/README.md",
+   "homepage": "https://frontier-cs.org",
+   "licence_hint": "CC BY 4.0 (benchmark; README)",
+   "category_fit": "partial: open-ended CS R&D tasks rebuilt from papers (systems, DB, ML, PL/SE, crypto)",
+   "why": "Kaggle board 'Updated 22 November 2026' (externally sourced from the FrontierCS team), 25 rows; effort appears in the harness label for some rows only (Claude Code (max), Antigravity CLI (high), Codex CLI (xhigh)). Paper arXiv 2610.29932 (UC Berkeley).",
+   "discovered_via": [
+    "WebSearch: FrontierCS 2 benchmark computer science R&D leaderboard",
+    "https://raw.githubusercontent.com/FrontierCS/FrontierCS-2/main/README.md"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "ScarfBench (IBM Research, Kaggle)",
+   "slug": "ibm-scarfbench",
+   "url": "https://www.kaggle.com/benchmarks/ibm-research/scarfbench",
+   "repo": "https://github.com/scarfbench",
+   "homepage": "https://www.ibm.com/new/announcements/scarfbench-a-public-benchmark-for-java-framework-migration",
+   "licence_hint": "not read",
+   "category_fit": "yes: enterprise Java framework migration",
+   "why": "Kaggle board 'Updated 17 October 2026', 11 rows with effort in parentheses, e.g. Claude Opus 5.5 (Max), GPT-6.1 Sol (Max); Kaggle states it will add new models.",
+   "discovered_via": [
+    "WebSearch: code migration modernization benchmark coding agents 2026 leaderboard Gemini 4",
+    "https://research.ibm.com/blog/ibm-and-kaggle-launch-leaderboard-for-java-framework-migration"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "GenXR-Bench",
+   "slug": "genxr-bench",
+   "url": "https://whuang37.github.io/genxr-bench/",
+   "repo": "",
+   "homepage": "https://whuang37.github.io/genxr-bench/",
+   "licence_hint": "not read",
+   "category_fit": "partial: coding agents on XR SDK engineering and XR app generation (domain software)",
+   "why": "Board with per-row effort tags ([high], [med], [xhigh]), November 2026 changelog re-evaluated 17 configurations; paper arXiv 2610.29014.",
+   "discovered_via": [
+    "WebSearch: \"benchmark\" coding agents arXiv November 2026 \"leaderboard\" site:github.io"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "ViBench 2.0 (Replit)",
+   "slug": "replit-vibench-2",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/application-development/vibench",
+   "repo": "",
+   "homepage": "https://replit.com/blog/vibench-2-long-horizon-software-benchmark",
+   "licence_hint": "not stated",
+   "category_fit": "yes: long-horizon whole-product software building",
+   "why": "Board on Fireworks SII 'Last updated Oct 28, 2026' (9 rows, no effort column); blog says 'All builders run at medium effort' while SII default profile lists REASONING_EFFORT max. Paper arXiv 2611.05620.",
+   "discovered_via": [
+    "https://arxiv.org/abs/2611.05620",
+    "WebSearch: ViBench 2.0 long-horizon software building leaderboard"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "OWE-Bench / OpenWorldEngineer (Mercor)",
+   "slug": "mercor-owe-bench",
+   "url": "https://www.mercor.com/apex/open-world-engineer-leaderboard/",
+   "repo": "",
+   "homepage": "https://www.mercor.com/blog/introducing-owe-bench/",
+   "licence_hint": "'The benchmark is open source' (no licence named)",
+   "category_fit": "partial: 26 long-horizon engineering tasks across software, physical engineering, ML and scientific computing",
+   "why": "Board shows top three per domain, no effort; blog chart 'Latest update November 11, 2026'. Paper arXiv 2611.30017.",
+   "discovered_via": [
+    "https://arxiv.org/abs/2611.30017",
+    "WebSearch: OWE-Bench long-horizon real-world engineering leaderboard"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "Multi-step SWE (Klavis AI)",
+   "slug": "klavis-multistep-swe",
+   "url": "https://multistepswe.com/",
+   "repo": "",
+   "homepage": "https://multistepswe.com/",
+   "licence_hint": "not read",
+   "category_fit": "yes: 69 multi-step repository tasks (feature, migration, optimisation, upgrade)",
+   "why": "JS-rendered board, 9 model+harness rows, no effort, no date. Paper arXiv 2611.07166 (2026-11-06).",
+   "discovered_via": [
+    "https://arxiv.org/abs/2611.07166"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "Longtail-SWE (Nebius)",
+   "slug": "longtail-swe",
+   "url": "https://longtail-swe.com/",
+   "repo": "github.com/SWE-rebench/LongTail-SWE",
+   "homepage": "https://longtail-swe.com/",
+   "licence_hint": "not read",
+   "category_fit": "yes: SWE issue tasks in 13 underrepresented languages",
+   "why": "Board with effort per row, 11 configurations, 'Released Nov 2026'; cohort versions only at non-cohort efforts. Paper arXiv 2611.10304.",
+   "discovered_via": [
+    "https://arxiv.org/abs/2611.10304",
+    "https://trendoday.com/hugging-face/papers/2026-11"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "DistDebug-Bench",
+   "slug": "distdebug-bench",
+   "url": "https://distdebug.com",
+   "repo": "https://github.com/OrderLab/distdebug-bench",
+   "homepage": "https://distdebug.com",
+   "licence_hint": "not read",
+   "category_fit": "yes: diagnosing bugs in distributed systems",
+   "why": "Abstract names a leaderboard at distdebug.com; top-five table, no effort, no date. Paper arXiv 2611.03523.",
+   "discovered_via": [
+    "https://arxiv.org/abs/2611.03523"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "TerminalWorld Multimodal",
+   "slug": "terminalworld",
+   "url": "https://terminalworld.ai/multimodal",
+   "repo": "https://github.com/terminalworld/TerminalWorld-Multimodal",
+   "homepage": "https://terminalworld.ai/multimodal",
+   "licence_hint": "not read",
+   "category_fit": "yes: terminal tasks with pixel observations",
+   "why": "Leaderboard of 12 models, all 'High reasoning effort'; no date. Sister TerminalWorld CLI board last updated May 21, 2026. Paper arXiv 2612.00173.",
+   "discovered_via": [
+    "https://arxiv.org/abs/2612.00173",
+    "https://trendoday.com/hugging-face/papers/2026-12"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "ExpertCrowd-SWE (Toptal)",
+   "slug": "toptal-expertcrowd-swe",
+   "url": "https://www.toptal.com/expertcrowd/benchmarks/expertcrowd-swe-benchmark",
+   "repo": "",
+   "homepage": "https://www.toptal.com/expertcrowd/benchmarks/expertcrowd-swe-benchmark",
+   "licence_hint": "not stated",
+   "category_fit": "yes: expert-authored engineering tasks in unfamiliar codebases",
+   "why": "Board 'Last updated 5 Oct 2026', 7 rows, effort 'high, xhigh, or max' not per row. Paper arXiv 2611.13246.",
+   "discovered_via": [
+    "WebSearch: arxiv 2611 SWE benchmark coding agents leaderboard"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "Legacy-Bench (Factory)",
+   "slug": "factory-legacy-bench",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/legacy-bench",
+   "repo": "",
+   "homepage": "https://docs.factory.com/benchmarks/legacy-bench",
+   "licence_hint": "not stated",
+   "category_fit": "yes: maintaining legacy software",
+   "why": "SII mirror 'Last updated Nov 6, 2026', 13 rows, no effort; owner docs 'Last updated: April 2026'. Tool-vendor run.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index/index.md"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "APEX-SWE (Mercor)",
+   "slug": "mercor-apex-swe",
+   "url": "https://www.mercor.com/apex/apex-swe-leaderboard/",
+   "repo": "",
+   "homepage": "https://www.mercor.com/apex/apex-swe-leaderboard/",
+   "licence_hint": "not read",
+   "category_fit": "yes: software engineering tasks",
+   "why": "SII mirror 'Last updated Oct 20, 2026', 11 rows, no effort.",
+   "discovered_via": [
+    "https://fireworks.ai/specialized-intelligence-index/index.md"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "SWE-Clar (Upwork)",
+   "slug": "upwork-swe-clar",
+   "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/swe-clar",
+   "repo": "",
+   "homepage": "",
+   "licence_hint": "not stated",
+   "category_fit": "yes: SWE with clarification/implementation",
+   "why": "SII mirror 'Last updated Oct 28, 2026', 9 rows; 'Upwork ran every model once at its maximum reasoning effort'. No cohort model versions.",
+   "discovered_via": [
+    "WebSearch: fireworks.ai specialized-intelligence-index SWE-Clar Upwork Performance Gym Flaky Test Gym Align"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "Co-Design Bench",
+   "slug": "co-design-bench",
+   "url": "https://codesignbench.github.io/",
+   "repo": "",
+   "homepage": "https://codesignbench.github.io/",
+   "licence_hint": "not read",
+   "category_fit": "partial: multimodal collaborative coding (multimodal editing and repository editing tracks)",
+   "why": "Board data generated 2026-10-19, 10 endpoints, no effort, no cohort versions. Paper arXiv 2610.35138.",
+   "discovered_via": [
+    "https://arxiv.org/abs/2610.35138",
+    "https://trendoday.com/hugging-face/papers/2026-11"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "AscendInfraBench",
+   "slug": "ascendinfrabench",
+   "url": "https://ascendinfrabench.github.io/",
+   "repo": "",
+   "homepage": "https://ascendinfrabench.github.io/",
+   "licence_hint": "not read",
+   "category_fit": "partial: LLM infrastructure engineering on Ascend NPUs",
+   "why": "Board with effort per row (max/high), 9 agents, harness versions collected Aug-Sep 2026; no cohort versions. Paper arXiv 2612.03065.",
+   "discovered_via": [
+    "https://arxiv.org/abs/2612.03065",
+    "https://trendoday.com/hugging-face/papers/2026-12"
+   ],
+   "relation": "product"
+  },
+  {
+   "name": "ContextBench",
+   "slug": "contextbench",
+   "url": "https://contextbench.github.io/",
+   "repo": "",
+   "homepage": "https://contextbench.github.io/",
+   "licence_hint": "not read",
+   "category_fit": "partial: repository context retrieval for coding agents",
+   "why": "'Results were updated on 23 Oct 2026'; 16 agent+model rows, no effort, no cohort model version as a single model. Paper arXiv 2602.05892 (before window, but updated in window).",
+   "discovered_via": [
+    "WebSearch: \"benchmark\" coding agents arXiv November 2026 \"leaderboard\" site:github.io"
+   ],
+   "relation": "product"
+  }
+ ],
+ "excluded": [
+  {
+   "name": "Fireworks Specialized Intelligence Index (software domain)",
+   "url": "https://fireworks.ai/specialized-intelligence-index",
+   "code": "not-a-product",
+   "evidence": "Aggregator that republishes owner boards ('ViBench 2.0 leaderboard by Replit', 'sudo L7 leaderboard by Surge AI'); used as a lead source. Its index lists 22 software boards incl. Performance Gym, Flaky Test Gym (Align AI), MacroscopeBench, Incident Arena, o11y-bench, ORCA, SecIT Bench, DesignArena, CyberBench, StrixBench White that this angle did not screen (search budget exhausted)."
+  },
+  {
+   "name": "ArkForge AIBenchmark open-weight code models",
+   "url": "https://ark-forge.github.io/genesis/benchmark.html",
+   "code": "not-a-product",
+   "evidence": "Aggregates HumanEval/MBPP/LCB/SWE-bench scores from papers; 'Compiled 2026-04-10'."
+  },
+  {
+   "name": "suyoumo code-agent-bench (SWE-Bench-Pro 151 zh)",
+   "url": "https://suyoumo.github.io/code-agent-bench/",
+   "code": "abandoned",
+   "evidence": "'Exported 2026-06-18'; no cohort model versions."
+  },
+  {
+   "name": "Red Hat Coding Agent Leaderboard (HF space)",
+   "url": "https://red-hat-emerging-technologies-coding-agent-leaderboard.hf.space/",
+   "code": "other",
+   "evidence": "Runs public benchmarks (SWE-Bench Verified etc.) on mostly open models; no cohort versions, effort only on one GPT 5.5 row."
+  },
+  {
+   "name": "CSBench",
+   "url": "https://wyifei26.github.io/CSBench.github.io/",
+   "code": "abandoned",
+   "evidence": "Board lists GPT-5.4, Sonnet-4.5 era models only; no effort, no date. NeurIPS 2026 poster."
+  },
+  {
+   "name": "FormulaCode",
+   "url": "https://formulacode.org/",
+   "code": "abandoned",
+   "evidence": "Board rows are Claude 4.0 Sonnet/GPT-5 era; 'Last refreshed on May 12, 2026'."
+  },
+  {
+   "name": "TerminalWorld CLI board",
+   "url": "https://terminalworld.ai/",
+   "code": "abandoned",
+   "evidence": "'Updated May 21, 2026'; 'default thinking/reasoning effort'; superseded in window only by the Multimodal board (listed as terminalworld)."
+  },
+  {
+   "name": "Vision2Web",
+   "url": "https://vision2web-bench.github.io/",
+   "code": "other",
+   "evidence": "Board did not load ('Last updated: -'); paper 2602.03012 predates window."
+  },
+  {
+   "name": "CODA-BENCH",
+   "url": "https://coda-bench.github.io/",
+   "code": "other",
+   "evidence": "Page fetch returned only title/meta; no rows or date."
+  },
+  {
+   "name": "LiveCVEBench",
+   "url": "https://livecvebench.github.io/",
+   "code": "out-of-category",
+   "evidence": "Vulnerability detection; 'No results yet for this season'."
+  },
+  {
+   "name": "SWE-CoWork",
+   "url": "https://tokenwave.ai/project/swe-cowork/",
+   "code": "other",
+   "evidence": "Project page: 'manuscript-reported results, not a live leaderboard'. arXiv 2611.20218."
+  },
+  {
+   "name": "NL2Repo-Pro",
+   "url": "https://arxiv.org/abs/2611.38050",
+   "code": "other",
+   "evidence": "Project page fetch failed; abstract/comments list project page, GitHub and HF dataset but no leaderboard; four systems in paper."
+  },
+  {
+   "name": "What Effort Level Should I Choose? (reasoning-effort economics)",
+   "url": "https://arxiv.org/pdf/2610.34491",
+   "code": "other",
+   "evidence": "Effort sweep (none..xhigh/max) on SWE-Bench Pro and Terminal-Bench 2.1 but only GPT-5.6 family, Sonnet 5, GLM-5.2, Kimi K3, DeepSeek V4 Flash; no board."
+  },
+  {
+   "name": "How Much Effort Does an AI Code Reviewer Need? (Claude 5.5 effort study)",
+   "url": "https://arxiv.org/abs/2611.33639",
+   "code": "other",
+   "evidence": "One-off paper: Opus/Sonnet/Haiku 5.5 at low, medium, high on 90 Django patches; would give Haiku 5.5 low and medium exact but no board."
+  },
+  {
+   "name": "E2E-SWE",
+   "url": "https://arxiv.org/abs/2609.38335",
+   "code": "other",
+   "evidence": "paper table only; abstract lists no leaderboard or project board; 13 unnamed models."
+  },
+  {
+   "name": "Zero2Repo",
+   "url": "https://arxiv.org/abs/2609.38269",
+   "code": "other",
+   "evidence": "paper table only; abstract lists no leaderboard or project board (v3 2026-10-20)."
+  },
+  {
+   "name": "SWE-Recreation",
+   "url": "https://arxiv.org/abs/2611.26311",
+   "code": "other",
+   "evidence": "paper table only; abstract lists no leaderboard or project board; code github.com/nologistic/recreateanything."
+  },
+  {
+   "name": "SWE-Team-Bench",
+   "url": "https://arxiv.org/abs/2611.38759",
+   "code": "other",
+   "evidence": "paper table only; abstract lists no leaderboard or project board; code github.com/kingofspace0wzz/SWE-Team-Bench."
+  },
+  {
+   "name": "CrossSWE",
+   "url": "https://arxiv.org/abs/2611.01484",
+   "code": "other",
+   "evidence": "paper table only; abstract lists no leaderboard or project board; five LLMs, GPT-6.1 Sol best."
+  },
+  {
+   "name": "Long-Horizon-Terminal-Bench 2.0",
+   "url": "https://arxiv.org/abs/2610.14146",
+   "code": "other",
+   "evidence": "paper table only; abstract lists no leaderboard or project board; 15 models."
+  },
+  {
+   "name": "TestSuiteBench",
+   "url": "https://arxiv.org/abs/2610.13065",
+   "code": "other",
+   "evidence": "paper table only; abstract lists no leaderboard or project board."
+  },
+  {
+   "name": "CR-Bench-v2",
+   "url": "https://arxiv.org/abs/2611.02566",
+   "code": "other",
+   "evidence": "paper table only; abstract lists no leaderboard or project board; eight code review agents over four backbones."
+  },
+  {
+   "name": "SWEeper-Bench",
+   "url": "https://arxiv.org/abs/2610.14096",
+   "code": "other",
+   "evidence": "paper table only; abstract lists no leaderboard or project board; 15 agents."
+  },
+  {
+   "name": "Doc2Harness",
+   "url": "https://arxiv.org/abs/2610.20344",
+   "code": "other",
+   "evidence": "paper table only; abstract lists no leaderboard or project board; 19 models, GPT-6 Astra top."
+  },
+  {
+   "name": "HarnessTax",
+   "url": "https://arxiv.org/abs/2612.05657",
+   "code": "other",
+   "evidence": "paper table only; abstract lists no leaderboard or project board; harness study, 8 models."
+  },
+  {
+   "name": "PersonaCodeBench",
+   "url": "https://arxiv.org/abs/2611.05739",
+   "code": "other",
+   "evidence": "Abstract claims 'a comprehensive leaderboard' but gives no URL; follow-up search not run (search budget exhausted)."
+  },
+  {
+   "name": "Singularity-Bench",
+   "url": "https://arxiv.org/abs/2611.16591",
+   "code": "other",
+   "evidence": "paper table only; abstract lists no leaderboard or project board; agents building agents (borderline category)."
+  },
+  {
+   "name": "RealCLI",
+   "url": "https://arxiv.org/abs/2610.22507",
+   "code": "other",
+   "evidence": "paper table only; abstract lists no leaderboard or project board; human-agent collaboration for CLI agents."
+  },
+  {
+   "name": "EvoWeb",
+   "url": "https://arxiv.org/abs/2610.16402",
+   "code": "other",
+   "evidence": "paper table only; abstract lists no leaderboard or project board."
+  },
+  {
+   "name": "GameSWE",
+   "url": "https://arxiv.org/abs/2611.39516",
+   "code": "other",
+   "evidence": "paper table only; abstract lists no leaderboard or project board; seven models."
+  },
+  {
+   "name": "Accelerate Bench",
+   "url": "https://arxiv.org/abs/2611.20882",
+   "code": "other",
+   "evidence": "paper table only; abstract lists no leaderboard or project board; 16 agents."
+  },
+  {
+   "name": "Evaluating Code Slop in Long-Horizon Coding Agents",
+   "url": "https://arxiv.org/abs/2612.01914",
+   "code": "other",
+   "evidence": "paper table only; abstract lists no leaderboard or project board; three unnamed models."
+  },
+  {
+   "name": "MEDSWE-BENCH",
+   "url": "https://arxiv.org/abs/2612.01540",
+   "code": "other",
+   "evidence": "paper table only; abstract lists no leaderboard or project board; six models incl. GPT-6.2 Sol."
+  },
+  {
+   "name": "FineCR",
+   "url": "https://arxiv.org/abs/2612.01019",
+   "code": "other",
+   "evidence": "paper table only; abstract lists no leaderboard or project board; GPT-5.6 Luna and Qwen models."
+  },
+  {
+   "name": "J2KMigBench",
+   "url": "https://arxiv.org/abs/2612.00798",
+   "code": "other",
+   "evidence": "paper table only; abstract lists no leaderboard or project board; Gemini 3.8 Flash, GPT-6.1 Terra via OpenHands."
+  },
+  {
+   "name": "HandsOffBench",
+   "url": "https://arxiv.org/abs/2612.01122",
+   "code": "other",
+   "evidence": "paper table only; abstract lists no leaderboard or project board."
+  },
+  {
+   "name": "CropChat (Harvesting SWE Benchmarks from Wild Vibe Coding Sessions)",
+   "url": "https://arxiv.org/abs/2611.02440",
+   "code": "other",
+   "evidence": "paper table only; abstract lists no leaderboard or project board; 12 model-harness configurations."
+  },
+  {
+   "name": "Codit-Bench",
+   "url": "https://arxiv.org/abs/2612.01110",
+   "code": "other",
+   "evidence": "Abstract not read (arXiv rate-limited); web search found no board."
+  },
+  {
+   "name": "VerusWeave, DistDebug siblings and other cs.SE Nov listing items (2611.00287, 2611.01181, 2611.02207, 2611.03219, 2611.03162)",
+   "url": "https://arxiv.org/list/cs.SE/2026-11",
+   "code": "other",
+   "evidence": "Titles only from listing (entries 1-50); proof repair, studies or position papers; no board found in searches."
+  },
+  {
+   "name": "Coding Agents Have Converged (position)",
+   "url": "https://arxiv.org/pdf/2609.17394",
+   "code": "not-a-product",
+   "evidence": "Analysis of SWE-bench leaderboard, not a benchmark."
+  },
+  {
+   "name": "Can Coding-Agent Leaderboards Tell Whether a Harness Advantage Is Model-Specific? (audit)",
+   "url": "https://arxiv.org/html/2612.00693",
+   "code": "not-a-product",
+   "evidence": "Audit of Terminal-Bench and SWE-bench leaderboards."
+  },
+  {
+   "name": "Schrödinger's Code Repository",
+   "url": "https://arxiv.org/pdf/2609.27891",
+   "code": "not-a-product",
+   "evidence": "Memorization analysis of SWE-bench."
+  },
+  {
+   "name": "Construct Validity of Coding Benchmarks for LLM-based Agentic Coding Tools",
+   "url": "https://arxiv.org/pdf/2611.05665",
+   "code": "not-a-product",
+   "evidence": "Methodology paper."
+  },
+  {
+   "name": "Frontier3DBench, VibePrevisBench, FrontierVideo, ReelCodeBench, ReWorldBench, VibeVideoBench, Code2Video-Compass, CodeCap-Bench, Code4Scene",
+   "url": "https://trendoday.com/hugging-face/papers/2026-11",
+   "code": "out-of-category",
+   "evidence": "Code-driven 3D/video/scene generation, not SDLC work."
+  },
+  {
+   "name": "AscendGYM, EdgeKernelBench, AIChipBench",
+   "url": "https://trendoday.com/hugging-face/papers/2026-11",
+   "code": "out-of-category",
+   "evidence": "Kernel or accelerator code optimisation (domain angle covers kernels); boards not checked."
+  },
+  {
+   "name": "ReuF2F, Long-Horizon Analog Design Bench, cua-speedrun, Terminal-style Mathematical Modeling Bench",
+   "url": "https://arxiv.org/pdf/2610.27046",
+   "code": "out-of-category",
+   "evidence": "Formal maths, analog circuit design, computer-use speed, maths modelling."
+  },
+  {
+   "name": "SWE-Chain (NeurIPS 2026)",
+   "url": "https://neurips.cc/virtual/2026/poster/139028",
+   "code": "other",
+   "evidence": "Paper arXiv 2605.14415 predates the window; no board found."
+  },
+  {
+   "name": "VeriBench (NeurIPS 2026)",
+   "url": "https://cs.stanford.edu/people/brando9/professional_documents/papers/NeurIPS_2026_VeriBench.pdf",
+   "code": "other",
+   "evidence": "Formal verification benchmark; board search not run (search budget exhausted)."
+  },
+  {
+   "name": "Dream-Folding-Bench",
+   "url": "https://arxiv.org/pdf/2612.05675",
+   "code": "duplicate",
+   "evidence": "Already in ledger (dream-folding-bench)."
+  },
+  {
+   "name": "SWE-Serve",
+   "url": "https://arxiv.org/html/2609.26777",
+   "code": "duplicate",
+   "evidence": "Already in ledger (swe-serve)."
+  },
+  {
+   "name": "ProgramBench (NeurIPS 2026)",
+   "url": "https://neurips.cc/virtual/2026/poster/139090",
+   "code": "duplicate",
+   "evidence": "Already in ledger (programbench)."
+  },
+  {
+   "name": "SWE-Marathon, FrontierSWE V2, Senior SWE-Bench, SWE-Bench Pro V2, DeepSWE v1.1, CodeReviewBench (Martian) on Fireworks SII",
+   "url": "https://fireworks.ai/specialized-intelligence-index/index.md",
+   "code": "duplicate",
+   "evidence": "Already in ledger (swe-marathon, frontierswe, senior-swe-bench, scale-swe-bench-pro-v2, deepswe, martian-code-review-bench)."
+  }
+ ],
+ "blocked": [
+  {
+   "host": "arxiv.org, export.arxiv.org, huggingface.co, api.semanticscholar.org, api.openreview.net (curl)",
+   "what_happened": "Agent proxy refused CONNECT (HTTP 403) for direct curl; used WebFetch/WebSearch instead.",
+   "when": "2026-12-04T13:30Z"
+  },
+  {
+   "host": "export.arxiv.org API and arxiv.org/search (WebFetch)",
+   "what_happened": "robots_disallowed; listing pages worked but pagination ignored (only entries 1-50).",
+   "when": "2026-12-04T13:35Z"
+  },
+  {
+   "host": "arxiv.org (WebFetch abs pages)",
+   "what_happened": "RATE_LIMIT_EXCEEDED on 2612.01110 and 2611.39717 after ~36 abstract fetches; stopped querying arxiv.org per rule 7.",
+   "when": "2026-12-04T13:52Z"
+  },
+  {
+   "host": "WebSearch (shared per-turn budget)",
+   "what_happened": "Shared 200-call search budget exhausted; 4 planned follow-up searches not run.",
+   "when": "2026-12-04T14:10Z"
+  },
+  {
+   "host": "trendoday.com (2026-09 page), tokenwave-ai.github.io, surgehq.ai/benchmarks/sudo-17, aicoder.com",
+   "what_happened": "client_error on single fetch; not retried.",
+   "when": "2026-12-04"
+  }
+ ],
+ "saturation": "Not saturated by the 20-query rule. The angle stopped because the shared WebSearch budget ran out and arxiv.org rate-limited abstract fetches. In the last ~20 lookups, new in-category boards were still appearing (GenXR-Bench, Bench the Weights, ScarfBench Kaggle effort labels), so more are likely: PersonaCodeBench's board, VeriBench, Singularity-Bench, and the unscreened Fireworks SII boards (Performance Gym, Flaky Test Gym, MacroscopeBench, Incident Arena, o11y-bench, ORCA, SecIT, DesignArena). Kaggle Benchmarks pages render effort in model labels and deserve a dedicated sweep.",
+ "security_notes": []
+}

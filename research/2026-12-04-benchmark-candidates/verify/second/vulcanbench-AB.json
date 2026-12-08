@@ -1,0 +1,409 @@
+{
+ "slug": "vulcanbench",
+ "range": "AB",
+ "items": [
+  {
+   "id": "A1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Each result identifies the model, coding harness, effort setting, and benchmark version, so teams can compare configurations they could actually use.",
+   "rendered": true,
+   "reason": "Rendered board: all 100 chart points (cost view 91 + tokens view 9) carry a versioned model name and an effort label (Low/Medium/High/Extra High/Max), e.g. 'GPT-6.2 Sol Extra High'; no unlabelled point. Effort mapping is stated on-site (feed/llms: 'Extra-high is Codex's xhigh', 'Claude Code's xhigh'; Antigravity 'Low to Extra-high; no Max'). Board labels drop vendor prefixes ('Opus 5.5', 'Fable 5.2') but notes and benchmarks.html name 'Claude Fable 5.2', 'Claude Haiku 5.5', so versions are unambiguous. Caveat for the lead: Opus 5.5 and Fable 5.1 rows ran with Claude Code's refusal fallback, and the Opus 5.5 report says Opus 4.8 wrote 47.8% of replies at max; rows are still named Opus 5.5. Rater used the CSV; my path was rendered pages, independent."
+  },
+  {
+   "id": "A2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Updated 2026-11-24 · 23 tasks · 21 models · 100 model×effort columns · 2267 runs · v4 suite",
+   "rendered": true,
+   "reason": "Rendered public static page with a visible update date and a 'DOWNLOAD THE BOARD (CSV)' link (assets/data/swe-v4-board.csv); loaded anonymously in the built-in browser. Same quote as rater by necessity (the date line is the only dated statement on the page)."
+  },
+  {
+   "id": "A3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "For each run, the combined score is 100 × (0.50F + 0.085Q + 0.085S + 0.33C), with each factor on a 0 to 1 scale.",
+   "rendered": true,
+   "reason": "Absolute 0-100 weighted score, not Elo; rendered board scores span 39.51 to 93.85. Methodology also says 'Bars use a shared 0% to 100% scale'. Caveat (comparability, not scale): Fable 5.2, Grok 4.7, Muse Wonder Full, DeepSeek V4.1 Flash and Reflection Beam use a substitute Code quality judge and the board says they are 'not strictly comparable'. Shares the methodology page with the rater (rater read the raw HTML copy)."
+  },
+  {
+   "id": "A4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Reports identify the suite version, task hashes, model, harness version, effort, execution environment, and attempt counts.",
+   "rendered": true,
+   "reason": "Checked per column on rendered pages: board notes state the harness for GPT-6 Luna, GPT-6 Sol, GPT-6.1 Sol (Codex CLI), Grok 4.7 (Cursor agent CLI), Sonnet/Haiku/Fable 5.2 (Claude Code), Muse Wonder Full (Muse Code), DeepSeek (DeepSeek Harness), Beam (Mirror CLI), GPT-6.1 Terra, GPT-6.2 Sol/Astra (Codex CLI 0.166.0), Gemini 4 Neon (Antigravity CLI 1.5.12); the remaining columns' report pages state it (Opus 5.5 report: 'through Claude Code 2.1.280'; v34 table 'Astra / Codex'; v35/v36/v37 'through the Codex CLI'). The rendered chart itself does not show harness per point; the CSV harness column the rater cited was not used (raw data off my path)."
+  },
+  {
+   "id": "A5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "VulcanBench prepares the task, captures the resulting patch, and runs verification and scoring.",
+   "rendered": true,
+   "reason": "Rendered notes describe owner-run sweeps on the owner's subscriptions ('the owner seated GPT-6.1 Sol', 'every model here ran on a subscription except DeepSeek V4.1 Flash'); no column is described as vendor-submitted. benchmark-your-model.html offers paid private runs but says they run on the identical harness and appear publicly only if published under the identical methodology, still run by VulcanBench. Different quote and page from the rater."
+  },
+  {
+   "id": "A6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Each task includes a compiled binary, a written specification that has drifted from its behavior, and a replacement implementation based on that specification.",
+   "rendered": true,
+   "reason": "Frontier v4 tasks are repair-the-replacement coding tasks graded by hidden tests, plus lint, security and Code quality of the patch: writing and fixing code."
+  },
+  {
+   "id": "A7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Updated 2026-11-24 · 23 tasks · 21 models · 100 model×effort columns · 2267 runs · v4 suite",
+   "rendered": true,
+   "reason": "2026-11-24 is 10 days before 2026-12-04. benchmarks.html lists the newest report (GPT-6.2 Astra) as 'November 24, 2026 · 115 runs'; feed/llms say it ran November 23. Same date line as rater by necessity."
+  },
+  {
+   "id": "A8",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "It passed every hidden test in all 115 runs, every cell is judged on 23 from both judges, and no run reached the 3-hour bound.",
+   "rendered": true,
+   "reason": "Own reading of the rendered board: functional correctness is saturated at the frontier (Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra 23/23 at every effort; many other frontier cells 23/23), while the combined score still separates them (Fable 5.2 Max 93.85 vs GPT-6.2 Astra Max 89.42 vs Gemini 4 Neon High 87.87, SE about 0.3-0.5), with the gap carried mainly by the judged Code quality share. Some but not full separation, so partial holds. I could not see the rater's Frontier v5 ROLLOUT.md quote on any rendered page (not linked from the site); my verdict rests on board figures, not on it."
+  },
+  {
+   "id": "A9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "I built VulcanBench to help engineering teams choose models based on the work they need to deliver.",
+   "rendered": true,
+   "reason": "Independent single-owner board (Morgan Linton, Bold Metrics); no rendered page presents it as an Artificial Analysis evaluation. The Opus 5.5 report only says it follows AA's handling of the refusal fallback, which is not an AA run."
+  },
+  {
+   "id": "B1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "GPT-6.2 Astra Extra High‡‡‡|89.05 score, SE 0.36|$1.30 per task|Code quality 72.98|23/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for GPT-6.2 Astra at xhigh: exact model version and same effort. Board 'Extra High' = provider xhigh (site feed: 'Extra-high is Codex's xhigh' / 'Claude Code's xhigh'). Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "GPT-6.2 Astra Max‡‡‡, best|89.42 score, SE 0.41|$2.42 per task|Code quality 74.53|23/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for GPT-6.2 Astra at max: exact model version and same effort. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "GPT-6.2 Astra High‡‡‡|89.26 score, SE 0.31|$1.00 per task|Code quality 72.88|23/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for GPT-6.2 Astra at high: exact model version and same effort. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "GPT-6.2 Astra Medium‡‡‡|88.89 score, SE 0.33|$0.67 per task|Code quality 70.65|23/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for GPT-6.2 Astra at medium: exact model version and same effort. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "GPT-6.2 Sol Max|88.74 score, SE 0.40|$0.55 per task|Code quality 71.06|23/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for GPT-6.2 Sol at max: exact model version and same effort. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "GPT-6.2 Sol Extra High, best|89.01 score, SE 0.43|$0.46 per task|Code quality 71.91|23/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for GPT-6.2 Sol at xhigh: exact model version and same effort. Board 'Extra High' = provider xhigh (site feed: 'Extra-high is Codex's xhigh' / 'Claude Code's xhigh'). Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "GPT-6.2 Sol High|88.86 score, SE 0.33|$0.41 per task|Code quality 71.43|23/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for GPT-6.2 Sol at high: exact model version and same effort. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "GPT-6.2 Sol Medium|88.94 score, SE 0.47|$0.33 per task|Code quality 71.78|23/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for GPT-6.2 Sol at medium: exact model version and same effort. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "GPT-6.2 Sol Low***|88.44 score, SE 0.35|$0.23 per task|Code quality 70.31|23/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for GPT-6.2 Sol at low: exact model version and same effort. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B10",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "GPT-6.1 Sol Max|88.35 score, SE 0.33|$0.46 per task|Code quality 73.80|23/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for GPT-6.1 Sol at max: exact model version and same effort. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B11",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "GPT-6.1 Sol Medium*|86.44 score, SE 0.78|$0.40 per task|Code quality 70.25|22/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for GPT-6.1 Sol at medium: exact model version and same effort. Footnote *: paddockcore Code quality from one judge; still a published, fully judged cell. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B12",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "GPT-6.1 Terra Extra High**|83.68 score, SE 2.09|$0.24 per task|Code quality 70.94|16/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for GPT-6.1 Terra at xhigh: exact model version and same effort. Board 'Extra High' = provider xhigh (site feed: 'Extra-high is Codex's xhigh' / 'Claude Code's xhigh'). Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B13",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "GPT-6.1 Terra High|79.19 score, SE 3.38|$0.13 per task|Code quality 69.96|15/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for GPT-6.1 Terra at high: exact model version and same effort. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B14",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "GPT-6.1 Terra Medium|80.10 score, SE 2.61|$0.14 per task|Code quality 67.29|12/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for GPT-6.1 Terra at medium: exact model version and same effort. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B15",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "GPT-6 Luna Extra High¶, best|78.79 score, SE 3.02|$0.16 per task|Code quality 71.49|11/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for GPT-6 Luna at xhigh: exact model version and same effort. Board 'Extra High' = provider xhigh (site feed: 'Extra-high is Codex's xhigh' / 'Claude Code's xhigh'). Footnote ¶: judged on 21 of 23 runs (2 timeouts counted as failures); still a published result at this effort. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B16",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "GPT-6 Luna High|57.35 score, SE 3.80|$0.05 per task|Code quality 66.40|2/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for GPT-6 Luna at high: exact model version and same effort. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B17",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "GPT-6 Luna Medium|45.72 score, SE 1.32|$0.01 per task|Code quality 69.33|0/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for GPT-6 Luna at medium: exact model version and same effort. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B18",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "GPT-6 Luna Low|40.83 score, SE 2.04|$0.03 per task|Code quality 65.84|0/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for GPT-6 Luna at low: exact model version and same effort. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B19",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Gemini 4 Neon Extra High†††|87.70 score, SE 0.51|$1.80 per task|Code quality 68.69|23/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for Gemini 4 Neon at xhigh: exact model version and same effort. Board 'Extra High' is Antigravity's top level ('Low to Extra-high; no Max'), and ValueRank's bare gemini-4-neon id means xhigh. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B20",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Gemini 4 Neon High†††, best|87.87 score, SE 0.46|$1.19 per task|Code quality 69.07|23/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for Gemini 4 Neon at high: exact model version and same effort. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B21",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Gemini 4 Neon Medium†††|87.48 score, SE 0.49|$0.92 per task|Code quality 67.87|23/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for Gemini 4 Neon at medium: exact model version and same effort. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B22",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched rendered pages: all 100 leaderboard chart points (cost and tokens views) and its notes, benchmarks.html current-suite and archive model lists, home page, reports.html, feed.xml, llms.txt, blog pages, support, and sitemap.xml (102 URLs, 38 model pages) for 'Carbon': no hit. Only Gemini 4 Neon is on the board (the 'first Google model on the board'). Rater searched the CSV and repositories; my path was rendered pages, so the blind spot is not shared, but neither path can see unpublished or in-progress runs (e.g. harness bench tags after 2026-11-24)."
+  },
+  {
+   "id": "B23",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Fable 5.2 Max‖‖, best|93.85 score, SE 0.42|$10.88 per task|Code quality 86.02|23/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for Claude Fable 5.2 at max: exact model version and same effort. Judged by Muse Spark 1.3 and GPT-6.1 Sol instead of the usual panel (footnote ‖‖); disclosed, does not affect coverage. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B24",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Fable 5.2 Extra High‖‖|93.25 score, SE 0.45|$4.99 per task|Code quality 84.25|23/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for Claude Fable 5.2 at xhigh: exact model version and same effort. Board 'Extra High' = provider xhigh (site feed: 'Extra-high is Codex's xhigh' / 'Claude Code's xhigh'). Same substitute-panel caveat as B23. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B25",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Fable 5.2 High‖‖|92.76 score, SE 0.43|$2.86 per task|Code quality 82.95|23/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for Claude Fable 5.2 at high: exact model version and same effort. Same substitute-panel caveat as B23. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B26",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Opus 5.5 Max|90.22 score, SE 1.02|$8.75 per task|Code quality 79.77|21/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for Claude Opus 5.5 at max: exact model version and same effort. Flag for the lead: the Opus 5.5 report says Claude Code's refusal fallback was on and Opus 4.8 wrote 47.8% of replies at max (12 runs), so this cell partly measures Opus 4.8. The row is still published as Opus 5.5 Max, so native under the matching rule. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B27",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Haiku 5.5 Extra High‡‡|91.83 score, SE 0.39|$0.84 per task|Code quality 80.13|22/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for Claude Haiku 5.5 at xhigh: exact model version and same effort. Board 'Extra High' = provider xhigh (site feed: 'Extra-high is Codex's xhigh' / 'Claude Code's xhigh'). Footnote ‡‡: judged on 22 of 23 (one safety-classifier stop); published result. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B28",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Haiku 5.5 Medium‡‡|84.03 score, SE 2.50|$1.36 per task|Code quality 76.07|13/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for Claude Haiku 5.5 at medium: exact model version and same effort. Footnote ‡‡: judged on 22 of 23; published result. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B29",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Haiku 5.5 Low‡‡|84.42 score, SE 1.97|$1.04 per task|Code quality 74.83|13/23 passed",
+   "rendered": true,
+   "reason": "Rendered leaderboard chart point (hover text) for Claude Haiku 5.5 at low: exact model version and same effort. Rater cited the raw CSV row; I used the rendered page, same figures."
+  },
+  {
+   "id": "B30",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched rendered pages: all 100 leaderboard chart points (cost and tokens views) and its notes, benchmarks.html current-suite and archive model lists, home page, reports.html, feed.xml, llms.txt, blog pages, support, and sitemap.xml (102 URLs, 38 model pages) for 'Ember': no hit. Muse Wonder Full (Meta) is a different model and does not count. Rater searched the CSV and repositories; my path was rendered pages, so the blind spot is not shared, but neither path can see unpublished or in-progress runs (e.g. harness bench tags after 2026-11-24)."
+  },
+  {
+   "id": "B31",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched rendered pages: all 100 leaderboard chart points (cost and tokens views) and its notes, benchmarks.html current-suite and archive model lists, home page, reports.html, feed.xml, llms.txt, blog pages, support, and sitemap.xml (102 URLs, 38 model pages) for 'Ember': no hit. Muse Wonder Full (Meta) is a different model and does not count. Rater searched the CSV and repositories; my path was rendered pages, so the blind spot is not shared, but neither path can see unpublished or in-progress runs (e.g. harness bench tags after 2026-11-24)."
+  }
+ ],
+ "blocked": [],
+ "security_notes": [],
+ "notes": "Evidence path R: rendered pages in the built-in browser (own tab tab-30, closed). Page text saved as pages/vulcanbench/3a8805b4b65b0f254c4023cd806ad0d6c46bb401.verify2-AB.txt (leaderboard incl. opened notes and all 100 hover tips) and ac8910964a208c9dd505dfaa61c9ba1358eeeac7.verify2-AB.txt (methodology). adjudicate/rules.md not read because the lead notes forbid opening adjudicate/; rules taken from preregistration section 4 and lead notes."
+}

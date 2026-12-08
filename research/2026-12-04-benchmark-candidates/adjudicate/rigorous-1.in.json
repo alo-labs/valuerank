@@ -1,0 +1,354 @@
+{
+ "batch": "rigorous-1",
+ "note": "Rigorous pass. Disputed = either verifier (path D: data files and repository, file verify/<slug>-<range>.json; path R: rendered pages, file verify/second/<slug>-<range>.json) changed the rater's level or was uncertain. Both verifier views are given.",
+ "items": [
+  {
+   "slug": "vulcanbench",
+   "id": "C5",
+   "item": "A dated changelog records task, grading, scoring and run-limit changes",
+   "weight": "nice",
+   "rater": {
+    "level": "native",
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/DECISIONS.md",
+    "quote": "A running log of operating decisions that are not derivable from the code: what was decided, the evidence, and when to revisit.",
+    "rendered": false,
+    "note": "docs/DECISIONS.md has dated entries (2026-09-13 to 2026-12-03) covering task changes (2026-10-06 task_hash), grading (one entry per judge protocol population, v3.20 to v3.34), scoring (2026-09-18 bandit B101 rule) and run limits (2026-09-13 3-hour bound). The September 2026 weight change (20% to 33% Code quality) predates the log and is dated on the methodology page ('Combined score weights (from September 2026)'). CHANGELOG.md covers harness releases."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/DECISIONS.md",
+    "quote": "A running log of operating decisions that are not derivable from the code: what was decided, the evidence, and when to revisit.",
+    "rendered": false,
+    "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+   },
+   "verifier_rendered_path": {
+    "verdict": "uncertain",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "No changelog page on the rendered site (not in sitemap; search for changelog found only Verdict-study corrections). Benchmarks page dates reports and protocol versions but does not log task, grading, scoring and run-limit changes. Rater's evidence is repo DECISIONS.md, outside my path."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "C24",
+   "item": "Stated terms let a public, non-commercial site republish the board's scores with attribution",
+   "weight": "should",
+   "rater": {
+    "level": "native",
+    "url": "https://vulcanbench.com/leaderboard.html",
+    "quote": "\"license\": \"https://github.com/morganlinton/VulcanBench/blob/main/LICENSE\",",
+    "rendered": false,
+    "note": "Reading A of licence/vulcanbench.json: the leaderboard's schema.org Dataset markup names the harness repository's Apache 2.0 LICENSE as the board dataset's licence, and the per-report Frontier v4 results are mirrored under docs/results/ (e.g. swe-v4-gpt62-astra-2026-11, swe-v4-fable52-2026-11) in the Apache 2.0 repository (README: 'Apache 2.0 (see LICENSE and NOTICE).'). Apache 2.0 allows republication with attribution and notice; NOTICE only bars training competing models on run artifacts. Judgement call, flagged: no human-readable terms of use on the site, and the site repo that serves the CSV has no LICENSE and package.json says UNLICENSED (reading B). Not legal advice. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+    "quote": "\"license\": \"https://github.com/morganlinton/VulcanBench/blob/main/LICENSE\",",
+    "rendered": false,
+    "reason": "Read raw leaderboard.html source: schema.org Dataset markup names the Apache-2.0 LICENSE with the board CSV as its distribution; Apache 2.0 allows republication with attribution. Judgement call (reading A). Caveats: markup is stale (dateModified 2026-09-19, 'Five frontier models', 24 columns), the site repo is UNLICENSED (package.json), and the Apache-repo mirrors (docs/results/swe-v4-*/comparison.json) hold per-run functional, lint and security but no Code quality or combined score, so the mirror alone would not cover the board's scores. Shares the rater's source."
+   },
+   "verifier_rendered_path": {
+    "verdict": "changed",
+    "new_level": "partial",
+    "url": "https://vulcanbench.com/leaderboard.html",
+    "quote": "\"license\": \"https://github.com/morganlinton/VulcanBench/blob/main/LICENSE\",",
+    "rendered": true,
+    "reason": "On the rendered site the only grant is this schema.org Dataset markup in the page head, invisible to readers and stale (dateModified 2026-09-19, \"Five frontier models\", \"24 model-by-effort columns\"). No visible page states terms; a site-wide search for licence/terms/attribution/republish found none; robots.txt only says \"meant to be read, indexed, and cited\". Apache 2.0 would allow republishing with attribution, but its link to the current 100-row CSV is implied, not stated. Judgement call; lead should weigh against licence reading A."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "C27",
+   "item": "Task prompts state the problem as a developer would, without step-by-step instructions or fix-location hints, so the agent must infer intent",
+   "weight": "nice",
+   "rater": {
+    "level": "native",
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/CHARTER.md",
+    "quote": "Issue text describes symptoms and requirements \u2014 never files, functions, or the shape of the fix.",
+    "rendered": false,
+    "note": "Charter rule bars fix-location hints; checked settlecore issue.md: a ticket-style problem (downstream reconciliation rejecting output, 'the engine's behavior is the contract') with no step list or location of the divergences; it names only the module to replace."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/CHARTER.md",
+    "quote": "Issue text describes symptoms and requirements \u2014 never files, functions, or the shape of the fix.",
+    "rendered": false,
+    "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading. Issue text names settlecore.py, but it is the single module of a micro repo; quirks and their locations must be inferred. Native holds."
+   },
+   "verifier_rendered_path": {
+    "verdict": "uncertain",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "Rendered pages say the agent gets an issue and a drifted specification but do not state that prompts avoid fix-location hints. Rater cited repo CHARTER; outside my path."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "C32",
+   "item": "Tasks draw on more than ten distinct repositories (native needs the count stated)",
+   "weight": "nice",
+   "rater": {
+    "level": "partial",
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/README.md",
+    "quote": "23 behavioural-reconstruction tasks.",
+    "rendered": false,
+    "note": "Judgement call: each of the 23 tasks has its own hand-authored micro repository (repo_scale 'micro'), so 23 distinct codebases, but they are synthetic, not drawn from existing repositories, and no repository count is stated as such (only the task count)."
+   },
+   "verifier_data_path": {
+    "verdict": "changed",
+    "new_level": "none",
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/legacy-settlecore-binary-parity/metadata.json",
+    "quote": "\"repo_scale\": \"micro\",",
+    "rendered": false,
+    "reason": "All 23 Frontier v4 tasks are hand-authored micro workspaces built from one template (spec, compiled legacy binary, naive Python module); they draw on no existing repository, and no repository count is stated (the rater's quote states a task count). Consistent with C1 none: 23 synthetic workspaces are not 'distinct repositories' in the item's sense. Judgement call; the rater counted each workspace as a repository."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://vulcanbench.com/methodology.html",
+    "quote": "The agent receives a starting repository and an issue describing the required change.",
+    "rendered": true,
+    "reason": "Each of 23 tasks has its own starting repository (23 stated as tasks), but they are hand-built micro codebases, not more than ten existing repositories with a stated repository count. Partial is a fair judgement; none also defensible."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "C37",
+   "item": "Rejected candidate tasks are logged with their results, not only the admitted ones",
+   "weight": "nice",
+   "rater": {
+    "level": "native",
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/CANDIDATES.md",
+    "quote": "Every candidate that reaches the frontier gate gets a row here \u2014 admits and rejects alike.",
+    "rendered": false,
+    "note": "CANDIDATES.md logs every gated candidate with per-run scores and verdicts, rejects included (e.g. oss-networkx-kcomponents-exact-epic REJECT, legacy-tollcore REJECT)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/coding-intelligence-index-v4/CANDIDATES.md",
+    "quote": "Every candidate that reaches the frontier gate gets a row here \u2014 admits and rejects alike.",
+    "rendered": false,
+    "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+   },
+   "verifier_rendered_path": {
+    "verdict": "uncertain",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "No rendered page logs rejected candidate tasks (search for reject/candidates found nothing). Rater cited repo CANDIDATES.md; outside my path."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "C40",
+   "item": "Benchmark files carry a canary string so training pipelines can filter them out",
+   "weight": "nice",
+   "rater": {
+    "level": "native",
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/CANARY.md",
+    "quote": "every task's metadata.json carries a `canary`",
+    "rendered": false,
+    "note": "Canary GUID 9ea01f3a-... in every task's metadata.json (checked settlecore) and in task-level source files; also in trace repositories."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/tasks/CANARY.md",
+    "quote": "every task's metadata.json carries a `canary`",
+    "rendered": false,
+    "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+   },
+   "verifier_rendered_path": {
+    "verdict": "uncertain",
+    "new_level": null,
+    "url": "https://vulcanbench.com/methodology.html",
+    "quote": "Canary strings and task identifiers can help detect exposure.",
+    "rendered": true,
+    "reason": "Rendered pages mention canary strings and that a Verdict item file \"carries the suite canary\", but no rendered page states that benchmark files carry a canary. Rater cited repo CANARY.md; outside my path."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "C64",
+   "item": "Each model is run at every reasoning effort its harness or API exposes (D6 asks whether every effort run is published)",
+   "weight": "nice",
+   "rater": {
+    "level": "partial",
+    "url": "https://vulcanbench.com/leaderboard.html",
+    "quote": "Every model at every reasoning-effort level on 23 hard coding tasks.",
+    "rendered": false,
+    "note": "Low to Max is run wherever the harness offers it (missing levels match harness limits: no Max in Cursor for Grok 4.7 or in Antigravity, DeepSeek low/high/max). Missing part: the 'ultra' level is blocked for every model by policy (DECISIONS 2026-09-16) although Codex lists it for GPT-5.6 Terra and Muse Code offers it; Amazon Ergo is measured at Kiro's default only (pending). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/DECISIONS.md",
+    "quote": "No VulcanBench benchmark runs at effort \"ultra\", for any model, harness or suite.",
+    "rendered": false,
+    "reason": "Board covers Low to Max where harnesses offer them (GPT-5.5 'once at each effort level its API accepts'), but DECISIONS 2026-09-16 says Codex lists ultra for GPT-5.6 Terra (and for Sol, entry 2026-09-25) and it is blocked by policy; harness/effort.py also maps minimal for Codex/OpenAI, never run. Partial holds."
+   },
+   "verifier_rendered_path": {
+    "verdict": "uncertain",
+    "new_level": null,
+    "url": "https://vulcanbench.com/leaderboard.html",
+    "quote": "Every model at every reasoning-effort level on 23 hard coding tasks.",
+    "rendered": true,
+    "reason": "Rendered pages support native: every level the harness offers is run and missing ones are explained (Cursor and Antigravity have no Max; GPT-5.5 API has no Max; DeepSeek low/high/max). No rendered page mentions an unrun \"ultra\" level. The rater's partial rests on repo DECISIONS, outside my evidence path; not re-checked."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "C87",
+   "item": "The publisher states its independence from model providers or discloses its conflicts (e.g. it trains models it ranks)",
+   "weight": "nice",
+   "rater": {
+    "level": "native",
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/README.md",
+    "quote": "VulcanBench is an independent evaluation harness and is not affiliated with,",
+    "rendered": false,
+    "note": "README and NOTICE state independence from model providers. (The maintainer is CTO of Bold Metrics, a model buyer, per the methodology page.)"
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/README.md",
+    "quote": "VulcanBench is an independent evaluation harness and is not affiliated with,",
+    "rendered": false,
+    "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+   },
+   "verifier_rendered_path": {
+    "verdict": "uncertain",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "No rendered page states independence from model providers or discloses conflicts (searched independent/affiliated/conflict). Closest: \"Money buys the measurement and the report, never placement\". Rater cited repo README; outside my path."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "C91",
+   "item": "Outside contributors can propose new tasks through a documented process",
+   "weight": "nice",
+   "rater": {
+    "level": "partial",
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/CONTRIBUTING.md",
+    "quote": "Open a PR using the task-submission PR template. Include provenance and decontamination notes as required by the validator.",
+    "rendered": false,
+    "note": "A documented task-submission process exists (CONTRIBUTING, TASK_CONTRIBUTION.md, task_submission issue template, validator), but it targets tasks/v1; Frontier v4 admitted tasks only through the owner's frontier gate and is closed to new tasks since 2026-10-06 (saturated). Missing part: a route into the rated suite."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/CONTRIBUTING.md",
+    "quote": "Open a PR using the task-submission PR template.",
+    "rendered": false,
+    "reason": "Documented process (CONTRIBUTING, TASK_CONTRIBUTION, PR template 'For Task Submissions Only (PR to tasks/v1/)') targets tasks/v1, not the frozen Frontier v4 suite (suite.lock frozen_at 2026-10-05). Partial holds."
+   },
+   "verifier_rendered_path": {
+    "verdict": "uncertain",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "No rendered page offers a task-proposal route (only the eval suite builder waitlist and paid commissioning). The rater's partial rests on repo CONTRIBUTING/TASK_CONTRIBUTION, outside my evidence path; from the site alone it would be none."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "C92",
+   "item": "There is a public route to report a problem with a task or a result (e.g. an issue template)",
+   "weight": "nice",
+   "rater": {
+    "level": "native",
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/.github/ISSUE_TEMPLATE/bug_report.md",
+    "quote": "about: Report a bug in the harness, dashboard, tasks, or reproducibility",
+    "rendered": false,
+    "note": "Public GitHub issues with a bug template that covers tasks. Docs claim more than the repo holds: CONTRIBUTING lists a 'Task feedback' template, but .github/ISSUE_TEMPLATE has only bug_report.md, feature_request.md and task_submission.md."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/.github/ISSUE_TEMPLATE/bug_report.md",
+    "quote": "about: Report a bug in the harness, dashboard, tasks, or reproducibility",
+    "rendered": false,
+    "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+   },
+   "verifier_rendered_path": {
+    "verdict": "uncertain",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "No rendered page gives a route to report a task or result problem; only \"Open a discussion on GitHub\" on the paid commissioning page. Rater cited repo issue template; outside my path."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "D3",
+   "item": "Each result row carries its own date (e.g. run date, publication date or a dated changelog entry), so a row dated on a release-cutoff day can be identified",
+   "weight": "should",
+   "rater": {
+    "level": "partial",
+    "url": "https://vulcanbench.com/benchmarks.html",
+    "quote": "November 24, 2026 \u00b7 115 runs \u00b7 Code quality protocol v3.33",
+    "rendered": false,
+    "note": "Board rows (CSV and the embedded data) carry no date; each row links to its report, which is dated (benchmarks page, feed.xml pubDate) and whose runs.csv has started_at and finished_at per run. The board shows one 'Updated 2026-11-24' for all rows. Missing part: a date on the row itself; a cutoff-day check needs a join through the report link. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+    "quote": "rank,model,lab,harness,effort,best_effort,n,combined_33",
+    "rendered": false,
+    "reason": "CSV header has no date column; rows link to dated reports (benchmarks page, feed.xml pubDate) and per-run finished_at sits in docs/results comparison.json. Partial holds."
+   },
+   "verifier_rendered_path": {
+    "verdict": "changed",
+    "new_level": "native",
+    "url": "https://vulcanbench.com/benchmarks.html",
+    "quote": "November 24, 2026 \u00b7 115 runs \u00b7 Code quality protocol v3.33",
+    "rendered": true,
+    "reason": "benchmarks.html is a dated publication record with one dated entry per board model: all 21 models map to an entry (Sep 9 rescoring for Astra and Fable 5.1 to Nov 24 for GPT-6.2 Astra; \"October 17, 2026, updated November 4\" for Muse Wonder Full, whose Max ran 3 November per board note). The item allows \"a dated changelog entry\"; a cutoff-day row is identifiable."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "D7",
+   "item": "All configurations the board has run are listed in one searchable place, so a configuration's absence can be confirmed by an exhaustive search",
+   "weight": "should",
+   "rater": {
+    "level": "partial",
+    "url": "https://vulcanbench.com/leaderboard.html",
+    "quote": "Download the board (CSV)",
+    "rendered": false,
+    "note": "The board CSV lists all published Frontier v4 columns in one file, but configurations VulcanBench ran on Frontier v4 are missing from it: Devin SWE-2 (results in docs/results/swe-v4-devin-swe2-2026-09), Muse Spark 1.3 (115 runs, swe-v4-muse-2026-09), Muse Wonder 1.0 API legs (Pi, Muse Code), DeepSeek V4 Pro (stopped after one task), Amazon Ergo (pending). Absence from the board therefore does not prove a configuration was never run. Missing part: an exhaustive listing. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/results/swe-v4-devin-swe2-2026-09/comparison.json",
+    "quote": "\"swe2\": \"SWE-2 through the Devin CLI\"",
+    "rendered": false,
+    "reason": "Own path: docs/results/swe-v4-devin-swe2-2026-09/comparison.json (suite coding-intelligence-index-v4, 68 runs) and swe-v4-muse-2026-09 exist in the repo, but neither configuration is in the board CSV, so the CSV is not exhaustive. Partial holds."
+   },
+   "verifier_rendered_path": {
+    "verdict": "uncertain",
+    "new_level": null,
+    "url": "https://vulcanbench.com/leaderboard.html",
+    "quote": "21 models, 100 model\u00d7effort columns, 2,267 runs.",
+    "rendered": true,
+    "reason": "Rendered board lists every published v4 column in one place plus a CSV. The rater's partial rests on unpublished v4 runs found in the repo (Devin SWE-2, Muse Spark 1.3 etc.), which no rendered page mentions; outside my path, not re-checked."
+   }
+  }
+ ]
+}

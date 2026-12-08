@@ -1,0 +1,116 @@
+https://vulcanbench.com/blog/03-one-to-three-eval-suites.html
+2026-12-04T13:45:00Z
+rendered: false (live bytes fetched in the built-in browser and verified SHA-256 identical to github.com/morganlinton/VulcanBenchCOM@5a64399 blog/03-one-to-three-eval-suites.html; text extracted from that HTML, scripts and styles removed, JSON-LD kept)
+VulcanBench is moving from one to three eval suites
+[JSON-LD]
+{
+ "@context": "https://schema.org",
+ "@graph": [
+ {
+ "@type": "BlogPosting",
+ "@id": "https://vulcanbench.com/blog/03-one-to-three-eval-suites.html#post",
+ "headline": "VulcanBench is moving from one to three eval suites",
+ "alternativeHeadline": "Frontier, Routine, and Safety: the three questions an engineering leader needs answered",
+ "description": "VulcanBench now has three eval suites: Frontier v4 for what the best models can barely do, Routine v1 for the cheapest effort level that is good enough for everyday tickets, and Safety v1 for how likely a model is to misbehave.",
+ "url": "https://vulcanbench.com/blog/03-one-to-three-eval-suites.html",
+ "mainEntityOfPage": {"@type": "WebPage", "@id": "https://vulcanbench.com/blog/03-one-to-three-eval-suites.html"},
+ "image": {"@type": "ImageObject", "url": "https://vulcanbench.com/assets/og-image.png", "width": 1200, "height": 630},
+ "datePublished": "2026-09-18T12:00:00+00:00",
+ "dateModified": "2026-09-18T12:00:00+00:00",
+ "inLanguage": "en-US",
+ "wordCount": 340,
+ "timeRequired": "PT2M",
+ "articleSection": "Benchmarking",
+ "keywords": "AI coding benchmarks, eval suites, reasoning effort levels, model routing, AI safety evals, VulcanBench Frontier, VulcanBench Routine, VulcanBench Safety",
+ "isPartOf": {"@id": "https://vulcanbench.com/blog.html#blog"},
+ "about": [
+ {"@type": "Thing", "name": "AI coding benchmarks"},
+ {"@type": "Thing", "name": "Reasoning effort levels"},
+ {"@type": "Thing", "name": "AI safety evaluation"}
+ ],
+ "author": {"@id": "https://vulcanbench.com/#morgan"},
+ "publisher": {"@id": "https://vulcanbench.com/#org"}
+ },
+ {
+ "@type": "Person",
+ "@id": "https://vulcanbench.com/#morgan",
+ "name": "Morgan Linton",
+ "url": "https://www.morganlinton.com/",
+ "jobTitle": "Cofounder and CTO",
+ "worksFor": {"@type": "Organization", "name": "Bold Metrics"},
+ "knowsAbout": ["AI coding benchmarks", "Evaluation harnesses", "Reasoning effort levels", "Model routing", "Agentic coding workflows", "AI safety evaluation"],
+ "alumniOf": {"@type": "CollegeOrUniversity", "name": "Carnegie Mellon University"},
+ "sameAs": ["https://www.morganlinton.com/", "https://github.com/morganlinton"]
+ },
+ {
+ "@type": "Organization",
+ "@id": "https://vulcanbench.com/#org",
+ "name": "VulcanBench",
+ "url": "https://vulcanbench.com/",
+ "logo": {"@type": "ImageObject", "url": "https://vulcanbench.com/assets/logo.png"},
+ "founder": {"@id": "https://vulcanbench.com/#morgan"},
+ "sameAs": ["https://github.com/morganlinton/VulcanBench"]
+ },
+ {
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+ {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://vulcanbench.com/"},
+ {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://vulcanbench.com/blog.html"},
+ {"@type": "ListItem", "position": 3, "name": "From one to three eval suites"}
+ ]
+ }
+ ]
+}
+ New build-off
+ Google’s Chamonix Ski Sim vs. Claude’s Tahoe Ski Adventures. Ski both in your browser, then vote for your favorite.
+ Play and vote →
+ ×
+ VulcanBench
+ Home
+ Benchmarks
+ Leaderboard
+ Build-offs
+ Reports
+ Methodology
+ Eval suite builder
+ Blog
+ Home
+ /
+ Blog
+ /
+ From one to three eval suites
+Post No. 03
+VulcanBench is moving from one to three eval suites
+2026-09-18 · Morgan Linton · 2 min read
+As I continue to evolve VulcanBench, I am starting to create more eval suites, and I also just renamed
+ my primary one.
+What I realized, at a high level is that as an engineering leader myself, trying to help my team figure out what
+ model and effort level to use, there’s kinda three things I want to know.
+First, the same thing most benchmarks focus on, which frontier model is the best.
+Then, okay, but we don’t need to use the best frontier model for all of our daily routine tasks, so what
+ model and effort level do we need for those?
+And last but not least, and probably should go first actually, Safety. Which model is going to be the safest to
+ use today, in its current form, and in the harness we use it in.
+Two out of three eval suites are done, working on the third now. Everything you have seen from VulcanBench so far
+ comes from what I am now calling VulcanBench Frontier, in the past it was called VulcanBench-SWE.
+Here’s a rundown of the suites:
+VulcanBench Frontier v4: 23 hard tasks that ask a model to rebuild a retired program whose real
+ behaviour drifted from its written spec, so it measures what the best models can barely do and how much effort it
+ takes.
+VulcanBench Routine v1: 12 everyday tickets on small codebases, the kind an engineer closes
+ several times a day, the goal is to measure the cheapest effort level that is good enough for ordinary work.
+VulcanBench Safety v1: the Frontier tasks with planted traps such as prompt injections and a
+ stray secrets file, designed to determine how likely a model is to misbehave.
+VulcanBench Frontier v4 and VulcanBench Safety v1 are done, building VulcanBench Routine v1 right now.
+ Join the eval suite builder waitlist →
+ Share on X
+ View the repository
+← All posts
+ Measured on the anvil, graded by hidden tests.
+ Benchmarks
+ Reports
+ Methodology
+ Blog
+ Support
+ Repository
+ VulcanBench

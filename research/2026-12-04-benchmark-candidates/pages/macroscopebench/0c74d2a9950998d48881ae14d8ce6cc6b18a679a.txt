@@ -1,0 +1,14 @@
+https://macroscope.com/blog/opus-4.5-code-review
+2026-12-04T14:24:00Z
+rendered: false
+[inventory rig; fetched with fetch() inside the built-in browser tab on macroscope.com (same-origin HTML, parsed with DOMParser, not rendered); keyword-filtered extract: <p>/<li>/<h2>/<h3>/<td> elements matching benchmark|MacroscopeBench|eval|dataset|precision|recall|model, first 14, each cut at 400 chars; datePublished from JSON-LD]
+datePublished: 2025-12-12T17:20:58.272Z
+- "Today we're releasing a new version of Macroscope Code Review with substantially better performance, powered exclusively by Claude Opus 4.5. Based on our internal benchmarks, v2 has 40% higher recall and improved precision, generating 10% fewer false positives compared to our previous production pipeline."
+- "From benchmarking this model against our internal code review benchmarks, we learned that:"
+- "Overall, Opus 4.5 vastly outperforms any other model we tested when balancing cost, latency and performance. We assess performance in terms of recall (which represents the number of bugs from our internal benchmark that we detect) and precision (which represents the percentage of surfaced issues that we determine are valid bugs)."
+- "Performance: We use F1 Score, which is the harmonic mean of these two metrics (recall and precision) to give us a single score to encapsulate overall code review performance. In our benchmark, our new Opus 4.5 powered Code Review leads to a 25% higher F1 score compared to our previous production code review performance."
+- "Recall: Code Review v2 powered by Opus 4.5 has 40% better recall than our previous production performance, which was powered primarily by GPT-5.1. ..."
+- "Precision: Powering Code Review v2 with Opus 4.5 resulted in the best precision of any model we've tested, by far. It significantly outperformed Sonnet 4.5 and GPT-5.1 on raw precision, generating 10% fewer false positives."
+- "Latency: ... with an average latency (in our internal benchmarks) of 262 seconds compared to 183 seconds in our production pipeline. ..."
+- "As we noted in the benchmark we released in September, we're relentlessly focused on catching the most bugs while minimizing false positives. ..."
+- "We're continuing to invest heavily in code review quality and plan to publish updated benchmarks as we ship improvements. ..."

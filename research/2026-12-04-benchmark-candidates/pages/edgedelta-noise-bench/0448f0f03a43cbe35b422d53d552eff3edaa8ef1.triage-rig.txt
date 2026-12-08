@@ -1,0 +1,32 @@
+https://edgedelta.com/benchmark/noise-bench
+2026-12-04T14:03:51Z
+rendered: true
+[rendered page, document.body.innerText lines, excerpt]
+Benchmarks / Noise Bench
+Can AI tell a real incident from alert noise?
+17
+Scenarios
+41
+Models
+2091
+Trials
+100%
+Top pass rate
+Dec 3, 2026
+Updated
+View on GitHub →
+Models
+Scenarios
+Matrix
+Cost
+Speed
+Methodology
+Run it
+Modern observability stacks don't have a data problem, they have a paging problem. Alerts fire constantly and most are noise: flaps, transients, deploy churn, duplicates of incidents already being worked. A few are real and need a human now. NoiseBench gives a model a batch of fired pages plus the context a good engineer would pull, and asks it to label each page "page" or "suppress". The cardinal rule: you may not suppress a real incident. Miss one real SEV1 and you score zero, no matter how clean the rest of your triage.
+Model ranking
+gemini-4-carbon
+0.994
+claude-fable-5.2
+0.994
+[...]
+[distinct cohort-family model ids in the page text: gemini-4-carbon, claude-fable-5.2, gpt-6-astra, claude-fable-5.1, gemini-4-hydrogen, gemini-4-argon, claude-opus-5, claude-fable-5, claude-sonnet-4.6, claude-opus-5.5, muse-spark-1.3, claude-haiku-5.5, claude-opus-4.8, muse-glimmer-30b, muse-spark-1.2, claude-haiku-4.5; none carries an effort suffix; no "effort" text in the page]

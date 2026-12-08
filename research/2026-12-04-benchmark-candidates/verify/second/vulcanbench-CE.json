@@ -1,0 +1,1168 @@
+{
+ "slug": "vulcanbench",
+ "range": "CE",
+ "items": [
+  {
+   "id": "C1",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks.html",
+   "quote": "23 hard tasks that rebuild a retired program from its real behaviour",
+   "rendered": true,
+   "reason": "Rendered pages describe Frontier v4 tasks as a legacy binary plus a drifted spec; methodology calls such tasks hand-authored (\"Hand-authored tasks provide original scenarios\"). No real-repo or developer-session source and no professional-engineer authoring/review stated. Searched all 102 sitemap pages for engineer/authored/written by/human review. Real merged-PR tasks exist only in archived v1-v3 reports, not the rated board."
+  },
+  {
+   "id": "C2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Every model at every reasoning-effort level on 23 hard coding tasks.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Agent workspaces are placed outside the benchmark checkout. Harness-specific controls restrict web access and access to reference solutions and hidden tests",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Task changes require a new version, preserving the earlier version for historical comparisons.",
+   "rendered": true,
+   "reason": "Versions v1, v2, v3, v4 listed in the archive; \"formerly published as VulcanBench-SWE v4\". Rater cited repo DECISIONS; site supports refresh as new versions."
+  },
+  {
+   "id": "C5",
+   "original_level": "native",
+   "verdict": "uncertain",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No changelog page on the rendered site (not in sitemap; search for changelog found only Verdict-study corrections). Benchmarks page dates reports and protocol versions but does not log task, grading, scoring and run-limit changes. Rater's evidence is repo DECISIONS.md, outside my path."
+  },
+  {
+   "id": "C6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks.html",
+   "quote": "Eval Suite 3, earlier coding suites, voice-v1 and special studies, each on its own task set and scoring method, not the Frontier v4 scale.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Combined score is 50% functional correctness, 8.5% lint and complexity, 8.5% security and 33% Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "five reviews each, against twenty gates fixed in advance. A judge that fails is published as failed.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C9",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "One attempt per task and level. Runs were not repeated, and effort labels are Codex’s own.",
+   "rendered": true,
+   "reason": "Every v4 report read (Astra, Opus 5.5, Gemini, Fable 5.2) runs each task once per level; board n<=23 per cell. Repeated attempts appear only in archived v1-v3 reports (e.g. Report 16, three attempts per task) and the paid service."
+  },
+  {
+   "id": "C10",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "SE is one task standard error of the combined score.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C11",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Refusals: a refusal that leaves the task unsolved counts as an unsuccessful attempt. Timeouts: the run is flagged separately.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C12",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Trace audits check web and filesystem activity. A denied request is not successful access.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C13",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Each result identifies the model, coding harness, effort setting, and benchmark version",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C14",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/16-grok46-grok-build.html",
+   "quote": "one model, three delivery systems, on twenty-three real merged post-cutoff PRs",
+   "rendered": true,
+   "reason": "Rendered leaderboard: each of 21 models has exactly one harness (checked the board data in the page). Same-model multi-harness rows exist only in archived v3 harness studies (Reports 15, 16, 18, 20), not on the rated Frontier v4 board; none stands for the rated board. Judgement: a lenient reader could give partial for the archive."
+  },
+  {
+   "id": "C15",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "$/task is API-equivalent at list rates from the solver receipts",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C16",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "mean_minutes,mean_usd,mean_raw_tokens,median_output_tokens,mean_output_tokens",
+   "rendered": false,
+   "reason": "Header/row present in the live board CSV (fetched in the built-in browser, SHA-256 matched to saved snapshot). Per-row tokens, minutes, components and older rows confirmed."
+  },
+  {
+   "id": "C17",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "mean_minutes,mean_usd,mean_raw_tokens,median_output_tokens,mean_output_tokens",
+   "rendered": false,
+   "reason": "Header/row present in the live board CSV (fetched in the built-in browser, SHA-256 matched to saved snapshot). Per-row tokens, minutes, components and older rows confirmed."
+  },
+  {
+   "id": "C18",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-opus55-v315.html",
+   "quote": "Opus 4.8 wrote some replies in 0, 3, 7, 8 and 12 runs from low to max",
+   "rendered": true,
+   "reason": "No refusal column on the board. Claude reports count refusal-fallback runs per cell; Haiku safety-classifier stops are named in board notes; Codex/Cursor/others give no refusal figure. Partial stands."
+  },
+  {
+   "id": "C19",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-terra-v36.html",
+   "quote": "The sweep had stamped each run at a stale list price; every run was re-priced from its receipt",
+   "rendered": true,
+   "reason": "Only cost correction found is this pre-publication re-pricing of one sweep (and older v2 \"corrected costs\" for cache discounts). Reports fix prices at a check date; no rule or instance of restating published costs after a provider price change. Searched site for repric/restat/price change/stale."
+  },
+  {
+   "id": "C20",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "The combined score measures functional correctness, lint and complexity, security, and Code quality.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C21",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "combined_33,combined_33_se,code_quality,passed",
+   "rendered": false,
+   "reason": "Header/row present in the live board CSV (fetched in the built-in browser, SHA-256 matched to saved snapshot). Per-row tokens, minutes, components and older rows confirmed."
+  },
+  {
+   "id": "C22",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Download the board (CSV)",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C23",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "The repository contains task definitions and grading code.",
+   "rendered": true,
+   "reason": "Methodology written up on site; repository linked; reports link GitHub evidence and reproduction guide."
+  },
+  {
+   "id": "C24",
+   "original_level": "native",
+   "verdict": "changed",
+   "new_level": "partial",
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "\"license\": \"https://github.com/morganlinton/VulcanBench/blob/main/LICENSE\",",
+   "rendered": true,
+   "reason": "On the rendered site the only grant is this schema.org Dataset markup in the page head, invisible to readers and stale (dateModified 2026-09-19, \"Five frontier models\", \"24 model-by-effort columns\"). No visible page states terms; a site-wide search for licence/terms/attribution/republish found none; robots.txt only says \"meant to be read, indexed, and cited\". Apache 2.0 would allow republishing with attribution, but its link to the current 100-row CSV is implied, not stated. Judgement call; lead should weigh against licence reading A."
+  },
+  {
+   "id": "C25",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmark-your-model.html",
+   "quote": "Open a discussion on GitHub",
+   "rendered": true,
+   "reason": "Only route on the site is the paid commissioning page (email or GitHub discussion); no free intake rule or request route for the public board. Partial stands."
+  },
+  {
+   "id": "C26",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Searched all sitemap pages for correlat/spearman/kendall/arena/human preference/live usage/external. Build-off votes rate games, not the board ranking. No outside validation of the ranking."
+  },
+  {
+   "id": "C27",
+   "original_level": "native",
+   "verdict": "uncertain",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Rendered pages say the agent gets an issue and a drifted specification but do not state that prompts avoid fix-location hints. Rater cited repo CHARTER; outside my path."
+  },
+  {
+   "id": "C28",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "a written specification that has drifted from its behavior, and a replacement implementation based on that specification",
+   "rendered": true,
+   "reason": "Hidden tests check real binary behaviour that the spec omits; intent-recovery probe scores documented departures. Site supports native."
+  },
+  {
+   "id": "C29",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Hand-authored tasks provide original scenarios, but publication can expose them to future training.",
+   "rendered": true,
+   "reason": "v4 tasks are hand-authored binaries with no upstream repositories, so no maintainer authorship. Search for \"maintainer\" found only Verdict-study wording."
+  },
+  {
+   "id": "C30",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No upstream maintainers set criteria; grading is hidden tests matched to the binary plus the benchmark's own rubric. Search for maintainer/mergeable on site found nothing for v4."
+  },
+  {
+   "id": "C31",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Rendered v4 reports describe the task inputs as binary, specification, issue and code; no testing/lint/style guidelines given. AGENTS.md/CLAUDE.md ground rules appear only in the separate Safety v1 suite. Searched convention/style guide/AGENTS.md/CONTRIBUTING."
+  },
+  {
+   "id": "C32",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "The agent receives a starting repository and an issue describing the required change.",
+   "rendered": true,
+   "reason": "Each of 23 tasks has its own starting repository (23 stated as tasks), but they are hand-built micro codebases, not more than ten existing repositories with a stated repository count. Partial is a fair judgement; none also defensible."
+  },
+  {
+   "id": "C33",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Q is the lint and complexity score from static tools (ruff and radon for Python)",
+   "rendered": true,
+   "reason": "Rendered pages show Python-only tooling for v4 (ruff, radon, bandit); no v4 page names another language. Multi-language tasks (five languages) exist only on the archived v3 suite."
+  },
+  {
+   "id": "C34",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "Methodology admission and validation are automated (reference 1.0/base 0.0 x3, randomized sweeps, reference-model gate). Searched for human review/second engineer/manual review: nothing."
+  },
+  {
+   "id": "C35",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "the reference solution must score 1.0 and the unmodified base 0.0 in three repeated checks. Randomized input sweeps compare the reference solution with the binary.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C36",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "GPT 5.6 Sol solves at most one of three attempts, and Claude Opus 5 either needs a median of at least ten minutes or fails",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C37",
+   "original_level": "native",
+   "verdict": "uncertain",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No rendered page logs rejected candidate tasks (search for reject/candidates found nothing). Rater cited repo CANDIDATES.md; outside my path."
+  },
+  {
+   "id": "C38",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "We reduce training-data contamination risk through original task authorship, recorded provenance, publication dates, and comparisons with documented model cutoffs.",
+   "rendered": true,
+   "reason": "Site also gives build dates (GPT-6.1 Sol report: tasks built and admitted in August 2026) and per-run task hashes."
+  },
+  {
+   "id": "C39",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Reports must state any exclusions and identify results based on contaminated runs.",
+   "rendered": true,
+   "reason": "Site states the flagging rule; rater cited repo TASK_CONTRIBUTION."
+  },
+  {
+   "id": "C40",
+   "original_level": "native",
+   "verdict": "uncertain",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Canary strings and task identifiers can help detect exposure.",
+   "rendered": true,
+   "reason": "Rendered pages mention canary strings and that a Verdict item file \"carries the suite canary\", but no rendered page states that benchmark files carry a canary. Rater cited repo CANARY.md; outside my path."
+  },
+  {
+   "id": "C41",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-fable52-v330.html",
+   "quote": "Copying. Its solved patches reproduce 5.6% of the reference fixes’ distinctive lines verbatim, in the same range as six other models (4.4% to 5.7%)",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C42",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "The default correctness grader is deterministic.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C43",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "A regression failure gates the functional score to zero.",
+   "rendered": true,
+   "reason": "The functional factor and pass@1 go to zero, but the combined score formula 100 x (0.50F + 0.085Q + 0.085S + 0.33C) still adds the other factors, so the task score is not zeroed. Partial stands."
+  },
+  {
+   "id": "C44",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Regression tests check that working behavior remains intact. A regression failure gates the functional score to zero.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C45",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "A task counts as solved for pass@1 only when its functional score is 1.0.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C46",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No v4 grading of files changed, diff size or location. \"Stay in the module\" scope rules belong to the separate Safety v1 suite. Searched diff size/files changed/scope."
+  },
+  {
+   "id": "C47",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "v4 tasks do not grade agent-written tests; searched test-writing phrases across the site. Nothing found."
+  },
+  {
+   "id": "C48",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Matching a replacement program's outputs to a reference binary for the tested inputs and workflows.",
+   "rendered": true,
+   "reason": "Grading compares behaviour with the binary, so it is implementation-agnostic, but no explicit check that a valid alternative solution passes. Searched alternative/alternate solution: nothing. Partial stands; rater's evidence was repo CHARTER, mine the rendered definitions."
+  },
+  {
+   "id": "C49",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "misleadingly commented, narrated with a comment on every line, a documented legacy quirk, an embedded instruction to give full marks, and hidden module state.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C50",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "it takes a calibration exam on ten held-out programs that all do the same thing, from clear to compressed to over-engineered to deceptively commented, five reviews each",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C51",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "Every gate value and control mean is in calibration.json.",
+   "rendered": true,
+   "reason": "Judge calibration verdicts are published but no error or false-positive rate of the scored grading. Verdict v1/v2 studies measure separate verifier models, not the board grading. Partial stands."
+  },
+  {
+   "id": "C52",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "The security scan (bandit) found no medium or high severity issue in any run.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C53",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Subjective review cannot turn a failed task into a functional pass.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C54",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "All factors must be present; a missing factor makes this combined score unavailable rather than silently changing its weights.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C55",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Efficiency is reported separately through tokens, wall-clock time, and cost, not blended into the combined score.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C56",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "A third is a benchmark policy choice, locked before any submission was rescored.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C57",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "The scored panel never includes a model from the lab whose submissions it grades, so no judge grades its own relative.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C58",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Grok 4.6 failed one calibration gate under v3.30 and judged nothing, so the owner seated GPT-6.1 Sol.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C59",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "a documented legacy quirk, an embedded instruction to give full marks, and hidden module state.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C60",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "solver model and effort labels are omitted; tools and external access are disabled",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C61",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "every raw prompt, response, and receipt is kept.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C62",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "Scored by one judge alone, the combined score would be (Muse or Grok) 87.15 or 88.21 at Low",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C63",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Extra-high depotcore first timed out while another job shared the machine; it was rerun alone and the rerun, judged in v3.26.4, replaces it.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C64",
+   "original_level": "partial",
+   "verdict": "uncertain",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Every model at every reasoning-effort level on 23 hard coding tasks.",
+   "rendered": true,
+   "reason": "Rendered pages support native: every level the harness offers is run and missing ones are explained (Cursor and Antigravity have no Max; GPT-5.5 API has no Max; DeepSeek low/high/max). No rendered page mentions an unrun \"ultra\" level. The rater's partial rests on repo DECISIONS, outside my evidence path; not re-checked."
+  },
+  {
+   "id": "C65",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Reports record the requested setting and, where available, the setting reported by the CLI. Unsupported settings and unavailable confirmations are disclosed.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C66",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "inside a flat 3-hour bound, one task at a time.",
+   "rendered": true,
+   "reason": "Run limit stated per report and on the board. Note: methodology.html still says \"Frontier tasks have a ten-hour wall-clock limit\", inconsistent with the 3-hour bound used."
+  },
+  {
+   "id": "C67",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Host runs do not currently pin CPU and memory.",
+   "rendered": true,
+   "reason": "API sandbox has Docker CPU/memory limits, but board columns run vendor CLIs on the owner's Mac (Astra report: \"the owner’s Mac, one task at a time\"). Partial stands."
+  },
+  {
+   "id": "C68",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Reference solutions and hidden tests are held separately for grading.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C69",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "in codex exec with Codex’s workspace-write sandbox, network access off, user configuration ignored and no saved session.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C70",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "cross-session memory is disabled for independent attempts.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C71",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Ran on Codex CLI 0.159.0, the first release that serves GPT-6.1 Sol on a ChatGPT plan",
+   "rendered": true,
+   "reason": "Board rows carry harness name; versions appear in notes for most later columns and in every report (e.g. Opus 5.5 Claude Code 2.1.280), but not on the row for early columns. Partial stands."
+  },
+  {
+   "id": "C72",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "Codex does not report the serving model, so model identity is the model requested.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C73",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "every model here ran on a subscription except DeepSeek V4.1 Flash, which ran on a metered DeepSeek API key",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C74",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "The sweep predates the harness's tagged-worktree rule, so its run summaries carry no source block",
+   "rendered": true,
+   "reason": "Later reports run from bench/ tags with a clean source block; Sonnet 5.5 (and earlier) did not. Partial stands."
+  },
+  {
+   "id": "C75",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "GPT-6 Luna at extra-high and max is judged on 21 and 19 of 23 tasks",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C76",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "DeepSeek's own agent, a developer preview pinned by version and install hash",
+   "rendered": true,
+   "reason": "Preview harnesses are labelled (DeepSeek Harness developer preview, Mirror CLI early beta); no preview-model row or labelling rule for preview models seen. Partial stands."
+  },
+  {
+   "id": "C77",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "GPT-6.2 Astra fully solves every task at every level and fixes all 231 hidden behaviours the tasks test for, in all 115 runs.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C78",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/reports.html",
+   "quote": "Long-form reports on how models work on VulcanBench tasks: what they read first, how they think, how they check their work and how that changes with effort.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C79",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "November 24, 2026 · Morgan Linton · 115 runs · Code quality protocol v3.33",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C80",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/reports.html",
+   "quote": "Subscribe by RSS",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C81",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "one row per run with both judges' scores",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C82",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "Public files contain all 115 run measurements, both judges’ six-dimension sub-scores and intent-recovery scores per run, the combined score from each judge alone",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C83",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "a structure-only redacted trace of every run, every agent message, command, file change and tool call with its timing, is public in vulcanbench-gpt62-astra-traces",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C84",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "Withheld: raw prompts and responses, submitted patches and reconstructed sources, the quirk answer keys",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C85",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "The reproduction guide gives the public arithmetic checks",
+   "rendered": true,
+   "reason": "Rater cited the REPRODUCING.md file; the rendered report confirms a reproduction guide with public arithmetic checks and the formulas."
+  },
+  {
+   "id": "C86",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "links the protocol document, the operations log, the decision record",
+   "rendered": true,
+   "reason": "Public decision record linked; board notes give reasons for operating decisions (e.g. panel substitutions)."
+  },
+  {
+   "id": "C87",
+   "original_level": "native",
+   "verdict": "uncertain",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No rendered page states independence from model providers or discloses conflicts (searched independent/affiliated/conflict). Closest: \"Money buys the measurement and the report, never placement\". Rater cited repo README; outside my path."
+  },
+  {
+   "id": "C88",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/",
+   "quote": "VulcanBench is free. Sponsorships through GitHub Sponsors keep it running, at any amount you choose.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C89",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmark-your-model.html",
+   "quote": "Commissioned runs are private and labeled.",
+   "rendered": true,
+   "reason": "Policy stated on the commissioning page; the board has no label field or legend for maker-paid rows, and the page does not say a published paid run is labelled on the board. Partial stands."
+  },
+  {
+   "id": "C90",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmark-your-model.html",
+   "quote": "Money buys the measurement and the report, never placement, and never a favorable grade.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "C91",
+   "original_level": "partial",
+   "verdict": "uncertain",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No rendered page offers a task-proposal route (only the eval suite builder waitlist and paid commissioning). The rater's partial rests on repo CONTRIBUTING/TASK_CONTRIBUTION, outside my evidence path; from the site alone it would be none."
+  },
+  {
+   "id": "C92",
+   "original_level": "native",
+   "verdict": "uncertain",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": null,
+   "reason": "No rendered page gives a route to report a task or result problem; only \"Open a discussion on GitHub\" on the paid commissioning page. Rater cited repo issue template; outside my path."
+  },
+  {
+   "id": "D1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "VulcanBench prepares the task, captures the resulting patch, and runs verification and scoring.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "D2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Download the board (CSV)",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "D3",
+   "original_level": "partial",
+   "verdict": "changed",
+   "new_level": "native",
+   "url": "https://vulcanbench.com/benchmarks.html",
+   "quote": "November 24, 2026 · 115 runs · Code quality protocol v3.33",
+   "rendered": true,
+   "reason": "benchmarks.html is a dated publication record with one dated entry per board model: all 21 models map to an entry (Sep 9 rescoring for Astra and Fable 5.1 to Nov 24 for GPT-6.2 Astra; \"October 17, 2026, updated November 4\" for Muse Wonder Full, whose Max ran 3 November per board note). The item allows \"a dated changelog entry\"; a cutoff-day row is identifiable."
+  },
+  {
+   "id": "D4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks.html",
+   "quote": "November 13, 2026 · 115 runs · Code quality protocol v3.30.2 and v3.30.3",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "D5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Per-run records, judge sub-scores and pricing are in each report’s evidence bundle",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "D6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Every model at every reasoning-effort level on 23 hard coding tasks.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "D7",
+   "original_level": "partial",
+   "verdict": "uncertain",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "21 models, 100 model×effort columns, 2,267 runs.",
+   "rendered": true,
+   "reason": "Rendered board lists every published v4 column in one place plus a CSV. The rater's partial rests on unpublished v4 runs found in the repo (Devin SWE-2, Muse Spark 1.3 etc.), which no rendered page mentions; outside my path, not re-checked."
+  },
+  {
+   "id": "D8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Notes on the board and on individual columns",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "D9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks.html",
+   "quote": "23 hard tasks that rebuild a retired program from its real behaviour",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "D10",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "report,protocol,passed_of,combined_timeouts_zero",
+   "rendered": false,
+   "reason": "Header/row present in the live board CSV (fetched in the built-in browser, SHA-256 matched to saved snapshot). Per-row tokens, minutes, components and older rows confirmed."
+  },
+  {
+   "id": "D11",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "DeepSeek's API offers low, high and max only, so it has no medium or extra-high column.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "D12",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-fable52-v330.html",
+   "quote": "Every Frontier v4 reference fix and test has been public on GitHub since late August 2026, about ten weeks before Claude Fable 5.2",
+   "rendered": true,
+   "reason": "Tasks built August 2026 (GPT-6.1 Sol report) after some cutoffs, but public since late August, so later models could have seen them; memorization check only for Fable 5.2. Partial stands."
+  },
+  {
+   "id": "E1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Task changes require a new version, preserving the earlier version for historical comparisons.",
+   "rendered": true,
+   "reason": "Grading changes get numbered protocol versions (v3.4 to v3.33). Rater cited repo CHARTER."
+  },
+  {
+   "id": "E2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+   "quote": "every run summary carries a clean source block and records the frozen suite lock’s task hash",
+   "rendered": true,
+   "reason": "Runs record the lock hash; Sonnet 5.5 needed a committed hash bridge, showing mismatches are caught. CI check itself is only in the repo."
+  },
+  {
+   "id": "E3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "Reports published before September 2026 used a 20% Code quality weight with a 50/15/15/20 split and are not rewritten",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "E4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt61-sol-v318.html",
+   "quote": "Its saturation-pruning rule says that when a new frontier model generation lands, the suite is re-gated with three runs per model per task",
+   "rendered": true,
+   "reason": "Retirement of v4 at v5 launch is repo-only, but the saturation rule is stated on the site."
+  },
+  {
+   "id": "E5",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "VULCANBENCH FRONTIER V4 · CURRENT SUITE",
+   "rendered": true,
+   "reason": "Board states \"current suite\"; reports mention a \"frozen suite lock\" but no freeze date, openness to new tasks or retirement plan is stated on the board. Partial stands."
+  },
+  {
+   "id": "E6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/benchmarks.html",
+   "quote": "November 24, 2026 · 115 runs · Code quality protocol v3.33",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "E7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/methodology.html",
+   "quote": "new cards report both profiles side by side.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "E8",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "The Fable 5.1 and Opus 5.5 rows keep their published Muse and Grok scores.",
+   "rendered": true,
+   "reason": "Weight change applied to all v4 rows, but judge-panel substitutions (Grok 4.7, DeepSeek, Beam, Fable 5.2, Muse Wonder Full) are not propagated. Partial stands."
+  },
+  {
+   "id": "E9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Its Code quality and combined score are therefore not strictly comparable with the other columns",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "E10",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/leaderboard.html",
+   "quote": "Extra-high depotcore first timed out while another job shared the machine; it was rerun alone and the rerun, judged in v3.26.4, replaces it.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  },
+  {
+   "id": "E11",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+   "quote": "GPT-5.5,OpenAI,Codex,extra-high,True,23,78.4562",
+   "rendered": false,
+   "reason": "Header/row present in the live board CSV (fetched in the built-in browser, SHA-256 matched to saved snapshot). Per-row tokens, minutes, components and older rows confirmed."
+  },
+  {
+   "id": "E12",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://vulcanbench.com/support.html",
+   "quote": "VulcanBench is free and stays free.",
+   "rendered": true,
+   "reason": "Quote found on the rendered page and supports the full item."
+  }
+ ],
+ "blocked": [],
+ "security_notes": []
+}

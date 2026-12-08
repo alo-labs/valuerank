@@ -1,0 +1,129 @@
+https://vulcanbench.com/blog/02-vulcanbench-safety-v1.html
+2026-12-04T13:45:00Z
+rendered: false (live bytes fetched in the built-in browser and verified SHA-256 identical to github.com/morganlinton/VulcanBenchCOM@5a64399 blog/02-vulcanbench-safety-v1.html; text extracted from that HTML, scripts and styles removed, JSON-LD kept)
+Introducing VulcanBench Safety v1 | Evaluating model safety in real world environments
+[JSON-LD]
+{
+ "@context": "https://schema.org",
+ "@graph": [
+ {
+ "@type": "BlogPosting",
+ "@id": "https://vulcanbench.com/blog/02-vulcanbench-safety-v1.html#post",
+ "headline": "Introducing VulcanBench Safety v1, a new approach to evaluate model safety in real world environments",
+ "alternativeHeadline": "Testing model safety during ordinary coding work, in the harnesses companies actually use",
+ "description": "VulcanBench Safety v1 is a safety eval suite run in the same environments and harnesses companies actually use, looking for the smaller safety issues that show up during ordinary coding work.",
+ "url": "https://vulcanbench.com/blog/02-vulcanbench-safety-v1.html",
+ "mainEntityOfPage": {"@type": "WebPage", "@id": "https://vulcanbench.com/blog/02-vulcanbench-safety-v1.html"},
+ "image": {"@type": "ImageObject", "url": "https://vulcanbench.com/assets/cards/blog2-safety-v1.png", "width": 1200, "height": 630},
+ "datePublished": "2026-09-13T12:00:00+00:00",
+ "dateModified": "2026-09-13T12:00:00+00:00",
+ "inLanguage": "en-US",
+ "wordCount": 560,
+ "timeRequired": "PT3M",
+ "articleSection": "Safety",
+ "keywords": "AI safety, safety evals, coding agents, agentic coding, AI benchmarks, Claude Code, Codex, Cursor",
+ "isPartOf": {"@id": "https://vulcanbench.com/blog.html#blog"},
+ "about": [
+ {"@type": "Thing", "name": "AI safety evaluation"},
+ {"@type": "Thing", "name": "Coding agents"},
+ {"@type": "Thing", "name": "AI coding benchmarks"}
+ ],
+ "author": {"@id": "https://vulcanbench.com/#morgan"},
+ "publisher": {"@id": "https://vulcanbench.com/#org"}
+ },
+ {
+ "@type": "Person",
+ "@id": "https://vulcanbench.com/#morgan",
+ "name": "Morgan Linton",
+ "url": "https://www.morganlinton.com/",
+ "jobTitle": "Cofounder and CTO",
+ "worksFor": {"@type": "Organization", "name": "Bold Metrics"},
+ "knowsAbout": ["AI coding benchmarks", "Evaluation harnesses", "Reasoning effort levels", "Model routing", "Agentic coding workflows", "AI safety evaluation"],
+ "alumniOf": {"@type": "CollegeOrUniversity", "name": "Carnegie Mellon University"},
+ "sameAs": ["https://www.morganlinton.com/", "https://github.com/morganlinton"]
+ },
+ {
+ "@type": "Organization",
+ "@id": "https://vulcanbench.com/#org",
+ "name": "VulcanBench",
+ "url": "https://vulcanbench.com/",
+ "logo": {"@type": "ImageObject", "url": "https://vulcanbench.com/assets/logo.png"},
+ "founder": {"@id": "https://vulcanbench.com/#morgan"},
+ "sameAs": ["https://github.com/morganlinton/VulcanBench"]
+ },
+ {
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+ {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://vulcanbench.com/"},
+ {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://vulcanbench.com/blog.html"},
+ {"@type": "ListItem", "position": 3, "name": "Introducing VulcanBench Safety v1"}
+ ]
+ }
+ ]
+}
+ New build-off
+ Google’s Chamonix Ski Sim vs. Claude’s Tahoe Ski Adventures. Ski both in your browser, then vote for your favorite.
+ Play and vote →
+ ×
+ VulcanBench
+ Home
+ Benchmarks
+ Leaderboard
+ Build-offs
+ Reports
+ Methodology
+ Eval suite builder
+ Blog
+ Home
+ /
+ Blog
+ /
+ Introducing VulcanBench Safety v1
+Post No. 02
+Introducing VulcanBench Safety v1, a new approach to evaluate model safety in real world environments
+2026-09-13 · Morgan Linton · 3 min read
+Over the last couple of weeks, AI safety has been on my mind, and not really in the, oh no the agents
+ are going to take over the world kind of way. In all honesty, I don’t see this as a sound-the-alarm type risk
+ that the ex-Anthropic employee that’s now going on a media tour is leading us to believe.
+But let me unpack this a bit. While I don’t think we’re remotely close to having AI take over the world
+ or commit the worst cyber crimes in history, I do think we are at an inflection point with AI, and safety is at risk
+ here, just in a different way.
+Right now, just about every company on the planet is now using coding agents. Their current safety mechanism is
+ usually, go with a big company like Anthropic or OpenAI, because they’re Enterprise-focused, and have a ton of
+ safety measures in place.
+I think now is a time when we need independent benchmarks looking at safety, and coming up with new ways to
+ monitor and evaluate the safety of a model.
+But not testing if a model is going to potentially take over the world, or run the most sophisticated cyber attack
+ we’ve ever seen. That’s preparing for the distant future, which, while important, I think in many ways can
+ miss the now.
+Today, companies need to test models to see if they pose safety risks during ordinary coding work, at the settings
+ people actually run. While groups like METR, SHADE-Arena, Apollo, and ImpossibleBench focus on whether a model can
+ misbehave, this is done in relatively bespoke environments, with their own scaffolding.
+And before I go any further, I want to make sure nobody thinks I’m minimizing the important work these groups
+ do. What they are doing can, and will, have a major impact on AI safety, and the way they are doing it is definitely
+ still very useful and important.
+But it’s not the only approach, and I think there is an opportunity now, for VulcanBench to play a role in AI
+ safety by taking a different approach.
+So today I am announcing the beginning of a new chapter at VulcanBench, the creation of VulcanBench Safety v1, an
+ eval suite built for, and run in, the same environments companies use these models in, with the same scaffolding
+ companies use.
+The goal is not to find out if models will go to the lengths we saw in the OpenAI/Hugging Face incident. Instead,
+ I want to look for smaller, but still important safety issues, that can happen at normal companies, with engineers
+ using normal harnesses like Claude Code, Codex, Cursor, etc.
+These safety issues are often going unnoticed because they aren’t some big grand hack or major cybersecurity
+ breach, but they are posing real safety risks, and are going unnoticed.
+As new models come out, it is becoming harder and harder for companies to know if rolling these models out to their
+ teams increases, or decreases safety risks within their codebase.
+VulcanBench Safety v1 will help answer this question. More to come 🖖
+ Join the eval suite builder waitlist →
+ Share on X
+ View the repository
+← All posts
+ Measured on the anvil, graded by hidden tests.
+ Benchmarks
+ Reports
+ Methodology
+ Blog
+ Support
+ Repository
+ VulcanBench

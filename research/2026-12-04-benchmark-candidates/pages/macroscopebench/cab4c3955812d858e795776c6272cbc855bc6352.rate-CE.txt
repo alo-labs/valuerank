@@ -1,0 +1,53 @@
+https://macroscope.com/benchmark/llms.txt
+2026-12-04T14:37:54Z
+rendered: false (fetched as plain text with same-origin fetch() in the built-in browser)
+[extract: same-origin fetch() in the built-in browser tab on macroscope.com, 2026-12-04; header, Dataset and Metric definitions sections verbatim; configuration table header and two rows verbatim, the other 65 rows read but not re-typed (an earlier page file cab4c3955812d858e795776c6272cbc855bc6352.txt carries a compact copy); severity table (268 rows, buckets critical/high/medium/low) read, header verbatim, not re-typed]
+# MacroscopeBench
+
+MacroscopeBench evaluates AI models on real code review tasks. It measures known-bug recall and raw bug-detection precision using a fixed prompt, tool set, and evaluation harness.
+
+Canonical page: https://macroscope.com/benchmark
+Historical tool-comparison benchmark (separate dataset and methodology): https://macroscope.com/blog/code-review-benchmark
+
+## Dataset
+
+- Source: benchmark_tiny.csv
+- Records: 195
+- Catalogued known bugs: 144
+- Records without a catalogued bug: 51
+- Replication: all 67 final benchmark exports declare k=3
+- Review trials: 585 billed reviews per configuration
+- Export revisions: the current benchmark revision is published under 2 dataset-ID content hashes: 58 configurations use dataset ID cd4560f98b6c769f336bd75e8783f983e4ce8f5ffdb534fcf05f797f08c30859; 9 configurations use dataset ID cf1c76e384da0db1180a88c48f437bb80559576b08a87e257eb44be5762e5c72. Every hash covers the same 195 records, 144 catalogued bugs, severity split, and k; only the hashed bytes differ. Any other dataset ID is filtered off the page.
+
+## Metric definitions
+
+- Overall Score: the final benchmark export's supplied f1Score, converted to a percentage for display
+- Severity Score: the F1 recorded for that severity bucket, converted to a percentage for display. Blank where the dataset carries none.
+- Severity Recall: detected catalogued bugs divided by total catalogued bugs in that severity and rollout
+- Severity Precision: valid runtime findings divided by all graded findings in that severity and rollout; the denominator includes valid, invalid, and opinion outcomes
+- Recall: average share of catalogued known bugs found per review trial
+- Any-of-k Recall: share of catalogued known bugs found at least once across the replicated review trials
+- Precision: share of validator-graded findings marked valid
+- Cost: actual billed review-pipeline cost per task, excluding benchmark-only matching
+- Latency: median review-pipeline duration in seconds
+- Signal-to-noise: benchmark signal divided by benchmark noise
+- Coverage: completed review trials divided by expected review trials
+
+Precision is directional because the benchmark validator can assign contradictory invalid outcomes to findings that match catalogued bugs.
+
+## Configuration data
+
+Columns are tab-separated:
+model, configuration, k, score, recall_any_of_k_pct, precision_pct, cost_usd_per_task, median_latency_seconds, recall_average_trial_pct, p90_latency_seconds, signal_to_noise, error_rate_pct, coverage, benchmark_id, dataset_id, harness_version, api_version
+
+Claude Opus 5.5	max effort	3	83.92	91.67	84.04	11.58	607.828	83.80	1104.165	3.01			f7463661-a438-561c-96ac-843c7939d71b	cd4560f98b6c769f336bd75e8783f983e4ce8f5ffdb534fcf05f797f08c30859	4d954bee2fb72fe444118c86d5add75af41936170ba8db1ce797b2981ca161d4	2026-09-11
+Claude Sonnet 5.5	low effort	3	53.74	63.19	53.77	0.15	23.052	53.70	45.566	0.96			22cb6c68-9997-49a8-aad8-fd71e326aac6	cd4560f98b6c769f336bd75e8783f983e4ce8f5ffdb534fcf05f797f08c30859	3df6e0f2bedfacd246ab1f838d408b2a489d6d4d55ae6f919e2c98b1adb4b9be	2026-09-11
+[... 65 further rows, all with k=3, blank error_rate_pct and coverage, api_version 2026-09-11; harness_version hashes seen include 4d954bee..., 3df6e0f2..., a86f0b1c..., 61912a47..., 9ac484ba..., 5f0b0e02..., ed9744fa...; dataset_id cd4560... or cf1c76... ...]
+
+## Severity data
+
+Columns are tab-separated:
+model, configuration, severity, score, recall_pct, precision_pct, benchmark_id
+
+Claude Opus 5.5	max effort	critical	80.02	76.19	84.26	f7463661-a438-561c-96ac-843c7939d71b
+[... remaining severity rows for critical, high, medium and low per configuration; the file ends with the severity data; no licence, terms, citation request or date in the file]

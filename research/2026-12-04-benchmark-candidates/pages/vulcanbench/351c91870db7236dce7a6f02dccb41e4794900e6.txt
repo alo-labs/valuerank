@@ -1,0 +1,89 @@
+https://vulcanbench.com/benchmarks/04-fable-opus-gpt55.html
+2026-12-04T13:45:00Z
+rendered: false (live bytes fetched in the built-in browser and verified SHA-256 identical to github.com/morganlinton/VulcanBenchCOM@5a64399 benchmarks/04-fable-opus-gpt55.html; text extracted from that HTML, scripts and styles removed, JSON-LD kept)
+Fable 5 vs Opus 4.8 vs GPT-5.5 | Report 04 | VulcanBench
+[JSON-LD]
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Claude Fable 5 vs Opus 4.8 vs GPT-5.5 benchmark | Report 04",
+ "description": "Four frontier configurations on 15 real engineering evals. All score 14/15 but each misses a different task; cost spans 4x.",
+ "url": "https://vulcanbench.com/benchmarks/04-fable-opus-gpt55.html",
+ "mainEntityOfPage": "https://vulcanbench.com/benchmarks/04-fable-opus-gpt55.html",
+ "image": "https://vulcanbench.com/assets/cards/report4-4way.png",
+ "datePublished": "2026-07-02",
+ "dateModified": "2026-07-02",
+ "author": {
+ "@type": "Organization",
+ "name": "VulcanBench",
+ "url": "https://vulcanbench.com/"
+ },
+ "publisher": {
+ "@type": "Organization",
+ "name": "VulcanBench",
+ "logo": {
+ "@type": "ImageObject",
+ "url": "https://vulcanbench.com/assets/logo.png"
+ }
+ }
+}
+ New build-off
+ Google’s Chamonix Ski Sim vs. Claude’s Tahoe Ski Adventures. Ski both in your browser, then vote for your favorite.
+ Play and vote →
+ ×
+ VulcanBench
+ Home
+ Benchmarks
+ Leaderboard
+ Build-offs
+ Reports
+ Methodology
+ Eval suite builder
+ Blog
+Technical Report No. 04
+Fable 5 vs Opus 4.8 vs GPT-5.5
+Fifteen real engineering evals across four model configurations, graded by deterministic hidden tests
+2026-07-02 · 15 evals · 60 runs · zero refusals · corrected costs
+ Abstract.
+All four configurations score 14 of 15, but each misses a different task. GPT-5.5 alone solves the
+ multi-site Flask teardown redesign that stops every other model, and alone fails a SQL dialect transpile the others pass.
+ At equal accuracy, cost spans 4x: Opus 4.8 is the value leader; GPT-5.5 pays heavily for its one extra
+ capability. Correctness no longer separates these models on ticket-sized work; economics does.
+ Card 1. Aggregate results and resource consumption at equal accuracy. Costs corrected for each provider's prompt-cache discount.
+Results
+Identical scores, different weak spots.
+Identical scores, different weak spots
+ | Model (effort) | Score | Cost | Time | Steps | Tokens
+ | Claude Fable 5 (low) | 14/15 | $5.99 | 27 min | 66 | 0.40 M
+ | Claude Fable 5 (medium) | 14/15 | $11.10 | 44 min | 84 | 0.64 M
+ | Claude Opus 4.8 (high) | 14/15 | $5.00 | 27 min | 96 | 0.71 M
+ | GPT-5.5 (high) | 14/15 | $20.43 | 71 min | 195 | 2.97 M
+1.
+The single misses differ. Fable (both efforts) and Opus fail only flask-teardown-robust, the multi-site redesign that has stopped every Anthropic model to date. GPT-5.5 is the first model to solve it, but is the only one to fail sqlglot-iso8601-nanos, a SQL dialect transpile the others pass easily. The suite now separates these models by what kind of task they miss.
+2.
+Opus 4.8 is the value leader. The same 14/15 as everything else, at the lowest cost, the fewest tokens, and no reliability issues.
+3.
+More effort is not always better. Fable-medium cost 2x Fable-low for an identical score. GPT-5.5 spent 4x Opus and used 4x the tokens to buy exactly one extra task, which it offset by losing another.
+ Card 2. The fifteen evals in this run, ranked by difficulty. Only the two hardest separate the models.
+Method & notes
+Fifteen tasks from real merged pull requests (flask, sqlglot, click, chi, more-itertools, packaging, anyio, pytest,
+ urllib3, poetry, redis; Python and Go), all merged after model training cutoffs, graded by deterministic hidden tests in
+ a network-isolated Docker sandbox. One run per task per configuration.
+Two corrections make this run trustworthy relative to an earlier draft: the harness now folds OpenAI's automatic
+ prompt-cache discount into cost (GPT-5.5's true total is $20.43, not the ~6x figure a naive token count implies), and two
+ tasks a safety classifier had intermittently refused were replaced with equally-hard, reliably-attempted tasks, giving a
+ clean 15 for every model with zero refusals.
+ Read the full report (PDF)
+ Share on X
+ Download model card
+ Download evals card
+ View the repository
+← All benchmarks
+ Measured on the anvil, graded by hidden tests.
+ Benchmarks
+ Reports
+ Methodology
+ Blog
+ Support
+ Repository
+ VulcanBench

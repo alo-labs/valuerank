@@ -1,0 +1,22 @@
+https://macroscope.com/blog/code-review-benchmark
+2026-12-04T14:23:17Z
+rendered: true
+[built-in browser get_page_text, <article>; verbatim excerpts, charts' axis numbers omitted]
+Title: AI Code Review Benchmark: Macroscope vs CodeRabbit vs Greptile | Macroscope
+September 17, 2025 · Macroscope · Product · categories Research, Code Review, Benchmarking
+AI Code Review Benchmark: Which Tool Catches the Most Bugs?
+We benchmarked five AI code review tools against 118 real production bugs from open-source repositories. Macroscope achieved the highest detection rate at 48.3%, followed by CodeRabbit at 45.8% and Cursor Bugbot at 42.4%.
+... Macroscope detected 48.3% (57/118), CodeRabbit detected 45.8% (54/118), Cursor Bugbot detected 42.4% (50/118), Greptile detected 23.6% (17/72), and Graphite Diamond detected 18.3% (21/115). The top three are close, and no tool catches most bugs, which is why human review stays essential. This benchmark is Macroscope's own evaluation; we publish the methodology so you can judge it alongside your own testing.
+TL;DR ... This is our benchmark. Treat it as one input and run tools side by side on your own PRs.
+Dataset Methodology: We selected 45 popular open-source repositories across the 8 programming languages Macroscope supports (Go, Java, JavaScript, Kotlin, Python, Rust, Swift, TypeScript). ... This process ultimately yielded a dataset of 118 runtime bugs across the 45 repositories we sampled.
+Evaluation Methodology: ... Each tool ran with its default settings, and ran in isolation within independent GitHub PRs ... an LLM evaluated whether any review comments from each tool matched the bug descriptions ... Most notably, our access to Greptile's code review functionality was disabled midway through our evaluation.
+Results table (TOOL rows unlabelled in text; order Macroscope, CodeRabbit, Cursor Bugbot, Greptile, Graphite Diamond):
+118 57 48.31% 301 301 2.55 2.55 Teams $30
+118 54 45.76% 1279 554 10.84 4.69 Pro $30
+118 50 42.37% 107 107 0.91 0.91 Teams $40
+72 17 23.61% 222 116 3.08 1.61 Cloud $30
+115 21 18.26% 71 71 0.62 0.62 Diamond $20
+We plan to continue running internal benchmarking to make sure that we're delivering the best code review experience for our customers.
+Limitations: ... We have used the results of this benchmarking data to fix bugs and improve our code review pipeline (e.g. fix bugs in our review pipeline), however we have not encoded any of the bugs in our dataset into our pipelines, nor trained any models on this data. We acknowledge that the other tools we evaluated did not have the same opportunity to fix any issues that they would have encountered with this exact dataset.
+This evaluation was conducted between August 25 2025 and September 14 2025. Because each tool is constantly changing, it's possible that the results would be different if the same benchmark were rerun today - including for Macroscope.
+FAQ: ... Macroscope is usage-based at $0.05 per KB of diff reviewed with no seat fees. ...

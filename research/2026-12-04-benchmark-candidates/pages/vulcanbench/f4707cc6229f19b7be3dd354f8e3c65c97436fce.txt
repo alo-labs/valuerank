@@ -1,0 +1,72 @@
+https://vulcanbench.com/eval-suite-builder.html
+2026-12-04T13:45:00Z
+rendered: false (live bytes fetched in the built-in browser and verified SHA-256 identical to github.com/morganlinton/VulcanBenchCOM@5a64399 eval-suite-builder.html; text extracted from that HTML, scripts and styles removed, JSON-LD kept)
+Eval suite builder waitlist: build an eval suite from your own repository | VulcanBench
+ New build-off
+ Google’s Chamonix Ski Sim vs. Claude’s Tahoe Ski Adventures. Ski both in your browser, then vote for your favorite.
+ Play and vote →
+ ×
+ VulcanBench
+ Home
+ Benchmarks
+ Leaderboard
+ Build-offs
+ Reports
+ Methodology
+ Eval suite builder
+ Blog
+Coming soon, a subscriber feature
+Build an eval suite from your own repository.
+Point VulcanBench at a GitHub repository you own. Merged pull requests become tasks, you keep the good ones, and you benchmark models on them. Join the waitlist and we will email you when it opens.
+ Join the waitlist
+ How it works
+The public suites measure models on public code. The eval suite builder measures them on yours. It
+ takes the pull requests your team already merged and turns them into tasks with hidden tests, so the question
+ “which model, at which effort, for our codebase” gets the same answer the public reports give, on your own work.
+How it works
+Four steps, from a repository to a benchmark.
+1
+Connect a repository
+Pick merged pull requests from a GitHub repository you own. Private repositories work too.
+2
+Pull requests become tasks
+Each pull request becomes a task: the repository as it was before the change, an issue describing the
+ problem, and hidden tests that fail before the change and pass after it. The model must fix the issue without
+ seeing the original change.
+3
+Accept and freeze
+Review each task, accept the good ones and drop the rest. Then freeze the suite, so every later run measures
+ the same tasks and results stay comparable.
+4
+Benchmark
+Run models and effort levels on your frozen suite from the Launch page. Every run records pass or fail, time,
+ tokens and cost, the way the public reports do.
+What it looks like
+The builder, as it stands today.
+ A new eval suite needs a name, an id and the GitHub repository to read from. Private repositories work with your own GitHub login, and the code never leaves your machine.
+ Merged pull requests are loaded and scored on how well they convert into a task, with the size of the change and whether it has tests. Tick the good ones and scaffold.
+ Every suite walks the same four steps: pick pull requests, build and review tasks, freeze, benchmark. Freezing needs at least one validated, accepted task.
+ The suites list shows drafts with their tasks in progress and frozen suites, versioned and ready to benchmark from the Launch page.
+Screenshots of the current build, running against a demo repository. Details will change before it opens.
+ Private by design
+Your repository, your tasks and your results stay private. Nothing from your suite is published, reused in
+ another suite, or shown on the leaderboard.
+Waitlist
+Get an email when it opens.
+ Email
+ Repository or organization you would start with (optional)
+ Leave this field empty
+ Join the waitlist
+One email when the eval suite builder opens, nothing else. Your address is stored only
+ for this waitlist.
+The public suites (VulcanBench Frontier v4, Routine v1 and Safety v1) stay free and open. Building a model
+ rather than choosing between them? See benchmark your model.
+ Measured on the anvil, graded by hidden tests.
+ Benchmarks
+ Reports
+ Leaderboard
+ Methodology
+ Blog
+ Support
+ Repository
+ VulcanBench

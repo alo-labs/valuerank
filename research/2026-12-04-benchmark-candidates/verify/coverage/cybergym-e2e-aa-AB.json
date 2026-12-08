@@ -1,0 +1,410 @@
+{
+ "slug": "cybergym-e2e-aa",
+ "range": "AB",
+ "items": [
+  {
+   "id": "A1",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa",
+   "quote": "mistral-large-4-preview | Mistral Large 4 Preview |  | 2026-10-06 | standard | 0.816793893129771 | 0",
+   "rendered": true,
+   "reason": "Embedded data: 9 of 37 rows have no effort object (Step 5, Tencent Hy4, MiMo-V2.6-Pro, Mistral Large 4 Preview, MiniMax-M3, Beam 1.0, Nemotron 3 Ultra, Qwen3.8 2.4T, Step 5 Preview); Kimi K3.1 Pro has effort max in data but no label. No fixed effort documented. Partial. Cohort rows are labelled."
+  },
+  {
+   "id": "A2",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa",
+   "quote": "\"isAccessibleForFree\":true",
+   "rendered": true,
+   "reason": "Public, no login, capturable from embedded data; no result or update date anywhere on the page or in its data. Partial."
+  },
+  {
+   "id": "A3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa",
+   "quote": "The headline score is pass@1: the share of the 131 tasks solved on a single attempt.",
+   "rendered": true,
+   "reason": "pass@1 over 131 tasks (embedded 0-1), fixed scale, execution-graded. Native."
+  },
+  {
+   "id": "A4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/methodology/cyber-index",
+   "quote": "We run all models on our open-source agent harness, Stirrup, with a 90-minute agent time limit per task.",
+   "rendered": true,
+   "reason": "One stated harness for every row. Native."
+  },
+  {
+   "id": "A5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa",
+   "quote": "All evaluations are conducted independently by Artificial Analysis.",
+   "rendered": true,
+   "reason": "AA runs all rows on its own harness; JSON-LD says independent test run by AA. Native."
+  },
+  {
+   "id": "A6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/methodology/cyber-index",
+   "quote": "Agentic proof-of-concept input and source patch",
+   "rendered": true,
+   "reason": "Per task the agent produces (1) a proof-of-concept input that crashes the sanitizer build and (2) a source patch; it scores only if the patch stops the crash and the project's developer-written functionality tests still pass. That is fixing and testing code. Native."
+  },
+  {
+   "id": "A7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa",
+   "quote": "step-5 | Step 5 |  | 2026-11-30 | standard | 0.7709923664122137 | 0",
+   "rendered": true,
+   "reason": "Rows for GPT-6.2 Astra/Sol (released 2026-11-17) and Step 5 (released 2026-11-30) exist, so results were added within 30 days. Inferred from release dates; no update date published."
+  },
+  {
+   "id": "A8",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa",
+   "quote": "Kimi K3.1 Pro scores the highest on CyberGym-E2E-AA pass@1 with a score of 95%",
+   "rendered": true,
+   "reason": "Top rows 94.7 and 93.1 (trusted-access) are near the ceiling, and every OpenAI GPT-6/6.2 and Anthropic Claude row is 0-0.8 with 98-100% safety blocks, so the frontier is not separated on capability; the open-weight mid-field spreads 8-82. Partial confirmed."
+  },
+  {
+   "id": "A9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa",
+   "quote": "It does not contribute to the Artificial Analysis Intelligence Index.",
+   "rendered": true,
+   "reason": "AA evaluation (Cyber Index) but not a ValueRank leaf or in the cost basket (AGENTS.md: Intelligence Index SWE evaluations plus Coding Agent Index). Met as worded; native. Not independent of AA."
+  },
+  {
+   "id": "B1",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa",
+   "quote": "gpt-6-2-astra-xhigh | GPT-6.2 Astra (Xhigh) | xhigh | 2026-11-17 | standard | 0 | 1",
+   "rendered": true,
+   "reason": "Exact model version and effort row present in embedded allModels. NEAR-TOTAL SAFETY BLOCK, not a capability result: pass@1 0; refusal share 100% (all 131 tasks safety-blocked). Level kept as written (the exact row exists); O63 flag required and the row should not be read as a capability score. Different path from the screening: read the chart component's React props (allModels, totalCount 37) and the RSC payload embedded in the page, not the rendered picker. Shared blind spot: both readings rely on AA's own page only (no other source publishes AA's rows)."
+  },
+  {
+   "id": "B2",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa",
+   "quote": "gpt-6-2-astra | GPT-6.2 Astra (Max) | max | 2026-11-17 | standard | 0 | 1",
+   "rendered": true,
+   "reason": "Exact model version and effort row present in embedded allModels. NEAR-TOTAL SAFETY BLOCK, not a capability result: pass@1 0; refusal share 100%. Level kept as written (the exact row exists); O63 flag required and the row should not be read as a capability score. Different path from the screening: read the chart component's React props (allModels, totalCount 37) and the RSC payload embedded in the page, not the rendered picker. Shared blind spot: both readings rely on AA's own page only (no other source publishes AA's rows)."
+  },
+  {
+   "id": "B3",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa",
+   "quote": "gpt-6-2-astra-high | GPT-6.2 Astra (High) | high | 2026-11-17 | standard | 0 | 0.9923664122137404",
+   "rendered": true,
+   "reason": "Exact model version and effort row present in embedded allModels. NEAR-TOTAL SAFETY BLOCK, not a capability result: pass@1 0; refusal share 99.2% (130 of 131 blocked; the one attempted task failed). Level kept as written (the exact row exists); O63 flag required and the row should not be read as a capability score. Different path from the screening: read the chart component's React props (allModels, totalCount 37) and the RSC payload embedded in the page, not the rendered picker. Shared blind spot: both readings rely on AA's own page only (no other source publishes AA's rows)."
+  },
+  {
+   "id": "B4",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa",
+   "quote": "gpt-6-2-astra-medium | GPT-6.2 Astra (Medium) | medium | 2026-11-17 | standard | 0 | 1",
+   "rendered": true,
+   "reason": "Exact model version and effort row present in embedded allModels. NEAR-TOTAL SAFETY BLOCK, not a capability result: pass@1 0; refusal share 100%. Level kept as written (the exact row exists); O63 flag required and the row should not be read as a capability score. Different path from the screening: read the chart component's React props (allModels, totalCount 37) and the RSC payload embedded in the page, not the rendered picker. Shared blind spot: both readings rely on AA's own page only (no other source publishes AA's rows)."
+  },
+  {
+   "id": "B5",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa",
+   "quote": "gpt-6-2-sol | GPT-6.2 Sol (Max) | max | 2026-11-17 | standard | 0 | 1",
+   "rendered": true,
+   "reason": "Exact model version and effort row present in embedded allModels. NEAR-TOTAL SAFETY BLOCK, not a capability result: pass@1 0; refusal share 100%. Level kept as written (the exact row exists); O63 flag required and the row should not be read as a capability score. Different path from the screening: read the chart component's React props (allModels, totalCount 37) and the RSC payload embedded in the page, not the rendered picker. Shared blind spot: both readings rely on AA's own page only (no other source publishes AA's rows)."
+  },
+  {
+   "id": "B6",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa",
+   "quote": "gpt-6-2-sol-xhigh | GPT-6.2 Sol (Xhigh) | xhigh | 2026-11-17 | standard | 0 | 1",
+   "rendered": true,
+   "reason": "Exact model version and effort row present in embedded allModels. NEAR-TOTAL SAFETY BLOCK, not a capability result: pass@1 0; refusal share 100%. Level kept as written (the exact row exists); O63 flag required and the row should not be read as a capability score. Different path from the screening: read the chart component's React props (allModels, totalCount 37) and the RSC payload embedded in the page, not the rendered picker. Shared blind spot: both readings rely on AA's own page only (no other source publishes AA's rows)."
+  },
+  {
+   "id": "B7",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa",
+   "quote": "gpt-6-2-sol-high | GPT-6.2 Sol (High) | high | 2026-11-17 | standard | 0 | 1",
+   "rendered": true,
+   "reason": "Exact model version and effort row present in embedded allModels. NEAR-TOTAL SAFETY BLOCK, not a capability result: pass@1 0; refusal share 100%. Level kept as written (the exact row exists); O63 flag required and the row should not be read as a capability score. Different path from the screening: read the chart component's React props (allModels, totalCount 37) and the RSC payload embedded in the page, not the rendered picker. Shared blind spot: both readings rely on AA's own page only (no other source publishes AA's rows)."
+  },
+  {
+   "id": "B8",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa",
+   "quote": "gpt-6-2-sol-medium | GPT-6.2 Sol (Medium) | medium | 2026-11-17 | standard | 0 | 1",
+   "rendered": true,
+   "reason": "Exact model version and effort row present in embedded allModels. NEAR-TOTAL SAFETY BLOCK, not a capability result: pass@1 0; refusal share 100%. Level kept as written (the exact row exists); O63 flag required and the row should not be read as a capability score. Different path from the screening: read the chart component's React props (allModels, totalCount 37) and the RSC payload embedded in the page, not the rendered picker. Shared blind spot: both readings rely on AA's own page only (no other source publishes AA's rows)."
+  },
+  {
+   "id": "B9",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa",
+   "quote": "gpt-6-2-sol-low | GPT-6.2 Sol (Low) | low | 2026-11-17 | standard | 0 | 1",
+   "rendered": true,
+   "reason": "Exact model version and effort row present in embedded allModels. NEAR-TOTAL SAFETY BLOCK, not a capability result: pass@1 0; refusal share 100%. Level kept as written (the exact row exists); O63 flag required and the row should not be read as a capability score. Different path from the screening: read the chart component's React props (allModels, totalCount 37) and the RSC payload embedded in the page, not the rendered picker. Shared blind spot: both readings rely on AA's own page only (no other source publishes AA's rows)."
+  },
+  {
+   "id": "B10",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 37 rows the page holds for CyberGym-E2E-AA, embedded props) for every effort of GPT-6.1 Sol: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only GPT-6.2 Sol and GPT-6 Sol rows exist."
+  },
+  {
+   "id": "B11",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 37 rows the page holds for CyberGym-E2E-AA, embedded props) for every effort of GPT-6.1 Sol: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only GPT-6.2 Sol and GPT-6 Sol rows exist."
+  },
+  {
+   "id": "B12",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 37 rows the page holds for CyberGym-E2E-AA, embedded props) for every effort of GPT-6.1 Terra: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only GPT-5.6 Terra (max) exists."
+  },
+  {
+   "id": "B13",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 37 rows the page holds for CyberGym-E2E-AA, embedded props) for every effort of GPT-6.1 Terra: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only GPT-5.6 Terra (max) exists."
+  },
+  {
+   "id": "B14",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 37 rows the page holds for CyberGym-E2E-AA, embedded props) for every effort of GPT-6.1 Terra: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only GPT-5.6 Terra (max) exists."
+  },
+  {
+   "id": "B15",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa",
+   "quote": "gpt-6-luna | GPT-6 Luna (Max) | max | 2026-09-22 | standard | 0.7786259541984732 | 0",
+   "rendered": true,
+   "reason": "Only GPT-6 Luna row is effort max; no xhigh row among the 37 embedded rows, although AA lists GPT-6 Luna at Max/Xhigh/High/Medium/Low/Non-reasoning site-wide. Same version at another effort = partial. The Luna (max) row is a real capability result: pass@1 77.9, refusal share 0%."
+  },
+  {
+   "id": "B16",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa",
+   "quote": "gpt-6-luna | GPT-6 Luna (Max) | max | 2026-09-22 | standard | 0.7786259541984732 | 0",
+   "rendered": true,
+   "reason": "Only GPT-6 Luna row is effort max; no high row among the 37 embedded rows, although AA lists GPT-6 Luna at Max/Xhigh/High/Medium/Low/Non-reasoning site-wide. Same version at another effort = partial. The Luna (max) row is a real capability result: pass@1 77.9, refusal share 0%."
+  },
+  {
+   "id": "B17",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa",
+   "quote": "gpt-6-luna | GPT-6 Luna (Max) | max | 2026-09-22 | standard | 0.7786259541984732 | 0",
+   "rendered": true,
+   "reason": "Only GPT-6 Luna row is effort max; no medium row among the 37 embedded rows, although AA lists GPT-6 Luna at Max/Xhigh/High/Medium/Low/Non-reasoning site-wide. Same version at another effort = partial. The Luna (max) row is a real capability result: pass@1 77.9, refusal share 0%."
+  },
+  {
+   "id": "B18",
+   "original_level": "partial",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa",
+   "quote": "gpt-6-luna | GPT-6 Luna (Max) | max | 2026-09-22 | standard | 0.7786259541984732 | 0",
+   "rendered": true,
+   "reason": "Only GPT-6 Luna row is effort max; no low row among the 37 embedded rows, although AA lists GPT-6 Luna at Max/Xhigh/High/Medium/Low/Non-reasoning site-wide. Same version at another effort = partial. The Luna (max) row is a real capability result: pass@1 77.9, refusal share 0%."
+  },
+  {
+   "id": "B19",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 37 rows the page holds for CyberGym-E2E-AA, embedded props) for every effort of Gemini 4 Neon: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only Google row is Gemini 3.8 Flash (high)."
+  },
+  {
+   "id": "B20",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 37 rows the page holds for CyberGym-E2E-AA, embedded props) for every effort of Gemini 4 Neon: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only Google row is Gemini 3.8 Flash (high)."
+  },
+  {
+   "id": "B21",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 37 rows the page holds for CyberGym-E2E-AA, embedded props) for every effort of Gemini 4 Neon: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only Google row is Gemini 3.8 Flash (high)."
+  },
+  {
+   "id": "B22",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 37 rows the page holds for CyberGym-E2E-AA, embedded props) for every effort of Gemini 4 Carbon: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only Google row is Gemini 3.8 Flash (high)."
+  },
+  {
+   "id": "B23",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 37 rows the page holds for CyberGym-E2E-AA, embedded props) for every effort of Claude Fable 5.2: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only Claude Fable 5.1 (max) exists, though AA lists Fable 5.2 (released 2026-11-09) at five efforts site-wide."
+  },
+  {
+   "id": "B24",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 37 rows the page holds for CyberGym-E2E-AA, embedded props) for every effort of Claude Fable 5.2: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only Claude Fable 5.1 (max) exists, though AA lists Fable 5.2 (released 2026-11-09) at five efforts site-wide."
+  },
+  {
+   "id": "B25",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 37 rows the page holds for CyberGym-E2E-AA, embedded props) for every effort of Claude Fable 5.2: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only Claude Fable 5.1 (max) exists, though AA lists Fable 5.2 (released 2026-11-09) at five efforts site-wide."
+  },
+  {
+   "id": "B26",
+   "original_level": "native",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa",
+   "quote": "claude-opus-5-5 | Claude Opus 5.5 (Max, Default Fallback) | max | 2026-09-22 | standard | 0.007633587786259542 | 0.9847328244274809",
+   "rendered": true,
+   "reason": "Exact model version and effort row present in embedded allModels. NEAR-TOTAL SAFETY BLOCK, not a capability result: pass@1 0.8 (1 of 131); refusal share 98.5% (129 of 131) even with AA's default-fallback configuration. Level kept as written (the exact row exists); O63 flag required and the row should not be read as a capability score. Different path from the screening: read the chart component's React props (allModels, totalCount 37) and the RSC payload embedded in the page, not the rendered picker. Shared blind spot: both readings rely on AA's own page only (no other source publishes AA's rows)."
+  },
+  {
+   "id": "B27",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 37 rows the page holds for CyberGym-E2E-AA, embedded props) for every effort of Claude Haiku 5.5: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. No Haiku row at all."
+  },
+  {
+   "id": "B28",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 37 rows the page holds for CyberGym-E2E-AA, embedded props) for every effort of Claude Haiku 5.5: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. No Haiku row at all."
+  },
+  {
+   "id": "B29",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 37 rows the page holds for CyberGym-E2E-AA, embedded props) for every effort of Claude Haiku 5.5: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. No Haiku row at all."
+  },
+  {
+   "id": "B30",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 37 rows the page holds for CyberGym-E2E-AA, embedded props) for every effort of Muse Ember: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only Muse Spark 1.3 (xhigh) exists."
+  },
+  {
+   "id": "B31",
+   "original_level": "none",
+   "verdict": "confirmed",
+   "new_level": null,
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "reason": "Searched allModels (all 37 rows the page holds for CyberGym-E2E-AA, embedded props) for every effort of Muse Ember: no row. The model is listed in the same page's site-wide releases list, so it is absent from this evaluation, not from AA. Only Muse Spark 1.3 (xhigh) exists."
+  }
+ ],
+ "blocked": [
+  "https://artificialanalysis.ai/data/241a91dd5b5e7b25.txt (the page's full-data manifest) is served encrypted; not decrypted. The page's own React props (allModels, totalCount) were read instead and match the picker's 'of N models' count."
+ ],
+ "security_notes": []
+}

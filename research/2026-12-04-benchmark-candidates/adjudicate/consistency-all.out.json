@@ -1,0 +1,182 @@
+{
+ "batch": "consistency-all",
+ "items": [
+  {
+   "slug": "vulcanbench",
+   "id": "A2",
+   "final_level": "native",
+   "final_addon": false,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "Updated 2026-11-24 · 23 tasks · 21 models · 100 model×effort columns · 2267 runs · v4 suite",
+   "rendered": false,
+   "rule": "1",
+   "reason": "Unchanged. Reading for A2: the board is dated when the board page or its data file carries a date. Release notes elsewhere, or dated per-row report links, are D3 matters; on their own they leave A2 partial under the admission rule (met only in documentation). VulcanBench meets the item on the page itself: re-fetched leaderboard.html (pages/vulcanbench/c9f80866...cons.txt) shows the update line, and the page links the 100-row CSV. The item's 'or' list admits a static page (rule 1), so the CSV having no date column does not matter. Caveat kept: JSON-LD dateModified 2026-09-19 is stale; the visible line is the board's own statement. Same reading as Standard arena, ramp and cursorbench A2 (date on the board)."
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "A2",
+   "final_level": "partial",
+   "final_addon": false,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Columns are tab-separated: model, configuration, k, score, recall_any_of_k_pct, precision_pct, cost_usd_per_task, median_latency_seconds, recall_average_trial_pct",
+   "rendered": false,
+   "rule": "1",
+   "reason": "Unchanged; same reading as VulcanBench. Re-read the saved captures: the board (c6261900...verify2-AB, audit) and llms.txt (cab4c395...verify-AB) carry no date. There is no update line or time element, the Dataset JSON-LD has no dateModified, and api_version 2026-09-11 is constant on all 67 rows. The board does not link the changelog. Dates exist only in release notes on docs.macroscope.com/changelog, which is documentation, so the item is met only in documentation: partial. Sitemap lastmod is site metadata, not a board date. Same as Standard gertlabs, aa-swe-atlas-qna, scale and vercel A2 (public, capturable, undated: partial). The question's release-note reading would give native only by counting documentation as the board."
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "A4",
+   "final_level": "native",
+   "final_addon": false,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "rank,model,lab,harness,effort,best_effort,n,combined_33",
+   "rendered": false,
+   "rule": "1",
+   "reason": "Unchanged. Reading for A4: a harness field on every row of the board's data counts, and so does an owner harness stated for all rows plus a per-row harness identifier. The item asks that each result's harness be stated, not that every row use the same harness. Re-fetched CSV (78d3a37b...cons.txt): every one of the 100 rows names its harness (Claude Code, Codex, Cursor, Antigravity, Muse Code, DeepSeek Harness, Mirror CLI, ...). CLI versions are in the board notes and reports. Same as Standard ramp A4."
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "A4",
+   "final_level": "native",
+   "final_addon": false,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "It measures known-bug recall and raw bug-detection precision using a fixed prompt, tool set, and evaluation harness.",
+   "rendered": false,
+   "rule": "1",
+   "reason": "Unchanged; same reading as VulcanBench. The data file states the owner's evaluation harness for all rows, and every row carries a harness_version field (capture cab4c395...verify-AB). A per-row field that varies still states each result's harness, and that is more disclosure, not less. My recount confirms 7 values: 41 rows 4d954bee, 19 rows 3df6e0f2 (the November additions), 2 Terra rows 61912a47 plus 1 a86f0b1c, 2 Argon rows 9ac484ba plus 1 5f0b0e02, and Muse Wonder ed9744fa. This contradicts the 'same harness across all models and runs' claim. It is a comparability issue (preregistration: nothing transferred across harnesses; E items), not an A4 failure. Flagged for the owner. Unlike gertlabs A4 (partial), here a row field exists."
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "C9",
+   "final_level": "none",
+   "final_addon": false,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-opus55-v315.html",
+   "quote": "Runs were not repeated.",
+   "rendered": false,
+   "rule": "1",
+   "reason": "Unchanged. Reading for C9: the published board rows must come from repeated runs per task, with the score a mean or a stated consistency metric. A harness that could average repeats does not count unless the rows use it. Re-fetched: the Opus 5.5 report (d44b40f0...cons.txt) and the GPT-6.2 Astra report (83cc3c56...cons.txt, 'One attempt per task and level. Runs were not repeated') show one attempt per task per effort; board CSV n is at most 23. The methodology defines pass@k and pass^k as general terms only. Three runs per model is a Frontier v5 rule (DECISIONS R24), not v4. Core absent: none, same as Standard ramp and gertlabs C9."
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "C9",
+   "final_level": "native",
+   "final_addon": false,
+   "url": "https://macroscope.com/benchmark",
+   "quote": "Every model is run 3 independent times through the benchmark to account for nondeterminism and diverging results.",
+   "rendered": true,
+   "rule": "1",
+   "reason": "Unchanged; same reading as VulcanBench, checked against the data as the question asks. In llms.txt (cab4c395...verify-AB) all 67 rows declare k=3 (my tally: 67 of 67), with '585 billed reviews per configuration' (195 records x 3) and recall_average_trial_pct per row. The method post (b57e5827...verify-CE) says the score is the arithmetic mean of the three per-run F1 scores. Repeated runs plus a mean on every row: native."
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "C24",
+   "final_level": "native",
+   "final_addon": false,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "\"license\": \"https://github.com/morganlinton/VulcanBench/blob/main/LICENSE\",",
+   "rendered": false,
+   "rule": "8",
+   "reason": "Unchanged, flagged. Reading for C24: a licence or terms statement the owner publishes on the board page or its data counts as stated terms, whether visible or machine-readable. It must name the scores and must not be contradicted by a later owner statement. Stale neighbouring fields do not void it. The re-fetched page head (c9f80866...cons.txt) holds a schema.org Dataset whose license names the Apache-2.0 LICENSE and whose distribution contentUrl is swe-v4-board.csv, the current board file. Apache-2.0 allows republishing with attribution. Fragile: the grant is one markup line; dateModified 2026-09-19 and description ('Five frontier models', 24 columns) are stale; there is no visible terms page; site package.json says UNLICENSED (a private npm package flag, not a data term). Licence reading B would give none. Not legal advice."
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "C24",
+   "final_level": "none",
+   "final_addon": false,
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "make it available for people to reference as part of the Fireworks Specialized Intelligence Index.",
+   "rendered": true,
+   "rule": "8",
+   "reason": "Unchanged; same reading as VulcanBench. The board's Dataset JSON-LD has no license property (c6261900...rate-CE, verify-AB). The board, llms.txt, the method post and macroscope.com/llms.txt carry no licence or reuse terms. macroscope.com/terms is 404, and app.macroscope.com/terms is a customer agreement that reserves rights. 'Available for people to reference' is not a republication grant. No owner statement of terms, visible or machine-readable: none. The difference from VulcanBench is in the facts (no markup grant), not the reading. Same as Standard ramp, gertlabs and plato C24. The licence gate's reading A (class P) can diverge from this cell. Flagged. Not legal advice."
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "C25",
+   "final_level": "partial",
+   "final_addon": false,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmark-your-model.html",
+   "quote": "A paid evaluation never appears on the public leaderboard unless you choose to publish it and it was run under the identical public methodology.",
+   "rendered": false,
+   "rule": "1",
+   "reason": "Unchanged. Reading for C25 (rule 1: 'or' plus 'e.g.' examples): native needs one concrete route or rule that puts new models on the public board, for example a request contact for the public board, an intake rule with criteria or a commitment, or new-model flags. A general intent to add models, or a route that reaches the board only conditionally, is partial. This is the Standard gertlabs, vercel and cognition reading. VulcanBench (re-fetched 9ea7b404...cons.txt) states only a lab-commissioned route: a contact by email or GitHub discussion for a paid private evaluation, which reaches the board only if the lab publishes it. Rule 3 does not bar it, because the lab pays, not the reader, but it is conditional. There is no free request route or public intake rule. DECISIONS R9 says v4 runs only on the owner's request after v5 launches."
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "C25",
+   "final_level": "partial",
+   "final_addon": false,
+   "url": "https://macroscope.com/content/ai-code-review-benchmark-best-models",
+   "quote": "New models are run through MacroscopeBench as they ship, and the live leaderboard reflects the current set of configurations.",
+   "rendered": true,
+   "rule": "1",
+   "reason": "Unchanged; same reading as VulcanBench. The quote (c4de334b...verify2-CE) is a general intent to add models. It has no criteria for which models qualify, no request contact (the method post's contact is for dataset access) and no new-model flags. It is also not applied in full: kimi-k3-1-pro is in Macroscope's own Check Run Agent list but not on the board, and Muse Wonder has a low-effort row only. Intent without a concrete rule or route: partial. The rendered-path verifier's native would treat any intent statement as an intake rule. That breaks the Standard gertlabs, vercel and cognition reading."
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "D3",
+   "final_level": "native",
+   "final_addon": false,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks.html",
+   "quote": "November 24, 2026 · 115 runs · Code quality protocol v3.33",
+   "rendered": false,
+   "rule": "1",
+   "reason": "Unchanged; rigorous-1 reading confirmed and applied identically. A row is dated when it carries a date, links to a dated publication record, or is named in a dated changelog entry (the item's 'e.g.' list, rule 1). Every one of the 100 CSV rows has a report field, and every report is listed under a dated entry on benchmarks.html (re-fetched e2219e41...cons.txt; for example the Opus 5.5 report is dated September 26, 2026). llms.txt also gives run dates for several reports. Met on every row: native."
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "D3",
+   "final_level": "partial",
+   "final_addon": false,
+   "url": "https://docs.macroscope.com/changelog",
+   "quote": "MacroscopeBench now publishes GPT-6.1 Sol at all five of its reasoning levels, bringing the benchmark to twelve model families and 41 scored configurations.",
+   "rendered": true,
+   "rule": "1",
+   "reason": "Unchanged; same reading as VulcanBench, applied identically. MacroscopeBench rows carry no date and no link. The 'dated changelog entry' example still counts where an entry names the row's model and effort (capture 1c894809...verify2-AB): GPT-6.1 Sol 2 Oct, Fable 5.2 13 Nov, GPT-6.2 and the Neon/Hydrogen low and medium rows 20 Nov, Sonnet 5.5 27 Nov. Launch rows are bounded only by the 2 Oct count, and nine rows have no entry (Terra x3, Argon x3, Muse Wonder low, Neon high, Hydrogen high). A cutoff-day check works for some rows only: partial."
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "E6",
+   "final_level": "native",
+   "final_addon": false,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/DECISIONS.md",
+   "quote": "Frontier v4 is frozen at version 2.0.0.",
+   "rendered": false,
+   "rule": "1",
+   "reason": "Unchanged. Reading for E6: native needs additions to the current version after a declared freeze of its task set. An unchanged task set with no declared freeze shows stability so far and is partial. VulcanBench: freeze recorded 2026-10-05 with a suite lock, and 2026-10-06 says no new task is admitted to v4 (re-fetched 150f621c...cons.txt). benchmarks.html lists additions after it from Sonnet/Haiku 5.5 (7 Oct) to GPT-6.2 Astra (24 Nov), and Amazon Ergo ran 1-3 Dec. Flag: R9 archives the v4 board the day Frontier v5 launches, and DECISIONS records a v5 launch on 2026-11-29. The public site still shows v4 (no v5 page in the sitemap)."
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "E6",
+   "final_level": "partial",
+   "final_addon": false,
+   "url": "https://docs.macroscope.com/changelog",
+   "quote": "MacroscopeBench now publishes Claude Sonnet 5.5 at low, medium, and high reasoning.",
+   "rendered": true,
+   "rule": "1",
+   "reason": "Unchanged; same reading as VulcanBench. Core met: models keep being added (changelog 2 Oct to 27 Nov, capture 1c894809...verify2-AB) on one 195-record task set. llms.txt says both dataset-ID hashes cover the same records, so the task set has stayed stable. Missing part: no freeze is declared. The method post says MacroscopeBench will keep being improved, and the board calls itself 'continuously updated'. Stability so far, not a declared freeze: partial. The data-path verifier's native drops the 'frozen' condition. Harness versions also changed across additions (see A4)."
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "B26",
+   "final_level": "native",
+   "final_addon": false,
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "17,Opus 5.5,Anthropic,Claude Code,max,False,23,90.2197",
+   "rendered": false,
+   "rule": "1",
+   "reason": "Unchanged; the fallback blend does not change the level. Reading for B26: ValueRank matches a third-party record by model version and effort (methodology.md; E214). Its own Opus 5.5 max configuration is AA's '(Max, Default Fallback)' row. So a row labelled Opus 5.5 at max that ran with the provider's default refusal fallback is that exact configuration. The report (d44b40f0...cons.txt) discloses that the fallback was on and that Opus 4.8 wrote 47.8% of replies at max ('max is close to an even blend'), and says it follows AA's Default Fallback convention. Native. Flagged for the owner: this cell measures Opus 5.5 and Opus 4.8 nearly half and half (high 20.9%, xhigh 32.4%), and a footnote may be warranted."
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "B26",
+   "final_level": "native",
+   "final_addon": false,
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Claude Opus 5.5\tmax effort\t3\t83.92\t91.67",
+   "rendered": false,
+   "rule": "1",
+   "reason": "Unchanged; same reading as VulcanBench (match by model version and effort; a provider-default fallback does not change the configuration). An exact row for Claude Opus 5.5 at max effort exists in llms.txt (cab4c395...verify-AB, line 48) and on the rendered board. Fallback check: no saved MacroscopeBench capture mentions fallback, refusals, safeguards or Opus 4.8 (I searched the board, llms.txt, the method post, the changelog, the content article and macroscope.com/llms.txt). It runs models through its own API harness, so it neither discloses nor rules out a fallback share. Native. Flagged: the fallback share is unknown, unlike VulcanBench's disclosed 47.8%."
+  }
+ ],
+ "security_notes": []
+}

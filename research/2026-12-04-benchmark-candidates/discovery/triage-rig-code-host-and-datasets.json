@@ -1,0 +1,620 @@
+{
+ "rows": [
+  {
+   "slug": "fast-agent-terminal-bench-2-1",
+   "owner_url": "https://fast-agent.ai/benchmarks/",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-haiku-5-5-low",
+    "claude-haiku-5-5-medium",
+    "gpt-6-luna-high",
+    "gpt-6-luna-low",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-xhigh",
+    "gpt-6.1-sol-medium",
+    "gpt-6.1-terra-medium"
+   ],
+   "cohort_partial": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-xhigh"
+   ],
+   "last_update": "2026-11-27 (latest run luna6-high-ptc-6h)",
+   "runner": "fast-agent harness maintainer (evalstate); own runs with its own harness, model via vendor APIs or Copilot; independent of model vendors but a tool-vendor self-evaluation",
+   "sdlc_fit": "partial (Terminal-Bench 2.1 terminal/DevOps tasks; older TB version)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/evalstate/fast-agent/HEAD/docs/benchmark_data/manifest.json",
+    "note": "Board renders via JS (fetch shows \"Loading results\"); data from repo manifest and run files. 8 exact: GPT-6 Luna low/medium/high/xhigh, Haiku 5.5 low/medium, GPT-6.1 Sol medium, GPT-6.1 Terra medium. Flag: harness vendor runs its own harness; TB 2.1 is not the current TB version.",
+    "quote": "\"id\": \"luna6-low-6h\" ... \"harness\": \"fast-agent\", \"model\": \"GPT-6 Luna\", \"effort\": \"low\", \"date\": \"2026-10-03\""
+   }
+  },
+  {
+   "slug": "fast-agent-terminal-bench-4-subset",
+   "owner_url": "https://fast-agent.ai/benchmarks/",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-haiku-5-5-medium",
+    "gemini-4-neon-medium",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "gpt-6.1-terra-medium",
+    "gpt-6.2-sol-high"
+   ],
+   "cohort_partial": [
+    "claude-fable-5-2",
+    "claude-fable-5-2-high",
+    "claude-fable-5-2-xhigh",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-low",
+    "claude-opus-5-5",
+    "gemini-4-neon",
+    "gemini-4-neon-high",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-low",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-xhigh"
+   ],
+   "last_update": "2026-11-19 (latest own run); 4.1 verifier rescore page in repo",
+   "runner": "fast-agent harness maintainer (own runs); mirrored official TB4 rows are duplicates of tbench",
+   "sdlc_fit": "partial (19-task subset of Terminal-Bench 4.0/4.1)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/evalstate/fast-agent/HEAD/docs/benchmark_data/tb4/manifest.json",
+    "note": "6 exact own-run rows: GPT-6.1 Sol max and medium, GPT-6.2 Sol high, Gemini 4 Neon medium, Haiku 5.5 medium, GPT-6.1 Terra medium. Subset score, not the official full-suite score; same tool-vendor caveat.",
+    "quote": "\"id\": \"tb4-sol62-high-ptc\", \"harness\": \"fast-agent\", \"model\": \"GPT-6.2 Sol\", \"effort\": \"high\", \"date\": \"2026-11-19\""
+   }
+  },
+  {
+   "slug": "vulnhunter",
+   "owner_url": "https://fuqiuluo.github.io/VulnHunter/",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-fable-5-2-xhigh",
+    "gemini-4-carbon",
+    "gemini-4-neon",
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-sol-xhigh"
+   ],
+   "cohort_partial": [
+    "claude-fable-5-2",
+    "claude-fable-5-2-high",
+    "claude-opus-5-5",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-low",
+    "gpt-6.2-sol-medium"
+   ],
+   "last_update": "2026-11-23 (leaderboard.json generated_at)",
+   "runner": "independent individual maintainer; vendor-official CLIs under Harbor",
+   "sdlc_fit": "partial (defensive security audit and in-place hardening with regression checks)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/fuqiuluo/VulnHunter/HEAD/README.md",
+    "note": "5 exact: Fable 5.2 xhigh, GPT-6.2 Astra xhigh, Gemini 4 Neon xhigh, GPT-6.2 Sol xhigh, Gemini 4 Carbon high. Opus 5.5 at xhigh is partial. 20 tasks, one maintainer.",
+    "quote": "| **5** | `openai/gpt-6.2-sol` | `Codex CLI` (`xhigh`) | **68.5** |"
+   }
+  },
+  {
+   "slug": "kernelbench-com-cuda",
+   "owner_url": "https://kernelbench.com/#cuda",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-fable-5-2-high",
+    "gemini-4-carbon",
+    "gemini-4-neon",
+    "gpt-6-luna-xhigh",
+    "gpt-6.2-astra-xhigh"
+   ],
+   "cohort_partial": [
+    "claude-fable-5-2",
+    "claude-fable-5-2-xhigh",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-low",
+    "claude-haiku-5-5-medium",
+    "claude-opus-5-5",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "gpt-6-luna-high",
+    "gpt-6-luna-low",
+    "gpt-6-luna-medium",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium"
+   ],
+   "last_update": "2026-12-02 (models.json generated)",
+   "runner": "independent individual (kernelbench.com owner), reward-hack audited",
+   "sdlc_fit": "partial (GPU kernel engineering)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/Infatoshi/kernelbench.com/HEAD/public/data/models.json",
+    "note": "New evidence for the kernelbench.com owner: the live CUDA deck (not the deprecated hard deck) has 5 exact: Fable 5.2 high, Gemini 4 Carbon high, Gemini 4 Neon xhigh, GPT-6 Luna xhigh, GPT-6.2 Astra xhigh. Only 3 problems. Category reading follows kernelbench-hard (partial).",
+    "quote": "\"label\": \"claude/claude-fable-5-2 [high]\", \"harness\": \"claude\", \"model\": \"claude-fable-5-2\", \"effort\": \"high\""
+   }
+  },
+  {
+   "slug": "kernelbench-com-mega",
+   "owner_url": "https://kernelbench.com/#mega",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-fable-5-2-high",
+    "gemini-4-carbon",
+    "gemini-4-neon",
+    "gpt-6-luna-xhigh",
+    "gpt-6.2-astra-xhigh"
+   ],
+   "cohort_partial": [
+    "claude-fable-5-2",
+    "claude-fable-5-2-xhigh",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-low",
+    "claude-haiku-5-5-medium",
+    "claude-opus-5-5",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "gpt-6-luna-high",
+    "gpt-6-luna-low",
+    "gpt-6-luna-medium",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium"
+   ],
+   "last_update": "2026-12-02 (models.json generated)",
+   "runner": "independent individual (kernelbench.com owner)",
+   "sdlc_fit": "partial (GPU megakernel engineering)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/Infatoshi/kernelbench.com/HEAD/public/data/models.json",
+    "note": "Same 5 exact configs as the CUDA deck, but one problem only, so each score is a single task. Listed separately because decks are different benchmarks.",
+    "quote": "mega problems: \"02_kimi_linear_decode\"; Fable 5.2 | mega | claude high 1 1"
+   }
+  },
+  {
+   "slug": "leb-llm-engineering-benchmark",
+   "owner_url": "https://github.com/samirhvbr/ai-benchmark",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-fable-5-2-xhigh",
+    "claude-haiku-5-5",
+    "gemini-4-carbon",
+    "gpt-6-luna-xhigh",
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-sol-xhigh"
+   ],
+   "cohort_partial": [
+    "claude-fable-5-2",
+    "claude-fable-5-2-high",
+    "claude-haiku-5-5-low",
+    "claude-haiku-5-5-medium",
+    "claude-opus-5-5",
+    "gpt-6-luna-high",
+    "gpt-6-luna-low",
+    "gpt-6-luna-medium",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-low",
+    "gpt-6.2-sol-medium"
+   ],
+   "last_update": "2026-11-19 (latest dated run section)",
+   "runner": "independent individual maintainer runs every agent on isolated machines",
+   "sdlc_fit": "yes (legacy-system maintenance: find and fix planted flaws without breaking contracts)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/samirhvbr/ai-benchmark/HEAD/results/2026/LEB-100-A/README.md",
+    "note": "6 exact: Fable 5.2 xhigh, Haiku 5.5 xhigh, GPT-6 Luna xhigh, GPT-6.2 Astra xhigh, GPT-6.2 Sol xhigh, Gemini 4 Carbon high. Small instance (~300 lines); official score needs three runs, some cohort rows have fewer; leaderboard is generated in the repo README/results.json.",
+    "quote": "| **TV** | GPT-6-luna, `xhigh`, run 1 | 633 |"
+   }
+  },
+  {
+   "slug": "mol-bench",
+   "owner_url": "https://deopoler.github.io/mol-bench/leaderboard/",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-haiku-5-5-medium",
+    "gemini-4-neon",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium"
+   ],
+   "cohort_partial": [
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-low",
+    "claude-opus-5-5",
+    "gpt-6-luna-low",
+    "gpt-6-luna-xhigh"
+   ],
+   "last_update": "2026-11-23 (leaderboard generated)",
+   "runner": "independent individual maintainer",
+   "sdlc_fit": "partial (front-end visual web/3D building)",
+   "recommended": "screened",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/Deopoler/mol-bench/HEAD/results/leaderboard.md",
+    "note": "6 exact: Gemini 4 Neon xhigh/high/medium, GPT-6 Luna high/medium, Haiku 5.5 medium. v0.1 pilot, most configs ran one room, top scores saturate at 10.0; meets the 5-row rule mechanically but weak.",
+    "quote": "| 8 | Gemini 4 Neon (XHigh) | 10.0 | 9.9 | 10.0 | \u2014 | 10.0 | 29.8 | 1 | 1 |"
+   }
+  },
+  {
+   "slug": "argo-bench",
+   "owner_url": "https://argo-bench.com/#leaderboard",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-fable-5-2-xhigh",
+    "claude-haiku-5-5",
+    "gemini-4-carbon",
+    "gemini-4-neon-high",
+    "gpt-6-luna-xhigh",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-sol-xhigh"
+   ],
+   "cohort_partial": [
+    "claude-fable-5-2",
+    "claude-fable-5-2-high",
+    "claude-haiku-5-5-low",
+    "claude-haiku-5-5-medium",
+    "claude-opus-5-5",
+    "gemini-4-neon",
+    "gemini-4-neon-medium",
+    "gpt-6-luna-high",
+    "gpt-6-luna-low",
+    "gpt-6-luna-medium",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-medium",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-low",
+    "gpt-6.2-sol-medium"
+   ],
+   "last_update": "Nov 2026 (v1.4.3); sweep snapshot 2026-11-19 (v1.4.2)",
+   "runner": "benchmark owner (TextQL)",
+   "sdlc_fit": "no/adjacent (SQL and Python data analysis decisions, not software engineering)",
+   "recommended": "excluded:out-of-category",
+   "evidence": {
+    "url": "https://argo-bench.com/#leaderboard",
+    "note": "Coverage is strong (8 exact on the v1.4.3 board, 23 exact in the v1.4.2 effort sweep mirrored by aicharts) but the work is business data analysis. Lead may wish to rule on category under the data and SQL domain.",
+    "quote": "| 1 | Claude Fable 5.2 | Extra high | 70.0 |"
+   }
+  },
+  {
+   "slug": "duellab-gamebench-2",
+   "owner_url": "https://benchmarks.duellab.org/",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-fable-5-2-xhigh",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "gemini-4-carbon",
+    "gemini-4-neon",
+    "gemini-4-neon-medium",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-xhigh",
+    "gpt-6.1-sol-medium",
+    "gpt-6.1-terra-medium",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-sol-low",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-xhigh"
+   ],
+   "cohort_partial": [
+    "claude-fable-5-2",
+    "claude-fable-5-2-high",
+    "claude-haiku-5-5-low",
+    "claude-opus-5-5",
+    "gemini-4-neon-high",
+    "gpt-6-luna-high",
+    "gpt-6-luna-low",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra-high",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-high"
+   ],
+   "last_update": "2026-12-04 (generated)",
+   "runner": "benchmark owner (DuelLab)",
+   "sdlc_fit": "no/adjacent (writing game-playing programs; algorithmic code generation)",
+   "recommended": "excluded:out-of-category",
+   "evidence": {
+    "url": "https://benchmarks.duellab.org/",
+    "note": "16 exact cohort rows across efforts, owner-run and fresh, but task is program synthesis for board-game play, like competitive programming. Flagged for the lead because coverage is high.",
+    "quote": "| 14 | GPT-6.2 Sol | Medium | 93.5 |"
+   }
+  },
+  {
+   "slug": "mengine-bench",
+   "owner_url": "https://github.com/owlmsj/mengine-bench/blob/main/LEADERBOARD.md",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gemini-4-neon-high",
+    "gpt-6-luna-low",
+    "gpt-6.2-sol-low"
+   ],
+   "cohort_partial": [
+    "claude-fable-5-2",
+    "claude-fable-5-2-high",
+    "claude-fable-5-2-xhigh",
+    "claude-opus-5-5",
+    "gemini-4-carbon",
+    "gemini-4-neon",
+    "gemini-4-neon-medium",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-xhigh",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-medium",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-xhigh"
+   ],
+   "last_update": "2026-11-29 (latest run)",
+   "runner": "self-reported by submitters, judged by maintainer",
+   "sdlc_fit": "partial (mixed everyday jobs)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/owlmsj/mengine-bench/HEAD/LEADERBOARD.md",
+    "note": "3 exact (GPT-6.2 Sol low, GPT-6 Luna low, Gemini 4 Neon high); fewer than 5; self-reported runs.",
+    "quote": "| 10 | **84.8** | gpt-6.2-sol | low<br>codex codex-cli 0.167.0 | 2026-11-19 |"
+   }
+  },
+  {
+   "slug": "bench-bench",
+   "owner_url": "https://github.com/oisee/bench-bench",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-xhigh",
+    "gpt-6.1-sol-medium"
+   ],
+   "cohort_partial": [
+    "gpt-6-luna-low",
+    "gpt-6.1-sol"
+   ],
+   "last_update": "2026-10-26 (latest news)",
+   "runner": "independent individual",
+   "sdlc_fit": "yes (real merged PR tasks, hidden tests)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/oisee/bench-bench/HEAD/data/leaderboard.csv",
+    "note": "4 exact (GPT-6.1 Sol medium, GPT-6 Luna medium/high/xhigh); fewer than 5; 6 tasks.",
+    "quote": "az-sol61-codex,azure,gpt-6.1-sol,codex,medium,6,5,63.0"
+   }
+  },
+  {
+   "slug": "agenticrl-bench",
+   "owner_url": "https://agenticrl-bench.env-lab.ai/leaderboard",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-fable-5-2",
+    "claude-opus-5-5",
+    "gemini-4-carbon"
+   ],
+   "cohort_partial": [
+    "claude-fable-5-2-high",
+    "claude-fable-5-2-xhigh"
+   ],
+   "last_update": "2026-11-14",
+   "runner": "benchmark owner (Env-Lab, Eigent AI); reviewed submissions accepted",
+   "sdlc_fit": "partial (ML infrastructure debugging)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://agenticrl-bench.env-lab.ai/leaderboard",
+    "note": "3 exact (Opus 5.5 max, Gemini 4 Carbon high, Fable 5.2 max); fewer than 5.",
+    "quote": "| 1 | Claude Code | Claude Opus 5.5 | max | 14.0% |"
+   }
+  },
+  {
+   "slug": "nuxt-evals",
+   "owner_url": "https://nuxt.com/evals",
+   "effort_per_row": "some",
+   "cohort_exact": [
+    "gpt-6.2-astra-high",
+    "gpt-6.2-sol-high"
+   ],
+   "cohort_partial": [
+    "claude-fable-5-2",
+    "claude-fable-5-2-high",
+    "claude-fable-5-2-xhigh",
+    "claude-opus-5-5",
+    "gemini-4-neon",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-low",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-xhigh"
+   ],
+   "last_update": "2026-11-27 (export)",
+   "runner": "framework owner (Nuxt) via Vercel agent-eval",
+   "sdlc_fit": "partial (framework fix/build tasks)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/nuxt/nuxt-evals/HEAD/agent-results.json",
+    "note": "2 exact (GPT-6.2 Astra high, GPT-6.2 Sol high); Anthropic and Google rows carry no effort.",
+    "quote": "\"name\": \"gpt-6.2-sol-high\", \"modelName\": \"GPT 6.2 Sol (high)\""
+   }
+  },
+  {
+   "slug": "longtail-swe",
+   "owner_url": "https://longtail-swe.com/",
+   "effort_per_row": "yes",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-opus-5-5",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium"
+   ],
+   "last_update": "Nov 2026 (v1.2)",
+   "runner": "benchmark owner (Nebius SWE-rebench team)",
+   "sdlc_fit": "yes (issue resolution in 13 languages)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://longtail-swe.com/",
+    "note": "0 exact; only Opus 5.5 high and GPT-6.1 Sol high from cohort versions. Worth watching: effort on every row.",
+    "quote": "| 1 | Opus 5.5 (high) | 1M | 82.0 \u00b11.2 |"
+   }
+  },
+  {
+   "slug": "frontiercs",
+   "owner_url": "https://frontier-cs.org/",
+   "effort_per_row": "no",
+   "cohort_exact": [],
+   "cohort_partial": [
+    "claude-opus-5-5",
+    "gemini-4-neon",
+    "gemini-4-neon-high",
+    "gemini-4-neon-medium"
+   ],
+   "last_update": "2026-12-03",
+   "runner": "benchmark owner (FrontierCS team)",
+   "sdlc_fit": "partial (research-system re-implementation)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://frontier-cs.org/",
+    "note": "No reasoning effort stated for any model; cohort versions Opus 5.5 and Gemini 4 Neon partial only.",
+    "quote": "Reasoning effort: not stated for any model"
+   }
+  },
+  {
+   "slug": "gso",
+   "owner_url": "https://gso-bench.github.io/",
+   "effort_per_row": "yes",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "2026-09-27 (newest rows)",
+   "runner": "benchmark owner (GSO team, UC Berkeley)",
+   "sdlc_fit": "yes (performance optimization in real codebases)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/gso-bench/gso-bench.github.io/HEAD/assets/leaderboard.json",
+    "note": "Effort per row but no cohort model versions; newest are Fable 5.1, GPT-6 Astra, Fable 5, GPT-5.6 Sol.",
+    "quote": "\"name\": \"GPT-6 Astra\", ... \"date\": \"2026-09-27\", ... \"reasoning_effort\": \"xhigh\""
+   }
+  },
+  {
+   "slug": "long-horizon-terminal-bench",
+   "owner_url": "https://zli12321.github.io/LHTB/leaderboard.html",
+   "effort_per_row": "some",
+   "cohort_exact": [],
+   "cohort_partial": [],
+   "last_update": "2026-12-03 (HF results dataset)",
+   "runner": "benchmark team (Tencent HY) plus submissions",
+   "sdlc_fit": "partial (long terminal tasks)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/zli12321/LHTB/HEAD/configs/leaderboard/README.md",
+    "note": "No cohort model versions; reasoning mostly provider defaults.",
+    "quote": "| 5 | GPT-5.6-sol | [`gpt-5.6-sol.yaml`](gpt-5.6-sol.yaml) | ... | medium (OpenAI default) |"
+   }
+  },
+  {
+   "slug": "bitrix-ai-challenge",
+   "owner_url": "https://bxmax.ru/bitrix-ai/challenge",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-fable-5-2-high"
+   ],
+   "cohort_partial": [
+    "claude-fable-5-2",
+    "claude-fable-5-2-xhigh",
+    "claude-opus-5-5"
+   ],
+   "last_update": "not stated on the summary table",
+   "runner": "independent individual",
+   "sdlc_fit": "partial (1C-Bitrix site build)",
+   "recommended": "excluded:other",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/bxmaximum/bitrix_ai_challenge/HEAD/results/leaderboard.md",
+    "note": "1 exact (Fable 5.2 high).",
+    "quote": "| Claude Code \u00b7 Fable 5.2 High | 87.0 | 81.0 | 83.9 | 1 | 50 |"
+   }
+  },
+  {
+   "slug": "gamefeel-benchmark",
+   "owner_url": "https://kodasdream.github.io/gamefeel-benchmark/",
+   "effort_per_row": "yes",
+   "cohort_exact": [
+    "claude-fable-5-2",
+    "claude-fable-5-2-high",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-low",
+    "claude-haiku-5-5-medium",
+    "gemini-4-carbon",
+    "gemini-4-neon",
+    "gemini-4-neon-medium",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium",
+    "gpt-6-luna-xhigh",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-high",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-medium",
+    "muse-ember"
+   ],
+   "cohort_partial": [
+    "claude-fable-5-2-xhigh",
+    "gemini-4-neon-high",
+    "gpt-6-luna-low",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-medium",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-medium",
+    "gpt-6.2-astra-medium",
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-low",
+    "gpt-6.2-sol-xhigh",
+    "muse-ember-xhigh"
+   ],
+   "last_update": "not checked (CSV history up to v1.5.2)",
+   "runner": "independent individual",
+   "sdlc_fit": "no/adjacent (game design creativity and balance)",
+   "recommended": "excluded:out-of-category",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+    "note": "Effort per row; 17 exact by label but most cohort rows carry only the reverse-evaluation sub-test; 6 have a full average. Creativity benchmark, out of category.",
+    "quote": "Gemini-4-Neon,Medium,google,Google DeepMind,0.54,sub,1M,32,1,400,56,61,48,42,51,32"
+   }
+  }
+ ]
+}

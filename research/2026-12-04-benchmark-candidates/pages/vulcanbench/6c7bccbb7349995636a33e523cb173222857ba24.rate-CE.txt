@@ -1,0 +1,19 @@
+https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/package.json
+2026-12-04T14:32:25Z
+rendered: false
+{
+  "name": "vulcanbench-com",
+  "private": true,
+  "description": "VulcanBench.com: a static site on Vercel plus the eval suite builder waitlist function in api/",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/waitlist_dev.js",
+    "waitlist:export": "node scripts/waitlist_export.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.8.2"
+  }
+}

@@ -1,0 +1,40 @@
+https://openworldengineer.mercor.com
+2026-12-04T14:31:00Z
+rendered: true
+[Built-in browser; redirected to https://openworldengineer.mercor.com/ ; rendered body text, abridged to relevant parts; nothing reworded]
+
+OPENWORLDENGINEER-BENCH FROM MERCOR | EVALS TASKS TRAJECTORIES ARTIFACTS HOW IT WORKS CONTRIBUTE
+OWE-Bench "O-Bench"
+Real engineering has no answer key. OWE-Bench gives agents only what a real engineer would have and grades on cases the agents can't see.
+26 tasks | 4–18 h per attempt | 171M tokens per attempt, on average
+PHYSICAL ENGINEERING Design aircraft, size concrete frames, rebuild parts in CAD
+SOFTWARE Speed up databases, interpreters and data pipelines
+MACHINE LEARNING Write GPU kernels, post-train language models
+SCIENCE Forecast storm surge, relocate earthquakes
+LEADERBOARD
+Mean held-out score over every task, with the best model from each family and its mean tokens per attempt.
+Domain: All domains | Science | Software | ML | Engineering
+Best model of each family by mean score, with 95% intervals and mean tokens per attempt
+1 GPT-6.2 Astra OPENAI · MAX EFFORT 67.2%± 8.7 270M
+2 Claude Fable 5.2 ANTHROPIC · MAX EFFORT 54.6%± 8.4 211M
+3 Gemini 4 Neon GOOGLE · XHIGH EFFORT 38.1%± 7.0 164M
+4 Kimi K3.1 MOONSHOT AI · MAX EFFORT 13.6%± 3.8 60M
+5 Muse Wonder 1.0 META · MAX EFFORT 12.7%± 4.3 297M
+6 DeepSeek V4.1 Flash DEEPSEEK · MAX EFFORT 12.4%± 3.1 102M
+7 GLM-5.3 Z.AI · MAX EFFORT 11.8%± 3.4 136M
+8 Grok 4.7 XAI · XHIGH EFFORT 7.0%± 2.6 146M
+9 Beam 1.0 REFLECTION AI · MAX EFFORT 3.3%± 1.2 15M
+10 Inkling THINKING MACHINES · MAX EFFORT 1.1%± 0.7 11M
+ALL DOMAINS · BEST MODEL OF EACH FAMILY
+ALL 18 MODELS, COST AND ELO → (https://openworldengineer.mercor.com/evals.html)
+SCORE AND COMPUTE: COST TOKENS TIME (chart labels) GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Sol, Claude Sonnet 5.5, Kimi K3.1, DeepSeek V4.1 Flash, Claude Fable 5.2, GPT-6 Astra, Claude Opus 5.5, Gemini 4 Neon, Gemini 4 Carbon, Claude Fable 5.1, Gemini 4 Argon, Muse Wonder 1.0, GLM-5.3, Grok 4.7, Beam 1.0, Inkling
+Cost is model usage at list prices, without hardware.
+...
+GET STARTED
+The benchmark is open source. The public release holds every task's instruction, environment, starting code and development cases, and the verifier the leaderboard uses with its held-out test data. Every attempt behind the leaderboard is in the trajectory viewer.
+TASKS AND DATASET
+The tasks are in the GitHub repository, each a folder in Harbor format: an instruction and a container with its hardware spec, plus the leaderboard's verifier and its held-out test data in tests/. The dataset is on Hugging Face.
+...
+The held-out data is now public, so a model trained on it, or an agent that can read the repository during its run, is no longer tested on unseen cases. The leaderboard's runs searched a copy of the web frozen at October 1, 2026, before the release.
+... A MERCOR BENCHMARK | BUILT ON HARBOR | APACHE-2.0
+Links: paper https://arxiv.org/abs/2611.30017 ; GitHub https://github.com/Mercor-Intelligence/OpenWorldEngineer ; Hugging Face https://huggingface.co/datasets/mercor/OpenWorldEngineer

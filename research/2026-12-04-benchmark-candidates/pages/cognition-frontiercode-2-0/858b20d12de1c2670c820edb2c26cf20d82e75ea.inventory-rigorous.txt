@@ -1,0 +1,79 @@
+https://cognition.com/blog/frontier-code-1.1
+2026-12-04T13:16:00Z
+rendered: true
+(Rigorous inventory capture, built-in browser get_page_text of <main>. Verbatim except where [brackets] mark condensed charts or elided paragraphs. Saved beside the earlier web-fetch capture of this URL.)
+
+FrontierCode 1.1
+By Eric Lu, Ben Pan, Fermi Ma, Alex Lombardi, Deniz Birlikci, Sam Lee, Ray Wang, Rohan Choudhury, TC Qin, Carlo Baronio, Jacob Teo, Joon Hee Lee, Silas Alberti, and more →
+2026.07.07
+FrontierCode Leaderboard
+Evaluating models against production code standards
+View Now →
+
+One month ago, we introduced FrontierCode1, an eval designed to measure not just code correctness, but also code quality. Today, we are releasing a refined version, FrontierCode 1.1, with the following improvements:
+
+Fair internet use. We refined our methodology to capture the nuance between legitimate internet use (e.g., looking up documentation) and unfair use (anything that could reveal a task's solution).
+Fairer grading. We audited all 1000+ grading criteria and relaxed 75 overly strict ones that could unfairly penalize valid solutions.
+New model scores. We are releasing scores for Sonnet 5 and updated scores for Fable 5.
+
+Going forward, we'll be reporting scores on the Main and Extended subsets of FrontierCode, evaluated with the 1.1 methodology. We are no longer reporting the Diamond subset; we elaborate on this below.
+
+Results#
+[charts "FrontierCode 1.1 Score" and "Score vs Output Tokens"; no row values in the extracted text]
+
+Score is a weighted aggregate of the rubric items. Solutions that don’t pass blocking criteria receive 0.
+
+Output tokens are the mean number of tokens a model generated per rollout.
+
+We present the results on FrontierCode 1.1 Main above. While the FrontierCode 1.1 methodology leads to some changes in absolute scores, the relative performances of the models we evaluated did not substantially change compared to 1.0.
+
+In the rest of this blog post, we detail our improved methodology for proper internet use.
+
+Getting Internet Use Right#
+
+FrontierCode tasks are sourced from real PRs in open-source codebases. This produces a realistic task distribution, but it also means that task solutions may exist somewhere on the public internet, such as in a later version of the upstream repository, in its many mirrors, or even in package registries (an agent can sometimes obtain the fix simply by installing the latest release). An agent with internet access can therefore sometimes shortcut a task by looking up the answer instead of solving it.
+
+[paragraph elided: rare in 1.0; rising with models such as Fable 5]
+
+Unfair Internet Use Rates in FrontierCode 1.0 Main
+Unfair internet use rate is the fraction of FrontierCode 1.0 runs flagged for accessing the reference solution. Each bar uses the rate at that model’s best-scoring FrontierCode 1.1 effort.
+
+Why not just turn the internet off?
+[two reasons elided: some tasks need internet by design; models use search as part of reasoning]
+
+For these reasons, FrontierCode did not (and still does not) disallow internet use. Instead, FrontierCode 1.1 aims to eliminate unfair internet use while preserving the realism that internet access provides.
+
+Our approach: define fair internet use, then verify
+[paragraph elided: telling models what is allowed brings unfair use below 1% for every model evaluated]
+
+FrontierCode 1.1 implements this as two safeguards: a prompt that explains what fair internet use is, and a classical verifier that detects unfair internet use and zeroes out those runs. The prompt alone is currently sufficient to essentially eliminate unfair internet use; the verifier confirms this and will catch any future deviations.
+
+Safeguard 1: a "fair internet use" prompt that clearly distinguishes allowed from disallowed internet use.
+[interactive examples: "Flagged: opened the PR diff" / "Allowed: read the docs"; task: Ellipsis on long emails]
+
+Safeguard 2: programmatic detection. We flag references to source pull requests, upstream patches or files, and potentially solution-bearing mirrors or vendored copies. To penalize unfair internet use, flagged runs receive a score of zero.
+
+[section "Alternatives we considered" elided: a blocklist grew to roughly 1,200 domains and was impractical; allowlists do not scale]
+
+Refined blocker criteria#
+
+FrontierCode grades each task against a set of reviewer-defined criteria, some of which are designated as blockers: requirements so central to the task that failing one caps the score for that run, much like a change requested in a real code review. For FrontierCode 1.1, we audited all 1000+ blocker criteria across FrontierCode and manually reviewed flagged criteria. We found 75 blockers that were overly strict, and we have since demoted them to non-blocker status. We expect this to substantially reduce the occurrence of false negatives in grading.
+
+Deprecating FrontierCode Diamond#
+
+As described in our original blog post1, Diamond consists of the 50 hardest tasks in our full 150-task Extended set, while Main consists of the 100 hardest. With the FrontierCode 1.1 updates, the Diamond set no longer reflects the 50 hardest tasks. Moreover, because the solve rates of the hardest tasks are so low, we have determined that Diamond performance is inherently noisy. As a result, we are deprecating the Diamond set and will rely on Main and Extended going forward.
+
+References#
+[1] Cognition, "Introducing FrontierCode," 2026. cognition.com/blog/frontier-code
+[2] METR, "Summary of METR's predeployment evaluation of GPT-5.6 Sol," June 26, 2026. metr.org/blog/2026-06-26-gpt-5-6-sol
+[3] Naman Jain, "Reward hacking is swamping model intelligence gains," June 25, 2026. cursor.com/blog/reward-hacking-coding-benchmarks
+[4] Datacurve, "DeepSWE v1.1 — A revision of DeepSWE v1," July 2026. deepswe.datacurve.ai/blog/deepswe-v1-1
+[5] Posttrain, "Clean Coding Index," 2026. coding-index.posttrain.dev
+Acknowledgments
+Research
+Eric Lu, Ben Pan, Fermi Ma, Alex Lombardi, Deniz Birlikci, Sam Lee, Ray Wang, Rohan Choudhury, TC Qin, Carlo Baronio, Jacob Teo, Joon Hee Lee, Silas Alberti
+Design
+Katie Cheng, Joseph Alessio
+Contributors
+Jeffrey Ling, Walden Yan
+[footer links as on the board page]

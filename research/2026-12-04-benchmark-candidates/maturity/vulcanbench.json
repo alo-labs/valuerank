@@ -1,7 +1,13 @@
 {
- "tier": "Dormant",
- "assessed_by": "lead",
- "reasons": [
-  "created_at could not be read (hosted board, no readable repository creation date), so the M1 age test cannot run; the lead records the same tier the repository rules give every other hosted board in this run (no readable commits, so M4 fails), Dormant. Maturity is not a gate in this run (G4 n/a in standard mode)."
- ]
+ "tier": "Early",
+ "assessed_by": "sr.py maturity on maturity/vulcanbench.facts.json (2026-12-04)",
+ "tests": [
+  "M1 age 5 months (min 12, established 24): False",
+  "M2 stable release in window and rated version not prerelease: True",
+  "M3 1 humans with >= 10 commits, top share 1.000: False",
+  "M4 commit within 90 days and release within 180 days: True",
+  "M5 0 of 4 adoption signals (need 2): False"
+ ],
+ "alternative_reading": "Alternative reading (hosted-board rule, Amendment 3): 19 dated board updates and 12 harness releases since 2026-06-19, the last on 2026-11-24, show an actively maintained board; it fails only the 12-month age test, the single-maintainer test (Morgan Linton credited with all board updates) and adoption (103 stars). On that reading it would be Maintained except for age and bus factor, so it stays Early.",
+ "headline_effect": "Below the gate tier (Maintained), so the headline may not name it as a qualifying finalist; the report says that no finalist qualifies on the letter and shows the alternative reading."
 }

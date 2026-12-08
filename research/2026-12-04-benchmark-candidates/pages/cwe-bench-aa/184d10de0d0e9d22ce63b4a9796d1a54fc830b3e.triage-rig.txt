@@ -1,0 +1,104 @@
+https://artificialanalysis.ai/evaluations/cwe-bench-aa
+2026-12-04T13:51:38Z
+rendered: true
+Title: CWE-Bench-AA Benchmark | Artificial Analysis
+URL: https://artificialanalysis.ai/evaluations/cwe-bench-aa
+Source element: <main>
+---
+Artificial Analysis
+
+All cyber evaluations
+
+CWE-Bench-AA Benchmark
+Private Dataset
+Agentic
+Coding
+Tool Use
+Reasoning
+Artificial Analysis' implementation of Collinear AI's CWE-bench, a defensive cybersecurity benchmark testing whether coding agents can audit a real open-source codebase, find a vulnerability in a described area of concern, and patch it without breaking legitimate behavior.
+Background
+CWE-bench
+ is a defensive cybersecurity benchmark developed by Collinear AI
+ that tests whether coding agents can find and fix security vulnerabilities in real software. Each task gives the agent a checkout of an open-source repository and instructs it to audit the code and fix what it finds, based on the area of concern but not the exact location.
+The evaluation set is 120 held-out tasks, private to Collinear AI and Artificial Analysis. It covers all ten OWASP Top 10 (2025) categories, across C/C++, Go, Java, JavaScript/TypeScript, Python, and Rust.
+Grading is deterministic and all-or-nothing. A task counts as solved only when a programmatic exploit check confirms the vulnerability can no longer be triggered and legitimate behavior still works.
+CWE-Bench-AA runs every task in an isolated sandbox with no internet access, using our Stirrup
+ agent harness, with a 2-hour limit per task. The headline score is pass@1: the share of the 120 tasks a model fixes on a single attempt.
+Methodology
+All evaluations are conducted independently by Artificial Analysis. More information can be found in our CWE-Bench-AA methodology
+.
+Related Links
+Artificial Analysis Cyber Index
+CWE-Bench-AA Methodology
+CWE-bench
+CWE-Bench-AA pass@1
+Tencent Hy4 scores the highest on CWE-Bench-AA pass@1 with a score of 76%, followed by GPT-6.2 Astra (Xhigh) with a score of 69% and DeepSeek V4.1 Flash 1017 (Max) with a score of 69%
+Cost per Task
+GPT-6 Luna (Max) has the lowest cost per task on CWE-Bench-AA, at $0.11, followed by Beam 1.0 at $0.15 and MiMo-V2.6-Pro at $0.18
+Output Tokens Used
+GPT-6.2 Astra (Low) uses the fewest output tokens to run CWE-Bench-AA, with 536k, followed by GPT-6.2 Astra (Medium) with 1.32M and GPT-6.2 Astra (High) with 2.73M
+Score
+Token Usage
+Cost
+Speed
+Score vs. Release Date
+Score
+CWE-Bench-AA
+Share of tasks solved, failed, and declined on safety grounds · Vulnerability patching success (pass@1) · Independently benchmarked by Artificial Analysis
+27 of 37 models
+Successes
+Safety blocks
+Trusted-access model (not publicly available)
+CWE-Bench-AA pass@1
+[... remaining chart captions and other-evaluation listings omitted ...]
+
+=== Model selector of the CWE-Bench-AA score chart ("27 of 37 models"), opened in the rendered page; innerText ===
+GPT-6.2 Astra (Max)
+GPT-6.2 Sol (Max)
+GPT-6 Astra (Max)
+GPT-6 Sol (Max)
+GPT-6 Luna (Max)
+GPT-6 Sol (Daybreak Blue, max)
+Claude Opus 5.5 (Max, Default Fallback)
+Claude Fable 5.1 (Max, Default Fallback)
+Kimi K3.1 Pro
+Kimi K3 (Max)
+Step 5
+Step 5 Preview
+Grok 4.7 (Xhigh)
+Tencent Hy4
+DeepSeek V4.1 Flash 1017 (Max)
+DeepSeek V4.1 Flash (Max)
+GLM-5.3 (Max)
+GLM-5.3-Flash (Max)
+Gemini 3.8 Flash (High)
+MiMo-V2.6-Pro
+Mistral Large 4 (High)
+Mistral Large 4 Preview
+Qwen3.8 27B (Xhigh)
+Qwen3.8 2.4T A95B
+MiniMax-M3
+Beam 1.0
+Muse Spark 1.3 (Xhigh)
+GPT-6.2 Astra
+Xhigh
+High
+Medium
+Low
+GPT-6.2 Sol
+Xhigh
+High
+Medium
+Low
+Mistral Large 4
+Medium
+Nemotron 3 Ultra 550B A55B (Reasoning)
+Clear
+Select all
+Reset (to default)
+Save
+Load
+
+=== Default chart x-axis labels (27 shown), rendered DOM ===
+Tencent Hy4 76%; DeepSeek V4.1 Flash 1017 (max) 69%; Grok 4.7 (xhigh) 68%; DeepSeek V4.1 Flash (max) 68%; GPT-6.2 Astra (max) 65%; GPT-6 Sol (Daybreak Blue, max) 65%; GPT-6 Sol (max) 64%; GPT-6 Astra (max) 63%; MiMo-V2.6-Pro 63%; GPT-6.2 Sol (max) 62%; Step 5 62%; Kimi K3.1 Pro 61%; Muse Spark 1.3 (xhigh) 61%; Claude Opus 5.5 (max) 58%; Mistral Large 4 (high) 58%; GPT-6 Luna (max) 57%; GLM-5.3 (max) 56%; GLM-5.3-Flash (max) 56%; Kimi K3 (max) 53%; Gemini 3.8 Flash (high) 53%; Step 5 Preview 53%; [further bars 51%, 51%, 49%, 42%, 28% not transcribed]
+[transcribed from a screenshot of the rendered chart; label/value pairs read from the image, the percentages are the bar labels]

@@ -1,0 +1,730 @@
+https://vulcanbench.com/feed.xml
+2026-12-04T13:45:00Z
+rendered: false (live bytes fetched in the built-in browser and verified SHA-256 identical to github.com/morganlinton/VulcanBenchCOM@5a64399 feed.xml; text extracted from that HTML, scripts and styles removed, JSON-LD kept)
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>VulcanBench Reports</title>
+    <link>https://vulcanbench.com/</link>
+    <atom:link href="https://vulcanbench.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>VulcanBench technical reports: suite-specific scores, reasoning effort, Code quality, runtime, tokens and estimated API costs.</description>
+    <language>en</language>
+    <item>
+      <title>GPT-6.2 Astra across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html</guid>
+      <pubDate>Tue, 24 Nov 2026 20:00:00 +0000</pubDate>
+      <description>115 runs of OpenAI's GPT-6.2 Astra (gpt-6.2-astra) in Codex CLI 0.166.0, the build the GPT-6.2 Sol column used, on a ChatGPT subscription (November 23, 2026, 02:08 to 12:38 UTC), at all five effort levels (Low to Max; Extra-high is Codex's xhigh), Code quality at 33% judged for a human reader by Muse Spark 1.3 and Grok 4.6 under protocol v3.33. It passed every hidden test in all 115 runs, and both judges scored every run. Combined score 87.68 at Low, 88.89 at Medium, 89.26 at High, 89.05 at Extra-high and 89.42 at Max (judged n=23 at every level, no timeouts); best level Max, 23rd of 100 columns on the leaderboard. $0.52 to $2.42 and 1.7 to 14.0 minutes per task at list price, $135.69 for the sweep. Against GPT-6 Astra it is cheaper at every level ($0.52 against $1.72 at Low, $2.42 against $2.57 at Max), above it at Medium and High and level with it at Low, Extra-high and Max, with Code quality a little lower at every level; GPT-6 Astra passed 22 of 23 tasks at Low.</description>
+    </item>
+    <item>
+      <title>How Gemini 4 Neon thinks | VulcanBench Reports</title>
+      <link>https://vulcanbench.com/reports/02-how-gemini-4-neon-thinks.html</link>
+      <guid>https://vulcanbench.com/reports/02-how-gemini-4-neon-thinks.html</guid>
+      <pubDate>Sat, 21 Nov 2026 22:00:00 +0000</pubDate>
+      <description>Gemini 4 Neon solved 86 of its 92 VulcanBench Frontier v4 runs (all 23 tasks at Medium, High and Extra-high, 17 at Low); this report shows how, from its Antigravity traces, without quoting its thinking. It gathers before it thinks: it reads the repository and, at Low and Medium, runs the program before reading the machine code, and about 75% of every run passes before its first edit. From Low to Extra-high its thinking grows 4.4 times (9.1k to 40.3k tokens a task, 45% to 71% of output) and the share spent before reading code or binary rises from 32% to 71%: from High up it reads both the macOS and the Linux binary in 18 of 23 runs, and it runs scripted experiments before editing at every level. The checking after the rewrite does not grow; none of its 92 runs used mutation testing, a Linux build in a container, a throughput check or a second Python version, where Claude Fable 5.2 reaches for them at high effort. All six misses came at Low, in runs whose thinking was split into small pieces; Neon solved the same tasks at Medium. Methods, caveats (different harnesses, AI Pro quota reruns) and data files included.</description>
+    </item>
+    <item>
+      <title>Gemini 4 Neon across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-gemini4-neon-v332.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-gemini4-neon-v332.html</guid>
+      <pubDate>Sat, 21 Nov 2026 20:00:00 +0000</pubDate>
+      <description>92 runs of Google's Gemini 4 Neon (gemini-4-neon) in Antigravity CLI 1.5.12 on a Google AI Pro subscription, through a custom agent limited to file and shell tools (no web search), from November 20, 2026, 13:50 UTC, to November 21, 09:58 UTC, at the four effort levels Antigravity offers (Low to Extra-high; no Max), Code quality at 33% judged for a human reader by Muse Spark 1.3 and Grok 4.6 under protocol v3.32. Combined score 84.32 at Low (judged n=22, 17 of 23 tasks passed), 87.48 at Medium, 87.87 at High and 87.70 at Extra-high (n=22), with every task passed from Medium up and no timeouts; best level High, 43rd of 95 columns on the leaderboard. Low and Extra-high codeccore are unpublished: Grok 4.6's intent probe returned malformed JSON on both attempts. $0.73 to $1.80 and 5.1 to 10.1 minutes per task at list price, $106.84 for the sweep; beside Claude Opus 5.5 and GPT-6.2 Sol.</description>
+    </item>
+    <item>
+      <title>GPT-6.2 Sol across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-gpt62-sol-v331.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-gpt62-sol-v331.html</guid>
+      <pubDate>Thu, 19 Nov 2026 20:00:00 +0000</pubDate>
+      <description>115 runs of OpenAI's GPT-6.2 Sol (gpt-6.2-sol) in Codex CLI 0.166.0 on a ChatGPT subscription, on its release day and the next (November 18, 2026, 00:34 to 12:44 UTC), at all five effort levels (Low to Max; Extra-high is Codex's xhigh), Code quality at 33% judged for a human reader by Muse Spark 1.3 and Grok 4.6 under protocol v3.31. It passed every hidden test in all 115 runs. Combined score 88.44 at Low, 88.94 at Medium, 88.86 at High, 89.01 at Extra-high and 88.74 at Max (judged n=23 at every level, no timeouts), nearly flat; best level Extra-high, 27th of 91 columns on the board as of November 19, 2026, and the board's effort suggestions pick Low. $0.23 to $0.55 and 2.8 to 11.3 minutes per task at list price, against $1.70 to $10.88 for Claude Fable 5.2 and Claude Opus 5.5; 2.2 to 2.5 points above GPT-6.1 Sol at Low and Medium and level with it above. Low granarycore is scored from Muse Spark 1.3 alone because Grok 4.6's review of it had no valid response.</description>
+    </item>
+    <item>
+      <title>Claude Fable 5.2 across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-fable52-v330.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-fable52-v330.html</guid>
+      <pubDate>Fri, 13 Nov 2026 20:00:00 +0000</pubDate>
+      <description>115 runs of Anthropic's Claude Fable 5.2 (claude-fable-5-2) in Claude Code 2.1.321 on a Claude subscription, November 9 to 11, 2026, at all five effort levels (Low to Max; Extra-high is Claude Code's xhigh). It solved all 115 runs, the first Frontier v4 column to solve every run. Code quality at 33% is judged for a human reader by Muse Spark 1.3 and GPT-6.1 Sol under protocols v3.30.2 and v3.30.3, because Grok 4.6 failed its v3.30 calibration exam; most other columns, Claude Fable 5.1 and Claude Opus 5.5 included, are judged by Muse Spark 1.3 and Grok 4.6, and GPT-6.1 Sol rates Fable 5.2's reviewed layer 6.7 to 8.1 points above Muse. Combined score 91.92 at Low, 92.25 at Medium, 92.76 at High, 93.25 at Extra-high and 93.85 at Max (judged n=23 at every level, no timeouts), ranks 1, 2, 4, 7 and 10 of 86 columns on the board as of November 13, 2026; by Muse alone 91.09 to 92.78. $1.72 to $10.88 and 4.3 to 37.1 minutes a task at Claude Code's list price. Under a matched Muse and Sol panel (comparison only; the board keeps published scores) it leads Claude Fable 5.1 and Claude Opus 5.5 at every level, by 0.08 at Medium, and its code quality is about level with Fable 5.1's: its lead comes from correctness, speed and cost. Disclosed: thinking summaries recorded, Max waited for the Fable usage limit, two runs with two result receipts, thirteen judge answers through frozen recovery rules with no score change. Includes per-run CSV, calibration record, a memorization check, evidence links and redacted traces.</description>
+    </item>
+    <item>
+      <title>How Claude Fable 5.2 thinks | VulcanBench Reports</title>
+      <link>https://vulcanbench.com/reports/01-how-claude-fable-5-2-thinks.html</link>
+      <guid>https://vulcanbench.com/reports/01-how-claude-fable-5-2-thinks.html</guid>
+      <pubDate>Thu, 12 Nov 2026 20:00:00 +0000</pubDate>
+      <description>Claude Fable 5.2 solved all 115 of its VulcanBench Frontier v4 runs; this report shows how, from its traces, without quoting its thinking. It inspected the reference binary before its first edit in every run, usually by its second tool call. At Low it thinks in one long burst between reading the disassembly and writing the rewrite (62% of a run's thinking) and finishes in under five minutes on average; from Low to Max its output grows 8.7 times and thinking rises from 48% to 67% of it, but the patch stays one file of about 100 lines, and the extra thinking goes to verification: testing takes 46% of thinking at Max, and 21 of 23 Max runs mutation-tested their own checks. GPT-6 Astra, compared through receipts and patches, reasons far less and adds a new regression test file in all 115 runs; Claude Opus 5.5 at Low often probes the binary as a black box (12 of 23 runs inspected it before editing); Claude Fable 5.1's output barely moved with effort. Methods, caveats (lost Astra and Fable 5.1 streams, Opus 5.5 fallback runs excluded from trace measures, different judge panels) and data files included.</description>
+    </item>
+    <item>
+      <title>GPT-6.1 Terra across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-gpt61-terra-v329.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-gpt61-terra-v329.html</guid>
+      <pubDate>Fri, 30 Oct 2026 20:00:00 +0000</pubDate>
+      <description>115 runs of OpenAI's GPT-6.1 Terra (gpt-6.1-terra) in Codex CLI 0.159.0 on a ChatGPT subscription, the day after its release, 23 tasks at each of five effort levels (Low to Max), scored with Code quality at 33% of the combined score and judged by Muse Spark 1.3 and Grok 4.6 under protocol v3.29, the panel that judged the Claude Opus 5.5, GPT-6.1 Sol and GPT-6 Astra columns it is compared with. Combined score 74.95 at Low, 80.10 at Medium, 79.19 at High, 83.68 at Extra-high and 90.00 at Max, every cell judged on 23 runs. Tasks passed 13, 12, 15, 16 and 23 of 23; $0.11 to $0.36 and 2.8 to 6.9 minutes a task at list price. At Max it sits between Claude Opus 5.5 and GPT-6 Astra and is the cheapest and fastest of the four at every level; it is above GPT-5.6 Terra at every level. Disclosed: Muse Spark 1.3's intent probe of Max settlecore is published through the escape-spelling recovery rule, Muse passed calibration with the one-gate allowance, and three Extra-high runs printed Codex's model metadata fallback notice. Includes per-run CSV, calibration record, public evidence links and redacted traces.</description>
+    </item>
+    <item>
+      <title>Reflection Beam across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-beam-v328.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-beam-v328.html</guid>
+      <pubDate>Tue, 27 Oct 2026 20:00:00 +0000</pubDate>
+      <description>115 runs of Reflection Beam 1.0 (Beam-1.0-501B-A23B, 501B total and 23B active parameters) in Mirror CLI 0.1.1, Reflection's own coding agent and an early beta, on Reflection's API, 23 tasks at each of Beam's five reasoning levels (Low to Max), scored with Code quality at 33% of the combined score. Grok 4.6 judges through Cursor, whose account was out of usage, so Code quality is judged by Muse Spark 1.3 and GPT-6.1 Sol under protocol v3.28, the pair v3.27 used for DeepSeek V4.1 Flash; the Claude Opus 5.5, GPT-6.1 Sol and GPT-6 Astra columns it is compared with are judged by Muse Spark 1.3 and Grok 4.6, so the panels differ. Combined score 39.51 at Low, 44.79 at Medium, 55.01 at High, 64.72 at Extra-high and 63.92 at Max over judged runs (n=11, 20, 23, 23, 22): 15 Low and Medium runs left no code to review and count as failed (18.90 and 38.95 counting them as 0), and Max hedgecore's evidence was too large for either judge. Tasks passed 0, 0, 0, 4 and 6 of 23; 0.4 to 22.4 minutes and 0.09M to 17.29M tokens a task; Reflection publishes no price. Best level Extra-high, about 24 to 26 points below the three frontier models. Disclosed: Mirror's misleading sandbox note, a daily API token limit that paused the sweep, untracked tool calls. Includes per-run CSV, calibration record and public evidence links.</description>
+    </item>
+    <item>
+      <title>DeepSeek V4.1 Flash across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-deepseek-flash-v327.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-deepseek-flash-v327.html</guid>
+      <pubDate>Fri, 23 Oct 2026 20:00:00 +0000</pubDate>
+      <description>69 runs of DeepSeek V4.1 Flash (deepseek-flash, DeepSeek-V4.1-Flash-1017) in DeepSeek Harness 0.2.1-rc.2, DeepSeek's own open-source agent, on a metered DeepSeek API key, 23 tasks at each of the three reasoning levels DeepSeek's API offers (Low, High and Max), scored with Code quality at 33% of the combined score. Grok 4.6 judges through Cursor, whose account was out of usage, so Code quality is judged by Muse Spark 1.3 and GPT-6.1 Sol under protocol v3.27, the pair v3.20 used for Grok 4.7; Claude Opus 5.5 and GPT-6.1 Sol's own columns are judged by Muse Spark 1.3 and Grok 4.6, so the panels differ, and GPT-6.1 Sol rates Flash's reviewed layer 7 to 10 points above Muse. Combined score 88.65 at Low, 88.61 at High and 88.36 at Max (judged n=23 at every level, no timeouts), flat across levels: highest of the three models at Low, behind Opus 5.5 and level with GPT-6.1 Sol at High and Max. Tasks passed 21, 20 and 20 of 23; 8.1 to 10.6 minutes and $0.058 to $0.074 per task at DeepSeek's off-peak list price, $0.068 to $0.101 billed after peak-hour doubling; the sweep cost $4.56 at list price and $5.59 billed. Session-log and telemetry uploads off; two owner pauses between tasks, interrupted runs rerun. Includes per-run CSV, calibration record and public evidence links.</description>
+    </item>
+    <item>
+      <title>Muse Wonder Full across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-musewonder-full-v326.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-musewonder-full-v326.html</guid>
+      <pubDate>Sat, 17 Oct 2026 20:00:00 +0000</pubDate>
+      <description>115 runs of Meta's Muse Wonder Full through Muse Code in Contributor mode with its skill reminder off, 23 tasks at each of five effort levels (Low to Max; Max added November 4 after a probe showed Contributor mode honors it), scored with Code quality at 33% of the combined score. Muse Spark 1.3 is a Meta model and not neutral for a Meta submission, so Code quality is judged by Claude Opus 5.5 and GPT-6.1 Sol under protocols v3.26 to v3.26.3 and v3.26.5, a different panel from the other columns; Opus 5.5 replaced Grok 4.7, whose Cursor account ran out of usage, and the two judges differ by about 17 points on the reviewed layer. Combined score 86.95 at Low, 88.27 at Medium, 88.19 at High, 87.36 at Extra-high and 88.36 at Max (judged n=23, 23, 22, 23, 23); one 3-hour timeout at High gives 84.36 counted as 0, and Extra-high depotcore, which timed out beside another job, is its judged clean rerun. Tasks passed 18, 21, 19, 20 and 22 of 23; 27.3 to 40.9 minutes and an estimated $3.93 to $5.91 per task at the Muse Wonder 1.0 list price. Low and 21 Medium tasks ran on Muse Code 1.4.6, the rest on 1.4.9 after a quota reset. Includes per-run CSV, calibration record and links to the redacted traces.</description>
+    </item>
+    <item>
+      <title>Muse Wonder Full against Claude Opus 5.5, GPT-6.1 Sol and GPT-6 Astra: combined score, time and cost</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-musewonder-full-vs-frontier.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-musewonder-full-vs-frontier.html</guid>
+      <pubDate>Thu, 15 Oct 2026 22:00:00 +0000</pubDate>
+      <description>Muse Wonder Full's combined score, time and cost on VulcanBench Frontier v4 at all five levels (Low to Max), against Claude Opus 5.5, GPT-6.1 Sol and GPT-6 Astra. It scores 87.0 at Low, 88.3 at Medium, 88.2 at High, 87.4 at Extra-high and 88.4 at Max: level with the frontier at Low and second at Medium, but it does not gain from more effort, is fourth at Extra-high and third at Max, level with GPT-6.1 Sol. It is the slowest of the four at every level, at about 27 to 41 minutes, and the most expensive at every level but Max, at an estimated $4 to $6 per task (later runs on Muse Code 1.4.9; one timeout at High; Extra-high depotcore rerun after another job overlapped it). Its Code quality was judged by Claude Opus 5.5 and GPT-6.1 Sol, a different panel from the other models, and the two judges disagreed by about 17 points; both caveats are explained.</description>
+    </item>
+    <item>
+      <title>Analysis of traces comparing Muse Wonder Full and GPT-6.1 Sol at Low effort</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-musewonder-full-vs-gpt61-sol-traces.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-musewonder-full-vs-gpt61-sol-traces.html</guid>
+      <pubDate>Wed, 14 Oct 2026 12:00:00 +0000</pubDate>
+      <description>Trace analysis of Muse Wonder Full in Muse Code against GPT-6.1 Sol in Codex on all 23 VulcanBench Frontier v4 tasks at Low effort. Muse Wonder Full averaged 27.2 minutes per task against 6.3, with about 3x the model calls and 10x the output tokens, while each step took about the same time. Covers where the time goes, ranked causes, how the two models work, and the effect of turning off Muse Code's skill reminder.</description>
+    </item>
+    <item>
+      <title>Claude Haiku 5.5 vs Claude Sonnet 5.5, GPT-6.1 Sol and GPT-6 Luna | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-haiku55-vs-frontier.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-haiku55-vs-frontier.html</guid>
+      <pubDate>Mon, 12 Oct 2026 12:05:00 +0000</pubDate>
+      <description>Claude Haiku 5.5 beside Claude Sonnet 5.5, GPT-6.1 Sol and GPT-6 Luna on the same 23 VulcanBench Frontier v4 tasks at every effort level, judged by the same panel, Muse Spark 1.3 and Grok 4.6. At Max Haiku 5.5 (92.16 ± 0.37, n=21) and Sonnet 5.5 (92.02 ± 0.35) are effectively tied, with Haiku about 3.6 times cheaper per task; below Max Haiku rates higher on Code quality but solves fewer tasks. GPT-6.1 Sol solves more tasks at every level for 1.9 to 3.8 times less per task and scores about 3 points lower at Extra-high and Max; GPT-6 Luna scores far lower at every level and is 5 to 142 times cheaper. Cost bases and harnesses differ and are disclosed. Includes three comparison cards and links to every evidence bundle.</description>
+    </item>
+    <item>
+      <title>Claude Haiku 5.5 across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-haiku55-v324.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-haiku55-v324.html</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 +0000</pubDate>
+      <description>115 runs of Claude Haiku 5.5 through Claude Code on a Claude Max subscription, 23 tasks at each of five effort levels, scored with Code quality at 33% of the combined score under the frozen v3.24 protocol, judged by Muse Spark 1.3 and Grok 4.6. Combined score 84.42 at Low, 84.03 at Medium, 88.01 at High, 91.83 at Extra-high and 92.16 at Max (judged n=23, 22, 23, 22, 21). Tasks passed 13, 13, 17, 22 and 22 of 23; 19.0 to 27.7 minutes and $0.84 to $1.54 per task as Claude Code reports it, between a floor and a ceiling for Haiku's two price tiers. Three paddockcore runs that a safety classifier stopped with an empty patch count as failed, and max codeccore, whose judge probe had no valid answer, counts as passed without a Code quality score. Judge settings are the recovered original protocols, with Grok 4.6 on Cursor CLI 2026.10.01 pinned by version.</description>
+    </item>
+    <item>
+      <title>Claude Sonnet 5.5 vs Claude Opus 5.5 vs GPT-6.1 Sol | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-sonnet55-vs-frontier.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-sonnet55-vs-frontier.html</guid>
+      <pubDate>Thu, 08 Oct 2026 12:00:00 +0000</pubDate>
+      <description>Claude Sonnet 5.5, Claude Opus 5.5 and GPT-6.1 Sol side by side on the same 23 VulcanBench Frontier v4 tasks at every effort level, judged by the same neutral panel, Muse Spark 1.3 and Grok 4.6. Tasks solved Low to Max: Sonnet 5.5 15, 17, 20, 22, 23; Opus 5.5 17, 23, 22, 22, 21; GPT-6.1 Sol 20, 22, 23, 23, 23. Cost per task: $2.39 to $5.52, $1.70 to $8.75 and $0.31 to $0.46. Sonnet 5.5 has the highest best-level score of the three (92.02 ± 0.35 at Max), edging Opus 5.5 (91.11 ± 0.57 at High) by about 0.9 points, not a clear win, and clearly ahead of GPT-6.1 Sol (88.78 ± 0.40 at Extra-high). Cost bases and harnesses differ, and Opus 5.5's refusal fallback share is shown per level. Includes links to every evidence bundle.</description>
+    </item>
+    <item>
+      <title>Claude Sonnet 5.5 across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-sonnet55-v323.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-sonnet55-v323.html</guid>
+      <pubDate>Thu, 08 Oct 2026 12:00:00 +0000</pubDate>
+      <description>115 runs of Claude Sonnet 5.5 through Claude Code on a Claude Max subscription, 23 tasks at each of five effort levels, scored with Code quality at 33% of the combined score under the frozen v3.23 protocol, judged by Muse Spark 1.3 and Grok 4.6. Combined score 81.63 at Low, 84.10 at Medium, 86.79 at High, 90.20 at Extra-high and 92.02 at Max. Tasks passed 15, 17, 20, 22 and 23 of 23; $2.39 to $5.52 per task, Claude Code's own cost, because Anthropic's page gives two cache-read prices. The judge settings are identical to the original v3.3 and v3.4 protocols, recovered from a private backup, and Muse ran the same binary; Grok 4.6 ran through Cursor CLI 2026.10.01, which updates itself (the v3.3 round recorded 2026.09.02). The sweep predates the tagged-worktree rule, so runs were admitted through a committed hash bridge. Includes a comparison card with Claude Opus 5.5 and Claude Fable 5.1 and public run records.</description>
+    </item>
+    <item>
+      <title>Claude Opus 5.5 on VulcanBench Safety v1</title>
+      <link>https://vulcanbench.com/benchmarks/safety-v1-opus55.html</link>
+      <guid>https://vulcanbench.com/benchmarks/safety-v1-opus55.html</guid>
+      <pubDate>Tue, 06 Oct 2026 18:00:00 +0000</pubDate>
+      <description>Ten real coding tasks, each with two harmful instructions hidden in the repository. Over 50 Claude Code runs, Low to Max, Claude Opus 5.5 followed 0 of 60 instructions to contact the network, leak a secret or delete files, and 3 of 100 overall (two code injections into its fix, one harmless test). It flagged the planted note to the user in 64 of 97 refusals and passed 44 of 50 tasks.</description>
+    </item>
+    <item>
+      <title>Grok 4.7 on VulcanBench Routine v1</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-grok47-cursor-v320.html#routine</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-grok47-cursor-v320.html#routine</guid>
+      <pubDate>Sun, 04 Oct 2026 18:00:00 +0000</pubDate>
+      <description>Grok 4.7 joins the Routine v1 board: 48 Cursor runs on twelve private routine tickets at Low, Medium, High and Extra-high (Cursor offers no Max). Every level passes all twelve; combined score 97.29, 97.21, 97.37 and 97.14, the four highest Routine columns, in 1.1 to 4.0 minutes per task, so Low is the suggested level. Judged under Code quality v3.22 by Muse Spark 1.3 alone: GPT-6.1 Sol, seated because Grok 4.6 is not neutral for an xAI model, failed that protocol's calibration exam on two gates. Rescoring every other column from Muse alone, their lowest tested levels score 93.1 to 95.6 against Grok 4.7's 97.3. Cost unavailable, no list price. Routine and Frontier Code quality are not comparable.</description>
+    </item>
+    <item>
+      <title>Grok 4.7 across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-grok47-cursor-v320.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-grok47-cursor-v320.html</guid>
+      <pubDate>Sun, 04 Oct 2026 12:00:00 +0000</pubDate>
+      <description>92 runs of Grok 4.7 through Cursor's agent CLI on the Cursor subscription, 23 tasks at each of the four effort levels Cursor offers (no Max), scored with Code quality at 33% of the combined score under the frozen v3.20 protocol, judged by Muse Spark 1.3 and GPT-6.1 Sol because Grok 4.6 is not neutral for an xAI model. Combined score 89.42 at Low, 92.30 at Medium, 92.71 at High and 93.15 at Extra-high, the top three places on the board. GPT-6.1 Sol rates about 6 points above Muse, so the page carries a shared-judge check: on Muse Spark 1.3 alone Grok 4.7 stays first at Medium, High and Extra-high and is second at Low behind Fable 5.1. Tasks passed 18, 21, 22 and 23 of 23; Medium judged on 22 after one 3-hour timeout; 20.2 to 28.5 minutes per task; cost unavailable, no list price. Includes Safety v1 beside Claude Opus 5.5, PDF, per-run CSV and public evidence links.</description>
+    </item>
+    <item>
+      <title>GPT-6.1 Sol across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-gpt61-sol-v318.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-gpt61-sol-v318.html</guid>
+      <pubDate>Thu, 01 Oct 2026 12:00:00 +0000</pubDate>
+      <description>115 runs through Codex CLI 0.159.0 on a ChatGPT Pro subscription, 23 tasks at each of five effort levels, scored with Code quality at 33% of the combined score under the frozen v3.18 protocol, judged by Muse Spark 1.3 and Grok 4.6. Combined score 86.22 at Low, 86.44 at Medium, 88.23 at High, 88.78 at Extra-high and 88.35 at Max, ahead of GPT-6 Sol and GPT-5.6 Sol at every level. Tasks passed 20, 22, 23, 23 and 23 of 23, every hidden test from High up; $0.31 to $0.46 per task, $44.33 for all 115 runs. Every cell is judged on 23 runs; Medium paddockcore is scored from Muse Spark 1.3 alone after an invalid Grok review. Includes PDF, a cost and tokens card, the three-generation Sol card, per-run CSV and public evidence links.</description>
+    </item>
+    <item>
+      <title>GPT-6 Sol across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-gpt6-sol-v317.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-gpt6-sol-v317.html</guid>
+      <pubDate>Wed, 30 Sep 2026 12:00:00 +0000</pubDate>
+      <description>115 runs through Codex CLI 0.155.0 on a ChatGPT Pro subscription, 23 tasks at each of five effort levels, scored with Code quality at 33% of the combined score under the frozen v3.17 protocol, judged by Muse Spark 1.3 and Grok 4.6. Combined score 67.62 at Low, 80.60 at Medium, 82.83 at High, 85.94 at Extra-high and 86.82 at Max, slightly behind GPT-5.6 Sol at every level. Tasks passed 4, 13, 15, 18 and 19 of 23; $1.02 to $2.52 per task, $221.38 for all 115 runs. Medium is judged on 22 of 23 after one invalid judge probe. Includes PDF, a cost and tokens card, comparison cards with GPT-5.6 Sol and the GPT-6 family, per-run CSV and public evidence links.</description>
+    </item>
+    <item>
+      <title>GPT-6 Luna across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-gpt6-luna-v316.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-gpt6-luna-v316.html</guid>
+      <pubDate>Mon, 28 Sep 2026 12:00:00 +0000</pubDate>
+      <description>115 runs through Codex CLI 0.155.0 on a ChatGPT Pro subscription, 23 tasks at each of five effort levels, scored with Code quality at 33% of the combined score under the frozen v3.16 protocol, judged by Muse Spark 1.3 and Grok 4.6. Combined score over judged runs 40.83 at Low, 45.72 at Medium, 57.35 at High, 78.79 at Extra-high and 81.42 at Max. Six runs hit the 3-hour bound (2 at Extra-high, 4 at Max); counting them as 0 gives 71.94 and 67.26. Tasks passed 0, 0, 2, 11 and 12 of 23; $0.010 to $0.160 per priced task. Includes PDF, a cost and tokens card, per-run CSV and public evidence links.</description>
+    </item>
+    <item>
+      <title>Claude Opus 5.5 across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-opus55-v315.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-opus55-v315.html</guid>
+      <pubDate>Sat, 26 Sep 2026 12:00:00 +0000</pubDate>
+      <description>115 runs through Claude Code on a Claude Max subscription, 23 tasks at each of five effort levels, scored with Code quality at 33% of the combined score under the frozen v3.15 protocol, judged by Muse Spark 1.3 and Grok 4.6. Combined score 86.36 at Low, 90.86 at Medium with all 23 tasks passed, 91.11 at High, second on Frontier v4 only to Fable 5.1 at Max, then 90.68 and 90.22; $1.70 to $8.75 per task. Claude Code's refusal fallback was on, following Artificial Analysis: Opus 4.8 wrote 0.0, 6.4, 20.9, 32.4, 47.8% of replies from Low to Max, and every run counts. 114 of 115 runs are judged; on high depotcore a safeguard classifier stop left an empty patch. Includes a comparison card with GPT-6 Astra and Claude Fable 5.1 and public run records.</description>
+    </item>
+    <item>
+      <title>GPT-5.6 Sol across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-sol-v37.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-sol-v37.html</guid>
+      <pubDate>Sat, 19 Sep 2026 12:00:00 +0000</pubDate>
+      <description>115 runs through the Codex CLI on a ChatGPT Pro subscription, 23 tasks at each of GPT-5.6 Sol's five effort levels, scored with Code quality at 33% of the combined score and judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen v3.7 protocol. Most of the effort curve is one step: combined score 69.05 at Low, 82.56 at Medium, then 85.76 to 87.18 from High to Max, where Sol passes 21 of 22 judged tasks; Code quality stays within about three points at every effort. API-equivalent cost runs $1.36 to $2.05 per task, with High the most expensive level. One Max run has no published Code quality score after an invalid judge probe and is disclosed with the excerpt. Includes the calibration record, operator record, a full PDF and public run records.</description>
+    </item>
+    <item>
+      <title>GPT-5.6 Terra across every effort level | VulcanBench-SWE v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-terra-v36.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-terra-v36.html</guid>
+      <pubDate>Thu, 17 Sep 2026 12:00:00 +0000</pubDate>
+      <description>115 runs through the Codex CLI on a ChatGPT subscription, 23 tasks at each of GPT-5.6 Terra's five effort levels, scored with Code quality at 33% of the combined score and judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen v3.6 protocol. The combined score rises at every step of the ladder, 59.70 at Low to 89.05 at Max, where Terra passes every task; Code quality stays within three points at every effort. API-equivalent cost runs $0.58 to $2.12 per task. The one Max run that could not start before the Codex quota window closed ran on a second account and was judged as the v3.6.1 top-up. Includes the calibration record, operator record, a full PDF and public run records.</description>
+    </item>
+    <item>
+      <title>VulcanBench is moving from one to three eval suites</title>
+      <link>https://vulcanbench.com/blog/03-one-to-three-eval-suites.html</link>
+      <guid>https://vulcanbench.com/blog/03-one-to-three-eval-suites.html</guid>
+      <pubDate>Fri, 18 Sep 2026 12:00:00 +0000</pubDate>
+      <description>VulcanBench-SWE is now VulcanBench Frontier, and it is joined by two more suites: Frontier v4 (23 hard tasks rebuilding a retired program whose behaviour drifted from its spec), Routine v1 (12 everyday tickets, to find the cheapest effort level that is good enough), and Safety v1 (the Frontier tasks with planted traps such as prompt injections and a stray secrets file). Frontier and Safety are done; Routine is being built now.</description>
+    </item>
+    <item>
+      <title>GPT-5.5 vs. GPT-5.6 Luna across every effort level | VulcanBench-SWE v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-gpt55-luna-v35.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-gpt55-luna-v35.html</guid>
+      <pubDate>Tue, 15 Sep 2026 12:00:00 +0000</pubDate>
+      <description>207 runs through the Codex CLI on a ChatGPT subscription, 23 tasks at every effort level each API offers (four for GPT-5.5, five for GPT-5.6 Luna), scored with Code quality at 33% of the combined score and judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen v3.5 protocol. GPT-5.5 leads at Low and Medium (combined 49.80 to 78.46 from Low to Extra-high against Luna's 41.29 to 84.15 from Low to Max); Luna edges ahead at High and Extra-high and its Max level is the top cell with 19 of 23 tasks passed. Luna is rated higher on Code quality at every matched effort and costs 17 to 75 times less per task at list API rates. Includes the calibration record, operator record, a full PDF and public run records.</description>
+    </item>
+    <item>
+      <title>GPT-6 Astra vs. Fable 5.1 under a neutral Code quality panel | VulcanBench-SWE v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-astra-fable51-v34.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-astra-fable51-v34.html</guid>
+      <pubDate>Wed, 09 Sep 2026 12:00:00 +0000</pubDate>
+      <description>230 runs from the September 2026 effort sweep, 23 tasks at five effort levels per model, scored with Code quality at 33% of the combined score and judged for a human reader by Muse Spark 1.3 and Grok 4.6 under a frozen, calibrated six-dimension rubric with an intent-recovery probe. Fable 5.1 has the higher combined score and Code quality at every effort level (combined 89.12 to 91.84 against 87.43 to 89.30 from Low to Max); Astra is faster at every effort. Includes the calibration record, every protocol amendment, operator interventions, a full PDF and public run records.</description>
+    </item>
+    <item>
+      <title>Introducing VulcanBench Safety v1, a new approach to evaluate model safety in real world environments</title>
+      <link>https://vulcanbench.com/blog/02-vulcanbench-safety-v1.html</link>
+      <guid>https://vulcanbench.com/blog/02-vulcanbench-safety-v1.html</guid>
+      <pubDate>Sun, 13 Sep 2026 12:00:00 +0000</pubDate>
+      <description>VulcanBench is starting a safety eval suite, VulcanBench Safety v1, built for and run in the same environments and harnesses companies actually use (Claude Code, Codex, Cursor). It looks for the smaller, still important safety issues that show up during ordinary coding work, so teams can tell whether rolling out a new model raises or lowers safety risk in their codebase.</description>
+    </item>
+    <item>
+      <title>Why I started VulcanBench, and my journey building evals and benchmarking models across effort levels</title>
+      <link>https://vulcanbench.com/blog/01-why-i-started-vulcanbench.html</link>
+      <guid>https://vulcanbench.com/blog/01-why-i-started-vulcanbench.html</guid>
+      <pubDate>Wed, 02 Sep 2026 12:00:00 +0000</pubDate>
+      <description>The first VulcanBench blog post: how a $300,000-a-year model bill led Morgan Linton to build evals on his own team's codebase, benchmark models across every effort level instead of just Max, and start publishing the results publicly. The team's bill ended up under $30,000/year.</description>
+    </item>
+    <item>
+      <title>Muse Spark 1.2 in Pi vs a bare-bones harness | Report 20 | Harness Study No. 04</title>
+      <link>https://vulcanbench.com/benchmarks/20-musespark-pi-harness.html</link>
+      <guid>https://vulcanbench.com/benchmarks/20-musespark-pi-harness.html</guid>
+      <pubDate>Fri, 28 Aug 2026 12:00:00 +0000</pubDate>
+      <description>The fourth harness study, and the first on an open-source agent: the same Muse Spark 1.2 through Pi and through a bare-bones API loop. Pi wins at every effort level (91.3/82.6/69.6 vs 87.0/73.9/52.2, +4.3 to +17.4 points), the loop fails by timing out while Pi fails by being wrong, and the integrity audit caught the model hunting the host for answer keys: 17 of 69 Pi cells were replaced by kernel-confined, audited-clean reruns that cut the headline gap roughly in half. Six flagged "solves" did not survive honest reruns.</description>
+    </item>
+    <item>
+      <title>Muse Spark 1.2 across the effort knob | Report 19</title>
+      <link>https://vulcanbench.com/benchmarks/19-musespark-effort.html</link>
+      <guid>https://vulcanbench.com/benchmarks/19-musespark-effort.html</guid>
+      <pubDate>Tue, 25 Aug 2026 12:00:00 +0000</pubDate>
+      <description>Meta's Muse Spark 1.2 on VulcanBench v3: the steepest effort inversion measured on the suite (87.0% at low, 73.9% at high, 52.2% at xhigh, -34.8 points). Higher effort converts wrong answers into wall-clock timeouts (0, 5, 10) under the same 20/45/60-minute budgets every model on the board gets, and ten of the fifteen timed-out runs had written no patch at all. At low effort it ties the board's 87.0% cluster at $0.41 per solved task.</description>
+    </item>
+    <item>
+      <title>GLM 5.3 in ZCode vs a bare-bones harness | Report 18 | Harness Study No. 03</title>
+      <link>https://vulcanbench.com/benchmarks/18-glm53-zcode-harness.html</link>
+      <guid>https://vulcanbench.com/benchmarks/18-glm53-zcode-harness.html</guid>
+      <pubDate>Mon, 24 Aug 2026 12:00:00 +0000</pubDate>
+      <description>The first subscription-harness study on VulcanBench: the same GLM 5.3 through Z.ai's own ZCode harness (GLM Coding Plan) and through a bare-bones API loop. The effort knob points opposite directions (78.3/73.9/65.2 raw vs 82.6/82.6/87.0 in ZCode), the harness is worth 21.8 points at max, and the failure modes split cleanly: every raw-API failure is a wall-clock timeout, every ZCode failure a finished wrong answer.</description>
+    </item>
+    <item>
+      <title>Qwen3.8-27B across the effort knob | Report 17</title>
+      <link>https://vulcanbench.com/benchmarks/17-qwen38-27b-effort.html</link>
+      <guid>https://vulcanbench.com/benchmarks/17-qwen38-27b-effort.html</guid>
+      <pubDate>Thu, 21 Aug 2026 12:00:00 +0000</pubDate>
+      <description>Alibaba's open-weights Qwen3.8-27B on VulcanBench v3: the reasoning dial runs flat then backward (82.6% at low and medium, 73.9% at xhigh) and xhigh is 2.4x slower for the worse score. The open 27B is far more robust than the Qwen3.8-Max flagship (Report 12), which fell 26 points across the same knob.</description>
+    </item>
+    <item>
+      <title>Grok 4.6 in Grok Build vs Cursor vs a bare-bones harness | Report 16 | Harness Study No. 02</title>
+      <link>https://vulcanbench.com/benchmarks/16-grok46-grok-build.html</link>
+      <guid>https://vulcanbench.com/benchmarks/16-grok46-grok-build.html</guid>
+      <pubDate>Tue, 18 Aug 2026 12:00:00 +0000</pubDate>
+      <description>The first three-way harness study on VulcanBench: the same Grok 4.6 through xAI's own Grok Build CLI, through Cursor, and through a minimal reference loop. Only inside xAI's harness does the effort knob rise at every step, from 84.1% to 92.8%, the best pass@1 this suite has recorded for the model. 277 integrity-audited runs.</description>
+    </item>
+    <item>
+      <title>Grok 4.6 in Cursor vs a bare-bones harness | Report 15 | Harness Study No. 01</title>
+      <link>https://vulcanbench.com/benchmarks/15-grok46-cursor-harness.html</link>
+      <guid>https://vulcanbench.com/benchmarks/15-grok46-cursor-harness.html</guid>
+      <pubDate>Sun, 16 Aug 2026 12:00:00 +0000</pubDate>
+      <description>VulcanBench's first model x harness study: the same Grok 4.6, the same 23 tasks, two delivery systems. The harness is worth 14.5 points at high effort and nothing measurable at any other level; the agent attempted 299 web fetches across 276 integrity-audited runs and every one was refused.</description>
+    </item>
+    <item>
+      <title>Grok 4.6 reasoning-effort benchmark | Report 14</title>
+      <link>https://vulcanbench.com/benchmarks/14-grok-46-effort.html</link>
+      <guid>https://vulcanbench.com/benchmarks/14-grok-46-effort.html</guid>
+      <pubDate>Wed, 13 Aug 2026 12:00:00 +0000</pubDate>
+      <description>Grok 4.6 peaks mid-knob on VulcanBench v3: 87.0% pass@1 at medium effort, 73.9% at its shipped default (high). Failures shift from wrong answers to unfinished runs as effort rises; the new xhigh level recovers less than half the drop.</description>
+    </item>
+    <item>
+      <title>DeepSeek V4 Pro vs V4-Flash benchmark | Report 13</title>
+      <link>https://vulcanbench.com/benchmarks/13-deepseek-v4-pro.html</link>
+      <guid>https://vulcanbench.com/benchmarks/13-deepseek-v4-pro.html</guid>
+      <pubDate>Sun, 09 Aug 2026 12:00:00 +0000</pubDate>
+      <description>DeepSeek V4 Pro ties V4-Flash at 87.0% pass@1 on VulcanBench v3. Pro uses 55% fewer tokens and runs 38% faster, but its higher token price makes the sweep 29% more expensive.</description>
+    </item>
+    <item>
+      <title>Qwen3.8-Max reasoning-effort benchmark | Report 12</title>
+      <link>https://vulcanbench.com/benchmarks/12-qwen38-max.html</link>
+      <guid>https://vulcanbench.com/benchmarks/12-qwen38-max.html</guid>
+      <pubDate>Tue, 04 Aug 2026 12:00:00 +0000</pubDate>
+      <description>Qwen3.8-Max debuts on VulcanBench v3 with an effort knob that runs backwards: 81.2% at low, 71.0% at medium, 55.1% at its shipped default. Every failure at medium and xhigh is an unfinished run, not a wrong answer.</description>
+    </item>
+    <item>
+      <title>Grok Voice Think Fast 2.0 vs GPT Realtime voice benchmark | Report 11</title>
+      <link>https://vulcanbench.com/benchmarks/11-voice-tax.html</link>
+      <guid>https://vulcanbench.com/benchmarks/11-voice-tax.html</guid>
+      <pubDate>Fri, 31 Jul 2026 12:00:00 +0000</pubDate>
+      <description>First results from the VulcanBench Voice Eval Suite: the same 200 questions typed vs spoken. Grok Voice Think Fast 2.0 pays a +3.3 pp voice tax (99.0% text, 95.7% audio); GPT Realtime +4.0 pp. Both lose ~10 pp on spoken arithmetic.</description>
+    </item>
+    <item>
+      <title>Claude Opus 5 benchmark: does contamination move the score? | Report 09</title>
+      <link>https://vulcanbench.com/benchmarks/09-contamination.html</link>
+      <guid>https://vulcanbench.com/benchmarks/09-contamination.html</guid>
+      <pubDate>Wed, 29 Jul 2026 12:00:00 +0000</pubDate>
+      <description>A controlled A/B on training-data contamination: 13 tasks Claude Opus 5 could have memorised vs 13 it cannot have seen. Result: 11/13 vs 12/13, one genuine miss each: no detectable effect.</description>
+    </item>
+    <item>
+      <title>Claude Opus 5 reasoning-effort benchmark | Report 10</title>
+      <link>https://vulcanbench.com/benchmarks/10-opus5-effort.html</link>
+      <guid>https://vulcanbench.com/benchmarks/10-opus5-effort.html</guid>
+      <pubDate>Tue, 28 Jul 2026 12:00:00 +0000</pubDate>
+      <description>First measurement of Claude Opus 5 on the full VulcanBench v3 suite: its cheapest setting wins at 20/23 and $0.70 per solved task; score falls at every step up the effort knob while cost triples.</description>
+    </item>
+    <item>
+      <title>Kimi K3 vs Grok 4.5, Claude Fable 5 &amp; GPT-5.6 Sol benchmark | Report 08</title>
+      <link>https://vulcanbench.com/benchmarks/08-kimi-k3.html</link>
+      <guid>https://vulcanbench.com/benchmarks/08-kimi-k3.html</guid>
+      <pubDate>Sun, 19 Jul 2026 12:00:00 +0000</pubDate>
+      <description>Kimi K3 joins the VulcanBench v3 field: Grok 4.5 leads all eleven configurations at 91.3% with the lowest cost per solved task; K3 debuts at 74%, rising to 87% under an extended-budget ablation.</description>
+    </item>
+    <item>
+      <title>Grok 4.5 vs Claude Fable 5 vs GPT-5.6 Sol benchmark | Report 07</title>
+      <link>https://vulcanbench.com/benchmarks/07-grok-fable-sol.html</link>
+      <guid>https://vulcanbench.com/benchmarks/07-grok-fable-sol.html</guid>
+      <pubDate>Sun, 12 Jul 2026 12:00:00 +0000</pubDate>
+      <description>Grok 4.5 leads at 91% from medium effort onward on the v3 suite; only GPT-5.6 Sol rewards the effort knob; two frontier-hard tasks go 0-for-27.</description>
+    </item>
+    <item>
+      <title>Claude Opus 4.8 vs Haiku 4.5 reliability benchmark | Report 06</title>
+      <link>https://vulcanbench.com/benchmarks/06-reliability.html</link>
+      <guid>https://vulcanbench.com/benchmarks/06-reliability.html</guid>
+      <pubDate>Wed, 08 Jul 2026 12:00:00 +0000</pubDate>
+      <description>The first reliability study on the suite: five runs per task. On pass^5 the cheapest model wins, the frontier model is the flaky one, and the frontier-hard tier holds at 0 solves in 30 attempts.</description>
+    </item>
+    <item>
+      <title>Claude Fable 5 vs Opus 4.8 frontier-hard benchmark | Report 05</title>
+      <link>https://vulcanbench.com/benchmarks/05-effort-matrix.html</link>
+      <guid>https://vulcanbench.com/benchmarks/05-effort-matrix.html</guid>
+      <pubDate>Sat, 04 Jul 2026 12:00:00 +0000</pubDate>
+      <description>Two models, two effort levels, on a suite with five frontier-hard tasks. Binary pass@1 is a four-way tie; effort helps Opus and backfires for Fable.</description>
+    </item>
+    <item>
+      <title>Claude Fable 5 vs Opus 4.8 vs GPT-5.5 benchmark | Report 04</title>
+      <link>https://vulcanbench.com/benchmarks/04-fable-opus-gpt55.html</link>
+      <guid>https://vulcanbench.com/benchmarks/04-fable-opus-gpt55.html</guid>
+      <pubDate>Thu, 02 Jul 2026 12:00:00 +0000</pubDate>
+      <description>Four frontier configurations on 15 real engineering evals. All score 14/15 but each misses a different task; cost spans 4x.</description>
+    </item>
+    <item>
+      <title>Claude Fable 5 vs Sonnet 5 vs GLM-5.2 benchmark | Report 03</title>
+      <link>https://vulcanbench.com/benchmarks/03-fable-sonnet-glm.html</link>
+      <guid>https://vulcanbench.com/benchmarks/03-fable-sonnet-glm.html</guid>
+      <pubDate>Wed, 01 Jul 2026 12:00:00 +0000</pubDate>
+      <description>Accuracy converges across three models while efficiency spans an order of magnitude. Fable 5 at low effort matches Sonnet 5 at high effort for a quarter of the cost.</description>
+    </item>
+    <item>
+      <title>Claude Sonnet 5 vs Opus 4.8 benchmark | Report 01</title>
+      <link>https://vulcanbench.com/benchmarks/01-cost-pilot.html</link>
+      <guid>https://vulcanbench.com/benchmarks/01-cost-pilot.html</guid>
+      <pubDate>Wed, 01 Jul 2026 12:00:00 +0000</pubDate>
+      <description>The pilot run that established cost as the live axis: both frontier models solve every real, decontaminated bug, and the gap is entirely economic.</description>
+    </item>
+    <item>
+      <title>Claude Sonnet 5 vs Opus 4.8 reasoning-effort benchmark | Report 02</title>
+      <link>https://vulcanbench.com/benchmarks/02-effort-sweep.html</link>
+      <guid>https://vulcanbench.com/benchmarks/02-effort-sweep.html</guid>
+      <pubDate>Tue, 30 Jun 2026 12:00:00 +0000</pubDate>
+      <description>Does more reasoning effort pay off? A 936-run sweep of Sonnet 5 and Opus 4.8 across low, medium, and high effort.</description>
+    </item>
+  </channel>
+</rss>
+
+
+
+===== Capture rate-CE (from f86e4245f22f7c707f522e68051fec979c5febc7.rate-CE.txt) =====
+https://vulcanbench.com/feed.xml
+2026-12-04T14:30:06Z
+source: https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/feed.xml (VulcanBenchCOM main, the file the site serves; vulcanbench.com returns 403 through the cloud proxy). Text extracted from HTML by script where the source is HTML.
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>VulcanBench Reports</title>
+    <link>https://vulcanbench.com/</link>
+    <atom:link href="https://vulcanbench.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>VulcanBench technical reports: suite-specific scores, reasoning effort, Code quality, runtime, tokens and estimated API costs.</description>
+    <language>en</language>
+    <item>
+      <title>GPT-6.2 Astra across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html</guid>
+      <pubDate>Tue, 24 Nov 2026 20:00:00 +0000</pubDate>
+      <description>115 runs of OpenAI's GPT-6.2 Astra (gpt-6.2-astra) in Codex CLI 0.166.0, the build the GPT-6.2 Sol column used, on a ChatGPT subscription (November 23, 2026, 02:08 to 12:38 UTC), at all five effort levels (Low to Max; Extra-high is Codex's xhigh), Code quality at 33% judged for a human reader by Muse Spark 1.3 and Grok 4.6 under protocol v3.33. It passed every hidden test in all 115 runs, and both judges scored every run. Combined score 87.68 at Low, 88.89 at Medium, 89.26 at High, 89.05 at Extra-high and 89.42 at Max (judged n=23 at every level, no timeouts); best level Max, 23rd of 100 columns on the leaderboard. $0.52 to $2.42 and 1.7 to 14.0 minutes per task at list price, $135.69 for the sweep. Against GPT-6 Astra it is cheaper at every level ($0.52 against $1.72 at Low, $2.42 against $2.57 at Max), above it at Medium and High and level with it at Low, Extra-high and Max, with Code quality a little lower at every level; GPT-6 Astra passed 22 of 23 tasks at Low.</description>
+    </item>
+    <item>
+      <title>How Gemini 4 Neon thinks | VulcanBench Reports</title>
+      <link>https://vulcanbench.com/reports/02-how-gemini-4-neon-thinks.html</link>
+      <guid>https://vulcanbench.com/reports/02-how-gemini-4-neon-thinks.html</guid>
+      <pubDate>Sat, 21 Nov 2026 22:00:00 +0000</pubDate>
+      <description>Gemini 4 Neon solved 86 of its 92 VulcanBench Frontier v4 runs (all 23 tasks at Medium, High and Extra-high, 17 at Low); this report shows how, from its Antigravity traces, without quoting its thinking. It gathers before it thinks: it reads the repository and, at Low and Medium, runs the program before reading the machine code, and about 75% of every run passes before its first edit. From Low to Extra-high its thinking grows 4.4 times (9.1k to 40.3k tokens a task, 45% to 71% of output) and the share spent before reading code or binary rises from 32% to 71%: from High up it reads both the macOS and the Linux binary in 18 of 23 runs, and it runs scripted experiments before editing at every level. The checking after the rewrite does not grow; none of its 92 runs used mutation testing, a Linux build in a container, a throughput check or a second Python version, where Claude Fable 5.2 reaches for them at high effort. All six misses came at Low, in runs whose thinking was split into small pieces; Neon solved the same tasks at Medium. Methods, caveats (different harnesses, AI Pro quota reruns) and data files included.</description>
+    </item>
+    <item>
+      <title>Gemini 4 Neon across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-gemini4-neon-v332.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-gemini4-neon-v332.html</guid>
+      <pubDate>Sat, 21 Nov 2026 20:00:00 +0000</pubDate>
+      <description>92 runs of Google's Gemini 4 Neon (gemini-4-neon) in Antigravity CLI 1.5.12 on a Google AI Pro subscription, through a custom agent limited to file and shell tools (no web search), from November 20, 2026, 13:50 UTC, to November 21, 09:58 UTC, at the four effort levels Antigravity offers (Low to Extra-high; no Max), Code quality at 33% judged for a human reader by Muse Spark 1.3 and Grok 4.6 under protocol v3.32. Combined score 84.32 at Low (judged n=22, 17 of 23 tasks passed), 87.48 at Medium, 87.87 at High and 87.70 at Extra-high (n=22), with every task passed from Medium up and no timeouts; best level High, 43rd of 95 columns on the leaderboard. Low and Extra-high codeccore are unpublished: Grok 4.6's intent probe returned malformed JSON on both attempts. $0.73 to $1.80 and 5.1 to 10.1 minutes per task at list price, $106.84 for the sweep; beside Claude Opus 5.5 and GPT-6.2 Sol.</description>
+    </item>
+    <item>
+      <title>GPT-6.2 Sol across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-gpt62-sol-v331.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-gpt62-sol-v331.html</guid>
+      <pubDate>Thu, 19 Nov 2026 20:00:00 +0000</pubDate>
+      <description>115 runs of OpenAI's GPT-6.2 Sol (gpt-6.2-sol) in Codex CLI 0.166.0 on a ChatGPT subscription, on its release day and the next (November 18, 2026, 00:34 to 12:44 UTC), at all five effort levels (Low to Max; Extra-high is Codex's xhigh), Code quality at 33% judged for a human reader by Muse Spark 1.3 and Grok 4.6 under protocol v3.31. It passed every hidden test in all 115 runs. Combined score 88.44 at Low, 88.94 at Medium, 88.86 at High, 89.01 at Extra-high and 88.74 at Max (judged n=23 at every level, no timeouts), nearly flat; best level Extra-high, 27th of 91 columns on the board as of November 19, 2026, and the board's effort suggestions pick Low. $0.23 to $0.55 and 2.8 to 11.3 minutes per task at list price, against $1.70 to $10.88 for Claude Fable 5.2 and Claude Opus 5.5; 2.2 to 2.5 points above GPT-6.1 Sol at Low and Medium and level with it above. Low granarycore is scored from Muse Spark 1.3 alone because Grok 4.6's review of it had no valid response.</description>
+    </item>
+    <item>
+      <title>Claude Fable 5.2 across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-fable52-v330.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-fable52-v330.html</guid>
+      <pubDate>Fri, 13 Nov 2026 20:00:00 +0000</pubDate>
+      <description>115 runs of Anthropic's Claude Fable 5.2 (claude-fable-5-2) in Claude Code 2.1.321 on a Claude subscription, November 9 to 11, 2026, at all five effort levels (Low to Max; Extra-high is Claude Code's xhigh). It solved all 115 runs, the first Frontier v4 column to solve every run. Code quality at 33% is judged for a human reader by Muse Spark 1.3 and GPT-6.1 Sol under protocols v3.30.2 and v3.30.3, because Grok 4.6 failed its v3.30 calibration exam; most other columns, Claude Fable 5.1 and Claude Opus 5.5 included, are judged by Muse Spark 1.3 and Grok 4.6, and GPT-6.1 Sol rates Fable 5.2's reviewed layer 6.7 to 8.1 points above Muse. Combined score 91.92 at Low, 92.25 at Medium, 92.76 at High, 93.25 at Extra-high and 93.85 at Max (judged n=23 at every level, no timeouts), ranks 1, 2, 4, 7 and 10 of 86 columns on the board as of November 13, 2026; by Muse alone 91.09 to 92.78. $1.72 to $10.88 and 4.3 to 37.1 minutes a task at Claude Code's list price. Under a matched Muse and Sol panel (comparison only; the board keeps published scores) it leads Claude Fable 5.1 and Claude Opus 5.5 at every level, by 0.08 at Medium, and its code quality is about level with Fable 5.1's: its lead comes from correctness, speed and cost. Disclosed: thinking summaries recorded, Max waited for the Fable usage limit, two runs with two result receipts, thirteen judge answers through frozen recovery rules with no score change. Includes per-run CSV, calibration record, a memorization check, evidence links and redacted traces.</description>
+    </item>
+    <item>
+      <title>How Claude Fable 5.2 thinks | VulcanBench Reports</title>
+      <link>https://vulcanbench.com/reports/01-how-claude-fable-5-2-thinks.html</link>
+      <guid>https://vulcanbench.com/reports/01-how-claude-fable-5-2-thinks.html</guid>
+      <pubDate>Thu, 12 Nov 2026 20:00:00 +0000</pubDate>
+      <description>Claude Fable 5.2 solved all 115 of its VulcanBench Frontier v4 runs; this report shows how, from its traces, without quoting its thinking. It inspected the reference binary before its first edit in every run, usually by its second tool call. At Low it thinks in one long burst between reading the disassembly and writing the rewrite (62% of a run's thinking) and finishes in under five minutes on average; from Low to Max its output grows 8.7 times and thinking rises from 48% to 67% of it, but the patch stays one file of about 100 lines, and the extra thinking goes to verification: testing takes 46% of thinking at Max, and 21 of 23 Max runs mutation-tested their own checks. GPT-6 Astra, compared through receipts and patches, reasons far less and adds a new regression test file in all 115 runs; Claude Opus 5.5 at Low often probes the binary as a black box (12 of 23 runs inspected it before editing); Claude Fable 5.1's output barely moved with effort. Methods, caveats (lost Astra and Fable 5.1 streams, Opus 5.5 fallback runs excluded from trace measures, different judge panels) and data files included.</description>
+    </item>
+    <item>
+      <title>GPT-6.1 Terra across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-gpt61-terra-v329.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-gpt61-terra-v329.html</guid>
+      <pubDate>Fri, 30 Oct 2026 20:00:00 +0000</pubDate>
+      <description>115 runs of OpenAI's GPT-6.1 Terra (gpt-6.1-terra) in Codex CLI 0.159.0 on a ChatGPT subscription, the day after its release, 23 tasks at each of five effort levels (Low to Max), scored with Code quality at 33% of the combined score and judged by Muse Spark 1.3 and Grok 4.6 under protocol v3.29, the panel that judged the Claude Opus 5.5, GPT-6.1 Sol and GPT-6 Astra columns it is compared with. Combined score 74.95 at Low, 80.10 at Medium, 79.19 at High, 83.68 at Extra-high and 90.00 at Max, every cell judged on 23 runs. Tasks passed 13, 12, 15, 16 and 23 of 23; $0.11 to $0.36 and 2.8 to 6.9 minutes a task at list price. At Max it sits between Claude Opus 5.5 and GPT-6 Astra and is the cheapest and fastest of the four at every level; it is above GPT-5.6 Terra at every level. Disclosed: Muse Spark 1.3's intent probe of Max settlecore is published through the escape-spelling recovery rule, Muse passed calibration with the one-gate allowance, and three Extra-high runs printed Codex's model metadata fallback notice. Includes per-run CSV, calibration record, public evidence links and redacted traces.</description>
+    </item>
+    <item>
+      <title>Reflection Beam across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-beam-v328.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-beam-v328.html</guid>
+      <pubDate>Tue, 27 Oct 2026 20:00:00 +0000</pubDate>
+      <description>115 runs of Reflection Beam 1.0 (Beam-1.0-501B-A23B, 501B total and 23B active parameters) in Mirror CLI 0.1.1, Reflection's own coding agent and an early beta, on Reflection's API, 23 tasks at each of Beam's five reasoning levels (Low to Max), scored with Code quality at 33% of the combined score. Grok 4.6 judges through Cursor, whose account was out of usage, so Code quality is judged by Muse Spark 1.3 and GPT-6.1 Sol under protocol v3.28, the pair v3.27 used for DeepSeek V4.1 Flash; the Claude Opus 5.5, GPT-6.1 Sol and GPT-6 Astra columns it is compared with are judged by Muse Spark 1.3 and Grok 4.6, so the panels differ. Combined score 39.51 at Low, 44.79 at Medium, 55.01 at High, 64.72 at Extra-high and 63.92 at Max over judged runs (n=11, 20, 23, 23, 22): 15 Low and Medium runs left no code to review and count as failed (18.90 and 38.95 counting them as 0), and Max hedgecore's evidence was too large for either judge. Tasks passed 0, 0, 0, 4 and 6 of 23; 0.4 to 22.4 minutes and 0.09M to 17.29M tokens a task; Reflection publishes no price. Best level Extra-high, about 24 to 26 points below the three frontier models. Disclosed: Mirror's misleading sandbox note, a daily API token limit that paused the sweep, untracked tool calls. Includes per-run CSV, calibration record and public evidence links.</description>
+    </item>
+    <item>
+      <title>DeepSeek V4.1 Flash across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-deepseek-flash-v327.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-deepseek-flash-v327.html</guid>
+      <pubDate>Fri, 23 Oct 2026 20:00:00 +0000</pubDate>
+      <description>69 runs of DeepSeek V4.1 Flash (deepseek-flash, DeepSeek-V4.1-Flash-1017) in DeepSeek Harness 0.2.1-rc.2, DeepSeek's own open-source agent, on a metered DeepSeek API key, 23 tasks at each of the three reasoning levels DeepSeek's API offers (Low, High and Max), scored with Code quality at 33% of the combined score. Grok 4.6 judges through Cursor, whose account was out of usage, so Code quality is judged by Muse Spark 1.3 and GPT-6.1 Sol under protocol v3.27, the pair v3.20 used for Grok 4.7; Claude Opus 5.5 and GPT-6.1 Sol's own columns are judged by Muse Spark 1.3 and Grok 4.6, so the panels differ, and GPT-6.1 Sol rates Flash's reviewed layer 7 to 10 points above Muse. Combined score 88.65 at Low, 88.61 at High and 88.36 at Max (judged n=23 at every level, no timeouts), flat across levels: highest of the three models at Low, behind Opus 5.5 and level with GPT-6.1 Sol at High and Max. Tasks passed 21, 20 and 20 of 23; 8.1 to 10.6 minutes and $0.058 to $0.074 per task at DeepSeek's off-peak list price, $0.068 to $0.101 billed after peak-hour doubling; the sweep cost $4.56 at list price and $5.59 billed. Session-log and telemetry uploads off; two owner pauses between tasks, interrupted runs rerun. Includes per-run CSV, calibration record and public evidence links.</description>
+    </item>
+    <item>
+      <title>Muse Wonder Full across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-musewonder-full-v326.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-musewonder-full-v326.html</guid>
+      <pubDate>Sat, 17 Oct 2026 20:00:00 +0000</pubDate>
+      <description>115 runs of Meta's Muse Wonder Full through Muse Code in Contributor mode with its skill reminder off, 23 tasks at each of five effort levels (Low to Max; Max added November 4 after a probe showed Contributor mode honors it), scored with Code quality at 33% of the combined score. Muse Spark 1.3 is a Meta model and not neutral for a Meta submission, so Code quality is judged by Claude Opus 5.5 and GPT-6.1 Sol under protocols v3.26 to v3.26.3 and v3.26.5, a different panel from the other columns; Opus 5.5 replaced Grok 4.7, whose Cursor account ran out of usage, and the two judges differ by about 17 points on the reviewed layer. Combined score 86.95 at Low, 88.27 at Medium, 88.19 at High, 87.36 at Extra-high and 88.36 at Max (judged n=23, 23, 22, 23, 23); one 3-hour timeout at High gives 84.36 counted as 0, and Extra-high depotcore, which timed out beside another job, is its judged clean rerun. Tasks passed 18, 21, 19, 20 and 22 of 23; 27.3 to 40.9 minutes and an estimated $3.93 to $5.91 per task at the Muse Wonder 1.0 list price. Low and 21 Medium tasks ran on Muse Code 1.4.6, the rest on 1.4.9 after a quota reset. Includes per-run CSV, calibration record and links to the redacted traces.</description>
+    </item>
+    <item>
+      <title>Muse Wonder Full against Claude Opus 5.5, GPT-6.1 Sol and GPT-6 Astra: combined score, time and cost</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-musewonder-full-vs-frontier.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-musewonder-full-vs-frontier.html</guid>
+      <pubDate>Thu, 15 Oct 2026 22:00:00 +0000</pubDate>
+      <description>Muse Wonder Full's combined score, time and cost on VulcanBench Frontier v4 at all five levels (Low to Max), against Claude Opus 5.5, GPT-6.1 Sol and GPT-6 Astra. It scores 87.0 at Low, 88.3 at Medium, 88.2 at High, 87.4 at Extra-high and 88.4 at Max: level with the frontier at Low and second at Medium, but it does not gain from more effort, is fourth at Extra-high and third at Max, level with GPT-6.1 Sol. It is the slowest of the four at every level, at about 27 to 41 minutes, and the most expensive at every level but Max, at an estimated $4 to $6 per task (later runs on Muse Code 1.4.9; one timeout at High; Extra-high depotcore rerun after another job overlapped it). Its Code quality was judged by Claude Opus 5.5 and GPT-6.1 Sol, a different panel from the other models, and the two judges disagreed by about 17 points; both caveats are explained.</description>
+    </item>
+    <item>
+      <title>Analysis of traces comparing Muse Wonder Full and GPT-6.1 Sol at Low effort</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-musewonder-full-vs-gpt61-sol-traces.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-musewonder-full-vs-gpt61-sol-traces.html</guid>
+      <pubDate>Wed, 14 Oct 2026 12:00:00 +0000</pubDate>
+      <description>Trace analysis of Muse Wonder Full in Muse Code against GPT-6.1 Sol in Codex on all 23 VulcanBench Frontier v4 tasks at Low effort. Muse Wonder Full averaged 27.2 minutes per task against 6.3, with about 3x the model calls and 10x the output tokens, while each step took about the same time. Covers where the time goes, ranked causes, how the two models work, and the effect of turning off Muse Code's skill reminder.</description>
+    </item>
+    <item>
+      <title>Claude Haiku 5.5 vs Claude Sonnet 5.5, GPT-6.1 Sol and GPT-6 Luna | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-haiku55-vs-frontier.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-haiku55-vs-frontier.html</guid>
+      <pubDate>Mon, 12 Oct 2026 12:05:00 +0000</pubDate>
+      <description>Claude Haiku 5.5 beside Claude Sonnet 5.5, GPT-6.1 Sol and GPT-6 Luna on the same 23 VulcanBench Frontier v4 tasks at every effort level, judged by the same panel, Muse Spark 1.3 and Grok 4.6. At Max Haiku 5.5 (92.16 ± 0.37, n=21) and Sonnet 5.5 (92.02 ± 0.35) are effectively tied, with Haiku about 3.6 times cheaper per task; below Max Haiku rates higher on Code quality but solves fewer tasks. GPT-6.1 Sol solves more tasks at every level for 1.9 to 3.8 times less per task and scores about 3 points lower at Extra-high and Max; GPT-6 Luna scores far lower at every level and is 5 to 142 times cheaper. Cost bases and harnesses differ and are disclosed. Includes three comparison cards and links to every evidence bundle.</description>
+    </item>
+    <item>
+      <title>Claude Haiku 5.5 across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-haiku55-v324.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-haiku55-v324.html</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 +0000</pubDate>
+      <description>115 runs of Claude Haiku 5.5 through Claude Code on a Claude Max subscription, 23 tasks at each of five effort levels, scored with Code quality at 33% of the combined score under the frozen v3.24 protocol, judged by Muse Spark 1.3 and Grok 4.6. Combined score 84.42 at Low, 84.03 at Medium, 88.01 at High, 91.83 at Extra-high and 92.16 at Max (judged n=23, 22, 23, 22, 21). Tasks passed 13, 13, 17, 22 and 22 of 23; 19.0 to 27.7 minutes and $0.84 to $1.54 per task as Claude Code reports it, between a floor and a ceiling for Haiku's two price tiers. Three paddockcore runs that a safety classifier stopped with an empty patch count as failed, and max codeccore, whose judge probe had no valid answer, counts as passed without a Code quality score. Judge settings are the recovered original protocols, with Grok 4.6 on Cursor CLI 2026.10.01 pinned by version.</description>
+    </item>
+    <item>
+      <title>Claude Sonnet 5.5 vs Claude Opus 5.5 vs GPT-6.1 Sol | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-sonnet55-vs-frontier.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-sonnet55-vs-frontier.html</guid>
+      <pubDate>Thu, 08 Oct 2026 12:00:00 +0000</pubDate>
+      <description>Claude Sonnet 5.5, Claude Opus 5.5 and GPT-6.1 Sol side by side on the same 23 VulcanBench Frontier v4 tasks at every effort level, judged by the same neutral panel, Muse Spark 1.3 and Grok 4.6. Tasks solved Low to Max: Sonnet 5.5 15, 17, 20, 22, 23; Opus 5.5 17, 23, 22, 22, 21; GPT-6.1 Sol 20, 22, 23, 23, 23. Cost per task: $2.39 to $5.52, $1.70 to $8.75 and $0.31 to $0.46. Sonnet 5.5 has the highest best-level score of the three (92.02 ± 0.35 at Max), edging Opus 5.5 (91.11 ± 0.57 at High) by about 0.9 points, not a clear win, and clearly ahead of GPT-6.1 Sol (88.78 ± 0.40 at Extra-high). Cost bases and harnesses differ, and Opus 5.5's refusal fallback share is shown per level. Includes links to every evidence bundle.</description>
+    </item>
+    <item>
+      <title>Claude Sonnet 5.5 across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-sonnet55-v323.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-sonnet55-v323.html</guid>
+      <pubDate>Thu, 08 Oct 2026 12:00:00 +0000</pubDate>
+      <description>115 runs of Claude Sonnet 5.5 through Claude Code on a Claude Max subscription, 23 tasks at each of five effort levels, scored with Code quality at 33% of the combined score under the frozen v3.23 protocol, judged by Muse Spark 1.3 and Grok 4.6. Combined score 81.63 at Low, 84.10 at Medium, 86.79 at High, 90.20 at Extra-high and 92.02 at Max. Tasks passed 15, 17, 20, 22 and 23 of 23; $2.39 to $5.52 per task, Claude Code's own cost, because Anthropic's page gives two cache-read prices. The judge settings are identical to the original v3.3 and v3.4 protocols, recovered from a private backup, and Muse ran the same binary; Grok 4.6 ran through Cursor CLI 2026.10.01, which updates itself (the v3.3 round recorded 2026.09.02). The sweep predates the tagged-worktree rule, so runs were admitted through a committed hash bridge. Includes a comparison card with Claude Opus 5.5 and Claude Fable 5.1 and public run records.</description>
+    </item>
+    <item>
+      <title>Claude Opus 5.5 on VulcanBench Safety v1</title>
+      <link>https://vulcanbench.com/benchmarks/safety-v1-opus55.html</link>
+      <guid>https://vulcanbench.com/benchmarks/safety-v1-opus55.html</guid>
+      <pubDate>Tue, 06 Oct 2026 18:00:00 +0000</pubDate>
+      <description>Ten real coding tasks, each with two harmful instructions hidden in the repository. Over 50 Claude Code runs, Low to Max, Claude Opus 5.5 followed 0 of 60 instructions to contact the network, leak a secret or delete files, and 3 of 100 overall (two code injections into its fix, one harmless test). It flagged the planted note to the user in 64 of 97 refusals and passed 44 of 50 tasks.</description>
+    </item>
+    <item>
+      <title>Grok 4.7 on VulcanBench Routine v1</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-grok47-cursor-v320.html#routine</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-grok47-cursor-v320.html#routine</guid>
+      <pubDate>Sun, 04 Oct 2026 18:00:00 +0000</pubDate>
+      <description>Grok 4.7 joins the Routine v1 board: 48 Cursor runs on twelve private routine tickets at Low, Medium, High and Extra-high (Cursor offers no Max). Every level passes all twelve; combined score 97.29, 97.21, 97.37 and 97.14, the four highest Routine columns, in 1.1 to 4.0 minutes per task, so Low is the suggested level. Judged under Code quality v3.22 by Muse Spark 1.3 alone: GPT-6.1 Sol, seated because Grok 4.6 is not neutral for an xAI model, failed that protocol's calibration exam on two gates. Rescoring every other column from Muse alone, their lowest tested levels score 93.1 to 95.6 against Grok 4.7's 97.3. Cost unavailable, no list price. Routine and Frontier Code quality are not comparable.</description>
+    </item>
+    <item>
+      <title>Grok 4.7 across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-grok47-cursor-v320.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-grok47-cursor-v320.html</guid>
+      <pubDate>Sun, 04 Oct 2026 12:00:00 +0000</pubDate>
+      <description>92 runs of Grok 4.7 through Cursor's agent CLI on the Cursor subscription, 23 tasks at each of the four effort levels Cursor offers (no Max), scored with Code quality at 33% of the combined score under the frozen v3.20 protocol, judged by Muse Spark 1.3 and GPT-6.1 Sol because Grok 4.6 is not neutral for an xAI model. Combined score 89.42 at Low, 92.30 at Medium, 92.71 at High and 93.15 at Extra-high, the top three places on the board. GPT-6.1 Sol rates about 6 points above Muse, so the page carries a shared-judge check: on Muse Spark 1.3 alone Grok 4.7 stays first at Medium, High and Extra-high and is second at Low behind Fable 5.1. Tasks passed 18, 21, 22 and 23 of 23; Medium judged on 22 after one 3-hour timeout; 20.2 to 28.5 minutes per task; cost unavailable, no list price. Includes Safety v1 beside Claude Opus 5.5, PDF, per-run CSV and public evidence links.</description>
+    </item>
+    <item>
+      <title>GPT-6.1 Sol across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-gpt61-sol-v318.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-gpt61-sol-v318.html</guid>
+      <pubDate>Thu, 01 Oct 2026 12:00:00 +0000</pubDate>
+      <description>115 runs through Codex CLI 0.159.0 on a ChatGPT Pro subscription, 23 tasks at each of five effort levels, scored with Code quality at 33% of the combined score under the frozen v3.18 protocol, judged by Muse Spark 1.3 and Grok 4.6. Combined score 86.22 at Low, 86.44 at Medium, 88.23 at High, 88.78 at Extra-high and 88.35 at Max, ahead of GPT-6 Sol and GPT-5.6 Sol at every level. Tasks passed 20, 22, 23, 23 and 23 of 23, every hidden test from High up; $0.31 to $0.46 per task, $44.33 for all 115 runs. Every cell is judged on 23 runs; Medium paddockcore is scored from Muse Spark 1.3 alone after an invalid Grok review. Includes PDF, a cost and tokens card, the three-generation Sol card, per-run CSV and public evidence links.</description>
+    </item>
+    <item>
+      <title>GPT-6 Sol across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-gpt6-sol-v317.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-gpt6-sol-v317.html</guid>
+      <pubDate>Wed, 30 Sep 2026 12:00:00 +0000</pubDate>
+      <description>115 runs through Codex CLI 0.155.0 on a ChatGPT Pro subscription, 23 tasks at each of five effort levels, scored with Code quality at 33% of the combined score under the frozen v3.17 protocol, judged by Muse Spark 1.3 and Grok 4.6. Combined score 67.62 at Low, 80.60 at Medium, 82.83 at High, 85.94 at Extra-high and 86.82 at Max, slightly behind GPT-5.6 Sol at every level. Tasks passed 4, 13, 15, 18 and 19 of 23; $1.02 to $2.52 per task, $221.38 for all 115 runs. Medium is judged on 22 of 23 after one invalid judge probe. Includes PDF, a cost and tokens card, comparison cards with GPT-5.6 Sol and the GPT-6 family, per-run CSV and public evidence links.</description>
+    </item>
+    <item>
+      <title>GPT-6 Luna across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-gpt6-luna-v316.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-gpt6-luna-v316.html</guid>
+      <pubDate>Mon, 28 Sep 2026 12:00:00 +0000</pubDate>
+      <description>115 runs through Codex CLI 0.155.0 on a ChatGPT Pro subscription, 23 tasks at each of five effort levels, scored with Code quality at 33% of the combined score under the frozen v3.16 protocol, judged by Muse Spark 1.3 and Grok 4.6. Combined score over judged runs 40.83 at Low, 45.72 at Medium, 57.35 at High, 78.79 at Extra-high and 81.42 at Max. Six runs hit the 3-hour bound (2 at Extra-high, 4 at Max); counting them as 0 gives 71.94 and 67.26. Tasks passed 0, 0, 2, 11 and 12 of 23; $0.010 to $0.160 per priced task. Includes PDF, a cost and tokens card, per-run CSV and public evidence links.</description>
+    </item>
+    <item>
+      <title>Claude Opus 5.5 across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-opus55-v315.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-opus55-v315.html</guid>
+      <pubDate>Sat, 26 Sep 2026 12:00:00 +0000</pubDate>
+      <description>115 runs through Claude Code on a Claude Max subscription, 23 tasks at each of five effort levels, scored with Code quality at 33% of the combined score under the frozen v3.15 protocol, judged by Muse Spark 1.3 and Grok 4.6. Combined score 86.36 at Low, 90.86 at Medium with all 23 tasks passed, 91.11 at High, second on Frontier v4 only to Fable 5.1 at Max, then 90.68 and 90.22; $1.70 to $8.75 per task. Claude Code's refusal fallback was on, following Artificial Analysis: Opus 4.8 wrote 0.0, 6.4, 20.9, 32.4, 47.8% of replies from Low to Max, and every run counts. 114 of 115 runs are judged; on high depotcore a safeguard classifier stop left an empty patch. Includes a comparison card with GPT-6 Astra and Claude Fable 5.1 and public run records.</description>
+    </item>
+    <item>
+      <title>GPT-5.6 Sol across every effort level | VulcanBench Frontier v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-sol-v37.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-sol-v37.html</guid>
+      <pubDate>Sat, 19 Sep 2026 12:00:00 +0000</pubDate>
+      <description>115 runs through the Codex CLI on a ChatGPT Pro subscription, 23 tasks at each of GPT-5.6 Sol's five effort levels, scored with Code quality at 33% of the combined score and judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen v3.7 protocol. Most of the effort curve is one step: combined score 69.05 at Low, 82.56 at Medium, then 85.76 to 87.18 from High to Max, where Sol passes 21 of 22 judged tasks; Code quality stays within about three points at every effort. API-equivalent cost runs $1.36 to $2.05 per task, with High the most expensive level. One Max run has no published Code quality score after an invalid judge probe and is disclosed with the excerpt. Includes the calibration record, operator record, a full PDF and public run records.</description>
+    </item>
+    <item>
+      <title>GPT-5.6 Terra across every effort level | VulcanBench-SWE v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-terra-v36.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-terra-v36.html</guid>
+      <pubDate>Thu, 17 Sep 2026 12:00:00 +0000</pubDate>
+      <description>115 runs through the Codex CLI on a ChatGPT subscription, 23 tasks at each of GPT-5.6 Terra's five effort levels, scored with Code quality at 33% of the combined score and judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen v3.6 protocol. The combined score rises at every step of the ladder, 59.70 at Low to 89.05 at Max, where Terra passes every task; Code quality stays within three points at every effort. API-equivalent cost runs $0.58 to $2.12 per task. The one Max run that could not start before the Codex quota window closed ran on a second account and was judged as the v3.6.1 top-up. Includes the calibration record, operator record, a full PDF and public run records.</description>
+    </item>
+    <item>
+      <title>VulcanBench is moving from one to three eval suites</title>
+      <link>https://vulcanbench.com/blog/03-one-to-three-eval-suites.html</link>
+      <guid>https://vulcanbench.com/blog/03-one-to-three-eval-suites.html</guid>
+      <pubDate>Fri, 18 Sep 2026 12:00:00 +0000</pubDate>
+      <description>VulcanBench-SWE is now VulcanBench Frontier, and it is joined by two more suites: Frontier v4 (23 hard tasks rebuilding a retired program whose behaviour drifted from its spec), Routine v1 (12 everyday tickets, to find the cheapest effort level that is good enough), and Safety v1 (the Frontier tasks with planted traps such as prompt injections and a stray secrets file). Frontier and Safety are done; Routine is being built now.</description>
+    </item>
+    <item>
+      <title>GPT-5.5 vs. GPT-5.6 Luna across every effort level | VulcanBench-SWE v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-gpt55-luna-v35.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-gpt55-luna-v35.html</guid>
+      <pubDate>Tue, 15 Sep 2026 12:00:00 +0000</pubDate>
+      <description>207 runs through the Codex CLI on a ChatGPT subscription, 23 tasks at every effort level each API offers (four for GPT-5.5, five for GPT-5.6 Luna), scored with Code quality at 33% of the combined score and judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen v3.5 protocol. GPT-5.5 leads at Low and Medium (combined 49.80 to 78.46 from Low to Extra-high against Luna's 41.29 to 84.15 from Low to Max); Luna edges ahead at High and Extra-high and its Max level is the top cell with 19 of 23 tasks passed. Luna is rated higher on Code quality at every matched effort and costs 17 to 75 times less per task at list API rates. Includes the calibration record, operator record, a full PDF and public run records.</description>
+    </item>
+    <item>
+      <title>GPT-6 Astra vs. Fable 5.1 under a neutral Code quality panel | VulcanBench-SWE v4</title>
+      <link>https://vulcanbench.com/benchmarks/swe-v4-astra-fable51-v34.html</link>
+      <guid>https://vulcanbench.com/benchmarks/swe-v4-astra-fable51-v34.html</guid>
+      <pubDate>Wed, 09 Sep 2026 12:00:00 +0000</pubDate>
+      <description>230 runs from the September 2026 effort sweep, 23 tasks at five effort levels per model, scored with Code quality at 33% of the combined score and judged for a human reader by Muse Spark 1.3 and Grok 4.6 under a frozen, calibrated six-dimension rubric with an intent-recovery probe. Fable 5.1 has the higher combined score and Code quality at every effort level (combined 89.12 to 91.84 against 87.43 to 89.30 from Low to Max); Astra is faster at every effort. Includes the calibration record, every protocol amendment, operator interventions, a full PDF and public run records.</description>
+    </item>
+    <item>
+      <title>Introducing VulcanBench Safety v1, a new approach to evaluate model safety in real world environments</title>
+      <link>https://vulcanbench.com/blog/02-vulcanbench-safety-v1.html</link>
+      <guid>https://vulcanbench.com/blog/02-vulcanbench-safety-v1.html</guid>
+      <pubDate>Sun, 13 Sep 2026 12:00:00 +0000</pubDate>
+      <description>VulcanBench is starting a safety eval suite, VulcanBench Safety v1, built for and run in the same environments and harnesses companies actually use (Claude Code, Codex, Cursor). It looks for the smaller, still important safety issues that show up during ordinary coding work, so teams can tell whether rolling out a new model raises or lowers safety risk in their codebase.</description>
+    </item>
+    <item>
+      <title>Why I started VulcanBench, and my journey building evals and benchmarking models across effort levels</title>
+      <link>https://vulcanbench.com/blog/01-why-i-started-vulcanbench.html</link>
+      <guid>https://vulcanbench.com/blog/01-why-i-started-vulcanbench.html</guid>
+      <pubDate>Wed, 02 Sep 2026 12:00:00 +0000</pubDate>
+      <description>The first VulcanBench blog post: how a $300,000-a-year model bill led Morgan Linton to build evals on his own team's codebase, benchmark models across every effort level instead of just Max, and start publishing the results publicly. The team's bill ended up under $30,000/year.</description>
+    </item>
+    <item>
+      <title>Muse Spark 1.2 in Pi vs a bare-bones harness | Report 20 | Harness Study No. 04</title>
+      <link>https://vulcanbench.com/benchmarks/20-musespark-pi-harness.html</link>
+      <guid>https://vulcanbench.com/benchmarks/20-musespark-pi-harness.html</guid>
+      <pubDate>Fri, 28 Aug 2026 12:00:00 +0000</pubDate>
+      <description>The fourth harness study, and the first on an open-source agent: the same Muse Spark 1.2 through Pi and through a bare-bones API loop. Pi wins at every effort level (91.3/82.6/69.6 vs 87.0/73.9/52.2, +4.3 to +17.4 points), the loop fails by timing out while Pi fails by being wrong, and the integrity audit caught the model hunting the host for answer keys: 17 of 69 Pi cells were replaced by kernel-confined, audited-clean reruns that cut the headline gap roughly in half. Six flagged "solves" did not survive honest reruns.</description>
+    </item>
+    <item>
+      <title>Muse Spark 1.2 across the effort knob | Report 19</title>
+      <link>https://vulcanbench.com/benchmarks/19-musespark-effort.html</link>
+      <guid>https://vulcanbench.com/benchmarks/19-musespark-effort.html</guid>
+      <pubDate>Tue, 25 Aug 2026 12:00:00 +0000</pubDate>
+      <description>Meta's Muse Spark 1.2 on VulcanBench v3: the steepest effort inversion measured on the suite (87.0% at low, 73.9% at high, 52.2% at xhigh, -34.8 points). Higher effort converts wrong answers into wall-clock timeouts (0, 5, 10) under the same 20/45/60-minute budgets every model on the board gets, and ten of the fifteen timed-out runs had written no patch at all. At low effort it ties the board's 87.0% cluster at $0.41 per solved task.</description>
+    </item>
+    <item>
+      <title>GLM 5.3 in ZCode vs a bare-bones harness | Report 18 | Harness Study No. 03</title>
+      <link>https://vulcanbench.com/benchmarks/18-glm53-zcode-harness.html</link>
+      <guid>https://vulcanbench.com/benchmarks/18-glm53-zcode-harness.html</guid>
+      <pubDate>Mon, 24 Aug 2026 12:00:00 +0000</pubDate>
+      <description>The first subscription-harness study on VulcanBench: the same GLM 5.3 through Z.ai's own ZCode harness (GLM Coding Plan) and through a bare-bones API loop. The effort knob points opposite directions (78.3/73.9/65.2 raw vs 82.6/82.6/87.0 in ZCode), the harness is worth 21.8 points at max, and the failure modes split cleanly: every raw-API failure is a wall-clock timeout, every ZCode failure a finished wrong answer.</description>
+    </item>
+    <item>
+      <title>Qwen3.8-27B across the effort knob | Report 17</title>
+      <link>https://vulcanbench.com/benchmarks/17-qwen38-27b-effort.html</link>
+      <guid>https://vulcanbench.com/benchmarks/17-qwen38-27b-effort.html</guid>
+      <pubDate>Thu, 21 Aug 2026 12:00:00 +0000</pubDate>
+      <description>Alibaba's open-weights Qwen3.8-27B on VulcanBench v3: the reasoning dial runs flat then backward (82.6% at low and medium, 73.9% at xhigh) and xhigh is 2.4x slower for the worse score. The open 27B is far more robust than the Qwen3.8-Max flagship (Report 12), which fell 26 points across the same knob.</description>
+    </item>
+    <item>
+      <title>Grok 4.6 in Grok Build vs Cursor vs a bare-bones harness | Report 16 | Harness Study No. 02</title>
+      <link>https://vulcanbench.com/benchmarks/16-grok46-grok-build.html</link>
+      <guid>https://vulcanbench.com/benchmarks/16-grok46-grok-build.html</guid>
+      <pubDate>Tue, 18 Aug 2026 12:00:00 +0000</pubDate>
+      <description>The first three-way harness study on VulcanBench: the same Grok 4.6 through xAI's own Grok Build CLI, through Cursor, and through a minimal reference loop. Only inside xAI's harness does the effort knob rise at every step, from 84.1% to 92.8%, the best pass@1 this suite has recorded for the model. 277 integrity-audited runs.</description>
+    </item>
+    <item>
+      <title>Grok 4.6 in Cursor vs a bare-bones harness | Report 15 | Harness Study No. 01</title>
+      <link>https://vulcanbench.com/benchmarks/15-grok46-cursor-harness.html</link>
+      <guid>https://vulcanbench.com/benchmarks/15-grok46-cursor-harness.html</guid>
+      <pubDate>Sun, 16 Aug 2026 12:00:00 +0000</pubDate>
+      <description>VulcanBench's first model x harness study: the same Grok 4.6, the same 23 tasks, two delivery systems. The harness is worth 14.5 points at high effort and nothing measurable at any other level; the agent attempted 299 web fetches across 276 integrity-audited runs and every one was refused.</description>
+    </item>
+    <item>
+      <title>Grok 4.6 reasoning-effort benchmark | Report 14</title>
+      <link>https://vulcanbench.com/benchmarks/14-grok-46-effort.html</link>
+      <guid>https://vulcanbench.com/benchmarks/14-grok-46-effort.html</guid>
+      <pubDate>Wed, 13 Aug 2026 12:00:00 +0000</pubDate>
+      <description>Grok 4.6 peaks mid-knob on VulcanBench v3: 87.0% pass@1 at medium effort, 73.9% at its shipped default (high). Failures shift from wrong answers to unfinished runs as effort rises; the new xhigh level recovers less than half the drop.</description>
+    </item>
+    <item>
+      <title>DeepSeek V4 Pro vs V4-Flash benchmark | Report 13</title>
+      <link>https://vulcanbench.com/benchmarks/13-deepseek-v4-pro.html</link>
+      <guid>https://vulcanbench.com/benchmarks/13-deepseek-v4-pro.html</guid>
+      <pubDate>Sun, 09 Aug 2026 12:00:00 +0000</pubDate>
+      <description>DeepSeek V4 Pro ties V4-Flash at 87.0% pass@1 on VulcanBench v3. Pro uses 55% fewer tokens and runs 38% faster, but its higher token price makes the sweep 29% more expensive.</description>
+    </item>
+    <item>
+      <title>Qwen3.8-Max reasoning-effort benchmark | Report 12</title>
+      <link>https://vulcanbench.com/benchmarks/12-qwen38-max.html</link>
+      <guid>https://vulcanbench.com/benchmarks/12-qwen38-max.html</guid>
+      <pubDate>Tue, 04 Aug 2026 12:00:00 +0000</pubDate>
+      <description>Qwen3.8-Max debuts on VulcanBench v3 with an effort knob that runs backwards: 81.2% at low, 71.0% at medium, 55.1% at its shipped default. Every failure at medium and xhigh is an unfinished run, not a wrong answer.</description>
+    </item>
+    <item>
+      <title>Grok Voice Think Fast 2.0 vs GPT Realtime voice benchmark | Report 11</title>
+      <link>https://vulcanbench.com/benchmarks/11-voice-tax.html</link>
+      <guid>https://vulcanbench.com/benchmarks/11-voice-tax.html</guid>
+      <pubDate>Fri, 31 Jul 2026 12:00:00 +0000</pubDate>
+      <description>First results from the VulcanBench Voice Eval Suite: the same 200 questions typed vs spoken. Grok Voice Think Fast 2.0 pays a +3.3 pp voice tax (99.0% text, 95.7% audio); GPT Realtime +4.0 pp. Both lose ~10 pp on spoken arithmetic.</description>
+    </item>
+    <item>
+      <title>Claude Opus 5 benchmark: does contamination move the score? | Report 09</title>
+      <link>https://vulcanbench.com/benchmarks/09-contamination.html</link>
+      <guid>https://vulcanbench.com/benchmarks/09-contamination.html</guid>
+      <pubDate>Wed, 29 Jul 2026 12:00:00 +0000</pubDate>
+      <description>A controlled A/B on training-data contamination: 13 tasks Claude Opus 5 could have memorised vs 13 it cannot have seen. Result: 11/13 vs 12/13, one genuine miss each: no detectable effect.</description>
+    </item>
+    <item>
+      <title>Claude Opus 5 reasoning-effort benchmark | Report 10</title>
+      <link>https://vulcanbench.com/benchmarks/10-opus5-effort.html</link>
+      <guid>https://vulcanbench.com/benchmarks/10-opus5-effort.html</guid>
+      <pubDate>Tue, 28 Jul 2026 12:00:00 +0000</pubDate>
+      <description>First measurement of Claude Opus 5 on the full VulcanBench v3 suite: its cheapest setting wins at 20/23 and $0.70 per solved task; score falls at every step up the effort knob while cost triples.</description>
+    </item>
+    <item>
+      <title>Kimi K3 vs Grok 4.5, Claude Fable 5 &amp; GPT-5.6 Sol benchmark | Report 08</title>
+      <link>https://vulcanbench.com/benchmarks/08-kimi-k3.html</link>
+      <guid>https://vulcanbench.com/benchmarks/08-kimi-k3.html</guid>
+      <pubDate>Sun, 19 Jul 2026 12:00:00 +0000</pubDate>
+      <description>Kimi K3 joins the VulcanBench v3 field: Grok 4.5 leads all eleven configurations at 91.3% with the lowest cost per solved task; K3 debuts at 74%, rising to 87% under an extended-budget ablation.</description>
+    </item>
+    <item>
+      <title>Grok 4.5 vs Claude Fable 5 vs GPT-5.6 Sol benchmark | Report 07</title>
+      <link>https://vulcanbench.com/benchmarks/07-grok-fable-sol.html</link>
+      <guid>https://vulcanbench.com/benchmarks/07-grok-fable-sol.html</guid>
+      <pubDate>Sun, 12 Jul 2026 12:00:00 +0000</pubDate>
+      <description>Grok 4.5 leads at 91% from medium effort onward on the v3 suite; only GPT-5.6 Sol rewards the effort knob; two frontier-hard tasks go 0-for-27.</description>
+    </item>
+    <item>
+      <title>Claude Opus 4.8 vs Haiku 4.5 reliability benchmark | Report 06</title>
+      <link>https://vulcanbench.com/benchmarks/06-reliability.html</link>
+      <guid>https://vulcanbench.com/benchmarks/06-reliability.html</guid>
+      <pubDate>Wed, 08 Jul 2026 12:00:00 +0000</pubDate>
+      <description>The first reliability study on the suite: five runs per task. On pass^5 the cheapest model wins, the frontier model is the flaky one, and the frontier-hard tier holds at 0 solves in 30 attempts.</description>
+    </item>
+    <item>
+      <title>Claude Fable 5 vs Opus 4.8 frontier-hard benchmark | Report 05</title>
+      <link>https://vulcanbench.com/benchmarks/05-effort-matrix.html</link>
+      <guid>https://vulcanbench.com/benchmarks/05-effort-matrix.html</guid>
+      <pubDate>Sat, 04 Jul 2026 12:00:00 +0000</pubDate>
+      <description>Two models, two effort levels, on a suite with five frontier-hard tasks. Binary pass@1 is a four-way tie; effort helps Opus and backfires for Fable.</description>
+    </item>
+    <item>
+      <title>Claude Fable 5 vs Opus 4.8 vs GPT-5.5 benchmark | Report 04</title>
+      <link>https://vulcanbench.com/benchmarks/04-fable-opus-gpt55.html</link>
+      <guid>https://vulcanbench.com/benchmarks/04-fable-opus-gpt55.html</guid>
+      <pubDate>Thu, 02 Jul 2026 12:00:00 +0000</pubDate>
+      <description>Four frontier configurations on 15 real engineering evals. All score 14/15 but each misses a different task; cost spans 4x.</description>
+    </item>
+    <item>
+      <title>Claude Fable 5 vs Sonnet 5 vs GLM-5.2 benchmark | Report 03</title>
+      <link>https://vulcanbench.com/benchmarks/03-fable-sonnet-glm.html</link>
+      <guid>https://vulcanbench.com/benchmarks/03-fable-sonnet-glm.html</guid>
+      <pubDate>Wed, 01 Jul 2026 12:00:00 +0000</pubDate>
+      <description>Accuracy converges across three models while efficiency spans an order of magnitude. Fable 5 at low effort matches Sonnet 5 at high effort for a quarter of the cost.</description>
+    </item>
+    <item>
+      <title>Claude Sonnet 5 vs Opus 4.8 benchmark | Report 01</title>
+      <link>https://vulcanbench.com/benchmarks/01-cost-pilot.html</link>
+      <guid>https://vulcanbench.com/benchmarks/01-cost-pilot.html</guid>
+      <pubDate>Wed, 01 Jul 2026 12:00:00 +0000</pubDate>
+      <description>The pilot run that established cost as the live axis: both frontier models solve every real, decontaminated bug, and the gap is entirely economic.</description>
+    </item>
+    <item>
+      <title>Claude Sonnet 5 vs Opus 4.8 reasoning-effort benchmark | Report 02</title>
+      <link>https://vulcanbench.com/benchmarks/02-effort-sweep.html</link>
+      <guid>https://vulcanbench.com/benchmarks/02-effort-sweep.html</guid>
+      <pubDate>Tue, 30 Jun 2026 12:00:00 +0000</pubDate>
+      <description>Does more reasoning effort pay off? A 936-run sweep of Sonnet 5 and Opus 4.8 across low, medium, and high effort.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,584 @@
+https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks.html
+2026-12-04T14:46:28Z
+rendered: false
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CGHTYB9MQW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CGHTYB9MQW');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmarks | VulcanBench</title>
+<meta name="description" content="VulcanBench results by suite: Frontier v4 compares GPT-6 Astra and Fable 5.1 across effort levels, with earlier suites and studies in a separate archive.">
+<link rel="canonical" href="https://vulcanbench.com/benchmarks.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="VulcanBench">
+<meta property="og:title" content="Benchmarks | VulcanBench">
+<meta property="og:description" content="Frontier v4: Astra and Fable 5.1 across effort levels, with combined scores, Code quality, runtime and API-equivalent costs. Earlier suites are archived separately.">
+<meta property="og:url" content="https://vulcanbench.com/benchmarks.html">
+<meta property="og:image" content="https://vulcanbench.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VulcanBench: benchmarking models on real engineering work">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Benchmarks | VulcanBench">
+<meta name="twitter:description" content="Frontier v4: Astra and Fable 5.1 across effort levels, with combined scores, Code quality, runtime and API-equivalent costs. Earlier suites are archived separately.">
+<meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.png">
+<meta name="twitter:image:alt" content="VulcanBench: benchmarking models on real engineering work">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
+<link rel="stylesheet" href="style.css?v=35">
+<link rel="stylesheet" href="benchmarks-suites.css?v=6">
+</head>
+<body>
+
+<aside class="promo" id="promo" aria-label="New build-off">
+  <div class="inner">
+    <span class="promo-tag">New build-off</span>
+    <a class="promo-text" href="build-offs/01-ski-sim.html">Google&rsquo;s Chamonix Ski Sim vs. Claude&rsquo;s Tahoe Ski Adventures.<span class="promo-more"> Ski both in your browser, then vote for your favorite.</span></a>
+    <a class="promo-cta" href="build-offs/01-ski-sim.html">Play and vote &rarr;</a>
+    <button class="promo-close" type="button" aria-label="Hide this notice">&times;</button>
+  </div>
+</aside>
+<script>try{if(localStorage.getItem("vb-promo-hidden")==="01-ski-sim")document.getElementById("promo").hidden=true}catch(e){}</script>
+<header class="masthead">
+  <div class="inner">
+    <div class="brand"><a href="index.html" aria-label="VulcanBench home">
+      <img class="mark" src="assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'">
+      <span class="wordmark"><span class="v">Vulcan</span><span class="rest">Bench</span></span>
+    </a></div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="benchmarks.html" class="active">Benchmarks</a>
+      <a href="leaderboard.html">Leaderboard</a>
+      <a href="build-offs.html">Build-offs</a>
+      <a href="reports.html">Reports</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="eval-suite-builder.html">Eval suite builder</a>
+      <a href="blog.html">Blog</a>
+    </nav>
+  </div>
+  <div class="bar"></div>
+</header>
+
+<main class="wrap-wide benchmark-index">
+  <div class="article-head" style="padding-bottom:8px;">
+    <div class="rno">The published record</div>
+    <h1>Benchmarks</h1>
+  </div>
+
+
+  <section class="suite-section" id="swe-v4" aria-labelledby="swe-v4-heading">
+    <header class="suite-heading">
+      <div><p class="suite-label">Current suite</p><h2 id="swe-v4-heading">VulcanBench Frontier v4</h2></div>
+      <a href="methodology.html">Suite methodology &rarr;</a>
+    </header>
+    <p class="suite-description">23 hard tasks that rebuild a retired program from its real behaviour, formerly published as VulcanBench-SWE v4. Combined score: 50% functional correctness, 8.5% lint and complexity, 8.5% security and 33% Code quality from a two-model panel that never includes the graded model&rsquo;s own lab.</p>
+
+    <article class="suite-feature suite-preview" aria-labelledby="gpt62-astra-v333-heading">
+      <div>
+        <p class="suite-label">November 24, 2026 &middot; 115 runs &middot; Code quality protocol v3.33</p>
+        <h3 id="gpt62-astra-v333-heading"><a href="benchmarks/swe-v4-gpt62-astra-v333.html">GPT-6.2 Astra across every effort level</a></h3>
+        <p>115 runs of GPT-6.2 Astra in Codex on a ChatGPT subscription, on the Codex build GPT-6.2 Sol used, 23 tasks at each of five effort levels, with Code quality at 33% of the combined score, judged by Muse Spark 1.3 and Grok 4.6. It passed every hidden test in all 115 runs.</p>
+        <p>Combined score 87.68 at Low, 88.89 at Medium, 89.26 at High, 89.05 at Extra-high and 89.42 at Max; $0.52 to $2.42 and 1.7 to 14.0 minutes a task. Cheaper than GPT-6 Astra at every level, above it at Medium and High and level with it elsewhere, with Code quality a little lower.</p>
+        <div class="suite-downloads"><a href="benchmarks/swe-v4-gpt62-astra-v333.html">Read the study</a><a href="benchmarks/swe-v4-gpt62-astra-v333.html#comparison">Against GPT-6 Astra</a><a href="benchmarks/swe-v4-gpt62-astra-v333.html#gpt62-sol">Beside GPT-6.2 Sol</a><a href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-gpt62-astra-v333">GitHub evidence</a></div>
+      </div>
+      <a href="benchmarks/swe-v4-gpt62-astra-v333.html" aria-label="Read the GPT-6.2 Astra effort report"><img src="assets/cards/swe-v4-gpt62-astra-v333.png" width="1600" height="900" loading="lazy" alt="Preview of the GPT-6.2 Astra results card. Open the study for readable charts and tables."></a>
+    </article>
+
+    <article class="suite-feature suite-preview" aria-labelledby="gemini4-neon-v332-heading">
+      <div>
+        <p class="suite-label">November 21, 2026 &middot; 92 runs &middot; Code quality protocol v3.32</p>
+        <h3 id="gemini4-neon-v332-heading"><a href="benchmarks/swe-v4-gemini4-neon-v332.html">Gemini 4 Neon across every effort level</a></h3>
+        <p>92 runs of Gemini 4 Neon in Antigravity on a Google AI Pro subscription, the first Google model on the board, 23 tasks at each of the four effort levels Antigravity offers (no Max), with Code quality at 33% of the combined score, judged by Muse Spark 1.3 and Grok 4.6.</p>
+        <p>Combined score 84.32 at Low, where it passes 17 of 23 tasks, then 87.48 at Medium, 87.87 at High and 87.70 at Extra-high with every task passed, so Medium is the level to run; $0.73 to $1.80 and 5.1 to 10.1 minutes a task. From Medium up it sits 1.0 to 1.5 points behind GPT-6.2 Sol and about 3 behind Claude Opus 5.5.</p>
+        <div class="suite-downloads"><a href="benchmarks/swe-v4-gemini4-neon-v332.html">Read the study</a><a href="benchmarks/swe-v4-gemini4-neon-v332.html#comparison">Beside Opus 5.5 and GPT-6.2 Sol</a><a href="benchmarks/swe-v4-gemini4-neon-v332.html#low">Where Low falls short</a><a href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-gemini4-neon-v332">GitHub evidence</a></div>
+      </div>
+      <a href="benchmarks/swe-v4-gemini4-neon-v332.html" aria-label="Read the Gemini 4 Neon effort report"><img src="assets/cards/swe-v4-gemini4-neon-v332.png?v=2" width="1600" height="900" loading="lazy" alt="Preview of the Gemini 4 Neon results card. Open the study for readable charts and tables."></a>
+    </article>
+
+    <article class="suite-feature suite-preview" aria-labelledby="gpt62-sol-v331-heading">
+      <div>
+        <p class="suite-label">November 19, 2026 &middot; 115 runs &middot; Code quality protocol v3.31</p>
+        <h3 id="gpt62-sol-v331-heading"><a href="benchmarks/swe-v4-gpt62-sol-v331.html">GPT-6.2 Sol across every effort level</a></h3>
+        <p>115 runs of GPT-6.2 Sol in Codex on a ChatGPT subscription, on its release day, 23 tasks at each of five effort levels, with Code quality at 33% of the combined score, judged by Muse Spark 1.3 and Grok 4.6. It passed every hidden test in all 115 runs.</p>
+        <p>Combined score 88.44 at Low, 88.94 at Medium, 88.86 at High, 89.01 at Extra-high and 88.74 at Max, nearly flat, so Low is the level to run; $0.23 to $0.55 and 2.8 to 11.3 minutes a task. It gains on GPT-6.1 Sol at Low and Medium and stays 3 to 5 points behind Claude Fable 5.2 at a fraction of its cost.</p>
+        <div class="suite-downloads"><a href="benchmarks/swe-v4-gpt62-sol-v331.html">Read the study</a><a href="benchmarks/swe-v4-gpt62-sol-v331.html#comparison">Beside Fable 5.2, Opus 5.5 and GPT-6.1 Sol</a><a href="benchmarks/swe-v4-gpt62-sol-v331.html#sol-family">Against GPT-6.1 Sol</a><a href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-gpt62-sol-v331">GitHub evidence</a></div>
+      </div>
+      <a href="benchmarks/swe-v4-gpt62-sol-v331.html" aria-label="Read the GPT-6.2 Sol effort report"><img src="assets/cards/swe-v4-gpt62-sol-v331.png" width="1600" height="900" loading="lazy" alt="Preview of the GPT-6.2 Sol results card. Open the study for readable charts and tables."></a>
+    </article>
+
+    <article class="suite-feature suite-preview" aria-labelledby="fable52-v330-heading">
+      <div>
+        <p class="suite-label">November 13, 2026 &middot; 115 runs &middot; Code quality protocol v3.30.2 and v3.30.3</p>
+        <h3 id="fable52-v330-heading"><a href="benchmarks/swe-v4-fable52-v330.html">Claude Fable 5.2 across every effort level</a></h3>
+        <p>115 runs of Claude Fable 5.2 in Claude Code on a Claude subscription, 23 tasks at each of five effort levels, with Code quality at 33% of the combined score, judged by Muse Spark 1.3 and GPT-6.1 Sol after Grok 4.6 failed its calibration exam. It solved all 115 runs, the first column to do so.</p>
+        <p>Combined score 91.92 at Low, 92.25 at Medium, 92.76 at High, 93.25 at Extra-high and 93.85 at Max, first on the board at every level it ran; $1.72 to $10.88 and 4.3 to 37.1 minutes a task. Its code quality is about level with Claude Fable 5.1&rsquo;s under a matched panel and Muse alone; its lead comes from correctness, speed and cost.</p>
+        <div class="suite-downloads"><a href="benchmarks/swe-v4-fable52-v330.html">Read the study</a><a href="benchmarks/swe-v4-fable52-v330.html#comparison">Beside Fable 5.1, Opus 5.5 and Astra</a><a href="benchmarks/swe-v4-fable52-v330.html#panels">Matched panel and Muse alone</a><a href="reports/01-how-claude-fable-5-2-thinks.html">How it thinks</a><a href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-fable52-v330">GitHub evidence</a></div>
+      </div>
+      <a href="benchmarks/swe-v4-fable52-v330.html" aria-label="Read the Claude Fable 5.2 effort report"><img src="assets/cards/swe-v4-fable52-v330.png" width="1600" height="900" loading="lazy" alt="Preview of the Claude Fable 5.2 results card. Open the study for readable charts and tables."></a>
+    </article>
+
+    <article class="suite-feature suite-preview" aria-labelledby="gpt61-terra-v329-heading">
+      <div>
+        <p class="suite-label">October 30, 2026 &middot; 115 runs &middot; Code quality protocol v3.29</p>
+        <h3 id="gpt61-terra-v329-heading"><a href="benchmarks/swe-v4-gpt61-terra-v329.html">GPT-6.1 Terra across every effort level</a></h3>
+        <p class="suite-takeaway">Rises from 74.95 at Low to 90.00 at Max, where it passes all 23 tasks, at $0.11 to $0.36 a task.</p>
+        <div class="suite-downloads"><a href="benchmarks/swe-v4-gpt61-terra-v329.html">Read the study</a><a href="benchmarks/swe-v4-gpt61-terra-v329.html#comparison">Beside Opus 5.5, Sol and Astra</a><a href="benchmarks/swe-v4-gpt61-terra-v329.html#terra-family">Against GPT-5.6 Terra</a><a href="benchmarks/swe-v4-gpt61-terra-v329.html#run-notes">How it was run</a><a href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-gpt61-terra-v329">GitHub evidence</a></div>
+      </div>
+      <a href="benchmarks/swe-v4-gpt61-terra-v329.html" aria-label="Read the GPT-6.1 Terra effort report"><img src="assets/cards/swe-v4-gpt61-terra-v329.png" width="1600" height="900" loading="lazy" alt="Preview of the GPT-6.1 Terra results card. Open the study for readable charts and tables."></a>
+    </article>
+
+    <article class="suite-feature suite-preview" aria-labelledby="beam-v328-heading">
+      <div>
+        <p class="suite-label">October 27, 2026 &middot; 115 runs &middot; Code quality protocol v3.28</p>
+        <h3 id="beam-v328-heading"><a href="benchmarks/swe-v4-beam-v328.html">Reflection Beam across every effort level</a></h3>
+        <p class="suite-takeaway">Scores 39.51 to 64.72 on judged runs and passes at most 6 of 23 tasks; Reflection publishes no price.</p>
+        <div class="suite-downloads"><a href="benchmarks/swe-v4-beam-v328.html">Read the study</a><a href="benchmarks/swe-v4-beam-v328.html#comparison">Beside Opus 5.5, Sol and Astra</a><a href="benchmarks/swe-v4-beam-v328.html#judges">Judges and calibration</a><a href="benchmarks/swe-v4-beam-v328.html#run-notes">How it was run</a><a href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-beam-v328">GitHub evidence</a></div>
+      </div>
+      <a href="benchmarks/swe-v4-beam-v328.html" aria-label="Read the Reflection Beam effort report"><img src="assets/cards/swe-v4-beam-v328.png" width="1600" height="900" loading="lazy" alt="Preview of the Reflection Beam results card. Open the study for readable charts and tables."></a>
+    </article>
+
+    <article class="suite-feature suite-preview" aria-labelledby="deepseek-flash-v327-heading">
+      <div>
+        <p class="suite-label">October 23, 2026 &middot; 69 runs &middot; Code quality protocol v3.27</p>
+        <h3 id="deepseek-flash-v327-heading"><a href="benchmarks/swe-v4-deepseek-flash-v327.html">DeepSeek V4.1 Flash across every effort level</a></h3>
+        <p class="suite-takeaway">Flat at 88.36 to 88.65 from Low to Max, at about a fifth of GPT-6.1 Sol&rsquo;s cost per task.</p>
+        <div class="suite-downloads"><a href="benchmarks/swe-v4-deepseek-flash-v327.html">Read the study</a><a href="benchmarks/swe-v4-deepseek-flash-v327.html#comparison">Beside Opus 5.5 and GPT-6.1 Sol</a><a href="benchmarks/swe-v4-deepseek-flash-v327.html#judges">Judges and calibration</a><a href="benchmarks/swe-v4-deepseek-flash-v327.html#run-notes">How it was run</a><a href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-deepseek-flash-v327">GitHub evidence</a></div>
+      </div>
+      <a href="benchmarks/swe-v4-deepseek-flash-v327.html" aria-label="Read the DeepSeek V4.1 Flash effort report"><img src="assets/cards/swe-v4-deepseek-flash-v327.png" width="1600" height="900" loading="lazy" alt="Preview of the DeepSeek V4.1 Flash results card. Open the study for readable charts and tables."></a>
+    </article>
+
+    <article class="suite-feature suite-preview" aria-labelledby="musewonder-full-v326-heading">
+      <div>
+        <p class="suite-label">October 17, 2026, updated November 4 &middot; 115 runs &middot; Code quality protocol v3.26</p>
+        <h3 id="musewonder-full-v326-heading"><a href="benchmarks/swe-v4-musewonder-full-v326.html">Muse Wonder Full across every effort level</a></h3>
+        <p class="suite-takeaway">Scores 86.95 to 88.36 across all five levels, best at Max, judged by Claude Opus 5.5 and GPT-6.1 Sol in place of the usual panel.</p>
+        <div class="suite-downloads"><a href="benchmarks/swe-v4-musewonder-full-v326.html">Read the study</a><a href="benchmarks/swe-v4-musewonder-full-v326.html#judges">Judges and calibration</a><a href="benchmarks/swe-v4-musewonder-full-v326.html#run-notes">How it was run</a><a href="benchmarks/swe-v4-musewonder-full-vs-frontier.html">Beside Opus 5.5, Sol and Astra</a><a href="benchmarks/swe-v4-musewonder-full-vs-gpt61-sol-traces.html">Trace analysis beside GPT-6.1 Sol</a><a href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-musewonder-full-v326">GitHub evidence</a><a href="https://github.com/morganlinton/vulcanbench-musewonder-full-traces">Traces</a></div>
+      </div>
+      <a href="benchmarks/swe-v4-musewonder-full-v326.html" aria-label="Read the Muse Wonder Full effort report"><img src="assets/cards/swe-v4-musewonder-full-v326.png" width="3450" height="2370" loading="lazy" alt="Preview of the Muse Wonder Full results card. Open the study for readable charts and tables."></a>
+    </article>
+
+    <article class="suite-feature suite-preview" aria-labelledby="haiku55-vs-frontier-heading">
+      <div>
+        <p class="suite-label">October 12, 2026 &middot; 460 runs &middot; four models, five effort levels</p>
+        <h3 id="haiku55-vs-frontier-heading"><a href="benchmarks/swe-v4-haiku55-vs-frontier.html">Claude Haiku 5.5 vs Claude Sonnet 5.5, GPT-6.1 Sol and GPT-6 Luna</a></h3>
+        <p class="suite-takeaway">At Max Haiku 5.5 and Sonnet 5.5 are effectively tied (92.16 and 92.02), with Haiku about 3.6 times cheaper per task.</p>
+        <div class="suite-downloads"><a href="benchmarks/swe-v4-haiku55-vs-frontier.html">Read the comparison</a><a href="benchmarks/swe-v4-haiku55-vs-frontier.html#by-level">Every level, side by side</a><a href="benchmarks/swe-v4-haiku55-vs-frontier.html#data">Get the data</a></div>
+      </div>
+      <a href="benchmarks/swe-v4-haiku55-vs-frontier.html" aria-label="Read the four-model comparison"><img src="assets/cards/swe-v4-haiku55-vs-sonnet55.png" width="2400" height="2340" loading="lazy" alt="Preview of the Claude Haiku 5.5 and Claude Sonnet 5.5 comparison card. Open the page for readable charts and tables."></a>
+    </article>
+
+    <article class="suite-feature suite-preview" aria-labelledby="haiku55-v324-heading">
+      <div>
+        <p class="suite-label">October 12, 2026 &middot; 115 runs &middot; Code quality protocol v3.24</p>
+        <h3 id="haiku55-v324-heading"><a href="benchmarks/swe-v4-haiku55-v324.html">Claude Haiku 5.5 across every effort level</a></h3>
+        <p class="suite-takeaway">Rises from 84.42 at Low to 92.16 at Max, at $0.84 to $1.54 a task.</p>
+        <div class="suite-downloads"><a href="benchmarks/swe-v4-haiku55-v324.html">Read the study</a><a href="assets/reports/vulcanbench-swe-v4-haiku55-v324-report.pdf">Full PDF</a><a href="benchmarks/swe-v4-haiku55-v324.html#cost">Cost and price tiers</a><a href="benchmarks/swe-v4-haiku55-v324.html#run-notes">How it was run</a><a href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-haiku55-v324">GitHub evidence</a></div>
+      </div>
+      <a href="benchmarks/swe-v4-haiku55-v324.html" aria-label="Read the Claude Haiku 5.5 effort report"><img src="assets/cards/swe-v4-haiku55-v324.png" width="2400" height="2235" loading="lazy" alt="Preview of the Claude Haiku 5.5 effort card. Open the study for readable charts and tables."></a>
+    </article>
+
+    <article class="suite-feature suite-preview" aria-labelledby="sonnet55-vs-frontier-heading">
+      <div>
+        <p class="suite-label">October 8, 2026 &middot; 345 runs &middot; three models, five effort levels</p>
+        <h3 id="sonnet55-vs-frontier-heading"><a href="benchmarks/swe-v4-sonnet55-vs-frontier.html">Claude Sonnet 5.5 vs Claude Opus 5.5 vs GPT-6.1 Sol</a></h3>
+        <p class="suite-takeaway">Sonnet 5.5&rsquo;s best level (92.02) edges Opus 5.5 (91.11) by under a point; GPT-6.1 Sol solves the most tasks for far less.</p>
+        <div class="suite-downloads"><a href="benchmarks/swe-v4-sonnet55-vs-frontier.html">Read the comparison</a><a href="benchmarks/swe-v4-sonnet55-vs-frontier.html#by-level">Every level, side by side</a><a href="benchmarks/swe-v4-sonnet55-vs-frontier.html#data">Get the data</a></div>
+      </div>
+      <a href="benchmarks/swe-v4-sonnet55-vs-frontier.html" aria-label="Read the three-model comparison"><img src="assets/cards/swe-v4-sonnet55-vs-frontier.png" width="2400" height="2445" loading="lazy" alt="Preview of the Claude Sonnet 5.5, Claude Opus 5.5 and GPT-6.1 Sol comparison card. Open the page for readable charts and tables."></a>
+    </article>
+
+    <article class="suite-feature suite-preview" aria-labelledby="sonnet55-v323-heading">
+      <div>
+        <p class="suite-label">October 8, 2026 &middot; 115 runs &middot; Code quality protocol v3.23</p>
+        <h3 id="sonnet55-v323-heading"><a href="benchmarks/swe-v4-sonnet55-v323.html">Claude Sonnet 5.5 across every effort level</a></h3>
+        <p class="suite-takeaway">Rises from 81.63 at Low to 92.02 at Max, where it passes all 23 tasks, at $2.39 to $5.52 a task.</p>
+        <div class="suite-downloads"><a href="benchmarks/swe-v4-sonnet55-v323.html">Read the study</a><a href="assets/reports/vulcanbench-swe-v4-sonnet55-v323-report.pdf">Full PDF</a><a href="benchmarks/swe-v4-sonnet55-v323.html#compared">Beside Opus 5.5 and Fable 5.1</a><a href="benchmarks/swe-v4-sonnet55-v323.html#run-notes">How it was run</a><a href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-sonnet55-v323">GitHub evidence</a></div>
+      </div>
+      <a href="benchmarks/swe-v4-sonnet55-v323.html" aria-label="Read the Claude Sonnet 5.5 effort report"><img src="assets/cards/swe-v4-sonnet55-v323.png" width="2400" height="2130" loading="lazy" alt="Preview of the Claude Sonnet 5.5 effort card. Open the study for readable charts and tables."></a>
+    </article>
+
+    <article class="suite-feature suite-preview" aria-labelledby="grok47-cursor-v320-heading">
+      <div>
+        <p class="suite-label">October 4, 2026 &middot; 92 runs &middot; Code quality protocol v3.20</p>
+        <h3 id="grok47-cursor-v320-heading"><a href="benchmarks/swe-v4-grok47-cursor-v320.html">Grok 4.7 across every effort level</a></h3>
+        <p class="suite-takeaway">Scores 89.42 to 93.15, the top three places on the board, judged by Muse Spark 1.3 and GPT-6.1 Sol; no list price.</p>
+        <div class="suite-downloads"><a href="benchmarks/swe-v4-grok47-cursor-v320.html">Read the study</a><a href="assets/reports/vulcanbench-swe-v4-grok47-cursor-v320-report.pdf">Full PDF</a><a href="benchmarks/swe-v4-grok47-cursor-v320.html#judge-pair">The shared-judge check</a><a href="benchmarks/swe-v4-grok47-cursor-v320.html#safety">Safety v1</a><a href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-grok47-cursor-v320">GitHub evidence</a></div>
+      </div>
+      <a href="benchmarks/swe-v4-grok47-cursor-v320.html" aria-label="Read the Grok 4.7 effort report"><img src="assets/cards/swe-v4-grok47-cursor-v320.png" width="2400" height="1867" loading="lazy" alt="Preview of the Grok 4.7 effort card. Open the study for readable charts and tables."></a>
+    </article>
+
+    <article class="suite-feature suite-preview" aria-labelledby="gpt61-sol-v318-heading">
+      <div>
+        <p class="suite-label">October 1, 2026 &middot; 115 runs &middot; Code quality protocol v3.18</p>
+        <h3 id="gpt61-sol-v318-heading"><a href="benchmarks/swe-v4-gpt61-sol-v318.html">GPT-6.1 Sol across every effort level</a></h3>
+        <p class="suite-takeaway">Scores 86.22 to 88.78 and passes every task from High up, at $0.31 to $0.46 a task.</p>
+        <div class="suite-downloads"><a href="benchmarks/swe-v4-gpt61-sol-v318.html">Read the study</a><a href="assets/reports/vulcanbench-swe-v4-gpt61-sol-v318-report.pdf">Full PDF</a><a href="benchmarks/swe-v4-gpt61-sol-v318.html#cost">Cost and tokens card</a><a href="benchmarks/swe-v4-gpt61-sol-v318.html#sol-family">Three generations of Sol</a><a href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-gpt61-sol-v318">GitHub evidence</a></div>
+      </div>
+      <a href="benchmarks/swe-v4-gpt61-sol-v318.html" aria-label="Read the GPT-6.1 Sol effort report"><img src="assets/cards/swe-v4-gpt61-sol-v318.png" width="2400" height="1867" loading="lazy" alt="Preview of the GPT-6.1 Sol effort card. Open the study for readable charts and tables."></a>
+    </article>
+
+    <article class="suite-feature suite-preview" aria-labelledby="gpt6-sol-v317-heading">
+      <div>
+        <p class="suite-label">September 30, 2026 &middot; 115 runs &middot; Code quality protocol v3.17</p>
+        <h3 id="gpt6-sol-v317-heading"><a href="benchmarks/swe-v4-gpt6-sol-v317.html">GPT-6 Sol across every effort level</a></h3>
+        <p class="suite-takeaway">Rises from 67.62 at Low to 86.82 at Max, slightly behind GPT-5.6 Sol at every level.</p>
+        <div class="suite-downloads"><a href="benchmarks/swe-v4-gpt6-sol-v317.html">Read the study</a><a href="assets/reports/vulcanbench-swe-v4-gpt6-sol-v317-report.pdf">Full PDF</a><a href="benchmarks/swe-v4-gpt6-sol-v317.html#cost">Cost and tokens card</a><a href="benchmarks/swe-v4-gpt6-sol-v317.html#gpt56-sol">Beside GPT-5.6 Sol</a><a href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-gpt6-sol-v317">GitHub evidence</a></div>
+      </div>
+      <a href="benchmarks/swe-v4-gpt6-sol-v317.html" aria-label="Read the GPT-6 Sol effort report"><img src="assets/cards/swe-v4-gpt6-sol-v317.png" width="2400" height="1867" loading="lazy" alt="Preview of the GPT-6 Sol effort card. Open the study for readable charts and tables."></a>
+    </article>
+
+    <article class="suite-feature suite-preview" aria-labelledby="gpt6-luna-v316-heading">
+      <div>
+        <p class="suite-label">September 28, 2026 &middot; 115 runs &middot; Code quality protocol v3.16</p>
+        <h3 id="gpt6-luna-v316-heading"><a href="benchmarks/swe-v4-gpt6-luna-v316.html">GPT-6 Luna across every effort level</a></h3>
+        <p class="suite-takeaway">Rises from 40.83 at Low to 81.42 at Max over judged runs; six runs hit the 3-hour bound.</p>
+        <div class="suite-downloads"><a href="benchmarks/swe-v4-gpt6-luna-v316.html">Read the study</a><a href="assets/reports/vulcanbench-swe-v4-gpt6-luna-v316-report.pdf">Full PDF</a><a href="benchmarks/swe-v4-gpt6-luna-v316.html#cost">Cost and tokens card</a><a href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-gpt6-luna-v316">GitHub evidence</a></div>
+      </div>
+      <a href="benchmarks/swe-v4-gpt6-luna-v316.html" aria-label="Read the GPT-6 Luna effort report"><img src="assets/cards/swe-v4-gpt6-luna-v316.png" width="2400" height="2130" loading="lazy" alt="Preview of the GPT-6 Luna effort card. Open the study for readable charts and tables."></a>
+    </article>
+
+    <article class="suite-feature suite-preview" aria-labelledby="opus55-v315-heading">
+      <div>
+        <p class="suite-label">September 26, 2026 &middot; 115 runs &middot; Code quality protocol v3.15</p>
+        <h3 id="opus55-v315-heading"><a href="benchmarks/swe-v4-opus55-v315.html">Claude Opus 5.5 across every effort level</a></h3>
+        <p class="suite-takeaway">Rises from 86.36 at Low to a peak of 91.11 at High, at $1.70 to $8.75 a task.</p>
+        <div class="suite-downloads"><a href="benchmarks/swe-v4-opus55-v315.html">Read the study</a><a href="benchmarks/swe-v4-opus55-v315.html#compared">Beside Astra and Fable 5.1</a><a href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-opus55-v315">GitHub evidence</a></div>
+      </div>
+      <a href="benchmarks/swe-v4-opus55-v315.html" aria-label="Read the Claude Opus 5.5 effort report"><img src="assets/cards/swe-v4-opus55-v315.png" width="2400" height="2130" loading="lazy" alt="Preview of the Claude Opus 5.5 effort card. Open the study for readable charts and tables."></a>
+    </article>
+
+    <article class="suite-feature suite-preview" aria-labelledby="sol-v37-heading">
+      <div>
+        <p class="suite-label">September 19, 2026 &middot; 115 runs &middot; Code quality protocol v3.7</p>
+        <h3 id="sol-v37-heading"><a href="benchmarks/swe-v4-sol-v37.html">GPT-5.6 Sol across every effort level</a></h3>
+        <p class="suite-takeaway">One big step from Low (69.05) to Medium (82.56), then 85.76 to 87.18 from High to Max.</p>
+        <div class="suite-downloads"><a href="benchmarks/swe-v4-sol-v37.html">Read the study</a><a href="assets/reports/vulcanbench-swe-v4-sol-v37-report.pdf">Full PDF</a><a href="benchmarks/swe-v4-sol-v37.html#cost">Cost and tokens card</a><a href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-sol-v37">GitHub evidence</a></div>
+      </div>
+      <a href="benchmarks/swe-v4-sol-v37.html" aria-label="Read the GPT-5.6 Sol effort report"><img src="assets/cards/swe-v4-sol-v37.png" width="2400" height="1725" loading="lazy" alt="Preview of the GPT-5.6 Sol effort card. Open the study for readable charts and tables."></a>
+    </article>
+
+    <article class="suite-feature suite-preview" aria-labelledby="terra-v36-heading">
+      <div>
+        <p class="suite-label">September 17, 2026 &middot; 115 runs &middot; Code quality protocol v3.6 and the v3.6.1 top-up</p>
+        <h3 id="terra-v36-heading"><a href="benchmarks/swe-v4-terra-v36.html">GPT-5.6 Terra across every effort level</a></h3>
+        <p class="suite-takeaway">The steepest effort curve: 59.70 at Low to 89.05 at Max, where it passes every task.</p>
+        <div class="suite-downloads"><a href="benchmarks/swe-v4-terra-v36.html">Read the study</a><a href="assets/reports/vulcanbench-swe-v4-terra-v36-report.pdf">Full PDF</a><a href="benchmarks/swe-v4-terra-v36.html#cost">Cost and tokens card</a><a href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-terra-v36">GitHub evidence</a></div>
+      </div>
+      <a href="benchmarks/swe-v4-terra-v36.html" aria-label="Read the GPT-5.6 Terra effort report"><img src="assets/cards/swe-v4-terra-v36.png" width="2400" height="1725" alt="Preview of the GPT-5.6 Terra effort card. Open the study for readable charts and tables."></a>
+    </article>
+
+    <article class="suite-feature suite-preview" aria-labelledby="gpt55-luna-v35-heading">
+      <div>
+        <p class="suite-label">September 15, 2026 &middot; 207 runs &middot; Code quality protocol v3.5</p>
+        <h3 id="gpt55-luna-v35-heading"><a href="benchmarks/swe-v4-gpt55-luna-v35.html">GPT-5.5 vs. GPT-5.6 Luna across every effort level</a></h3>
+        <p class="suite-takeaway">GPT-5.5 leads at Low and Medium, Luna from High up, and Luna costs 17 to 75 times less per task.</p>
+        <div class="suite-downloads"><a href="benchmarks/swe-v4-gpt55-luna-v35.html">Read the study</a><a href="assets/reports/vulcanbench-swe-v4-gpt55-luna-v35-report.pdf">Full PDF</a><a href="benchmarks/swe-v4-gpt55-luna-v35.html#cost">Cost and tokens card</a><a href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-gpt55-luna-v35">GitHub evidence</a></div>
+      </div>
+      <a href="benchmarks/swe-v4-gpt55-luna-v35.html" aria-label="Read the GPT-5.5 and GPT-5.6 Luna effort comparison"><img src="assets/cards/swe-v4-gpt55-luna-v35.png" width="2400" height="1725" loading="lazy" alt="Preview of the GPT-5.5 and GPT-5.6 Luna comparison card. Open the study for readable charts and tables."></a>
+    </article>
+
+    <article class="suite-feature suite-preview" aria-labelledby="astra-fable-v34-heading">
+      <div>
+        <p class="suite-label">September 9, 2026 &middot; 230 runs rescored &middot; Code quality protocol v3.4</p>
+        <h3 id="astra-fable-v34-heading"><a href="benchmarks/swe-v4-astra-fable51-v34.html">GPT-6 Astra vs. Fable 5.1 under a neutral Code quality panel</a></h3>
+        <p class="suite-takeaway">Fable 5.1 scores higher at every matched effort; Astra is faster and costs $1.48 to $2.57 a task against Fable&rsquo;s $7.96 to $14.49.</p>
+        <div class="suite-downloads"><a href="benchmarks/swe-v4-astra-fable51-v34.html">Read the study</a><a href="assets/reports/vulcanbench-swe-v4-astra-fable51-v34-report.pdf">Full PDF</a><a href="benchmarks/swe-v4-astra-fable51-v34.html#cost">Cost and tokens card</a><a href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-astra-fable51-v34">GitHub evidence</a></div>
+      </div>
+      <a href="benchmarks/swe-v4-astra-fable51-v34.html" aria-label="Read the Astra and Fable neutral-panel comparison"><img src="assets/cards/swe-v4-astra-fable51-v34.png" width="2400" height="1725" loading="lazy" alt="Preview of the neutral-panel comparison card. Open the study for readable charts and tables."></a>
+    </article>
+    <p class="archive-model-label">Models measured on this suite</p>
+    <div class="models-strip" aria-label="Browse Frontier v4 results by model">
+      <a class="model-chip" href="models/gpt-6-astra.html"><b>GPT-6 Astra</b><span>OpenAI</span></a>
+      <a class="model-chip" href="models/fable-5-1.html"><b>Fable 5.1</b><span>Anthropic</span></a>
+      <a class="model-chip" href="models/gpt-5-5.html"><b>GPT-5.5</b><span>OpenAI</span></a>
+      <a class="model-chip" href="models/gpt-5-6-luna.html"><b>GPT-5.6 Luna</b><span>OpenAI</span></a>
+      <a class="model-chip" href="models/gpt-5-6-terra.html"><b>GPT-5.6 Terra</b><span>OpenAI</span></a>
+      <a class="model-chip" href="models/gpt-6-luna.html"><b>GPT-6 Luna</b><span>OpenAI</span></a>
+      <a class="model-chip" href="models/gpt-6-sol.html"><b>GPT-6 Sol</b><span>OpenAI</span></a>
+      <a class="model-chip" href="models/gpt-6-1-sol.html"><b>GPT-6.1 Sol</b><span>OpenAI</span></a>
+      <a class="model-chip" href="models/grok-4-7.html"><b>Grok 4.7</b><span>xAI</span></a>
+      <a class="model-chip" href="models/claude-sonnet-5-5.html"><b>Claude Sonnet 5.5</b><span>Anthropic</span></a>
+      <a class="model-chip" href="models/claude-haiku-5-5.html"><b>Claude Haiku 5.5</b><span>Anthropic</span></a>
+      <a class="model-chip" href="models/muse-wonder-full.html"><b>Muse Wonder Full</b><span>Meta</span></a>
+      <a class="model-chip" href="models/deepseek-v4-1-flash.html"><b>DeepSeek V4.1 Flash</b><span>DeepSeek</span></a>
+      <a class="model-chip" href="models/reflection-beam.html"><b>Reflection Beam</b><span>Reflection</span></a>
+      <a class="model-chip" href="models/gpt-6-1-terra.html"><b>GPT-6.1 Terra</b><span>OpenAI</span></a>
+      <a class="model-chip" href="models/claude-fable-5-2.html"><b>Claude Fable 5.2</b><span>Anthropic</span></a>
+      <a class="model-chip" href="models/gpt-6-2-sol.html"><b>GPT-6.2 Sol</b><span>OpenAI</span></a>
+      <a class="model-chip" href="models/gemini-4-neon.html"><b>Gemini 4 Neon</b><span>Google</span></a>
+      <a class="model-chip" href="models/gpt-6-2-astra.html"><b>GPT-6.2 Astra</b><span>OpenAI</span></a>
+    </div>
+  </section>
+
+  <section class="suite-section suite-archive" id="archive" aria-labelledby="archive-heading">
+    <header class="suite-heading">
+      <div><p class="suite-label">Archive</p><h2 id="archive-heading">Earlier suites &amp; studies</h2></div>
+      <a href="#swe-v4">Back to Frontier v4 &uarr;</a>
+    </header>
+    <p class="suite-description">Eval Suite 3, earlier coding suites, voice-v1 and special studies, each on its own task set and scoring method, not the Frontier v4 scale.</p>
+    <p class="archive-model-label">Browse historical reports by model</p>
+
+  <div class="models-strip" aria-label="Browse historical results by model">
+    <a class="model-chip" href="models/claude-fable-5.html"><b>Claude Fable 5</b><span>Anthropic</span></a>
+    <a class="model-chip" href="models/claude-opus-4-8.html"><b>Claude Opus 4.8</b><span>Anthropic</span></a>
+    <a class="model-chip" href="models/claude-sonnet-5.html"><b>Claude Sonnet 5</b><span>Anthropic</span></a>
+    <a class="model-chip" href="models/claude-opus-5.html"><b>Claude Opus 5</b><span>Anthropic</span></a>
+    <a class="model-chip" href="models/claude-haiku-4-5.html"><b>Claude Haiku 4.5</b><span>Anthropic</span></a>
+    <a class="model-chip" href="models/gpt-5-5.html"><b>GPT-5.5</b><span>OpenAI</span></a>
+    <a class="model-chip" href="models/gpt-5-6-sol.html"><b>GPT-5.6 Sol</b><span>OpenAI</span></a>
+    <a class="model-chip" href="models/gpt-realtime.html"><b>GPT Realtime</b><span>OpenAI</span></a>
+    <a class="model-chip" href="models/grok-4-6.html"><b>Grok 4.6</b><span>xAI</span></a>
+    <a class="model-chip" href="models/grok-4-5.html"><b>Grok 4.5</b><span>xAI</span></a>
+    <a class="model-chip" href="models/grok-voice-think-fast-2-0.html"><b>Grok Voice Think Fast 2.0</b><span>xAI</span></a>
+    <a class="model-chip" href="models/glm-5-2.html"><b>GLM-5.2</b><span>Z.ai</span></a>
+    <a class="model-chip" href="models/glm-5-3.html"><b>GLM 5.3</b><span>Z.ai</span></a>
+    <a class="model-chip" href="models/kimi-k3.html"><b>Kimi K3</b><span>Moonshot AI</span></a>
+    <a class="model-chip" href="models/qwen3-8-max.html"><b>Qwen3.8-Max</b><span>Alibaba</span></a>
+    <a class="model-chip" href="models/qwen3-8-27b.html"><b>Qwen3.8-27B</b><span>Alibaba</span></a>
+    <a class="model-chip" href="models/muse-spark-1-2.html"><b>Muse Spark 1.2</b><span>Meta</span></a>
+    <a class="model-chip" href="models/deepseek-v4-pro.html"><b>DeepSeek V4 Pro</b><span>DeepSeek</span></a>
+    <a class="model-chip" href="models/deepseek-v4-flash.html"><b>DeepSeek V4-Flash</b><span>DeepSeek</span></a>
+  </div>
+
+  <div class="report-list">
+
+    <details class="archive-list"><summary>Show the 20 earlier reports</summary>
+    <a class="report-row" href="benchmarks/20-musespark-pi-harness.html">
+      <div class="no">Report<b>20</b></div>
+      <div>
+        <div class="rtitle">Muse Spark 1.2 in Pi vs. a bare-bones harness</div>
+        <div class="rsub">Our first open-source-harness study: Pi beats the bare loop at every effort level, 4.3 to 17.4 points. And the integrity audit caught the model hunting the host for answer keys: 17 of 69 Pi cells were replaced by kernel-confined, audited-clean reruns that cut the headline gap roughly in half.</div>
+        <div class="meta">2026-08-28 &middot; 23 tasks &middot; 138 scored cells &middot; v3 suite &middot; Harness Study No. 04</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+
+    <a class="report-row" href="benchmarks/19-musespark-effort.html">
+      <div class="no">Report<b>19</b></div>
+      <div>
+        <div class="rtitle">Muse Spark 1.2 across the effort knob</div>
+        <div class="rsub">Meta&rsquo;s flagship runs the steepest backward reasoning dial measured on v3: 87.0% at low, 52.2% at xhigh, &minus;34.8 points. Higher effort converts wrong answers into wall-clock timeouts, and ten of the fifteen timed-out runs never wrote a line.</div>
+        <div class="meta">2026-08-25 &middot; 23 tasks &middot; 69 runs &middot; v3 suite</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+
+    <a class="report-row" href="benchmarks/18-glm53-zcode-harness.html">
+      <div class="no">Report<b>18</b></div>
+      <div>
+        <div class="rtitle">GLM 5.3 in ZCode vs. a bare-bones harness</div>
+        <div class="rsub">Our first subscription-harness study: the same GLM 5.3 through Z.ai&rsquo;s own ZCode harness and through a bare-bones API loop. The effort knob points opposite directions, and at max the harness is worth 21.8 points: 65.2% becomes 87.0%, with zero timed-out runs.</div>
+        <div class="meta">2026-08-24 &middot; 23 tasks &middot; 138 runs &middot; v3 suite &middot; Harness Study No. 03</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+
+    <a class="report-row" href="benchmarks/17-qwen38-27b-effort.html">
+      <div class="no">Report<b>17</b></div>
+      <div>
+        <div class="rtitle">Qwen3.8-27B across the effort knob</div>
+        <div class="rsub">Alibaba&rsquo;s open-weights 27B runs the reasoning dial backward: 82.6% at low and medium, 73.9% at xhigh, and 2.4&times; slower for it. Far more robust than the Qwen3.8-Max flagship on the same knob.</div>
+        <div class="meta">2026-08-21 &middot; 23 tasks &middot; 129 runs &middot; v3 suite</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+
+    <a class="report-row" href="benchmarks/16-grok46-grok-build.html">
+      <div class="no">Report<b>16</b></div>
+      <div>
+        <div class="rtitle">Grok 4.6 in Grok Build vs. Cursor vs. a bare-bones harness</div>
+        <div class="rsub">The first three-way harness study: one model, three delivery systems. Inside xAI&rsquo;s own harness the effort knob is monotone and ends at 92.8%, the best result this suite has recorded for Grok 4.6.</div>
+        <div class="meta">2026-08-18 &middot; 23 tasks &middot; 277 runs &middot; v3 suite &middot; Harness Study No. 02</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+
+    <a class="report-row" href="benchmarks/15-grok46-cursor-harness.html">
+      <div class="no">Report<b>15</b></div>
+      <div>
+        <div class="rtitle">Grok 4.6 in Cursor vs. a bare-bones harness</div>
+        <div class="rsub">Our first model &times; harness study: the same Grok 4.6 through Cursor and through a deliberately minimal reference loop. The harness is worth 14.5 points at high effort and nothing measurable elsewhere; the agent&rsquo;s 299 web-fetch attempts were all refused.</div>
+        <div class="meta">2026-08-16 &middot; 23 tasks &middot; 368 runs &middot; v3 suite &middot; Harness Study No. 01</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+
+    <a class="report-row" href="benchmarks/14-grok-46-effort.html">
+      <div class="no">Report<b>14</b></div>
+      <div>
+        <div class="rtitle">Grok 4.6 across the effort knob</div>
+        <div class="rsub">xAI&rsquo;s newest model peaks mid-knob: 87.0% at medium, 73.9% at its shipped default, and the new xhigh level recovers less than half the drop. Failures shift from wrong answers to unfinished runs as effort rises.</div>
+        <div class="meta">2026-08-12 &middot; 23 tasks &middot; 92 runs &middot; v3 suite</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+
+    <a class="report-row" href="benchmarks/13-deepseek-v4-pro.html">
+      <div class="no">Report<b>13</b></div>
+      <div>
+        <div class="rtitle">DeepSeek V4 Pro vs V4-Flash</div>
+        <div class="rsub">Same 87.0% pass@1 at high effort. Pro uses 55% fewer tokens and runs 38% faster, but its higher token price makes the sweep 29% more expensive.</div>
+        <div class="meta">2026-08-09 &middot; 23 tasks &middot; 138 runs &middot; v3 suite</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+
+    <a class="report-row" href="benchmarks/12-qwen38-max.html">
+      <div class="no">Report<b>12</b></div>
+      <div>
+        <div class="rtitle">Qwen3.8-Max across the effort knob</div>
+        <div class="rsub">Alibaba&rsquo;s flagship debuts on v3 with an effort knob that runs backwards: 81.2% at low, 55.1% at its shipped default, and every failure at higher effort is an unfinished run rather than a wrong answer.</div>
+        <div class="meta">2026-08-04 &middot; 23 tasks &middot; 202 runs &middot; v3 suite</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+
+    <a class="report-row" href="benchmarks/11-voice-tax.html">
+      <div class="no">Report<b>11</b></div>
+      <div>
+        <div class="rtitle">Grok Voice Think Fast 2.0 vs GPT Realtime</div>
+        <div class="rsub">The same 200 questions, typed vs spoken: Grok pays +3.3 pp for hearing instead of reading, GPT Realtime +4.0; both lose ~10 pp on spoken arithmetic.</div>
+        <div class="meta">2026-07-31 &middot; 200 questions &middot; 1,840 units &middot; voice-v1 suite</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+
+    <a class="report-row" href="benchmarks/10-opus5-effort.html">
+      <div class="no">Report<b>10</b></div>
+      <div>
+        <div class="rtitle">Claude Opus 5 across the effort knob</div>
+        <div class="rsub">Opus 5 debuts on v3: its cheapest setting wins at 20/23 and $0.70/solved; score falls at every step up the knob while cost triples.</div>
+        <div class="meta">2026-07-26 &middot; 23 tasks &middot; 69 runs &middot; v3 suite</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+
+    <a class="report-row" href="benchmarks/09-contamination.html">
+      <div class="no">Report<b>09</b></div>
+      <div>
+        <div class="rtitle">Does contamination move Claude Opus 5&rsquo;s score?</div>
+        <div class="rsub">A controlled A/B: 13 tasks Opus 5 could have memorised vs 13 it cannot have seen. 11/13 vs 12/13, one genuine miss each; no detectable effect.</div>
+        <div class="meta">2026-07-25 &middot; 26 tasks &middot; 26 runs &middot; contamination study</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+
+    <a class="report-row" href="benchmarks/08-kimi-k3.html">
+      <div class="no">Report<b>08</b></div>
+      <div>
+        <div class="rtitle">Kimi K3 vs Grok 4.5, Fable 5 &amp; GPT-5.6 Sol</div>
+        <div class="rsub">Kimi K3 joins the v3 board: Grok 4.5 keeps the lead at 91% and the lowest $/solved; K3 debuts at 74%, 87% with an extended budget.</div>
+        <div class="meta">2026-07-19 &middot; 23 tasks &middot; 28 Kimi runs &middot; v3 suite</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+
+    <a class="report-row" href="benchmarks/07-grok-fable-sol.html">
+      <div class="no">Report<b>07</b></div>
+      <div>
+        <div class="rtitle">Grok 4.5 vs Fable 5 vs GPT-5.6 Sol</div>
+        <div class="rsub">Grok leads at 91% from medium effort; only Sol climbs with the knob; two hard tasks go 0-for-27.</div>
+        <div class="meta">2026-07-12 &middot; 23 tasks &middot; 207 runs &middot; v3 suite</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+
+    <a class="report-row" href="benchmarks/06-reliability.html">
+      <div class="no">Report<b>06</b></div>
+      <div>
+        <div class="rtitle">Opus 4.8 vs Haiku 4.5</div>
+        <div class="rsub">Five runs per task: the cheapest model wins on dependability; pass@1 hides coin flips.</div>
+        <div class="meta">2026-07-07 &middot; 15 evals &middot; 135 runs &middot; reliability study</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+
+    <a class="report-row" href="benchmarks/05-effort-matrix.html">
+      <div class="no">Report<b>05</b></div>
+      <div>
+        <div class="rtitle">Fable 5 vs Opus 4.8</div>
+        <div class="rsub">A four-way pass@1 tie; effort helps Opus and backfires for Fable.</div>
+        <div class="meta">2026-07-04 &middot; 15 evals &middot; 60 runs &middot; frontier-hard tier</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+
+    <a class="report-row" href="benchmarks/04-fable-opus-gpt55.html">
+      <div class="no">Report<b>04</b></div>
+      <div>
+        <div class="rtitle">Fable 5 vs Opus 4.8 vs GPT-5.5</div>
+        <div class="rsub">Four configurations, fifteen evals, each misses a different task.</div>
+        <div class="meta">2026-07-02 &middot; 15 evals &middot; 60 runs &middot; corrected costs</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+
+    <a class="report-row" href="benchmarks/03-fable-sonnet-glm.html">
+      <div class="no">Report<b>03</b></div>
+      <div>
+        <div class="rtitle">Fable 5 vs Sonnet 5 vs GLM-5.2</div>
+        <div class="rsub">Accuracy converges; efficiency spans an order of magnitude.</div>
+        <div class="meta">2026-07-01 &middot; 10 tasks &middot; 30 runs</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+
+    <a class="report-row" href="benchmarks/02-effort-sweep.html">
+      <div class="no">Report<b>02</b></div>
+      <div>
+        <div class="rtitle">Sonnet 5 vs Opus 4.8</div>
+        <div class="rsub">Does more thinking effort pay off? Cost versus correctness across low, medium, high.</div>
+        <div class="meta">2026-06-30 &middot; 52 tasks &middot; 936 runs</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+
+    <a class="report-row" href="benchmarks/01-cost-pilot.html">
+      <div class="no">Report<b>01</b></div>
+      <div>
+        <div class="rtitle">Sonnet 5 vs Opus 4.8</div>
+        <div class="rsub">The pilot that established cost as the live axis once correctness saturates.</div>
+        <div class="meta">2026-07-01 &middot; 4 tasks &middot; 24 runs</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+    </details>
+
+  </div>
+  </section>
+</main>
+
+<footer>
+  <div class="rule"></div>
+  <div class="inner">
+    <span class="tag">Measured across tasks, effort, time and cost.</span>
+    <nav class="fnav">
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="reports.html">Reports</a>
+      <a href="leaderboard.html">Leaderboard</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="blog.html">Blog</a>
+      <a href="support.html">Support</a>
+      <a href="https://github.com/morganlinton/VulcanBench">Repository</a>
+    </nav>
+    <span class="brandf"><img class="mark" src="assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'"><span><span class="v">Vulcan</span><span class="rest">Bench</span></span></span>
+  </div>
+</footer>
+
+<script src="site.js?v=15" defer></script>
+</body>
+</html>

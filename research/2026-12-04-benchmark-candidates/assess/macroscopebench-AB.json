@@ -1,0 +1,497 @@
+{
+ "product": "MacroscopeBench (Macroscope code review benchmark board)",
+ "slug": "macroscopebench",
+ "repo": null,
+ "licence": "No licence or terms for the results; only the customer T&Cs (2026-10-20) exist; see licence/macroscopebench.json (ambiguous). Not rated here.",
+ "edition_note": "Current public board at https://macroscope.com/benchmark, read 2026-12-04 with the Highest reasoning switch off (67 rows, all efforts); data file benchmark/llms.txt (67 configuration rows). No login, paywall or gate on any result.",
+ "version_or_commit": "No version label. Board/data file read 2026-12-04T14:32Z: 67 configurations, 21 models, llms.txt SHA-256 a5e35302ea18d3236296bd3f91785441ca4a5e9a8b88c0ca44ea5eba60e1bd8d; latest dated release note 2026-11-27.",
+ "range": "AB",
+ "calibration": [
+  {
+   "id": "A1",
+   "level": "native",
+   "addon": false,
+   "note": "All 100 rows of the board CSV carry model and effort columns (efforts low, medium, high, extra-high, max; llms.txt says Extra-high is Codex's xhigh). Methodology states each result identifies model, harness, effort and suite version. Quoted row shows the pattern.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "29,GPT-6.2 Astra,OpenAI,Codex,extra-high,False,23,89.0531",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A2",
+   "level": "native",
+   "addon": false,
+   "note": "Public static page with a visible update date, and a public CSV of all 100 rows (also in the public site repository, read via raw.githubusercontent.com).",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "Updated 2026-11-24 · 23 tasks · 21 models · 100 model×effort columns · 2267 runs · v4 suite",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A4",
+   "level": "native",
+   "addon": false,
+   "note": "The CSV has a harness column filled on all 100 rows (Claude Code, Codex, Cursor, Antigravity, Muse Code, Mirror CLI 0.1.1, DeepSeek Harness 0.2.1-rc.2); reports add CLI versions.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "rank,model,lab,harness,effort,best_effort,n,combined_33",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A5",
+   "level": "native",
+   "addon": false,
+   "note": "Owner-run (Morgan Linton) on vendor harnesses with subscriptions or API keys; not vendor self-reported. benchmark-your-model.html offers paid private runs that appear on the public board only if the client chooses and the run used the identical public method; still run by VulcanBench.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "VulcanBench prepares the task, captures the resulting patch, and runs verification and scoring.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A7",
+   "level": "native",
+   "addon": false,
+   "note": "Board updated 2026-11-24, 10 days before 2026-12-04; GPT-6.2 Astra sweep run 2026-11-23 (llms.txt).",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "Updated 2026-11-24 · 23 tasks · 21 models · 100 model×effort columns",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B1",
+   "level": "native",
+   "addon": false,
+   "note": "Exact row GPT-6.2 Astra, Codex, extra-high (= Codex xhigh per llms.txt). Other efforts also present (low, medium, high, max).",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "29,GPT-6.2 Astra,OpenAI,Codex,extra-high,False,23,89.0531,0.3556",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B12",
+   "level": "native",
+   "addon": false,
+   "note": "Exact row GPT-6.1 Terra, Codex, extra-high (= xhigh). All five efforts present.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "69,GPT-6.1 Terra,OpenAI,Codex,extra-high,False,23,83.6751,2.0925",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B26",
+   "level": "native",
+   "addon": false,
+   "note": "Exact row Opus 5.5, Claude Code, max. Caveat for the lead: llms.txt says Claude Code's refusal fallback was on and Opus 4.8 wrote 47.8% of replies at Max; the board still labels the row Opus 5.5 max.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "17,Opus 5.5,Anthropic,Claude Code,max,False,23,90.2197,1.0241",
+   "rendered": false,
+   "gated": false
+  }
+ ],
+ "items": [
+  {
+   "id": "A1",
+   "level": "native",
+   "addon": false,
+   "note": "All 67 configuration rows in llms.txt and all 67 rendered table rows name a versioned model and an explicit effort label (low/medium/high/xhigh/max effort). Judgement calls: \"Muse Wonder\" carries no version number (Macroscope docs list it as muse-wonder-1-0); \"DeepSeek V4.1 Flash\" does not say which build (the release notes also name a dated build deepseek-v4-1-flash-1017); chart labels shorten names (e.g. \"Gemini 3.8 · medium\") but the table and data file give full names. None of these rows is in the cohort.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Claude Opus 5.5\tmax effort\t3\t83.92\t91.67",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A2",
+   "level": "partial",
+   "addon": false,
+   "note": "Public, no login, and capturable as plain text (llms.txt, 67 tab-separated rows with benchmark_id, dataset_id, harness_version, api_version). But the board and data file carry no date: no last-updated line, no per-row date, no time element, no dateModified in the Dataset JSON-LD (api_version 2026-09-11 is identical on all rows and is not a result date). Dates exist only in the release notes (e.g. \"November 27, 2026 Claude Sonnet 5.5 Joins MacroscopeBench\"), i.e. in documentation, so partial. Judgement call: a rater who accepts release-note dating would rate native.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Columns are tab-separated: model, configuration, k, score, recall_any_of_k_pct, precision_pct, cost_usd_per_task, median_latency_seconds, recall_average_trial_pct",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A3",
+   "level": "native",
+   "addon": false,
+   "note": "Score is F1 (harmonic mean of recall and precision) shown as a percentage, 0-100; board range 44.7 to 83.9.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Overall Score: the final benchmark export's supplied f1Score, converted to a percentage for display",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A4",
+   "level": "native",
+   "addon": false,
+   "note": "The harness is stated as one fixed Macroscope review harness (prompt, tool schema, judge configuration) for all models, and every llms.txt row carries a harness_version hash. Docs claim more than the data: the \"same harness across all models and runs\" claim sits beside 7 distinct harness_version hashes over the 67 rows (41 on 4d954b..., 19 on 3df6e0..., 2+2+1+1+1 others, e.g. GPT-6.1 Terra and Gemini 4 Argon rows). The harness is proprietary and unnamed beyond the hash; rated on stated-per-result, flagged.",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "For the model comparisons published in Fireworks' Specialized Intelligence Index, we use the same prompt, tool schema, harness and judge configuration across all models and runs.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A5",
+   "level": "native",
+   "addon": false,
+   "note": "Owner-run: Macroscope runs every configuration through its own harness, three runs each, scored by its LLM judges; no row is vendor-submitted. Caveat for the lead (not a level change): Macroscope is a code-review vendor, not a model vendor, but it resells inference for most ranked models and says it uses the board to tune its own product (board header: \"the benchmark we use to build and tune Macroscope Code Review\").",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "For each task, we check out the repository at the evaluated commit and use the code reviewer being tested to review the diff between that commit and its parent.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A6",
+   "level": "native",
+   "addon": false,
+   "note": "Code review of real bug-introducing commits (reviewing code), an SDLC task.",
+   "url": "https://macroscope.com/benchmark",
+   "quote": "MacroscopeBench tests whether code reviewers catch real bugs at the commits that introduced them.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A7",
+   "level": "native",
+   "addon": false,
+   "note": "Release notes dated 2026-11-27 (Claude Sonnet 5.5) and 2026-11-20 (GPT-6.2 Astra/Sol, Gemini 4 Neon/Hydrogen), both within 30 days of 2026-12-04; the Sonnet 5.5 and GPT-6.2 rows are on the live board. Date comes from the release notes, not the board (see A2).",
+   "url": "https://docs.macroscope.com/changelog",
+   "quote": "November 27, 2026 Claude Sonnet 5.5 Joins MacroscopeBench MacroscopeBench now publishes Claude Sonnet 5.5 at low, medium, and high reasoning.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A8",
+   "level": "native",
+   "addon": false,
+   "note": "Top score 83.9 (Claude Opus 5.5 max), next 83.2, 82.3, 81.7; scores span 44.7 to 83.9, so the top is not near the 100 ceiling and frontier rows are spread over several points. Same figures on the rendered board (top row 83.9).",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Claude Opus 5.5\tmax effort\t3\t83.92\t91.67\t84.04",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A9",
+   "level": "native",
+   "addon": false,
+   "note": "Macroscope's own proprietary benchmark, run by Macroscope; not an Artificial Analysis evaluation (no AA mention on the board, data file or method post).",
+   "url": "https://macroscope.com/blog/macroscopebench",
+   "quote": "MacroscopeBench is a proprietary benchmark that we built to allow us to assess real-world code review performance across different models and code review systems.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B1",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version GPT-6.2 Astra is on the board only at high, medium, low (no xhigh row; board read with all efforts shown). Quoted row is the nearest effort (high).",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.2 Astra\thigh effort\t3\t83.23\t80.56",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B2",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version GPT-6.2 Astra is on the board only at high, medium, low (no max row; board read with all efforts shown). Quoted row is the nearest effort (high).",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.2 Astra\thigh effort\t3\t83.23\t80.56",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B3",
+   "level": "native",
+   "addon": false,
+   "note": "Exact row GPT-6.2 Astra / high effort in llms.txt and on the rendered board (all-efforts view). Board efforts for this model: high, medium, low.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.2 Astra\thigh effort\t3\t83.23\t80.56",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B4",
+   "level": "native",
+   "addon": false,
+   "note": "Exact row GPT-6.2 Astra / medium effort in llms.txt and on the rendered board (all-efforts view). Board efforts for this model: high, medium, low.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.2 Astra\tmedium effort\t3\t81.45\t79.17",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B5",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version GPT-6.2 Sol is on the board only at high, medium, low (no max row; board read with all efforts shown). Quoted row is the nearest effort (high).",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.2 Sol\thigh effort\t3\t81.72\t80.56",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B6",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version GPT-6.2 Sol is on the board only at high, medium, low (no xhigh row; board read with all efforts shown). Quoted row is the nearest effort (high).",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.2 Sol\thigh effort\t3\t81.72\t80.56",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B7",
+   "level": "native",
+   "addon": false,
+   "note": "Exact row GPT-6.2 Sol / high effort in llms.txt and on the rendered board (all-efforts view). Board efforts for this model: high, medium, low.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.2 Sol\thigh effort\t3\t81.72\t80.56",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B8",
+   "level": "native",
+   "addon": false,
+   "note": "Exact row GPT-6.2 Sol / medium effort in llms.txt and on the rendered board (all-efforts view). Board efforts for this model: high, medium, low.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.2 Sol\tmedium effort\t3\t80.00\t75.69",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B9",
+   "level": "native",
+   "addon": false,
+   "note": "Exact row GPT-6.2 Sol / low effort in llms.txt and on the rendered board (all-efforts view). Board efforts for this model: high, medium, low.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.2 Sol\tlow effort\t3\t72.96\t68.06",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B10",
+   "level": "native",
+   "addon": false,
+   "note": "Exact row GPT-6.1 Sol / max effort in llms.txt and on the rendered board (all-efforts view). Board efforts for this model: max, xhigh, high, medium, low.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.1 Sol\tmax effort\t3\t78.52\t72.22",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B11",
+   "level": "native",
+   "addon": false,
+   "note": "Exact row GPT-6.1 Sol / medium effort in llms.txt and on the rendered board (all-efforts view). Board efforts for this model: max, xhigh, high, medium, low.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.1 Sol\tmedium effort\t3\t73.54\t64.58",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B12",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version GPT-6.1 Terra is on the board only at high, medium, low (no xhigh row; board read with all efforts shown). Quoted row is the nearest effort (high).",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.1 Terra\thigh effort\t3\t82.33\t79.17",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B13",
+   "level": "native",
+   "addon": false,
+   "note": "Exact row GPT-6.1 Terra / high effort in llms.txt and on the rendered board (all-efforts view). Board efforts for this model: high, medium, low.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.1 Terra\thigh effort\t3\t82.33\t79.17",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B14",
+   "level": "native",
+   "addon": false,
+   "note": "Exact row GPT-6.1 Terra / medium effort in llms.txt and on the rendered board (all-efforts view). Board efforts for this model: high, medium, low.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6.1 Terra\tmedium effort\t3\t81.24\t78.47",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B15",
+   "level": "native",
+   "addon": false,
+   "note": "Exact row GPT-6 Luna / xhigh effort in llms.txt and on the rendered board (all-efforts view). Board efforts for this model: max, xhigh, high, medium, low.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6 Luna\txhigh effort\t3\t68.21\t65.97",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B16",
+   "level": "native",
+   "addon": false,
+   "note": "Exact row GPT-6 Luna / high effort in llms.txt and on the rendered board (all-efforts view). Board efforts for this model: max, xhigh, high, medium, low.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6 Luna\thigh effort\t3\t65.60\t63.89",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B17",
+   "level": "native",
+   "addon": false,
+   "note": "Exact row GPT-6 Luna / medium effort in llms.txt and on the rendered board (all-efforts view). Board efforts for this model: max, xhigh, high, medium, low.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6 Luna\tmedium effort\t3\t62.39\t59.72",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B18",
+   "level": "native",
+   "addon": false,
+   "note": "Exact row GPT-6 Luna / low effort in llms.txt and on the rendered board (all-efforts view). Board efforts for this model: max, xhigh, high, medium, low.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "GPT-6 Luna\tlow effort\t3\t44.74\t52.78",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B19",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version Gemini 4 Neon is on the board only at high, medium, low (no xhigh row; board read with all efforts shown). Quoted row is the nearest effort (high).",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Gemini 4 Neon\thigh effort\t3\t80.24\t80.56",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B20",
+   "level": "native",
+   "addon": false,
+   "note": "Exact row Gemini 4 Neon / high effort in llms.txt and on the rendered board (all-efforts view). Board efforts for this model: high, medium, low.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Gemini 4 Neon\thigh effort\t3\t80.24\t80.56",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B21",
+   "level": "native",
+   "addon": false,
+   "note": "Exact row Gemini 4 Neon / medium effort in llms.txt and on the rendered board (all-efforts view). Board efforts for this model: high, medium, low.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Gemini 4 Neon\tmedium effort\t3\t78.86\t77.08",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B22",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Gemini 4 Carbon (high) at any effort. Searched the full board (67 rows, Highest reasoning switch off, all efforts), the data file benchmark/llms.txt (67 configuration rows, 268 severity rows) and the release notes; no public code exists to search. Gemini 4 rows on the board are Neon, Hydrogen and Argon only.",
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B23",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version Claude Fable 5.2 is on the board only at xhigh, high, medium, low (no max row; board read with all efforts shown). Quoted row is the nearest effort (xhigh).",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Claude Fable 5.2\txhigh effort\t3\t78.51\t79.17",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B24",
+   "level": "native",
+   "addon": false,
+   "note": "Exact row Claude Fable 5.2 / xhigh effort in llms.txt and on the rendered board (all-efforts view). Board efforts for this model: xhigh, high, medium, low.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Claude Fable 5.2\txhigh effort\t3\t78.51\t79.17",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B25",
+   "level": "native",
+   "addon": false,
+   "note": "Exact row Claude Fable 5.2 / high effort in llms.txt and on the rendered board (all-efforts view). Board efforts for this model: xhigh, high, medium, low.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Claude Fable 5.2\thigh effort\t3\t75.98\t75.69",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B26",
+   "level": "native",
+   "addon": false,
+   "note": "Exact row Claude Opus 5.5 / max effort in llms.txt and on the rendered board (all-efforts view). Board efforts for this model: max, xhigh, high, medium, low.",
+   "url": "https://macroscope.com/benchmark/llms.txt",
+   "quote": "Claude Opus 5.5\tmax effort\t3\t83.92\t91.67",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B27",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Claude Haiku 5.5 (xhigh) at any effort. Searched the full board (67 rows, Highest reasoning switch off, all efforts), the data file benchmark/llms.txt (67 configuration rows, 268 severity rows) and the release notes; no public code exists to search. Claude rows on the board are Opus 5.5, Opus 5, Fable 5.2 and Sonnet 5.5 only.",
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B28",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Claude Haiku 5.5 (medium) at any effort. Searched the full board (67 rows, Highest reasoning switch off, all efforts), the data file benchmark/llms.txt (67 configuration rows, 268 severity rows) and the release notes; no public code exists to search. Claude rows on the board are Opus 5.5, Opus 5, Fable 5.2 and Sonnet 5.5 only.",
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B29",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Claude Haiku 5.5 (low) at any effort. Searched the full board (67 rows, Highest reasoning switch off, all efforts), the data file benchmark/llms.txt (67 configuration rows, 268 severity rows) and the release notes; no public code exists to search. Claude rows on the board are Opus 5.5, Opus 5, Fable 5.2 and Sonnet 5.5 only.",
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B30",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Muse Ember (max) at any effort. Searched the full board (67 rows, Highest reasoning switch off, all efforts), the data file benchmark/llms.txt (67 configuration rows, 268 severity rows) and the release notes; no public code exists to search. The board has \"Muse Wonder\" (low effort only), a different model; the release notes mention a Check Run Agent model \"ember-1, built on Kimi K3\", which is not Muse Ember and not on the board.",
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B31",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Muse Ember (xhigh) at any effort. Searched the full board (67 rows, Highest reasoning switch off, all efforts), the data file benchmark/llms.txt (67 configuration rows, 268 severity rows) and the release notes; no public code exists to search. The board has \"Muse Wonder\" (low effort only), a different model; the release notes mention a Check Run Agent model \"ember-1, built on Kimi K3\", which is not Muse Ember and not on the board.",
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "gated": false
+  }
+ ],
+ "blocked": [
+  "curl to macroscope.com refused by the cloud proxy (CONNECT 403); all MacroscopeBench pages read in the built-in browser (own tab, closed). No blocks or rate limits there."
+ ],
+ "security_notes": []
+}

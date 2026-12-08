@@ -1,0 +1,504 @@
+{
+ "product": "VulcanBench Frontier v4 leaderboard",
+ "slug": "vulcanbench",
+ "repo": "https://github.com/morganlinton/VulcanBench (harness); board data and site: https://github.com/morganlinton/VulcanBenchCOM",
+ "licence": "Harness repo Apache-2.0; site repo serving the board CSV has no LICENSE file (package.json UNLICENSED); leaderboard Dataset markup points to the Apache-2.0 LICENSE (per licence/vulcanbench.json; not re-rated here).",
+ "edition_note": "Current public Frontier v4 board (suite cii-v4, 23 tasks), free static pages and CSV; no gated content used. Commissioned private evaluations and the eval suite builder are outside the board and not counted.",
+ "version_or_commit": "Board 'Updated 2026-11-24' (100 CSV rows), read 2026-12-04T14:21Z from raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main; harness source read from VulcanBench main the same day.",
+ "range": "AB",
+ "calibration": [
+  {
+   "id": "A1",
+   "level": "native",
+   "addon": false,
+   "note": "Every one of the 100 CSV rows carries a model column with a versioned name (e.g. 'GPT-6.2 Astra', 'Fable 5.2', 'Opus 5.5', 'Gemini 4 Neon') and an effort column with one of low/medium/high/extra-high/max; no row is unlabelled. Code path: scripts/build_swe_v4_board.py builds rows from each report bundle with EFFORTS = (\"low\", \"medium\", \"high\", \"extra-high\", \"max\") (source); report pages give model ids (e.g. gpt-6.2-astra, claude-fable-5-2). Caveat: Opus 5.5 and Fable 5.1 rows ran with Claude Code's refusal fallback on, so some replies came from Opus 4.8 (47.8% of replies at Opus 5.5 max), disclosed in footnotes; the row still names the exact model and effort.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "Each result identifies the model, coding harness, effort setting, and benchmark version, so teams can compare configurations they could actually use.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A2",
+   "level": "native",
+   "addon": false,
+   "note": "Public static leaderboard page with a visible update date, plus a downloadable CSV of every column (100 rows) linked from the page; served as static files from the public site repository VulcanBenchCOM (fetched anonymously via raw.githubusercontent.com; vulcanbench.com itself 403 from the cloud proxy). Caveats: the CSV has no date column (date is on the page only); the page's JSON-LD dateModified (2026-09-19) and leaderboard.json ('updated': '2026-08-25', suite v3) are stale.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "Updated 2026-11-24 · 23 tasks · 21 models · 100 model×effort columns · 2267 runs · v4 suite",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A4",
+   "level": "native",
+   "addon": false,
+   "note": "CSV has a harness column on every row (Claude Code, Codex, Cursor, Antigravity, Muse Code, DeepSeek Harness 0.2.1-rc.2, Mirror CLI 0.1.1); board footnotes and report pages give CLI versions (e.g. Codex CLI 0.166.0, Claude Code 2.1.321, Antigravity CLI 1.5.12). Code path: build_swe_v4_board.py assigns a harness per model in each source map (source). Methodology also states each result identifies the coding harness.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "rank,model,lab,harness,effort,best_effort,n,combined_33",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A5",
+   "level": "native",
+   "addon": false,
+   "note": "The board owner runs every column: footnotes describe the owner's own subscription runs ('on the owner's Mac', 'the owner seated GPT-6.1 Sol'), and methodology says VulcanBench prepares the task, captures the patch and runs verification and scoring. VulcanBench is run by Morgan Linton (CTO of Bold Metrics, not a model vendor; llms.txt). Commissioned lab runs are private and only appear publicly if run under the identical public methodology (benchmark-your-model.html); no board column is marked as commissioned (grep of the report pages for commission/sponsor/early access/provided by found nothing). No vendor-submitted rows.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "every model here ran on a subscription except DeepSeek V4.1 Flash, which ran on a metered DeepSeek API key",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A7",
+   "level": "native",
+   "addon": false,
+   "note": "Board shows 'Updated 2026-11-24', 10 days before 2026-12-04; the newest column (GPT-6.2 Astra) ran November 23, 2026 (report page and llms.txt), and its rows (ranks 23, 25, 29, 32, 50) are in the CSV.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "Updated 2026-11-24 · 23 tasks · 21 models · 100 model×effort columns · 2267 runs · v4 suite",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B1",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for GPT-6.2 Astra at effort 'extra-high' (= xhigh); exact model version and same effort, so native. GPT-6.2 Astra has rows at max, high, extra-high, medium, low. Board 'extra-high' is the provider's xhigh: harness/effort.py maps \"extra-high\": \"xhigh\" for Codex/OpenAI, Claude Code and Antigravity (source), and the per-model report pages say 'Extra-high is Codex's xhigh' (GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra), 'Claude Code's xhigh' (Fable 5.2), 'Antigravity's xhigh' (Gemini 4 Neon).",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "29,GPT-6.2 Astra,OpenAI,Codex,extra-high,False,23,89.0531",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B12",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for GPT-6.1 Terra at effort 'extra-high' (= xhigh); exact model version and same effort, so native. GPT-6.1 Terra has rows at max, extra-high, medium, high, low. Board 'extra-high' is the provider's xhigh: harness/effort.py maps \"extra-high\": \"xhigh\" for Codex/OpenAI, Claude Code and Antigravity (source), and the per-model report pages say 'Extra-high is Codex's xhigh' (GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra), 'Claude Code's xhigh' (Fable 5.2), 'Antigravity's xhigh' (Gemini 4 Neon). Report page for GPT-6.1 Terra: 'Codex takes low, medium, high, xhigh and max for GPT-6.1 Terra; the board's Extra-high is xhigh.'",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "69,GPT-6.1 Terra,OpenAI,Codex,extra-high,False,23,83.6751",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B26",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for Opus 5.5 at effort 'max' (= max); exact model version and same effort, so native. Opus 5.5 has rows at high, medium, extra-high, max, low. Caveat: Claude Code's refusal fallback was on, and Opus 4.8 wrote 47.8% of replies at max (board and report disclose it); the row is still labelled Opus 5.5 at max. Not the 'best' effort row (high is).",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "17,Opus 5.5,Anthropic,Claude Code,max,False,23,90.2197",
+   "rendered": false,
+   "gated": false
+  }
+ ],
+ "items": [
+  {
+   "id": "A1",
+   "level": "native",
+   "addon": false,
+   "note": "Every one of the 100 CSV rows carries a model column with a versioned name (e.g. 'GPT-6.2 Astra', 'Fable 5.2', 'Opus 5.5', 'Gemini 4 Neon') and an effort column with one of low/medium/high/extra-high/max; no row is unlabelled. Code path: scripts/build_swe_v4_board.py builds rows from each report bundle with EFFORTS = (\"low\", \"medium\", \"high\", \"extra-high\", \"max\") (source); report pages give model ids (e.g. gpt-6.2-astra, claude-fable-5-2). Caveat: Opus 5.5 and Fable 5.1 rows ran with Claude Code's refusal fallback on, so some replies came from Opus 4.8 (47.8% of replies at Opus 5.5 max), disclosed in footnotes; the row still names the exact model and effort.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "Each result identifies the model, coding harness, effort setting, and benchmark version, so teams can compare configurations they could actually use.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A2",
+   "level": "native",
+   "addon": false,
+   "note": "Public static leaderboard page with a visible update date, plus a downloadable CSV of every column (100 rows) linked from the page; served as static files from the public site repository VulcanBenchCOM (fetched anonymously via raw.githubusercontent.com; vulcanbench.com itself 403 from the cloud proxy). Caveats: the CSV has no date column (date is on the page only); the page's JSON-LD dateModified (2026-09-19) and leaderboard.json ('updated': '2026-08-25', suite v3) are stale.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "Updated 2026-11-24 · 23 tasks · 21 models · 100 model×effort columns · 2267 runs · v4 suite",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A3",
+   "level": "native",
+   "addon": false,
+   "note": "Combined score is a weighted sum of four factors each on 0-1, times 100, so 0-100 absolute (CSV column combined_33, values 39.51 to 93.85). Not a relative rating. Caveat: some columns are judged by a different Code quality panel and the board says those are 'not strictly comparable', which bears on comparability, not on the scale.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "For each run, the combined score is 100 × (0.50F + 0.085Q + 0.085S + 0.33C) , with each factor on a 0 to 1 scale.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A4",
+   "level": "native",
+   "addon": false,
+   "note": "CSV has a harness column on every row (Claude Code, Codex, Cursor, Antigravity, Muse Code, DeepSeek Harness 0.2.1-rc.2, Mirror CLI 0.1.1); board footnotes and report pages give CLI versions (e.g. Codex CLI 0.166.0, Claude Code 2.1.321, Antigravity CLI 1.5.12). Code path: build_swe_v4_board.py assigns a harness per model in each source map (source). Methodology also states each result identifies the coding harness.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "rank,model,lab,harness,effort,best_effort,n,combined_33",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A5",
+   "level": "native",
+   "addon": false,
+   "note": "The board owner runs every column: footnotes describe the owner's own subscription runs ('on the owner's Mac', 'the owner seated GPT-6.1 Sol'), and methodology says VulcanBench prepares the task, captures the patch and runs verification and scoring. VulcanBench is run by Morgan Linton (CTO of Bold Metrics, not a model vendor; llms.txt). Commissioned lab runs are private and only appear publicly if run under the identical public methodology (benchmark-your-model.html); no board column is marked as commissioned (grep of the report pages for commission/sponsor/early access/provided by found nothing). No vendor-submitted rows.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "every model here ran on a subscription except DeepSeek V4.1 Flash, which ran on a metered DeepSeek API key",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A6",
+   "level": "native",
+   "addon": false,
+   "note": "Frontier v4 tasks are 23 behavioural-reconstruction (binary-parity) repair tasks graded by hidden tests, plus Code quality, lint and security of the patch: writing and fixing code.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+   "quote": "Binary-parity tasks ask an agent to repair a replacement implementation until its behavior matches a compiled legacy program.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A7",
+   "level": "native",
+   "addon": false,
+   "note": "Board shows 'Updated 2026-11-24', 10 days before 2026-12-04; the newest column (GPT-6.2 Astra) ran November 23, 2026 (report page and llms.txt), and its rows (ranks 23, 25, 29, 32, 50) are in the CSV.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+   "quote": "Updated 2026-11-24 · 23 tasks · 21 models · 100 model×effort columns · 2267 runs · v4 suite",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A8",
+   "level": "partial",
+   "addon": false,
+   "note": "Judgement call. Functional pass rate is saturated at the frontier: Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra pass 23/23 at every effort, and the owner's own Frontier v5 plan says the frontier now solves v4. The combined score still separates frontier columns (top 93.85 Fable 5.2 max vs 89.42 GPT-6.2 Astra max, 89.01 GPT-6.2 Sol xhigh, 87.87 Gemini 4 Neon high; SE about 0.4), but only through the Code quality, lint and security components, and the top is about 6 points from the ceiling. Met in part, so partial.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/frontier-v5/ROLLOUT.md",
+   "quote": "the frontier now solves them by disassembly: GPT-6.2 Sol disassembled the binary in all 115 of its runs and solved 115",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A9",
+   "level": "native",
+   "addon": false,
+   "note": "VulcanBench is an independent board run by its founder, not an Artificial Analysis evaluation; it does not appear among ValueRank's AA leaves (FrontierCode 2.0, Terminal-Bench 4.1 AA run) per the preregistration.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/llms.txt",
+   "quote": "VulcanBench is run by Morgan Linton, Cofounder and CTO of Bold Metrics.",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B1",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for GPT-6.2 Astra at effort 'extra-high' (= xhigh); exact model version and same effort, so native. GPT-6.2 Astra has rows at max, high, extra-high, medium, low. Board 'extra-high' is the provider's xhigh: harness/effort.py maps \"extra-high\": \"xhigh\" for Codex/OpenAI, Claude Code and Antigravity (source), and the per-model report pages say 'Extra-high is Codex's xhigh' (GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra), 'Claude Code's xhigh' (Fable 5.2), 'Antigravity's xhigh' (Gemini 4 Neon).",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "29,GPT-6.2 Astra,OpenAI,Codex,extra-high,False,23,89.0531",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B2",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for GPT-6.2 Astra at effort 'max' (= max); exact model version and same effort, so native. GPT-6.2 Astra has rows at max, high, extra-high, medium, low.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "23,GPT-6.2 Astra,OpenAI,Codex,max,True,23,89.4201",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B3",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for GPT-6.2 Astra at effort 'high' (= high); exact model version and same effort, so native. GPT-6.2 Astra has rows at max, high, extra-high, medium, low.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "25,GPT-6.2 Astra,OpenAI,Codex,high,False,23,89.2617",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B4",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for GPT-6.2 Astra at effort 'medium' (= medium); exact model version and same effort, so native. GPT-6.2 Astra has rows at max, high, extra-high, medium, low.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "32,GPT-6.2 Astra,OpenAI,Codex,medium,False,23,88.8873",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B5",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for GPT-6.2 Sol at effort 'max' (= max); exact model version and same effort, so native. GPT-6.2 Sol has rows at extra-high, medium, high, max, low.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "35,GPT-6.2 Sol,OpenAI,Codex,max,False,23,88.7438",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B6",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for GPT-6.2 Sol at effort 'extra-high' (= xhigh); exact model version and same effort, so native. GPT-6.2 Sol has rows at extra-high, medium, high, max, low. Board 'extra-high' is the provider's xhigh: harness/effort.py maps \"extra-high\": \"xhigh\" for Codex/OpenAI, Claude Code and Antigravity (source), and the per-model report pages say 'Extra-high is Codex's xhigh' (GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra), 'Claude Code's xhigh' (Fable 5.2), 'Antigravity's xhigh' (Gemini 4 Neon).",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "30,GPT-6.2 Sol,OpenAI,Codex,extra-high,True,23,89.0059",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B7",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for GPT-6.2 Sol at effort 'high' (= high); exact model version and same effort, so native. GPT-6.2 Sol has rows at extra-high, medium, high, max, low.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "33,GPT-6.2 Sol,OpenAI,Codex,high,False,23,88.8619",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B8",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for GPT-6.2 Sol at effort 'medium' (= medium); exact model version and same effort, so native. GPT-6.2 Sol has rows at extra-high, medium, high, max, low.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "31,GPT-6.2 Sol,OpenAI,Codex,medium,False,23,88.9414",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B9",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for GPT-6.2 Sol at effort 'low' (= low); exact model version and same effort, so native. GPT-6.2 Sol has rows at extra-high, medium, high, max, low.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "38,GPT-6.2 Sol,OpenAI,Codex,low,False,23,88.4360",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B10",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for GPT-6.1 Sol at effort 'max' (= max); exact model version and same effort, so native. GPT-6.1 Sol has rows at extra-high, max, high, medium, low. CSV label 'GPT-6.1 Sol'.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "41,GPT-6.1 Sol,OpenAI,Codex,max,False,23,88.3478",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B11",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for GPT-6.1 Sol at effort 'medium' (= medium); exact model version and same effort, so native. GPT-6.1 Sol has rows at extra-high, max, high, medium, low.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "59,GPT-6.1 Sol,OpenAI,Codex,medium,False,23,86.4410",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B12",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for GPT-6.1 Terra at effort 'extra-high' (= xhigh); exact model version and same effort, so native. GPT-6.1 Terra has rows at max, extra-high, medium, high, low. Board 'extra-high' is the provider's xhigh: harness/effort.py maps \"extra-high\": \"xhigh\" for Codex/OpenAI, Claude Code and Antigravity (source), and the per-model report pages say 'Extra-high is Codex's xhigh' (GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra), 'Claude Code's xhigh' (Fable 5.2), 'Antigravity's xhigh' (Gemini 4 Neon). Report page for GPT-6.1 Terra: 'Codex takes low, medium, high, xhigh and max for GPT-6.1 Terra; the board's Extra-high is xhigh.'",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "69,GPT-6.1 Terra,OpenAI,Codex,extra-high,False,23,83.6751",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B13",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for GPT-6.1 Terra at effort 'high' (= high); exact model version and same effort, so native. GPT-6.1 Terra has rows at max, extra-high, medium, high, low.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "77,GPT-6.1 Terra,OpenAI,Codex,high,False,23,79.1898",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B14",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for GPT-6.1 Terra at effort 'medium' (= medium); exact model version and same effort, so native. GPT-6.1 Terra has rows at max, extra-high, medium, high, low.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "76,GPT-6.1 Terra,OpenAI,Codex,medium,False,23,80.0953",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B15",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for GPT-6 Luna at effort 'extra-high' (= xhigh); exact model version and same effort, so native. GPT-6 Luna has rows at max, extra-high, high, medium, low. Board 'extra-high' is the provider's xhigh: harness/effort.py maps \"extra-high\": \"xhigh\" for Codex/OpenAI, Claude Code and Antigravity (source), and the per-model report pages say 'Extra-high is Codex's xhigh' (GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra), 'Claude Code's xhigh' (Fable 5.2), 'Antigravity's xhigh' (Gemini 4 Neon). Row judged on 21 of 23 runs (2 runs hit the 3-hour bound; timeouts-as-zero figure 71.94 also published in column combined_timeouts_zero).",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "79,GPT-6 Luna,OpenAI,Codex,extra-high,True,21,78.7864",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B16",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for GPT-6 Luna at effort 'high' (= high); exact model version and same effort, so native. GPT-6 Luna has rows at max, extra-high, high, medium, low.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "92,GPT-6 Luna,OpenAI,Codex,high,False,23,57.3514",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B17",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for GPT-6 Luna at effort 'medium' (= medium); exact model version and same effort, so native. GPT-6 Luna has rows at max, extra-high, high, medium, low.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "96,GPT-6 Luna,OpenAI,Codex,medium,False,23,45.7192",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B18",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for GPT-6 Luna at effort 'low' (= low); exact model version and same effort, so native. GPT-6 Luna has rows at max, extra-high, high, medium, low.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "99,GPT-6 Luna,OpenAI,Codex,low,False,23,40.8310",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B19",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for Gemini 4 Neon at effort 'extra-high' (= xhigh); exact model version and same effort, so native. Gemini 4 Neon has rows at high, extra-high, medium, low. Board 'extra-high' is the provider's xhigh: harness/effort.py maps \"extra-high\": \"xhigh\" for Codex/OpenAI, Claude Code and Antigravity (source), and the per-model report pages say 'Extra-high is Codex's xhigh' (GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra), 'Claude Code's xhigh' (Fable 5.2), 'Antigravity's xhigh' (Gemini 4 Neon). Row judged on 22 of 23 runs (codeccore judge probe unpublished). Antigravity offers no Max for Gemini 4 Neon.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "49,Gemini 4 Neon,Google,Antigravity,extra-high,False,22,87.7024",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B20",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for Gemini 4 Neon at effort 'high' (= high); exact model version and same effort, so native. Gemini 4 Neon has rows at high, extra-high, medium, low.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "47,Gemini 4 Neon,Google,Antigravity,high,True,23,87.8685",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B21",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for Gemini 4 Neon at effort 'medium' (= medium); exact model version and same effort, so native. Gemini 4 Neon has rows at high, extra-high, medium, low.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "51,Gemini 4 Neon,Google,Antigravity,medium,False,23,87.4833",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B22",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Gemini 4 Carbon at any effort in the board CSV (100 rows; models listed: DeepSeek V4.1 Flash, Fable 5.1, Fable 5.2, GPT-5.5, GPT-5.6 Luna, GPT-5.6 Sol, GPT-5.6 Terra, GPT-6 Astra, GPT-6 Luna, GPT-6 Sol, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6.2 Astra, GPT-6.2 Sol, Gemini 4 Neon, Grok 4.7, Haiku 5.5, Muse Wonder Full, Opus 5.5, Reflection Beam, Sonnet 5.5). Searched (case-insensitive) the CSV, leaderboard.html, llms.txt, sitemap.xml (102 URLs, 38 model pages, none for this model), feed.xml, benchmarks.html, site README, harness README, CHANGELOG, docs/DECISIONS.md, docs/results/README.md, docs/ROADMAP.md, harness/effort.py, harness/agent/providers.py, harness/agent/cli_agents.py and harness/cli.py for 'Gemini 4 Carbon', 'gemini-4-carbon', 'gemini4-carbon' and 'carbon': no hit except 'carbon' in a CHANGELOG note about the v1-carbyne suite name. The only Google model on the board is Gemini 4 Neon. GitHub code search was not available (github.com HTML and api.github.com/codeload 403 from the cloud proxy), so the repository search was by grep over the fetched files listed.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B23",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for Fable 5.2 at effort 'max' (= max); exact model version and same effort, so native. Fable 5.2 has rows at max, extra-high, high, medium, low. Fable 5.2 judged by Muse Spark 1.3 and GPT-6.1 Sol (not the usual panel), disclosed.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "1,Fable 5.2,Anthropic,Claude Code,max,True,23,93.8460",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B24",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for Fable 5.2 at effort 'extra-high' (= xhigh); exact model version and same effort, so native. Fable 5.2 has rows at max, extra-high, high, medium, low. Board 'extra-high' is the provider's xhigh: harness/effort.py maps \"extra-high\": \"xhigh\" for Codex/OpenAI, Claude Code and Antigravity (source), and the per-model report pages say 'Extra-high is Codex's xhigh' (GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra), 'Claude Code's xhigh' (Fable 5.2), 'Antigravity's xhigh' (Gemini 4 Neon). Fable 5.2 judged by Muse Spark 1.3 and GPT-6.1 Sol (not the usual panel), disclosed.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "2,Fable 5.2,Anthropic,Claude Code,extra-high,False,23,93.2460",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B25",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for Fable 5.2 at effort 'high' (= high); exact model version and same effort, so native. Fable 5.2 has rows at max, extra-high, high, medium, low. Fable 5.2 judged by Muse Spark 1.3 and GPT-6.1 Sol (not the usual panel), disclosed.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "4,Fable 5.2,Anthropic,Claude Code,high,False,23,92.7612",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B26",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for Opus 5.5 at effort 'max' (= max); exact model version and same effort, so native. Opus 5.5 has rows at high, medium, extra-high, max, low. Caveat: Claude Code's refusal fallback was on, and Opus 4.8 wrote 47.8% of replies at max (board and report disclose it); the row is still labelled Opus 5.5 at max. Not the 'best' effort row (high is).",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "17,Opus 5.5,Anthropic,Claude Code,max,False,23,90.2197",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B27",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for Haiku 5.5 at effort 'extra-high' (= xhigh); exact model version and same effort, so native. Haiku 5.5 has rows at max, extra-high, high, low, medium. Board 'extra-high' is the provider's xhigh: harness/effort.py maps \"extra-high\": \"xhigh\" for Codex/OpenAI, Claude Code and Antigravity (source), and the per-model report pages say 'Extra-high is Codex's xhigh' (GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra), 'Claude Code's xhigh' (Fable 5.2), 'Antigravity's xhigh' (Gemini 4 Neon). Row judged on 22 of 23 runs (one safety-classifier stop on paddockcore).",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "12,Haiku 5.5,Anthropic,Claude Code,extra-high,False,22,91.8273",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B28",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for Haiku 5.5 at effort 'medium' (= medium); exact model version and same effort, so native. Haiku 5.5 has rows at max, extra-high, high, low, medium. Row judged on 22 of 23 runs (one safety-classifier stop).",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "68,Haiku 5.5,Anthropic,Claude Code,medium,False,22,84.0300",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B29",
+   "level": "native",
+   "addon": false,
+   "note": "Board CSV row for Haiku 5.5 at effort 'low' (= low); exact model version and same effort, so native. Haiku 5.5 has rows at max, extra-high, high, low, medium.",
+   "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+   "quote": "64,Haiku 5.5,Anthropic,Claude Code,low,False,23,84.4242",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B30",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Muse Ember at any effort in the board CSV (100 rows; models listed: DeepSeek V4.1 Flash, Fable 5.1, Fable 5.2, GPT-5.5, GPT-5.6 Luna, GPT-5.6 Sol, GPT-5.6 Terra, GPT-6 Astra, GPT-6 Luna, GPT-6 Sol, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6.2 Astra, GPT-6.2 Sol, Gemini 4 Neon, Grok 4.7, Haiku 5.5, Muse Wonder Full, Opus 5.5, Reflection Beam, Sonnet 5.5). Searched (case-insensitive) the CSV, leaderboard.html, llms.txt, sitemap.xml (102 URLs, 38 model pages, none for this model), feed.xml, benchmarks.html, site README, harness README, CHANGELOG, docs/DECISIONS.md, docs/results/README.md, docs/ROADMAP.md, harness/effort.py, harness/agent/providers.py, harness/agent/cli_agents.py and harness/cli.py for 'Muse Ember', 'muse-ember', 'museember' and 'ember': no hit except 'ember accent' in the site README's stylesheet note. The board's Meta model is Muse Wonder Full, a different model name; not inferred to be the same model. GitHub code search was not available (github.com HTML and api.github.com/codeload 403 from the cloud proxy), so the repository search was by grep over the fetched files listed.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B31",
+   "level": "none",
+   "addon": false,
+   "note": "No row for Muse Ember at any effort in the board CSV (100 rows; models listed: DeepSeek V4.1 Flash, Fable 5.1, Fable 5.2, GPT-5.5, GPT-5.6 Luna, GPT-5.6 Sol, GPT-5.6 Terra, GPT-6 Astra, GPT-6 Luna, GPT-6 Sol, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6.2 Astra, GPT-6.2 Sol, Gemini 4 Neon, Grok 4.7, Haiku 5.5, Muse Wonder Full, Opus 5.5, Reflection Beam, Sonnet 5.5). Searched (case-insensitive) the CSV, leaderboard.html, llms.txt, sitemap.xml (102 URLs, 38 model pages, none for this model), feed.xml, benchmarks.html, site README, harness README, CHANGELOG, docs/DECISIONS.md, docs/results/README.md, docs/ROADMAP.md, harness/effort.py, harness/agent/providers.py, harness/agent/cli_agents.py and harness/cli.py for 'Muse Ember', 'muse-ember', 'museember' and 'ember': no hit except 'ember accent' in the site README's stylesheet note. The board's Meta model is Muse Wonder Full, a different model name; not inferred to be the same model. GitHub code search was not available (github.com HTML and api.github.com/codeload 403 from the cloud proxy), so the repository search was by grep over the fetched files listed.",
+   "url": null,
+   "quote": null,
+   "rendered": false,
+   "gated": false
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://vulcanbench.com/ (all paths)",
+   "reason": "403 from the cloud proxy; the same static files were read from the site repository via raw.githubusercontent.com (inventory records byte identity with the live site)."
+  },
+  {
+   "url": "https://github.com/morganlinton/VulcanBench (HTML, code search), https://api.github.com, https://codeload.github.com",
+   "reason": "403 (GitHub access not enabled for this session); no GitHub code search, so searches were greps over the raw files fetched. Built-in browser not used."
+  }
+ ],
+ "security_notes": []
+}

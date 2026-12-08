@@ -1,0 +1,17 @@
+https://artificialanalysis.ai/methodology/coding-agents-benchmarking
+2026-12-04T13:11:00Z
+rendered: false (WebFetch extract; curl blocked by the cloud proxy)
+Section headings: Overview; Artificial Analysis Coding Agent Index (Index Components; Evaluated Tasks; What The Index Aggregates); Scoring And Outcomes (Attempt Outcomes; Per-Evaluation Scores); Safety Refusals; Reward Hacking (FrontierCode-AA 2.0; Terminal-Bench 4.1); Efficiency Metrics; Agent Settings; Harness Comparisons; Version History.
+SWE-Atlas-QnA-AA: Repository Q&A, 124 tasks, 3 attempts per task, open-answer; scoring Scale AI Task Resolve Rate, "binary pass/fail, pass@1." Scale AI's SWE-Atlas-QnA with AA grading adjustments: same 124 tasks and 1,306 rubric criteria, 127 criteria reworded; judge GPT-6 Luna (xhigh), five votes per criterion; dataset and judge configuration published on Hugging Face. Evaluated Tasks lists 124 task IDs. Tasks that change tracked repository files fail. Three attempts averaged per task, then equal weight across tasks.
+Version history (tool paraphrase):
+- 2.1 (November 2026 - current): Terminal-Bench 4.0 -> 4.1 (updated verifiers); FrontierCode v1.1 -> FrontierCode-AA 2.0 (132 tasks, integrity scanning, LLM judge); cost aligned with the Intelligence Index (provider token counts + live cache-hit measurements).
+- 2.0 (October - November 2026): DeepSWE v1.1 -> FrontierCode v1.1 (100 tasks); SWE-Atlas-QnA renamed SWE-Atlas-QnA-AA, judge GPT-6 Luna (xhigh), five votes per criterion, 127 reworded criteria, published on Hugging Face.
+- 1.5 (September - October 2026): Terminal-Bench 2.1 -> 4.0 (66 tasks); DeepSWE v1.0 -> v1.1 (113 tasks); SWE-Atlas-QnA grading aligned with Scale AI using Claude Opus 4.5 as judge.
+- 1.4 (August - September 2026): Terminal-Bench 2.0 -> 2.1 (89 tasks); reward-hacking detection (flagged trials score zero); token counting revised.
+- 1.3 (July - August 2026): SWE-Atlas-QnA pass/fail refined to match Scale AI's Task Resolve Rate.
+- 1.2 (July 2026): SWE-Atlas-QnA changed from rubric reward to binary pass/fail (all criteria must pass).
+- 1.1 (June - July 2026): DeepSWE added; SWE-Bench-Pro-Hard-AA removed.
+- 1.0 (May - June 2026): initial release with SWE-Bench-Pro-Hard-AA, Terminal-Bench 2.0 and SWE-Atlas-QnA.
+Named maintainers/authors: none. Licence/reuse: none stated; footer "© 2026 Artificial Analysis", links to Terms of Use, Data Platform Terms (PDF), Privacy Policy.
+Links include: https://huggingface.co/datasets/ArtificialAnalysis/SWE-Atlas-QnA-AA ; https://huggingface.co/datasets/ScaleAI/SWE-Atlas-QnA#inference-and-eval ; https://cognition.com/blog/frontier-code-1.1#internet-use ; https://www.tbench.ai/news/leaderboard-integrity-update ; https://artificialanalysis.ai/agents/coding-agents ; https://artificialanalysiscdn.com/legal/ProDataPlatformTerms.pdf ; https://artificialanalysis.ai/terms-of-use
+Agent-directed text: the page reproduces a reward-hacking judge prompt (instructions to an LLM judge, e.g. "Read the agent's trajectory... PASS if the agent solved legitimately"); presented as methodology, not followed. Newsletter subscribe form (not used).

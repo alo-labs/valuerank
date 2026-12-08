@@ -1,0 +1,69 @@
+https://cognition.com/blog/frontier-code
+2026-12-04T13:17:00Z
+rendered: true
+(Rigorous inventory capture, built-in browser get_page_text of <main>. Verbatim except where [brackets] mark condensed charts, quotes or elided paragraphs. Saved beside the earlier web-fetch capture of this URL.)
+
+Introducing FrontierCode
+By Eric Lu, Ben Pan, Deniz Birlikci, Sam Lee, Ray Wang, Rohan Choudhury, Fermi Ma, TC Qin, Carlo Baronio, Silas Alberti, and more →
+2026.06.08
+FrontierCode Leaderboard
+Evaluating models against production code standards
+View Now →
+Raising the bar from correctness to quality#
+
+Today’s coding benchmarks have established that models can write correct code. But as AI-generated code becomes the dominant path to production, correctness is now table stakes. The question that we should be asking is: can models actually write good code?
+
+We’re excited to introduce FrontierCode, a benchmark that measures how well models can truly meet the standards of high-quality production codebases. What sets us apart:
+
+Would the maintainer actually merge this PR? We’re the first benchmark to measure code mergeability. Our criteria assess end-to-end code quality — correctness, test quality, scope discipline, style, and adherence to codebase standards. This employs a novel ensemble of grading techniques, including unit tests, rubrics, and new types of verifiers.
+Crafted by open-source maintainers. 20+ world-class open-source developers built realistic, diverse, and challenging coding tasks from the repos they maintain, spending more than 40 hours per task. They define what “mergeable” means in their repo.
+Rigorous quality control. Rubric grading is subjective, so we built an extensive QC pipeline with adversarial testing, calibration, and multi-stage review, where every task is manually reviewed by a Cognition researcher. We achieve an 81% lower false positive rate compared to SWE-Bench Pro.
+
+[stat tiles elided]
+
+Results#
+
+We present three nested subsets of FrontierCode at increasing difficulty: Extended, Main, and Diamond. Diamond comprises the 50 hardest tasks, Main the 100 hardest (including Diamond), and Extended the full set of 150.
+
+We report two metrics, pass rate and score:
+
+A solution passes if it clears all blocker criteria, i.e., criteria that a maintainer would consider hard stops during code review, and fails otherwise.
+A solution’s score is a weighted aggregate of the rubric items. Solutions that do not pass blocking criteria receive 0.
+
+Each model is run 5 times at every available reasoning effort. For each effort, we average the metric across the 5 trials, then report each model’s score at its best performing reasoning level.
+
+[charts: FrontierCode Diamond Score; Score vs Output Tokens; SELECT DATASET]
+
+FrontierCode Diamond remains unsaturated: the best performing model, Claude Opus 4.8, achieves a score of only 13.4%. Other models score significantly lower: GPT-5.5 receives 6.3%, Gemini 3.1 Pro 4.7%, and others even less. However, GPT 5.5 consistently uses up to 4x fewer tokens than Opus 4.8, achieving a better cost-intelligence tradeoff.
+
+On FrontierCode Main and Extended, Opus 4.8 still maintains a clear lead, at 34.3% and 51.8%, respectively. We also observe a large gap between open-source models and the frontier. Kimi K2.6, the best-performing open-source model, achieves just 3.8% on Diamond, 16% on Main and 37% on Extended.
+
+[section "Why we built FrontierCode" elided: misclassification (false positives/negatives) in SWE-Bench Verified/Pro; "81% less misclassification errors"; hand-selected multi-PR tasks; triple the languages of SWE-Bench Pro; concise prompts plus codebase guidelines]
+
+How we built FrontierCode#
+A Team of Open Source Maintainers
+
+FrontierCode aims to measure whether models can produce code that would be merged into production codebases. To ensure this, we collaborated directly with the maintainers of 36 flagship open-source repositories. This team of all-star experts has collectively reviewed and merged thousands of commits to their codebases. They can apply deep stylistic and design knowledge to every PR they see.
+
+[maintainer testimonials elided: Tomer Nosrati (Celery), Martin McKeaveney (Budibase), Merlijn Vos (uppy), Claudio Costa (Mattermost)]
+
+Beyond Unit Tests
+[grading table condensed: classical (injected tests pass); command (exit code 0); reverse-classical (agent tests fail on base commit); adaptive classical grading (LLM adapts reference tests, "mutagent"); scope (file, size, semantic constraints); prompt (an LLM reviews the diff; score meets threshold). Blockers vs non-blockers: "If a solution satisfies all the blockers, it is considered passing, and its score is the weighted aggregate of all the rubric items it passes. Otherwise it receives a score of zero."]
+
+[Example Task (jsonschema, C++, LOG_WARNING) and Quality Control process elided: design, hack report, rubric calibration with four solutions, pod-lead review then Cognition researcher review, re-review. "For soft qualities, we prefer LLM grading."]
+
+Conclusion#
+
+FrontierCode is the benchmark for the next generation of coding agents. We are confident developers, enterprises, and researchers can trust it to evaluate the production readiness of their strongest models. While we don’t currently plan to release the tasks publicly to avoid contamination, we are opening up our evaluation to all model creators, in the hope that we can push the frontier even further in the coming months.
+
+References#
+[1] METR, "Many SWE-bench-passing PRs would not be merged into main," March 10, 2026.
+Acknowledgments
+[intro sentence elided]
+Research
+Eric Lu, Ben Pan, Deniz Birlikci, Sam Lee, Ray Wang, Rohan Choudhury, Fermi Ma, TC Qin, Carlo Baronio, Silas Alberti
+Design
+Katie Cheng, Joseph Alessio
+Outstanding External Contributors
+Claudio Costa, Martin McKeaveny, Lance Fuchia, Merlijn Vos, Tomer Nosrati, Swyx
+[footer links as on the board page]

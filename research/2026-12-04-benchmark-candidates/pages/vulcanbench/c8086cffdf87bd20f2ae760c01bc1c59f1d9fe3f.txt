@@ -1,0 +1,83 @@
+https://vulcanbench.com/benchmarks/03-fable-sonnet-glm.html
+2026-12-04T13:45:00Z
+rendered: false (live bytes fetched in the built-in browser and verified SHA-256 identical to github.com/morganlinton/VulcanBenchCOM@5a64399 benchmarks/03-fable-sonnet-glm.html; text extracted from that HTML, scripts and styles removed, JSON-LD kept)
+Fable 5 vs Sonnet 5 vs GLM-5.2 | Report 03 | VulcanBench
+[JSON-LD]
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Claude Fable 5 vs Sonnet 5 vs GLM-5.2 benchmark | Report 03",
+ "description": "Accuracy converges across three models while efficiency spans an order of magnitude. Fable 5 at low effort matches Sonnet 5 at high effort for a quarter of the cost.",
+ "url": "https://vulcanbench.com/benchmarks/03-fable-sonnet-glm.html",
+ "mainEntityOfPage": "https://vulcanbench.com/benchmarks/03-fable-sonnet-glm.html",
+ "image": "https://vulcanbench.com/assets/cards/report3-3way.png",
+ "datePublished": "2026-07-01",
+ "dateModified": "2026-07-01",
+ "author": {
+ "@type": "Organization",
+ "name": "VulcanBench",
+ "url": "https://vulcanbench.com/"
+ },
+ "publisher": {
+ "@type": "Organization",
+ "name": "VulcanBench",
+ "logo": {
+ "@type": "ImageObject",
+ "url": "https://vulcanbench.com/assets/logo.png"
+ }
+ }
+}
+ New build-off
+ Google’s Chamonix Ski Sim vs. Claude’s Tahoe Ski Adventures. Ski both in your browser, then vote for your favorite.
+ Play and vote →
+ ×
+ VulcanBench
+ Home
+ Benchmarks
+ Leaderboard
+ Build-offs
+ Reports
+ Methodology
+ Eval suite builder
+ Blog
+Technical Report No. 03
+Fable 5 vs Sonnet 5 vs GLM-5.2
+Claude Fable 5 at minimum effort vs. Claude Sonnet 5 at maximum effort vs. GLM-5.2
+2026-07-01 · 10 tasks · 30 runs · deterministic grading
+ Abstract.
+All three models score 80 percent on identical real-world engineering tasks, failing the same two. At equal accuracy,
+ resource consumption diverges by nearly an order of magnitude: the newest frontier tier at its lowest reasoning
+ effort completes the suite for 27 percent of the cost, 24 percent of the time, and 8 percent of the tokens of the prior
+ tier at its highest effort. Correctness no longer discriminates these models; cost, latency, and availability
+ carry the signal.
+ Card. Pass rate and resource consumption at equal (80 percent) accuracy across the three models.
+Results
+Fable 5 vs Sonnet 5 vs GLM-5.2
+ | Model (effort) | Score | Cost | Time | Tokens
+ | Claude Fable 5 (low) | 8/10 | $2.27 | 14 min | 0.14 M
+ | Claude Sonnet 5 (high) | 8/10 | $8.41 | 59 min | 1.75 M
+ | GLM-5.2 (high) | 8/10 | $15.81 | 124 min | 10.82 M
+1.
+Same failures everywhere. Every model fails the Flask teardown redesign and the aiohttp deferred-upgrade fix. Both are multi-site behavioral contracts.
+2.
+Minimum effort matched maximum effort. Fable 5 at low effort solved the suite's hardest passable task in 86 steps; Sonnet 5 at high effort thrashes for 330-plus steps and usually fails it. Per solved task, Fable cost $0.28 versus Sonnet's $1.05 and GLM's $1.98.
+3.
+Cheap tokens, expensive outcomes. GLM-5.2 has the lowest unit price yet the highest cost per solved task, consuming 77x the tokens of Fable 5. On agentic work, token efficiency dominates unit price.
+Method
+Ten tasks from real merged pull requests (flask, aiohttp, sqlglot, click, chi, more-itertools, packaging; Python and
+ Go), all merged after model training cutoffs, graded by deterministic hidden tests in a network-isolated Docker sandbox.
+ One run per task per model; prompt caching enabled. The full four-page report is available below.
+ Read the full report (PDF)
+ Share on X
+ Download model card
+ Download evals card
+ View the repository
+← All benchmarks
+ Measured on the anvil, graded by hidden tests.
+ Benchmarks
+ Reports
+ Methodology
+ Blog
+ Support
+ Repository
+ VulcanBench

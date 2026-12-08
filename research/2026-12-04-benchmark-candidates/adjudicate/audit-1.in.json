@@ -1,0 +1,848 @@
+{
+ "batch": "audit-1",
+ "note": "Rigorous audit sample: 10% of cells that BOTH verifiers confirmed and that are not in rigorous-1 or rigorous-2, per finalist, drawn with random.Random(20261204).sample over ids sorted by checklist order. Re-check each as an ordinary cell; do not assume the confirmations are right.",
+ "seed": 20261204,
+ "items": [
+  {
+   "slug": "vulcanbench",
+   "id": "A3",
+   "item": "The score is on 0-100 or a fixed scale that can be rescaled to 0-100 (not a relative rating such as Elo)",
+   "weight": "must",
+   "rater": {
+    "level": "native",
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+    "quote": "For each run, the combined score is 100 \u00d7 (0.50F + 0.085Q + 0.085S + 0.33C) , with each factor on a 0 to 1 scale.",
+    "rendered": false,
+    "note": "Combined score is a weighted sum of four factors each on 0-1, times 100, so 0-100 absolute (CSV column combined_33, values 39.51 to 93.85). Not a relative rating. Caveat: some columns are judged by a different Code quality panel and the board says those are 'not strictly comparable', which bears on comparability, not on the scale."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+    "quote": "Combined score is 50% functional correctness, 8.5% lint and complexity, 8.5% security and 33% Code quality",
+    "rendered": false,
+    "reason": "Fixed-weight composite on 0-100 (CSV combined_33 ranges 39.51 to 93.85); not a relative rating. Some columns use a different judge panel and are flagged 'not strictly comparable', which bears on comparability, not on the scale."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://vulcanbench.com/methodology.html",
+    "quote": "For each run, the combined score is 100 \u00d7 (0.50F + 0.085Q + 0.085S + 0.33C), with each factor on a 0 to 1 scale.",
+    "rendered": true,
+    "reason": "Absolute 0-100 weighted score, not Elo; rendered board scores span 39.51 to 93.85. Methodology also says 'Bars use a shared 0% to 100% scale'. Caveat (comparability, not scale): Fable 5.2, Grok 4.7, Muse Wonder Full, DeepSeek V4.1 Flash and Reflection Beam use a substitute Code quality judge and the board says they are 'not strictly comparable'. Shares the methodology page with the rater (rater read the raw HTML copy)."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "A6",
+   "item": "The tasks measure software-engineering or SDLC work (writing, fixing, reviewing, testing or operating code)",
+   "weight": "must",
+   "rater": {
+    "level": "native",
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+    "quote": "Binary-parity tasks ask an agent to repair a replacement implementation until its behavior matches a compiled legacy program.",
+    "rendered": false,
+    "note": "Frontier v4 tasks are 23 behavioural-reconstruction (binary-parity) repair tasks graded by hidden tests, plus Code quality, lint and security of the patch: writing and fixing code."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/README.md",
+    "quote": "VulcanBench is an open-source harness for measuring how well LLM coding agents do real software engineering work.",
+    "rendered": false,
+    "reason": "Frontier v4 (tasks/coding-intelligence-index-v4/suite.json, version 2.0.0, 23 tasks such as legacy-settlecore-binary-parity) consists of legacy binary-parity repair tasks: the agent changes a codebase until hidden tests pass, and the patch is also scored for quality, lint and security (docs/frontier-v5/ROLLOUT.md: 'Frontier v4's 23 tasks are all legacy binary parity tasks'). That is writing and fixing code. Quote wraps across lines in the README."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://vulcanbench.com/methodology.html",
+    "quote": "Each task includes a compiled binary, a written specification that has drifted from its behavior, and a replacement implementation based on that specification.",
+    "rendered": true,
+    "reason": "Frontier v4 tasks are repair-the-replacement coding tasks graded by hidden tests, plus lint, security and Code quality of the patch: writing and fixing code."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "B13",
+   "item": "Has a published result for GPT-6.1 Terra (high) at that exact reasoning effort (partial: the same model version at another or an unstated effort)",
+   "weight": "should",
+   "rater": {
+    "level": "native",
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+    "quote": "77,GPT-6.1 Terra,OpenAI,Codex,high,False,23,79.1898",
+    "rendered": false,
+    "note": "Board CSV row for GPT-6.1 Terra at effort 'high' (= high); exact model version and same effort, so native. GPT-6.1 Terra has rows at max, extra-high, medium, high, low."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+    "quote": "77,GPT-6.1 Terra,OpenAI,Codex,high,False,23,79.1898",
+    "rendered": false,
+    "reason": "Board CSV row: GPT-6.1 Terra at board effort 'high'; same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://vulcanbench.com/leaderboard.html",
+    "quote": "GPT-6.1 Terra High|79.19 score, SE 3.38|$0.13 per task|Code quality 69.96|15/23 passed",
+    "rendered": true,
+    "reason": "Rendered leaderboard chart point (hover text) for GPT-6.1 Terra at high: exact model version and same effort. Rater cited the raw CSV row; I used the rendered page, same figures."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "B17",
+   "item": "Has a published result for GPT-6 Luna (medium) at that exact reasoning effort (partial: the same model version at another or an unstated effort)",
+   "weight": "should",
+   "rater": {
+    "level": "native",
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+    "quote": "96,GPT-6 Luna,OpenAI,Codex,medium,False,23,45.7192",
+    "rendered": false,
+    "note": "Board CSV row for GPT-6 Luna at effort 'medium' (= medium); exact model version and same effort, so native. GPT-6 Luna has rows at max, extra-high, high, medium, low."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+    "quote": "96,GPT-6 Luna,OpenAI,Codex,medium,False,23,45.7192",
+    "rendered": false,
+    "reason": "Board CSV row: GPT-6 Luna at board effort 'medium'; same model version and same effort as the cohort configuration, so native. Shared blind spot: the rater read the same board CSV (the only machine-readable source of the board), so the row itself is a common source; the effort mapping was checked independently in harness/effort.py and the report page."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://vulcanbench.com/leaderboard.html",
+    "quote": "GPT-6 Luna Medium|45.72 score, SE 1.32|$0.01 per task|Code quality 69.33|0/23 passed",
+    "rendered": true,
+    "reason": "Rendered leaderboard chart point (hover text) for GPT-6 Luna at medium: exact model version and same effort. Rater cited the raw CSV row; I used the rendered page, same figures."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "C6",
+   "item": "The board shows its benchmark version and warns that scores compare only within one version",
+   "weight": "nice",
+   "rater": {
+    "level": "native",
+    "url": "https://vulcanbench.com/benchmarks.html",
+    "quote": "Eval Suite 3, earlier coding suites, voice-v1 and special studies, each on its own task set and scoring method, not the Frontier v4 scale.",
+    "rendered": false,
+    "note": "Leaderboard header shows 'VulcanBench Frontier v4 \u00b7 current suite ... v4 suite'; the benchmarks page separates the archive of earlier suites as not on the Frontier v4 scale, and methodology says results across suite versions need explicit qualification. Judgement call: the comparability warning is on the benchmarks and methodology pages, not on the leaderboard page itself. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks.html",
+    "quote": "Eval Suite 3, earlier coding suites, voice-v1 and special studies, each on its own task set and scoring method, not the Frontier v4 scale.",
+    "rendered": false,
+    "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading. Leaderboard shows 'Frontier v4 \u00b7 current suite'; the version warning sits on benchmarks.html and methodology ('Comparisons require the same task set'). Native holds."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://vulcanbench.com/benchmarks.html",
+    "quote": "Eval Suite 3, earlier coding suites, voice-v1 and special studies, each on its own task set and scoring method, not the Frontier v4 scale.",
+    "rendered": true,
+    "reason": "Quote found on the rendered page and supports the full item."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "C7",
+   "item": "The grading method is documented, and the judge model is named where an LLM grades",
+   "weight": "nice",
+   "rater": {
+    "level": "native",
+    "url": "https://vulcanbench.com/leaderboard.html",
+    "quote": "Combined score is 50% functional correctness, 8.5% lint and complexity, 8.5% security and 33% Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6",
+    "rendered": false,
+    "note": "Grading documented in methodology sections 04 and 05 (hidden tests, static analysis, model-judged Code quality); judges named on the board, with per-column panel substitutions named in footnotes (GPT-6.1 Sol, Claude Opus 5.5). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+    "quote": "Combined score is 50% functional correctness, 8.5% lint and complexity, 8.5% security and 33% Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6",
+    "rendered": false,
+    "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://vulcanbench.com/leaderboard.html",
+    "quote": "Combined score is 50% functional correctness, 8.5% lint and complexity, 8.5% security and 33% Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6",
+    "rendered": true,
+    "reason": "Quote found on the rendered page and supports the full item."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "C14",
+   "item": "The same model is shown under more than one harness as separate rows",
+   "weight": "nice",
+   "rater": {
+    "level": "none",
+    "url": null,
+    "quote": null,
+    "rendered": false,
+    "note": "Board CSV (100 rows): each of the 21 models appears under exactly one harness. A Grok 4.7 Grok Build leg on Frontier v4 was planned (DECISIONS 2026-09-22 and 2026-10-03; Grok 4.7 report: 'Grok Build CLI is being measured next') but is not published. Harness-versus-harness reports (Reports 15, 16, 18, 20) are on earlier suites, not the Frontier v4 board. Searched board CSV model and harness columns, leaderboard notes, benchmarks page, DECISIONS.md."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/assets/data/swe-v4-board.csv",
+    "quote": "rank,model,lab,harness,effort,best_effort,n,combined_33",
+    "rendered": false,
+    "reason": "Parsed all 100 CSV rows: each of the 21 models appears under exactly one harness. Grok 4.7 in Grok Build on Frontier v4 is announced as 'being measured next' (Grok 4.7 report), i.e. coming soon, which does not count. Harness studies 15, 16, 18, 20 are on earlier suites."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://vulcanbench.com/benchmarks/16-grok46-grok-build.html",
+    "quote": "one model, three delivery systems, on twenty-three real merged post-cutoff PRs",
+    "rendered": true,
+    "reason": "Rendered leaderboard: each of 21 models has exactly one harness (checked the board data in the page). Same-model multi-harness rows exist only in archived v3 harness studies (Reports 15, 16, 18, 20), not on the rated Frontier v4 board; none stands for the rated board. Judgement: a lenient reader could give partial for the archive."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "C42",
+   "item": "Functional correctness is graded by hidden tests with a deterministic verdict (no LLM decides pass or fail)",
+   "weight": "nice",
+   "rater": {
+    "level": "native",
+    "url": "https://vulcanbench.com/methodology.html",
+    "quote": "The default correctness grader is deterministic.",
+    "rendered": false,
+    "note": "Functional pass or fail comes from hidden fail_to_pass and pass_to_pass test commands (every v4 metadata grader 'tests'); no LLM decides it. Model judges score only the Code quality factor. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/methodology.html",
+    "quote": "The default correctness grader is deterministic.",
+    "rendered": false,
+    "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://vulcanbench.com/methodology.html",
+    "quote": "The default correctness grader is deterministic.",
+    "rendered": true,
+    "reason": "Quote found on the rendered page and supports the full item."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "C47",
+   "item": "Tests the agent writes are graded on whether they catch the problem (e.g. they must fail on the original code)",
+   "weight": "nice",
+   "rater": {
+    "level": "none",
+    "url": null,
+    "quote": null,
+    "rendered": false,
+    "note": "Frontier v4 tasks do not ask the agent to write tests and nothing grades agent-written tests; the 'verifiability' rubric dimension rates code, not test efficacy. Searched methodology, CHARTER.md, metadata tests spec, maintenance-v3 system summary."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "Frontier v4 tasks ask for a behavioural port; nothing grades agent-written tests (metadata tests are hidden fixtures). Searched metadata, issue.md, methodology, judging protocol. None holds."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "v4 tasks do not grade agent-written tests; searched test-writing phrases across the site. Nothing found."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "C52",
+   "item": "Submitted code is checked for security problems (e.g. a static security scan)",
+   "weight": "nice",
+   "rater": {
+    "level": "native",
+    "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+    "quote": "The security scan (bandit) found no medium or high severity issue in any run.",
+    "rendered": false,
+    "note": "Security factor (8.5%) from a static scan, bandit for Python; reports give findings by severity. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-gpt62-astra-v333.html",
+    "quote": "The security scan (bandit) found no medium or high severity issue in any run.",
+    "rendered": false,
+    "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+    "quote": "The security scan (bandit) found no medium or high severity issue in any run.",
+    "rendered": true,
+    "reason": "Quote found on the rendered page and supports the full item."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "C83",
+   "item": "Agent traces are published, in full or redacted",
+   "weight": "nice",
+   "rater": {
+    "level": "native",
+    "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+    "quote": "a structure-only redacted trace of every run, every agent message, command, file change and tool call with its timing, is public in vulcanbench-gpt62-astra-traces",
+    "rendered": false,
+    "note": "Redacted, structure-only traces per sweep in public trace repositories (e.g. vulcanbench-gpt62-astra-traces); content withheld. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmarks/swe-v4-gpt62-astra-v333.html",
+    "quote": "a structure-only redacted trace of every run, every agent message, command, file change and tool call with its timing, is public in vulcanbench-gpt62-astra-traces",
+    "rendered": false,
+    "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html",
+    "quote": "a structure-only redacted trace of every run, every agent message, command, file change and tool call with its timing, is public in vulcanbench-gpt62-astra-traces",
+    "rendered": true,
+    "reason": "Quote found on the rendered page and supports the full item."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "E4",
+   "item": "The board states a saturation or retirement policy (e.g. re-gating tasks when a new frontier generation lands, pruning saturated tasks)",
+   "weight": "should",
+   "rater": {
+    "level": "native",
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/DECISIONS.md",
+    "quote": "The Frontier v4 board is archived with a dated note the day the Frontier v5 board launches; after that Frontier v4 runs only on the owner's request.",
+    "rendered": false,
+    "note": "Charter saturation pruning rule (re-gate when a new frontier generation lands); DECISIONS 2026-10-06 records v4 as saturated (no new tasks, kept frozen for board comparability until Frontier v5 confirms, then retired); R9 sets the archive step. Frontier v5 is a different benchmark (grid of worklist environments, 30-minute budget, top effort only at launch, no Code quality panel; ROLLOUT.md, PLAN-v6.md)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBench/main/docs/DECISIONS.md",
+    "quote": "The Frontier v4 board is archived with a dated note the day the Frontier v5 board launches; after that Frontier v4 runs only on the owner's request.",
+    "rendered": false,
+    "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt61-sol-v318.html",
+    "quote": "Its saturation-pruning rule says that when a new frontier model generation lands, the suite is re-gated with three runs per model per task",
+    "rendered": true,
+    "reason": "Retirement of v4 at v5 launch is repo-only, but the saturation rule is stated on the site."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "E10",
+   "item": "Replaced or withdrawn rows are logged (e.g. a model moved to a new harness)",
+   "weight": "should",
+   "rater": {
+    "level": "native",
+    "url": "https://vulcanbench.com/leaderboard.html",
+    "quote": "Extra-high depotcore first timed out while another job shared the machine; it was rerun alone and the rerun, judged in v3.26.4, replaces it.",
+    "rendered": false,
+    "note": "Replaced runs are logged in footnotes and DECISIONS (e.g. the Muse Wonder Full rerun; Opus 5.5 fallback-off runs 'archived, not deleted' on 2026-09-24; the Ergo effort runs kept as unpublished evidence). Configurations never placed on the board (Devin SWE-2, Muse Spark 1.3) have no board-level note. Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/leaderboard.html",
+    "quote": "Extra-high depotcore first timed out while another job shared the machine; it was rerun alone and the rerun, judged in v3.26.4, replaces it.",
+    "rendered": false,
+    "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://vulcanbench.com/leaderboard.html",
+    "quote": "Extra-high depotcore first timed out while another job shared the machine; it was rerun alone and the rerun, judged in v3.26.4, replaces it.",
+    "rendered": true,
+    "reason": "Quote found on the rendered page and supports the full item."
+   }
+  },
+  {
+   "slug": "vulcanbench",
+   "id": "E12",
+   "item": "The board states that it will stay free to read",
+   "weight": "should",
+   "rater": {
+    "level": "native",
+    "url": "https://vulcanbench.com/support.html",
+    "quote": "VulcanBench is free and stays free.",
+    "rendered": false,
+    "note": "Stated on the support page (and the commissioning page: public suites stay free). Site text read from the VulcanBenchCOM main file the site serves (vulcanbench.com is 403 through the proxy; inventory checked byte identity today)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/support.html",
+    "quote": "VulcanBench is free and stays free.",
+    "rendered": false,
+    "reason": "Rater's quote found verbatim in the raw repository source of the page; it supports the level for the full item wording on my reading."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://vulcanbench.com/support.html",
+    "quote": "VulcanBench is free and stays free.",
+    "rendered": true,
+    "reason": "Quote found on the rendered page and supports the full item."
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "A3",
+   "item": "The score is on 0-100 or a fixed scale that can be rescaled to 0-100 (not a relative rating such as Elo)",
+   "weight": "must",
+   "rater": {
+    "level": "native",
+    "url": "https://macroscope.com/benchmark/llms.txt",
+    "quote": "Overall Score: the final benchmark export's supplied f1Score, converted to a percentage for display",
+    "rendered": true,
+    "note": "Score is F1 (harmonic mean of recall and precision) shown as a percentage, 0-100; board range 44.7 to 83.9."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://macroscope.com/benchmark/llms.txt",
+    "quote": "Overall Score: the final benchmark export's supplied f1Score, converted to a percentage for display",
+    "rendered": false,
+    "reason": "Score is F1 as a percentage (0-100); method post defines it as the harmonic mean of recall and precision averaged over three runs. Range on board 44.7-83.9. Native."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://macroscope.com/benchmark",
+    "quote": "Score: The harmonic mean of known-bug recall and overall bug detection precision.",
+    "rendered": true,
+    "reason": "Rendered scores are F1 values on 0-100 (44.7 to 83.9), with recall and precision shown as percentages. Fixed scale, not Elo."
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "A7",
+   "item": "The board added or updated results within the 30 days before 2026-12-04",
+   "weight": "should",
+   "rater": {
+    "level": "native",
+    "url": "https://docs.macroscope.com/changelog",
+    "quote": "November 27, 2026 Claude Sonnet 5.5 Joins MacroscopeBench MacroscopeBench now publishes Claude Sonnet 5.5 at low, medium, and high reasoning.",
+    "rendered": true,
+    "note": "Release notes dated 2026-11-27 (Claude Sonnet 5.5) and 2026-11-20 (GPT-6.2 Astra/Sol, Gemini 4 Neon/Hydrogen), both within 30 days of 2026-12-04; the Sonnet 5.5 and GPT-6.2 rows are on the live board. Date comes from the release notes, not the board (see A2)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://docs.macroscope.com/changelog",
+    "quote": "November 27, 2026 Claude Sonnet 5.5 Joins MacroscopeBench MacroscopeBench now publishes Claude Sonnet 5.5 at low, medium, and high reasoning.",
+    "rendered": true,
+    "reason": "Release notes dated 2026-11-27 (Sonnet 5.5) and 2026-11-20 (GPT-6.2 Astra/Sol, Gemini 4 Neon/Hydrogen); those rows are in llms.txt (harness 3df6e0...) and on the board, so results were added within 30 days of 2026-12-04. Native."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://docs.macroscope.com/changelog",
+    "quote": "November 27, 2026 Claude Sonnet 5.5 Joins MacroscopeBench MacroscopeBench now publishes Claude Sonnet 5.5 at low, medium, and high reasoning.",
+    "rendered": true,
+    "reason": "Dated release notes from 2026-11-27 and 2026-11-20 are within 30 days of 2026-12-04, and the three Claude Sonnet 5.5 rows are on the rendered board. The date comes from the release notes, not from the board."
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "B12",
+   "item": "Has a published result for GPT-6.1 Terra (xhigh) at that exact reasoning effort (partial: the same model version at another or an unstated effort)",
+   "weight": "should",
+   "rater": {
+    "level": "partial",
+    "url": "https://macroscope.com/benchmark/llms.txt",
+    "quote": "GPT-6.1 Terra\thigh effort\t3\t82.33\t79.17",
+    "rendered": true,
+    "note": "Same model version GPT-6.1 Terra is on the board only at high, medium, low (no xhigh row; board read with all efforts shown). Quoted row is the nearest effort (high)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://macroscope.com/benchmark/llms.txt",
+    "quote": "GPT-6.1 Terra\thigh effort\t3\t82.33\t79.17",
+    "rendered": false,
+    "reason": "No xhigh row for GPT-6.1 Terra; the same model version appears only at high, medium, low (checked every row of this model). Partial per the item wording. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://macroscope.com/benchmark",
+    "quote": "GPT-6.1 Terra high effort 82.3 75.0% 91.2%",
+    "rendered": true,
+    "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). GPT-6.1 Terra appears only at high, medium and low effort; there is no xhigh row. No release note announces the Terra rows."
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "B14",
+   "item": "Has a published result for GPT-6.1 Terra (medium) at that exact reasoning effort (partial: the same model version at another or an unstated effort)",
+   "weight": "should",
+   "rater": {
+    "level": "native",
+    "url": "https://macroscope.com/benchmark/llms.txt",
+    "quote": "GPT-6.1 Terra\tmedium effort\t3\t81.24\t78.47",
+    "rendered": true,
+    "note": "Exact row GPT-6.1 Terra / medium effort in llms.txt and on the rendered board (all-efforts view). Board efforts for this model: high, medium, low."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://macroscope.com/benchmark/llms.txt",
+    "quote": "GPT-6.1 Terra\tmedium effort\t3\t81.24\t78.47",
+    "rendered": false,
+    "reason": "Exact row GPT-6.1 Terra / medium effort present. All rows of this model version in llms.txt: high, medium, low. Native. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://macroscope.com/benchmark",
+    "quote": "GPT-6.1 Terra medium effort 81.2 73.6% 90.6%",
+    "rendered": true,
+    "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). Exact rendered row: GPT-6.1 Terra at medium effort."
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "B18",
+   "item": "Has a published result for GPT-6 Luna (low) at that exact reasoning effort (partial: the same model version at another or an unstated effort)",
+   "weight": "should",
+   "rater": {
+    "level": "native",
+    "url": "https://macroscope.com/benchmark/llms.txt",
+    "quote": "GPT-6 Luna\tlow effort\t3\t44.74\t52.78",
+    "rendered": true,
+    "note": "Exact row GPT-6 Luna / low effort in llms.txt and on the rendered board (all-efforts view). Board efforts for this model: max, xhigh, high, medium, low."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://macroscope.com/benchmark/llms.txt",
+    "quote": "GPT-6 Luna\tlow effort\t3\t44.74\t52.78",
+    "rendered": false,
+    "reason": "Exact row GPT-6 Luna / low effort present. All rows of this model version in llms.txt: max, xhigh, high, medium, low. Native. Evidence path D: llms.txt read as text with same-origin fetch() in my own built-in-browser tab (67 configuration rows, body SHA-256 a5e35302..., identical to the hash the rater recorded, so same data); every row of the model checked across all efforts by script. Shared blind spot: rater and I both depend on Macroscope's own data file/board, the only source of results (no public code or third-party copy checked here)."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://macroscope.com/benchmark",
+    "quote": "GPT-6 Luna low effort 44.7 38.0% 54.5%",
+    "rendered": true,
+    "reason": "Rendered board read in my own tab with Highest reasoning off (67 rows; switch on gives 21 rows, back off 67) and Severity All bugs (Critical view lists the same 67 rows). Exact rendered row: GPT-6 Luna at low effort."
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "C7",
+   "item": "The grading method is documented, and the judge model is named where an LLM grades",
+   "weight": "nice",
+   "rater": {
+    "level": "partial",
+    "url": "https://macroscope.com/blog/macroscopebench",
+    "quote": "Each task is then evaluated using two LLM judges, each of which has access to tools that allow it to explore the codebase and search official documentation.",
+    "rendered": true,
+    "note": "Grading method documented (recall judge matches findings to known-bug descriptions; precision judge rules on validity; Score = harmonic mean). Missing part: neither judge model is named on the board, llms.txt, method post or content guide."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://macroscope.com/blog/macroscopebench",
+    "quote": "Each task is then evaluated using two LLM judges, each of which has access to tools that allow it to explore the codebase and search official documentation.",
+    "rendered": true,
+    "reason": "Grading documented; no judge model named in the post, board, llms.txt, content guide, docs llms-full.txt or site llms.txt. Partial stands."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://macroscope.com/blog/macroscopebench",
+    "quote": "Each task is then evaluated using two LLM judges, each of which has access to tools that allow it to explore the codebase and search official documentation.",
+    "rendered": true,
+    "reason": "Grading documented; judge models not named on board, post, content guide or why-train guide. Partial."
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "C8",
+   "item": "LLM grading is checked for reliability (e.g. several votes per criterion, agreement with human graders, a pinned judge version)",
+   "weight": "nice",
+   "rater": {
+    "level": "none",
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "note": "No reliability check of LLM grading: no votes, no human agreement study, no pinned judge version; the post's Limitations say matches, validity and severity are 'determined by LLM judges without human adjudication', and llms.txt calls precision 'directional' because the validator can assign contradictory outcomes. The two judges score different metrics, so they are not a cross-check. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://macroscope.com/blog/macroscopebench",
+    "quote": "detection matches, reported-bug validity, and severity labels are determined by LLM judges without human adjudication.",
+    "rendered": true,
+    "reason": "No reliability check. The post says one judge configuration is used across all models and runs (a possible 'pinned judge' reading), but the judge is unnamed and llms.txt rows carry 7 different harness_version hashes, so a pinned judge cannot be confirmed; llms.txt also concedes contradictory validator outcomes. None stands (closest alternative: partial)."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "Nothing found. Post and guide state LLM judging \"without human adjudication\"; no agreement study, vote scheme or pinned judge. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "C15",
+   "item": "Cost per task is reported per row, with the pricing method stated",
+   "weight": "nice",
+   "rater": {
+    "level": "native",
+    "url": "https://macroscope.com/blog/macroscopebench",
+    "quote": "Cost is the average model inference cost per code review task, calculated using published API prices and accounting for intra-task caching.",
+    "rendered": true,
+    "note": "Cost per task on every row (board Cost column, llms.txt cost_usd_per_task) with pricing method stated. Note a wording conflict: llms.txt defines Cost as 'actual billed review-pipeline cost per task, excluding benchmark-only matching', the post as published API prices."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://macroscope.com/benchmark/llms.txt",
+    "quote": "Cost: actual billed review-pipeline cost per task, excluding benchmark-only matching",
+    "rendered": false,
+    "reason": "Cost per task on every row with method stated (post: published API prices with caching; llms.txt: actual billed pipeline cost; the two wordings differ). Native stands."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://macroscope.com/blog/macroscopebench",
+    "quote": "Cost is the average model inference cost per code review task, calculated using published API prices and accounting for intra-task caching.",
+    "rendered": true,
+    "reason": "Cost column on every row with pricing method stated. Note conflict with the data file definition (billed pipeline cost) that does not change the level."
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "C39",
+   "item": "Results on tasks marked as at risk of contamination are flagged",
+   "weight": "nice",
+   "rater": {
+    "level": "none",
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "note": "No contamination-risk flags on results. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. Nothing found ('contamina', 'canary', 'cutoff', 'reject' absent from all texts searched). None stands."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "C44",
+   "item": "Grading runs regression checks (e.g. the repository's existing tests, build or lint) so a change that breaks existing behaviour fails",
+   "weight": "nice",
+   "rater": {
+    "level": "none",
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "note": "No regression checks (review task; no build, tests or lint run on output). Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "Review benchmark scored by F1 of LLM-judged recall and precision; no must-pass criteria, regression runs, strict pass rate or agent-written tests exist. Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. "
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "C49",
+   "item": "Grading is tested before release with deliberately wrong or lazy solutions, which must fail (e.g. a hack report, automated attempts to game the rubric)",
+   "weight": "nice",
+   "rater": {
+    "level": "none",
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "note": "No test of grading with deliberately wrong or lazy reviews before release; control commits measure reviewer over-flagging, not grader errors. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. Control commits test reviewers, not the grader; no wrong or lazy solutions are run against the judges."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "Nothing found. Control commits test reviewers, not the grader. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "C79",
+   "item": "Each model's results come with a dated run report (e.g. run count, protocol version, run conditions)",
+   "weight": "nice",
+   "rater": {
+    "level": "none",
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "note": "No dated run report per model; release notes list additions without run counts or conditions. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. Changelog lines announce additions without run counts or conditions; no per-model run report."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "Nothing found. Dated release-note entries name model and efforts only (no run count, protocol or conditions) and cover only some models. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "C91",
+   "item": "Outside contributors can propose new tasks through a documented process",
+   "weight": "nice",
+   "rater": {
+    "level": "none",
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "note": "No route for outside task contributions; dataset access is by request only. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "Searched (verify-CE path): benchmark/llms.txt (full 43,158 chars), method post, docs changelog.md (73 KB) and RSS, docs llms-full.txt (534 KB, all docs pages) and site llms.txt (75 KB) by in-page text search, board non-table text, content guide, about and contact pages. Nothing found. None stands."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "E5",
+   "item": "The board states the current version's lifecycle status (e.g. frozen since a date, open to new tasks, deprecated); C6 asks only whether the version is shown",
+   "weight": "should",
+   "rater": {
+    "level": "none",
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "note": "No lifecycle status for the current revision; the post says only 'We will continue to improve MacroscopeBench over time'. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://macroscope.com/blog/macroscopebench",
+    "quote": "We will continue to improve MacroscopeBench over time",
+    "rendered": true,
+    "reason": "No lifecycle status (board meta says 'continuously updated', not a status). None stands."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "Nothing found. Post says only that it will continue to improve the benchmark. Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+   }
+  },
+  {
+   "slug": "macroscopebench",
+   "id": "E8",
+   "item": "After a grading change within a version, every row is rescored, so all rows share one grading method",
+   "weight": "should",
+   "rater": {
+    "level": "none",
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "note": "No grading change announced; rows on older harness hashes (41 on 4d954bee) sit beside newer ones (19 on 3df6e0f2) with no statement that rows were rescored. Searched: board page (incl. Metric Definitions, JSON-LD, links), benchmark/llms.txt, method post, content guide ai-code-review-benchmark-best-models, docs release notes and RSS, contact page; no public repository exists to code-search (github.com/macroscope-ai holds no benchmark code, per inventory)."
+   },
+   "verifier_data_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": "https://macroscope.com/blog/macroscopebench",
+    "quote": "we use the same prompt, tool schema, harness and judge configuration across all models and runs.",
+    "rendered": true,
+    "reason": "Data contradicts this: 7 harness hashes, no rescoring statement. None stands."
+   },
+   "verifier_rendered_path": {
+    "verdict": "confirmed",
+    "new_level": null,
+    "url": null,
+    "quote": null,
+    "rendered": null,
+    "reason": "Nothing found.  Searched (rendered, built-in browser): board in all views (Score/Recall/Precision tabs, Cost/Duration axis, Highest-reasoning switch, every Severity option, chart-point aria-labels, header tooltips, JSON-LD, hidden links), method post, content guide ai-code-review-benchmark-best-models, why-train-a-specialized-model guide, blog index and Benchmarking category, docs release notes and RSS, docs sitemap (no benchmark page), contact, about, terms (app.macroscope.com/terms), pricing.md, macroscope.com/llms.txt and benchmark/llms.txt (page-finding only); keyword scan for contamination, cutoff, canary, judge, timeout, refusal, error, version, licence, attribution, funding, sponsor, independence, free, retire, freeze, human review, budget, sandbox, internet. No public code. Same project pages as the rater (shared blind spot), but found nothing more."
+   }
+  }
+ ]
+}

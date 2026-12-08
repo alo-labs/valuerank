@@ -1,0 +1,183 @@
+https://raw.githubusercontent.com/morganlinton/VulcanBenchCOM/main/benchmark-your-model.html
+2026-12-04T15:02:46Z
+rendered: false
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CGHTYB9MQW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CGHTYB9MQW');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmark your model | VulcanBench</title>
+<meta name="description" content="Have your model, fine-tune or agent scaffold measured on the VulcanBench suite: a private report, graded by the same deterministic hidden tests.">
+<link rel="canonical" href="https://vulcanbench.com/benchmark-your-model.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="VulcanBench">
+<meta property="og:title" content="Benchmark your model | VulcanBench">
+<meta property="og:description" content="Have your model, fine-tune, or agent measured on the same real-world suite: a private report, graded to the same standard as everything published here.">
+<meta property="og:url" content="https://vulcanbench.com/benchmark-your-model.html">
+<meta property="og:image" content="https://vulcanbench.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VulcanBench: benchmarking models on real engineering work">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Benchmark your model | VulcanBench">
+<meta name="twitter:description" content="Have your model, fine-tune, or agent measured on the same real-world suite: a private report, graded to the same standard as everything published here.">
+<meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.png">
+<meta name="twitter:image:alt" content="VulcanBench: benchmarking models on real engineering work">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
+<link rel="stylesheet" href="style.css?v=35">
+</head>
+<body>
+
+<aside class="promo" id="promo" aria-label="New build-off">
+  <div class="inner">
+    <span class="promo-tag">New build-off</span>
+    <a class="promo-text" href="build-offs/01-ski-sim.html">Google&rsquo;s Chamonix Ski Sim vs. Claude&rsquo;s Tahoe Ski Adventures.<span class="promo-more"> Ski both in your browser, then vote for your favorite.</span></a>
+    <a class="promo-cta" href="build-offs/01-ski-sim.html">Play and vote &rarr;</a>
+    <button class="promo-close" type="button" aria-label="Hide this notice">&times;</button>
+  </div>
+</aside>
+<script>try{if(localStorage.getItem("vb-promo-hidden")==="01-ski-sim")document.getElementById("promo").hidden=true}catch(e){}</script>
+<header class="masthead">
+  <div class="inner">
+    <div class="brand"><a href="index.html" aria-label="VulcanBench home">
+      <img class="mark" src="assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'">
+      <span class="wordmark"><span class="v">Vulcan</span><span class="rest">Bench</span></span>
+    </a></div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="leaderboard.html">Leaderboard</a>
+      <a href="build-offs.html">Build-offs</a>
+      <a href="reports.html">Reports</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="eval-suite-builder.html">Eval suite builder</a>
+      <a href="blog.html">Blog</a>
+    </nav>
+  </div>
+  <div class="bar"></div>
+</header>
+
+<div class="wrap">
+  <div class="article-head" style="padding-bottom:6px;">
+    <div class="rno">For labs &amp; teams</div>
+    <h1>Benchmark your model.</h1>
+    <p class="byline">The public reports measure frontier models. The same harness can measure yours, in a private report, to the same standard as everything published here.</p>
+  </div>
+
+  <div class="prose" style="max-width:820px; margin-top:30px;">
+    <p class="lead">Send a model endpoint or an agent scaffold, choose the suite and the effort levels, and get back a
+    VulcanBench report on your own results: private by default, in the same journal format, graded by the same
+    deterministic hidden tests that grade everything else. No LLM judge, no rubric, no special-casing: your model runs
+    the identical harness in the same network-isolated sandbox as the frontier.</p>
+  </div>
+
+  <section>
+    <div class="section-label">What you get</div>
+    <div class="cols3">
+      <div class="feature">
+        <div class="n">01</div>
+        <h3>A private report</h3>
+        <p>Your results in the same format as the public reports: model card, findings, per-task table, and the full
+        PDF. Yours to keep, share internally, or publish.</p>
+      </div>
+      <div class="feature">
+        <div class="n">02</div>
+        <h3>The full data</h3>
+        <p>Every trace, per-task result, cost, and replay transcript: the raw run output behind the summary, not just
+        the headline numbers.</p>
+      </div>
+      <div class="feature">
+        <div class="n">03</div>
+        <h3>Your call on scope</h3>
+        <p>Pick the suite, the effort levels, and the number of repeats. Measure a base model, a fine-tune, or a whole
+        agent scaffold, yours or ours.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:8px;">
+    <div class="section-label">How it works</div>
+    <div class="method-steps">
+      <div class="method-step"><div class="sn">1</div><div>
+        <h3>Scope</h3>
+        <p>We agree on the models, suite, effort levels, and repeats. You get a quote for the compute plus engineering time up front, no surprises, the same cost transparency as the public reports.</p>
+      </div></div>
+      <div class="method-step"><div class="sn">2</div><div>
+        <h3>Run</h3>
+        <p>Your model runs the identical harness in the network-isolated Docker sandbox: the same tasks, the same hidden tests, the same deterministic grading. Nothing about a paid run is graded differently.</p>
+      </div></div>
+      <div class="method-step"><div class="sn">3</div><div>
+        <h3>Report</h3>
+        <p>You get the private report and the complete raw data, typically within a week, plus a walkthrough of where your model wins, where it burns cost, and which tasks separate it from the frontier.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section style="padding-top:8px;">
+    <div class="section-label">What it costs</div>
+    <h2>You pay for compute and engineering, never for a number.</h2>
+    <div class="prose">
+      <p>Pricing scales with scope: suite size, how many models, how many effort levels, and how many repeats. A focused
+      single-model engagement starts in the low four figures; a broad multi-model sweep with repeats is more. The compute
+      is real and metered, you see it, the same way the public reports show theirs.</p>
+    </div>
+    <div class="abstract-box" style="margin-top:26px;">
+      <span class="lbl">Where the line is</span>
+      <p>Commissioned runs are private and labeled. A paid evaluation never appears on the public leaderboard unless you
+      choose to publish it <em>and</em> it was run under the identical public methodology. Money buys the measurement and
+      the report, never placement, and never a favorable grade. That line is the whole reason a VulcanBench score is
+      worth paying for.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:8px;">
+    <div class="section-label">Get started</div>
+    <h2>Tell me what you want measured.</h2>
+    <div class="prose">
+      <p>Whether you're ready to scope an engagement or just want to know what a run of your model would cost, start a
+      conversation: a couple of sentences about the model and what you're trying to learn is enough to come back with a
+      plan and a number. Choosing models for your team rather than shipping one? That's
+      <a href="eval-suite-builder.html">the eval suite builder</a>.</p>
+    </div>
+    <div class="dl-row">
+      <a class="btn primary" href="mailto:hello@vulcanbench.com?subject=Benchmark%20my%20model">Start a conversation</a>
+      <a class="btn" href="https://github.com/morganlinton/VulcanBench/discussions">Open a discussion on GitHub</a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="rule"></div>
+  <div class="inner">
+    <span class="tag">Measured on the anvil, graded by hidden tests.</span>
+    <nav class="fnav">
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="reports.html">Reports</a>
+      <a href="leaderboard.html">Leaderboard</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="blog.html">Blog</a>
+      <a href="support.html">Support</a>
+      <a href="https://github.com/morganlinton/VulcanBench">Repository</a>
+    </nav>
+    <span class="brandf"><img class="mark" src="assets/logo.png" alt="" onerror="this.style.display='none'"><span><span class="v">Vulcan</span><span class="rest">Bench</span></span></span>
+  </div>
+</footer>
+
+<script src="site.js?v=15" defer></script>
+</body>
+</html>

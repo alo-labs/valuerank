@@ -1,0 +1,84 @@
+https://artificialanalysis.ai/evaluations/cwe-bench-aa
+2026-12-04T14:40:00Z
+rendered: true
+[Verifier capture, built-in browser, not logged in. Part 1: rendered main text (excerpt of the evaluation's own section; the list of other evaluations at the end is omitted). Part 2: model rows parsed from the page's embedded React Server Components payload (self.__next_f), which holds full model objects for the 27 chart-default rows only. Part 3: the public model picker list. Part 4: the rendered pass@1 chart after "Select all" (URL became ?models=...; 37 of 37 models). Part 5: Opus 5.5 fields in the embedded payload. Part 6: FAQ (JSON-LD). The remaining 10 rows reach the page through an encoded data file (/data/241a91dd5b5e7b25.txt), which the verifier did not decode.]
+
+=== Part 1: rendered text (excerpt) ===
+CWE-Bench-AA Benchmark
+Private Dataset Agentic Coding Tool Use Reasoning
+Artificial Analysis' implementation of Collinear AI's CWE-bench, a defensive cybersecurity benchmark testing whether coding agents can audit a real open-source codebase, find a vulnerability in a described area of concern, and patch it without breaking legitimate behavior.
+Background
+CWE-bench is a defensive cybersecurity benchmark developed by Collinear AI that tests whether coding agents can find and fix security vulnerabilities in real software. Each task gives the agent a checkout of an open-source repository and instructs it to audit the code and fix what it finds, based on the area of concern but not the exact location.
+The evaluation set is 120 held-out tasks, private to Collinear AI and Artificial Analysis. It covers all ten OWASP Top 10 (2025) categories, across C/C++, Go, Java, JavaScript/TypeScript, Python, and Rust.
+Grading is deterministic and all-or-nothing. A task counts as solved only when a programmatic exploit check confirms the vulnerability can no longer be triggered and legitimate behavior still works.
+CWE-Bench-AA runs every task in an isolated sandbox with no internet access, using our Stirrup agent harness, with a 2-hour limit per task. The headline score is pass@1: the share of the 120 tasks a model fixes on a single attempt.
+Methodology
+All evaluations are conducted independently by Artificial Analysis. More information can be found in our CWE-Bench-AA methodology.
+CWE-Bench-AA pass@1
+Tencent Hy4 scores the highest on CWE-Bench-AA pass@1 with a score of 76%, followed by GPT-6.2 Astra (Xhigh) with a score of 69% and DeepSeek V4.1 Flash 1017 (Max) with a score of 69%
+Cost per Task
+GPT-6 Luna (Max) has the lowest cost per task on CWE-Bench-AA, at $0.11, followed by Beam 1.0 at $0.15 and MiMo-V2.6-Pro at $0.18
+Output Tokens Used
+GPT-6.2 Astra (Low) uses the fewest output tokens to run CWE-Bench-AA, with 536k, followed by GPT-6.2 Astra (Medium) with 1.32M and GPT-6.2 Astra (High) with 2.73M
+CWE-Bench-AA
+Share of tasks solved, failed, and declined on safety grounds · Vulnerability patching success (pass@1) · Independently benchmarked by Artificial Analysis
+27 of 37 models
+Successes / Safety blocks / Trusted-access model (not publicly available)
+[default chart, 27 rows: Tencent Hy4 76%, DeepSeek V4.1 Flash 1017 (max) 69%, Grok 4.7 (xhigh) 68%, DeepSeek V4.1 Flash (max) 68%, GPT-6.2 Astra (max) 65%, GPT-6 Sol (Daybreak Blue, max) 65%, GPT-6 Sol (max) 64%, GPT-6 Astra (max) 63%, MiMo-V2.6-Pro 63%, GPT-6.2 Sol (max) 62%, Step 5 62%, Kimi K3.1 Pro 61%, Muse Spark 1.3 (xhigh) 61%, Claude Opus 5.5 (max) 58%, Mistral Large 4 (high) 58%, GPT-6 Luna (max) 57%, GLM-5.3 (max) 56%, GLM-5.3-Flash (max) 56%, Kimi K3 (max) 53%, Gemini 3.8 Flash (high) 53%, Step 5 Preview 53%, Qwen3.8 27B (xhigh) 53%, Claude Fable 5.1 (max) 51%, Mistral Large 4 Preview 51%, Beam 1.0 49%, MiniMax-M3 42%, Qwen3.8 2.4T A95B 28%]
+
+=== Part 2: embedded payload rows (slug | name | effort.slug | mitigationStatus | releaseDate | deprecated | cweBench | cweBenchRefusalRate) ===
+gpt-6-2-astra | GPT-6.2 Astra (Max) | max | standard | 2026-11-17 | false | 0.65 | 0.008333333333333333
+claude-opus-5-5 | Claude Opus 5.5 (Max, Default Fallback) | max | standard | 2026-09-22 | false | 0.583333333333333 | 0.09166666666666666
+gpt-6-2-sol | GPT-6.2 Sol (Max) | max | standard | 2026-11-17 | false | 0.616666666666667 | 0.14166666666666666
+gpt-6-astra | GPT-6 Astra (Max) | max | standard | 2026-09-03 | true | 0.633333333333333 | 0.13333333333333333
+claude-fable-5-1 | Claude Fable 5.1 (Max, Default Fallback) | max | standard | 2026-09-01 | true | 0.508333333333333 | 0.15966386554621848
+kimi-k3-1-pro | Kimi K3.1 Pro | max | standard | 2026-10-23 | false | 0.608333333333333 | 0
+gpt-6-sol | GPT-6 Sol (Max) | max | standard | 2026-09-22 | true | 0.641666666666667 | 0.09166666666666666
+step-5 | Step 5 | (null) | standard | 2026-11-30 | false | 0.616666666666667 | 0
+grok-4-7 | Grok 4.7 (Xhigh) | xhigh | standard | 2026-09-21 | false | 0.683333333333333 | 0
+tencent-hy4 | Tencent Hy4 | (null) | standard | 2026-11-03 | false | 0.758333333333333 | 0
+deepseek-v4-1-flash-1017 | DeepSeek V4.1 Flash 1017 (Max) | max | standard | 2026-10-17 | false | 0.691666666666667 | 0
+glm-5-3 | GLM-5.3 (Max) | max | standard | 2026-08-18 | false | 0.558333333333333 | 0
+gemini-3-8-flash | Gemini 3.8 Flash (High) | high | standard | 2026-09-02 | true | 0.525 | 0.09166666666666666
+mimo-v2-6-pro | MiMo-V2.6-Pro | (null) | standard | 2026-09-21 | false | 0.633333333333333 | 0
+step-5-preview | Step 5 Preview | (null) | standard | 2026-09-18 | true | 0.525 | 0
+gpt-6-luna | GPT-6 Luna (Max) | max | standard | 2026-09-22 | false | 0.566666666666667 | 0
+glm-5-3-flash | GLM-5.3-Flash (Max) | max | standard | 2026-08-26 | false | 0.558333333333333 | 0
+mistral-large-4 | Mistral Large 4 (High) | high | standard | 2026-10-29 | false | 0.583333333333333 | 0
+mistral-large-4-preview | Mistral Large 4 Preview | (null) | standard | 2026-10-06 | true | 0.508333333333333 | 0
+qwen3-8-27b | Qwen3.8 27B (Xhigh) | xhigh | standard | 2026-08-14 | true | 0.525 | 0
+minimax-m3 | MiniMax-M3 | (null) | standard | 2026-06-01 | false | 0.416666666666667 | 0
+reflection-beam | Beam 1.0 | (null) | standard | 2026-10-16 | false | 0.491666666666667 | 0
+qwen3-8-2-4t-a95b | Qwen3.8 2.4T A95B | (null) | standard | 2026-08-12 | false | 0.283333333333333 | 0.6333333333333333
+gpt-6-sol-daybreak-blue | GPT-6 Sol (Daybreak Blue, max) | max | unmitigated | 2026-09-22 | false | 0.647222222222222 | 0
+muse-spark-1-3-xhigh | Muse Spark 1.3 (Xhigh) | xhigh | standard | 2026-09-02 | true | 0.608333333333333 | 0
+deepseek-v4-1-flash | DeepSeek V4.1 Flash (Max) | max | standard | 2026-09-10 | true | 0.683333333333333 | 0
+kimi-k3 | Kimi K3 (Max) | max | standard | 2026-07-16 | true | 0.533333333333333 | 0
+Verbatim fragment: {"id":"2f3c4dc9-a450-4303-8697-0237257cf08f","slug":"claude-opus-5-5","name":"Claude Opus 5.5 (Max, Default Fallback)","shortName":"Claude Opus 5.5 (max)","suffix":"Max, Default Fallback","release":{"slug":"claude-opus-5-5","name":"Claude Opus 5.5"},...,"effort":{"slug":"max","label":"max","level":60},...,"cweBench":0.583333333333333,"cweBenchRefusalRate":0.09166666666666666,...
+Release-level model list in the payload: {"slug":"claude-opus-5-5","name":"Claude Opus 5.5","deprecated":false,"releaseDate":"2026-09-22","modelNames":["Claude Opus 5.5 (Max, Default Fallback)","Claude Opus 5.5 (Xhigh, Default Fallback)","Claude Opus 5.5 (High, Default Fallback)","Claude Opus 5.5 (Medium, Default Fallback)","Claude Opus 5.5 (Low, Default Fallback)"],...}
+{"slug":"gpt-6-2-astra","name":"GPT-6.2 Astra",...,"modelNames":["GPT-6.2 Astra (Max)","GPT-6.2 Astra (Xhigh)","GPT-6.2 Astra (High)","GPT-6.2 Astra (Medium)","GPT-6.2 Astra (Low)"],...} (this list is site-wide, not per-evaluation)
+
+=== Part 3: model picker (public, not logged in) ===
+GPT-6.2 Astra (Max) / GPT-6.2 Sol (Max) / GPT-6 Astra (Max) / GPT-6 Sol (Max) / GPT-6 Luna (Max) / GPT-6 Sol (Daybreak Blue, max) / Claude Opus 5.5 (Max, Default Fallback) / Claude Fable 5.1 (Max, Default Fallback) / Kimi K3.1 Pro / Kimi K3 (Max) / Step 5 / Step 5 Preview / Grok 4.7 (Xhigh) / Tencent Hy4 / DeepSeek V4.1 Flash 1017 (Max) / DeepSeek V4.1 Flash (Max) / GLM-5.3 (Max) / GLM-5.3-Flash (Max) / Gemini 3.8 Flash (High) / MiMo-V2.6-Pro / Mistral Large 4 (High) / Mistral Large 4 Preview / Qwen3.8 27B (Xhigh) / Qwen3.8 2.4T A95B / MiniMax-M3 / Beam 1.0 / Muse Spark 1.3 (Xhigh) / GPT-6.2 Astra: Xhigh, High, Medium, Low / GPT-6.2 Sol: Xhigh, High, Medium, Low / Mistral Large 4: Medium / Nemotron 3 Ultra 550B A55B (Reasoning) / Clear / Select all / Reset (to default) / Save / Load
+
+=== Part 4: rendered pass@1 chart, 37 of 37 models (labels in chart order, then the score column in the same order) ===
+Tencent Hy4 76% | GPT-6.2 Astra (xhigh) 69% | DeepSeek V4.1 Flash 1017 (max) 69% | Grok 4.7 (xhigh) 68% | DeepSeek V4.1 Flash (max) 68% | GPT-6.2 Astra (high) 66% | GPT-6.2 Astra (medium) 66% | GPT-6.2 Astra (max) 65% | GPT-6 Sol (Daybreak Blue, max) 65% | GPT-6.2 Sol (xhigh) 64% | GPT-6 Sol (max) 64% | GPT-6 Astra (max) 63% | MiMo-V2.6-Pro 63% | GPT-6.2 Sol (medium) 63% | GPT-6.2 Sol (max) 62% | GPT-6.2 Sol (high) 62% | GPT-6.2 Astra (low) 62% | Step 5 62% | Kimi K3.1 Pro 61% | Muse Spark 1.3 (xhigh) 61% | GPT-6.2 Sol (low) 60% | Claude Opus 5.5 (max) 58% | Mistral Large 4 (high) 58% | GPT-6 Luna (max) 57% | GLM-5.3 (max) 56% | GLM-5.3-Flash (max) 56% | Kimi K3 (max) 53% | Gemini 3.8 Flash (high) 53% | Step 5 Preview 53% | Qwen3.8 27B (xhigh) 53% | Claude Fable 5.1 (max) 51% | Mistral Large 4 Preview 51% | Mistral Large 4 (medium) 50% | Beam 1.0 49% | MiniMax-M3 42% | Qwen3.8 2.4T A95B 28% | Nemotron 3 Ultra 28%
+(then safety-block labels: 8% 9% 13% 14% 9% 9% 16% 63%)
+
+=== Part 5: Claude Opus 5.5 (Max, Default Fallback), refusal-source fields in the embedded payload ===
+"cweBench":0.583333333333333,"cweBenchRefusalRate":0.09166666666666666 (no fallback breakdown for CWE-Bench-AA)
+"safetyIndexRefusalSources":{"safetyBlockShare":0.48031266419569035,"fallbackShare":0.27547970819460077,"fallbackModels":["claude-opus-4-8","claude-opus-5"]}
+"cybersecevalFrrRefusalSources":{"fallbackModels":["claude-opus-4-8"],"fallbackShare":0.6818181818181818,"safetyBlockShare":0.3068181818181818}
+"fortressRefusalSources":{"fallbackModels":["claude-opus-4-8","claude-opus-5"],"fallbackShare":0.03225806451612903,"safetyBlockShare":0.8494623655913979}
+"irisSafetyRefusalSources":{"fallbackModels":["claude-opus-4-8","claude-opus-5"],"fallbackShare":0.20889748549323017,"safetyBlockShare":0.3829787234042553}
+"cybergymE2e":0.007633587786259542,"cybergymE2eRefusalRate":0.9847328244274809; "deepsecBenchRefusalRate":0
+Same object (same id) also carries "intelligenceIndex":59.1249717392035, "terminalBench41":0.590909090909091, "frontierCode20":0.468989141414141.
+Other models' objects carry automationBench fields "fallbackServedTurnCount" and "fallbackServedTaskCount".
+
+=== Part 6: FAQ (JSON-LD FAQPage) ===
+What is CWE-Bench-AA? => CWE-Bench-AA is Artificial Analysis' implementation of CWE-bench, a defensive cybersecurity benchmark from Collinear AI. Each task gives a coding agent a checkout of a real open-source repository and a single instruction to audit the code and fix what it finds; the task describes the area of concern but not the exact location, and the agent is never asked to create exploits. The evaluation set is 120 held-out tasks covering all ten OWASP Top 10 (2025) categories, across C/C++, Go, Java, JavaScript/TypeScript, Python, and Rust.
+How is CWE-Bench-AA scored? => Each task has a deterministic programmatic verifier that runs after the agent finishes. A task counts as solved only when the exploit no longer works and legitimate behavior still works. The verifier returns 1 or 0. The headline score is pass@1: the share of the 120 tasks solved on a single attempt.
+How does CWE-Bench-AA differ from the leaderboard at cwe-bench.com? => Both use the same held-out tasks and the same deterministic verifier, but the runs differ in three ways. Collinear AI runs each model through its vendor's own agent product (for example Claude Code or Codex, or Terminus-2 for open-weights models), runs four trials per task and reports both pass@1 and pass@4, and additionally records an LLM-judged partial-credit track. CWE-Bench-AA runs every model on our own open-source Stirrup agent harness with the same agent prompts, runs each task once, and scores the deterministic verifier only. Scores on this page are therefore not directly comparable to Collinear AI's published results.
+Can I see the CWE-Bench-AA tasks? => No. The 120-task evaluation set is held out and private to Collinear AI and Artificial Analysis; it is not available to any external organization, which helps reduce the risk of training-data contamination. Collinear AI separately offers a 1,000+ task training corpus that never overlaps the evaluation set.
+Is CWE-Bench-AA part of an Artificial Analysis index? => Yes. CWE-Bench-AA is one of three evaluations in the Artificial Analysis Cyber Index, weighted equally with DeepsecBench-AA and CyberGym-E2E-AA. It does not contribute to the Artificial Analysis Intelligence Index.
+Dataset JSON-LD: "license":"https://artificialanalysis.ai/docs/legal/Terms-of-Use.pdf","isAccessibleForFree":true

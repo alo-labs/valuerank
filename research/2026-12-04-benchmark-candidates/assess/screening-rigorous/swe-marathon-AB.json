@@ -1,0 +1,413 @@
+{
+ "product": "SWE-Marathon (v1.2, evaluations by Abundant AI)",
+ "slug": "swe-marathon",
+ "grade": "screening",
+ "version_or_commit": "v1.2 CURRENT (collection efd3ab8c; v1.2 PR #315 merged 2026-11-24; site Last-Modified 2026-12-03)",
+ "range": "AB",
+ "items": [
+  {
+   "id": "A1",
+   "level": "native",
+   "addon": false,
+   "note": "Every v1.2 row carries an effort tag ([max], [xhigh] or [high]) next to the exact model version; the board states the tag is reasoning effort.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "(max) indicates reasoning effort. All evals were conducted by Abundant.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A2",
+   "level": "partial",
+   "addon": false,
+   "note": "Public static board, data captured in the page's JS bundle (and Apache-2.0 repo). No date is shown anywhere on the rendered board or per-task views; dates come only from per-trial startedAt timestamps inside the bundle (v1.2 trials 2026-11-12 to 11-26), the GitHub commit history (v1.2 PR merged 2026-11-24) and HTTP Last-Modified 2026-12-03. Page meta description is stale (still says v1.1, leaderboard coming soon).",
+   "url": "https://github.com/abundant-ai/swe-marathon/commits",
+   "quote": "Merge pull request #315 from abundant-ai/claude/swe-marathon-v1.2",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A3",
+   "level": "native",
+   "addon": false,
+   "note": "Resolution rate (pass@1) in percent, 0-100.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "MODEL / AGENT RESOLUTION RATE (PASS@1) GPT-6.2 Astra [max] [Codex] 80.8%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A4",
+   "level": "native",
+   "addon": false,
+   "note": "Agent scaffold named on every row (Codex, Claude Code, Antigravity CLI, Muse Code); the data has a scaffold field per row. Note: each vendor's model runs in its own vendor CLI, so harness differs across rows.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "GPT-6.2 Astra [max] [Codex] 80.8% Claude Fable 5.2 [max] [Claude Code] 73.3%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A5",
+   "level": "native",
+   "addon": false,
+   "note": "Owner (Abundant AI) runs every evaluation; vendor model cards cite the board (README News) but rows are not vendor-submitted.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "(max) indicates reasoning effort. All evals were conducted by Abundant.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A6",
+   "level": "native",
+   "addon": false,
+   "note": "20 multi-hour SWE tasks: compiler, Kubernetes and LSP rewrites, product clones, ML engineering ports and kernels. Some ML-engineering and algorithmic tasks are less classic SWE but all require writing code.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "20 realistic, multi-hour SWE tasks to challenge frontier coding agents.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A7",
+   "level": "native",
+   "addon": false,
+   "note": "v1.2 results run 2026-11-12 to 11-26 and merged 2026-11-24, within 30 days of 2026-12-04; MiniMax M4 row added around 2026-12-03/04.",
+   "url": "https://www.swe-marathon.org/assets/index-CjaezHWb.js",
+   "quote": "\"startedAt\":\"2026-11-16 15:00 UTC\",\"status\":\"success\"",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A8",
+   "level": "native",
+   "addon": false,
+   "note": "Top 80.8%, cohort rows spread 43.3 to 80.8; tasks range 4.4% to 100% pass, so not saturated overall (two tasks at 100%).",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "80.8% best pass rate 20 tasks scored",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A9",
+   "level": "native",
+   "addon": false,
+   "note": "Owner board by Abundant AI; nothing indicates it is an Artificial Analysis evaluation.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "SWE-Marathon by Abundant AI",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B1",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.2 Astra (xhigh): board row GPT-6.2 Astra [max] [Codex] only.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "GPT-6.2 Astra [max] [Codex] 80.8%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B2",
+   "level": "native",
+   "addon": false,
+   "note": "Row GPT-6.2 Astra [max] [Codex], modelVariant openai/gpt-6.2-astra@max.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "GPT-6.2 Astra [max] [Codex] 80.8%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B3",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.2 Astra (high): only the [max] row exists.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "GPT-6.2 Astra [max] [Codex] 80.8%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B4",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.2 Astra (medium): only the [max] row exists.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "GPT-6.2 Astra [max] [Codex] 80.8%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B5",
+   "level": "native",
+   "addon": false,
+   "note": "Row GPT-6.2 Sol [max] [Codex], modelVariant openai/gpt-6.2-sol@max.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "GPT-6.2 Sol [max] [Codex] 69.2%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B6",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.2 Sol (xhigh): only the [max] row exists.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "GPT-6.2 Sol [max] [Codex] 69.2%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B7",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.2 Sol (high): only the [max] row exists.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "GPT-6.2 Sol [max] [Codex] 69.2%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B8",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.2 Sol (medium): only the [max] row exists.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "GPT-6.2 Sol [max] [Codex] 69.2%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B9",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.2 Sol (low): only the [max] row exists.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "GPT-6.2 Sol [max] [Codex] 69.2%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B10",
+   "level": "native",
+   "addon": false,
+   "note": "Row GPT-6.1 Sol [max] [Codex], modelVariant openai/gpt-6.1-sol@max.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "GPT-6.1 Sol [max] [Codex] 56.7%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B11",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.1 Sol (medium): only the [max] row exists.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "GPT-6.1 Sol [max] [Codex] 56.7%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B12",
+   "level": "none",
+   "addon": false,
+   "note": "No GPT-6.1 Terra row on v1.2 (16 rows read in full, and the bundle's v1.2 leaderboard object).",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B13",
+   "level": "none",
+   "addon": false,
+   "note": "No GPT-6.1 Terra row on v1.2.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B14",
+   "level": "none",
+   "addon": false,
+   "note": "No GPT-6.1 Terra row on v1.2.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B15",
+   "level": "none",
+   "addon": false,
+   "note": "No GPT-6 Luna row on v1.2 (GPT-6 Astra is a different model).",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B16",
+   "level": "none",
+   "addon": false,
+   "note": "No GPT-6 Luna row on v1.2.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B17",
+   "level": "none",
+   "addon": false,
+   "note": "No GPT-6 Luna row on v1.2.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B18",
+   "level": "none",
+   "addon": false,
+   "note": "No GPT-6 Luna row on v1.2.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B19",
+   "level": "native",
+   "addon": false,
+   "note": "Row Gemini 4 Neon [xhigh] [Antigravity CLI], modelVariant gemini/gemini-4-neon@xhigh.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "Gemini 4 Neon [xhigh] [Antigravity CLI] 58.3%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B20",
+   "level": "partial",
+   "addon": false,
+   "note": "Gemini 4 Neon (high): only the [xhigh] row exists.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "Gemini 4 Neon [xhigh] [Antigravity CLI] 58.3%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B21",
+   "level": "partial",
+   "addon": false,
+   "note": "Gemini 4 Neon (medium): only the [xhigh] row exists.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "Gemini 4 Neon [xhigh] [Antigravity CLI] 58.3%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B22",
+   "level": "native",
+   "addon": false,
+   "note": "Row Gemini 4 Carbon [high] [Antigravity CLI], modelVariant gemini/gemini-4-carbon@high.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "Gemini 4 Carbon [high] [Antigravity CLI] 55.8%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B23",
+   "level": "native",
+   "addon": false,
+   "note": "Row Claude Fable 5.2 [max] [Claude Code], modelVariant anthropic/claude-fable-5-2@max.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "Claude Fable 5.2 [max] [Claude Code] 73.3%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B24",
+   "level": "partial",
+   "addon": false,
+   "note": "Claude Fable 5.2 (xhigh): only the [max] row exists.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "Claude Fable 5.2 [max] [Claude Code] 73.3%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B25",
+   "level": "partial",
+   "addon": false,
+   "note": "Claude Fable 5.2 (high): only the [max] row exists.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "Claude Fable 5.2 [max] [Claude Code] 73.3%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B26",
+   "level": "native",
+   "addon": false,
+   "note": "Row Claude Opus 5.5 [max] [Claude Code], modelVariant anthropic/claude-opus-5-5@max.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "Claude Opus 5.5 [max] [Claude Code] 72.5%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B27",
+   "level": "partial",
+   "addon": false,
+   "note": "Claude Haiku 5.5 (xhigh): board row is Claude Haiku 5.5 [max] only.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "Claude Haiku 5.5 [max] [Claude Code] 43.3%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B28",
+   "level": "partial",
+   "addon": false,
+   "note": "Claude Haiku 5.5 (medium): only the [max] row exists.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "Claude Haiku 5.5 [max] [Claude Code] 43.3%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B29",
+   "level": "partial",
+   "addon": false,
+   "note": "Claude Haiku 5.5 (low): only the [max] row exists.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "Claude Haiku 5.5 [max] [Claude Code] 43.3%",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B30",
+   "level": "none",
+   "addon": false,
+   "note": "No Muse Ember row; the only Muse row is Muse Wonder [max] [Muse Code] (modelVariant meta/muse-wonder-1.0@max), a different model.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B31",
+   "level": "none",
+   "addon": false,
+   "note": "No Muse Ember row; Muse Wonder is a different model.",
+   "url": "https://www.swe-marathon.org/#leaderboard",
+   "quote": "",
+   "rendered": true,
+   "gated": false
+  }
+ ],
+ "blocked": [
+  "GitHub API via gh CLI refused (repository not enabled for this session); repo read in the built-in browser instead."
+ ],
+ "security_notes": []
+}

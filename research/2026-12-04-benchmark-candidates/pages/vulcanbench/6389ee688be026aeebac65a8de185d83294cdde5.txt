@@ -1,0 +1,94 @@
+https://vulcanbench.com/benchmarks/06-reliability.html
+2026-12-04T13:45:00Z
+rendered: false (live bytes fetched in the built-in browser and verified SHA-256 identical to github.com/morganlinton/VulcanBenchCOM@5a64399 benchmarks/06-reliability.html; text extracted from that HTML, scripts and styles removed, JSON-LD kept)
+Opus 4.8 vs Haiku 4.5 reliability | Report 06 | VulcanBench
+[JSON-LD]
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Claude Opus 4.8 vs Haiku 4.5 reliability benchmark | Report 06",
+ "description": "Five runs per task: on pass^5 the cheapest model wins, the frontier model is the flaky one, and the frontier-hard tier stays at 0 solves in 30 attempts.",
+ "url": "https://vulcanbench.com/benchmarks/06-reliability.html",
+ "mainEntityOfPage": "https://vulcanbench.com/benchmarks/06-reliability.html",
+ "image": "https://vulcanbench.com/assets/cards/report6-reliability.png",
+ "datePublished": "2026-07-08",
+ "dateModified": "2026-07-08",
+ "author": {
+ "@type": "Organization",
+ "name": "VulcanBench",
+ "url": "https://vulcanbench.com/"
+ },
+ "publisher": {
+ "@type": "Organization",
+ "name": "VulcanBench",
+ "logo": {
+ "@type": "ImageObject",
+ "url": "https://vulcanbench.com/assets/logo.png"
+ }
+ }
+}
+ New build-off
+ Google’s Chamonix Ski Sim vs. Claude’s Tahoe Ski Adventures. Ski both in your browser, then vote for your favorite.
+ Play and vote →
+ ×
+ VulcanBench
+ Home
+ Benchmarks
+ Leaderboard
+ Build-offs
+ Reports
+ Methodology
+ Eval suite builder
+ Blog
+Technical Report No. 06
+Opus 4.8 vs Haiku 4.5
+Claude Opus 4.8 vs Claude Haiku 4.5, five runs per task: the first reliability study on the suite
+2026-07-07 · 15 evals · 135 runs · $79.55 total · deterministic grading
+ Abstract.
+Single-run benchmarks measure luck-adjusted capability; repeated runs measure dependability, and the two rank models
+ differently. On pass@1 the frontier model and the budget model look close (0.600 vs 0.667). On pass^5,
+ solved in all five runs, the cheapest model wins: 0.667 vs 0.533. Haiku 4.5 is perfectly bimodal: ten
+ tasks solved every single time, including the multi-site Flask redesign that has stopped every frontier model, and five
+ frontier-hard tasks never solved. Opus 4.8 is the flaky one: two of its passing tasks are coin flips that every previous
+ single-run report scored as clean 1.0s.
+ Card 1. The same two models under three definitions of "solves it." The ranking flips between capability and dependability.
+Results
+Capability and dependability are different leaderboards.
+Capability and dependability are different leaderboards
+ | Model | pass@k (≥1) | pass@1 | pass^k (all) | Flaky tasks | Runs | Cost
+ | Claude Opus 4.8 (low) | 0.667 | 0.600 | 0.533 | 2 | 71 | $46.98
+ | Claude Haiku 4.5 | 0.667 | 0.667 | 0.667 | 0 | 64 | $32.49
+Per-task repeats: Opus n=5 (two shortfalls noted under Method); Haiku n=5 on anchors, n=3 on the hard tier by design. pass^k requires solving a task in every attempt: the dependability number.
+1.
+The cheapest model was the most dependable. Haiku has zero task-level variance across 64 runs: every task is solved in all runs or in none, so its pass@1, pass@k, and pass^k coincide at 0.667. Its ten solid passes include flask-teardown-robust (5/5), the task that has stopped Fable 5, Opus 4.8, and Sonnet 5 in every prior run, and aiohttp-upgrade-deferred (5/5), which Fable refuses outright.
+2.
+pass@1 hides coin flips. sqlglot-iso8601-nanos scored 1.0 in every earlier single-run report; under repetition it is 2/5 for Opus-low. The calibrated Leiden task landed at 3/5, a genuine middle-band task, usually solvable, never reliably. Neither behavior is visible at n=1.
+3.
+Persistence and depth are different axes. Haiku grinds, with 378-step medians, and that persistence reliably closes multi-site integration work. But it hits the novel-algorithm tier as hard as everyone else (0/15), with lower partial credit than Opus (canonicalize flat 0.17 vs Opus reaching 0.50; Leiden 0/3 vs 3/5). Step-grinding buys reliability on breadth, not capability on depth.
+4.
+The frontier-hard tier holds. Zero solves in 30 attempts across both models. Every configuration ever run against it, Fable 5, Opus 4.8, Sonnet 5, and now Haiku 4.5, has failed it.
+ Card 2. Fifteen tasks, five runs each: the divergences, the solid passes, and the unsolved tier.
+Method & notes
+Fifteen tasks from real merged pull requests (10 anchors + 5 frontier-hard), all merged after model training
+ cutoffs, graded by deterministic hidden tests in a network-isolated Docker sandbox; no LLM judges. Suite frozen at
+ version 78f8fdf22de1; every run records the task hash it
+ was scored against. Per-run agent spend capped at $2.50 (a capped run is graded as-is and reported as a bounded DNF);
+ Haiku runs without the effort parameter, which the model rejects.
+Coverage shortfalls, stated plainly: Opus has n=2 on one hard task and n=4 on another (all four of those runs hit
+ the $2.50 cap); Haiku has n=4 on one anchor and n=3 on the hard tier by design. Budget breakers stop launching new
+ runs but let in-flight runs finish; the Opus pass overshot its $38 cap to $43.13. The 135-run study cost $79.55,
+ made affordable by per-run caps, budget breakers, and gap-filling resume.
+ Read the full report (PDF)
+ Share on X
+ Download model card
+ Download per-task card
+ View the repository
+← All benchmarks
+ Measured on the anvil, graded by hidden tests.
+ Benchmarks
+ Reports
+ Methodology
+ Blog
+ Support
+ Repository
+ VulcanBench
