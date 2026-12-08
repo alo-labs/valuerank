@@ -1,0 +1,97 @@
+{
+ "inputs_sha256": "262341aa3de51351aab57b61a7cf9560f37767e4c6a4c12562200614f56ef9dd",
+ "params": {
+  "tie_tolerance": 0.5,
+  "beat_margin": 3.0,
+  "points": {
+   "native": 3,
+   "partial": 2,
+   "integration": 1,
+   "none": 0,
+   "unverified": 0
+  },
+  "weights": {
+   "must": 3,
+   "should": 2,
+   "nice": 1
+  }
+ },
+ "checklist": {
+  "items": 156
+ },
+ "products": {
+  "macroscopebench": {
+   "total": 53.3,
+   "groups": {
+    "A Admission": 95.7,
+    "B Coverage": 73.1,
+    "C Method and reuse": 31.2,
+    "D Leaf rules": 80.6,
+    "E Suite stability": 18.2
+   },
+   "must_gaps": [],
+   "base_total": 53.3,
+   "verified": true,
+   "pooled": false,
+   "band": 0.6,
+   "maturity": "Early",
+   "maturity_alt": null,
+   "gated": false,
+   "gated_alt": false,
+   "evidence": {
+    "verified": 0,
+    "saved-text": 85,
+    "failed": 0,
+    "unchecked": 0
+   },
+   "licence_class": "P",
+   "disposition": "screened",
+   "adjudication_ignored": []
+  },
+  "vulcanbench": {
+   "total": 88.3,
+   "groups": {
+    "A Admission": 97.1,
+    "B Coverage": 90.3,
+    "C Method and reuse": 81.9,
+    "D Leaf rules": 94.4,
+    "E Suite stability": 93.9
+   },
+   "must_gaps": [],
+   "base_total": 88.3,
+   "verified": true,
+   "pooled": false,
+   "band": 0.3,
+   "maturity": "Early",
+   "maturity_alt": null,
+   "gated": false,
+   "gated_alt": false,
+   "evidence": {
+    "verified": 0,
+    "saved-text": 140,
+    "failed": 0,
+    "unchecked": 0
+   },
+   "licence_class": "O",
+   "disposition": "screened",
+   "adjudication_ignored": []
+  }
+ },
+ "excluded": {},
+ "screen_only": [
+  {
+   "product": "macroscopebench",
+   "score": 53.3,
+   "primary_eligible": true
+  },
+  {
+   "product": "vulcanbench",
+   "score": 88.3,
+   "primary_eligible": true
+  }
+ ],
+ "addons": {},
+ "variants": {},
+ "weight_sensitivity": {},
+ "ranking": []
+}

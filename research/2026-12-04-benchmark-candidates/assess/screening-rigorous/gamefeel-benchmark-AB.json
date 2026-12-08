@@ -1,0 +1,412 @@
+{
+ "product": "The Gamefeel Benchmark",
+ "slug": "gamefeel-benchmark",
+ "grade": "screening",
+ "version_or_commit": "v1.5.3, updated 2026-12-07 (read 2026-12-08)",
+ "range": "AB",
+ "rater": "lead (no subagent; owner rule 2026-12-08: subagents only as Pi on the owner's Mac)",
+ "items": [
+  {
+   "id": "A1",
+   "level": "native",
+   "addon": false,
+   "note": "Every row names model and effort (CSV columns model, effort).",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/README.md",
+   "quote": "one row per model and effort level",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A2",
+   "level": "native",
+   "addon": false,
+   "note": "Public CSV in the board's repository; site shows V1.5.3, updated Dec 7.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/README.md",
+   "quote": "The results are published as a CSV file",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A3",
+   "level": "native",
+   "addon": false,
+   "note": "Overall is a 0-100 weighted average (board shows e.g. 49.31/ 100). Four of seven parts are human-rated, so the scale is fixed but partly subjective.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/README.md",
+   "quote": "Averages are multiplied by 10 to give the score out of 100 used in the data",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A4",
+   "level": "none",
+   "addon": false,
+   "note": "No harness or agent scaffold is named for any row; the README says models deep-dive, playtest or write bots, without naming the tool.",
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A5",
+   "level": "partial",
+   "addon": false,
+   "note": "Scored by the board's evaluators; the README does not say who runs the models or whether any rows are submitted.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/README.md",
+   "quote": "Every task is scored individually from 1 to 10 by a human evaluator",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A6",
+   "level": "partial",
+   "addon": false,
+   "note": "Only Create and Debugging (2 of 7 parts) are code-writing; Gamefeel, Ideas, Visuals and Audio are human-rated content and RE is judging others' designs. Game building ruled in scope by the owner on 2026-12-08.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/README.md",
+   "quote": "Every game is tested in all 7 subcategories",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "A7",
+   "level": "native",
+   "addon": false,
+   "note": "Rows added 2026-11-26 to 2026-12-07 (added_at column).",
+   "url": "https://kodasdream.github.io/gamefeel-benchmark/",
+   "quote": "V1.5.3 \u00b7 UPDATED DEC 7",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A8",
+   "level": "native",
+   "addon": false,
+   "note": "Top overall 49.31; far from the ceiling.",
+   "url": "https://kodasdream.github.io/gamefeel-benchmark/",
+   "quote": "49.31/ 100",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A9",
+   "level": "native",
+   "addon": false,
+   "note": "Not an Artificial Analysis evaluation (it only quotes AA's index for comparison).",
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B1",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts; no row at this effort.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "gpt-6.2-astra,Max,openai,OpenAI,,sub,1M,,,,,,,,,,9.1,25.25,,14.6239,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B2",
+   "level": "partial",
+   "addon": false,
+   "note": "Exact model and effort row, but it carries only the reverse-evaluation sub-test (avg blank), so it is not in the overall ranking.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "gpt-6.2-astra,Max,openai,OpenAI,,sub,1M,,,,,,,,,,9.1,25.25,,14.6239,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B3",
+   "level": "partial",
+   "addon": false,
+   "note": "Exact model and effort row, but it carries only the reverse-evaluation sub-test (avg blank), so it is not in the overall ranking.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "gpt-6.2-astra,High,openai,OpenAI,,sub,1M,,,,,,,,,,8.39,26.6,,14.8495,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B4",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts; no row at this effort.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "gpt-6.2-astra,Max,openai,OpenAI,,sub,1M,,,,,,,,,,9.1,25.25,,14.6239,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B5",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts; no row at this effort.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "gpt-6.2-sol,Medium,openai,OpenAI,0.93,api,272K,,,,,,,,,,4.06,12.39,25.71,8.70231,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B6",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts; no row at this effort.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "gpt-6.2-sol,Medium,openai,OpenAI,0.93,api,272K,,,,,,,,,,4.06,12.39,25.71,8.70231,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B7",
+   "level": "partial",
+   "addon": false,
+   "note": "Exact model and effort row, but it carries only the reverse-evaluation sub-test (avg blank), so it is not in the overall ranking.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "gpt-6.2-sol,High,openai,OpenAI,,api,272K,,,,,,,,,,3.43,,,3.71975,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B8",
+   "level": "partial",
+   "addon": false,
+   "note": "Exact model and effort row, but it carries only the reverse-evaluation sub-test (avg blank), so it is not in the overall ranking.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "gpt-6.2-sol,Medium,openai,OpenAI,0.93,api,272K,,,,,,,,,,4.06,12.39,25.71,8.70231,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B9",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts; no row at this effort.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "gpt-6.2-sol,Medium,openai,OpenAI,0.93,api,272K,,,,,,,,,,4.06,12.39,25.71,8.70231,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B10",
+   "level": "partial",
+   "addon": false,
+   "note": "GPT-6.1 Sol appears only at XHigh (RE sub-test only); no Max row.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "Gpt-6.1-Sol,XHigh,openai,OpenAI,0.26,sub,1M,,,,,,,,,,,,,3.11506,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B11",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts; no row at this effort.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "Gpt-6.1-Sol,XHigh,openai,OpenAI,0.26,sub,1M,,,,,,,,,,,,,3.11506,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B12",
+   "level": "partial",
+   "addon": false,
+   "note": "Exact model and effort row, but it carries only the reverse-evaluation sub-test (avg blank), so it is not in the overall ranking.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "Gpt-6.1-Terra,XHigh,openai,OpenAI,0.13,sub,1M,,,,,,,,,,,,,3.34402,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B13",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts; no row at this effort.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "Gpt-6.1-Terra,XHigh,openai,OpenAI,0.13,sub,1M,,,,,,,,,,,,,3.34402,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B14",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts; no row at this effort.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "Gpt-6.1-Terra,XHigh,openai,OpenAI,0.13,sub,1M,,,,,,,,,,,,,3.34402,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B15",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row with an overall score (avg 16.41).",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "gpt-6-luna,XHigh,openai,OpenAI,0.34,sub,1M,96,3,200,50,15,0,15,28,15,,,,0.0258856,16.41",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B16",
+   "level": "partial",
+   "addon": false,
+   "note": "Exact model and effort row, but it carries only the reverse-evaluation sub-test (avg blank), so it is not in the overall ranking.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "gpt-6-luna,High,openai,OpenAI,,sub,272K,,,,,,,,,,0.1,0.97,10.79,1.92923,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B17",
+   "level": "partial",
+   "addon": false,
+   "note": "Exact model and effort row, but it carries only the reverse-evaluation sub-test (avg blank), so it is not in the overall ranking.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "gpt-6-luna,Medium,openai,OpenAI,,sub,272K,,,,,,,,,,0.48,0,11.52,1.95846,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B18",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts; no row at this effort.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "gpt-6-luna,XHigh,openai,OpenAI,0.34,sub,1M,96,3,200,50,15,0,15,28,15,,,,0.0258856,16.41",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B19",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row with an overall score.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "Gemini-4-Neon,XHigh,google,Google DeepMind,1.33,sub,1M,37,1,400,63,74,48,42,55,39,9.94,37.63,42.3,20.3515,46.87",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B20",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts; no row at this effort.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "Gemini-4-Neon,XHigh,google,Google DeepMind,1.33,sub,1M,37,1,400,63,74,48,42,55,39,9.94,37.63,42.3,20.3515,46.87",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B21",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row with an overall score.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "Gemini-4-Neon,Medium,google,Google DeepMind,0.54,sub,1M,32,1,400,56,61,48,42,51,32,22.92,39.21,40.24,25.9592,43.86",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B22",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row with an overall score.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "Gemini-4-Carbon,High,google,Google DeepMind,8.8,api,1M,48,0,180,64,59,51,47,67,33,20.06,31.47,47.2,23.7223,47.54",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B23",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row with an overall score; marked outdated on the board (estimated on v1.5.3 from the older v1.5.1 RE run).",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "Fable-5.2,Max,anthropic,Anthropic,7.2,sub,1M,102,2,90,71,69,51,42,64,31,,,,17.2779,47.19",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B24",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts; no row at this effort.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "Fable-5.2,Max,anthropic,Anthropic,7.2,sub,1M,102,2,90,71,69,51,42,64,31,,,,17.2779,47.19",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B25",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row with an overall score.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "Fable-5.2,High,anthropic,Anthropic,3.16,sub,1M,,,90,69,67,51,42,64,30,13.54,,38.03,17.9294,46.65",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B26",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row with an overall score.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "Opus-5.5,Max,anthropic,Anthropic,6.93,sub,1M,90,0,67,65,66,50,41,63,26,,18.94,25.49,12.8999,44.05",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B27",
+   "level": "partial",
+   "addon": false,
+   "note": "Exact model and effort row, but it carries only the reverse-evaluation sub-test (avg blank), so it is not in the overall ranking.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "Haiku-5.5,XHigh,anthropic,Anthropic,0.15,sub,1M,,,,,,,,,,6.39,8.32,7.03,5.87769,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B28",
+   "level": "partial",
+   "addon": false,
+   "note": "Exact model and effort row, but it carries only the reverse-evaluation sub-test (avg blank), so it is not in the overall ranking.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "Haiku-5.5,Medium,anthropic,Anthropic,0.04,sub,1M,,,,,,,,,,3.4,2.75,3.07,2.55923,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B29",
+   "level": "partial",
+   "addon": false,
+   "note": "Exact model and effort row, but it carries only the reverse-evaluation sub-test (avg blank), so it is not in the overall ranking.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "Haiku-5.5,Low,anthropic,Anthropic,0.02,sub,1M,,,,,,,,,,2.53,4.07,2.38,2.39462,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B30",
+   "level": "partial",
+   "addon": false,
+   "note": "Exact model and effort row, but it carries only the reverse-evaluation sub-test (avg blank), so it is not in the overall ranking. Its RE score is 0.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "Muse Ember,Max,meta,Meta AI,0.04,api,1M,,,,,,,,,,,,,0,",
+   "rendered": false,
+   "gated": false
+  },
+  {
+   "id": "B31",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts; no row at this effort.",
+   "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+   "quote": "Muse Ember,Max,meta,Meta AI,0.04,api,1M,,,,,,,,,,,,,0,",
+   "rendered": false,
+   "gated": false
+  }
+ ],
+ "blocked": [],
+ "security_notes": []
+}

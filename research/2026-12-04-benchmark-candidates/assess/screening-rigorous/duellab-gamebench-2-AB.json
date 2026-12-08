@@ -1,0 +1,412 @@
+{
+ "product": "DuelLab GameBench 2",
+ "slug": "duellab-gamebench-2",
+ "grade": "screening",
+ "version_or_commit": "board updated 2026-12-04 (read 2026-12-08)",
+ "range": "AB",
+ "rater": "lead (no subagent; owner rule 2026-12-08: subagents only as Pi on the owner's Mac)",
+ "items": [
+  {
+   "id": "A1",
+   "level": "native",
+   "addon": false,
+   "note": "Every row is model plus reasoning setting.",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "3 GPT-6.2 Astra XHigh 97.2",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A2",
+   "level": "native",
+   "addon": false,
+   "note": "Board dated 'Updated 2026-12-04'; machine-readable downloads.",
+   "url": "https://benchmarks.duellab.org/methodology",
+   "quote": "download the current public standings as JSON (an index of per-leaderboard files) or CSV, Parquet, and player-program JSON.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A3",
+   "level": "partial",
+   "addon": false,
+   "note": "0-100, but derived from a Bradley-Terry rating recomputed every release over all matches, so a row's score moves as matches are added; not a fixed task-success rate.",
+   "url": "https://benchmarks.duellab.org/methodology",
+   "quote": "The rating becomes a 0\u2013100 score: 100 \u00d7 the share of points the program would be expected to take against a fixed set of reference programs",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A4",
+   "level": "partial",
+   "addon": false,
+   "note": "One fixed single-shot code-generation method (with repair) for all models; no agent scaffold is named per row.",
+   "url": "https://benchmarks.duellab.org/methodology",
+   "quote": "The model writes a program. DuelLab checks it, then builds and runs it within fixed limits.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A5",
+   "level": "native",
+   "addon": false,
+   "note": "DuelLab runs every model; no vendor self-reports.",
+   "url": "https://benchmarks.duellab.org/methodology",
+   "quote": "The model writes a program. DuelLab checks it, then builds and runs it within fixed limits.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A6",
+   "level": "native",
+   "addon": false,
+   "note": "Writing working programs from a spec. Game building was ruled in scope by the owner on 2026-12-08.",
+   "url": "https://benchmarks.duellab.org/methodology",
+   "quote": "DuelLab measures whether an AI model can turn written game rules into a program that plays well.",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A7",
+   "level": "native",
+   "addon": false,
+   "note": "Updated 2026-12-04.",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "2026-12-04",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A8",
+   "level": "partial",
+   "addon": false,
+   "note": "Top seven settings score 95.5 to 99.4; the 0-100 score compresses at the top.",
+   "url": "https://benchmarks.duellab.org/methodology",
+   "quote": "Programs that beat almost all of it score close to 100 even when one is much stronger than another",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "A9",
+   "level": "native",
+   "addon": false,
+   "note": "Not an Artificial Analysis evaluation.",
+   "url": null,
+   "quote": null,
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B1",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row (Reasoning Variants, all 325 rows).",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "3 GPT-6.2 Astra XHigh 97.2",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B2",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts on the board; no row at this effort.",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "3 GPT-6.2 Astra XHigh 97.2",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B3",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts on the board; no row at this effort.",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "3 GPT-6.2 Astra XHigh 97.2",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B4",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row (Reasoning Variants, all 325 rows).",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "17 GPT-6.2 Astra Medium 92.9",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B5",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts on the board; no row at this effort.",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "10 GPT-6.2 Sol XHigh 94.4",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B6",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row (Reasoning Variants, all 325 rows).",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "10 GPT-6.2 Sol XHigh 94.4",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B7",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts on the board; no row at this effort.",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "10 GPT-6.2 Sol XHigh 94.4",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B8",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row (Reasoning Variants, all 325 rows).",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "14 GPT-6.2 Sol Medium 93.5",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B9",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row (Reasoning Variants, all 325 rows).",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "31 GPT-6.2 Sol Low 86.6",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B10",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts on the board; no row at this effort.",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "20 GPT-6.1 Sol XHigh 91.8",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B11",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row (Reasoning Variants, all 325 rows).",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "32 GPT-6.1 Sol Medium 86.2",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B12",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row (Reasoning Variants, all 325 rows).",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "34 GPT-6.1 Terra XHigh 85.9",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B13",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts on the board; no row at this effort.",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "34 GPT-6.1 Terra XHigh 85.9",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B14",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row (Reasoning Variants, all 325 rows).",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "56 GPT-6.1 Terra Medium 78.5",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B15",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row (Reasoning Variants, all 325 rows).",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "124 GPT-6 Luna XHigh 55.8",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B16",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts on the board; no row at this effort.",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "124 GPT-6 Luna XHigh 55.8",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B17",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row (Reasoning Variants, all 325 rows).",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "209 GPT-6 Luna Medium 42.0",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B18",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts on the board; no row at this effort.",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "124 GPT-6 Luna XHigh 55.8",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B19",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row (Reasoning Variants, all 325 rows).",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "2 Gemini 4 Neon XHigh 98.0",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B20",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts on the board; no row at this effort.",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "2 Gemini 4 Neon XHigh 98.0",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B21",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row (Reasoning Variants, all 325 rows).",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "18 Gemini 4 Neon Medium 92.6",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B22",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row (Reasoning Variants, all 325 rows).",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "9 Gemini 4 Carbon High 94.9",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B23",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts on the board; no row at this effort.",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "1 Claude Fable 5.2 XHigh 99.4",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B24",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row (Reasoning Variants, all 325 rows).",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "1 Claude Fable 5.2 XHigh 99.4",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B25",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts on the board; no row at this effort.",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "1 Claude Fable 5.2 XHigh 99.4",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B26",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts on the board; no row at this effort.",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "8 Claude Opus 5.5 XHigh 95.0",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B27",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row (Reasoning Variants, all 325 rows).",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "67 Claude Haiku 5.5 XHigh 74.9",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B28",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row (Reasoning Variants, all 325 rows).",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "121 Claude Haiku 5.5 Medium 56.3",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B29",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts on the board; no row at this effort.",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "67 Claude Haiku 5.5 XHigh 74.9",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B30",
+   "level": "partial",
+   "addon": false,
+   "note": "Same model version only at other efforts on the board; no row at this effort.",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "114 Muse Ember XHigh 58.8",
+   "rendered": true,
+   "gated": false
+  },
+  {
+   "id": "B31",
+   "level": "native",
+   "addon": false,
+   "note": "Exact model and effort row (Reasoning Variants, all 325 rows).",
+   "url": "https://benchmarks.duellab.org/",
+   "quote": "114 Muse Ember XHigh 58.8",
+   "rendered": true,
+   "gated": false
+  }
+ ],
+ "blocked": [],
+ "security_notes": []
+}

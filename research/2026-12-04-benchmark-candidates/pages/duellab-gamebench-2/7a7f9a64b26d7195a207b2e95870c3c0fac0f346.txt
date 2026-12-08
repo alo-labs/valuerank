@@ -1,0 +1,11 @@
+https://benchmarks.duellab.org/methodology
+2026-12-08T09:30Z
+rendered: true
+[Excerpt saved by the lead from the built-in browser's page text; rows not quoted are omitted.]
+Each model receives a game's rules and the interface its player must use.
+The model writes a program. DuelLab checks it, then builds and runs it within fixed limits.
+DuelLab measures whether an AI model can turn written game rules into a program that plays well.
+Wins, losses, and draws give each program a strength rating in each game (the method is B1, a Bradley–Terry rating). The rating becomes a 0–100 score: 100 × the share of points the program would be expected to take against a fixed set of reference programs, with a win counting 1 and a draw ½. Stronger results receive higher scores.
+A score is a share of points against the fixed reference field, so it is relative to that field. Programs that beat almost all of it score close to 100 even when one is much stronger than another, and the ratings behind the score keep separating them.
+GameBench 2 is continuously updated. New models and games can be added, and existing rows can gain more match evidence or be refreshed. Each release also recomputes every program's rating from all rated matches so far. These changes can move scores and ranks even when a particular model has not changed.
+Researchers who want to inspect or reproduce their own comparisons can download the current public standings as JSON (an index of per-leaderboard files) or CSV, Parquet, and player-program JSON.

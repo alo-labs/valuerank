@@ -8100,11 +8100,13 @@
     },
     "source": "discovery/triage-rig-benchmark-directories.json"
    },
-   "disposition": "excluded:out-of-category",
+   "disposition": "screened",
    "evidence": {
     "url": "https://hex.tech/databench/",
     "note": "Screening (assess/hex-databench-AB.json) rated A6 none: tasks are business data analysis in a Hex workspace, judged on analytical reasoning and the recommendation, not on code. Adjacent: 13 exact cohort rows if the owner widens the category to data-analysis agents."
-   }
+   },
+   "previous_disposition": "excluded:out-of-category",
+   "scope_note": "Owner decision 2026-12-08 (decision card): game-building and data-analysis boards count as in scope. Disposition changed from excluded:out-of-category to screened; lead screening in assess/screening-rigorous/hex-databench-AB.json, coverage checked by a Pi agent (verify/coverage-pi/hex-databench-B.json)."
   },
   {
    "slug": "ale-bench",
@@ -9687,12 +9689,14 @@
     },
     "source": "discovery/triage-rig-code-host-and-datasets.json"
    },
-   "disposition": "excluded:out-of-category",
+   "disposition": "screened",
    "evidence": {
     "url": "https://argo-bench.com/#leaderboard",
     "note": "Coverage is strong (8 exact on the v1.4.3 board, 23 exact in the v1.4.2 effort sweep mirrored by aicharts) but the work is business data analysis. Lead may wish to rule on category under the data and SQL domain.",
     "quote": "| 1 | Claude Fable 5.2 | Extra high | 70.0 |"
-   }
+   },
+   "previous_disposition": "excluded:out-of-category",
+   "scope_note": "Owner decision 2026-12-08 (decision card): game-building and data-analysis boards count as in scope. Disposition changed from excluded:out-of-category to screened; lead screening in assess/screening-rigorous/argo-bench-AB.json, coverage checked by a Pi agent (verify/coverage-pi/argo-bench-B.json)."
   },
   {
    "slug": "duellab-gamebench-2",
@@ -9751,12 +9755,14 @@
     },
     "source": "discovery/triage-rig-code-host-and-datasets.json"
    },
-   "disposition": "excluded:out-of-category",
+   "disposition": "screened",
    "evidence": {
     "url": "https://benchmarks.duellab.org/",
     "note": "16 exact cohort rows across efforts, owner-run and fresh, but task is program synthesis for board-game play, like competitive programming. Flagged for the lead because coverage is high.",
     "quote": "| 14 | GPT-6.2 Sol | Medium | 93.5 |"
-   }
+   },
+   "previous_disposition": "excluded:out-of-category",
+   "scope_note": "Owner decision 2026-12-08 (decision card): game-building and data-analysis boards count as in scope. Disposition changed from excluded:out-of-category to screened; lead screening in assess/screening-rigorous/duellab-gamebench-2-AB.json, coverage checked by a Pi agent (verify/coverage-pi/duellab-gamebench-2-B.json)."
   },
   {
    "slug": "mengine-bench",
@@ -10029,12 +10035,14 @@
     },
     "source": "discovery/triage-rig-code-host-and-datasets.json"
    },
-   "disposition": "excluded:out-of-category",
+   "disposition": "screened",
    "evidence": {
     "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
     "note": "Effort per row; 17 exact by label but most cohort rows carry only the reverse-evaluation sub-test; 6 have a full average. Creativity benchmark, out of category.",
     "quote": "Gemini-4-Neon,Medium,google,Google DeepMind,0.54,sub,1M,32,1,400,56,61,48,42,51,32"
-   }
+   },
+   "previous_disposition": "excluded:out-of-category",
+   "scope_note": "Owner decision 2026-12-08 (decision card): game-building and data-analysis boards count as in scope. Disposition changed from excluded:out-of-category to screened; lead screening in assess/screening-rigorous/gamefeel-benchmark-AB.json, coverage checked by a Pi agent (verify/coverage-pi/gamefeel-benchmark-B.json)."
   },
   {
    "slug": "agent-lens-bench-explyt",

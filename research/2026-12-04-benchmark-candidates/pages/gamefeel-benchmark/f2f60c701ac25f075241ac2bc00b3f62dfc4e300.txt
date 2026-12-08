@@ -82,3 +82,39 @@ SubQ Savant,Max,subquadratic,Subquadratic,0.34,api,4M,,,,,,,,,,0.5,2.91,17.05,3.
 Sonnet-next (c34),XHigh,anthropic,Anthropic,,api,,,,,,,,,,,9.24,13.81,,10.5853,,,,,,,,,2.32,4.21,,,,,
 MiniMax-M4,Max,minimax,MiniMax,0.91,api,1M,,,303,,,,,,,1.73,,,1.9594,,,,,,,,,0.29,,,,,,
 Qwen4-35B-A3B,Max,alibaba,Alibaba Qwen,0.36,api,,,,,,,,,,,1.68,3.93,,2.2715,,,,,,,,,0.14,1.17,,,,,
+
+===== Capture lead (from f2f60c701ac25f075241ac2bc00b3f62dfc4e300.lead.txt) =====
+https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv
+2026-12-08T09:45Z
+rendered: false
+[Excerpt saved by the lead from a curl download in the cloud container; rows not quoted are omitted.]
+Header and cohort-model rows of data/gamefeelbench.csv (other rows omitted):
+model,effort,lab_key,lab,price_per_task_usd,billing,context,minutes_per_task,context_compression_per_task,tokens_per_second,create,bugfix,gamefeel,ideas,visuals,audio,re_blind,re_assisted,re_released,re_combined,avg,open_weights,size_gb,size_basis,re_test,aa_index,gci,release_date,re_blind_hard,re_assisted_hard,re_legacy,re_blind_legacy,re_blind_hard_legacy,re_assisted_hard_legacy,re_assisted_legacy,added_at,unreleased
+gpt-6-auto (astra+luna),High,openai,OpenAI,2.2,sub,1M,90,1,56,62,20,0,30,36,35,,,,0.661661,24.53,no,,,,,26.2,2026-09-22,,,v1.5.1,0.75,,,,2026-10-17,
+Opus-5.5,XHigh,anthropic,Anthropic,2.6,sub,1M,90,0,67,65,65,50,41,63,25,19.95,24.53,25.43,18.2823,44.86,no,,,,57,47.83,2026-09-22,3.41,6.65,,,,,,2026-10-17,
+gpt-6-luna,XHigh,openai,OpenAI,0.34,sub,1M,96,3,200,50,15,0,15,28,15,,,,0.0258856,16.41,no,,,,23,17.56,2026-09-22,,,v1.5.1,0,0,,0.26,2026-11-12,
+Opus-5.5,Medium,anthropic,Anthropic,0.88,sub,1M,210,3,67,63,58,46,39,55,20,,,,6.71365,38.81,no,,,,48,41.39,2026-09-22,,,v1.5.1,7.61,,,,2026-10-17,
+Haiku-5.5,Max,anthropic,Anthropic,0.12,sub,1M,22,0,180,56,50,43,31,48,19,,,,1.24848,33.18,no,,,,36,35.4,2026-10-07,,,v1.5.1,1.53,0.32,,,2026-11-12,
+Gpt-6.1-Sol,XHigh,openai,OpenAI,0.26,sub,1M,,,,,,,,,,,,,3.11506,,no,,,"Semi-private subset of the RE test, 748 tasks",52,,2026-09-29,,,v1.5.1,3.93,0.67,,,2026-11-12,
+Gpt-6.1-Terra,XHigh,openai,OpenAI,0.13,sub,1M,,,,,,,,,,,,,3.34402,,no,,,"Semi-private subset of the RE test, 748 tasks",45,,,,,v1.5.1,3.71,1.3,,,2026-11-12,
+Gemini-4-Carbon,High,google,Google DeepMind,8.8,api,1M,48,0,180,64,59,51,47,67,33,20.06,31.47,47.2,23.7223,47.54,no,,,,60,50.68,2026-10-28,4.66,9.96,,,,,,2026-11-09,
+Fable-5.2,Max,anthropic,Anthropic,7.2,sub,1M,102,2,90,71,69,51,42,64,31,,,,17.2779,47.19,no,,,,65,50.31,2026-11-09,,,v1.5.1,20.2,5.54,,,2026-11-09,
+Fable-5.2,Medium,anthropic,Anthropic,0.93,sub,1M,51,1,90,66,66,51,42,64,30,,,,20.1282,46.56,no,,,,56,49.64,2026-11-09,,,v1.5.1,22.94,7.13,,,2026-11-09,
+Muse Ember,Max,meta,Meta AI,0.04,api,1M,,,,,,,,,,,,,0,,no,,,,36,,2026-11-09,,,v1.5.1,0,0,,,2026-11-12,
+Gemini-4-Carbon,Low,google,Google DeepMind,2.04,api,1M,,,,,,,,,,,,,10.5173,,no,,,,54,,2026-10-28,,,v1.5.1,11.24,2.81,17.11,53.2,2026-11-12,
+Gemini-4-Carbon,Medium,google,Google DeepMind,2.13,api,1M,,,,,,,,,,,,26.86,17.8716,,no,,,,58,,2026-10-28,,,v1.5.1,30.25,,,53.94,2026-11-12,
+Fable-5.2,High,anthropic,Anthropic,3.16,sub,1M,,,90,69,67,51,42,64,30,13.54,,38.03,17.9294,46.65,no,,,,62,49.73,2026-11-09,3.68,,,,,40.79,88.08,2026-11-12,
+Opus-5.5,Max,anthropic,Anthropic,6.93,sub,1M,90,0,67,65,66,50,41,63,26,,18.94,25.49,12.8999,44.05,no,,,,58,46.97,2026-09-22,,3.76,,13.42,,,,2026-11-14,
+gpt-6.2-astra,Max,openai,OpenAI,,sub,1M,,,,,,,,,,9.1,25.25,,14.6239,,,,,"Semi-private subset of the RE test, 765 tasks",,,,2.58,8.67,,,,,,2026-11-18,
+gpt-6.2-astra,High,openai,OpenAI,,sub,1M,,,,,,,,,,8.39,26.6,,14.8495,,,,,"Semi-private subset of the RE test, 765 tasks",,,,2.8,9.63,,,,,,2026-11-18,
+Gemini-4-Neon,XHigh,google,Google DeepMind,1.33,sub,1M,37,1,400,63,74,48,42,55,39,9.94,37.63,42.3,20.3515,46.87,,,,,,,,2.38,12.62,,,,,,2026-11-20,
+Gemini-4-Neon,Medium,google,Google DeepMind,0.54,sub,1M,32,1,400,56,61,48,42,51,32,22.92,39.21,40.24,25.9592,43.86,,,,,,,,6.32,12.12,,,,,,2026-11-20,
+gpt-6.2-sol,Medium,openai,OpenAI,0.93,api,272K,,,,,,,,,,4.06,12.39,25.71,8.70231,,,,,,,,,0.54,3.16,,,,,,2026-11-23,
+gpt-6.2-sol,High,openai,OpenAI,,api,272K,,,,,,,,,,3.43,,,3.71975,,,,,,,,,0.39,,,,,,,2026-11-23,
+Haiku-5.5,Low,anthropic,Anthropic,0.02,sub,1M,,,,,,,,,,2.53,4.07,2.38,2.39462,,,,,,,,,0.31,0.89,,,,,,2026-11-23,
+Haiku-5.5,Medium,anthropic,Anthropic,0.04,sub,1M,,,,,,,,,,3.4,2.75,3.07,2.55923,,,,,,,,,0.81,0.26,,,,,,2026-11-23,
+Haiku-5.5,High,anthropic,Anthropic,0.09,sub,1M,,,,,,,,,,6.07,6.14,6.46,5.05154,,,,,,,,,1.19,1.6,,,,,,2026-11-23,
+Haiku-5.5,XHigh,anthropic,Anthropic,0.15,sub,1M,,,,,,,,,,6.39,8.32,7.03,5.87769,,,,,,,,,1.43,2.58,,,,,,2026-10-17,
+gpt-6-luna,Medium,openai,OpenAI,,sub,272K,,,,,,,,,,0.48,0,11.52,1.95846,,,,,,,,,0.01,0,,,,,,2026-11-24,
+gpt-6-luna,High,openai,OpenAI,,sub,272K,,,,,,,,,,0.1,0.97,10.79,1.92923,,,,,,,,,0,0.09,,,,,,2026-11-24,
+gpt-6-astra-pro,High,openai,OpenAI,7.73,api,272K,,,,,,,,,,18.25,,,22.3573,,,,,"GPT-6 Astra Pro is a hidden agent swarm with no transparency into how it ran, so it is not comparable with single models",,,,4.43,,,,,,,2026-11-26,
