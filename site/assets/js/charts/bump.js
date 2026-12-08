@@ -68,7 +68,7 @@ export function buildBump(data, options) {
     legend: { orientation: 'h', y: -0.2 },
     annotations: plotted.filter((m) => finite(current(m))).map((m) => ({
       x: 1.012, y: current(m), xref: 'paper', yref: 'y', text: nameOf(m), showarrow: false, xanchor: 'left', yanchor: 'middle',
-      font: { size: 9, color: '#94a3b8', family: 'IBM Plex Sans, sans-serif' },
+      font: { size: 9, color: '#94a3b8', family: 'Hanken Grotesk, sans-serif' },
     })),
   };
   return makeSpec(opts, {

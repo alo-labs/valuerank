@@ -17,65 +17,68 @@ const VIEWPORT = { width: 1200, height: 630 };
 const SETTLE_MS = 900;
 const SITE_OG = ["site", "og"];
 
-// Tokens mirror the light theme in valuerank/site/assets/css/site.css.
+// The Ālo Labs house fonts, self-hosted with the site (valuerank/site/assets/alo), inlined so the card
+// renders without a network request.
+const FONT_DIR = join(ROOT, "valuerank", "site", "assets", "alo", "assets", "fonts");
+const fontFace = (family, file) =>
+  `@font-face { font-family: "${family}"; font-weight: 100 900; src: url("data:font/woff2;base64,${readFileSync(join(FONT_DIR, file)).toString("base64")}") format("woff2"); }`;
+const FONT_CSS = [
+  fontFace("Hanken Grotesk", "hanken-grotesk-latin-wght-normal.woff2"),
+  fontFace("Hanken Grotesk", "hanken-grotesk-latin-ext-wght-normal.woff2"),
+  fontFace("Geist Mono", "geist-mono-latin-wght-normal.woff2"),
+].join("\n");
+
+// Tokens mirror the Ālo Labs light theme (alo-exp/design DESIGN.md) and ValueRank's grade colours in site.css.
 const SHARED_CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+  ${FONT_CSS}
   :root {
-    --bg: #f6f6fb; --surface: #ffffff; --text: #14152b; --text-muted: #55587a; --border: #dcdceb;
-    --accent: #4f46e5; --accent-soft: #e9e8fd;
-    --g-measured: #0b6b42; --g-measured-bg: #dff3e8;
-    --g-claim: #1c4fa3; --g-claim-bg: #e2edfb;
-    --g-estimate: #7a4e00; --g-estimate-bg: #fdf0d2;
-    --g-assumption: #7b2a8f; --g-assumption-bg: #f5e4fa;
-    --g-missing: #50546b; --g-missing-bg: #eceef4;
-    --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    --bg: #f6f5f1; --bg-2: #efeee9; --surface: #ffffff; --text: #16171a; --text-muted: #585c64;
+    --border: rgba(22,23,26,.15); --border-faint: rgba(22,23,26,.08);
+    --accent: #BC0261; --accent-fill: #F72585; --accent-soft: rgba(247,37,133,.11);
+    --g-measured: #1d6b42; --g-measured-bg: #e2eee5;
+    --g-claim: #2a5592; --g-claim-bg: #e3eaf3;
+    --g-estimate: #7a5200; --g-estimate-bg: #f4ead3;
+    --g-assumption: #72338a; --g-assumption-bg: #eee3f0;
+    --g-missing: #585c64; --g-missing-bg: #efeee9;
+    --font-sans: 'Hanken Grotesk', system-ui, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, Menlo, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { width: 1200px; height: 630px; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--font-sans); }
-  .frame {
-    position: relative; width: 1200px; height: 630px; padding: 56px 72px 0;
-    display: flex; flex-direction: column;
-    background: linear-gradient(135deg, #f6f6fb 0%, #ebeafb 100%);
-  }
-  .frame::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: var(--accent); }
-  .top { display: flex; align-items: center; justify-content: space-between; }
-  .wordmark { font-family: var(--font-mono); font-size: 28px; font-weight: 600; letter-spacing: 0.02em; color: var(--accent); }
-  .version {
-    font-family: var(--font-mono); font-size: 18px; font-weight: 500; color: var(--accent);
-    background: var(--accent-soft); border-radius: 999px; padding: 6px 16px;
-  }
-  .kicker {
-    margin-top: 44px; font-family: var(--font-mono); font-size: 18px; font-weight: 500;
-    letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
-  }
-  .headline { margin-top: 12px; font-size: 56px; font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; max-width: 1000px; }
-  .description { margin-top: 18px; font-size: 24px; line-height: 1.35; color: var(--text-muted); max-width: 1000px; }
-  .pills { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
-  .pill {
-    font-family: var(--font-mono); font-size: 18px; font-weight: 500; padding: 8px 16px;
-    border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text);
-  }
+  body { width: 1200px; height: 630px; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  .frame { position: relative; width: 1200px; height: 630px; padding: 52px 72px 0; display: flex; flex-direction: column; }
+  .frame::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(var(--border) 1.2px, transparent 1.2px); background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(55% 70% at 88% 20%, #000 0%, transparent 75%); }
+  .top { position: relative; display: flex; align-items: center; justify-content: space-between; }
+  .wordmark { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 500; letter-spacing: -0.01em; color: var(--text); }
+  .wordmark svg { width: 30px; height: 30px; }
+  .wordmark .house { color: var(--text-muted); }
+  .wordmark .slash { color: var(--border); font-weight: 400; }
+  .version { font-family: var(--font-mono); font-size: 18px; color: var(--text-muted); border: 1px solid var(--border); border-radius: 999px; padding: 5px 16px; }
+  .kicker { position: relative; display: inline-flex; align-self: flex-start; align-items: center; gap: 12px; margin-top: 40px; font-size: 19px; color: var(--text-muted);
+    border: 1px solid var(--border); border-radius: 999px; padding: 6px 18px 6px 16px; }
+  .kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-fill); }
+  .headline { position: relative; margin-top: 20px; font-size: 56px; font-weight: 500; line-height: 1.06; letter-spacing: -0.035em; max-width: 1000px; }
+  .description { position: relative; margin-top: 18px; font-size: 24px; line-height: 1.4; color: var(--text-muted); max-width: 980px; }
+  .pills { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .pill { font-size: 18px; font-weight: 500; padding: 7px 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text); }
   .pill.rank { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
   .pill.g-measured { background: var(--g-measured-bg); border-color: transparent; color: var(--g-measured); }
   .pill.g-claim { background: var(--g-claim-bg); border-color: transparent; color: var(--g-claim); }
   .pill.g-estimate { background: var(--g-estimate-bg); border-color: transparent; color: var(--g-estimate); }
   .pill.g-assumption { background: var(--g-assumption-bg); border-color: transparent; color: var(--g-assumption); }
   .pill.g-missing { background: var(--g-missing-bg); border-color: transparent; color: var(--g-missing); }
-  .stats { margin-top: auto; margin-bottom: 92px; display: flex; gap: 20px; }
-  .stat {
-    flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-    padding: 18px 22px; box-shadow: 0 1px 2px rgb(20 21 43 / 0.06), 0 4px 16px rgb(20 21 43 / 0.06);
-  }
-  .stat-value { font-family: var(--font-mono); font-size: 44px; font-weight: 600; line-height: 1.1; color: var(--accent); overflow-wrap: anywhere; }
-  .stat-value.long { font-size: 30px; }
-  .stat-label { margin-top: 8px; font-size: 18px; color: var(--text-muted); }
-  .footer {
-    position: absolute; left: 72px; right: 64px; bottom: 0; height: 64px;
-    display: flex; align-items: center; justify-content: space-between;
-    border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 17px; color: var(--text-muted);
-  }
+  .stats { margin-top: auto; margin-bottom: 88px; display: flex; gap: 1px; background: var(--border-faint); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .stat { flex: 1; min-width: 0; background: var(--surface); padding: 18px 24px; }
+  .stat-value { font-size: 44px; font-weight: 500; line-height: 1.1; letter-spacing: -0.035em; color: var(--text); overflow-wrap: anywhere; }
+  .stat-value.long { font-size: 28px; letter-spacing: -0.02em; }
+  .stat-label { margin-top: 6px; font-size: 18px; color: var(--text-muted); }
+  .footer { position: absolute; left: 72px; right: 72px; bottom: 0; height: 64px; display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 16px; color: var(--text-muted); }
 `;
+
+// The Ālo Labs mark: a ring in the ink with a rising half-disc in the house accent fill.
+const MARK = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.25" fill="none" stroke="#16171a" stroke-width="1.5"/><path d="M5 14.5a7 7 0 0 1 14 0z" fill="#F72585"/></svg>`;
 
 const HTML_ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const GRADES = ["measured", "claim", "estimate", "assumption", "missing"];
@@ -290,11 +293,11 @@ function renderCardDocument(frame) {
 }
 
 function header(version) {
-  return `<div class="top"><div class="wordmark">ValueRank</div><div class="version">${escapeHtml(version)}</div></div>`;
+  return `<div class="top"><div class="wordmark">${MARK}<span class="house">Ālo Labs</span><span class="slash">/</span><span>ValueRank</span></div><div class="version">${escapeHtml(version)}</div></div>`;
 }
 
 function footer(path) {
-  return `<div class="footer"><span>valuerank.alolabs.dev${escapeHtml(path)}</span><span>Open source · Independent</span></div>`;
+  return `<div class="footer"><span>valuerank.alolabs.dev${escapeHtml(path)}</span><span>Open source · Independent · Ālo Labs</span></div>`;
 }
 
 function statHtml({ value, label }) {

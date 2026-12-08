@@ -15,6 +15,7 @@ const TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
   '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
 };
@@ -59,12 +60,12 @@ export async function launchBrowser() {
     browser,
     newPage: async (options = {}) => {
       const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, ...options });
-      // Plotly is served from a CDN; block it so tests never touch the network and stay fast.
+      // The site loads everything from its own host (Plotly and the fonts are self-hosted); block any other host.
       await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
       const page = await context.newPage();
       const errors = [];
       page.on('pageerror', (error) => errors.push(error));
-      // Blocked CDN requests (fonts, Plotly) are intentional in this harness and are not page errors.
+      // A blocked request to another host is reported by its own test, not as a page error here.
       page.on('console', (message) => {
         if (message.type() === 'error' && !/Failed to load resource/.test(message.text())) errors.push(new Error(message.text()));
       });

@@ -13,7 +13,7 @@ export const CATEGORY_COLORS = Object.freeze({
 });
 
 export const FALLBACK_COLOR = '#64748b';
-export const FONT_FAMILY = 'IBM Plex Sans,system-ui,sans-serif';
+export const FONT_FAMILY = 'Hanken Grotesk,system-ui,sans-serif';
 
 export function rankColor(rank) {
   if (rank === 1) return 'var(--gold)';
@@ -29,9 +29,10 @@ export function scoreColor(score) {
   return '#ef4444';
 }
 
+// Ālo Labs "Quiet dark" neutrals (alo-exp/design DESIGN.md and DESIGN.dark.md), with hairlines composited over the surface.
 const PALETTE = {
-  light: { bg: '#ffffff', text: '#475569', grid: '#e2e8f0', title: '#0f172a', dim: '#cbd5e1', missing: '#e5e7eb' },
-  dark: { bg: '#111827', text: '#cbd5e1', grid: '#1e293b', title: '#f1f5f9', dim: '#475569', missing: '#334155' },
+  light: { bg: '#ffffff', text: '#585c64', grid: '#ebebea', title: '#16171a', dim: '#d4d4d1', missing: '#efeee9' },
+  dark: { bg: '#15171b', text: '#a2a6ad', grid: '#26282c', title: '#f1f1ee', dim: '#3d3f43', missing: '#1c1f24' },
 };
 const CSS_VARS = { bg: '--bg-card', text: '--text-secondary', grid: '--border', title: '--text-primary', dim: '--border-hover' };
 

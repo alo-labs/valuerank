@@ -68,7 +68,11 @@ The client modules in `valuerank/site/assets/js/` run in the browser. `app.js` h
 
 Each page type has an entry module in `valuerank/site/assets/js/pages/`. `base.html` loads the modules that the page view lists in `scripts`, as ES modules. `boot.js` wires the shared behaviour, the page's public JSON and the chart layer together. `static.js` serves pages that have no behaviour of their own.
 
-Charts are mounted when their container comes within 200 px of the viewport (`IntersectionObserver` in `valuerank/site/assets/js/charts/index.js`). Plotly loads once, when the first chart mounts, from the pinned build `https://cdn.plot.ly/plotly-2.27.0.min.js` (`charts/plotly-loader.js`). The end-to-end suite blocks that request, so charts render as placeholders there.
+Charts are mounted when their container comes within 200 px of the viewport (`IntersectionObserver` in `valuerank/site/assets/js/charts/index.js`). Plotly loads once, when the first chart mounts, from the pinned build `/assets/vendor/plotly-2.27.0.min.js` (plotly.js-dist-min 2.27.0, self-hosted; `charts/plotly-loader.js`). The end-to-end suite blocks every request to another host, so a page that reached outside the site would fail there.
+
+### Design system
+
+The site uses the Ālo Labs design system, house style "Quiet dark" ([alo-exp/design](https://github.com/alo-exp/design)). Its stylesheets, fonts (Hanken Grotesk and Geist Mono), theme script and favicon are vendored unchanged under `valuerank/site/assets/alo/` (the tag is in its `README.md`) and load before ValueRank's own `assets/css/site.css`, which maps ValueRank's class hooks onto the house tokens and adds the evidence-grade colours. Light is the default for every visitor; dark applies only after the visitor picks it (`localStorage` key `vr-theme`), and nothing reads `prefers-color-scheme`. The site makes no request to another host: fonts and Plotly are self-hosted. Chart neutrals and fonts follow the house tokens (`charts/theme.js`); model colours stay Artificial Analysis' provider colours (`charts/providers.js`). To move to a newer house release, copy the same files from that tag and rebuild.
 
 ## Curated inputs
 

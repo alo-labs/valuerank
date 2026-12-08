@@ -15,9 +15,9 @@ export function initTheme(win, onChange) {
   const write = (theme) => {
     try { win.localStorage.setItem(THEME_KEY, theme); } catch { /* storage blocked: theme still applies */ }
   };
+  // Ālo Labs house rule: light for every visitor until they pick dark; the system preference is never read.
   const stored = read();
-  const system = win.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  let current = THEMES.includes(stored) ? stored : system;
+  let current = THEMES.includes(stored) ? stored : 'light';
 
   const apply = () => {
     html.setAttribute('data-theme', current);
@@ -45,7 +45,10 @@ export function initNav(win) {
   const isOpen = () => button.getAttribute('aria-expanded') === 'true';
   const setOpen = (open) => {
     button.setAttribute('aria-expanded', String(open));
-    menu.classList.toggle('is-open', open);
+    button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    // The house header turns .site-nav into a full-screen menu below 1281px when it has .open.
+    menu.classList.toggle('open', open);
+    doc.body.style.overflow = open ? 'hidden' : '';
   };
   button.addEventListener('click', () => {
     setOpen(!isOpen());

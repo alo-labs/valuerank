@@ -111,7 +111,7 @@ test('theme changes re-render with the dark tokens', async () => {
   t.root.dispatch('vr:theme', { dark: true });
   await mount.idle();
   const dark = t.plotly.of('newPlot')[1].args[2];
-  assert.equal(dark.paper_bgcolor, '#111827');
+  assert.equal(dark.paper_bgcolor, '#15171b');
   t.root.dispatch('vr:theme', undefined);
   await mount.idle();
   assert.equal(t.plotly.of('newPlot')[2].args[2].paper_bgcolor, '#ffffff');

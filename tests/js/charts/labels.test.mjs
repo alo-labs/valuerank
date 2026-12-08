@@ -75,7 +75,7 @@ test('textMeasurer measures with a 2D canvas in the label font, and is absent wi
   const context = { set font(value) { fonts.push(value); }, measureText: (line) => ({ width: line.length * 4 }) };
   const measure = textMeasurer({ createElement: () => ({ getContext: (kind) => (kind === '2d' ? context : null) }) });
   assert.equal(measure('abc', 9), 12);
-  assert.deepEqual(fonts, ['9px IBM Plex Sans, sans-serif']);
+  assert.deepEqual(fonts, ['9px Hanken Grotesk, sans-serif']);
   assert.equal(textMeasurer({ createElement: () => ({}) }), undefined, 'no canvas API');
   assert.equal(textMeasurer({ createElement: () => ({ getContext: () => null }) }), undefined, 'no 2D context');
 });
@@ -109,7 +109,7 @@ test('an isolated point gets an arrowless adjacent label in paper coordinates', 
   assert.equal(a.xref, 'paper');
   assert.equal('visible' in a, false, 'a placed label is not marked hidden');
   assert.ok(Math.abs(a.x - 0.5) < 1e-9 && Math.abs(a.y - 0.5) < 1e-9);
-  assert.equal(a.font.color, '#0f172a');
+  assert.equal(a.font.color, '#16171a');
   assert.equal(a.align, a.xanchor === 'right' ? 'right' : a.xanchor === 'center' ? 'center' : 'left');
   assert.ok(edgeGap(a, geo) <= 5, 'an uncrowded label hugs its marker');
 });
@@ -118,7 +118,7 @@ test('log axes map values through log10 and frontier/dark colours apply', () => 
   const geo = geometry({ dark: true, x: { type: 'log', offset: 50, length: 800, l2p: (v) => (v + 2) * 100 } });
   const [a, b] = buildCollisionSafeLabelAnnotations([{ label: 'F', x: 10, y: 50, frontier: true }, { label: 'N', x: 1000, y: 10 }], geo);
   assert.equal(a.font.color, '#34d399');
-  assert.equal(b.font.color, '#e2e8f0');
+  assert.equal(b.font.color, '#f1f1ee');
   assert.ok(Math.abs(a.x - (300 / 800)) < 1e-9);
   assertWithinCap([a, b], geo);
 });

@@ -8,20 +8,32 @@
 {%- from "partials/fmt.html" import num, usd -%}
 {%- set cols = [{"key":"rank","label":"Rank"},{"key":"name","label":"Model"},{"key":"overall","label":"Value"},{"key":"quality","label":"Quality"},{"key":"cost","label":"Cost"},{"key":"grade","label":"Evidence"}] -%}
 {% block content %}
-<section class="hero home-hero" aria-labelledby="page-title">
-  <p class="eyebrow">ValueRank <span class="mono">{{ site.version }}</span> · software engineering and DevOps</p>
-  <h1 id="page-title" class="hero-title">Which AI model gives the most software-engineering value for the money?</h1>
-  <p class="lead">ValueRank covers {{ page.cohort }} frontier model configurations and ranks them on coding, debugging and terminal benchmarks ({{ num(page.focus.swePct, 0) }}% of quality) and on what a fixed software-development task basket costs to run, at API rates or on a subscription. Value is {{ num(100 - site.costWeightPct, 0) }}% quality and {{ num(site.costWeightPct, 0) }}% cost. Missing evidence is shown as missing, never filled in.</p>
-  <p class="hero-today"><span class="hero-today-label">Today</span>
-    <span data-basis-only="plan">{{ page.headline.plan }}</span>
-    <span data-basis-only="api">{{ page.headline.api }}</span>
-  </p>
-  <dl class="stat-strip">
-    {%- for t in page.tracks %}
-    <div class="stat"><dt>{{ t.short }}</dt><dd><span class="stat-num">{{ t.ranked }}</span> ranked on {{ t.leaves }} benchmarks</dd></div>
-    {%- endfor %}
-    <div class="stat"><dt>{{ page.bugHunt.short }}</dt><dd><span class="stat-num">{{ page.bugHunt.liveRows }}</span> board rows ranked on bugs fixed</dd></div>
-  </dl>
+<section class="hero home-hero" data-enter aria-labelledby="page-title">
+  <div class="hero-copy">
+    <a class="pill e" href="/changelog/"><i aria-hidden="true"></i><span>ValueRank <span class="mono">{{ site.version }}</span> · software engineering and DevOps</span></a>
+    <h1 id="page-title" class="hero-title e e2">Which AI model gives the most software-engineering <span class="hl">value</span> for the money?</h1>
+    <p class="lead e e3">ValueRank covers {{ page.cohort }} frontier model configurations and ranks them on coding, debugging and terminal benchmarks ({{ num(page.focus.swePct, 0) }}% of quality) and on what a fixed software-development task basket costs to run, at API rates or on a subscription. Value is {{ num(100 - site.costWeightPct, 0) }}% quality and {{ num(site.costWeightPct, 0) }}% cost. Missing evidence is shown as missing, never filled in.</p>
+    <p class="hero-today e e3"><span class="hero-today-label">Today</span>
+      <span data-basis-only="plan">{{ page.headline.plan }}</span>
+      <span data-basis-only="api">{{ page.headline.api }}</span>
+    </p>
+    <div class="actions e e4">
+      <a class="btn" href="#table-title">See the leaderboard <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="btn btn--ghost" href="/methodology/">How it is scored</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-board s1">
+      <p class="hero-board-title label">Four rankings, one release</p>
+      <dl class="stat-strip">
+        {%- for t in page.tracks %}
+        <div class="stat"><dt>{{ t.short }}</dt><dd><span class="stat-num">{{ t.ranked }}</span> ranked on {{ t.leaves }} benchmarks</dd></div>
+        {%- endfor %}
+        <div class="stat"><dt>{{ page.bugHunt.short }}</dt><dd><span class="stat-num">{{ page.bugHunt.liveRows }}</span> board rows ranked on bugs fixed</dd></div>
+      </dl>
+      <p class="hero-board-foot"><span>Published {{ site.publishDate }}</span><span>Data {{ site.observedAt[:10] }}</span></p>
+    </div>
+  </div>
 </section>
 
 {{ picks(page, site) }}
@@ -57,7 +69,7 @@
         </tbody>
       </table>
     </div>
-    <p class="track-more"><a class="btn btn-ghost" href="{{ t.href }}">All {{ t.ranked }} in the {{ t.label }}: filter, compare and export</a></p>
+    <p class="track-more"><a class="btn btn--ghost" href="{{ t.href }}">All {{ t.ranked }} in the {{ t.label }}: filter, compare and export</a></p>
   </div>
   {%- endfor %}
   {%- set bh = page.bugHunt %}
@@ -91,7 +103,7 @@
         <p class="chart-summary" id="bughunt-summary" data-chart-summary>Scatter chart of bugs fixed against cost per run. A text summary appears here when the chart loads.</p>
       </div>
     </div>
-    <p class="track-more"><a class="btn btn-ghost" href="{{ bh.href }}">All {{ bh.liveRows }} in the {{ bh.label }}, with planted ranks and the frontier</a></p>
+    <p class="track-more"><a class="btn btn--ghost" href="{{ bh.href }}">All {{ bh.liveRows }} in the {{ bh.label }}, with planted ranks and the frontier</a></p>
   </div>
   <details class="panel slider-panel" data-value-only>
     <summary>Adjust how much cost matters</summary>
@@ -101,24 +113,32 @@
 </section>
 
 <section class="block" aria-labelledby="chart-title" data-value-only>
-  <h2 id="chart-title" class="section-title">Quality against cost</h2>
-  <p class="muted">For the ranking selected in the leaderboard tabs. Models on the frontier give the most quality for their cost; nothing else is both cheaper and better.</p>
+  <div class="sec-head">
+    <h2 id="chart-title" class="section-title">Quality against cost</h2>
+    <p class="lead">For the ranking selected in the leaderboard tabs. Models on the frontier give the most quality for their cost; nothing else is both cheaper and better.</p>
+  </div>
   {{ chart([["pareto", "Pareto frontier", "Scatter chart of quality score against cost for each ranked model, with the Pareto frontier highlighted"]]) }}
 </section>
 
-<section class="block" aria-labelledby="how-title">
-  <h2 id="how-title" class="section-title">How ValueRank works</h2>
-  <ol class="how-grid">
-    <li class="how-step"><h3>Quality</h3><p>Each configuration's published results on fixed benchmarks, each placed on a fixed 0–100 scale. {{ num(page.focus.swePct, 0) }}% of quality is software engineering; the rest covers professional work, reliability and knowledge.</p></li>
-    <li class="how-step"><h3>Cost</h3><p>What one run of a software-development task basket costs: at API rates, or divided by a subscription plan's usage allowance on its most favorable plan.</p></li>
-    <li class="how-step"><h3>Value</h3><p>{{ num(100 - site.costWeightPct, 0) }}% quality plus {{ num(site.costWeightPct, 0) }}% cost score, on frozen anchors so a score does not move when other models join. Every number traces to a source, a date and an evidence grade.</p></li>
+<section class="block alt" aria-labelledby="how-title">
+  <div class="sec-head">
+    <h2 id="how-title" class="section-title">How ValueRank works</h2>
+    <p class="lead">Three numbers per configuration, each traceable to a source, a date and an evidence grade.</p>
+  </div>
+  <ol class="rows how-grid">
+    <li class="row how-step"><span class="n">01</span><span class="k">Benchmarks</span><h3>Quality</h3><p>Each configuration's published results on fixed benchmarks, each placed on a fixed 0–100 scale. {{ num(page.focus.swePct, 0) }}% of quality is software engineering; the rest covers professional work, reliability and knowledge.</p></li>
+    <li class="row how-step"><span class="n">02</span><span class="k">Task basket</span><h3>Cost</h3><p>What one run of a software-development task basket costs: at API rates, or divided by a subscription plan's usage allowance on its most favorable plan.</p></li>
+    <li class="row how-step"><span class="n">03</span><span class="k">Score</span><h3>Value</h3><p>{{ num(100 - site.costWeightPct, 0) }}% quality plus {{ num(site.costWeightPct, 0) }}% cost score, on frozen anchors so a score does not move when other models join. Every number traces to a source, a date and an evidence grade.</p></li>
   </ol>
-  <p><a href="/methodology/">Read the methodology</a></p>
+  <p class="note"><a class="link" href="/methodology/">Read the methodology</a></p>
 </section>
 
 <section class="block" aria-labelledby="legend-title">
-  <h2 id="legend-title" class="section-title">How much to trust each number</h2>
-  <p class="muted">The Evidence column gives the weakest grade among the values behind a model's quality and API cost; each Plan route's own grade is on the model page. Weaker grades are shown plainly, never blended in silently.</p>
+  <div class="sec-head">
+    <h2 id="legend-title" class="section-title">How much to trust each number</h2>
+    <p class="lead">Weaker grades are shown plainly, never blended in silently.</p>
+  </div>
+  <p class="muted measure">The Evidence column gives the weakest grade among the values behind a model's quality and API cost; each Plan route's own grade is on the model page.</p>
   {{ legend() }}
 </section>
 {% endblock %}

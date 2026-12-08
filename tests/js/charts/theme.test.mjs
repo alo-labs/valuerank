@@ -9,12 +9,12 @@ test('rankColor and scoreColor thresholds', () => {
 
 test('themeTokens picks palette by theme and reads CSS variables when given', () => {
   assert.equal(theme.themeTokens().dark, false);
-  assert.equal(theme.themeTokens({ dark: true }).bg, '#111827');
+  assert.equal(theme.themeTokens({ dark: true }).bg, '#15171b');
   const read = theme.themeTokens({ getVar: (name) => (name === '--bg-card' ? ' #fafafa ' : ''), dark: false });
   assert.equal(read.bg, '#fafafa');
-  assert.equal(read.text, '#475569');
+  assert.equal(read.text, '#585c64');
   const nullish = theme.themeTokens({ getVar: () => undefined });
-  assert.equal(nullish.grid, '#e2e8f0');
+  assert.equal(nullish.grid, '#ebebea');
 });
 
 test('layout, title, axis helper and theme update use the tokens', () => {

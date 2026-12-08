@@ -7,7 +7,7 @@ test('missing values use the missing colour underlay and a no-data marker', () =
   const spec = buildHeatmap(models, baseOptions);
   const [underlay, data] = spec.traces;
   assert.equal(underlay.hoverinfo, 'skip');
-  assert.deepEqual(underlay.colorscale, [[0, '#e5e7eb'], [1, '#e5e7eb']]);
+  assert.deepEqual(underlay.colorscale, [[0, '#efeee9'], [1, '#efeee9']]);
   assert.ok(underlay.z.flat().every((v) => v === 0));
   const row = data.y.indexOf('alpha');
   const col = data.x.indexOf('HLE');

@@ -129,10 +129,10 @@ def test_head_meta_and_skip_link(pages, name):
 @pytest.mark.parametrize("name", FULL_PAGES)
 def test_chrome_nav_theme_footer(pages, name):
     html, dom, page = pages[name]
-    btn = dom.one("button", **{"class": "nav-menu"})
+    btn = dom.one("button", id="menu-toggle")
     assert btn.attrs["aria-controls"] == "site-nav-links" and btn.attrs["aria-expanded"] == "false"
-    ul = dom.one("ul", id="site-nav-links")
-    labels = [a.all_text().strip() for a in ul.walk() if a.tag == "a"]
+    ul = dom.one("nav", id="site-nav-links")
+    labels = [a.all_text().strip() for a in ul.walk() if a.tag == "a" and "menu-only" not in a.attrs.get("class", "")]
     assert labels == ["Rankings", "Models", "Plans", "Benchmarks", "Methodology", "Changelog", "Data"]
     assert ul.walk() and [a.attrs["href"] for a in ul.walk() if a.tag == "a"][1] == "/models/"
     assert dom.one("button", id="theme-toggle").attrs["aria-label"] == "Toggle theme"

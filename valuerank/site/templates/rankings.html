@@ -61,7 +61,7 @@
       <div id="column-picker-list" class="column-picker-list"></div>
     </fieldset>
     <div class="filters-actions">
-      <button type="button" class="btn btn-ghost" data-action="reset-filters">Reset</button>
+      <button type="button" class="btn btn--ghost btn--sm" data-action="reset-filters">Reset</button>
     </div>
     </details>
   </form>
@@ -70,9 +70,9 @@
     <div class="toolbar" role="toolbar" aria-label="Table actions">
       <p class="muted toolbar-count" role="status" aria-live="polite" id="rankings-count">{{ page.rankingsJson.models | length }} models</p>
       <div class="toolbar-actions">
-        <a id="export-csv" class="btn btn-ghost" href="/data/rankings.json" download="valuerank.csv" role="button">Export CSV</a>
-        <a id="export-json" class="btn btn-ghost" href="/data/rankings.json" download="valuerank.json" role="button">Export JSON</a>
-        <button type="button" class="btn btn-primary" data-share>Copy link to this view</button>
+        <a id="export-csv" class="btn btn--ghost btn--sm" href="/data/rankings.json" download="valuerank.csv" role="button">Export CSV</a>
+        <a id="export-json" class="btn btn--ghost btn--sm" href="/data/rankings.json" download="valuerank.json" role="button">Export JSON</a>
+        <button type="button" class="btn btn--sm" data-share>Copy link to this view</button>
       </div>
     </div>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Rankings table, scrolls sideways on small screens">
@@ -91,7 +91,7 @@
     <aside id="compare-drawer" class="compare-drawer" aria-label="Compare models" hidden>
       <div class="compare-head">
         <h2 class="compare-title">Compare</h2>
-        <button type="button" id="compare-clear" class="btn btn-ghost" data-compare-clear>Clear</button>
+        <button type="button" id="compare-clear" class="btn btn--ghost btn--sm" data-compare-clear>Clear</button>
       </div>
       <div id="compare-body" class="compare-body"></div>
       <p class="note">Pick two to four models with the checkbox on each row.</p>
