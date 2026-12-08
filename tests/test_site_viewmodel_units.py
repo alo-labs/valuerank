@@ -369,3 +369,14 @@ def test_history_keys_with_a_two_digit_minor_sort_after_single_digit_ones():
     versions = [item["version"] for item in changelog.build_changelog(history, current, NAMES)["versions"]]
     assert versions == ["v3.11.0", "v3.10.0", "v3.9.0", "v3.2.0", "v3.1.0"]
     assert [item["version"] for item in changelog.model_history(history, current, "a")] == ["v3.1.0", "v3.2.0", "v3.9.0", "v3.10.0", "v3.11.0"]
+
+
+def test_the_vulcanbench_note_states_the_recorded_timeouts_as_zero_figure():
+    """E364: the leaf note's all-runs figure for GPT-6 Luna (xhigh) is the one recorded beside its value."""
+
+    import json
+    from pathlib import Path
+    records = json.loads((Path(__file__).resolve().parents[1] / "data" / "swe_tracks.json").read_text())["records"]
+    luna = next(r for r in records if r["leaf"] == "vulcanBench" and r["modelId"] == "gpt-6-luna-xhigh")
+    assert luna["tasks"] == 21 and f"({luna['combinedTimeoutsZero']:.2f})" in viewmodel.LEAF_NOTES["vulcanBench"]
+    assert "judged on 21 of 23" in viewmodel.LEAF_NOTES["vulcanBench"]

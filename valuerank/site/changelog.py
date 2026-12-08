@@ -37,8 +37,8 @@ RELEASE_NOTES = {"v3.10.0": ("Two owner decisions; the ValueRank ranking is unch
                              "ranking's interval labels are issued again (O187). O228: the AI Coding Daily leaf adds the board's Improve-Speed "
                              "project and is out of 90 points; GPT-6.1 Sol (medium) has no Improve-Speed result and leaves that ranking. "
                              "Anchors re-frozen as a12."),
-                 "v3.11.0": ("Two owner decisions add a leaf. Each ranking is the same ranking as in v3.10.0, so its rank changes are listed, but ranks move "
-                             "because the leaves, weights and rows changed. O230: VulcanBench "
+                 "v3.11.0": ("Two owner decisions add a leaf. The headline is still the ValueRank ranking, so rank changes against v3.10.0 are listed; "
+                             "they come from the new leaves, weights and rows. O230: VulcanBench "
                              "(Frontier v4, archived by its publisher on 2026-12-05) joins every ranking at 10 of the 60 software-engineering "
                              "points, the other coding leaves sharing the rest in proportion. Gemini 4 Carbon has no VulcanBench row and leaves "
                              "every ranking; Frontier Leaders drops to 7 configurations, below the 8 its like-for-like workload check needs, "

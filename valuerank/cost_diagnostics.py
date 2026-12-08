@@ -66,7 +66,7 @@ UNPRICED_REASONS = {
     "livebench2Overall": "run by LiveBench, outside every AA cost component",
     "aiCodingDaily": "run by AI Coding Daily, outside every AA cost component",
     "vulcanBench": "run by VulcanBench in vendor agents, outside every AA cost component",
-    "argoBench": "run by TextQL, outside every AA cost component",
+    "argoBench": "run on Argo-Bench's own reference agent, outside every AA cost component",
 }
 # Leaves whose score is a solved fraction, so a cost per solved task is defined (not the Omniscience index).
 SOLVED_FRACTION_LEAVES = {"frontierCode", "terminalBench", "hle", "tbScience", "critpt"}
