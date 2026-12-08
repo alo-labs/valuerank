@@ -64,7 +64,22 @@ for slug in screened:
         if f:
             items = {i['id']: dict(i) for i in json.load(open(f[0]))['items']}
             v = files('verify/coverage', slug)
-            if v:
+            pi = f'verify/coverage-pi/{slug}-B.json'
+            if os.path.exists(pi):
+                # Amendment 8: a Pi agent on the owner's Mac checked the B cells blind; the lead
+                # rules on every disagreement in analysis/scope-1-rulings.out.json (final_level wins).
+                piv = {i['id']: i['level'] for i in json.load(open(pi))['items']}
+                rulings = {}
+                if os.path.exists('analysis/scope-1-rulings.out.json'):
+                    rulings = {(i['slug'], i['id']): i['final_level'] for i in json.load(open('analysis/scope-1-rulings.out.json'))['items']}
+                dis = sorted((k for k in items if k in piv and piv[k] != items[k]['level']), key=lambda k: int(k[1:]))
+                for k in dis:
+                    if (slug, k) in rulings:
+                        items[k]['level'] = rulings[(slug, k)]
+                rec.update(grade='coverage-verified', source=f'{f[0]} + {pi}',
+                           piDisagreements=dis, unruled=[k for k in dis if (slug, k) not in rulings])
+                exact = exact_from_items(items.values())
+            elif v:
                 for it in json.load(open(v[0]))['items']:
                     if it['id'] in items and it.get('verdict') == 'changed' and it.get('new_level'):
                         items[it['id']]['level'] = it['new_level']

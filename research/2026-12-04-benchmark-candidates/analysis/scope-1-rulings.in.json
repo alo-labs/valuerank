@@ -1,0 +1,193 @@
+{
+ "batch": "scope-1",
+ "note": "2026-12-08 scope follow-up (Amendment 8). Disputed = the Pi coverage check (verify/coverage-pi/<slug>-B.json, blind to the lead) gave a different B level from the lead's screening (assess/screening-rigorous/<slug>-AB.json). Both views are given.",
+ "items": [
+  {
+   "slug": "gamefeel-benchmark",
+   "id": "B2",
+   "lead": {
+    "level": "partial",
+    "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+    "quote": "gpt-6.2-astra,Max,openai,OpenAI,,sub,1M,,,,,,,,,,9.1,25.25,,14.6239,",
+    "note": "Exact model and effort row, but it carries only the reverse-evaluation sub-test (avg blank), so it is not in the overall ranking."
+   },
+   "pi": {
+    "id": "B2",
+    "level": "native",
+    "quote": "gpt-6.2-astra,Max,openai,OpenAI,,sub,1M,,,,,,,,,,9.1,25.25,,14.6239,,,,,\"Semi-private subset of the RE test, 765 tasks\",,,,2.58,8.67,,,,,,2026-11-18,",
+    "source": "https://kodasdream.github.io/gamefeel-benchmark/data/gamefeelbench.csv#row=53",
+    "reason": "GPT-6.2 Astra is listed as gpt-6.2-astra with effort Max and a published result (re_combined=14.6239)."
+   }
+  },
+  {
+   "slug": "gamefeel-benchmark",
+   "id": "B3",
+   "lead": {
+    "level": "partial",
+    "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+    "quote": "gpt-6.2-astra,High,openai,OpenAI,,sub,1M,,,,,,,,,,8.39,26.6,,14.8495,",
+    "note": "Exact model and effort row, but it carries only the reverse-evaluation sub-test (avg blank), so it is not in the overall ranking."
+   },
+   "pi": {
+    "id": "B3",
+    "level": "native",
+    "quote": "gpt-6.2-astra,High,openai,OpenAI,,sub,1M,,,,,,,,,,8.39,26.6,,14.8495,,,,,\"Semi-private subset of the RE test, 765 tasks\",,,,2.8,9.63,,,,,,2026-11-18,",
+    "source": "https://kodasdream.github.io/gamefeel-benchmark/data/gamefeelbench.csv#row=54",
+    "reason": "GPT-6.2 Astra is listed as gpt-6.2-astra with effort High and a published result (re_combined=14.8495)."
+   }
+  },
+  {
+   "slug": "gamefeel-benchmark",
+   "id": "B7",
+   "lead": {
+    "level": "partial",
+    "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+    "quote": "gpt-6.2-sol,High,openai,OpenAI,,api,272K,,,,,,,,,,3.43,,,3.71975,",
+    "note": "Exact model and effort row, but it carries only the reverse-evaluation sub-test (avg blank), so it is not in the overall ranking."
+   },
+   "pi": {
+    "id": "B7",
+    "level": "native",
+    "quote": "gpt-6.2-sol,High,openai,OpenAI,,api,272K,,,,,,,,,,3.43,,,3.71975,,,,,,,,,0.39,,,,,,,2026-11-23,",
+    "source": "https://kodasdream.github.io/gamefeel-benchmark/data/gamefeelbench.csv#row=61",
+    "reason": "GPT-6.2 Sol is listed as gpt-6.2-sol with effort High and a published result (re_combined=3.71975)."
+   }
+  },
+  {
+   "slug": "gamefeel-benchmark",
+   "id": "B8",
+   "lead": {
+    "level": "partial",
+    "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+    "quote": "gpt-6.2-sol,Medium,openai,OpenAI,0.93,api,272K,,,,,,,,,,4.06,12.39,25.71,8.70231,",
+    "note": "Exact model and effort row, but it carries only the reverse-evaluation sub-test (avg blank), so it is not in the overall ranking."
+   },
+   "pi": {
+    "id": "B8",
+    "level": "native",
+    "quote": "gpt-6.2-sol,Medium,openai,OpenAI,0.93,api,272K,,,,,,,,,,4.06,12.39,25.71,8.70231,,,,,,,,,0.54,3.16,,,,,,2026-11-23,",
+    "source": "https://kodasdream.github.io/gamefeel-benchmark/data/gamefeelbench.csv#row=60",
+    "reason": "GPT-6.2 Sol is listed as gpt-6.2-sol with effort Medium and a published result (re_combined=8.70231)."
+   }
+  },
+  {
+   "slug": "gamefeel-benchmark",
+   "id": "B12",
+   "lead": {
+    "level": "partial",
+    "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+    "quote": "Gpt-6.1-Terra,XHigh,openai,OpenAI,0.13,sub,1M,,,,,,,,,,,,,3.34402,",
+    "note": "Exact model and effort row, but it carries only the reverse-evaluation sub-test (avg blank), so it is not in the overall ranking."
+   },
+   "pi": {
+    "id": "B12",
+    "level": "native",
+    "quote": "Gpt-6.1-Terra,XHigh,openai,OpenAI,0.13,sub,1M,,,,,,,,,,,,,3.34402,,no,,,\"Semi-private subset of the RE test, 748 tasks\",45,,,,,v1.5.1,3.71,1.3,,,2026-11-12,",
+    "source": "https://kodasdream.github.io/gamefeel-benchmark/data/gamefeelbench.csv#row=27",
+    "reason": "GPT-6.1 Terra is listed as Gpt-6.1-Terra with effort XHigh and a published result (re_combined=3.34402)."
+   }
+  },
+  {
+   "slug": "gamefeel-benchmark",
+   "id": "B16",
+   "lead": {
+    "level": "partial",
+    "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+    "quote": "gpt-6-luna,High,openai,OpenAI,,sub,272K,,,,,,,,,,0.1,0.97,10.79,1.92923,",
+    "note": "Exact model and effort row, but it carries only the reverse-evaluation sub-test (avg blank), so it is not in the overall ranking."
+   },
+   "pi": {
+    "id": "B16",
+    "level": "native",
+    "quote": "gpt-6-luna,High,openai,OpenAI,,sub,272K,,,,,,,,,,0.1,0.97,10.79,1.92923,,,,,,,,,0,0.09,,,,,,2026-11-24,",
+    "source": "https://kodasdream.github.io/gamefeel-benchmark/data/gamefeelbench.csv#row=68",
+    "reason": "GPT-6 Luna is listed as gpt-6-luna with effort High and a published result (re_combined=1.92923)."
+   }
+  },
+  {
+   "slug": "gamefeel-benchmark",
+   "id": "B17",
+   "lead": {
+    "level": "partial",
+    "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+    "quote": "gpt-6-luna,Medium,openai,OpenAI,,sub,272K,,,,,,,,,,0.48,0,11.52,1.95846,",
+    "note": "Exact model and effort row, but it carries only the reverse-evaluation sub-test (avg blank), so it is not in the overall ranking."
+   },
+   "pi": {
+    "id": "B17",
+    "level": "native",
+    "quote": "gpt-6-luna,Medium,openai,OpenAI,,sub,272K,,,,,,,,,,0.48,0,11.52,1.95846,,,,,,,,,0.01,0,,,,,,2026-11-24,",
+    "source": "https://kodasdream.github.io/gamefeel-benchmark/data/gamefeelbench.csv#row=67",
+    "reason": "GPT-6 Luna is listed as gpt-6-luna with effort Medium and a published result (re_combined=1.95846)."
+   }
+  },
+  {
+   "slug": "gamefeel-benchmark",
+   "id": "B27",
+   "lead": {
+    "level": "partial",
+    "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+    "quote": "Haiku-5.5,XHigh,anthropic,Anthropic,0.15,sub,1M,,,,,,,,,,6.39,8.32,7.03,5.87769,",
+    "note": "Exact model and effort row, but it carries only the reverse-evaluation sub-test (avg blank), so it is not in the overall ranking."
+   },
+   "pi": {
+    "id": "B27",
+    "level": "native",
+    "quote": "Haiku-5.5,XHigh,anthropic,Anthropic,0.15,sub,1M,,,,,,,,,,6.39,8.32,7.03,5.87769,,,,,,,,,1.43,2.58,,,,,,2026-10-17,",
+    "source": "https://kodasdream.github.io/gamefeel-benchmark/data/gamefeelbench.csv#row=66",
+    "reason": "Claude Haiku 5.5 is listed as Haiku-5.5 with effort XHigh and a published result (re_combined=5.87769)."
+   }
+  },
+  {
+   "slug": "gamefeel-benchmark",
+   "id": "B28",
+   "lead": {
+    "level": "partial",
+    "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+    "quote": "Haiku-5.5,Medium,anthropic,Anthropic,0.04,sub,1M,,,,,,,,,,3.4,2.75,3.07,2.55923,",
+    "note": "Exact model and effort row, but it carries only the reverse-evaluation sub-test (avg blank), so it is not in the overall ranking."
+   },
+   "pi": {
+    "id": "B28",
+    "level": "native",
+    "quote": "Haiku-5.5,Medium,anthropic,Anthropic,0.04,sub,1M,,,,,,,,,,3.4,2.75,3.07,2.55923,,,,,,,,,0.81,0.26,,,,,,2026-11-23,",
+    "source": "https://kodasdream.github.io/gamefeel-benchmark/data/gamefeelbench.csv#row=64",
+    "reason": "Claude Haiku 5.5 is listed as Haiku-5.5 with effort Medium and a published result (re_combined=2.55923)."
+   }
+  },
+  {
+   "slug": "gamefeel-benchmark",
+   "id": "B29",
+   "lead": {
+    "level": "partial",
+    "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+    "quote": "Haiku-5.5,Low,anthropic,Anthropic,0.02,sub,1M,,,,,,,,,,2.53,4.07,2.38,2.39462,",
+    "note": "Exact model and effort row, but it carries only the reverse-evaluation sub-test (avg blank), so it is not in the overall ranking."
+   },
+   "pi": {
+    "id": "B29",
+    "level": "native",
+    "quote": "Haiku-5.5,Low,anthropic,Anthropic,0.02,sub,1M,,,,,,,,,,2.53,4.07,2.38,2.39462,,,,,,,,,0.31,0.89,,,,,,2026-11-23,",
+    "source": "https://kodasdream.github.io/gamefeel-benchmark/data/gamefeelbench.csv#row=63",
+    "reason": "Claude Haiku 5.5 is listed as Haiku-5.5 with effort Low and a published result (re_combined=2.39462)."
+   }
+  },
+  {
+   "slug": "gamefeel-benchmark",
+   "id": "B30",
+   "lead": {
+    "level": "partial",
+    "url": "https://raw.githubusercontent.com/kodasdream/gamefeel-benchmark/HEAD/data/gamefeelbench.csv",
+    "quote": "Muse Ember,Max,meta,Meta AI,0.04,api,1M,,,,,,,,,,,,,0,",
+    "note": "Exact model and effort row, but it carries only the reverse-evaluation sub-test (avg blank), so it is not in the overall ranking. Its RE score is 0."
+   },
+   "pi": {
+    "id": "B30",
+    "level": "native",
+    "quote": "Muse Ember,Max,meta,Meta AI,0.04,api,1M,,,,,,,,,,,,,0,,no,,,,36,,2026-11-09,,,v1.5.1,0,0,,,2026-11-12,",
+    "source": "https://kodasdream.github.io/gamefeel-benchmark/data/gamefeelbench.csv#row=31",
+    "reason": "Muse Ember is listed as Muse Ember with effort Max and a published result (re_combined=0)."
+   }
+  }
+ ]
+}

@@ -57,9 +57,9 @@
   },
   {
    "id": "A6",
-   "level": "none",
+   "level": "partial",
    "addon": false,
-   "note": "What the agent does: given a vague business question (e.g. collections call list, whether to approve +30% paid media), it explores a synthetic company's data warehouse in a Hex workspace (semantic models plus raw tables), runs queries (SQL; ground truth is SQL), and returns an analytical answer or recommendation, sometimes an artifact. The rubric scores analytical reasoning, tool use, evidence quality and the final recommendation, not code correctness; the owner explicitly contrasts it with coding/SWE benchmarks. Query writing is instrumental, not the measured work, so this is agentic data analysis, not SDLC work. Borderline: a lenient reading (SQL is code) could give partial.",
+   "note": "What the agent does: given a vague business question (e.g. collections call list, whether to approve +30% paid media), it explores a synthetic company's data warehouse in a Hex workspace (semantic models plus raw tables), runs queries (SQL; ground truth is SQL), and returns an analytical answer or recommendation, sometimes an artifact. The rubric scores analytical reasoning, tool use, evidence quality and the final recommendation, not code correctness; the owner explicitly contrasts it with coding/SWE benchmarks. Query writing is instrumental, not the measured work, so this is agentic data analysis, not SDLC work. Borderline: a lenient reading (SQL is code) could give partial. Re-rated none to partial by the lead on 2026-12-08 after the owner ruled data analysis in scope (Amendment 8): the agent writes queries and analysis code, but is graded on the business answer, not on code.",
    "url": "https://hex.tech/blog/databench-agentic-analytics-benchmark/",
    "quote": "There are no linters, no test suite, no formalization language.",
    "rendered": true,
