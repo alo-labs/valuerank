@@ -70,6 +70,12 @@ test('fills keep the AA colour unless it would vanish into the background', () =
 test('outline and frontier ring follow the theme', () => {
   assert.deepEqual(dotOutline(light), { width: 1, color: 'rgba(15,23,42,0.65)' });
   assert.deepEqual(dotOutline(dark, 2), { width: 2, color: 'rgba(241,245,249,0.8)' });
+  // Given a fill, the ring is a tone of it with 3:1 or more against the background.
+  assert.deepEqual(dotOutline(light, 1, '#1f1f1f'), { width: 1, color: '#161616' });
+  const pale = dotOutline(light, 1, '#e0f7ff');
+  assert.ok(contrastRatio(parseColor(pale.color), [255, 255, 255]) >= 3, 'a pale dot is ringed deeper until it holds 3:1');
+  const deep = dotOutline(dark, 1, '#101010');
+  assert.ok(contrastRatio(parseColor(deep.color), parseColor(dark.bg)) >= 3, 'a near-black dot is ringed brighter on the dark theme');
   assert.equal(dotOutline().color, 'rgba(15,23,42,0.65)');
   assert.equal(frontierRingColor(light), '#047857');
   assert.equal(frontierRingColor(dark), '#34d399');
@@ -93,8 +99,8 @@ test('provider traces colour each provider and ring the frontier', () => {
   const [openai, anthropic] = traces;
   assert.deepEqual(openai.x, [1, 3]);
   assert.deepEqual(openai.marker.size, [15, 11]);
-  assert.deepEqual(openai.marker.line.width, [3, 1]);
-  assert.deepEqual(openai.marker.line.color, ['#047857', 'rgba(15,23,42,0.65)']);
+  assert.deepEqual(openai.marker.line.width, [3, 1.25]);
+  assert.deepEqual(openai.marker.line.color, ['#047857', '#161616']);
   assert.equal(openai.marker.color, '#1f1f1f');
   assert.deepEqual(openai.hovertemplate, ['H<extra>OpenAI · frontier</extra>', 'H<extra>OpenAI</extra>']);
   assert.deepEqual(openai.customdata, [['a'], ['c']]);

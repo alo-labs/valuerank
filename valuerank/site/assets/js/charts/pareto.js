@@ -2,7 +2,7 @@
 // The Plan basis plots the Plan cost (the basket's API cost divided by the route's Value Multiple), the API
 // basis the API cost, so the axis always shows the cost the frontier is drawn on (viewmodel.pareto_set).
 import { baseLayout, costText, emptySpec, finite, makeSpec, nameOf, pick, renderSpec, resolveOptions } from './common.js';
-import { axisWith } from './theme.js';
+import { axisWith, spikes } from './theme.js';
 import { frontierLine, providerOf, providerTraces } from './providers.js';
 
 /** USD per basket run on the basis: the Plan cost on the Plan basis, the API cost on the API basis. */
@@ -53,10 +53,10 @@ export function buildPareto(models, options) {
   const layout = {
     ...base,
     // Cheaper to the left, dearer to the right, on a log scale, as on AA's cost charts.
-    xaxis: axisWith(base.xaxis, `${costLabel}, USD per basket run (log scale; cheaper ← · → dearer)`, { type: 'log', autorange: false, ...costAxis(rows.map(x)) }),
-    yaxis: axisWith(base.yaxis, 'Quality sub-score (0–100)', { range: [Math.max(0, Math.min(...quality) - 8), Math.min(100, Math.max(...quality) + 8)], autorange: false }),
+    xaxis: axisWith(base.xaxis, `${costLabel}, USD per basket run (log scale; cheaper ← · → dearer)`, { type: 'log', autorange: false, ...costAxis(rows.map(x)), ...spikes(tokens) }),
+    yaxis: axisWith(base.yaxis, 'Quality sub-score (0–100)', { range: [Math.max(0, Math.min(...quality) - 8), Math.min(100, Math.max(...quality) + 8)], autorange: false, ...spikes(tokens) }),
     annotations: [],
-    legend: { orientation: 'h', y: -0.18 },
+    legend: { ...base.legend, y: -0.14 },
     margin: { ...base.margin, r: 24, b: 96 },
     // Tall enough that every model's name fits beside its dot without covering another.
     height: PARETO_HEIGHT,

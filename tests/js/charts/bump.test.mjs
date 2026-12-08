@@ -44,8 +44,10 @@ test('styling follows the provider colour and top-three emphasis, with a provide
   assert.equal(beta.line.width, 2.5);
   const delta = spec.traces.find((t) => t.name === 'delta');
   assert.equal(delta.line.width, 1.5);
-  assert.equal(delta.opacity, 0.65);
-  assert.equal(delta.marker.size, 7);
+  assert.equal(delta.opacity, 0.55);
+  assert.equal(delta.marker.size, 6);
+  assert.equal(delta.marker.line.color, '#ffffff', 'a surface ring keeps crossing markers apart');
+  assert.ok(spec.layout.height >= 420);
 });
 
 test('a single version and an empty changelog are handled', () => {

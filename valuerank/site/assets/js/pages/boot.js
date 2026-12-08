@@ -12,6 +12,7 @@ const CHART_VARS = {
   '--bg-card': '--surface',
   '--text-secondary': '--text-muted',
   '--border': '--border',
+  '--border-faint': '--border-faint',
   '--text-primary': '--text',
   '--border-hover': '--border-strong',
 };

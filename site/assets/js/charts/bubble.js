@@ -1,6 +1,6 @@
 // Speed x quality x cost bubble chart (bubble area follows how costly a model is).
 import { baseLayout, costText, emptySpec, finite, makeSpec, nameOf, pick, renderSpec, resolveOptions } from './common.js';
-import { axisWith } from './theme.js';
+import { axisWith, spikes } from './theme.js';
 import { dotOutline, providerColor, providerLegend, providerOf } from './providers.js';
 
 export function buildBubble(models, options) {
@@ -19,7 +19,7 @@ export function buildBubble(models, options) {
   const provider = (m) => providerOf(m.developer, m.name);
   const traces = [...rows.map((m) => ({
     x: [percentile(m)], y: [m.quality], mode: 'markers', name: nameOf(m), showlegend: false,
-    marker: { size: 10 + (costliness(m) / maxCost) * 30, color: providerColor(provider(m), tokens), opacity: 0.8, line: dotOutline(tokens) },
+    marker: { size: 10 + (costliness(m) / maxCost) * 30, color: providerColor(provider(m), tokens), opacity: 0.72, line: dotOutline(tokens, 1.25, providerColor(provider(m), tokens)) },
     legendgroup: provider(m),
     hovertemplate: `<b>${m.name}</b><br>Speed: ${m.speed.toFixed(1)} tok/s<br>Speed percentile score: ${percentile(m).toFixed(1)}<br>Quality: ${m.quality.toFixed(1)}<br>${costLabel}: ${pick(m.costDims, basis).toFixed(1)}<br>${costText(m, basis)}<extra></extra>`,
   })), ...providerLegend(rows.map(provider), tokens)];
@@ -27,23 +27,23 @@ export function buildBubble(models, options) {
   const yMin = Math.max(0, Math.floor(Math.min(...qualities) - 5));
   const yMax = Math.min(100, Math.ceil(Math.max(...qualities) + 5));
   const mid = (yMin + yMax) / 2;
-  const note = (x, y, text, color) => ({ x, y, xref: 'x', yref: 'y', text, font: { color, size: 9 }, showarrow: false });
+  const note = (x, y, text, color) => ({ x, y, xref: 'x', yref: 'y', text, font: { color, size: 11 }, showarrow: false });
   const base = baseLayout(opts, `Speed × quality × ${costLabel} (numeric AA speed only)`);
   const layout = {
     ...base,
-    xaxis: axisWith(base.xaxis, `Speed percentile (${minSpeed.toFixed(1)}–${maxSpeed.toFixed(1)} tok/s)`, { range: [-5, 105] }),
-    yaxis: axisWith(base.yaxis, 'Quality sub-score', { range: [yMin, yMax] }),
-    legend: { orientation: 'h', y: -0.18 },
+    xaxis: axisWith(base.xaxis, `Speed percentile (${minSpeed.toFixed(1)}–${maxSpeed.toFixed(1)} tok/s)`, { range: [-5, 105], ...spikes(tokens) }),
+    yaxis: axisWith(base.yaxis, 'Quality sub-score', { range: [yMin, yMax], ...spikes(tokens) }),
+    legend: { ...base.legend, y: -0.14 },
     margin: { ...base.margin, b: 96 },
     shapes: [
-      { type: 'line', x0: 50, x1: 50, y0: yMin, y1: yMax, line: { color: tokens.dim, dash: 'dot', width: 1.5 } },
-      { type: 'line', x0: -5, x1: 105, y0: mid, y1: mid, line: { color: tokens.dim, dash: 'dot', width: 1.5 } },
+      { type: 'line', x0: 50, x1: 50, y0: yMin, y1: yMax, layer: 'below', line: { color: tokens.axis, width: 1 } },
+      { type: 'line', x0: -5, x1: 105, y0: mid, y1: mid, layer: 'below', line: { color: tokens.axis, width: 1 } },
     ],
     annotations: [
-      note(25, yMax - 1, 'Slow, high quality', '#6b7280'),
-      note(80, yMax - 1, '<b>Production sweet spot</b>', '#22c55e'),
-      note(80, yMin + 1, 'Fast and cheap', '#6b7280'),
-      note(25, yMin + 1, 'Avoid', '#6b7280'),
+      note(25, yMax - 1, 'Slow, high quality', tokens.text),
+      note(80, yMax - 1, '<b>Production sweet spot</b>', tokens.title),
+      note(80, yMin + 1, 'Fast and cheap', tokens.text),
+      note(25, yMin + 1, 'Avoid', tokens.text),
     ],
   };
   const fastest = rows.reduce((best, m) => (m.speed > best.speed ? m : best));

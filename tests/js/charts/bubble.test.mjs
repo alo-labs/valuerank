@@ -12,7 +12,7 @@ test('one trace per model with a numeric speed, coloured by provider, after a le
   assert.deepEqual(spec.traces.map((t) => t.name), ['alpha', 'beta', 'delta']);
   assert.equal(spec.traces[0].marker.color, '#1f1f1f');
   assert.equal(spec.traces[0].legendgroup, 'OpenAI');
-  assert.equal(spec.traces[0].marker.line.color, 'rgba(15,23,42,0.65)');
+  assert.equal(spec.traces[0].marker.line.color, '#161616', 'a deeper tone of the dot itself');
   assert.equal(spec.traces[1].marker.color, '#cc785c');
   assert.deepEqual(spec.traces[0].x, [100], 'fastest model sits at 100');
   assert.deepEqual(spec.traces[1].x, [0]);

@@ -1,6 +1,6 @@
 // Lazy, deduplicated loader for the one pinned Plotly build, self-hosted (the Ālo Labs house
-// rule: no request to another host). The file is plotly.js-dist-min 2.27.0, unchanged.
-export const PLOTLY_URL = '/assets/vendor/plotly-2.27.0.min.js';
+// rule: no request to another host). The file is plotly.js-dist-min 2.35.3, unchanged.
+export const PLOTLY_URL = '/assets/vendor/plotly-2.35.3.min.js';
 
 const pending = new WeakMap();
 

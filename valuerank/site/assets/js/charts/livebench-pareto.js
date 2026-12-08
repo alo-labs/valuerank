@@ -1,6 +1,6 @@
 // LiveBench overall score against cost per successful task (log x axis).
 import { baseLayout, emptySpec, finite, makeSpec, renderSpec, resolveOptions } from './common.js';
-import { axisWith } from './theme.js';
+import { axisWith, dollarTick, logTicks, spikes } from './theme.js';
 import { frontierLine, providerOf, providerTraces } from './providers.js';
 
 export function buildLivebenchPareto(data, options) {
@@ -24,9 +24,9 @@ export function buildLivebenchPareto(data, options) {
   const base = baseLayout(opts, 'LiveBench overall score vs cost per successful task');
   const layout = {
     ...base,
-    xaxis: axisWith(base.xaxis, 'Cost per successful task (USD, log scale)', { type: 'log', tickprefix: '$', tickformat: ',.2f' }),
-    yaxis: axisWith(base.yaxis, 'Overall score', { range: [Math.max(0, Math.floor(Math.min(...scores) - 2)), Math.min(100, Math.ceil(Math.max(...scores) + 2))], autorange: false }),
-    legend: { orientation: 'h', y: -0.18 },
+    xaxis: axisWith(base.xaxis, 'Cost per successful task (USD, log scale)', { type: 'log', autorange: false, ...logTicks(rows.map(cost), dollarTick), ...spikes(opts.tokens) }),
+    yaxis: axisWith(base.yaxis, 'Overall score', { range: [Math.max(0, Math.floor(Math.min(...scores) - 2)), Math.min(100, Math.ceil(Math.max(...scores) + 2))], autorange: false, ...spikes(opts.tokens) }),
+    legend: { ...base.legend, y: -0.14 },
     margin: { ...base.margin, r: 72, b: 96 },
   };
   return makeSpec(opts, {

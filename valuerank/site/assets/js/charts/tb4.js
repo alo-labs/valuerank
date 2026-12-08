@@ -1,6 +1,6 @@
 // Terminal-Bench 4.0: resolution rate against total cost with the Pareto frontier (log x axis).
-import { emptySpec, finite, frontierIds, makeSpec, renderSpec, resolveOptions } from './common.js';
-import { FONT_FAMILY } from './theme.js';
+import { baseLayout, emptySpec, finite, frontierIds, makeSpec, renderSpec, resolveOptions } from './common.js';
+import { axisWith, dollarTick, logTicks, spikes } from './theme.js';
 import { frontierLine, providerOf, providerTraces } from './providers.js';
 
 export function buildTb4(data, options) {
@@ -22,13 +22,14 @@ export function buildTb4(data, options) {
     }, tokens),
   ];
   const best = Math.max(...rows.map((r) => r.resolutionRatePct));
-  const axis = { gridcolor: tokens.grid, zeroline: false };
+  // The card's own heading names the chart, so the plot carries no title of its own.
+  const base = baseLayout(opts, '');
   const layout = {
-    paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: { family: FONT_FAMILY, color: tokens.text },
-    margin: { l: 64, r: 24, t: 28, b: 80 }, hovermode: 'closest',
-    xaxis: { ...axis, type: 'log', title: { text: 'Total cost (USD, log scale)' }, tickprefix: '$', tickformat: ',.0f' },
-    yaxis: { ...axis, title: { text: 'Resolution rate (%)' }, range: [0, Math.max(64, Math.round(best * 1.1))], ticksuffix: '%' },
-    legend: { orientation: 'h', y: -0.18 },
+    ...base,
+    margin: { ...base.margin, t: 24, b: 80 },
+    xaxis: axisWith(base.xaxis, 'Total cost (USD, log scale)', { type: 'log', autorange: false, ...logTicks(rows.map((r) => r.costUsd), dollarTick), ...spikes(tokens) }),
+    yaxis: axisWith(base.yaxis, 'Resolution rate (%)', { range: [0, Math.max(64, Math.round(best * 1.1))], ticksuffix: '%', ...spikes(tokens) }),
+    legend: { ...base.legend, y: -0.14 },
   };
   return makeSpec(opts, {
     traces, layout, label,

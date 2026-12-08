@@ -32,7 +32,11 @@ test('one stacked horizontal bar trace per category, models sorted by overall', 
   assert.deepEqual(spec.traces.map((t) => t.name), ['Cost', 'Code/Agentic', 'Intelligence']);
   assert.deepEqual(spec.traces[0].y, ['delta', 'gamma', 'alpha', 'beta']);
   assert.ok(spec.traces.every((t) => t.type === 'bar' && t.orientation === 'h'));
-  assert.equal(spec.traces[0].marker.color, '#22c55e');
+  assert.equal(spec.traces[0].marker.color, '#00b894');
+  assert.equal(spec.traces[0].marker.line.color, '#ffffff', 'a surface gap between stacked segments');
+  assert.equal(buildDecomposition(models, { ...baseOptions, dark: true }).traces[0].marker.color, '#00a888');
+  assert.equal(spec.layout.height, 360, 'short lists keep a minimum height');
+  assert.equal(spec.layout.yaxis.dtick, 1, 'every model is named');
   assert.match(spec.layout.title.text, /Plan cost/);
   assert.match(spec.label, /4 models/);
   assert.match(spec.summary, /beta leads/);

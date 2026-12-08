@@ -68,7 +68,7 @@ The client modules in `valuerank/site/assets/js/` run in the browser. `app.js` h
 
 Each page type has an entry module in `valuerank/site/assets/js/pages/`. `base.html` loads the modules that the page view lists in `scripts`, as ES modules. `boot.js` wires the shared behaviour, the page's public JSON and the chart layer together. `static.js` serves pages that have no behaviour of their own.
 
-Charts are mounted when their container comes within 200 px of the viewport (`IntersectionObserver` in `valuerank/site/assets/js/charts/index.js`). Plotly loads once, when the first chart mounts, from the pinned build `/assets/vendor/plotly-2.27.0.min.js` (plotly.js-dist-min 2.27.0, self-hosted; `charts/plotly-loader.js`). The end-to-end suite blocks every request to another host, so a page that reached outside the site would fail there.
+Charts are mounted when their container comes within 200 px of the viewport (`IntersectionObserver` in `valuerank/site/assets/js/charts/index.js`). Plotly loads once, when the first chart mounts, from the pinned build `/assets/vendor/plotly-2.35.3.min.js` (plotly.js-dist-min 2.35.3, self-hosted; `charts/plotly-loader.js`). The end-to-end suite blocks every request to another host, so a page that reached outside the site would fail there.
 
 ### Design system
 
