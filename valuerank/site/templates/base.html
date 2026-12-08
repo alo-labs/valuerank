@@ -17,7 +17,7 @@
   <meta name="twitter:title" content="{{ page.title }}">
   <meta name="twitter:description" content="{{ page.description }}">
   <meta name="twitter:image" content="{{ page.ogImage }}">
-  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{{ asset("/assets/img/favicon.svg") }}" type="image/svg+xml">
   <script>
     /* Ālo Labs theme init: light for every visitor until they pick dark (stored under vr-theme). */
     (function () {
@@ -30,10 +30,13 @@
     })();
   </script>
   <link rel="preload" href="/assets/alo/assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/alo/css/alo-fonts.css">
-  <link rel="stylesheet" href="/assets/alo/css/alo-tokens.css">
-  <link rel="stylesheet" href="/assets/alo/css/alo.css">
-  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="{{ asset("/assets/alo/css/alo-fonts.css") }}">
+  <link rel="stylesheet" href="{{ asset("/assets/alo/css/alo-tokens.css") }}">
+  <link rel="stylesheet" href="{{ asset("/assets/alo/css/alo.css") }}">
+  <link rel="stylesheet" href="{{ asset("/assets/css/site.css") }}">
+  {%- if page.scripts is defined and page.scripts %}
+  <script type="importmap">{{ importMap | tojson }}</script>
+  {%- endif %}
 </head>
 <body{% if page.key is defined %} data-page="{{ page.key }}"{% endif %}>
   {%- set here = page.canonical[site.baseUrl | length:] if page.canonical.startswith(site.baseUrl) else "/" %}
@@ -70,7 +73,7 @@
   {% include "partials/footer.html" %}
   {% block data %}{% endblock %}
   {%- for src in (page.scripts if page.scripts is defined else []) %}
-  <script type="module" src="{{ src }}"></script>
+  <script type="module" src="{{ asset(src) }}"></script>
   {%- endfor %}
   {% block scripts %}{% endblock %}
 </body>

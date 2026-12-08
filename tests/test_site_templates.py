@@ -10,6 +10,8 @@ from pathlib import Path
 import pytest
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
+from valuerank.site import build as site_build
+
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = ROOT / "valuerank" / "site" / "templates"
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "site" / "templates"
@@ -77,11 +79,15 @@ class Dom(HTMLParser):
 
 @pytest.fixture(scope="module")
 def env():
-    return Environment(
+    environment = Environment(
         loader=FileSystemLoader(str(TEMPLATES)),
         autoescape=select_autoescape(["html"]),
         undefined=StrictUndefined,
     )
+    # The same asset helpers the generator installs (versioned stylesheet and script links, the module import map).
+    versions = site_build.asset_versions(site_build.ASSETS_DIR)
+    environment.globals.update(asset=lambda path: site_build.versioned_asset(versions, path), importMap=site_build.import_map(versions))
+    return environment
 
 
 def load(name):
@@ -138,7 +144,10 @@ def test_chrome_nav_theme_footer(pages, name):
     assert dom.one("button", id="theme-toggle").attrs["aria-label"] == "Toggle theme"
     assert dom.find_all("footer")
     srcs = [n.attrs.get("src", "") for n in dom.find_all("script", type="module")]
-    assert srcs == page["scripts"]  # each page loads exactly its boot module
+    assert [src.split("?v=")[0] for src in srcs] == page["scripts"]  # each page loads exactly its boot module
+    assert all(re.fullmatch(r"[^?]+\?v=[0-9a-f]{12}", src) for src in srcs)  # by content-hashed address
+    import_map = json.loads(dom.one("script", type="importmap").text)["imports"]
+    assert all(import_map[src.split("?v=")[0]] == src for src in srcs)  # the import map names the same addresses
     assert dom.one("body").attrs["data-page"] == page["key"]
     assert "data-nav-toggle" in btn.attrs and "data-theme-toggle" in dom.one("button", id="theme-toggle").attrs
     assert "vr-theme" in html  # the inline snippet reads the key the scripts write
