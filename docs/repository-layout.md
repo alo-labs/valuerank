@@ -12,8 +12,8 @@ ValueRank is a research workspace with a small, reproducible publication pipelin
 | `README.md`, `methodology.md`, `scores.md`, `raw-data.md` | Generated publication | Written by `valuerank.emit_docs`; do not edit by hand. |
 | `tests/` | Test suite | `pytest` for Python (`tests/test_*.py`, fixtures under `tests/fixtures/`), `node --test` for `scripts/`, the site's client code and its charts (`tests/js/`), and Playwright scenarios (`tests/e2e/`). See `docs/testing.md`. |
 | `docs/` | Contributor documentation | Architecture, development, testing, refresh and release guides; the site experience plan and the site data contract. |
-| `research/` | Dated research ledgers | Immutable records of each refresh and investigation. Historical ledgers may reference the pre-2026-10-17 layout; see the path map below. |
-| `benchmarks/`, `coding-agents-valuerank/`, `skills/`, `projects/` | Supporting analyses and auxiliary projects | Not part of the pipeline. |
+| `research/` | Research ledgers | Every research item lives in its own `research/<research-title>/` directory, usually dated (`research/2026-12-04-benchmark-candidates/`) or named for its topic (`research/c25-vs-mimo25p/`, `research/nz-egg-market/`, `research/coding-agents-valuerank/`). Nothing sits loose at the top of `research/`, and research does not go anywhere else in the repository. These are immutable records of each refresh and investigation. Historical ledgers may reference older layouts; see the path map below. |
+| `skills/` | Auxiliary tooling | Research skills used to produce some ledgers. Not part of the pipeline. |
 | `archive/` | Historical material | `archive/refresh-v1.3/` is the retired v1.3.1 pipeline and its snapshots, kept as provenance; `archive/value-rank-v4/` holds the earlier modular documents. |
 | `.github/workflows/` | CI and deployment | `ci.yml` installs the Python and Node dependencies and Chromium, then runs the Python, Node and end-to-end tests and the publication sync check. `deploy.yml` calls `ci.yml` and uploads the committed `site/` to GitHub Pages without rebuilding it. |
 | `package.json`, `package-lock.json`, `pyproject.toml`, `requirements.txt`, `requirements-dev.txt` | Dependencies and task definitions | npm scripts and Node lock file; Python project metadata and pytest and coverage settings; runtime (Jinja2) and test Python pins. |
@@ -44,7 +44,7 @@ ValueRank is a research workspace with a small, reproducible publication pipelin
 
 ## Path map for historical references
 
-The layout changed on 2026-10-17. The site generator (2026-10-18) removed the two page modules and moved the archived coding-agents page. Older research ledgers and commit messages use the previous paths:
+The layout changed on 2026-10-17. The site generator (2026-10-18) removed the two page modules and moved the archived coding-agents page. On 2026-12-10 all research moved into `research/<research-title>/` directories; links inside the repository were updated, but the two `.cjs` audit scripts and the `archive/` scripts keep the paths they ran with. Older research ledgers and commit messages use the previous paths:
 
 | Before | Now |
 |---|---|
@@ -62,9 +62,16 @@ The layout changed on 2026-10-17. The site generator (2026-10-18) removed the tw
 | `research/2026-10-08-frontier-inclusion/current-frontier.json` (pipeline input) | `data/aa_frontier_capture.json`; the research copy is a frozen snapshot |
 | `.refresh/v1.3/` | `archive/refresh-v1.3/` |
 | `scripts/charts/`, `.refresh/parse_deepswe.py` | Removed (unreferenced legacy generators; available in git history) |
+| `research/2026-10-0{5,6,7}-allowance-research-index.md`, `research/2026-10-0{5,6,7}-provider-wise-user-reported-value-multiples.md` (2026-12-10) | `research/2026-10-0{5,6,7}-allowance-research-index/` (same file names) |
+| `research/2026-10-07-semianalysis-subscription-update.md`, `research/semianalysis-arithmetic-audit.cjs` (2026-12-10) | `research/2026-10-07-semianalysis-subscription-update/` |
+| `research/2026-10-08-plan-multiples-update.md`, `research/2026-10-08-plan-multiples-audit.cjs` (2026-12-10) | `research/2026-10-08-plan-multiples-update/` |
+| `benchmarks/c25-vs-mimo25p/` (2026-12-10) | `research/c25-vs-mimo25p/` |
+| `perplexity-load-fail-1.png`, `perplexity-load-fail-2.png` at the root (2026-12-10) | `research/2026-10-19-methodology-codesign/perplexity/` |
+| `projects/nz-egg-market/` (2026-12-10) | `research/nz-egg-market/` |
+| `coding-agents-valuerank/` (2026-12-10) | `research/coding-agents-valuerank/` |
 
 ## Local-only material
 
-Installed environments, browser and tool state, graph output, captures and logs are reproducible and ignored by `.gitignore`: `.venv/`, `node_modules/`, `__pycache__/`, `.pytest_cache/`, `.coverage`, `htmlcov/`, `.claude/`, `.opencode/`, `graphify-out/`, `.tmp/`, `.runs/`, `artifacts/`, `data/aa/*.html`, `data/aa/*.txt`, `data/snapshots/`, `data/tb4-scrape.json`, `research/sources/`, `projects/*/source-corpus/`.
+Installed environments, browser and tool state, graph output, captures and logs are reproducible and ignored by `.gitignore`: `.venv/`, `node_modules/`, `__pycache__/`, `.pytest_cache/`, `.coverage`, `htmlcov/`, `.claude/`, `.opencode/`, `graphify-out/`, `.tmp/`, `.runs/`, `artifacts/`, `data/aa/*.html`, `data/aa/*.txt`, `data/snapshots/`, `data/tb4-scrape.json`, `research/sources/`, `research/nz-egg-market/source-corpus/`, `research/coderstrust/sources/`.
 
 The generated `site/` is not local-only. It is committed, because the deployment uploads it as committed.

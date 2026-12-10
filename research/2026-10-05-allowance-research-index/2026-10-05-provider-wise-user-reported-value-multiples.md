@@ -1,4 +1,4 @@
-> **Historical snapshot:** This 2026-10-05 table is superseded by the [2026-10-06 provider-wise API-priced multiples table](2026-10-06-provider-wise-user-reported-value-multiples.md). Its pre-window Claude rows and Mistral rows are not in the current table.
+> **Historical snapshot:** This 2026-10-05 table is superseded by the [2026-10-06 provider-wise API-priced multiples table](../2026-10-06-allowance-research-index/2026-10-06-provider-wise-user-reported-value-multiples.md). Its pre-window Claude rows and Mistral rows are not in the current table.
 
 # Provider-wise user-reported subscription value multiples
 

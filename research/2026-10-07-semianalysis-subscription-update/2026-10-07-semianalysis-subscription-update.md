@@ -39,7 +39,7 @@ The current provider-wise table keeps one row per plan, showing model-conditiona
 
 ## Relationship to earlier research
 
-The [October 7 Ultradeep package](2026-10-07-user-reported-allowances-ultradeep/research_report.md) remains a completed historical record of its earlier community-source comparison. Its Anthropic/TiboTattle rows are superseded for the current table by this user-selected update. Its xAI, Z.AI, Kimi and provider-gap findings are carried forward, with their existing qualifications. This focused source update does not claim a new full nine-phase research run.
+The [October 7 Ultradeep package](../2026-10-07-user-reported-allowances-ultradeep/research_report.md) remains a completed historical record of its earlier community-source comparison. Its Anthropic/TiboTattle rows are superseded for the current table by this user-selected update. Its xAI, Z.AI, Kimi and provider-gap findings are carried forward, with their existing qualifications. This focused source update does not claim a new full nine-phase research run.
 
 ## Verification
 

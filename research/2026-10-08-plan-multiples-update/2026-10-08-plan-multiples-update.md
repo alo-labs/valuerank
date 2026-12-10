@@ -1,6 +1,6 @@
 # Plan value-multiple application — October 8, 2026
 
-The Plan route snapshot in `.refresh/v1.4/plan_cost_routes.json` now applies the latest [October 7 provider-wise research](2026-10-07-provider-wise-user-reported-value-multiples.md) and [selected SemiAnalysis source update](2026-10-07-semianalysis-subscription-update.md). The snapshot is dated October 8. It contains nine eligible routes, fourteen preserved historical/excluded routes, and five provider-level evidence records that do not attach a numerator to an unsupported ranked model variant.
+The Plan route snapshot in `.refresh/v1.4/plan_cost_routes.json` now applies the latest [October 7 provider-wise research](../2026-10-07-allowance-research-index/2026-10-07-provider-wise-user-reported-value-multiples.md) and [selected SemiAnalysis source update](../2026-10-07-semianalysis-subscription-update/2026-10-07-semianalysis-subscription-update.md). The snapshot is dated October 8. It contains nine eligible routes, fourteen preserved historical/excluded routes, and five provider-level evidence records that do not attach a numerator to an unsupported ranked model variant.
 
 This note records the route-data changes. Ranking generation, helper/UI behavior and publication belong to the parent task and require their own execution evidence.
 
