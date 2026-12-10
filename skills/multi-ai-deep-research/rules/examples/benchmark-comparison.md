@@ -49,7 +49,7 @@ After all 5 models complete:
 ## Output
 
 ```
-benchmarks/c25-vs-mimo25p/
+research/c25-vs-mimo25p/
 ├── minimax-m3.md                      # Raw CLI output
 ├── minimax-m3-report.md               # Full research report
 ├── minimax-m3-sources.jsonl           # Per-model sources

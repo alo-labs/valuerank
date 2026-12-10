@@ -26,7 +26,7 @@ The retrieved current ZCode billing-cadence documentation confirmed monthly, qua
 
 ## Existing project packages reviewed
 
-- `../2026-10-05-allowance-research-index.md` for the one-month measurement window and source hierarchy.
+- `../2026-10-05-allowance-research-index/2026-10-05-allowance-research-index.md` for the one-month measurement window and source hierarchy.
 - `../2026-10-05-tibotattle-openai/report.md` and homepage capture; no numerical Codex series was visible.
 - `../2026-10-05-other-provider-chat/report.md` and `../2026-10-05-other-provider-coding/report.md`; current-window user reports remain separate from official policy.
 

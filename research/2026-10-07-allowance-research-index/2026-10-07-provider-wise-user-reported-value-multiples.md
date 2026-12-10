@@ -39,13 +39,13 @@ The cutoff applies to the date the user report was published. Measurement interv
 
 ModelDial's Oct 2 update discloses the author's own local standard-SuperGrok account sample on Sep 23 at 30% of the weekly meter and projects $45.25/week at API prices. It qualifies as an API-priced user estimate tied to measured use. The page supplies no public contributor identity, separate datapoint permalink, raw sample dollar amount, or token ledger. Its unspecified Grok 4.7 thinking effort prevents assignment to an exact ranked variant. The $30/month fee is independently supported by xAI pricing and supplies only the denominator.
 
-- [Oct 7 SemiAnalysis subscription update](2026-10-07-semianalysis-subscription-update.md)
-- [Earlier Oct 7 Ultradeep research report](2026-10-07-user-reported-allowances-ultradeep/research_report.md) — completed historical research package preceding this source update
+- [Oct 7 SemiAnalysis subscription update](../2026-10-07-semianalysis-subscription-update/2026-10-07-semianalysis-subscription-update.md)
+- [Earlier Oct 7 Ultradeep research report](../2026-10-07-user-reported-allowances-ultradeep/research_report.md) — completed historical research package preceding this source update
 - [Oct 7 allowance research index](2026-10-07-allowance-research-index.md)
-- [Anthropic strict-window qualification](2026-10-06-value-multiples/roster-coverage/anthropic-strict-qualification.md)
-- [Other-provider community qualification audit](2026-10-06-value-multiples/roster-coverage/community-qualification-audit.md)
-- [OpenAI/TiboTattle eligibility audit](2026-10-06-value-multiples/roster-coverage/openai-tibotattle-eligibility.md)
+- [Anthropic strict-window qualification](../2026-10-06-value-multiples/roster-coverage/anthropic-strict-qualification.md)
+- [Other-provider community qualification audit](../2026-10-06-value-multiples/roster-coverage/community-qualification-audit.md)
+- [OpenAI/TiboTattle eligibility audit](../2026-10-06-value-multiples/roster-coverage/openai-tibotattle-eligibility.md)
 
 ---
 
-**Snapshot notice:** This report supersedes the [2026-10-06 table](2026-10-06-provider-wise-user-reported-value-multiples.md) and the Anthropic/Codex rows from the earlier Oct 7 Ultradeep package. It applies the publication-date window through 2026-10-07, with the expressly selected Oct 6 SemiAnalysis source for Anthropic and Codex.
+**Snapshot notice:** This report supersedes the [2026-10-06 table](../2026-10-06-allowance-research-index/2026-10-06-provider-wise-user-reported-value-multiples.md) and the Anthropic/Codex rows from the earlier Oct 7 Ultradeep package. It applies the publication-date window through 2026-10-07, with the expressly selected Oct 6 SemiAnalysis source for Anthropic and Codex.

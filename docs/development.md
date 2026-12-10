@@ -76,7 +76,7 @@ Open `http://localhost:7890/`. `npm run preview` serves the files that are on di
 - Coverage exclusions are disabled on purpose (`exclude_lines = []`). Reach the branch with a test or remove the code.
 - Generated files are never edited by hand: `README.md`, `methodology.md`, `scores.md`, `raw-data.md`, and everything under `site/` except `site/CNAME`. Change the generator, the template or the snapshot instead.
 - Dated `research/` directories are immutable. Current guidance lives in `docs/`.
-- Dependencies are pinned: `requirements.txt` (Jinja2) and `requirements-dev.txt` (pytest, pytest-cov, coverage) for Python; `package.json` plus `package-lock.json` for Node, where Playwright 1.62.0 is a dev dependency; and `projects/nz-egg-market/requirements.txt` for the auxiliary PDF project.
+- Dependencies are pinned: `requirements.txt` (Jinja2) and `requirements-dev.txt` (pytest, pytest-cov, coverage) for Python; `package.json` plus `package-lock.json` for Node, where Playwright 1.62.0 is a dev dependency; and `research/nz-egg-market/requirements.txt` for the auxiliary PDF project.
 
 ## Troubleshooting
 

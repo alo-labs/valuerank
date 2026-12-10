@@ -27,7 +27,7 @@ Not in the denominator, on purpose:
 - The Jinja2 templates in `valuerank/site/templates/` and the archived page `valuerank/site/legacy/coding-agents-v0.3.html`. The template tests and the end-to-end suite check their output.
 - The end-to-end tests in `tests/e2e/`, which are not coverage-instrumented.
 - `archive/refresh-v1.3/` (retired pipeline kept as provenance, not executed by anything).
-- `projects/nz-egg-market/market-structure/build_market_structure_pdf.py` (auxiliary ReportLab project, not part of the publication).
+- `research/nz-egg-market/market-structure/build_market_structure_pdf.py` (auxiliary ReportLab project, not part of the publication).
 - `research/*.cjs` audit scripts (one-off arithmetic checks recorded with their ledgers).
 
 This page does not record the counts. The gate output prints the current numbers on every run.

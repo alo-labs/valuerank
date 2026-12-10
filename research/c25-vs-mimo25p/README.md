@@ -108,7 +108,7 @@ MiMo's score is from BenchLM's aggregated data, not a direct submission. No cost
 ## Files in This Directory
 
 ```
-benchmarks/c25-vs-mimo25p/
+research/c25-vs-mimo25p/
 ├── README.md                         # Scope and methodology
 ├── DEEP-RESEARCH-V4.md               # Full initial research report
 ├── FINAL_COMPARISON_UPDATED.md       # Current consolidated comparison

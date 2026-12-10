@@ -23,7 +23,7 @@ The three in-window Reddit cases below qualify as **reported/estimated** measure
 
 ## Local evidence trail and limits
 
-- The [current provider-wise table](../../2026-10-06-provider-wise-user-reported-value-multiples.md) supplies the published candidate multiples and reported formulas.
+- The [current provider-wise table](../../2026-10-06-allowance-research-index/2026-10-06-provider-wise-user-reported-value-multiples.md) supplies the published candidate multiples and reported formulas.
 - The local Claude [current-month report](../../2026-10-05-claude-plan-allowance-ultradeep/current-month/research_report.md), [source ledger](../../2026-10-05-claude-plan-allowance-ultradeep/current-month/sources.jsonl), and [evidence ledger](../../2026-10-05-claude-plan-allowance-ultradeep/current-month/evidence.jsonl) identify the posts as S-C04/E-C04 (20.3×), S-C03/E-C03 (44.1×), and S-C05/E-C05 (50.9×), with their dates, tiers, and separate observation windows.
 - Eligibility here means the number is included as a **single user's reported API-price estimate**, not that the reported raw use, transcript completeness, meter reading, historical price input, or invoice was independently audited. None of the three is a provider-reported allowance; Max multipliers and weekly meters are context only.
 
