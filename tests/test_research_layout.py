@@ -20,6 +20,8 @@ MOVED = {
     "benchmarks/c25-vs-mimo25p/README.md": "research/c25-vs-mimo25p/README.md",
     "projects/nz-egg-market/README.md": "research/nz-egg-market/README.md",
     "coding-agents-valuerank/README.md": "research/coding-agents-valuerank/README.md",
+    "perplexity-load-fail-1.png": "research/2026-10-19-methodology-codesign/perplexity/perplexity-load-fail-1.png",
+    "perplexity-load-fail-2.png": "research/2026-10-19-methodology-codesign/perplexity/perplexity-load-fail-2.png",
 }
 
 _MD_LINK = re.compile(r"\]\(([^)\s#]+)(?:#[^)]*)?\)")
@@ -41,9 +43,16 @@ def test_moved_research_is_at_its_new_path():
         assert (ROOT / new).is_file(), new
 
 
+def test_no_research_images_at_repository_root():
+    images = sorted(p.name for p in ROOT.iterdir() if p.is_file() and p.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif", ".webp"})
+    assert images == [], f"research evidence belongs in research/<research-title>/, found at root: {images}"
+
+
 def test_relative_links_in_moved_research_still_resolve():
     broken = []
     for new in MOVED.values():
+        if not new.endswith(".md"):
+            continue
         doc = ROOT / new
         for target in _MD_LINK.findall(doc.read_text(encoding="utf-8")):
             if "://" in target or target.startswith("mailto:"):

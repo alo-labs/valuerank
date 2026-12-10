@@ -66,6 +66,7 @@ The layout changed on 2026-10-17. The site generator (2026-10-18) removed the tw
 | `research/2026-10-07-semianalysis-subscription-update.md`, `research/semianalysis-arithmetic-audit.cjs` (2026-12-10) | `research/2026-10-07-semianalysis-subscription-update/` |
 | `research/2026-10-08-plan-multiples-update.md`, `research/2026-10-08-plan-multiples-audit.cjs` (2026-12-10) | `research/2026-10-08-plan-multiples-update/` |
 | `benchmarks/c25-vs-mimo25p/` (2026-12-10) | `research/c25-vs-mimo25p/` |
+| `perplexity-load-fail-1.png`, `perplexity-load-fail-2.png` at the root (2026-12-10) | `research/2026-10-19-methodology-codesign/perplexity/` |
 | `projects/nz-egg-market/` (2026-12-10) | `research/nz-egg-market/` |
 | `coding-agents-valuerank/` (2026-12-10) | `research/coding-agents-valuerank/` |
 
