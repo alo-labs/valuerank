@@ -1,0 +1,1 @@
+Before writing, I need to check three things. The poweruserz doc was never confirmed in this session (my grep for "e.g." and "2025" returned nothing), so I won't describe it until I read it. I also need the pi-muse-usage endpoint wording, and I need to check two archived files that contain token-shaped strings without printing any values.

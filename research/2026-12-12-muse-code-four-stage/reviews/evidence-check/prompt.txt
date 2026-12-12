@@ -1,0 +1,15 @@
+You are an independent evidence checker. You only read files; do NOT edit anything except your own output file named below. No web access is needed or allowed.
+
+Target: /Users/shafqat/projects/scratch/vr-muse/research/2026-12-12-muse-code-four-stage/README.md (the combined report of a four-stage search for Muse Code plan allowances for Ember 1.1 and 1.0).
+Rules: /Users/shafqat/projects/scratch/vr-muse/AGENTS.md. Check specifically O80/O82 (five-hour never converts to weekly/monthly; weekly to monthly is x52/12), O86 (stop rule: two independent observers within 1.20x on a weekly or monthly Ember reading on one tier), O87 (allowance is effort-invariant), O110, O112, O124, O165 (find each in AGENTS.md and apply what it says), O232 (tier multiples may scale a measured reading, labelled, never counted toward concordance). Also the brief: /Users/shafqat/projects/scratch/vr-muse/research/2026-12-12-muse-code-four-stage/brief.md (list prices; only reports dated 2026-10-02 or later count).
+
+Archives: each stage folder stage1..stage4 under the research folder has archive/ and MANIFEST.tsv (sha256 per file; stage1 and stage2 use sha256_committed for redacted copies, see REDACTIONS.md). Stage READMEs and reviews are in each stage folder.
+
+Task:
+1. List EVERY figure in README.md (percentages, token counts, dollar amounts, multiples, ranges, dates, counts like "99 pages", "17 factual claims").
+2. For each, find the supporting text in an archived source (give file path and a short quoted span) or the arithmetic that derives it from archived figures and the brief's prices (show the calculation and recompute it). For process facts (rungs, review outcomes, counts) cite the stage README or review file.
+3. For every archive file you cite, recompute its SHA-256 (shasum -a 256) and compare with its MANIFEST row.
+4. Check each rule above against the README's use of the figure.
+5. Verdict per figure: OK, WRONG (with the correct value), UNSUPPORTED, or RULE-BREACH (which rule). Then overall: PASS if no WRONG/UNSUPPORTED/RULE-BREACH, else FAIL with a numbered fix list.
+
+Write your findings to /Users/shafqat/projects/scratch/vr-muse/research/2026-12-12-muse-code-four-stage/reviews/evidence-check/findings.md as a markdown table plus the overall verdict and fix list. Be exact; do not pad. Never print or copy any credential-shaped string.

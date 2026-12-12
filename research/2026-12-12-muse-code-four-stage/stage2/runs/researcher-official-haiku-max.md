@@ -1,0 +1,1 @@
+The official pages and the SDK changelog are read. Before writing up I still need the official subscription and contributor help articles, the full 1.4.6 and 1.4.7 changelog text, and the second-observer bodies I saved earlier. I'm checking the local files first, then fetching the help articles.

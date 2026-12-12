@@ -1,0 +1,114 @@
+{
+  "sub_questions": [
+    "What measured usage allowance does Ember 1.1 get on each Muse Code tier (Everyday $5, High $15, Power $50, Maximum $200)?",
+    "Failing Ember 1.1, what measured allowance does Ember 1.0 get on each tier?",
+    "Is there a SECOND independent observer (not NavHur/slopsubs, not repeating it) reporting a measured Muse Code plan reading for Ember 1.1 or 1.0 dated 2026-10-02 or later: a weekly or five-hour gauge percentage moved by known tokens or known list-price cost?",
+    "Are there absolute allowance figures in any unit (e.g. weighted units) with tier and date?",
+    "What did Stages 1-3 already establish that Stage 4 must not re-report as new, and what channels did they cover thinly?"
+  ],
+  "entities": [
+    {
+      "name": "Ember 1.1",
+      "type": "model",
+      "required_fields": [
+        "tier",
+        "gauge window",
+        "tokens/cost",
+        "date",
+        "observer",
+        "flags"
+      ]
+    },
+    {
+      "name": "Ember 1.0",
+      "type": "model",
+      "required_fields": [
+        "tier",
+        "gauge window",
+        "tokens/cost",
+        "date",
+        "observer",
+        "flags"
+      ]
+    },
+    {
+      "name": "Muse Code tiers Everyday/High/Power/Maximum",
+      "type": "category",
+      "required_fields": [
+        "price",
+        "measured allowance",
+        "scaled labelled figures"
+      ]
+    },
+    {
+      "name": "NavHur/slopsubs A1 A2",
+      "type": "baseline observer",
+      "required_fields": [
+        "date",
+        "tier",
+        "model",
+        "gauge",
+        "tokens/cost",
+        "flags"
+      ]
+    }
+  ],
+  "required_formats": [
+    "table of every reading (date, observer, tier, model, gauge and window, tokens or cost, flags, archive file)",
+    "one-line second-observer verdict"
+  ],
+  "required_sections": [
+    "## Sources"
+  ],
+  "required_section_headings": [
+    "## 1. Question and Qualifying Test",
+    "## 2. Baseline: Stage 1-3 Readings (Not New)",
+    "## 3. Stage 4 Search: Channels and Volume",
+    "## 4. Every Ember Reading Found or Re-verified",
+    "## 5. Absolute-Units and Tier Evidence",
+    "## 6. What Did Not Qualify and Why",
+    "## 7. Opinionated Synthesis",
+    "## Sources"
+  ],
+  "time_horizons": [],
+  "time_periods": [
+    {
+      "period": "2026-10-02 or later",
+      "type": "event-anchored",
+      "primary_source": "dated observer post / commit / PR",
+      "issuer": "observer"
+    },
+    {
+      "period": "before 2026-10-12 22:31 UTC",
+      "type": "event-anchored",
+      "primary_source": "Meta metering fix flag",
+      "issuer": "Meta"
+    },
+    {
+      "period": "2026-12-08 to 2026-12-15",
+      "type": "event-anchored",
+      "primary_source": "Meta free Ember 1.1 API week flag",
+      "issuer": "Meta"
+    }
+  ],
+  "scope_conditions": [
+    "Five-hour readings never convert to weekly/monthly; weekly to monthly x52/12",
+    "Tier multiples High 5x Power 20x Maximum 80x labelled scaled, never count as observer",
+    "Independent = separate account and separate measurement",
+    "No logins, no Cloudflare bypass, no browser lane",
+    "Do not query Arctic Shift for r/MetaAI r/singularity r/MuseAgent r/LocalLLaMA r/opencode"
+  ],
+  "pipeline_tier": "full",
+  "response_format": "structured",
+  "citation_style": "inline",
+  "levers": {
+    "register": "analyze",
+    "register_confidence": "high",
+    "domain_notes": "Sourcing: primary observer artefacts (GitHub PR/commit bodies, muse usage --json pastes, forum posts with numbers) outrank tracker summaries and vendor pages. Recency window 2026-10-02 onward; flag pre-fix and free-week readings. Measured gauge movement paired with tokens/cost outranks qualitative claims and scaled figures.",
+    "inference_depth": "deep",
+    "rationale": {
+      "register": "query asks to evaluate whether a qualifying second observer exists",
+      "inference_depth": "answer may live in thin channels (mirrors, blogs, code integrations) not yet swept"
+    }
+  }
+}

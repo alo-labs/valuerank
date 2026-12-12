@@ -1,0 +1,1 @@
+Steps 1–7 are intact and step 8 is now recorded as running. Next I'll read the query log and the attempt-3 critic output so I can judge whether step 8 can build on them or needs a fresh pass.

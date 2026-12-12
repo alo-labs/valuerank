@@ -1,0 +1,115 @@
+{
+  "url": "https://api.github.com/repos/nightly-labs/openbot/issues/10280",
+  "repository_url": "https://api.github.com/repos/nightly-labs/openbot",
+  "labels_url": "https://api.github.com/repos/nightly-labs/openbot/issues/10280/labels{/name}",
+  "comments_url": "https://api.github.com/repos/nightly-labs/openbot/issues/10280/comments",
+  "events_url": "https://api.github.com/repos/nightly-labs/openbot/issues/10280/events",
+  "html_url": "https://github.com/nightly-labs/openbot/issues/10280",
+  "id": 6418259253,
+  "node_id": "I_kwDOT2u-Xc8AAAABfo7dNQ",
+  "number": 10280,
+  "title": "[Feature]: Display rate limits and usage quotas for Muse provider",
+  "user": {
+    "login": "openbotgit[bot]",
+    "id": 335604065,
+    "node_id": "BOT_kgDOFADpYQ",
+    "avatar_url": "https://avatars.githubusercontent.com/in/5123424?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/openbotgit%5Bbot%5D",
+    "html_url": "https://github.com/apps/openbotgit",
+    "followers_url": "https://api.github.com/users/openbotgit%5Bbot%5D/followers",
+    "following_url": "https://api.github.com/users/openbotgit%5Bbot%5D/following{/other_user}",
+    "gists_url": "https://api.github.com/users/openbotgit%5Bbot%5D/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/openbotgit%5Bbot%5D/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/openbotgit%5Bbot%5D/subscriptions",
+    "organizations_url": "https://api.github.com/users/openbotgit%5Bbot%5D/orgs",
+    "repos_url": "https://api.github.com/users/openbotgit%5Bbot%5D/repos",
+    "events_url": "https://api.github.com/users/openbotgit%5Bbot%5D/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/openbotgit%5Bbot%5D/received_events",
+    "type": "Bot",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 11815722627,
+      "node_id": "LA_kwDOT2u-Xc8AAAACwEWegw",
+      "url": "https://api.github.com/repos/nightly-labs/openbot/labels/enhancement",
+      "name": "enhancement",
+      "color": "a2eeef",
+      "default": true,
+      "description": "New feature or request",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 11815791950,
+      "node_id": "LA_kwDOT2u-Xc8AAAACwEatTg",
+      "url": "https://api.github.com/repos/nightly-labs/openbot/labels/needs-triage",
+      "name": "needs-triage",
+      "color": "D4C5F9",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 13027075970,
+      "node_id": "LA_kwDOT2u-Xc8AAAADCHlngg",
+      "url": "https://api.github.com/repos/nightly-labs/openbot/labels/from-app",
+      "name": "from-app",
+      "color": "c5def5",
+      "default": false,
+      "description": "Sent from the in-app bug reporter",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 3,
+  "created_at": "2026-11-16T09:30:35Z",
+  "updated_at": "2026-12-12T01:30:51Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "CONTRIBUTOR",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": null,
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "### Type of request\n\nSmall improvement to an existing feature\n\n### Problem\n\nCurrently MuseAgentClient hardcodes rateLimits: null for account/rateLimits/read. The underlying Muse CLI binary supports the MSP usage/read method and usage/changed notification with 5-hour rolling windows and weekly subscription usage. Mapping these to OpenBot's account usage display would allow users to track their Muse quotas alongside Antigravity and Codex.\n\n### Proposed behavior\n\nOpenBot, Muse sağlayıcısı için 5 saatlik pencere ve haftalık kullanım limitlerini arayüzde göstermiyor. Muse CLI'ın MSP usage/read desteği OpenBot arayüzüne bağlanmalı.\n\n### Platform\n\nLinux\n\n### Installation source\n\nOther\n\n### OpenBot version\n\n0.71.0\n\n### Operating system and hardware\n\nLinux 6.12.115+deb13.1-amd64 (x64)\n\n### Agent runs on\n\nServer\n\n### Providers\n\nGemini (Antigravity)\n\n### Provider CLI version\n\n1.5.9\n\n### Model\n\ngemini-3.8-flash\n\n### Reasoning effort\n\nhigh\n\n---\n\nSent from the OpenBot app. An agent wrote this text, and the user approved it before it was sent.",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/nightly-labs/openbot/issues/10280/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/nightly-labs/openbot/issues/10280/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

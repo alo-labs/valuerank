@@ -1,0 +1,120 @@
+{
+  "url": "https://api.github.com/repos/quadseven/mod-dungeon-clear/issues/191",
+  "repository_url": "https://api.github.com/repos/quadseven/mod-dungeon-clear",
+  "labels_url": "https://api.github.com/repos/quadseven/mod-dungeon-clear/issues/191/labels{/name}",
+  "comments_url": "https://api.github.com/repos/quadseven/mod-dungeon-clear/issues/191/comments",
+  "events_url": "https://api.github.com/repos/quadseven/mod-dungeon-clear/issues/191/events",
+  "html_url": "https://github.com/quadseven/mod-dungeon-clear/issues/191",
+  "id": 6886230218,
+  "node_id": "I_kwDOUPOIBs8AAAABmnOIyg",
+  "number": 191,
+  "title": "Land or supersede #186: Scholomance guild runs wipe or time out...",
+  "user": {
+    "login": "loom-station[bot]",
+    "id": 344054184,
+    "node_id": "BOT_kgDOFIHZqA",
+    "avatar_url": "https://avatars.githubusercontent.com/in/5360218?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/loom-station%5Bbot%5D",
+    "html_url": "https://github.com/apps/loom-station",
+    "followers_url": "https://api.github.com/users/loom-station%5Bbot%5D/followers",
+    "following_url": "https://api.github.com/users/loom-station%5Bbot%5D/following{/other_user}",
+    "gists_url": "https://api.github.com/users/loom-station%5Bbot%5D/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/loom-station%5Bbot%5D/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/loom-station%5Bbot%5D/subscriptions",
+    "organizations_url": "https://api.github.com/users/loom-station%5Bbot%5D/orgs",
+    "repos_url": "https://api.github.com/users/loom-station%5Bbot%5D/repos",
+    "events_url": "https://api.github.com/users/loom-station%5Bbot%5D/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/loom-station%5Bbot%5D/received_events",
+    "type": "Bot",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 12654668435,
+      "node_id": "LA_kwDOUPOIBs8AAAAC8kbqkw",
+      "url": "https://api.github.com/repos/quadseven/mod-dungeon-clear/labels/loom:ticket",
+      "name": "loom:ticket",
+      "color": "0e8a16",
+      "default": false,
+      "description": "A ticket issue",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 12654668502,
+      "node_id": "LA_kwDOUPOIBs8AAAAC8kbq1g",
+      "url": "https://api.github.com/repos/quadseven/mod-dungeon-clear/labels/loom:queued",
+      "name": "loom:queued",
+      "color": "c5def5",
+      "default": false,
+      "description": "Written by the brain, no lane chosen yet",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 13150652610,
+      "node_id": "LA_kwDOUPOIBs8AAAADD9cIwg",
+      "url": "https://api.github.com/repos/quadseven/mod-dungeon-clear/labels/wait:no-change",
+      "name": "wait:no-change",
+      "color": "fef2c0",
+      "default": false,
+      "description": "Waiting: no lane is ready for a no-change promotion",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 1,
+  "created_at": "2026-12-09T02:53:04Z",
+  "updated_at": "2026-12-09T11:56:05Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "NONE",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "parent_issue_url": "https://api.github.com/repos/quadseven/mod-dungeon-clear/issues/64",
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "Difficulty: medium\nBase: fix/rez-needs-mana-on-pin\n\n## Why\n\nPull request #186 is open in this repo, but no Loom ticket links it, so the station never lands it, sends it back or reconciles it: its checks and review findings have no owner. The station adopted it with this ticket (decision 0002, item 1).\n\n## What\n\nLand or supersede pull request #186.\n\n- If its change is still wanted, take its diff onto this ticket's fresh `loom/` branch, bring it up to date with the default branch, make the checks and the review pass, and open the pull request with a `Refs` line to this ticket. Then close pull request #186 with a comment naming the new pull request.\n- If its change is already on the default branch or no longer applies, close pull request #186 as superseded with a comment giving the reason, change nothing, and give that reason as the run's answer, so it is posted on this ticket and a brain moves the ticket to merged with that note.\n\n## Acceptance criteria\n\n- [ ] The change from pull request #186 reaches the default branch through a pull request with a `Refs` line to this ticket, or it is shown to be on the default branch already or no longer needed.\n- [ ] The new pull request's checks pass and every review thread on it is answered.\n- [ ] Pull request #186 is closed with a comment naming the pull request that replaced it or the reason it was superseded.\n\n## Size\n\nM\n\n## Out of scope\n\nChanges beyond what pull request #186 makes, other than what its checks and review require.\n\n## Definition of done\n\nPull request #186 is closed, and its change is merged through this ticket's pull request or recorded here as superseded.\n\n<!-- loom:adopts pr=186 -->\n\n<!-- loom:test-named -->\n\nPart of #64\n\n<!-- loom:status-body v1 begin -->\n---\n\nLoom status for this ticket, newest first. Routine events are kept in this section instead of posted as comments.\n\n- 2026-12-09T10:07:04Z Automatic retry 1 of 2 (transient): moved from lane spark to lane codex. Lane spark failed: [transient] agent exited 137: stopped: the agent's processes held 4137 MB, over the 4096 MB per-run memory cap (LOOM_AGENT_MEM_GB)\n- 2026-12-09T09:47:17Z Claimed for lane spark (body sha256 608428b8f380)\n- 2026-12-09T09:47:17Z The station gave this queued ticket lane spark (first free lane by cost).\n- 2026-12-09T09:47:17Z Lane spark-3 stopped: [transient] agent exited 137: stopped: the agent's processes held 4378 MB, over the 4096 MB per-run memory cap (LOOM_AGENT_MEM_GB). Not retried: 2 of 2 automatic retries used; the ticket is back in the queue on its rung.\n- 2026-12-09T09:31:14Z Claimed for lane spark-3 (body sha256 86432bf0c64c)\n- 2026-12-09T09:17:21Z The station gave this queued ticket lane spark-3 (first free lane by cost).\n- 2026-12-09T09:17:21Z <!-- loom:no-change-budget v1 --> 389d72f3e19022a0bba3dac0486bafe1920dc91c5c4eecce79808dfce715d67b\n  <!-- loom:no-change-outcome d6e598faaa161b2e -->\n  No-change answer leaves these boxes unproven: The change from pull request #186 reaches the default branch through a pull request with a `Refs` line to this ticket, or it is shown to be on the default branch already or no longer needed.; The new pull request's checks pass and every review thread on it is answered.; Pull request #186 is closed with a comment naming the pull request that replaced it or the reason it was superseded.\n- 2026-12-09T08:17:23Z Automatic retry 2 of 2 (transient): moved from lane spark-2 to lane codex. Lane spark-2 failed: [transient] agent exited 137: stopped: the agent's processes held 4320 MB, over the 4096 MB per-run memory cap (LOOM_AGENT_MEM_GB)\n- 2026-12-09T08:00:21Z Claimed for lane spark-2 (body sha256 a223cb228b97)\n- 2026-12-09T08:00:21Z The station gave this queued ticket lane spark-2 (first free lane by cost).\n- 2026-12-09T08:00:21Z <!-- loom:no-change-budget v1 --> c6b3ccd09ac609a872b70fc50100f48b51d621811d1ac37e2335ffcfa53d6f5a\n  <!-- loom:no-change-outcome 2e18dc76caa05faf -->\n  No-change answer leaves these boxes unproven: The new pull request's checks pass and every review thread on it is answered.; Pull request #186 is closed with a comment naming the pull request that replaced it or the reason it was superseded.\n- 2026-12-09T07:18:58Z Automatic retry 1 of 2 (transient): moved from lane spark-2 to lane codex-2. Lane spark-2 failed: [transient] agent exited 137: stopped: the agent's processes held 4479 MB, over the 4096 MB per-run memory cap (LOOM_AGENT_MEM_GB)\n- 2026-12-09T07:02:06Z Claimed for lane spark-2 (body sha256 6cb80fa0a921)\n- 2026-12-09T07:02:06Z The station gave this queued ticket lane spark-2 (first free lane by cost).\n- 2026-12-09T07:02:06Z Lane opencode-go stopped: [limit] limit: no model can run: paid models stop: weekly usage 68 is ahead of its 31 pace; opencode-go/muse-ember-1.1-free paused: the CLI no longer offers it; opencode-go/subq-savant-1.4-free paused: the CLI no longer offers it; op\n- 2026-12-09T06:44:38Z Claimed for lane opencode-go (body sha256 9d1fc875d07a)\n- 2026-12-09T06:19:53Z Automatic retry 2 of 2 (transient): moved from lane codex to lane opencode-go. Lane codex failed: [transient] agent exited 1\n- 2026-12-09T05:36:58Z Automatic retry 1 of 2 (transient): moved from lane spark to lane codex. Lane spark failed: [transient] agent exited 137: stopped: the agent's processes held 4424 MB, over the 4096 MB per-run memory cap (LOOM_AGENT_MEM_GB)\n- 2026-12-09T05:22:38Z Claimed for lane spark (body sha256 114703ad4929)\n- 2026-12-09T05:22:38Z The station gave this queued ticket lane spark (first free lane by cost).\n- 2026-12-09T05:22:38Z Lane codex stopped: [transient] agent exited 1. Not retried: 2 of 2 automatic retries used; the ticket is back in the queue on its rung.\n- 2026-12-09T05:07:36Z Claimed for lane codex (body sha256 f1dec2aade5e)\n- 2026-12-09T03:54:19Z Automatic retry 2 of 2 (transient): moved from lane free-gemma to lane codex. Lane free-gemma failed: [transient] agent exited 137: stopped: the agent's processes held 5542 MB, over the 5222 MB per-run memory cap (LOOM_AGENT_MEM_GB)\n- 2026-12-09T03:28:27Z Claimed for lane free-gemma (body sha256 f1c79e3c5b46)\n- 2026-12-09T03:28:27Z The station gave this queued ticket lane free-gemma (first free lane by cost).\n- 2026-12-09T03:28:27Z <!-- loom:no-change-budget v1 --> 389d72f3e19022a0bba3dac0486bafe1920dc91c5c4eecce79808dfce715d67b\n  <!-- loom:no-change-outcome c04bb8dac13487cd -->\n  No-change answer leaves these boxes unproven: The change from pull request #186 reaches the default branch through a pull request with a `Refs` line to this ticket, or it is shown to be on the default branch already or no longer needed.; The new pull request's checks pass and every review thread on it is answered.; Pull request #186 is closed with a comment naming the pull request that replaced it or the reason it was superseded.\n- 2026-12-09T03:11:52Z Claimed for lane codex (body sha256 3f7e33854130)\n- 2026-12-09T03:11:52Z Automatic retry 1 of 2 (transient): moved from lane spark-2 to lane codex. Lane spark-2 failed: [transient] agent exited 137: stopped: the agent's processes held 4273 MB, over the 4096 MB per-run memory cap (LOOM_AGENT_MEM_GB)\n- 2026-12-09T02:55:56Z Claimed for lane spark-2 (body sha256 f02f6119bfb9)\n- 2026-12-09T02:55:56Z The station gave this queued ticket lane spark-2 (first free lane by cost).\n<!-- loom:status-body v1 end -->\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/quadseven/mod-dungeon-clear/issues/191/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/quadseven/mod-dungeon-clear/issues/191/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

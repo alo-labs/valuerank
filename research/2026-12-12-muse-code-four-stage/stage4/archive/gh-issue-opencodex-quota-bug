@@ -1,0 +1,379 @@
+{
+  "total_count": 114,
+  "incomplete_results": false,
+  "items": [
+    {
+      "url": "https://api.github.com/repos/lidge-jun/opencodex/issues/9545",
+      "repository_url": "https://api.github.com/repos/lidge-jun/opencodex",
+      "labels_url": "https://api.github.com/repos/lidge-jun/opencodex/issues/9545/labels{/name}",
+      "comments_url": "https://api.github.com/repos/lidge-jun/opencodex/issues/9545/comments",
+      "events_url": "https://api.github.com/repos/lidge-jun/opencodex/issues/9545/events",
+      "html_url": "https://github.com/lidge-jun/opencodex/issues/9545",
+      "id": 6944353678,
+      "node_id": "I_kwDOS-0Gi88AAAABneptjg",
+      "number": 9545,
+      "title": "[Bug]: OpenCode Go subscription quota blocks free models in combos",
+      "user": {
+        "login": "ArrowSK",
+        "id": 56678503,
+        "node_id": "MDQ6VXNlcjU2Njc4NTAz",
+        "avatar_url": "https://avatars.githubusercontent.com/u/56678503?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ArrowSK",
+        "html_url": "https://github.com/ArrowSK",
+        "followers_url": "https://api.github.com/users/ArrowSK/followers",
+        "following_url": "https://api.github.com/users/ArrowSK/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ArrowSK/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ArrowSK/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ArrowSK/subscriptions",
+        "organizations_url": "https://api.github.com/users/ArrowSK/orgs",
+        "repos_url": "https://api.github.com/users/ArrowSK/repos",
+        "events_url": "https://api.github.com/users/ArrowSK/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ArrowSK/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+        {
+          "id": 11594650608,
+          "node_id": "LA_kwDOS-0Gi88AAAACsxhT8A",
+          "url": "https://api.github.com/repos/lidge-jun/opencodex/labels/provider-compatibility",
+          "name": "provider-compatibility",
+          "color": "005300",
+          "default": false,
+          "description": "Provider compatibility reports",
+          "archived_at": null,
+          "archived_by": null
+        },
+        {
+          "id": 11691094039,
+          "node_id": "LA_kwDOS-0Gi88AAAACuNfwFw",
+          "url": "https://api.github.com/repos/lidge-jun/opencodex/labels/provider",
+          "name": "provider",
+          "color": "009FFF",
+          "default": false,
+          "description": "Provider adapters, OpenAI-compat presets, upstream API quirks",
+          "archived_at": null,
+          "archived_by": null
+        },
+        {
+          "id": 11691094122,
+          "node_id": "LA_kwDOS-0Gi88AAAACuNfwag",
+          "url": "https://api.github.com/repos/lidge-jun/opencodex/labels/account-pool",
+          "name": "account-pool",
+          "color": "FF00B6",
+          "default": false,
+          "description": "OAuth, credentials, Codex pool, quota, failover, plans",
+          "archived_at": null,
+          "archived_by": null
+        }
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 3,
+      "created_at": "2026-12-11T12:19:14Z",
+      "updated_at": "2026-12-11T13:29:53Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 2,
+        "name": "Backlog",
+        "category": "backlog"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### Client or integration\n\nDirect HTTP Chat Completions client, with an OpenCodex combo.\n\n### Provider or upstream service\n\nOpenCode Go (`opencode-go`, canonical Go endpoint).\n\n### OpenCodex version\n\n2.100.21 (npm global, macOS).\n\n### Endpoint or capability\n\n`/v1/chat/completions`, combo target eligibility and model catalog quota status.\n\n### Current behaviour\n\nWhen the Go weekly subscription allowance is exhausted, OpenCodex treats the entire provider as exhausted. A combo containing only `opencode-go/muse-ember-1.1-free` returns HTTP 503 `insufficient_quota` before sending to the free model. The catalog also reports `quotaInactiveReason: no_credit` for that free model.\n\nIn the same account state, a short direct request to the official Go Chat Completions endpoint for the same free model, using the same account and a per-session `x-opencode-session` header, returned HTTP 200 with a text answer. Go's account page showed the weekly allowance exhausted and Use balance off. No credentials or private prompts are included.\n\n### Expected behaviour\n\nDistinguish Go's paid subscription windows from separately eligible free models. Free-model requests should remain eligible while their own limits permit them; exhausted paid subscription targets should remain excluded. Preserve existing per-conversation `x-opencode-session` handling, actual upstream free-model 429/cooldowns, and billing boundaries. Unknown pricing or entitlement should not be assumed free.\n\n### Minimal redacted request or reproduction\n\nConfigure a Go account with its weekly subscription window exhausted and Use balance off, then:\n\n```sh\nocx combo set quota-free-repro --targets 'opencode-go/muse-ember-1.1-free' --strategy failover\ncurl -sS http://127.0.0.1:10100/v1/chat/completions \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"model\":\"combo/quota-free-repro\",\"messages\":[{\"role\":\"user\",\"content\":\"What is 2 + 2?\"}],\"max_tokens\":512}'\n```\n\nCompare with a direct request to the official Go endpoint using the same Go account and a valid `x-opencode-session` header. The direct request completed successfully in this account state.\n\n### Actual response or error\n\n```json\n{\"error\":{\"message\":\"No available targets for combo (1 target; target 1 (opencode-go): quota exhausted)\",\"type\":\"insufficient_quota\",\"param\":null,\"code\":\"insufficient_quota\"}}\n```\n\nHTTP status: 503. The equivalent direct Go request returned HTTP 200 and answered `4`.\n\n### Upstream documentation\n\nhttps://opencode.ai/docs/console/go/#usage-limits\n\nThe documentation states that Go users can continue using free models after reaching the subscription limit. This model is promotional and availability or pricing may change.\n\n### Suggested mapping or implementation notes\n\nApply quota eligibility at the appropriate model and billing scope, using current authoritative metadata or another fail-safe contract. Avoid treating unknown pricing as free or blocking a genuinely exhausted paid target. Preserve stable per-conversation session headers.\n\n### Additional context\n\nThe operator reports a similar distinction problem in NeoRouter. That observation has not been independently diagnosed and may have a different cause. This report concerns OpenCodex's Go quota classification, not the separate keyless Zen access issue #7255.\n\n### Checks\n\n- [x] I searched existing provider and compatibility issues.\n- [x] The request and response were redacted.\n- [x] The expected behaviour is based on upstream documentation.\n",
+      "reactions": {
+        "url": "https://api.github.com/repos/lidge-jun/opencodex/issues/9545/reactions",
+        "total_count": 1,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 1
+      },
+      "timeline_url": "https://api.github.com/repos/lidge-jun/opencodex/issues/9545/timeline",
+      "performed_via_github_app": {
+        "id": 1144995,
+        "client_id": "Iv23liVemv8A9if9v0F2",
+        "slug": "chatgpt-codex-connector",
+        "node_id": "A_kwHOAOQ6Gs4AEXij",
+        "owner": {
+          "login": "openai",
+          "id": 14957082,
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+          "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/openai",
+          "html_url": "https://github.com/openai",
+          "followers_url": "https://api.github.com/users/openai/followers",
+          "following_url": "https://api.github.com/users/openai/following{/other_user}",
+          "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+          "organizations_url": "https://api.github.com/users/openai/orgs",
+          "repos_url": "https://api.github.com/users/openai/repos",
+          "events_url": "https://api.github.com/users/openai/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/openai/received_events",
+          "type": "Organization",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "name": "ChatGPT Codex Connector",
+        "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+        "external_url": "https://www.chatgpt.com",
+        "html_url": "https://github.com/apps/chatgpt-codex-connector",
+        "created_at": "2025-02-14T01:37:05Z",
+        "updated_at": "2026-09-23T18:52:59Z",
+        "permissions": {
+          "actions": "write",
+          "checks": "read",
+          "contents": "write",
+          "emails": "read",
+          "issues": "write",
+          "metadata": "read",
+          "pull_requests": "write",
+          "statuses": "read",
+          "workflows": "write"
+        },
+        "events": [
+          "check_run",
+          "check_suite",
+          "commit_comment",
+          "issues",
+          "issue_comment",
+          "pull_request",
+          "pull_request_review",
+          "pull_request_review_comment",
+          "pull_request_review_thread",
+          "repository",
+          "status",
+          "sub_issues"
+        ]
+      },
+      "state_reason": "reopened",
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/lidge-jun/opencodex/issues/9421",
+      "repository_url": "https://api.github.com/repos/lidge-jun/opencodex",
+      "labels_url": "https://api.github.com/repos/lidge-jun/opencodex/issues/9421/labels{/name}",
+      "comments_url": "https://api.github.com/repos/lidge-jun/opencodex/issues/9421/comments",
+      "events_url": "https://api.github.com/repos/lidge-jun/opencodex/issues/9421/events",
+      "html_url": "https://github.com/lidge-jun/opencodex/issues/9421",
+      "id": 6857434248,
+      "node_id": "I_kwDOS-0Gi88AAAABmLwkiA",
+      "number": 9421,
+      "title": "Gate paid JEV fallback on subscription exhaustion and pace speed to quota resets",
+      "user": {
+        "login": "Sigurd-git",
+        "id": 52092818,
+        "node_id": "MDQ6VXNlcjUyMDkyODE4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/52092818?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Sigurd-git",
+        "html_url": "https://github.com/Sigurd-git",
+        "followers_url": "https://api.github.com/users/Sigurd-git/followers",
+        "following_url": "https://api.github.com/users/Sigurd-git/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Sigurd-git/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Sigurd-git/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Sigurd-git/subscriptions",
+        "organizations_url": "https://api.github.com/users/Sigurd-git/orgs",
+        "repos_url": "https://api.github.com/users/Sigurd-git/repos",
+        "events_url": "https://api.github.com/users/Sigurd-git/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Sigurd-git/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+        {
+          "id": 11275205363,
+          "node_id": "LA_kwDOS-0Gi88AAAACoA368w",
+          "url": "https://api.github.com/repos/lidge-jun/opencodex/labels/enhancement",
+          "name": "enhancement",
+          "color": "0000FF",
+          "default": true,
+          "description": "New feature or request",
+          "archived_at": null,
+          "archived_by": null
+        },
+        {
+          "id": 11691094122,
+          "node_id": "LA_kwDOS-0Gi88AAAACuNfwag",
+          "url": "https://api.github.com/repos/lidge-jun/opencodex/labels/account-pool",
+          "name": "account-pool",
+          "color": "FF00B6",
+          "default": false,
+          "description": "OAuth, credentials, Codex pool, quota, failover, plans",
+          "archived_at": null,
+          "archived_by": null
+        }
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 3,
+      "created_at": "2026-12-07T22:21:37Z",
+      "updated_at": "2026-12-09T13:41:47Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "CONTRIBUTOR",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 2,
+        "name": "Backlog",
+        "category": "backlog"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### Area\n\nMultiple areas\n\n### What are you trying to accomplish?\n\nKeep a single JEV Combo that chooses the right model and reasoning effort for each task, uses my subscription first, and uses a paid API target as a backup only when an eligible subscription is confirmed exhausted. Use Fast or Ultrafast when historical subscription consumption suggests the quota will last until reset.\n\n### What prevents this today?\n\nOn v2.100.16, listing a metered target after the subscription targets does not keep that target out of JEV's initial choices when paid inference is allowed. The existing quota-only switch is for ordered failover, not JEV. JEV's optional quota signal is advisory and its target speed settings only allow or disallow speed tiers; they don't forecast exhaustion or pick a speed.\n\n### What should OpenCodex do?\n\nOffer independent, default-off options for JEV. Gate paid inference on confirmed exhaustion and the existing paid permission. Timeouts, transient failures, missing data and a forecast must not unlock paid inference. For supported subscription accounts, choose the fastest permitted speed that is predicted to last through each applicable reset. Stay on the subscription at Standard when evidence is missing or a faster tier is predicted to run out. Keep metered fallback at Standard when automatic speed is on.\n\n### Example usage or interface\n\nA combo has a subscription and API target for the same model. When the subscription still has quota but is trending toward exhausting it before reset, the request stays on the subscription at Standard. Once the subscription is confirmed exhausted, the same request may use the configured API target, provided paid inference is allowed. If the next reset restores enough quota, the routing returns to the subscription.\n\n### Alternatives or workarounds\n\nTarget notes can express a subscription preference but cannot enforce it. Separate single-model quota-only failover combos require picking the model manually. Per-target speed settings can cap Fast and Ultrafast, but require manual adjustment as the reset approaches.\n\n### Additional context\n\nThis builds on per-target speed permissions (#9366, #9367) and is independent of advisory quota signals (#6814). It should work without sending account identifiers, usage history, or quota forecasts to the decision backend.\n\n### Checks\n\n- [x] I searched existing issues and documentation.\n- [x] This request describes a concrete OpenCodex workflow rather than merely naming a desired technology.\n- [x] I removed secrets and personal data.\n",
+      "reactions": {
+        "url": "https://api.github.com/repos/lidge-jun/opencodex/issues/9421/reactions",
+        "total_count": 1,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 1
+      },
+      "timeline_url": "https://api.github.com/repos/lidge-jun/opencodex/issues/9421/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/lidge-jun/opencodex/issues/9422",
+      "repository_url": "https://api.github.com/repos/lidge-jun/opencodex",
+      "labels_url": "https://api.github.com/repos/lidge-jun/opencodex/issues/9422/labels{/name}",
+      "comments_url": "https://api.github.com/repos/lidge-jun/opencodex/issues/9422/comments",
+      "events_url": "https://api.github.com/repos/lidge-jun/opencodex/issues/9422/events",
+      "html_url": "https://github.com/lidge-jun/opencodex/pull/9422",
+      "id": 6857453030,
+      "node_id": "PR_kwDOS-0Gi88AAAABU9FSnQ",
+      "number": 9422,
+      "title": "feat(jev): prefer subscriptions and pace speed to quota resets",
+      "user": {
+        "login": "Sigurd-git",
+        "id": 52092818,
+        "node_id": "MDQ6VXNlcjUyMDkyODE4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/52092818?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Sigurd-git",
+        "html_url": "https://github.com/Sigurd-git",
+        "followers_url": "https://api.github.com/users/Sigurd-git/followers",
+        "following_url": "https://api.github.com/users/Sigurd-git/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Sigurd-git/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Sigurd-git/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Sigurd-git/subscriptions",
+        "organizations_url": "https://api.github.com/users/Sigurd-git/orgs",
+        "repos_url": "https://api.github.com/users/Sigurd-git/repos",
+        "events_url": "https://api.github.com/users/Sigurd-git/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Sigurd-git/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+        {
+          "id": 11275205363,
+          "node_id": "LA_kwDOS-0Gi88AAAACoA368w",
+          "url": "https://api.github.com/repos/lidge-jun/opencodex/labels/enhancement",
+          "name": "enhancement",
+          "color": "0000FF",
+          "default": true,
+          "description": "New feature or request",
+          "archived_at": null,
+          "archived_by": null
+        }
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 3,
+      "created_at": "2026-12-07T22:22:49Z",
+      "updated_at": "2026-12-08T00:07:15Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "CONTRIBUTOR",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "active_lock_reason": null,
+      "draft": true,
+      "pull_request": {
+        "url": "https://api.github.com/repos/lidge-jun/opencodex/pulls/9422",
+        "html_url": "https://github.com/lidge-jun/opencodex/pull/9422",
+        "diff_url": "https://github.com/lidge-jun/opencodex/pull/9422.diff",
+        "patch_url": "https://github.com/lidge-jun/opencodex/pull/9422.patch",
+        "merged_at": null
+      },
+      "body": "## Summary\n\nCloses #9421.\n\nAdd two independent, default-off options to a JEV combo. They leave model and reasoning-effort selection with JEV and apply the billing and speed policies locally:\n\n- **Require subscription exhaustion before paid fallback.** An official metered target can stand in for its own model only once the matching subscription pool is confirmed exhausted. A near-full quota, a timeout, a transient 429, or a forecast is insufficient. Keep the caller's paid consent and the operator's provider policy, and recheck the actual destination before sending.\n- **Adjust speed to subscription quota.** For a supported Codex subscription, consider only the actual account's history and the target's allowed tiers. Try the fastest tier the applicable windows can sustain through reset with 5% headroom. Missing/stale evidence, unsupported routes, and paid APIs use Standard. Existing JEV quota signals remain a separate opt-in.\n- Expose both controls in the dashboard and classic editor, config/management, and CLI. For an existing combo: `ocx combo set jev-auto --jev-subscription-fallback on --jev-quota-pacing on`.\n\nFor the built-in `jev-auto` combo, the Codex speed menu offers Standard, Auto while quota pacing is enabled, and any accelerated tier an eligible subscription target allows. Standard and Auto leave model selection to JEV; Auto uses quota history after the account is selected. Fast and Ultrafast keep that target and fall to its fastest allowed lower tier if needed. Speed does not change model selection or authorize paid inference. The dashboard no longer offers client effort ownership for this combo, and a stale setting cannot override JEV effort. Other combos and direct requests retain their existing behavior.\n\n## Verification\n\n- Native main in Pool mode: a file-backed credential could serve successfully while its response quota missed the pacing snapshot. For built-in JEV Auto, retain the generation-bound writer proved by the materialized dispatch for that same main identity. Report a missing window separately from an unrecognized account; keep restart history unreadable until the first matching main identity is confirmed. A different login cannot inherit it.\n- Pacing follow-up verification: 218 tests passed across the JEV pacing, activation, publication, boundary, Codex reset, Responses wire, main-account observation and main provenance suites (`bun test --isolate`); typecheck, structure, privacy and diff checks passed. The regression failed on the previous code even with a usable authenticated main row and an upstream quota response. A Mac Codex CLI request through the normal linked client completed on the deployed branch, with only subscription targets admitted for the check: Auto → Standard, `insufficient_history`, one native main attempt. The weekly window was present but its measured span was below six hours. Live acceleration was not observed or forced; the recorded-wire fixture covers sustainable Fast/Ultrafast. The earlier full-suite timeout below remains a limitation.\n\n\n- After deploying the follow-up, four requests from Codex CLI through the linked client succeeded. Standard and Auto sent Standard (Auto had no usable quota account evidence); Fast sent Fast, and Ultrafast on the same Fast-only subscription model sent Fast with the downgrade reason. A direct Fast request still sent Fast. Auto acceleration and paid fallback on actual exhaustion are covered by controlled regression tests; neither was forced on the live service.\n\n- Speed picker follow-up: 130 backend regression tests and 10 focused dashboard tests passed, along with both dashboard builds, lint, typecheck, structure and privacy checks. The backend tests cover a Fast-only target, Standard-only targets, quota history, native account changes, unchanged direct model routing, and reasoning effort on failover.\n\n- Follow-up on `01454a1db`: 195 backend tests across ten suites, all 5,034 dashboard tests, typecheck, GUI lint, both production builds, structure and privacy checks passed. Browser-tested independent controls, save and reload in both dashboard designs. The wire regression uses the same physical model directly, through a normal combo and through a paced JEV combo.\n\n- Pinned Bun 1.4.4: 325 tests passed across 12 focused files (JEV routing, recorded wire tiers, native account handling, metered consent, management/CLI round trips, module boundaries and docs). On the final PR head, all 189 tests in the eight routing, wire, credential, consent and boundary suites passed. They include temporary 429 recovery via a different subscription, and a native main-account regression: a real proxy request receives an upstream success with a 100% quota header on the subscription; its next request uses the paired API. A temporary 429, a display-only 100%, missing consent and a mismatched model did not trigger paid inference. Test transports record the actual payload, credentials and destination; no live vendor calls.\n- The pacing wire suite uses the Responses entry point with both options enabled and verifies omitted service tier (Standard), `priority`, and `ultrafast`. It also covers caller-requested speed, explicit target caps, global disable, account rotation, and no permission. Forecast tests cover missing/stale windows, reset boundaries, recent bursts, and a restart or change of account.\n- `bun run typecheck`, `bun run privacy:scan`, `bun run structure:check`, `bun run skill:surface:check`, and `git diff --check` passed. The repository's cycle, core/client boundary and size checks passed without increasing their budgets.\n- Dashboard: `cd gui && bun test --isolate tests` passed **5,034/5,034** tests across 464 files; GUI lint and production builds passed. React Doctor 0.9.11: no findings on the changed GUI source. Exercised both built dashboard editors with an isolated management API fixture.\n- `cd docs-site && bun run build` built 820 pages and checked 126,552 internal links.\n\nThe broader Linux runtime command, `bun run test`, was also run on the integration checkout. Its four-worker main lane hit the repository default 900-second limit (exit 124), after logging 41,578 passing cases and three failures; the remainder and subsequent serial lanes did not complete in that run. All three reproduced independently on unchanged `dev` at `a0a3a59d7` with the same runner: one Codex updater fixture times out observing durable admission (it passes in a checkout with private parent permissions); two WP13 on/off toggle fixtures disagree on Codex home file contents. This is not a green full-suite claim. The eight final-head suites above were rerun after the last routing adjustment. Full runtime and cross-platform CI coverage remain outstanding; the GitHub PR hygiene and target-branch checks passed.\n\n![Dashboard: JEV Auto reasoning, subscription fallback and speed controls](https://raw.githubusercontent.com/Sigurd-git/opencodex/84b837fe445c0e3241bc80d7b45ce3c266f7422f/screenshots/jev-auto-speed-picker.png)\n\n## Checklist\n\n- [x] Scope stays focused and avoids unrelated cleanup.\n- [x] Docs or release notes were updated when needed.\n- [x] Security-sensitive changes were reviewed for secrets, auth, and unsafe defaults.\n\nMaintainer review requested for the native-account quota proof and the final paid-send guard. The forecast is a conservative scheduling estimate; it does not establish subscription entitlement or billing rates.\n\n<!-- pr-quality-readiness-checklist:start -->\n## Review readiness checklist\n\nThis PR stays in draft until every box below is ticked. Tick all four boxes once the requirements are met:\n\n- [ ] Required local validation passed; commands, results, and any full-suite exception are documented.\n- [ ] I pushed my PR to a recent dev commit (at most 10 behind; a maintainer may still ask for the exact tip before merge).\n- [ ] I resolved all correct Codex and CodeRabbit findings.\n\n- [ ] My PR is ready for review.\n<!-- pr-quality-readiness-checklist:end -->\n\n\n\n\n",
+      "reactions": {
+        "url": "https://api.github.com/repos/lidge-jun/opencodex/issues/9422/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/lidge-jun/opencodex/issues/9422/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "score": 1.0
+    }
+  ],
+  "search_type": "lexical"
+}

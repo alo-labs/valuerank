@@ -1,0 +1,1 @@
+The notes are thin (14–19 words each), so step 3 will work from the claims files and the archived sources, not from the note summaries. Before I build the contradiction graph, I'll check the required headings and the GitHub search archive, which holds 42 unexamined Ember/Muse items.

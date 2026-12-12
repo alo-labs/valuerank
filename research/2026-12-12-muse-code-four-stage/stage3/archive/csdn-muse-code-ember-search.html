@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="referrer" content="always"><meta name="report" content='{"spm":"1018.2226","disabled":"true"}'><meta name="csdn-baidu-search" content='{"keyword":""}'><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0;"><link rel="icon" href="https://csdnimg.cn/public/favicon.ico"><title></title><script src="https://g.csdnimg.cn/lib/jquery/3.7.1/jquery.min.js"></script><script src="https://g.csdnimg.cn/common/csdn-report/report.js"></script><script src="https://g.csdnimg.cn/baidu-search/1.0.12/baidu-search.js"></script><script>var CFG = {
+        API_URL: '//so.csdn.net/so/',
+        js_insert_first: true,
+        js_insert_count: 0
+      }</script><style>.hiddenToolbar {
+        display: none !important;
+      }</style><link href="https://csdnimg.cn/release/searchv2-fe/css/chunk-4f179d7f.716766d3.css" rel="prefetch"><link href="https://csdnimg.cn/release/searchv2-fe/css/chunk-84679748.249459ce.css" rel="prefetch"><link href="https://csdnimg.cn/release/searchv2-fe/js/chunk-4f179d7f.1454eca8.js" rel="prefetch"><link href="https://csdnimg.cn/release/searchv2-fe/js/chunk-84679748.ea3ff096.js" rel="prefetch"><link href="https://csdnimg.cn/release/searchv2-fe/css/element-ui.6b92dc4c.css" rel="preload" as="style"><link href="https://csdnimg.cn/release/searchv2-fe/css/highlight.9276efd2.css" rel="preload" as="style"><link href="https://csdnimg.cn/release/searchv2-fe/css/index.d2267fce.css" rel="preload" as="style"><link href="https://csdnimg.cn/release/searchv2-fe/js/element-ui.25bb7d6a.js" rel="preload" as="script"><link href="https://csdnimg.cn/release/searchv2-fe/js/highlight.6f38c3f5.js" rel="preload" as="script"><link href="https://csdnimg.cn/release/searchv2-fe/js/index.021b0aa6.js" rel="preload" as="script"><link href="https://csdnimg.cn/release/searchv2-fe/css/element-ui.6b92dc4c.css" rel="stylesheet"><link href="https://csdnimg.cn/release/searchv2-fe/css/highlight.9276efd2.css" rel="stylesheet"><link href="https://csdnimg.cn/release/searchv2-fe/css/index.d2267fce.css" rel="stylesheet">
+    <script src="/cdn_cgi_bs_captcha/static/js/waf_captcha_embedded_bs_v6.3.0805.js"></script>
+</head><body style="position: relative;"><noscript><strong>We're sorry but search-fe-v2 doesn't work properly without JavaScript enabled. Please enable it to continue.</strong></noscript><div id="app"></div><script src="https://g.csdnimg.cn/common/csdn-login-box/csdn-login-box.js"></script><script src="https://g.csdnimg.cn/user-ordercart/3.0.1/user-ordercart.js"></script><script src="https://g.csdnimg.cn/lib/qrcode/1.0.0/qrcode.min.js"></script><script src="https://g.csdnimg.cn/user-ordertip/5.0.5_so_v2/user-ordertip.js"></script><script src="https://g.csdnimg.cn/order-payment/3.0.0/order-payment.js"></script><script src="https://g.csdnimg.cn/order-payment/3.1.1-download-e-isolated/order-payment.js"></script><script>const header = document.createElement('script')
+      header.type = 'text/javascript'
+      header.prod = 'so'
+      header.skin = 'black'
+      header.domain = '//so.csdn.net/so/'
+      if (
+        location.pathname.includes('/chat') ||
+        location.pathname.includes('/so/ai') ||
+        location.pathname.includes('/so/ask')
+      ) {
+        // PC端显示C知道自己的toolbar
+        if (
+          navigator.userAgent.match(/(iPhone|iPod|Android|ios|iOS|iPad|Backerry|WebOS|Symbian|Windows Phone|Phone)/i)
+        ) {
+          header.src = '//csdnimg.cn/public/common/toolbar/js/m_toolbar-2.1.2.js'
+          const link = document.createElement('link')
+          link.rel = 'stylesheet'
+          link.href = '//csdnimg.cn/public/common/toolbar/content_toolbar_css/m_toolbar-1.1.1.css'
+          document.head.appendChild(link)
+          // 兼容app
+          if (document.cookie.includes('CSDN-APP') || /csdn/i.test(window.navigator.userAgent)) {
+            document.body.className = 'csdn-app'
+          }
+        }
+      } else {
+        header.src = 'https://g.csdnimg.cn/common/csdn-toolbar/csdn-toolbar.js'
+      }
+      document.body.appendChild(header)</script><script>if (!!window.ActiveXObject || 'ActiveXObject' in window) {
+        if (!/msie [6|7|8|9]/i.test(navigator.userAgent)) {
+          if (!window.upgrade) {
+            window.upgrade = true
+            let s = document.createElement('script')
+            s.src = 'https://g.csdnimg.cn/browser_upgrade/1.0.2/browser_upgrade.js'
+            let x = document.getElementsByTagName('script')[0]
+            x.parentNode.insertBefore(s, x)
+          }
+        }
+      }</script><script>window.onload = function() {
+        if (window.csdn && typeof window.csdn.configuration_tool_parameterv === 'function') {
+          window.csdn.configuration_tool_parameterv({
+            need_change_function: function(flag) {
+              var c_toolbar = $('#csdn-toolbar')
+              var s_toolbar = $('.so-toolbar')
+              var advert = $('#csdn-toolbar .toolbar-advert')
+              if (flag === 'fixed') {
+                if (advert.length) advert.hide()
+                s_toolbar.addClass('fixed').css('top', '0px')
+                c_toolbar.addClass('hiddenToolbar')
+              } else if (flag === 'noFixed') {
+                if (advert.length) advert.show()
+                s_toolbar.removeClass('fixed')
+                c_toolbar.removeClass('hiddenToolbar')
+              }
+            }
+          })
+        }
+      }</script><script src="//g.csdnimg.cn/fixed-sidebar/1.1.6/fixed-sidebar.js"></script><script src="//g.csdnimg.cn/user-tooltip/2.4/user-tooltip.js"></script><script src="https://csdnimg.cn/release/searchv2-fe/js/element-ui.25bb7d6a.js"></script><script src="https://csdnimg.cn/release/searchv2-fe/js/highlight.6f38c3f5.js"></script><script src="https://csdnimg.cn/release/searchv2-fe/js/index.021b0aa6.js"></script><script src="https://csdnimg.cn/release/searchv2-fe/js/chunk-vendors.9bca3fbb.js"></script></body></html>

@@ -1,0 +1,52 @@
+{
+  "tensions": [
+    {
+      "name": "Ember 1.1 weekly move: real plan reading or free-week promotion artefact",
+      "side_a": {
+        "position": "The NavHur move (35% to 63%, 44 sessions, $1.79) is a real plan reading.",
+        "evidence": "navhur-slopsubs-pr-172-ember-11-weekly-35-to-63-percent-44-sessions: paired gauge, sessions and list cost; Everyday tier, 2026-12-08.",
+        "proponents": ["navhur-slopsubs-pr-172-ember-11-weekly-35-to-63-percent-44-sessions"]
+      },
+      "side_b": {
+        "position": "Free-week readings may not reflect the metered plan.",
+        "evidence": "meta-blog-ember11-alt: introductory token pricing 2026-12-08 to 12-14; mod-dungeon-clear-issue-191: free route paused in the CLI (availability, not metering).",
+        "proponents": ["meta-blog-ember11-alt", "mod-dungeon-clear-issue-191-opencode-go-ember-free-route"]
+      },
+      "resolution": "The reading stands as a plan reading for one account in one window, flagged free-week. Side B shows a pricing promotion and a route pause, not a separate meter, so it does not overturn the gauge move. Ember 1.1 has one measured weekly reading and no tier-wide allowance.",
+      "origin": "comparisons",
+      "decision_relevance": "high"
+    },
+    {
+      "name": "High tier: absolute weighted units versus 5x multiplier",
+      "side_a": {
+        "position": "High has absolute weighted allowances (100e9 per 5h, 300e9 per week).",
+        "evidence": "gh-devtoday-1301-comments (Stage 3): exporter records window 1023570000/100000000000 and weekly 26484231500/300000000000; no model, no tokens; tier not printed in the archived lines.",
+        "proponents": ["gh-devtoday-1301-comments (Stage 3 archive)", "gh-devtoday-1167-comments (Stage 3 archive)"]
+      },
+      "side_b": {
+        "position": "High is Everyday times 5, and the absolute size is unpublished.",
+        "evidence": "tracker-aiusagelimits-meta-muse (Stage 3): High 5x Everyday; 'Not published: the size of Muse Code's weekly limit'.",
+        "proponents": ["tracker-aiusagelimits-meta-muse (Stage 3 archive)"]
+      },
+      "resolution": "Both hold in their own units. The weighted units are a measured limit for one pooled account, and the multiplier is a published ratio. Neither converts to Ember tokens without a model and cost pairing, so any High, Power or Maximum Ember figure is scaled and labelled as scaled.",
+      "origin": "contradiction-graph",
+      "decision_relevance": "high"
+    },
+    {
+      "name": "Ember 1.0 five-hour move: 3% for about $0.04 versus zero movement for about $0.006",
+      "side_a": {
+        "position": "Ember 1.0 moves the five-hour window about 3% for about $0.04 (about $1.35 per window).",
+        "evidence": "Stage 1 A2 (NavHur PR 84, 2026-11-16, Muse Code 1.4.20): 10 runs, window 3%.",
+        "proponents": ["stage1-A2 (NavHur PR 84)"]
+      },
+      "side_b": {
+        "position": "Ember 1.0 showed no movement for about $0.006.",
+        "evidence": "gh-masc-pr54694-api (Stage 3): muse-ember-1.0, muse 1.4.25, 2026-11-25; window 3% and weekly 1% before and after; about $0.006 list.",
+        "proponents": ["gh-masc-pr54694-api (Stage 3 archive)"]
+      },
+      "resolution": "Scoped differently, both can hold. At A2's rate the masc spend moves the window about 0.2%, below the one-point resolution, so the null is consistent. Neither reading confirms the other. A controlled pair above about $0.04 would settle it.",
+      "origin": "contradiction-graph",
+      "decision_relevance": "medium"
+    }
+  ]
+}

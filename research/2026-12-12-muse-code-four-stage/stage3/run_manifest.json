@@ -1,0 +1,75 @@
+{
+  "version": "3.0.0",
+  "workflow_id": "WF-SILVER-DEEP-RESEARCH",
+  "atomic_flow": "AF-DECIDE",
+  "flow_step": "FS-SILVER_DEEP_RESEARCH",
+  "question": "What measured usage allowance does Ember 1.1 (failing that, Ember 1.0) get on each Muse Code subscription tier (Everyday $5, High $15, Power $50, Maximum $200)? Goal is a SECOND independent observer, anyone other than NavHur/slopsubs and not someone repeating it, who reports a measured Muse Code plan reading for Ember 1.1 or 1.0: a weekly or five-hour gauge percentage moved by a known token count or a known list-price cost, dated 2026-10-02 or later. Absolute allowance numbers in any unit (for example the web portal's weighted units) are also wanted, with the tier and date.",
+  "mode": "deep",
+  "research_type": "default",
+  "started_at": "2026-12-12T17:28:56Z",
+  "report_dir": ".",
+  "artifact_paths": {
+    "sources": "sources.jsonl",
+    "evidence": "evidence.jsonl",
+    "claims": "claims.jsonl",
+    "report": "research_report.md"
+  },
+  "search_cli": {
+    "status": "not_installed",
+    "providers_available": [],
+    "fallback_reason": "search-cli ('search') not installed (command -v search failed at 2026-12-12T17:28Z); fallback to curl against public endpoints and gh CLI, recorded per brief"
+  },
+  "fallback_reason": "search-cli not installed; curl/gh fallback",
+  "provider_config": {
+    "primary": "curl/gh fallback (search-cli unavailable)",
+    "scholarly": null
+  },
+  "assumptions": [
+    {
+      "assumption_id": "asm_00000001",
+      "text": "Qualifying second observer means a dated >=2026-10-02 measured Muse Code plan gauge percentage paired with known tokens or list cost for Ember 1.1 or 1.0, from an observer other than NavHur/slopsubs and not repeating it",
+      "materiality": "high",
+      "status": "user_confirmed"
+    },
+    {
+      "assumption_id": "asm_00000002",
+      "text": "Five-hour readings never convert to weekly or monthly; weekly converts to monthly at x52/12; tier multiples High 5x Power 20x Maximum 80x are scaled labels only",
+      "materiality": "high",
+      "status": "user_confirmed"
+    },
+    {
+      "assumption_id": "asm_00000003",
+      "text": "Readings before 2026-10-12 22:31 UTC are flagged pre-fix; readings 2026-12-08 to 2026-12-15 are flagged free Ember 1.1 API week",
+      "materiality": "high",
+      "status": "user_confirmed"
+    }
+  ],
+  "finished_at": "2026-12-12T17:37:52Z",
+  "repair": {
+    "repair_run": 2,
+    "rung": "higher rung: claude/claude-haiku-5-5, reasoning max (omniroute); run 1 was the Ember 1.1 Max run that failed review",
+    "pi_model": "claude/claude-haiku-5-5",
+    "pi_reasoning_level": "max",
+    "session_started_utc": "2026-12-12T17:40Z",
+    "reason": "Coordinator review of run 1 failed: strict claim gate failing (64 uncited/unsupported), Arctic Shift r/MetaAI and r/singularity not reached, Wren-Assistant comment not followed up.",
+    "steps": {
+      "1_arctic_shift_grid": "PARTIAL. Posts only: r/MetaAI (title 13 OK/28, selftext 1 OK/6) and r/singularity (title 13 OK/27, selftext 16 OK/23). r/MuseAgent, r/LocalLLaMA, r/opencode posts and all comments not reached in repair 2 (grid stopped at 40-min cap; endpoint 422 timeouts). Screen: 0 qualifying readings. Log: repair2/arctic_shift_grid.tsv",
+      "2_wren_followup": "DONE. Parent thread, siblings, author history (windows since 2026-11-01). No numeric reading. Report: repair2/step2_wren_followup.md",
+      "3_validation": "PASSED at Sonnet High rung (attempt 5): verify --strict exit 0 (17 factual supported, 0 unsupported/needs_review/contradicted); validate_report 0; verify_citations --lenient 0; phase_gate 0 (deep, all phases pass). Ledger rebuilt from empty; old ledgers in repair2/pre-repair/. validation/BLOCKER.md marked resolved.",
+      "4_readme": "UPDATED (readings table, reached/not reached, volume, validation, verdict)"
+    },
+    "fallbacks": [
+      "Arctic Shift: 422 'Timeout. Maybe slow down a bit' is a load timeout; retried with 5 s spacing and 20 s / 45 s backoff, max 3 tries per call."
+    ],
+    "credentials": "No cookies, tokens or credentials were used, printed or saved. No logins. No bot-challenge bypass.",
+    "validation_status": "verify_claim_support --strict FAILS (blocker). Do not treat the report as verified.",
+    "escalation": {
+      "rung": "Sonnet High (third attempt overall; escalated after two failed reviews)",
+      "attempt": 5,
+      "grid_pid_file": "repair2/grid.pid",
+      "grid_stopped_with": "kill on PID file; no pkill -f / pgrep -f",
+      "finished_validation_utc": "2026-12-12T20:14Z"
+    }
+  },
+  "repair_status_note": "Repair run 2 (higher rung). Validation passes at the Sonnet High rung; Arctic Shift grid partial (posts for MetaAI and singularity); no qualifying second observer found."
+}

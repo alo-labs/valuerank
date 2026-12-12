@@ -1,0 +1,1 @@
+The grid has run 46 minutes, past the 40-minute cap. I'm stopping it now with kill on the saved PID.

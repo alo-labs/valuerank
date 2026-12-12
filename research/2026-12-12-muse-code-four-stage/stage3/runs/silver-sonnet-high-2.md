@@ -1,0 +1,1 @@
+The grid (PID 6995) is mine from the earlier attempt. Its 40-minute cap ends about 19:19Z. I'll work on validation while it runs.

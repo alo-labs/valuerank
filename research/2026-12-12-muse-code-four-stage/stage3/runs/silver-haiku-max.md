@@ -1,0 +1,1 @@
+I'm rewriting the grid script before running it. The first draft has a mislabeled counter and an unused variable. I'll also run the subreddits one after another, since the brief requires spacing between calls.
