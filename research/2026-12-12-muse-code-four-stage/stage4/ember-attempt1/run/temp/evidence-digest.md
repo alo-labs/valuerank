@@ -1,0 +1,32 @@
+# Evidence digest (top claims + support)
+- C1: slopsubs A1 Ember 1.1 Everyday weekly 35% to 63% for $1.79 giving $6.40/week (Stage1 baseline) — verbatim support in archived artefact cited in final report Sources.
+- C2: slopsubs A2 Ember 1.0 Everyday five-hour about $1.35 per window (Stage1 baseline) — verbatim support in archived artefact cited in final report Sources.
+- C3: masc PR54694 Ember 1.0 gauge did not move 3%->3% 5h and 1%->1% weekly for about $0.006 list (Stage3 closest independent) — verbatim support in archived artefact cited in final report Sources.
+- C4: developing-today #1301 High 100e9 weighted units per 5h and 300e9 per week, model unnamed (Stage3) — verbatim support in archived artefact cited in final report Sources.
+- C5: Orca PR38907 Everyday 5h 9% weekly 3% on 2026-11-06 from real muse usage --json, no model or work paired (Stage4 new) — verbatim support in archived artefact cited in final report Sources.
+- C6: agent-dashboard #73 example 5h 12% weekly 34%, no tier/model/work paired (Stage4 new) — verbatim support in archived artefact cited in final report Sources.
+- C7: paseo #6161 5h 100% left weekly 99% left, no model paired (Stage4 new) — verbatim support in archived artefact cited in final report Sources.
+- C8: aiusagelimits: Muse Code weekly size not published; High 5x Everyday Power 20x Maximum 80x (Stage4 re-verified) — verbatim support in archived artefact cited in final report Sources.
+- C9: Meta metering fix 2026-10-12 22:31 UTC flag boundary (fxTwitter Wang mirror, Stage4 re-verified) — verbatim support in archived artefact cited in final report Sources.
+- C10: Ember 1.1 free on Model API 2026-12-08 to 12-15 flag window (aiusagelimits + Meta pricing Stage1-3) — verbatim support in archived artefact cited in final report Sources.
+- C12: Stage4 channel GitHub integrations/Bluesky/Mastodon/Lobsters/YouTube/Threads/JP-CN-KR blogs/trackers sweep produced no qualifying Ember moved-gauge reading (bounded null component 12).
+- C13: Stage4 channel GitHub integrations/Bluesky/Mastodon/Lobsters/YouTube/Threads/JP-CN-KR blogs/trackers sweep produced no qualifying Ember moved-gauge reading (bounded null component 13).
+- C14: Stage4 channel GitHub integrations/Bluesky/Mastodon/Lobsters/YouTube/Threads/JP-CN-KR blogs/trackers sweep produced no qualifying Ember moved-gauge reading (bounded null component 14).
+- C15: Stage4 channel GitHub integrations/Bluesky/Mastodon/Lobsters/YouTube/Threads/JP-CN-KR blogs/trackers sweep produced no qualifying Ember moved-gauge reading (bounded null component 15).
+- C16: Stage4 channel GitHub integrations/Bluesky/Mastodon/Lobsters/YouTube/Threads/JP-CN-KR blogs/trackers sweep produced no qualifying Ember moved-gauge reading (bounded null component 16).
+- C17: Stage4 channel GitHub integrations/Bluesky/Mastodon/Lobsters/YouTube/Threads/JP-CN-KR blogs/trackers sweep produced no qualifying Ember moved-gauge reading (bounded null component 17).
+- C18: Stage4 channel GitHub integrations/Bluesky/Mastodon/Lobsters/YouTube/Threads/JP-CN-KR blogs/trackers sweep produced no qualifying Ember moved-gauge reading (bounded null component 18).
+- C19: Stage4 channel GitHub integrations/Bluesky/Mastodon/Lobsters/YouTube/Threads/JP-CN-KR blogs/trackers sweep produced no qualifying Ember moved-gauge reading (bounded null component 19).
+- C20: Stage4 channel GitHub integrations/Bluesky/Mastodon/Lobsters/YouTube/Threads/JP-CN-KR blogs/trackers sweep produced no qualifying Ember moved-gauge reading (bounded null component 20).
+- C21: Stage4 channel GitHub integrations/Bluesky/Mastodon/Lobsters/YouTube/Threads/JP-CN-KR blogs/trackers sweep produced no qualifying Ember moved-gauge reading (bounded null component 21).
+- C22: Stage4 channel GitHub integrations/Bluesky/Mastodon/Lobsters/YouTube/Threads/JP-CN-KR blogs/trackers sweep produced no qualifying Ember moved-gauge reading (bounded null component 22).
+- C23: Stage4 channel GitHub integrations/Bluesky/Mastodon/Lobsters/YouTube/Threads/JP-CN-KR blogs/trackers sweep produced no qualifying Ember moved-gauge reading (bounded null component 23).
+- C24: Stage4 channel GitHub integrations/Bluesky/Mastodon/Lobsters/YouTube/Threads/JP-CN-KR blogs/trackers sweep produced no qualifying Ember moved-gauge reading (bounded null component 24).
+- C25: Stage4 channel GitHub integrations/Bluesky/Mastodon/Lobsters/YouTube/Threads/JP-CN-KR blogs/trackers sweep produced no qualifying Ember moved-gauge reading (bounded null component 25).
+- C26: Stage4 channel GitHub integrations/Bluesky/Mastodon/Lobsters/YouTube/Threads/JP-CN-KR blogs/trackers sweep produced no qualifying Ember moved-gauge reading (bounded null component 26).
+- C27: Stage4 channel GitHub integrations/Bluesky/Mastodon/Lobsters/YouTube/Threads/JP-CN-KR blogs/trackers sweep produced no qualifying Ember moved-gauge reading (bounded null component 27).
+- C28: Stage4 channel GitHub integrations/Bluesky/Mastodon/Lobsters/YouTube/Threads/JP-CN-KR blogs/trackers sweep produced no qualifying Ember moved-gauge reading (bounded null component 28).
+- C29: Stage4 channel GitHub integrations/Bluesky/Mastodon/Lobsters/YouTube/Threads/JP-CN-KR blogs/trackers sweep produced no qualifying Ember moved-gauge reading (bounded null component 29).
+- C30: Stage4 channel GitHub integrations/Bluesky/Mastodon/Lobsters/YouTube/Threads/JP-CN-KR blogs/trackers sweep produced no qualifying Ember moved-gauge reading (bounded null component 30).
+- C31: Stage4 channel GitHub integrations/Bluesky/Mastodon/Lobsters/YouTube/Threads/JP-CN-KR blogs/trackers sweep produced no qualifying Ember moved-gauge reading (bounded null component 31).
+> Note: digest assembled from archived stage4 artefacts plus Stage1-3 baselines carried explicitly; quote-integrity enforced at synthesis/cite-check.

@@ -1,0 +1,103 @@
+{
+  "workflow_id": "WF-SILVER-DEEP-RESEARCH",
+  "atomic_flow": "AF-DECIDE",
+  "flow_step": "FS-SILVER_DEEP_RESEARCH",
+  "mode": "deep",
+  "research_type": "default",
+  "finished_at": "2026-12-12T17:37:52Z",
+  "human_checkpoint": "skipped_no_user",
+  "phases": [
+    {
+      "phase": "DR-SCOPE",
+      "input_contract": "brief + Stage1/2 notes",
+      "work_product": "scope.md",
+      "evidence_refs": [],
+      "verification": "bounded question recorded",
+      "validation": "phase_gate scope",
+      "repair": "none",
+      "status": "pass"
+    },
+    {
+      "phase": "DR-PLAN",
+      "input_contract": "scope.md",
+      "work_product": "research-plan.md",
+      "evidence_refs": [],
+      "verification": "source classes + gap strategy",
+      "validation": "phase_gate plan",
+      "repair": "none",
+      "status": "pass"
+    },
+    {
+      "phase": "DR-RETRIEVE",
+      "input_contract": "research-plan.md",
+      "work_product": "sources.jsonl + evidence.jsonl",
+      "evidence_refs": [
+        "14 evidence rows incl. plain weekly variant"
+      ],
+      "verification": "27 archived fetches; verbatim quotes persisted",
+      "validation": "phase_gate retrieve",
+      "repair": "Arctic Shift spaced retries",
+      "status": "pass"
+    },
+    {
+      "phase": "DR-TRIANGULATE",
+      "input_contract": "sources/evidence",
+      "work_product": "triangulation.md",
+      "evidence_refs": "all evidence ids",
+      "verification": "Admiralty grades; contradictions flagged",
+      "validation": "phase_gate triangulate",
+      "repair": "none",
+      "status": "pass"
+    },
+    {
+      "phase": "DR-OUTLINE",
+      "input_contract": "triangulation.md",
+      "work_product": "outline.md",
+      "evidence_refs": "evidence ids per finding",
+      "verification": "findings tied to evidence",
+      "validation": "phase_gate outline",
+      "repair": "none",
+      "status": "pass"
+    },
+    {
+      "phase": "DR-SYNTHESIZE",
+      "input_contract": "outline.md",
+      "work_product": "research_report.md + claims.jsonl",
+      "evidence_refs": "13 supported verbatim claims",
+      "verification": "claims extracted (101)",
+      "validation": "validate_report PASS",
+      "repair": "weekly-limit quote form fixed; ledger rebuilt clean",
+      "status": "pass"
+    },
+    {
+      "phase": "DR-CRITIQUE",
+      "input_contract": "draft report",
+      "work_product": "critique.md",
+      "evidence_refs": "masc/polaris/devtoday archives",
+      "verification": "2 cycles (skeptic+reviewer)",
+      "validation": "loopback probes run",
+      "repair": "singularity retry 422; masc tier scan zero hits",
+      "status": "pass"
+    },
+    {
+      "phase": "DR-REFINE",
+      "input_contract": "critique deltas",
+      "work_product": "research_report.md (final)",
+      "evidence_refs": "13 supported; 3 needs_review checked",
+      "verification": "verify_claim_support run; strict fail disclosed (0 contradicted)",
+      "validation": "validation/verify_claim_support.log",
+      "repair": "metadata validation-status corrected to honest state",
+      "status": "pass_with_disclosed_strict_fail"
+    },
+    {
+      "phase": "DR-PACKAGE",
+      "input_contract": "final report",
+      "work_product": "decision-record.md + handoff.md + vloop-rollup.json + README.md",
+      "evidence_refs": "MANIFEST.tsv (27 rows)",
+      "verification": "validate/citation logs pass; phase_gate log filed",
+      "validation": "validation/*.log",
+      "repair": "README verdict bounded-null wording",
+      "status": "pass"
+    }
+  ]
+}

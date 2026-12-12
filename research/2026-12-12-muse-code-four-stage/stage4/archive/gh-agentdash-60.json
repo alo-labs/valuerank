@@ -1,0 +1,87 @@
+{
+  "url": "https://api.github.com/repos/EliePoltorak/agent-dashboard/issues/60",
+  "repository_url": "https://api.github.com/repos/EliePoltorak/agent-dashboard",
+  "labels_url": "https://api.github.com/repos/EliePoltorak/agent-dashboard/issues/60/labels{/name}",
+  "comments_url": "https://api.github.com/repos/EliePoltorak/agent-dashboard/issues/60/comments",
+  "events_url": "https://api.github.com/repos/EliePoltorak/agent-dashboard/issues/60/events",
+  "html_url": "https://github.com/EliePoltorak/agent-dashboard/issues/60",
+  "id": 6787887969,
+  "node_id": "I_kwDOVe6h9M8AAAABlJbzYQ",
+  "number": 60,
+  "title": "Muse: read `muse usage --json` and version-gate the call (follow-up to #27)",
+  "user": {
+    "login": "Hameishiv",
+    "id": 257403722,
+    "node_id": "U_kgDOD1erSg",
+    "avatar_url": "https://avatars.githubusercontent.com/u/257403722?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/Hameishiv",
+    "html_url": "https://github.com/Hameishiv",
+    "followers_url": "https://api.github.com/users/Hameishiv/followers",
+    "following_url": "https://api.github.com/users/Hameishiv/following{/other_user}",
+    "gists_url": "https://api.github.com/users/Hameishiv/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/Hameishiv/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/Hameishiv/subscriptions",
+    "organizations_url": "https://api.github.com/users/Hameishiv/orgs",
+    "repos_url": "https://api.github.com/users/Hameishiv/repos",
+    "events_url": "https://api.github.com/users/Hameishiv/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/Hameishiv/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-04T08:17:08Z",
+  "updated_at": "2026-12-04T08:17:08Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "COLLABORATOR",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "Follow-up to #27 (Muse provider). Two findings from the 2026-11-30 Grok reviews on #27 were left out of #27's fix pass, which was scoped to \"unknown fields stay unknown\".\n\n**1. A real `muse usage` reading may never become quota bars.**\n- Muse Code 1.4.13+ reports allowance through `muse usage --json`: `allowance.window.usedPercent`, `allowance.weekly.usedPercent`, `resetsAtMs`, `tier`. That is the shape in the sanitized 1.4.14 payload in Orca PR 38907.\n- That JSON has no `%` sign and no \"5-hour\" line.\n- `windows/muse_usage_for_dashboard.py` runs plain `muse usage` only, and `_first_percent` needs a `%`. On that payload both percentages stay null, so `muse_seat` in `windows/usage-history.py` reports \"Muse usage not recognised\".\n- The plain-text output of `muse usage` is not documented, and no real run has been captured yet.\n- Fix: run `muse usage --json` and read those fields, including `resetsAtMs` as `sr`/`wr`. Fall back to the text parser only when the output is not JSON.\n\n**2. No version gate.**\n- `muse usage` arrived in 1.4.13. Orca reports that older builds treat an unknown subcommand as a prompt, which spends the allowance.\n- Orca version-gates the call and sets `MUSE_NO_AUTO_UPDATE=1`, `MUSE_LOGIN=0` and `MUSE_LAUNCHER_INSTALL=0`. This code does none of that.\n- `fetch_muse` runs every 300 s whenever `muse` is on PATH.\n- Fix: check `muse --version` (cached) and skip below 1.4.13, recording \"update Muse to see its usage\". Set the same environment variables.\n\nRelated, minor: `fetch_muse` ignores the script's exit code and always loads `.muse_usage.json`. A run killed before it rewrites that file is stamped as fresh.\n\nAcceptance: a fixture of the 1.4.14 JSON gives 5-hour and weekly bars with resets. A version below 1.4.13 never runs `muse usage`.\n\n---\n_Claude Code · Opus 5.5_\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/EliePoltorak/agent-dashboard/issues/60/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/EliePoltorak/agent-dashboard/issues/60/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

@@ -1,0 +1,21 @@
+{
+  "critic_type": "width",
+  "findings": [
+    {
+      "id": "w-1",
+      "severity": "major",
+      "location": "section 3, Stage 4 Search, channel list",
+      "issue": "The width of the corpus is under-reported. The report omits the Japanese Zenn/Qiita and Bluesky-linked articles beyond the mirevo one, and it does not mention the usage-tracker pages (aiusagelimits, aiplans.dev, limitdigest) beyond a list.",
+      "evidence": "MANIFEST.tsv has rows for aiusagelimits, aiplans, wokey and limitdigest; the report names the trackers but gives no per-tracker finding. (OneHuman was not reached: not-reached.tsv logs FAIL-000 for onehuman.me.)",
+      "recommendation": "Add one sentence per tracker in section 3 or 6 stating what it showed (for example aiusagelimits: weekly size not published; aiplans: no Ember gauge), so the width is shown."
+    },
+    {
+      "id": "w-2",
+      "severity": "major",
+      "location": "section 4 reading table",
+      "issue": "The reading table has four rows but the corpus contains more Ember-model usage mentions (Mortar API run, Tokemon price row, valuerank plan multiples, sub2api PAYG catalog). Those are not gauge readings, but the report should say why they are excluded from the table.",
+      "evidence": "vault notes tolonglabs-mortar-pr-458, tokemon-pr-53, valuerank-pr-38, sub2api-pr-8722 each carry an Ember price or cost row but no plan gauge.",
+      "recommendation": "Add one sentence after the table listing these price-only and API-only sources and stating that they carry no plan gauge, so the table's exclusion is explicit."
+    }
+  ]
+}

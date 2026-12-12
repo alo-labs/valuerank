@@ -1,0 +1,3 @@
+No substantive factual conflicts across drafts A, B and C.
+
+Checked: the NavHur figures (35% to 63%, 44 sessions, $1.79, $6.40 a week) match across all three; the Ember 1.1 and 1.0 list prices match Meta's pricing page; the free-week dates (2026-12-08 to 2026-12-15) match the page and the launch post; the fix time (2026-10-12 22:31 UTC) matches the X post. The only difference is emphasis: draft B argues the NavHur move may be a free-week artefact, and draft C argues it holds inside its window. Both are kept as the contested pair in the synthesis, with the verdict that the reading is real for one account and window and is not yet a plan allowance.

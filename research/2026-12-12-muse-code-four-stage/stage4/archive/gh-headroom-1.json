@@ -1,0 +1,87 @@
+{
+  "url": "https://api.github.com/repos/Plaintext-Lab/headroom/issues/1",
+  "repository_url": "https://api.github.com/repos/Plaintext-Lab/headroom",
+  "labels_url": "https://api.github.com/repos/Plaintext-Lab/headroom/issues/1/labels{/name}",
+  "comments_url": "https://api.github.com/repos/Plaintext-Lab/headroom/issues/1/comments",
+  "events_url": "https://api.github.com/repos/Plaintext-Lab/headroom/issues/1/events",
+  "html_url": "https://github.com/Plaintext-Lab/headroom/issues/1",
+  "id": 6957431711,
+  "node_id": "I_kwDOWQHaH88AAAABnrH7nw",
+  "number": 1,
+  "title": "Add Meta Muse usage from muse usage --json",
+  "user": {
+    "login": "Artic0din",
+    "id": 9603319,
+    "node_id": "MDQ6VXNlcjk2MDMzMTk=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/9603319?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/Artic0din",
+    "html_url": "https://github.com/Artic0din",
+    "followers_url": "https://api.github.com/users/Artic0din/followers",
+    "following_url": "https://api.github.com/users/Artic0din/following{/other_user}",
+    "gists_url": "https://api.github.com/users/Artic0din/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/Artic0din/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/Artic0din/subscriptions",
+    "organizations_url": "https://api.github.com/users/Artic0din/orgs",
+    "repos_url": "https://api.github.com/users/Artic0din/repos",
+    "events_url": "https://api.github.com/users/Artic0din/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/Artic0din/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-12T00:58:38Z",
+  "updated_at": "2026-12-12T01:57:59Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "NONE",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": {
+    "id": 8,
+    "name": "In review",
+    "category": "started"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "## Goal\n\nShow Meta Muse (Muse Code CLI) subscription usage in Headroom alongside the other providers: the 5-hour window and the weekly window, each with its reset time.\n\n## Read path\n\nThe official `muse usage --json` command (\"Show your subscription allowance (no model turn)\"), verified on Muse Code 1.4.28. Headroom never runs `muse exec`, never sends a prompt, never reads Muse credential files and never calls Meta's servers itself. Every read clears `META_API_KEY` and inherited `MUSE_*` variables and sets `MUSE_NO_AUTO_UPDATE=1` and `MUSE_LOGIN=0`.\n\nObserved so far:\n- Signed in, no data: exit 0, `{\"allowance\":null,\"reason\":\"server_sent_no_usage\",\"schemaVersion\":1}`. This also happens while the subscription is exhausted.\n- Signed out (empty config folder, no terminal): exit 1, empty stdout, stderr `muse usage: not logged in: run \\`muse login\\` first`, no browser, no files written.\n- The populated shape comes from the CLI's exported wire schema (`SubscriptionUsage`: `window`, `weekly`, `tier`, `observedAtMs`) and is not yet seen live.\n\n## Phase 1 (this issue): built-in account, every surface, one PR\n\n- Muse as the eighth provider, off by default, single account.\n- An empty reply shows \"No reading yet\", or keeps the last real reading dimmed as \"Last read …\" until its reset. It never shows 0% used.\n- Setup is a Terminal handoff to `muse login`.\n- Every surface: Settings, Standard and Compact popover, menu bar, reminders, Mac widgets, phone sync, iOS widgets, Lock Screen, Siri.\n- Minimum Muse version 1.4.28.\n\nParity exceptions: no API spend row, no default-login identity, no plan label, single account.\n\n## Merge gate\n\nA real populated reading from normal Muse use after the weekly reset (2026-12-14 00:00 UTC), checked against `muse usage`, with a sanitized fixture added.\n\n## Later (separate issue)\n\nExtra Muse accounts, only once per-account config isolation is proven.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/Plaintext-Lab/headroom/issues/1/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/Plaintext-Lab/headroom/issues/1/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

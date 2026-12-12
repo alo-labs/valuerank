@@ -1,0 +1,34 @@
+{
+  "status": "fail",
+  "report": "research_report.md",
+  "verified": 101,
+  "support_status_counts": {
+    "unsupported": 85,
+    "needs_review": 3,
+    "supported": 13
+  },
+  "factual_unsupported": 64,
+  "factual_contradicted": 0,
+  "factual_needs_review": 3,
+  "factual_not_supported": 67,
+  "total_factual": 80,
+  "unsupported_rate": 0.838,
+  "review_required": true,
+  "needs_review": [
+    {
+      "claim_id": "d158b29ff21d844f",
+      "text": "The closest independent Ember observation found in this run is the jeong-sik/masc pull request 54694 session, in which `muse usage --json` read window 3 %, weekly 1 % before and after [1].",
+      "reason": "the claim says more than the source text: the extra words are not in the quote"
+    },
+    {
+      "claim_id": "21454d2d76f27400",
+      "text": "The Polaris pull request 148 verification ran one real Muse Turn (muse-ember-1.1) on Everyday without a before-and-after gauge pair [4].",
+      "reason": "reworded, not a near-quote: 41% of the claim's words are in the source"
+    },
+    {
+      "claim_id": "e3e24dbcd143fd9d",
+      "text": "The tracker aiusagelimits states the weekly limit position as follows [9]:",
+      "reason": "reworded, not a near-quote: 33% of the claim's words are in the source"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "gaps": [
+    {
+      "id": "pp-1",
+      "type": "period-pinned-primary",
+      "target_position": "2026-10-02 or later observer reading for Ember 1.1/1.0 with a measured gauge move and a known token or cost count",
+      "search_queries": [
+        "muse usage --json Ember 1.1 weekly gauge",
+        "Muse Code Ember 1.1 weekly 35% 63% second account"
+      ],
+      "source_type": "observer-artefact",
+      "priority": "critical",
+      "rationale": "Period 2026-10-02 onward has one observer (NavHur/slopsubs). Second independent measured reading is the question."
+    },
+    {
+      "id": "pp-2",
+      "type": "period-pinned-primary",
+      "target_position": "Meta metering fix naming Ember (before 2026-10-12 22:31 UTC)",
+      "search_queries": [
+        "Meta muse wonder quota fix 2026-10-12",
+        "Muse Code reset fix Ember"
+      ],
+      "source_type": "primary-statement",
+      "priority": "critical",
+      "rationale": "Pre-fix flag: confirm the fix's scope from Meta's own statement. Vault has the X post (fxwang-2109774017574113780, 2026-10-12 22:31:38 UTC) naming Wonder and Wonder Full only."
+    },
+    {
+      "id": "pp-3",
+      "type": "period-pinned-primary",
+      "target_position": "Meta free Ember 1.1 API week 2026-12-08 to 2026-12-15",
+      "search_queries": [
+        "muse-ember-1.1 free December 15 Meta model API",
+        "dev.meta.ai pricing rate limits muse-ember-1.1"
+      ],
+      "source_type": "primary-statement",
+      "priority": "critical",
+      "rationale": "Free-week flag. Vault has Meta's own pricing doc (archive/meta-dev-pricing-rate-limits) saying free 2026-12-08 to 2026-12-15 11:59pm PT, 150 RPM; and the launch X post (2026-12-08 16:05:17 UTC)."
+    },
+    {
+      "id": "cc-1",
+      "type": "overturning",
+      "priority": "critical",
+      "target_position": "Ember 1.1 weekly is one account (NavHur 35->63%, $1.79) and cannot be generalised to tiers",
+      "overturning_source": "a second dated Muse Code weekly gauge movement paired with a known Ember 1.1 token count, on a different account, from 2026-10-02 onward",
+      "search_queries": [
+        "muse usage --json weekly Ember 1.1",
+        "Ember 1.1 weekly 2026 gauge percent tokens second account"
+      ],
+      "source_type": "observer-artefact",
+      "rationale": "Would weaken the single-observer position and strengthen the Stage 3 search need. Checked GitHub commits (muse-usage repos are free-week snapshots with no model/tokens), Bluesky, Qiita, YouTube: none qualifies. Still the top gap."
+    },
+    {
+      "id": "cc-2",
+      "type": "overturning",
+      "priority": "critical",
+      "target_position": "Metering fix (2026-10-12 22:31 UTC) is Wonder-scoped, so Ember readings are unconfounded",
+      "overturning_source": "a Meta statement or changelog naming Ember in the fix, or a pre/post Ember reading straddling 10-12",
+      "search_queries": [
+        "Meta muse code reset fix Ember Muse Spark",
+        "dev.meta.ai changelog muse fix"
+      ],
+      "source_type": "primary-statement",
+      "rationale": "Would change the pre-fix flag. dev.meta.ai/docs/changelog is 404; the X statement names Wonder and Wonder Full only. Not overturned."
+    },
+    {
+      "id": "cc-3",
+      "type": "independent-verification",
+      "priority": "high",
+      "target_position": "Ember 1.0 five-hour move (A2, 3%, about 1.35 per window) is a real Muse Code gauge movement",
+      "overturning_source": "a controlled Ember 1.0 five-hour pair from an unrelated account at spend above 0.04 USD",
+      "search_queries": [
+        "muse-ember-1.0 five-hour usage percent",
+        "Muse Code 1.0 Ember five hour window tokens"
+      ],
+      "source_type": "observer-artefact",
+      "rationale": "The masc null (about 0.006) is below resolution; a controlled pair would settle it. Not found in reached channels."
+    },
+    {
+      "id": "cc-4",
+      "type": "strengthening",
+      "priority": "high",
+      "target_position": "High, Power and Maximum Ember allowances are scaled, never measured",
+      "overturning_source": "a weighted-unit reading for a High or Power account paired with a named Ember token count",
+      "search_queries": [
+        "muse usage --json High tier weighted units Ember",
+        "developing-today code 100e9 weighted units Ember"
+      ],
+      "source_type": "observer-artefact",
+      "rationale": "Stage 3 #1167/#1301 have High weighted units but no model. A paired Ember count would turn scaled figures into a measured tier reading."
+    }
+  ]
+}

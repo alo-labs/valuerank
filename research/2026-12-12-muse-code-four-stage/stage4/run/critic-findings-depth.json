@@ -1,0 +1,29 @@
+{
+  "critic_type": "depth",
+  "findings": [
+    {
+      "id": "p-1",
+      "severity": "major",
+      "location": "section 3, Stage 4 Search",
+      "issue": "The search section lists channels but does not report the result counts per channel in a way that shows the search was deep, and omits the Zenn and Lobsters negative results in detail.",
+      "evidence": "queries.md rows 1-33 record the per-channel outcomes (Bluesky 403 then 200, X mirror 15 of 16, YouTube 8 watch pages with empty captions, GitHub commit search 959 results, Zenn 48 articles, Lobsters 0 Muse hits).",
+      "recommendation": "Add the per-channel counts from queries.md to section 3 in one compact sentence each for Zenn, Lobsters and GitHub, so the negative coverage is visible."
+    },
+    {
+      "id": "p-2",
+      "severity": "major",
+      "location": "section 1, arithmetic rules",
+      "issue": "The report states the weekly-to-monthly rule (52/12) but never applies it to any reading, so the rule appears unused. A reader cannot see what a monthly figure for Everyday would be.",
+      "evidence": "Stage 1 README: $6.40 a week converts at x52/12 to about $27.74 a month (6.40 x 52 / 12 = 27.73 at the rounded rate). The final report contains no monthly figure.",
+      "recommendation": "Apply the rule once in section 4 or 7: the Everyday weekly reading ($6.40 a week, Stage 1) converts to about $27.73 a month at 52/12 (Stage 1 gives $27.74, a rounding difference), labelled as a single-observer conversion."
+    },
+    {
+      "id": "p-3",
+      "severity": "minor",
+      "location": "section 6, What Did Not Qualify",
+      "issue": "The Hacker News Wonder thread is dismissed as 'pre-fix and reports Muse Wonder', but the depth view should state the one Wonder figure that the thread gives (4% weekly from two prompts) because it shows the fix's scale.",
+      "evidence": "vault note hn-50059115-muse-wonder-thread-2026-10-12-pre-fix: 'two small Muse Wonder Max-contributor prompts moved the weekly quota by 4%'.",
+      "recommendation": "Add the 4%-from-two-prompts figure to section 6 as context for the size of the pre-fix Wonder effect, flagged pre-fix and not Ember."
+    }
+  ]
+}
