@@ -3235,3 +3235,8 @@ Asked on I64 Q1 whether future O71 admissions should be executed by the build fr
 - Meta's published ratios (Everyday 1x, High 5x, Power 20x, Maximum 80x) may carry a measured reading on one Muse Code tier to the model's other tiers, labelled as scaled. They are not a numerator without a measured base for that model, and do not move a reading across models.
 - Effect: none on any route or ranking. The only base is Huryn's Muse Spark 1.3 reading on High (not a cohort model), so the scaled Spark figures are evidence only (`research/2026-12-12-muse-code-plan-multiples/`, addendum). Muse Ember has no base of its own. The owner decided the same day that it borrows Spark's figures as a labelled assumption (O233, recorded with its implementation).
 
+## O233: Muse Ember borrows Spark 1.3's Muse Code multiples, on hold (2026-12-12; no version)
+- Owner, 2026-12-12 (thread card): "Yes, as a labelled assumption" to "Should Muse Ember borrow Spark 1.3's High reading to get Muse Code multiples?"
+- Later the same day, told that Ember is ranked in no ranking (no Bug Hunt, no VulcanBench v4) and that the route would expire on 2026-12-31 (evidence of 2026-10-01): "Hold until Ember is rankable".
+- Not wired in. Wire it in when Ember becomes rankable or a fresh Muse Code reading exists. Advisor notes for that work: eight user_assumption records with no donorRouteId (donor() raises on a non-route id), scored at the lower bound (Power 10.60x and Maximum 10.60x, tie to Power), a typed availability record for Ember 1.1 (Meta, 2026-12-07), Contributor mode disclosed, and an O120 re-freeze check once Ember is ranked.
+
