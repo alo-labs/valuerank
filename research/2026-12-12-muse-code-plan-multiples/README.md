@@ -291,3 +291,20 @@ Per-call counts are in Section 1. Targets and outcomes:
 | raw.githubusercontent.com, phuryn/experiments (six files) | curl | HTTP 200 | archived |
 | arctic-shift.photon-reddit.com | curl | HTTP 403 (proxy) | none |
 | X, YouTube, GitHub issues | search results only | no page opened | none |
+
+## Addendum: Meta's tier ratios as an owner exception (O232, 2026-12-12)
+
+The owner decided on 2026-12-12 that Meta's published Muse Code usage ratios count as an exception: "Those usage multiples by nets will count as an exception". "nets" is read as "Meta". The ratios are Everyday 1x, High 5x, Power 20x and Maximum 80x ("5x / 20x / 80x more usage than the Everyday Usage plan", dev.meta.ai/docs/muse-code/subscriptions, archived above). They may scale a measured reading on one tier to the other tiers of the same model. They are never a numerator on their own: a tier still needs a measured base reading for that model.
+
+Base: Huryn's Muse Spark 1.3 run on High, weekly meter, tick bracket (Section 6). Weekly $ on a tier = High weekly $ x (tier ratio / 5); monthly = weekly x 52/12; VM = monthly / fee.
+
+| Tier | Fee | Ratio | Spark 1.3 standard VM (mid) | Spark 1.3 Contributor VM (mid) |
+|---|---|---|---|---|
+| Everyday | $5 | 1x | 5.30-5.76x (5.53x) | 3.13-3.85x (3.49x) |
+| High | $15 | 5x | 8.83-9.60x (9.22x), measured | 5.22-6.41x (5.82x), measured |
+| Power | $50 | 20x | 10.60-11.51x (11.06x) | 6.27-7.69x (6.98x) |
+| Maximum | $200 | 80x | 10.60-11.51x (11.06x) | 6.27-7.69x (6.98x) |
+
+Labels: High is measured by one observer (Huryn, 2026-10-01). The other three tiers are scaled from it at Meta's published ratios (O232). This assumes each ratio applies to the weekly allowance as well as the five-hour one, which the docs do not say separately. All figures are Muse Spark 1.3, which is not a cohort model. They are evidence only (O85), with no Plan row and no route.
+
+Muse Ember: still no base reading on any tier, so O232 alone gives it no multiple. On 2026-12-12 the owner decided that Ember borrows Spark 1.3's scaled multiples as a labelled assumption (O233, card answer "Yes, as a labelled assumption"). The risk was put to the owner before the choice: Ember's API price is about 12x below Spark's, so a borrowed multiple could be badly wrong if Meta meters prompts or compute rather than API value. The route is wired in separately, under O233.
