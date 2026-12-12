@@ -52,13 +52,13 @@
 
 ## Subagents
 
-- Owner rule (2026-12-12, replacing every earlier subagent-model rule, including the GPT-6.1 Sol Medium rule with its assessment-based effort policy, "Codex only" and "Ember 1.1 Max only"): launch subagents with Claude models only, run through Pi on the owner's Mac (github.com/seandavi/pi-freehand; `--freehand` above Sonnet, plain Pi at or below Sonnet). The claude/* models must route through OmniRoute on the Mac; if they don't, stop and tell the owner. Never substitute another model family, and never launch from the cloud in place of the Mac.
+- Owner rule (2026-12-12, replacing every earlier subagent-model rule, including the GPT-6.1 Sol Medium rule with its assessment-based effort policy and "Codex only"): launch subagents by the owner's Claude ladders, run through Pi on the owner's Mac (github.com/seandavi/pi-freehand; `--freehand` above Sonnet, plain Pi at or below Sonnet). Since 17:07Z the same day, Muse Ember 1.1 at Max, run through Pi in `--freehand` mode on the OmniRoute combo `free-first`, is the first rung and floor of the Low, Medium and High ladders. Ember 1.1 is a fixed version. The claude/* models must route through OmniRoute to Claude itself; if one doesn't, stop and tell the owner. Never substitute another model family, and never launch from the cloud in place of the Mac. The Mac is always online: on any latency or disconnect, retry every minute, never mark it unavailable and never switch plans.
 - Pick the model by the owner's Claude ladders. Each tier starts at its first rung, which is also its floor:
-  - low: Haiku High > Haiku XHigh > Haiku Max > Sonnet High > Opus Medium > Opus High > Fable Medium > Opus XHigh > Fable High
-  - medium (default if unsure): Haiku Max > Sonnet High > Opus Medium > Opus High > Fable Medium > Opus XHigh > Fable High
-  - high: Sonnet High > Opus Medium > Opus High > Fable Medium > Opus XHigh > Fable High
+  - low: Ember 1.1 Max > Haiku High > Haiku XHigh > Haiku Max > Sonnet High > Opus Medium > Opus High > Fable Medium > Opus XHigh > Fable High
+  - medium (default if unsure): Ember 1.1 Max > Haiku Max > Sonnet High > Opus Medium > Opus High > Fable Medium > Opus XHigh > Fable High
+  - high: Ember 1.1 Max > Sonnet High > Opus Medium > Opus High > Fable Medium > Opus XHigh > Fable High
   - design (visuals and final PDF, Word, PPT, Google Docs or Slides files only): Opus High > Fable Medium > Opus XHigh > Fable High
-  - "Opus", "Sonnet", "Haiku" and "Fable" mean the latest available version. Name the model and the pinned effort in every brief.
+  - The Design and Advisor ladders have no Ember rung. "Opus", "Sonnet", "Haiku" and "Fable" mean the latest available version; Ember 1.1 is fixed. Name the model and the pinned effort in every brief.
 - Ladder reviews (owner rule, 2026-12-12). A review runs the whole ladder for its tier, from the lowest rung to the highest, with no fix work between rungs. Each rung gets the accumulated findings of every rung before it and confirms, refines, dismisses or adds to them. Only after the top rung finishes are the combined, de-duplicated findings fixed, in one fix round. Then the whole ladder runs again the same way. Repeat until a full ladder run finds no Critical, High or Medium issue; Low issues alone do not block. This applies to O209-style methodology reviews and to every other review a subagent does.
 - Give each subagent an explicit bounded scope, required inputs, deliverable, and file ownership where edits are involved. Tell agents to preserve changes made by others.
 - Independently inspect and validate every completed subagent result against its sources, files, or execution evidence. Fix material deficits through the ladder rules above.
