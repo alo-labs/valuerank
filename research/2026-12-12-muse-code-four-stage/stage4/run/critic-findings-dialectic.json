@@ -1,0 +1,29 @@
+{
+  "critic_type": "dialectic",
+  "findings": [
+    {
+      "id": "d-1",
+      "severity": "major",
+      "location": "section 7 Opinionated Synthesis, first paragraph",
+      "issue": "The report calls the NavHur Ember 1.1 weekly move 'real for one account' but gives no basis for treating the single account as a valid reading of a plan allowance beyond the free week. It asserts the reading is 'not yet a plan allowance' without saying what evidence would make it one.",
+      "evidence": "archive/gh-pr-slopsubs-172.json: the PR states 'Ember 1.1's cap comes from the weekly gauge rather than the 5-hour window: 44 review sessions on Everyday moved the weekly gauge from 35% to 63%' and the code test expects '179/28 ~ $6.39 a week'. The counter-view that the reading is a valid plan measurement is never engaged.",
+      "recommendation": "Add one sentence in section 7 engaging the counter-view directly: the PR's own gauge code treats the 35->63% move as the plan cap, so the author reads it as a plan measurement; the report's objection is only that the free-week meter is not shown to match the paid meter."
+    },
+    {
+      "id": "d-2",
+      "severity": "major",
+      "location": "section 4, after the table, 'Only the first row is a measured plan movement'",
+      "issue": "The report treats the 'weekly gauge 35% to 63%' as the only measured Ember movement but does not reconcile the PR's second rendering ('28% of the week') as the same reading. A reader could count two observations.",
+      "evidence": "archive/gh-pr-slopsubs-172.json: the EVERYDAY_READINGS row reads 'muse-ember-1-1: 44 runs, 28% of the week, $1.79 total at list price', which is the same 28-point move restated, not a second observation.",
+      "recommendation": "Add one clause in section 4 stating that the '28% of the week' row in the same PR is a restatement of the same 35->63% move and does not count as a second reading."
+    },
+    {
+      "id": "d-3",
+      "severity": "minor",
+      "location": "section 5, Power and Maximum paragraph",
+      "issue": "The report says Power and Maximum figures are 'scaled from Everyday by the published multiples', but the NavHur PR also gives a derived value-per-dollar ratio (5.5x on Everyday, 9.2x on High, 11x on Power and Maximum) that is not stated in the report. The ratio is an estimate, not a reading, and should be named as one.",
+      "evidence": "archive/gh-pr-slopsubs-172.json: 'Ember 1.1 comes out at 5.5x API value per dollar on Everyday, 9.2x on High, and 11x on Power and on Maximum.'",
+      "recommendation": "Name the PR's value-per-dollar ratios in section 5 and label them as derived estimates from one observer, not measured allowances."
+    }
+  ]
+}

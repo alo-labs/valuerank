@@ -1,0 +1,48 @@
+{
+  "version": "3.0.0",
+  "workflow_id": "WF-SILVER-DEEP-RESEARCH",
+  "atomic_flow": "AF-DECIDE",
+  "flow_step": "FS-SILVER_DEEP_RESEARCH",
+  "question": "What measured usage allowance does Ember 1.1 (failing that, Ember 1.0) get on each Muse Code subscription tier (Everyday $5, High $15, Power $50, Maximum $200)? Goal is a SECOND independent observer, anyone other than NavHur/slopsubs and not someone repeating it, who reports a measured Muse Code plan reading for Ember 1.1 or 1.0: a weekly or five-hour gauge percentage moved by a known token count or a known list-price cost, dated 2026-10-02 or later. Absolute allowance numbers in any unit (for example the web portal's weighted units) are also wanted, with the tier and date.",
+  "mode": "deep",
+  "research_type": "default",
+  "started_at": "2026-12-12T17:28:56Z",
+  "report_dir": ".",
+  "artifact_paths": {
+    "sources": "sources.jsonl",
+    "evidence": "evidence.jsonl",
+    "claims": "claims.jsonl",
+    "report": "research_report.md"
+  },
+  "search_cli": {
+    "status": "not_installed",
+    "providers_available": [],
+    "fallback_reason": "search-cli ('search') not installed (command -v search failed at 2026-12-12T17:28Z); fallback to curl against public endpoints and gh CLI, recorded per brief"
+  },
+  "fallback_reason": "search-cli not installed; curl/gh fallback",
+  "provider_config": {
+    "primary": "curl/gh fallback (search-cli unavailable)",
+    "scholarly": null
+  },
+  "assumptions": [
+    {
+      "assumption_id": "asm_00000001",
+      "text": "Qualifying second observer means a dated >=2026-10-02 measured Muse Code plan gauge percentage paired with known tokens or list cost for Ember 1.1 or 1.0, from an observer other than NavHur/slopsubs and not repeating it",
+      "materiality": "high",
+      "status": "user_confirmed"
+    },
+    {
+      "assumption_id": "asm_00000002",
+      "text": "Five-hour readings never convert to weekly or monthly; weekly converts to monthly at x52/12; tier multiples High 5x Power 20x Maximum 80x are scaled labels only",
+      "materiality": "high",
+      "status": "user_confirmed"
+    },
+    {
+      "assumption_id": "asm_00000003",
+      "text": "Readings before 2026-10-12 22:31 UTC are flagged pre-fix; readings 2026-12-08 to 2026-12-15 are flagged free Ember 1.1 API week",
+      "materiality": "high",
+      "status": "user_confirmed"
+    }
+  ],
+  "finished_at": "2026-12-12T17:37:52Z"
+}

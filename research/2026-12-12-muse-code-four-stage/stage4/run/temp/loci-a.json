@@ -1,0 +1,96 @@
+{
+  "analyst_id": "a",
+  "loci": [
+    {
+      "name": "ember11-weekly-second-observer",
+      "flavor": "convergent",
+      "one_line": "Is there any second account that measured an Ember 1.1 weekly-gauge move against a known token count or list cost, on any tier, dated 2026-10-02 or later?",
+      "rationale": "The only Ember 1.1 weekly reading is NavHur/slopsubs (35% to 63%, 44 sessions, $1.79, 2026-12-08). It is one account, one tier. Tracker and client pages say the weekly size is unpublished, so a second measured reading is the only route to a per-tier allowance. Corpus evidence: navhur-slopsubs-pr-172-ember-11-weekly-35-to-63-percent-44-sessions; tracker-aiusagelimits-meta-muse; gh-search-ember-weekly (Stage 4 screen: 181 Ember-mentioning items, 3 with Ember plus percentage plus gauge words).",
+      "corpus_evidence": [
+        "navhur-slopsubs-pr-172-ember-11-weekly-35-to-63-percent-44-sessions",
+        "youtube-5ioick1awag-unity-cli-muse-code-demo",
+        "tokemon-pr-53-muse-ember-price-row-and-plan-windows",
+        "valuerank-pr-38-muse-code-plan-multiples-ember-none"
+      ],
+      "suggested_starting_urls": [
+        "https://github.com/search?q=%22muse+usage+--json%22+ember&type=issues",
+        "https://api.fxtwitter.com/status/2130332900449001661"
+      ],
+      "suggested_searches": [
+        "muse-ember-1.1 weekly usedPercent",
+        "Muse Ember 1.1 five-hour window tokens",
+        "Ember 1.1 subscription gauge after 2026-12-15"
+      ]
+    },
+    {
+      "name": "ember10-zero-movement-vs-small-spend",
+      "flavor": "dialectical",
+      "one_line": "Does the five-hour gauge move for a known small Ember 1.0 spend, or does the masc zero-movement reading contradict the 3%-per-window Stage 1 figure?",
+      "rationale": "Stage 1 A2 says 3% of a five-hour window for about $0.04 (NavHur PR 84). masc #54694 (muse-ember-1.0, 2026-11-25) shows no movement for about $0.006. Both can hold if the resolution bound is 1%, but the fight needs a second observer with a controlled before-and-after pair. Corpus evidence: contradiction-graph ember10-window-movement-vs-zero-bound; gh-masc-pr54694-api; navhur-slopsubs-pr-172-ember-11-weekly-35-to-63-percent-44-sessions.",
+      "corpus_evidence": [
+        "navhur-slopsubs-pr-172-ember-11-weekly-35-to-63-percent-44-sessions",
+        "orca-pr-38907-muse-usage-json-payload-everyday-5h-9-weekly-3"
+      ],
+      "opposing_positions": [
+        {
+          "position": "Ember 1.0 moves the five-hour gauge about 3% per $0.04 (about $1.35 per window).",
+          "sources": [
+            "stage1-A2 (NavHur PR 84)"
+          ]
+        },
+        {
+          "position": "Ember 1.0 showed zero movement for about $0.006 (masc #54694), so the gauge is too coarse or the window too large to read small spends.",
+          "sources": [
+            "gh-masc-pr54694-api (Stage 3)"
+          ]
+        }
+      ],
+      "suggested_starting_urls": [
+        "https://github.com/jeong-sik/masc/pull/54694"
+      ],
+      "suggested_searches": [
+        "muse usage --json before after ember 1.0",
+        "five-hour window 1% resolution muse"
+      ]
+    },
+    {
+      "name": "high-tier-absolute-units-vs-multiplier",
+      "flavor": "dialectical",
+      "one_line": "Is the High allowance an absolute weighted-unit figure (100e9 per five hours, 300e9 per week) or Everyday scaled by Meta's 5x, and can either be converted to Ember tokens?",
+      "rationale": "developing-today #1167 and #1301 give absolute weighted units with no model; aiusagelimits says High is 5x Everyday and the weekly size is unpublished. The fight decides whether any Ember allowance can be stated in tokens or dollars for High, Power or Maximum. Corpus evidence: contradiction-graph weighted-units-vs-scaled-multiples; tracker-aiusagelimits-meta-muse; gh-devtoday-1301-comments; gh-devtoday-1167-comments.",
+      "corpus_evidence": [
+        "tracker-aiusagelimits-meta-muse",
+        "gh-devtoday-1301-comments",
+        "gh-devtoday-1167-comments",
+        "valuerank-pr-38-muse-code-plan-multiples-ember-none"
+      ],
+      "opposing_positions": [
+        {
+          "position": "High has absolute weighted units (100e9 per 5h, 300e9 per week), measured by a pooled-fleet account.",
+          "sources": [
+            "gh-devtoday-1301-comments (Stage 3)"
+          ]
+        },
+        {
+          "position": "High is Everyday times 5; the multiplier is published and the absolute size is unpublished, so the weighted units are not an Ember allowance.",
+          "sources": [
+            "tracker-aiusagelimits-meta-muse"
+          ]
+        }
+      ],
+      "suggested_starting_urls": [
+        "https://github.com/developing-today/code/issues/1301"
+      ],
+      "suggested_searches": [
+        "weighted units per token muse",
+        "meta muse tier multiplier 5x 20x 80x"
+      ]
+    }
+  ],
+  "skip_loci": [
+    {
+      "name": "wonder-spark-pre-fix-gauge",
+      "reason": "Muse Wonder and Spark readings before the 2026-10-12 fix are flagged and are not Ember evidence (hn-50059115-muse-wonder-thread-2026-10-12-pre-fix, wang-fix-post). Not an Ember locus."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "claim": "Meta fixed a metering bug that made Muse Wonder and Muse Spark quotas drain too fast; the fix was announced 2026-10-12 22:31 UTC.",
+    "independent_sources": ["wang-fix-post-2109774017574113780-metering-fix-2026-10-12-2231-utc", "hn-50059115-muse-wonder-thread-2026-10-12-pre-fix (reports Wang's fix)"],
+    "independence_note": "The HN thread repeats the Wang post; it is not an independent observation. Counted as one primary source plus one relay, so it does not reach 3.",
+    "status": "single-primary (not consensus)",
+    "bounds": "Applies to Muse Wonder and Muse Spark; Ember is not named in the fix."
+  },
+  {
+    "claim": "Muse Code has a five-hour window and a weekly allowance, shown as percentages on a gauge.",
+    "independent_sources": ["aiusagelimits-meta", "orca-pr-38907-muse-usage-json-payload-everyday-5h-9-weekly-3", "gh-agentdash-60 (muse usage --json fields)"],
+    "independence_note": "Three separate sources, but the fact is structural (the field names), so this is a format claim and not a gauge reading.",
+    "status": "consensus (format only)",
+    "bounds": "Says nothing about Ember's size or rate."
+  },
+  {
+    "claim": "The weekly size of Muse Code plans is not published by Meta.",
+    "independent_sources": ["aiusagelimits-meta", "tracker-aiusagelimits-meta-muse (Stage 3)"],
+    "independence_note": "Same tracker page archived twice; counted once.",
+    "status": "single-source (not consensus)",
+    "bounds": "Holds for the weekly size; High 5x Everyday is a published multiple, not a measurement."
+  },
+  {
+    "claim": "No qualifying second observer exists for Ember 1.1 or 1.0 measured gauge readings (after exclusion of NavHur/slopsubs and repeats).",
+    "independent_sources": ["stage3 bounded null", "stage4 widened channels null"],
+    "independence_note": "Two null-search results from the same two-stage effort; a negative search, not a source of readings, so it is recorded as the open question and not as a consensus fact.",
+    "status": "open question (search outcome, not evidence)",
+    "bounds": "Evidence is limited to channels archived to date."
+  }
+]

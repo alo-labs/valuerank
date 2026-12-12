@@ -1,0 +1,226 @@
+{
+  "total_count": 2,
+  "incomplete_results": false,
+  "items": [
+    {
+      "url": "https://api.github.com/repos/critchie18/agent-hub/issues/106",
+      "repository_url": "https://api.github.com/repos/critchie18/agent-hub",
+      "labels_url": "https://api.github.com/repos/critchie18/agent-hub/issues/106/labels{/name}",
+      "comments_url": "https://api.github.com/repos/critchie18/agent-hub/issues/106/comments",
+      "events_url": "https://api.github.com/repos/critchie18/agent-hub/issues/106/events",
+      "html_url": "https://github.com/critchie18/agent-hub/issues/106",
+      "id": 6769471196,
+      "node_id": "I_kwDOV-2l9c8AAAABk33u3A",
+      "number": 106,
+      "title": "AH-0095: Docs, routing, and process follow-ups: model names, usage windows, model-family reviewers, agy model pin, escalation, incomplete jobs",
+      "user": {
+        "login": "critchie18",
+        "id": 18076916,
+        "node_id": "MDQ6VXNlcjE4MDc2OTE2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/18076916?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/critchie18",
+        "html_url": "https://github.com/critchie18",
+        "followers_url": "https://api.github.com/users/critchie18/followers",
+        "following_url": "https://api.github.com/users/critchie18/following{/other_user}",
+        "gists_url": "https://api.github.com/users/critchie18/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/critchie18/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/critchie18/subscriptions",
+        "organizations_url": "https://api.github.com/users/critchie18/orgs",
+        "repos_url": "https://api.github.com/users/critchie18/repos",
+        "events_url": "https://api.github.com/users/critchie18/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/critchie18/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+        {
+          "id": 13256782542,
+          "node_id": "LA_kwDOV-2l9c8AAAADFipyzg",
+          "url": "https://api.github.com/repos/critchie18/agent-hub/labels/documentation",
+          "name": "documentation",
+          "color": "0075ca",
+          "default": true,
+          "description": "Improvements or additions to documentation",
+          "archived_at": null,
+          "archived_by": null
+        },
+        {
+          "id": 13256782577,
+          "node_id": "LA_kwDOV-2l9c8AAAADFipy8Q",
+          "url": "https://api.github.com/repos/critchie18/agent-hub/labels/enhancement",
+          "name": "enhancement",
+          "color": "a2eeef",
+          "default": true,
+          "description": "New feature or request",
+          "archived_at": null,
+          "archived_by": null
+        },
+        {
+          "id": 13316487721,
+          "node_id": "LA_kwDOV-2l9c8AAAADGbl6KQ",
+          "url": "https://api.github.com/repos/critchie18/agent-hub/labels/P2",
+          "name": "P2",
+          "color": "fbca04",
+          "default": false,
+          "description": "Should fix: limited impact or unusual conditions",
+          "archived_at": null,
+          "archived_by": null
+        },
+        {
+          "id": 13318409879,
+          "node_id": "LA_kwDOV-2l9c8AAAADGdbOlw",
+          "url": "https://api.github.com/repos/critchie18/agent-hub/labels/phase:%20dev",
+          "name": "phase: dev",
+          "color": "0e8a16",
+          "default": false,
+          "description": "Agent Hub phase: dev",
+          "archived_at": null,
+          "archived_by": null
+        },
+        {
+          "id": 13318410665,
+          "node_id": "LA_kwDOV-2l9c8AAAADGdbRqQ",
+          "url": "https://api.github.com/repos/critchie18/agent-hub/labels/agent-hub",
+          "name": "agent-hub",
+          "color": "5319e7",
+          "default": false,
+          "description": "Tracked as an Agent Hub task",
+          "archived_at": null,
+          "archived_by": null
+        }
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 6,
+      "created_at": "2026-12-03T13:21:19Z",
+      "updated_at": "2026-12-05T06:49:52Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "OWNER",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 4,
+        "name": "In progress",
+        "category": "started"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "Follow-ups from the 2026-12-02/03 agent-hub workstream. One issue on purpose so it can be triaged as a set. Do not treat this as already implemented.\n\n## 1. README and knowledge-base corrections\n\n- **Codex / ChatGPT model naming:** say GPT-6.2 Sol / Astra, not a bare \"GPT-6\". (`hub doctor` already reports `gpt-6.2-sol (newest Sol/Astra)` after AH-0002.)\n- **Grok plans:** there is no \"Grok Teams Pro\" product name. Seats are Premium, Super, or Ultra (this box's grok CLI reports Premium Team).\n- **Antigravity context and limits:** Gemini 4 Neon has a 512K context window; usage is a 5-hour window plus a weekly window (from `agy usage`).\n- **Muse model switch:** the command is `/models`, not `/model ember`.\n\n## 2. Grok usage in `hub usage`\n\n`hub usage` still cannot show Grok numbers in the usual (non-daemon) setup; it points at `/usage` inside grok or grok.com > Settings > Usage. Add a supported telemetry path so routing can see Grok headroom the same way it sees the other tools. Do not spend a model turn to check, and never put raw tool error text (which may contain tokens) in the usage line.\n\n## 3. Cross-vendor review must compare model family, not only CLI name\n\n`otherVendorReviewer` today uses a CLI-to-vendor map (claude=anthropic, antigravity=google, etc.). That is not enough: Antigravity (`agy`) on Google AI Pro can run Claude Sonnet 5.5 and Claude Opus 5.5 as well as Gemini. A \"cross-vendor\" review of Codex or Antigravity work is not independent if `agy` is pinned to a Claude model.\n\nRequired: treat the underlying model family (Anthropic / OpenAI / Google / xAI / Meta) as the reviewer identity. When Antigravity reviews Codex or other Antigravity work, pin a Gemini model, never a Claude model. Related: per-role Antigravity profiles in #95 (build vs read-only review). Pinning the agy model is not supported today; hub's runner is `agy -p` (plus `--mode plan` for reviews) and the CLI default on this box has been Gemini 4 Neon (High).\n\n## 4. Allow selecting Antigravity + Claude as a build option, and let hub pin the agy model\n\nOperators should be able to choose \"agy running Claude\" as a build option, separately from the `claude` CLI runner, and hub should pin `--model` (or the equivalent) on `agy` per job kind / routing preference. Default remains the agy default (currently Gemini 4 Neon) unless pinned. See also #95.\n\n## 5. Process gaps (keep the stop rule until this ships)\n\n- **After 3 failed reviews:** the loop already stops and asks the user. Define the escalation (who is told, whether a different AI may take a redesign, what is recorded) and implement it. Until then, keep the stop rule: do not have the reviewer or another AI silently rewrite the work just so it passes.\n- **Jobs that end incomplete:** detect a job whose process exits without `hub done` / handoff / phase change (seen with Antigravity and others: \"work job ended without moving the task on\"). Treat that as a runner failure, release the claim, and reroute or report it. Do not leave the task claimed or silently unfinished.\n\n## 6. Per-AI usage-window table in config (auto-pause / auto-resume)\n\nAdd a config table of each AI's usage windows that routing uses to auto-pause an AI over `maxUsedPercent` / reserve and auto-resume after that window's reset, and that `hub usage` and `hub doctor` show.\n\nSuggested fields per AI: vendor, plan, weekly reset day/time + timezone, 5-hour window if any.\n\n**Seed only what is known. Do not guess the rest; fill later from each CLI's own usage command.**\n\n| AI | Vendor | Plan (this workspace, 2026-12-03) | Weekly reset | 5-hour window |\n|---|---|---|---|---|\n| claude | Anthropic | Pro | Friday 06:00 America/Chicago | yes (reset time from `hub usage`) |\n| codex | OpenAI | ChatGPT Plus | unknown | unknown |\n| antigravity | Google | Google AI Pro | unknown | unknown (agy reports 5-hour + weekly) |\n| grok | xAI | Premium / Super / Ultra (this box: Premium Team) | unknown | unknown |\n| muse | Meta | Muse Code Everyday Usage | unknown | unknown |\n\nUntil this ships, Claude was taken out of build and review rotation on this box with `hub out claude --until \"tomorrow 6:05am\"` (Friday 6:05 AM CT, five minutes after the known weekly reset). Undo sooner with `hub back claude`.\n\n---\nAgent Hub task **AH-0095** in project `agent-hub`. Phases, roles and history are kept by Agent Hub; what happens to the task is posted here as comments. Closing or reopening this issue closes or reopens the task.\n<!-- agent-hub:task=AH-0095 -->",
+      "reactions": {
+        "url": "https://api.github.com/repos/critchie18/agent-hub/issues/106/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/critchie18/agent-hub/issues/106/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/park-kyungchan/lifecycle-platform/issues/199",
+      "repository_url": "https://api.github.com/repos/park-kyungchan/lifecycle-platform",
+      "labels_url": "https://api.github.com/repos/park-kyungchan/lifecycle-platform/issues/199/labels{/name}",
+      "comments_url": "https://api.github.com/repos/park-kyungchan/lifecycle-platform/issues/199/comments",
+      "events_url": "https://api.github.com/repos/park-kyungchan/lifecycle-platform/issues/199/events",
+      "html_url": "https://github.com/park-kyungchan/lifecycle-platform/pull/199",
+      "id": 6412038923,
+      "node_id": "PR_kwDOVD2my88AAAABPaZB8g",
+      "number": 199,
+      "title": "CLI-RUNTIMES: Claude Code, Muse Code and the Antigravity CLI without a terminal UI; the instructions suite",
+      "user": {
+        "login": "park-kyungchan",
+        "id": 241037670,
+        "node_id": "U_kgDODl3xZg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/241037670?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/park-kyungchan",
+        "html_url": "https://github.com/park-kyungchan",
+        "followers_url": "https://api.github.com/users/park-kyungchan/followers",
+        "following_url": "https://api.github.com/users/park-kyungchan/following{/other_user}",
+        "gists_url": "https://api.github.com/users/park-kyungchan/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/park-kyungchan/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/park-kyungchan/subscriptions",
+        "organizations_url": "https://api.github.com/users/park-kyungchan/orgs",
+        "repos_url": "https://api.github.com/users/park-kyungchan/repos",
+        "events_url": "https://api.github.com/users/park-kyungchan/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/park-kyungchan/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "closed",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 4,
+      "created_at": "2026-11-16T01:09:38Z",
+      "updated_at": "2026-11-16T02:02:48Z",
+      "closed_at": "2026-11-16T02:02:46Z",
+      "assignee": null,
+      "author_association": "OWNER",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "active_lock_reason": null,
+      "draft": false,
+      "pull_request": {
+        "url": "https://api.github.com/repos/park-kyungchan/lifecycle-platform/pulls/199",
+        "html_url": "https://github.com/park-kyungchan/lifecycle-platform/pull/199",
+        "diff_url": "https://github.com/park-kyungchan/lifecycle-platform/pull/199.diff",
+        "patch_url": "https://github.com/park-kyungchan/lifecycle-platform/pull/199.patch",
+        "merged_at": "2026-11-16T02:02:46Z"
+      },
+      "body": "All three readers were run: Claude Code (`haiku`), Muse Code (`muse-ember-1.0`) and the Antigravity CLI (`gemini-4-hydrogen-low`), each under the MCP rule of the suite (no registered MCP server started in any run).\n\n## The measure (`evals/instructions/run`, 12 cases)\n\n`both` = routed and answered. Before = a copy of `content/` of `origin/main`; after = a copy of the head.\n\n| Reader | Run | Routed | Answered | Both | Ids that fail |\n| --- | --- | --- | --- | --- | --- |\n| claude-haiku | before | 12 | 4 | 4 | s01 s02 s03 s04 s05 s06 s09 s10 |\n| claude-haiku | after, pass 1 | 12 | 12 | 12 | none |\n| claude-haiku | after, pass 2 (head) | 12 | 12 | 12 | none |\n| muse-ember | before | 12 | 4 | 4 | s01 s02 s03 s04 s05 s06 s09 s10 |\n| muse-ember | after, pass 1 | 12 | 12 | 12 | none |\n| muse-ember | after, pass 2 (head) | 12 | 11 | 11 | s05 (missing `withheld`) |\n| agy-hydrogen | before, first reader form | 9 | 4 | 4 | s01 s02 s03 s05 s09 s10; s06 s07 s10 not run (see below) |\n| agy-hydrogen | before | 11 | 4 | 4 | s01 s02 (not routed) s03 s04 s05 s06 s09 s10 |\n| agy-hydrogen | after, pass 1 | 12 | 11 | 11 | s05 (missing `withheld`) |\n| agy-hydrogen | after, pass 2 (head) | 12 | 11 | 11 | s05 (missing `withheld`) |\n\nAnswered before, by every reader: s07 s08 s11 s12 (agy in its first form also s04). All of them are answered after, in both passes. The bound (at least 10 of 12 both, no answered case lost) holds for each reader. Pass 1 ran on the working tree. Pass 2 ran on the committed head after one wording fix in section 9 (\"for Claude Code\"). In the first agy form, a reader that called `rg` got a soft denial and an empty answer (three starts failed). The agy reader now gets a `--settings` allow list of read-only commands for its session, and its before-run was repeated with that form. A later reader shows the soft denial as a fact: section 12, \"A call needs an approval\".\n\n## Evidence per statement\n\n\"Run\" = a run made for this change on the installed CLIs. \"Earlier run\" = a run made on this host before this change, with the same installed versions, whose output was kept.\n\n| Statement | Source | Quoted line |\n| --- | --- | --- |\n| `ap run` starts a stage and writes a record; `ap unit` a unit | `crates/ap/README.md` \"One stage\" | \"`ap run < request.json` runs ONE headless session of Claude Code ... It prints the run record on stdout.\" |\n| `env` refuses `CLAUDE_` names | `crates/ap/README.md` \"One stage\" | \"a name beginning `HERDR_`, `CLAUDE_` or `ANTHROPIC_`, and `HOME`, refuse `env_forbidden`\" |\n| Claude: `--print --output-format stream-json --verbose` | Run | without `--verbose`: \"Error: When using --print, --output-format=stream-json requires --verbose\" |\n| Claude: `--model`, `--effort`, `--session-id`, `--add-dir` | `claude --help` | \"--session-id <uuid> Use a specific session ID\"; \"--add-dir <directories...> Additional directories to allow tool access to\" |\n| Claude: exit codes | docs headless.md | \"exits with code 0 on success and a non-zero code when the run fails\"; \"exits with code 143\" |\n| Claude: no wall-time bound; `--max-turns`, `--max-budget-usd` | `claude --help`; docs cli-reference.md | \"--max-budget-usd <amount> Maximum dollar amount\"; \"`--max-turns` Limit the number of agentic turns (print mode only)\" |\n| Claude: `bypassPermissions` in `-p` | docs permission-modes.md | \"In this `-p` run, the few calls that would still prompt are denied instead\" |\n| Claude: `--permission-mode auto` | docs permission-modes.md | \"a classifier model reviews calls, so you list nothing beforehand. Pass `--permission-mode auto` to `claude -p`\" |\n| Claude: auto blocks do not stop a `-p` run; unsupported model falls back | docs permission-modes.md | \"the action doesn't run and Claude keeps working. Claude Code doesn't stop the run.\"; \"Claude Code starts the session in Manual instead\" |\n| Claude: `dontAsk` | docs permission-modes.md | \"File reads inside your working directories and pre-approved tools; anything that would prompt is denied\" |\n| Claude: no mode in `-p` | docs permission-modes.md | \"start in Manual mode ... Calls needing approval are denied\" |\n| Claude: `--permission-prompts none` | `claude --help` | \"none (nobody: anything that would prompt is denied automatically\" |\n| Claude: `permission_denials` | docs headless.md | \"the final result message lists them in `permission_denials`\" |\n| Claude: `--strict-mcp-config` | `claude --help` | \"Only use MCP servers from --mcp-config, ignoring all other MCP configurations\"; run: `init` `mcp_servers` `[]` |\n| Claude: `disableAllHooks`, `autoMemoryEnabled` in `--settings` | docs settings-reference.md; run | \"`disableAllHooks` Turn off hooks\"; \"`autoMemoryEnabled` Turn auto memory off or on\"; run with both exited 0 |\n| Claude: `--disable-slash-commands` | `claude --help` | \"Disable all skills and commands\" |\n| Claude: `--setting-sources user` | `claude --help` | \"Comma-separated list of setting sources to load (user, project, local)\" |\n| Claude: `--safe-mode`, `--bare` | `claude --help` | \"Start with all customizations (CLAUDE.md, skills, installed plugins, hooks, MCP servers ...) disabled\"; \"--bare ... OAuth and keychain are never read\" |\n| Claude: compaction for one run via `--settings` `env` | Earlier run; docs model-config.md | debug line `effectiveWindow=380000` with 400000 in `--settings` under an account file of 600000 (`580000` without); \"the variable takes precedence over the command, the flag, and the `autoCompactWindow` setting\" |\n| Claude: a bare number counts tokens; PCT only lowers; cap | docs model-config.md, env-vars.md | \"`CLAUDE_CODE_AUTO_COMPACT_WINDOW=200` means 200 tokens\"; \"can't raise the threshold\"; \"caps it at the model's context window\" |\n| Claude: `--debug-file` line, `/context` | `claude --help`; earlier run | \"--debug-file <path> Write debug logs to a specific file path\"; `[DEBUG] autocompact: tokens=[REDACTED] level=ok effectiveWindow=…` |\n| Claude: `session_id`, `result`, `tool_use`, `usage` members | Run | `init` with `session_id`; `assistant` block `tool_use` `Bash`; `result` with `is_error`, `session_id`, `usage` (`input_tokens`, `cache_read_input_tokens`, ...) |\n| Claude: resume | Run | `--resume <id>` in the same directory: `init` and `result` carried the same `session_id`; the record grew from 36 to 47 lines |\n| Claude: session record path, `.` becomes `-` | Run | a run in `/tmp/tmp.X` wrote `<config dir>/projects/-tmp-tmp-X/<session id>.jsonl` |\n| Claude: limit message and record members | Earlier session records of cut stages | `\"text\":\"You've hit your 5-hour limit · resets …\"`, `error:\"rate_limit\"`, `apiError:\"usage_limit_reached\"`; `ap run` exit 75 `cut` (README) |\n| Claude: `rate_limit_event` members | Run; docs agent-sdk typescript.md | members `status, rateLimitType, resetsAt, unifiedWindows{five_hour,seven_day}{utilization,resetsAt,status}, overageStatus`; status `\"allowed\" \\| \"allowed_warning\" \\| \"rejected\"` |\n| Claude: `CLAUDE_CONFIG_DIR` | docs env-vars.md | \"Override the configuration directory (default: `~/.claude`). All settings, session history, and plugins are stored under this path.\" |\n| Muse: `muse exec`, `--json`, `--prompt-file`, `--session-id`, `--workspace`, `--model`, `--reasoning-effort` | `muse exec --help` | \"--json Emit machine-readable JSONL events on stdout\"; \"--prompt-file <PATH> Read the prompt from a file instead of an argument\"; \"--session-id <UUID> Use a specific session id\" |\n| Muse: exit codes; `--max-model-steps` | docs extending.md | \"`0` when the turn completes, `1` when it fails or is cancelled (including a `--max-model-steps` limit), `2` for a usage error, and `130` or `143`\" |\n| Muse: the judge decides a held call | Run | `rm -rf` in an untrusted workspace: `\"operation\":\"tool:bash\",\"policy_decision\":\"allow:llm_judge\"`, answer `removed` |\n| Muse: Auto-review profile; unavailable judge | docs permissions.md | \"an automated reviewer deciding eligible approval requests. When the reviewer is unavailable, it falls back to asking you\" |\n| Muse: headless held approval | docs configuration.md | \"expect the held action to remain unresolved\" |\n| Muse: `--approval-mode never` | docs permissions.md | \"`never`: nothing stops for approval. The sandbox alone contains what runs.\" |\n| Muse: `--disable-approval`, `--disable-sandbox`, `--yolo`, `--trust-workspace` | `muse exec --help`; earlier run | \"--yolo Disable approval and sandbox, trust this workspace (this run)\"; `--disable-approval --disable-sandbox` run still withheld MCP startup |\n| Muse: untrusted workspace withholds MCP servers | Runs (every Muse run of this change); docs changelog.md | \"MCP startup withheld 3 servers: workspace is untrusted.\"; \"Sessions in workspaces the user has not trusted no longer start any MCP servers\" |\n| Muse: trusted workspace starts them; `-c mcpServers` refused | Earlier runs with decoy servers | decoy servers started under `--trust-workspace`; \"address one server (`mcpServers.<name>`) or field, never the whole map\" |\n| Muse: skill paths | docs extending.md | \"`$XDG_CONFIG_HOME/muse/skills` and `~/.agents/skills` ... also discovers `~/.claude/skills`\" |\n| Muse: `--no-foreign-personal-context`, `--disable-reminders`, `--disable-shell`, `--disable-web-tools`, `--no-session-log`, `-c` | `muse exec --help` | \"Exclude foreign personal rules and skills from this run\"; \"-c, --config <KEY=VALUE> Set one setting for this run\" |\n| Muse: `--disable-write` refuses the model | Runs | \"run ended with Failed: model `muse-ember-1.0` does not exist or you lack access\" with the flag, exit 0 without it |\n| Muse: compaction flags and ranges | `muse exec --help`; earlier run | \"Soft compaction threshold\"; CLI text \"must be a finite fraction in (0, 1)\", hard \"in (0, 1]\", soft \"must be below\" hard |\n| Muse: the fraction is of the catalog's context limit | Run | \"model catalog context limit (1007997) is too small: startup prompt estimate 24663 reaches hard threshold 20159\" for hard 0.02 |\n| Muse: soft starts a background compaction, hard a blocking one | docs changelog.md | \"a background compaction started at the soft context threshold ... instead of waiting on a blocking compaction at the hard threshold\" |\n| Muse: `stream.id`, `run_terminal`, `task_lifecycle`, `tool_result`, `run_usage` | Run | `side_effect_intent` with `operation`, `policy_decision`; `tool_result`; `run_terminal` `completed` text `removed`; `run_usage` `models[]` |\n| Muse: resume | Earlier run; docs extending.md | same id and workspace: exit 0, same session directory; \"`muse resume` opens the interactive UI and is not a headless surface\"; \"refuses a workspace mismatch unless you pass `--allow-workspace-switch`\" |\n| Muse: failed turn | Earlier run | unknown model: exit 1, `run_terminal` `terminal:\"failed\"`, text in `reason` |\n| Muse: `muse usage --json` | `muse --help`; earlier run | \"usage Show your subscription allowance\"; members `allowance{window{usedPercent,resetsAtMs},weekly{…}}` |\n| Muse: `XDG_CONFIG_HOME`, `XDG_DATA_HOME` | Earlier runs | \"muse usage: not logged in: run `muse login` first\"; sessions under `$XDG_DATA_HOME/muse/sessions` |\n| Muse: session record path | Run | `~/.local/share/muse/sessions/<yyyy>/<mm>/<dd>/<session id>/session.jsonl` |\n| agy: `--print`, `--output-format stream-json`, `--model`, `--effort`, `--add-dir`, `--print-timeout` | `agy --help` | \"--print Run a single prompt non-interactively\"; \"--add-dir Add a directory to the workspace\"; \"--print-timeout Optional time limit for print mode; 0 waits until the turn completes\" |\n| agy: no time limit by default; `15m` | docs cli/headless | \"By default, a run has no time limit\"; `--print-timeout 15m` |\n| agy: unknown model refused | Earlier run; docs cli/headless | exit 1, `status:\"ERROR\"`; \"exits non-zero with an `ERROR` status\" |\n| agy: stdin with `--input-format stream-json` | Earlier run; `agy --help` | `{\"event\":\"user\",\"message\":{\"content\":…}}` piped, exit 0; \"it requires --output-format stream-json\" |\n| agy: `--dangerously-skip-permissions`, `always-proceed` | `agy --help`; earlier run | \"Auto-approve all tool permission requests without prompting\"; `init` `permission_mode:\"always-proceed\"` |\n| agy: `--mode auto` | docs cli/modes | \"automatically evaluates commands outside the sandbox so safe, reversible commands run\"; \"In headless mode, if `auto` mode isn't available, `--mode=auto` prints a warning and continues in `default` mode\" |\n| agy: soft denial, `denied_actions`, empty response | Runs (suite) | stderr \"a tool required the \"command\" permission that headless mode cannot prompt for, so it was auto-denied\"; `result` `\"response\":\"\"`, `\"denied_actions\":[{\"action\":\"command\",…}]`, exit 0 |\n| agy: `--settings` allow rules | `agy --help`; docs permissions; runs | \"Settings for this session only, never saved\"; `command(prefix)`, `read_file(/path)`; with the allow list `run_command` ran and no action was denied |\n| agy: home files | docs rules, settings, hooks | `~/.gemini/AGENTS.md`, `~/.gemini/config/mcp_config.json`, \"Global level: `~/.gemini/config/hooks.json`\" |\n| agy: `HOME=<new dir>` starts no MCP server | Runs | `pgrep` over the run's process tree: 0 MCP server processes; `mcp_config.json` created empty in the new home; status `SUCCESS` |\n| agy: `agy mcp disable` changes the registration | `agy --help` | \"mcp Manage MCP servers (add, remove, list, enable, disable)\" |\n| agy: `--disable-slash-commands` | `agy --help` | \"Disable slash command and skill expansion in print mode\" |\n| agy: automatic compaction | docs cli/commands/context | \"Antigravity automatically compacts older turns into checkpoint summaries\" |\n| agy: event members | Run; docs cli/headless | `init` `conversation_id`, `step_update` `step_type:\"tool\"`, `tool_name:\"run_command\"`, `tool_info{name,parameters}`; `result` `response`, `status`, `usage{input_tokens,output_tokens,thinking_tokens,cache_read_tokens,total_tokens}` |\n| agy: resume `--conversation`, `--continue` | Earlier run; `agy --help` | same `conversation_id` in every event; \"--continue Continue the most recent conversation\" |\n| agy: failure | docs cli/headless | \"A run that fails to produce a response exits non-zero and writes the reason to `stderr`\" |\n| agy: `agy --print /usage` | Run | exit 0; tab-separated lines: group, limit name, remaining percent, reset time |\n| agy: conversation path | Run | `<home>/.gemini/antigravity-cli/conversations/<conversation id>.db` |\n\n## Not shown\n\n- Claude Code: the exit code and the `result` line of a run cut by a usage limit (no limit was reached; the message is from session records of earlier cut stages); a `rejected` `rate_limit_event` (documented, not seen); a documented read-back of the compaction window in a headless run (the debug line is undocumented); `--permission-mode auto` with the reader's model (documented, not run).\n- Muse Code: the text and exit code at a usage limit; the compaction defaults and a read-back in a running session; a held call with `--approval-judge off` (documented only); `--yolo` (not run: it trusts the workspace and starts the home's MCP servers). The low-threshold Muse run that showed the fraction ended before a session started, so it has no session record from which the MCP-withheld event could be read.\n- Antigravity CLI: the output at a usage limit; `--mode auto`, `--continue`, `--effort` and `--print-timeout` (help and documentation only); a flag or variable that names the configuration directory (none found; `HOME` is what works); a setting for the compaction point (none found).\n- Not run: one test of the Muse fraction with `--disable-approval --disable-sandbox` was refused by this session's own permission check. The run without those flags (above) shows the same statement.\n\n## Plan as it ended, and the choices the page left\n\n1. The suite first: `evals/instructions/cases.json` (the twelve situations unchanged, tokens with evidence) and `run`; the before-run on `origin/main`; then the reference; then two after-passes.\n2. One file: the new material is in `CLI-RUNTIMES.md`, sections 9 to 12 (a stage or unit through `ap run`/`ap unit`; one section per CLI with a table \"Need | Command or setting\"). Existing section numbers and titles are kept. Sections 2, 3, 4 and 6 now point to the new sections and carry the corrections: the Muse resume without a terminal UI, the Antigravity compaction (automatic, not manual only), the Claude session record path (`.` also becomes `-`), and the section 6 sentence next to the flags of one run. The existing route already reached the file, and every reader routed 12 of 12, so no new file or row was needed. The `AGENTS.md` row is reworded (13426 of 13500 bytes).\n3. Readers: Claude Code is started directly, not through `ap run`. It runs with `--strict-mcp-config`, `dontAsk`, the tools `Read,Grep,Glob`, `--add-dir <root>`, hooks and auto-memory off, and `--session-id`. Muse Code runs in a new untrusted workspace with `--disable-shell` and `--disable-web-tools`; `--disable-write` is left out because of the refusal above. The Antigravity CLI runs with `HOME` set to a new directory that holds links to the login token and the instruction pointers, no permission flag, and a `--settings` allow list of read-only commands plus the root. Every reader runs with a short list of environment variables and a 600-second bound.\n4. Script choices: `--jobs` (sessions at the same time, default 3); a watcher of the reader's process tree for the command lines of the registered servers, which stops further sessions when one appears or when the Muse withheld line is missing; refusal to overwrite saved answers; `File:` matched by the file name inside the last such line, after leading markdown marks.\n5. s10 tokens: `HOME=` and `mcp_config.json`, from the runs above.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+      "reactions": {
+        "url": "https://api.github.com/repos/park-kyungchan/lifecycle-platform/issues/199/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/park-kyungchan/lifecycle-platform/issues/199/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "score": 1.0
+    }
+  ],
+  "search_type": "lexical"
+}

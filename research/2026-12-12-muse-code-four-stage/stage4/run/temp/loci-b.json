@@ -1,0 +1,60 @@
+{
+  "analyst_id": "b",
+  "loci": [
+    {
+      "name": "free-week-gauge-flag",
+      "flavor": "dialectical",
+      "one_line": "Do readings taken inside Meta's free Ember 1.1 API week (2026-12-08 to 12-15) reflect the plan gauge, or a free-route meter that should be flagged and excluded?",
+      "rationale": "NavHur's 35% to 63% move falls in the free week. The quadseven issue 191 log says opencode muse-ember-1.1-free is 'paused: the CLI no longer offers it', which is a route-availability message, not a gauge reading. The fight decides whether the only Ember 1.1 reading is usable at all, and whether any second observer must also be inside the free week. Corpus evidence: mod-dungeon-clear-issue-191-opencode-go-ember-free-route; navhur-slopsubs-pr-172-ember-11-weekly-35-to-63-percent-44-sessions; meta-aiatmeta-muse-ember-11-launch-post-2130332900449001661.",
+      "corpus_evidence": [
+        "mod-dungeon-clear-issue-191-opencode-go-ember-free-route",
+        "navhur-slopsubs-pr-172-ember-11-weekly-35-to-63-percent-44-sessions",
+        "meta-aiatmeta-muse-ember-11-launch-post-2130332900449001661"
+      ],
+      "opposing_positions": [
+        {
+          "position": "The free-week gauge moved for real (NavHur, 44 sessions, $1.79 at list); it is a plan reading, flagged for the free window only.",
+          "sources": [
+            "navhur-slopsubs-pr-172"
+          ]
+        },
+        {
+          "position": "The free route is paused in the CLI, so route status says nothing about plan-gauge movement; a free-week gauge reading is a plan reading only if its tokens and gauge are paired.",
+          "sources": [
+            "mod-dungeon-clear-issue-191-opencode-go-ember-free-route"
+          ]
+        }
+      ],
+      "suggested_starting_urls": [
+        "https://github.com/quadseven/mod-dungeon-clear/issues/191"
+      ],
+      "suggested_searches": [
+        "muse-ember-1.1 free route gauge",
+        "free week muse ember 2026-12-15"
+      ]
+    },
+    {
+      "name": "metering-fix-before-after-ember",
+      "flavor": "convergent",
+      "one_line": "Did Meta's 2026-10-12 22:31 UTC metering fix change Ember readings, or only the Muse Wonder meter (the post names Wonder and Wonder Full, not Ember)?",
+      "rationale": "Wang's post says the fix addressed unusually fast quota use for muse wonder and muse wonder full (archived text). It does not name Ember or Spark. A pre-fix or post-fix Ember pair would show whether the fix touched the Ember meter. Corpus evidence: wang-fix-post-2109774017574113780-metering-fix-2026-10-12-2231-utc; hn-50059115-muse-wonder-thread-2026-10-12-pre-fix; fx-x-2109774017574113780.",
+      "corpus_evidence": [
+        "wang-fix-post-2109774017574113780-metering-fix-2026-10-12-2231-utc",
+        "hn-50059115-muse-wonder-thread-2026-10-12-pre-fix"
+      ],
+      "suggested_starting_urls": [
+        "https://api.fxtwitter.com/status/2109774017574113780"
+      ],
+      "suggested_searches": [
+        "muse ember metering fix 2026-10-12",
+        "muse quota reset after fix ember"
+      ]
+    }
+  ],
+  "skip_loci": [
+    {
+      "name": "x-mirror-coverage",
+      "reason": "Stage 4 fetched 15 of 16 X ids through fxtwitter; the remaining one 404s. No further X ids name Ember gauge numbers, so an X locus would repeat the archive."
+    }
+  ]
+}
