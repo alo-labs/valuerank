@@ -109,3 +109,39 @@ for label, t in tracks.items():
                 print(f"\nValue Multiple's reach ({src} {approach} {rate or ''}): largest rank move if plan money is dropped "
                       f"{max(abs(a - b) for a, b in zip(with_vm, no_vm))}")
         print("\nLargest rank move against now: " + ", ".join(f"{c} {max(abs(a - b) for a, b in zip(v, cols[0][1]))}" for c, v in cols[1:]))
+
+
+# Exchange rates: value points lost per doubling of each cost part, on each part's padded range (anchors.exchange_rate),
+# and the Value Multiple's reach (largest Plan rank move when plan money is dropped from the cost score).
+print("\n### Value points per doubling (blended time) and the Value Multiple's reach\n")
+print("| Ranking | Basis | Today: money (25) | Split 15/10: money | 15/10: time | Split 20/5: money | 20/5: time | VM reach today | VM reach 15/10 | VM reach 20/5 |")
+print("|---|---|---|---|---|---|---|---|---|---|")
+
+
+def per_doubling(values, weight):
+    return 100 * weight * math.log(2) / math.log(max(values) * 2 / (min(values) / 2))
+
+
+def split_ranks(rows, basis, wm, wt, drop_money=False):
+    sm = logscore([money(r, basis) for r in rows])
+    st = logscore([TIME["blend"][r["aaSlug"]] * eff_tasks(r) / 3600 for r in rows])
+    if drop_money:
+        sm = [50.0] * len(rows)
+    s = [(wm * a + wt * b) / (wm + wt) if wt else a for a, b in zip(sm, st)]
+    return ranks([0.25 * a + 0.75 * r["quality"]["displayed"] for a, r in zip(s, rows)])
+
+
+for label, t in tracks.items():
+    for basis in ("api", "plan"):
+        key = "api" if basis == "api" else "planScore"
+        rows = [r for r in t["rows"] if (r.get(key) or {}).get("costUsd")]
+        mv = [money(r, basis) for r in rows]
+        hv = [TIME["blend"][r["aaSlug"]] * eff_tasks(r) / 3600 for r in rows]
+        reach = lambda wm, wt: max(abs(a - b) for a, b in zip(split_ranks(rows, basis, wm, wt), split_ranks(rows, basis, wm, wt, True)))
+        vm = [reach(25, 0), reach(15, 10), reach(20, 5)] if basis == "plan" else ["-"] * 3
+        print(f"| {label} | {basis.upper()} | {per_doubling(mv, .25):.2f} | {per_doubling(mv, .15):.2f} | {per_doubling(hv, .10):.2f} | "
+              f"{per_doubling(mv, .20):.2f} | {per_doubling(hv, .05):.2f} | {vm[0]} | {vm[1]} | {vm[2]} |")
+        if basis == "api":
+            m20 = max(abs(a - b) for a, b in zip(split_ranks(rows, basis, 20, 5), split_ranks(rows, basis, 25, 0)))
+            m15 = max(abs(a - b) for a, b in zip(split_ranks(rows, basis, 15, 10), split_ranks(rows, basis, 25, 0)))
+            print(f"|  | largest API rank move vs today: 15/10 {m15}, 20/5 {m20} | | | | | | | | |")

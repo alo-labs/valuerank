@@ -157,3 +157,17 @@ Value Multiple's reach (aa additive 25): largest rank move if plan money is drop
 Value Multiple's reach (aa split ): largest rank move if plan money is dropped 2
 
 Largest rank move against now: aa +$2/h 3, aa +$5/h 3, aa +$25/h 4, aa split 15/10 2, blend +$2/h 3, blend +$5/h 4, blend +$25/h 4, blend split 15/10 3
+
+### Value points per doubling (blended time) and the Value Multiple's reach
+
+| Ranking | Basis | Today: money (25) | Split 15/10: money | 15/10: time | Split 20/5: money | 20/5: time | VM reach today | VM reach 15/10 | VM reach 20/5 |
+|---|---|---|---|---|---|---|---|---|---|
+| ValueRank | API | 1.88 | 1.13 | 1.83 | 1.51 | 0.91 | - | - | - |
+|  | largest API rank move vs today: 15/10 4, 20/5 3 | | | | | | | | |
+| ValueRank | PLAN | 2.25 | 1.35 | 1.83 | 1.80 | 0.91 | 9 | 6 | 7 |
+| Frontier Leaders | API | 3.65 | 2.19 | 2.53 | 2.92 | 1.26 | - | - | - |
+|  | largest API rank move vs today: 15/10 2, 20/5 0 | | | | | | | | |
+| Frontier Leaders | PLAN | 5.49 | 3.30 | 2.53 | 4.39 | 1.26 | 5 | 3 | 4 |
+| AI Coding Daily | API | 3.04 | 1.82 | 2.34 | 2.43 | 1.17 | - | - | - |
+|  | largest API rank move vs today: 15/10 3, 20/5 2 | | | | | | | | |
+| AI Coding Daily | PLAN | 2.72 | 1.63 | 2.34 | 2.18 | 1.17 | 3 | 2 | 2 |
