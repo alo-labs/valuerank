@@ -2,9 +2,9 @@
   "schemaVersion": "valuerank-bug-hunt-board/v1",
   "benchmark": "Bug Hunt Bench",
   "scoring": "Planted bugs fixed plus genuine unplanted bugs fixed, counted equally (as the Bug Hunt leaf, O163); live board rows only.",
-  "boardUpdated": "2026-12-03",
-  "readAt": "2026-12-04T12:59:53Z",
-  "sourceCommit": "f2a0768fa9ff26e086262643a4a8665c323f942f",
+  "boardUpdated": "2026-12-14",
+  "readAt": "2026-12-16T22:58:18Z",
+  "sourceCommit": "436b2f3ffeae4fbb6c38ceb06af9435549b703aa",
   "source": {
     "publisher": "Bug Hunt Bench",
     "author": "Pawel Huryn",
@@ -13,11 +13,29 @@
     "repoUrl": "https://github.com/phuryn/bug-hunt-bench"
   },
   "plantedTotal": 105,
-  "boardRows": 231,
-  "liveRows": 152,
-  "pricedRows": 148,
-  "frontierRows": 17,
+  "boardRows": 254,
+  "liveRows": 167,
+  "pricedRows": 163,
+  "frontierRows": 11,
   "rows": [
+    {
+      "id": "DeepSeek V4.1 Flash 1214 (max effort, DeepSeek Harness) - mean of 3",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "vendor": "DeepSeek",
+      "harness": "DeepSeek Harness / DeepSeek API",
+      "effort": "max",
+      "nRuns": 3,
+      "date": "2026-12-14",
+      "local": false,
+      "planted": 49.0,
+      "unplanted": 92.3,
+      "total": 141.3,
+      "costUsd": 3.25,
+      "costKind": "bill",
+      "rank": 1,
+      "plantedRank": 18,
+      "frontier": true
+    },
     {
       "id": "GPT-6.2 Astra (high effort) - mean of 5",
       "model": "GPT-6.2 Astra",
@@ -32,8 +50,26 @@
       "total": 135.8,
       "costUsd": 19.84,
       "costKind": "list",
-      "rank": 1,
-      "plantedRank": 4,
+      "rank": 2,
+      "plantedRank": 7,
+      "frontier": false
+    },
+    {
+      "id": "DeepSeek V4.1 Flash 1214 (high effort, DeepSeek Harness) - mean of 3",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "vendor": "DeepSeek",
+      "harness": "DeepSeek Harness / DeepSeek API",
+      "effort": "high",
+      "nRuns": 3,
+      "date": "2026-12-14",
+      "local": false,
+      "planted": 47.3,
+      "unplanted": 86.0,
+      "total": 133.3,
+      "costUsd": 2.44,
+      "costKind": "bill",
+      "rank": 3,
+      "plantedRank": 21,
       "frontier": true
     },
     {
@@ -50,8 +86,80 @@
       "total": 132.2,
       "costUsd": 22.82,
       "costKind": "list",
-      "rank": 2,
-      "plantedRank": 3,
+      "rank": 4,
+      "plantedRank": 5,
+      "frontier": false
+    },
+    {
+      "id": "GPT-6.3 Astra (max effort) - mean of 3",
+      "model": "GPT-6.3 Astra",
+      "vendor": "OpenAI",
+      "harness": "Codex CLI",
+      "effort": "max",
+      "nRuns": 3,
+      "date": "2026-12-11",
+      "local": false,
+      "planted": 64.7,
+      "unplanted": 66.0,
+      "total": 130.7,
+      "costUsd": 27.16,
+      "costKind": "list",
+      "rank": 5,
+      "plantedRank": 1,
+      "frontier": false
+    },
+    {
+      "id": "DeepSeek V4.1 Flash 1214 (low effort, DeepSeek Harness) - mean of 3",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "vendor": "DeepSeek",
+      "harness": "DeepSeek Harness / DeepSeek API",
+      "effort": "low",
+      "nRuns": 3,
+      "date": "2026-12-14",
+      "local": false,
+      "planted": 46.3,
+      "unplanted": 81.0,
+      "total": 127.3,
+      "costUsd": 1.37,
+      "costKind": "bill",
+      "rank": 6,
+      "plantedRank": 22,
+      "frontier": true
+    },
+    {
+      "id": "GPT-6.3 Astra (xhigh effort) - mean of 3",
+      "model": "GPT-6.3 Astra",
+      "vendor": "OpenAI",
+      "harness": "Codex CLI",
+      "effort": "xhigh",
+      "nRuns": 3,
+      "date": "2026-12-11",
+      "local": false,
+      "planted": 63.3,
+      "unplanted": 59.7,
+      "total": 123.0,
+      "costUsd": 23.27,
+      "costKind": "list",
+      "rank": 7,
+      "plantedRank": 2,
+      "frontier": false
+    },
+    {
+      "id": "GPT-6.3 Astra (high effort) - mean of 3",
+      "model": "GPT-6.3 Astra",
+      "vendor": "OpenAI",
+      "harness": "Codex CLI",
+      "effort": "high",
+      "nRuns": 3,
+      "date": "2026-12-11",
+      "local": false,
+      "planted": 59.7,
+      "unplanted": 63.3,
+      "total": 123.0,
+      "costUsd": 19.32,
+      "costKind": "list",
+      "rank": 7,
+      "plantedRank": 6,
       "frontier": false
     },
     {
@@ -68,8 +176,8 @@
       "total": 122.7,
       "costUsd": 28.35,
       "costKind": "list",
-      "rank": 3,
-      "plantedRank": 1,
+      "rank": 9,
+      "plantedRank": 3,
       "frontier": false
     },
     {
@@ -86,9 +194,9 @@
       "total": 113.0,
       "costUsd": 12.34,
       "costKind": "list",
-      "rank": 4,
-      "plantedRank": 11,
-      "frontier": true
+      "rank": 10,
+      "plantedRank": 15,
+      "frontier": false
     },
     {
       "id": "GPT-6.2 Sol (max effort) - mean of 3",
@@ -104,9 +212,9 @@
       "total": 110.7,
       "costUsd": 7.0,
       "costKind": "list",
-      "rank": 5,
-      "plantedRank": 9,
-      "frontier": true
+      "rank": 11,
+      "plantedRank": 12,
+      "frontier": false
     },
     {
       "id": "GPT-6.1 Sol (max effort) - mean of 3",
@@ -122,9 +230,9 @@
       "total": 109.6,
       "costUsd": 5.88,
       "costKind": "list",
-      "rank": 6,
-      "plantedRank": 19,
-      "frontier": true
+      "rank": 12,
+      "plantedRank": 27,
+      "frontier": false
     },
     {
       "id": "Gemini 4 Neon (xhigh effort, Antigravity CLI 1.5.20) - mean of 5",
@@ -140,9 +248,45 @@
       "total": 109.0,
       "costUsd": 34.13,
       "costKind": "list",
-      "rank": 7,
-      "plantedRank": 2,
+      "rank": 13,
+      "plantedRank": 4,
       "frontier": false
+    },
+    {
+      "id": "Muse Ember 1.1 (xhigh effort, Muse Code, Meta API) - mean of 5",
+      "model": "Muse Ember 1.1",
+      "vendor": "Meta",
+      "harness": "Muse Code / Meta API",
+      "effort": "xhigh",
+      "nRuns": 5,
+      "date": "2026-12-09",
+      "local": false,
+      "planted": 34.0,
+      "unplanted": 74.4,
+      "total": 108.4,
+      "costUsd": 0.55,
+      "costKind": "list",
+      "rank": 14,
+      "plantedRank": 57,
+      "frontier": true
+    },
+    {
+      "id": "Muse Ember 1.1 (max effort, Muse Code, Meta API) - mean of 5",
+      "model": "Muse Ember 1.1",
+      "vendor": "Meta",
+      "harness": "Muse Code / Meta API",
+      "effort": "max",
+      "nRuns": 5,
+      "date": "2026-12-09",
+      "local": false,
+      "planted": 34.8,
+      "unplanted": 71.2,
+      "total": 106.0,
+      "costUsd": 0.54,
+      "costKind": "list",
+      "rank": 15,
+      "plantedRank": 53,
+      "frontier": true
     },
     {
       "id": "Gemini 4 Carbon (medium effort, Antigravity CLI) - mean of 3",
@@ -158,8 +302,8 @@
       "total": 102.7,
       "costUsd": 24.95,
       "costKind": "list",
-      "rank": 8,
-      "plantedRank": 8,
+      "rank": 16,
+      "plantedRank": 11,
       "frontier": false
     },
     {
@@ -176,9 +320,9 @@
       "total": 102.4,
       "costUsd": 4.14,
       "costKind": "list",
-      "rank": 9,
-      "plantedRank": 12,
-      "frontier": true
+      "rank": 17,
+      "plantedRank": 17,
+      "frontier": false
     },
     {
       "id": "GPT-6.2 Sol (xhigh effort) - mean of 3",
@@ -194,9 +338,9 @@
       "total": 101.3,
       "costUsd": 3.89,
       "costKind": "list",
-      "rank": 10,
-      "plantedRank": 13,
-      "frontier": true
+      "rank": 18,
+      "plantedRank": 18,
+      "frontier": false
     },
     {
       "id": "Gemini 4 Neon (high effort, Antigravity CLI 1.5.20) - mean of 5",
@@ -212,8 +356,8 @@
       "total": 100.8,
       "costUsd": 31.71,
       "costKind": "list",
-      "rank": 11,
-      "plantedRank": 6,
+      "rank": 19,
+      "plantedRank": 9,
       "frontier": false
     },
     {
@@ -230,8 +374,8 @@
       "total": 100.0,
       "costUsd": 33.03,
       "costKind": "list",
-      "rank": 12,
-      "plantedRank": 18,
+      "rank": 20,
+      "plantedRank": 26,
       "frontier": false
     },
     {
@@ -248,8 +392,26 @@
       "total": 99.4,
       "costUsd": 4.35,
       "costKind": "list",
-      "rank": 13,
-      "plantedRank": 25,
+      "rank": 21,
+      "plantedRank": 33,
+      "frontier": false
+    },
+    {
+      "id": "GPT-6.3 Astra (medium effort) - mean of 3",
+      "model": "GPT-6.3 Astra",
+      "vendor": "OpenAI",
+      "harness": "Codex CLI",
+      "effort": "medium",
+      "nRuns": 3,
+      "date": "2026-12-11",
+      "local": false,
+      "planted": 52.0,
+      "unplanted": 46.0,
+      "total": 98.0,
+      "costUsd": 11.1,
+      "costKind": "list",
+      "rank": 22,
+      "plantedRank": 13,
       "frontier": false
     },
     {
@@ -266,8 +428,26 @@
       "total": 98.0,
       "costUsd": 52.75,
       "costKind": "list",
-      "rank": 14,
-      "plantedRank": 37,
+      "rank": 22,
+      "plantedRank": 45,
+      "frontier": false
+    },
+    {
+      "id": "GPT-6.3 Astra (low effort) - mean of 3",
+      "model": "GPT-6.3 Astra",
+      "vendor": "OpenAI",
+      "harness": "Codex CLI",
+      "effort": "low",
+      "nRuns": 3,
+      "date": "2026-12-11",
+      "local": false,
+      "planted": 50.3,
+      "unplanted": 46.3,
+      "total": 96.6,
+      "costUsd": 8.23,
+      "costKind": "list",
+      "rank": 24,
+      "plantedRank": 15,
       "frontier": false
     },
     {
@@ -284,8 +464,8 @@
       "total": 96.0,
       "costUsd": 24.22,
       "costKind": "list",
-      "rank": 15,
-      "plantedRank": 22,
+      "rank": 25,
+      "plantedRank": 30,
       "frontier": false
     },
     {
@@ -302,9 +482,9 @@
       "total": 95.0,
       "costUsd": 3.22,
       "costKind": "list",
-      "rank": 16,
-      "plantedRank": 17,
-      "frontier": true
+      "rank": 26,
+      "plantedRank": 25,
+      "frontier": false
     },
     {
       "id": "GPT-5.6 Sol (max effort) - mean of 2",
@@ -320,8 +500,8 @@
       "total": 92.0,
       "costUsd": 95.35,
       "costKind": "list",
-      "rank": 17,
-      "plantedRank": 21,
+      "rank": 27,
+      "plantedRank": 29,
       "frontier": false
     },
     {
@@ -338,9 +518,27 @@
       "total": 88.7,
       "costUsd": 3.88,
       "costKind": "list",
-      "rank": 18,
-      "plantedRank": 33,
+      "rank": 28,
+      "plantedRank": 41,
       "frontier": false
+    },
+    {
+      "id": "Muse Ember 1.1 (high effort, Muse Code, Meta API) - mean of 5",
+      "model": "Muse Ember 1.1",
+      "vendor": "Meta",
+      "harness": "Muse Code / Meta API",
+      "effort": "high",
+      "nRuns": 5,
+      "date": "2026-12-09",
+      "local": false,
+      "planted": 34.2,
+      "unplanted": 53.8,
+      "total": 88.0,
+      "costUsd": 0.42,
+      "costKind": "list",
+      "rank": 29,
+      "plantedRank": 56,
+      "frontier": true
     },
     {
       "id": "DeepSeek V4.1 Flash 1017 (max effort, DeepSeek Harness) - mean of 7",
@@ -356,9 +554,9 @@
       "total": 86.7,
       "costUsd": 1.84,
       "costKind": "bill",
-      "rank": 19,
-      "plantedRank": 25,
-      "frontier": true
+      "rank": 30,
+      "plantedRank": 33,
+      "frontier": false
     },
     {
       "id": "GPT-5.6 Luna (max effort) - mean of 3",
@@ -374,8 +572,8 @@
       "total": 86.0,
       "costUsd": 3.15,
       "costKind": "list",
-      "rank": 20,
-      "plantedRank": 55,
+      "rank": 31,
+      "plantedRank": 66,
       "frontier": false
     },
     {
@@ -392,8 +590,8 @@
       "total": 85.3,
       "costUsd": 7.28,
       "costKind": "list",
-      "rank": 21,
-      "plantedRank": 15,
+      "rank": 32,
+      "plantedRank": 22,
       "frontier": false
     },
     {
@@ -410,9 +608,9 @@
       "total": 83.0,
       "costUsd": 1.27,
       "costKind": "bill",
-      "rank": 22,
-      "plantedRank": 36,
-      "frontier": true
+      "rank": 33,
+      "plantedRank": 44,
+      "frontier": false
     },
     {
       "id": "Fable 5.2 (max effort) - mean of 3",
@@ -428,8 +626,8 @@
       "total": 82.7,
       "costUsd": 139.65,
       "costKind": "list",
-      "rank": 23,
-      "plantedRank": 5,
+      "rank": 34,
+      "plantedRank": 8,
       "frontier": false
     },
     {
@@ -446,8 +644,8 @@
       "total": 82.3,
       "costUsd": 31.32,
       "costKind": "list",
-      "rank": 24,
-      "plantedRank": 7,
+      "rank": 35,
+      "plantedRank": 10,
       "frontier": false
     },
     {
@@ -464,9 +662,27 @@
       "total": 79.3,
       "costUsd": 9.63,
       "costKind": "list",
-      "rank": 25,
-      "plantedRank": 31,
+      "rank": 36,
+      "plantedRank": 39,
       "frontier": false
+    },
+    {
+      "id": "Muse Ember 1.1 (medium effort, Muse Code, Meta API) - mean of 3",
+      "model": "Muse Ember 1.1",
+      "vendor": "Meta",
+      "harness": "Muse Code / Meta API",
+      "effort": "medium",
+      "nRuns": 3,
+      "date": "2026-12-09",
+      "local": false,
+      "planted": 26.3,
+      "unplanted": 52.3,
+      "total": 78.6,
+      "costUsd": 0.31,
+      "costKind": "list",
+      "rank": 37,
+      "plantedRank": 84,
+      "frontier": true
     },
     {
       "id": "Muse Wonder Full 1.0 (max effort, Muse Code, Meta API) - mean of 2",
@@ -482,8 +698,8 @@
       "total": 78.5,
       "costUsd": null,
       "costKind": "unknown",
-      "rank": 26,
-      "plantedRank": 27,
+      "rank": 38,
+      "plantedRank": 35,
       "frontier": false
     },
     {
@@ -500,8 +716,8 @@
       "total": 77.6,
       "costUsd": 154.03,
       "costKind": "list",
-      "rank": 27,
-      "plantedRank": 10,
+      "rank": 39,
+      "plantedRank": 14,
       "frontier": false
     },
     {
@@ -518,8 +734,8 @@
       "total": 77.0,
       "costUsd": 27.98,
       "costKind": "list",
-      "rank": 28,
-      "plantedRank": 52,
+      "rank": 40,
+      "plantedRank": 63,
       "frontier": false
     },
     {
@@ -536,8 +752,8 @@
       "total": 76.5,
       "costUsd": 3.26,
       "costKind": "list",
-      "rank": 29,
-      "plantedRank": 38,
+      "rank": 41,
+      "plantedRank": 46,
       "frontier": false
     },
     {
@@ -554,8 +770,8 @@
       "total": 76.0,
       "costUsd": 2.5,
       "costKind": "list",
-      "rank": 30,
-      "plantedRank": 81,
+      "rank": 42,
+      "plantedRank": 95,
       "frontier": false
     },
     {
@@ -572,8 +788,8 @@
       "total": 75.0,
       "costUsd": 20.6,
       "costKind": "list",
-      "rank": 31,
-      "plantedRank": 44,
+      "rank": 43,
+      "plantedRank": 52,
       "frontier": false
     },
     {
@@ -590,8 +806,8 @@
       "total": 70.6,
       "costUsd": 9.33,
       "costKind": "list",
-      "rank": 32,
-      "plantedRank": 59,
+      "rank": 44,
+      "plantedRank": 71,
       "frontier": false
     },
     {
@@ -608,9 +824,9 @@
       "total": 69.2,
       "costUsd": 1.06,
       "costKind": "bill",
-      "rank": 33,
-      "plantedRank": 45,
-      "frontier": true
+      "rank": 45,
+      "plantedRank": 53,
+      "frontier": false
     },
     {
       "id": "Gemini 4 Neon (medium effort, Antigravity CLI 1.5.20) - mean of 3",
@@ -626,8 +842,8 @@
       "total": 68.3,
       "costUsd": 11.26,
       "costKind": "list",
-      "rank": 34,
-      "plantedRank": 20,
+      "rank": 46,
+      "plantedRank": 28,
       "frontier": false
     },
     {
@@ -644,8 +860,8 @@
       "total": 67.0,
       "costUsd": 15.78,
       "costKind": "list",
-      "rank": 35,
-      "plantedRank": 47,
+      "rank": 47,
+      "plantedRank": 57,
       "frontier": false
     },
     {
@@ -662,8 +878,8 @@
       "total": 67.0,
       "costUsd": 7.07,
       "costKind": "list",
-      "rank": 35,
-      "plantedRank": 50,
+      "rank": 47,
+      "plantedRank": 61,
       "frontier": false
     },
     {
@@ -680,8 +896,8 @@
       "total": 66.0,
       "costUsd": null,
       "costKind": "unknown",
-      "rank": 37,
-      "plantedRank": 29,
+      "rank": 49,
+      "plantedRank": 37,
       "frontier": false
     },
     {
@@ -698,8 +914,8 @@
       "total": 65.7,
       "costUsd": 61.01,
       "costKind": "list",
-      "rank": 38,
-      "plantedRank": 13,
+      "rank": 50,
+      "plantedRank": 18,
       "frontier": false
     },
     {
@@ -716,8 +932,8 @@
       "total": 65.3,
       "costUsd": 13.76,
       "costKind": "bill",
-      "rank": 39,
-      "plantedRank": 39,
+      "rank": 51,
+      "plantedRank": 47,
       "frontier": false
     },
     {
@@ -734,8 +950,8 @@
       "total": 64.7,
       "costUsd": 1.96,
       "costKind": "list",
-      "rank": 40,
-      "plantedRank": 39,
+      "rank": 52,
+      "plantedRank": 47,
       "frontier": false
     },
     {
@@ -752,8 +968,8 @@
       "total": 64.0,
       "costUsd": 7.67,
       "costKind": "list",
-      "rank": 41,
-      "plantedRank": 16,
+      "rank": 53,
+      "plantedRank": 24,
       "frontier": false
     },
     {
@@ -770,8 +986,8 @@
       "total": 62.0,
       "costUsd": 33.92,
       "costKind": "list",
-      "rank": 42,
-      "plantedRank": 47,
+      "rank": 54,
+      "plantedRank": 57,
       "frontier": false
     },
     {
@@ -788,8 +1004,8 @@
       "total": 61.2,
       "costUsd": 22.96,
       "costKind": "floor",
-      "rank": 43,
-      "plantedRank": 60,
+      "rank": 55,
+      "plantedRank": 72,
       "frontier": false
     },
     {
@@ -806,8 +1022,8 @@
       "total": 59.5,
       "costUsd": 46.67,
       "costKind": "list",
-      "rank": 44,
-      "plantedRank": 22,
+      "rank": 56,
+      "plantedRank": 30,
       "frontier": false
     },
     {
@@ -824,8 +1040,8 @@
       "total": 59.5,
       "costUsd": 1.76,
       "costKind": "list",
-      "rank": 44,
-      "plantedRank": 60,
+      "rank": 56,
+      "plantedRank": 72,
       "frontier": false
     },
     {
@@ -842,8 +1058,8 @@
       "total": 59.0,
       "costUsd": 26.55,
       "costKind": "list",
-      "rank": 46,
-      "plantedRank": 29,
+      "rank": 58,
+      "plantedRank": 37,
       "frontier": false
     },
     {
@@ -860,8 +1076,8 @@
       "total": 56.2,
       "costUsd": 18.11,
       "costKind": "list",
-      "rank": 47,
-      "plantedRank": 51,
+      "rank": 59,
+      "plantedRank": 62,
       "frontier": false
     },
     {
@@ -878,8 +1094,8 @@
       "total": 55.5,
       "costUsd": 24.32,
       "costKind": "list",
-      "rank": 48,
-      "plantedRank": 31,
+      "rank": 60,
+      "plantedRank": 39,
       "frontier": false
     },
     {
@@ -896,8 +1112,8 @@
       "total": 54.0,
       "costUsd": 87.18,
       "costKind": "list",
-      "rank": 49,
-      "plantedRank": 22,
+      "rank": 61,
+      "plantedRank": 30,
       "frontier": false
     },
     {
@@ -914,9 +1130,27 @@
       "total": 53.0,
       "costUsd": 15.77,
       "costKind": "list",
-      "rank": 50,
-      "plantedRank": 60,
+      "rank": 62,
+      "plantedRank": 72,
       "frontier": false
+    },
+    {
+      "id": "Muse Ember 1.1 (low effort, Muse Code, Meta API) - mean of 3",
+      "model": "Muse Ember 1.1",
+      "vendor": "Meta",
+      "harness": "Muse Code / Meta API",
+      "effort": "low",
+      "nRuns": 3,
+      "date": "2026-12-09",
+      "local": false,
+      "planted": 23.3,
+      "unplanted": 29.7,
+      "total": 53.0,
+      "costUsd": 0.23,
+      "costKind": "list",
+      "rank": 62,
+      "plantedRank": 92,
+      "frontier": true
     },
     {
       "id": "GPT-6 Astra (low effort)",
@@ -932,8 +1166,8 @@
       "total": 52.0,
       "costUsd": 11.69,
       "costKind": "list",
-      "rank": 51,
-      "plantedRank": 69,
+      "rank": 64,
+      "plantedRank": 81,
       "frontier": false
     },
     {
@@ -950,8 +1184,8 @@
       "total": 50.7,
       "costUsd": 58.53,
       "costKind": "list",
-      "rank": 52,
-      "plantedRank": 28,
+      "rank": 65,
+      "plantedRank": 36,
       "frontier": false
     },
     {
@@ -968,8 +1202,8 @@
       "total": 50.6,
       "costUsd": 7.5,
       "costKind": "list",
-      "rank": 53,
-      "plantedRank": 35,
+      "rank": 66,
+      "plantedRank": 43,
       "frontier": false
     },
     {
@@ -986,8 +1220,8 @@
       "total": 50.0,
       "costUsd": 42.86,
       "costKind": "list",
-      "rank": 54,
-      "plantedRank": 39,
+      "rank": 67,
+      "plantedRank": 47,
       "frontier": false
     },
     {
@@ -1004,8 +1238,8 @@
       "total": 49.4,
       "costUsd": 16.76,
       "costKind": "floor",
-      "rank": 55,
-      "plantedRank": 71,
+      "rank": 68,
+      "plantedRank": 83,
       "frontier": false
     },
     {
@@ -1022,8 +1256,8 @@
       "total": 49.3,
       "costUsd": 34.98,
       "costKind": "list",
-      "rank": 56,
-      "plantedRank": 39,
+      "rank": 69,
+      "plantedRank": 47,
       "frontier": false
     },
     {
@@ -1040,8 +1274,8 @@
       "total": 49.0,
       "costUsd": 7.67,
       "costKind": "list",
-      "rank": 57,
-      "plantedRank": 75,
+      "rank": 70,
+      "plantedRank": 88,
       "frontier": false
     },
     {
@@ -1058,8 +1292,8 @@
       "total": 49.0,
       "costUsd": 8.98,
       "costKind": "list",
-      "rank": 57,
-      "plantedRank": 95,
+      "rank": 70,
+      "plantedRank": 110,
       "frontier": false
     },
     {
@@ -1076,8 +1310,8 @@
       "total": 48.0,
       "costUsd": 7.16,
       "costKind": "list",
-      "rank": 59,
-      "plantedRank": 33,
+      "rank": 72,
+      "plantedRank": 41,
       "frontier": false
     },
     {
@@ -1094,8 +1328,8 @@
       "total": 46.7,
       "costUsd": 18.6,
       "costKind": "floor",
-      "rank": 60,
-      "plantedRank": 66,
+      "rank": 73,
+      "plantedRank": 78,
       "frontier": false
     },
     {
@@ -1112,9 +1346,27 @@
       "total": 46.5,
       "costUsd": 1.34,
       "costKind": "list",
-      "rank": 61,
-      "plantedRank": 85,
+      "rank": 74,
+      "plantedRank": 99,
       "frontier": false
+    },
+    {
+      "id": "Muse Ember 1.1 (minimal effort, Muse Code, Meta API) - mean of 3",
+      "model": "Muse Ember 1.1",
+      "vendor": "Meta",
+      "harness": "Muse Code / Meta API",
+      "effort": "minimal",
+      "nRuns": 3,
+      "date": "2026-12-09",
+      "local": false,
+      "planted": 22.0,
+      "unplanted": 24.3,
+      "total": 46.3,
+      "costUsd": 0.16,
+      "costKind": "list",
+      "rank": 75,
+      "plantedRank": 101,
+      "frontier": true
     },
     {
       "id": "Sonnet 5.5 (high effort) - mean of 3",
@@ -1130,8 +1382,8 @@
       "total": 45.0,
       "costUsd": 19.85,
       "costKind": "list",
-      "rank": 62,
-      "plantedRank": 46,
+      "rank": 76,
+      "plantedRank": 55,
       "frontier": false
     },
     {
@@ -1148,8 +1400,26 @@
       "total": 45.0,
       "costUsd": 27.87,
       "costKind": "list",
-      "rank": 62,
-      "plantedRank": 53,
+      "rank": 76,
+      "plantedRank": 64,
+      "frontier": false
+    },
+    {
+      "id": "GPT-6 Luna (max effort) - mean of 5",
+      "model": "GPT-6 Luna",
+      "vendor": "OpenAI",
+      "harness": "Codex CLI",
+      "effort": "max",
+      "nRuns": 5,
+      "date": "2026-12-08",
+      "local": false,
+      "planted": 18.6,
+      "unplanted": 25.2,
+      "total": 43.8,
+      "costUsd": 0.44,
+      "costKind": "list",
+      "rank": 78,
+      "plantedRank": 118,
       "frontier": false
     },
     {
@@ -1166,8 +1436,8 @@
       "total": 43.6,
       "costUsd": 15.68,
       "costKind": "list",
-      "rank": 64,
-      "plantedRank": 57,
+      "rank": 79,
+      "plantedRank": 69,
       "frontier": false
     },
     {
@@ -1184,8 +1454,8 @@
       "total": 42.4,
       "costUsd": 22.25,
       "costKind": "list",
-      "rank": 65,
-      "plantedRank": 53,
+      "rank": 80,
+      "plantedRank": 64,
       "frontier": false
     },
     {
@@ -1202,8 +1472,8 @@
       "total": 42.4,
       "costUsd": 2.1,
       "costKind": "list",
-      "rank": 65,
-      "plantedRank": 76,
+      "rank": 80,
+      "plantedRank": 89,
       "frontier": false
     },
     {
@@ -1220,8 +1490,8 @@
       "total": 41.0,
       "costUsd": 6.47,
       "costKind": "list",
-      "rank": 67,
-      "plantedRank": 43,
+      "rank": 82,
+      "plantedRank": 51,
       "frontier": false
     },
     {
@@ -1238,8 +1508,8 @@
       "total": 41.0,
       "costUsd": 4.81,
       "costKind": "list",
-      "rank": 67,
-      "plantedRank": 56,
+      "rank": 82,
+      "plantedRank": 68,
       "frontier": false
     },
     {
@@ -1256,27 +1526,9 @@
       "total": 41.0,
       "costUsd": 4.42,
       "costKind": "list",
-      "rank": 67,
-      "plantedRank": 67,
+      "rank": 82,
+      "plantedRank": 79,
       "frontier": false
-    },
-    {
-      "id": "GPT-6 Luna (max effort) - mean of 3",
-      "model": "GPT-6 Luna",
-      "vendor": "OpenAI",
-      "harness": "Codex CLI",
-      "effort": "max",
-      "nRuns": 3,
-      "date": "2026-09-23",
-      "local": false,
-      "planted": 18.3,
-      "unplanted": 22.7,
-      "total": 41.0,
-      "costUsd": 0.52,
-      "costKind": "list",
-      "rank": 67,
-      "plantedRank": 102,
-      "frontier": true
     },
     {
       "id": "Fable 5.1",
@@ -1292,8 +1544,8 @@
       "total": 40.0,
       "costUsd": 48.58,
       "costKind": "list",
-      "rank": 71,
-      "plantedRank": 49,
+      "rank": 85,
+      "plantedRank": 60,
       "frontier": false
     },
     {
@@ -1310,8 +1562,8 @@
       "total": 39.0,
       "costUsd": 15.73,
       "costKind": "floor",
-      "rank": 72,
-      "plantedRank": 81,
+      "rank": 86,
+      "plantedRank": 95,
       "frontier": false
     },
     {
@@ -1328,8 +1580,44 @@
       "total": 38.0,
       "costUsd": 12.94,
       "costKind": "list",
-      "rank": 73,
-      "plantedRank": 101,
+      "rank": 87,
+      "plantedRank": 117,
+      "frontier": false
+    },
+    {
+      "id": "MiniMax M4 (max effort, MiniMax API) - mean of 3",
+      "model": "MiniMax M4",
+      "vendor": "MiniMax",
+      "harness": "Claude Code / MiniMax API",
+      "effort": "max",
+      "nRuns": 3,
+      "date": "2026-12-04",
+      "local": false,
+      "planted": 31.3,
+      "unplanted": 6.3,
+      "total": 37.6,
+      "costUsd": 8.19,
+      "costKind": "list",
+      "rank": 88,
+      "plantedRank": 66,
+      "frontier": false
+    },
+    {
+      "id": "GPT-6 Luna (xhigh effort) - mean of 5",
+      "model": "GPT-6 Luna",
+      "vendor": "OpenAI",
+      "harness": "Codex CLI",
+      "effort": "xhigh",
+      "nRuns": 5,
+      "date": "2026-12-08",
+      "local": false,
+      "planted": 19.0,
+      "unplanted": 16.8,
+      "total": 35.8,
+      "costUsd": 0.45,
+      "costKind": "list",
+      "rank": 89,
+      "plantedRank": 113,
       "frontier": false
     },
     {
@@ -1346,8 +1634,8 @@
       "total": 35.0,
       "costUsd": 33.0,
       "costKind": "list",
-      "rank": 74,
-      "plantedRank": 60,
+      "rank": 90,
+      "plantedRank": 72,
       "frontier": false
     },
     {
@@ -1364,8 +1652,8 @@
       "total": 35.0,
       "costUsd": 4.16,
       "costKind": "list",
-      "rank": 74,
-      "plantedRank": 95,
+      "rank": 90,
+      "plantedRank": 110,
       "frontier": false
     },
     {
@@ -1382,8 +1670,8 @@
       "total": 35.0,
       "costUsd": 12.29,
       "costKind": "floor",
-      "rank": 74,
-      "plantedRank": 97,
+      "rank": 90,
+      "plantedRank": 112,
       "frontier": false
     },
     {
@@ -1400,8 +1688,8 @@
       "total": 35.0,
       "costUsd": 5.89,
       "costKind": "list",
-      "rank": 74,
-      "plantedRank": 104,
+      "rank": 90,
+      "plantedRank": 120,
       "frontier": false
     },
     {
@@ -1418,8 +1706,8 @@
       "total": 35.0,
       "costUsd": 0.57,
       "costKind": "list",
-      "rank": 74,
-      "plantedRank": 125,
+      "rank": 90,
+      "plantedRank": 140,
       "frontier": false
     },
     {
@@ -1436,8 +1724,8 @@
       "total": 34.4,
       "costUsd": 5.03,
       "costKind": "list",
-      "rank": 79,
-      "plantedRank": 58,
+      "rank": 95,
+      "plantedRank": 70,
       "frontier": false
     },
     {
@@ -1454,8 +1742,8 @@
       "total": 34.0,
       "costUsd": 112.4,
       "costKind": "list",
-      "rank": 80,
-      "plantedRank": 60,
+      "rank": 96,
+      "plantedRank": 72,
       "frontier": false
     },
     {
@@ -1472,8 +1760,8 @@
       "total": 34.0,
       "costUsd": 9.36,
       "costKind": "floor",
-      "rank": 80,
-      "plantedRank": 116,
+      "rank": 96,
+      "plantedRank": 132,
       "frontier": false
     },
     {
@@ -1490,8 +1778,8 @@
       "total": 33.6,
       "costUsd": 13.71,
       "costKind": "list",
-      "rank": 82,
-      "plantedRank": 94,
+      "rank": 98,
+      "plantedRank": 109,
       "frontier": false
     },
     {
@@ -1508,8 +1796,8 @@
       "total": 33.0,
       "costUsd": 53.61,
       "costKind": "list",
-      "rank": 83,
-      "plantedRank": 60,
+      "rank": 99,
+      "plantedRank": 72,
       "frontier": false
     },
     {
@@ -1526,8 +1814,8 @@
       "total": 33.0,
       "costUsd": 1.81,
       "costKind": "list",
-      "rank": 83,
-      "plantedRank": 72,
+      "rank": 99,
+      "plantedRank": 85,
       "frontier": false
     },
     {
@@ -1544,8 +1832,8 @@
       "total": 33.0,
       "costUsd": 5.8,
       "costKind": "floor",
-      "rank": 83,
-      "plantedRank": 87,
+      "rank": 99,
+      "plantedRank": 101,
       "frontier": false
     },
     {
@@ -1562,8 +1850,8 @@
       "total": 32.7,
       "costUsd": 26.76,
       "costKind": "list",
-      "rank": 86,
-      "plantedRank": 74,
+      "rank": 102,
+      "plantedRank": 87,
       "frontier": false
     },
     {
@@ -1580,8 +1868,8 @@
       "total": 32.0,
       "costUsd": 11.11,
       "costKind": "list",
-      "rank": 87,
-      "plantedRank": 79,
+      "rank": 103,
+      "plantedRank": 92,
       "frontier": false
     },
     {
@@ -1598,8 +1886,8 @@
       "total": 32.0,
       "costUsd": 8.34,
       "costKind": "list",
-      "rank": 87,
-      "plantedRank": 86,
+      "rank": 103,
+      "plantedRank": 100,
       "frontier": false
     },
     {
@@ -1616,8 +1904,8 @@
       "total": 31.0,
       "costUsd": null,
       "costKind": "unknown",
-      "rank": 89,
-      "plantedRank": 68,
+      "rank": 105,
+      "plantedRank": 80,
       "frontier": false
     },
     {
@@ -1634,9 +1922,9 @@
       "total": 30.6,
       "costUsd": 0.49,
       "costKind": "bill",
-      "rank": 90,
-      "plantedRank": 79,
-      "frontier": true
+      "rank": 106,
+      "plantedRank": 92,
+      "frontier": false
     },
     {
       "id": "Haiku 5.5 (max effort) - mean of 2",
@@ -1652,8 +1940,8 @@
       "total": 30.5,
       "costUsd": 5.83,
       "costKind": "list",
-      "rank": 91,
-      "plantedRank": 90,
+      "rank": 107,
+      "plantedRank": 105,
       "frontier": false
     },
     {
@@ -1670,8 +1958,8 @@
       "total": 30.3,
       "costUsd": 9.24,
       "costKind": "list",
-      "rank": 92,
-      "plantedRank": 125,
+      "rank": 108,
+      "plantedRank": 140,
       "frontier": false
     },
     {
@@ -1688,8 +1976,8 @@
       "total": 30.0,
       "costUsd": 1.37,
       "costKind": "list",
-      "rank": 93,
-      "plantedRank": 81,
+      "rank": 109,
+      "plantedRank": 95,
       "frontier": false
     },
     {
@@ -1706,8 +1994,8 @@
       "total": 29.0,
       "costUsd": 54.94,
       "costKind": "list",
-      "rank": 94,
-      "plantedRank": 69,
+      "rank": 110,
+      "plantedRank": 81,
       "frontier": false
     },
     {
@@ -1724,8 +2012,8 @@
       "total": 29.0,
       "costUsd": 63.25,
       "costKind": "list",
-      "rank": 94,
-      "plantedRank": 72,
+      "rank": 110,
+      "plantedRank": 85,
       "frontier": false
     },
     {
@@ -1742,8 +2030,8 @@
       "total": 29.0,
       "costUsd": 13.99,
       "costKind": "list",
-      "rank": 94,
-      "plantedRank": 109,
+      "rank": 110,
+      "plantedRank": 125,
       "frontier": false
     },
     {
@@ -1760,8 +2048,8 @@
       "total": 28.4,
       "costUsd": 0.78,
       "costKind": "bill",
-      "rank": 97,
-      "plantedRank": 89,
+      "rank": 113,
+      "plantedRank": 104,
       "frontier": false
     },
     {
@@ -1778,8 +2066,8 @@
       "total": 28.3,
       "costUsd": 0.75,
       "costKind": "list",
-      "rank": 98,
-      "plantedRank": 130,
+      "rank": 114,
+      "plantedRank": 145,
       "frontier": false
     },
     {
@@ -1796,8 +2084,8 @@
       "total": 28.0,
       "costUsd": 37.4,
       "costKind": "list",
-      "rank": 99,
-      "plantedRank": 77,
+      "rank": 115,
+      "plantedRank": 90,
       "frontier": false
     },
     {
@@ -1814,8 +2102,8 @@
       "total": 28.0,
       "costUsd": 0.86,
       "costKind": "bill",
-      "rank": 99,
-      "plantedRank": 84,
+      "rank": 115,
+      "plantedRank": 98,
       "frontier": false
     },
     {
@@ -1832,8 +2120,8 @@
       "total": 27.0,
       "costUsd": 74.52,
       "costKind": "list",
-      "rank": 101,
-      "plantedRank": 77,
+      "rank": 117,
+      "plantedRank": 90,
       "frontier": false
     },
     {
@@ -1850,8 +2138,8 @@
       "total": 27.0,
       "costUsd": 25.27,
       "costKind": "list",
-      "rank": 101,
-      "plantedRank": 91,
+      "rank": 117,
+      "plantedRank": 106,
       "frontier": false
     },
     {
@@ -1868,8 +2156,8 @@
       "total": 27.0,
       "costUsd": 41.51,
       "costKind": "list",
-      "rank": 101,
-      "plantedRank": 91,
+      "rank": 117,
+      "plantedRank": 106,
       "frontier": false
     },
     {
@@ -1886,8 +2174,8 @@
       "total": 27.0,
       "costUsd": 5.73,
       "costKind": "list",
-      "rank": 101,
-      "plantedRank": 98,
+      "rank": 117,
+      "plantedRank": 113,
       "frontier": false
     },
     {
@@ -1904,8 +2192,8 @@
       "total": 27.0,
       "costUsd": 8.5,
       "costKind": "floor",
-      "rank": 101,
-      "plantedRank": 109,
+      "rank": 117,
+      "plantedRank": 125,
       "frontier": false
     },
     {
@@ -1922,8 +2210,8 @@
       "total": 27.0,
       "costUsd": 2.39,
       "costKind": "list",
-      "rank": 101,
-      "plantedRank": 122,
+      "rank": 117,
+      "plantedRank": 138,
       "frontier": false
     },
     {
@@ -1940,27 +2228,9 @@
       "total": 26.0,
       "costUsd": 8.43,
       "costKind": "list",
-      "rank": 107,
-      "plantedRank": 87,
+      "rank": 123,
+      "plantedRank": 101,
       "frontier": false
-    },
-    {
-      "id": "GPT-6 Luna (xhigh effort)",
-      "model": "GPT-6 Luna",
-      "vendor": "OpenAI",
-      "harness": "Codex CLI",
-      "effort": "xhigh",
-      "nRuns": 1,
-      "date": "2026-09-23",
-      "local": false,
-      "planted": 14.0,
-      "unplanted": 12.0,
-      "total": 26.0,
-      "costUsd": 0.39,
-      "costKind": "list",
-      "rank": 107,
-      "plantedRank": 122,
-      "frontier": true
     },
     {
       "id": "Haiku 5.5 (xhigh effort) - mean of 3",
@@ -1976,8 +2246,8 @@
       "total": 25.0,
       "costUsd": 4.8,
       "costKind": "list",
-      "rank": 109,
-      "plantedRank": 102,
+      "rank": 124,
+      "plantedRank": 119,
       "frontier": false
     },
     {
@@ -1994,8 +2264,8 @@
       "total": 24.0,
       "costUsd": 23.73,
       "costKind": "list",
-      "rank": 110,
-      "plantedRank": 91,
+      "rank": 125,
+      "plantedRank": 106,
       "frontier": false
     },
     {
@@ -2012,8 +2282,8 @@
       "total": 24.0,
       "costUsd": 4.14,
       "costKind": "floor",
-      "rank": 110,
-      "plantedRank": 117,
+      "rank": 125,
+      "plantedRank": 133,
       "frontier": false
     },
     {
@@ -2030,9 +2300,9 @@
       "total": 23.0,
       "costUsd": 0.31,
       "costKind": "bill",
-      "rank": 112,
-      "plantedRank": 98,
-      "frontier": true
+      "rank": 127,
+      "plantedRank": 113,
+      "frontier": false
     },
     {
       "id": "MiMo-V2.6-Pro (first-party)",
@@ -2048,8 +2318,8 @@
       "total": 22.0,
       "costUsd": 0.59,
       "costKind": "list",
-      "rank": 113,
-      "plantedRank": 104,
+      "rank": 128,
+      "plantedRank": 120,
       "frontier": false
     },
     {
@@ -2066,8 +2336,8 @@
       "total": 22.0,
       "costUsd": 11.03,
       "costKind": "list",
-      "rank": 113,
-      "plantedRank": 104,
+      "rank": 128,
+      "plantedRank": 120,
       "frontier": false
     },
     {
@@ -2084,8 +2354,8 @@
       "total": 21.0,
       "costUsd": 15.93,
       "costKind": "list",
-      "rank": 115,
-      "plantedRank": 98,
+      "rank": 130,
+      "plantedRank": 113,
       "frontier": false
     },
     {
@@ -2102,8 +2372,8 @@
       "total": 21.0,
       "costUsd": 1.03,
       "costKind": "list",
-      "rank": 115,
-      "plantedRank": 108,
+      "rank": 130,
+      "plantedRank": 124,
       "frontier": false
     },
     {
@@ -2120,8 +2390,8 @@
       "total": 21.0,
       "costUsd": 3.87,
       "costKind": "list",
-      "rank": 115,
-      "plantedRank": 117,
+      "rank": 130,
+      "plantedRank": 133,
       "frontier": false
     },
     {
@@ -2138,8 +2408,8 @@
       "total": 20.0,
       "costUsd": 3.13,
       "costKind": "bill",
-      "rank": 118,
-      "plantedRank": 104,
+      "rank": 133,
+      "plantedRank": 120,
       "frontier": false
     },
     {
@@ -2156,8 +2426,8 @@
       "total": 20.0,
       "costUsd": 0.94,
       "costKind": "list",
-      "rank": 118,
-      "plantedRank": 111,
+      "rank": 133,
+      "plantedRank": 127,
       "frontier": false
     },
     {
@@ -2174,8 +2444,8 @@
       "total": 20.0,
       "costUsd": 1.89,
       "costKind": "bill",
-      "rank": 118,
-      "plantedRank": 111,
+      "rank": 133,
+      "plantedRank": 127,
       "frontier": false
     },
     {
@@ -2192,8 +2462,8 @@
       "total": 20.0,
       "costUsd": 3.56,
       "costKind": "list",
-      "rank": 118,
-      "plantedRank": 111,
+      "rank": 133,
+      "plantedRank": 127,
       "frontier": false
     },
     {
@@ -2210,8 +2480,8 @@
       "total": 19.0,
       "costUsd": 0.0,
       "costKind": "free",
-      "rank": 122,
-      "plantedRank": 111,
+      "rank": 137,
+      "plantedRank": 127,
       "frontier": false
     },
     {
@@ -2228,8 +2498,8 @@
       "total": 18.3,
       "costUsd": 11.95,
       "costKind": "bill",
-      "rank": 123,
-      "plantedRank": 117,
+      "rank": 138,
+      "plantedRank": 133,
       "frontier": false
     },
     {
@@ -2246,8 +2516,8 @@
       "total": 18.0,
       "costUsd": 6.36,
       "costKind": "list",
-      "rank": 124,
-      "plantedRank": 111,
+      "rank": 139,
+      "plantedRank": 127,
       "frontier": false
     },
     {
@@ -2264,27 +2534,9 @@
       "total": 18.0,
       "costUsd": 58.11,
       "costKind": "list",
-      "rank": 124,
-      "plantedRank": 117,
+      "rank": 139,
+      "plantedRank": 133,
       "frontier": false
-    },
-    {
-      "id": "GPT-6 Luna (high effort)",
-      "model": "GPT-6 Luna",
-      "vendor": "OpenAI",
-      "harness": "Codex CLI",
-      "effort": "high",
-      "nRuns": 1,
-      "date": "2026-09-23",
-      "local": false,
-      "planted": 9.0,
-      "unplanted": 9.0,
-      "total": 18.0,
-      "costUsd": 0.13,
-      "costKind": "list",
-      "rank": 124,
-      "plantedRank": 136,
-      "frontier": true
     },
     {
       "id": "Qwen3.8-27B (xhigh effort, Alibaba API) - mean of 3",
@@ -2300,8 +2552,8 @@
       "total": 17.3,
       "costUsd": 5.55,
       "costKind": "list",
-      "rank": 127,
-      "plantedRank": 117,
+      "rank": 141,
+      "plantedRank": 133,
       "frontier": false
     },
     {
@@ -2318,8 +2570,8 @@
       "total": 17.0,
       "costUsd": 0.79,
       "costKind": "bill",
-      "rank": 128,
-      "plantedRank": 125,
+      "rank": 142,
+      "plantedRank": 140,
       "frontier": false
     },
     {
@@ -2336,8 +2588,8 @@
       "total": 16.4,
       "costUsd": 0.56,
       "costKind": "list",
-      "rank": 129,
-      "plantedRank": 134,
+      "rank": 143,
+      "plantedRank": 149,
       "frontier": false
     },
     {
@@ -2354,8 +2606,8 @@
       "total": 16.4,
       "costUsd": 5.61,
       "costKind": "list",
-      "rank": 129,
-      "plantedRank": 134,
+      "rank": 143,
+      "plantedRank": 149,
       "frontier": false
     },
     {
@@ -2372,8 +2624,8 @@
       "total": 16.3,
       "costUsd": 0.43,
       "costKind": "list",
-      "rank": 131,
-      "plantedRank": 133,
+      "rank": 145,
+      "plantedRank": 148,
       "frontier": false
     },
     {
@@ -2390,8 +2642,8 @@
       "total": 16.0,
       "costUsd": 2.66,
       "costKind": "list",
-      "rank": 132,
-      "plantedRank": 129,
+      "rank": 146,
+      "plantedRank": 144,
       "frontier": false
     },
     {
@@ -2408,8 +2660,8 @@
       "total": 14.6,
       "costUsd": 0.31,
       "costKind": "list",
-      "rank": 133,
-      "plantedRank": 142,
+      "rank": 147,
+      "plantedRank": 157,
       "frontier": false
     },
     {
@@ -2426,8 +2678,8 @@
       "total": 14.0,
       "costUsd": 1.52,
       "costKind": "bill",
-      "rank": 134,
-      "plantedRank": 122,
+      "rank": 148,
+      "plantedRank": 138,
       "frontier": false
     },
     {
@@ -2444,8 +2696,8 @@
       "total": 14.0,
       "costUsd": 1.08,
       "costKind": "bill",
-      "rank": 134,
-      "plantedRank": 125,
+      "rank": 148,
+      "plantedRank": 140,
       "frontier": false
     },
     {
@@ -2462,8 +2714,8 @@
       "total": 14.0,
       "costUsd": 0.33,
       "costKind": "list",
-      "rank": 134,
-      "plantedRank": 136,
+      "rank": 148,
+      "plantedRank": 151,
       "frontier": false
     },
     {
@@ -2480,8 +2732,8 @@
       "total": 13.0,
       "costUsd": 1.61,
       "costKind": "list",
-      "rank": 137,
-      "plantedRank": 131,
+      "rank": 151,
+      "plantedRank": 146,
       "frontier": false
     },
     {
@@ -2498,8 +2750,8 @@
       "total": 13.0,
       "costUsd": 0.42,
       "costKind": "list",
-      "rank": 137,
-      "plantedRank": 136,
+      "rank": 151,
+      "plantedRank": 151,
       "frontier": false
     },
     {
@@ -2516,26 +2768,8 @@
       "total": 13.0,
       "costUsd": 11.38,
       "costKind": "list",
-      "rank": 137,
-      "plantedRank": 136,
-      "frontier": false
-    },
-    {
-      "id": "GPT-6 Luna (low effort)",
-      "model": "GPT-6 Luna",
-      "vendor": "OpenAI",
-      "harness": "Codex CLI",
-      "effort": "low",
-      "nRuns": 1,
-      "date": "2026-09-23",
-      "local": false,
-      "planted": 4.0,
-      "unplanted": 9.0,
-      "total": 13.0,
-      "costUsd": 0.2,
-      "costKind": "list",
-      "rank": 137,
-      "plantedRank": 145,
+      "rank": 151,
+      "plantedRank": 151,
       "frontier": false
     },
     {
@@ -2552,8 +2786,8 @@
       "total": 12.4,
       "costUsd": 2.97,
       "costKind": "bill",
-      "rank": 141,
-      "plantedRank": 132,
+      "rank": 154,
+      "plantedRank": 147,
       "frontier": false
     },
     {
@@ -2570,9 +2804,27 @@
       "total": 12.0,
       "costUsd": 17.96,
       "costKind": "list",
-      "rank": 142,
-      "plantedRank": 136,
+      "rank": 155,
+      "plantedRank": 151,
       "frontier": false
+    },
+    {
+      "id": "GPT-6 Luna (high effort) - mean of 5",
+      "model": "GPT-6 Luna",
+      "vendor": "OpenAI",
+      "harness": "Codex CLI",
+      "effort": "high",
+      "nRuns": 5,
+      "date": "2026-12-08",
+      "local": false,
+      "planted": 8.6,
+      "unplanted": 3.2,
+      "total": 11.8,
+      "costUsd": 0.12,
+      "costKind": "list",
+      "rank": 156,
+      "plantedRank": 156,
+      "frontier": true
     },
     {
       "id": "GPT-6.1 Terra (low effort) - mean of 3",
@@ -2588,8 +2840,8 @@
       "total": 11.0,
       "costUsd": 0.3,
       "costKind": "list",
-      "rank": 143,
-      "plantedRank": 143,
+      "rank": 157,
+      "plantedRank": 158,
       "frontier": false
     },
     {
@@ -2606,8 +2858,8 @@
       "total": 11.0,
       "costUsd": 1.08,
       "costKind": "list",
-      "rank": 143,
-      "plantedRank": 143,
+      "rank": 157,
+      "plantedRank": 158,
       "frontier": false
     },
     {
@@ -2624,8 +2876,26 @@
       "total": 10.0,
       "costUsd": 21.3,
       "costKind": "list",
-      "rank": 145,
-      "plantedRank": 136,
+      "rank": 159,
+      "plantedRank": 151,
+      "frontier": false
+    },
+    {
+      "id": "GPT-6 Luna (low effort) - mean of 3",
+      "model": "GPT-6 Luna",
+      "vendor": "OpenAI",
+      "harness": "Codex CLI",
+      "effort": "low",
+      "nRuns": 3,
+      "date": "2026-12-08",
+      "local": false,
+      "planted": 4.7,
+      "unplanted": 3.7,
+      "total": 8.4,
+      "costUsd": 0.22,
+      "costKind": "list",
+      "rank": 160,
+      "plantedRank": 160,
       "frontier": false
     },
     {
@@ -2642,9 +2912,27 @@
       "total": 6.0,
       "costUsd": 8.61,
       "costKind": "bill",
-      "rank": 146,
-      "plantedRank": 145,
+      "rank": 161,
+      "plantedRank": 161,
       "frontier": false
+    },
+    {
+      "id": "GPT-6 Luna (medium effort) - mean of 3",
+      "model": "GPT-6 Luna",
+      "vendor": "OpenAI",
+      "harness": "Codex CLI",
+      "effort": "medium",
+      "nRuns": 3,
+      "date": "2026-12-08",
+      "local": false,
+      "planted": 3.7,
+      "unplanted": 2.3,
+      "total": 6.0,
+      "costUsd": 0.07,
+      "costKind": "list",
+      "rank": 161,
+      "plantedRank": 163,
+      "frontier": true
     },
     {
       "id": "GPT-5.6 Luna (low effort)",
@@ -2660,9 +2948,9 @@
       "total": 5.0,
       "costUsd": 0.1,
       "costKind": "list",
-      "rank": 147,
-      "plantedRank": 145,
-      "frontier": true
+      "rank": 163,
+      "plantedRank": 161,
+      "frontier": false
     },
     {
       "id": "Gemma 4 31B 4-bit (OpenRouter/CoreWeave)",
@@ -2678,27 +2966,9 @@
       "total": 5.0,
       "costUsd": 0.56,
       "costKind": "bill",
-      "rank": 147,
-      "plantedRank": 149,
+      "rank": 163,
+      "plantedRank": 164,
       "frontier": false
-    },
-    {
-      "id": "GPT-6 Luna (medium effort)",
-      "model": "GPT-6 Luna",
-      "vendor": "OpenAI",
-      "harness": "Codex CLI",
-      "effort": "medium",
-      "nRuns": 1,
-      "date": "2026-09-23",
-      "local": false,
-      "planted": 4.0,
-      "unplanted": 0.0,
-      "total": 4.0,
-      "costUsd": 0.06,
-      "costKind": "list",
-      "rank": 149,
-      "plantedRank": 145,
-      "frontier": true
     },
     {
       "id": "Haiku 4.5 - mean of 2",
@@ -2714,8 +2984,8 @@
       "total": 4.0,
       "costUsd": 2.22,
       "costKind": "list",
-      "rank": 149,
-      "plantedRank": 150,
+      "rank": 165,
+      "plantedRank": 165,
       "frontier": false
     },
     {
@@ -2732,8 +3002,8 @@
       "total": 0.3,
       "costUsd": 0.11,
       "costKind": "bill",
-      "rank": 151,
-      "plantedRank": 151,
+      "rank": 166,
+      "plantedRank": 166,
       "frontier": false
     },
     {
@@ -2750,8 +3020,8 @@
       "total": 0.0,
       "costUsd": 0.11,
       "costKind": "bill",
-      "rank": 152,
-      "plantedRank": 151,
+      "rank": 167,
+      "plantedRank": 166,
       "frontier": false
     }
   ],
