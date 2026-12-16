@@ -176,6 +176,6 @@ evidence still moves the Plan ranking.
 
 1. **How time enters cost:** money 15 / time 10 inside the 25% cost share (recommended), money 20 / time 5, or time
    added as dollars at a rate ($5/h).
-2. **Time source:** the AA + VulcanBench blend (recommended), AA's derived time only, or VulcanBench only.
+2. **Time source:** decided 2026-12-16 17:35 UTC, the owner chose the AA + VulcanBench blend.
 3. **Missing-time rule (section 4.2):** a row with no time is scored at the slow end of the frozen range, with no label.
    This amends "no cost, no value score". It affects no row today and is settled together with choice 1.
