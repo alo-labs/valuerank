@@ -1,45 +1,55 @@
-"""Illustrative impact of adding a time cost to ValueRank's cost (plan only; not the build).
+"""Illustrative impact of a time cost on ValueRank's cost (plan evidence only; not the build).
 
-Reads the published scores (data/scores.json), AA's Intelligence Index time per task from the
-2026-12-03 AA model-page capture (data/aa/aa_v432_snapshot.json) and VulcanBench v4's mean
-minutes per task (research/2026-12-08-adopt-vulcan-argo/vulcan/swe-v4-board.csv).
+Inputs: data/scores.json (published rows), data/aa/aa_v432_snapshot.json (AA model pages, 2026-12-03) and
+research/2026-12-08-adopt-vulcan-argo/vulcan/swe-v4-board.csv (VulcanBench v4 mean_minutes).
 
-Simplifications (the build would differ): anchors are re-padded over each ranking's rows
-(min/2, max*2) at every rate instead of the frozen, versioned anchors, and the quality score
-is the published displayed value. Ranks at rate 0 therefore differ slightly from the live ones.
-Run from the repository root: python3 research/2026-12-16-time-cost-plan/simulate.py
+Time sources per configuration (seconds per task):
+- aa:     AA `intelligenceIndexTimePerTask`. It equals Index-weighted output tokens per task / headline output speed
+          (checked to machine precision), i.e. derived generation time, not a timed run.
+- vulcan: VulcanBench `mean_minutes` x 60, measured wall clock in the vendor harness (23 tasks), rescaled to the AA scale
+          by the cohort median ratio (a constant that the build would freeze with the anchors).
+- blend:  geometric mean of the two.
+Basket hours = seconds per task x effective task count / 3600, where effective task count = basket API cost / AA Index
+cost per task (time and cost share AA's Index weighting).
+
+Approaches:
+- additive R: total cost = money + R x basket hours (API money = basket API cost; Plan money = that / Value Multiple).
+- split:      cost score = (15 x money score + 10 x time score) / 25, each log-scaled on its own padded range.
+Simplifications: anchors re-padded over each ranking's rows (min/2, max x 2) instead of frozen anchors; quality is the
+published displayed value. Run from the repository root.
 """
 import csv, json, math, statistics
 
-BASKET_TASKS = 1116  # the six AA Index SDLC evaluations now in every workload (valuerank/basket.py)
-RATES = [0, 10, 25, 50, 100]
-
 scores = json.load(open("data/scores.json"))
 pages = json.load(open("data/aa/aa_v432_snapshot.json"))["pages"]
-aa = {p["id"].replace(".", "-"): p["model"].get("intelligenceIndexTimePerTask") for p in pages}
-aa["claude-haiku-5-5-xhigh"] = aa["claude-haiku-5-5"]  # AA's unsuffixed page is the xhigh row
-names = {p["id"].replace(".", "-"): p["model"]["shortName"] for p in pages}
-names["claude-haiku-5-5-xhigh"] = names["claude-haiku-5-5"]
+M = {p["id"].replace(".", "-"): p["model"] for p in pages}
+M["claude-haiku-5-5-xhigh"] = M["claude-haiku-5-5"]  # AA's unsuffixed page is the xhigh row
 
 vb = {}
 for r in csv.DictReader(open("research/2026-12-08-adopt-vulcan-argo/vulcan/swe-v4-board.csv")):
-    eff = {"extra-high": "xhigh"}.get(r["effort"], r["effort"])
-    vb[(r["model"], eff)] = float(r["mean_minutes"]) * 60
+    vb[(r["model"], {"extra-high": "xhigh"}.get(r["effort"], r["effort"]))] = float(r["mean_minutes"]) * 60
 
 
-def vulcan_seconds(slug):
-    name = names[slug]
+def vulcan_raw(slug):
+    name = M[slug]["shortName"]
     base, eff = name.split(" (")[0], name.split("(")[1].rstrip(")")
-    for (m, e), s in vb.items():
-        if base.endswith(m) and e == eff:
-            return s
-    return None
+    return next((s for (m, e), s in vb.items() if base.endswith(m) and e == eff), None)
 
 
-slugs = sorted({r["aaSlug"] for r in scores["v3"]["rows"]})
-pairs = [(aa[s], vulcan_seconds(s)) for s in slugs if vulcan_seconds(s)]
-ratio = statistics.median(v / a for a, v in pairs)  # VulcanBench seconds per AA-equivalent second
-blend = {s: math.sqrt(aa[s] * (vulcan_seconds(s) / ratio)) if vulcan_seconds(s) else aa[s] for s in slugs}
+slugs = sorted({r["aaSlug"] for t in [scores["v3"], *scores["v3Tracks"].values()] for r in t["rows"]})
+aa = {s: M[s]["intelligenceIndexTimePerTask"] for s in slugs}
+ratio = statistics.median(vulcan_raw(s) / aa[s] for s in slugs)
+TIME = {"aa": aa, "vulcan": {s: vulcan_raw(s) / ratio for s in slugs}}
+TIME["blend"] = {s: math.sqrt(aa[s] * TIME["vulcan"][s]) for s in slugs}
+
+
+def eff_tasks(r):
+    return r["api"]["costUsd"] / M[r["aaSlug"]]["intelligenceIndexCostPerTask"]["cost"]["total"]
+
+
+def logscore(values):
+    lo, hi = min(values) / 2, max(values) * 2
+    return [100 * (math.log(hi) - math.log(v)) / (math.log(hi) - math.log(lo)) for v in values]
 
 
 def ranks(values):
@@ -50,30 +60,52 @@ def ranks(values):
     return out
 
 
-def run(rows, basis, times, rate):
-    costs = []
-    for r in rows:
-        money = (r["api"] if basis == "api" else r["planScore"])["costUsd"]
-        costs.append(money + rate * times[r["aaSlug"]] * BASKET_TASKS / 3600)
-    lo, hi = min(costs) / 2, max(costs) * 2
-    s = [100 * (math.log(hi) - math.log(c)) / (math.log(hi) - math.log(lo)) for c in costs]
-    v = [0.25 * a + 0.75 * r["quality"]["displayed"] for a, r in zip(s, rows)]
-    return ranks(v), costs
+def money(r, basis):
+    return r["api"]["costUsd"] if basis == "api" else r["planScore"]["costUsd"]
 
 
-print(f"VulcanBench-to-AA median time ratio: {ratio:.2f} (n={len(pairs)})")
+def run(rows, basis, approach, src="aa", rate=0.0):
+    hours = [TIME[src][r["aaSlug"]] * eff_tasks(r) / 3600 for r in rows]
+    if approach == "additive":
+        s = logscore([money(r, basis) + rate * h for r, h in zip(rows, hours)])
+    else:
+        sm, st = logscore([money(r, basis) for r in rows]), logscore(hours)
+        s = [(15 * a + 10 * b) / 25 for a, b in zip(sm, st)]
+    return ranks([0.25 * a + 0.75 * r["quality"]["displayed"] for a, r in zip(s, rows)])
+
+
+def spearman(a, b):
+    n = len(a)
+    return 1 - 6 * sum((x - y) ** 2 for x, y in zip(a, b)) / (n * (n * n - 1))
+
+
+print(f"VulcanBench/AA median time ratio {ratio:.2f}; effective basket tasks per row "
+      f"{min(map(eff_tasks, scores['v3']['rows'])):.0f}-{max(map(eff_tasks, scores['v3']['rows'])):.0f}")
 tracks = {"ValueRank": scores["v3"], "Frontier Leaders": scores["v3Tracks"]["max"], "AI Coding Daily": scores["v3Tracks"]["aicd"]}
 for label, t in tracks.items():
     for basis in ("api", "plan"):
         key = "api" if basis == "api" else "planScore"
         rows = [r for r in t["rows"] if (r.get(key) or {}).get("costUsd")]
-        base, _ = run(rows, basis, aa, 0)
+        cols = [("now", run(rows, basis, "additive"))]
+        for src in ("aa", "blend"):
+            for rate in (2, 5, 25):
+                cols.append((f"{src} +${rate}/h", run(rows, basis, "additive", src, rate)))
+            cols.append((f"{src} split 15/10", run(rows, basis, "split", src)))
         print(f"\n### {label}, {basis.upper()} basis ({len(rows)} rows)\n")
-        print("| Configuration | AA s/task | Blend s/task | Money $ | Time $ at $25/h | Rank $0 | AA $10 | AA $25 | AA $50 | AA $100 | Blend $25 |")
-        print("|---|---|---|---|---|---|---|---|---|---|---|")
-        res = {rate: run(rows, basis, aa, rate)[0] for rate in RATES}
-        bl = run(rows, basis, blend, 25)[0]
+        print("| Configuration | Money $ | AA s/task | VulcanBench s/task (AA scale) | " + " | ".join(c for c, _ in cols) + " |")
+        print("|---|---|---|---|" + "---|" * len(cols))
         for i, r in enumerate(rows):
-            money = r[key]["costUsd"]
-            tc = 25 * aa[r["aaSlug"]] * BASKET_TASKS / 3600
-            print(f"| {r['name']} | {aa[r['aaSlug']]:.0f} | {blend[r['aaSlug']]:.0f} | {money:,.0f} | {tc:,.0f} | {base[i]} | {res[10][i]} | {res[25][i]} | {res[50][i]} | {res[100][i]} | {bl[i]} |")
+            print(f"| {r['name']} | {money(r, basis):,.0f} | {aa[r['aaSlug']]:.0f} | {TIME['vulcan'][r['aaSlug']]:.0f} | "
+                  + " | ".join(str(c[1][i]) for c in cols) + " |")
+        if basis == "plan":
+            # how much the Value Multiple still matters: the same scoring with the plan money left out entirely
+            for src, approach, rate in (("aa", "additive", 5), ("aa", "additive", 25), ("aa", "split", 0)):
+                with_vm = run(rows, basis, approach, src, rate)
+                hours = [TIME[src][r["aaSlug"]] * eff_tasks(r) / 3600 for r in rows]
+                st = logscore(hours) if approach == "split" else logscore([rate * h for h in hours])
+                if approach == "split":
+                    sm = logscore([money(r, basis) for r in rows]); st = [(15 * a + 10 * b) / 25 for a, b in zip([50] * len(rows), st)]
+                no_vm = ranks([0.25 * a + 0.75 * r["quality"]["displayed"] for a, r in zip(st, rows)])
+                print(f"\nValue Multiple's reach ({src} {approach} {rate or ''}): largest rank move if plan money is dropped "
+                      f"{max(abs(a - b) for a, b in zip(with_vm, no_vm))}")
+        print("\nLargest rank move against now: " + ", ".join(f"{c} {max(abs(a - b) for a, b in zip(v, cols[0][1]))}" for c, v in cols[1:]))
