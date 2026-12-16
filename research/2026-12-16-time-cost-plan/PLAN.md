@@ -1,7 +1,7 @@
 # Plan: count the time a model takes in ValueRank's cost
 
 Status: **approved by the owner** (2026-12-16 17:35 UTC: money 15 / time 10, configurable on the website; AA +
-VulcanBench blend). Revision 4. Implementation has not started.
+VulcanBench blend). Revision 4. Planning only: not to be implemented now (owner, 2026-12-16 17:36 UTC).
 Owner ask (2026-12-16 15:52 UTC): use the time benchmarks take as a proxy for one average time per task for each
 model-effort pair, and add a money proxy of that time to the monetary cost.
 
