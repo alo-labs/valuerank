@@ -119,7 +119,9 @@ such, with a published sensitivity table at $0, $10, $25, $50 and $100 an hour. 
    in `valuerank/value_v3.py` and `build_scores.py`; diagnostics (effective plan advantage, sensitivity).
 4. Re-freeze anchors (O12) with the dual run, following `research/2026-12-08-adopt-vulcan-argo/refreeze.py`.
 5. Site and docs: table columns, methodology section, `docs/site-data-contract.md`.
-6. Release per `docs/refresh-and-release.md`: full tests on GitHub CI, merge, green main, tag and GitHub release from the
+6. Testing: CI runs on GitHub from the pushed branch; any heavy pre-CI testing (full suites, coverage) runs in a Claude
+   cloud session on the Claude ladders, and only light checks run on the Mac (project instructions, 2026-12-16).
+7. Release per `docs/refresh-and-release.md`: merge once CI is green, green CI on main, tag and GitHub release from the
    Mac, changelog, live check.
 
 ## 9. Open choices for the owner
