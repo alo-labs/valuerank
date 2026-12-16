@@ -1,7 +1,7 @@
 # Plan: count the time a model takes in ValueRank's cost
 
-Status: **revised draft for owner approval** (2026-12-16, revision 3, after two Advisor reviews). Nothing in the build,
-data or site changes until Shafqat approves it.
+Status: **approved by the owner** (2026-12-16 17:35 UTC: money 15 / time 10, configurable on the website; AA +
+VulcanBench blend). Revision 4. Implementation has not started.
 Owner ask (2026-12-16 15:52 UTC): use the time benchmarks take as a proxy for one average time per task for each
 model-effort pair, and add a money proxy of that time to the monetary cost.
 
@@ -151,6 +151,19 @@ evidence still moves the Plan ranking.
 - **Decision record:** the owner's choices go into `AGENTS.md` and the decision ledger under the next free
   owner-decision number, including any departure from adding time as dollars.
 
+## 7a. Visitor-configurable money/time split (owner, 2026-12-16)
+
+- Each ranking page gets a control for the split of the 25% cost share between money and time (for example a slider
+  from money 25 / time 0 to money 0 / time 25), defaulting to the published 15 / 10.
+- The build publishes each row's frozen-anchor money score, time score and quality score in `data/scores.json`, so the
+  page recomputes cost score, value and rank in the browser with the same formula, with no other data needed.
+- The published ranking (labels, release gates, intervals, scenario shares, noise bands and the dual run) stays the one
+  at 15 / 10. A visitor's other split shows a re-ranked table marked "custom split, not the published ranking", with
+  labels and noise bands hidden, because those are computed only for the published weights.
+- The chosen split is kept in the page address, so a custom view can be shared, and it resets to 15 / 10 by default.
+- Tests: the in-browser recomputation reproduces the build's published values at 15 / 10 exactly, and at a few other
+  splits it matches a Python reference computed in the test suite.
+
 ## 8. Implementation steps (after approval)
 
 1. Tests first, as in section 1.
@@ -166,7 +179,7 @@ evidence still moves the Plan ranking.
      rate) beside `COST_WEIGHT_PCT` in `valuerank/plan_costs.py`.
    - Add the per-part clip gate and the interval time stream.
 4. Re-freeze anchors (O12) with the dual run, following `research/2026-12-08-adopt-vulcan-argo/refreeze.py`.
-5. Site and docs: table columns, the methodology section and `docs/site-data-contract.md`.
+5. Site and docs: table columns, the split control (7a), the methodology section and `docs/site-data-contract.md`.
 6. Testing: CI runs on GitHub from the pushed branch. Any heavy pre-CI testing (full suites, coverage) runs in a Claude
    cloud session on the Claude ladders. Only light checks run on the Mac (project instructions, 2026-12-16).
 7. Release per `docs/refresh-and-release.md`: merge once CI is green, check CI is green on main, publish the tag and
@@ -174,8 +187,8 @@ evidence still moves the Plan ranking.
 
 ## 9. Open choices for the owner
 
-1. **How time enters cost:** money 15 / time 10 inside the 25% cost share (recommended), money 20 / time 5, or time
-   added as dollars at a rate ($5/h).
+1. **How time enters cost:** decided 2026-12-16 17:35 UTC, the owner chose money 15 / time 10 inside the 25% cost share,
+   **user-configurable on the website** (section 7a).
 2. **Time source:** decided 2026-12-16 17:35 UTC, the owner chose the AA + VulcanBench blend.
 3. **Missing-time rule (section 4.2):** a row with no time is scored at the slow end of the frozen range, with no label.
    This amends "no cost, no value score". It affects no row today and is settled together with choice 1.
