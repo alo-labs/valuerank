@@ -34,7 +34,7 @@ BUG_HUNT_BUGS = 105.0
 # denominator from the board; the default before it is set is the planted count alone (fixtures).
 BUG_HUNT_SCALE = {"maxPlanted": BUG_HUNT_BUGS, "maxUnplanted": 0.0, "scale": BUG_HUNT_BUGS}
 MISSING_UPPER: dict = {}
-AICD_POINTS = 80.0  # O2XX-AICD (2026-12-17): the board's new weights -- Laravel 10 + React-TS 10 + Python 20 + Improve-Speed 20 + Edge 20 = 80 points, scaled to 0-100 (supersedes O215/O228's 90-point mix; the Bug Finding column and consistency penalty stay out)
+AICD_POINTS = 80.0  # O236 (2026-12-17): the board's new weights -- Laravel 10 + React-TS 10 + Python 20 + Improve-Speed 20 + Edge 20 = 80 points, scaled to 0-100 (supersedes O215/O228's 90-point mix; the Bug Finding column and consistency penalty stay out)
 
 
 @dataclass(frozen=True)
@@ -204,7 +204,7 @@ def fraction_z(value: float, half_width: float = 0.0) -> Observation:
 
 
 def aicd_z(points: float) -> Observation:
-    """AI Coding Daily points out of 80 at the board's new weights (O2XX-AICD; Bug Finding column and consistency penalty excluded), on anchors 0 and 80."""
+    """AI Coding Daily points out of 80 at the board's new weights (O236; Bug Finding column and consistency penalty excluded), on anchors 0 and 80."""
 
     return Observation(clip(100.0 * points / AICD_POINTS))
 

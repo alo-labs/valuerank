@@ -101,7 +101,7 @@ LEAF_INFO = {
     "vibeCode": {"unit": "% of test workflows passed", "url": "https://www.vals.ai/benchmarks/vibe-code"},
     "codeMigration": {"unit": "% of hidden tests passed", "url": "https://www.vals.ai/benchmarks/code-migration-v1-1"},
     "livebench2Overall": {"unit": "LiveBench's weighted Overall of seven category scores (0-100)", "url": "https://livebench.ai/new"},
-    "aiCodingDaily": {"unit": "points of 80", "url": "https://aicodingdaily.com/leaderboard"},  # O2XX-AICD
+    "aiCodingDaily": {"unit": "points of 80", "url": "https://aicodingdaily.com/leaderboard"},  # O236
     # O230, O231 (2026-12-08).
     "vulcanBench": {"unit": "combined score (0-100)", "url": "https://vulcanbench.com/leaderboard.html"},
     "argoBench": {"unit": "mean task score (0-100)", "url": "https://argo-bench.com/#leaderboard"},

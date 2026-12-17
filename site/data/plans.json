@@ -1,8 +1,8 @@
 {
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-17",
   "upstream": {
     "aaIndexVersion": "5.0.2",
-    "observedAt": "2026-12-03"
+    "observedAt": "2026-12-17"
   },
   "policy": {
     "announcedChanges": {
@@ -33,7 +33,7 @@
           "effective": "2026-12-07",
           "change": "purchased usage credits expire after 12 months (plan allowances untouched)",
           "source": "research/2026-11-26-plan-allowances/changes.json (anthropic-usage-credit-expiry)",
-          "status": "announced, not in force"
+          "status": "in force from 2026-12-07; typed as a credit record in reportEligibilityProfile.partitionSplits at v3.13.0 (E4c)"
         },
         {
           "provider": "OpenAI",
@@ -65,8 +65,8 @@
       ]
     },
     "reportingWindow": {
-      "start": "2026-11-03",
-      "end": "2026-12-03"
+      "start": "2026-11-17",
+      "end": "2026-12-17"
     },
     "planAliases": {
       "Claude Max 5x": {
@@ -80,7 +80,7 @@
         "source": "Anthropic announcement, 2026-10-30"
       }
     },
-    "searchCutoff": "2026-12-03",
+    "searchCutoff": "2026-12-17",
     "searchLog": [
       {
         "searchedOn": "2026-10-08",
@@ -429,6 +429,135 @@
           {
             "provider": "Google",
             "item": "reported one-time global reset of Antigravity Gemini quotas on 2026-12-01 about 06:19 UTC and removal of Gemini 3.8 Flash and Gemini 4 Argon (neither in the cohort); not a limit, price or metering change (O83, O99); no tabulated reading spans it (O112)"
+          }
+        ]
+      },
+      {
+        "searchedOn": "2026-12-17",
+        "scope": "December all-provider four-stage search (O222) for the v3.13.0 release: every cohort model (Claude Fable 5.2, Claude Haiku 5.5, Claude Opus 5.5; GPT-6 Luna, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6.2 Sol, GPT-6.2 Astra, GPT-6.3 Astra; Gemini 4 Neon, Gemini 4 Carbon; Muse Ember 1.1, Muse Ember; Tencent Hy4 Flash; efforts pool, O87) on every listed first-party plan of Anthropic, OpenAI, Google, Meta and Tencent, window 2026-11-17..2026-12-17 (E213). Per-lane records: research/2026-12-17-ember-1-1-admission/plan/{anthropic,openai,google,meta,tencent}/.",
+        "record": "research/2026-12-17-ember-1-1-admission/plan/",
+        "providers": [
+          "Anthropic",
+          "OpenAI",
+          "Google",
+          "Meta",
+          "Tencent"
+        ],
+        "models": [
+          "Claude Fable 5.2",
+          "Claude Haiku 5.5",
+          "Claude Opus 5.5",
+          "GPT-6 Luna",
+          "GPT-6.1 Terra",
+          "GPT-6.1 Sol",
+          "GPT-6.2 Sol",
+          "GPT-6.2 Astra",
+          "GPT-6.3 Astra",
+          "Gemini 4 Neon",
+          "Gemini 4 Carbon",
+          "Muse Ember 1.1",
+          "Muse Ember",
+          "Tencent Hy4 Flash"
+        ],
+        "plans": [
+          "Claude Pro",
+          "Claude Max 5x",
+          "Claude Max 20x",
+          "ChatGPT Plus",
+          "ChatGPT Pro 100",
+          "ChatGPT Pro 200",
+          "ChatGPT Pro 500",
+          "Google AI Pro",
+          "Google AI Ultra 5x",
+          "Google AI Ultra 20x",
+          "Muse Code Everyday",
+          "Muse Code High",
+          "Muse Code Power",
+          "Muse Code Maximum",
+          "Token Plan Personal Lite",
+          "Token Plan Personal Standard",
+          "Token Plan Personal Pro",
+          "Token Plan Personal Max"
+        ],
+        "reached": "provider pricing, help, release-note and docs pages (archived with SHA-256); SemiAnalysis article re-read (O130); Hacker News Algolia; Reddit via Arctic Shift (partly HTTP 422/429); Bluesky; GitHub issue/code search; Google AI developer forum; OpenAI community; X posts by id via fxtwitter; Meta trackers (NavHur/slopsubs); Tencent Cloud docs (intl 1300/81315-81318, China 1823/*); AI Coding Daily and Wokey as cross-checks. Stage 1 for every provider ran as the Mac session's WebSearch supplement in extended mode (stage1/supplement-websearch.md and archive-websearch/ in each lane), the stronger form of plain web search, after the Pi lanes' direct-fetch sweeps; the Anthropic lane's own check_deliverables.py still FAILs its stage-1 WebSearch line only because that supplement ran in extended mode, and the lane-local check is left as it is.",
+        "unreachable": "reddit.com directly (HTTP 403; mirror used); X search and Threads search (login walls); Bluesky search API (HTTP 403 in the Anthropic lane); LINUX DO and Zhihu (Cloudflare, not automated); PullPush (403); Arctic Shift subreddit grids partly HTTP 422/429 or 400; Reddit 2026-12-13..17 in the Meta lane (not reached, stated as a gap); claude -p (HTTP 401, expired sign-in on the Mac, so HyperResearch ran by hand / by nested Pi as recorded per stage)",
+        "changesFound": "research/2026-12-17-ember-1-1-admission/plan/*/README.md and reports.json: OpenAI GPT-6.3 Astra launch 2026-12-11 (limit, benign, model-scoped, factor 3.0); OpenAI Chat/Work shared meter 2026-12-14 (metering, logged); Anthropic purchased-credit expiry in force 2026-12-07 (credit, adverse for purchased credits only); Google Carbon API list price $2/$10 -> $4/$20 on 2026-12-01 (price, unclear) and reported quota-weight doubling (metering, aggregator-sourced, logged); Tencent Hy4 flash coefficient promotions (metering, logged); Meta Muse Code 'video creation' metering wording (E365, metering-only, logged); SemiAnalysis 2026-12-14 X post on GPT-6.3 Astra recorded as a watch item only (O40, not the selected article, changes nothing).",
+        "qualifyingNewReports": 0,
+        "qualifyingNewReportsNote": "no new concordant weekly or monthly pair on any cell in the 2026-11-17..2026-12-17 window. Already-admitted pairs stand (GPT-6.2 Sol/Astra on ChatGPT Plus and Gemini 4 Neon on Google AI Pro, O223; the owner's O234 Muse Ember 1.1 Power reading; the O235 Wokey Claude medians admitted by main's v3.12.0). GPT-6.3 Astra x ChatGPT Plus has one firm eligible observer (AI Coding Daily, 2026-12-12); Tencent Hy4 Flash has none on any Token Plan tier. Anthropic cells: Huryn and Apprehensive readings are single-observer in their cells and the Ultra Fable pair is discordant (O86).",
+        "stages": [
+          {
+            "stage": "plain web search",
+            "actualStage": "Plain web search (direct fetches in the Pi lanes, then the Mac WebSearch supplement in extended mode for every provider)",
+            "record": "research/2026-12-17-ember-1-1-admission/plan/anthropic/stage1/README.md; research/2026-12-17-ember-1-1-admission/plan/openai/stage1/README.md; research/2026-12-17-ember-1-1-admission/plan/google/stage1/README.md; research/2026-12-17-ember-1-1-admission/plan/meta/stage1/README.md; research/2026-12-17-ember-1-1-admission/plan/tencent/stage1/README.md",
+            "outcome": "Anthropic: 67 archives; Huryn's two in-window Max 5x readings counted. OpenAI: 45 rows; 2026-12-11 GPT-6.3 Astra launch and 2026-12-14 shared meter found. Google: official pages, forum and GitHub issues; Carbon price step noted. Meta: 25 archives; video-creation metering wording found (E365). Tencent: 40 archives; no eligible report. Stage 1 for every provider ran as the Mac session's WebSearch supplement in extended mode (stage1/supplement-websearch.md and archive-websearch/ in each lane), the stronger form of plain web search, after the Pi lanes' direct-fetch sweeps; the Anthropic lane's own check_deliverables.py still FAILs its stage-1 WebSearch line only because that supplement ran in extended mode, and the lane-local check is left as it is."
+          },
+          {
+            "stage": "Claude's Deep Research",
+            "actualStage": "Claude's Deep Research (anthropic-skills:deep-research method by hand in each lane)",
+            "record": "research/2026-12-17-ember-1-1-admission/plan/anthropic/stage2/README.md; research/2026-12-17-ember-1-1-admission/plan/openai/stage2/README.md; research/2026-12-17-ember-1-1-admission/plan/google/stage2/README.md; research/2026-12-17-ember-1-1-admission/plan/meta/stage2/README.md; research/2026-12-17-ember-1-1-admission/plan/tencent/stage2/README.md",
+            "outcome": "Anthropic: Apprehensive_Sky5123 is one 4-week fit (one observer). OpenAI: no new eligible report. Google: no new concordant pair. Meta: no second observer. Tencent: intl docs 81315-81318 read in full; no eligible report."
+          },
+          {
+            "stage": "Silver Bullet's Deep Research",
+            "actualStage": "Silver Bullet's Deep Research (silver-deep-research, deep mode, in each lane)",
+            "record": "research/2026-12-17-ember-1-1-admission/plan/anthropic/stage3/README.md; research/2026-12-17-ember-1-1-admission/plan/openai/stage3/README.md; research/2026-12-17-ember-1-1-admission/plan/google/stage3/README.md; research/2026-12-17-ember-1-1-admission/plan/meta/stage3/README.md; research/2026-12-17-ember-1-1-admission/plan/tencent/stage3/README.md",
+            "outcome": "Every lane PASS on its phase/citation gates; no new concordant pair on any cell (OpenAI quote check: 3 of 8 exact, not used alone for any verdict)."
+          },
+          {
+            "stage": "HyperResearch",
+            "actualStage": "HyperResearch (hyperresearch 0.13.3; full tier by hand in the Anthropic, Google, Meta and OpenAI lanes after claude -p returned HTTP 401 on the expired sign-in; Tencent by a nested Pi run on omniroute/ember-1.1-free; browser-fetcher skipped, no real browser)",
+            "record": "research/2026-12-17-ember-1-1-admission/plan/anthropic/stage4/README.md; research/2026-12-17-ember-1-1-admission/plan/openai/stage4/README.md (full redo); research/2026-12-17-ember-1-1-admission/plan/google/stage4/README.md; research/2026-12-17-ember-1-1-admission/plan/meta/stage4/README.md; research/2026-12-17-ember-1-1-admission/plan/tencent/stage4/README.md",
+            "outcome": "All five lanes completed with run verify PASSED and finish done (OpenAI redone at the full 16-step tier, light run preserved in stage4/run-light/); no new admitting pair anywhere. Anthropic: Ultra Fable pair discordant. OpenAI: GPT-6.3 Astra Plus stays single-observer. Tencent: China Hy4 flash coefficients found on 1823/133811."
+          }
+        ]
+      },
+      {
+        "searchedOn": "2026-12-12",
+        "targetedCells": true,
+        "scope": "Targeted four-stage search (O222/O224) of Muse Ember 1.1 and Muse Ember on every Muse Code tier (Everyday $5, High $15, Power $50, Maximum $200); readings dated 2026-10-02 or later.",
+        "record": "research/2026-12-12-muse-code-four-stage/",
+        "providers": [
+          "Meta"
+        ],
+        "models": [
+          "Muse Ember 1.1",
+          "Muse Ember"
+        ],
+        "plans": [
+          "Muse Code Everyday",
+          "Muse Code High",
+          "Muse Code Power",
+          "Muse Code Maximum"
+        ],
+        "reached": "extended web search plus GitHub, Hacker News and Reddit sweeps; Meta docs, product and pricing pages; NavHur/slopsubs",
+        "unreachable": "linux.do (403); X and Threads search (login walls; 15 of 16 X posts fetched by id); Bluesky public AppView (403 at the edge); GitHub code search (needs a login); stage-3 Arctic Shift grid stopped partway",
+        "changesFound": "research/2026-12-12-muse-code-four-stage/README.md: no fee or limit-size change; the Ember 1.1 API free week 2026-12-08..15 (API only) and the 2026-10-12 metering fix are context; the 'video creation' wording was first seen after this search (E365)",
+        "qualifyingNewReports": 0,
+        "qualifyingNewReportsNote": "one measured Ember 1.1 Everyday weekly reading from one observer (NavHur/slopsubs A1, about $6.40 a week) and one Ember 1.0 five-hour reading (A2, never converted, O80/O82); no second independent observer on any tier; the owner's O234 Power reading of 2026-12-16..17 is recorded separately and is already routed",
+        "stages": [
+          {
+            "stage": "plain web search",
+            "actualStage": "plain web search (extended web search)",
+            "record": "research/2026-12-12-muse-code-four-stage/stage1/README.md",
+            "outcome": "found A1 and A2, both from one observer (NavHur/slopsubs, one Everyday subscription)"
+          },
+          {
+            "stage": "Claude's Deep Research",
+            "actualStage": "Claude's Deep Research (anthropic-skills:deep-research, three researcher lanes plus a writer)",
+            "record": "research/2026-12-12-muse-code-four-stage/stage2/README.md",
+            "outcome": "no second observer; found the masc null reading and the developing-today pooled figures (no model or tokens, not convertible)"
+          },
+          {
+            "stage": "Silver Bullet's Deep Research",
+            "actualStage": "Silver Bullet's Deep Research (silver-deep-research, deep mode)",
+            "record": "research/2026-12-12-muse-code-four-stage/stage3/README.md",
+            "outcome": "no second observer; strict claim check passed (17 factual claims supported); Reddit grid partial as recorded"
+          },
+          {
+            "stage": "HyperResearch",
+            "actualStage": "HyperResearch (hyperresearch 0.13.3, full profile, own venv and vault outside the repo)",
+            "record": "research/2026-12-12-muse-code-four-stage/stage4/README.md",
+            "outcome": "99 archived pages, hashes match; no second observer; nearest miss (Qiita token counts on a free route) carries no plan gauge"
           }
         ]
       }
@@ -927,6 +1056,156 @@
           "date": "2026-11-26",
           "type": "metering",
           "basis": "Antigravity CLI 1.5.17/1.5.18 charged custom agents (--agent) 4x the quota of the default agent for the same tokens (Kevin13 and 12HCL, Google AI developer forum topics 206231 and 206181; Antigravity issue #1890), from about 2026-11-26 until the team reverted it on 2026-11-30; default-agent metering unchanged in a side-by-side test, so it is logged as metering (O99), not an accounting fault. research/2026-12-02-plan-allowances/"
+        },
+        {
+          "provider": "OpenAI",
+          "plans": [
+            "ChatGPT Plus",
+            "ChatGPT Pro 100",
+            "ChatGPT Pro 200",
+            "ChatGPT Pro 500"
+          ],
+          "modelIds": [
+            "gpt-6.3-astra"
+          ],
+          "date": "2026-12-11",
+          "type": "limit",
+          "direction": "benign",
+          "announcedFactor": 3.0,
+          "basis": "provider announcement (O77, O101): OpenAI's GPT-6.3 Astra launch post (2026-12-11), \"We're increasing GPT-6.3 Astra usage by 3x compared to GPT-6.2 Astra for ChatGPT Plus, Pro, and Business users\" (archived plan/openai/stage4/archive/x-thsottiaux-2131473806346813510.json; pricing page Plus row GPT-6.3 Astra 18-150 vs GPT-6.2 Astra 6-50 local messages/5h); model-scoped to GPT-6.3 Astra (E360), so it splits only GPT-6.3 Astra cells; factor 3.0 is vs GPT-6.2 Astra's allowance, not vs other models. Eligible GPT-6.3 Astra readings before this date (none in the window) would sit in the earlier partition."
+        },
+        {
+          "provider": "OpenAI",
+          "plans": [
+            "ChatGPT Plus",
+            "ChatGPT Pro 100",
+            "ChatGPT Pro 200",
+            "ChatGPT Pro 500"
+          ],
+          "date": "2026-12-14",
+          "type": "metering",
+          "basis": "provider announcement (O77): OpenAI release notes 2026-12-14 and help article 20001625: \"Starting in December, Plus, Pro, and Business plans' usage allowance will be shared across ChatGPT and Codex ... Your usage for ChatGPT and Codex will be measured in tokens\"; no per-plan sizes published, so logged as metering (O99), splits nothing. GitHub reports of a lower per-token multiplier after the merge are unpriced observer claims; if confirmed at a later release with sizes, E4/O167 re-types it then (flagged in plan/openai/README.md)."
+        },
+        {
+          "provider": "OpenAI",
+          "plans": [
+            "ChatGPT Plus",
+            "ChatGPT Pro 100",
+            "ChatGPT Pro 200",
+            "ChatGPT Pro 500"
+          ],
+          "date": "2026-12-12",
+          "type": "reset",
+          "basis": "thsottiaux, X, 2026-12-12 04:09:55 UTC (\"Reset landed\"); the Codex reset tracker lists an \"all\" reset on 2026-12-12 (archived plan/openai/stage4/): a documented periodic reset record (O112/O156/O196); a reading spanning it carries the across-resets flag and counts as usual. No GPT-6.3 Astra verdict changes either way (plan/openai/stage4/README.md Part D)."
+        },
+        {
+          "provider": "Anthropic",
+          "plans": [
+            "Claude Pro",
+            "Claude Max 5x",
+            "Claude Max 20x"
+          ],
+          "date": "2026-12-07",
+          "type": "credit",
+          "direction": "adverse",
+          "basis": "provider announcement (O77, O99, O111): Anthropic usage-credits help page (announced 2026-11-26, in force 2026-12-07): usage credits purchased on or after 2026-12-07 expire 12 months after purchase; credits bought before do not expire; plan allowances untouched. Typed credit: flags and blocks routes resting on purchased credits (Fable 5.2 on Pro only, which has no included-allowance route in any case); no partition split for included allowances. Supersedes the announcedChanges entry of 2026-11-26 at this release (announcedChanges rule). Archived plan/anthropic/stage1/archive/anthropic-usage-credits.html."
+        },
+        {
+          "provider": "Google",
+          "plans": [
+            "Google AI Pro",
+            "Google AI Ultra 5x",
+            "Google AI Ultra 20x"
+          ],
+          "modelIds": [
+            "gemini-4-carbon"
+          ],
+          "date": "2026-12-01",
+          "type": "price",
+          "direction": "unclear",
+          "basis": "provider API list price (ai.google.dev pricing, archived plan/google/stage1/archive/gemini-api-pricing.txt): Gemini 4 Carbon $2/$10/$0.10 -> $4/$20/$0.20 per 1M on 2026-12-01. Google publishes no quota-dollar figure and does not state whether the plan meter tracks the list price, so direction is unclear (O196); not a plan-fee change. Scoped to Gemini 4 Carbon."
+        },
+        {
+          "provider": "Google",
+          "plans": [
+            "Google AI Pro",
+            "Google AI Ultra 5x",
+            "Google AI Ultra 20x"
+          ],
+          "modelIds": [
+            "gemini-4-carbon"
+          ],
+          "date": "2026-12-01",
+          "type": "metering",
+          "basis": "NOT a provider announcement (O99/O101): Wokey (aggregator) reports Google doubled Carbon's Antigravity quota weight 1.5x -> 3x list at about 13:30 UTC 2026-12-01 (factor 0.5 as the aggregator states it, shown in the lane record, not verified against a Google source); observer GitHub #2199 measured Carbon at about 3x Neon per dollar on the 5h meter. Logged as metering: flags nothing and splits nothing (LOGGED_TYPES). Neon unchanged. Archived plan/google/stage2/archive/wokey.html."
+        },
+        {
+          "provider": "Google",
+          "plans": [
+            "Google AI Pro",
+            "Google AI Ultra 5x",
+            "Google AI Ultra 20x"
+          ],
+          "date": "2026-12-01",
+          "type": "reset",
+          "basis": "reported one-time global reset of Antigravity Gemini quotas on 2026-12-01 (about 06:19 UTC per research/2026-12-03-recapture/plan/freshness/README.md): a documented reset record (O112/O156); a reading spanning it carries the across-resets flag. The 2026-11-23 9to5Google article predates it and is context only."
+        },
+        {
+          "provider": "Google",
+          "plans": [
+            "Google AI Pro",
+            "Google AI Ultra 5x",
+            "Google AI Ultra 20x"
+          ],
+          "modelIds": [
+            "gemini-4-argon",
+            "gemini-3-8-flash"
+          ],
+          "date": "2026-11-30",
+          "type": "availability",
+          "basis": "Gemini 4 Argon and Gemini 3.8 Flash leave Antigravity on 2026-11-30 (9to5Google 2026-11-23 article; the current models table no longer lists Argon's paid-plan rows). Scoped to these two non-cohort model ids, so it flags no Neon or Carbon route (applies() scopes by modelIds); typed availability, flags without splitting (O105)."
+        },
+        {
+          "provider": "Meta",
+          "plans": [
+            "Muse Code Everyday",
+            "Muse Code High",
+            "Muse Code Power",
+            "Muse Code Maximum"
+          ],
+          "date": "2026-12-12",
+          "type": "metering",
+          "basis": "E365 (editorial, 2026-12-17): Meta's Muse Code subscriptions docs page now lists \"video creation\" among the uses that share the plan allowance (\"including coding, image generation, video creation and 3D asset creation\"), against \"including coding, image generation and 3D asset creation\" in the 2026-11-26, 2026-12-02 and 2026-12-12 snapshots; first seen between 2026-12-12 and 2026-12-17, no size, window or date of change stated. Metering-only (O83/O99): it changes what draws on the meter, not the allowance's size and not a credit grant (O111 does not apply), so it is logged, splits nothing and flags nothing. Disclosed beside the O234 route. Archived plan/meta/stage4/archive/dev-meta-products-muse-code.html (subscriptions page wording in plan/meta/stage1/archive/meta-subscriptions.html)."
+        },
+        {
+          "provider": "Tencent",
+          "plans": [
+            "Token Plan Personal Lite",
+            "Token Plan Personal Standard",
+            "Token Plan Personal Pro",
+            "Token Plan Personal Max"
+          ],
+          "modelIds": [
+            "tencent-hy4-flash"
+          ],
+          "date": "2026-12-04",
+          "type": "metering",
+          "basis": "provider announcement (O77, O101) on Tencent's intl pricing page (doc 1300/81316): Hy4 flash Promotion 1 coefficient change (list 10.938/43.906/0.469 -> 9.625/38.638/0.413 credits per 1M, factor 0.88) for 2026-12-04 00:00 to 2026-12-16 12:00 Beijing, after the 50% promotion of 2026-11-16..12-03. A metering-only coefficient move (O99): logged, splits nothing; no Hy4 flash limit, plan price, allotment or availability change was found since 2026-11-26. Archived plan/tencent/stage2/archive/tencent-doc-intl-1300-81316.html."
+        },
+        {
+          "provider": "Tencent",
+          "plans": [
+            "Token Plan Personal Lite",
+            "Token Plan Personal Standard",
+            "Token Plan Personal Pro",
+            "Token Plan Personal Max"
+          ],
+          "modelIds": [
+            "tencent-hy4-flash"
+          ],
+          "date": "2026-12-16",
+          "type": "metering",
+          "basis": "provider announcement (O77, O101) on Tencent's intl pricing page (doc 1300/81316): \"After the promotion ends, the credit prices of applicable models will revert to the list prices shown in Credit Deduction Prices\"; the revert to list (9.625 -> 10.938) is recorded at the printed Promotion 1 end instant. Metering-only (O99): logged, splits nothing. Archived plan/tencent/stage2/archive/tencent-doc-intl-1300-81316.html."
         }
       ]
     },
@@ -936,12 +1215,12 @@
     "claudeApplication": "Owner decision O235 (2026-12-17, Shafqat: \"Yes pls and also update the Claude allowance as per Wokey reports, which is now corroborated by our own analysis\"): every Claude configuration's Plan multiple comes from Wokey's 2026-12-14 gateway medians, admitted at the reports grade (like O234): Claude Pro $205 a week (49 accounts, week 2026-12-07 to 14, 44.42x), Claude Max 5x $785 (10 accounts, week 2026-11-30 to 12-07, 34.02x) and Claude Max 20x $1,974 (25 accounts, week 2026-12-07 to 14, 42.77x), monthly = weekly x 52/12, priced at the median with the middle half disclosed in the report fields. They are corroborated by the owner's own measurement (agents-env ea7f741: Ultra $1,630-1,860 a week after corrections, 6-17% below Wokey; Max about $890 a week, a floor, 13% above) and are treated as Opus 5.5's figure on each plan (mixed-model, plan-level data, by owner authorisation); Claude Pro rests on Wokey alone. Every other Claude model takes them as the O40/O217 labelled transfer (user assumption, carrying the recorded caution that allowances are model-specific and that Haiku 5.5's per-token price is far lower); Fable 5.2 keeps O217's terms (Max and Ultra only, no Pro route) and Fable 5.1 moves to Wokey too (owner, 2026-12-17 05:15 UTC), on Max 5x and Max 20x, with the caution that Fable has its own weekly sub-cap inside the pool. Opus 5.5's other efforts (xhigh, high, medium) are listed on the same routes. The SemiAnalysis Opus 5.5 routes (O40) stay recorded and are outranked through O78 (their detected change predates every report of the Wokey pair), as do the O88 efforts that follow them; SemiAnalysis's exact Fable 5.1 routes and the O218 Ultra user-report route are excluded (O218's pair is O86-discordant with the owner's sourcevo reading). Evidence dated after the 2026-12-03 cutoff is admitted by this decision without moving the cutoff and ages as fresh; Plan cost flags it. History: O40 (2026-10-18, Option 2) first applied Opus 5.5's SemiAnalysis multiples to every other Claude model, O31 and O33 added Fable 5.1, Haiku 5.5 and Sonnet 5.5, O88 (2026-10-28) made Opus 5.5's other efforts same-model routes, and O217 (2026-11-26) applied the figure to Fable 5.2."
   },
   "identificationYield": {
-    "rows": 28,
+    "rows": 29,
     "pointIdentified": 0,
-    "setIdentified": 0,
+    "setIdentified": 1,
     "unidentified": 28,
-    "configurations": 28,
-    "configurationBalancedYield": 0.0,
+    "configurations": 29,
+    "configurationBalancedYield": 0.034482758620689655,
     "exploratory": true
   },
   "routes": [
@@ -4685,6 +4964,346 @@
         "muse-ember-1-1"
       ],
       "notes": "Owner decision O234 (2026-12-17, Shafqat): the owner's own Ember 1.1 Muse Code Power reading counts as an admitted concordant report pair (O74/O86 grade), with the same standing as two concordant end-user reports; it is not an owner assumption and not diagnostic. Source note archived at research/2026-12-17-muse-ember-1-1-plan-reading/ (2026-12-17-muse-power-value.md): weekly dashboard readings 3-6% against API-priced spend imply a $126-139/week allowance (all ranges overlap); monthly = weekly x 52/12 gives $546-602/month, i.e. 10.92-12.05x on the $50 Power fee (midpoint 11.48x, $574/month). Flags for the reader: observed usage, capacity not established; the ~96%-cached, output-heavy-cost mix may not transport; the weekly meter carried Everyday usage over after the mid-week upgrade to Power (inferred from the readings). Dated 2026-12-17, after the 2026-12-03 release cutoff: it ages as fresh and moves no ValueRank ranking (Muse Ember 1.1 is not in the cohort; O233 for Muse Ember 1.0 is unchanged). No Muse Code tier scaling is recorded (O232 scaling deferred; Maximum would tie Power at this multiple)."
+    },
+    {
+      "id": "chatgpt-plus-gpt-6.3-astra-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Plus $20 · common GPT assumption",
+      "planFeeUsd": 20,
+      "valueMultiple": 8.1,
+      "apiEquivalentUsd": 162,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6 Astra",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-3-astra"
+      ],
+      "notes": "Common GPT user assumption for gpt-6.3-astra on ChatGPT Plus: the lower of the two SemiAnalysis model-conditional figures (GPT-6 Astra's 8.1x, donor chatgpt-plus-gpt6astra-semianalysis; the other donor's figure is higher). The owner authorises the same ChatGPT plan multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure GPT-6.3 Astra. GPT-6.3 Astra joined the cohort with the 2026-12-17 re-capture and is offered on paid ChatGPT plans since its 2026-12-11 launch (typed limit/availability record, factor 3.0 vs GPT-6.2 Astra, in reportEligibilityProfile.partitionSplits); every effort including persistent takes this route (an allowance is effort-invariant, O87). SemiAnalysis's 2026-12-14 X post on GPT-6.3 Astra (Pro 200, 52x) is not the selected article and changes nothing (O40, watch item in sourceEvidence.semianalysis.watchItems). Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro100-gpt-6.3-astra-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 100 $100 · common GPT assumption",
+      "planFeeUsd": 100,
+      "valueMultiple": 10.55,
+      "apiEquivalentUsd": 1055,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-3-astra"
+      ],
+      "notes": "Common GPT user assumption for gpt-6.3-astra on ChatGPT Pro 100: the lower of the two SemiAnalysis model-conditional figures (GPT-6.1 Sol's 10.55x, donor chatgpt-pro100-gpt61sol-semianalysis; the other donor's figure is higher). The owner authorises the same ChatGPT plan multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure GPT-6.3 Astra. GPT-6.3 Astra joined the cohort with the 2026-12-17 re-capture and is offered on paid ChatGPT plans since its 2026-12-11 launch (typed limit/availability record, factor 3.0 vs GPT-6.2 Astra, in reportEligibilityProfile.partitionSplits); every effort including persistent takes this route (an allowance is effort-invariant, O87). SemiAnalysis's 2026-12-14 X post on GPT-6.3 Astra (Pro 200, 52x) is not the selected article and changes nothing (O40, watch item in sourceEvidence.semianalysis.watchItems). Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro200-gpt-6.3-astra-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 200 $200 · common GPT assumption",
+      "planFeeUsd": 200,
+      "valueMultiple": 10.42,
+      "apiEquivalentUsd": 2084,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-3-astra"
+      ],
+      "notes": "Common GPT user assumption for gpt-6.3-astra on ChatGPT Pro 200: the lower of the two SemiAnalysis model-conditional figures (GPT-6.1 Sol's 10.42x, donor chatgpt-pro200-gpt61sol-semianalysis; the other donor's figure is higher). The owner authorises the same ChatGPT plan multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure GPT-6.3 Astra. GPT-6.3 Astra joined the cohort with the 2026-12-17 re-capture and is offered on paid ChatGPT plans since its 2026-12-11 launch (typed limit/availability record, factor 3.0 vs GPT-6.2 Astra, in reportEligibilityProfile.partitionSplits); every effort including persistent takes this route (an allowance is effort-invariant, O87). SemiAnalysis's 2026-12-14 X post on GPT-6.3 Astra (Pro 200, 52x) is not the selected article and changes nothing (O40, watch item in sourceEvidence.semianalysis.watchItems). Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro500-gpt-6.3-astra-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+      "planFeeUsd": 500,
+      "valueMultiple": 10.772,
+      "apiEquivalentUsd": 5386,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-3-astra"
+      ],
+      "notes": "Common GPT user assumption for gpt-6.3-astra on ChatGPT Pro 500: the lower of the two SemiAnalysis model-conditional figures (GPT-6.1 Sol's 10.772x, donor chatgpt-pro500-gpt61sol-semianalysis; the other donor's figure is higher). The owner authorises the same ChatGPT plan multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure GPT-6.3 Astra. GPT-6.3 Astra joined the cohort with the 2026-12-17 re-capture and is offered on paid ChatGPT plans since its 2026-12-11 launch (typed limit/availability record, factor 3.0 vs GPT-6.2 Astra, in reportEligibilityProfile.partitionSplits); every effort including persistent takes this route (an allowance is effort-invariant, O87). SemiAnalysis's 2026-12-14 X post on GPT-6.3 Astra (Pro 200, 52x) is not the selected article and changes nothing (O40, watch item in sourceEvidence.semianalysis.watchItems). Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-plus-gpt-6.3-astra-medium-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Plus $20 · common GPT assumption",
+      "planFeeUsd": 20,
+      "valueMultiple": 8.1,
+      "apiEquivalentUsd": 162,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6 Astra",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-3-astra-medium"
+      ],
+      "notes": "Common GPT user assumption for gpt-6.3-astra-medium on ChatGPT Plus: the lower of the two SemiAnalysis model-conditional figures (GPT-6 Astra's 8.1x, donor chatgpt-plus-gpt6astra-semianalysis; the other donor's figure is higher). The owner authorises the same ChatGPT plan multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure GPT-6.3 Astra. GPT-6.3 Astra joined the cohort with the 2026-12-17 re-capture and is offered on paid ChatGPT plans since its 2026-12-11 launch (typed limit/availability record, factor 3.0 vs GPT-6.2 Astra, in reportEligibilityProfile.partitionSplits); every effort including persistent takes this route (an allowance is effort-invariant, O87). SemiAnalysis's 2026-12-14 X post on GPT-6.3 Astra (Pro 200, 52x) is not the selected article and changes nothing (O40, watch item in sourceEvidence.semianalysis.watchItems). Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro100-gpt-6.3-astra-medium-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 100 $100 · common GPT assumption",
+      "planFeeUsd": 100,
+      "valueMultiple": 10.55,
+      "apiEquivalentUsd": 1055,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-3-astra-medium"
+      ],
+      "notes": "Common GPT user assumption for gpt-6.3-astra-medium on ChatGPT Pro 100: the lower of the two SemiAnalysis model-conditional figures (GPT-6.1 Sol's 10.55x, donor chatgpt-pro100-gpt61sol-semianalysis; the other donor's figure is higher). The owner authorises the same ChatGPT plan multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure GPT-6.3 Astra. GPT-6.3 Astra joined the cohort with the 2026-12-17 re-capture and is offered on paid ChatGPT plans since its 2026-12-11 launch (typed limit/availability record, factor 3.0 vs GPT-6.2 Astra, in reportEligibilityProfile.partitionSplits); every effort including persistent takes this route (an allowance is effort-invariant, O87). SemiAnalysis's 2026-12-14 X post on GPT-6.3 Astra (Pro 200, 52x) is not the selected article and changes nothing (O40, watch item in sourceEvidence.semianalysis.watchItems). Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro200-gpt-6.3-astra-medium-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 200 $200 · common GPT assumption",
+      "planFeeUsd": 200,
+      "valueMultiple": 10.42,
+      "apiEquivalentUsd": 2084,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-3-astra-medium"
+      ],
+      "notes": "Common GPT user assumption for gpt-6.3-astra-medium on ChatGPT Pro 200: the lower of the two SemiAnalysis model-conditional figures (GPT-6.1 Sol's 10.42x, donor chatgpt-pro200-gpt61sol-semianalysis; the other donor's figure is higher). The owner authorises the same ChatGPT plan multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure GPT-6.3 Astra. GPT-6.3 Astra joined the cohort with the 2026-12-17 re-capture and is offered on paid ChatGPT plans since its 2026-12-11 launch (typed limit/availability record, factor 3.0 vs GPT-6.2 Astra, in reportEligibilityProfile.partitionSplits); every effort including persistent takes this route (an allowance is effort-invariant, O87). SemiAnalysis's 2026-12-14 X post on GPT-6.3 Astra (Pro 200, 52x) is not the selected article and changes nothing (O40, watch item in sourceEvidence.semianalysis.watchItems). Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro500-gpt-6.3-astra-medium-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+      "planFeeUsd": 500,
+      "valueMultiple": 10.772,
+      "apiEquivalentUsd": 5386,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-3-astra-medium"
+      ],
+      "notes": "Common GPT user assumption for gpt-6.3-astra-medium on ChatGPT Pro 500: the lower of the two SemiAnalysis model-conditional figures (GPT-6.1 Sol's 10.772x, donor chatgpt-pro500-gpt61sol-semianalysis; the other donor's figure is higher). The owner authorises the same ChatGPT plan multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure GPT-6.3 Astra. GPT-6.3 Astra joined the cohort with the 2026-12-17 re-capture and is offered on paid ChatGPT plans since its 2026-12-11 launch (typed limit/availability record, factor 3.0 vs GPT-6.2 Astra, in reportEligibilityProfile.partitionSplits); every effort including persistent takes this route (an allowance is effort-invariant, O87). SemiAnalysis's 2026-12-14 X post on GPT-6.3 Astra (Pro 200, 52x) is not the selected article and changes nothing (O40, watch item in sourceEvidence.semianalysis.watchItems). Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-plus-gpt-6.3-astra-high-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Plus $20 · common GPT assumption",
+      "planFeeUsd": 20,
+      "valueMultiple": 8.1,
+      "apiEquivalentUsd": 162,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6 Astra",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-3-astra-high"
+      ],
+      "notes": "Common GPT user assumption for gpt-6.3-astra-high on ChatGPT Plus: the lower of the two SemiAnalysis model-conditional figures (GPT-6 Astra's 8.1x, donor chatgpt-plus-gpt6astra-semianalysis; the other donor's figure is higher). The owner authorises the same ChatGPT plan multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure GPT-6.3 Astra. GPT-6.3 Astra joined the cohort with the 2026-12-17 re-capture and is offered on paid ChatGPT plans since its 2026-12-11 launch (typed limit/availability record, factor 3.0 vs GPT-6.2 Astra, in reportEligibilityProfile.partitionSplits); every effort including persistent takes this route (an allowance is effort-invariant, O87). SemiAnalysis's 2026-12-14 X post on GPT-6.3 Astra (Pro 200, 52x) is not the selected article and changes nothing (O40, watch item in sourceEvidence.semianalysis.watchItems). Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro100-gpt-6.3-astra-high-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 100 $100 · common GPT assumption",
+      "planFeeUsd": 100,
+      "valueMultiple": 10.55,
+      "apiEquivalentUsd": 1055,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-3-astra-high"
+      ],
+      "notes": "Common GPT user assumption for gpt-6.3-astra-high on ChatGPT Pro 100: the lower of the two SemiAnalysis model-conditional figures (GPT-6.1 Sol's 10.55x, donor chatgpt-pro100-gpt61sol-semianalysis; the other donor's figure is higher). The owner authorises the same ChatGPT plan multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure GPT-6.3 Astra. GPT-6.3 Astra joined the cohort with the 2026-12-17 re-capture and is offered on paid ChatGPT plans since its 2026-12-11 launch (typed limit/availability record, factor 3.0 vs GPT-6.2 Astra, in reportEligibilityProfile.partitionSplits); every effort including persistent takes this route (an allowance is effort-invariant, O87). SemiAnalysis's 2026-12-14 X post on GPT-6.3 Astra (Pro 200, 52x) is not the selected article and changes nothing (O40, watch item in sourceEvidence.semianalysis.watchItems). Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro200-gpt-6.3-astra-high-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 200 $200 · common GPT assumption",
+      "planFeeUsd": 200,
+      "valueMultiple": 10.42,
+      "apiEquivalentUsd": 2084,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-3-astra-high"
+      ],
+      "notes": "Common GPT user assumption for gpt-6.3-astra-high on ChatGPT Pro 200: the lower of the two SemiAnalysis model-conditional figures (GPT-6.1 Sol's 10.42x, donor chatgpt-pro200-gpt61sol-semianalysis; the other donor's figure is higher). The owner authorises the same ChatGPT plan multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure GPT-6.3 Astra. GPT-6.3 Astra joined the cohort with the 2026-12-17 re-capture and is offered on paid ChatGPT plans since its 2026-12-11 launch (typed limit/availability record, factor 3.0 vs GPT-6.2 Astra, in reportEligibilityProfile.partitionSplits); every effort including persistent takes this route (an allowance is effort-invariant, O87). SemiAnalysis's 2026-12-14 X post on GPT-6.3 Astra (Pro 200, 52x) is not the selected article and changes nothing (O40, watch item in sourceEvidence.semianalysis.watchItems). Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro500-gpt-6.3-astra-high-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+      "planFeeUsd": 500,
+      "valueMultiple": 10.772,
+      "apiEquivalentUsd": 5386,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-3-astra-high"
+      ],
+      "notes": "Common GPT user assumption for gpt-6.3-astra-high on ChatGPT Pro 500: the lower of the two SemiAnalysis model-conditional figures (GPT-6.1 Sol's 10.772x, donor chatgpt-pro500-gpt61sol-semianalysis; the other donor's figure is higher). The owner authorises the same ChatGPT plan multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure GPT-6.3 Astra. GPT-6.3 Astra joined the cohort with the 2026-12-17 re-capture and is offered on paid ChatGPT plans since its 2026-12-11 launch (typed limit/availability record, factor 3.0 vs GPT-6.2 Astra, in reportEligibilityProfile.partitionSplits); every effort including persistent takes this route (an allowance is effort-invariant, O87). SemiAnalysis's 2026-12-14 X post on GPT-6.3 Astra (Pro 200, 52x) is not the selected article and changes nothing (O40, watch item in sourceEvidence.semianalysis.watchItems). Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-plus-gpt-6.3-astra-xhigh-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Plus $20 · common GPT assumption",
+      "planFeeUsd": 20,
+      "valueMultiple": 8.1,
+      "apiEquivalentUsd": 162,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6 Astra",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-3-astra-xhigh"
+      ],
+      "notes": "Common GPT user assumption for gpt-6.3-astra-xhigh on ChatGPT Plus: the lower of the two SemiAnalysis model-conditional figures (GPT-6 Astra's 8.1x, donor chatgpt-plus-gpt6astra-semianalysis; the other donor's figure is higher). The owner authorises the same ChatGPT plan multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure GPT-6.3 Astra. GPT-6.3 Astra joined the cohort with the 2026-12-17 re-capture and is offered on paid ChatGPT plans since its 2026-12-11 launch (typed limit/availability record, factor 3.0 vs GPT-6.2 Astra, in reportEligibilityProfile.partitionSplits); every effort including persistent takes this route (an allowance is effort-invariant, O87). SemiAnalysis's 2026-12-14 X post on GPT-6.3 Astra (Pro 200, 52x) is not the selected article and changes nothing (O40, watch item in sourceEvidence.semianalysis.watchItems). Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro100-gpt-6.3-astra-xhigh-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 100 $100 · common GPT assumption",
+      "planFeeUsd": 100,
+      "valueMultiple": 10.55,
+      "apiEquivalentUsd": 1055,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-3-astra-xhigh"
+      ],
+      "notes": "Common GPT user assumption for gpt-6.3-astra-xhigh on ChatGPT Pro 100: the lower of the two SemiAnalysis model-conditional figures (GPT-6.1 Sol's 10.55x, donor chatgpt-pro100-gpt61sol-semianalysis; the other donor's figure is higher). The owner authorises the same ChatGPT plan multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure GPT-6.3 Astra. GPT-6.3 Astra joined the cohort with the 2026-12-17 re-capture and is offered on paid ChatGPT plans since its 2026-12-11 launch (typed limit/availability record, factor 3.0 vs GPT-6.2 Astra, in reportEligibilityProfile.partitionSplits); every effort including persistent takes this route (an allowance is effort-invariant, O87). SemiAnalysis's 2026-12-14 X post on GPT-6.3 Astra (Pro 200, 52x) is not the selected article and changes nothing (O40, watch item in sourceEvidence.semianalysis.watchItems). Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro200-gpt-6.3-astra-xhigh-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 200 $200 · common GPT assumption",
+      "planFeeUsd": 200,
+      "valueMultiple": 10.42,
+      "apiEquivalentUsd": 2084,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-3-astra-xhigh"
+      ],
+      "notes": "Common GPT user assumption for gpt-6.3-astra-xhigh on ChatGPT Pro 200: the lower of the two SemiAnalysis model-conditional figures (GPT-6.1 Sol's 10.42x, donor chatgpt-pro200-gpt61sol-semianalysis; the other donor's figure is higher). The owner authorises the same ChatGPT plan multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure GPT-6.3 Astra. GPT-6.3 Astra joined the cohort with the 2026-12-17 re-capture and is offered on paid ChatGPT plans since its 2026-12-11 launch (typed limit/availability record, factor 3.0 vs GPT-6.2 Astra, in reportEligibilityProfile.partitionSplits); every effort including persistent takes this route (an allowance is effort-invariant, O87). SemiAnalysis's 2026-12-14 X post on GPT-6.3 Astra (Pro 200, 52x) is not the selected article and changes nothing (O40, watch item in sourceEvidence.semianalysis.watchItems). Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro500-gpt-6.3-astra-xhigh-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+      "planFeeUsd": 500,
+      "valueMultiple": 10.772,
+      "apiEquivalentUsd": 5386,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-3-astra-xhigh"
+      ],
+      "notes": "Common GPT user assumption for gpt-6.3-astra-xhigh on ChatGPT Pro 500: the lower of the two SemiAnalysis model-conditional figures (GPT-6.1 Sol's 10.772x, donor chatgpt-pro500-gpt61sol-semianalysis; the other donor's figure is higher). The owner authorises the same ChatGPT plan multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure GPT-6.3 Astra. GPT-6.3 Astra joined the cohort with the 2026-12-17 re-capture and is offered on paid ChatGPT plans since its 2026-12-11 launch (typed limit/availability record, factor 3.0 vs GPT-6.2 Astra, in reportEligibilityProfile.partitionSplits); every effort including persistent takes this route (an allowance is effort-invariant, O87). SemiAnalysis's 2026-12-14 X post on GPT-6.3 Astra (Pro 200, 52x) is not the selected article and changes nothing (O40, watch item in sourceEvidence.semianalysis.watchItems). Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-plus-gpt-6.3-astra-persistent-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Plus $20 · common GPT assumption",
+      "planFeeUsd": 20,
+      "valueMultiple": 8.1,
+      "apiEquivalentUsd": 162,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6 Astra",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-3-astra-persistent"
+      ],
+      "notes": "Common GPT user assumption for gpt-6.3-astra-persistent on ChatGPT Plus: the lower of the two SemiAnalysis model-conditional figures (GPT-6 Astra's 8.1x, donor chatgpt-plus-gpt6astra-semianalysis; the other donor's figure is higher). The owner authorises the same ChatGPT plan multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure GPT-6.3 Astra. GPT-6.3 Astra joined the cohort with the 2026-12-17 re-capture and is offered on paid ChatGPT plans since its 2026-12-11 launch (typed limit/availability record, factor 3.0 vs GPT-6.2 Astra, in reportEligibilityProfile.partitionSplits); every effort including persistent takes this route (an allowance is effort-invariant, O87). SemiAnalysis's 2026-12-14 X post on GPT-6.3 Astra (Pro 200, 52x) is not the selected article and changes nothing (O40, watch item in sourceEvidence.semianalysis.watchItems). Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro100-gpt-6.3-astra-persistent-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 100 $100 · common GPT assumption",
+      "planFeeUsd": 100,
+      "valueMultiple": 10.55,
+      "apiEquivalentUsd": 1055,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-3-astra-persistent"
+      ],
+      "notes": "Common GPT user assumption for gpt-6.3-astra-persistent on ChatGPT Pro 100: the lower of the two SemiAnalysis model-conditional figures (GPT-6.1 Sol's 10.55x, donor chatgpt-pro100-gpt61sol-semianalysis; the other donor's figure is higher). The owner authorises the same ChatGPT plan multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure GPT-6.3 Astra. GPT-6.3 Astra joined the cohort with the 2026-12-17 re-capture and is offered on paid ChatGPT plans since its 2026-12-11 launch (typed limit/availability record, factor 3.0 vs GPT-6.2 Astra, in reportEligibilityProfile.partitionSplits); every effort including persistent takes this route (an allowance is effort-invariant, O87). SemiAnalysis's 2026-12-14 X post on GPT-6.3 Astra (Pro 200, 52x) is not the selected article and changes nothing (O40, watch item in sourceEvidence.semianalysis.watchItems). Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro200-gpt-6.3-astra-persistent-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 200 $200 · common GPT assumption",
+      "planFeeUsd": 200,
+      "valueMultiple": 10.42,
+      "apiEquivalentUsd": 2084,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-3-astra-persistent"
+      ],
+      "notes": "Common GPT user assumption for gpt-6.3-astra-persistent on ChatGPT Pro 200: the lower of the two SemiAnalysis model-conditional figures (GPT-6.1 Sol's 10.42x, donor chatgpt-pro200-gpt61sol-semianalysis; the other donor's figure is higher). The owner authorises the same ChatGPT plan multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure GPT-6.3 Astra. GPT-6.3 Astra joined the cohort with the 2026-12-17 re-capture and is offered on paid ChatGPT plans since its 2026-12-11 launch (typed limit/availability record, factor 3.0 vs GPT-6.2 Astra, in reportEligibilityProfile.partitionSplits); every effort including persistent takes this route (an allowance is effort-invariant, O87). SemiAnalysis's 2026-12-14 X post on GPT-6.3 Astra (Pro 200, 52x) is not the selected article and changes nothing (O40, watch item in sourceEvidence.semianalysis.watchItems). Original figures and workload are retained in sourceEvidence.semianalysis."
+    },
+    {
+      "id": "chatgpt-pro500-gpt-6.3-astra-persistent-common-gpt-assumption",
+      "provider": "OpenAI",
+      "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+      "planFeeUsd": 500,
+      "valueMultiple": 10.772,
+      "apiEquivalentUsd": 5386,
+      "grade": "assumption",
+      "evidenceLabel": "Provisional assumption",
+      "sourceModel": "GPT-6.1 Sol",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "modelSlugs": [
+        "gpt-6-3-astra-persistent"
+      ],
+      "notes": "Common GPT user assumption for gpt-6.3-astra-persistent on ChatGPT Pro 500: the lower of the two SemiAnalysis model-conditional figures (GPT-6.1 Sol's 10.772x, donor chatgpt-pro500-gpt61sol-semianalysis; the other donor's figure is higher). The owner authorises the same ChatGPT plan multiples for every GPT model; the lower-of selection applies only to GPT rows without their own figure (owner decision O45, 2026-10-23). It does not measure GPT-6.3 Astra. GPT-6.3 Astra joined the cohort with the 2026-12-17 re-capture and is offered on paid ChatGPT plans since its 2026-12-11 launch (typed limit/availability record, factor 3.0 vs GPT-6.2 Astra, in reportEligibilityProfile.partitionSplits); every effort including persistent takes this route (an allowance is effort-invariant, O87). SemiAnalysis's 2026-12-14 X post on GPT-6.3 Astra (Pro 200, 52x) is not the selected article and changes nothing (O40, watch item in sourceEvidence.semianalysis.watchItems). Original figures and workload are retained in sourceEvidence.semianalysis."
     }
   ],
   "candidates": [
@@ -4692,8 +5311,8 @@
       "slug": "claude-fable-5-2",
       "name": "Claude Fable 5.2 (max)",
       "rank": {
-        "api": 15,
-        "plan": 20
+        "api": 20,
+        "plan": 17
       },
       "apiUsd": 19550.041512272903,
       "planUsd": 457.09706598720834,
@@ -4702,7 +5321,6 @@
       "flags": [
         "workload-unmatched",
         "owner-named transfer (assumption)",
-        "owner-admitted evidence dated after the 2026-12-03 cutoff (O235)",
         "valuation basis unverified",
         "observed-usage multiple; full utilisation not established"
       ],
@@ -4714,8 +5332,8 @@
       "slug": "claude-fable-5-2-high",
       "name": "Claude Fable 5.2 (high)",
       "rank": {
-        "api": 16,
-        "plan": 19
+        "api": 18,
+        "plan": 15
       },
       "apiUsd": 6545.301907403579,
       "planUsd": 153.0348820996862,
@@ -4724,7 +5342,6 @@
       "flags": [
         "workload-unmatched",
         "owner-named transfer (assumption)",
-        "owner-admitted evidence dated after the 2026-12-03 cutoff (O235)",
         "valuation basis unverified",
         "observed-usage multiple; full utilisation not established"
       ],
@@ -4736,8 +5353,8 @@
       "slug": "claude-fable-5-2-xhigh",
       "name": "Claude Fable 5.2 (xhigh)",
       "rank": {
-        "api": 17,
-        "plan": 22
+        "api": 21,
+        "plan": 18
       },
       "apiUsd": 10674.123268420837,
       "planUsd": 249.57033594624355,
@@ -4746,7 +5363,6 @@
       "flags": [
         "workload-unmatched",
         "owner-named transfer (assumption)",
-        "owner-admitted evidence dated after the 2026-12-03 cutoff (O235)",
         "valuation basis unverified",
         "observed-usage multiple; full utilisation not established"
       ],
@@ -4758,17 +5374,16 @@
       "slug": "claude-haiku-5-5",
       "name": "Claude Haiku 5.5 (xhigh)",
       "rank": {
-        "api": 22,
-        "plan": 14
+        "api": 25,
+        "plan": 23
       },
-      "apiUsd": 164.0139821886185,
-      "planUsd": 3.6926197171023176,
+      "apiUsd": 680.513609218348,
+      "planUsd": 15.32112041683304,
       "notRanked": null,
       "routeId": "claude-pro-claude-haiku-5-5-common-opus55-assumption",
       "flags": [
         "workload-unmatched",
         "owner-named transfer (assumption)",
-        "owner-admitted evidence dated after the 2026-12-03 cutoff (O235)",
         "valuation basis unverified",
         "observed-usage multiple; full utilisation not established"
       ],
@@ -4780,17 +5395,16 @@
       "slug": "claude-haiku-5-5-low",
       "name": "Claude Haiku 5.5 (low)",
       "rank": {
-        "api": 26,
-        "plan": 26
+        "api": 27,
+        "plan": 24
       },
-      "apiUsd": 36.78961556316905,
-      "planUsd": 0.8282834060875538,
+      "apiUsd": 89.98702107513176,
+      "planUsd": 2.0259726876407247,
       "notRanked": null,
       "routeId": "claude-pro-claude-haiku-5-5-low-common-opus55-assumption",
       "flags": [
         "workload-unmatched",
         "owner-named transfer (assumption)",
-        "owner-admitted evidence dated after the 2026-12-03 cutoff (O235)",
         "valuation basis unverified",
         "observed-usage multiple; full utilisation not established"
       ],
@@ -4802,17 +5416,16 @@
       "slug": "claude-haiku-5-5-medium",
       "name": "Claude Haiku 5.5 (medium)",
       "rank": {
-        "api": 24,
-        "plan": 24
+        "api": 28,
+        "plan": 25
       },
-      "apiUsd": 66.7894574896352,
-      "planUsd": 1.5037014791651608,
+      "apiUsd": 220.21623556489217,
+      "planUsd": 4.957960306931676,
       "notRanked": null,
       "routeId": "claude-pro-claude-haiku-5-5-medium-common-opus55-assumption",
       "flags": [
         "workload-unmatched",
         "owner-named transfer (assumption)",
-        "owner-admitted evidence dated after the 2026-12-03 cutoff (O235)",
         "valuation basis unverified",
         "observed-usage multiple; full utilisation not established"
       ],
@@ -4824,7 +5437,7 @@
       "slug": "claude-opus-5-5",
       "name": "Claude Opus 5.5",
       "rank": {
-        "api": 20,
+        "api": 22,
         "plan": 21
       },
       "apiUsd": 7048.371103550178,
@@ -4833,7 +5446,6 @@
       "routeId": "claude-pro-wokey-o235",
       "flags": [
         "workload-unmatched",
-        "owner-admitted evidence dated after the 2026-12-03 cutoff (O235)",
         "valuation basis unverified",
         "observed-usage multiple; full utilisation not established"
       ],
@@ -4843,17 +5455,17 @@
         "crossEffort": false,
         "faultWindow": null,
         "costUsd": 158.68741044584985,
-        "costScore": 20.04778561729454,
-        "value": 48.59990277321322,
-        "rank": 15
+        "costScore": 14.403578552205685,
+        "value": 46.801717866703804,
+        "rank": 16
       }
     },
     {
       "slug": "gemini-4-neon",
       "name": "Gemini 4 Neon (xhigh)",
       "rank": {
-        "api": 11,
-        "plan": 13
+        "api": 12,
+        "plan": 10
       },
       "apiUsd": 4518.996313753299,
       "planUsd": 161.79462079290658,
@@ -4870,17 +5482,17 @@
         "crossEffort": false,
         "faultWindow": null,
         "costUsd": 161.79462079290658,
-        "costScore": 19.502192904468473,
-        "value": 54.05992338929943,
-        "rank": 10
+        "costScore": 14.011590746334395,
+        "value": 51.854974777066595,
+        "rank": 8
       }
     },
     {
       "slug": "gemini-4-neon-high",
       "name": "Gemini 4 Neon (high)",
       "rank": {
-        "api": 10,
-        "plan": 5
+        "api": 11,
+        "plan": 6
       },
       "apiUsd": 2729.365288133566,
       "planUsd": 97.72006683318578,
@@ -4897,17 +5509,17 @@
         "crossEffort": false,
         "faultWindow": null,
         "costUsd": 97.72006683318578,
-        "costScore": 33.68880741382545,
-        "value": 56.70626796274182,
-        "rank": 5
+        "costScore": 24.20413871029051,
+        "value": 53.56541596366458,
+        "rank": 6
       }
     },
     {
       "slug": "gemini-4-neon-medium",
       "name": "Gemini 4 Neon (medium)",
       "rank": {
-        "api": 12,
-        "plan": 7
+        "api": 15,
+        "plan": 9
       },
       "apiUsd": 1487.2619569008632,
       "planUsd": 53.2487675646349,
@@ -4924,8 +5536,8 @@
         "crossEffort": false,
         "faultWindow": null,
         "costUsd": 53.2487675646349,
-        "costScore": 50.77090914685896,
-        "value": 56.08836361644893,
+        "costScore": 36.47698514058473,
+        "value": 51.993360061069694,
         "rank": 7
       }
     },
@@ -4933,11 +5545,11 @@
       "slug": "gpt-6-1-sol",
       "name": "GPT-6.1 Sol (max)",
       "rank": {
-        "api": 9,
-        "plan": 10
+        "api": 10,
+        "plan": 12
       },
-      "apiUsd": 950.68180227189,
-      "planUsd": 88.25490180763924,
+      "apiUsd": 1064.6644855485974,
+      "planUsd": 98.83628718423667,
       "notRanked": null,
       "routeId": "chatgpt-pro500-gpt61sol-semianalysis",
       "flags": [
@@ -4951,21 +5563,21 @@
         "routeId": "chatgpt-pro500-gpt61sol-semianalysis",
         "crossEffort": false,
         "faultWindow": "OpenAI support e-mail quoted by Vanja Petreski: Pro 200 → Pro 500 upgrades kept the previous plan's allowance until corrected on 2026-10-16",
-        "costUsd": 88.25490180763924,
-        "costScore": 36.555209308911394,
-        "value": 54.58789323101604,
-        "rank": 8
+        "costUsd": 98.83628718423667,
+        "costScore": 23.974545259346737,
+        "value": 50.60584768864464,
+        "rank": 11
       }
     },
     {
       "slug": "gpt-6-1-sol-medium",
       "name": "GPT-6.1 Sol (medium)",
       "rank": {
-        "api": 13,
-        "plan": 12
+        "api": 14,
+        "plan": 16
       },
-      "apiUsd": 360.71064938634055,
-      "planUsd": 33.48594962739886,
+      "apiUsd": 385.5777756978159,
+      "planUsd": 35.79444631431637,
       "notRanked": null,
       "routeId": "chatgpt-pro500-gpt-6.1-sol-medium-common-gpt-assumption",
       "flags": [
@@ -4980,18 +5592,18 @@
         "routeId": "chatgpt-pro500-gpt-6.1-sol-medium-common-gpt-assumption",
         "crossEffort": true,
         "faultWindow": "OpenAI support e-mail quoted by Vanja Petreski: Pro 200 → Pro 500 upgrades kept the previous plan's allowance until corrected on 2026-10-16",
-        "costUsd": 33.48594962739886,
-        "costScore": 63.821625550293234,
-        "value": 54.427210953072944,
-        "rank": 9
+        "costUsd": 35.79444631431637,
+        "costScore": 44.50579997811751,
+        "value": 49.14392671300507,
+        "rank": 15
       }
     },
     {
       "slug": "gpt-6-1-terra-high",
       "name": "GPT-6.1 Terra (high)",
       "rank": {
-        "api": 19,
-        "plan": 15
+        "api": 17,
+        "plan": 20
       },
       "apiUsd": 236.92003656268736,
       "planUsd": 21.99406206486143,
@@ -5012,8 +5624,8 @@
       "slug": "gpt-6-1-terra-medium",
       "name": "GPT-6.1 Terra (medium)",
       "rank": {
-        "api": 21,
-        "plan": 16
+        "api": 19,
+        "plan": 22
       },
       "apiUsd": 174.91112841117481,
       "planUsd": 16.23757226245589,
@@ -5034,8 +5646,8 @@
       "slug": "gpt-6-1-terra-xhigh",
       "name": "GPT-6.1 Terra (xhigh)",
       "rank": {
-        "api": 18,
-        "plan": 17
+        "api": 16,
+        "plan": 19
       },
       "apiUsd": 330.42122570274984,
       "planUsd": 30.67408333668305,
@@ -5056,8 +5668,8 @@
       "slug": "gpt-6-2-astra",
       "name": "GPT-6.2 Astra (max)",
       "rank": {
-        "api": 7,
-        "plan": 18
+        "api": 9,
+        "plan": 14
       },
       "apiUsd": 3055.7388997811263,
       "planUsd": 283.6742387468554,
@@ -5077,7 +5689,7 @@
         "faultWindow": null,
         "costUsd": 373.0590991180994,
         "costScore": 0.0,
-        "value": 50.526426681518146,
+        "value": 49.5895186675713,
         "rank": 14
       }
     },
@@ -5085,8 +5697,8 @@
       "slug": "gpt-6-2-astra-high",
       "name": "GPT-6.2 Astra (high)",
       "rank": {
-        "api": 2,
-        "plan": 8
+        "api": 3,
+        "plan": 7
       },
       "apiUsd": 1768.7919206227386,
       "planUsd": 164.2027404959839,
@@ -5105,9 +5717,9 @@
         "crossEffort": false,
         "faultWindow": null,
         "costUsd": 215.94250754937076,
-        "costScore": 11.37984904775499,
-        "value": 53.666629572659225,
-        "rank": 11
+        "costScore": 8.175992740573903,
+        "value": 51.82872899795049,
+        "rank": 9
       }
     },
     {
@@ -5134,17 +5746,17 @@
         "crossEffort": false,
         "faultWindow": null,
         "costUsd": 169.1557338756949,
-        "costScore": 18.250377605645646,
-        "value": 52.58971222046056,
-        "rank": 13
+        "costScore": 13.11220862335853,
+        "value": 50.44232885365004,
+        "rank": 12
       }
     },
     {
       "slug": "gpt-6-2-astra-xhigh",
       "name": "GPT-6.2 Astra (xhigh)",
       "rank": {
-        "api": 1,
-        "plan": 9
+        "api": 2,
+        "plan": 8
       },
       "apiUsd": 2085.107456220534,
       "planUsd": 193.56734647424193,
@@ -5163,17 +5775,17 @@
         "crossEffort": false,
         "faultWindow": null,
         "costUsd": 254.55980850909117,
-        "costScore": 6.750859351178735,
-        "value": 53.16404761223186,
-        "rank": 12
+        "costScore": 4.850238066976962,
+        "value": 51.67944453695343,
+        "rank": 10
       }
     },
     {
       "slug": "gpt-6-2-sol",
       "name": "GPT-6.2 Sol (max)",
       "rank": {
-        "api": 3,
-        "plan": 4
+        "api": 5,
+        "plan": 5
       },
       "apiUsd": 788.3446489345478,
       "planUsd": 67.29079756747353,
@@ -5190,9 +5802,9 @@
         "crossEffort": false,
         "faultWindow": null,
         "costUsd": 67.29079756747353,
-        "costScore": 44.18577750915624,
-        "value": 58.34930415599207,
-        "rank": 4
+        "costScore": 31.745816191010437,
+        "value": 54.39403495812705,
+        "rank": 5
       }
     },
     {
@@ -5200,7 +5812,7 @@
       "name": "GPT-6.2 Sol (high)",
       "rank": {
         "api": 4,
-        "plan": 2
+        "plan": 3
       },
       "apiUsd": 484.8461404075612,
       "planUsd": 41.38505097945403,
@@ -5217,17 +5829,17 @@
         "crossEffort": false,
         "faultWindow": null,
         "costUsd": 41.38505097945403,
-        "costScore": 57.8626553745517,
-        "value": 59.86915640892059,
-        "rank": 2
+        "costScore": 41.572137583494055,
+        "value": 55.0146249185469,
+        "rank": 3
       }
     },
     {
       "slug": "gpt-6-2-sol-low",
       "name": "GPT-6.2 Sol (low)",
       "rank": {
-        "api": 14,
-        "plan": 6
+        "api": 13,
+        "plan": 13
       },
       "apiUsd": 216.877518411701,
       "planUsd": 18.512031772019345,
@@ -5244,9 +5856,9 @@
         "crossEffort": false,
         "faultWindow": null,
         "costUsd": 18.512031772019345,
-        "costScore": 80.49780709553153,
-        "value": 56.42400857908611,
-        "rank": 6
+        "costScore": 57.83464118753171,
+        "value": 50.26418329196097,
+        "rank": 13
       }
     },
     {
@@ -5254,7 +5866,7 @@
       "name": "GPT-6.2 Sol (medium)",
       "rank": {
         "api": 6,
-        "plan": 1
+        "plan": 2
       },
       "apiUsd": 376.6791553650894,
       "planUsd": 32.1522329425535,
@@ -5271,17 +5883,17 @@
         "crossEffort": false,
         "faultWindow": null,
         "costUsd": 32.1522329425535,
-        "costScore": 64.96517460465057,
-        "value": 60.37054371275986,
-        "rank": 1
+        "costScore": 46.67503002269833,
+        "value": 55.07261016446048,
+        "rank": 2
       }
     },
     {
       "slug": "gpt-6-2-sol-xhigh",
       "name": "GPT-6.2 Sol (xhigh)",
       "rank": {
-        "api": 5,
-        "plan": 3
+        "api": 7,
+        "plan": 4
       },
       "apiUsd": 555.0905560635667,
       "planUsd": 47.380909212958926,
@@ -5298,20 +5910,20 @@
         "crossEffort": false,
         "faultWindow": null,
         "costUsd": 47.380909212958926,
-        "costScore": 54.05590242689773,
-        "value": 59.020167388798654,
-        "rank": 3
+        "costScore": 38.8371290315733,
+        "value": 54.441971335706626,
+        "rank": 4
       }
     },
     {
       "slug": "gpt-6-luna-high",
       "name": "GPT-6 Luna (high)",
       "rank": {
-        "api": 25,
-        "plan": 25
+        "api": 24,
+        "plan": 27
       },
-      "apiUsd": 56.84404666658542,
-      "planUsd": 5.277018814202137,
+      "apiUsd": 63.63201041960958,
+      "planUsd": 5.9071676958419586,
       "notRanked": null,
       "routeId": "chatgpt-pro500-gpt-6-luna-high-common-gpt-assumption",
       "flags": [
@@ -5329,11 +5941,11 @@
       "slug": "gpt-6-luna-low",
       "name": "GPT-6 Luna (low)",
       "rank": {
-        "api": 28,
-        "plan": 28
+        "api": 29,
+        "plan": 29
       },
-      "apiUsd": 7.947237521762254,
-      "planUsd": 0.7377680580915572,
+      "apiUsd": 8.856948321762253,
+      "planUsd": 0.8222194877239374,
       "notRanked": null,
       "routeId": "chatgpt-pro500-gpt-6-luna-low-common-gpt-assumption",
       "flags": [
@@ -5351,11 +5963,11 @@
       "slug": "gpt-6-luna-medium",
       "name": "GPT-6 Luna (medium)",
       "rank": {
-        "api": 27,
-        "plan": 27
+        "api": 26,
+        "plan": 28
       },
-      "apiUsd": 36.523148430601616,
-      "planUsd": 3.3905633522652816,
+      "apiUsd": 39.28895052283473,
+      "planUsd": 3.647321808655285,
       "notRanked": null,
       "routeId": "chatgpt-pro500-gpt-6-luna-medium-common-gpt-assumption",
       "flags": [
@@ -5374,10 +5986,10 @@
       "name": "GPT-6 Luna (xhigh)",
       "rank": {
         "api": 23,
-        "plan": 23
+        "plan": 26
       },
-      "apiUsd": 76.37626014369526,
-      "planUsd": 7.090258089834316,
+      "apiUsd": 93.75500691296577,
+      "planUsd": 8.703584006030985,
       "notRanked": null,
       "routeId": "chatgpt-pro500-gpt-6-luna-xhigh-common-gpt-assumption",
       "flags": [
@@ -5389,6 +6001,32 @@
       ],
       "measuredOnly": {
         "status": "no measured route"
+      }
+    },
+    {
+      "slug": "muse-ember-1-1",
+      "name": "Muse Ember 1.1",
+      "rank": {
+        "api": 1,
+        "plan": 1
+      },
+      "apiUsd": 50.21242148658399,
+      "planUsd": 4.598207095841025,
+      "notRanked": null,
+      "routeId": "muse-code-power-muse-ember-1-1-owner-reading",
+      "flags": [
+        "valuation basis unverified",
+        "observed-usage multiple; full utilisation not established"
+      ],
+      "measuredOnly": {
+        "status": "measured, target-workload identified",
+        "routeId": "muse-code-power-muse-ember-1-1-owner-reading",
+        "crossEffort": false,
+        "faultWindow": null,
+        "costUsd": 4.598207095841025,
+        "costScore": 85.98840925366561,
+        "value": 60.67284920913637,
+        "rank": 1
       }
     }
   ],
@@ -5860,7 +6498,12 @@
         "chatgpt-pro200-gpt-6.2-astra-medium-common-gpt-assumption",
         "chatgpt-pro200-gpt-6.2-astra-high-common-gpt-assumption",
         "chatgpt-pro200-gpt-6.2-astra-xhigh-common-gpt-assumption",
-        "chatgpt-pro200-gpt-6.2-astra-common-gpt-assumption"
+        "chatgpt-pro200-gpt-6.2-astra-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.3-astra-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.3-astra-medium-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.3-astra-high-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.3-astra-xhigh-common-gpt-assumption",
+        "chatgpt-pro200-gpt-6.3-astra-persistent-common-gpt-assumption"
       ],
       "measuredRoutes": [
         {
@@ -6024,7 +6667,7 @@
       },
       "asOfNote": "Claude rows updated 2026-12-17 (Wokey gateway medians and the owner's own readings, O235); the other rows are the 2026-10-17 snapshot, not refreshed since.",
       "changeNote": null,
-      "rankedRows": "No ranked Plan row is priced on this plan, so the range shows how far measurements differ, not a range for a ranked route.",
+      "rankedRows": "1 ranked Plan row is priced on this plan.",
       "measurements": [
         {
           "measurer": "ValueRank owner (own account)",

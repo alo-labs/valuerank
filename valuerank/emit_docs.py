@@ -1780,11 +1780,11 @@ def separability_text(facts):
 
 
 def aicd_narrow_text(api, plan):
-    """E263: AI Coding Daily's noise is read as eight trials of the points share; the n = 80 reading is a sensitivity (O228; O2XX-AICD)."""
+    """E263: AI Coding Daily's noise is read as eight trials of the points share; the n = 80 reading is a sensitivity (O228; O236)."""
 
     if "aicdNarrow" not in api:
         return ""
-    return (" AI Coding Daily's noise treats its eight graded projects as eight trials of the share of 80 points (n = 8, the wide reading, E263, O228; O2XX-AICD); "
+    return (" AI Coding Daily's noise treats its eight graded projects as eight trials of the share of 80 points (n = 8, the wide reading, E263, O228; O236); "
             f"read as 80 trials, the median threshold would be {api['aicdNarrow']['medianSeparation']:.1f} (API) and "
             f"{plan['aicdNarrow']['medianSeparation']:.1f} (Plan), with {api['aicdNarrow']['separableAdjacentPairs']} and "
             f"{plan['aicdNarrow']['separableAdjacentPairs']} adjacent ranks separable.")

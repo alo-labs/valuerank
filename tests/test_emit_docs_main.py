@@ -53,7 +53,7 @@ def test_readme_ranks_configurations_in_plan_order(emitted):
     assert [row[3] for row in ranked] == [f"{row['planScore']['value']:.1f}" for row in by_plan]
     assert [row[4] for row in ranked] == [f"{row['api']['value']:.1f}" for row in by_plan]
     # O226: the leading ValueRank (common-leaf) ranking ranks every effort AA's runs share.
-    assert rows[0][2].startswith("[GPT-6.2 Sol (medium)](https://valuerank.alolabs.dev/models/gpt-6-2-sol-medium/)")
+    assert rows[0][2].startswith("[Muse Ember 1.1 (max)](https://valuerank.alolabs.dev/models/muse-ember-1-1/)")
     assert any(row[2].startswith("[Claude Opus 5.5 (max)](https://valuerank.alolabs.dev/models/claude-opus-5-5/)") for row in ranked)
     # Every cohort configuration has an AA cost today, so no row is unranked for want of one; since the 2026-11-26 release no
     # ranked row is on a subset workload either (MiMo-V2.6-Pro left the cohort), so nothing follows the ranked rows. The O184
@@ -89,10 +89,10 @@ def test_readme_places_a_subset_workload_row_after_the_ranked_rows(repo_copy, pi
     assert emit(repo_copy) == 0
     rows = [cells(row) for row in table_rows((repo_copy / "README.md").read_text().split("### Frontier Leaders ranking", 1)[1], "| Plan rank | API rank | Configuration")]
     # O224: the subset-workload row keeps its own-workload Plan rank, so it precedes the rows not ranked on Plan.
-    # O235: Wokey's Max 20x median (42.77x) puts GPT-6.2 Astra (max) ahead of Claude Fable 5.2 (xhigh).
-    assert [row[2].split("]")[0] for row in rows] == ["[GPT-6.2 Sol (max)", "[Gemini 4 Neon (xhigh)", "[Claude Opus 5.5 (max)", "[GPT-6.2 Astra (max)",
-                                                  "[Claude Fable 5.2 (xhigh)", "[Claude Fable 5.2 (max)", "[GPT-6.1 Sol (max)"]  # O230: Gemini 4 Carbon left
-    sol = rows[6]
+    # v3.13.0: Muse Ember 1.1 (max) enters first on the Plan basis.
+    assert [row[2].split("]")[0] for row in rows] == ["[Muse Ember 1.1 (max)", "[GPT-6.2 Sol (max)", "[Gemini 4 Neon (xhigh)", "[GPT-6.2 Astra (max)",
+                                                  "[Claude Fable 5.2 (xhigh)", "[Claude Fable 5.2 (max)", "[Claude Opus 5.5 (max)", "[GPT-6.1 Sol (max)"]
+    sol = rows[7]
     assert (sol[0], sol[1]) == ("1 (own workload, O184)", "1 (own workload, O184)") and sol[10].startswith("subset cost")
 
 
@@ -112,13 +112,14 @@ def test_readme_flags_unranked_plan_and_subset_rows(emitted):
     # O235: Opus 5.5 rests on Wokey's fresh owner-admitted median, so its route is no longer possibly superseded (it flags no route state).
     assert rows["Claude Opus 5.5 (max)"][10] == "—"
     # O91-O95: a route resting on a controlled measurement inside an accounting-fault window is flagged.
-    assert rows["GPT-6.1 Sol (max)"][10] == "route possibly superseded, fault window"
+    assert rows["GPT-6.1 Sol (max)"][10] == "valuation basis unverified, route possibly superseded, fault window"
     # O45: GPT-6.1 Sol keeps its own SemiAnalysis figure; another Claude model takes Opus 5.5's figure as an assumption.
     assert rows["GPT-6.1 Sol (max)"][9] == "ChatGPT Pro 500 $500 · GPT-6.1 Sol (10.772×, measured)"
-    # AA states its published cost for Claude Haiku 5.5 omits a pricing term (ranked in the AI Coding Daily ranking).
+    # At the 2026-12-17 capture Haiku 5.5's pages print no pricing-omission note (the register entry is retained, but no
+    # captured surface carries it now), so the row carries the unverified-valuation flag instead of an AA cost caveat.
     aicd = ranking_rows(readme, "### AI Coding Daily ranking")
     assert aicd["Claude Haiku 5.5 (medium)"][9] == "Claude Pro $20 · common Claude assumption (Wokey, O235) (44.4167×, assumption)"
-    assert aicd["Claude Haiku 5.5 (medium)"][10] == "AA cost caveat"
+    assert aicd["Claude Haiku 5.5 (medium)"][10] == "valuation basis unverified"
     # O224/O17: rows without an admitted Plan route are not ranked on Plan (no Plan rank, value, cost or route; never an
     # API-cost fallback); a row scored on a subset workload is flagged subset cost. Since O222 GPT-6.2 Sol and Astra take
     # their O45 routes, so only the two Gemini families have no plan route;
@@ -140,7 +141,7 @@ def test_readme_flags_unranked_plan_and_subset_rows(emitted):
     # disclosed alternative, and its ranked AI Coding Daily row is ChatGPT Pro 500, the plan with the largest multiple.
     plans = [cells(row) for row in table_rows(readme, "| Plan rank | Configuration | Plan | Value Multiple")]
     configurations = [row[1] for row in plans]
-    assert len(configurations) == len(set(configurations)) == 28  # O226: the ValueRank ranking's 28 Plan rows
+    assert len(configurations) == len(set(configurations)) == 29  # v3.13.0: the ValueRank ranking's 29 Plan rows
     assert aicd["GPT-6 Luna (xhigh)"][9].startswith("ChatGPT Pro 500") and "OpenCode Go" not in [row[2] for row in plans]
 
 
@@ -176,41 +177,38 @@ def test_readme_states_what_the_interval_outputs_support(emitted):
     api_sentence = next(line for line in readme.splitlines() if line.startswith("- API basis, main workload"))
     # O226: the headline is the ValueRank (common-leaf) ranking, so the frontier spans the efforts it ranks.
     assert ("is GPT-6.2 Astra (xhigh), GPT-6.2 Astra (high), GPT-6.2 Astra (medium), GPT-6.2 Sol (max), GPT-6.2 Sol (xhigh), GPT-6.2 Sol (high), "
-            "GPT-6.2 Sol (medium), GPT-6.1 Sol (medium), GPT-6.2 Sol (low), GPT-6.1 Terra (medium), GPT-6 Luna (xhigh), GPT-6 Luna (high), "
-            "GPT-6 Luna (low), GPT-6 Luna (medium); the possible frontier adds none.") in api_sentence
+            "GPT-6.2 Sol (medium), Muse Ember 1.1 (max); the possible frontier adds none.") in api_sentence
     # Claude Fable 5.2 rests on a provider-claimed leaf, so it competes without a label of its own (E183).
     assert "Competing without a label of its own (E183): Claude Fable 5.2 (max):" in api_sentence
     assert "Not evaluable" not in api_sentence
-    # E192: the bars are quality levels (the O34 ladder over the 28 ranked rows: 58.1, 37.0, 63.1); with 28 rows the
-    # like-for-like cross-check can run, so labels are evaluated (no O187 withholding). Since O230 the headline bar has a
-    # unique answer, confirmed; the other two do not.
-    assert "Cheapest at or above quality 58.1: GPT-6.2 Sol (medium) (confirmed)." in api_sentence
-    for bar, candidates in (("37.0", "GPT-6.1 Terra (medium)"), ("63.1", "GPT-6.2 Astra (medium), GPT-6.2 Sol (max)")):
-        assert f"Cheapest at or above quality {bar}: not unique; possibly {candidates}." in api_sentence
+    # E192: the bars are quality levels (the O34 ladder over the 29 ranked rows: 57.6, 41.4, 61.9); with 29 rows the
+    # like-for-like cross-check can run, so labels are evaluated (no O187 withholding).
+    assert "Cheapest at or above quality 57.6: GPT-6.2 Sol (medium) (confirmed)." in api_sentence
+    assert "Cheapest at or above quality 41.4: Muse Ember 1.1 (max) (confirmed)." in api_sentence
+    assert "Cheapest at or above quality 61.9: not unique; possibly GPT-6.2 Astra (medium), GPT-6.2 Sol (max)." in api_sentence
     assert "labels withheld" not in api_sentence
     # E196: the nominal cost weight is printed with cost's covariance allocation of value variance; on the 28-row panel both
     # allocations are negative (dearer configurations score higher on quality).
-    assert "value is a 25% cost score (nominal weight; -53% of API and -60% of Plan value variance)" in readme  # O235: -67% before
-    assert ("That weight is nominal: on the current panel cost's covariance allocation of value variance is -53% on the API basis and "
-            "-60% on the Plan basis; a negative allocation means dearer configurations score higher on quality") in readme
+    assert "value is a 25% cost score (nominal weight; -34% of API and -70% of Plan value variance)" in readme  # v3.13.0 panel
+    assert ("That weight is nominal: on the current panel cost's covariance allocation of value variance is -34% on the API basis and "
+            "-70% on the Plan basis; a negative allocation means dearer configurations score higher on quality") in readme
     assert "Plan basis: interval outputs not evaluated (no row has FullCost and an identified M_W (E61/E67))." in readme
     assert "so the Plan ranking is labelled exploratory" in readme
-    assert "GPT-6.2 Sol (medium) leads the Plan ranking at 60.4; GPT-6.2 Astra (xhigh) leads the API ranking at 57.3" in readme
+    assert "Muse Ember 1.1 leads the Plan ranking at 60.7; Muse Ember 1.1 leads the API ranking at 61.4" in readme
     # E203: the displayed record on the headline scale, beside the interval claims (displayedCheapest.api.bars).
-    assert ("- API basis, displayed record (not a claim; E203): cheapest at or above quality 58.1: GPT-6.2 Sol (medium) ($376.68 per basket run; 15 reach it); "
-            "at or above quality 37.0: Claude Haiku 5.5 (xhigh) ($164.01 per basket run; 22 reach it); "
-            "at or above quality 63.1: GPT-6.2 Sol (max) ($788.34 per basket run; 8 reach it).") in readme
-    # O143: cheaper same-family efforts on AA's chart that the ranking could not evaluate are named beside the displayed record.
-    for basis in ("API", "Plan"):
-        assert (f"- {basis} basis, cheaper same-family efforts on AA's chart that this ranking could not evaluate (O143, E201c): "
-                "below Claude Haiku 5.5 (xhigh): Claude Haiku 5.5 (high).") in readme
+    assert ("- API basis, displayed record (not a claim; E203): cheapest at or above quality 57.6: GPT-6.2 Sol (medium) ($376.68 per basket run; 15 reach it); "
+            "at or above quality 41.4: Muse Ember 1.1 (max) ($50.21 per basket run; 22 reach it); "
+            "at or above quality 61.9: GPT-6.2 Sol (max) ($788.34 per basket run; 8 reach it).") in readme
+    # O143: cheaper same-family efforts are named when the ranking cannot evaluate them; at v3.13.0 every cheaper sibling
+    # of a ranked row is itself evaluated or listed, so the sentence does not appear.
+    assert "cheaper same-family efforts on AA's chart that this ranking could not evaluate" not in readme
     # O50: the max-effort ranking admits the Coding Agent Index (v2.1: 124 of its 322 tasks are SWE-Atlas QnA), so the coding share
     # names it and its unrewarded SWE-Atlas QnA. Since O210 GDP.pdf has a quality leaf, so AA-Briefcase alone has none.
-    assert ("Coding and terminal tasks (Coding Agent Index, Terminal-Bench 4.1 (AA Index run), FrontierCode 2.0) make up 58% of the basket's cost (median over 7 configurations "
-            "with the full basket; 53% to 65%); with Terminal-Bench-Science's terminal tasks, whose quality O136 files under science, 73% (69% to 75%; E343); "
-            "AA-Briefcase, which has no quality leaf, makes up 15%; the Coding Agent Index's SWE-Atlas QnA (124 of its 322 tasks) has no quality leaf either") in readme
-    # E199: since O223/O145 nothing is retained, so the frontier-families population is the ranked rows, 7 since O230 (diagnostics.frontierAnchors.bar).
-    assert ("- **Frontier-families bar (E199, sensitivity; the frozen bar stays primary):** quality 67.2 over 7 configurations; cheapest at or above it on the "
+    assert ("Coding and terminal tasks (Coding Agent Index, Terminal-Bench 4.1 (AA Index run), FrontierCode 2.0) make up 57% of the basket's cost (median over 8 configurations "
+            "with the full basket; 50% to 65%); with Terminal-Bench-Science's terminal tasks, whose quality O136 files under science, 73% (69% to 79%; E343); "
+            "AA-Briefcase, which has no quality leaf, makes up 13%; the Coding Agent Index's SWE-Atlas QnA (124 of its 322 tasks) has no quality leaf either") in readme
+    # E199: at v3.13.0 the Frontier Leaders frontier-families panel is its 7 frontier/near primaries among its 8 ranked rows.
+    assert ("- **Frontier-families bar (E199, sensitivity; the frozen bar stays primary):** quality 66.7 over 7 configurations; cheapest at or above it on the "
             "API main workload: GPT-6.2 Astra (max) (confirmed) (compares 2 configurations that can qualify and 2 blocker(s) that can qualify but earn no label (E315)).") in (emitted / "scores.md").read_text()
     assert "FrontierCode 2.0 and Terminal-Bench-Science once at API rates" in readme
 
@@ -231,21 +229,21 @@ def test_methodology_leaf_weights_fill_the_quality_share(emitted):
     cohort = text.split("## Cohort\n", 1)[1].split("\n## ", 1)[0]
     # data/scores.json models[].aaFrontierTier; O226: a configuration ranked in any ranking is ranked, so the ValueRank
     # ranking's 28 rows are the cohort's ranked rows.
-    assert "28 configurations are ranked:" in cohort
-    assert ("- On AA's rendered frontier (7): GPT-6.2 Astra (max), Claude Fable 5.2 (max), GPT-6.2 Sol (max), GPT-6.1 Sol (medium), "
-            "GPT-6.1 Terra (high), Claude Haiku 5.5 (medium), GPT-6 Luna (high)") in cohort
-    assert "- Near-frontier family (2): Gemini 4 Neon (xhigh), Claude Opus 5.5 (max)" in cohort  # O230: Gemini 4 Carbon is listed
-    assert "- Plotted on or near AA's rendered frontier, another effort of a frontier or near family (O51) (19): GPT-6.2 Astra (xhigh)," in cohort
-    # O223/O145: the configurations retained at 2026-11-26 left the cohort, so no ranked row is a retained one.
-    assert "kept one more release (O145)" not in cohort
+    assert "29 configurations are ranked:" in cohort
+    assert ("- On AA's rendered frontier (6): GPT-6.2 Astra (max), Claude Fable 5.2 (max), GPT-6.2 Sol (max), Muse Ember 1.1 (max), "
+            "GPT-6.1 Terra (xhigh), GPT-6 Luna (medium)") in cohort
+    assert "- Near-frontier family (2): Gemini 4 Neon (medium), GPT-6.1 Sol (max)" in cohort
+    assert "- Plotted on or near AA's rendered frontier, another effort of a frontier or near family (O51) (15): GPT-6.2 Astra (xhigh)," in cohort
+    assert "- Left the frontier and near gap at this release, kept one more release (O145) (6): Claude Opus 5.5 (max), GPT-6.1 Sol (medium), GPT-6 Luna (xhigh), Claude Haiku 5.5 (xhigh), Claude Haiku 5.5 (medium), Claude Haiku 5.5 (low)" in cohort
     # O36/O38: configurations still missing a benchmark after the logged search are listed with the gap, not ranked; since
     # O226 the two Muse Ember rows, which lack Bug Hunt, and since O230 Gemini 4 Carbon, which lacks VulcanBench (every ranking needs both).
-    assert ("3 more cohort configurations are listed, not ranked, because a quality benchmark is still missing after an exhaustive search logged within 7 days "
-            "of the cutoff (O36; a required frontier family is listed the same way, O38): Gemini 4 Carbon (no VulcanBench Frontier v4 (archived)); "
-            "Muse Ember (max) (no Bug Hunt Bench, VulcanBench Frontier v4 (archived)); Muse Ember (xhigh) (no Bug Hunt Bench, VulcanBench Frontier v4 (archived)).") in cohort
+    assert ("9 more cohort configurations are listed, not ranked, because a quality benchmark is still missing after an exhaustive search logged within 7 days "
+            "of the cutoff (O36; a required frontier family is listed the same way, O38): GPT-6.3 Astra (high) (no VulcanBench Frontier v4 (archived)); "
+            "GPT-6.3 Astra (max) (no VulcanBench Frontier v4 (archived)); GPT-6.3 Astra (medium) (no VulcanBench Frontier v4 (archived)); GPT-6.3 Astra (persistent) (no Bug Hunt Bench, VulcanBench Frontier v4 (archived)); GPT-6.3 Astra (xhigh) (no VulcanBench Frontier v4 (archived)); Gemini 4 Carbon (no VulcanBench Frontier v4 (archived)); "
+            "Muse Ember (max) (no Bug Hunt Bench, VulcanBench Frontier v4 (archived)); Muse Ember (xhigh) (no Bug Hunt Bench, VulcanBench Frontier v4 (archived)); Tencent Hy4 Flash (no Bug Hunt Bench, VulcanBench Frontier v4 (archived)).") in cohort
     assert "MiMo-V2.6-Flash" not in cohort
     assert "Code Migration" not in cohort and "Vibe Code" not in cohort and "GDPval-AA" not in cohort and "AA-LCR" not in cohort
-    # The cohort is the whole 31-configuration roster (28 ranked + 3 listed, O226, O230), so no roster model is left outside it;
+    # The cohort is the whole 38-configuration roster (29 ranked + 9 listed, v3.13.0), so no roster model is left outside it;
     # any "remaining roster models" sentence must count none.
     remaining = re.search(r"The remaining (\d+) roster models? (?:is|are) not ranked", cohort)
     assert remaining is None or remaining.group(1) == "0"
@@ -262,9 +260,9 @@ def test_scores_md_ranking_matches_scores_json(emitted):
     by_plan = sorted(v3["rows"], key=lambda row: (row["planScore"]["rank"] is None, row["api"]["rank"] is None, row["planScore"]["rank"] or 0, row["api"]["rank"] or 0))
     assert [row[2] for row in rows] == ["—" if row["planScore"]["value"] is None else f"{row['planScore']['value']:.2f}" for row in by_plan]
     assert [row[6] for row in rows] == [f"{row['api']['costScore']:.2f}" for row in by_plan]
-    # 3 cohort rows without the ValueRank ranking's set (O36, O53, O226, O230; v3.incompleteEvidence has 3 entries, 31 - 28 ranked);
+    # 9 cohort rows without the ValueRank ranking's set (O36, v3.13.0; v3.incompleteEvidence has 9 entries, 38 - 29 ranked);
     # the cohort is the whole roster, so none is outside it (O51).
-    assert len(table_rows(text, "| Model | Reasons")) == len(v3["incompleteEvidence"]) == 3
+    assert len(table_rows(text, "| Model | Reasons")) == len(v3["incompleteEvidence"]) == 9
     assert "### API basis: rank 1" in text and "### Plan basis: on the frontier" in text
     # O48/O219: the Plan streams exclude transfer-dependent plan rows, each named as a configuration on its plan (one row per
     # configuration since O219). O223: GPT-6.2 Sol takes its ChatGPT Plus report route, so GPT-6.2 Astra (max) rests on
@@ -275,10 +273,8 @@ def test_scores_md_ranking_matches_scores_json(emitted):
     assert "| $5,386 per month: assumed API-equivalent consumption (owner-named transfer) from chatgpt-pro500-gpt61sol-semianalysis |" in text
     assert "| GPT-6.1 Sol (max) | ChatGPT Pro 500 $500 · GPT-6.1 Sol (10.772×, measured) | $5,386 per month: measured-workload capacity |" in text
     assert "| GPT-6.2 Sol (max) | ChatGPT Plus $20 · GPT-6.2 Sol · two end-user reports (O223, O218 precedent) (11.72×, estimate) | $234 per month: observed eligible consumption (capacity not established) |" in text
-    # O230: Gemini 4 Carbon leaves, so the Frontier Leaders panel is below the 8-row floor again and O187 withholds the label.
-    assert ("| quality 64.3 | GPT-6.2 Sol (max) | labels withheld: the ranking's like-for-like workload cost check (basket cost against Terminal-Bench cost per "
-            "attempted task) cannot be computed (a panel below the 8-row floor or no rank variation), so no label is cleared by it (O187) | 100.0% to 100.0% | "
-            "UU met, UH met, HU met, HH met | no |") in text
+    # v3.13.0: the Frontier Leaders panel is back at 8 rows, so its labels are evaluated again (no O187 withholding).
+    assert "| quality 63.2 | GPT-6.2 Sol (max) | supported under all registered role-group kernel checks |" in text
 
 
 def test_scores_md_prints_a_dash_for_a_configuration_without_a_rank(repo_copy, pinned_clock):
@@ -393,10 +389,10 @@ def test_plan_interval_outputs_and_unconfirmed_bars_are_described(repo_copy, pin
     readme = (repo_copy / "README.md").read_text()
     plan_sentence = next(line for line in readme.splitlines() if line.startswith("- Plan basis, main workload"))
     assert "Not evaluable" not in plan_sentence
-    # The first bar is 58.1 on the 28-row ValueRank ranking (O226, O230); its committed outcome is replaced here by evaluated ones.
-    assert "Cheapest at or above quality 58.1: not unique; possibly GPT-6.2 Astra (max), GPT-6.1 Sol (max)." in plan_sentence
-    assert "Cheapest at or above quality 58.1: unresolved." in plan_sentence
-    assert "Cheapest at or above quality 58.1: Claude Opus 5.5 (max) (confirmed). (Bar comparison: compares 12 configurations that can qualify and 3 blocker(s) that can qualify but earn no label (E315).)" in plan_sentence
+    # The first bar is 57.6 on the 29-row ValueRank ranking (v3.13.0); its committed outcome is replaced here by evaluated ones.
+    assert "Cheapest at or above quality 57.6: not unique; possibly GPT-6.2 Astra (max), GPT-6.1 Sol (max)." in plan_sentence
+    assert "Cheapest at or above quality 57.6: unresolved." in plan_sentence
+    assert "Cheapest at or above quality 57.6: Claude Opus 5.5 (max) (confirmed)." in plan_sentence
     # Reviewer 72 (O63): the labelled rows' safety-refusal flags follow the labels (rows[].agentSafety: 966 attempts this release).
     assert "GPT-6.2 Sol (max) (25 blocked and 0 fallback attempts of 966);" in plan_sentence
     assert "GPT-6.2 Sol (xhigh) (22 blocked and 0 fallback attempts of 966)." in plan_sentence  # O226: the last labelled row named
@@ -471,8 +467,8 @@ def test_terminal_bench_harness_diagnostic_reports_tau_when_defined(repo_copy, p
     edit_json(repo_copy, "scores.json", undefined_agreement)
     assert emit(repo_copy) == 0
     text = (repo_copy / "scores.md").read_text()
-    # The panel is the ValueRank ranking's ranked rows since O226, 28 since O230 (diagnostics.qualityAgreement.panel).
-    assert "- **Quality agreement:** quality agreement (matched-panel sensitivity): undefined (panel too small); panel of 28 rows." in text
+    # The panel is the ValueRank ranking's ranked rows since O226, 29 at v3.13.0 (diagnostics.qualityAgreement.panel).
+    assert "- **Quality agreement:** quality agreement (matched-panel sensitivity): undefined (panel too small); panel of 29 rows." in text
     assert re.search(r"- \*\*Group drift:\*\* estimated\.\n", text)
 
 
@@ -503,11 +499,11 @@ def test_calibration_reports_reversals_and_the_official_anchor_extremes(emitted)
     # setter's label names its measurement.
     # The max-effort ranking has one workload now (no subset workload), so its anchor sentence appears once.
     # O223 (confirmation review N1): Gemini 4 Neon's pooled report route sets the high end in all three rankings.
-    assert section.count("Official Plan anchors are set by GPT-6.2 Sol (max) on ChatGPT Plus (concordant reports) at the low end and Gemini 4 Neon (xhigh) on Google AI Pro (concordant reports) at the high end.") == 1
+    assert section.count("Official Plan anchors are set by Muse Ember 1.1 (max) on Muse Code Power (concordant reports) at the low end and Claude Opus 5.5 (max) on Claude Pro (concordant reports) at the high end.") == 1
     assert "owner-named transfer) at the" not in section and "on API-cost fallback at the" not in section
     # The AI Coding Daily and common-leaf rankings' setters (measuredOnlyPlanView.calibration.workloads[].officialAnchorProvenance).
     # Since O223 every setter is measured at its own effort, so no "same-model measurement from another effort" label appears.
-    assert section.count("Official Plan anchors are set by GPT-6.2 Sol (low) on ChatGPT Plus (concordant reports) at the low end and Gemini 4 Neon (xhigh) on Google AI Pro (concordant reports) at the high end.") == 1
+    assert section.count("Official Plan anchors are set by Muse Ember 1.1 (max) on Muse Code Power (concordant reports) at the low end and Gemini 4 Neon (xhigh) on Google AI Pro (concordant reports) at the high end.") == 1
     # O231: Gemini 4 Neon (xhigh) has no Argo-Bench row, so in the AI Coding Daily ranking Gemini 4 Neon (high) sets the high end.
     assert section.count("Official Plan anchors are set by GPT-6.2 Sol (low) on ChatGPT Plus (concordant reports) at the low end and Gemini 4 Neon (high) on Google AI Pro (concordant reports) at the high end.") == 1
     # O226: the ValueRank ranking's route table (inside this span) names GPT-6.1 Sol (medium)'s other-effort route; no anchor setter does.
@@ -515,10 +511,9 @@ def test_calibration_reports_reversals_and_the_official_anchor_extremes(emitted)
     # The calibration reads the frozen Plan anchors (measuredOnlyPlanView.calibration); each ranking reports its reversals.
     assert ("Pairwise reversals: Gemini 4 Neon (high) and Gemini 4 Neon (medium); Gemini 4 Neon (high) and GPT-6.2 Sol (low); "
             "Gemini 4 Neon (medium) and GPT-6.2 Sol (low). Largest value change: 4.91 points.") in section
-    # O235: Opus 5.5's Plan value (Wokey 44.42x) no longer reverses with GPT-6.2 Astra (max) in the measured-only calibration.
-    assert "Pairwise reversals: Gemini 4 Neon (xhigh) and GPT-6.1 Sol (max); Gemini 4 Neon (xhigh) and GPT-6.1 Sol (medium);" in section
-    assert "GPT-6.2 Astra (xhigh) and GPT-6.2 Sol (low). Largest value change: 4.44 points." in section
-    assert "Pairwise reversals: none. Largest value change: 5.54 points." in section
+    # v3.13.0: the common-leaf calibration now reverses broadly (Muse Ember 1.1's measured Plan row enters the references).
+    assert "Gemini 4 Neon (xhigh) and GPT-6.2 Astra (xhigh);" in section and "Largest value change: 3.44 points." in section
+    assert "Pairwise reversals: none. Largest value change: 3.08 points." in section
     methodology = (emitted / "methodology.md").read_text()
     assert "labelled conventional CI-range sensitivity (endpoint-conditioned; no tail model) under its interpretation contract (E165" in methodology
 
@@ -572,7 +567,7 @@ def test_plan_basis_caveats_and_allowance_ranges_are_published(emitted):
     methodology = (emitted / "methodology.md").read_text()
     scores = json.loads(committed("data/scores.json"))
     note = positioning.aa_dependence_note(scores["frontierSelection"]["indexVersion"], scores["observedAt"][:10])
-    assert "v5.0.2" in note and "Coding Agent Index" not in note and "2026-12-03" in note
+    assert "v5.0.2" in note and "8 of the ValueRank ranking's 9 quality leaves" in note and "2026-12-17" in note
     for text in (readme, methodology):
         assert positioning.PLAN_UNIT_CLAIM in text and positioning.FAILURE_RATE_CAVEAT in text and note in text
     assert positioning.MAXIMUM_RULE in methodology
@@ -591,4 +586,4 @@ def test_plan_basis_caveats_and_allowance_ranges_are_published(emitted):
     assert "measured on the exact model: Claude Max $200 · Opus 5.5 at 58.63×" in readme
     assert readme.index("### Allowance measurements by measurer") > readme.index("- **fault window**")
     assert "- ChatGPT Pro 200: $480 to $670 per week (10.4× to 13.4× the $200 fee) across 2 measurers, 2026-10-04 to 2026-10-06; 2 further figures are listed but not in the range (measured before the September 29 allocation change)" in readme
-    assert readme.count("No ranked Plan row is priced on this plan") == 3  # O234 Muse Code Power; O235: Claude Max 5x (no ranked row) and ChatGPT Pro 200
+    assert readme.count("No ranked Plan row is priced on this plan") == 2  # v3.13.0: Claude Max 5x and ChatGPT Pro 200 still price no ranked row; Muse Code Power now prices Muse Ember 1.1's ranked row

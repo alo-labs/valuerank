@@ -14,7 +14,7 @@ boards) and .../coverage/coverage-2026-12-17.json (E2b's per-configuration match
 fetched. The O230/O231 source texts are carried over from data/swe_tracks.json; the vibeCode and
 codeMigration records/sources are untouched (both leaves left the rankings, O221/O225).
 
-AI Coding Daily (owner decision 2026-12-17 05:15Z, "Follow the board's new weights"; O2XX-AICD):
+AI Coding Daily (owner decision 2026-12-17 05:15Z, "Follow the board's new weights"; O236):
 Laravel 10 + React-TS 10 + Python 20 + Improve-Speed 20 + Edge 20 = 80 points, scaled to 0-100 in
 the build (the record stores points of 80). Bug Finding and the consistency penalty stay out; a row
 without Improve-Speed loses the leaf (as O228).
@@ -48,7 +48,7 @@ def board(key: str) -> dict:
 
 
 def aicd_points(row: dict) -> float | None:
-    """O2XX-AICD: Laravel + React-TS + Python + Improve-Speed + Edge (Bug Finding and the penalty out).
+    """O236: Laravel + React-TS + Python + Improve-Speed + Edge (Bug Finding and the penalty out).
 
     A row without Improve-Speed (missing, blank or null) loses the leaf (as O228)."""
     if row.get("speed") in (None, ""):
@@ -172,7 +172,7 @@ def swe_track_records(previous_records: list[dict]) -> list[dict]:
             record["note"] = cell["note"]
         diag = cell.get("diagnostics") or {}
         record["diagnostics"] = {"total": diag.get("total"), "bug": diag.get("bug"), "penalty": diag.get("penalty"),
-                                 "note": "Bug Finding and the consistency penalty are not in the leaf (O2XX-AICD)."}
+                                 "note": "Bug Finding and the consistency penalty are not in the leaf (O236)."}
         records.append(record)
 
     vulcan_cap = json.loads((TP / "vulcan" / "capture.json").read_text())
@@ -225,13 +225,13 @@ def swe_tracks_document() -> tuple[dict, list[str]]:
         "capturedAt": LIVEBENCH_READ_AT,
     }
     document["sources"]["aiCodingDaily"] = {
-        "benchmark": "AI Coding Daily LLM Coding Leaderboard (Laravel 10 + React-TS 10 + Python 20 + Improve-Speed 20 + Edge 20 = 80 points; O2XX-AICD)",
+        "benchmark": "AI Coding Daily LLM Coding Leaderboard (Laravel 10 + React-TS 10 + Python 20 + Improve-Speed 20 + Edge 20 = 80 points; O236)",
         "publisher": "AI Coding Daily (Povilas Korop)",
         "updated": "2026-12-06",
         "updatedBasis": "the board as rerun 2026-12-06 with new project maxima (Laravel 20->10, React-TS 20->10, Bug Finding 10->20, Improve-Speed 10->20; page 'Last update: December 15th, 2026')",
         "url": "https://aicodingdaily.com/leaderboard",
         "harness": "varies by model: Claude Code, Codex CLI, OpenCode, Antigravity, Muse Code (named on each record)",
-        "metric": ("judged points out of 80: Laravel + React-TS + Python + Improve-Speed + Edge-case at the board's new maxima (O2XX-AICD, owner decision "
+        "metric": ("judged points out of 80: Laravel + React-TS + Python + Improve-Speed + Edge-case at the board's new maxima (O236, owner decision "
                     "2026-12-17 05:15Z: follow the board's new weights); the Bug Finding column and the consistency penalty are excluded (bug finding overlaps Bug Hunt, O215)"),
         "unit": "points of 80",
         "sampling": {"kind": "tasks", "tasks": 8, "unit": "graded projects (Laravel, React-TS, Python, 4 edge-case projects and Improve-Speed)"},

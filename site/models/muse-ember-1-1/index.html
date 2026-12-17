@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en" data-theme-key="vr-theme">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Muse Ember 1.1 · ValueRank v3.13.0</title>
+  <meta name="description" content="How Muse Ember 1.1 scores on every ValueRank dimension, with sources, dates and evidence grades.">
+  <link rel="canonical" href="https://valuerank.alolabs.dev/models/muse-ember-1-1/">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ValueRank">
+  <meta property="og:title" content="Muse Ember 1.1 · ValueRank v3.13.0">
+  <meta property="og:description" content="How Muse Ember 1.1 scores on every ValueRank dimension, with sources, dates and evidence grades.">
+  <meta property="og:url" content="https://valuerank.alolabs.dev/models/muse-ember-1-1/">
+  <meta property="og:image" content="https://valuerank.alolabs.dev/og/models/muse-ember-1-1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Muse Ember 1.1 · ValueRank v3.13.0">
+  <meta name="twitter:description" content="How Muse Ember 1.1 scores on every ValueRank dimension, with sources, dates and evidence grades.">
+  <meta name="twitter:image" content="https://valuerank.alolabs.dev/og/models/muse-ember-1-1.png">
+  <link rel="icon" href="/assets/alo/assets/favicon.svg?v=411f3a08c1cb" type="image/svg+xml">
+  <script>
+    /* Ālo Labs theme init: light for every visitor until they pick dark (stored under vr-theme). */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("vr-theme"); } catch (e) { /* storage unavailable: light */ }
+      document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+      document.documentElement.classList.add("js");
+      var b = /[?&]basis=(api|plan)(&|$)/.exec(location.search);
+      document.documentElement.setAttribute("data-basis", b ? b[1] : "plan");
+    })();
+  </script>
+  <link rel="preload" href="/assets/alo/assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/alo/css/alo-fonts.css?v=94a2e8d46049">
+  <link rel="stylesheet" href="/assets/alo/css/alo-tokens.css?v=58f339549fe0">
+  <link rel="stylesheet" href="/assets/alo/css/alo.css?v=acef82657a4d">
+  <link rel="stylesheet" href="/assets/css/site.css?v=e085ef6d10ec">  <script type="importmap">{"imports": {"/assets/js/app.js": "/assets/js/app.js?v=5a333e009ac4", "/assets/js/charts/bubble.js": "/assets/js/charts/bubble.js?v=21219b3c37c8", "/assets/js/charts/bughunt.js": "/assets/js/charts/bughunt.js?v=aa5f08599ea9", "/assets/js/charts/bump.js": "/assets/js/charts/bump.js?v=b861c2f84679", "/assets/js/charts/common.js": "/assets/js/charts/common.js?v=7bcafe497f6e", "/assets/js/charts/decomposition.js": "/assets/js/charts/decomposition.js?v=2fa422a23409", "/assets/js/charts/displacement.js": "/assets/js/charts/displacement.js?v=12423f181f68", "/assets/js/charts/frontier2.js": "/assets/js/charts/frontier2.js?v=1ff2fc84158a", "/assets/js/charts/heatmap.js": "/assets/js/charts/heatmap.js?v=7b26ecac039a", "/assets/js/charts/index.js": "/assets/js/charts/index.js?v=4a7490731c27", "/assets/js/charts/labels.js": "/assets/js/charts/labels.js?v=19a8e55b2daa", "/assets/js/charts/livebench-pareto.js": "/assets/js/charts/livebench-pareto.js?v=8ad47b75e872", "/assets/js/charts/pareto.js": "/assets/js/charts/pareto.js?v=db7e96f249e0", "/assets/js/charts/plotly-loader.js": "/assets/js/charts/plotly-loader.js?v=cd10f260d107", "/assets/js/charts/providers.js": "/assets/js/charts/providers.js?v=9572a5fc9ade", "/assets/js/charts/tb4.js": "/assets/js/charts/tb4.js?v=0bfa159853c3", "/assets/js/charts/theme.js": "/assets/js/charts/theme.js?v=1cd267a794eb", "/assets/js/compare.js": "/assets/js/compare.js?v=5f5456811771", "/assets/js/dom.js": "/assets/js/dom.js?v=996a36dec968", "/assets/js/export.js": "/assets/js/export.js?v=a26e98578bc1", "/assets/js/filters.js": "/assets/js/filters.js?v=fd1116033220", "/assets/js/format.js": "/assets/js/format.js?v=ec6776598d6d", "/assets/js/pages/benchmarks.js": "/assets/js/pages/benchmarks.js?v=e166b89de980", "/assets/js/pages/boot.js": "/assets/js/pages/boot.js?v=34db00a6f95a", "/assets/js/pages/bughunt.js": "/assets/js/pages/bughunt.js?v=e65bb1561be2", "/assets/js/pages/changelog.js": "/assets/js/pages/changelog.js?v=11d329769d23", "/assets/js/pages/index.js": "/assets/js/pages/index.js?v=75f20773c00e", "/assets/js/pages/rankings.js": "/assets/js/pages/rankings.js?v=16e7453db71d", "/assets/js/pages/static.js": "/assets/js/pages/static.js?v=7555e469231d", "/assets/js/pages/tb4.js": "/assets/js/pages/tb4.js?v=d5f8df21c7b8", "/assets/js/rankings.js": "/assets/js/rankings.js?v=d0a4aacd3a0b", "/assets/js/scoring.js": "/assets/js/scoring.js?v=c91db90a04cd", "/assets/js/urlstate.js": "/assets/js/urlstate.js?v=4f2813d5247b"}}</script></head>
+<body data-page="model">  <header class="site-header">
+    <div class="wrap">
+      <a class="skip-link" href="#main">Skip to main content</a>
+      <a class="brand" href="/" aria-label="Ālo Labs ValueRank, home">
+        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 14.5a7 7 0 0 1 14 0z" fill="var(--accent-fill)"/></svg>
+        <span class="house">Ālo Labs</span><span class="slash" aria-hidden="true">/</span><span>ValueRank</span>
+      </a>
+      <a class="ver" href="/changelog/" aria-label="Version v3.13.0, see the changelog">v3.13.0</a>
+      <nav id="site-nav-links" class="site-nav nav-links" aria-label="Primary">        <a href="/rankings/">Rankings</a>        <a href="/models/" aria-current="page">Models</a>        <a href="/plans/">Plans</a>        <a href="/benchmarks/">Benchmarks</a>        <a href="/methodology/">Methodology</a>        <a href="/changelog/">Changelog</a>        <a href="/data/">Data</a>        <a class="btn menu-only" href="/#table-title">See the leaderboard</a>
+      </nav>
+      <div class="nav-tools">
+        <button type="button" id="theme-toggle" class="icon-btn" data-theme-toggle aria-label="Toggle theme">
+          <svg class="i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        </button>
+        <a class="btn btn--sm nav-cta" href="/#table-title">See the leaderboard</a>
+        <button type="button" id="menu-toggle" class="icon-btn menu-btn nav-menu" data-nav-toggle aria-controls="site-nav-links" aria-expanded="false" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="main" tabindex="-1">
+<header class="page-head model-head">
+  <p class="eyebrow"><a href="/rankings/">Rankings</a> / Meta</p>
+  <h1 id="page-title">Muse Ember 1.1</h1>
+  <p class="lead">
+Ranked <strong>#1</strong> on the plan basis and <strong>#1</strong> at API rates in the ValueRank ranking, with 100% of the quality weight observed for this exact configuration.  </p>  <p class="note"><a href="/rankings/">ValueRank ranking</a>: #1 Plan, #1 API · <a href="/rankings/frontier-leaders/">Frontier Leaders ranking</a>: #1 Plan, #1 API · <a href="/rankings/ai-coding-daily/">AI Coding Daily ranking</a>: not ranked.</p>  <dl class="stat-row">
+    <div class="stat"><dt>Plan ranking</dt><dd class="stat-val">#1<small>60.7 pts</small></dd></div>
+    <div class="stat"><dt>API ranking</dt><dd class="stat-val">#1<small>61.4 pts</small></dd></div>
+    <div class="stat"><dt>Quality</dt><dd class="stat-val">52.2<small>rank #17</small></dd></div>
+    <div class="stat"><dt>Evidence</dt><dd class="stat-val"><span class="badge badge-measured" title="Measured by the benchmark owner or in a controlled account measurement.">Measured</span><small>weakest value in the score</small></dd></div>
+    <div class="stat"><dt>Coverage</dt><dd class="stat-val"><span class="cov" title="100.0% of the quality weight is observed for this exact configuration">
+  <span class="cov-bar" aria-hidden="true"><span class="cov-fill" style="width: 100%"></span></span>
+  <span class="cov-num">100%</span>
+</span></dd></div>
+  </dl>
+  <p class="links">
+    <a href="https://artificialanalysis.ai/models/muse-ember-1-1" rel="noopener">Artificial Analysis page</a> &middot; evaluated variant <span class="mono">max</span> &middot; On the observed Artificial Analysis Intelligence Index versus total cost frontier as Muse Ember 1.1 (max). &middot; <span class="badge badge-tier badge-tier-frontier" data-aa-tier="frontier" title="Muse Ember 1.1 (max) is on the rendered AA frontier.">AA frontier</span>  </p>
+</header>
+
+<section class="block" id="score-breakdown" aria-labelledby="breakdown-title">
+  <h2 id="breakdown-title" class="section-title">Score breakdown</h2>
+  <p class="muted">Each dimension shows the raw value, how it scales to 0&ndash;100, and where it came from. Missing values are left out and the score is renormalised over what remains. The number after each dimension links to its evidence grade and provenance in the <a href="#evidence-notes">Evidence</a> section.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Score breakdown table">
+    <table id="dimension-table" class="data-table">
+      <thead><tr>
+        <th scope="col" class="col-model">Dimension</th><th scope="col" class="col-num">Value</th><th scope="col">Unit</th><th scope="col" class="col-num">Normalised</th><th scope="col">Source and date</th><th scope="col" class="col-num">Weight</th>
+      </tr></thead>
+      <tbody>        <tr class="">
+          <th scope="row" class="cell-model"><span class="model-id"><span class="fn-host"><span class="model-name">FrontierCode 2.0</span><sup class="fn-ref"><a href="#ev-dim-1" id="evref-dim-1" aria-label="Evidence note 1 for FrontierCode 2.0">1</a></sup></span><span class="model-dev">Software engineering</span></span></th>
+          <td class="cell-num">0.297</td>
+          <td class="muted">AA score (0-1)</td>
+          <td class="cell-num">29.7</td>
+          <td><a href="https://artificialanalysis.ai/evaluations/frontiercode-2-0" rel="noopener">Artificial Analysis model page (Intelligence Index v5.0.2)</a><br><span class="muted small">2026-12-17</span></td>
+          <td class="cell-num">15.6%</td>
+        </tr>        <tr class="">
+          <th scope="row" class="cell-model"><span class="model-id"><span class="fn-host"><span class="model-name">Terminal-Bench 4.1 (AA run)</span><sup class="fn-ref"><a href="#ev-dim-2" id="evref-dim-2" aria-label="Evidence note 2 for Terminal-Bench 4.1 (AA run)">2</a></sup></span><span class="model-dev">Software engineering</span></span></th>
+          <td class="cell-num">54.0</td>
+          <td class="muted">% resolved</td>
+          <td class="cell-num">54.0</td>
+          <td><a href="https://www.tbench.ai/leaderboard/terminal-bench/4.1" rel="noopener">Artificial Analysis Terminal-Bench 4.1 run (mini-SWE-agent)</a><br><span class="muted small">2026-12-17</span></td>
+          <td class="cell-num">12.5%</td>
+        </tr>        <tr class="">
+          <th scope="row" class="cell-model"><span class="model-id"><span class="fn-host"><span class="model-name">AutomationBench-AA</span><sup class="fn-ref"><a href="#ev-dim-3" id="evref-dim-3" aria-label="Evidence note 3 for AutomationBench-AA">3</a></sup></span><span class="model-dev">Professional work</span></span></th>
+          <td class="cell-num">0.716</td>
+          <td class="muted">AA score (0-1)</td>
+          <td class="cell-num">71.6</td>
+          <td><a href="https://artificialanalysis.ai/evaluations/automationbench-aa" rel="noopener">Artificial Analysis model page (Intelligence Index v5.0.2)</a><br><span class="muted small">2026-12-17</span></td>
+          <td class="cell-num">10.0%</td>
+        </tr>        <tr class="">
+          <th scope="row" class="cell-model"><span class="model-id"><span class="fn-host"><span class="model-name">Bug Hunt Bench</span><sup class="fn-ref"><a href="#ev-dim-4" id="evref-dim-4" aria-label="Evidence note 4 for Bug Hunt Bench">4</a></sup></span><span class="model-dev">Software engineering</span></span></th>
+          <td class="cell-num">106.0</td>
+          <td class="muted">% of the board&#39;s best planted plus best unplanted bugs fixed (O163, O170)</td>
+          <td class="cell-num">67.5</td>
+          <td><a href="https://bughunt.productcompass.pm/" rel="noopener">Bug Hunt Bench published runs</a><br><span class="muted small">2026-12-14</span></td>
+          <td class="cell-num">9.4%</td>
+        </tr>        <tr class="">
+          <th scope="row" class="cell-model"><span class="model-id"><span class="fn-host"><span class="model-name">VulcanBench Frontier v4 (archived)</span><sup class="fn-ref"><a href="#ev-dim-5" id="evref-dim-5" aria-label="Evidence note 5 for VulcanBench Frontier v4 (archived)">5</a></sup></span><span class="model-dev">Software engineering</span></span></th>
+          <td class="cell-num">84.6</td>
+          <td class="muted">combined score (0-100)</td>
+          <td class="cell-num">84.6</td>
+          <td><a href="https://vulcanbench.com/leaderboard.html" rel="noopener">Artificial Analysis model page (Intelligence Index v5.0.2)</a><br><span class="muted small">2026-12-17</span></td>
+          <td class="cell-num">7.5%</td>
+        </tr>        <tr class="">
+          <th scope="row" class="cell-model"><span class="model-id"><span class="fn-host"><span class="model-name">AA-Omniscience v1.1</span><sup class="fn-ref"><a href="#ev-dim-6" id="evref-dim-6" aria-label="Evidence note 6 for AA-Omniscience v1.1">6</a></sup></span><span class="model-dev">Reliability</span></span></th>
+          <td class="cell-num">6.8</td>
+          <td class="muted">AA Omniscience Index (-100 to 100)</td>
+          <td class="cell-num">53.4</td>
+          <td><a href="https://artificialanalysis.ai/evaluations/omniscience" rel="noopener">Artificial Analysis model page (Intelligence Index v5.0.2)</a><br><span class="muted small">2026-12-17</span></td>
+          <td class="cell-num">7.5%</td>
+        </tr>        <tr class="">
+          <th scope="row" class="cell-model"><span class="model-id"><span class="fn-host"><span class="model-name">GDP.pdf (AA)</span><sup class="fn-ref"><a href="#ev-dim-7" id="evref-dim-7" aria-label="Evidence note 7 for GDP.pdf (AA)">7</a></sup></span><span class="model-dev">Professional work</span></span></th>
+          <td class="cell-num">0.274</td>
+          <td class="muted">share of tasks fully passed (0-1)</td>
+          <td class="cell-num">27.4</td>
+          <td><a href="https://artificialanalysis.ai/evaluations/gdp-pdf" rel="noopener">Artificial Analysis model page (Intelligence Index v5.0.2)</a><br><span class="muted small">2026-12-17</span></td>
+          <td class="cell-num">5.0%</td>
+        </tr>        <tr class="">
+          <th scope="row" class="cell-model"><span class="model-id"><span class="fn-host"><span class="model-name">HLE-Diamond</span><sup class="fn-ref"><a href="#ev-dim-8" id="evref-dim-8" aria-label="Evidence note 8 for HLE-Diamond">8</a></sup></span><span class="model-dev">Knowledge and science</span></span></th>
+          <td class="cell-num">0.290</td>
+          <td class="muted">accuracy (0-1)</td>
+          <td class="cell-num">29.0</td>
+          <td><a href="https://artificialanalysis.ai/evaluations/hle-diamond" rel="noopener">Artificial Analysis model page (Intelligence Index v5.0.2)</a><br><span class="muted small">2026-12-17</span></td>
+          <td class="cell-num">2.5%</td>
+        </tr>        <tr class="">
+          <th scope="row" class="cell-model"><span class="model-id"><span class="fn-host"><span class="model-name">Terminal-Bench-Science 0.1</span><sup class="fn-ref"><a href="#ev-dim-9" id="evref-dim-9" aria-label="Evidence note 9 for Terminal-Bench-Science 0.1">9</a></sup></span><span class="model-dev">Knowledge and science</span></span></th>
+          <td class="cell-num">0.271</td>
+          <td class="muted">% resolved (0-1)</td>
+          <td class="cell-num">27.1</td>
+          <td><a href="https://artificialanalysis.ai/evaluations/terminal-bench-science" rel="noopener">Artificial Analysis model page (Intelligence Index v5.0.2)</a><br><span class="muted small">2026-12-17</span></td>
+          <td class="cell-num">2.5%</td>
+        </tr>        <tr class="">
+          <th scope="row" class="cell-model"><span class="model-id"><span class="fn-host"><span class="model-name">CritPt v2 (hard subset)</span><sup class="fn-ref"><a href="#ev-dim-10" id="evref-dim-10" aria-label="Evidence note 10 for CritPt v2 (hard subset)">10</a></sup></span><span class="model-dev">Knowledge and science</span></span></th>
+          <td class="cell-num">0.465</td>
+          <td class="muted">score (0-1)</td>
+          <td class="cell-num">46.5</td>
+          <td><a href="https://artificialanalysis.ai/evaluations/critpt-v2" rel="noopener">Artificial Analysis model page (Intelligence Index v5.0.2)</a><br><span class="muted small">2026-12-17</span></td>
+          <td class="cell-num">2.5%</td>
+        </tr>      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="block" id="plan-routes" aria-labelledby="routes-title">
+  <h2 id="routes-title" class="section-title">Cost and plan routes</h2>
+  <p class="muted">Cost is the contestant-model API token cost of one run of the SDLC basket: <strong>$50.21</strong> at API rates and <strong>$4.60</strong> on the plan basis. The API cost is Artificial Analysis&#39; published spend to run the basket&#39;s evaluations at API rates. Its definition does not condition on success, so the cost includes failed attempts and is not a cost per successful task.
+Route chosen by: only remaining eligible route.</p>  <p class="muted small">Selected route's amount: identified target-workload capacity. It is the Value Multiple times the cash paid ($50), not a promise of what your own usage will reach.</p>  <div class="table-wrap" tabindex="0" role="region" aria-label="Basket components table">
+    <table class="data-table">
+      <thead><tr><th scope="col" class="col-model">Basket component</th><th scope="col" class="col-num">API cost (USD)</th><th scope="col">In the scored basket</th></tr></thead>
+      <tbody>        <tr>
+          <th scope="row" class="cell-model"><span class="fn-host"><span class="model-name">Coding Agent Index</span><sup class="fn-ref"><a href="#ev-cost-1" id="evref-cost-1" aria-label="Evidence note 11 for Coding Agent Index">11</a></sup></span></th>
+          <td class="cell-num">$24.93</td>
+          <td>no (pending)</td>
+        </tr>        <tr>
+          <th scope="row" class="cell-model"><span class="fn-host"><span class="model-name">AA-Briefcase</span><sup class="fn-ref"><a href="#ev-cost-2" id="evref-cost-2" aria-label="Evidence note 12 for AA-Briefcase">12</a></sup></span></th>
+          <td class="cell-num">$6.88</td>
+          <td>yes</td>
+        </tr>        <tr>
+          <th scope="row" class="cell-model"><span class="fn-host"><span class="model-name">GDP.pdf</span><sup class="fn-ref"><a href="#ev-cost-3" id="evref-cost-3" aria-label="Evidence note 13 for GDP.pdf">13</a></sup></span></th>
+          <td class="cell-num">$1.27</td>
+          <td>yes</td>
+        </tr>        <tr>
+          <th scope="row" class="cell-model"><span class="fn-host"><span class="model-name">AutomationBench-AA</span><sup class="fn-ref"><a href="#ev-cost-4" id="evref-cost-4" aria-label="Evidence note 14 for AutomationBench-AA">14</a></sup></span></th>
+          <td class="cell-num">$7.76</td>
+          <td>yes</td>
+        </tr>        <tr>
+          <th scope="row" class="cell-model"><span class="fn-host"><span class="model-name">Terminal-Bench 4.1 (AA Index run)</span><sup class="fn-ref"><a href="#ev-cost-5" id="evref-cost-5" aria-label="Evidence note 15 for Terminal-Bench 4.1 (AA Index run)">15</a></sup></span></th>
+          <td class="cell-num">$9.18</td>
+          <td>yes</td>
+        </tr>        <tr>
+          <th scope="row" class="cell-model"><span class="fn-host"><span class="model-name">FrontierCode 2.0</span><sup class="fn-ref"><a href="#ev-cost-6" id="evref-cost-6" aria-label="Evidence note 16 for FrontierCode 2.0">16</a></sup></span></th>
+          <td class="cell-num">$8.35</td>
+          <td>yes</td>
+        </tr>        <tr>
+          <th scope="row" class="cell-model"><span class="fn-host"><span class="model-name">Terminal-Bench-Science</span><sup class="fn-ref"><a href="#ev-cost-7" id="evref-cost-7" aria-label="Evidence note 17 for Terminal-Bench-Science">17</a></sup></span></th>
+          <td class="cell-num">$16.76</td>
+          <td>yes</td>
+        </tr>      </tbody>
+    </table>
+  </div>  <div class="table-wrap" tabindex="0" role="region" aria-label="Plan routes table">
+    <table class="data-table">
+      <thead><tr><th scope="col" class="col-model">Route</th><th scope="col" class="col-num">Fee (USD)</th><th scope="col" class="col-num">Value Multiple</th><th scope="col" class="col-num">Plan cost per basket run</th><th scope="col" class="col-num">Plan rank</th></tr></thead>
+      <tbody>        <tr class="row-selected" aria-label="Selected route">
+          <th scope="row" class="cell-model"><span class="model-id"><span class="fn-host"><a class="model-name" href="research/2026-12-17-muse-ember-1-1-plan-reading/2026-12-17-muse-power-value.md" rel="noopener">Muse Code Power $50 · Muse Ember 1.1 · owner measurement counted as a concordant report pair (O234)</a><sup class="fn-ref"><a href="#ev-route-1" id="evref-route-1" aria-label="Evidence note 18 for Muse Code Power $50 · Muse Ember 1.1 · owner measurement counted as a concordant report pair (O234)">18</a></sup></span><span class="model-dev">Selected route</span></span></th>
+          <td class="cell-num">$50</td>
+          <td class="cell-num">11.48&times;</td>
+          <td class="cell-num">$4.60</td>
+          <td class="cell-num">1</td>
+        </tr>      </tbody>
+    </table>
+  </div>  <p class="note">The plan unit is API-priced usage per dollar of fee at full use of the plan. What it rests on differs by route and is printed on each: a measured capacity, observed consumption, an owner-named transfer or a published quota. The Claude figures are Wokey&#39;s gateway medians (O235), measured as the API value of a full week of mixed-model, cache-heavy gateway traffic and corroborated by the owner&#39;s own accounts; the SemiAnalysis figures (ChatGPT) were measured on agentic, cache-heavy sessions. It is not a cash saving, it is model-specific, and it can change without a price change. The basket&#39;s API cost, 8 of the ValueRank ranking&#39;s 9 quality leaves and the cohort itself come from one upstream, Artificial Analysis (Intelligence Index v5.0.2), observed 2026-12-17. Five of the twelve tabled price-performance aggregators surveyed on 2026-10-17 inherit the same upstream, so agreement with them is not independent confirmation.</p>  <p class="note" data-allowance-range="Muse Code Power"><strong>Muse Code Power</strong> (Meta, $50 fee): other parties' measurements put the allowance at $126 to $139 per week, 10.9&times; to 12.1&times; the fee, from 1 measurer dated 2026-12-17. Claude rows updated 2026-12-17 (Wokey gateway medians and the owner&#39;s own readings, O235); the other rows are the 2026-10-17 snapshot, not refreshed since. 1 ranked Plan row is priced on this plan. ValueRank prices 1 route on this plan; owner-admitted, priced on the plan: Muse Code Power $50 · Muse Ember 1.1 · owner measurement counted as a concordant report pair (O234) at 11.48&times;.</p>  <p class="small"><a href="/plans/#allowance-evidence">Every measurement by measurer, with method and source</a></p></section><section class="block" id="scenarios" aria-labelledby="scenarios-title">
+  <h2 id="scenarios-title" class="section-title">How stable is the rank?</h2>
+  <p class="muted">Share of scenarios in which this configuration ranks first, ranks in the top three, or sits on the cost&ndash;quality frontier. Scenario shares are frequencies over declared streams, not probabilities.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Scenario shares table">
+    <table class="data-table">
+      <thead><tr><th scope="col" class="col-model">Stream</th><th scope="col">Basis</th><th scope="col" class="col-num">Rank 1</th><th scope="col" class="col-num">Top 3</th><th scope="col" class="col-num">Frontier</th></tr></thead>
+      <tbody>        <tr><th scope="row" class="cell-model"><span class="model-id"><span class="model-name">S0</span><span class="model-dev">published-record reporting precision</span></span></th><td>plan</td><td class="cell-num">100.0%</td><td class="cell-num">100.0%</td><td class="cell-num">100.0%</td></tr>        <tr><th scope="row" class="cell-model"><span class="model-id"><span class="model-name">S1</span><span class="model-dev">published-record reporting precision + conventional identification of missing leaves</span></span></th><td>plan</td><td class="cell-num">100.0%</td><td class="cell-num">100.0%</td><td class="cell-num">100.0%</td></tr>        <tr><th scope="row" class="cell-model"><span class="model-id"><span class="model-name">S2</span><span class="model-dev">published-record reporting precision + conventional identification of missing leaves + weight-specification stress</span></span></th><td>plan</td><td class="cell-num">100.0%</td><td class="cell-num">100.0%</td><td class="cell-num">100.0%</td></tr>        <tr><th scope="row" class="cell-model"><span class="model-id"><span class="model-name">S1 (endpoint-heavy)</span><span class="model-dev">published-record reporting precision + conventional identification of missing leaves</span></span></th><td>plan</td><td class="cell-num">100.0%</td><td class="cell-num">100.0%</td><td class="cell-num">100.0%</td></tr>        <tr><th scope="row" class="cell-model"><span class="model-id"><span class="model-name">S1M</span><span class="model-dev">published-record reporting precision + conventional identification of missing leaves + conventional range sensitivity inside published 95% confidence intervals (no tail model)</span></span></th><td>plan</td><td class="cell-num">100.0%</td><td class="cell-num">100.0%</td><td class="cell-num">100.0%</td></tr>        <tr><th scope="row" class="cell-model"><span class="model-id"><span class="model-name">S1T</span><span class="model-dev">mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt&#39;s single-run dispersion + conventional identification of missing leaves</span></span></th><td>plan</td><td class="cell-num">99.9%</td><td class="cell-num">100.0%</td><td class="cell-num">100.0%</td></tr>        <tr><th scope="row" class="cell-model"><span class="model-id"><span class="model-name">S1T (recentred)</span><span class="model-dev">mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt&#39;s single-run dispersion + conventional identification of missing leaves</span></span></th><td>plan</td><td class="cell-num">99.9%</td><td class="cell-num">100.0%</td><td class="cell-num">100.0%</td></tr>        <tr><th scope="row" class="cell-model"><span class="model-id"><span class="model-name">S0</span><span class="model-dev">published-record reporting precision</span></span></th><td>api</td><td class="cell-num">100.0%</td><td class="cell-num">100.0%</td><td class="cell-num">100.0%</td></tr>        <tr><th scope="row" class="cell-model"><span class="model-id"><span class="model-name">S1</span><span class="model-dev">published-record reporting precision + conventional identification of missing leaves</span></span></th><td>api</td><td class="cell-num">100.0%</td><td class="cell-num">100.0%</td><td class="cell-num">100.0%</td></tr>        <tr><th scope="row" class="cell-model"><span class="model-id"><span class="model-name">S2</span><span class="model-dev">published-record reporting precision + conventional identification of missing leaves + weight-specification stress</span></span></th><td>api</td><td class="cell-num">100.0%</td><td class="cell-num">100.0%</td><td class="cell-num">100.0%</td></tr>        <tr><th scope="row" class="cell-model"><span class="model-id"><span class="model-name">S1 (endpoint-heavy)</span><span class="model-dev">published-record reporting precision + conventional identification of missing leaves</span></span></th><td>api</td><td class="cell-num">100.0%</td><td class="cell-num">100.0%</td><td class="cell-num">100.0%</td></tr>        <tr><th scope="row" class="cell-model"><span class="model-id"><span class="model-name">S1M</span><span class="model-dev">published-record reporting precision + conventional identification of missing leaves + conventional range sensitivity inside published 95% confidence intervals (no tail model)</span></span></th><td>api</td><td class="cell-num">100.0%</td><td class="cell-num">100.0%</td><td class="cell-num">100.0%</td></tr>        <tr><th scope="row" class="cell-model"><span class="model-id"><span class="model-name">S1T</span><span class="model-dev">mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt&#39;s single-run dispersion + conventional identification of missing leaves</span></span></th><td>api</td><td class="cell-num">93.4%</td><td class="cell-num">99.4%</td><td class="cell-num">100.0%</td></tr>        <tr><th scope="row" class="cell-model"><span class="model-id"><span class="model-name">S1T (recentred)</span><span class="model-dev">mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt&#39;s single-run dispersion + conventional identification of missing leaves</span></span></th><td>api</td><td class="cell-num">92.2%</td><td class="cell-num">99.3%</td><td class="cell-num">100.0%</td></tr>      </tbody>
+    </table>
+  </div>
+</section>
+<section class="block" id="rank-history" aria-labelledby="history-title">
+  <h2 id="history-title" class="section-title">Rank history</h2>  <div class="table-wrap" tabindex="0" role="region" aria-label="Rank history table">
+    <table class="data-table">
+      <thead><tr><th scope="col" class="col-model">Version</th><th scope="col">Date</th><th scope="col" class="col-num">Plan rank</th><th scope="col" class="col-num">API rank</th></tr></thead>
+      <tbody>        <tr><th scope="row" class="cell-model"><span class="mono">v3.13.0</span></th><td>2026-12-17</td><td class="cell-num">1</td><td class="cell-num">1</td></tr>      </tbody>
+    </table>
+  </div>
+  <p class="note">Versions without a recorded rank are omitted, never inferred. Ranks up to v3.8.0 are the max-effort ranking's (now the Frontier Leaders ranking); from v3.9.0 they are the ValueRank ranking's (owner decision O226), so the two are not comparable.</p></section><section class="block" id="related" aria-labelledby="related-title">
+  <h2 id="related-title" class="section-title">More from Meta</h2>
+  <ul class="chip-list">    <li><a class="chip" href="/models/muse-ember/">Muse Ember (max)</a></li>    <li><a class="chip" href="/models/muse-ember-xhigh/">Muse Ember (xhigh)</a></li>  </ul>
+</section>
+<section class="block" id="evidence-notes" aria-labelledby="evidence-notes-title">
+  <h2 id="evidence-notes-title" class="section-title">Evidence</h2>    <h3 class="subhead">Score breakdown</h3>
+  <ol class="footnotes"><li id="ev-dim-1" class="fn-item"><span class="fn-label">FrontierCode 2.0</span> <a class="fn-back" href="#evref-dim-1" aria-label="Back to FrontierCode 2.0 in the table">&#8617;&#xFE0E;</a><div class="fn-body"><span class="badge badge-measured" title="Measured by the benchmark owner or in a controlled account measurement.">Measured</span><dl class="evidence-list">
+  <div><dt>Source</dt><dd><a href="https://artificialanalysis.ai/evaluations/frontiercode-2-0" rel="noopener">Artificial Analysis model page (Intelligence Index v5.0.2)</a></dd></div>
+  <div><dt>Observed</dt><dd>2026-12-17</dd></div>
+  <div><dt>Evaluated variant</dt><dd>None</dd></div></dl></div></li><li id="ev-dim-2" class="fn-item"><span class="fn-label">Terminal-Bench 4.1 (AA run)</span> <a class="fn-back" href="#evref-dim-2" aria-label="Back to Terminal-Bench 4.1 (AA run) in the table">&#8617;&#xFE0E;</a><div class="fn-body"><span class="badge badge-measured" title="Measured by the benchmark owner or in a controlled account measurement.">Measured</span><dl class="evidence-list">
+  <div><dt>Source</dt><dd><a href="https://www.tbench.ai/leaderboard/terminal-bench/4.1" rel="noopener">Artificial Analysis Terminal-Bench 4.1 run (mini-SWE-agent)</a></dd></div>
+  <div><dt>Observed</dt><dd>2026-12-17</dd></div>
+  <div><dt>Evaluated variant</dt><dd>mini-SWE-agent</dd></div></dl></div></li><li id="ev-dim-3" class="fn-item"><span class="fn-label">AutomationBench-AA</span> <a class="fn-back" href="#evref-dim-3" aria-label="Back to AutomationBench-AA in the table">&#8617;&#xFE0E;</a><div class="fn-body"><span class="badge badge-measured" title="Measured by the benchmark owner or in a controlled account measurement.">Measured</span><dl class="evidence-list">
+  <div><dt>Source</dt><dd><a href="https://artificialanalysis.ai/evaluations/automationbench-aa" rel="noopener">Artificial Analysis model page (Intelligence Index v5.0.2)</a></dd></div>
+  <div><dt>Observed</dt><dd>2026-12-17</dd></div>
+  <div><dt>Evaluated variant</dt><dd>None</dd></div></dl></div></li><li id="ev-dim-4" class="fn-item"><span class="fn-label">Bug Hunt Bench</span> <a class="fn-back" href="#evref-dim-4" aria-label="Back to Bug Hunt Bench in the table">&#8617;&#xFE0E;</a><div class="fn-body"><span class="badge badge-measured" title="Measured by the benchmark owner or in a controlled account measurement.">Measured</span><dl class="evidence-list">
+  <div><dt>Source</dt><dd><a href="https://bughunt.productcompass.pm/" rel="noopener">Bug Hunt Bench published runs</a></dd></div>
+  <div><dt>Observed</dt><dd>2026-12-14</dd></div>
+  <div><dt>Evaluated variant</dt><dd>Muse Ember 1.1 (max effort, Muse Code, Meta API) - mean of 5 / Muse Code / Meta API</dd></div></dl></div></li><li id="ev-dim-5" class="fn-item"><span class="fn-label">VulcanBench Frontier v4 (archived)</span> <a class="fn-back" href="#evref-dim-5" aria-label="Back to VulcanBench Frontier v4 (archived) in the table">&#8617;&#xFE0E;</a><div class="fn-body"><span class="badge badge-measured" title="Measured by the benchmark owner or in a controlled account measurement.">Measured</span><dl class="evidence-list">
+  <div><dt>Source</dt><dd><a href="https://vulcanbench.com/leaderboard.html" rel="noopener">Artificial Analysis model page (Intelligence Index v5.0.2)</a></dd></div>
+  <div><dt>Observed</dt><dd>2026-12-17</dd></div>
+  <div><dt>Evaluated variant</dt><dd>Muse Ember 1.1 (max) / Muse Code</dd></div></dl></div></li><li id="ev-dim-6" class="fn-item"><span class="fn-label">AA-Omniscience v1.1</span> <a class="fn-back" href="#evref-dim-6" aria-label="Back to AA-Omniscience v1.1 in the table">&#8617;&#xFE0E;</a><div class="fn-body"><span class="badge badge-measured" title="Measured by the benchmark owner or in a controlled account measurement.">Measured</span><dl class="evidence-list">
+  <div><dt>Source</dt><dd><a href="https://artificialanalysis.ai/evaluations/omniscience" rel="noopener">Artificial Analysis model page (Intelligence Index v5.0.2)</a></dd></div>
+  <div><dt>Observed</dt><dd>2026-12-17</dd></div>
+  <div><dt>Evaluated variant</dt><dd>None</dd></div></dl></div></li><li id="ev-dim-7" class="fn-item"><span class="fn-label">GDP.pdf (AA)</span> <a class="fn-back" href="#evref-dim-7" aria-label="Back to GDP.pdf (AA) in the table">&#8617;&#xFE0E;</a><div class="fn-body"><span class="badge badge-measured" title="Measured by the benchmark owner or in a controlled account measurement.">Measured</span><dl class="evidence-list">
+  <div><dt>Source</dt><dd><a href="https://artificialanalysis.ai/evaluations/gdp-pdf" rel="noopener">Artificial Analysis model page (Intelligence Index v5.0.2)</a></dd></div>
+  <div><dt>Observed</dt><dd>2026-12-17</dd></div>
+  <div><dt>Evaluated variant</dt><dd>None</dd></div></dl></div></li><li id="ev-dim-8" class="fn-item"><span class="fn-label">HLE-Diamond</span> <a class="fn-back" href="#evref-dim-8" aria-label="Back to HLE-Diamond in the table">&#8617;&#xFE0E;</a><div class="fn-body"><span class="badge badge-measured" title="Measured by the benchmark owner or in a controlled account measurement.">Measured</span><dl class="evidence-list">
+  <div><dt>Source</dt><dd><a href="https://artificialanalysis.ai/evaluations/hle-diamond" rel="noopener">Artificial Analysis model page (Intelligence Index v5.0.2)</a></dd></div>
+  <div><dt>Observed</dt><dd>2026-12-17</dd></div>
+  <div><dt>Evaluated variant</dt><dd>None</dd></div></dl></div></li><li id="ev-dim-9" class="fn-item"><span class="fn-label">Terminal-Bench-Science 0.1</span> <a class="fn-back" href="#evref-dim-9" aria-label="Back to Terminal-Bench-Science 0.1 in the table">&#8617;&#xFE0E;</a><div class="fn-body"><span class="badge badge-measured" title="Measured by the benchmark owner or in a controlled account measurement.">Measured</span><dl class="evidence-list">
+  <div><dt>Source</dt><dd><a href="https://artificialanalysis.ai/evaluations/terminal-bench-science" rel="noopener">Artificial Analysis model page (Intelligence Index v5.0.2)</a></dd></div>
+  <div><dt>Observed</dt><dd>2026-12-17</dd></div>
+  <div><dt>Evaluated variant</dt><dd>None</dd></div></dl></div></li><li id="ev-dim-10" class="fn-item"><span class="fn-label">CritPt v2 (hard subset)</span> <a class="fn-back" href="#evref-dim-10" aria-label="Back to CritPt v2 (hard subset) in the table">&#8617;&#xFE0E;</a><div class="fn-body"><span class="badge badge-measured" title="Measured by the benchmark owner or in a controlled account measurement.">Measured</span><dl class="evidence-list">
+  <div><dt>Source</dt><dd><a href="https://artificialanalysis.ai/evaluations/critpt-v2" rel="noopener">Artificial Analysis model page (Intelligence Index v5.0.2)</a></dd></div>
+  <div><dt>Observed</dt><dd>2026-12-17</dd></div>
+  <div><dt>Evaluated variant</dt><dd>None</dd></div></dl></div></li>  </ol>  <h3 class="subhead">Basket components</h3>
+  <ol class="footnotes" start="11"><li id="ev-cost-1" class="fn-item"><span class="fn-label">Coding Agent Index</span> <a class="fn-back" href="#evref-cost-1" aria-label="Back to Coding Agent Index in the table">&#8617;&#xFE0E;</a><div class="fn-body"><span class="fn-text">confirmed-complete</span> <span class="fn-text">run in Muse Code</span> <span class="muted">AA Coding Agent Index v2.1 cost to run (mean API cost per task) x 322 tasks</span></div></li><li id="ev-cost-2" class="fn-item"><span class="fn-label">AA-Briefcase</span> <a class="fn-back" href="#evref-cost-2" aria-label="Back to AA-Briefcase in the table">&#8617;&#xFE0E;</a><div class="fn-body"><span class="fn-text">confirmed-complete</span> <span class="muted">AA Intelligence Index evaluation cost (cost per task x task count)</span></div></li><li id="ev-cost-3" class="fn-item"><span class="fn-label">GDP.pdf</span> <a class="fn-back" href="#evref-cost-3" aria-label="Back to GDP.pdf in the table">&#8617;&#xFE0E;</a><div class="fn-body"><span class="fn-text">confirmed-complete</span> <span class="muted">AA Intelligence Index evaluation cost (cost per task x task count)</span></div></li><li id="ev-cost-4" class="fn-item"><span class="fn-label">AutomationBench-AA</span> <a class="fn-back" href="#evref-cost-4" aria-label="Back to AutomationBench-AA in the table">&#8617;&#xFE0E;</a><div class="fn-body"><span class="fn-text">confirmed-complete</span> <span class="muted">AA Intelligence Index evaluation cost (cost per task x task count)</span></div></li><li id="ev-cost-5" class="fn-item"><span class="fn-label">Terminal-Bench 4.1 (AA Index run)</span> <a class="fn-back" href="#evref-cost-5" aria-label="Back to Terminal-Bench 4.1 (AA Index run) in the table">&#8617;&#xFE0E;</a><div class="fn-body"><span class="fn-text">confirmed-complete</span> <span class="muted">AA Intelligence Index evaluation cost (cost per task x task count)</span></div></li><li id="ev-cost-6" class="fn-item"><span class="fn-label">FrontierCode 2.0</span> <a class="fn-back" href="#evref-cost-6" aria-label="Back to FrontierCode 2.0 in the table">&#8617;&#xFE0E;</a><div class="fn-body"><span class="fn-text">confirmed-complete</span> <span class="muted">AA Intelligence Index evaluation cost (cost per task x task count)</span></div></li><li id="ev-cost-7" class="fn-item"><span class="fn-label">Terminal-Bench-Science</span> <a class="fn-back" href="#evref-cost-7" aria-label="Back to Terminal-Bench-Science in the table">&#8617;&#xFE0E;</a><div class="fn-body"><span class="fn-text">confirmed-complete</span> <span class="muted">AA Intelligence Index evaluation cost (cost per task x task count)</span></div></li>  </ol>  <h3 class="subhead">Plan routes</h3>
+  <ol class="footnotes" start="18"><li id="ev-route-1" class="fn-item"><span class="fn-label">Muse Code Power $50 · Muse Ember 1.1 · owner measurement counted as a concordant report pair (O234)</span> <a class="fn-back" href="#evref-route-1" aria-label="Back to Muse Code Power $50 · Muse Ember 1.1 · owner measurement counted as a concordant report pair (O234) in the table">&#8617;&#xFE0E;</a><div class="fn-body"><span class="badge badge-assumption" title="Owner measurement counted as a concordant report pair (O234)">Assumption</span> <span class="fn-text">Owner measurement counted as a concordant report pair (O234)</span> <span class="muted small">2026-12-17</span> <a href="research/2026-12-17-muse-ember-1-1-plan-reading/2026-12-17-muse-power-value.md" rel="noopener">Source</a></div></li>  </ol>
+</section>  </main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="close">
+      <p class="big">Every score traces to a source, a date and an evidence grade.</p>
+      <div class="actions">
+        <a class="btn" href="/rankings/">Explore the rankings</a>
+        <a class="btn btn--ghost" href="/methodology/">Read the methodology</a>
+      </div>
+    </div>
+    <div class="foot">
+      <span>ValueRank <span class="mono">v3.13.0</span> · published December 17, 2026 · data observed 2026-12-17 · by <span class="house">Ālo Labs</span></span>
+      <nav class="footer-links" aria-label="Footer">        <a href="/rankings/">Rankings</a>        <a href="/models/">Models</a>        <a href="/plans/">Plans</a>        <a href="/benchmarks/">Benchmarks</a>        <a href="/methodology/">Methodology</a>        <a href="/changelog/">Changelog</a>        <a href="/data/">Data</a>        <a href="/archive/coding-agents-v0.3/">Archive</a>
+        <a href="https://github.com/alo-labs/valuerank" rel="noopener">Repository</a>
+      </nav>
+    </div>
+  </div>
+</footer>  <script type="module" src="/assets/js/pages/static.js?v=7555e469231d"></script></body>
+</html>

@@ -63,7 +63,7 @@ def test_each_ranking_weighs_100_percent_with_software_engineering_at_60():
 
 
 def test_ai_coding_daily_points_are_scored_out_of_80():
-    # O2XX-AICD (2026-12-17): the board's new weights; Laravel 10 + React-TS 10 + Python 20 + Improve-Speed 20 + Edge 20 = 80.
+    # O236 (2026-12-17): the board's new weights; Laravel 10 + React-TS 10 + Python 20 + Improve-Speed 20 + Edge 20 = 80.
     assert q.aicd_z(40.0).z == pytest.approx(50.0) and q.aicd_z(80.0).z == 100.0 and q.aicd_z(95.0).z == 100.0
     assert q.unclipped_z("aiCodingDaily", 99.0) == pytest.approx(123.75)
     # A leaf outside the active ranking keeps its own nominal weight in the clipping audit.

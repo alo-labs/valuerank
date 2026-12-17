@@ -7,15 +7,15 @@
   "selectedPage": "https://artificialanalysis.ai/models/gpt-6-luna-high",
   "summary": {
     "rank": {
-      "api": 25,
-      "plan": 25
+      "api": 24,
+      "plan": 27
     },
     "overall": {
-      "api": 36.11284705783077,
-      "plan": 44.25031706784119
+      "api": 40.06999780887698,
+      "plan": 38.973822587824685
     },
-    "quality": 25.66708942378825,
-    "qualityRank": 25,
+    "quality": 24.990200559303297,
+    "qualityRank": 26,
     "coverage": {
       "pct": 100.0,
       "costAvailable": true,
@@ -42,7 +42,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -60,7 +60,7 @@
         "name": "Artificial Analysis Terminal-Bench 4.1 run (mini-SWE-agent)",
         "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": "mini-SWE-agent",
       "note": null,
       "grade": "measured"
@@ -78,7 +78,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/automationbench-aa"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -88,16 +88,16 @@
       "label": "Bug Hunt Bench",
       "category": "Software engineering",
       "weightPct": 9.375,
-      "value": 18.0,
+      "value": 11.8,
       "decimals": 1,
       "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": 12.931034482758621,
+      "normalized": 7.515923566878981,
       "source": {
         "name": "Bug Hunt Bench published runs",
         "url": "https://bughunt.productcompass.pm/"
       },
-      "observedAt": "2026-12-02",
-      "evaluatedVariant": "GPT-6 Luna (high effort) / Codex CLI",
+      "observedAt": "2026-12-14",
+      "evaluatedVariant": "GPT-6 Luna (high effort) - mean of 5 / Codex CLI",
       "note": null,
       "grade": "measured"
     },
@@ -114,7 +114,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://vulcanbench.com/leaderboard.html"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": "GPT-6 Luna (high) / Codex",
       "note": null,
       "grade": "measured"
@@ -132,7 +132,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/omniscience"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -150,7 +150,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/gdp-pdf"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -168,7 +168,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/hle-diamond"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -186,7 +186,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/terminal-bench-science"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -204,15 +204,15 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/critpt-v2"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
     }
   ],
   "cost": {
-    "apiUsd": 56.84404666658542,
-    "planUsd": 5.277018814202137,
+    "apiUsd": 63.63201041960958,
+    "planUsd": 5.9071676958419586,
     "notRanked": null,
     "route": {
       "id": "chatgpt-pro500-gpt-6-luna-high-common-gpt-assumption",
@@ -237,8 +237,8 @@
       "valuation basis unverified"
     ],
     "costScore": {
-      "api": 67.45011995995833,
-      "plan": 100.0
+      "api": 85.30938955759804,
+      "plan": 80.92468867338886
     },
     "components": [
       {
@@ -253,7 +253,7 @@
       {
         "key": "gdp-pdf",
         "label": "GDP.pdf",
-        "costUsd": 1.8825166,
+        "costUsd": 2.8191414000000004,
         "completeness": "confirmed-complete",
         "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
         "agent": null,
@@ -271,7 +271,7 @@
       {
         "key": "terminalbench-4-1",
         "label": "Terminal-Bench 4.1 (AA Index run)",
-        "costUsd": 7.9464363988035,
+        "costUsd": 8.737194621043225,
         "completeness": "confirmed-complete",
         "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
         "agent": null,
@@ -280,7 +280,7 @@
       {
         "key": "frontiercode-2-0",
         "label": "FrontierCode 2.0",
-        "costUsd": 11.145782844700257,
+        "costUsd": 12.100283439689006,
         "completeness": "confirmed-complete",
         "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
         "agent": null,
@@ -289,7 +289,7 @@
       {
         "key": "terminal-bench-science",
         "label": "Terminal-Bench-Science",
-        "costUsd": 16.575801206156292,
+        "costUsd": 20.68188134195198,
         "completeness": "confirmed-complete",
         "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
         "agent": null,
@@ -332,10 +332,10 @@
       "case": 2,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 5.277018814202137,
+      "usdPerRun": 5.9071676958419586,
       "selected": true,
-      "planRank": 25,
-      "planValue": 44.25031706784119
+      "planRank": 27,
+      "planValue": 38.973822587824685
     },
     {
       "id": "chatgpt-pro100-gpt-6-luna-high-common-gpt-assumption",
@@ -350,7 +350,7 @@
       "case": 2,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 5.38806129541094,
+      "usdPerRun": 6.031470181953514,
       "selected": false,
       "planRank": null,
       "planValue": null
@@ -368,7 +368,7 @@
       "case": 2,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 5.45528278949956,
+      "usdPerRun": 6.10671885025044,
       "selected": false,
       "planRank": null,
       "planValue": null
@@ -386,7 +386,7 @@
       "case": 2,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 7.01778353908462,
+      "usdPerRun": 7.855803755507356,
       "selected": false,
       "planRank": null,
       "planValue": null
@@ -404,7 +404,7 @@
       "case": 2,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 37.89603111105695,
+      "usdPerRun": 42.42134027973972,
       "selected": false,
       "planRank": null,
       "planValue": null
@@ -420,7 +420,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 1.0
+        "frontier": 0.0
       },
       {
         "stratum": "S1",
@@ -429,7 +429,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 1.0
+        "frontier": 0.0
       },
       {
         "stratum": "S2",
@@ -438,7 +438,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.9249
+        "frontier": 0.0
       },
       {
         "stratum": "S1",
@@ -447,7 +447,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 1.0
+        "frontier": 0.0
       },
       {
         "stratum": "S1M",
@@ -456,7 +456,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 1.0
+        "frontier": 0.0
       },
       {
         "stratum": "S1T",
@@ -465,7 +465,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.9195
+        "frontier": 0.0
       },
       {
         "stratum": "S1T",
@@ -474,7 +474,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.9242
+        "frontier": 0.0
       }
     ],
     "plan": [
@@ -545,8 +545,7 @@
   },
   "intervals": {
     "api": {
-      "definite": "certified",
-      "possible": "certified"
+      "withheld": "no interval label: unverified valuation basis (E222), a provider-claimed leaf (E233), or a change-flagged (E228) Plan route; competes at its published record"
     },
     "plan": null
   },
@@ -577,19 +576,27 @@
     },
     {
       "version": "v3.12.0",
-      "date": "2026-12-17",
+      "date": null,
       "rank": {
         "api": 25,
-        "plan": 25
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.13.0",
+      "date": "2026-12-17",
+      "rank": {
+        "api": 24,
+        "plan": 27
       }
     }
   ],
   "frontier": {
-    "onAaFrontier": true,
-    "aaFrontierNote": "On the observed Artificial Analysis Intelligence Index versus total cost frontier as GPT-6 Luna (high).",
-    "tier": "frontier",
+    "onAaFrontier": false,
+    "aaFrontierNote": "Not on the observed Artificial Analysis Intelligence Index versus total cost frontier.",
+    "tier": "near",
     "configuration": "GPT-6 Luna (high)",
-    "intelligenceGap": 0,
+    "intelligenceGap": 3,
     "footnote": null
   },
   "rankings": [
@@ -600,12 +607,12 @@
       "shown": true,
       "rankingEligible": true,
       "rank": {
-        "api": 25,
-        "plan": 25
+        "api": 24,
+        "plan": 27
       },
       "overall": {
-        "api": 36.11284705783077,
-        "plan": 44.25031706784119
+        "api": 40.06999780887698,
+        "plan": 38.973822587824685
       }
     },
     {
@@ -630,12 +637,12 @@
       "shown": false,
       "rankingEligible": true,
       "rank": {
-        "api": 13,
+        "api": 12,
         "plan": 13
       },
       "overall": {
-        "api": 42.16648001383501,
-        "plan": 47.146646926714354
+        "api": 46.432093469134486,
+        "plan": 46.432093469134486
       }
     }
   ]

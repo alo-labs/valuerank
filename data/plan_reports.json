@@ -28,7 +28,11 @@
     "Muse Code Everyday": 5,
     "Muse Code High": 15,
     "Muse Code Power": 50,
-    "Muse Code Maximum": 200
+    "Muse Code Maximum": 200,
+    "Token Plan Personal Lite": 7,
+    "Token Plan Personal Standard": 17,
+    "Token Plan Personal Pro": 51,
+    "Token Plan Personal Max": 103
   },
   "speedModeMultipliers": {
     "OpenAI": {
@@ -5846,6 +5850,326 @@
         "span": "25 Nov: $18.39 of Neon used 16% of the weekly limit"
       },
       "planVariant": "paid, student discount"
+    },
+    {
+      "id": "aicodingdaily-plus-gpt63astra-wk",
+      "provider": "OpenAI",
+      "plan": "ChatGPT Plus",
+      "modelId": "gpt-6.3-astra",
+      "stage": "S1",
+      "windowStart": "2026-12-12",
+      "windowEnd": "2026-12-12",
+      "windowStated": true,
+      "provisional": false,
+      "mixedModel": false,
+      "modelUnstated": false,
+      "tierUnstated": false,
+      "lowerBound": false,
+      "aggregator": false,
+      "challenged": false,
+      "derived": false,
+      "anomaly": false,
+      "observer": "AI Coding Daily",
+      "effort": "low/medium/high",
+      "url": "https://aicodingdaily.com/subscription-usage",
+      "reportDate": "2026-12-12",
+      "unit": "week",
+      "valueLower": 120.31,
+      "valueUpper": 170.86,
+      "note": "AI Coding Daily fixed 20-prompt coding run at Low/Medium/High effort (list-price costs $5.98/$7.82/$15.88), weekly meter read before and after (4%/6%/12%); the weekly hull $120.31-$170.86 is the runner's arithmetic over the whole-percent gauge (E3 OpenAI lane, reports.json). One firm eligible observer; no second window-stated weekly observer, so the cell does not pass (O86/O124).",
+      "source": [
+        "research/2026-12-17-ember-1-1-admission/plan/openai/reports.json",
+        "research/2026-12-17-ember-1-1-admission/plan/openai/stage1/README.md"
+      ],
+      "recorderReading": {
+        "eligibleInPartition": true,
+        "why": "single firm weekly observer in window; cell needs a second concordant observer (O86)"
+      },
+      "archive": {
+        "file": "research/2026-12-17-ember-1-1-admission/plan/openai/stage1/archive/aicodingdaily-subscription-usage.html",
+        "url": "https://aicodingdaily.com/subscription-usage",
+        "sha256": "68c3fcd25fb424b5dba1d5d9972324068da2f84074dffd54f8bd108bf4c85ac7",
+        "fetchedAt": "2026-12-17T05:04:57Z"
+      }
+    },
+    {
+      "id": "individualplus2011-plus-gpt63astra-table",
+      "provider": "OpenAI",
+      "plan": "ChatGPT Plus",
+      "modelId": "gpt-6.3-astra",
+      "stage": "S1",
+      "windowStart": null,
+      "windowEnd": "2026-12-12",
+      "windowStated": false,
+      "provisional": false,
+      "mixedModel": false,
+      "modelUnstated": false,
+      "tierUnstated": false,
+      "lowerBound": false,
+      "aggregator": false,
+      "challenged": false,
+      "derived": true,
+      "anomaly": false,
+      "observer": "IndividualPlus2011",
+      "effort": null,
+      "url": "https://www.reddit.com/r/codex/comments/",
+      "reportDate": "2026-12-12",
+      "unit": "week",
+      "valueLower": 106.8,
+      "valueUpper": 106.8,
+      "note": "Observer's table: 5-hour $17.80 measured; the $106.80 weekly figure is his own 5h x6 derivation with no measurement window stated (O194 timing-unresolved for the week; the 5h reading stays 5h, O82). Not admitted.",
+      "source": [
+        "research/2026-12-17-ember-1-1-admission/plan/openai/reports.json"
+      ],
+      "recorderReading": {
+        "eligibleInPartition": false,
+        "why": "weekly figure is a 5h derivation with no stated window (O194/O82)"
+      },
+      "archive": {
+        "file": "research/2026-12-17-ember-1-1-admission/plan/openai/stage1/archive/arctic-author-IndividualPlus2011.json",
+        "url": "https://www.reddit.com/r/codex (Arctic Shift author pull)",
+        "sha256": "0d5fd77db4e92811edb5d493ace3a054b8b49632132b3cb7b0e7668fab0aa02b"
+      }
+    },
+    {
+      "id": "slopsubs-a1-ember11-everyday-wk",
+      "provider": "Meta",
+      "plan": "Muse Code Everyday",
+      "modelId": "muse-ember-1-1",
+      "stage": "S1",
+      "windowStart": "2026-12-08",
+      "windowEnd": "2026-12-08",
+      "windowStated": true,
+      "provisional": false,
+      "mixedModel": false,
+      "modelUnstated": false,
+      "tierUnstated": false,
+      "lowerBound": false,
+      "aggregator": false,
+      "challenged": false,
+      "derived": false,
+      "anomaly": false,
+      "observer": "NavHur/slopsubs (PedroNavHur)",
+      "effort": "high",
+      "url": "https://raw.githubusercontent.com/NavHur/slopsubs/main/research/plans.md",
+      "reportDate": "2026-12-08",
+      "unit": "week",
+      "valueLower": 6.181,
+      "valueUpper": 6.639,
+      "note": "44 review sessions on 2026-12-08 (150.8M cached input, 7.9M fresh input, 2.68M output; $1.79 at list), weekly gauge 35% -> 63% (whole-percent gauge, 27-29 points): $6.40 a week ($6.18-$6.64), $27.74 a month, 5.55x the $5 fee. Single observer; inside the Ember 1.1 API free week (plan gauge still moved). No pair.",
+      "source": [
+        "research/2026-12-17-ember-1-1-admission/plan/meta/reports.json",
+        "research/2026-12-17-ember-1-1-admission/plan/meta/stage1/README.md"
+      ],
+      "recorderReading": {
+        "eligibleInPartition": true,
+        "why": "single weekly observer; no second observer on any tier (O86)"
+      },
+      "archive": {
+        "file": "research/2026-12-17-ember-1-1-admission/plan/meta/stage1/archive/gh-slopsubs-plans-md.txt",
+        "url": "https://raw.githubusercontent.com/NavHur/slopsubs/main/research/plans.md",
+        "sha256": "fbc7fa76657c0f600863691b0b98fb9cd527c8f5852bb5047d40beff2fde50d3"
+      }
+    },
+    {
+      "id": "slopsubs-a2-ember10-everyday-5h",
+      "provider": "Meta",
+      "plan": "Muse Code Everyday",
+      "modelId": "muse-ember",
+      "stage": "S1",
+      "windowStart": "2026-11-16",
+      "windowEnd": "2026-11-16",
+      "windowStated": true,
+      "provisional": false,
+      "mixedModel": false,
+      "modelUnstated": false,
+      "tierUnstated": false,
+      "lowerBound": false,
+      "aggregator": false,
+      "challenged": false,
+      "derived": false,
+      "anomaly": false,
+      "observer": "NavHur/slopsubs",
+      "effort": "high",
+      "url": "https://api.github.com/repos/NavHur/slopsubs/pulls/84",
+      "reportDate": "2026-11-16",
+      "unit": "5h",
+      "valueLower": 1.157,
+      "valueUpper": 1.62,
+      "note": "10 runs on 2026-11-16, about $0.0405 at list (upper bound, cache state unknown), 3% (2.5-3.5) of the five-hour window: $1.35 per five hours. A five-hour figure never converts to a billing period (O80/O82).",
+      "source": [
+        "research/2026-12-17-ember-1-1-admission/plan/meta/reports.json"
+      ],
+      "recorderReading": {
+        "eligibleInPartition": true,
+        "why": "five-hour unit only (O80/O82); never converted"
+      },
+      "archive": {
+        "file": "research/2026-12-17-ember-1-1-admission/plan/meta/stage1/archive/gh-slopsubs-pr84.json",
+        "url": "https://api.github.com/repos/NavHur/slopsubs/pulls/84",
+        "sha256": "3a8da7a5449e299c18b0945ed59eb4b09257e83eec2f6af37fba5c34a9a8ea74"
+      }
+    },
+    {
+      "id": "owner-ember11-power-wk",
+      "provider": "Meta",
+      "plan": "Muse Code Power",
+      "modelId": "muse-ember-1-1",
+      "stage": "S1",
+      "windowStart": "2026-12-16",
+      "windowEnd": "2026-12-17",
+      "windowStated": true,
+      "provisional": false,
+      "mixedModel": false,
+      "modelUnstated": false,
+      "tierUnstated": false,
+      "lowerBound": false,
+      "aggregator": false,
+      "challenged": false,
+      "derived": false,
+      "anomaly": false,
+      "observer": "ValueRank owner (own Muse Code account)",
+      "effort": null,
+      "url": "research/2026-12-17-muse-ember-1-1-plan-reading/2026-12-17-muse-power-value.md",
+      "reportDate": "2026-12-17",
+      "unit": "week",
+      "valueLower": 126.0,
+      "valueUpper": 139.0,
+      "note": "Owner's own Muse Code Power reading (O234): weekly dashboard readings 3-6% against API-priced spend (8,933 calls, about 96% cache) imply a $126-139/week allowance; monthly x52/12 gives $546-602, i.e. 10.92-12.05x on the $50 fee. Counts as an admitted concordant report pair by O234 standing and is already routed (muse-code-power-muse-ember-1-1-owner-reading, priced at the 10.92x lower bound); it is not a second observer for any other cell. Dated on the cutoff day, not after it.",
+      "source": [
+        "research/2026-12-17-ember-1-1-admission/plan/meta/reports.json",
+        "research/2026-12-17-muse-ember-1-1-plan-reading/2026-12-17-muse-power-value.md"
+      ],
+      "recorderReading": {
+        "eligibleInPartition": true,
+        "why": "admitted pair by O234 owner standing (10.92 <= 1.20 x 12.05); already routed, priced at the lower bound"
+      },
+      "archive": {
+        "file": "research/2026-12-17-ember-1-1-admission/plan/meta/reports/archive/owner-muse-power-value-2026-12-17.md",
+        "url": "repo:research/2026-12-17-muse-ember-1-1-plan-reading/2026-12-17-muse-power-value.md",
+        "sha256": "5142a8fbcd0a0981505fcdc9c835792b27c2bf3debc8277293883cb02f43630a",
+        "fetchedAt": "2026-12-17T01:20:00Z"
+      }
+    },
+    {
+      "id": "apprehensive-ultra-fable52-wk",
+      "provider": "Anthropic",
+      "plan": "Claude Max 20x",
+      "modelId": "claude-fable-5-2",
+      "stage": "S2",
+      "windowStart": null,
+      "windowEnd": "2026-12-02",
+      "windowStated": false,
+      "provisional": false,
+      "mixedModel": false,
+      "modelUnstated": false,
+      "tierUnstated": false,
+      "lowerBound": false,
+      "aggregator": false,
+      "challenged": false,
+      "derived": false,
+      "anomaly": false,
+      "observer": "Apprehensive_Sky5123 (Reddit)",
+      "effort": null,
+      "url": "https://www.reddit.com/r/Anthropic/comments/1yazhu4/",
+      "reportDate": "2026-12-02",
+      "unit": "week",
+      "valueLower": 712.0,
+      "valueUpper": 712.0,
+      "note": "Same 4-week fit as the Opus reading: 'Fable: $712' for a full week at API list prices (author states Fable rests on the fewest points; whether $712 is the full-week value or the 50%-cap value is not stated, so it is tabulated as the author states it). Tested against orwamahmoud's provisional full-week equivalent ($1,049-1,162): discordant (1,049.09 > 1.20 x 712 = 854.40, O86, on every basis). One firm observer; the cell admits nothing.",
+      "source": [
+        "research/2026-12-17-ember-1-1-admission/plan/anthropic/reports.json"
+      ],
+      "recorderReading": {
+        "eligibleInPartition": true,
+        "why": "one firm observer in the fit; pair with orwamahmoud is discordant under O86 on every basis"
+      },
+      "archive": {
+        "file": "research/2026-12-17-ember-1-1-admission/plan/anthropic/stage2/archive/arctic-author-Apprehensive_Sky5123.json",
+        "url": "https://www.reddit.com/r/Anthropic/comments/1yazhu4/",
+        "sha256": "96b9f21e28ccd2bedd88ebf436fe506583300c872c319877ad1f77b1f8cd1e49",
+        "fetchedAt": "2026-12-17T05:11:16Z"
+      }
+    },
+    {
+      "id": "orwamahmoud-ultra-fable52-wk",
+      "provider": "Anthropic",
+      "plan": "Claude Max 20x",
+      "modelId": "claude-fable-5-2",
+      "stage": "S1",
+      "windowStart": null,
+      "windowEnd": "2026-12-13",
+      "windowStated": false,
+      "provisional": true,
+      "mixedModel": false,
+      "modelUnstated": false,
+      "tierUnstated": true,
+      "lowerBound": false,
+      "aggregator": false,
+      "challenged": false,
+      "derived": false,
+      "anomaly": false,
+      "observer": "orwamahmoud (Bluesky)",
+      "effort": null,
+      "url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at://did:plc:777yavg663dyqac5dozgdcjh/app.bsky.feed.post/3n4l6cmn6xs2r&depth=2",
+      "reportDate": "2026-12-13",
+      "unit": "week",
+      "valueLower": 1049.09,
+      "valueUpper": 1161.77,
+      "note": "'I used my entire weekly Fable allowance (50% of my $200/month Claude plan's weekly limit) overnight' (tokens 5,836 input, 3.66M output, 9.39M cache writes, 1.421B cache reads; stated $563.43 for the half week, repriced $524.55-$580.89 at list; full-week equivalent x2 tabulated). Tier inferred from the $200 price, so provisional: listed, never one of two admitting reports. Discordant with Apprehensive under O86.",
+      "source": [
+        "research/2026-12-17-ember-1-1-admission/plan/anthropic/reports.json"
+      ],
+      "recorderReading": {
+        "eligibleInPartition": false,
+        "why": "tier inferred from price (provisional); pair discordant under O86"
+      },
+      "archive": {
+        "file": "research/2026-12-17-ember-1-1-admission/plan/anthropic/stage1/archive/bsky-orwamahmoud-fable-thread.json",
+        "url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at://did:plc:777yavg663dyqac5dozgdcjh/app.bsky.feed.post/3n4l6cmn6xs2r&depth=2",
+        "sha256": "084364105a6696246aef4f7bd5e280073a909f4babf8849e94e9a04c76a3a51a",
+        "fetchedAt": "2026-12-17T05:09:09Z"
+      }
+    },
+    {
+      "id": "apprehensive-ultra-opus55-wk-2026-12-02",
+      "provider": "Anthropic",
+      "plan": "Claude Max 20x",
+      "modelId": "claude-opus-5-5",
+      "stage": "S2",
+      "windowStart": null,
+      "windowEnd": "2026-12-02",
+      "windowStated": false,
+      "provisional": false,
+      "mixedModel": false,
+      "modelUnstated": false,
+      "tierUnstated": false,
+      "lowerBound": false,
+      "aggregator": false,
+      "challenged": false,
+      "derived": false,
+      "anomaly": false,
+      "observer": "Apprehensive_Sky5123 (Reddit)",
+      "effort": null,
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yb0jdd/",
+      "reportDate": "2026-12-02",
+      "unit": "week",
+      "valueLower": 2480.0,
+      "valueUpper": 2480.0,
+      "note": "4-week fit over about 22 meter readings: 'A full week (100%) of my limit bought roughly: Opus: $2,480 of API-price usage'. Exact span dates not stated (overlaps the window). Concordant with the admitted O218 pair advisers (WuM1ha1nho $2,000-2,800; gianfrugo $2,600-2,617.60) under the 1.20 test, but admits nothing new: the O218 pair is out of window and kept by O127, and O235's Wokey route outranks the controlled measurement in any case. One observer.",
+      "source": [
+        "research/2026-12-17-ember-1-1-admission/plan/anthropic/reports.json"
+      ],
+      "recorderReading": {
+        "eligibleInPartition": true,
+        "why": "one observer in window; O218 pair kept by O127 and outranked by O235 Wokey; admits nothing new"
+      },
+      "archive": {
+        "file": "research/2026-12-17-ember-1-1-admission/plan/anthropic/stage2/archive/arctic-author-Apprehensive_Sky5123.json",
+        "url": "https://www.reddit.com/r/ClaudeCode/comments/1yb0jdd/",
+        "sha256": "96b9f21e28ccd2bedd88ebf436fe506583300c872c319877ad1f77b1f8cd1e49",
+        "fetchedAt": "2026-12-17T05:11:16Z"
+      }
     }
   ],
   "notTabulated": [

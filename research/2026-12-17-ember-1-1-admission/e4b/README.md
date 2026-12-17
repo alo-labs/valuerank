@@ -11,7 +11,7 @@ version bump, no anchors: `data/scores.json` is untouched.
 | `prices/` | Provider list-price archive with SHA-256 (`manifest.json`), the review (`price-review-2026-12-17.md`) and its summary (`README.md`): no superseded or promotional tariff in force, so `data/price_records.json` gains no record and its `observedAt` moves to 2026-12-17. |
 | `../coverage/apply_leaf_evidence.py` (run, not copied) | Merged E2b's 71 searches into `data/leaf_evidence.json` (20 added, 51 replaced; second run a byte-identical no-op). `check_leaf_searches` passes at 2026-12-17 for every incomplete configuration (proven in the scratch build). |
 
-## AI Coding Daily leaf (O2XX-AICD placeholder)
+## AI Coding Daily leaf (O236 placeholder)
 
 Owner decision 2026-12-17 05:15Z ("Follow the board's new weights"): Laravel 10 + React-TS 10 +
 Python 20 + Improve-Speed 20 + Edge 20 = **80 points**, scaled to 0-100; Bug Finding and the
@@ -19,7 +19,7 @@ consistency penalty stay out; a row without Improve-Speed loses the leaf (as O22
 `valuerank/quality.py` (`AICD_POINTS = 80`, domain "points of 80"), `valuerank/value_v3.py`
 (`TRACK_UNITS`, narrow noise `AICD_NARROW_TASKS = 80`, sampling assumption text),
 `valuerank/emit_docs.py` / `valuerank/site/viewmodel.py` / `valuerank/draft_figures.py` (the
-90-point labels), and `aicd_points` in `build_third_party.py`. E4c replaces the `O2XX-AICD`
+90-point labels), and `aicd_points` in `build_third_party.py`. E4c replaces the `O236`
 placeholder token with the release's O-number and re-freezes anchors.
 
 ## TB4

@@ -1,4 +1,4 @@
-"""E4b (O2XX-AICD): AI Coding Daily's leaf follows the board's 2026-12-06 weights.
+"""E4b (O236): AI Coding Daily's leaf follows the board's 2026-12-06 weights.
 
 Laravel 10 + React-TS 10 + Python 20 + Improve-Speed 20 + Edge 20 = 80 points,
 scaled to 0-100; Bug Finding and the consistency penalty stay out, and a row

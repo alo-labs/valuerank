@@ -73,7 +73,7 @@ def test_a_publisher_of_one_leaf_is_its_own_source_branch():
 
 
 def test_ai_coding_daily_noise_has_a_narrow_reading():
-    """E263, O228; O2XX-AICD: n = 8 (the wide reading) scores the noise; n = 80 (one trial per point) is a named sensitivity."""
+    """E263, O228; O236: n = 8 (the wide reading) scores the noise; n = 80 (one trial per point) is a named sensitivity."""
 
     wide = v.sampling_sd("aiCodingDaily", q.Observation(50.0), {})
     narrow = v.sampling_sd("aiCodingDaily", q.Observation(50.0), {}, tasks_of={**v.SAMPLING_TASKS, "aiCodingDaily": v.AICD_NARROW_TASKS})
