@@ -62,10 +62,10 @@ def test_each_ranking_weighs_100_percent_with_software_engineering_at_60():
     assert set(q.ALL_LEAVES) == {leaf.key for leaves in q.TRACKS.values() for leaf in leaves}
 
 
-def test_ai_coding_daily_points_are_scored_out_of_90():
-    # O228: the leaf is 90 points with Improve-Speed.
-    assert q.aicd_z(60.0).z == pytest.approx(200 / 3) and q.aicd_z(90.0).z == 100.0 and q.aicd_z(95.0).z == 100.0
-    assert q.unclipped_z("aiCodingDaily", 99.0) == pytest.approx(110.0)
+def test_ai_coding_daily_points_are_scored_out_of_80():
+    # O2XX-AICD (2026-12-17): the board's new weights; Laravel 10 + React-TS 10 + Python 20 + Improve-Speed 20 + Edge 20 = 80.
+    assert q.aicd_z(40.0).z == pytest.approx(50.0) and q.aicd_z(80.0).z == 100.0 and q.aicd_z(95.0).z == 100.0
+    assert q.unclipped_z("aiCodingDaily", 99.0) == pytest.approx(123.75)
     # A leaf outside the active ranking keeps its own nominal weight in the clipping audit.
     assert q.clip_audit("aiCodingDaily", 30.0)["weight"] == pytest.approx(25 / 3)  # O230
 

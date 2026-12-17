@@ -92,7 +92,7 @@ LIVEBENCH_CATEGORY_TASKS = {"long_agentic": 18, "reasoning": 4, "coding": 29, "b
 SAMPLING_ASSUMPTIONS = (
     "tasks are independent and each leaf's score is a mean over its published task count (a binomial leaf drawn from its Jeffreys posterior Beta(k + 1/2, n - k + 1/2), O142; plug-in SDs with the proportion (k + 1/2) / (n + 1), I28); attempts averaged within a task and tasks shared across models are ignored, so the noise is approximate",
     f"AA-Omniscience: each of {SAMPLING_TASKS['omniscience']:,} questions scores +1, 0 or -1, with the shares from AA's accuracy and hallucination rate",
-    "AI Coding Daily: judged points over its eight graded projects read as a binomial share of 90 points (an assumption; the board publishes no error)",
+    "AI Coding Daily: judged points over its eight graded projects read as a binomial share of 80 points (an assumption; the board publishes no error) (O2XX-AICD)",
     "Argo-Bench: the mean task score over its 210 tasks read as a binomial share (an assumption; the board states one range for its 95% intervals, ±2 to 8 points, and no row's own error); VulcanBench's published standard error is read as it stands",
 )
 MEASUREMENT_STREAM = "S1M"  # E162/E165: S1 plus conventional range sensitivity inside published 95% intervals (Terminal-Bench today)
@@ -197,7 +197,7 @@ def track_records(documents: dict) -> dict:
     return {(record["modelId"], record["leaf"]): {**record, "sourceMeta": tracks["sources"][record["leaf"]]} for record in tracks["records"]}
 
 
-TRACK_UNITS = {"percent": q.percent_z, "points of 90": q.aicd_z}
+TRACK_UNITS = {"percent": q.percent_z, "points of 80": q.aicd_z}  # O2XX-AICD
 
 
 def leaf_evidence(model_id: str, effort: str | None, page: dict, tb4_rows: list[dict], bug_hunt: dict | None,
@@ -3891,8 +3891,8 @@ def rank_separability(assembled: dict, per_row: dict, exchange: dict | None = No
     adjacent ranks are separable, per basis (a diagnostic beside the ranks; scores and labels unchanged)."""
 
     sd = {row["id"]: (1.0 - BETA) * quality_sd(row) for row in assembled["rows"]}
-    # E263, O228: AI Coding Daily's noise reads its eight graded projects as n = 8 trials of the points share (wide); the
-    # narrow reading, n = 90 (one trial per point), is a named sensitivity in the ranking that has the leaf.
+    # E263, O228; O2XX-AICD: AI Coding Daily's noise reads its eight graded projects as n = 8 trials of the points share (wide); the
+    # narrow reading, n = 80 (one trial per point), is a named sensitivity in the ranking that has the leaf.
     narrow = {row["id"]: (1.0 - BETA) * quality_sd(row, tasks_of={**SAMPLING_TASKS, "aiCodingDaily": AICD_NARROW_TASKS}) for row in assembled["rows"]}
     # O48: the Plan basis is ranked over plan rows; a plan row carries its configuration's quality noise.
     plan_rows = (plan_assembled or assembled)["rows"]
@@ -4007,7 +4007,7 @@ def clipped_tolerance(scores: dict, exchange: dict, median: float | None, doubli
 
 SEPARABILITY_CORRELATIONS = (0.0, 0.3, 0.6)
 BUG_HUNT_RHOS = (-1.0, 0.0, 1.0)  # E309: planted/unplanted correlation stress endpoints (not estimates)
-AICD_NARROW_TASKS = 90  # E263: one trial per point of 90 (O228), the narrow reading of AI Coding Daily's noise
+AICD_NARROW_TASKS = 80  # E263: one trial per point of 80 (O2XX-AICD), the narrow reading of AI Coding Daily's noise
 SEPARABILITY_BIAS = ("net direction not established: treating two rows' errors as independent overstates the threshold, because every row "
                      "is scored on the same tasks and attempts are averaged within a task; sources it omits (run-to-run and harness "
                      "variance, AA's single cost run and, on the Plan basis, owner-assumption error) work the other way")

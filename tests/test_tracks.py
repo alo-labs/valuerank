@@ -12,11 +12,11 @@ DOCUMENT = {
         "vibeCode": {"benchmark": "Vibe Code Bench v1.1", "publisher": "Vals AI", "updated": "2026-10-20", "url": "https://www.vals.ai/benchmarks/vibe-code",
                      "harness": "OpenHands", "unit": "percent"},
         "aiCodingDaily": {"benchmark": "AI Coding Daily", "publisher": "AI Coding Daily", "updated": "2026-10-21", "url": "https://aicodingdaily.com/leaderboard",
-                          "harness": "varies", "unit": "points of 90"},
+                          "harness": "varies", "unit": "points of 80"},
     },
     "records": [
         {"modelId": "a", "leaf": "vibeCode", "value": 90.0, "stderr": 1.5, "sourceLabel": "vendor/a", "effort": "max"},
-        {"modelId": "a", "leaf": "aiCodingDaily", "value": 60.0, "sourceLabel": "A (High)", "effort": "high", "match": "owner (O54)"},
+        {"modelId": "a", "leaf": "aiCodingDaily", "value": 40.0, "sourceLabel": "A (High)", "effort": "high", "match": "owner (O54)"},
     ],
 }
 
@@ -31,7 +31,7 @@ def test_track_records_attach_their_source_and_score_only_in_their_ranking():
     max_effort, aicd = evidence("max"), evidence("aicd")
     # O225: Vibe Code Bench is no leaf of any ranking, so its record scores nowhere.
     assert set(max_effort["observations"]) == set() and set(aicd["observations"]) == {"aiCodingDaily"}
-    assert aicd["observations"]["aiCodingDaily"].z == pytest.approx(200 / 3) and aicd["provenance"]["aiCodingDaily"]["match"] == "owner (O54)"
+    assert aicd["observations"]["aiCodingDaily"].z == pytest.approx(50.0) and aicd["provenance"]["aiCodingDaily"]["match"] == "owner (O54)"
     assert v.track_records({}) == {}
 
 
@@ -73,11 +73,11 @@ def test_a_publisher_of_one_leaf_is_its_own_source_branch():
 
 
 def test_ai_coding_daily_noise_has_a_narrow_reading():
-    """E263, O228: n = 8 (the wide reading) scores the noise; n = 90 is a named sensitivity, smaller by about sqrt(90/8)."""
+    """E263, O228; O2XX-AICD: n = 8 (the wide reading) scores the noise; n = 80 (one trial per point) is a named sensitivity."""
 
     wide = v.sampling_sd("aiCodingDaily", q.Observation(50.0), {})
     narrow = v.sampling_sd("aiCodingDaily", q.Observation(50.0), {}, tasks_of={**v.SAMPLING_TASKS, "aiCodingDaily": v.AICD_NARROW_TASKS})
-    assert wide == pytest.approx(100 * (4.5 / 9 * (1 - 4.5 / 9) / 8) ** 0.5) and narrow == pytest.approx(100 * (45.5 / 91 * (1 - 45.5 / 91) / 90) ** 0.5)
+    assert wide == pytest.approx(100 * (4.5 / 9 * (1 - 4.5 / 9) / 8) ** 0.5) and narrow == pytest.approx(100 * (40.5 / 81 * (1 - 40.5 / 81) / 80) ** 0.5)
 
 
 def test_livebench_noise_uses_the_release_weights():

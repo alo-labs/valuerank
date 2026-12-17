@@ -1617,6 +1617,11 @@ def test_bug_hunt_version_suffixes_match_only_registered_aliases():
     assert build_scores.scoreboard_matches(["opus 5.5"], [{"model": "Opus 5.5 - notes"}]) == []
     with pytest.raises(ValueError, match="without a registered alias"):
         build_scores.scoreboard_matches(["muse spark"], [{"model": "Muse Spark 1.3 (high effort)"}])
+    # E4b (2026-12-17): Muse Ember 1.1 is its own roster model; the bare "Muse Ember" roster names must not claim
+    # its board rows, and its own roster name must match them exactly (no version transfer to Muse Ember 1.0).
+    rows_11 = [{"model": "Muse Ember 1.1 (max effort, Muse Code, Meta API) - mean of 5"}]
+    assert build_scores.scoreboard_matches(["muse ember 1.1"], rows_11) == [("max", "Muse Ember 1.1 (max effort, Muse Code, Meta API) - mean of 5")]
+    assert build_scores.scoreboard_matches(["muse ember", "muse ember (xhigh)"], rows_11, family_names={"muse ember", "muse ember 1.1"}) == []
 
 
 def test_a_retained_configuration_is_a_left_cohort_row(world):

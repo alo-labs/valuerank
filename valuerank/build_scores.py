@@ -415,7 +415,7 @@ SCOREBOARD_EFFORT = re.compile(r"(\w+) effort|(minimal|low|medium|high|xhigh|max
 # DeepSWE statuses that place a chart configuration on a roster entry (a duplicate row of a mapped configuration included).
 
 
-def scoreboard_matches(names, scoreboard_rows):
+def scoreboard_matches(names, scoreboard_rows, family_names=()):
     """Bug Hunt scoreboard rows for a model answering to one of ``names``, as (effort, row name) pairs."""
 
     matches = []
@@ -427,9 +427,19 @@ def scoreboard_matches(names, scoreboard_rows):
             continue
         if any(label == name or label in VERSION_ALIASES.get(name, ()) for name in names):
             matches.append((effort.group(1) or effort.group(2), row["model"]))
-        elif any(re.fullmatch(re.escape(name) + VERSION_SUFFIX, label) for name in names):
+        elif _version_suffixed(names, label, family_names):
             raise ValueError(f"Bug Hunt scoreboard name {row['model']!r} adds a version to {sorted(names)} without a registered alias (E206)")
     return matches
+
+
+# E4b: a version suffix that is itself a roster family name ("muse ember 1.1" beside "muse ember") names a
+# different release, not this roster model with a version added; it matches only under its own name, so it
+# does not raise here either.
+def _version_suffixed(names, label: str, family_names=()) -> bool:
+    known = set(family_names) | {alias for name in family_names for alias in VERSION_ALIASES.get(name, ())}
+    if label in known:
+        return False
+    return any(re.fullmatch(re.escape(name) + VERSION_SUFFIX, label) for name in names)
 
 
 MEAN_OF = re.compile(r"mean of (\d+)")
@@ -442,7 +452,7 @@ def scoreboard_sample(name):
     return int(match.group(1)) if match else 1
 
 
-def check_bug_hunt_selection(model_id, aa_model, record, scoreboard_rows):
+def check_bug_hunt_selection(model_id, aa_model, record, scoreboard_rows, family_names=()):
     """E206: a matched record is the owner's largest-sample published result for the model at the configuration's exact
     effort, over every harness and route, unless the record states its selection reason.
 
@@ -454,7 +464,7 @@ def check_bug_hunt_selection(model_id, aa_model, record, scoreboard_rows):
         return
     names = roster_names(aa_model)
     candidates = [
-        row for row in scoreboard_rows for effort, _name in scoreboard_matches(names, [row])
+        row for row in scoreboard_rows for effort, _name in scoreboard_matches(names, [row], family_names)
         if exact_match.efforts_match(model_id, aa_model.get("aaVariant"), effort)
     ]
     if not candidates:
@@ -465,13 +475,13 @@ def check_bug_hunt_selection(model_id, aa_model, record, scoreboard_rows):
         raise ValueError(f"Bug Hunt record for {model_id} is not the owner's largest-sample result at its effort and carries no selection reason (E206)")
 
 
-def bug_hunt_cross_harness(model_id, aa_model, scoreboard_rows):
+def bug_hunt_cross_harness(model_id, aa_model, scoreboard_rows, family_names=()):
     """E224: the owner's largest-sample result on each harness for the configuration's exact effort, when Bug Hunt
     reports it on two or more harnesses; None otherwise (a diagnostic of how much the harness moves the leaf)."""
 
     best = {}
     for row in scoreboard_rows:
-        for effort, _name in scoreboard_matches(roster_names(aa_model), [row]):
+        for effort, _name in scoreboard_matches(roster_names(aa_model), [row], family_names):
             if exact_match.efforts_match(model_id, aa_model.get("aaVariant"), effort):
                 current = best.get(row["harness"])
                 if current is None or scoreboard_sample(row["model"]) > current["runs"]:
@@ -945,6 +955,7 @@ def main(*, root: Path = ROOT, data: Path = DATA) -> int:
             )
         ],
     }
+    cohort_families = {name for entry in aa_models.values() for name in roster_names(entry)}  # E4b: version-named roster families (Muse Ember 1.1 beside Muse Ember)
     cohort_ids = set(aa_models)
     display_names = [item["displayName"] for item in aa_models.values()]
     if len(set(display_names)) != len(display_names):
@@ -983,7 +994,7 @@ def main(*, root: Path = ROOT, data: Path = DATA) -> int:
             raise ValueError(f"identity mapping missing: {display_name}")
         family = model_family(aa_model)
         bug_hunt = exact_bug_hunt(model_id, aa_model.get("aaVariant"), bug_hunt_by_id[model_id])
-        check_bug_hunt_selection(model_id, aa_model, bug_hunt, scoreboard_rows)
+        check_bug_hunt_selection(model_id, aa_model, bug_hunt, scoreboard_rows, cohort_families)
         if family_primary_ids.get(family) == model_id:
             tier = aa_tiers[family]
         else:
@@ -1000,7 +1011,7 @@ def main(*, root: Path = ROOT, data: Path = DATA) -> int:
             "aaFrontierIntelligenceGap": tier["intelligenceGap"],
             "aaFrontierFootnote": tier["footnote"],
             "bugHunt": bug_hunt,
-            "bugHuntCrossHarness": bug_hunt_cross_harness(model_id, aa_model, scoreboard_rows),
+            "bugHuntCrossHarness": bug_hunt_cross_harness(model_id, aa_model, scoreboard_rows, cohort_families),
             "rankDeepSWE": deepswe_model.get("sourceOrder") if deepswe_model else None,
             "deepsweEffort": deepswe_model.get("effort") if deepswe_model else None,
             "deepswePassAt1": (require_number(deepswe_model["scorePct"], f"{model_id}.DeepSWE scorePct") / 100) if deepswe_model else None,
