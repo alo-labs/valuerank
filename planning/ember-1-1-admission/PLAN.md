@@ -1,4 +1,4 @@
-# Plan: admit Muse Ember 1.1 into the ValueRank rankings (release v3.12.0)
+# Plan: admit Muse Ember 1.1 into the ValueRank rankings (release v3.12.0, or v3.13.0 if the Claude-allowance release takes v3.12.0)
 
 Owner ask (Shafqat, 2026-12-17 04:13 UTC, "Yes pls" to "Start it in a new thread"): capture Muse Ember 1.1's
 Artificial Analysis results and its other leaf results after the 2026-12-03 cutoff, list any benchmark that is
@@ -77,3 +77,41 @@ live check in the built-in browser.
 
 The Claude-allowance thread (branch claude/project-thread-7ye6iy) is moving every Anthropic route to Wokey's figures
 under a new O-number and releases first. This branch merges main after that release lands, before E4 re-freezes.
+
+## Revision 2 after Advisor review (Fable medium, 2026-12-17; folded by the Orchestrator)
+
+Accepted and changed:
+- Order: E1 (AA) is one back-to-back capture session (chart, then cohort, then model pages and basket), because the
+  chart and pages must be one AA state (E322). E2 is split: E2a raw board captures now (no cohort needed), E2b
+  coverage and O36/O38 searches after the E1 cohort. E3 starts after the E1 cohort.
+- File ownership: E1, E2 and E3 write only under research/2026-12-17-ember-1-1-admission/<lane>/, each with an apply
+  script (the 2026-12-03 build_cohort.py / build_inputs.py / build_third_party.py pattern). E4 alone runs the apply
+  scripts and edits data/ and valuerank/ (including leaf_evidence.json, plan_cost_routes.json, aa_mapping.json and the
+  hard-coded maps in build_scores.py, exact_match.py, build_tb4.py, fetch_livebench.py).
+- Built-in browser rule: the AA chart and the two AA cost charts are read in the Claude app's built-in browser by the
+  Remote Control session on the Mac, with the same logic and output schema as capture_chart.mjs and
+  capture_cost_charts_all.js; Pi Executors do every other step (HTTPS page reads, apply scripts, searches).
+- E3 must satisfy the build's plan gates (value_v3.py check_o71_search/check_o71_coverage): if a new provider
+  enters (for example DeepSeek), a new all-provider four-stage search is logged; every new family with listed plans
+  (for example GPT-6.3 Astra on ChatGPT plans) gets a staged search naming it; the 2026-12-12 Muse Code search goes
+  into searchLog, and Muse Code goes into listedPlans and PLAN_SELLER so Meta cells are counted; price_records.json
+  must be at most 7 days old (E218); searchCutoff/asOf rules (E213/E218) hold.
+- O36/O38: every incomplete configuration, old ones too, needs a leaf search logged within 7 days of the cutoff,
+  with the I28 open-web step for frontier families (E2b).
+- O65/E217: the cutoff is the single real-clock build inside E4's refreeze; any AA read after it restarts the
+  release; later rebuilds pin VALUERANK_NOW. Target: E4 build within 5 days of the E1 capture.
+- O69: a Bug Hunt record dated on the cutoff's day stops the build; E2a pins the board commit and E4 checks it.
+- O234 text: AGENTS.md says the route moves no ranking because Ember 1.1 is not in the cohort; the release record
+  amends that sentence (admission makes it price the Ember 1.1 Plan rows). Roster ids are muse-ember-1-1[-effort].
+- O64: register every Ember 1.1 (and other new) Coding Agent Index row and move reviewedOn.
+- O209: the methodology draft r-next gets the targeted check on changed text only, with Claude reviewers (Fable
+  medium, as r240 onward did), a confirmation round, and a clean build before merge.
+- Versions/O-number/draft number are taken after the Claude-allowance release lands (it likely takes v3.12.0, the next
+  O-number and r248).
+
+Not adopted:
+- AGENTS.md "Subagents" (GPT-6.1 Sol Medium) is superseded by the owner's current project instructions (Pi on the
+  Mac on the Claude ladders, first rung Ember 1.1 Max). Each run is still logged in subagent-model-scores.csv.
+- No owner question now: admitting every frontier/near entrant, applying O234 to the ranked Plan rows ("reflected
+  everywhere as applies", O234) and listing (not ranking) any note-only LiveBench value are all set by existing rules.
+  A deferral of any entrant would need a dated owner roster decision; none is planned.
