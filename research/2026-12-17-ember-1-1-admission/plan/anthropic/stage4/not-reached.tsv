@@ -1,0 +1,5 @@
+attempted_utc	url_or_query	result	note
+2026-12-17T08:09Z	https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=ClaudeAI&after=1794873600&before=1797552000&query=weekly+limit&limit=50	HTTP 422 Timeout (54-byte body archived)	fresh stage-4 retry failed same wall as stage 1; Reddit grid gap declared, not nulled
+2026-12-17T05:05Z	stage1 Arctic subreddit x term grid (24 queries)	HTTP 422/429 mostly	see ../stage1/not-reached.tsv; coverage bound for absence claims
+2026-12-17	Browser-fetcher role (step 2.8 drain)	SKIPPED — no real browser	per orchestrator note (Tencent route); escalation queue 0, nothing lost beyond this list
+2026-12-17	X search / reddit.com direct	Not attempted (login walls, no bypass)	stage-1/2 archives via Arctic/Bluesky/fxtwitter APIs relied on instead

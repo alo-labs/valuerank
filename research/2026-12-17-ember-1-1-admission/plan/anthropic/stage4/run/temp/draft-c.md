@@ -1,0 +1,4 @@
+# Draft C — practitioner verdicts
+13 cells named. Admitted: none. One-report cells: Max 5x Opus (Huryn month 45.2-47.6x), Max 5x Fable (Huryn month), Ultra Opus (Apprehensive $2,480/wk fit). Discordant pair: Ultra Fable (orwamahmoud vs Apprehensive) [[interim-ultra-fable-concordance]]. Zero-report cells: Pro Opus/Haiku, Max 5x Haiku, Ultra Haiku; Fable on Pro has no included cell (credits only) [[claude-fable-models-on-your-plan-claude-help-center]]. Free Haiku / Team seats / Enterprise: terms only, no priced reading [[plans-pricing-claude-by-anthropic]].
+What settles each: a second dated in-window gauge+tokens reading on a stated basis; primary verification (or refutation) of the 2026-11-10 free reset; recorder basis choice for Huryn/Apprehensive Fable.
+Route unchanged everywhere; existing O218 Ultra Opus route keeps counting under O127 (E4 owns it).

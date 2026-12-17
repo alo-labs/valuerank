@@ -1,0 +1,58 @@
+{
+ "loci": [
+  {
+   "name": "ultra-fable-concordance",
+   "one_line": "Are the two Ultra Fable readings measuring the same meter?",
+   "flavor": "dialectical",
+   "importance": 10,
+   "uncertainty": 7,
+   "disagreement": 8,
+   "decision_impact": 10,
+   "composite_score": 35,
+   "source_budget": 8,
+   "rationale": "Only cell with two in-window observers; O86 verdict decides admission."
+  },
+  {
+   "name": "second-observer-absence",
+   "one_line": "Any second observer for Huryn/Apprehensive cells?",
+   "flavor": "dialectical",
+   "importance": 10,
+   "uncertainty": 8,
+   "disagreement": 4,
+   "decision_impact": 10,
+   "composite_score": 32,
+   "source_budget": 10,
+   "rationale": "A second concordant observer is the only thing that admits new pairs."
+  },
+  {
+   "name": "huryn-basis",
+   "one_line": "Whole-week vs half-week cap basis for Huryn Fable 27.3x/13.6x",
+   "flavor": "technical",
+   "importance": 7,
+   "uncertainty": 5,
+   "disagreement": 4,
+   "decision_impact": 6,
+   "composite_score": 22,
+   "source_budget": 6,
+   "rationale": "Recorder must choose the basis; both shown in reports.json."
+  },
+  {
+   "name": "freshness-2026-11-26",
+   "one_line": "Any limit/price/metering change since 2026-11-26 incl. credit expiry?",
+   "flavor": "synthesis",
+   "importance": 8,
+   "uncertainty": 5,
+   "disagreement": 4,
+   "decision_impact": 7,
+   "composite_score": 24,
+   "source_budget": 8,
+   "rationale": "O167 verdict with typed records."
+  }
+ ],
+ "skip_loci": [
+  {
+   "name": "haiku-pro-cells",
+   "reason": "zero priced sources corpus-wide; nothing to investigate beyond absence"
+  }
+ ]
+}

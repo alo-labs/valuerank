@@ -2,14 +2,16 @@
 
 Lane: E3, provider Anthropic (slug `anthropic`). Cutoff 2026-12-17. Window 2026-11-17..2026-12-17 (E213; readings dated after 2026-12-17 queued, none used). Scope: all nine cells of Claude Fable 5.2, Claude Haiku 5.5 and Claude Opus 5.5 on Claude Pro, Max 5x and Max 20x (named Claude Max and Claude Ultra since 2026-10-30). Anthropic sells no other first-party plan in this scope: Free has no Opus, Fable or Haiku allowance in the sense of this study (Free lists Sonnet and Haiku with limited usage), and Team and Enterprise seats have no priced in-window reading (HN search only; Bluesky search returned HTTP 403).
 
-**Status: stages 1-3 done; stage 4 blocked (not run). No cell is admitted. Not complete under O222 until stage 4 runs.**
+**Status: stages 1-4 done (stage 4 completed by hand in run 3, verify passed). No cell is admitted. Stage 1 WebSearch supplement still pending (see Gaps).**
 
 ## Stage outcomes (in order)
 
 1. **Plain web search + O167 freshness**: done (`stage1/README.md`, with `stage1/supplement/`). 67 archives SHA-256 verified. Freshness negative except the purchased-credit expiry in force from 2026-12-07. Correction: two in-window Max 5x readings by Pawel Huryn were already in the registry and were missed by the sweep; both are now counted (one observer each).
 2. **Claude's Deep Research** (method by hand): done (`stage2/README.md`). 13 archives verified. The Apprehensive_Sky5123 figures are one 4-week fit (one observer).
 3. **Silver Bullet's Deep Research** (deep mode): done (`stage3/README.md`). 9 of 9 factual claims supported; `validate_report` PASS with 2 warnings. 13 of 14 quotes verbatim (note in README).
-4. **HyperResearch**: **blocked, not run** (`stage4/README.md`). The Claude Code sign-in expired (401 at five attempts, 05:56-07:28 UTC) and the builtin provider cannot search.
+4. **HyperResearch**: done (`stage4/README.md`). Full-tier 16-step run by hand (run 3; `claude -p` not used — 401 in run 2 not retried, no re-authentication); `run verify` PASSED, `run finish` done; browser-fetcher skipped (no real browser). No qualifying report added; verdicts unchanged.
+
+Run 2's blocked record is superseded: stage 4 no longer blocks the lane under O222, but no verdict changed because stage 4 added no admitted reading.
 
 ## Per-cell verdicts (9 cells)
 
@@ -29,7 +31,7 @@ Lane: E3, provider Anthropic (slug `anthropic`). Cutoff 2026-12-17. Window 2026-
 | 12 | Team premium seat ($100) | Opus 5.5, Fable 5.2, Haiku 5.5 | none (leo114119 Team Premium row, 2026-10-06, is outside the window) | n/a | 0 priced reports; no route change |
 | 13 | Enterprise seat (usage at API rates) | all | not an allowance: priced at US$20/seat plus API usage | n/a | No Plan basis; no Plan row |
 
-Thirteen cells named (nine Pro/Max cells and four plan-scope rows). No cell is admitted. Every existing route stays as it is. Stage 4 can only add reports, so the verdicts are the safe default until it runs.
+Thirteen cells named (nine Pro/Max cells and four plan-scope rows). No cell is admitted. Every existing route stays as it is. Stage 4 is now complete and added no admitting pair, so these verdicts stand (run 3).
 
 ## Change records (proposed in `reports.json`; not written to `data/`)
 
@@ -45,7 +47,7 @@ Thirteen cells named (nine Pro/Max cells and four plan-scope rows). No cell is a
 
 ## Gaps and notes for E4 (not changed here)
 
-- **Stage 4 blocked.** Needs the owner or Orchestrator to re-authenticate Claude Code (or set a setup token), then a re-run for the nine cells. Re-run must stay within December (O164).
+- **Stage 4 done (run 3).** Completed by hand without `claude -p`; no re-authentication needed.
 - **No WebSearch tool in Pi.** Stage 1 used direct HTTP and API fetches. The Mac WebSearch supplement (per PLAN.md, 2026-12-17 05:15Z) is still to run.
 - Arctic Shift grid partly 422/429; X search unavailable; Bluesky search API 403. No Team or Enterprise priced reading found.
 - The existing O218 pair (`claude-max20x-opus55-user-reports`, 54.21x) rests on readings that end before this window. O127 keeps it counting. Its Apprehensive cross-check passes the 1.20 test.
@@ -54,4 +56,4 @@ Thirteen cells named (nine Pro/Max cells and four plan-scope rows). No cell is a
 
 ## Files
 
-`stage1/` (README, MANIFEST.tsv with supplement rows, queries.md, sweep and not-reached logs, archive, supplement), `stage2/`, `stage3/`, `stage4/` (README, empty MANIFEST), `reports.json`, `search-log-entry.json`, this README.
+`stage1/` (README, MANIFEST.tsv with supplement rows, queries.md, sweep and not-reached logs, archive, supplement), `stage2/`, `stage3/`, `stage4/` (README, MANIFEST with 29 rows, archive, notes, final_report, run, run-verify/report), `reports.json`, `search-log-entry.json`, this README.

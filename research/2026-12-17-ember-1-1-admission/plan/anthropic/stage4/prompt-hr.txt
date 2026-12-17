@@ -1,0 +1,18 @@
+You are running Stage 4 of a four-stage research ladder: HyperResearch (hyperresearch 0.13.3, profile full), BY HAND (no claude -p; no Skill/Agent tool in this session).
+
+SETUP (already done; do not reinstall):
+- Own virtualenv: /Users/shafqat/projects/valuerank-ember11/e3-anthropic/hr-venv. CLI: .../hr-venv/bin/hyperresearch.
+- Vault, outside the repository: /Users/shafqat/projects/valuerank-ember11/e3-anthropic/hr-vault. Run hyperresearch commands with cwd=hr-vault. Run tag plan-allowance-anthropic-9c48d3 (run 2, blocked on claude-sign-in-expired; resumed — resume unblocks), profile full.
+- Pipeline instructions: hr-venv package skills directory (.../site-packages/hyperresearch/skills/hyperresearch-N-*.md). Read each step's file fresh and do its procedure yourself, one role after another. Record every transition with `hyperresearch run step`. Do not drop steps the full tier requires; if a step cannot run, write why and carry on. Skip the browser-fetcher role (no real browser) and record that.
+
+QUESTION (canonical query in research/runs/plan-allowance-anthropic-9c48d3/query.md): measured Opus 5.5 / Fable 5.2 / Haiku 5.5 allowances on Pro, Max 5x (Max), Max 20x (Ultra), Free, Team seats, Enterprise, window 2026-11-17..2026-12-17; second-observer hunt; O167 freshness since 2026-11-26. Prior stages: Huryn Max 5x (one observer/cell), Apprehensive Ultra fit (one observer), orwamahmoud Ultra Fable (provisional tier; pair discordant), zero Haiku/Pro priced readings. Verify independently; keep the 3 existing vault notes (do not refetch); timeout 120 on every fetch.
+
+RULES:
+- Provider terms are Part A, never measurements. Eligible = dated in-window, opened, one model, one named plan, gauge move tied to tokens/dollars same span. Five-hour never converts; weekly->monthly x52/12; concordant iff largest lower <= 1.20 x smallest upper.
+- Archive every relied page raw into repo stage4/archive/ (or notes/) with MANIFEST.tsv rows (file, url, fetchedAt, sha256, bytes, http). Log unreachable in not-reached.tsv, queries in queries.md.
+- Security: no cookies/tokens/logins; no Cloudflare bypass; headless fetches only (hyperresearch fetch / curl). Never re-authenticate claude.
+
+OUTPUT:
+- `hyperresearch run verify` + `run finish` passing; save run-verify.json + run-report.json into repo stage4/.
+- Copy final report to repo stage4/final_report.md and run dir to repo stage4/run/.
+- Write repo stage4/README.md: method+volume, tier/steps (skips with reasons), reached/not reached, Part A, Part B, per-cell verdicts, what stage 4 added, qualifying reports? line.
