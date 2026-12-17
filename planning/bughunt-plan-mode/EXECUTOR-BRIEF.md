@@ -42,3 +42,11 @@ Acceptance criteria:
 - Push to the branch; do not open or merge the PR (the Orchestrator does).
 Work limit: 3 hours. Stop and report if blocked (what failed, what you tried).
 Report: commits (sha + one line), tests added and their before/after output, anything left undone.
+
+## Scope addition (owner, 2026-12-17 02:09 UTC, verbatim): "We need the Plan vs API switch in stand-alone benchmark pages, too."
+The only stand-alone benchmark page today is /benchmarks/terminal-bench-4/ (site/data/benchmarks/terminal-bench-4.json, its
+"Score against cost" chart and "Official leaderboard rows" table, 55 rows with costUsd). Give it the same Plan / API switch with
+the same shared pricing helper you build for Bug Hunt (model first, then effort; favorable_selection; lower bound; Any harness;
+rows without a route hidden in Plan mode; own Plan frontier; "N of M rows have a plan route"; same URL key and default as the
+site). Build the helper once and use it for both pages; any future benchmark page should get the switch by using it.
+Do this after the Bug Hunt toggle, before the O234 Ember route commit, as its own commit(s), with its own failing tests first.
