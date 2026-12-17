@@ -6,22 +6,39 @@ near-frontier family the log also holds an open-web discovery step whose every c
 (`valuerank/value_v3.py` `check_leaf_searches` / `check_open_web`, I28). This file is the `record` named in
 every `openWeb` step of `leaf-searches.json` (searchedOn 2026-12-17).
 
-## Method as run on this Mac (2026-12-17)
+## Method as run (2026-12-17)
 
-There is no WebSearch tool in this executor environment; the step was run with plain HTTPS web search from the
-Mac, standard mode, with every query recorded below and every candidate resolved. What was actually attempted,
-in order:
+**Engine and run instant.** The step was run by the Mac session (Claude Code on the owner's Mac, the session that
+launched the E2b lane) with its **WebSearch tool in standard mode**, from 2026-12-17T05:13:34Z to
+2026-12-17T05:24Z (last query issued 05:23:53Z): all 90 distinct queries recorded in `leaf-searches.json` (three per configuration × leaf,
+deduplicated in entry order, numbered Q1–Q90), every one run. Web content was treated as data. The per-query
+reading is in `i28-websearch-log.md` (the run log, verbatim); every returned result link is a candidate in the
+matching `openWeb.candidates` of `leaf-searches.json` (1,816 added, each with `foundBy`, `query` and a reason that
+names its query and log group). E2b's executor had no WebSearch tool (bash only); its earlier attempts with
+DuckDuckGo (bot challenge), Bing (unusable results) and Brave (HTTP 429) yielded no candidates and are superseded
+by this run.
 
-1. **DuckDuckGo HTML/Lite** (`html.duckduckgo.com`, `lite.duckduckgo.com`) — blocked by the bot challenge
-   ("Unfortunately, bots use DuckDuckGo too", anomaly page). No results taken from it.
-2. **Bing** (`www.bing.com/search`) — served, but the results are geo-irrelevant (Australian accommodation /
-   card-game pages for the model queries) and the redirect URLs decode to unrelated domains. Nothing taken.
-3. **Brave Search** (`search.brave.com/search`) — the first request returned a full SERP page (HTTP 200); every
-   subsequent request returned HTTP 429 (rate-limited). The one returned SERP was not usable as a ranked
-   candidate list (script-heavy SSR), and no candidate is cited from it.
-4. **Direct open-web fetches of the boards and provider pages** (the discovery surface that matters for these
-   leaves: each benchmark is published by exactly one board, and a second publisher would have to be found by
-   following the model/provider pages). Fetched 2026-12-17 with plain HTTPS (web content treated as data):
+**Result.** No query surfaced an exact-configuration value of any missing leaf from any publisher. No result came
+from the six board domains beyond the boards already read in full on 2026-12-17 (E2a capture). Every candidate is
+`resolution: "reject"`. The nearest calls, resolved explicitly:
+
+- **Claude Opus 5.5 × Argo-Bench** (Q89–90): shattered.io, a secondary write-up citing arXiv:2610.02122, reports
+  34.8% pass / 59.5 average on 210 tasks with no effort stated. The value matches no row of the board as read
+  2026-12-17 (XH 58.2616 is the highest Opus 5.5 rung; the board has no max rung), so it cannot be attributed to
+  the exact configuration (max). Rejected; nothing transferred (O36).
+- **GPT-6.1 Sol × LiveBench** (Q79–80): aiagentstore.ai gives 81.6 "at max thinking settings"; respan.ai and
+  apxml restate LiveBench values. The entry is effort medium; the board's max row (81.17) is not transferred
+  (O36); aggregator restatements. Rejected.
+- **Claude Haiku 5.5 × LiveBench** (Q66–67): aiagentstore.ai's 67.9 is the max-effort row, question set
+  2026-06-25 (not release 20261106). Rejected (O36, version).
+- **Gemini 4 Neon × LiveBench** (Q54–55): fourweekmba restates the board's xhigh row (87.44); the entries are
+  medium / high. Rejected (O36).
+- **Claude Fable 5.2 × LiveBench** (Q57–58): The Aggregate's coding-category values are another leaf with no
+  effort stated. Rejected.
+- Aggregator restatements of other leaves (benchlm, stork.ai, apidog, aitoolsreview: VulcanBench, Bug Hunt,
+  Terminal-Bench 4.0) are not the searched leaf and defer to the first-party board captures. Rejected.
+
+The direct fetches of the live boards below (E2b, 2026-12-17) corroborate the same reading:
 
    | URL | Status | Bytes | Gap-relevant finding (count in body) |
    |---|---|---|---|
@@ -32,11 +49,6 @@ in order:
    | https://aicodingdaily.com/leaderboard | 200 | 460,346 | "gpt-6.3" ×10; "muse ember 1.1" ×4; "hy4 flash" ×4 |
    | https://www.tbench.ai/ | 200 | 220,513 | "gpt-6.3" ×2; "muse ember 1.1" ×1; "hy4 flash" ×1 |
    | https://livebench.ai/ | 200 | 887 | landing page only (data read from the release files in the E2a capture) |
-
-   These corroborate the E2a captures (read the same day): no second publisher of any of the six leaves for an
-   exact cohort configuration was found outside the board itself. The boards are the publishers named in
-   `data/leaf_evidence.json`'s sourceRegistry / `data/swe_tracks.json` sources; a candidate from any other
-   publisher would need a dated registry addition to count (I28/E239), and none was found.
 
 ## Queries recorded (per family × leaf; standard mode)
 
@@ -80,11 +92,7 @@ The recurring candidates, resolved once here and per-entry in the JSON:
 
 ## What this does not claim
 
-The search-engine attempts were rate-limited/blocked as recorded above; the step's weight rests on (a) the
-full-board re-reads in the E2a captures (every row of every board, searched at the exact model and effort),
-(b) the model's own AA pages, and (c) the direct fetches of the live boards above, which agree with (a). If a
-second publisher exists outside the six boards read here, it was not discoverable from this Mac on 2026-12-17
-through the engines attempted; E4's reviewer should re-run the three recorded queries in the built-in browser
-(WebSearch, standard mode) before the release if a fresh discovery pass is wanted. The logged searches satisfy
-`check_leaf_searches` as written (dated, board + own-page sources, I28 step with queries and resolved
-candidates); this paragraph is the open issue, recorded rather than hidden.
+WebSearch returns the engine's top results for each query, not the whole web; a second publisher that no query
+surfaces on 2026-12-17 is not excluded. The step's weight rests on (a) the full-board re-reads in the E2a captures,
+(b) the model's own AA pages, (c) the direct fetches of the live boards, and (d) this WebSearch run of every
+recorded query with every result resolved. No `register` candidate arose, so no registry addition is proposed.

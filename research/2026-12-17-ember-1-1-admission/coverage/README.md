@@ -13,7 +13,8 @@ every missing leaf per ranking is listed, and the O36/O38 exhaustive search is l
 | `coverage-2026-12-17.json` | Per-configuration × leaf cells for the six boards read in E2a (Bug Hunt, VulcanBench Frontier v4, LiveBench 2.0 20261106, AI Coding Daily, Argo-Bench, tbench.ai rendered 4.1), the eight AA leaves, and the per-ranking membership. Schema follows `research/2026-12-03-recapture/third-party/coverage-2026-12-03.json`, extended with the two O230/O231 boards. |
 | `leaf-searches.json` | `{"searches": [...]}` in `data/leaf_evidence.json`'s supplements shape: 71 entries (one per incomplete (configuration, leaf) of this cohort), each with sources (the board itself, the model's own AA page, the open-web record) and an I28 `openWeb` step (queries + resolved candidates). |
 | `ranking-membership.md` | Per ranking, which configurations are ranked (full leaf set) and which are listed with which leaves missing. Muse Ember 1.1: **ranked in ValueRank and Frontier Leaders; listed in AI Coding Daily (missing Argo-Bench)**. |
-| `open-web-search.md` | The I28 record named in every search: what was run on this Mac, the recorded queries, and the candidate resolutions (all `reject`; no registry addition proposed). |
+| `i28-websearch-log.md` | The per-query run log of that WebSearch run (Q1–Q90), with the reading of every result group. |
+| `open-web-search.md` | The I28 record named in every search: the WebSearch run by the Mac session (standard mode, 2026-12-17), the recorded queries, and the candidate resolutions (all `reject`; no registry addition proposed). |
 | `build_coverage.py` | The build. `python3 -I research/2026-12-17-ember-1-1-admission/coverage/build_coverage.py` rewrites the two JSON outputs and prints counts. |
 | `apply_leaf_evidence.py` | E4's applicator: merges `leaf-searches.json` into `data/leaf_evidence.json` (keyed by (modelId, leaf), idempotent). Proven in a scratch copy (20 added, 51 replaced, second run a byte-identical no-op) and discarded; never run against the real `data/` here. |
 | `verify_coverage.py` | Light targeted checks (see below). |
@@ -86,10 +87,10 @@ was run on this Mac.
 1. **AI Coding Daily leaf definition** (owner choice): new-weights 80-scaled vs O228 90-point mix. Both are
    in every cell; E4 must pick before amending `quality.AICD_POINTS` and the track records. (Ranked sets are
    identical under either — exactness does not depend on the arithmetic.)
-2. **I28 search-engine limitation** (recorded in `open-web-search.md`): DuckDuckGo blocked, Bing returned
-   geo-irrelevant results, Brave rate-limited (429) on this Mac. The step rests on the full-board re-reads,
-   the AA pages, and direct board fetches. The build gate passes as written; a built-in-browser WebSearch
-   re-run of the recorded queries before release would close this fully.
+2. **I28 open-web step — closed 2026-12-17.** E2b's executor had no WebSearch tool (its DuckDuckGo / Bing /
+   Brave attempts yielded nothing). The Mac session then ran all 90 recorded queries with WebSearch (standard
+   mode, 05:13:34Z–05:24Z) and resolved every result (1,816 candidates, all `reject`, none an exact-configuration
+   value; see `open-web-search.md` and `i28-websearch-log.md`). Nothing remains open on this step.
 3. **`gpt-6.3-astra-persistent`** has no independent-board row at any effort on any board (its AA leaves are
    complete). It is listed in all three rankings with five logged searches; no owner decision is proposed
    here — it simply has no exact rows to rank on.
