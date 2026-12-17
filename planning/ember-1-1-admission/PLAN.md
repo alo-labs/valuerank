@@ -138,3 +138,6 @@ Not adopted:
 - E2b (commit d55aee6e) membership: Ember 1.1 (max) ranked in ValueRank and Frontier Leaders (LiveBench 20261106 max
   69.88), listed in AI Coding Daily (Argo has no max rung). Counts ranked/listed: ValueRank 29/9, Frontier Leaders 8/30,
   AI Coding Daily 14/24. The AICD weights choice does not change any ranked set.
+- 2026-12-17 06:44Z: Claude-allowance release is v3.12.0 with O235, merge expected ~08:30Z (before 10:00Z). This
+  release is therefore v3.13.0, next O-number O236 (AICD weights), draft r248. E4c brief ready
+  (E4C-RELEASE-BUILD-BRIEF.md); starts after E3 lanes land and v3.12.0 is on main.
