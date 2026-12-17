@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What a week of Claude Code holds: the usage meter, per token type | Tech Bytes</title>
+    <meta name="description" content="Atlas ADE measured a Claude Code Ultra week at about 17 billion Opus cache-read tokens, worth roughly $1,200 to $3,700 at API list prices depending on mix.">
+    <meta name="keywords" content="Claude Code usage limits, Claude Code weekly limit, Claude Ultra plan tokens, Claude Max plan limits, Claude Pro token allowance, Claude Code five-hour limit, claude -p headless metering, Claude Code cache read tokens, Opus 5.5 API price, Claude Code cold cache cost, Atlas ADE plan usage">
+    <meta name="author" content="Dillip Chowdary">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta property="og:title" content="What a week of Claude Code holds: the usage meter, per token type">
+    <meta property="og:description" content="Atlas ADE measured a Claude Code Ultra week at about 17 billion Opus cache-read tokens, worth roughly $1,200 to $3,700 at API list prices depending on mix.">
+    <meta property="og:image" content="https://techbytes.app/assets/thumbnails/post-what-a-week-of-claude-code-holds-the-usage-meter-og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="What a week of Claude Code holds: the usage meter, per token type">
+    <meta property="og:url" content="https://techbytes.app/posts/what-a-week-of-claude-code-holds-the-usage-meter/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Tech Bytes">
+    <meta property="article:published_time" content="2026-11-14T23:00:00+05:30">
+    <meta property="article:modified_time" content="2026-11-14T23:00:00+05:30">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+                        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="/css/news-post.css">
+    <link rel="canonical" href="https://techbytes.app/posts/what-a-week-of-claude-code-holds-the-usage-meter/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="What a week of Claude Code holds: the usage meter, per token type">
+    <meta name="twitter:description" content="Atlas ADE measured a Claude Code Ultra week at about 17 billion Opus cache-read tokens, worth roughly $1,200 to $3,700 at API list prices depending on mix.">
+    <meta name="twitter:site" content="@TechBytesApp">
+    <meta name="twitter:creator" content="@DilLip_Rayapati">
+    <meta name="twitter:image" content="https://techbytes.app/assets/thumbnails/post-what-a-week-of-claude-code-holds-the-usage-meter-og.png">
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    "headline": "What a week of Claude Code holds: the usage meter, per token type",
+    "description": "Atlas ADE measured a Claude Code Ultra week at about 17 billion Opus cache-read tokens, worth roughly $1,200 to $3,700 at API list prices depending on mix.",
+    "keywords": "Claude Code usage limits, Claude Code weekly limit, Claude Ultra plan tokens, Claude Max plan limits, Claude Pro token allowance, Claude Code five-hour limit, claude -p headless metering, Claude Code cache read tokens, Opus 5.5 API price, Claude Code cold cache cost, Atlas ADE plan usage",
+    "datePublished": "2026-11-14T23:00:00+05:30",
+    "dateModified": "2026-11-14T23:00:00+05:30",
+    "author": {
+      "@type": "Person",
+      "@id": "https://techbytes.app/authors/dillip-chowdary/#person",
+      "name": "Dillip Chowdary",
+      "url": "https://techbytes.app/authors/dillip-chowdary/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Tech Bytes",
+      "url": "https://techbytes.app",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://assets.techbytes.app/branding/logo.png"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://techbytes.app/posts/what-a-week-of-claude-code-holds-the-usage-meter/"
+    },
+    "url": "https://techbytes.app/posts/what-a-week-of-claude-code-holds-the-usage-meter/",
+    "image": {
+      "@type": "ImageObject",
+      "url": "https://techbytes.app/assets/thumbnails/post-what-a-week-of-claude-code-holds-the-usage-meter-og.png",
+      "width": 1200,
+      "height": 630
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://techbytes.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://techbytes.app/posts/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "What a week of Claude Code holds: the usage meter, per\u2026",
+        "item": "https://techbytes.app/posts/what-a-week-of-claude-code-holds-the-usage-meter/"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How many tokens does a Claude Code Ultra plan allow per week?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Atlas ADE measured about 17 billion Opus cache-read tokens a week on Ultra, formerly Max 20x, at $200 a month. Plans have no token allowance as such, only weekly and five-hour meters from 0 to 100%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Claude Code Ultra still have a five-hour limit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Ultra has had no five-hour limit since 31/10/2026, while Pro and Max still have one inside the weekly budget."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does claude -p use plan limits differently from interactive sessions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Headless runs through claude -p or the Agent SDK use up the five-hour window faster on Pro and Max while moving the weekly meter much less."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which token type uses up Claude Code plan limits fastest?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Output. On Ultra, 660k Opus output tokens move the weekly meter by 1%, compared with 170M cache-read tokens."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does a cold cache cost in Claude Code?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "At 800k context, one cold Opus turn takes about 0.176% of an Ultra week, roughly 23 times a warm turn at 0.008%."
+        }
+      }
+    ]
+  }
+]
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TZ9N7HPR');</script>
+    <!-- GA4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HKL7E3SYM7"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HKL7E3SYM7');</script>
+    <link rel="stylesheet" href="/css/mobile.css" data-tb-mobile="1">
+    <script defer src="/js/mobile-nav.js" data-tb-mobile-nav="1"></script>
+    <script defer src="/js/analytics.js"></script>
+    <!-- Google AdSense (Auto Ads + manual units). Load on first real interaction
+         OR after 2.5s. Instant datacenter hits still do not request ads; humans
+         and the AdSense crawler do. Queued (adsbygoogle).push() runs once loaded. -->
+    <meta name="google-adsense-account" content="ca-pub-1379923962666347">
+    <script data-tb-ad-gate="1">(function(){var f=0;function l(){if(f)return;f=1;var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1379923962666347';document.head.appendChild(s);}['scroll','pointerdown','touchstart','keydown','mousemove'].forEach(function(e){addEventListener(e,l,{passive:true,once:true});});setTimeout(l,2500);})();</script>
+</head>
+<body class="bg-gray-50 text-gray-900 antialiased font-serif">
+
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TZ9N7HPR" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+    <nav class="bg-black text-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="/"><img src="/assets/logo-without-bg.png" alt="Tech Bytes" class="w-16 h-14"></a>
+            <div class="hidden md:flex space-x-8"><a href="/" class="hover:text-blue-400">Home</a><a href="/posts" class="text-blue-400 font-semibold">Blog</a><a href="/tech-pulse-daily" class="hover:text-blue-400">Tech Pulse</a><a href="/tools" class="hover:text-blue-400">Tools</a></div>
+            <button type="button" class="tb-mnav-toggle md:hidden" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        </div>
+        <nav class="tb-mnav-panel" hidden aria-label="Site"><a href="/">Home</a><a href="/tech-pulse-daily/">Tech Pulse</a><a href="/posts/" class="is-active">Posts</a><a href="/tools/">Tools</a></nav>
+    </nav>
+
+    <div class="bg-gray-100 border-b border-gray-200">
+        <div class="container mx-auto px-4 py-3 text-sm text-gray-600"><a href="/" class="hover:text-blue-600">Home</a> / <a href="/posts/" class="hover:text-blue-600">Blog</a> / <span class="text-gray-900 font-semibold">What a week of Claude Code holds: the usage meter, per…</span></div>
+    </div>
+
+    <div class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <article class="lg:col-span-2 tb-v2">
+                <span class="inline-block bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full mb-4">Tech News</span>
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 mb-4 tracking-tight leading-tight">What a week of Claude Code holds: the usage meter, per token type</h1>
+                <p class="tb-deck text-base sm:text-lg text-gray-600 mb-6 leading-relaxed">Atlas ADE measured a Claude Code Ultra week at about 17 billion Opus cache-read tokens, worth roughly $1,200 to $3,700 at API list prices depending on mix.</p>
+                <p class="text-gray-600 text-sm mb-8">By <a href="/authors/dillip-chowdary/" class="font-semibold text-blue-600 hover:underline">Dillip Chowdary</a> • Nov 14, 2026 • Source: <a href="https://atlas-ade.dev/docs/plan-usage-burn-data/" rel="nofollow noopener" class="text-blue-600 hover:underline">atlas-ade.dev</a></p>
+
+                <figure class="tb-hero"><img src="https://techbytes.app/images/posts/what-a-week-of-claude-code-holds-the-usage-meter-inline.jpg" alt="What a week of Claude Code holds: the usage meter, per token type" loading="eager"><figcaption>Illustration · Pexels</figcaption></figure>
+                <section class="tb-facts" aria-label="At a glance"><p class="tb-facts__label">At a glance</p><dl><div><dt>Ultra weekly</dt><dd>about 17 billion Opus cache-read tokens</dd></div><div><dt>Max weekly</dt><dd>about 8.7 billion a week</dd></div><div><dt>Pro price</dt><dd>$20 a month</dd></div><div><dt>Five-hour limit</dt><dd>Ultra: none since 31/10/2026</dd></div><div><dt>Fable 5.2</dt><dd>released 9 Nov 2026, 20% cheaper at API prices</dd></div></dl></section>
+                <nav class="tb-toc" aria-label="Contents"><p class="tb-toc__label">In this post</p><ol><li><a href="#s1">Weekly allowance by plan: Pro, Max and Ultra</a></li><li><a href="#s2">Two meters and headless claude -p metering</a></li><li><a href="#s3">What 1% of an Ultra week buys per token type</a></li><li><a href="#s4">Warm and cold cache turns at 200k and 800k context</a></li><li><a href="#s5">OpenTelemetry fit and its known limits</a></li></ol></nav>
+
+                <div class="prose prose-lg max-w-none text-gray-700 leading-relaxed">
+                    <p class="tb-lede">Atlas ADE has published a field guide that converts Claude Code's plan usage meters into token counts and API-price equivalents, according to <a href="https://atlas-ade.dev/docs/plan-usage-burn-data/" rel="nofollow noopener" class="text-blue-600 hover:underline">atlas-ade.dev's report</a> on plan usage burn data. Claude Code plans don't come with a token allowance; they come with two meters running from 0 to 100%, and the guide's model, labelled a5v3, was last checked against a live meter on 29/10/2026.</p>
+                    <p class="mb-6 leading-relaxed">This piece covers what a week holds on each plan, how the weekly and five-hour meters behave, what 1% of a week buys per token type, what a single Opus turn costs, and where the numbers come from. It is written for Claude Code subscribers deciding between Pro, Max and Ultra, and for heavy users trying to stretch a week.</p>
+                    <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4"><span class="tb-num" id="s1">01</span>Weekly allowance by plan: Pro, Max and Ultra</h2>
+                    <p class="mb-6 leading-relaxed">Every reading was taken in interactive Claude Code sessions on an Ultra plan, formerly Max 20x, at $200 a month. Ultra's week holds about 17 billion Opus cache-read tokens with no five-hour limit, while Max, formerly Max 5x at $100 a month, holds about 8.7 billion a week and 1.1 billion per five-hour window.</p>
+                    <p class="mb-6 leading-relaxed">Pro at $20 a month holds about 1.7 billion a week and 220 million per five-hour window. Only Ultra is measured; Pro and Max are derived using the plan-size ratios in u/flobernd's subscription cost model, and earlier versions of the page used limits shellac published on 25/01/2026.</p>
+                    <p class="mb-6 leading-relaxed">Ultra's week is about twice Max's, and before 31/10/2026 its five-hour window was about four times Max's. Cache reads are the figure the model pins down best, while output figures are the least certain part of the fit.</p>
+                    <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4"><span class="tb-num" id="s2">02</span>Two meters and headless claude -p metering</h2>
+                    <p class="mb-6 leading-relaxed">The weekly meter is the budget, resetting once a week. The five-hour meter is a speed limit inside the week on Pro and Max; Ultra has had no five-hour limit since 31/10/2026, and before that the same work moved it about 3.96 times as far as the weekly meter, so a full window was about 25% of a week.</p>
+                    <p class="mb-6 leading-relaxed">Claude meters a request by where it came from, a finding the guide credits to u/flobernd. Headless runs through claude -p or the Agent SDK use up the five-hour window faster on Pro and Max while moving the weekly meter much less, and one public measurement across three Ultra accounts found about 1.5 times the five-hour movement.</p>
+                    <p class="mb-6 leading-relaxed">Atlas ADE found no weekday peak-hours effect for interactive work. Its weekly figures include some headless use, so purely interactive numbers may read slightly low.</p>
+                    <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4"><span class="tb-num" id="s3">03</span>What 1% of an Ultra week buys per token type</h2>
+                </div>
+
+                <div class="my-10 w-full ad-slot ad-slot--inarticle" data-ad-placement="inarticle">
+                    <p class="text-[10px] uppercase tracking-widest text-gray-400 text-center mb-2 font-semibold">Advertisement</p>
+                    <ins class="adsbygoogle"
+                         style="display:block;min-height:120px"
+                         data-ad-client="ca-pub-1379923962666347"
+                         data-ad-slot="4942357251"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+                <div class="my-10 p-6 md:p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-900 text-white shadow-lg">
+                    <p class="text-xs font-bold uppercase tracking-widest text-indigo-200 mb-2">Tech Pulse Daily</p>
+                    <h3 class="text-xl md:text-2xl font-bold mb-2">Get tomorrow's pulse first</h3>
+                    <p class="text-indigo-100 text-sm mb-5 max-w-xl">Join engineers who read Tech Pulse before stand-up. Free, weekday mornings.</p>
+                    <form onsubmit="handleNewsletterInline(event)" class="flex flex-col sm:flex-row gap-3" data-product="Post Nov 14">
+                        <input type="email" id="inline-email" required placeholder="you@company.com" class="flex-1 px-4 py-3 rounded-xl text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+                        <button type="submit" class="bg-white text-indigo-700 font-bold px-6 py-3 rounded-xl hover:bg-indigo-50 transition">Subscribe free</button>
+                    </form>
+                    <div id="inline-newsletter-status" class="text-xs font-bold mt-3 hidden"></div>
+                </div>
+
+                <div class="prose prose-lg max-w-none text-gray-700 leading-relaxed">
+                    <p class="mb-6 leading-relaxed">Each row below is how many tokens of one kind alone would move the Ultra weekly meter by 1%. The Fable column is an estimate for Fable 5.1; Fable 5.2, released 9 Nov 2026, is 20% cheaper at API prices, but its plan weight isn't measured yet.</p>
+                    <div class="overflow-x-auto my-8" data-tb-stats-table="1"><table class="w-full text-sm border border-gray-200 rounded-xl overflow-hidden bg-white"><thead><tr class="bg-gray-50"><th scope="col" class="p-3 text-left font-bold border-b border-gray-200">Token type</th><th scope="col" class="p-3 text-left font-bold border-b border-gray-200">Opus per 1%</th><th scope="col" class="p-3 text-left font-bold border-b border-gray-200">Sonnet per 1%</th><th scope="col" class="p-3 text-left font-bold border-b border-gray-200">Fable 5.1 per 1% (est.)</th><th scope="col" class="p-3 text-left font-bold border-b border-gray-200">Opus at API prices</th></tr></thead><tbody><tr><td class="p-3 border-t border-gray-100 align-top">Output</td><td class="p-3 border-t border-gray-100 align-top">660k</td><td class="p-3 border-t border-gray-100 align-top">1.1M</td><td class="p-3 border-t border-gray-100 align-top">160k</td><td class="p-3 border-t border-gray-100 align-top">about $13</td></tr><tr><td class="p-3 border-t border-gray-100 align-top">Input</td><td class="p-3 border-t border-gray-100 align-top">3M</td><td class="p-3 border-t border-gray-100 align-top">5M</td><td class="p-3 border-t border-gray-100 align-top">700k</td><td class="p-3 border-t border-gray-100 align-top">about $12</td></tr><tr><td class="p-3 border-t border-gray-100 align-top">Cache read</td><td class="p-3 border-t border-gray-100 align-top">170M</td><td class="p-3 border-t border-gray-100 align-top">290M</td><td class="p-3 border-t border-gray-100 align-top">41M</td><td class="p-3 border-t border-gray-100 align-top">about $35</td></tr><tr><td class="p-3 border-t border-gray-100 align-top">Cache write</td><td class="p-3 border-t border-gray-100 align-top">4.6M</td><td class="p-3 border-t border-gray-100 align-top">7.7M</td><td class="p-3 border-t border-gray-100 align-top">1.1M</td><td class="p-3 border-t border-gray-100 align-top">about $37 (1-hour), $23 (5-minute)</td></tr></tbody></table></div>
+                    <p class="mb-6 leading-relaxed">Output is the dearest token, and the plan is most generous on cache reads. A full Ultra week is worth roughly $1,200 to $3,700 of Opus 5.5 at API list prices, depending on the mix.</p>
+                    <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4"><span class="tb-num" id="s4">04</span>Warm and cold cache turns at 200k and 800k context</h2>
+                    <p class="mb-6 leading-relaxed">On a plan, Claude Code keeps the main conversation's cache for an hour, but subagents get five minutes unless their TTL is set. On an API key it uses five minutes by default, and five-minute writes cost less.</p>
+                    <div class="overflow-x-auto my-8" data-tb-stats-table="1"><table class="w-full text-sm border border-gray-200 rounded-xl overflow-hidden bg-white"><thead><tr class="bg-gray-50"><th scope="col" class="p-3 text-left font-bold border-b border-gray-200">One Opus turn, 2,000 tokens out</th><th scope="col" class="p-3 text-left font-bold border-b border-gray-200">Share of a week</th><th scope="col" class="p-3 text-left font-bold border-b border-gray-200">Turns like it per week</th></tr></thead><tbody><tr><td class="p-3 border-t border-gray-100 align-top">200k context, warm cache</td><td class="p-3 border-t border-gray-100 align-top">0.004%</td><td class="p-3 border-t border-gray-100 align-top">about 24,000</td></tr><tr><td class="p-3 border-t border-gray-100 align-top">200k context, cold cache</td><td class="p-3 border-t border-gray-100 align-top">0.046%</td><td class="p-3 border-t border-gray-100 align-top">about 2,200</td></tr><tr><td class="p-3 border-t border-gray-100 align-top">800k context, warm cache</td><td class="p-3 border-t border-gray-100 align-top">0.008%</td><td class="p-3 border-t border-gray-100 align-top">about 13,000</td></tr><tr><td class="p-3 border-t border-gray-100 align-top">800k context, cold cache</td><td class="p-3 border-t border-gray-100 align-top">0.176%</td><td class="p-3 border-t border-gray-100 align-top">about 570</td></tr></tbody></table></div>
+                    <p class="mb-6 leading-relaxed">A warm turn reads the conversation from cache, while a cold turn rewrites it after a long pause, a compaction or a model switch. At 800k context a cold turn costs about 23 times a warm one. The page includes a calculator for Opus, Sonnet, Haiku and Fable that takes context size, cache state, output tokens and turns.</p>
+                    <div class="tb-copy-block"><div class="tb-copy-block__bar"><span>Command</span><button type="button" class="tb-copy-btn" data-copy="claude -p" onclick="(function(b){navigator.clipboard.writeText(b.getAttribute('data-copy')||'');b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1200)})(this)">Copy</button></div><pre><code>claude -p</code></pre></div>
+                    <p class="mb-6 leading-relaxed">That headless invocation is the one the guide flags as metered differently from interactive sessions.</p>
+                    <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4"><span class="tb-num" id="s5">05</span>OpenTelemetry fit and its known limits</h2>
+                    <p class="mb-6 leading-relaxed">Atlas ADE cross-analysed its own OpenTelemetry records of every request against the usage Claude Code reported and fitted a model that turns token counts into meter points. Checked against the live meter, weekly totals land within about 2 points, starting from per-token rates u/flobernd measured.</p>
+                    <p class="mb-6 leading-relaxed">The fit comes from one account's long agentic coding, the Sonnet weight is an estimate, and whether small cache writes count is still open. API list prices were checked 03/11/2026, plan prices 31/10/2026, and Codex numbers will follow once Atlas ADE has a clean measured week.</p>
+                </div>
+
+                <section class="tb-faq mt-12">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">Frequently asked questions</h2>
+                    <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-2">How many tokens does a Claude Code Ultra plan allow per week?</h3>
+                    <p class="mb-4 leading-relaxed text-gray-700">Atlas ADE measured about 17 billion Opus cache-read tokens a week on Ultra, formerly Max 20x, at $200 a month. Plans have no token allowance as such, only weekly and five-hour meters from 0 to 100%.</p>
+                    <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-2">Does Claude Code Ultra still have a five-hour limit?</h3>
+                    <p class="mb-4 leading-relaxed text-gray-700">No. Ultra has had no five-hour limit since 31/10/2026, while Pro and Max still have one inside the weekly budget.</p>
+                    <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-2">Does claude -p use plan limits differently from interactive sessions?</h3>
+                    <p class="mb-4 leading-relaxed text-gray-700">Yes. Headless runs through claude -p or the Agent SDK use up the five-hour window faster on Pro and Max while moving the weekly meter much less.</p>
+                    <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-2">Which token type uses up Claude Code plan limits fastest?</h3>
+                    <p class="mb-4 leading-relaxed text-gray-700">Output. On Ultra, 660k Opus output tokens move the weekly meter by 1%, compared with 170M cache-read tokens.</p>
+                    <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-2">How much does a cold cache cost in Claude Code?</h3>
+                    <p class="mb-4 leading-relaxed text-gray-700">At 800k context, one cold Opus turn takes about 0.176% of an Ultra week, roughly 23 times a warm turn at 0.008%.</p>
+                </section>
+                <section class="tb-sources mt-12">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">Sources</h2>
+                    <ul class="list-disc pl-6 space-y-2 text-gray-700"><li><a href="https://atlas-ade.dev/docs/plan-usage-burn-data/" rel="nofollow noopener" class="text-blue-600 hover:underline">atlas-ade.dev: What a week of Claude Code holds: the usage meter, per token type</a></li><li><a href="https://news.ycombinator.com/item?id=50467454" rel="nofollow noopener" class="text-blue-600 hover:underline">Hacker News discussion</a></li></ul>
+                </section>
+
+                <section class="mt-12 p-6 bg-white rounded-xl border border-gray-200 flex gap-4 items-start" data-tb-author-card="1">
+                    <img src="https://techbytes.app/authors/dillip-chowdary.jpeg" alt="Dillip Chowdary" width="64" height="64" class="w-16 h-16 rounded-full object-cover shrink-0" loading="lazy">
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-gray-400 font-bold mb-1">Author</p>
+                        <h3 class="text-lg font-bold text-gray-900 mb-1">
+                            <a href="https://techbytes.app/authors/dillip-chowdary/" class="hover:text-blue-700">Dillip Chowdary</a>
+                        </h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Writes Tech Bytes coverage of AI, engineering, and the tools that actually ship. Editor of Tech Pulse Daily.</p>
+                    </div>
+                </section>
+                <section class="mt-12" data-tb-related-cards="1">
+                    <h2 class="text-xl font-bold text-gray-900 mb-4">Related on Tech Bytes</h2>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                    <a href="https://techbytes.app/posts/anthropics-model-taught-itself-to-run-on-amd-in-three/" class="block p-4 rounded-xl border border-gray-200 bg-white hover:border-blue-300 hover:shadow-sm transition"><p class="text-sm font-bold text-gray-900 leading-snug">Anthropic's Model Taught Itself to Run on AMD in "Three Days."</p><p class="text-xs text-blue-600 font-semibold mt-2">Read →</p></a>
+                    <a href="https://techbytes.app/posts/claude-the-business-analyst/" class="block p-4 rounded-xl border border-gray-200 bg-white hover:border-blue-300 hover:shadow-sm transition"><p class="text-sm font-bold text-gray-900 leading-snug">Claude the Business Analyst</p><p class="text-xs text-blue-600 font-semibold mt-2">Read →</p></a>
+                    <a href="https://techbytes.app/posts/constellation-space-launches-its-platform-for-managing-fleets-of-satellites/" class="block p-4 rounded-xl border border-gray-200 bg-white hover:border-blue-300 hover:shadow-sm transition"><p class="text-sm font-bold text-gray-900 leading-snug">Constellation Space launches its platform for managing fleets of satellites with AI tools</p><p class="text-xs text-blue-600 font-semibold mt-2">Read →</p></a>
+                    <a href="https://techbytes.app/posts/nvidias-jensen-huang-resigns-chipmaker-names-cfo-colette-kress-as/" class="block p-4 rounded-xl border border-gray-200 bg-white hover:border-blue-300 hover:shadow-sm transition"><p class="text-sm font-bold text-gray-900 leading-snug">Nvidia’s Jensen Huang resigns, chipmaker names CFO Colette Kress as interim CEO</p><p class="text-xs text-blue-600 font-semibold mt-2">Read →</p></a>
+                    <a href="https://techbytes.app/tech-pulse-daily/2026/november/14/" class="block p-4 rounded-xl border border-indigo-200 bg-indigo-50 hover:border-indigo-300 transition"><p class="text-sm font-bold text-indigo-900 leading-snug">Today's Tech Pulse briefing</p><p class="text-xs text-indigo-600 font-semibold mt-2">Full briefing →</p></a>
+                    </div>
+                </section>
+                <div class="my-10 w-full ad-slot ad-slot--multiplex" data-ad-placement="multiplex">
+                    <p class="text-[10px] uppercase tracking-widest text-gray-400 text-center mb-2 font-semibold">Advertisement</p>
+                    <ins class="adsbygoogle"
+                         style="display:block;min-height:200px"
+                         data-ad-client="ca-pub-1379923962666347"
+                         data-ad-slot="4942357251"
+                         data-ad-format="autorelaxed"
+                         ></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+            </article>
+
+            <div class="lg:col-span-1">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-8 sticky top-24">
+                    <h3 class="text-lg font-bold text-gray-900 mb-1">5-min tech signal</h3>
+                    <p class="text-sm text-gray-500 mb-4">Weekday briefing for engineers who skip the noise.</p>
+                    <form onsubmit="handleNewsletter(event)" class="space-y-3" data-product="Post Nov 14">
+                        <label for="sidebar-email" class="sr-only">Work email</label>
+                        <input type="email" id="sidebar-email" name="email_id" required autocomplete="email" placeholder="you@company.com" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+                        <button type="submit" class="w-full bg-blue-600 text-white font-bold py-2.5 rounded-lg hover:bg-blue-700 transition">Subscribe Free</button>
+                        <p class="text-[11px] text-gray-400 text-center">No spam · Unsubscribe anytime</p>
+                        <div id="newsletter-status" class="text-xs font-bold mt-1 hidden" role="status" aria-live="polite"></div>
+                    </form>
+                </div>
+                <div class="mb-8 w-full ad-slot ad-slot--sidebar" data-ad-placement="sidebar">
+                    <p class="text-[10px] uppercase tracking-widest text-gray-400 text-center mb-2 font-semibold">Advertisement</p>
+                    <ins class="adsbygoogle"
+                         style="display:block;min-height:280px"
+                         data-ad-client="ca-pub-1379923962666347"
+                         data-ad-slot="4942357251"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+                <div class="rounded-xl shadow-sm border border-indigo-200 mb-8 overflow-hidden">
+                    <div class="bg-gradient-to-br from-indigo-600 to-violet-600 p-6 text-white">
+                        <div class="text-xs font-bold uppercase tracking-wider text-indigo-200 mb-2">✈️ CareerPilot</div>
+                        <h3 class="text-lg font-bold mb-2">Your AI job-search copilot</h3>
+                        <p class="text-sm text-indigo-100 mb-4">Match your resume against live Ashby, Greenhouse &amp; Lever openings — fit scores, job-specific resume optimization and email alerts.</p>
+                        <a href="https://techbytes.app/tools/careerpilot/" class="inline-block bg-white text-indigo-700 text-sm font-bold px-4 py-2 rounded-lg hover:bg-indigo-50 transition">Find matching jobs →</a>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-8" data-tb-tools-rail="1">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4">Free Tools</h3>
+                    <ul class="space-y-3">
+                        <li><a href="https://techbytes.app/tools/vintage-letter-generator/" class="text-sm text-indigo-600 hover:underline font-medium">✉️ Vintage Letter Generator</a><p class="text-xs text-gray-500 mt-0.5">Free handwritten-style vintage letter maker — love notes, parchment, download</p></li>
+                        <li><a href="https://techbytes.app/tools/past-forward/" class="text-sm text-indigo-600 hover:underline font-medium">🎨 Past Forward</a><p class="text-xs text-gray-500 mt-0.5">AI vintage photo editor — travel a portrait through decades</p></li>
+                        <li><a href="https://techbytes.app/tools/careerpilot/" class="text-sm text-indigo-600 hover:underline font-medium">✈️ CareerPilot</a><p class="text-xs text-gray-500 mt-0.5">AI job-search copilot: live job matching, fit scores & resume optimization</p></li>
+                        <li><a href="https://techbytes.app/tools/code-formatter/" class="text-sm text-indigo-600 hover:underline font-medium">⚡ Code Formatter</a><p class="text-xs text-gray-500 mt-0.5">Clean and format any code snippet instantly</p></li>
+                        <li><a href="https://techbytes.app/tools/data-masking-tool/" class="text-sm text-indigo-600 hover:underline font-medium">🔒 Data Masking Tool</a><p class="text-xs text-gray-500 mt-0.5">Mask sensitive data in logs and test fixtures</p></li>
+                        <li><a href="https://techbytes.app/tools/base64-image-decoder/" class="text-sm text-indigo-600 hover:underline font-medium">🖼️ Base64 Decoder</a><p class="text-xs text-gray-500 mt-0.5">Decode and preview base64 image strings</p></li>
+                    </ul>
+                    <a href="https://techbytes.app/tools/" class="mt-4 inline-block text-sm font-semibold text-indigo-600 hover:underline">Browse all tools →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="tb-footer bg-gray-900 text-white pt-12 pb-8"><div class="max-w-6xl mx-auto px-4"><div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-sm"><div class="col-span-2 md:col-span-1"><a href="/" class="text-lg font-extrabold text-white">Tech Bytes</a><p class="text-gray-400 mt-2 leading-relaxed">Tech news written from the original source, plus free tools for developers.</p></div><div><p class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">Read</p><ul class="space-y-2"><li><a href="/posts/" class="text-gray-300 hover:text-white">Latest posts</a></li><li><a href="/tech-pulse-daily/" class="text-gray-300 hover:text-white">Tech Pulse Daily</a></li><li><a href="/weekly-newsletters/" class="text-gray-300 hover:text-white">Weekly newsletter</a></li><li><a href="/rss.xml" class="text-gray-300 hover:text-white">RSS feed</a></li></ul></div><div><p class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">Free tools</p><ul class="space-y-2"><li><a href="/tools/" class="text-gray-300 hover:text-white">All tools</a></li><li><a href="/tools/careerpilot/" class="text-gray-300 hover:text-white">CareerPilot</a></li><li><a href="/tools/past-forward/" class="text-gray-300 hover:text-white">Past Forward</a></li><li><a href="/tools/vintage-letter-generator/" class="text-gray-300 hover:text-white">Vintage Letter Generator</a></li><li><a href="/tools/code-formatter/" class="text-gray-300 hover:text-white">Code Formatter</a></li><li><a href="/tools/data-masking-tool/" class="text-gray-300 hover:text-white">Data Masking Tool</a></li></ul></div><div><p class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">Tech Bytes</p><ul class="space-y-2"><li><a href="/" class="text-gray-300 hover:text-white">Home</a></li><li><a href="/about/" class="text-gray-300 hover:text-white">About</a></li><li><a href="/authors/dillip-chowdary/" class="text-gray-300 hover:text-white">Dillip Chowdary</a></li><li><a href="/contact/" class="text-gray-300 hover:text-white">Contact</a></li><li><a href="/privacy-policy/" class="text-gray-300 hover:text-white">Privacy Policy</a></li><li><a href="/terms-of-service/" class="text-gray-300 hover:text-white">Terms of Service</a></li><li><a href="/sitemap.xml" class="text-gray-300 hover:text-white">Sitemap</a></li></ul></div></div><p class="border-t border-gray-800 mt-10 pt-6 text-center text-xs text-gray-500">&copy; 2026 Tech Bytes. All rights reserved.</p></div></footer>
+    <script>
+        const API_URL = "https://backend.techbytes.app";
+        async function handleNewsletter(e) {
+            e.preventDefault();
+            const email = document.getElementById('sidebar-email').value;
+            const status = document.getElementById('newsletter-status');
+            status.classList.remove('hidden'); status.innerText = "Processing...";
+            try {
+                const res = await fetch(`${API_URL}/add_subscriber`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email_id: email, product: "Post Nov 14" })
+                });
+                const data = await res.json();
+                status.innerText = data.success ? "Welcome! 🚀" : "Error.";
+                status.className = data.success ? "text-xs font-bold mt-2 text-green-600" : "text-xs font-bold mt-2 text-red-600";
+            } catch (err) { status.innerText = "Error."; status.className = "text-xs font-bold mt-2 text-red-600"; }
+        }
+        
+        async function handleNewsletterInline(e) {
+            e.preventDefault();
+            const email = document.getElementById('inline-email').value;
+            const status = document.getElementById('inline-newsletter-status');
+            if (!status) return;
+            status.classList.remove('hidden'); status.innerText = "Processing...";
+            try {
+                const res = await fetch(`${API_URL}/add_subscriber`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email_id: email, product: "Post Nov 14 Inline" })
+                });
+                const data = await res.json();
+                status.innerText = data.success ? "You're in — check your inbox. 🚀" : "Something went wrong.";
+                status.className = data.success ? "text-xs font-bold mt-3 text-green-300" : "text-xs font-bold mt-3 text-red-300";
+            } catch (err) { status.innerText = "Network error."; status.className = "text-xs font-bold mt-3 text-red-300"; }
+        }
+    </script>
+<script src="/js/subscribe-popup.js" defer data-delay-ms="2000" data-product="Post Nov 14 Popup" data-headline="Don't miss tomorrow's tech pulse" data-subcopy="5 minutes of high-signal AI &amp; engineering news — free, weekday mornings."></script>
+</body>
+</html>

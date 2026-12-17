@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>[Bug / Quota Reset Request] Ultra 5x: Implicit Prefix Cache Truncated at 13,361 Tokens on gemini-4-carbon-high (2.87M Uncached Tokens &amp; 30% Weekly Quota Drained in 6 Mins) - Google Antigravity - Google AI Developers Forum</title>
+    <meta name="description" content="Incident Summary
+
+Subscription Plan: Google AI Ultra (5x tier)
+Environment: Linux (x86_64), Google Antigravity (agy --hub, endpoint: https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse)
+Inc…">
+    <meta name="generator" content="Discourse 2026.12.0-latest - https://github.com/discourse/discourse version cfb37584c11fc399a862eba9bf755de3603cab6a">
+<link rel="icon" type="image/png" href="https://d3qe71uytubmmx.cloudfront.net/optimized/3X/8/8/88be55a0931c66b04a4c40aea967c11ffae49c7a_2_32x32.png">
+<link rel="apple-touch-icon" type="image/png" href="https://d3qe71uytubmmx.cloudfront.net/optimized/2X/8/8bfe64fc593eb7baba8df149ebba4457c16ca1f9_2_180x180.png">
+<meta name="theme-color" media="all" content="#1f1f1f">
+
+<meta name="color-scheme" content="dark">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+<link rel="canonical" href="https://discuss.ai.google.dev/t/bug-quota-reset-request-ultra-5x-implicit-prefix-cache-truncated-at-13-361-tokens-on-gemini-4-carbon-high-2-87m-uncached-tokens-30-weekly-quota-drained-in-6-mins/210932" />
+
+<meta name="discourse-track-view-session-id" content="ItiJLBcrPh4QsnzZBB7t1So4FtHmzLuG">
+  <link rel="search" type="application/opensearchdescription+xml" href="https://discuss.ai.google.dev/opensearch.xml" title="Google AI Developers Forum Search">
+
+    
+    <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/color_definitions_google-ai-for-developers_15_13_5c08e0b4bcc26d05f580ffe731fde3347682c9c0.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" class="light-scheme" data-scheme-id="15"/>
+
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common"  />
+
+
+
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/automation_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="automation"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/boards_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="boards"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/checklist_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="checklist"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-ai_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-ai"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-cakeday_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-cakeday"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-data-explorer_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-data-explorer"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-details_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-details"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-github_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-github"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-lazy-videos_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-lazy-videos"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-local-dates_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-local-dates"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-narrative-bot_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-narrative-bot"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-policy_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-policy"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-presence_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-presence"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-reactions_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-reactions"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-solved_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-solved"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-staff-alias_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-staff-alias"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-templates_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-templates"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-topic-voting_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-topic-voting"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-workflows_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="discourse-workflows"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/footnote_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="footnote"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/hosted-site_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="hosted-site"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/poll_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="poll"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/spoiler-alert_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="spoiler-alert"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-ai_mobile_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="(width < 40rem)" rel="stylesheet" data-target="discourse-ai_mobile"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-reactions_mobile_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="(width < 40rem)" rel="stylesheet" data-target="discourse-reactions_mobile"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-ai_desktop_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-ai_desktop"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/discourse-reactions_desktop_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-reactions_desktop"  />
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/poll_desktop_06cabf02b2664e1c29d402736d4a982c5bb8803a.css?__ws=discuss.ai.google.dev" media="(width >= 40rem)" rel="stylesheet" data-target="poll_desktop"  />
+
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_4_d6d406b3f04ca6315f8357aa3f831209a893b37f.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="4" data-theme-name="discourse header search"/>
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_13_252f5981c4572189c588ab77cce75e091267d0f6.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="13" data-theme-name="google ai"/>
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_9_945493019c45a1cffe50411862509cd5d0ff7abc.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="9" data-theme-name="global notice custom css"/>
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_21_2043c94b2954b0275b902514b65329bfeddffd19.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="21" data-theme-name="hide individual user profiles"/>
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_18_c2164e4b8c8f9f041ecf15c1956c09b1b06facc2.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="18" data-theme-name="hide moderator and admin accounts"/>
+<link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/common_theme_8_3c71925e15c8b6e967585893f2057fd2515cc7d1.css?__ws=discuss.ai.google.dev" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="8" data-theme-name="temp fixes"/>
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/mobile_theme_13_f5fe16ba769d32ac76b98339e94f39377474659e.css?__ws=discuss.ai.google.dev" media="(width < 40rem)" rel="stylesheet" data-target="mobile_theme" data-theme-id="13" data-theme-name="google ai"/>
+  <link href="https://d1dlmcr85iqnpo.cloudfront.net/stylesheets/desktop_theme_13_61248a50c901b11dc6bd7d7cd33b6d62c08297a2.css?__ws=discuss.ai.google.dev" media="(width >= 40rem)" rel="stylesheet" data-target="desktop_theme" data-theme-id="13" data-theme-name="google ai"/>
+
+
+
+
+    
+    
+        <link rel="alternate nofollow" type="application/rss+xml" title="RSS feed of &#39;[Bug / Quota Reset Request] Ultra 5x: Implicit Prefix Cache Truncated at 13,361 Tokens on gemini-4-carbon-high (2.87M Uncached Tokens &amp; 30% Weekly Quota Drained in 6 Mins)&#39;" href="https://discuss.ai.google.dev/t/bug-quota-reset-request-ultra-5x-implicit-prefix-cache-truncated-at-13-361-tokens-on-gemini-4-carbon-high-2-87m-uncached-tokens-30-weekly-quota-drained-in-6-mins/210932.rss" />
+    <meta property="og:site_name" content="Google AI Developers Forum" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://d3qe71uytubmmx.cloudfront.net/original/2X/8/8bfe64fc593eb7baba8df149ebba4457c16ca1f9.png" />
+<meta property="og:image" content="https://d3qe71uytubmmx.cloudfront.net/original/2X/8/8bfe64fc593eb7baba8df149ebba4457c16ca1f9.png" />
+<meta property="og:url" content="https://discuss.ai.google.dev/t/bug-quota-reset-request-ultra-5x-implicit-prefix-cache-truncated-at-13-361-tokens-on-gemini-4-carbon-high-2-87m-uncached-tokens-30-weekly-quota-drained-in-6-mins/210932" />
+<meta name="twitter:url" content="https://discuss.ai.google.dev/t/bug-quota-reset-request-ultra-5x-implicit-prefix-cache-truncated-at-13-361-tokens-on-gemini-4-carbon-high-2-87m-uncached-tokens-30-weekly-quota-drained-in-6-mins/210932" />
+<meta property="og:title" content="[Bug / Quota Reset Request] Ultra 5x: Implicit Prefix Cache Truncated at 13,361 Tokens on gemini-4-carbon-high (2.87M Uncached Tokens &amp; 30% Weekly Quota Drained in 6 Mins)" />
+<meta name="twitter:title" content="[Bug / Quota Reset Request] Ultra 5x: Implicit Prefix Cache Truncated at 13,361 Tokens on gemini-4-carbon-high (2.87M Uncached Tokens &amp; 30% Weekly Quota Drained in 6 Mins)" />
+<meta property="og:description" content="Incident Summary  Subscription Plan: Google AI Ultra (5x tier) Environment: Linux (x86_64), Google Antigravity (agy --hub, endpoint: https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse) Incident Window: 2026-12-08 05:53:46 – 06:02:05 UTC Quota Impact: 100% of my 5-hour quota window and ~30% of my Ultra 5x weekly Gemini quota were consumed in ~6 minutes due to two compounding bugs:  Server-side implicit prefix caching on gemini-4-carbon-high suddenly collapsed from 9..." />
+<meta name="twitter:description" content="Incident Summary  Subscription Plan: Google AI Ultra (5x tier) Environment: Linux (x86_64), Google Antigravity (agy --hub, endpoint: https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse) Incident Window: 2026-12-08 05:53:46 – 06:02:05 UTC Quota Impact: 100% of my 5-hour quota window and ~30% of my Ultra 5x weekly Gemini quota were consumed in ~6 minutes due to two compounding bugs:  Server-side implicit prefix caching on gemini-4-carbon-high suddenly collapsed from 9..." />
+<meta property="og:article:section" content="Google Antigravity" />
+<meta property="og:article:section:color" content="3AB54A" />
+<meta property="og:article:tag" content="bug" />
+<meta property="article:published_time" content="2026-12-08T07:02:26+00:00" />
+<meta property="og:ignore_canonical" content="true" />
+
+
+    <link rel="alternate" type="text/markdown" href="https://discuss.ai.google.dev/t/bug-quota-reset-request-ultra-5x-implicit-prefix-cache-truncated-at-13-361-tokens-on-gemini-4-carbon-high-2-87m-uncached-tokens-30-weekly-quota-drained-in-6-mins/210932.md">
+    
+
+  </head>
+  <body class="crawler ">
+    
+    <header>
+  <a href="/">Google AI Developers Forum</a>
+</header>
+
+    <div id="main-outlet" class="wrap" role="main">
+        <div id="topic-title">
+    <h1>
+      <a href="/t/bug-quota-reset-request-ultra-5x-implicit-prefix-cache-truncated-at-13-361-tokens-on-gemini-4-carbon-high-2-87m-uncached-tokens-30-weekly-quota-drained-in-6-mins/210932">[Bug / Quota Reset Request] Ultra 5x: Implicit Prefix Cache Truncated at 13,361 Tokens on gemini-4-carbon-high (2.87M Uncached Tokens &amp; 30% Weekly Quota Drained in 6 Mins)</a>
+    </h1>
+
+      <div class="topic-category" itemscope itemtype="http://schema.org/BreadcrumbList">
+          <span itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+            <a href="/c/antigravity/64" class="badge-wrapper bullet" itemprop="item">
+              <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+              <span class='badge-category clear-badge'>
+                <span class='category-name' itemprop='name'>Google Antigravity</span>
+              </span>
+            </a>
+            <meta itemprop="position" content="1" />
+          </span>
+        <span itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+          <meta itemprop="name" content="[Bug / Quota Reset Request] Ultra 5x: Implicit Prefix Cache Truncated at 13,361 Tokens on gemini-4-carbon-high (2.87M Uncached Tokens &amp; 30% Weekly Quota Drained in 6 Mins)" />
+          <link itemprop="item" href="https://discuss.ai.google.dev/t/bug-quota-reset-request-ultra-5x-implicit-prefix-cache-truncated-at-13-361-tokens-on-gemini-4-carbon-high-2-87m-uncached-tokens-30-weekly-quota-drained-in-6-mins/210932" />
+          <meta itemprop="position" content="2" />
+        </span>
+      </div>
+
+      <div class="topic-category">
+        <div class='discourse-tags list-tags'>
+            <a href='https://discuss.ai.google.dev/tag/bug' class='discourse-tag' rel="tag">bug</a>
+        </div>
+      </div>
+  </div>
+
+  
+
+    <div itemscope="itemscope" itemtype="http://schema.org/DiscussionForumPosting">
+      <meta itemprop='headline' content='[Bug / Quota Reset Request] Ultra 5x: Implicit Prefix Cache Truncated at 13,361 Tokens on gemini-4-carbon-high (2.87M Uncached Tokens &amp; 30% Weekly Quota Drained in 6 Mins)'>
+      <link itemprop='url' href='https://discuss.ai.google.dev/t/bug-quota-reset-request-ultra-5x-implicit-prefix-cache-truncated-at-13-361-tokens-on-gemini-4-carbon-high-2-87m-uncached-tokens-30-weekly-quota-drained-in-6-mins/210932'>
+      <meta itemprop='datePublished' content='2026-12-08T07:02:26Z'>
+      <meta itemprop='keywords' content='bug'>
+          <meta itemprop='articleSection' content='Google Antigravity'>
+        <div itemprop='publisher' itemscope itemtype="http://schema.org/Organization">
+          <meta itemprop='name' content='Google AI Developers Forum'>
+            <div itemprop='logo' itemscope itemtype="http://schema.org/ImageObject">
+              <meta itemprop='url' content='https://d3qe71uytubmmx.cloudfront.net/original/1X/9c9b743566b5ef0d0701ebba72bf83038f42ea0b.png'>
+            </div>
+        </div>
+
+      
+
+
+
+          <div id='post_1'  class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://discuss.ai.google.dev/u/de_feng_wen'><span itemprop="name">de_feng_wen</span></a>
+                  <meta itemprop='url' content='https://discuss.ai.google.dev/u/de_feng_wen'>
+                
+              </span>
+
+                <link itemprop="mainEntityOfPage" href="https://discuss.ai.google.dev/t/bug-quota-reset-request-ultra-5x-implicit-prefix-cache-truncated-at-13-361-tokens-on-gemini-4-carbon-high-2-87m-uncached-tokens-30-weekly-quota-drained-in-6-mins/210932">
+
+
+              <span class="crawler-post-infos">
+                  <time  datetime='2026-12-08T07:02:26Z' class='post-time'>
+                    December 8, 2026,  7:02am
+                  </time>
+                  <meta itemprop='dateModified' content='2026-12-08T07:02:26Z'>
+              <span itemprop="position">1</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <h3><a name="p-392401-incident-summary-1" class="anchor" href="#p-392401-incident-summary-1" aria-label="Heading link"></a>Incident Summary</h3>
+<ul>
+<li><strong>Subscription Plan:</strong> Google AI Ultra (5x tier)</li>
+<li><strong>Environment:</strong> Linux (<code>x86_64</code>), Google Antigravity (<code>agy --hub</code>, endpoint: <code>https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse</code>)</li>
+<li><strong>Incident Window:</strong> <code>2026-12-08 05:53:46 – 06:02:05 UTC</code></li>
+<li><strong>Quota Impact:</strong> <strong>100% of my 5-hour quota window</strong> and <strong>~30% of my Ultra 5x weekly Gemini quota</strong> were consumed in ~6 minutes due to two compounding bugs:
+<ol>
+<li>Server-side implicit prefix caching on <code>gemini-4-carbon-high</code> suddenly collapsed from <strong>99.5%</strong> to <strong>2.7%</strong>, freezing <code>cache_read_tokens</code> at exactly <strong><code>13,361</code> tokens</strong> across consecutive sub-minute turns.</li>
+<li>Persisted <code>schedule</code> tool calls and an interrupted step caused background <code>agy --hub</code> daemons to auto-execute without user input.</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h3><a name="p-392401-bug-1-prefix-cache-truncated-at-exactly-13361-tokens-across-consecutive-sub-minute-turns-2" class="anchor" href="#p-392401-bug-1-prefix-cache-truncated-at-exactly-13361-tokens-across-consecutive-sub-minute-turns-2" aria-label="Heading link"></a>Bug 1: Prefix Cache Truncated at Exactly <code>13,361</code> Tokens Across Consecutive Sub-Minute Turns</h3>
+<p>In cascade <code>701aa18f-fabf-40d3-ba41-cc424038a895</code> (<code>sessionID</code>: <code>1345591046405430572</code>, model: <code>gemini-4-carbon-high</code>), implicit prefix caching operated normally at <strong>~99.5% hit rate</strong> (<code>~485k</code> cached tokens vs. <code>~2.5k</code> uncached input tokens per turn) through <code>Gen 1520</code>.</p>
+<p>During execution <code>14c8c69d-2d21-4f0a-95c6-ae1541121455</code> (<code>05:53 – 05:59 UTC</code>), prefix caching broke down and locked onto a static <code>13,361</code>-token prefix (system/tool preamble boundary), billing the remaining ~475k conversation history as 100% uncached input on every turn:</p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Gen #</th>
+<th style="text-align:left">ResponseID</th>
+<th style="text-align:left">Trace (<code>cli.log</code>)</th>
+<th style="text-align:right">Uncached Input (<code>1.4.2</code>)</th>
+<th style="text-align:right">Cache Read (<code>1.4.5</code>)</th>
+<th style="text-align:right">Output + Thought (<code>1.4.3</code>)</th>
+<th style="text-align:right">Cache Hit %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>1518</strong> <em>(baseline)</em></td>
+<td style="text-align:left"><code>0ggWa_KnGZKng8UP99mvuAs</code></td>
+<td style="text-align:left">-</td>
+<td style="text-align:right">2,469</td>
+<td style="text-align:right">484,003</td>
+<td style="text-align:right">289</td>
+<td style="text-align:right"><strong>99.49%</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>1519</strong> <em>(baseline)</em></td>
+<td style="text-align:left"><code>GCMWa6u0B77YjNAPg-aX-Ak</code></td>
+<td style="text-align:left">-</td>
+<td style="text-align:right">2,664</td>
+<td style="text-align:right">484,423</td>
+<td style="text-align:right">362</td>
+<td style="text-align:right"><strong>99.45%</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>1520</strong> <em>(baseline)</em></td>
+<td style="text-align:left"><code>JiMWa9vQJLGl694PyLvn2AY</code></td>
+<td style="text-align:left">-</td>
+<td style="text-align:right">2,331</td>
+<td style="text-align:right">486,191</td>
+<td style="text-align:right">172</td>
+<td style="text-align:right"><strong>99.52%</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>1521</strong> <em>(cold/miss)</em></td>
+<td style="text-align:left"><code>RpsXa--HIf2cjuMPjpSwQQ</code></td>
+<td style="text-align:left">-</td>
+<td style="text-align:right"><strong>488,213</strong></td>
+<td style="text-align:right"><strong>0</strong></td>
+<td style="text-align:right">372</td>
+<td style="text-align:right"><strong>0.00%</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>1522</strong> <em>(truncated)</em></td>
+<td style="text-align:left"><code>k5sXa6XWNL7D694PzOz-gAE</code></td>
+<td style="text-align:left">-</td>
+<td style="text-align:right"><strong>474,132</strong></td>
+<td style="text-align:right"><strong>13,361</strong></td>
+<td style="text-align:right">318</td>
+<td style="text-align:right"><strong>2.74%</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>1523</strong> <em>(truncated)</em></td>
+<td style="text-align:left"><code>4psXa9qMLoGk0r4P9YrNiQ0</code></td>
+<td style="text-align:left">-</td>
+<td style="text-align:right"><strong>475,387</strong></td>
+<td style="text-align:right"><strong>13,361</strong></td>
+<td style="text-align:right">172</td>
+<td style="text-align:right"><strong>2.73%</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>1524</strong> <em>(truncated)</em></td>
+<td style="text-align:left"><code>NZwXa8HDFo3i3LUP-O294Qw</code></td>
+<td style="text-align:left">-</td>
+<td style="text-align:right"><strong>475,280</strong></td>
+<td style="text-align:right"><strong>13,361</strong></td>
+<td style="text-align:right">172</td>
+<td style="text-align:right"><strong>2.73%</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>1525</strong> <em>(05:58:37 UTC)</em></td>
+<td style="text-align:left"><code>Z5wXa4S_NN2n694PlIPwiA0</code></td>
+<td style="text-align:left"><code>0x40bb71ba5d92dc11</code></td>
+<td style="text-align:right"><strong>478,056</strong></td>
+<td style="text-align:right"><strong>13,361</strong></td>
+<td style="text-align:right">1,366</td>
+<td style="text-align:right"><strong>2.72%</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>1526</strong> <em>(05:59:54 UTC)</em></td>
+<td style="text-align:left"><code>m5wXa_bBAeLs694Pq-eloQ4</code></td>
+<td style="text-align:left"><code>0x9ef3242d4debc682</code></td>
+<td style="text-align:right"><strong>480,684</strong></td>
+<td style="text-align:right"><strong>13,361</strong></td>
+<td style="text-align:right">224</td>
+<td style="text-align:right"><strong>2.70%</strong></td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>Why TTL Expiry Is Ruled Out:</strong><br>
+Even if <code>Gen 1521</code> is counted as a legitimate cache miss after idle TTL expiry, <strong><code>Gen 1522</code> through <code>Gen 1526</code> were 5 consecutive turns inside the exact same <code>sessionID</code> (<code>1345591046405430572</code>) and execution (<code>14c8c69d-2d21-4f0a-95c6-ae1541121455</code>), spaced seconds apart.</strong> Rather than hitting the ~475k prefix populated by <code>Gen 1521</code>, the server truncated <code>cache_read_tokens</code> at <code>13,361</code> on all 5 follow-up calls. This single 6-step sequence billed <strong>2,871,752 uncached <code>gemini-4-carbon-high</code> input tokens</strong> (<strong>2,383,539 strictly redundant uncached tokens</strong> in <code>Gen 1522–1526</code> alone) before terminating with <code>HTTP 429</code> at <code>05:59:58.792 UTC</code>.</p>
+<p>Full <code>cli.log</code> trace sequence on that executor thread leading up to quota exhaustion:</p>
+<ul>
+<li><code>05:57:46.998 UTC</code> | Trace: <code>0x84161a011591674b</code> | ResponseID: <code>V5wXa5b_NvTQz7sPq7-BiAI</code></li>
+<li><code>05:57:51.556 UTC</code> | Trace: <code>0xb56329f5854dcbf7</code> | ResponseID: <code>XJwXa9r9N7uEz7sP291D</code></li>
+<li><code>05:57:55.889 UTC</code> | Trace: <code>0x274cc15c31f9039c</code> | ResponseID: <code>YZwXa_LmFqrj3LUP5uOKoA8</code></li>
+<li><code>05:58:37.192 UTC</code> | Trace: <code>0x40bb71ba5d92dc11</code> | ResponseID: <code>Z5wXa4S_NN2n694PlIPwiA0</code></li>
+<li><code>05:59:54.262 UTC</code> | Trace: <code>0x9ef3242d4debc682</code> | ResponseID: <code>m5wXa_bBAeLs694Pq-eloQ4</code></li>
+<li><code>05:59:58.792 UTC</code> | <code>transport error (ResourceExhausted, HTTP 429): Individual quota reached.</code></li>
+</ul>
+<p><em>(For comparison, my active foreground session <code>5e4d15c2-7e00-41bc-8e51-500c665c3c5c</code> / <code>sessionID: 4969022104106474937</code> running <code>gemini-4-neon-xhigh</code> during the exact same minutes maintained a normal <strong>88.91% cache hit rate</strong>—1,128,950 cached read tokens vs. only 140,787 uncached input tokens across 20 calls—before hitting the 429 wall triggered by background session <code>701aa18f</code>.)</em></p>
+<hr>
+<h3><a name="p-392401-bug-2-unprompted-startup-auto-execution-across-multi-window-agy-hub-daemons-3" class="anchor" href="#p-392401-bug-2-unprompted-startup-auto-execution-across-multi-window-agy-hub-daemons-3" aria-label="Heading link"></a>Bug 2: Unprompted Startup Auto-Execution Across Multi-Window <code>agy --hub</code> Daemons</h3>
+<ol>
+<li>Session <code>701aa18f</code> had persisted <code>schedule</code> tool calls (<code>DurationSeconds: 5</code>) and an interrupted step (<code>status=9</code>) in its SQLite trajectory database while open in a background workspace window.</li>
+<li>When restarting <code>agy --hub</code> daemons during the 429 cooldown (<code>06:26:15.422 UTC</code>), startup summary reconciliation (<code>reconcile_summaries.go:110</code>: <code>restored 18 ... resident: 0 to 15</code>) caused <strong>5 separate <code>agy --hub</code> workspace processes</strong> sharing <code>--app_data_dir=antigravity</code> to automatically fire <code>agent executor: generating and executing</code> requests within 2.5 seconds (<code>06:26:16.851 – 06:26:18.384 UTC</code>) <strong>with zero user input</strong>. They only failed because the 5-hour 429 cooldown blocked them; otherwise, they would have immediately burned millions more uncached cold-start tokens upon quota reset.</li>
+</ol>
+<hr>
+<h3><a name="p-392401-request-4" class="anchor" href="#p-392401-request-4" aria-label="Heading link"></a>Request</h3>
+<ol>
+<li><strong>Quota Audit &amp; Weekly Quota Reset:</strong> Please audit the <code>Trace</code> and <code>ResponseID</code> records above and <strong>restore/reset the ~30% weekly Gemini quota</strong> on my Google AI Ultra (5x) account drained by this <code>13,361</code>-token prefix cache truncation bug. <em>(I can share my Google Account email via private DM upon request.)</em></li>
+<li><strong>Engineering Fixes:</strong>
+<ul>
+<li>Investigate why implicit prefix caching on long-context <code>gemini-4-carbon-high</code> trajectories becomes permanently truncated at the <code>13,361</code>-token preamble boundary mid-execution.</li>
+<li>Prevent <code>agy --hub</code> startup reconciliation from automatically resuming persisted <code>schedule</code> or interrupted (<code>status=9</code>) trajectories across background workspace windows without explicit user confirmation.</li>
+</ul>
+</li>
+</ol>
+            </div>
+
+              <div itemprop="interactionStatistic" itemscope="itemscope" itemtype="http://schema.org/InteractionCounter">
+                  <meta itemprop="interactionType" content="http://schema.org/LikeAction"/>
+                  <meta itemprop="userInteractionCount" content="0" />
+                <span class='post-likes'></span>
+              </div>
+
+
+            
+
+
+          </div>
+
+    </div>
+
+
+    <div id="related-topics" class="more-topics__list " role="complementary" aria-labelledby="related-topics-title">
+  <h3 id="related-topics-title" class="more-topics__list-title">
+    Related topics
+  </h3>
+  <div class="topic-list-container" itemscope itemtype='http://schema.org/ItemList'>
+    <meta itemprop='itemListOrder' content='http://schema.org/ItemListOrderDescending'>
+    <table class='topic-list'>
+      <thead>
+        <tr>
+          <th>Topic</th>
+          <th></th>
+          <th class="replies">Replies</th>
+          <th class="views">Views</th>
+          <th>Activity</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="topic-list-item" id="topic-list-item-211998">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='1'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.ai.google.dev/t/telemetry-bug-report-google-ai-ultra-20x-premature-weekly-quota-exhaustion-33-5-lower-token-volume-vs-prior-week-79x-http-429-177-sub-40s-implicit-cache-0-drops-on-gemini-4-neon-xhigh/211998' class='title raw-link raw-topic-link'>[Telemetry + Bug Report] Google AI Ultra (20x): Premature weekly quota exhaustion (-33.5% lower token volume vs prior week, 79x HTTP 429) + 177 sub-40s implicit cache=0 drops on gemini-4-neon-xhigh</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/antigravity/64' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Google Antigravity</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.ai.google.dev/tag/bug/7' class='discourse-tag'>bug</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/models/20' class='discourse-tag'>models</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/billing/406' class='discourse-tag'>billing</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/rate-limits/415' class='discourse-tag'>rate-limits</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>1</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>80</span>
+            </td>
+            <td>
+              December 16, 2026
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-211062">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='2'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.ai.google.dev/t/prefix-cache-randomly-dropping-to-0-mid-session-on-v2-38-0-ultra-20x-quota-draining-way-faster-since-dec-6/211062' class='title raw-link raw-topic-link'>Prefix cache randomly dropping to 0 mid-session on v2.38.0 (Ultra 20x quota draining way faster since Dec 6)</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/antigravity/64' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Google Antigravity</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.ai.google.dev/tag/bug/7' class='discourse-tag'>bug</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>1</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>62</span>
+            </td>
+            <td>
+              December 8, 2026
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-202768">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='3'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.ai.google.dev/t/telemetry-bug-report-why-antigravity-weekly-quotas-burn-so-fast-gemini-4-carbon-high-mid-turn-cache-collapse-5-5x-cost-5-min-implicit-cache-cliff/202768' class='title raw-link raw-topic-link'>[Telemetry + Bug Report] Why Antigravity weekly quotas burn so fast: Gemini 4 Carbon High mid-turn cache collapse (5.5x cost) + 5-min implicit cache cliff</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/antigravity/64' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Google Antigravity</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.ai.google.dev/tag/bug/7' class='discourse-tag'>bug</a>
+                      ,&nbsp;
+                      <a href='https://discuss.ai.google.dev/tag/models/20' class='discourse-tag'>models</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>3</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>880</span>
+            </td>
+            <td>
+              December 3, 2026
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-203824">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='4'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.ai.google.dev/t/gemini-4-neon-high-cache-misses-on-unchanged-prefix-still-burn-quota-after-nov-21-fix-data-from-nov-22/203824' class='title raw-link raw-topic-link'>Gemini 4 Neon High: cache misses on unchanged prefix still burn quota after Nov 21 fix (data from Nov 22)</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/gemini-api/4' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #406AFB'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Gemini API</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.ai.google.dev/tag/models/20' class='discourse-tag'>models</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>1</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>473</span>
+            </td>
+            <td>
+              December 7, 2026
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-210737">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='5'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.ai.google.dev/t/bug-report-telemetry-25-quota-drain-regression-after-dec-5-reset-updates-despite-91-65-cache-hit-rate-carbon-neon-swarm/210737' class='title raw-link raw-topic-link'>[Bug Report / Telemetry] +25% Quota Drain Regression After Dec 5 Reset &amp; Updates Despite 91.65% Cache Hit Rate (Carbon / Neon / Swarm)</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/antigravity/64' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #3AB54A'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Google Antigravity</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.ai.google.dev/tag/bug/7' class='discourse-tag'>bug</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>0</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>92</span>
+            </td>
+            <td>
+              December 7, 2026
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+
+
+    </div>
+    <footer class="container wrap">
+  <nav class='crawler-nav'>
+    <ul>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/' itemprop="url">Home </a>
+        </span>
+      </li>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/categories' itemprop="url">Categories </a>
+        </span>
+      </li>
+      
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/guidelines' itemprop="url">Guidelines </a>
+        </span>
+      </li>
+        <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+          <span itemprop='name'>
+            <a href='https://policies.google.com/terms' itemprop="url">Terms of Service </a>
+          </span>
+        </li>
+        <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+          <span itemprop='name'>
+            <a href='https://policies.google.com/privacy' itemprop="url">Privacy Policy </a>
+          </span>
+        </li>
+    </ul>
+  </nav>
+  <p class='powered-by-link'>Powered by <a href="https://www.discourse.org">Discourse</a>, best viewed with JavaScript enabled</p>
+</footer>
+
+    
+    
+  </body>
+  
+</html>
