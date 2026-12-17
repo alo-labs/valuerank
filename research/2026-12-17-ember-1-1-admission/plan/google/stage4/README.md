@@ -27,7 +27,7 @@ from this stage.
 ## Run log (exact)
 
 - 2026-12-17T05:10:48Z `run init` step 1 done, step 2 started; no sources fetched by the pipeline (run.json shows
-  `sources_fetched: 0`). The run was killed by the earlier provider outage (see the run1/run2 notes in the lane folder).
+  `sources_fetched: 0`). No pipeline step ran in this run: step 1 completed and step 2 was left in `running`. The earlier runs ended on provider errors before any further step (see the run1/run2 notes in the lane folder).
 - 2026-12-17T06:58Z `fetch-batch` of the 8 pages above, all `failed_urls: []`, `skipped: 3`.
 
 ## Archive
