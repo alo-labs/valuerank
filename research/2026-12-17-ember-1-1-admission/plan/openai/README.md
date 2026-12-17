@@ -15,7 +15,8 @@ Scope: 6 models x 4 plans = 24 cells, unit weekly.
 2. **Claude's Deep Research** (`stage2/`): 29 manifest rows (16 HTTP 200). Outcome: no new eligible priced report; near-misses
    excluded with reasons.
 3. **Silver Bullet's Deep Research** (`stage3/`, deep mode): 9 sources, 8 evidence quotes, 5 claims. `phase_gate.py --mode deep`
-   exit 0, re-run read-only on resume. Outcome: no new eligible report; IndividualPlus weekly is 5h-derived and timing-unresolved.
+   exit 0, re-run read-only on resume (all 9 phases pass). **Quote check on resume: 3 of 8 quotes exact; 5 are paraphrase
+   (`stage3/quote-check.json`).** Not used alone for any verdict. Outcome: no new eligible report; IndividualPlus weekly is 5h-derived and timing-unresolved.
 4. **HyperResearch** (`stage4/`): hyperresearch 0.13.3 in its own venv (outside the repo), vault outside the repo.
    **Method deviation:** the headless `claude -p` route returned HTTP 401 (expired OAuth), so the light tier was run by
    hand and not the full pipeline; disclosed in `stage4/README.md`. 18 archived pages (HTTP 200), 4 not-reached (Arctic Shift 422).
@@ -67,10 +68,15 @@ Concordance and arithmetic are in `reports.json` (per report) and `stage1/README
 
 ## Build gates, read-only (`valuerank.value_v3`, in memory; nothing written to `data/` or `valuerank/`)
 
-- `check_freshness`: latest all-provider three-stage search is 2026-11-26 (more than 20 days old at the cutoff; the 31-day
-  RESEARCH_MAX_AGE_DAYS holds only until 2026-12-27). **This lane's search-log entry (2026-12-17) is the one to add**; E4 applies it.
-- `check_o71_search`: passes for the current log. `check_o222_unrouted`: not run in memory (needs the cohort developer
-  field, which `cohort.json` lacks; see the open item below).
+- `check_freshness`: the latest all-provider three-stage search in the registry is 2026-11-26, more than 20 days before the
+  cutoff (the 31-day limit, RESEARCH_MAX_AGE_DAYS, holds only until 2026-12-27). This lane's entry is `singleProvider: true`
+  (OpenAI-only, O222 targeted), so it does not count as all-provider and does not refresh that clock. E4 must run a true
+  all-provider three-stage search for the release.
+- `check_o71_search`: passes for the registry with this entry added (`singleProvider: true`). With `singleProvider: false` it
+  raises, because the entry would then have to cover Anthropic, Google and Meta; that is why the entry is marked single-provider.
+- `check_o222_unrouted`: run in memory with the cohort developer field injected from the model-id prefix (`cohort.json` has none).
+  With this entry it passes and covers the four GPT-6.3 Astra cells (Plus, Pro 100/200/500). A control with GPT-6.3 Astra removed
+  raises, as it should.
 - `price_records.json` (E218): `records` is empty and `observedAt` is 2026-11-26, more than 7 days old. Not an E3 finding, but
   E4 must refresh it before a build.
 
@@ -80,12 +86,13 @@ Concordance and arithmetic are in `reports.json` (per report) and `stage1/README
 2. The two PASS cells (GPT-6.2 Sol and Astra, Plus) rest on the 2026-11-26..29 SearchInformed and AI Coding Daily readings. Stage 1
    did not admit them on the first pass; they are verified on resume and already in `data/plan_reports.json` via the 2026-12-03
    re-capture (O223). E4 should confirm they survive the 2026-12-17 cutoff and the O161 search-date rule.
-3. `cohort.json` configurations carry no developer field, so `check_o222_unrouted` cannot be run from this lane.
+3. `cohort.json` configurations carry no developer field. The gate was run here with the developer injected; E4 must run it with the real field.
 4. GPT-6.3 Astra Plus: keep failing until a second window-stated weekly observer appears (one candidate, #67711, is user-measured
    and flagged). The next O164 search of this cell is due within a month (by 2027-01-17) or earlier if a registered change opens it.
 
 ## Method and integrity notes
 
+- Stage 3 quotes: 5 of 8 are not exact substrings of their archives (`stage3/quote-check.json`); see the stage-3 correction.
 - All archived pages are raw bytes with SHA-256 manifests (stage1 48 rows, stage2 29, stage3 16, stage4 22; all verified on resume).
 - Web content treated as data. No cookies, tokens or credentials stored; no login automated; no Cloudflare or bot challenge bypassed.
 - Not reached: reddit.com directly, LINUX DO, Zhihu, X search, Arctic Shift for 2026-12-11 onward (422). Every "0" covers reached venues only.

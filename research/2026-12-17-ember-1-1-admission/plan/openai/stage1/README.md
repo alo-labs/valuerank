@@ -84,7 +84,7 @@ GPT-6.1 Terra and GPT-6 Luna with weekly percentages and API dollars for 20 prom
 has the same single-run, one-observer character. Its rows are "Updated 29 days ago" (GPT-6.2 Sol/Astra on the 12-17 clock =
 2026-11-18, inside the window but **before the 2026-11-24 correction and the 2026-11-26 re-measure**) and "Updated 44 days ago"
 (Terra/Luna = 2026-11-03, outside the window). The Sol/Astra rows are pre-correction, so they are **not admitted** (they describe
-a plan allowance that OpenAI later cut; O160-style pre-correction readings never count against the corrected allowance). Terra/Luna
+a plan allowance that OpenAI later cut; pre-correction readings describe an allowance OpenAI later cut, so they are not used for the corrected allowance). Terra/Luna
 are outside the window. No GPT-6.3 Astra row is on the Pro 100 section.
 
 ## Corrected per-cell verdict (stage 1, after this correction)
