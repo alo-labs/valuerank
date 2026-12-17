@@ -8,11 +8,11 @@
   "summary": {
     "rank": {
       "api": 20,
-      "plan": 20
+      "plan": 21
     },
     "overall": {
       "api": 45.707926189129395,
-      "plan": 50.58505743494441
+      "plan": 48.59990277321322
     },
     "quality": 58.11727515851945,
     "qualityRank": 15,
@@ -212,31 +212,32 @@
   ],
   "cost": {
     "apiUsd": 7048.371103550178,
-    "planUsd": 119.66674199575854,
+    "planUsd": 158.68741044584985,
     "notRanked": null,
     "route": {
-      "id": "claude-pro-opus55-semianalysis",
-      "planLabel": "Claude Pro $20 · Opus 5.5",
+      "id": "claude-pro-wokey-o235",
+      "planLabel": "Claude Pro $20 · Wokey gateway median (49 accounts, week 12-07 to 12-14), owner-admitted, no owner reading (O235)",
       "planFeeUsd": 20,
-      "valueMultiple": 58.9,
-      "grade": "measured",
+      "valueMultiple": 44.4167,
+      "grade": "estimate",
       "assumptionKind": null,
-      "evidenceLabel": "Controlled account measurement / workload projection",
-      "sourceModel": "Opus 5.5",
-      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-      "sourceDate": "2026-10-06"
+      "evidenceLabel": "Wokey gateway median admitted as a concordant report pair by the owner, corroborated by owner measurement where one exists (O235)",
+      "sourceModel": null,
+      "sourceUrl": "https://wokey.ai/claude-pro-vs-max",
+      "sourceDate": "2026-12-14"
     },
     "subset": false,
     "partialComponents": [],
     "workload": "9c122a3ecb672aae",
     "planFlags": [
       "workload-unmatched",
-      "possibly-superseded",
-      "valuation basis unverified"
+      "owner-admitted evidence dated after the 2026-12-03 cutoff (O235)",
+      "valuation basis unverified",
+      "observed-usage multiple; full utilisation not established"
     ],
     "costScore": {
       "api": 8.479879280959253,
-      "plan": 27.988404264219298
+      "plan": 20.04778561729454
     },
     "components": [
       {
@@ -315,26 +316,44 @@
     "aaCostCaveat": null,
     "selectionReason": "larger observed multiple (observed-workload multiple — target-workload ordering not identified)",
     "planAmount": {
-      "amountKind": "measured-workload capacity",
-      "amountTarget": "measured-workload capacity",
-      "amountUsd": 1178.0,
-      "derivation": "measurement record: its recorded numerator U_obs = M_obs x F_obs (workload capacity projection)",
+      "amountKind": "observed eligible consumption (capacity not established)",
+      "amountTarget": "measured-workload consumption",
+      "amountUsd": 888.33,
+      "derivation": "measurement record: its recorded numerator U_obs = M_obs x F_obs (gateway api priced usage)",
       "feePeriod": "month",
       "subscriptionCashUsd": 20,
       "additionalCashUsd": 0.0,
       "grossCashUsd": 20.0,
       "workload": "the route's measurement workload",
-      "measurementObjectId": "claude-pro-opus55-semianalysis",
+      "measurementObjectId": "claude-pro-wokey-o235",
       "capacitySolutionId": null,
-      "cashObjectId": "claude-pro-opus55-semianalysis:month cash",
+      "cashObjectId": "claude-pro-wokey-o235:month cash",
       "purchasePolicyId": "subscription fee for the fee period, no additional cash declared",
-      "capacityStatus": "capacity established on the measurement workload",
+      "capacityStatus": "observed usage; capacity not established",
       "valuationStatus": "unverified",
       "donorRouteId": null,
-      "interpretationLabel": "measured-workload capacity, API-priced USD per month"
+      "interpretationLabel": "observed eligible consumption (capacity not established), API-priced USD per month"
     }
   },
   "plans": [
+    {
+      "id": "claude-pro-wokey-o235",
+      "planLabel": "Claude Pro $20 · Wokey gateway median (49 accounts, week 12-07 to 12-14), owner-admitted, no owner reading (O235)",
+      "planFeeUsd": 20,
+      "valueMultiple": 44.4167,
+      "grade": "assumption",
+      "assumptionKind": null,
+      "evidenceLabel": "Wokey gateway median admitted as a concordant report pair by the owner, corroborated by owner measurement where one exists (O235)",
+      "sourceUrl": "https://wokey.ai/claude-pro-vs-max",
+      "sourceDate": "2026-12-14",
+      "case": 3,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": 158.68741044584985,
+      "selected": true,
+      "planRank": 21,
+      "planValue": 48.59990277321322
+    },
     {
       "id": "claude-pro-opus55-semianalysis",
       "planLabel": "Claude Pro $20 · Opus 5.5",
@@ -342,16 +361,16 @@
       "valueMultiple": 58.9,
       "grade": "measured",
       "assumptionKind": null,
-      "evidenceLabel": "Controlled account measurement / workload projection",
+      "evidenceLabel": "Controlled account measurement / workload projection; outranked on this plan by claude-pro-wokey-o235 (O235, O78)",
       "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
       "sourceDate": "2026-10-06",
       "case": 3,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
       "usdPerRun": 119.66674199575854,
-      "selected": true,
-      "planRank": 20,
-      "planValue": 50.58505743494441
+      "selected": false,
+      "planRank": null,
+      "planValue": null
     },
     {
       "id": "claude-max20x-opus55-semianalysis",
@@ -360,7 +379,7 @@
       "valueMultiple": 58.63,
       "grade": "measured",
       "assumptionKind": null,
-      "evidenceLabel": "Controlled account measurement / workload projection",
+      "evidenceLabel": "Controlled account measurement / workload projection; outranked on this plan by claude-max20x-wokey-o235 (O235, O78)",
       "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
       "sourceDate": "2026-10-06",
       "case": 3,
@@ -378,7 +397,7 @@
       "valueMultiple": 57.25,
       "grade": "measured",
       "assumptionKind": null,
-      "evidenceLabel": "Controlled account measurement / workload projection",
+      "evidenceLabel": "Controlled account measurement / workload projection; outranked on this plan by claude-max5x-wokey-o235 (O235, O78)",
       "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
       "sourceDate": "2026-10-06",
       "case": 3,
@@ -390,19 +409,37 @@
       "planValue": null
     },
     {
-      "id": "claude-max20x-opus55-user-reports",
-      "planLabel": "Claude Max $200 · Opus 5.5 · two end-user reports (O218)",
+      "id": "claude-max20x-wokey-o235",
+      "planLabel": "Claude Ultra $200 · Wokey gateway median (25 accounts, week 12-07 to 12-14), corroborated by owner measurement (O235)",
       "planFeeUsd": 200,
-      "valueMultiple": 54.21,
+      "valueMultiple": 42.77,
       "grade": "assumption",
       "assumptionKind": null,
-      "evidenceLabel": "end user report",
-      "sourceUrl": "https://www.reddit.com/r/ClaudeCode/comments/1xy4zwk/",
-      "sourceDate": "2026-11-16",
+      "evidenceLabel": "Wokey gateway median admitted as a concordant report pair by the owner, corroborated by owner measurement where one exists (O235)",
+      "sourceUrl": "https://wokey.ai/claude-max-limits",
+      "sourceDate": "2026-12-14",
       "case": 3,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 130.01975841265778,
+      "usdPerRun": 164.7970798117881,
+      "selected": false,
+      "planRank": null,
+      "planValue": null
+    },
+    {
+      "id": "claude-max5x-wokey-o235",
+      "planLabel": "Claude Max $100 · Wokey gateway median (10 accounts, week 11-30 to 12-07), corroborated by owner measurement (O235)",
+      "planFeeUsd": 100,
+      "valueMultiple": 34.0167,
+      "grade": "assumption",
+      "assumptionKind": null,
+      "evidenceLabel": "Wokey gateway median admitted as a concordant report pair by the owner, corroborated by owner measurement where one exists (O235)",
+      "sourceUrl": "https://wokey.ai/claude-max-limits",
+      "sourceDate": "2026-12-14",
+      "case": 3,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": 207.20325909186306,
       "selected": false,
       "planRank": null,
       "planValue": null
@@ -711,10 +748,18 @@
     },
     {
       "version": "v3.11.0",
-      "date": "2026-12-08",
+      "date": null,
       "rank": {
         "api": 20,
-        "plan": 20
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.12.0",
+      "date": "2026-12-17",
+      "rank": {
+        "api": 20,
+        "plan": 21
       }
     }
   ],
@@ -735,11 +780,11 @@
       "rankingEligible": true,
       "rank": {
         "api": 20,
-        "plan": 20
+        "plan": 21
       },
       "overall": {
         "api": 45.707926189129395,
-        "plan": 50.58505743494441
+        "plan": 48.59990277321322
       }
     },
     {
@@ -754,7 +799,7 @@
       },
       "overall": {
         "api": 52.401203518128135,
-        "plan": 58.00615850974596
+        "plan": 54.88200600904459
       }
     },
     {
