@@ -1,8 +1,8 @@
 # Stage 1 supplement: WebSearch from the Mac session (2026-12-17)
 
 The Pi lane had no web-search tool (PLAN.md, 2026-12-17 05:15Z), so the Mac Remote Control session ran these
-queries with WebSearch after the lane ended (lane end 07:17:23Z). Queries were run 2026-12-17 between 07:27Z and
-07:31Z; each result page judged worth opening was fetched headless with curl (no login, no cookies) at the instant
+queries with WebSearch after the lane ended (lane end 07:17:23Z). Queries were run 2026-12-17 between about 07:23Z and
+07:25Z (before the fetches); each result page judged worth opening was fetched headless with curl (no login, no cookies) at the instant
 recorded in `archive-websearch/MANIFEST.tsv` (columns url, fetched_utc, sha256, bytes, file, http_status). This
 file also covers the web-search part of stage 2 (see `../stage2/supplement-websearch.md`).
 
