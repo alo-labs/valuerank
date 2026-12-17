@@ -1,0 +1,125 @@
+{
+ "sub_questions": [
+  "What do Google AI Pro ($19.99), Google AI Ultra 5x ($99.99) and Google AI Ultra 20x ($199.99) actually allow for Gemini 4 Neon in Antigravity and the Gemini app in measurement windows 2026-11-17 to 2026-12-17, per end-user measurements at API list prices?",
+  "What do those three plans actually allow for Gemini 4 Carbon on the same terms?",
+  "For each of the six cells (Neon/Carbon x Pro/Ultra 5x/Ultra 20x), how many independent eligible reports exist, with meter units kept distinct (five-hour, weekly, monthly), quoted dollar/token figures and dates?",
+  "Which candidate reports are mixed-model, tier-unstated, model-unstated, derived, aggregator, or anomaly reports and therefore not countable?",
+  "What limit, price, metering or model-availability changes since 2026-11-26 bear on those cells, including the 2026-11-30 Argon/3.8 Flash removal, the 2026-12-01 Carbon API price step to $4/$20, any Carbon quota-weight change, and December global resets, each with verbatim quote, date, plans/models affected and a proposed typed change record?",
+  "Are there any owner (O234) measurements for Google in this lane?"
+ ],
+ "entities": [
+  {
+   "name": "Gemini 4 Neon",
+   "type": "model",
+   "required_fields": [
+    "eligible reports per plan",
+    "meter units",
+    "quoted figures and dates"
+   ]
+  },
+  {
+   "name": "Gemini 4 Carbon",
+   "type": "model",
+   "required_fields": [
+    "eligible reports per plan",
+    "meter units",
+    "quoted figures and dates"
+   ]
+  },
+  {
+   "name": "Google AI Pro $19.99",
+   "type": "plan",
+   "required_fields": [
+    "Neon reading",
+    "Carbon reading"
+   ]
+  },
+  {
+   "name": "Google AI Ultra 5x $99.99",
+   "type": "plan",
+   "required_fields": [
+    "Neon reading",
+    "Carbon reading"
+   ]
+  },
+  {
+   "name": "Google AI Ultra 20x $199.99",
+   "type": "plan",
+   "required_fields": [
+    "Neon reading",
+    "Carbon reading"
+   ]
+  },
+  {
+   "name": "End-user reports 2026-11-17..2026-12-17",
+   "type": "report-corpus",
+   "required_fields": [
+    "observer",
+    "venue",
+    "plan",
+    "model",
+    "date/window",
+    "meter move",
+    "list-price cost",
+    "eligibility flags"
+   ]
+  }
+ ],
+ "required_formats": [
+  "per-cell verdict table (Neon/Carbon x Pro/Ultra 5x/Ultra 20x)",
+  "O86 concordance test per cell (largest lower <= 1.20 x smallest upper)"
+ ],
+ "required_sections": [
+  "## 5. Per-cell verdicts and what would settle each cell"
+ ],
+ "required_section_headings": [
+  "## 1. Google AI plan terms, API denominators, and changes since 2026-11-26",
+  "## 2. Gemini 4 Neon measured allowances by plan",
+  "## 3. Gemini 4 Carbon measured allowances by plan",
+  "## 4. The hunt for a second concordant observer and the rejected candidates",
+  "## 5. Per-cell verdicts and what would settle each cell"
+ ],
+ "time_horizons": [
+  "measurement windows 2026-11-17 to 2026-12-17 (E213); readings after 2026-12-17 queued"
+ ],
+ "time_periods": [
+  {
+   "period": "2026-11-17 to 2026-12-17",
+   "type": "report-window",
+   "primary_source": "dated end-user posts tying a plan meter to Neon/Carbon tokens or list-price dollars",
+   "issuer": "Google AI plan users"
+  },
+  {
+   "period": "since 2026-11-26",
+   "type": "freshness-window",
+   "primary_source": "Google Antigravity blog/docs/changelog and ai.google.dev pricing",
+   "issuer": "Google"
+  },
+  {
+   "period": "2026-12-01",
+   "type": "event-anchored",
+   "primary_source": "Carbon API list price step and reported quota-weight/reset changes",
+   "issuer": "Google / Wokey / observers"
+  }
+ ],
+ "scope_conditions": [
+  "Antigravity and the Gemini app; efforts pooled (O87)",
+  "five-hour readings stay five-hour (O80/O82); weekly to monthly x52/12",
+  "provider marketing figures never count; only end-user measurements priced at API rates count",
+  "aggregators cross-check only, never admit",
+  "readings dated after 2026-12-17 queued, not admitted"
+ ],
+ "pipeline_tier": "full",
+ "response_format": "structured",
+ "citation_style": "wikilink",
+ "levers": {
+  "register": "analyze",
+  "register_confidence": "high",
+  "domain_notes": "Sourcing: primary Google docs/pricing/blog and raw dated end-user measurements (GitHub issues, forum topics, tracker re-runs) outrank aggregators and marketing; a qualifying reading must pair a meter move with known tokens/list-cost for one named model and plan in window 2026-11-17..2026-12-17. Recency to 2026-12-17 matters; post-cutoff readings are queued.",
+  "inference_depth": "deep",
+  "rationale": {
+   "register": "query asks for per-cell verdicts and typed change records - evaluation-shaped",
+   "inference_depth": "load-bearing evidence sits in gray literature (GitHub/forum meter posts); audited absences require stating what was searched"
+  }
+ }
+}

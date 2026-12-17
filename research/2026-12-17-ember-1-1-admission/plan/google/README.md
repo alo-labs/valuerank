@@ -11,11 +11,9 @@ change-records.json (proposed typed records; nothing registered here), and the s
 - Stage 1 (plain web search): **complete.** `stage1/`.
 - Stage 2 (Claude's Deep Research method by hand): **complete.** `stage2/`.
 - Stage 3 (Silver Bullet Deep Research, deep mode): **complete.** `stage3/`. Validation passes; evidence spans match.
-- Stage 4 (HyperResearch): **PARTIAL.** Installed, vault created, 12 vault notes and 14 archived fetches; the headless
-  16-step pipeline did not run because `claude -p` returns 401 (expired OAuth). Owner re-login is needed to finish it.
-  See `stage4/README.md`.
+- Stage 4 (HyperResearch): **complete.** 16-step pipeline run BY HAND (Meta/Tencent route; `claude -p` not used, browser-fetcher skipped); `run verify` PASSED and `run finish` done. 18 vault notes (12 kept + 6 gap-fill imports), 21 manifest rows. No new concordant pair; verdicts unchanged. See `stage4/README.md` and `stage4/final_report.md`.
 
-The four-stage record is therefore incomplete for this lane. It is recorded as such in search-log-entry.json.
+The four-stage record is therefore complete for this lane. It is recorded as such in search-log-entry.json.
 
 ## Per-cell verdicts (O86 concordance; weekly unit unless noted; monthly = weekly x52/12)
 
@@ -60,4 +58,4 @@ Owner measurements (O234): searched the lane archives for an owner or Shafqat-ac
 - X search login-walled; Bluesky searchPosts gave 11 posts, none with a meter reading.
 - Google's own pages carry no quota-dollar figure, so every dollar in this lane is either a tracker, an observer's
   list-price arithmetic ([arith]) or a GitHub observer's stated number.
-- HyperResearch's pipeline did not run (stage 4 partial); a rerun after owner re-login should be logged as stage 4.
+- HyperResearch completed by hand in the resumed run (no `claude -p`); Reddit/X gaps above still bound the second-observer absence. See stage4/README.md.

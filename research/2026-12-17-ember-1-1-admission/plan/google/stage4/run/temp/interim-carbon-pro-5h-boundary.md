@@ -1,0 +1,4 @@
+# Interim: Carbon x Pro 5h boundary
+Locus: carbon-pro-5h-boundary (technical). #2199 banmaczk (2026-12-03, Pro): measured 5h only - Carbon Low 11.55-12.54 pts for $1.2540 (~$10.0-10.9 per full 5h), Carbon High 8.50-8.98 pts for $0.8977, Neon High 4.02 pts for $1.2059 (~$30/5h). Weekly appears only as a stated ratio in the issue (DER), never measured. Wokey aggregator cross-check: Carbon Pro ~$40/wk, ~$10/5h post-Dec-1 - consistent with the 5h measurement, but aggregators never admit (O11/O124).
+## Committed position
+Carbon x Pro FAIL as a weekly pair: one observer on the 5h meter, weekly not measured. The 5h figure stays five-hour (O80/O82); no weekly dollar is derived from it in this report. Confidence high. What would change this: a weekly-gauge Carbon Pro reading with tokens, plus a second concordant observer.
