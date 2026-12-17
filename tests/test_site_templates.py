@@ -381,7 +381,7 @@ def test_home_bug_hunt_tab(pages):
     assert not [n for n in panel.walk() if "data-track-body" in n.attrs or "data-chart-tab" in n.attrs]
     assert [n.attrs["data-chart"] for n in panel.walk() if "data-chart" in n.attrs] == ["bughunt"]
     body_rows = [n for n in panel.walk() if n.tag == "tr"][1:]
-    assert len(body_rows) == len(page["bugHunt"]["rows"])
+    assert len(body_rows) == len(page["bugHunt"]["rows"]) + len(page["bugHunt"]["planRows"])
     cells = [n.all_text().strip() for n in body_rows[0].walk() if n.tag == "td"]
     assert cells == ["1", "Codex CLI", "50.3", "40.0", "90.3", "$4.50"]
     unpriced = [n.all_text().strip() for n in body_rows[2].walk() if n.tag == "td"]
@@ -391,7 +391,7 @@ def test_home_bug_hunt_tab(pages):
     data = dom.one("script", id="bughunt-data")
     assert json.loads(data.all_text()) == page["bugHunt"]["json"] and "<" not in data.all_text()
     marked = [n for n in dom.root.walk() if "data-value-only" in n.attrs]
-    assert {n.tag for n in marked} == {"div", "p", "details", "section"}
+    assert {n.tag for n in marked} == {"p", "details", "section"}
     assert any(n.attrs.get("aria-labelledby") == "chart-title" for n in marked if n.tag == "section")
 
 
@@ -403,7 +403,7 @@ def test_bug_hunt_ranking_page(pages, env):
     rows = [n for n in dom.one("section", id="all-rows").walk() if n.tag == "tr"][1:]
     assert len(rows) == len(page["bugHunt"]["rows"])
     first = [n.all_text().strip() for n in rows[0].walk() if n.tag == "td"]
-    assert first == ["1", "Codex CLI", "50.3", "40.0", "90.3", "1", "$4.50", "Frontier"]
+    assert first == ["1", "Codex CLI", "50.3", "40.0", "90.3", "1", "$4.50$0.45", "FrontierPlan frontier"]
     assert "3 runs" in rows[0].all_text() and "1 run" in rows[1].all_text()
     assert [n.all_text().strip() for n in rows[3].walk() if n.tag == "td"][6] == "Served free"
     assert "2 rows without a positive cost are listed below but not plotted." in dom.one("section", id="score-vs-cost").all_text()

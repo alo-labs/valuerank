@@ -1097,6 +1097,7 @@ Route evidence as of 2026-12-03. Full allocation regimes, workloads and notes ar
 | ChatGPT Plus $20 · GPT-6.2 Sol · two end-user reports (O223, O218 precedent) | GPT-6.2 Sol (max), GPT-6.2 Sol (high), GPT-6.2 Sol (low), GPT-6.2 Sol (medium), GPT-6.2 Sol (xhigh) | $20.00 | 11.72× | end user report | — | 2026-11-27 | [Source](https://www.reddit.com/r/codex/comments/1y753sp/) |
 | ChatGPT Plus $20 · GPT-6.2 Astra · two end-user reports (O223, O218 precedent) | GPT-6.2 Astra (max), GPT-6.2 Astra (high), GPT-6.2 Astra (medium), GPT-6.2 Astra (xhigh) | $20.00 | 8.19× | end user report | — | 2026-11-29 | [Source](https://www.reddit.com/r/codex/comments/1y8h9ix/) |
 | Google AI Pro $19.99 · Gemini 4 Neon · end-user reports (O223, O218 precedent) | Gemini 4 Neon (xhigh), Gemini 4 Neon (high), Gemini 4 Neon (medium) | $19.99 | 27.93× | end user report | — | 2026-11-30 | [Source](https://aicodingdaily.com/subscription-usage) |
+| Muse Code Power $50 · Muse Ember 1.1 · owner measurement counted as a concordant report pair (O234) | muse-ember-1-1 | $50.00 | 11.48× | Owner measurement counted as a concordant report pair (O234) | — | 2026-12-17 | [Source](research/2026-12-17-muse-ember-1-1-plan-reading/2026-12-17-muse-power-value.md) |
 
 ### Plan amounts and their lineage
 
@@ -1135,7 +1136,7 @@ Each routed row's amount with what it measures, how it was derived and which obj
 
 ## Evidence bundle
 
-Bundle hash `79534d8135b806261e1776de52e192fcb22a2ebe68200aa69344cb700ca0f800`: every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages.
+Bundle hash `ead6059993087acce2eed30d7ab5dab0dfaa051325c33ad394d2b5f0587a2506`: every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages.
 
 | Key | Artifact | SHA-256 | Captured | Extractor |
 |---|---|---|---|---|
@@ -1149,7 +1150,7 @@ Bundle hash `79534d8135b806261e1776de52e192fcb22a2ebe68200aa69344cb700ca0f800`: 
 | frontierCapture | `data/aa_frontier_capture.json` | `85fea902ba196ce8e6bbca5e7ee98513549e2e21ca4bbcb4a518044b42429e4a` | 2026-12-03T02:59:02Z | browser capture of AA's Intelligence Index vs cost chart from public tooltips (frontier membership, E195; unevaluated cheaper siblings, E201) |
 | roster | `data/aa_mapping.json` | `3eb9a836aace30df39733cbd7c1a3676b6e16c6b72833c647be6ba4985339c4e` | 2026-12-03T02:59:02Z | editorial roster: every configuration AA plots on its rendered frontier or within 3 Index points of it (O51) |
 | bugHuntScoreboard | `data/bug_hunt_scoreboard.json` | `29469ada173aa45c51c6bded01d69124e104273bbeab51212338fbcb517e8734` | 2026-12-03T04:54:02Z | the owner's combined scoreboard at the pinned commit (O31 roster check) |
-| planRoutes | `data/plan_cost_routes.json` | `0496d1de47bf79d41edb644573ecbf940c7cee0c97deed241715b06a44e1848a` | 2026-12-03 | editorial Plan evidence registry |
+| planRoutes | `data/plan_cost_routes.json` | `a60690933cd9e1c2e7aed8cc97616a089358972df29d593c98ed5c1ba3a8e3d3` | 2026-12-03 | editorial Plan evidence registry |
 | priceRecords | `data/price_records.json` | `0c32e22ffec53a7ad9939927c8016a975c74e8b05d9ee05fe29f920cd1007ae5` | 2026-11-26T13:45:00Z | editorial E141 price-record registry (superseded and promotional tariffs) |
 | leafEvidence | `data/leaf_evidence.json` | `68ec562160e903b8c420a4dda5e1849f4c31d8e147b9c830ff0ca2233e45d8b6` | 2026-12-08 | editorial supplementary leaf evidence and the exhaustive-search log (O36) |
 | cognitionFrontierCode | `data/cognition_frontiercode.json` | `3cdaa39685b20a177424eab2d4cf300a98d128b0355082e232a67fa3edebdaac` | 2026-12-03 | Cognition's FrontierCode leaderboard data (https://cognition.com/data/frontiercode-leaderboard/data.json), captured unchanged (O37) |

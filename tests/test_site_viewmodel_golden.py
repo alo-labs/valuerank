@@ -368,7 +368,7 @@ def test_model_history_and_frontier_notes(bundle):
 def test_plans_document(bundle, v3, synthetic):
     plans = bundle.plans
     # O45/O46: one route record per model and plan.
-    assert plans["asOf"] == "2026-12-03" and len(plans["routes"]) == 216 and len(plans["candidates"]) == 28  # O226, O230
+    assert plans["asOf"] == "2026-12-03" and len(plans["routes"]) == 217 and len(plans["candidates"]) == 28  # O226, O230, O234
     assert plans["identificationYield"] == v3["identificationYield"]
     route = next(r for r in plans["routes"] if r["id"] == "claude-pro-opus55-semianalysis")
     assert route["grade"] == "measured" and route["modelSlugs"] == ["claude-opus-5-5"] and route["valueMultiple"] == 58.9
@@ -573,8 +573,8 @@ def test_plans_document_carries_upstream_and_allowance_evidence(bundle, scores):
     plans = bundle.plans
     assert plans["upstream"] == {"aaIndexVersion": scores["frontierSelection"]["indexVersion"], "observedAt": scores["observedAt"][:10]}
     entries = plans["allowanceEvidence"]
-    assert [e["plan"] for e in entries] == ["Claude Max 20x", "ChatGPT Pro 200"]
-    claude, gpt = entries
+    assert [e["plan"] for e in entries] == ["Claude Max 20x", "ChatGPT Pro 200", "Muse Code Power"]  # O234
+    claude, gpt = entries[0], entries[1]
     assert "claude-max20x-opus55-semianalysis" in claude["routeIds"] and "claude-max20x-opus55-user-reports" in claude["routeIds"]
     assert "chatgpt-pro200-gpt61sol-semianalysis" in gpt["routeIds"]
     assert [r["id"] for r in claude["measuredRoutes"]] == ["claude-max20x-opus55-semianalysis", "claude-max20x-fable51-semianalysis"]
@@ -589,6 +589,9 @@ def test_plans_document_carries_upstream_and_allowance_evidence(bundle, scores):
         "supersededBy": "past ValueRank's 90-day evidence expiry and 30-day grace",
     }
     assert gpt["range"]["supersededCount"] == 2 and gpt["range"]["monthlyMultiple"] == {"low": 10.42, "high": 13.4}
+    muse = entries[2]
+    assert muse["routeIds"] == ["muse-code-power-muse-ember-1-1-owner-reading"]
+    assert muse["range"]["monthlyMultiple"] == {"low": 10.92, "high": 12.05}
     assert claude["asOfNote"] == "Snapshot of 2026-10-17; not refreshed since." and "2026-10-30" in claude["changeNote"]
     assert claude["rankedRows"].startswith("No ranked Plan row") and gpt["changeNote"] is None
     grades = {m["measurer"]: m["grade"] for m in claude["measurements"]}
@@ -623,12 +626,17 @@ def test_bug_hunt_ranking_tab_and_page(bundle, data):
 
     board = json.loads((data / "bug_hunt_board.json").read_text())
     view = bundle.extras["bugHunt"]
-    assert view["rows"] == board["rows"] and view["href"] == viewmodel.BUG_HUNT_PATH == "/rankings/bug-hunt/"
+    # Rows carry site-build Plan pricing on top of the board fields (Advisor point 1); board fields themselves are unchanged.
+    assert [{k: v for k, v in row.items() if k not in ("plan", "planFrontier")} for row in view["rows"]] == board["rows"]
+    assert view["href"] == viewmodel.BUG_HUNT_PATH == "/rankings/bug-hunt/"
+    assert view["planPricedRows"] == sum(1 for row in view["rows"] if row["plan"] is not None)
+    assert view["planFrontierRows"] == len(view["planFrontier"]) > 0
     assert view["label"] == "Bug Hunt ranking" and view["short"] == "Bug Hunt"
     assert view["unpricedRows"] == [row["id"] for row in board["rows"] if not (row["costUsd"] or 0) > 0]
     assert set(view["costKindLabels"]) >= {row["costKind"] for row in board["rows"]}
     tab = viewmodel.index_page(bundle)["bugHunt"]
-    assert tab["rows"] == board["rows"][: viewmodel.HOME_ROWS] and tab["liveRows"] == board["liveRows"]
+    assert tab["rows"] == view["rows"][: viewmodel.HOME_ROWS] and tab["liveRows"] == board["liveRows"]
+    assert len(tab["planRows"]) == viewmodel.HOME_ROWS and all(row["plan"] is not None for row in tab["planRows"])
     assert len(tab["json"]["rows"]) == board["pricedRows"] and all(point["costUsd"] > 0 for point in tab["json"]["rows"])
     assert sum(point["frontier"] for point in tab["json"]["rows"]) == board["frontierRows"]
     page = viewmodel.bug_hunt_page(bundle)

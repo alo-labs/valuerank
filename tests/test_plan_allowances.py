@@ -20,13 +20,13 @@ ENTRY = {
 
 def test_committed_snapshot_loads_and_is_internally_consistent():
     document = pa.load_allowance_measurements(DATA / "plan_allowance_measurements.json")
-    assert [plan["plan"] for plan in document["plans"]] == ["Claude Max 20x", "ChatGPT Pro 200"]
+    assert [plan["plan"] for plan in document["plans"]] == ["Claude Max 20x", "ChatGPT Pro 200", "Muse Code Power"]  # O234
     for plan in document["plans"]:
         for measurement in plan["measurements"]:
             assert measurement["evidenceClass"] in document["evidenceClasses"]
             assert measurement["weeklyEquivalentUsd"]["low"] <= measurement["weeklyEquivalentUsd"]["high"]
             assert measurement["impliedMonthlyMultiple"]["low"] <= measurement["impliedMonthlyMultiple"]["high"]
-            assert measurement["sourceUrl"].startswith("https://") and measurement["reportDate"]
+            assert (measurement["sourceUrl"].startswith("https://") or measurement["sourceUrl"].startswith("research/")) and measurement["reportDate"]
 
 
 def test_loader_rejects_malformed_documents(tmp_path):

@@ -54,6 +54,9 @@ def plan_evidence_label(route):
     if route.get("sameModelAcrossEfforts"):
         # O88, O90 (I74 L1): the same model's controlled measurement serving another effort is measured evidence.
         return "Same-model measurement from another effort (owner decisions O88, O90)"
+    if route.get("ownerMeasurementReportPair"):
+        # O234 (2026-12-17): the owner's own measurement, counted as a concordant report pair by owner decision.
+        return "Owner measurement counted as a concordant report pair (O234)"
     if route.get("evidenceClass") == "user_assumption":
         return "Provisional assumption"
     if route.get("evidenceClass") == "provider_quota_ceiling":
