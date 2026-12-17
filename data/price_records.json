@@ -30,7 +30,8 @@
       "inputMultiplier": 2.0,
       "outputMultiplier": 1.5,
       "tariffStatus": "in-force",
-      "effectiveFrom": "2026-12-17",
+      "effectiveFrom": null,
+      "effectiveFromBasis": "observed only (E141): 2026-12-17 is the day the provider page was read (observedAt 2026-12-17T09:38:33Z), after V (2026-12-17T08:32:22Z), not a published effective date; no published effective date is shown on the archived page, so none is claimed (effectiveFrom null). In-force at V is inferred from AA's 2026-12-17T04:54:47Z category costs, which reconcile only with this band in force and whose short prices equal AA's displayed prices; the later provider-page read is not the evidence that the band was in force at V.",
       "observedAt": "2026-12-17T09:38:33Z",
       "source": {
         "file": "research/2026-12-17-ember-1-1-admission/e4e/prices/openai-pricing-data.Y2R97SI_.js",
@@ -63,7 +64,8 @@
       "inputMultiplier": 2.0,
       "outputMultiplier": 1.5,
       "tariffStatus": "in-force",
-      "effectiveFrom": "2026-12-17",
+      "effectiveFrom": null,
+      "effectiveFromBasis": "observed only (E141): 2026-12-17 is the day the provider page was read (observedAt 2026-12-17T09:38:33Z), after V (2026-12-17T08:32:22Z), not a published effective date; no published effective date is shown on the archived page, so none is claimed (effectiveFrom null). In-force at V is inferred from AA's 2026-12-17T04:54:47Z category costs, which reconcile only with this band in force and whose short prices equal AA's displayed prices; the later provider-page read is not the evidence that the band was in force at V.",
       "observedAt": "2026-12-17T09:38:33Z",
       "source": {
         "file": "research/2026-12-17-ember-1-1-admission/e4e/prices/openai-pricing-data.Y2R97SI_.js",
@@ -97,7 +99,8 @@
       "inputMultiplier": 5.0,
       "outputMultiplier": 5.0,
       "tariffStatus": "in-force",
-      "effectiveFrom": "2026-12-17",
+      "effectiveFrom": null,
+      "effectiveFromBasis": "observed only (E141): 2026-12-17 is the day the provider page was read (observedAt 2026-12-17T06:13:39Z, e4b archive), not a published effective date; no published effective date is shown on the archived page, so none is claimed (effectiveFrom null). In-force at V (2026-12-17T08:32:22Z) is inferred: AA's 2026-12-17T04:54:47Z category costs reconcile only with this band in force, the short prices equal AA's displayed prices, and the e4b archive shows the same long rates.",
       "observedAt": "2026-12-17T06:13:39Z",
       "source": {
         "file": "research/2026-12-17-ember-1-1-admission/e4b/prices/anthropic-pricing.html",
@@ -130,7 +133,8 @@
       "inputMultiplier": 3.0,
       "outputMultiplier": 3.0,
       "tariffStatus": "in-force",
-      "effectiveFrom": "2026-12-17",
+      "effectiveFrom": null,
+      "effectiveFromBasis": "observed only (E141): 2026-12-17 is the day the provider page was read (observedAt 2026-12-17T09:39:00Z), after V (2026-12-17T08:32:22Z), not a published effective date; no published effective date is shown on the archived page, so none is claimed (effectiveFrom null). In-force at V is inferred from AA's 2026-12-17T04:54:47Z category costs, which reconcile only with this band in force and whose short prices equal AA's displayed prices; the later provider-page read is not the evidence that the band was in force at V.",
       "observedAt": "2026-12-17T09:39:00Z",
       "source": {
         "file": "research/2026-12-17-ember-1-1-admission/e4e/prices/meta-dev-pricing-rate-limits.html",
@@ -139,5 +143,5 @@
       }
     }
   ],
-  "review": "2026-12-17 (E4b price review, kept; E366 banded amendment): no superseded or promotional tariff is in force for a cohort model at the cutoff. E366 registers four in-force long-context banded records evidenced on archived provider pages (OpenAI gpt-6-luna and gpt-6.1-sol Standard Long >272K at 2x input / 1.5x output; Anthropic Haiku 5.5 >100K at 5x; Meta Muse Ember 1.0 >200K at 3x on every published category). With them, eleven of the thirteen configurations whose 2026-12-17 captures no longer reconciled flat reconcile as captured with whole-number implied band tokens in [0, T] (GPT-6 Luna low/medium/high/xhigh, GPT-6.1 Sol base/medium, Claude Haiku 5.5 low/medium/xhigh, Muse Ember base/xhigh). Claude Fable 5.2 (base/high/xhigh) has no long-context rates on the archived Anthropic page (longContext null) and its band equations give non-integers and a negative L_out under any trial band, so no record is registered for it and it stays valuation basis unverified. Muse Ember 1.1 has no long-context rates on the archived Meta page and is out of scope for every banded record. See research/2026-12-17-ember-1-1-admission/e4e/REPORT-PHASE-A.md."
+  "review": "2026-12-17 (E4b price review, kept; E366 banded amendment): no superseded or promotional tariff is in force for a cohort model at the cutoff. E366 registers four in-force long-context banded records evidenced on archived provider pages (OpenAI gpt-6-luna and gpt-6.1-sol Standard Long >272K at 2x input / 1.5x output; Anthropic Haiku 5.5 >100K at 5x; Meta Muse Ember 1.0 >200K at 3x on every published category). With them, eleven of the fourteen configurations whose 2026-12-17 captures no longer reconciled flat reconcile as captured (eleven banded configurations plus the three Claude Fable 5.2 configurations below, which stay unverified) with whole-number implied band tokens in [0, T] (GPT-6 Luna low/medium/high/xhigh, GPT-6.1 Sol base/medium, Claude Haiku 5.5 low/medium/xhigh, Muse Ember base/xhigh). Claude Fable 5.2 (base/high/xhigh) has no long-context rates on the archived Anthropic page (longContext null) and its band equations give non-integers and a negative L_out under any trial band, so no record is registered for it and it stays valuation basis unverified. Muse Ember 1.1 has no long-context rates on the archived Meta page and is out of scope for every banded record. See research/2026-12-17-ember-1-1-admission/e4e/REPORT-PHASE-A.md. E4f (O209 M6/M7): the banded records' effectiveFrom is null: 2026-12-17 was the observation day (the provider pages were read 2026-12-17, the OpenAI and Meta pages at 09:38-09:39Z, after the cutoff 2026-12-17T08:32:22Z; the Anthropic page from the e4b archive at 06:13:39Z), not a published effective date (E141), so each record carries effectiveFromBasis instead and claims no published date. That each band was in force at V is inferred from AA's 2026-12-17T04:54:47Z category costs reconciling only with the band (Anthropic's likewise from AA's costs against the e4b archive), not from the later provider-page reads."
 }

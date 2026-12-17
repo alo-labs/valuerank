@@ -1208,7 +1208,7 @@ Each routed row's amount with what it measures, how it was derived and which obj
 
 ## Evidence bundle
 
-Bundle hash `e958e4e8ee9c0df8960aa6bddeb181bf964bee1a5bbc1ecf33bc8ddae45ec1bd`: every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages.
+Bundle hash `e1b4946772a8d7591f1900645f99281c7e50a0ab22f0c1d367cbfde48ee5e64d`: every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages.
 
 | Key | Artifact | SHA-256 | Captured | Extractor |
 |---|---|---|---|---|
@@ -1222,8 +1222,8 @@ Bundle hash `e958e4e8ee9c0df8960aa6bddeb181bf964bee1a5bbc1ecf33bc8ddae45ec1bd`: 
 | frontierCapture | `data/aa_frontier_capture.json` | `8901d83af5a943c2d3c5e86a427a3a623b646f59df8381d726ef466b95ec0e5b` | 2026-12-17T04:41:09Z | browser capture of AA's Intelligence Index vs cost chart from public tooltips (frontier membership, E195; unevaluated cheaper siblings, E201) |
 | roster | `data/aa_mapping.json` | `ef693404a178dbffe3595641ed3ff99a7ffade96108d3fd09ed6c3105ef45ab3` | 2026-12-17T04:41:09Z | editorial roster: every configuration AA plots on its rendered frontier or within 3 Index points of it (O51) |
 | bugHuntScoreboard | `data/bug_hunt_scoreboard.json` | `0c4cd3128bae587656c249f07c20d3dc98568510e2ed58354a3b7afefe0b59e8` | 2026-12-17T04:27:37Z | the owner's combined scoreboard at the pinned commit (O31 roster check) |
-| planRoutes | `data/plan_cost_routes.json` | `896a1d5a956635c3439b22ea8fd5b2d9a2da1311abf5bcdf0361e672a8316dca` | 2026-12-17 | editorial Plan evidence registry |
-| priceRecords | `data/price_records.json` | `59f2c224df279dbafee4c01e2d987dbc95f6ee65f583a636629c19ddac385e04` | 2026-12-17T09:39:00Z | editorial E141/E366 price-record registry (superseded, promotional and in-force banded tariffs) |
+| planRoutes | `data/plan_cost_routes.json` | `2eb86239cef5af8e5e12833b8ebb78fc93de4a7e787f669d078e9211baefc5cc` | 2026-12-17 | editorial Plan evidence registry |
+| priceRecords | `data/price_records.json` | `e5f041ff28165a22476b56654b6b8f04cf735b31877bc0539442d8ce756e0320` | 2026-12-17T09:39:00Z | editorial E141/E366 price-record registry (superseded, promotional and in-force banded tariffs) |
 | leafEvidence | `data/leaf_evidence.json` | `950e1fbe7ba0feef963f827d817e2a34a94d66c051258de86644f9aa7388b000` | 2026-12-17 | editorial supplementary leaf evidence and the exhaustive-search log (O36) |
 | cognitionFrontierCode | `data/cognition_frontiercode.json` | `3cdaa39685b20a177424eab2d4cf300a98d128b0355082e232a67fa3edebdaac` | 2026-12-03 | Cognition's FrontierCode leaderboard data (https://cognition.com/data/frontiercode-leaderboard/data.json), captured unchanged (O37) |
 | sweTracks | `data/swe_tracks.json` | `49ee915819baebbeb70e1a42841fb9618297ce22894bc6aef7ccdd31e772a4d9` | 2026-12-17T04:28:14Z | research/2026-10-23-swe-benchmarks/build_swe_tracks.py from the verified coverage captures (O53-O55) |

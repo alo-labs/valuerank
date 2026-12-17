@@ -7,7 +7,7 @@ Writes:
   Google, Meta, Tencent; four stages in order; every cohort family named), the 2026-12-12
   Muse Code targeted entry, reportingWindow/searchCutoff/asOf rolled to the 2026-12-17 cutoff
   (E213/E218), typed change records (O99/O105/O111), GPT-6.3 Astra's O45 common-GPT routes,
-  and the SemiAnalysis-read re-read record (O130). The 2026-12-14 SemiAnalysis X post on
+  the SemiAnalysis-read re-read record (O130), and the O234 route note amended for Ember 1.1's admission (E4f). The 2026-12-14 SemiAnalysis X post on
   GPT-6.3 Astra is recorded as a watch item only (O40): it creates no route.
 - data/plan_reports.json: Tencent's International listed plans, and the E3 lanes' new reports
   (archived with SHA-256) tabulated with the engine's flags so admission is decided by the build.
@@ -180,8 +180,8 @@ CHANGE_RECORDS = [
      "basis": "reported one-time global reset of Antigravity Gemini quotas on 2026-12-01 (about 06:19 UTC per research/2026-12-03-recapture/plan/freshness/README.md): a documented reset record (O112/O156); a reading spanning it carries the across-resets flag. The 2026-11-23 9to5Google article predates it and is context only."},
     {"provider": "Google", "plans": ["Google AI Pro", "Google AI Ultra 5x", "Google AI Ultra 20x"], "modelIds": ["gemini-4-argon", "gemini-3-8-flash"], "date": "2026-11-30", "type": "availability",
      "basis": "Gemini 4 Argon and Gemini 3.8 Flash leave Antigravity on 2026-11-30 (9to5Google 2026-11-23 article; the current models table no longer lists Argon's paid-plan rows). Scoped to these two non-cohort model ids, so it flags no Neon or Carbon route (applies() scopes by modelIds); typed availability, flags without splitting (O105)."},
-    {"provider": "Meta", "plans": ["Muse Code Everyday", "Muse Code High", "Muse Code Power", "Muse Code Maximum"], "date": "2026-12-12", "type": "metering",
-     "basis": "E365 (editorial, 2026-12-17): Meta's Muse Code subscriptions docs page now lists \"video creation\" among the uses that share the plan allowance (\"including coding, image generation, video creation and 3D asset creation\"), against \"including coding, image generation and 3D asset creation\" in the 2026-11-26, 2026-12-02 and 2026-12-12 snapshots; first seen between 2026-12-12 and 2026-12-17, no size, window or date of change stated. Metering-only (O83/O99): it changes what draws on the meter, not the allowance's size and not a credit grant (O111 does not apply), so it is logged, splits nothing and flags nothing. Disclosed beside the O234 route. Archived plan/meta/stage4/archive/dev-meta-products-muse-code.html (subscriptions page wording in plan/meta/stage1/archive/meta-subscriptions.html)."},
+    {"provider": "Meta", "plans": ["Muse Code Everyday", "Muse Code High", "Muse Code Power", "Muse Code Maximum"], "date": "2026-12-17", "type": "metering",
+     "basis": "E365 (editorial, undated change, first seen 2026-12-17; the record date is the first-seen day, not a change date): Meta's Muse Code subscriptions docs page now lists \"video creation\" among the uses that share the plan allowance (\"including coding, image generation, video creation and 3D asset creation\"), against \"including coding, image generation and 3D asset creation\" in the 2026-11-26, 2026-12-02 and 2026-12-12 snapshots; first seen between 2026-12-12 and 2026-12-17, no size, window or date of change stated. Metering-only (O83/O99): it changes what draws on the meter, not the allowance's size and not a credit grant (O111 does not apply), so it is logged, splits nothing and flags nothing. Disclosed beside the O234 route. Archived plan/meta/stage4/archive/dev-meta-products-muse-code.html (subscriptions page wording in plan/meta/stage1/archive/meta-subscriptions.html)."},
     {"provider": "Tencent", "plans": ["Token Plan Personal Lite", "Token Plan Personal Standard", "Token Plan Personal Pro", "Token Plan Personal Max"], "modelIds": ["tencent-hy4-flash"], "date": "2026-12-04", "type": "metering",
      "basis": "provider announcement (O77, O101) on Tencent's intl pricing page (doc 1300/81316): Hy4 flash Promotion 1 coefficient change (list 10.938/43.906/0.469 -> 9.625/38.638/0.413 credits per 1M, factor 0.88) for 2026-12-04 00:00 to 2026-12-16 12:00 Beijing, after the 50% promotion of 2026-11-16..12-03. A metering-only coefficient move (O99): logged, splits nothing; no Hy4 flash limit, plan price, allotment or availability change was found since 2026-11-26. Archived plan/tencent/stage2/archive/tencent-doc-intl-1300-81316.html."},
     {"provider": "Tencent", "plans": ["Token Plan Personal Lite", "Token Plan Personal Standard", "Token Plan Personal Pro", "Token Plan Personal Max"], "modelIds": ["tencent-hy4-flash"], "date": "2026-12-16", "type": "metering",
@@ -348,6 +348,14 @@ def main():
                       "change": "SemiAnalysis X post: ChatGPT Pro 200 carries $10,474/month of GPT-6.3 Astra at API prices (52x the $200 fee; GPT-6.2 Astra $3,538 for comparison), archived plan/openai/stage4 (E3 OpenAI lane).",
                       "status": "watch item only (O40): the post is not the owner-selected SemiAnalysis article (2026-10-07), so it changes nothing: no GPT-6.3 Astra route rests on it, and the O45 lower-of routes stand. Counter-evidence in the E3 OpenAI lane (openai/codex #67942, about 1.06x per token on Pro) is likewise not admitted."})
     # GPT-6.3 Astra O45 routes (clone the GPT-6.1 Terra lower-of template per plan).
+    # E4f (O209 M2): the O234 route note still carried its pre-admission wording ("after the 2026-12-03 cutoff /
+    # moves no ranking / Muse Ember 1.1 is not in the cohort"). At v3.13.0 Ember 1.1 is admitted, so the route
+    # prices Muse Ember 1.1 (max)'s Plan rows (AGENTS.md O234 amendment). Rewrite that sentence idempotently.
+    for r in routes["routes"]:
+        if r["id"] == "muse-code-power-muse-ember-1-1-owner-reading" and "moves no ValueRank ranking" in (r.get("notes") or ""):
+            r["notes"] = r["notes"].replace(
+                "Dated 2026-12-17, after the 2026-12-03 release cutoff: it ages as fresh and moves no ValueRank ranking (Muse Ember 1.1 is not in the cohort; O233 for Muse Ember 1.0 is unchanged).",
+                "Dated 2026-12-17, on the v3.13.0 cutoff day: it ages as fresh. It moved no ValueRank ranking while Muse Ember 1.1 was outside the cohort; since the 2026-12-17 admission (v3.13.0) it prices Muse Ember 1.1 (max)'s Plan rows in the ValueRank and Frontier Leaders rankings (O233 for Muse Ember 1.0 is unchanged and still on hold).")
     by_id = {r["id"]: r for r in routes["routes"]}
     template = {r["plan"]: r for r in routes["routes"] if r["modelIds"] == ["gpt-6.1-terra"]}
     added_routes = 0
@@ -385,15 +393,14 @@ def main():
     reports_doc["reports"] = _replace_by_id(reports_doc["reports"], rows)
     REPORTS_PATH.write_text(json.dumps(reports_doc, indent=2, ensure_ascii=False) + "\n")
 
+    # E4f (O209 M6/M7): price_records.json review/effectiveFromBasis are maintained in the data file itself
+    # (the earlier E4c suffix claiming thirteen unverified rows was superseded by E366 and removed there);
+    # this script no longer appends to `review`, so re-running it cannot re-add the stale text.
     prices = json.loads(PRICES_PATH.read_text())
-    suffix = (" E4c (v3.13.0): the E4b review stands at the release build; no price record is added, so the thirteen "
-              "configurations above keep the 'valuation basis unverified' gate outcome (E170) - they are scored, flagged and "
-              "never anchor references, and several lose their interval labels, which the release discloses per ranking. "
-              "Registering a record cannot cure them: a record changes an outcome only when AA's cost reconciles with the "
-              "record's prices instead of the displayed ones, and no provider tariff read 2026-12-17 differs from AA's displayed prices.")
-    if "E4c (v3.13.0)" not in prices.get("review", ""):
-        prices["review"] = prices.get("review", "").rstrip() + suffix
-    PRICES_PATH.write_text(json.dumps(prices, indent=2, ensure_ascii=False) + "\n")
+    _stale = " E4c (v3.13.0): the E4b review stands"
+    if _stale in (prices.get("review") or ""):
+        prices["review"] = prices["review"].split(_stale)[0].rstrip()
+        PRICES_PATH.write_text(json.dumps(prices, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps({"addedRecords": added_records, "addedRoutes": added_routes,
                       "reports": len(reports_doc["reports"]), "splits": len(splits)}, indent=1))
 

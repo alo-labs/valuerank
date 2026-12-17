@@ -280,7 +280,7 @@ AA footnote (GPT-6.3 Astra (persistent)): Persistent reasoning gives the model a
 - [AA Coding Agent Index v2.1](https://artificialanalysis.ai/agents/coding-agents): the Coding Agent Index cost (FrontierCode 2.0, Terminal-Bench and SWE-Atlas-QnA-AA) for each exact configuration (O50); AA withdrew DeepSWE v1.1 in October 2026 and it is no longer a leaf (O49).
 - AA's own Terminal-Bench 4.1 run (the leaf; [tbench.ai](https://www.tbench.ai/leaderboard/terminal-bench/4.1) rows fill a gap and serve as a cross-check, O37), [Bug Hunt Bench](https://bughunt.productcompass.pm/) owner-published runs, [Cognition's FrontierCode leaderboard](https://cognition.com/data/frontier-code-2.0/data.json) and model-provider results for leaves AA has not run (O36).
 - [SemiAnalysis subscription measurements](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) (owner-selected 2026-10-07) for the ChatGPT plan Value Multiples; [Wokey's gateway medians](https://wokey.ai/claude-max-limits) (2026-12-14, admitted by owner decision O235 and corroborated by the owner's own measurement) for the Claude plan Value Multiples, the SemiAnalysis Claude figures staying recorded and outranked; owner-named transfers are labelled as assumptions.
-- The evidence bundle in `data/scores.json` lists every input artifact with its SHA-256; bundle hash `e958e4e8ee9c0df8960aa6bddeb181bf964bee1a5bbc1ecf33bc8ddae45ec1bd`.
+- The evidence bundle in `data/scores.json` lists every input artifact with its SHA-256; bundle hash `e1b4946772a8d7591f1900645f99281c7e50a0ab22f0c1d367cbfde48ee5e64d`.
 - [Methodology co-design record](research/2026-10-19-methodology-codesign/): the reviewed specification, every owner and editor decision, and each reviewer's findings.
 
 ## Files

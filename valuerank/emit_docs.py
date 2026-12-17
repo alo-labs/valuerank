@@ -57,7 +57,7 @@ LEAF_TRANSFORMS = {
     "tbScience": "z = 100 × resolution rate",
     "critpt": "z = 100 × score",
     "livebench2Overall": "z = LiveBench's weighted Overall of the seven category scores (release 2026-11-06, O67, O211)",
-    "aiCodingDaily": "z = 100 × points / 90",
+    "aiCodingDaily": "z = 100 × points / 80 (O236)",
     "vulcanBench": "z = VulcanBench's combined score (Frontier v4, archived board; O230)",
     "argoBench": "z = Argo-Bench's mean task score out of 100 (v1.4.3; O231)",
 }
