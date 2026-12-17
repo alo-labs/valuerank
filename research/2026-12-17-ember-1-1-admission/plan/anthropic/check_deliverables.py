@@ -7,8 +7,8 @@ Structural checks (exit 1 if any fail): deliverables exist; every manifest row h
 file and a matching SHA-256; every reports.json archive exists and hashes; 13 cells named (nine Pro/Max cells and four
 plan-scope rows); the four stages are recorded in order.
 
-Substantive checks (exit 2 if any fail, lane incomplete): stage 4 actually run and archived; stage 1 done with the
-WebSearch standard mode the brief asks for.
+Substantive checks (exit 2 if any fail, lane incomplete): stage 4 actually run and archived; stage 1 done with WebSearch
+(the brief asks for standard mode; the Mac supplement in standard or extended mode, mode recorded, clears it).
 """
 import datetime as dt
 import hashlib
@@ -95,8 +95,42 @@ check(structural, "four stages recorded in order with outcomes",
 stage4_pages = list(manifest_rows("stage4"))
 check(substantive, "stage 4 (HyperResearch) run, with archived pages", len(stage4_pages) > 0,
       "stage4/MANIFEST.tsv has no pages; run blocked on the Claude Code sign-in (stage4/README.md)")
-check(substantive, "stage 1 used WebSearch standard mode (brief)", False,
-      "no WebSearch tool in this Pi session; direct HTTP/API fetches used; Mac WebSearch supplement pending (PLAN.md)")
+
+
+def websearch_supplement():
+    """Return (mode, verified page count, problems) for the Mac WebSearch supplement, or (None, 0, [reason])."""
+    import re
+    md = P / "stage1" / "supplement-websearch.md"
+    man = P / "stage1" / "archive-websearch" / "MANIFEST.tsv"
+    if not md.exists():
+        return None, 0, ["stage1/supplement-websearch.md missing; Mac WebSearch supplement pending (PLAN.md)"]
+    m = re.search(r"^## Queries \(WebSearch, (standard|extended) mode\)", md.read_text(encoding="utf-8"), re.M)
+    if not m:
+        return None, 0, ["supplement records no WebSearch query mode (standard or extended)"]
+    pages, problems = 0, []
+    if not man.exists():
+        problems.append("stage1/archive-websearch/MANIFEST.tsv missing")
+    else:
+        for line in man.read_text(encoding="utf-8").splitlines()[1:]:
+            cols = line.split("\t")
+            if len(cols) < 5:
+                continue
+            f = man.parent / cols[4]
+            if f.exists() and hashlib.sha256(f.read_bytes()).hexdigest() == cols[2]:
+                pages += 1
+            else:
+                problems.append(f"archive-websearch/{cols[4]} missing or hash mismatch")
+    if pages == 0:
+        problems.append("no verified WebSearch supplement pages")
+    return m.group(1), pages, problems
+
+
+# The brief asks for WebSearch standard mode; extended mode is the stronger form of the same plain web search
+# (coordinator, 2026-12-17 08:20Z). The mode actually used is recorded in the check name.
+ws_mode, ws_pages, ws_problems = websearch_supplement()
+check(substantive, f"stage 1 used WebSearch (standard or extended mode; used: {ws_mode or 'none'}, "
+      f"{ws_pages} verified pages)", ws_mode and not ws_problems,
+      "Pi session had no WebSearch tool; " + "; ".join(ws_problems))
 
 
 def report(title, rows):
