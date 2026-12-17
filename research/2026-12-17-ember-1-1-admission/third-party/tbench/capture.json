@@ -1,0 +1,51 @@
+{
+ "source": "https://www.tbench.ai/?version=4.1",
+ "status": "RENDERED_CAPTURED",
+ "readAt": "2026-12-17T04:28:05Z",
+ "files": [
+  {
+   "url": "https://www.tbench.ai/?version=4.1",
+   "file": "index-v41.html",
+   "status": 200,
+   "fetchedAt": "2026-12-17T04:28:05Z",
+   "bytes": 220640,
+   "sha256": "8b2070cbcf79f60a01acc53c6f88163dcac5900e58e5f40cf7ad5f8ebec228e0"
+  },
+  {
+   "url": "https://www.tbench.ai/?version=4.0",
+   "file": "index-v40.html",
+   "status": 200,
+   "fetchedAt": "2026-12-17T04:28:05Z",
+   "bytes": 220652,
+   "sha256": "ba965d4bd7766896d31d305c39183f63d6a0c22d03df5f444bb2e3975fe798bb"
+  }
+ ],
+ "note": "Rendered capture taken in the built-in browser (1600x1200, 8 s wait, no sign-in), replicating research/2026-12-03-recapture/third-party/tools/capture_tbench.js field-for-field (text, rows, links, tabs, scripts; JSON.stringify(cap,null,2)+'\\n'); the full-page PNG is omitted because the built-in browser cannot write one. The file bytes were rebuilt off-page and match the in-page SHA-256. Findings: the rendered 4.0 board (44 rows, Opus 5.5 (max) top at 64.8%) is a distinct board and has no Muse Ember 1.1 row; the 'version=4.0 serves the 4.1 payload' caveat holds only for the plain-HTTPS flight payload (rows-v40.json). Rendered 4.1 shows 60 rows against 73 in the flight payload. Plain-HTTPS HTML files remain as supporting evidence.",
+ "rendered": [
+  {
+   "url": "https://www.tbench.ai/?version=4.1",
+   "file": "tbench-scrape-2026-12-17.json",
+   "scrapedAt": "2026-12-17T04:52:05.303Z",
+   "bytes": 218875,
+   "sha256": "345b1df9878ac10fc45f62bc49b4d85d1642c1555b33c5d21aad18a99367de3f",
+   "dataRows": 60,
+   "emberRows": [
+    "20 Muse Ember 1.1 (xhigh) Muse Code 47.3% ± 3.6% Dec 7, 2026",
+    "33 Muse Ember (xhigh) 30.6% ± 3.8%",
+    "39 Ember-1 (none) 21.8% ± 3.5%"
+   ]
+  },
+  {
+   "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+   "finalUrl": "https://www.tbench.ai/?version=4.0",
+   "file": "tbench-v40-scrape-2026-12-17.json",
+   "scrapedAt": "2026-12-17T04:54:23.510Z",
+   "bytes": 211804,
+   "sha256": "ab0171829444ba831717e351128b9f44af85adec446580812db405fd8e249457",
+   "dataRows": 44,
+   "emberRows": [
+    "25 Ember-1 (none) 21.8% ± 3.4%"
+   ]
+  }
+ ]
+}

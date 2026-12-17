@@ -1,0 +1,6 @@
+# Stage 4 queries (2026-12-17, UTC headless fetches; no login/cookies)
+- Direct fetches (curl/hyperresearch fetch): intl.cloud.tencent.com/document/product/1300/81315, /81316, /81317, /81318; cloud.tencent.com China docs (1772/128947, 1823/130060, 1823/130079) + product/hunyuan; www.tencentcloud.com/products/tokenhub; artificialanalysis.ai/models/tencent-hy4-flash; openrouter.ai/tencent/hy4; models.dev/api.json; tencent.com Hy4 Flash press release.
+- APIs: hn.algolia.com (Hy4 flash, Tencent Token Plan, item 50538184); api.bsky.app searchPosts (Hy4 flash, Token Plan Tencent, 混元-token-plan variants); api.github.com search/issues+repos (hy4-flash token plan created:>2026-11-17); arctic-shift.photon-reddit.com LocalLLaMA query=Hy4.
+- Web search via direct known URLs only (no search-engine scraping in this stage); Bing-style queries recorded as attempted-or-not in not-reached.tsv.
+- Step 8 gap-fill retries (2026-12-17): Arctic Shift LocalLLaMA "Tencent Hy4" (422); HN Algolia "Token Plan"+"Hy4" combined (0 hits); curl Bing for China deduction page (no Tencent doc hit); doc-id scans listed in not-reached.tsv.
+- hyperresearch fetch utility-scored batches: intl 81315(17)/81316(16)/81317(14)/81318(14); China 130055/130060/130076; HN/Bluesky/GitHub APIs; AA/OpenRouter/HF/GitHub-Hy4flash/models.dev.

@@ -1,0 +1,4 @@
+# DR-SCOPE — Anthropic plan allowances (E3 lane, 2026-12-17)
+Question: What measured end-user allowance (API-priced dollars tied to a meter fraction) do Claude Fable 5.2, Haiku 5.5 and Opus 5.5 get on Claude Pro ($20), Max 5x ($100) and Max 20x/Ultra ($200), from reports measured in 2026-11-18..2026-12-17? Plus O167 freshness: any Anthropic limit/price/metering change since 2026-11-26?
+In scope: priced meter-tied readings (weekly/monthly; five-hour recorded separately, never converted O80/O82); official terms. Out: provider marketing numerators, derived/ratio figures as reports, aggregators as observers, mixed-model weeks (plan-level only).
+Assumptions: efforts pool per model (O87); weekly→monthly x52/12; concordance largest lower ≤1.20× smallest upper (O86); SemiAnalysis is a controlled measurement (O40/O130), not an end-user report.

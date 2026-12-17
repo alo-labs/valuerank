@@ -1,0 +1,104 @@
+[
+ {
+  "cluster_id": "carbon-weight-doubling",
+  "fight": "Did Carbon's quota weight double on 2026-12-01 (1.5x to 3x list), halving Carbon allowances?",
+  "side_a": {
+   "position": "Yes: Wokey states Carbon billed at 3x list since 2026-12-01, Pro week ~$80 halved to ~$40",
+   "claims": [
+    "Carbon has charged at 3x list price since 2026-12-01"
+   ],
+   "sources": [
+    "antigravity-limits-dec-2026-pro-121-neon-40-carbon-wokey"
+   ]
+  },
+  "side_b": {
+   "position": "No Google announcement found; #2199 measures ~3x per-dollar consumption on 2026-12-03 but does not itself state a weight change",
+   "claims": [
+    "Carbon Low/High consume ~3x Neon per API dollar (2026-12-03 measurement)"
+   ],
+   "sources": [
+    "gh-issue-2199-carbon-5h-measurement"
+   ]
+  },
+  "evidence_quality_delta": "Aggregator assertion vs dated observer measurement; neither is a Google announcement",
+  "scope_overlap": "same Dec-01 Carbon metering question, different evidence types",
+  "decision_relevance": "high"
+ },
+ {
+  "cluster_id": "ultra20x-neon-anomaly",
+  "fight": "Is ferghost1's ~$306/week Neon Ultra 20x reading a real allowance or a weekly-sizing bug?",
+  "side_a": {
+   "position": "Real: weekly 4.37% for $13.36 list-cost ledger implies ~$306/week",
+   "claims": [
+    "weekly 4.37% used for traced tokens"
+   ],
+   "sources": [
+    "gh-issue-2086-comments-ultra20x"
+   ]
+  },
+  "side_b": {
+   "position": "Bug: thread is a suspected sizing bug needing corroboration (ANOM)",
+   "claims": [
+    "simultaneous-reset thread flagged as suspected bug"
+   ],
+   "sources": [
+    "gh-issue-2086-comments-ultra20x"
+   ]
+  },
+  "evidence_quality_delta": "single ledger vs no corroborating observer",
+  "scope_overlap": "genuine",
+  "decision_relevance": "high"
+ },
+ {
+  "cluster_id": "carbon-api-price-effect",
+  "fight": "Does the 2026-12-01 Carbon list-price doubling ($2/$10 to $4/$20) change plan allowances?",
+  "side_a": {
+   "position": "Price step is real in the pricing table",
+   "claims": [
+    "Carbon $4/$20 per 1M in Dec 2026 pricing"
+   ],
+   "sources": [
+    "gemini-developer-api-pricing-gemini-api-google-ai-studio"
+   ]
+  },
+  "side_b": {
+   "position": "Google publishes no quota-dollar figure linking list price to plan meter",
+   "claims": [
+    "no stated quota-dollar figure on Google pages"
+   ],
+   "sources": [
+    "plansmd",
+    "faqmd"
+   ]
+  },
+  "evidence_quality_delta": "primary pricing table vs absence of a stated link",
+  "scope_overlap": "scoped differently; both can hold (price changed, plan effect unstated)",
+  "decision_relevance": "medium"
+ },
+ {
+  "cluster_id": "neon-pro-independence",
+  "fight": "Are Kevin13 and 12HCL independent confirmations or one thread?",
+  "side_a": {
+   "position": "Admitted trio stands (AICD + Kevin13 + 12HCL concordant)",
+   "claims": [
+    "largest lower 119.83 <= 1.20 x smallest upper 137.93"
+   ],
+   "sources": [
+    "ai-subscription-usage-limits-chatgpt-vs-claude-vs-gemini-20-vs-100-plans-ai-codi",
+    "antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent"
+   ]
+  },
+  "side_b": {
+   "position": "Kevin13 and 12HCL share one thread, weaker independence",
+   "claims": [
+    "same-thread flag in reports.json"
+   ],
+   "sources": [
+    "paid-google-ai-pro-student-discount-antigravity-gemini-quota-about-36x-smaller-s"
+   ]
+  },
+  "evidence_quality_delta": "concordance arithmetic vs lineage caveat",
+  "scope_overlap": "complication, not refutation",
+  "decision_relevance": "medium"
+ }
+]

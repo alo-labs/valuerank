@@ -138,6 +138,14 @@ DEVELOPER = {
     "Gemini 4 Neon (high)": "Google DeepMind",
     "GPT-6.2 Astra (medium)": "OpenAI",
     "Gemini 4 Neon (medium)": "Google DeepMind",
+    # 2026-12-17 cohort (E4a): Muse Ember 1.1, GPT-6.3 Astra (incl. persistent), Tencent Hy4 Flash.
+    "Muse Ember 1.1": "Meta",
+    "GPT-6.3 Astra (medium)": "OpenAI",
+    "GPT-6.3 Astra (high)": "OpenAI",
+    "GPT-6.3 Astra (xhigh)": "OpenAI",
+    "GPT-6.3 Astra (max)": "OpenAI",
+    "GPT-6.3 Astra (persistent)": "OpenAI",
+    "Tencent Hy4 Flash": "Tencent",
 }
 
 SHORT = {
@@ -233,6 +241,14 @@ SHORT = {
     "Gemini 4 Neon (high)": "Gem 4 Neon (high)",
     "GPT-6.2 Astra (medium)": "GPT-6.2 Astra (medium)",
     "Gemini 4 Neon (medium)": "Gem 4 Neon (medium)",
+    # 2026-12-17 cohort (E4a).
+    "Muse Ember 1.1": "Muse Ember 1.1",
+    "GPT-6.3 Astra (medium)": "GPT-6.3 Astra (medium)",
+    "GPT-6.3 Astra (high)": "GPT-6.3 Astra (high)",
+    "GPT-6.3 Astra (xhigh)": "GPT-6.3 Astra (xhigh)",
+    "GPT-6.3 Astra (max)": "GPT-6.3 Astra (max)",
+    "GPT-6.3 Astra (persistent)": "GPT-6.3 Astra (persistent)",
+    "Tencent Hy4 Flash": "Tencent Hy4 Flash",
 }
 
 # The priority values are ValueRank's quality priorities, not the Artificial
@@ -372,6 +388,15 @@ def check_rendered_path(capture):
     twins = sorted(f"{family} ({effort})" for (family, effort), seen in states.items() if len(seen) > 1)
     if twins:
         raise ValueError("AA plots configurations both with and without fallback (a matching decision is required, E214): " + "; ".join(twins))
+    # E214 extended (E4a): a chart-bare configuration recorded once at its page effort (Tencent Hy4 Flash: bare = high)
+    # must never also be plotted with that effort; the equivalence would be ambiguous.
+    bare_families = {item.get("family") for item in capture.get("points", []) if not item.get("effort")}
+    both_ways = sorted({f"{item.get('family')} ({item.get('model_name')})"
+                        for item in capture.get("points", [])
+                        if item.get("family") in bare_families and item.get("effort") is not None
+                        and item.get("family") in {name for name in CHART_BARE_PAGE_EFFORT}})
+    if both_ways:
+        raise ValueError("AA plots configurations both with and without effort (a matching decision is required, E214): " + "; ".join(both_ways))
 
 
 def frontier_order(row):
@@ -390,7 +415,7 @@ SCOREBOARD_EFFORT = re.compile(r"(\w+) effort|(minimal|low|medium|high|xhigh|max
 # DeepSWE statuses that place a chart configuration on a roster entry (a duplicate row of a mapped configuration included).
 
 
-def scoreboard_matches(names, scoreboard_rows):
+def scoreboard_matches(names, scoreboard_rows, family_names=()):
     """Bug Hunt scoreboard rows for a model answering to one of ``names``, as (effort, row name) pairs."""
 
     matches = []
@@ -402,9 +427,19 @@ def scoreboard_matches(names, scoreboard_rows):
             continue
         if any(label == name or label in VERSION_ALIASES.get(name, ()) for name in names):
             matches.append((effort.group(1) or effort.group(2), row["model"]))
-        elif any(re.fullmatch(re.escape(name) + VERSION_SUFFIX, label) for name in names):
+        elif _version_suffixed(names, label, family_names):
             raise ValueError(f"Bug Hunt scoreboard name {row['model']!r} adds a version to {sorted(names)} without a registered alias (E206)")
     return matches
+
+
+# E4b: a version suffix that is itself a roster family name ("muse ember 1.1" beside "muse ember") names a
+# different release, not this roster model with a version added; it matches only under its own name, so it
+# does not raise here either.
+def _version_suffixed(names, label: str, family_names=()) -> bool:
+    known = set(family_names) | {alias for name in family_names for alias in VERSION_ALIASES.get(name, ())}
+    if label in known:
+        return False
+    return any(re.fullmatch(re.escape(name) + VERSION_SUFFIX, label) for name in names)
 
 
 MEAN_OF = re.compile(r"mean of (\d+)")
@@ -417,7 +452,7 @@ def scoreboard_sample(name):
     return int(match.group(1)) if match else 1
 
 
-def check_bug_hunt_selection(model_id, aa_model, record, scoreboard_rows):
+def check_bug_hunt_selection(model_id, aa_model, record, scoreboard_rows, family_names=()):
     """E206: a matched record is the owner's largest-sample published result for the model at the configuration's exact
     effort, over every harness and route, unless the record states its selection reason.
 
@@ -429,7 +464,7 @@ def check_bug_hunt_selection(model_id, aa_model, record, scoreboard_rows):
         return
     names = roster_names(aa_model)
     candidates = [
-        row for row in scoreboard_rows for effort, _name in scoreboard_matches(names, [row])
+        row for row in scoreboard_rows for effort, _name in scoreboard_matches(names, [row], family_names)
         if exact_match.efforts_match(model_id, aa_model.get("aaVariant"), effort)
     ]
     if not candidates:
@@ -440,13 +475,13 @@ def check_bug_hunt_selection(model_id, aa_model, record, scoreboard_rows):
         raise ValueError(f"Bug Hunt record for {model_id} is not the owner's largest-sample result at its effort and carries no selection reason (E206)")
 
 
-def bug_hunt_cross_harness(model_id, aa_model, scoreboard_rows):
+def bug_hunt_cross_harness(model_id, aa_model, scoreboard_rows, family_names=()):
     """E224: the owner's largest-sample result on each harness for the configuration's exact effort, when Bug Hunt
     reports it on two or more harnesses; None otherwise (a diagnostic of how much the harness moves the leaf)."""
 
     best = {}
     for row in scoreboard_rows:
-        for effort, _name in scoreboard_matches(roster_names(aa_model), [row]):
+        for effort, _name in scoreboard_matches(roster_names(aa_model), [row], family_names):
             if exact_match.efforts_match(model_id, aa_model.get("aaVariant"), effort):
                 current = best.get(row["harness"])
                 if current is None or scoreboard_sample(row["model"]) > current["runs"]:
@@ -477,20 +512,39 @@ def near_order(row):
     return (row["intelligenceGap"], row["totalCostUsd"], row["name"])
 
 
+# E4a: chart-bare label -> page effort, recorded once (Tencent Hy4 Flash: no effort on the chart = high on its page).
+CHART_BARE_PAGE_EFFORT = {"Tencent Hy4 Flash": "high"}
+
+
+def _expected_capture_efforts(item, capture_item):
+    """Capture efforts an inventory row may carry: its own, plus (chart-bare rows) the recorded page effort (E4a)."""
+
+    inventory_effort = str(item.get("evaluatedVariant") or "").casefold()
+    page_effort = CHART_BARE_PAGE_EFFORT.get(item.get("name"))
+    if inventory_effort == "reasoning":
+        efforts = {None}
+        if page_effort:
+            efforts.add(page_effort)
+        return efforts, inventory_effort
+    efforts = {frontier_effort(inventory_effort)}
+    if page_effort is not None and frontier_effort(inventory_effort) == page_effort:
+        efforts.add(None)  # bare chart label carrying its page effort (E4a)
+    return efforts, inventory_effort
+
+
 def capture_row_matches(item, capture_item):
     """True when an inventory row agrees with its capture row on identity, display index and cost."""
 
     if capture_item is None:
         return False
-    inventory_effort = str(item.get("evaluatedVariant") or "").casefold()
-    expected_capture_effort = None if inventory_effort == "reasoning" else frontier_effort(inventory_effort)
+    expected_efforts, inventory_effort = _expected_capture_efforts(item, capture_item)
     capture_fallback = capture_item.get("fallback")
     captured_has_fallback = capture_fallback is True or "fallback" in str(capture_fallback or "").casefold()
     url = item.get("sourceUrl")
     return not (
         capture_item.get("model_name") != item.get("name")
         or capture_item.get("family") != item.get("family")
-        or capture_item.get("effort") != expected_capture_effort
+        or capture_item.get("effort") not in expected_efforts
         or captured_has_fallback != ("fallback" in inventory_effort)
         or capture_item.get("intelligence_index_display") != item.get("intelligenceIndex")
         or round(require_number(capture_item.get("total_cost_usd"), f"{url}.total_cost_usd"), 2)
@@ -831,7 +885,7 @@ def main(*, root: Path = ROOT, data: Path = DATA) -> int:
         inventory_effort = str(frontier_item.get("evaluatedVariant") or "").casefold()
         selected_effort = aa_model.get("aaVariant")
         if inventory_effort == "reasoning":
-            if selected_effort is not None:
+            if selected_effort is not None and CHART_BARE_PAGE_EFFORT.get(frontier_item.get("name")) != selected_effort:
                 raise ValueError(f"AA reasoning-only frontier identity has an unexpected selected effort for {model_id}")
         else:
             normalized_effort = frontier_effort(inventory_effort)
@@ -901,6 +955,7 @@ def main(*, root: Path = ROOT, data: Path = DATA) -> int:
             )
         ],
     }
+    cohort_families = {name for entry in aa_models.values() for name in roster_names(entry)}  # E4b: version-named roster families (Muse Ember 1.1 beside Muse Ember)
     cohort_ids = set(aa_models)
     display_names = [item["displayName"] for item in aa_models.values()]
     if len(set(display_names)) != len(display_names):
@@ -939,7 +994,7 @@ def main(*, root: Path = ROOT, data: Path = DATA) -> int:
             raise ValueError(f"identity mapping missing: {display_name}")
         family = model_family(aa_model)
         bug_hunt = exact_bug_hunt(model_id, aa_model.get("aaVariant"), bug_hunt_by_id[model_id])
-        check_bug_hunt_selection(model_id, aa_model, bug_hunt, scoreboard_rows)
+        check_bug_hunt_selection(model_id, aa_model, bug_hunt, scoreboard_rows, cohort_families)
         if family_primary_ids.get(family) == model_id:
             tier = aa_tiers[family]
         else:
@@ -956,7 +1011,7 @@ def main(*, root: Path = ROOT, data: Path = DATA) -> int:
             "aaFrontierIntelligenceGap": tier["intelligenceGap"],
             "aaFrontierFootnote": tier["footnote"],
             "bugHunt": bug_hunt,
-            "bugHuntCrossHarness": bug_hunt_cross_harness(model_id, aa_model, scoreboard_rows),
+            "bugHuntCrossHarness": bug_hunt_cross_harness(model_id, aa_model, scoreboard_rows, cohort_families),
             "rankDeepSWE": deepswe_model.get("sourceOrder") if deepswe_model else None,
             "deepsweEffort": deepswe_model.get("effort") if deepswe_model else None,
             "deepswePassAt1": (require_number(deepswe_model["scorePct"], f"{model_id}.DeepSWE scorePct") / 100) if deepswe_model else None,

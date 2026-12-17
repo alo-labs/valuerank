@@ -57,7 +57,7 @@ LEAF_TRANSFORMS = {
     "tbScience": "z = 100 × resolution rate",
     "critpt": "z = 100 × score",
     "livebench2Overall": "z = LiveBench's weighted Overall of the seven category scores (release 2026-11-06, O67, O211)",
-    "aiCodingDaily": "z = 100 × points / 90",
+    "aiCodingDaily": "z = 100 × points / 80 (O236)",
     "vulcanBench": "z = VulcanBench's combined score (Frontier v4, archived board; O230)",
     "argoBench": "z = Argo-Bench's mean task score out of 100 (v1.4.3; O231)",
 }
@@ -1780,12 +1780,12 @@ def separability_text(facts):
 
 
 def aicd_narrow_text(api, plan):
-    """E263: AI Coding Daily's noise is read as eight trials of the points share; the n = 90 reading is a sensitivity (O228)."""
+    """E263: AI Coding Daily's noise is read as eight trials of the points share; the n = 80 reading is a sensitivity (O228; O236)."""
 
     if "aicdNarrow" not in api:
         return ""
-    return (" AI Coding Daily's noise treats its eight graded projects as eight trials of the share of 90 points (n = 8, the wide reading, E263, O228); "
-            f"read as 90 trials, the median threshold would be {api['aicdNarrow']['medianSeparation']:.1f} (API) and "
+    return (" AI Coding Daily's noise treats its eight graded projects as eight trials of the share of 80 points (n = 8, the wide reading, E263, O228; O236); "
+            f"read as 80 trials, the median threshold would be {api['aicdNarrow']['medianSeparation']:.1f} (API) and "
             f"{plan['aicdNarrow']['medianSeparation']:.1f} (Plan), with {api['aicdNarrow']['separableAdjacentPairs']} and "
             f"{plan['aicdNarrow']['separableAdjacentPairs']} adjacent ranks separable.")
 

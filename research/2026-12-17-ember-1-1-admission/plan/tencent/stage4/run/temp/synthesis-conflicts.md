@@ -1,0 +1,1 @@
+No factual conflicts found across drafts A/B/C. (Draft B's steelman arithmetic uses the same 81315x81316 terms as Draft A; disagreements were about evidentiary status, resolved in favour of Draft B's rebuttal + Draft A's terms.)

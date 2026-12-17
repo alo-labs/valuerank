@@ -1,0 +1,8 @@
+# Stage 2 notes — Tencent (researcher loop by hand, deep-research method)
+Question: Hy4 Flash allowance on Tencent first-party personal subscription tiers, window 2026-11-17..2026-12-17; changes since 2026-11-26.
+- models.dev tencent-token-plan + intl both list hy4-flash (release 2026-11-16) -> inclusion (third-party catalog, corroborated by Tencent docs below).
+- Intl Token Plan Personal (doc 1300/81315, updated 2026-12-16): Lite $7/1000cr, Standard $17/2600cr, Pro $51/7900cr, Max $103/15900cr per month; all tiers list Hy4 flash hy4-flash; credits forfeited monthly; no PAYG fallback on exhaustion; dynamic model library caveat; DeepSeek-V4-Flash vendor-direct "to be discontinued on December 10, 2026" (not Hy4 Flash).
+- Intl Credit Deduction Rules (doc 1300/81316, updated 2026-12-16): Hy4 flash list coefficients: non-cached input 10.938, output 43.906, cached input 0.469 credits/1M (no cache-write rows). Promotions: 2026-11-16..12-03 22:59:59 Beijing: Hy4 flash at 50% (5.469/21.953/0.234); 2026-12-04..12-16 12:00 Beijing: Hy4 flash 9.625/38.638/0.413. Kimi K3 cache-write counting starts 2026-11-20 (other model).
+- China product page (stage1): Hy Token Plan 28/78/238/468 CNY = 560/1560/4760/9360 credits; PAYG Hy4 flash 0.5/2/0.02 CNY/1M. China doc pages fetched as unreadable JS shells (not relied on).
+- Press release 2026-11-16: Hy4 flash API ~$0.070/$0.281/$0.003 per 1M (matches AA 0.07/0.281/0.003).
+- Part B: no new eligible report found in stage2 sweeps (HN tokenplan, Bluesky tokenplan CN, GitHub). nafnlaus $103 = intl Max USD 103 — identity resolved, still wrong model/outside window.

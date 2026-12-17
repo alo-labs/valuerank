@@ -196,7 +196,7 @@ def test_registry_figures_name_changes_and_refuse_two_semianalysis_dates():
     capture["comparison_to_previous_capture"].update(added=["A (max)"], removed=["B (low)"])
     assert f.registry_figures(capture, plan, "2026-10-23")["aa.vertexChanges"] == "A (max) entered and B (low) left"
     # O185: the gap is counted from the release cutoff, "after" it when the search followed the cutoff.
-    assert (f.registry_figures(capture, plan, "2026-10-23")["evidence.searchGapSide"], f.registry_figures(capture, plan, "2026-12-05")["evidence.searchGapSide"]) == ("after", "before")
+    assert (f.registry_figures(capture, plan, "2026-10-23")["evidence.searchGapSide"], f.registry_figures(capture, plan, "2026-12-20")["evidence.searchGapSide"]) == ("after", "before")
     plan["routes"] = [dict(route, sourcePublicationDate="2026-01-01") if i == 0 and route.get("sourceEvidenceId") == "semianalysis" else route
                       for i, route in enumerate(sorted(plan["routes"], key=lambda route: route.get("sourceEvidenceId") != "semianalysis"))]
     plan["routes"][0]["valueMultipleKind"] = "controlled_account_workload_projection"
@@ -258,7 +258,7 @@ def test_subset_strata_and_excluded_missing_leaves_render_from_the_build(tmp_pat
         section["incompleteEvidence"] = []
     # Reviewer 78 H: with nothing in neither ranking, a consistent copy's cohort is the ranked rows alone, so the
     # configurations that were excluded leave the captured cohort too (or the coverage figures do not close).
-    with pytest.raises(f.FigureError, match=r"coverage does not close: 28 ranked \+ 0 in neither != cohort 31"):
+    with pytest.raises(f.FigureError, match=r"coverage does not close: 29 ranked \+ 0 in neither != cohort 38"):
         f.named_figures(empty)
     data = tmp_path / "data"
     shutil.copytree(DATA, data, ignore=shutil.ignore_patterns("site", "*.html"))
@@ -269,15 +269,15 @@ def test_subset_strata_and_excluded_missing_leaves_render_from_the_build(tmp_pat
     capture["retained"] = [item for item in capture["retained"] if item["sourceUrl"] not in urls]
     (data / "aa_frontier_capture.json").write_text(json.dumps(capture))
     figures = f.named_figures(empty, data)
-    assert figures["cohort.size"] == figures["rankedAny"] == "28" and figures["excluded"] == "0"
+    assert figures["cohort.size"] == figures["rankedAny"] == "29" and figures["excluded"] == "0"
     assert figures["subsetStrata"] == "no ranking has a subset stratum" and figures["excluded.missingCore"] == "none"
     # O226: an excluded configuration whose only missing leaves are another ranking's added leaves is not listed.
     added = json.loads(json.dumps(SCORES))
     for item in added["v3Tracks"]["max"]["incompleteEvidence"]:
         if item["id"] == "muse-ember-xhigh":
             item["missing"] = ["livebench2Overall"]
-    assert f.named_figures(added)["excluded.missingCore"] == ("Muse Ember (max) lacks Bug Hunt Bench and VulcanBench Frontier v4 (archived); "
-                                                              "Gemini 4 Carbon (high) lacks VulcanBench Frontier v4 (archived)")
+    assert f.named_figures(added)["excluded.missingCore"] == ("GPT-6.3 Astra (persistent), Muse Ember (max) and Tencent Hy4 Flash (high) lack Bug Hunt Bench and VulcanBench Frontier v4 (archived); "
+                                                              "GPT-6.3 Astra (high), GPT-6.3 Astra (max), GPT-6.3 Astra (medium), GPT-6.3 Astra (xhigh) and Gemini 4 Carbon (high) lack VulcanBench Frontier v4 (archived)")
 
 
 def test_excluded_configurations_partition_into_five_classes():
@@ -288,15 +288,14 @@ def test_excluded_configurations_partition_into_five_classes():
     # O226: excluded means ranked in none of the three rankings; the ValueRank ranking ranks every other configuration.
     excluded = set.intersection(*({item["id"] for item in section["incompleteEvidence"]} for section in (SCORES["v3"], *SCORES["v3Tracks"].values())))
     figures = f.family_figures(SCORES, excluded, order)
-    # O226: Claude Fable 5.2 (max) is ranked in the ValueRank ranking.
-    assert figures["excluded.frontierPrimaries"] == "Muse Ember (max)"
-    # O226: every other frontier point is ranked in the ValueRank ranking.
-    assert figures["excluded.frontierPoints"] == "Muse Ember (xhigh)"
-    assert figures["excluded.nearPrimaries"] == "Gemini 4 Carbon (high)"  # O230: it has no VulcanBench row
-    assert figures["excluded.nearPoints"] == "none"  # O226: both are ranked in the ValueRank ranking
+    # v3.13.0: GPT-6.3 Astra (max) and Tencent Hy4 Flash are frontier primaries ranked in no ranking (missing VulcanBench/Bug Hunt).
+    assert figures["excluded.frontierPrimaries"] == "GPT-6.3 Astra (max) and Tencent Hy4 Flash (high)"
+    assert figures["excluded.frontierPoints"] == "GPT-6.3 Astra (high) and GPT-6.3 Astra (xhigh)"
+    assert figures["excluded.nearPrimaries"] == "none"
+    assert figures["excluded.nearPoints"] == "GPT-6.3 Astra (medium) and GPT-6.3 Astra (persistent)"
     assert figures["excluded.nearFamilyPoints"] == "none"
-    # O223/O145: the 14 configurations retained at 2026-11-26 left the cohort, so none is retained.
-    assert figures["excluded.retainedPoints"] == "none"
+    # O145 at this release: Gemini 4 Carbon and both Muse Ember rows are retained one release.
+    assert figures["excluded.retainedPoints"] == "Gemini 4 Carbon (high), Muse Ember (max) and Muse Ember (xhigh)"
     with pytest.raises(f.FigureError, match="do not partition"):
         f.family_figures(SCORES, excluded | {"not-in-the-cohort"}, order)
 

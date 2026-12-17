@@ -22,7 +22,12 @@ EFFORT_EQUIVALENTS = {
     "mimo-v2-6-flash": ({"enabled"}, "AA lists one reasoning mode; thinking toggle switched on"),
     # O66 (2026-10-25): Moonshot documents reasoning_effort low / high / max with max the default; AA's effort-less row is max.
     "kimi-k3-1-pro": ({"max"}, "AA lists no effort; owner decision O66 takes Kimi K3.1 Pro at max, its maximum and default effort"),
+    # E4a (2026-12-17 AA capture): Tencent Hy4 Flash is plotted bare (no effort in the chart name) at page effort high.
+    "tencent-hy4-flash": ({"high"}, "chart label \"Tencent Hy4 Flash\" (no effort) = page effort high; E214 stops the build if AA ever plots it both ways"),
 }
+
+# E4a: chart-bare configurations whose page effort is recorded once here (chart effort None -> page effort).
+CHART_BARE_PAGE_EFFORT = {"tencent-hy4-flash": "high"}
 
 # tbench.ai leaderboard base names (effort removed) mapped to ValueRank model ids. O33: a family ranked at several
 # efforts names every configuration; the effort match below still picks only the row for the configuration's own effort.
@@ -54,6 +59,11 @@ TB4_BASE_NAMES = {
     "DeepSeek V4 Pro": "deepseek-v4-pro",
     "DeepSeek V4 Flash": "deepseek-v4-flash",
     "Muse Spark 1.3": ("muse-spark-1-3", "muse-spark-1-3-xhigh"),
+    # E4a (2026-12-17 cohort): GPT-6.3 Astra efforts (persistent is its own configuration), Muse Ember 1.1, Tencent Hy4 Flash.
+    "GPT-6.3 Astra": ("gpt-6.3-astra-persistent", "gpt-6.3-astra-medium", "gpt-6.3-astra-high", "gpt-6.3-astra-xhigh", "gpt-6.3-astra"),
+    "Muse Ember 1.1": ("muse-ember-1-1",),
+    "Tencent Hy4 Flash": ("tencent-hy4-flash",),
+    "Hy4 Flash": ("tencent-hy4-flash",),  # tbench.ai's own base name for the same model
 }
 
 # Pre-registered agent preference (E225): vendor-neutral harnesses first, then the vendor agents observed for cohort rows,

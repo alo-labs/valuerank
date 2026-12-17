@@ -7,15 +7,15 @@
   "selectedPage": "https://artificialanalysis.ai/models/claude-haiku-5-5-medium",
   "summary": {
     "rank": {
-      "api": 24,
-      "plan": 24
+      "api": 26,
+      "plan": 25
     },
     "overall": {
-      "api": 37.04383412870473,
-      "plan": 45.67443272169529
+      "api": 33.443633785774374,
+      "plan": 41.66868446393309
     },
-    "quality": 27.56591029559372,
-    "qualityRank": 24,
+    "quality": 27.40301403671679,
+    "qualityRank": 25,
     "coverage": {
       "pct": 100.0,
       "costAvailable": true,
@@ -26,9 +26,7 @@
     "grade": "measured",
     "rankingEligible": true,
     "exclusionReasons": [],
-    "flags": [
-      "AA cost caveat: Claude Haiku 5.5 has 5x higher pricing on longer-context inputs which are not currently reflected; we are working to include this in cost figures across Artificial Analysis."
-    ]
+    "flags": []
   },
   "dimensions": [
     {
@@ -44,7 +42,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -62,7 +60,7 @@
         "name": "Artificial Analysis Terminal-Bench 4.1 run (mini-SWE-agent)",
         "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": "mini-SWE-agent",
       "note": null,
       "grade": "measured"
@@ -80,7 +78,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/automationbench-aa"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -93,12 +91,12 @@
       "value": 16.0,
       "decimals": 1,
       "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": 11.49425287356322,
+      "normalized": 10.19108280254777,
       "source": {
         "name": "Bug Hunt Bench published runs",
         "url": "https://bughunt.productcompass.pm/"
       },
-      "observedAt": "2026-12-02",
+      "observedAt": "2026-12-14",
       "evaluatedVariant": "Haiku 5.5 (medium effort) / Claude Code",
       "note": null,
       "grade": "measured"
@@ -116,7 +114,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://vulcanbench.com/leaderboard.html"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": "Haiku 5.5 (medium) / Claude Code",
       "note": null,
       "grade": "measured"
@@ -134,7 +132,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/omniscience"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -152,7 +150,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/gdp-pdf"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -170,7 +168,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/hle-diamond"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -188,7 +186,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/terminal-bench-science"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -206,15 +204,15 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/critpt-v2"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
     }
   ],
   "cost": {
-    "apiUsd": 66.7894574896352,
-    "planUsd": 1.5037014791651608,
+    "apiUsd": 220.21623556489217,
+    "planUsd": 4.957960306931676,
     "notRanked": null,
     "route": {
       "id": "claude-pro-claude-haiku-5-5-medium-common-opus55-assumption",
@@ -234,19 +232,18 @@
     "planFlags": [
       "workload-unmatched",
       "owner-named transfer (assumption)",
-      "owner-admitted evidence dated after the 2026-12-03 cutoff (O235)",
       "valuation basis unverified",
       "observed-usage multiple; full utilisation not established"
     ],
     "costScore": {
-      "api": 65.47760562803776,
-      "plan": 100.0
+      "api": 51.56549303294714,
+      "plan": 84.46569574558198
     },
     "components": [
       {
         "key": "aa-briefcase",
         "label": "AA-Briefcase",
-        "costUsd": 12.103220396275514,
+        "costUsd": 48.864330252798645,
         "completeness": "confirmed-complete",
         "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
         "agent": null,
@@ -255,7 +252,7 @@
       {
         "key": "gdp-pdf",
         "label": "GDP.pdf",
-        "costUsd": 2.0572298,
+        "costUsd": 8.8310498,
         "completeness": "confirmed-complete",
         "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
         "agent": null,
@@ -264,7 +261,7 @@
       {
         "key": "automationbench-aa",
         "label": "AutomationBench-AA",
-        "costUsd": 12.574899683319442,
+        "costUsd": 13.64005317505259,
         "completeness": "confirmed-complete",
         "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
         "agent": null,
@@ -273,7 +270,7 @@
       {
         "key": "terminalbench-4-1",
         "label": "Terminal-Bench 4.1 (AA Index run)",
-        "costUsd": 12.789680501671757,
+        "costUsd": 50.57245095356788,
         "completeness": "confirmed-complete",
         "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
         "agent": null,
@@ -282,7 +279,7 @@
       {
         "key": "frontiercode-2-0",
         "label": "FrontierCode 2.0",
-        "costUsd": 10.059377233231329,
+        "costUsd": 30.890403723419762,
         "completeness": "confirmed-complete",
         "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
         "agent": null,
@@ -291,14 +288,14 @@
       {
         "key": "terminal-bench-science",
         "label": "Terminal-Bench-Science",
-        "costUsd": 17.20504987513716,
+        "costUsd": 67.4179476600533,
         "completeness": "confirmed-complete",
         "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
         "agent": null,
         "admitted": true
       }
     ],
-    "aaCostCaveat": "Claude Haiku 5.5 has 5x higher pricing on longer-context inputs which are not currently reflected; we are working to include this in cost figures across Artificial Analysis.",
+    "aaCostCaveat": null,
     "selectionReason": "larger observed multiple (observed-workload multiple — target-workload ordering not identified)",
     "planAmount": {
       "amountKind": "assumed API-equivalent consumption (owner-named transfer)",
@@ -334,10 +331,10 @@
       "case": 2,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 1.5037014791651608,
+      "usdPerRun": 4.957960306931676,
       "selected": true,
-      "planRank": 24,
-      "planValue": 45.67443272169529
+      "planRank": 25,
+      "planValue": 41.66868446393309
     },
     {
       "id": "claude-max20x-claude-haiku-5-5-medium-common-opus55-assumption",
@@ -352,7 +349,7 @@
       "case": 2,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 1.561595919795071,
+      "usdPerRun": 5.148848154428154,
       "selected": false,
       "planRank": null,
       "planValue": null
@@ -370,7 +367,7 @@
       "case": 2,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 1.9634314172049374,
+      "usdPerRun": 6.4737683421640595,
       "selected": false,
       "planRank": null,
       "planValue": null
@@ -388,7 +385,7 @@
       "case": 2,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 44.52630499309013,
+      "usdPerRun": 146.81082370992812,
       "selected": false,
       "planRank": null,
       "planValue": null
@@ -404,7 +401,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 1.0
+        "frontier": 0.0
       },
       {
         "stratum": "S1",
@@ -413,7 +410,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 1.0
+        "frontier": 0.0
       },
       {
         "stratum": "S2",
@@ -422,7 +419,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.9424
+        "frontier": 0.0
       },
       {
         "stratum": "S1",
@@ -431,7 +428,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 1.0
+        "frontier": 0.0
       },
       {
         "stratum": "S1M",
@@ -440,7 +437,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 1.0
+        "frontier": 0.0
       },
       {
         "stratum": "S1T",
@@ -449,7 +446,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.8804
+        "frontier": 0.0
       },
       {
         "stratum": "S1T",
@@ -458,7 +455,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.8806
+        "frontier": 0.0
       }
     ],
     "plan": [
@@ -469,7 +466,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 1.0
+        "frontier": 0.0
       },
       {
         "stratum": "S1",
@@ -529,7 +526,8 @@
   },
   "intervals": {
     "api": {
-      "withheld": "no interval label: AA's cost omits a pricing term (O94); competes over its published cost up to the stated factor"
+      "definite": "disproved",
+      "possible": "disproved"
     },
     "plan": null
   },
@@ -560,20 +558,28 @@
     },
     {
       "version": "v3.12.0",
-      "date": "2026-12-17",
+      "date": null,
       "rank": {
         "api": 24,
-        "plan": 24
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.13.0",
+      "date": "2026-12-17",
+      "rank": {
+        "api": 26,
+        "plan": 25
       }
     }
   ],
   "frontier": {
-    "onAaFrontier": true,
-    "aaFrontierNote": "On the observed Artificial Analysis Intelligence Index versus total cost frontier as Claude Haiku 5.5 (medium).",
-    "tier": "frontier",
+    "onAaFrontier": false,
+    "aaFrontierNote": "Not on the observed Artificial Analysis Intelligence Index versus total cost frontier.",
+    "tier": "left cohort",
     "configuration": "Claude Haiku 5.5 (medium)",
-    "intelligenceGap": 0,
-    "footnote": "Claude Haiku 5.5 has 5x higher pricing on longer-context inputs which are not currently reflected; we are working to include this in cost figures across Artificial Analysis."
+    "intelligenceGap": null,
+    "footnote": null
   },
   "rankings": [
     {
@@ -583,12 +589,12 @@
       "shown": true,
       "rankingEligible": true,
       "rank": {
-        "api": 24,
-        "plan": 24
+        "api": 26,
+        "plan": 25
       },
       "overall": {
-        "api": 37.04383412870473,
-        "plan": 45.67443272169529
+        "api": 33.443633785774374,
+        "plan": 41.66868446393309
       }
     },
     {
@@ -613,12 +619,12 @@
       "shown": false,
       "rankingEligible": true,
       "rank": {
-        "api": 12,
+        "api": 14,
         "plan": 12
       },
       "overall": {
-        "api": 43.75548281726367,
-        "plan": 49.442793910463706
+        "api": 38.12135561299452,
+        "plan": 48.85859782180421
       }
     }
   ]

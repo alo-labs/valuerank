@@ -1,0 +1,7 @@
+# Stage 4 archive note (full redo; light run under run-light/)
+
+- `archive/` holds every page the full-run stage-4 README/final report relies on, as fetched (raw bytes, timeout 120), each with a row in `MANIFEST.tsv` (canonical columns url, fetched_utc, sha256, bytes, file, http_status). `not-reached.tsv` lists non-200/attempts (Arctic Shift 422s), kept as evidence and not relied on. `queries.md` logs every query; `prompt-hr.txt` + `hr-launch.log` record the run setup and the by-hand route choice (no `claude -p`, no re-authentication; browser-fetcher skipped, queue 0).
+- Period-pinned imports (byte-identical, hashed rows in `stage1/archive/MANIFEST.tsv`): SearchInformed chart JPEGs (f0fe9b64…, 6c7bd148…), FinalEditor5344 post JSON, AICD 2026-12-02 snapshot (1ae87c91…). Fresh re-fetches of moving pages (AICD, help, tracker) hash-differ from stage-1 captures by fetch time; numbers were spot-checked unchanged (AICD GPT-6.3/GPT-6.2 rows identical).
+- Secrets: none stored. No cookies, tokens, or credentials were written or printed.
+- Vault: `e3-openai/hr-vault` (outside the repo), tag `openai-plan-allowance-cd800c` (prior light tag `plan-allowance-openai-e3-52560c` left untouched). Run dir copied to `run/` (incl. temp, shims); vault DB not copied.
+- `run-light/` is the run-2 light-tier run preserved verbatim by `git mv` (its MANIFEST file paths still read `stage4/archive/…`; bytes verified by sha256 under the new prefix).

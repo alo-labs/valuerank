@@ -261,7 +261,7 @@ def covariance_allocation(z_by_leaf: dict, weights: dict) -> dict:
     total_weight = sum(weights[leaf] for leaf in leaves)
     composite = [sum(weights[leaf] * z_by_leaf[leaf][index] for leaf in leaves) / total_weight for index in range(size)]
     centre = statistics.fmean(composite)
-    variance = sum((value - centre) ** 2 for value in composite) / size
+    variance = sum((value - centre) * (value - centre) for value in composite) / size  # x*x, not x**2: libm pow determinism
     if variance <= 0:
         return {"status": "not estimable on this panel (no composite variance)", "allocation": {}}
     allocation = {}

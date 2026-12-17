@@ -1,0 +1,48 @@
+{
+  "sub_questions": [
+    "What weekly/monthly allowance does Claude Opus 5.5 get on Claude Pro, Claude Max 5x and Claude Max 20x (Ultra)?",
+    "What weekly/monthly allowance does Claude Fable 5.2 get on Pro, Max 5x and Max 20x (Ultra), given the 50% Fable half-week cap and usage-credits-only access on Pro?",
+    "What weekly/monthly allowance does Claude Haiku 5.5 get on Pro, Max 5x, Max 20x, Free, Team seats and Enterprise?",
+    "Are the Ultra Fable 5.2 candidates (orwamahmoud, Apprehensive_Sky5123) concordant under O86 on matched meter definitions?",
+    "Is there a second independent observer for Huryn Max 5x Opus/Fable or for Apprehensive Ultra Opus in the window?",
+    "Did Anthropic change any limit, price, metering or availability since 2026-11-26, including the 2026-12-07 purchased-credit expiry and the user-reported 2026-11-10 free reset?"
+  ],
+  "entities": [
+    {"name": "Claude Opus 5.5", "type": "model", "required_fields": ["weekly/monthly allowance per plan", "observer/date/flags"]},
+    {"name": "Claude Fable 5.2", "type": "model", "required_fields": ["weekly/monthly allowance per plan", "half-week cap handling", "observer/date/flags"]},
+    {"name": "Claude Haiku 5.5", "type": "model", "required_fields": ["weekly/monthly allowance per plan", "observer/date/flags"]},
+    {"name": "Claude Pro $20", "type": "plan", "required_fields": ["Opus reading", "Fable reading", "Haiku reading"]},
+    {"name": "Claude Max 5x $100 (named Claude Max)", "type": "plan", "required_fields": ["Opus reading", "Fable reading", "Haiku reading"]},
+    {"name": "Claude Max 20x $200 (named Claude Ultra)", "type": "plan", "required_fields": ["Opus reading", "Fable reading", "Haiku reading"]},
+    {"name": "Pawel Huryn", "type": "observer", "required_fields": ["readings", "dates", "flags"]},
+    {"name": "Apprehensive_Sky5123", "type": "observer", "required_fields": ["readings", "dates", "flags"]},
+    {"name": "orwamahmoud", "type": "observer", "required_fields": ["readings", "dates", "flags"]}
+  ],
+  "required_formats": ["per-cell verdict table (13 cells)", "O86 concordance test per cell"],
+  "required_sections": ["## 5. Per-cell verdicts and what would settle each cell"],
+  "required_section_headings": [
+    "## 1. Anthropic plan terms and changes since 2026-11-26",
+    "## 2. Opus 5.5 measured allowances by plan",
+    "## 3. Fable 5.2 measured allowances by plan",
+    "## 4. Haiku 5.5 and the hunt for a second independent observer",
+    "## 5. Per-cell verdicts and what would settle each cell"
+  ],
+  "time_horizons": ["window 2026-11-17..2026-12-17; readings after 2026-12-17 queued"],
+  "time_periods": [
+    {"period": "2026-11-19..2026-11-20", "type": "event-anchored", "primary_source": "Huryn Max 5x Opus and Fable X/chart measurement", "issuer": "Pawel Huryn"},
+    {"period": "2026-11-30..2026-12-02", "type": "event-anchored", "primary_source": "Apprehensive_Sky5123 4-week Ultra fit posts", "issuer": "Apprehensive_Sky5123"},
+    {"period": "2026-12-13", "type": "event-anchored", "primary_source": "orwamahmoud Bluesky Fable exhaustion post", "issuer": "orwamahmoud"},
+    {"period": "2026-12-07", "type": "event-anchored", "primary_source": "Anthropic purchased usage-credit 12-month expiry in force", "issuer": "Anthropic"}
+  ],
+  "scope_conditions": ["window 2026-11-17..2026-12-17 only", "five-hour readings never converted (O80/O82)", "weekly to monthly x52/12", "provider marketing figures never numerators", "provider terms are Part A only, never reports"],
+  "pipeline_tier": "full",
+  "response_format": "structured",
+  "citation_style": "wikilink",
+  "levers": {
+    "register": "analyze",
+    "register_confidence": "high",
+    "domain_notes": "Sourcing: primary Anthropic pricing/help pages and raw end-user measurements (Reddit author history via Arctic Shift, Bluesky threads, X chart) outrank trackers and marketing; a qualifying reading must pair a gauge move with known tokens/list-cost for one named model and plan with an archive hash. Recency to 2026-12-17 matters; post-cutoff readings are queued, not admitted.",
+    "inference_depth": "deep",
+    "rationale": {"register": "query asks for measured allowances and a yes/no second-observer verdict - evaluation-shaped", "inference_depth": "answer likely lives in gray literature (Reddit mirrors, Bluesky, X); inference over absences required"}
+  }
+}

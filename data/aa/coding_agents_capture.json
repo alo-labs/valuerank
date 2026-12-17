@@ -1,12 +1,12 @@
 {
   "schemaVersion": "valuerank-aa-coding-agents/v1",
   "source": "https://artificialanalysis.ai/agents/coding-agents",
-  "capturedAt": "2026-12-03T04:51:33Z",
+  "capturedAt": "2026-12-17T04:54:57Z",
   "costFields": {
     "total": "sums.costUsd (AA 'Total Cost Across the Artificial Analysis Coding Agent Index')",
     "perTask": "mean.costUsd (AA average pay-per-token API cost per task)"
   },
-  "responseSha256": "0241ee047b63470eeb2b67c4441ccc35dd2d4cf346e820713917c90874e7d80b",
+  "responseSha256": "aaf6e27030fa584476826b367e64ce4e4c7a4b9a1f05817fd91789c384182fab",
   "notes": [],
   "configurations": [
     {
@@ -18,7 +18,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.454992429673075,
-      "totalCostUsd": 3068.5694432570263,
+      "totalCostUsd": 3068.569443257068,
       "meanCostPerTaskUsd": 9.459023214443901,
       "pricedTaskCount": 324.406588,
       "components": [
@@ -73,7 +73,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.554659278266536,
-      "totalCostUsd": 3208.921979548501,
+      "totalCostUsd": 3208.921979548541,
       "meanCostPerTaskUsd": 9.750051288560172,
       "pricedTaskCount": 329.118472,
       "components": [
@@ -128,7 +128,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.523166593352884,
-      "totalCostUsd": 1482.3536364706674,
+      "totalCostUsd": 1482.3536364706968,
       "meanCostPerTaskUsd": 4.452750169905282,
       "pricedTaskCount": 332.907435,
       "components": [
@@ -361,7 +361,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.479626849136527,
-      "totalCostUsd": 716.1512547463049,
+      "totalCostUsd": 716.1512547463135,
       "meanCostPerTaskUsd": 2.4949967536178352,
       "pricedTaskCount": 287.034945,
       "components": [
@@ -421,7 +421,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.557395478983382,
-      "totalCostUsd": 14247.802169260687,
+      "totalCostUsd": 14247.802169260489,
       "meanCostPerTaskUsd": 44.22449825671103,
       "pricedTaskCount": 322.1699,
       "components": [
@@ -481,7 +481,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.530418705875964,
-      "totalCostUsd": 848.8069090038825,
+      "totalCostUsd": 848.8069090038725,
       "meanCostPerTaskUsd": 2.89038509425835,
       "pricedTaskCount": 293.665682,
       "components": [
@@ -541,7 +541,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.584719045291626,
-      "totalCostUsd": 4731.026295505244,
+      "totalCostUsd": 4731.026295505239,
       "meanCostPerTaskUsd": 15.469299652229711,
       "pricedTaskCount": 305.833257,
       "components": [
@@ -660,7 +660,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.581586322906484,
-      "totalCostUsd": 3900.4047723428516,
+      "totalCostUsd": 3900.4047723428494,
       "meanCostPerTaskUsd": 12.613182516098568,
       "pricedTaskCount": 309.232406,
       "components": [
@@ -704,6 +704,66 @@
             "refused": 24,
             "blocked": 0,
             "fallback": 24,
+            "fallbackModels": [
+              "Claude Opus 4.8",
+              "Claude Opus 5"
+            ]
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "50bbc9b99245e3d4c258a6fbd7af8575",
+      "label": "Claude Code - Claude Opus 5.5 (Medium, Default Fallback)",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.5 (Medium, Default Fallback)",
+      "isDefault": false,
+      "isUnavailable": false,
+      "isRouter": false,
+      "indexScore": 0.468391186054089,
+      "totalCostUsd": 545.276691110944,
+      "meanCostPerTaskUsd": 1.88134596456052,
+      "pricedTaskCount": 289.83329,
+      "components": [
+        {
+          "name": "frontiercode-v2.0",
+          "dataset": "frontiercode-v2.0",
+          "weight": 0.333333333333333,
+          "attempts": 396,
+          "reward": 0.259930808080808,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "swe-atlas-qna",
+          "dataset": "datasets/swe-atlas-qna",
+          "weight": 0.333333333333333,
+          "attempts": 372,
+          "reward": 0.604838709677419,
+          "safety": {
+            "refused": 29,
+            "blocked": 3,
+            "fallback": 26,
+            "fallbackModels": [
+              "Claude Opus 4.8"
+            ]
+          }
+        },
+        {
+          "name": "terminal-bench-v4",
+          "dataset": "terminal-bench/terminal-bench@sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+          "weight": 0.333333333333333,
+          "attempts": 198,
+          "reward": 0.54040404040404,
+          "safety": {
+            "refused": 11,
+            "blocked": 0,
+            "fallback": 11,
             "fallbackModels": [
               "Claude Opus 4.8",
               "Claude Opus 5"
@@ -773,6 +833,116 @@
       "notes": []
     },
     {
+      "id": "45dbb3a650507c245c8c41f002b48efb",
+      "label": "Claude Code - Claude Sonnet 5.5 (Medium, Default Fallback)",
+      "agent": "Claude Code",
+      "model": "Claude Sonnet 5.5 (Medium, Default Fallback)",
+      "isDefault": false,
+      "isUnavailable": false,
+      "isRouter": false,
+      "indexScore": 0.294875293255132,
+      "totalCostUsd": 179.07878787016966,
+      "meanCostPerTaskUsd": 0.6310842190464638,
+      "pricedTaskCount": 283.763692,
+      "components": [
+        {
+          "name": "frontiercode-v2.0",
+          "dataset": "frontiercode-v2.0",
+          "weight": 0.333333333333333,
+          "attempts": 396,
+          "reward": 0.121510858585859,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "swe-atlas-qna",
+          "dataset": "datasets/swe-atlas-qna",
+          "weight": 0.333333333333333,
+          "attempts": 372,
+          "reward": 0.424731182795699,
+          "safety": {
+            "refused": 6,
+            "blocked": 6,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "terminal-bench-v4",
+          "dataset": "terminal-bench/terminal-bench@sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+          "weight": 0.333333333333333,
+          "attempts": 198,
+          "reward": 0.338383838383838,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "79f7a4eb55eacb3274109fe6f099ebcb",
+      "label": "Claude Code - ERNIE 5.5 Flash Preview",
+      "agent": "Claude Code",
+      "model": "ERNIE 5.5 Flash Preview",
+      "isDefault": false,
+      "isUnavailable": false,
+      "isRouter": false,
+      "indexScore": 0.343735934614967,
+      "totalCostUsd": 4445.8618155,
+      "meanCostPerTaskUsd": 15.4677409426659,
+      "pricedTaskCount": 287.427998,
+      "components": [
+        {
+          "name": "frontiercode-v2.0",
+          "dataset": "frontiercode-v2.0",
+          "weight": 0.333333333333333,
+          "attempts": 396,
+          "reward": 0.104032828282828,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "swe-atlas-qna",
+          "dataset": "datasets/swe-atlas-qna",
+          "weight": 0.333333333333333,
+          "attempts": 372,
+          "reward": 0.548387096774194,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "terminal-bench-v4",
+          "dataset": "terminal-bench/terminal-bench@sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+          "weight": 0.333333333333333,
+          "attempts": 198,
+          "reward": 0.378787878787879,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
       "id": "a4291647f76dc1a9477ff2298d9ed924",
       "label": "Claude Code - GLM-5.3-Flash (Max)",
       "agent": "Claude Code",
@@ -836,7 +1006,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.222159313565765,
-      "totalCostUsd": 54.77654172335214,
+      "totalCostUsd": 54.77654172335213,
       "meanCostPerTaskUsd": 0.17850353848202455,
       "pricedTaskCount": 306.865299,
       "components": [
@@ -1001,7 +1171,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.277823055827088,
-      "totalCostUsd": 157.56006958769893,
+      "totalCostUsd": 157.5600695876978,
       "meanCostPerTaskUsd": 0.5920991393153732,
       "pricedTaskCount": 266.104203,
       "components": [
@@ -1056,7 +1226,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.530999198979038,
-      "totalCostUsd": 2285.4534766730594,
+      "totalCostUsd": 2285.4534766730494,
       "meanCostPerTaskUsd": 7.625489243747186,
       "pricedTaskCount": 299.712373,
       "components": [
@@ -1112,7 +1282,7 @@
       "isRouter": false,
       "indexScore": 0.25893788421853,
       "totalCostUsd": 56.88606489668586,
-      "meanCostPerTaskUsd": 0.19217143913195675,
+      "meanCostPerTaskUsd": 0.19217143913196935,
       "pricedTaskCount": 296.017271,
       "components": [
         {
@@ -1166,7 +1336,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.52159890300858,
-      "totalCostUsd": 439.19159581925953,
+      "totalCostUsd": 439.1915958192596,
       "meanCostPerTaskUsd": 1.5065869065928608,
       "pricedTaskCount": 291.514279,
       "components": [
@@ -1276,7 +1446,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.522778597806017,
-      "totalCostUsd": 778.6320611386873,
+      "totalCostUsd": 778.6320611386964,
       "meanCostPerTaskUsd": 2.371803913771108,
       "pricedTaskCount": 328.286861,
       "components": [
@@ -1382,11 +1552,11 @@
       "label": "Codex - GPT-6.2 Astra (Max)",
       "agent": "Codex",
       "model": "GPT-6.2 Astra (Max)",
-      "isDefault": true,
+      "isDefault": false,
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.534702278157923,
-      "totalCostUsd": 1658.800040630144,
+      "totalCostUsd": 1658.8000406300503,
       "meanCostPerTaskUsd": 5.116919949371592,
       "pricedTaskCount": 324.1794,
       "components": [
@@ -1551,7 +1721,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.47455238405561,
-      "totalCostUsd": 236.74439415998114,
+      "totalCostUsd": 236.74439415998106,
       "meanCostPerTaskUsd": 0.7638440246776945,
       "pricedTaskCount": 309.938137,
       "components": [
@@ -1606,7 +1776,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.371599956554795,
-      "totalCostUsd": 95.7816307817379,
+      "totalCostUsd": 95.78163078173792,
       "meanCostPerTaskUsd": 0.32526370956583217,
       "pricedTaskCount": 294.47377,
       "components": [
@@ -1818,15 +1988,290 @@
       "notes": []
     },
     {
-      "id": "4553886307abc03b6a785a5e0a54bcec",
-      "label": "DeepSeek Harness - DeepSeek V4.1 Flash 1017 (Max)",
-      "agent": "DeepSeek Harness",
-      "model": "DeepSeek V4.1 Flash 1017 (Max)",
+      "id": "0e83808f70b1124acfd892d02c7ac3f2",
+      "label": "Codex - GPT-6.3 Astra (High)",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra (High)",
+      "isDefault": false,
+      "isUnavailable": false,
+      "isRouter": false,
+      "indexScore": 0.535786350059737,
+      "totalCostUsd": 699.1330898626499,
+      "meanCostPerTaskUsd": 2.1484115453991723,
+      "pricedTaskCount": 325.418606,
+      "components": [
+        {
+          "name": "frontiercode-v2.0",
+          "dataset": "frontiercode-v2.0",
+          "weight": 0.333333333333333,
+          "attempts": 395,
+          "reward": 0.43833005050505,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "swe-atlas-qna",
+          "dataset": "datasets/swe-atlas-qna",
+          "weight": 0.333333333333333,
+          "attempts": 372,
+          "reward": 0.497311827956989,
+          "safety": {
+            "refused": 8,
+            "blocked": 8,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "terminal-bench-v4",
+          "dataset": "terminal-bench/terminal-bench@sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+          "weight": 0.333333333333333,
+          "attempts": 198,
+          "reward": 0.671717171717172,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "bfc98a2316b83cc166359582d5a49452",
+      "label": "Codex - GPT-6.3 Astra (Low)",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra (Low)",
+      "isDefault": false,
+      "isUnavailable": false,
+      "isRouter": false,
+      "indexScore": 0.343639114260888,
+      "totalCostUsd": 167.22382980020382,
+      "meanCostPerTaskUsd": 0.5203116861696314,
+      "pricedTaskCount": 321.391647,
+      "components": [
+        {
+          "name": "frontiercode-v2.0",
+          "dataset": "frontiercode-v2.0",
+          "weight": 0.333333333333333,
+          "attempts": 394,
+          "reward": 0.263566414141414,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "swe-atlas-qna",
+          "dataset": "datasets/swe-atlas-qna",
+          "weight": 0.333333333333333,
+          "attempts": 372,
+          "reward": 0.327956989247312,
+          "safety": {
+            "refused": 7,
+            "blocked": 7,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "terminal-bench-v4",
+          "dataset": "terminal-bench/terminal-bench@sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+          "weight": 0.333333333333333,
+          "attempts": 198,
+          "reward": 0.439393939393939,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "5ed77e67e5fff5913148e72e3ae8da3f",
+      "label": "Codex - GPT-6.3 Astra (Max)",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra (Max)",
       "isDefault": true,
       "isUnavailable": false,
       "isRouter": false,
+      "indexScore": 0.552875931356577,
+      "totalCostUsd": 2037.72779842386,
+      "meanCostPerTaskUsd": 6.19719049464992,
+      "pricedTaskCount": 328.814775,
+      "components": [
+        {
+          "name": "frontiercode-v2.0",
+          "dataset": "frontiercode-v2.0",
+          "weight": 0.333333333333333,
+          "attempts": 396,
+          "reward": 0.445936363636364,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "swe-atlas-qna",
+          "dataset": "datasets/swe-atlas-qna",
+          "weight": 0.333333333333333,
+          "attempts": 372,
+          "reward": 0.551075268817204,
+          "safety": {
+            "refused": 9,
+            "blocked": 9,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "terminal-bench-v4",
+          "dataset": "terminal-bench/terminal-bench@sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+          "weight": 0.333333333333333,
+          "attempts": 198,
+          "reward": 0.661616161616162,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "8c895278ebc286c44186261ca2b8ec96",
+      "label": "Codex - GPT-6.3 Astra (Medium)",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra (Medium)",
+      "isDefault": false,
+      "isUnavailable": false,
+      "isRouter": false,
+      "indexScore": 0.499572059302704,
+      "totalCostUsd": 340.3784024145356,
+      "meanCostPerTaskUsd": 1.0543284135146012,
+      "pricedTaskCount": 322.839068,
+      "components": [
+        {
+          "name": "frontiercode-v2.0",
+          "dataset": "frontiercode-v2.0",
+          "weight": 0.333333333333333,
+          "attempts": 395,
+          "reward": 0.399661111111111,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "swe-atlas-qna",
+          "dataset": "datasets/swe-atlas-qna",
+          "weight": 0.333333333333333,
+          "attempts": 372,
+          "reward": 0.467741935483871,
+          "safety": {
+            "refused": 6,
+            "blocked": 6,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "terminal-bench-v4",
+          "dataset": "terminal-bench/terminal-bench@sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+          "weight": 0.333333333333333,
+          "attempts": 198,
+          "reward": 0.631313131313131,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "daf1acd838198b2c92621a77d40774ba",
+      "label": "Codex - GPT-6.3 Astra (Xhigh)",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra (Xhigh)",
+      "isDefault": false,
+      "isUnavailable": false,
+      "isRouter": false,
+      "indexScore": 0.536161064950581,
+      "totalCostUsd": 1093.6362224708832,
+      "meanCostPerTaskUsd": 3.3477724256660575,
+      "pricedTaskCount": 326.675796,
+      "components": [
+        {
+          "name": "frontiercode-v2.0",
+          "dataset": "frontiercode-v2.0",
+          "weight": 0.333333333333333,
+          "attempts": 395,
+          "reward": 0.42772398989899,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "swe-atlas-qna",
+          "dataset": "datasets/swe-atlas-qna",
+          "weight": 0.333333333333333,
+          "attempts": 372,
+          "reward": 0.524193548387097,
+          "safety": {
+            "refused": 9,
+            "blocked": 9,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "terminal-bench-v4",
+          "dataset": "terminal-bench/terminal-bench@sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+          "weight": 0.333333333333333,
+          "attempts": 198,
+          "reward": 0.656565656565656,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "4553886307abc03b6a785a5e0a54bcec",
+      "label": "DSH - DeepSeek V4.1 Flash 1017 (Max)",
+      "agent": "DSH",
+      "model": "DeepSeek V4.1 Flash 1017 (Max)",
+      "isDefault": false,
+      "isUnavailable": false,
+      "isRouter": false,
       "indexScore": 0.368337115781471,
-      "totalCostUsd": 93.213170366,
+      "totalCostUsd": 93.2131703659999,
       "meanCostPerTaskUsd": 0.320957200254154,
       "pricedTaskCount": 290.422431,
       "components": [
@@ -1873,15 +2318,70 @@
       "notes": []
     },
     {
+      "id": "d20d174e8840a19217422250b19d1368",
+      "label": "DSH - DeepSeek V4.1 Flash 1214 (Max)",
+      "agent": "DSH",
+      "model": "DeepSeek V4.1 Flash 1214 (Max)",
+      "isDefault": true,
+      "isUnavailable": false,
+      "isRouter": false,
+      "indexScore": 0.489892345497991,
+      "totalCostUsd": 118.18191846554481,
+      "meanCostPerTaskUsd": 0.4341931151733205,
+      "pricedTaskCount": 272.187454,
+      "components": [
+        {
+          "name": "frontiercode-v2.0",
+          "dataset": "frontiercode-v2.0",
+          "weight": 0.333333333333333,
+          "attempts": 396,
+          "reward": 0.294864393939394,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "swe-atlas-qna",
+          "dataset": "datasets/swe-atlas-qna",
+          "weight": 0.333333333333333,
+          "attempts": 372,
+          "reward": 0.634408602150538,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "terminal-bench-v4",
+          "dataset": "terminal-bench/terminal-bench@sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+          "weight": 0.333333333333333,
+          "attempts": 198,
+          "reward": 0.54040404040404,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
       "id": "c22f4fc2ed19f3839b073eee07189cb1",
-      "label": "DeepSeek Harness - GLM-5.3-Flash (Max)",
-      "agent": "DeepSeek Harness",
+      "label": "DSH - GLM-5.3-Flash (Max)",
+      "agent": "DSH",
       "model": "GLM-5.3-Flash (Max)",
       "isDefault": false,
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.373812656131205,
-      "totalCostUsd": 203.94254716551345,
+      "totalCostUsd": 203.942547165512,
       "meanCostPerTaskUsd": 0.6993111427025622,
       "pricedTaskCount": 291.633487,
       "components": [
@@ -1929,16 +2429,16 @@
     },
     {
       "id": "3f41f2dc009ca8115d3ac2793a0aa4c5",
-      "label": "DeepSeek Harness - GPT-6 Luna (Max)",
-      "agent": "DeepSeek Harness",
+      "label": "DSH - GPT-6 Luna (Max)",
+      "agent": "DSH",
       "model": "GPT-6 Luna (Max)",
       "isDefault": false,
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.219135635929184,
-      "totalCostUsd": 108.88464895795047,
-      "meanCostPerTaskUsd": 0.35488863115074776,
-      "pricedTaskCount": 306.813573,
+      "totalCostUsd": 108.24847304923614,
+      "meanCostPerTaskUsd": 0.35317848085849857,
+      "pricedTaskCount": 306.497929,
       "components": [
         {
           "name": "frontiercode-v2.0",
@@ -1991,7 +2491,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.363621358748778,
-      "totalCostUsd": 269.6289730616517,
+      "totalCostUsd": 269.62897306165314,
       "meanCostPerTaskUsd": 0.9057324334127104,
       "pricedTaskCount": 297.69164,
       "components": [
@@ -2046,9 +2546,9 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.179859435755403,
-      "totalCostUsd": 59.70743839642607,
-      "meanCostPerTaskUsd": 0.19802414326478046,
-      "pricedTaskCount": 301.515954,
+      "totalCostUsd": 59.54511597396774,
+      "meanCostPerTaskUsd": 0.19758779266677196,
+      "pricedTaskCount": 301.360297,
       "components": [
         {
           "name": "frontiercode-v2.0",
@@ -2156,6 +2656,61 @@
       "notes": []
     },
     {
+      "id": "67d0d20f297e10e1de111e2291ceebed",
+      "label": "GitHub Copilot - Copilot Fusion (max)",
+      "agent": "GitHub Copilot",
+      "model": "Copilot Fusion (max)",
+      "isDefault": true,
+      "isUnavailable": false,
+      "isRouter": true,
+      "indexScore": 0.601443523949169,
+      "totalCostUsd": 1310.017927,
+      "meanCostPerTaskUsd": 4.13317635473009,
+      "pricedTaskCount": 316.951858,
+      "components": [
+        {
+          "name": "frontiercode-v2.0",
+          "dataset": "frontiercode-v2.0",
+          "weight": 0.333333333333333,
+          "attempts": 396,
+          "reward": 0.457800757575757,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "swe-atlas-qna",
+          "dataset": "datasets/swe-atlas-qna",
+          "weight": 0.333333333333333,
+          "attempts": 372,
+          "reward": 0.634408602150538,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "terminal-bench-v4",
+          "dataset": "terminal-bench/terminal-bench@sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+          "weight": 0.333333333333333,
+          "attempts": 198,
+          "reward": 0.712121212121212,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
       "id": "1a01cc82b1cc49d878a39abd10332271",
       "label": "GitHub Copilot - GLM-5.3-Flash (Max)",
       "agent": "GitHub Copilot",
@@ -2164,7 +2719,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.351931796459216,
-      "totalCostUsd": 137.09540498815875,
+      "totalCostUsd": 137.09540498815753,
       "meanCostPerTaskUsd": 0.4690539285249199,
       "pricedTaskCount": 292.280688,
       "components": [
@@ -2219,7 +2774,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.211120022808732,
-      "totalCostUsd": 46.71540944061239,
+      "totalCostUsd": 46.7154094406124,
       "meanCostPerTaskUsd": 0.1572089555512118,
       "pricedTaskCount": 297.154887,
       "components": [
@@ -2255,6 +2810,116 @@
           "weight": 0.333333333333333,
           "attempts": 198,
           "reward": 0.111111111111111,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "018a76df24f4269c568214cea47695e6",
+      "label": "GitHub Copilot - MAI Code 2",
+      "agent": "GitHub Copilot",
+      "model": "MAI Code 2",
+      "isDefault": false,
+      "isUnavailable": true,
+      "isRouter": false,
+      "indexScore": 0.38964939991311,
+      "totalCostUsd": 143.371635333333,
+      "meanCostPerTaskUsd": 0.500877470644618,
+      "pricedTaskCount": 286.240935,
+      "components": [
+        {
+          "name": "frontiercode-v2.0",
+          "dataset": "frontiercode-v2.0",
+          "weight": 0.333333333333333,
+          "attempts": 396,
+          "reward": 0.336755303030303,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "swe-atlas-qna",
+          "dataset": "datasets/swe-atlas-qna",
+          "weight": 0.333333333333333,
+          "attempts": 372,
+          "reward": 0.564516129032258,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "terminal-bench-v4",
+          "dataset": "terminal-bench/terminal-bench@sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+          "weight": 0.333333333333333,
+          "attempts": 198,
+          "reward": 0.267676767676768,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "00d00ed401f759e666d469a0f7e99133",
+      "label": "GitHub Copilot - MAI Code 2.1 (Max)",
+      "agent": "GitHub Copilot",
+      "model": "MAI Code 2.1 (Max)",
+      "isDefault": true,
+      "isUnavailable": true,
+      "isRouter": false,
+      "indexScore": 0.534983471814923,
+      "totalCostUsd": 152.435316008333,
+      "meanCostPerTaskUsd": 0.521124278045916,
+      "pricedTaskCount": 292.512405,
+      "components": [
+        {
+          "name": "frontiercode-v2.0",
+          "dataset": "frontiercode-v2.0",
+          "weight": 0.333333333333333,
+          "attempts": 396,
+          "reward": 0.392177525252525,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "swe-atlas-qna",
+          "dataset": "datasets/swe-atlas-qna",
+          "weight": 0.333333333333333,
+          "attempts": 372,
+          "reward": 0.67741935483871,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "terminal-bench-v4",
+          "dataset": "terminal-bench/terminal-bench@sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+          "weight": 0.333333333333333,
+          "attempts": 198,
+          "reward": 0.535353535353535,
           "safety": {
             "refused": 0,
             "blocked": 0,
@@ -2329,9 +2994,9 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.247643105789074,
-      "totalCostUsd": 83.61074600871258,
-      "meanCostPerTaskUsd": 0.27782708582886734,
-      "pricedTaskCount": 300.945265,
+      "totalCostUsd": 83.15483855636988,
+      "meanCostPerTaskUsd": 0.2766015281612806,
+      "pricedTaskCount": 300.630438,
       "components": [
         {
           "name": "frontiercode-v2.0",
@@ -2549,7 +3214,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.486380305745628,
-      "totalCostUsd": 896.908588680715,
+      "totalCostUsd": 896.9085886807151,
       "meanCostPerTaskUsd": 2.9446441852492624,
       "pricedTaskCount": 304.589802,
       "components": [
@@ -2604,7 +3269,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.154770250896058,
-      "totalCostUsd": 89.54284848218755,
+      "totalCostUsd": 89.54284848218356,
       "meanCostPerTaskUsd": 0.30843081634837477,
       "pricedTaskCount": 290.317451,
       "components": [
@@ -2714,9 +3379,9 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.213530167264038,
-      "totalCostUsd": 66.57492217870441,
-      "meanCostPerTaskUsd": 0.2264507848656755,
-      "pricedTaskCount": 293.992897,
+      "totalCostUsd": 66.24452406016951,
+      "meanCostPerTaskUsd": 0.22556261788037113,
+      "pricedTaskCount": 293.685739,
       "components": [
         {
           "name": "frontiercode-v2.0",
@@ -2879,7 +3544,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.324429852286304,
-      "totalCostUsd": 237.04464402148207,
+      "totalCostUsd": 237.04464402148477,
       "meanCostPerTaskUsd": 0.8023375555863086,
       "pricedTaskCount": 295.442538,
       "components": [
@@ -2934,9 +3599,9 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.232038780275877,
-      "totalCostUsd": 193.43217347571925,
-      "meanCostPerTaskUsd": 0.6156687004046455,
-      "pricedTaskCount": 314.182243,
+      "totalCostUsd": 192.17721720194777,
+      "meanCostPerTaskUsd": 0.6122951620342975,
+      "pricedTaskCount": 313.863687,
       "components": [
         {
           "name": "frontiercode-v2.0",
@@ -2985,7 +3650,7 @@
       "label": "Muse Code - Muse Ember (Max)",
       "agent": "Muse Code",
       "model": "Muse Ember (Max)",
-      "isDefault": true,
+      "isDefault": false,
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.396886187140219,
@@ -3025,6 +3690,61 @@
           "weight": 0.333333333333333,
           "attempts": 198,
           "reward": 0.434343434343434,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "f9ae65b1cb63ed0a2f249b75a6f9d0fc",
+      "label": "Muse Code - Muse Ember 1.1 (Max)",
+      "agent": "Muse Code",
+      "model": "Muse Ember 1.1 (Max)",
+      "isDefault": true,
+      "isUnavailable": false,
+      "isRouter": false,
+      "indexScore": 0.459441226783969,
+      "totalCostUsd": 22.037267035990755,
+      "meanCostPerTaskUsd": 0.07741274074281282,
+      "pricedTaskCount": 284.672353,
+      "components": [
+        {
+          "name": "frontiercode-v2.0",
+          "dataset": "frontiercode-v2.0",
+          "weight": 0.333333333333333,
+          "attempts": 396,
+          "reward": 0.275521464646465,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "swe-atlas-qna",
+          "dataset": "datasets/swe-atlas-qna",
+          "weight": 0.333333333333333,
+          "attempts": 371,
+          "reward": 0.612903225806452,
+          "safety": {
+            "refused": 0,
+            "blocked": 0,
+            "fallback": 0,
+            "fallbackModels": []
+          }
+        },
+        {
+          "name": "terminal-bench-v4",
+          "dataset": "terminal-bench/terminal-bench@sha256:39d9f44b40420cde8fdcc087579c0d72a7e14fa3656d603c3f0d22fb35e27732",
+          "weight": 0.333333333333333,
+          "attempts": 198,
+          "reward": 0.48989898989899,
           "safety": {
             "refused": 0,
             "blocked": 0,
@@ -3099,7 +3819,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.444751846421201,
-      "totalCostUsd": 2190.429159400976,
+      "totalCostUsd": 2190.429159400938,
       "meanCostPerTaskUsd": 7.591950058121872,
       "pricedTaskCount": 288.519964,
       "components": [
@@ -3209,7 +3929,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.401175602802216,
-      "totalCostUsd": 1604.6277816011634,
+      "totalCostUsd": 1604.6277816011523,
       "meanCostPerTaskUsd": 5.409056202392271,
       "pricedTaskCount": 296.655779,
       "components": [
@@ -3375,7 +4095,7 @@
       "isRouter": false,
       "indexScore": 0.29843260834148,
       "totalCostUsd": 117.47402468961019,
-      "meanCostPerTaskUsd": 0.41095167960326157,
+      "meanCostPerTaskUsd": 0.4109516796032615,
       "pricedTaskCount": 285.858485,
       "components": [
         {
@@ -3484,7 +4204,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.347499557401977,
-      "totalCostUsd": 159.68481482332402,
+      "totalCostUsd": 159.68481482332675,
       "meanCostPerTaskUsd": 0.5425005568270269,
       "pricedTaskCount": 294.349587,
       "components": [
@@ -3649,9 +4369,9 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.210987161942001,
-      "totalCostUsd": 278.2601944739372,
-      "meanCostPerTaskUsd": 0.9701703161834675,
-      "pricedTaskCount": 286.81582,
+      "totalCostUsd": 277.42836583063024,
+      "meanCostPerTaskUsd": 0.9679342176799564,
+      "pricedTaskCount": 286.619029,
       "components": [
         {
           "name": "frontiercode-v2.0",
@@ -3704,7 +4424,7 @@
       "isUnavailable": false,
       "isRouter": false,
       "indexScore": 0.37886279732812,
-      "totalCostUsd": 182.52051212707127,
+      "totalCostUsd": 182.52051212707016,
       "meanCostPerTaskUsd": 0.645735463555965,
       "pricedTaskCount": 282.65524,
       "components": [

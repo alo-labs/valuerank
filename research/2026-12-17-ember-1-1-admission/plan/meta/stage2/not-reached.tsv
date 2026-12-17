@@ -1,0 +1,3 @@
+url	stage	http_or_error	note
+https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=MetaAI&query=ember&after=2026-12-12&before=2026-12-18&limit=25	stage2	422	Timeout slow down; archived body discarded, logged here
+https://hn.algolia.com/api/v1/search_by_date?query=muse&tags=(author_sieve,comment)	stage2	400	malformed tags filter; sieve history taken from stage1 hn-muse_code_ember.json instead (single comment, no gauge)

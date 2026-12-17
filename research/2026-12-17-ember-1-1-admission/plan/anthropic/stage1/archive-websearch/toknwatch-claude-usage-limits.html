@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PHFT6Z3M');</script>
+  <!-- End Google Tag Manager -->
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>How Claude's Usage Limits Really Work in 2026 | tokn.watch</title>
+  <meta name="description" content="Two rolling caps on Pro, three on Max. How Claude's 5-hour session, weekly all-models and Fable limits actually work in 2026, and what trips each one." />
+  <link rel="canonical" href="https://tokn.watch/blog/claude-usage-limits/" />
+
+  <link rel="icon" type="image/png" href="/tokn-watch-icon.png" />
+  <link rel="apple-touch-icon" href="/tokn-watch-icon.png" />
+
+  <!-- Open Graph / social cards -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="tokn.watch" />
+  <meta property="og:title" content="How Claude's Usage Limits Really Work in 2026 | tokn.watch" />
+  <meta property="og:description" content="Two rolling caps on Pro, three on Max. How Claude's 5-hour, weekly and Fable limits actually work - and why your usage burns faster than you think." />
+  <meta property="og:url" content="https://tokn.watch/blog/claude-usage-limits/" />
+  <meta property="og:image" content="https://tokn.watch/blog/claude-usage-limits/tokn-watch-claude-usage-limits-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Diagram of Claude's usage limits in 2026: rolling 5-hour session window, weekly all-models cap, and a separate weekly Fable meter on Max plans. tokn.watch." />
+  <meta property="article:published_time" content="2026-05-13T08:00:00Z" />
+  <meta property="article:modified_time" content="2026-09-19T08:00:00Z" />
+  <meta property="article:author" content="tokn.watch team" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How Claude's Usage Limits Really Work in 2026 | tokn.watch" />
+  <meta name="twitter:description" content="Two rolling caps on Pro, three on Max. How Claude's 5-hour, weekly and Fable limits actually work." />
+  <meta name="twitter:image" content="https://tokn.watch/blog/claude-usage-limits/tokn-watch-claude-usage-limits-og.png" />
+
+  <!-- Schema: Article -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How Claude's Usage Limits Really Work in 2026",
+    "description": "Claude's limits are interacting caps - a rolling 5-hour session window, a weekly all-models cap, and on Max a separate weekly Fable meter. Here is what that means in practice.",
+    "image": "https://tokn.watch/blog/claude-usage-limits/tokn-watch-claude-usage-limits-og.png",
+    "datePublished": "2026-05-13T08:00:00Z",
+    "dateModified": "2026-09-19T08:00:00Z",
+    "author": { "@type": "Organization", "name": "tokn.watch team", "url": "https://tokn.watch/" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "tokn.watch",
+      "logo": { "@type": "ImageObject", "url": "https://tokn.watch/tokn-watch-icon.png" }
+    },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://tokn.watch/blog/claude-usage-limits/" }
+  }
+  </script>
+  <!-- Schema: BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tokn.watch/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tokn.watch/blog/" },
+      { "@type": "ListItem", "position": 3, "name": "How Claude's Usage Limits Really Work in 2026", "item": "https://tokn.watch/blog/claude-usage-limits/" }
+    ]
+  }
+  </script>
+
+
+  <!-- Schema: FAQPage (mirrors the FAQ block below) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does Claude reset at midnight?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Claude's 5-hour session limit is a rolling window that starts when you send your first message. Your weekly limits reset on a per-account schedule, not at clock midnight." }
+      },
+      {
+        "@type": "Question",
+        "name": "How many messages do I get on Claude Pro per week?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Anthropic does not publish a fixed message count - your limit depends on message length, conversation length, model choice, and tool use. The Pro plan gets the lowest weekly cap of the paid tiers; Max 5x and Max 20x scale up from there." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Claude Code count against my Claude.ai limit?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Claude.ai, Claude Code, and Claude Desktop all draw from the same usage pool on your account. Heavy Claude Code use directly reduces what you have left for chat." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why did Claude Code start hitting limits faster in 2026?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Anthropic confirmed three causes in March 2026: peak-hours quota reductions affecting around 7 percent of users, the end of a promotion that had doubled limits, and a prompt-caching bug that could inflate token costs 10 to 20 times." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between Claude's session limit and its weekly limit?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The 5-hour session limit caps short bursts of activity. The weekly limits cap total usage over 7 days. You can hit either one first - heavy single sessions trip the 5-hour, steady daily use trips the weekly." }
+      },
+      {
+        "@type": "Question",
+        "name": "Where does Anthropic show me my current Claude usage?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sign in to claude.ai and open Settings > Usage. The page shows your current consumption against your plan limits, though it does not surface the data in your menu bar." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Claude Pro worth it if I keep hitting limits?",
+        "acceptedAnswer": { "@type": "Answer", "text": "If you hit weekly limits regularly on Pro, you are a candidate for Max 5x. If you also lean on Opus or Fable, Max 20x is the right tier: Max includes Fable up to 50% of the weekly limit, while Pro bills every Fable message from usage credits." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I see when my Claude limit will reset?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Anthropic's settings page shows the next reset time when you have been throttled. Live countdown timers across both your session and weekly resets are what tokn.watch surfaces in the menu bar so you do not have to open a browser tab to check." }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=VT323&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=VT323&display=swap" /></noscript>
+
+  <style>
+/* === Design tokens (same as landing) === */
+:root {
+  --p1-bg: #0a1226;
+  --p1-bg-2: #0f1a33;
+  --p1-bg-3: #152448;
+  --p1-ink: #e8edff;
+  --p1-ink-dim: #b8c4e8;
+  --p1-ink-mute: #8090c0;
+  --p1-accent: #22d3ee;
+  --p1-accent-2: #f472b6;
+  --p1-accent-3: #fde047;
+  --p1-line: rgba(138,154,200,0.18);
+  --p1-line-bright: rgba(34,211,238,0.25);
+  --p1-radius: 6px;
+  --p1-shadow-glow: 0 0 0 1px var(--p1-line-bright), 0 0 32px rgba(34,211,238,0.18);
+  --p1-grid-opacity: 0.4;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--p1-bg); color: var(--p1-ink); }
+body {
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 17px; line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* === Page wrapper with grid background + accent radials (same as landing).
+   Flex column so the footer anchors to viewport bottom on short pages. */
+.p1-root { position: relative; min-height: 100vh; display: flex; flex-direction: column; }
+.p1-root > main { flex: 1 0 auto; }
+.p1-root > .p1-footer { flex-shrink: 0; }
+.p1-root::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: linear-gradient(var(--p1-line) 1px,transparent 1px),linear-gradient(90deg,var(--p1-line) 1px,transparent 1px);
+  background-size: 48px 48px;
+  opacity: var(--p1-grid-opacity);
+  pointer-events: none; z-index: 0;
+}
+.p1-root::after {
+  content: '';
+  position: fixed; inset: 0;
+  background: radial-gradient(ellipse 60% 40% at 80% 20%,var(--p1-accent) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 20% 80%,var(--p1-accent-2) 0%,transparent 60%);
+  opacity: 0.08; pointer-events: none; z-index: 0;
+}
+
+/* === Nav (sticky, blurred, same as landing) === */
+.p1-nav-bar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(10, 18, 38, 0.78);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid var(--p1-line);
+}
+.p1-nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 40px; max-width: 1380px; margin: 0 auto; }
+.p1-logo { display: flex; align-items: center; gap: 6px; font-weight: 700; letter-spacing: 0.01em; color: var(--p1-ink); text-decoration: none; }
+.p1-logo:hover { color: var(--p1-accent); }
+.p1-logo-mark-svg { width: 26px; height: 22px; flex-shrink: 0; }
+.p1-logo-text { font-size: 18px; letter-spacing: 0.04em; font-family: 'Space Grotesk', sans-serif; }
+.p1-logo-text .p1-slash { color: var(--p1-ink); margin: 0 1px; }
+@keyframes p1-logo-dot-pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.3);opacity:0.85} }
+.p1-logo-dot { animation: p1-logo-dot-pulse 1.8s ease-in-out infinite; transform-origin: 13px 11px; }
+.p1-nav-links { display: flex; gap: 28px; align-items: center; }
+.p1-nav-link { font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--p1-ink-dim); text-decoration: none; }
+.p1-nav-link:hover { color: var(--p1-ink); }
+.p1-nav-link.is-active { color: var(--p1-accent); }
+.p1-nav-cta { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; padding: 10px 14px; background: transparent; color: var(--p1-accent); border: 1px solid var(--p1-accent); text-decoration: none; }
+.p1-nav-cta:hover { background: var(--p1-accent); color: var(--p1-bg); }
+
+/* === Article shell === */
+.blog-main { position: relative; z-index: 1; }
+article { max-width: 760px; margin: 0 auto; padding: 36px 24px 80px; position: relative; z-index: 1; }
+
+/* Visually hidden but still in the accessibility tree. Used on the H1 so
+   the hero image (which has the headline baked in) becomes the visible
+   title while Google + screen readers still see the canonical H1 text.
+   Standard "sr-only" recipe - same one used by Tailwind, Bootstrap, etc. */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Hero banner - hero.png variant (no CTA pill). Constrained to the
+   article body width so it doesn't overhang the column. */
+.article-hero {
+  max-width: 760px;
+  margin: 56px auto 0;
+  padding: 0 24px;
+  position: relative; z-index: 1;
+}
+.article-hero img {
+  display: block;
+  width: 100%; height: auto;
+  border-radius: var(--p1-radius);
+  box-shadow: 0 0 0 1px var(--p1-line), 0 24px 60px rgba(0,0,0,0.45);
+}
+@media (max-width: 640px) {
+  .article-hero { margin-top: 28px; padding: 0 16px; }
+  .article-hero img { border-radius: 4px; }
+}
+
+/* Eyebrow with LED dot (same pattern as landing's hero eyebrow) */
+.p1-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--p1-accent);
+  margin-bottom: 24px;
+  padding: 6px 12px; border: 1px solid var(--p1-line-bright);
+  border-radius: 999px; background: rgba(34,211,238,0.05);
+}
+.p1-led {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--p1-accent);
+  box-shadow: 0 0 8px var(--p1-accent);
+  animation: p1-logo-dot-pulse 1.8s ease-in-out infinite;
+}
+
+h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(34px, 5vw, 52px); line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 24px; font-weight: 700; text-wrap: balance; color: var(--p1-ink); }
+.lede { font-size: 19px; line-height: 1.55; color: var(--p1-ink-dim); margin: 0 0 32px; text-wrap: pretty; }
+.byline { display: flex; gap: 14px; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p1-ink-mute); margin: 0 0 56px; padding-bottom: 22px; border-bottom: 1px solid var(--p1-line); flex-wrap: wrap; }
+.byline strong { color: var(--p1-ink-dim); font-weight: 500; }
+
+article h2 { font-family: 'Space Grotesk', sans-serif; font-size: 30px; letter-spacing: -0.015em; margin: 56px 0 18px; line-height: 1.2; font-weight: 600; text-wrap: balance; color: var(--p1-ink); }
+article h3 { font-family: 'Space Grotesk', sans-serif; font-size: 21px; margin: 36px 0 12px; line-height: 1.3; font-weight: 600; color: var(--p1-accent); letter-spacing: -0.01em; }
+article p { margin: 0 0 20px; color: var(--p1-ink-dim); }
+article strong { color: var(--p1-ink); font-weight: 600; }
+article a { color: var(--p1-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+article a:hover { color: #4ce0f5; }
+article ul, article ol { margin: 0 0 22px; padding-left: 22px; color: var(--p1-ink-dim); }
+article li { margin-bottom: 6px; }
+article code { font-family: 'JetBrains Mono', monospace; font-size: 0.92em; padding: 1px 6px; background: rgba(34,211,238,0.08); border-radius: 3px; color: var(--p1-accent); }
+
+/* Limit table */
+.limit-table { width: 100%; border-collapse: collapse; margin: 16px 0 32px; font-size: 14.5px; border: 1px solid var(--p1-line); border-radius: var(--p1-radius); overflow: hidden; background: var(--p1-bg-2); }
+.limit-table th, .limit-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--p1-line); vertical-align: top; }
+.limit-table tr:last-child td { border-bottom: 0; }
+.limit-table th { background: rgba(34,211,238,0.06); font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: var(--p1-accent); text-transform: uppercase; font-weight: 500; }
+.limit-table td { color: var(--p1-ink-dim); }
+.limit-table td strong { color: var(--p1-ink); }
+
+/* Pull quote */
+blockquote { margin: 28px 0; padding: 18px 22px; border-left: 3px solid var(--p1-accent); background: var(--p1-bg-2); border-radius: 0 var(--p1-radius) var(--p1-radius) 0; color: var(--p1-ink); font-size: 17px; line-height: 1.6; font-style: italic; }
+blockquote cite { display: block; margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--p1-ink-mute); font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* Inline CTA card with bracket corners (matches landing tile chrome) */
+.inline-cta {
+  margin: 44px 0;
+  padding: 26px 28px;
+  background: var(--p1-bg-2);
+  border: 1px solid var(--p1-line-bright);
+  border-radius: var(--p1-radius);
+  box-shadow: var(--p1-shadow-glow);
+  position: relative;
+}
+.inline-cta::before, .inline-cta::after,
+.inline-cta > .br-tl, .inline-cta > .br-tr, .inline-cta > .br-bl, .inline-cta > .br-br { display: none; }
+.inline-cta-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: var(--p1-accent); text-transform: uppercase; margin-bottom: 8px; }
+.inline-cta-h { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; margin: 0 0 8px; color: var(--p1-ink); letter-spacing: -0.01em; }
+.inline-cta p { margin: 0 0 16px; font-size: 15px; }
+.inline-cta a { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; background: var(--p1-accent); color: var(--p1-bg); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; text-decoration: none; letter-spacing: 0.08em; box-shadow: 3px 3px 0 var(--p1-accent-2); transition: box-shadow 0.1s; }
+.inline-cta a:hover { box-shadow: 5px 5px 0 var(--p1-accent-2); color: var(--p1-bg); }
+
+/* FAQ */
+.faq { margin: 64px 0 32px; }
+.faq h2 { margin-top: 0; }
+.faq details { border-bottom: 1px solid var(--p1-line); padding: 18px 0; }
+.faq details:first-of-type { border-top: 1px solid var(--p1-line); }
+.faq summary { cursor: pointer; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px; color: var(--p1-ink); padding: 4px 0; list-style: none; position: relative; padding-right: 32px; letter-spacing: -0.005em; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; position: absolute; right: 4px; top: 2px; color: var(--p1-accent); font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 400; transition: transform 0.18s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details > div { padding-top: 12px; color: var(--p1-ink-dim); font-size: 16px; line-height: 1.65; }
+.faq details > div p { margin: 0 0 12px; }
+.faq details > div p:last-child { margin-bottom: 0; }
+
+/* Bottom CTA - the same shape as the hero CTA button on landing */
+.bottom-cta {
+  margin: 64px 0 0;
+  padding: 40px 32px;
+  background: linear-gradient(135deg, var(--p1-bg-2) 0%, var(--p1-bg-3) 100%);
+  border: 1px solid var(--p1-line-bright);
+  border-radius: var(--p1-radius);
+  text-align: center;
+  box-shadow: var(--p1-shadow-glow);
+}
+.bottom-cta-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--p1-accent); text-transform: uppercase; margin-bottom: 12px; }
+.bottom-cta h2 { font-family: 'Space Grotesk', sans-serif; font-size: 28px; margin: 0 0 14px; color: var(--p1-ink); border: 0; letter-spacing: -0.015em; }
+.bottom-cta p { color: var(--p1-ink-dim); margin: 0 0 24px; font-size: 16px; }
+.bottom-cta .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 24px; background: var(--p1-accent); color: var(--p1-bg); font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; text-decoration: none; letter-spacing: 0.1em; box-shadow: 4px 4px 0 var(--p1-accent-2); transition: box-shadow 0.1s; }
+.bottom-cta .btn:hover { box-shadow: 6px 6px 0 var(--p1-accent-2); }
+.bottom-cta .btn::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--p1-bg); border: 2px solid var(--p1-bg); box-shadow: inset 0 0 0 2px rgba(255,255,255,0.4); }
+.bottom-cta-meta { display: block; margin-top: 16px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--p1-ink-mute); letter-spacing: 0.08em; }
+
+/* Related */
+.related { margin: 48px 0; padding: 22px 24px; background: var(--p1-bg-2); border-radius: var(--p1-radius); border: 1px solid var(--p1-line); }
+.related h3 { color: var(--p1-ink-mute); font-size: 11px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.14em; margin: 0 0 12px; }
+.related ul { list-style: none; padding: 0; margin: 0; }
+.related li { padding: 6px 0; }
+.related a { font-size: 15px; }
+
+.article-foot { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--p1-line); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--p1-ink-mute); letter-spacing: 0.05em; line-height: 1.7; }
+.article-foot p { margin: 0 0 6px; color: var(--p1-ink-mute); }
+.article-foot a { color: var(--p1-ink-dim); }
+
+/* === Footer (global, same as landing) === */
+.p1-footer {
+  position: relative; z-index: 1;
+  max-width: 1380px; margin: 0 auto;
+  padding: 32px 40px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  border-top: 1px solid var(--p1-line);
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--p1-ink-mute);
+}
+.p1-footer-links { display: flex; gap: 14px; flex-wrap: wrap; }
+.p1-footer-links a { color: var(--p1-ink-mute); text-decoration: none; }
+.p1-footer-links a:hover { color: var(--p1-accent); }
+
+@media (max-width: 640px) {
+  .p1-nav { padding: 12px 20px; }
+  .p1-nav-links { gap: 14px; }
+  .p1-nav-link:not(:last-child):not(.p1-nav-cta) { display: none; }
+  .p1-logo-text { display: none; }
+  article { padding: 40px 20px 56px; }
+  h1 { font-size: 32px; }
+  article h2 { font-size: 24px; margin: 40px 0 14px; }
+  article h3 { font-size: 19px; }
+  .lede { font-size: 17px; }
+  .limit-table { font-size: 13px; }
+  .limit-table th, .limit-table td { padding: 10px 12px; }
+  .bottom-cta { padding: 28px 22px; }
+  .bottom-cta h2 { font-size: 22px; }
+  .p1-footer { flex-direction: column; padding: 24px 20px; text-align: center; gap: 10px; }
+  .p1-footer-links { justify-content: center; }
+}
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PHFT6Z3M" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <div class="p1-root">
+    <div class="p1-nav-bar">
+      <nav class="p1-nav">
+        <a href="/" class="p1-logo" aria-label="tokn.watch home">
+          <svg class="p1-logo-mark-svg" viewBox="0 0 26 22" fill="none" aria-hidden="true">
+            <path d="M 6 3 Q 3 3 3 7 Q 3 11 1 11 Q 3 11 3 15 Q 3 19 6 19" stroke="var(--p1-accent)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M 20 3 Q 23 3 23 7 Q 23 11 25 11 Q 23 11 23 15 Q 23 19 20 19" stroke="var(--p1-accent)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <circle class="p1-logo-dot" cx="13" cy="11" r="3" fill="var(--p1-accent-2)"/>
+          </svg>
+          <div class="p1-logo-text">TOKN<span class="p1-slash">.</span>WATCH</div>
+        </a>
+        <div class="p1-nav-links">
+          <a href="/#features"      class="p1-nav-link">Features</a>
+          <a href="/#faq"           class="p1-nav-link">FAQ</a>
+          <a href="/blog/"          class="p1-nav-link is-active">Blog</a>
+          <a href="/tokn.watch.dmg" class="p1-nav-cta">⬇ DOWNLOAD FREE</a>
+        </div>
+      </nav>
+    </div>
+
+    <main class="blog-main">
+      <figure class="article-hero">
+        <img src="tokn-watch-claude-usage-limits-hero.png" alt="Diagram of Claude's usage limits in 2026: rolling 5-hour session window, weekly all-models cap, and a separate weekly Fable meter on Max plans." width="1200" height="630" />
+      </figure>
+      <article>
+        <!-- Headline + eyebrow are both baked into the hero image above.
+             The H1 stays in the DOM (sr-only) so Google + screen readers
+             still see the canonical title; the visible title is the
+             hero. The in-DOM eyebrow is omitted entirely - no SEO or
+             a11y value separate from the H1. -->
+    <h1 class="sr-only">How Claude's Usage Limits Really Work in 2026</h1>
+
+    <p class="lede">Claude's limits are not one number. They are rolling caps that interact - a 5-hour session window, a weekly cap covering every model, and on Max a separate weekly Fable meter - and any one of them can stop you mid-task. Anthropic does not publish exact message counts, the caps reset on rolling clocks rather than at midnight, and your Claude Code and claude.ai usage share the same pool. Here is the mechanics, in plain English.</p>
+
+    <p><strong>Update, 2026-09-19:</strong> Max plans no longer run a separate weekly limit scoped to Opus. Opus and Sonnet are both current, fully available models, and both draw from the single weekly limit that covers every model. The second weekly meter on Max is scoped to Fable instead: Max includes Fable for up to 50% of the weekly limit, after which Fable keeps running on pay-as-you-go usage credits. Pro has one weekly limit across all models and bills Fable from usage credits from the first message. Checked against a live Claude Max 5x account that used Fable, Opus and Sonnet in the same week: Settings &gt; Usage shows current session, this week, and Fable this week, with no Opus meter.</p>
+
+    <p><strong>Update, 2026-09-18:</strong> Anthropic's Fable models (Fable 5, and Fable 5.1 since 2026-09-01) sit above Opus. On Max plans they are included for up to 50% of your weekly limit at no extra cost, and they drain that limit faster than Opus or Sonnet; past the 50% mark Fable keeps running on pay-as-you-go usage credits. On Pro, Fable is not part of the plan limits at all: every Fable message is billed from usage credits. The Free plan has no Fable access. Everything below about the 5-hour and weekly windows still applies.</p>
+
+    <div class="byline">
+      <span><strong>tokn.watch team</strong></span>
+      <span>·</span>
+      <span>Published 2026-05-13</span>
+      <span>·</span>
+      <span>10-minute read</span>
+    </div>
+
+    <h2>The three limits that matter</h2>
+
+    <p>Anthropic confirms three distinct limit dimensions on every paid Claude plan: a five-hour session window, a weekly usage cap that applies across all models, and a separate weekly cap on Opus. <a href="https://support.claude.com/en/articles/9797557-usage-limit-best-practices" rel="noopener">Anthropic's own usage best-practices page</a> spells out the structure but does not publish the numbers - your specific cap depends on plan tier, message length, attached files, tool use, and which model you pick.</p>
+
+    <p>Here is the shape of each one, the question it answers, and what trips it.</p>
+
+    <table class="limit-table">
+      <thead>
+        <tr>
+          <th>Limit</th>
+          <th>What it caps</th>
+          <th>Reset behaviour</th>
+          <th>Typical trigger</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>5-hour session</strong></td>
+          <td>Total usage in a rolling 5-hour window across all Claude products on your account</td>
+          <td>Rolling: starts when you send your first message, expires 5 hours later</td>
+          <td>One heavy coding burst, a long multi-turn analysis, or many tool calls in a short span</td>
+        </tr>
+        <tr>
+          <td><strong>Weekly (all models)</strong></td>
+          <td>Total usage across every Claude model over a 7-day rolling window</td>
+          <td>Per-account weekly clock; not midnight, not Monday</td>
+          <td>Sustained daily use across the week, even on cheaper models like Haiku and Sonnet</td>
+        </tr>
+        <tr>
+          <td><strong>Weekly Fable</strong> (Max only)</td>
+          <td>Fable usage, included up to 50% of the weekly limit, then billed from usage credits</td>
+          <td>A ceiling inside the same 7-day window as the all-models weekly</td>
+          <td>Leaning on Fable for work Sonnet or Opus would handle</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>If you hit a limit, it is one of these three. The error message you see ("usage limit reached") does not always tell you which - and that matters because the next reset is very different in each case. The 5-hour limit can clear in minutes; the weekly limits can leave you waiting days.</p>
+
+    <h2>The 5-hour session window, explained</h2>
+
+    <p>The first cap is the one most users notice first. Open a fresh conversation on Monday at 9:00 AM, work through a heavy coding session, and you might hit the 5-hour limit by lunch. It is the cap that makes long, dense days feel suddenly hostile.</p>
+
+    <p>The crucial detail: <strong>it is rolling, not clock-based</strong>. There is no "your 5-hour window starts at midnight." It starts when you send your first message of a new window. If you sent that message at 9:00 AM, your window closes at 2:00 PM. If you sent it at 10:30 AM, it closes at 3:30 PM. After it closes, you get a fresh budget.</p>
+
+    <p>This explains a piece of Claude folklore that confuses new users: the "rolling" trap. Someone runs out at 11:00 AM, assumes the limit will reset at 5:00 PM (5 hours later from when they ran out), and is surprised to still be locked out at 5:00 PM. The reset clock counts forward from your <em>first</em> message of the window, not from when you hit the cap.</p>
+
+    <p>What burns through a 5-hour window the fastest:</p>
+
+    <ul>
+      <li><strong>Long conversations.</strong> Every message you send includes the full prior context. A 30-message thread costs more per turn than a 3-message thread, even if the latest message is identical.</li>
+      <li><strong>Opus by default.</strong> Opus consumes the budget faster than Sonnet, which consumes it faster than Haiku. The cheaper-model path of "Sonnet for exploration, Opus for the hard parts" is the single largest budget-saver heavy users use.</li>
+      <li><strong>Tool use and code execution.</strong> Each tool call counts. Heavy Claude Code sessions with file reads, web fetches, and bash executions can burn the budget in fewer messages than you would expect from a pure chat session.</li>
+      <li><strong>Attached files.</strong> Every file you attach is tokenised into the message. A 500 KB PDF can be the equivalent of a long message on its own.</li>
+    </ul>
+
+    <h2>The weekly limits: the new pain in 2026</h2>
+
+    <p>Until early 2026, hitting Claude's limits usually meant tripping a 5-hour session cap. Heavy users on Pro learned to pace their bursts. Then Anthropic added a <strong>weekly all-models cap</strong> on top, and later a separate <strong>weekly Fable meter</strong> on Max. (Max also ran a separate, tighter weekly Opus cap for a time; that meter no longer appears, and Opus draws from the all-models weekly cap like every other model.) These are the limits that catch heavy daily users by surprise - especially Pro and Max 5x subscribers who used to skate through.</p>
+
+    <p>Both weekly caps run on a 7-day rolling window per account. They are not "Monday to Sunday." They are "the last 168 hours starting from your first message." That means there is no calendar day on which "everyone's limit resets" - your reset depends on the rhythm of your own usage.</p>
+
+    <p>What changed in 2026, and why Reddit and Hacker News lit up:</p>
+
+    <ul>
+      <li><strong>The all-models cap is shared across <em>every</em> model.</strong> Switching to Haiku or Sonnet to "save tokens" still spends against the weekly bucket. The only way to extend a weekly window is to send fewer messages, not cheaper ones.</li>
+      <li><strong>The Fable meter is separate and tighter.</strong> Max 5x and Max 20x subscribers expect a big budget; Fable is included only up to 50% of the weekly limit before it starts billing usage credits. The fix is to default to Sonnet and reserve the heavier models for the parts where they actually win.</li>
+      <li><strong>Claude Code shares the pool.</strong> Anthropic states this directly: <a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work" rel="noopener">"Your usage of all different Claude product surfaces (claude.ai, Claude Code, Claude Desktop) counts towards the same usage limit."</a> If you used to think of Claude Code as a side channel, the 2026 limits will surprise you.</li>
+    </ul>
+
+    <blockquote>
+      "People are hitting usage limits in Claude Code way faster than expected. We're actively investigating - it's the top priority for the team."
+      <cite>Anthropic, March 2026 (via The Register)</cite>
+    </blockquote>
+
+    <p>Anthropic acknowledged the wave of limit complaints publicly on 2026-03-31 and identified three causes: <strong>peak-hours quota reductions</strong> affecting roughly 7% of users, the <strong>end of a promotion</strong> that had doubled limits, and a <strong>prompt-caching bug</strong> that could inflate token costs 10 to 20 times. The promotion expired on 2026-03-28; the other two are ongoing realities of the 2026 limit landscape. Source: <a href="https://www.theregister.com/2026/03/31/anthropic_claude_code_limits/" rel="noopener">The Register, 31 Mar 2026</a>.</p>
+
+    <div class="inline-cta">
+      <div class="inline-cta-eyebrow">Stop guessing</div>
+      <p class="inline-cta-h">See all three Claude limits live in your menu bar.</p>
+      <p>tokn.watch shows your 5-hour and weekly Claude limits, plus countdowns to each reset, right in your Mac menu bar. Free, no account, no servers. Reads your existing browser session, never sees your messages.</p>
+      <a href="/tokn.watch.dmg">DOWNLOAD FREE</a>
+    </div>
+
+    <h2>Why your Claude Code session burns faster than claude.ai</h2>
+
+    <p>Two reasons, both about <strong>density</strong>.</p>
+
+    <p>First, Claude Code does more per message. A single "implement this feature" prompt can trigger dozens of file reads, multiple bash executions, web fetches, and back-and-forth tool calls. Each one counts against your budget. From the user's point of view, you sent one message. From the limit's point of view, you spent a small session.</p>
+
+    <p>Second, Claude Code conversations carry more context. The CLI loads the entire `CLAUDE.md` file (often hundreds of lines), the relevant project files, sometimes a full directory tree. Every subsequent message in that session includes all of that as input. By the time you are 10 turns deep, each new turn is paying for the cumulative context of all 10.</p>
+
+    <p>This is the mechanism behind the "I said hello and used 13%" reports from 2026: the user typed one short message, but the CLI loaded the entire project context to handle it, and Anthropic's prompt-caching bug at the time (<a href="https://www.theregister.com/2026/03/31/anthropic_claude_code_limits/" rel="noopener">acknowledged in March 2026</a>) made the cache lifetime collapse, so every message paid the full context cost over and over.</p>
+
+    <h3>What you can do about it</h3>
+
+    <ul>
+      <li><strong>Start new threads aggressively.</strong> Long Claude Code conversations are expensive conversations. A new conversation drops the cumulative context. If you have just finished a unit of work, start a fresh one.</li>
+      <li><strong>Use <code>/compact</code> when a session feels heavy.</strong> Claude Code's compact command rolls the conversation history into a summary, reducing per-turn input cost from there on.</li>
+      <li><strong>Pick Sonnet for exploration, Opus for the hard parts.</strong> Default to the cheaper model and switch up only when you actually need it. Most coding sessions don't.</li>
+      <li><strong>Keep `CLAUDE.md` lean.</strong> Every line gets loaded into every message. Trim aggressively.</li>
+    </ul>
+
+    <h2>Peak hours and the March 2026 squeeze</h2>
+
+    <p>Peak-hours throttling is the dimension that does not appear on any plan page. Anthropic reduces effective quotas for a portion of users during the busiest hours - confirmed in their public statement as affecting around 7% of users at any given time. There is no documented schedule for "what counts as peak," and no setting to opt out.</p>
+
+    <p>For most users, peak-hours throttling is invisible. For the 7% who get caught in it, it shows up as a session that burns through 5-hour or weekly budget faster than the same workload did the day before. The fix is not a single setting; it is awareness. If your usage feels suddenly meaner, check whether you are running heavy sessions in US business hours and whether shifting to off-peak (evenings UTC, mornings UTC) gives you back some headroom. The exact window, what changed in May 2026 and how to plan around it are in <a href="/blog/claude-peak-hours/">Claude during peak hours</a>.</p>
+
+    <p>This is the dimension that most often surprises power users. The 5-hour and weekly caps are documented; peak-hours throttling is not. You can do everything right - lean prompts, Sonnet by default, short threads - and still find your budget evaporating on a particular Wednesday afternoon because Anthropic's data centres are saturated. A live meter is the only way to catch this in the act. Without one, you tend to blame your own behaviour for what is really a server-side dial moving silently.</p>
+
+    <h2>How to find out where you actually stand</h2>
+
+    <p>Anthropic surfaces your current usage in one place: sign in to <a href="https://claude.ai/" rel="noopener">claude.ai</a>, open <code>Settings &gt; Usage</code>, and you will see your consumption against your plan limits, plus the next reset timestamp if you have been throttled.</p>
+
+    <p>It works, but it has the same friction every web settings page does: you have to remember to check it, which means you usually check it after you have run out. The whole point of a meter is to see the needle drop while you can still do something about it.</p>
+
+    <p>Three ways to monitor it without opening a browser tab:</p>
+
+    <ol>
+      <li><strong>The Claude.ai settings page on a refresh.</strong> Free, official, but requires you to remember.</li>
+      <li><strong>The <code>/usage</code> command in Claude Code.</strong> Shows your current pool in the terminal. Useful while you are mid-session in the CLI, but only the CLI.</li>
+      <li><strong>A menu-bar meter.</strong> tokn.watch reads your existing claude.ai session cookie, polls the same endpoint the settings page uses, and shows your 5-hour and weekly remaining percentages plus reset countdowns right in your Mac menu bar. Free, no servers, runs across both Claude and ChatGPT if you use both.</li>
+    </ol>
+
+    <h2>What to do when you hit a limit</h2>
+
+    <p>If you have already hit the 5-hour, the fastest unstuck path is usually to switch models - drop to Sonnet or Haiku - and finish low-stakes work while the window rolls forward. If you have hit a weekly cap, you are looking at hours-to-days, not minutes-to-hours, and the action set is different.</p>
+
+    <p>The honest answer: there is no "unlock the limit early" button on the consumer plans. Anthropic does not offer pay-as-you-go top-ups on Pro or Max for chat. The options are:</p>
+
+    <ul>
+      <li><strong>Wait until the reset.</strong> Annoying but free.</li>
+      <li><strong>Switch to a different account or provider.</strong> Many heavy users keep a Claude account and a ChatGPT account on standby for exactly this reason.</li>
+      <li><strong>Upgrade.</strong> If you are tripping limits weekly on Pro, the next plan up is the cleanest fix. Pro → Max 5x is a 5x weekly budget bump; Max 20x is the heaviest consumer plan.</li>
+      <li><strong>Use Claude API directly.</strong> For the technically inclined, the API has its own (much higher, pay-per-token) limits. Different product, but it shares no quota with your Pro plan.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+
+    <div class="faq">
+      <details open>
+        <summary>Does Claude reset at midnight?</summary>
+        <div>
+          <p>No. Claude's 5-hour session limit is a rolling window that starts when you send your first message. Your weekly limits reset on a per-account schedule, not at clock midnight. There is no time of day when "everyone's limit resets."</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How many messages do I get on Claude Pro per week?</summary>
+        <div>
+          <p>Anthropic does not publish a fixed message count. Your effective limit depends on message length, conversation length, model choice, attached files, and tool use. The Pro plan gets the lowest weekly cap of the paid tiers; Max 5x and Max 20x scale up from there.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Does Claude Code count against my Claude.ai limit?</summary>
+        <div>
+          <p>Yes. Claude.ai, Claude Code, and Claude Desktop all draw from the same usage pool on your account. Heavy Claude Code use directly reduces what you have left for chat. This was already true in 2025, but the 2026 weekly caps made it much more visible.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Why did Claude Code start hitting limits faster in 2026?</summary>
+        <div>
+          <p>Anthropic confirmed three causes in March 2026: peak-hours quota reductions affecting around 7% of users, the end of a promotion that had doubled limits (which expired 2026-03-28), and a prompt-caching bug that could inflate token costs 10 to 20 times. The promotion is gone; the others are ongoing.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>What is the difference between Claude's session limit and its weekly limit?</summary>
+        <div>
+          <p>The 5-hour session limit caps short bursts of activity. The weekly limits cap total usage over 7 days. You can hit either one first - heavy single sessions trip the 5-hour, steady daily use trips the weekly. On Max, the Fable meter is the one users reach first because Fable drains the weekly limit fastest and is included only up to 50% of it.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Where does Anthropic show me my current Claude usage?</summary>
+        <div>
+          <p>Sign in to claude.ai and open Settings &gt; Usage. The page shows your current consumption against your plan limits, though it does not surface the data in your menu bar - you have to remember to check it. tokn.watch reads the same endpoint and shows it in your menu bar.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Is Claude Pro worth it if I keep hitting limits?</summary>
+        <div>
+          <p>If you hit weekly limits regularly on Pro, you are a candidate for Max 5x. If you also use Opus heavily, Max 20x is the right tier. Fable is the most common reason heavy users find Pro too tight: on Pro it bills from usage credits from the first message, while Max includes it up to 50% of the weekly limit.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Can I see when my Claude limit will reset?</summary>
+        <div>
+          <p>Anthropic's settings page shows the next reset time when you have been throttled, but not before. Live countdown timers across both your session and weekly resets are what tokn.watch surfaces in your menu bar, so you can see the reset approaching without opening a browser tab.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="related">
+      <h3>Related reading</h3>
+      <ul>
+        <li><a href="/#faq-connect-claude">How to connect tokn.watch to your Claude account</a></li>
+        <li><a href="/">tokn.watch home - the menu-bar meter for Claude and ChatGPT</a></li>
+      </ul>
+    </div>
+
+    <div class="bottom-cta">
+      <div class="bottom-cta-eyebrow">Stop guessing your Claude limits</div>
+      <h2>See all three Claude limits live in your menu bar.</h2>
+      <p>Free macOS app. Reads your existing browser session - no account, no servers. Tracks both Claude and ChatGPT side by side.</p>
+      <a href="/tokn.watch.dmg" class="btn">DOWNLOAD FREE</a>
+      <span class="bottom-cta-meta">macOS 13+ · Apple Silicon &amp; Intel · Apple-signed &amp; notarized</span>
+    </div>
+
+    <div class="article-foot">
+      <p><strong>Last updated:</strong> 2026-09-19. Retired the separate weekly Opus cap on Max plans: Opus and Sonnet are current models and both now draw from the single all-models weekly limit, and the second weekly meter on Max is scoped to Fable. Verified against a live Claude Max 5x account on 2026-09-19 (claude.ai Settings &gt; Usage shows current session, this week, and Fable this week, with no Opus meter), plus <a href="https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan" rel="noopener">Anthropic Help Center - Claude Fable models on your plan</a> (the 50% Fable ceiling, which names no Opus limit) and <a href="https://support.claude.com/en/articles/11049741" rel="noopener">Anthropic Help Center - what is the Max plan</a> ("a weekly usage limit that applies across all models", singular). Previously updated 2026-09-18 for the September 2026 model changes. Fable plan rules checked against <a href="https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan" rel="noopener">Anthropic Help Center - Claude Fable models on your plan</a>. Previously verified: 2026-05-12. We re-check the facts in this article every 90 days. Anthropic changes its limit numbers without advance notice; the structure (5-hour + weekly all-models, plus a weekly Fable meter on Max) is current as of 2026-09-19.</p>
+      <p><strong>Sources:</strong> <a href="https://support.claude.com/en/articles/9797557-usage-limit-best-practices" rel="noopener">Anthropic - Usage limit best practices</a>; <a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work" rel="noopener">Anthropic - How do usage and length limits work</a>; <a href="https://www.theregister.com/2026/03/31/anthropic_claude_code_limits/" rel="noopener">The Register - Anthropic admits Claude Code quotas running out too fast</a>.</p>
+    </div>
+      </article>
+    </main>
+
+    <footer class="p1-footer">
+      <div>© 2026 TOKN.WATCH · ALL RIGHTS RESERVED</div>
+      <div class="p1-footer-links">
+        <a href="/">HOME</a> · <a href="/blog/">BLOG</a> · <a href="/#release-notes">RELEASE NOTES</a> · <a href="/#faq">FAQ</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

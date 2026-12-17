@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://api.github.com/repos/google-antigravity/antigravity-cli/issues/comments/7624968714",
+    "html_url": "https://github.com/google-antigravity/antigravity-cli/issues/2199#issuecomment-7624968714",
+    "issue_url": "https://api.github.com/repos/google-antigravity/antigravity-cli/issues/2199",
+    "id": 7624968714,
+    "node_id": "IC_kwDOScoSV88AAAABxnvKCg",
+    "user": {
+      "login": "Yuansamas3",
+      "id": 342077064,
+      "node_id": "U_kgDOFGOuiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/342077064?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Yuansamas3",
+      "html_url": "https://github.com/Yuansamas3",
+      "followers_url": "https://api.github.com/users/Yuansamas3/followers",
+      "following_url": "https://api.github.com/users/Yuansamas3/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Yuansamas3/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Yuansamas3/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Yuansamas3/subscriptions",
+      "organizations_url": "https://api.github.com/users/Yuansamas3/orgs",
+      "repos_url": "https://api.github.com/users/Yuansamas3/repos",
+      "events_url": "https://api.github.com/users/Yuansamas3/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Yuansamas3/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-11T15:15:25Z",
+    "updated_at": "2026-12-11T15:15:25Z",
+    "body": "Confirming on **Google AI Ultra (`$199.99/mo`, `agy v1.5.28`)** that this per-dollar weighting is not limited to Pro — and we also isolated the exact mechanism behind your Question 2 (why repeated `/usage` reads vary after a turn completes):\n\n1. **Ultra 20x 4-Phase Interleaved (`ABAB`: `N1 → C1 → N2 → C2`, `20 vs 20` byte-identical `<200K` `High` turns)**:\n   * Even under worst-case `1%` step quantization bounds across 6 checkpoints (`96% → 95% → 91% → 91% → 88% → 87%`), `Gemini 4 Carbon (High)` consumes **strictly `>= 2.13x` more `gemini-5h` quota per `$1.00` of published API cost** than `Gemini 4 Neon (High)` (`α_N < 0.2247%/$1` vs `α_C ∈ (0.4790%, 0.6424%)/$1`), and is fully consistent with the **`3.00x` per-dollar weight** you measured on Pro.\n   * On a per-task basis (`C1 > 3.00%` vs adjacent `N2 < 1.00%`), `Carbon High` drains **`> 3.00x` per identical 10-turn batch**, which even exceeds an output/thinking-only published-rate model (`2.69x–2.76x`), flatly contradicting `agy usage --json` (*\"Quota is consumed proportionally to the cost of the tokens\"*).\n2. **Answer to your Question 2 (why repeated `/usage` reads vary)**:\n   * Sampling `agy usage --json` 40x per checkpoint reveals ~8 backend replicas returning a **`1%`-quantized rung (`0.01` step width) plus a static per-replica float offset across `[-0.002%, +0.99%]`**. When `gemini-5h` crossed `88% → 87%`, 5 replicas shifted simultaneously by exact IEEE-754 `float32(0.01)` (`-0.0099999905`, e.g., `0.8801993728 → 0.8701993823` and `0.8897275925 → 0.8797276020`) while keeping a permanent `~0.95%` spread even during 95s of complete idle silence.\n\nFull 40-turn raw token table and closed-form bounds posted in #2280.",
+    "author_association": "NONE",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/google-antigravity/antigravity-cli/issues/comments/7624968714/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
+  }
+]

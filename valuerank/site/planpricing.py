@@ -23,7 +23,7 @@ from valuerank import plan_routes
 from valuerank.bug_hunt_names import BUG_HUNT_NAMES, EFFORTS
 from valuerank.value_v3 import configuration_family
 
-_SUFFIX = re.compile(r"-(low|medium|high|xhigh|max)$")
+_SUFFIX = re.compile(r"-(low|medium|high|xhigh|max|persistent)$")  # E4a: persistent configuration
 
 
 def release_context(routes_doc: dict) -> tuple[date, dict | None, list]:

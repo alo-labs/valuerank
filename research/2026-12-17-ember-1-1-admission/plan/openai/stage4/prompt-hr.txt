@@ -1,0 +1,20 @@
+You are running Stage 4 of a four-stage research ladder: HyperResearch (hyperresearch 0.13.3, profile full) — REDO of the OpenAI lane (run 2 did stage 4 by hand at the light tier; that run is preserved in stage4/run-light/).
+
+SETUP (already done; do not reinstall):
+- Own virtualenv: /Users/shafqat/projects/valuerank-ember11/e3-openai/hr-venv. Use the CLI as /Users/shafqat/projects/valuerank-ember11/e3-openai/hr-venv/bin/hyperresearch.
+- Vault, outside the repository: /Users/shafqat/projects/valuerank-ember11/e3-openai/hr-vault. Run hyperresearch commands with cwd=/Users/shafqat/projects/valuerank-ember11/e3-openai/hr-vault.
+- Pipeline instructions: hr-venv package skills directory (/Users/shafqat/projects/valuerank-ember11/e3-openai/hr-venv/lib/python3.12/site-packages/hyperresearch/skills/hyperresearch*.md, read each step fresh). Subagent role definitions: vault .claude/skills/.
+- `claude -p` is NOT a route (HTTP 401, expired OAuth; do not re-authenticate, mint or read any credential). You have no Skill/Agent tool. Run the pipeline BY HAND, one role after another, sequentially (Tencent/Meta lane route). Record each step in research/runs/<vault_tag>/temp/orchestrator-notes.md. Use run init: tag openai-plan-allowance-cd800c, profile full, query in research/runs/openai-plan-allowance-cd800c/query.md. Record every step transition with `hyperresearch run step`. Do not drop steps the full tier requires; if a step cannot run, write why and carry on. Skip the browser-fetcher role (no real browser) and record that.
+
+QUESTION (canonical query in query.md): OpenAI cohort allowances on ChatGPT Plus/Pro 100/Pro 200/Pro 500 + changes since 2026-11-26. Prior stages found: 2026-12-11 GPT-6.3 Astra launch with 3x usage (limit+availability), 2026-12-14 Chat/Work shared meter (metering, no sizes); GPT-6.2 Sol and GPT-6.2 Astra on Plus PASS (AICD + SearchInformed, 2026-11-26..29, concordant); GPT-6.3 Astra on Plus has ONE firm weekly observer (AICD 2026-12-12, $120.31-170.86/wk); IndividualPlus2011 $106.80 is a 5h x6 derivation, timing-unresolved; GitHub #67711 is a token-ledger candidate, not admitted; counter-evidence #67942 (Pro, ~1.06x vs 3x claim). Verify independently; hunt a second window-stated weekly observer for GPT-6.3 Astra Plus and any priced Pro-tier reading prior stages missed.
+
+RULES:
+- Provider/marketing figures are terms, never measurements. Eligible report = dated 2026-11-17..2026-12-17, opened, one model, one named tier, meter tied to API-priced dollars/tokens same span, window stated. Five-hour figures never convert; weekly->monthly x52/12. Concordance (O86): largest lower <= 1.20 x smallest upper. Our own owner measurements count as two concordant reports (O234) — none in this lane.
+- Archive every relied page raw into the repo stage4/archive/ with MANIFEST.tsv rows (url, fetched_utc, sha256, bytes, file, http_status) — canonical column order. Log unreachable in not-reached.tsv, queries in queries.md. Put a timeout on every fetch (e.g. timeout 120).
+- Security: no cookies/tokens/logins; no Cloudflare bypass; headless fetches only (hyperresearch fetch / curl). Write only under vault + repo stage4 folder: /Users/shafqat/projects/valuerank-ember11/e3-openai/repo/research/2026-12-17-ember-1-1-admission/plan/openai/stage4/
+- Keep tool output light (summaries, files for bulk). Update orchestrator notes so a cut-off can resume via `hyperresearch run resume`.
+
+OUTPUT:
+- `hyperresearch run verify <tag>` and `run finish` if available; save run-verify.json + run-report.json into repo stage4/.
+- Copy final report to repo stage4/final_report.md and run dir (minus huge temp duplicates ok) to repo stage4/run/.
+- Write repo stage4/README.md: method+volume, tier/steps (skips with reasons), reached/not reached, Part A table, Part B table, per-cell verdicts, what stage 4 added, one line: qualifying reports found? Write files early, update as you go.

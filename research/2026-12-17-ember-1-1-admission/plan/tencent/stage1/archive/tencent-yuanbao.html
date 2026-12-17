@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="zh-CN" translate="no" yb-theme="3.0" yb-theme-mode="system"><head><meta charSet="utf-8" data-next-head=""/><meta name="viewport" content="width=device-width" data-next-head=""/><meta charSet="UTF-8"/><meta http-equiv="X-UA-Compatible" content="IE=edge"/><meta name="apple-mobile-web-app-capable" content="yes"/><link rel="icon" type="image/png" href="https://static.yuanbao.tencent.com/m/yuanbao-web/favicon_new@32.png"/><meta name="viewport" content="initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,width=device-width,viewport-fit=cover,interactive-widget=resizes-content"/><meta property="og:type" content="website"/><meta property="og:url" content="https://yuanbao.tencent.com"/><meta name="twitter:image" property="og:image" content="https://static.yuanbao.tencent.com/m/yuanbao-web/logo_with_bg.png"/><link rel="canonical" href="https://yuanbao.tencent.com"/><link rel="dns-prefetch" href="//static.yuanbao.tencent.com"/><link rel="preconnect" href="https://static.yuanbao.tencent.com" crossorigin="anonymous"/><link rel="preconnect" href="https://snowflake.qq.com" crossorigin="anonymous"/><link rel="preconnect" href="https://rumt-zh.com" crossorigin="anonymous"/><link rel="preconnect" href="https://rdelivery.qq.com" crossorigin="anonymous"/><link rel="preconnect" href="https://www.googletagmanager.com" crossorigin="anonymous"/><style>
+                .yb-layout__content-skeleton { display: none; }
+                .yb-layout__content-skeleton--show .yb-layout__content-skeleton {
+                  display: flex;
+                  position: absolute;
+                  left: 6px;
+                  right: 6px;
+                  top: 6px;
+                  bottom: 6px;
+                  border-radius: 8px;
+                  background: var(--background-page_background_web);
+                }
+                .yb-layout__content-skeleton--show .yb-layout__content {
+                  opacity: 0;
+                }
+                /* autoSend 直达：mock 已写入 AtomChat，需要让真实 .yb-layout__content 透出来覆盖在骨架之上 */
+                .yb-layout__content-skeleton--autosend.yb-layout__content-skeleton--show .yb-layout__content {
+                  opacity: 1;
+                }
+                .yb-layout__content-skeleton--empty .yb-layout__chat-skeleton,
+                .yb-layout__content-skeleton--empty .yb-layout__input-skeleton,
+                .yb-layout__content-skeleton--empty .yb-layout__content-skeleton__copyright {
+                  display: none;
+                }
+                /* 侧栏列表骨架由 --hide 卸掉 */
+                .yb-nav__list-skeleton--hide { display: none !important; }
+                /* 历史会话页放大已有骨架问候语，让 LCP 定格在骨架出现时，而不是等正文渲染。 */
+                .yb-layout__content-skeleton--conv [data-landing-chat-guide-skeleton-title] {
+                  display: block !important;
+                  font-size: 180px !important;
+                  max-height: 70vh !important;
+                }
+                .yb-layout__content-skeleton--conv [data-landing-chat-guide-skeleton] {
+                  opacity: 0.001 !important;
+                }
+                .yb-layout__content-skeleton--hide-homepage [data-landing-chat-guide-skeleton-title] {
+                  display: flex !important;
+                  font-size: var(--landing-title-font-size) !important;
+                  line-height: var(--landing-title-line-height) !important;
+                  height: var(--landing-title-line-height) !important;
+                }
+              </style><style>
+                #yb-fv-skeleton{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;
+                background:var(--background-left_navigation_web,#f6f7f9)}
+                #yb-fv-skeleton .yb-fv-hd{height:60px;padding:0 24px;box-sizing:border-box;display:flex;align-items:center;gap:8px;
+                background:var(--background-container,#fff);box-shadow:0 0 10px 0 rgba(0,0,0,.04)}
+                #yb-fv-skeleton .yb-fv-hd img{display:block;width:24px;height:24px}
+                #yb-fv-skeleton .yb-fv-hd b{font-size:20px;font-weight:600;color:var(--text-text_primary,#1f2329)}
+                #yb-fv-skeleton .yb-fv-bd{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;
+                color:var(--td-brand-color,rgba(0,0,0,.9));font-size:14px;line-height:22px}
+                #yb-fv-skeleton .yb-fv-sp{width:16px;height:16px;border-radius:50%;
+                background:conic-gradient(from 90deg at 50% 50%,#fff 0deg,currentcolor 360deg);
+                -webkit-mask:radial-gradient(transparent calc(50% - .5px),#fff 50%);
+                mask:radial-gradient(transparent calc(50% - .5px),#fff 50%);animation:yb-fv-rot 1s linear infinite}
+                @keyframes yb-fv-rot{to{transform:rotate(360deg)}}
+              </style><script>window.__BOT_COMMIT_ID__ = "24b6718d";window.__BOT_VERSION__ = "2.97.0";</script><script>
+            (function() {
+              // 浏览器检测函数（不依赖任何外部模块）
+              function checkBrowserVersion() {
+                var userAgent = navigator.userAgent;
+                var pathname = window.location.pathname;
+
+                // 客户端UA还没种进去，先这样改
+                if (pathname.indexOf('app/appscan') > -1 || pathname.indexOf('app/appQQlogin') > -1) {
+                  return true;
+                }
+
+                // PC客户端 - 检查 Tauri 或 UA
+                if (window.__TAURI__ || /app\/tencent_yuanbao/i.test(userAgent)) {
+                  return true;
+                }
+
+                // MQQBrowser
+                if (/MQQBrowser/i.test(userAgent)) {
+                  return true;
+                }
+
+                // 放开百度搜索
+                if (userAgent.indexOf('Baiduspider/') > -1) {
+                  return true;
+                }
+
+                // 搜狗使用的chrome内核版本为80
+                if (/SGWebviewClient/i.test(userAgent)) {
+                  return true;
+                }
+
+                // 企业微信
+                if (/wxwork/i.test(userAgent)) {
+                  return true;
+                }
+
+                // 腾讯会议客户端
+                if (/app\/tencent_wemeet/i.test(userAgent)) {
+                  return true;
+                }
+
+                // 放开微信内置浏览器（微信消息总结页）
+                if (/MicroMessenger/i.test(userAgent)) {
+                  var searchParams = new URLSearchParams(window.location.search);
+                  if (searchParams.get('from') === 'wxMessage') {
+                    return true;
+                  }
+                  if (sessionStorage.getItem('WX_MESSAGE_IS_NEWS_LANDING_PAGE_KEY') === '1') {
+                    return true;
+                  }
+                }
+
+                // UA 白名单：包含这些标识的 UA，跳过 iOS 版本检测
+                var uaWhitelist = ['YbScreenshot'];
+                var isInWhitelist = uaWhitelist.some(function(keyword) {
+                  return userAgent.indexOf(keyword) !== -1;
+                });
+
+                // 检测 iOS 版本（包括 QQ 新闻等客户端，需要在 Safari 检测之前）
+                // 白名单中的 UA 跳过 iOS 版本检测，继续执行后续浏览器检测
+                var isIOS = /iPhone|iPad|iPod/i.test(userAgent);
+                if (isIOS && !isInWhitelist) {
+                  // 检测 iOS 版本：iPhone OS 13_6_1 -> 13.6.1
+                  var iosVersionMatch = userAgent.match(/iPhone OS (\d+)[._](\d+)(?:[._](\d+))?/i);
+                  if (iosVersionMatch) {
+                    var majorVersion = parseInt(iosVersionMatch[1], 10);
+                    // iOS 15.0+ 才支持，iOS 14.x 及以下需要升级系统
+                    if (majorVersion < 15) {
+                      return -2; // iOS 14.x 及以下需要升级系统
+                    }
+                  }
+                }
+
+                // 检测Edge
+                if (userAgent.indexOf('Edg/') > -1) {
+                  var edgeMatch = userAgent.match(/Edg\/(\d+)/);
+                  if (edgeMatch && edgeMatch.length > 1) {
+                    return parseInt(edgeMatch[1], 10) >= 84;
+                  }
+                }
+
+                // 检测Firefox
+                if (userAgent.indexOf('Firefox/') > -1) {
+                  var firefoxMatch = userAgent.match(/Firefox\/(\d+)/);
+                  if (firefoxMatch && firefoxMatch.length > 1) {
+                    return parseInt(firefoxMatch[1], 10) >= 83;
+                  }
+                }
+
+                // 检测Chrome
+                if (userAgent.indexOf('Chrome/') > -1 && userAgent.indexOf('Edg/') === -1) {
+                  var chromeMatch = userAgent.match(/Chrome\/(\d+)/);
+                  if (chromeMatch && chromeMatch.length > 1) {
+                    return parseInt(chromeMatch[1], 10) >= 84;
+                  }
+                }
+
+                // 检测Safari
+                if (userAgent.indexOf('Safari/') > -1 && userAgent.indexOf('Chrome/') === -1) {
+                  var safariMatch = userAgent.match(/Version\/(\d+\.\d+)/);
+                  if (safariMatch && safariMatch.length > 1) {
+                    return parseFloat(safariMatch[1]) >= 14.1;
+                  }
+                }
+
+                // 移动端检测 replaceAll
+                if (/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|IEMobile)/i.test(userAgent)) {
+                  return typeof String.prototype.replaceAll === 'function';
+                }
+
+                // 没匹配到的PC端
+                return -1;
+              }
+
+              // 如果当前已经在浏览器提示页面，跳过检查避免死循环
+              var pathname = window.location.pathname;
+              if (pathname === '/browser-support.html' || pathname === '/browser-upgrade.html' || pathname === '/browser-os-upgrade.html') {
+                return;
+              }
+
+              // 执行检测并跳转
+              var checkBrowser = checkBrowserVersion();
+              if (checkBrowser === -2) {
+                // 系统版本过低，跳转到系统升级页面
+                window.location.replace('/browser-os-upgrade.html');
+              } else if (checkBrowser === -1) {
+                // 不支持的浏览器
+                window.location.replace('/browser-support.html');
+              } else if (!checkBrowser) {
+                // 浏览器版本过低
+                window.location.replace('/browser-upgrade.html');
+              }
+            })();
+            </script><link data-next-font="" rel="preconnect" href="/" crossorigin="anonymous"/><link rel="preload" href="https://static.yuanbao.tencent.com/_next/static/css/c602c5cded9be7af.css?qb_c_bid=98" as="style" crossorigin="anonymous"/><link rel="stylesheet" href="https://static.yuanbao.tencent.com/_next/static/css/c602c5cded9be7af.css?qb_c_bid=98" crossorigin="anonymous" data-n-g=""/><link rel="preload" href="https://static.yuanbao.tencent.com/_next/static/css/ab5cb934f4abdc77.css?qb_c_bid=98" as="style" crossorigin="anonymous"/><link rel="stylesheet" href="https://static.yuanbao.tencent.com/_next/static/css/ab5cb934f4abdc77.css?qb_c_bid=98" crossorigin="anonymous" data-n-g=""/><link rel="preload" href="https://static.yuanbao.tencent.com/_next/static/css/8a9c0d8c9677c64b.css?qb_c_bid=98" as="style" crossorigin="anonymous"/><link rel="stylesheet" href="https://static.yuanbao.tencent.com/_next/static/css/8a9c0d8c9677c64b.css?qb_c_bid=98" crossorigin="anonymous" data-n-g=""/><link rel="preload" href="https://static.yuanbao.tencent.com/_next/static/css/20882f43ec47d886.css?qb_c_bid=98" as="style" crossorigin="anonymous"/><link rel="stylesheet" href="https://static.yuanbao.tencent.com/_next/static/css/20882f43ec47d886.css?qb_c_bid=98" crossorigin="anonymous" data-n-p=""/><noscript data-n-css=""></noscript><script src="https://static.yuanbao.tencent.com/_next/static/chunks/yb_v2_init-script.62602a4cf650ea4a.js?qb_c_bid=98" crossorigin="anonymous"></script></head><body id="hunyuan-bot"><script>
+                (function(){
+                  try{
+                    var p=(location.pathname||'').replace(/\/+$/,'')||'/';
+                    if(p!=='/tool/file-viewer')return;
+                    if(window.top!==window.self)return;
+                    if(new URLSearchParams(location.search).get('fullApp')==='1')return;
+                    var lang=(navigator.language||'').toLowerCase();
+                    // 与 React 侧 FileLoading 同文案同样式，骨架移除时两者无缝交接
+                    var tx=lang.indexOf('en')===0?'Document Parsing...':/^zh-(hk|tw|mo|hant)/.test(lang)?'檔案解析中...':'文件解析中...';
+                    var nm=lang.indexOf('en')===0?'Yuanbao':'元宝';
+                    var html='<div id="yb-fv-skeleton" aria-hidden="true">'
+                      +'<div class="yb-fv-hd"><img src="https://static.yuanbao.tencent.com/m/yuanbao-web/brand_dark_new.png" alt=""/><b>'+nm+'</b></div>'
+                      +'<div class="yb-fv-bd"><div class="yb-fv-sp"></div><div class="yb-fv-tx">'+tx+'</div></div>'
+                      +'</div>';
+                    document.body.insertAdjacentHTML('afterbegin',html);
+                    var removed=false,iv=null,tm=null;
+                    function rm(){
+                      if(removed)return;removed=true;
+                      if(iv){clearInterval(iv);}
+                      if(tm){clearTimeout(tm);}
+                      // 不做淡出：淡出期间会和下层 FileLoading 叠出两个 loading
+                      var el=document.getElementById('yb-fv-skeleton');
+                      if(el&&el.parentNode){el.parentNode.removeChild(el);}
+                    }
+                    // 目标在 #__next > #app 内，不是 body 直接子节点。
+                    // 未出现 #app 前只做 getElementById
+                    iv=setInterval(function(){
+                      var app=document.getElementById('app');
+                      if(app&&app.querySelector('.agent-page-file-viewer')){rm();}
+                    },200);
+                    tm=setTimeout(rm,3000);
+                    window.__ybFvRemoveSkeleton=rm;
+                  }catch(e){}
+                })();
+              </script><div id="__next"><div id="app"><div class="yb-layout agent-layout layout-pc yb-layout--pc-container"><div class="yb-nav-fixed yb-nav-fixed--pc-ctx yb-nav-fixed--hide"><div class="yb-common-nav__trigger yb-common-nav__trigger--grey" data-desc="unfold" data-prevent-quill-blur="true" aria-label="打开侧栏"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="1.35"><path d="M17.9 8C19.474 8 20.75 9.27599 20.75 10.85L20.75 17.15C20.75 18.724 19.474 20 17.9 20L10.1 20C8.52599 20 7.25 18.724 7.25 17.15L7.25 10.85C7.25 9.27599 8.52599 8 10.1 8L17.9 8Z"></path><path d="M12.875 8V19.625"></path><path d="M9.5 11.75H10.625" stroke-linecap="round"></path><path d="M9.5 14.375H10.625" stroke-linecap="round"></path></g></svg></div></div><div class="yb-nav-mobile__header-wrapper"></div><div class="yb-nav yb-nav-common yb-nav--overlay yb-nav--pc-ctx yb-nav--floating"><div class="yb-nav__mask" aria-label="收起侧栏"></div><div class="yb-nav__content-wrapper" style="width:260px"><div class="yb-nav__list-skeleton" aria-hidden="true" data-cp="NavListSkeleton"><div class="yb-nav__list-skeleton__header"><div class="yb-nav__list-skeleton__header-brand yb-skeleton-shimmer"></div><div class="yb-nav__list-skeleton__header-circle yb-skeleton-shimmer"></div><div class="yb-nav__list-skeleton__header-circle yb-skeleton-shimmer"></div><div class="yb-nav__list-skeleton__header-circle yb-skeleton-shimmer"></div></div><div class="yb-nav__list-skeleton__body"><div class="yb-nav__list-skeleton__section"><div class="yb-nav__list-skeleton__item"><div class="yb-nav__list-skeleton__bar yb-skeleton-shimmer"></div></div><div class="yb-nav__list-skeleton__item"><div class="yb-nav__list-skeleton__bar yb-skeleton-shimmer"></div></div></div><div class="yb-nav__list-skeleton__section"><div class="yb-nav__list-skeleton__title"><div class="yb-nav__list-skeleton__title-bar yb-skeleton-shimmer"></div></div><div class="yb-nav__list-skeleton__item"><div class="yb-nav__list-skeleton__bar yb-skeleton-shimmer"></div></div><div class="yb-nav__list-skeleton__item"><div class="yb-nav__list-skeleton__bar yb-skeleton-shimmer"></div></div></div><div class="yb-nav__list-skeleton__section"><div class="yb-nav__list-skeleton__title"><div class="yb-nav__list-skeleton__title-bar yb-skeleton-shimmer"></div></div><div class="yb-nav__list-skeleton__item"><div class="yb-nav__list-skeleton__bar yb-skeleton-shimmer"></div></div><div class="yb-nav__list-skeleton__item"><div class="yb-nav__list-skeleton__bar yb-skeleton-shimmer"></div></div><div class="yb-nav__list-skeleton__item"><div class="yb-nav__list-skeleton__bar yb-skeleton-shimmer"></div></div><div class="yb-nav__list-skeleton__item"><div class="yb-nav__list-skeleton__bar yb-skeleton-shimmer"></div></div><div class="yb-nav__list-skeleton__item"><div class="yb-nav__list-skeleton__bar yb-skeleton-shimmer"></div></div><div class="yb-nav__list-skeleton__item"><div class="yb-nav__list-skeleton__bar yb-skeleton-shimmer"></div></div><div class="yb-nav__list-skeleton__item"><div class="yb-nav__list-skeleton__bar yb-skeleton-shimmer"></div></div></div></div></div><div class="yb-nav__header yb-common-nav__hd yb-nav__header--inline-brand"><div class="yb-nav__brand yb-nav__brand--inline"><div class="yb-brand-title" aria-label="元宝"><span>元宝</span></div></div><div class="yb-nav__header-actions"><div class="yb-common-nav__trigger" data-desc="fold" data-prevent-quill-blur="true" aria-label="收起侧栏"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="1.35"><path d="M17.9 8C19.474 8 20.75 9.27599 20.75 10.85L20.75 17.15C20.75 18.724 19.474 20 17.9 20L10.1 20C8.52599 20 7.25 18.724 7.25 17.15L7.25 10.85C7.25 9.27599 8.52599 8 10.1 8L17.9 8Z"></path><path d="M12.875 8V19.625"></path><path d="M9.5 11.75H10.625" stroke-linecap="round"></path><path d="M9.5 14.375H10.625" stroke-linecap="round"></path></g></svg></div><div class="yb-common-nav__trigger" data-desc="search" aria-label="搜索"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false"><ellipse cx="13.4375" cy="13.8125" rx="5.8125" ry="5.8125" transform="rotate(-90 13.4375 13.8125)" stroke="currentColor" stroke-width="1.35"></ellipse><path d="M18.125 18.125L20.2727 20.2727" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"></path></svg></div><div class="yb-nav__header-extra"></div></div></div><div class="yb-nav__content"></div><div class="yb-nav__footer"><div class="index_pc_download__A+Izz yb__pc_download"><div class="index_content__Ya5lt"><span class="yb-icon iconfont-yb icon-yb-ic_download_16"></span><div class="index_text__0Xay5">前往下载中心</div></div></div><div class="yb-nav__user"><div class="yb-nav__user-skeleton" aria-hidden="true"><div class="yb-nav__user-skeleton__row"><div class="yb-nav__user-skeleton__avatar yb-skeleton-shimmer"></div><div class="yb-nav__user-skeleton__name yb-skeleton-shimmer"></div></div></div></div></div></div></div><div class="yb-layout__content-skeleton yb-layout__content-skeleton--empty"><div class="yb-layout__chat-skeleton"><div class="yb-layout__chat-skeleton__header"></div><div class="yb-layout__homepage-skeleton" data-cp="HomePageSkeleton"><div class="LandingChatGuide_landingChatGuidewrap__qoui4 LandingChatGuide_skeleton__VeuOm LandingChatGuide_centerLayout__q561T" aria-hidden="true" data-landing-chat-guide-skeleton="true"><div class="LandingChatGuide_header__rbDnk"><div class="LandingChatGuide_title__drT1B" data-landing-chat-guide-skeleton-title="true">Hi, 今天从哪里开始</div><div class="LandingChatGuide_desc__E2rWe"></div></div><div class="LandingChatGuide_guide__n4nQU LandingChatGuide_horizontal__gUj8Z"><div class="LandingChatGuide_item__fARc_" style="width:250px" data-landing-chat-guide-skeleton-item="true"><span class="LandingChatGuide_skeletonItemBar__ZVJ3S"></span></div><div class="LandingChatGuide_item__fARc_" style="width:230px" data-landing-chat-guide-skeleton-item="true"><span class="LandingChatGuide_skeletonItemBar__ZVJ3S"></span></div><div class="LandingChatGuide_item__fARc_" style="width:210px" data-landing-chat-guide-skeleton-item="true"><span class="LandingChatGuide_skeletonItemBar__ZVJ3S"></span></div><div class="LandingChatGuide_item__fARc_" style="width:180px" data-landing-chat-guide-skeleton-item="true"><span class="LandingChatGuide_skeletonItemBar__ZVJ3S"></span></div><div class="LandingChatGuide_item__fARc_" style="width:280px" data-landing-chat-guide-skeleton-item="true"><span class="LandingChatGuide_skeletonItemBar__ZVJ3S"></span></div></div></div></div></div><div class="yb-layout__input-skeleton"><div class="yb-layout__input-skeleton__content"><div class="yb-layout__input-skeleton__top-bar yb-skeleton-shimmer"></div><div class="yb-layout__input-skeleton__ft"><div class="yb-layout__input-skeleton__ft__left"><div class="yb-layout__input-skeleton__circle yb-skeleton-shimmer"></div><div class="yb-layout__input-skeleton__mid-bar yb-skeleton-shimmer"></div></div><div class="yb-layout__input-skeleton__ft__right"><div class="yb-layout__input-skeleton__circle yb-skeleton-shimmer"></div><div class="yb-layout__input-skeleton__circle yb-skeleton-shimmer"></div></div></div></div></div><div class="yb-layout__content-skeleton__copyright"><div class="yb-layout__content-skeleton__copyright__content">内容由AI生成，仅供参考</div></div></div></div></div></div><script id="__NEXT_DATA__" type="application/json" crossorigin="anonymous">{"props":{"pageProps":{}},"page":"/","query":{},"buildId":"8CxXSge1BAh_g3LqjJRVP","assetPrefix":"https://static.yuanbao.tencent.com","nextExport":true,"autoExport":true,"isFallback":false,"scriptLoader":[]}</script><link data-next-font="" rel="preconnect" href="/" crossorigin="anonymous"/><noscript data-n-css=""></noscript><script defer="" crossorigin="anonymous" nomodule="" src="https://static.yuanbao.tencent.com/_next/static/chunks/polyfills-42372ed130431b0a.js?qb_c_bid=98"></script><script src="https://static.yuanbao.tencent.com/_next/static/chunks/yb_v2_runtime.08068dc73ac4802f.js?qb_c_bid=98" defer="" crossorigin="anonymous"></script><script src="https://static.yuanbao.tencent.com/_next/static/chunks/yb_v2_vendor_react_ecosystem.1144d4b90f9e6bfd.js?qb_c_bid=98" defer="" crossorigin="anonymous"></script><script src="https://static.yuanbao.tencent.com/_next/static/chunks/yb_v2_vendor_common.799ac94aa5b862c4.js?qb_c_bid=98" defer="" crossorigin="anonymous"></script><script src="https://static.yuanbao.tencent.com/_next/static/chunks/yb_v2_main.e140859b373b3e9e.js?qb_c_bid=98" defer="" crossorigin="anonymous"></script><script src="https://static.yuanbao.tencent.com/_next/static/chunks/yb_v2_vendor_tencent_core.16667f5ced6b6234.js?qb_c_bid=98" defer="" crossorigin="anonymous"></script><script src="https://static.yuanbao.tencent.com/_next/static/chunks/yb_v2_vendor_tdesign.99dceaf0667934a7.js?qb_c_bid=98" defer="" crossorigin="anonymous"></script><script src="https://static.yuanbao.tencent.com/_next/static/chunks/yb_v2_vendor_qimei.338550169ae089c3.js?qb_c_bid=98" defer="" crossorigin="anonymous"></script><script src="https://static.yuanbao.tencent.com/_next/static/chunks/yb_v2_yb-component.01ba34cf84d57b19.js?qb_c_bid=98" defer="" crossorigin="anonymous"></script><script src="https://static.yuanbao.tencent.com/_next/static/chunks/yb_v2_yb-util.7d93312e4dbaac9e.js?qb_c_bid=98" defer="" crossorigin="anonymous"></script><script src="https://static.yuanbao.tencent.com/_next/static/chunks/yb_v2_yb-chat.0af8106fb1cd2db6.js?qb_c_bid=98" defer="" crossorigin="anonymous"></script><script src="https://static.yuanbao.tencent.com/_next/static/chunks/yb_v2_pages/_app.a47c60c4786cd854.js?qb_c_bid=98" defer="" crossorigin="anonymous"></script><script src="https://static.yuanbao.tencent.com/_next/static/chunks/yb_v2_pages/index.1a42184f06009786.js?qb_c_bid=98" defer="" crossorigin="anonymous"></script><script src="https://static.yuanbao.tencent.com/_next/static/8CxXSge1BAh_g3LqjJRVP/_buildManifest.js?qb_c_bid=98" defer="" crossorigin="anonymous"></script><script src="https://static.yuanbao.tencent.com/_next/static/8CxXSge1BAh_g3LqjJRVP/_ssgManifest.js?qb_c_bid=98" defer="" crossorigin="anonymous"></script></body></html>

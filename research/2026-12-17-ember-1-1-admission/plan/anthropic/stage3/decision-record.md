@@ -1,0 +1,2 @@
+# Decision record (DR-PACKAGE)
+Decision: admit no Anthropic cell from stages 1–3 in-window reports alone. Ultra×Opus has one single-observer weekly point ($2,480/wk); Ultra×Fable pair is discordant under O86; all other cells have zero priced in-window reports; Fable×Pro has no included allowance. Freshness: no limit/price/metering change since 2026-11-26 except purchased-credit expiry effective 2026-12-07 (typed credit, no split).

@@ -7,14 +7,14 @@
   "selectedPage": "https://artificialanalysis.ai/models/claude-fable-5-2-xhigh",
   "summary": {
     "rank": {
-      "api": 17,
-      "plan": 22
+      "api": 18,
+      "plan": 18
     },
     "overall": {
-      "api": 47.493498208135904,
-      "plan": 48.469824258429526
+      "api": 47.003258474245264,
+      "plan": 47.45379894940975
     },
-    "quality": 62.19049678027457,
+    "quality": 61.52160401726117,
     "qualityRank": 9,
     "coverage": {
       "pct": 100.0,
@@ -42,7 +42,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -60,7 +60,7 @@
         "name": "Artificial Analysis Terminal-Bench 4.1 run (mini-SWE-agent)",
         "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": "mini-SWE-agent",
       "note": null,
       "grade": "measured"
@@ -78,7 +78,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/automationbench-aa"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -91,12 +91,12 @@
       "value": 65.7,
       "decimals": 1,
       "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": 47.19827586206897,
+      "normalized": 41.847133757961785,
       "source": {
         "name": "Bug Hunt Bench published runs",
         "url": "https://bughunt.productcompass.pm/"
       },
-      "observedAt": "2026-12-02",
+      "observedAt": "2026-12-14",
       "evaluatedVariant": "Fable 5.2 (xhigh effort) - mean of 3 / Claude Code",
       "note": null,
       "grade": "measured"
@@ -114,7 +114,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://vulcanbench.com/leaderboard.html"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": "Fable 5.2 (extra-high) / Claude Code",
       "note": null,
       "grade": "measured"
@@ -132,7 +132,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/omniscience"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -150,7 +150,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/gdp-pdf"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -168,7 +168,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/hle-diamond"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -186,7 +186,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/terminal-bench-science"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -204,7 +204,7 @@
         "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
         "url": "https://artificialanalysis.ai/evaluations/critpt-v2"
       },
-      "observedAt": "2026-12-03",
+      "observedAt": "2026-12-17",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -232,13 +232,12 @@
     "planFlags": [
       "workload-unmatched",
       "owner-named transfer (assumption)",
-      "owner-admitted evidence dated after the 2026-12-03 cutoff (O235)",
       "valuation basis unverified",
       "observed-usage multiple; full utilisation not established"
     ],
     "costScore": {
-      "api": 3.402502491719895,
-      "plan": 7.307806692894376
+      "api": 3.4482218451975397,
+      "plan": 5.250383745855483
     },
     "components": [
       {
@@ -343,8 +342,8 @@
       "planIntervalEligible": false,
       "usdPerRun": 249.57033594624355,
       "selected": true,
-      "planRank": 22,
-      "planValue": 48.469824258429526
+      "planRank": 18,
+      "planValue": 47.45379894940975
     },
     {
       "id": "claude-max5x-claude-fable-5-2-xhigh-common-opus55-assumption",
@@ -420,7 +419,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0001
+        "frontier": 0.0003
       },
       {
         "stratum": "S1T",
@@ -429,7 +428,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0
+        "frontier": 0.0004
       }
     ],
     "plan": [
@@ -539,19 +538,27 @@
     },
     {
       "version": "v3.12.0",
-      "date": "2026-12-17",
+      "date": null,
       "rank": {
         "api": 17,
-        "plan": 22
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.13.0",
+      "date": "2026-12-17",
+      "rank": {
+        "api": 18,
+        "plan": 18
       }
     }
   ],
   "frontier": {
-    "onAaFrontier": true,
-    "aaFrontierNote": "On the observed Artificial Analysis Intelligence Index versus total cost frontier as Claude Fable 5.2 (xhigh).",
-    "tier": "frontier",
+    "onAaFrontier": false,
+    "aaFrontierNote": "Not on the observed Artificial Analysis Intelligence Index versus total cost frontier.",
+    "tier": "near",
     "configuration": "Claude Fable 5.2 (xhigh)",
-    "intelligenceGap": 0,
+    "intelligenceGap": 2,
     "footnote": null
   },
   "rankings": [
@@ -562,12 +569,12 @@
       "shown": true,
       "rankingEligible": true,
       "rank": {
-        "api": 17,
-        "plan": 22
+        "api": 18,
+        "plan": 18
       },
       "overall": {
-        "api": 47.493498208135904,
-        "plan": 48.469824258429526
+        "api": 47.003258474245264,
+        "plan": 47.45379894940975
       }
     },
     {
@@ -577,12 +584,12 @@
       "shown": false,
       "rankingEligible": true,
       "rank": {
-        "api": 5,
+        "api": 7,
         "plan": 6
       },
       "overall": {
-        "api": 52.77668749273628,
-        "plan": 53.40554250774854
+        "api": 51.408202814952475,
+        "plan": 51.604991585790025
       }
     },
     {

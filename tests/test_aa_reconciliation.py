@@ -116,6 +116,8 @@ def test_read_json_and_variant_key(tmp_path):
         ("Adaptive Reasoning Max", {"effort": "max", "ambiguous": False, "reasoning": True, "fallback": False}),
         ("high or low", {"effort": None, "ambiguous": True, "reasoning": None, "fallback": False}),
         ("Fallback mini", {"effort": "mini", "ambiguous": False, "reasoning": None, "fallback": True}),
+        ("Model (persistent)", {"effort": "persistent", "ambiguous": False, "reasoning": None, "fallback": False}),
+        ("gpt-6-3-astra-persistent", {"effort": "persistent", "ambiguous": False, "reasoning": None, "fallback": False}),
         (None, {"effort": None, "ambiguous": False, "reasoning": None, "fallback": False}),
     ],
 )
@@ -137,6 +139,9 @@ def test_canonical_variant_splits_effort_reasoning_and_fallback(text, expected):
         ("high", "Model (low)", None, None),  # effort contradiction
         ("reasoning", "Model non-reasoning", None, None),  # mode contradiction
         ("reasoning", "Model", False, None),  # explicit boolean contradiction
+        ("persistent", "GPT-6.3 Astra (persistent)", True, {"effort": "persistent", "reasoning": True, "fallback": False}),
+        ("persistent", "GPT-6.3 Astra (max)", None, None),  # persistent is its own configuration, never another effort
+        ("max", "GPT-6.3 Astra (persistent)", None, None),
     ],
 )
 def test_combined_variant_merges_or_rejects_contradictions(declared, label, reasoning, expected):
@@ -169,6 +174,16 @@ def test_a_chart_row_without_the_fallback_qualifier_matches_a_page_that_names_on
     page = roster_item(aaVariant="high", aaName="Model A (High, Default Fallback)", aaShortName="Model A (high)")
     assert rec.exact_roster_match(row(), [("m", page)]) == "m"
     assert rec.exact_roster_match(row(evaluatedVariant="high with fallback"), [("m", page)]) == "m"
+
+
+def test_exact_roster_match_persistent_never_matches_another_effort():
+    """E4a: GPT-6.3 Astra (persistent) is its own configuration (no transfer across efforts) but must reconcile on its own slug."""
+
+    prow = row(aa_id="gpt-6-3-astra-persistent", name="GPT-6.3 Astra (persistent)", evaluatedVariant="persistent")
+    page = roster_item(aaSlug="gpt-6-3-astra-persistent", aaVariant="persistent", aaName="GPT-6.3 Astra (Persistent)", aaShortName="GPT-6.3 Astra (persistent)")
+    assert rec.exact_roster_match(prow, [("gpt-6.3-astra-persistent", page)]) == "gpt-6.3-astra-persistent"
+    max_page = roster_item(aaSlug="gpt-6-3-astra-persistent", aaVariant="max", aaName="GPT-6.3 Astra (Max)", aaShortName="GPT-6.3 Astra (max)")
+    assert rec.exact_roster_match(prow, [("gpt-6.3-astra", max_page)]) is None
 
 
 def test_exact_roster_match_ambiguous_returns_none():
@@ -896,14 +911,14 @@ def run_main(world, monkeypatch, capsys, args=()):
 
 
 def test_main_exit_zero_when_reconciled(world, monkeypatch, capsys, pinned_clock):
-    world.setup(inventory(observedAt="2026-12-03T00:00:00Z"))
+    world.setup(inventory(observedAt="2026-12-17T00:00:00Z"))
     status, out, report = run_main(world, monkeypatch, capsys)
     assert status == 0 and report["status"] == "reconciled"
     assert out == "AA reconciliation reconciled: data/aa_reconciliation_report.json\n"
 
 
 def test_main_exit_one_when_blocked_and_lists_issues(world, monkeypatch, capsys, pinned_clock):
-    world.setup(pair_doc(observedAt="2026-12-03T00:00:00Z"))
+    world.setup(pair_doc(observedAt="2026-12-17T00:00:00Z"))
     status, out, report = run_main(world, monkeypatch, capsys)
     assert status == 1 and report["status"] == "blocked"
     assert out.startswith("AA reconciliation blocked: data/aa_reconciliation_report.json\n- ")
@@ -911,7 +926,7 @@ def test_main_exit_one_when_blocked_and_lists_issues(world, monkeypatch, capsys,
 
 
 def test_main_report_only_exits_zero_even_when_blocked(world, monkeypatch, capsys, pinned_clock):
-    world.setup(pair_doc(observedAt="2026-12-03T00:00:00Z"))
+    world.setup(pair_doc(observedAt="2026-12-17T00:00:00Z"))
     status, _, report = run_main(world, monkeypatch, capsys, ["--report-only"])
     assert status == 0 and report["status"] == "blocked"
 
@@ -924,7 +939,7 @@ def test_main_blocks_when_inventory_is_missing(world, monkeypatch, capsys, pinne
 def test_module_guard_exits_with_main_status(world, monkeypatch, pinned_clock):
     import valuerank.paths as paths
 
-    world.setup(inventory(observedAt="2026-12-03T00:00:00Z"))
+    world.setup(inventory(observedAt="2026-12-17T00:00:00Z"))
     monkeypatch.setattr(paths, "ROOT", world.root)
     monkeypatch.setattr(paths, "DATA", world.data)
     monkeypatch.setattr(sys, "argv", ["aa_reconciliation"])

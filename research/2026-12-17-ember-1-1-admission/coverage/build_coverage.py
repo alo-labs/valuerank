@@ -1,0 +1,769 @@
+"""E2b coverage for the 38-configuration cohort of 2026-12-17 (Muse Ember 1.1 admission).
+
+    python3 -I research/2026-12-17-ember-1-1-admission/coverage/build_coverage.py
+
+Writes coverage-2026-12-17.json (2026-12-03 shape, extended: boards bug-hunt, vulcan-bench,
+livebench2-overall, aicd, argo-bench, tbench-4) and leaf-searches.json (data/leaf_evidence.json
+supplements shape: {"searches": [...]} for every incomplete (configuration, leaf) of this cohort,
+searchedOn 2026-12-17). Matching is exact model + exact effort only (O36); nothing is transferred
+across efforts or versions. Harness rules as before (Bug Hunt largest-sample E206; AICD E268).
+
+Boards read are the E2a captures in ../third-party/ (2026-12-17) plus the rendered tbench.ai reads
+(tbench/tbench-scrape-2026-12-17.json 4.1, tbench-v40-scrape-2026-12-17.json 4.0). AA leaves come
+from ../aa/aa-pages.json (E1 capture, 2026-12-17T04:54:47Z).
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import html
+import json
+import re
+import urllib.parse
+from collections import Counter, defaultdict
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+TP = HERE.parent / "third-party"
+AA = HERE.parent / "aa"
+COHORT_PATH = AA / "cohort.json"
+SEARCHED_ON = "2026-12-17"
+LIVEBENCH_RELEASE = "20261106"  # O211 pin; the release was edited in place (rows added) on 2026-12-16
+EARLIER_LIVEBENCH_RELEASE = "20261025"
+
+cohort_doc = json.loads(COHORT_PATH.read_text())
+CONFIGS = cohort_doc["configurations"]
+COHORT_SHA256 = hashlib.sha256(COHORT_PATH.read_bytes()).hexdigest()
+TIERS = Counter(c["chartTier"] for c in CONFIGS)
+assert TIERS == {"frontier": 16, "near": 13, "retained": 9}, TIERS
+assert len(CONFIGS) == 38
+
+mapping_list = json.loads((AA / "aa_mapping.json").read_text())
+MAPPING = {e["id"]: e for e in mapping_list}
+pages_doc = json.loads((AA / "aa-pages.json").read_text())
+PAGES = {p["id"]: p["model"] for p in pages_doc["pages"]}
+assert set(PAGES) == {c["id"] for c in CONFIGS}
+
+# id -> (family label used on boards, AA effort token)
+# Family labels verified against board row names below; effort is aaVariant (Tencent Hy4 Flash: AA page effort is high).
+FAMILY = {
+    "gpt-6-luna-low": ("GPT-6 Luna", "gpt-6-luna"), "gpt-6-luna-medium": ("GPT-6 Luna", "gpt-6-luna"),
+    "gpt-6-luna-high": ("GPT-6 Luna", "gpt-6-luna"), "gpt-6-luna-xhigh": ("GPT-6 Luna", "gpt-6-luna"),
+    "tencent-hy4-flash": ("Tencent Hy4 Flash", "tencent-hy4-flash"),
+    "muse-ember-1-1": ("Muse Ember 1.1", "muse-ember-1.1"),
+    "muse-ember-xhigh": ("Muse Ember", "muse-ember"), "muse-ember": ("Muse Ember", "muse-ember"),
+    "gpt-6.1-terra-medium": ("GPT-6.1 Terra", "gpt-6.1-terra"), "gpt-6.1-terra-high": ("GPT-6.1 Terra", "gpt-6.1-terra"),
+    "gpt-6.1-terra-xhigh": ("GPT-6.1 Terra", "gpt-6.1-terra"),
+    "gpt-6.1-sol-medium": ("GPT-6.1 Sol", "gpt-6.1-sol"), "gpt-6.1-sol": ("GPT-6.1 Sol", "gpt-6.1-sol"),
+    "gpt-6.2-sol-low": ("GPT-6.2 Sol", "gpt-6.2-sol"), "gpt-6.2-sol-medium": ("GPT-6.2 Sol", "gpt-6.2-sol"),
+    "gpt-6.2-sol-high": ("GPT-6.2 Sol", "gpt-6.2-sol"), "gpt-6.2-sol-xhigh": ("GPT-6.2 Sol", "gpt-6.2-sol"),
+    "gpt-6.2-sol": ("GPT-6.2 Sol", "gpt-6.2-sol"),
+    "gpt-6.3-astra-medium": ("GPT-6.3 Astra", "gpt-6.3-astra"), "gpt-6.3-astra-high": ("GPT-6.3 Astra", "gpt-6.3-astra"),
+    "gpt-6.3-astra-xhigh": ("GPT-6.3 Astra", "gpt-6.3-astra"), "gpt-6.3-astra": ("GPT-6.3 Astra", "gpt-6.3-astra"),
+    "gpt-6.3-astra-persistent": ("GPT-6.3 Astra", "gpt-6.3-astra"),
+    "gpt-6.2-astra-medium": ("GPT-6.2 Astra", "gpt-6.2-astra"), "gpt-6.2-astra-high": ("GPT-6.2 Astra", "gpt-6.2-astra"),
+    "gpt-6.2-astra-xhigh": ("GPT-6.2 Astra", "gpt-6.2-astra"), "gpt-6.2-astra": ("GPT-6.2 Astra", "gpt-6.2-astra"),
+    "claude-fable-5-2-high": ("Fable 5.2", "claude-fable-5.2"), "claude-fable-5-2-xhigh": ("Fable 5.2", "claude-fable-5.2"),
+    "claude-fable-5-2": ("Fable 5.2", "claude-fable-5.2"),
+    "gemini-4-neon-medium": ("Gemini 4 Neon", "gemini-4-neon"), "gemini-4-neon-high": ("Gemini 4 Neon", "gemini-4-neon"),
+    "gemini-4-neon": ("Gemini 4 Neon", "gemini-4-neon"),
+    "gemini-4-carbon": ("Gemini 4 Carbon", "gemini-4-carbon"),
+    "claude-opus-5-5": ("Opus 5.5", "claude-opus-5.5"),
+    "claude-haiku-5-5-low": ("Haiku 5.5", "claude-haiku-5.5"), "claude-haiku-5-5-medium": ("Haiku 5.5", "claude-haiku-5.5"),
+    "claude-haiku-5-5": ("Haiku 5.5", "claude-haiku-5.5"),
+}
+assert set(FAMILY) == {c["id"] for c in CONFIGS}
+EFFORT = {c["id"]: MAPPING[c["id"]]["aaVariant"] for c in CONFIGS}
+for c in CONFIGS:
+    pe = (PAGES[c["id"]].get("effort") or {}).get("slug")
+    assert pe == EFFORT[c["id"]], (c["id"], pe, EFFORT[c["id"]])
+
+FALLBACK = {"claude-opus-5-5", "claude-fable-5-2-high", "claude-fable-5-2-xhigh", "claude-fable-5-2"}
+FALLBACK_NOTE = ("AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the "
+                 "source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration).")
+
+
+def cell(status, value=None, label=None, effort=None, note=None, **extra):
+    return {"status": status, "value": value, "sourceLabel": label, "effort": effort, "note": note, **extra}
+
+
+def join_notes(*notes):
+    text = " ".join(n for n in notes if n)
+    return text or None
+
+
+def base_note(mid):
+    return FALLBACK_NOTE if mid in FALLBACK else None
+
+
+def near_note(rows, what):
+    return (f"Non-matching rows at other efforts: " + "; ".join(f"{l} = {v}" for l, v in rows) + "." if rows
+            else f"No {what} row for this model at any effort.")
+
+
+def counts(board):
+    return {s: sum(1 for c in board["coverage"].values() if c["status"] == s) for s in ("exact", "plausible", "absent")}
+
+
+def read_at(path):
+    return Path(path).read_text().strip()
+
+
+# ---------------------------------------------------------------- Bug Hunt
+def bughunt_board():
+    rows_doc = json.loads((TP / "bughunt" / "rows.json").read_text())
+    all_runs = rows_doc["rows"]
+    runs = [r for r in all_runs if not r.get("superseded")]
+    max_planted = max(r["fixed"] for r in all_runs)
+    max_unplanted = max((r.get("extras") or 0.0) for r in all_runs)
+    scale = max_planted + max_unplanted
+    setters_p = sorted(f"{r['id']}" for r in all_runs if r["fixed"] == max_planted)
+    setters_u = sorted(f"{r['id']}" for r in all_runs if (r.get("extras") or 0.0) == max_unplanted)
+    board = {
+        "key": "bug-hunt", "name": "Bug Hunt Bench",
+        "updated": rows_doc["boardUpdated"], "readAt": rows_doc["capturedAt"],
+        "sourceUrl": "https://bughunt.productcompass.pm/data/benchmark.json; https://github.com/phuryn/bug-hunt-bench/tree/436b2f3ffeae4fbb6c38ceb06af9435549b703aa/results",
+        "sourceCommit": rows_doc["headCommit"],
+        "metric": "planted bugs fixed of 105 (the board's published mean), with the genuine unplanted bugs fixed (extras); "
+                  "the O163/O170 leaf is planted + extras as a percentage of the board's largest planted count plus its "
+                  "largest unplanted count over every run on the whole board (recomputed at every release). `value` here "
+                  "is the planted mean (2026-12-03 shape); `leafFound` and `leafPctAtThisScale` carry the O170 leaf computation.",
+        "matching": "the board's current row (not superseded) for the same model and effort; the owner's largest-sample mean "
+                    "when repeated runs exist (E206), a tie broken only by a recorded selection reason (no cohort tie arises)",
+        "harness": "each model's native agentic CLI (named per row)",
+        "o69Check": "no row is dated on or after 2026-12-17 (newest 2026-12-14); meta.updated is 2026-12-14; HEAD 436b2f3 is dated 2026-12-14 (O69 clear on this capture; E4 re-checks at build)",
+        "scale": {"maxPlanted": max_planted, "maxUnplanted": max_unplanted, "scale": scale,
+                    "maxPlantedRuns": setters_p, "maxUnplantedRuns": setters_u,
+                    "note": "O170 denominator over every run in the 254-run board at 436b2f3. E4's build sets the same scale from data/bug_hunt.json (value_v3.set_bug_hunt_scale)."},
+        "coverage": {},
+    }
+    for cfg in CONFIGS:
+        mid = cfg["id"]; family = FAMILY[mid][0]; effort = EFFORT[mid]
+        rows = [r for r in runs if r["model"] == family]
+        hit = [r for r in rows if r["effort"] == effort]
+        if not hit:
+            if family == "Tencent Hy4 Flash":
+                note = ("No Tencent Hy4 Flash row at any effort. The board's Tencent rows are Hy4 Preview (default effort, 2026-08-28), a "
+                        "different model and effort; nothing is transferred (O36). No mention of 'Hy4 Flash' in the 254-run board at 436b2f3.")
+            elif family == "Muse Ember":
+                note = ("No Muse Ember (1.0) row, and no mention of the bare name without a version qualifier for these configurations, in the "
+                        f"254-run board at {rows_doc['headCommit'][:7]}. The board's Meta rows are Muse Spark 1.2/1.3, Muse Wonder (Full) 1.0 and "
+                        "Muse Ember 1.1 (a different model version); none is transferred (O36).")
+            elif family == "GPT-6.3 Astra" and effort == "persistent":
+                note = near_note([(f"{r['id']} ({r['effort']})", r["fixed"]) for r in rows], "Bug Hunt")
+                note += " The board runs GPT-6.3 Astra at low/medium/high/xhigh/max only; its 'persistent' AA effort has no Bug Hunt row and max is not transferred."
+            else:
+                note = near_note([(f"{r['id']} ({r['effort']})", r["fixed"]) for r in rows], "Bug Hunt")
+            board["coverage"][mid] = cell("absent", note=join_notes(base_note(mid), note))
+            continue
+        largest = max(r["n_runs"] for r in hit)
+        top = [r for r in hit if r["n_runs"] == largest]
+        assert len(top) == 1, (mid, [r["id"] for r in top])
+        run = top[0]
+        assert run["date"] < "2026-12-17", (mid, run["date"])
+        found = run["fixed"] + (run.get("extras") or 0.0)
+        extra = {"harness": run["harness"], "harnessVersion": run.get("harness_version"), "date": run["date"],
+                 "nRuns": run["n_runs"], "featured": run.get("featured"), "extras": run.get("extras"),
+                 "leafFound": round(found, 4) if isinstance(found, float) else found,
+                 "leafPctAtThisScale": round(100.0 * found / scale, 4)}
+        superseded = [{"id": o["id"], "fixed": o["fixed"], "extras": o.get("extras"), "nRuns": o["n_runs"], "date": o["date"]}
+                      for o in all_runs if o["model"] == family and o["effort"] == effort and o.get("superseded")]
+        if superseded:
+            extra["supersededRowsOnBoard"] = superseded
+        alternates = [{"id": o["id"], "fixed": o["fixed"], "extras": o.get("extras"), "nRuns": o["n_runs"], "harness": o["harness"]}
+                      for o in hit if o is not run]
+        if alternates:
+            extra["alternates"] = alternates
+        note = base_note(mid)
+        board["coverage"][mid] = cell("exact", run["fixed"], run["id"], effort, note, **extra)
+    board["coverageCounts"] = counts(board)
+    return board
+
+
+# ---------------------------------------------------------------- VulcanBench (E364)
+def vulcan_board():
+    rows = json.loads((TP / "vulcan" / "rows.json").read_text())["rows"]
+    csv_path = TP / "vulcan" / "swe-v4-board.csv"
+    # cross-check rows.json against the CSV (same board, line numbers for locators)
+    csv_rows = list(csv.DictReader(open(csv_path, newline="")))
+    assert len(csv_rows) == len(rows) == 106
+    V_EFFORT = {"max": "max", "extra-high": "xhigh", "high": "high", "medium": "medium", "low": "low"}
+    board = {
+        "key": "vulcan-bench", "name": "VulcanBench Frontier v4 (archived)",
+        "version": "Frontier v4 (archived 2026-12-05; runs on request only)",
+        "updated": "2026-12-15 (page 'Updated 2026-12-15'; the board was archived on 2026-12-05 when Frontier v5 launched)",
+        "readAt": "2026-12-17T04:27:41Z",
+        "sourceUrl": "https://vulcanbench.com/leaderboard.html; https://vulcanbench.com/assets/data/swe-v4-board.csv (repo copy at HEAD 0227db0a)",
+        "sourceCommit": "0227db0af5a7e0703b45327cd3ffa4290d424ad9",
+        "metric": "the board's headline combined score (combined_33, 0-100) over the row's judged tasks (E364: the headline "
+                  "over judged tasks is the leaf value; where the board publishes combined_timeouts_zero -- each timed-out "
+                  "run counted as 0 over all 23 -- it is recorded beside the value as combinedTimeoutsZero). Rows judged on "
+                  "fewer than the suite's 23 tasks are flagged (nJudged < 23).",
+        "harness": "each model's vendor agent CLI (Claude Code, Codex, Antigravity, Muse Code), named per row",
+        "coverage": {},
+    }
+    by_name = defaultdict(list)
+    for line, r in enumerate(csv_rows, start=2):
+        by_name[r["model"]].append((line, r))
+    for cfg in CONFIGS:
+        mid = cfg["id"]; family = FAMILY[mid][0]; effort = EFFORT[mid]
+        cands = by_name.get(family, [])
+        hit = [(ln, r) for ln, r in cands if V_EFFORT.get(r["effort"]) == effort]
+        if not hit:
+            if not cands:
+                if family == "Muse Ember":
+                    note = ("No Muse Ember (1.0) row at any effort on the v4 board. The board's Meta rows are Muse Wonder Full and Muse Ember 1.1 "
+                            "(a different model version); nothing is transferred (O36).")
+                elif family == "Gemini 4 Carbon":
+                    note = ("No Gemini 4 Carbon row at any effort on the v4 board (Gemini 4 Neon only). The v5 board publishes draft data at top "
+                            "effort only, not results, and is not the leaf (O230).")
+                elif family == "GPT-6.3 Astra":
+                    note = ("No GPT-6.3 Astra row at any effort on the archived v4 board (GPT-6.2 Astra rows are a different model version; "
+                            "nothing is transferred, O36). The v4 board now runs only on request (E2a README).")
+                elif family == "Tencent Hy4 Flash":
+                    note = "No Tencent Hy4 Flash row at any effort on the v4 board."
+                else:
+                    note = near_note([], "VulcanBench Frontier v4")
+            else:
+                note = near_note([(f"{r['model']} ({r['effort']})", r["combined_33"]) for _, r in cands], "VulcanBench Frontier v4")
+            board["coverage"][mid] = cell("absent", note=join_notes(base_note(mid), note))
+            continue
+        ln, r = hit[0]
+        n = int(r["n"])
+        extra = {"stderr": float(r["combined_33_se"]), "harness": r["harness"], "nJudged": n, "passedOf23": int(r["passed_of"]),
+                 "flagNlt23": n < 23, "report": r["report"], "protocol": r["protocol"],
+                 "csvLine": ln, "locator": f"third-party/vulcan/swe-v4-board.csv line {ln}"}
+        if r.get("combined_timeouts_zero"):
+            extra["combinedTimeoutsZero"] = float(r["combined_timeouts_zero"])
+        note = base_note(mid)
+        if n < 23:
+            note = join_notes(note, f"E364: judged on {n} of the suite's 23 tasks; the headline combined score over judged tasks is the leaf "
+                                    f"value" + (f", and the board's timeouts-as-0 figure is {extra.get('combinedTimeoutsZero')}." if "combinedTimeoutsZero" in extra else ", with no timeouts-as-0 figure published."))
+        board["coverage"][mid] = cell("exact", float(r["combined_33"]), f"{r['model']} ({r['effort']})", effort, note, **extra)
+    board["coverageCounts"] = counts(board)
+    board["flaggedNlt23"] = sorted(m for m, c in board["coverage"].items() if c["status"] == "exact" and c.get("flagNlt23"))
+    return board
+
+
+# ---------------------------------------------------------------- LiveBench (O211 pin 20261106)
+def livebench_board():
+    lb = json.loads((TP / "livebench" / "rows.json").read_text())
+    rel_rows = lb["rowsByRelease"][LIVEBENCH_RELEASE]["rows"]
+    table = {r["model"]: r for r in rel_rows}
+    weights = {"Long Agentic": 2.0, "Reasoning": 1.0, "Coding": 1.5, "Browser": 1.0, "Data Analysis": 1.0, "Research": 1.0, "Design": 1.5}
+    fable_note_txt = "84.2 at max against 84.9"
+    board = {
+        "key": "livebench2-overall", "name": "LiveBench 2.0 Overall",
+        "version": f"LiveBench 2.0 release {LIVEBENCH_RELEASE}",
+        "updated": "2026-11-06 (release date); the release was edited in place on 2026-12-16 (five models added since the 2026-12-03 capture: "
+                   "muse-ember-1.1, gpt-6.3-astra, deepseek-v4.1-flash-1214, minimax-m4, qwen4-35b-a3b; HTTP Last-Modified 2026-12-16T20:40:51Z on every "
+                   "release file, a site redeploy). No existing 20261106 row was removed or edited (E2a README).",
+        "readAt": "2026-12-17T04:27:35Z",
+        "sourceUrl": f"https://livebench.ai/data/{LIVEBENCH_RELEASE}/table.csv",
+        "pinnedReleaseStatus": "Release 20261106 stays pinned (owner decision O211; PLAN.md progress note 2026-12-17: stay on 20261106 for this "
+                               "release; the new 20261216 release -- harder Coding, drops 17 models -- is a later owner choice, not taken here). "
+                               "The in-place additions count: muse-ember-1.1 (max, Overall 69.88) and gpt-6.3-astra (max, 85.03) were added in place "
+                               "on 2026-12-16 and are exact rows for their max configurations.",
+        "weights": {k.lower().replace(" ", "_"): v for k, v in weights.items()},
+        "harness": "LiveBench's own; one run per model at its highest supported effort (effort from the site bundle's model metadata)",
+        "metric": "weighted mean of the seven category scores with the release's _overall_weights (as O67), 0-100; reproduced in rows.json and "
+                  "cross-checked against the table CSV categories",
+        "inPlaceEdit20261216": {"addedModels": ["muse-ember-1.1", "gpt-6.3-astra", "deepseek-v4.1-flash-1214", "minimax-m4", "qwen4-35b-a3b"],
+                                "lastModified": "2026-12-16T20:40:51Z (every file of every release; redeploy header)",
+                                "note": "Release 20261106 was edited in place on 2026-12-16; this brief records that edit and counts the added rows. "
+                                        "The source's own last update (2026-12-16) precedes the 2026-12-17 capture day (O60 on this capture)."},
+        "coverage": {},
+    }
+    # verify weighted overall reproduces rows.json overall (rounding to 2dp as board)
+    for cfg in CONFIGS:
+        mid = cfg["id"]; key = FAMILY[mid][1]; effort = EFFORT[mid]
+        # Tencent Hy4 Flash has no LiveBench key; Muse Ember (1.0) has none either (no muse-ember row at all in 20261106)
+        row = table.get(key)
+        if row is None:
+            if FAMILY[mid][0] == "Tencent Hy4 Flash":
+                note = "No Tencent Hy4 Flash row in release 20261106 (the board's nearest rows are Hy4/Hy4 Preview-class entries 'hy4'/'hy4-preview' are not in this release; the 20261106 table holds no Tencent row). Nothing is transferred (O36)."
+                # verify: no tencent/hy4 model key in table
+                assert not [k for k in table if "hy4" in k or "tencent" in k], [k for k in table if "hy4" in k]
+            elif FAMILY[mid][0] == "Muse Ember":
+                note = ("No Muse Ember (1.0) row in release 20261106 and no muse-ember key in the table at any effort. The board's Meta row is "
+                        "muse-ember-1.1 (max, Overall 69.88), a different model version; nothing is transferred (O36).")
+            else:
+                note = f"No {key} row in release {LIVEBENCH_RELEASE}."
+            board["coverage"][mid] = cell("absent", note=join_notes(base_note(mid), note))
+            continue
+        cats = row["categories"]
+        wsum = sum(weights[k] for k in cats)
+        recomputed = round(sum(weights[k] * float(cats[k]) for k in cats) / wsum, 2)
+        assert abs(recomputed - row["overall"]) <= 0.011, (mid, recomputed, row["overall"])
+        roweff = row.get("effort")
+        if roweff == effort:
+            extra = {"categories": {k: cats[k] for k in weights}}
+            note = base_note(mid)
+            if mid == "claude-fable-5-2-xhigh":
+                note = join_notes(note, "LiveBench shows Claude Fable 5.2 at xhigh: its notes.json states the max-effort run scored 84.2 overall "
+                                        "against 84.9 at xhigh; the weighted Overall rebuilt here rounds to the site's published value.")
+            board["coverage"][mid] = cell("exact", row["overall"], row["model"], effort, note, **extra)
+        elif mid == "claude-fable-5-2":
+            board["coverage"][mid] = cell(
+                "absent", None, None, None,
+                "LiveBench has Claude Fable 5.2 at xhigh only (Overall 84.88). Its notes.json states that the max-effort run scored 84.2 overall "
+                "(against 84.9 at xhigh) but publishes no row or category scores for that run, so the weighted Overall cannot be rebuilt from "
+                "categories. The stated 84.2 is carried as siteNoteOverallAtMax (the owner-admitted O227 site note, SITE_NOTES_ADMITTED in "
+                "valuerank/value_v3.py); E4 records it as the site-note leaf with no category scores, exactly as at v3.11.0. This coverage "
+                "build marks the table-row cell absent and the site-note value separately so the decision stays visible.",
+                siteNoteOverallAtMax=84.2, categories=None)
+        elif roweff is None:
+            # rows without effort metadata (e.g. inkling class) -- no cohort model falls here; assert
+            raise AssertionError(f"{mid}: LiveBench row without effort metadata")
+        else:
+            board["coverage"][mid] = cell("absent", note=f"LiveBench 2.0 has {row['model']} at {roweff} only (Overall {row['overall']}); not transferred.")
+    board["coverageCounts"] = counts(board)
+    # site-note completeness: the only cohort max config served by the note
+    board["siteNoteOverallAtMax"] = {"claude-fable-5-2": 84.2}
+    return board
+
+
+# ---------------------------------------------------------------- AI Coding Daily (both ways)
+def aicd_values(row):
+    lar = float(row["laravel"]); rea = float(row["react"]); pyt = float(row["python"]); spd = float(row["speed"]); edg = float(row["edge"]); bug = float(row["bug"])
+    pen = float(str(row["penalty"]).replace("−", "-").replace(",", ""))
+    # New board weights (2026-12-06 rerun maxima): Laravel 10, React-TS 10, Python 20, Improve-Speed 20, Edge 20 (Bug Finding 20 excluded).
+    new80 = round(lar + rea + pyt + spd + edg, 2)
+    assert new80 <= 80.0 + 1e-9
+    # O228 90-point mix reconstructed at its own weights: Laravel x2 (/10 -> /20), React-TS x2, Python, Edge, Speed/2 (/20 -> /10); max 90.
+    o228_90 = round(2 * lar + 2 * rea + pyt + edg + spd / 2.0, 2)
+    assert o228_90 <= 90.0 + 1e-9
+    return {"laravel": lar, "react": rea, "python": pyt, "speed": spd, "edge": edg, "bug": bug, "penalty": pen,
+            "new80Points": new80, "new80Scaled100": round(100.0 * new80 / 80.0, 2),
+            "o228Points90": o228_90, "o228Scaled100": round(100.0 * o228_90 / 90.0, 2)}
+
+
+def aicd_board(bughunt_cov):
+    rows = json.loads((TP / "aicd" / "leaderboard-allrows-parsed.json").read_text())
+    # total identity on every row
+    for r in rows:
+        parts = sum(float(r[c]) for c in ("laravel", "react", "bug", "python", "speed", "edge") if r.get(c) not in (None, ""))
+        pen = float(str(r["penalty"]).replace("−", "-").replace(",", ""))
+        assert abs(parts + pen - float(r["total"])) <= 0.02, r["model"]
+    AICD_NAME = {"GPT-6 Luna": "GPT-6-Luna", "GPT-6.1 Terra": "GPT-6.1-Terra", "GPT-6.1 Sol": "GPT-6.1-Sol",
+                 "GPT-6.2 Sol": "GPT-6.2-Sol", "GPT-6.2 Astra": "GPT-6.2-Astra", "GPT-6.3 Astra": "GPT-6.3-Astra",
+                 "Fable 5.2": "Fable 5.2", "Gemini 4 Neon": "Gemini 4 Neon", "Gemini 4 Carbon": "Gemini 4 Carbon",
+                 "Opus 5.5": "Opus 5.5", "Haiku 5.5": "Haiku 5.5", "Muse Ember 1.0": "Muse Ember 1.0",
+                 "Muse Ember 1.1": "Muse Ember 1.1", "Muse Ember": "Muse Ember 1.0", "Tencent Hy4 Flash": "Tencent Hy4 Flash"}
+    AE = {"low": "Low", "medium": "Medium", "high": "High", "xhigh": "Xhigh", "max": "Max", "persistent": "Persistent"}
+    board = {
+        "key": "aicd", "name": "AI Coding Daily LLM Coding Leaderboard",
+        "version": "Board as rerun 2026-12-06: Total (max 100) = Laravel (10) + React-TS (10) + Bug Finding (20) + Python (20) + Improve-Speed (20) + "
+                   "Edge-case (4 projects, max 20), plus a consistency penalty (<= 0). Verified: total = the six project scores + penalty on all "
+                   "75 rows.",
+        "readAt": "2026-12-17T04:28:14Z (Livewire all-rows); page 2026-12-17T04:28:11Z",
+        "pageReadAt": "2026-12-17T04:28:11Z",
+        "sourceUrl": "https://aicodingdaily.com/leaderboard (every row: Livewire POST with hiddenOlderModelIds=[]; 75 rows)",
+        "rows": len(rows),
+        "boardHeader": {"maxima": {"total": 100, "laravel": 10, "react": 10, "bug": 20, "python": 20, "speed": 20, "edge": 20},
+                        "edgeProjects": 4, "lastUpdate": "December 15th, 2026 (Added Deepseek-v4.1-Flash-1214)",
+                        "previousMaxima20261203": {"total": 100, "laravel": 20, "react": 20, "bug": 10, "python": 20, "speed": 10, "edge": 20},
+                        "note": "Since the 2026-12-03 read the board reran (2026-12-06, PLAN.md) with new project maxima: Laravel 20->10, React-TS "
+                                "20->10, Bug Finding 10->20, Improve-Speed 10->20 (Python 20 and Edge 20 unchanged). Every one of the 75 rows in this "
+                                "capture is scored at the new maxima (none carries a Laravel score above 10), with tested dates 2026-12-04..2026-12-15."},
+        "leaf": {
+            "computationNewBoardWeights": "Laravel + React-TS + Python + Improve-Speed + Edge-case = 80 points at the new maxima, scaled to 0-100 "
+                                          "(x100/80). Bug Finding and the consistency penalty stay out. This is the PLAN.md recommendation (follow "
+                                          "the board; leaf 80 points scaled to 0-100); E4 applies the owner's choice.",
+            "computationO228": "The O228 90-point mix (Laravel 20 + React-TS 20 + Python 20 + Edge 20 + Improve-Speed 10, Bug Finding and penalty "
+                               "excluded) reconstructed at its own weights from the new rows: 2*Laravel + 2*React-TS + Python + Edge + Speed/2, max 90, "
+                               "scaled x100/90 for comparison. A row keeps the leaf only with all five components (O228); every row in this capture "
+                               "has all five.",
+            "decision": "Both computations are reported per cell (valueNew80Scaled100 is the cell `value`; valueO228Points90/valueO228Scaled100 beside "
+                        "it). E4 applies the owner's choice and amends quality.AICD_POINTS / the swe_tracks unit accordingly; this build decides nothing.",
+            "previousLeaf20261203": "Laravel + React-TS + Python + Edge-case (max 80, Improve-Speed excluded; O228 then added Improve-Speed at its "
+                                    "10-point maximum for a 90-point leaf, stored in data/swe_tracks.json as 'points of 90' with the five components).",
+        },
+        "values": "value = the new-board-weights 80-point sum scaled to 0-100; components, the O228 90-point reconstruction, and diagnostics (board "
+                  "total max 100, bug finding, penalty) are stored per cell",
+        "totalIdentityCheck": "75 of 75 rows satisfy total = six project scores + penalty within 0.02",
+        "coverage": {},
+    }
+    for cfg in CONFIGS:
+        mid = cfg["id"]; family = FAMILY[mid][0]; effort = EFFORT[mid]
+        board_name = AICD_NAME["Muse Ember 1.0" if family == "Muse Ember" else family]
+        prefix = board_name + " ("
+        fam_rows = [r for r in rows if r["model"].startswith(prefix)]
+        hit = [r for r in fam_rows if r["model"][len(prefix):-1] == AE[effort]]
+        if not hit:
+            board["coverage"][mid] = cell("absent", note=join_notes(base_note(mid), near_note(
+                [(f"{r['model']} [{r['harness']}, {r['tested']}]", r["total"]) for r in fam_rows], "AI Coding Daily")))
+            continue
+        entries = []
+        for r in hit:
+            assert r["tested"] < "2026-12-17", (mid, r["tested"])
+            vals = aicd_values(r)
+            vals.update({"total": float(r["total"]), "harness": r["harness"], "tested": r["tested"], "cost": r["cost"], "time": r["time"], "rank": r["rank"]})
+            entries.append(vals)
+        selection = None
+        if len(entries) > 1:
+            bug_harness = (bughunt_cov[mid].get("harness") or "")
+            same = [e for e in entries if bug_harness.startswith(e["harness"])]
+            if len(same) == 1:
+                chosen, selection = same[0], f"E268: the row on the Bug Hunt record's harness ({bug_harness})."
+            else:
+                latest = max(e["tested"] for e in entries)
+                dated = [e for e in entries if e["tested"] == latest]
+                assert len(dated) == 1, (mid, "AICD tie-break")
+                chosen, selection = dated[0], "E268: the latest test date."
+            entries = [chosen] + [e for e in entries if e is not chosen]
+        chosen = entries[0]
+        extra = {"valueNew80Scaled100": chosen["new80Scaled100"], "valueO228Points90": chosen["o228Points90"],
+                 "valueO228Scaled100": chosen["o228Scaled100"], "rows": entries}
+        if selection:
+            extra["selection"] = selection
+        extra["components"] = {"laravel": chosen["laravel"], "react": chosen["react"], "python": chosen["python"],
+                               "speed": chosen["speed"], "edge": chosen["edge"], "leafMaxNew": 80, "leafMaxO228": 90}
+        extra["diagnostics"] = {"total": chosen["total"], "totalMax": 100, "bug": chosen["bug"], "penalty": chosen["penalty"],
+                                "note": "Bug Finding and the consistency penalty are not in either leaf computation."}
+        note = base_note(mid)
+        if family.startswith("Muse Ember") and mid == "muse-ember":
+            note = join_notes(note, "The board names the model 'Muse Ember 1.0'; AA names this configuration 'Muse Ember' (no version). "
+                                   "No other Muse Ember version appears on this board for this family, so '1.0' is read as the model's release "
+                                   "name, not a second version (as at the 2026-12-03 read). Flag for the owner (O36 asks for the same model version).")
+        board["coverage"][mid] = cell("exact", chosen["new80Scaled100"], hit[0]["model"], effort, note, **extra)
+    board["coverageCounts"] = counts(board)
+    return board
+
+
+# ---------------------------------------------------------------- Argo-Bench
+def argo_board():
+    doc = json.loads((TP / "argo" / "rows.json").read_text())
+    rows = doc["rows"]
+    by_name = defaultdict(list)
+    for r in rows:
+        by_name[r["model"]].append(r)
+    board = {
+        "key": "argo-bench", "name": "Argo-Bench v1.4.3 (TextQL)",
+        "version": "v1.4.3 (All settings view; data chunk ClNXxhj3.js)",
+        "updated": f"{doc['boardUpdated']} (board data time 2026-12-14T19:58:23Z)",
+        "readAt": doc["capturedAt"],
+        "sourceUrl": "https://argo-bench.com/#leaderboard (data chunk parsed as text in the E2a capture; 27 models, 90 rows)",
+        "metric": "mean task score out of 100 over 210 enterprise data-science tasks (O231)",
+        "harness": "the benchmark's published reference agent (warehouse, sandbox and tools); the board names no other agent",
+        "boardNote": "Argo-Bench runs every model at low/medium/high/extra-high only -- there is no max (or persistent) rung on this board, so a "
+                     "max-effort configuration cannot have an exact Argo-Bench row (AGENTS.md, O231).",
+        "coverage": {},
+    }
+    ARGO_NAME = {"Fable 5.2": "Claude Fable 5.2", "Opus 5.5": "Claude Opus 5.5", "Haiku 5.5": "Claude Haiku 5.5"}
+    for cfg in CONFIGS:
+        mid = cfg["id"]; family = FAMILY[mid][0]; effort = EFFORT[mid]
+        name = ARGO_NAME.get(family, family)
+        cands = by_name.get(name, [])
+        hit = [r for r in cands if r["effort"] == effort]
+        if not hit:
+            if not cands:
+                note = ("No Muse Ember (1.0) row at any setting on Argo-Bench. The board's Meta rows are Muse Ember 1.1 (a different model "
+                        "version), Muse Spark 1.3 and Muse Wonder; nothing is transferred (O36)." if family == "Muse Ember"
+                        else "No Tencent Hy4 Flash row at any setting on Argo-Bench (no Tencent row on the board).")
+            else:
+                note = near_note([(f"{r['model']} {r['setting']}", r["score"]) for r in cands], "Argo-Bench")
+                if effort in ("max", "persistent"):
+                    note += (" Argo-Bench has no max/persistent rung (low to extra-high only); the exact configuration cannot be ranked in the "
+                             "AI Coding Daily ranking on this leaf (O231).")
+            board["coverage"][mid] = cell("absent", note=join_notes(base_note(mid), note))
+            continue
+        r = hit[0]
+        extra = {"solvedShare": r.get("solved"), "costPerTaskUsd": r.get("cost"), "nTasks": r.get("n")}
+        board["coverage"][mid] = cell("exact", r["score"], f"{r['model']} {r['setting']}", effort, base_note(mid), **extra)
+    board["coverageCounts"] = counts(board)
+    return board
+
+
+# ---------------------------------------------------------------- tbench.ai (rendered reads)
+def parse_rendered(path):
+    doc = json.loads(Path(path).read_text())
+    out = []
+    for row in doc["rows"][1:]:
+        if len(row) != 7:
+            continue
+        m = re.match(r"^(.*) \((.*)\)$", row[1])
+        if not m:
+            continue
+        base, eff = m.group(1).strip(), m.group(2).strip().casefold()
+        rate = re.match(r"([\d.]+)%\s*±\s*([\d.]+)%", row[3])
+        out.append({"rank": row[0], "model": row[1], "base": base, "effort": eff,
+                    "agent": row[2], "accuracy": float(rate.group(1)) if rate else None,
+                    "ci95": float(rate.group(2)) if rate else None, "releaseDate": row[4],
+                    "tokens": row[5], "cost": row[6]})
+    return doc["scrapedAt"], out
+
+
+def tbench_board():
+    scraped41, rows41 = parse_rendered(TP / "tbench" / "tbench-scrape-2026-12-17.json")
+    scraped40, rows40 = parse_rendered(TP / "tbench" / "tbench-v40-scrape-2026-12-17.json")
+    assert scraped41.startswith("2026-12-17"), scraped41
+    board = {
+        "key": "tbench-4", "name": "Terminal-Bench 4.1 (tbench.ai, rendered read)",
+        "version": "4.1",
+        "updated": "leaderboard as rendered 2026-12-17 (built-in browser); newest release date on the board 2026-12-14",
+        "readAt": scraped41,
+        "sourceUrl": "https://www.tbench.ai/?version=4.1 (built-in-browser rendered read, tbench-scrape-2026-12-17.json; 60 rendered rows)",
+        "basis": "RENDERED read (orchestrator note 2026-12-17): tbench-scrape-2026-12-17.json (4.1) supersedes batches/rows-v41.json; "
+                 "tbench-v40-scrape-2026-12-17.json (4.0, 44 rows, distinct board, no Muse Ember 1.1 row) supersedes rows-v40.json. "
+                 "The rendered table lists one row per model (its best effort in the default view) plus the payload-only lower-effort "
+                 "rows are NOT in this read; matching below is against the rendered rows only. Version 4.0 values are never matched "
+                 "(AA's Index runs 4.1; terminalBench leaf).",
+        "versionsOffered": {"4.1": f"rendered ({len(rows41)} rows; scrapedAt {scraped41})",
+                           "4.0": f"rendered, distinct board ({len(rows40)} rows; scrapedAt {scraped40}; reference only, never matched)"},
+        "note": "Reference/gap-fill only: ValueRank's Terminal-Bench leaf is AA's own 4.1 run (O37); tbench.ai fills a gap only where "
+                "AA lacks the value. E1's AA pages carry terminalBench41 for every cohort configuration, so no gap fill is needed at "
+                "this cutoff (see ranking-membership.md). The rendered read is reported in full so E4 can audit it.",
+        "rowChangesVsPayload": "Rendered 4.1 shows 60 rows against 73 in the flight payload (rows-v41.json, evidence only). "
+                               "Accuracy values agree where both exist (e.g. Muse Ember 1.1 (xhigh) 47.27 payload vs 47.3 rendered).",
+        "coverage": {},
+    }
+    TB_NAME = {"GPT-6 Luna": "GPT-6 Luna", "GPT-6.1 Terra": "GPT-6.1 Terra", "GPT-6.1 Sol": "GPT-6.1 Sol",
+               "GPT-6.2 Sol": "GPT-6.2 Sol", "GPT-6.2 Astra": "GPT-6.2 Astra", "GPT-6.3 Astra": "GPT-6.3 Astra",
+               "Fable 5.2": "Fable 5.2", "Gemini 4 Neon": "Gemini 4 Neon", "Gemini 4 Carbon": "Gemini 4 Carbon",
+               "Opus 5.5": "Opus 5.5", "Haiku 5.5": "Haiku 5.5",
+               "Muse Ember 1.1": "Muse Ember 1.1", "Muse Ember": "Muse Ember", "Tencent Hy4 Flash": "Hy4 Flash"}
+    for cfg in CONFIGS:
+        mid = cfg["id"]; family = FAMILY[mid][0]; effort = EFFORT[mid]
+        base_name = TB_NAME[family]
+        cands = [r for r in rows41 if r["base"] == base_name]
+        hit = [r for r in cands if r["effort"] == effort]
+        if hit:
+            r = hit[0]
+            note = base_note(mid)
+            if mid == "muse-ember-1-1":
+                note = join_notes(note, "The rendered board lists Muse Ember 1.1 at xhigh only (47.3% ± 3.6%); this configuration is at max, so "
+                                        "the xhigh row is not matched (nothing transferred across efforts, O36).")
+            board["coverage"][mid] = cell("exact", r["accuracy"], r["model"], effort, note,
+                                          agent=r["agent"], ci95=r["ci95"], date=r["releaseDate"], version="4.1", rank=r["rank"])
+        else:
+            if mid == "tencent-hy4-flash":
+                note = ("The rendered board lists 'Hy4 Flash (none)' (11.8% ± 2.8%, mini-swe-agent). Tencent Hy4 Flash is AA's high-effort "
+                        "configuration (aaVariant high; AA page effort high), so the '(none)' row is not an exact match and is not transferred "
+                        "(O36; a row without an effort would be at most plausible, and the base name also lacks the sponsor qualifier). "
+                        "The flight payload (rows-v41.json, not used) likewise holds only the (none) row for this base name.")
+            else:
+                note = near_note([(f"{r['model']}", r["accuracy"]) for r in cands], "Terminal-Bench 4.1 (rendered)")
+            board["coverage"][mid] = cell("absent", note=join_notes(base_note(mid), note))
+    board["coverageCounts"] = counts(board)
+    return board
+
+
+# ---------------------------------------------------------------- AA leaves (for membership)
+FRACTION_FIELDS = {"frontierCode": "frontierCode20", "gdpPdf": "gdpPdfAllPass", "automationBench": "automationBenchPartialScore",
+                   "hle": "hleDiamond", "tbScience": "terminalBenchScience", "critpt": "critptAgenticHard"}
+AA_LEAF_KEYS = ["frontierCode", "terminalBench", "gdpPdf", "automationBench", "omniscience", "hle", "tbScience", "critpt"]
+
+
+def aa_coverage():
+    cov = {}
+    for cfg in CONFIGS:
+        mid = cfg["id"]; page = PAGES[mid]
+        vals = {}
+        for leaf, field in FRACTION_FIELDS.items():
+            if page.get(field) is not None:
+                vals[leaf] = page[field]
+        if page.get("terminalBench41") is not None:
+            vals["terminalBench"] = page["terminalBench41"]
+        if page.get("omniscience") is not None:
+            vals["omniscience"] = page["omniscience"]
+        cov[mid] = {"aaSlug": page.get("slug"), "values": vals,
+                    "missing": [k for k in AA_LEAF_KEYS if k not in vals],
+                    "source": f"https://artificialanalysis.ai/models/{page.get('slug')} (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"}
+    return cov
+
+
+TRACKS = {
+    "common": ("ValueRank ranking", ["frontierCode", "terminalBench", "bugHunt", "vulcanBench", "gdpPdf", "automationBench", "omniscience", "hle", "tbScience", "critpt"]),
+    "max": ("Frontier Leaders ranking", ["frontierCode", "terminalBench", "bugHunt", "livebench2Overall", "vulcanBench", "gdpPdf", "automationBench", "omniscience", "hle", "tbScience", "critpt"]),
+    "aicd": ("AI Coding Daily ranking", ["frontierCode", "terminalBench", "bugHunt", "aiCodingDaily", "vulcanBench", "gdpPdf", "automationBench", "argoBench", "omniscience", "hle", "tbScience", "critpt"]),
+}
+LEAF_BOARD = {"bugHunt": "bug-hunt", "vulcanBench": "vulcan-bench", "livebench2Overall": "livebench2-overall",
+              "aiCodingDaily": "aicd", "argoBench": "argo-bench"}
+
+
+def main():
+    bug = bughunt_board()
+    vul = vulcan_board()
+    live = livebench_board()
+    aicd = aicd_board(bug["coverage"])
+    argo = argo_board()
+    tb = tbench_board()
+    aa_cov = aa_coverage()
+    boards = [bug, vul, live, aicd, argo, tb]
+    by_key = {b["key"]: b for b in boards}
+
+    def leaf_present(mid, leaf):
+        if leaf in AA_LEAF_KEYS:
+            return leaf not in aa_cov[mid]["missing"]
+        if leaf == "livebench2Overall" and mid == "claude-fable-5-2":
+            # O227 site note counts as the leaf (E4 records it as a site-note record); counted present with the note disclosed.
+            return True
+        b = by_key[LEAF_BOARD[leaf]]
+        return b["coverage"][mid]["status"] == "exact"
+
+    def missing_for(mid, track):
+        return [lf for lf in TRACKS[track][1] if not leaf_present(mid, lf)]
+
+    # leaf-search requirement: union of missing leaves across the three rankings at this cutoff
+    required = []
+    for cfg in CONFIGS:
+        mid = cfg["id"]
+        miss_union = sorted({lf for t in TRACKS for lf in missing_for(mid, t)})
+        # claude-fable-5-2 livebench is present via the O227 site note: exclude it from required searches
+        if mid == "claude-fable-5-2" and "livebench2Overall" in miss_union:
+            miss_union.remove("livebench2Overall")
+        required.append({"modelId": mid, "displayName": cfg["displayName"], "chartTier": cfg["chartTier"],
+                         "effort": EFFORT[mid], "missingByRanking": {t: missing_for(mid, t) for t in TRACKS},
+                         "missingUnion": miss_union})
+    incomplete = [r for r in required if r["missingUnion"]]
+
+    doc = {
+        "schema": "valuerank-coverage/2026-12-17 (E2b build_coverage.py; 2026-12-03 shape kept, extended with vulcan-bench and argo-bench boards)",
+        "capturedAt": "2026-12-17T04:54:47Z (AA pages); third-party boards read 2026-12-17T04:27:35Z..04:28:14Z (E2a) plus rendered tbench.ai 2026-12-17T04:52:05Z",
+        "readAt": {b["key"]: b.get("readAt") for b in boards},
+        "cutoff": "release cutoff is fixed by E4's build (O65); this coverage is built for a cutoff on or before 2026-12-22 so the 2026-12-17 leaf searches sit within 7 days (O36)",
+        "previousCutoff": "2026-12-03 (research/2026-12-03-recapture/third-party/coverage-2026-12-03.json, 31 configurations)",
+        "cohort": f"research/2026-12-17-ember-1-1-admission/aa/cohort.json (38 configurations: 16 frontier, 13 near, 9 retained; sha256 {COHORT_SHA256})",
+        "retained": [c["id"] for c in CONFIGS if c["chartTier"] == "retained"],
+        "statusRule": "exact = source row names the same model version and the same reasoning effort as the AA configuration; plausible = "
+                      "same model, effort not confirmable (no cohort cell is plausible at this cutoff: every non-exact cell is absent with the "
+                      "reason in its note); absent = no exact row (schema word kept from 2026-12-03). No value is transferred across efforts or "
+                      "versions (O36). Harness rules as before (E206 Bug Hunt largest-sample; E268 AICD single-row selection). "
+                      "Terminal-Bench coverage is the rendered tbench.ai 4.1 read (gap-fill reference; the leaf itself is AA's run, O37, and "
+                      "AA carries it for every configuration).",
+        "laterRowCheck": "No Bug Hunt row is dated on/after 2026-12-17 (newest 2026-12-14, O69 clear on this capture); AI Coding Daily newest tested "
+                         "2026-12-15; tbench.ai newest release date 2026-12-14; LiveBench 20261106 edited in place 2026-12-16 (before the capture day). "
+                         "E4 re-checks O60/O69 against the release cutoff instant.",
+        "aaLeaves": aa_cov,
+        "benchmarks": boards,
+        "membership": {"tracks": {t: {"label": TRACKS[t][0], "leaves": TRACKS[t][1]} for t in TRACKS},
+                       "perConfiguration": required,
+                       "completeByRanking": {t: [r["modelId"] for r in required if not r["missingByRanking"][t]] for t in TRACKS},
+                       "incomplete": incomplete},
+        "counts": {b["key"]: b["coverageCounts"] for b in boards},
+        "aaMissingCounts": {k: sum(1 for c in aa_cov.values() if k in c["missing"]) for k in AA_LEAF_KEYS},
+    }
+    (HERE / "coverage-2026-12-17.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+
+    # ---- leaf-searches.json (supplements shape: {"searches": [...]}) ----
+    searches = build_leaf_searches(by_key, aa_cov, required)
+    (HERE / "leaf-searches.json").write_text(json.dumps({"searches": searches}, indent=2, ensure_ascii=False) + "\n")
+
+    print(f"cohort 38 (16 frontier / 13 near / 9 retained); AA missing per leaf: {doc['aaMissingCounts']}")
+    for b in boards:
+        print(f"{b['key']:22} exact={b['coverageCounts']['exact']:2} plausible={b['coverageCounts']['plausible']} absent={b['coverageCounts']['absent']:2}")
+    print(f"complete: ValueRank={len(doc['membership']['completeByRanking']['common'])} FrontierLeaders={len(doc['membership']['completeByRanking']['max'])} AICD={len(doc['membership']['completeByRanking']['aicd'])}")
+    print(f"incomplete configurations (union): {len(incomplete)}; leaf-search entries: {len(searches)}")
+    for r in incomplete:
+        print(f"  {r['modelId']}: union={r['missingUnion']} VR={r['missingByRanking']['common']} FL={r['missingByRanking']['max']} AICD={r['missingByRanking']['aicd']}")
+
+
+# ---------------------------------------------------------------- leaf searches (O36/O38 + I28)
+BOARD_SOURCE = {
+    "bugHunt": ("https://bughunt.productcompass.pm/data/benchmark.json and the owner's results at commit 436b2f3 (updated 2026-12-14, read 2026-12-17)",
+                "research/2026-12-17-ember-1-1-admission/third-party/bughunt/rows.json (254 runs)"),
+    "vulcanBench": ("https://vulcanbench.com/leaderboard.html (Frontier v4, archived 2026-12-05, page Updated 2026-12-15): every row of "
+                    "assets/data/swe-v4-board.csv (106 columns), read 2026-12-17",
+                    "research/2026-12-17-ember-1-1-admission/third-party/vulcan/rows.json and swe-v4-board.csv"),
+    "livebench2Overall": ("https://livebench.ai/data/20261106/table.csv (release 20261106, O211 pin; edited in place 2026-12-16), read 2026-12-17",
+                          "research/2026-12-17-ember-1-1-admission/third-party/livebench/rows.json (rowsByRelease[20261106])"),
+    "aiCodingDaily": ("https://aicodingdaily.com/leaderboard (every row: Livewire update with hiddenOlderModelIds=[], 75 rows; Last update December 15th, 2026), read 2026-12-17",
+                      "research/2026-12-17-ember-1-1-admission/third-party/aicd/leaderboard-allrows-parsed.json"),
+    "argoBench": ("https://argo-bench.com/#leaderboard, All settings view (v1.4.3, board data time 2026-12-14T19:58:23Z): every row of the data chunk ClNXxhj3.js (27 models, 90 rows), read 2026-12-17",
+                  "research/2026-12-17-ember-1-1-admission/third-party/argo/rows.json"),
+    "terminalBench": ("https://www.tbench.ai/?version=4.1 rendered 2026-12-17 (60 rendered rows)",
+                      "research/2026-12-17-ember-1-1-admission/third-party/tbench/tbench-scrape-2026-12-17.json"),
+}
+LEAF_LABEL = {"bugHunt": "Bug Hunt Bench", "vulcanBench": "VulcanBench Frontier v4 (archived)", "livebench2Overall": "LiveBench 2.0 Overall (release 20261106)",
+              "aiCodingDaily": "AI Coding Daily", "argoBench": "Argo-Bench v1.4.3 (TextQL)", "terminalBench": "Terminal-Bench 4.1"}
+FAMILY_DISPLAY = {"GPT-6 Luna": "GPT-6 Luna", "GPT-6.1 Terra": "GPT-6.1 Terra", "GPT-6.1 Sol": "GPT-6.1 Sol",
+                  "GPT-6.2 Sol": "GPT-6.2 Sol", "GPT-6.2 Astra": "GPT-6.2 Astra", "GPT-6.3 Astra": "GPT-6.3 Astra",
+                  "Fable 5.2": "Claude Fable 5.2", "Gemini 4 Neon": "Gemini 4 Neon", "Gemini 4 Carbon": "Gemini 4 Carbon",
+                  "Opus 5.5": "Claude Opus 5.5", "Haiku 5.5": "Claude Haiku 5.5", "Muse Ember": "Muse Ember",
+                  "Muse Ember 1.1": "Muse Ember 1.1", "Tencent Hy4 Flash": "Tencent Hy4 Flash"}
+OW_RECORD = "research/2026-12-17-ember-1-1-admission/coverage/open-web-search.md"
+
+
+def open_web_queries(fam_display, leaf_label):
+    board_short = {"Bug Hunt Bench": "Bug Hunt Bench", "VulcanBench Frontier v4 (archived)": "VulcanBench",
+                   "LiveBench 2.0 Overall (release 20261106)": "LiveBench",
+                   "AI Coding Daily": "AI Coding Daily leaderboard", "Argo-Bench v1.4.3 (TextQL)": "Argo-Bench",
+                   "Terminal-Bench 4.1": "Terminal-Bench tbench.ai"}[leaf_label]
+    return [
+        f'"{fam_display}" {board_short} benchmark',
+        f'"{fam_display}" {board_short} score results',
+        f'"{fam_display}" site:vulcanbench.com OR site:bughunt.productcompass.pm OR site:livebench.ai OR site:aicodingdaily.com OR site:argo-bench.com OR site:tbench.ai',
+    ]
+
+
+def build_leaf_searches(by_key, aa_cov, required):
+    out = []
+    for req in required:
+        mid = req["modelId"]
+        for leaf in req["missingUnion"]:
+            board_key = LEAF_BOARD[leaf]
+            cellv = by_key[board_key]["coverage"][mid]
+            fam = FAMILY_DISPLAY[FAMILY[mid][0]]
+            src1, src2 = BOARD_SOURCE[leaf]
+            # model-own-pages step: the AA page (every model) is its own page; plus the provider/board pages already read.
+            sources = [src1, src2,
+                       f"https://artificialanalysis.ai/models/{aa_cov[mid]['aaSlug']} (model page captured 2026-12-17; the AA pages carry no {LEAF_LABEL[leaf]} value)",
+                       "Open-web discovery step (I28): see open-web-search.md (recorded queries and resolved candidates)"]
+            note = cellv.get("note") or ""
+            notes = (f"The {LEAF_LABEL[leaf]} board was re-read in full on 2026-12-17 (E2a capture) and searched for the exact "
+                     f"configuration ({fam}, effort {EFFORT[mid]}): no exact row. " + note.strip()
+                     + " Nothing is transferred across efforts or versions (O36). The model's own AA page carries no such value; "
+                       "the open-web step (I28) found no other publisher of this benchmark for the exact configuration (every candidate resolved in open-web-search.md).")
+            candidates = []
+            # Deterministic resolved candidates (checked against the boards / live fetches 2026-12-17).
+            board_url = {"bugHunt": "https://bughunt.productcompass.pm/data/benchmark.json",
+                         "vulcanBench": "https://vulcanbench.com/leaderboard.html",
+                         "livebench2Overall": "https://livebench.ai/data/20261106/table.csv",
+                         "aiCodingDaily": "https://aicodingdaily.com/leaderboard",
+                         "argoBench": "https://argo-bench.com/#leaderboard",
+                         "terminalBench": "https://www.tbench.ai/?version=4.1"}[leaf]
+            candidates.append({"url": board_url, "publisher": board_url.split("/")[2], "published": "2026-12-17",
+                               "reports": f"the board itself, read in full 2026-12-17: no exact-configuration row for {fam} ({EFFORT[mid]})",
+                               "resolution": "reject",
+                               "reason": f"not the exact configuration: no row at effort {EFFORT[mid]} for {fam} on the board as read 2026-12-17; rows at other efforts are not transferred (O36)"})
+            if leaf == "vulcanBench":
+                candidates.append({"url": "https://vulcanbench.com/leaderboard.html", "publisher": "vulcanbench.com", "published": "2026-12-15",
+                                   "reports": "Frontier v5 board (draft, top-effort only)",
+                                   "resolution": "reject",
+                                   "reason": "the v5 board is draft data at top effort only and is not the v4 leaf (O230); no v4 row exists for this configuration"})
+            if leaf == "livebench2Overall" and FAMILY[mid][0] in ("Muse Ember",):
+                candidates.append({"url": "https://livebench.ai/data/20261106/table.csv", "publisher": "livebench.ai", "published": "2026-11-06",
+                                   "reports": "muse-ember-1.1 (max, Overall 69.88) row added in place 2026-12-16",
+                                   "resolution": "reject",
+                                   "reason": "a different model version (Muse Ember 1.1 is not Muse Ember 1.0); no value moves across versions (O36)"})
+            if leaf == "livebench2Overall" and FAMILY[mid][0] == "GPT-6.3 Astra" and EFFORT[mid] != "max":
+                candidates.append({"url": "https://livebench.ai/data/20261106/table.csv", "publisher": "livebench.ai", "published": "2026-11-06",
+                                   "reports": "gpt-6.3-astra (max, Overall 85.03) row added in place 2026-12-16",
+                                   "resolution": "reject",
+                                   "reason": "the row is at max effort only; this configuration is at another effort and nothing is transferred (O36)"})
+            if leaf == "bugHunt" and FAMILY[mid][0] == "Tencent Hy4 Flash":
+                candidates.append({"url": "https://bughunt.productcompass.pm/data/benchmark.json", "publisher": "bughunt.productcompass.pm", "published": "2026-12-14",
+                                   "reports": "Hy4 Preview (default effort) row",
+                                   "resolution": "reject",
+                                   "reason": "a different model (Hy4 Preview, default effort) from Tencent Hy4 Flash at high; no value moves across models or efforts (O36)"})
+            if leaf == "aiCodingDaily" and FAMILY[mid][0] == "Muse Ember 1.1":
+                pass  # muse-ember-1-1 has an exact AICD row; no search is logged for it (not in missingUnion)
+            if leaf == "argoBench" and FAMILY[mid][0] == "Muse Ember 1.1":
+                candidates.append({"url": "https://argo-bench.com/#leaderboard", "publisher": "argo-bench.com", "published": "2026-12-14",
+                                   "reports": "Muse Ember 1.1 rungs at low/medium/high/extra-high",
+                                   "resolution": "reject",
+                                   "reason": "the board has no max rung; this configuration is at max and the extra-high rung is not transferred (O36, O231)"})
+            out.append({
+                "modelId": mid, "leaf": leaf, "searchedOn": SEARCHED_ON, "result": "not found",
+                "searchKind": "O36/O38 leaf search (E2b, 2026-12-17 capture)",
+                "sources": sources, "notes": notes,
+                "openWeb": {"searchedOn": SEARCHED_ON, "record": OW_RECORD,
+                            "queries": open_web_queries(fam, LEAF_LABEL[leaf]), "candidates": candidates},
+            })
+    return out
+
+
+if __name__ == "__main__":
+    main()

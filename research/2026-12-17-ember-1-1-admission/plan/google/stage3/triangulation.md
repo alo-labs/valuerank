@@ -1,0 +1,6 @@
+# Triangulation (DR-TRIANGULATE)
+- Neon x Pro weekly ~$120: Kevin13 forum (Nov, $1.20/pt) + GH#2199 (Dec 3, $1.20/pt, $1.2059/~4.02pts 5h = ~$30/5h) + AI Coding Daily Dec re-run (~$106–120/wk) + Wokey aggregator (~$121/wk, $30/5h). Four-way agreement; admitted pair already exists.
+- Carbon x Pro post-Dec weekly ~$40 / 5h ~$10: GH#2199 ($0.40/pt weekly statement; 5h $1.2540 for 11.55–12.54 pts = $10.0–10.9/5h) + Wokey ($40/wk $37–42 middle half, $10/5h). Single end-user observer; aggregator corroborates but cannot admit.
+- Dec 1 Carbon weight doubling: Wokey cutover pinpoints (13:30 UTC) + GH#2280 Nov-vs-Dec same-account collapse (Carbon-heavy) + GH#2199 Dec 3 weights (Carbon 3x Neon per dollar) + forum drain complaints (211995: "using it all day before December 1. Now ... like free version"). Convergent.
+- Carbon x Ultra 20x: ubelai Nov weekly $815.7–817.2 at $2/$10 intro (pre-step); Wokey post-Dec ~$730/wk aggregator; GH#2280 Dec mixed-pool implied ~$230/wk (anomaly account); GH#2622_broken-flag account ~$1,050–1,140/wk. No concordant single-model pair.
+- Neon x Ultra 5x: Huryn monthly $2,530–2,630 (Nov 19–20) is the only single-model reading; Wokey: Ultra 5x unpublished (too few accounts). No pair.

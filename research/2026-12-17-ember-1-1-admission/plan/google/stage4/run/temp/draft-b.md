@@ -1,0 +1,16 @@
+# Draft B - steelman contrarian (depth)
+
+## 1. Google AI plan terms, API denominators, and changes since 2026-11-26
+The contrarian case starts by taking every rejected number at face value. If ferghost1's traced ledger is believed, Neon on Ultra 20x allows about $306 per week: $13.36 of list-cost tokens moved 4.37% of the weekly gauge [[gh-issue-2086-comments-ultra20x]]. If Wokey is believed as a measurement rather than an aggregator, Carbon on Pro allows about $40 per week post-Dec-1 and Neon about $121 [[antigravity-limits-dec-2026-pro-121-neon-40-carbon-wokey]], and Carbon on Ultra about $730 per week. If Pho3niX90's deltas are assigned to the nearer tier, Neon ceilings of about $238/$247 per week appear on Ultra [[gh-issue-2280-comments-ultra]]. And if qxjz12345's API-equivalent is believed, Carbon on Ultra 20x locks near $1,050-1,140 per week [[gh-issue-2622-carbon-ultra20x-anomaly]]. Terms are common ground: Carbon $4/$20 and Neon $3/$15 list [[gemini-developer-api-pricing-gemini-api-google-ai-studio]] [[plansmd]].
+
+## 2. Gemini 4 Neon measured allowances by plan
+The steelman fails on its own bodies. ferghost1's window hangs on a simultaneous reset with no clock time and the thread itself is a suspected sizing bug, so counting it would admit a bug state as an allowance [[gh-issue-2086-comments-ultra20x]] [[interim-ultra20x-anomaly-threads]]. Pho3niX90 states only Ultra, so assigning 5x or 20x fabricates the tier leg [[gh-issue-2280-comments-ultra]]. Huryn remains one monthly observer [[huryn-x-ultra5x-neon-monthly]]. The admitted Pro trio is untouched by this argument [[ai-subscription-usage-limits-chatgpt-vs-claude-vs-gemini-20-vs-100-plans-ai-codi]] [[antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent]] [[paid-google-ai-pro-student-discount-antigravity-gemini-quota-about-36x-smaller-s]].
+
+## 3. Gemini 4 Carbon measured allowances by plan
+Wokey's $40 week is an aggregator restatement; the dated primary behind it, banmaczk, measured five-hour only and stated the weekly only as a ratio [[gh-issue-2199-carbon-5h-measurement]] [[antigravity-limits-dec-2026-pro-121-neon-40-carbon-wokey]]. Converting that five-hour reading to a weekly dollar would violate the five-hour boundary outright [[interim-carbon-pro-5h-boundary]]. qxjz12345 calls his own thread an entitlement bug and derives the equivalent himself [[gh-issue-2622-carbon-ultra20x-anomaly]]; mkask-dev and Yuansamas3 mix models [[gh-issue-2086-comments-ultra20x]] [[gh-issue-2280-comments-ultra]]. The steelman therefore collapses: every face-value number carries the flag that disqualifies it, stated in its own source.
+
+## 4. The hunt for a second concordant observer and the rejected candidates
+The contrarian needs a corroborator for the ANOM threads and none exists in reached venues [[interim-second-concordant-observer]]. That absence is the load-bearing fact: without it, ferghost1 and qxjz12345 stay pending forever, and the honest verdict counts zero.
+
+## 5. Per-cell verdicts and what would settle each cell
+Same table as Draft A, reached by rebuttal: Neon-Pro PASS; Neon 5x FAIL 1; Neon 20x FAIL 0; Carbon Pro FAIL five-hour single; Carbon 5x FAIL 0; Carbon 20x FAIL 0. What settles each cell is a clean second observer, not a reinterpretation of flagged ones [[interim-changes-since-2026-11-26]].

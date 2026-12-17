@@ -1,0 +1,51 @@
+{
+  "searchedOn": "2026-12-17",
+  "freshnessCheck": true,
+  "targetedCells": true,
+  "scope": "All nine Anthropic cells (Claude Fable 5.2, Claude Haiku 5.5, Claude Opus 5.5 x Claude Pro, Claude Max 5x, Claude Max 20x) in the four O222 stages, plus the O167 all-provider freshness check for Anthropic. Window 2026-11-17..2026-12-17.",
+  "record": "research/2026-12-17-ember-1-1-admission/plan/anthropic/",
+  "providers": [
+    "Anthropic"
+  ],
+  "models": [
+    "Claude Fable 5.2",
+    "Claude Haiku 5.5",
+    "Claude Opus 5.5"
+  ],
+  "plans": [
+    "Claude Pro",
+    "Claude Max 5x",
+    "Claude Max 20x"
+  ],
+  "reached": "Anthropic pricing, API pricing, usage-credit, Fable-on-plan, limit-reset and launch-offer help pages (plain GET, archived with SHA-256); SemiAnalysis article (O130 re-read); Hacker News (Algolia) sweeps; Reddit via Arctic Shift (partial); Bluesky public threads; GitHub API (public); the author history of Apprehensive_Sky5123; the X/fxtwitter record of the Huryn reading (live re-fetch 2026-12-17).",
+  "unreachable": "No WebSearch tool in this Pi session (the Mac WebSearch supplement is pending per PLAN.md). Arctic Shift subreddit x term grid partly HTTP 422/429. X search not available. Bluesky search API HTTP 403. reddit.com direct not used. Stage 4 completed by hand (run 3): fresh HN/Bluesky sweep added no priced observer; Arctic retry 422 Timeout; browser-fetcher skipped (no real browser).",
+  "changesFound": "research/2026-12-17-ember-1-1-admission/plan/anthropic/reports.json changeRecords: purchased-credit expiry in force from 2026-12-07 (typed credit, no split); the 2026-11-10 free full reset, user-reported only (flag, not typed). No limit, price or metering change for Claude Pro, Max 5x or Max 20x otherwise since 2026-11-26.",
+  "qualifyingNewReports": 0,
+  "qualifyingNewReportsNote": "In-window readings found: Huryn (Max 5x Opus and Max 5x Fable, one observer each), Apprehensive_Sky5123 (Ultra Opus; Ultra Fable), orwamahmoud (Ultra Fable, provisional tier). No new admitting report pair. The Ultra Fable pair is discordant under O86. Readings dated after 2026-12-17 were not used.",
+  "stages": [
+    {
+      "stage": "plain web search",
+      "actualStage": "plain web search (direct HTTP and API fetches; no WebSearch tool in this Pi session)",
+      "record": "research/2026-12-17-ember-1-1-admission/plan/anthropic/stage1/README.md",
+      "outcome": "67 archived files, SHA-256 verified; supplement: Huryn reading re-fetched live (two in-window Max 5x readings found and counted), Fable launch-offer and limit-reset pages, Team and Enterprise HN searches; O167 freshness negative except the purchased-credit expiry in force 2026-12-07; per-cell verdicts in stage1/README.md; Mac WebSearch supplement pending."
+    },
+    {
+      "stage": "Claude's Deep Research",
+      "actualStage": "Claude's Deep Research (anthropic-skills:deep-research method run by hand; no Agent tool)",
+      "record": "research/2026-12-17-ember-1-1-admission/plan/anthropic/stage2/README.md",
+      "outcome": "Three lanes (official, social, code); 13 archived files, SHA-256 verified; Apprehensive_Sky5123's $2,480 Opus and $712 Fable are one 4-week fit (one observer); the Ultra Fable pair (orwamahmoud, Apprehensive) is discordant under O86."
+    },
+    {
+      "stage": "Silver Bullet's Deep Research",
+      "actualStage": "Silver Bullet's Deep Research (silver-deep-research, deep mode; search-cli not installed, curl fallback)",
+      "record": "research/2026-12-17-ember-1-1-admission/plan/anthropic/stage3/README.md",
+      "outcome": "8 sources; 10 claims (9 factual supported, 0 unsupported); validate_report PASS with 2 warnings; 13 of 14 evidence quotes verbatim (the 14th is a table quote with markup removed, see stage3/README.md); no cell admitted."
+    },
+    {
+      "stage": "HyperResearch",
+      "actualStage": "HyperResearch (hyperresearch 0.13.3 in hr-venv; vault hr-vault; run plan-allowance-anthropic-9c48d3; 16 steps by hand, browser-fetcher skipped)",
+      "record": "research/2026-12-17-ember-1-1-admission/plan/anthropic/stage4/README.md",
+      "outcome": "Completed: full-tier 16-step run by hand (claude -p not used, 401 in run 2 not retried, no re-authentication); run verify PASSED and run finish done; 12 raw archives + 16 vault notes hashed in stage4/MANIFEST.tsv; final report 2,037 words. No qualifying report added: Ultra Fable pair discordant on all bases, Huryn/Apprehensive cells single-observer, Haiku/Pro/Free/Team/Enterprise zero priced readings. Fresh HN/Bluesky sweep found nothing priced; Arctic retry 422. Verdicts unchanged; lane no longer partial under O222 (stage-1 WebSearch supplement still pending, see stage1 outcome)."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "searchedOn": "2026-12-17",
+  "targetedCells": true,
+  "scope": "Meta (provider slug meta): every cohort model of Meta (Muse Ember 1.1 frontier max; Muse Ember 1.0 retained, efforts pooled O87) on every first-party Muse Code plan (Everyday $5, High $15, Power $50, Maximum $200), eight cells, in the four O222 stages. Report window 2026-11-03..2026-12-03 extended to 2026-12-17; readings after 2026-12-17 queued. Stage 4 completed 2026-12-17 (run 3, by-hand pipeline; verify+finish passed).",
+  "record": "research/2026-12-17-ember-1-1-admission/plan/meta/README.md",
+  "providers": [
+    "Meta"
+  ],
+  "models": [
+    "Muse Ember 1.1",
+    "Muse Ember 1.0"
+  ],
+  "plans": [
+    "Muse Code Everyday",
+    "Muse Code High",
+    "Muse Code Power",
+    "Muse Code Maximum"
+  ],
+  "reached": "Meta first-party pages (dev.meta.ai subscriptions, products/muse-code, pricing-rate-limits, Ember docs and blogs, changelog, configuration); tracker pages (aiusagelimits, musecodes.io, enjoy.dev); Hacker News Algolia; GitHub search and the NavHur/slopsubs repository (PRs 84, 172, plans.md); Bluesky searchPosts; developing-today and jeong-sik/masc issues; sov2ex; Arctic Shift (r/MetaAI, r/singularity, 2026-12-12..18).",
+  "unreachable": "PullPush (403); Arctic Shift 422 timeouts for LocalLLaMA, MuseAgent, singularity (muse code), MetaAI (ember); reddit.com JSON (403); DuckDuckGo (bot challenge); X and Threads search (login walls); linux.do and Zhihu (403/Cloudflare); meta.ai/muse-code (401); hyperresearch research (NO_SEARCH under crawl4ai)",
+  "changesFound": "research/2026-12-17-ember-1-1-admission/plan/meta/README.md (O167 freshness, corrected): no Muse Code fee or limit-size change since 2026-11-26; one metering-scope wording change, 'video creation' added to the shared allowance on the subscriptions docs page (between the 2026-12-12 and 2026-12-17 snapshots). Ember 1.1 Muse Code availability dated 2026-12-07 (blog); API free week 2026-12-08..15 closed (API only).",
+  "qualifyingNewReports": 0,
+  "qualifyingNewReportsNote": "no new concordant weekly or monthly pair; the O234 owner Power reading (2026-12-17) is the only admitted pair and is already routed; A1 is one observer; A2 is five-hour only",
+  "stages": [
+    {
+      "stage": "plain web search",
+      "actualStage": "plain web search (degraded: API and direct page fetches; no WebSearch tool in the Pi lane)",
+      "record": "research/2026-12-17-ember-1-1-admission/plan/meta/stage1/README.md",
+      "outcome": "23 numbered queries plus API sweeps; 25 archived files (MANIFEST rows 25, 0 mismatches); O167 freshness check run; one metering-scope wording change proposed as a typed record; per-cell: no new pair."
+    },
+    {
+      "stage": "Claude's Deep Research",
+      "actualStage": "Claude's Deep Research (anthropic-skills:deep-research method, by hand; no Agent tool)",
+      "record": "research/2026-12-17-ember-1-1-admission/plan/meta/stage2/README.md",
+      "outcome": "three lanes (official, social, code_hosts) by hand; 4 archived files (MANIFEST rows 4, 0 mismatches); Reddit 2026-12-13..17 not reached (Arctic 422); no new qualifying reading; no second observer."
+    },
+    {
+      "stage": "Silver Bullet's Deep Research",
+      "actualStage": "Silver Bullet's Deep Research (silver-deep-research, deep mode; search-cli absent, host search/fetch)",
+      "record": "research/2026-12-17-ember-1-1-admission/plan/meta/stage3/README.md",
+      "outcome": "10 sources, 8 evidence quotes, 16 claims; validate_report PASS; verify_citations PASS (9/10; [9] 404 disclosed); verify_claim_support strict pass (7 factual supported, 0 factual unsupported; 9 synthesis claims unsupported by design, not factual); phase_gate PASS; 2 archived files; no second observer."
+    },
+    {
+      "stage": "HyperResearch",
+      "actualStage": "HyperResearch 0.13.3 (full profile, own venv and vault outside the repo; 16 steps run by hand per Tencent route, browser-fetcher skipped)",
+      "record": "research/2026-12-17-ember-1-1-admission/plan/meta/stage4/README.md",
+      "outcome": "COMPLETE: steps 1-16+14.5 done by hand (each SKILL.md read fresh); run verify PASSED (2728 words, 30.06 citations/1000w) and run finish done; cite-check 66 pairs 0 dangling. Vault 14 notes (10 kept + PR172/PR84 + plans.md/owner imports) and 5 raw archives; 20 MANIFEST rows, 0 mismatches. No second observer; no new admitted reading."
+    }
+  ],
+  "auditNote": "All four stages recorded complete for Meta in this entry. Stage 4 completed in resumed run 3 after run 2 recorded it partial (headless claude 401; not retried, no re-authentication). The O71/O222 gate counts this entry as a completed staged search subject to E4 listedPlans/PLAN_SELLER additions for Muse Code."
+}

@@ -1,0 +1,999 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta charset="UTF-8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <title>Codex limits: usage limits by plan and when they reset | RailsFast</title>
+<meta name="description" content="Codex limits by plan, as of November 2026: the 5-hour and weekly windows, OpenAI&#39;s message ranges, how to check usage and how to get more.">
+<link rel="canonical" href="https://railsfast.com/codex-limits">
+<link rel="image_src" href="https://railsfast.com/assets/og/codex-limits-4cf9fcf8.jpg">
+<meta property="og:title" content="Codex limits: usage limits by plan and when they reset">
+<meta property="og:description" content="Codex limits by plan, as of November 2026: the 5-hour and weekly windows, OpenAI&#39;s message ranges, how to check usage and how to get more.">
+<meta property="og:url" content="https://railsfast.com/codex-limits">
+<meta property="og:site_name" content="RailsFast">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://railsfast.com/assets/og/codex-limits-4cf9fcf8.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Codex limits: usage limits by plan and when they reset, with the RailsFast logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://railsfast.com/assets/og/codex-limits-4cf9fcf8.jpg">
+<meta name="twitter:image:alt" content="Codex limits: usage limits by plan and when they reset, with the RailsFast logo">
+<meta name="twitter:site" content="@railsfast">
+    <meta name="turbo-refresh-method" content="morph">
+<meta name="turbo-refresh-scroll" content="preserve">
+
+
+    <meta name="railsfast" content="true">
+  <meta name="railsfast-version" content="v1.0.0-beta.3">
+
+
+    <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="J57zUF1uGzUkqytCLrVhwaUaWhcks0SMrQS_4Z5Uxjda2n1e0Gt9A1UF8c6Z52dGSfHja6XPY_dJQOi-EiAzSg" />
+    
+
+    <link rel="shortcut icon" href="/favicon/favicon.ico" type="image/x-icon">
+<link rel="icon" href="/favicon/favicon.ico" type="image/x-icon">
+
+<link rel="apple-touch-icon" sizes="57x57" href="/favicon/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="/favicon/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="/favicon/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="/favicon/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="/favicon/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/favicon/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/favicon/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/favicon/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+<link rel="manifest" href="/favicon/manifest.json">
+<meta name="msapplication-TileColor" content="#060606">
+<meta name="msapplication-TileImage" content="/favicon/ms-icon-144x144.png">
+<meta name="theme-color" content="#060606">
+    <!-- Font links -->
+<!-- Add actual font links (e.g., Google Fonts) here -->
+
+<!--
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+<style>
+ /* add custom fonts here, if needed */
+</style>
+    <!-- Analytics -->
+<!-- Uncomment and configure as needed -->
+
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-M9CDQGZETY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-M9CDQGZETY');
+  </script>
+
+  <script defer src="https://a.rameerez.com/script.js" data-website-id="922d0a6e-4f90-47c6-84a4-1b551a286f91"></script>
+
+
+    <!-- CSS/JS Imports -->
+<!-- Add any additional CSS/JS imports needed site-wide -->
+
+    
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async="async" defer="defer" data-turbo-track="reload" data-turbo-temporary="true"></script>
+
+
+    <link rel="stylesheet" href="/assets/application-8b441ae0.css" data-turbo-track="reload" />
+<link rel="stylesheet" href="/assets/tailwind-893e321f.css" data-turbo-track="reload" />
+<link rel="stylesheet" href="/assets/tooltip-c1d3f938.css" data-turbo-track="reload" />
+    <script type="importmap" data-turbo-track="reload">{
+  "imports": {
+    "application": "/assets/application-d58afb57.js",
+    "@hotwired/turbo-rails": "/assets/turbo.min-9fd88cd5.js",
+    "@hotwired/stimulus": "/assets/@hotwired--stimulus-132cbc23.js",
+    "@hotwired/stimulus-loading": "/assets/stimulus-loading-1fc53fe7.js",
+    "@hotwired/hotwire-native-bridge": "/assets/@hotwired--hotwire-native-bridge-489bc31d.js",
+    "tailwindcss-stimulus-components": "/assets/tailwindcss-stimulus-components-76660247.js",
+    "chartkick": "/assets/chartkick-fbe22225.js",
+    "Chart.bundle": "/assets/Chart.bundle-730782c8.js",
+    "controllers/app/demo/typewriter_controller": "/assets/controllers/app/demo/typewriter_controller-06fa586a.js",
+    "controllers/app/marketing/carousel_controller": "/assets/controllers/app/marketing/carousel_controller-21fb4dc5.js",
+    "controllers/app/settings/delete_account_modal_controller": "/assets/controllers/app/settings/delete_account_modal_controller-87a75594.js",
+    "controllers/app/settings/image_preview_controller": "/assets/controllers/app/settings/image_preview_controller-8d3eca72.js",
+    "controllers/app/tools/launch_checklist_controller": "/assets/controllers/app/tools/launch_checklist_controller-a3bd6d29.js",
+    "controllers/app/tools/stripe_fee_calculator_controller": "/assets/controllers/app/tools/stripe_fee_calculator_controller-6f4c628e.js",
+    "controllers/application": "/assets/controllers/application-6f14bae0.js",
+    "controllers/github_connect_controller": "/assets/controllers/github_connect_controller-85710168.js",
+    "controllers/grid_animation_controller": "/assets/controllers/grid_animation_controller-3ceddf1e.js",
+    "controllers": "/assets/controllers/index-bebef008.js",
+    "controllers/lead_magnet_controller": "/assets/controllers/lead_magnet_controller-efa5e3c8.js",
+    "controllers/railsfast/layout/navbar_controller": "/assets/controllers/railsfast/layout/navbar_controller-56a8a8d5.js",
+    "controllers/railsfast/marketing/faq_controller": "/assets/controllers/railsfast/marketing/faq_controller-66738ed3.js",
+    "controllers/railsfast/marketing/pricing_slider_controller": "/assets/controllers/railsfast/marketing/pricing_slider_controller-e257b440.js",
+    "controllers/railsfast/marketing/pricing_toggle_controller": "/assets/controllers/railsfast/marketing/pricing_toggle_controller-d0f9ed85.js",
+    "controllers/railsfast/marketing/testimonials/carousel_controller": "/assets/controllers/railsfast/marketing/testimonials/carousel_controller-20f4868c.js",
+    "controllers/railsfast/marketing/testimonials/marquee_controller": "/assets/controllers/railsfast/marketing/testimonials/marquee_controller-37fc2f8c.js",
+    "controllers/railsfast/marketing/testimonials/video_controller": "/assets/controllers/railsfast/marketing/testimonials/video_controller-4b8e4647.js",
+    "controllers/railsfast/native/keyboard_viewport_controller": "/assets/controllers/railsfast/native/keyboard_viewport_controller-7260dfb8.js",
+    "controllers/railsfast/native/lock_document_scroll_controller": "/assets/controllers/railsfast/native/lock_document_scroll_controller-cd172eef.js",
+    "controllers/railsfast/native/menu_controller": "/assets/controllers/railsfast/native/menu_controller-57eea95d.js",
+    "controllers/railsfast/native/overflow_menu_controller": "/assets/controllers/railsfast/native/overflow_menu_controller-aca4cf5e.js",
+    "controllers/railsfast/native/shell_controller": "/assets/controllers/railsfast/native/shell_controller-f43f1a3d.js",
+    "controllers/railsfast/native/theme_controller": "/assets/controllers/railsfast/native/theme_controller-dc9cf295.js",
+    "controllers/railsfast/native/toast_controller": "/assets/controllers/railsfast/native/toast_controller-276da582.js",
+    "controllers/railsfast/offline_banner_controller": "/assets/controllers/railsfast/offline_banner_controller-23140988.js",
+    "controllers/railsfast/organizations/confirm_modal_controller": "/assets/controllers/railsfast/organizations/confirm_modal_controller-77d51ba3.js",
+    "controllers/railsfast/organizations/transfer_modal_controller": "/assets/controllers/railsfast/organizations/transfer_modal_controller-9c908bc3.js",
+    "controllers/railsfast/turbo/morph_shield_controller": "/assets/controllers/railsfast/turbo/morph_shield_controller-45e98db8.js",
+    "controllers/railsfast/turbo/stream_reconciler_controller": "/assets/controllers/railsfast/turbo/stream_reconciler_controller-e92693f7.js",
+    "controllers/railsfast/ui/alert_controller": "/assets/controllers/railsfast/ui/alert_controller-25bc9140.js",
+    "controllers/railsfast/ui/copy_controller": "/assets/controllers/railsfast/ui/copy_controller-d769aa8c.js",
+    "controllers/railsfast/ui/dropdown_controller": "/assets/controllers/railsfast/ui/dropdown_controller-ef0502f5.js",
+    "controllers/railsfast/ui/modal_controller": "/assets/controllers/railsfast/ui/modal_controller-4e97633e.js",
+    "controllers/railsfast/ui/password_visibility_controller": "/assets/controllers/railsfast/ui/password_visibility_controller-f02e5277.js",
+    "controllers/railsfast/ui/share_controller": "/assets/controllers/railsfast/ui/share_controller-e64a687e.js",
+    "controllers/railsfast/ui/slideover_controller": "/assets/controllers/railsfast/ui/slideover_controller-daa0720b.js",
+    "controllers/railsfast/ui/theme_toggle_controller": "/assets/controllers/railsfast/ui/theme_toggle_controller-2d8f1fde.js",
+    "controllers/railsfast/ui/toggle_controller": "/assets/controllers/railsfast/ui/toggle_controller-9f5a99c2.js",
+    "controllers/railsfast/ui/tooltip_controller": "/assets/controllers/railsfast/ui/tooltip_controller-d4bd4eab.js",
+    "controllers/video_modal_controller": "/assets/controllers/video_modal_controller-f67782a0.js"
+  }
+}</script>
+<link rel="modulepreload" href="/assets/application-d58afb57.js">
+<link rel="modulepreload" href="/assets/turbo.min-9fd88cd5.js">
+<link rel="modulepreload" href="/assets/@hotwired--stimulus-132cbc23.js">
+<link rel="modulepreload" href="/assets/stimulus-loading-1fc53fe7.js">
+<link rel="modulepreload" href="/assets/@hotwired--hotwire-native-bridge-489bc31d.js">
+<link rel="modulepreload" href="/assets/tailwindcss-stimulus-components-76660247.js">
+<link rel="modulepreload" href="/assets/chartkick-fbe22225.js">
+<link rel="modulepreload" href="/assets/Chart.bundle-730782c8.js">
+<link rel="modulepreload" href="/assets/controllers/app/demo/typewriter_controller-06fa586a.js">
+<link rel="modulepreload" href="/assets/controllers/app/marketing/carousel_controller-21fb4dc5.js">
+<link rel="modulepreload" href="/assets/controllers/app/settings/delete_account_modal_controller-87a75594.js">
+<link rel="modulepreload" href="/assets/controllers/app/settings/image_preview_controller-8d3eca72.js">
+<link rel="modulepreload" href="/assets/controllers/app/tools/launch_checklist_controller-a3bd6d29.js">
+<link rel="modulepreload" href="/assets/controllers/app/tools/stripe_fee_calculator_controller-6f4c628e.js">
+<link rel="modulepreload" href="/assets/controllers/application-6f14bae0.js">
+<link rel="modulepreload" href="/assets/controllers/github_connect_controller-85710168.js">
+<link rel="modulepreload" href="/assets/controllers/grid_animation_controller-3ceddf1e.js">
+<link rel="modulepreload" href="/assets/controllers/index-bebef008.js">
+<link rel="modulepreload" href="/assets/controllers/lead_magnet_controller-efa5e3c8.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/layout/navbar_controller-56a8a8d5.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/marketing/faq_controller-66738ed3.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/marketing/pricing_slider_controller-e257b440.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/marketing/pricing_toggle_controller-d0f9ed85.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/marketing/testimonials/carousel_controller-20f4868c.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/marketing/testimonials/marquee_controller-37fc2f8c.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/marketing/testimonials/video_controller-4b8e4647.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/native/keyboard_viewport_controller-7260dfb8.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/native/lock_document_scroll_controller-cd172eef.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/native/menu_controller-57eea95d.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/native/overflow_menu_controller-aca4cf5e.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/native/shell_controller-f43f1a3d.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/native/theme_controller-dc9cf295.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/native/toast_controller-276da582.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/offline_banner_controller-23140988.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/organizations/confirm_modal_controller-77d51ba3.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/organizations/transfer_modal_controller-9c908bc3.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/turbo/morph_shield_controller-45e98db8.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/turbo/stream_reconciler_controller-e92693f7.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/ui/alert_controller-25bc9140.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/ui/copy_controller-d769aa8c.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/ui/dropdown_controller-ef0502f5.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/ui/modal_controller-4e97633e.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/ui/password_visibility_controller-f02e5277.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/ui/share_controller-e64a687e.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/ui/slideover_controller-daa0720b.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/ui/theme_toggle_controller-2d8f1fde.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/ui/toggle_controller-9f5a99c2.js">
+<link rel="modulepreload" href="/assets/controllers/railsfast/ui/tooltip_controller-d4bd4eab.js">
+<link rel="modulepreload" href="/assets/controllers/video_modal_controller-f67782a0.js">
+<script type="module">import "application"</script>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Codex limits: usage limits by plan and when they reset","description":"Codex limits by plan, as of November 2026: the 5-hour and weekly windows, OpenAI's message ranges, how to check usage and how to get more.","image":"https://railsfast.com/assets/og/codex-limits-4cf9fcf8.jpg","datePublished":"2026-11-29","dateModified":"2026-11-29","inLanguage":"en","mainEntityOfPage":"https://railsfast.com/codex-limits","author":{"@id":"https://railsfast.com/#organization"},"publisher":{"@id":"https://railsfast.com/#organization"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RailsFast","item":"https://railsfast.com/"},{"@type":"ListItem","position":2,"name":"Codex limits","item":"https://railsfast.com/codex-limits"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When does the Codex weekly limit reset?","acceptedAnswer":{"@type":"Answer","text":"There is no single reset day for everyone. Your weekly reset time is tied to your account and shown in Settings, Usage or the Codex usage dashboard. Using a banked reset changes your weekly reset date, so check the dashboard after you use one."}},{"@type":"Question","name":"Why does Codex have a weekly limit?","acceptedAnswer":{"@type":"Answer","text":"OpenAI doesn't give a reason in its docs. What it does document is that Codex usage depends heavily on the model, context and task size, and that every plan's included allowance is finite, with Pro's unlimited features \"subject to abuse guardrails\". The weekly window caps total use across the week, while the 5-hour window (on Plus and Business Standard) caps bursts."}},{"@type":"Question","name":"Where do I check my Codex usage?","acceptedAnswer":{"@type":"Answer","text":"Open Settings, Usage in ChatGPT, or Usage \u0026 billing in the Codex app. In the Codex CLI, type /status during a session, or /usage for daily, weekly or cumulative token activity."}},{"@type":"Question","name":"How do I see my Codex usage in the CLI?","acceptedAnswer":{"@type":"Answer","text":"Type /status to see the active model and current token usage, or /usage daily, /usage weekly or /usage cumulative for account token activity. You can also add a rate-limits item to the footer with /statusline."}},{"@type":"Question","name":"Is Codex usage separate from ChatGPT?","acceptedAnswer":{"@type":"Answer","text":"Codex shares one allowance and credit pool with ChatGPT Work and the other agentic features such as Workspace Agents. Regular ChatGPT Chat has its own limits, so chatting doesn't use your Codex allowance."}},{"@type":"Question","name":"Do ChatGPT and Codex share usage?","acceptedAnswer":{"@type":"Answer","text":"Codex and ChatGPT Work share the same pool, so a long Work task reduces what you have left for Codex. Normal Chat messages are counted separately. Credits are drawn from one pool shared with Work and the other agentic features."}},{"@type":"Question","name":"How do I reset my Codex usage limit?","acceptedAnswer":{"@type":"Answer","text":"You can't reset it on demand, a new chat doesn't reset it, and OpenAI Support won't reset it. Your options are to wait for the reset time shown, use a banked reset if you have one, buy a paid instant reset or credits where offered, or upgrade your plan."}},{"@type":"Question","name":"How do I use a rate limit reset in Codex?","acceptedAnswer":{"@type":"Answer","text":"If you have a banked reset, open Settings, Usage \u0026 billing in the desktop app (or Usage settings on the web) and look under Usage limit resets, or type /usage in the CLI and choose Redeem reset. On Plus it restores both your 5-hour and weekly allowances; on Pro 100, 200 and 500 it restores the weekly allowance. Banked resets must be used within 30 days of being added unless the offer says otherwise."}},{"@type":"Question","name":"How many rate limit resets do you get in Codex?","acceptedAnswer":{"@type":"Answer","text":"There's no fixed number. Banked resets come from some Plus and Pro referral promotions, and your balance and history are under Usage limit resets in your usage settings. OpenAI occasionally grants one-time resets too, but says future resets are not guaranteed."}},{"@type":"Question","name":"How much Codex usage do you get with ChatGPT Plus?","acceptedAnswer":{"@type":"Answer","text":"OpenAI estimates a range of local messages per 5-hour window, by model: for example 15-160 with GPT-6.1 Sol, 17-180 with GPT-6.2 Sol and 350-3,000 with GPT-6 Luna, as of November 29, 2026. A weekly limit also applies. These are estimates, not fixed limits."}},{"@type":"Question","name":"How many Codex tokens do I get?","acceptedAnswer":{"@type":"Answer","text":"OpenAI doesn't publish a token allowance for any plan. Your allowance is shown as usage remaining and a reset time, and /usage in the CLI shows the tokens you've used. Tokens only become a fixed price once you're on credits or an API key, where each model has a rate per million tokens."}},{"@type":"Question","name":"Is Codex available for free users?","acceptedAnswer":{"@type":"Answer","text":"Yes. Codex is included on Free and Go, with GPT-6 Luna at Standard speed in the desktop app, subject to rollout. OpenAI doesn't publish how much usage Free or Go get, and Codex Cloud is not included on either plan."}}]}</script>
+  </head>
+
+
+  <body class="bg-white min-h-screen font-sans antialiased flex flex-col overflow-x-hidden">
+    <main class="flex-1 flex flex-col relative z-10">
+        <!-- Standard Site Navbar -->
+
+<header class="relative z-50 w-full bg-[#141414] bg-clip-padding backdrop-blur-xl backdrop-saturate-150 shadow-2xl md:fixed md:top-5 md:left-1/2 md:w-[min(90%,1200px)] md:-translate-x-1/2 md:rounded-xl md:border md:border-white/5 md:bg-[#141414]/80 lg:top-8" data-controller="railsfast--layout--navbar" data-railsfast--layout--navbar-target="header" data-railsfast--layout--navbar-variant-value="floating">
+  <div class="relative flex items-center justify-between px-4 py-3 md:px-6">
+    <!-- Brand / Logo -->
+    <a class="flex shrink-0 items-center gap-2" href="/">
+      <img alt="RailsFast" class="h-6 md:h-8" src="https://assets.rameerez.com/railsfast/railsfast-logo.png" />
+</a>
+    <!-- Desktop Navigation - Absolutely centered -->
+    <nav class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hidden items-center gap-1 lg:flex">
+        <a class="px-3 py-1.5 text-sm font-medium text-gray-400 hover:text-white transition-colors duration-200 ease-in-out" href="/">Home</a>
+        <a class="px-3 py-1.5 text-sm font-medium text-gray-400 hover:text-white transition-colors duration-200 ease-in-out" href="/pricing">Pricing</a>
+        <a class="px-3 py-1.5 text-sm font-medium text-gray-400 hover:text-white transition-colors duration-200 ease-in-out" href="https://railsfast.com/docs/getting-started-6-ai-agents/">AI agents</a>
+        <a class="px-3 py-1.5 text-sm font-medium text-gray-400 hover:text-white transition-colors duration-200 ease-in-out" href="https://railsfast.com/docs">Docs</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+
+        <!-- Desktop Sign In/Up -->
+        <div class="hidden lg:flex items-center gap-3">
+              <a class="group relative isolate flex items-center gap-2 rounded-lg bg-gradient-to-t from-[#b9200a] to-[#ff5c2e] px-4 py-1.5 text-sm font-bold text-white shadow-lg hover:from-[#c9301a] hover:to-[#ff7651] hover:-translate-y-0.5 transition-all duration-200" href="/pricing">
+                  
+                <span>Buy Now</span>
+</a>        </div>
+        <!-- Mobile menu button -->
+        <button
+          class="flex h-8 w-8 items-center justify-center lg:hidden text-gray-400 hover:text-white"
+          data-action="click->railsfast--layout--navbar#toggleMobileMenu"
+          data-railsfast--layout--navbar-target="menuButton"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="h-6 w-6" data-railsfast--layout--navbar-target="menuIcon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
+</svg>
+
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="h-6 w-6 hidden" data-railsfast--layout--navbar-target="closeIcon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"></path>
+</svg>
+
+        </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Menu -->
+  <div 
+    class="lg:hidden overflow-hidden transition-all duration-300 ease-in-out max-h-0 opacity-0"
+    data-railsfast--layout--navbar-target="mobileMenu"
+  >
+    <div class="border-t border-white/10 px-6 py-4 bg-[#141414]/95 backdrop-blur-xl">
+      <nav class="flex flex-col space-y-2">
+          <a class="block rounded-lg px-3 py-2 text-base font-medium text-gray-400 hover:bg-white/5 hover:text-white transition-colors" data-action="click-&gt;railsfast--layout--navbar#closeOnMenuItemClick" href="/">Home</a>
+          <a class="block rounded-lg px-3 py-2 text-base font-medium text-gray-400 hover:bg-white/5 hover:text-white transition-colors" data-action="click-&gt;railsfast--layout--navbar#closeOnMenuItemClick" href="/pricing">Pricing</a>
+          <a class="block rounded-lg px-3 py-2 text-base font-medium text-gray-400 hover:bg-white/5 hover:text-white transition-colors" data-action="click-&gt;railsfast--layout--navbar#closeOnMenuItemClick" href="https://railsfast.com/docs/getting-started-6-ai-agents/">AI agents</a>
+          <a class="block rounded-lg px-3 py-2 text-base font-medium text-gray-400 hover:bg-white/5 hover:text-white transition-colors" data-action="click-&gt;railsfast--layout--navbar#closeOnMenuItemClick" href="https://railsfast.com/docs">Docs</a>
+        <div class="pt-4 mt-2 border-t border-white/10">
+            <div class="flex flex-col gap-3 mt-2">
+                  <a class="flex items-center justify-center gap-2 w-full rounded-lg bg-gradient-to-t from-[#b9200a] to-[#ff5c2e] px-4 py-2 text-sm font-bold text-white shadow-lg hover:from-[#c9301a] hover:to-[#ff7651] hover:-translate-y-0.5 transition-all" data-action="click-&gt;railsfast--layout--navbar#closeOnMenuItemClick" href="/pricing">
+                    
+                    Buy Now
+</a>            </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
+
+      
+      <div
+  data-controller="railsfast--offline-banner"
+  
+  
+  
+  class="pointer-events-none fixed inset-x-0 top-0 z-[70] flex justify-center native-safe-t"
+>
+  <span
+    data-railsfast--offline-banner-target="announcer"
+    class="sr-only"
+    aria-live="polite"
+    aria-atomic="true"
+  ></span>
+  <div
+    data-railsfast--offline-banner-target="banner"
+    class="keep-light pointer-events-auto mt-2 hidden max-w-[92vw] items-center gap-2 rounded-full border px-4 py-2 shadow-sm transition
+           data-[offline-state=offline]:flex data-[offline-state=offline]:border-amber-200 data-[offline-state=offline]:bg-amber-50 data-[offline-state=offline]:text-amber-900
+           data-[offline-state=restored]:flex data-[offline-state=restored]:border-green-200 data-[offline-state=restored]:bg-green-50 data-[offline-state=restored]:text-green-900"
+    aria-hidden="true"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon" class="h-4 w-4 shrink-0">
+  <path d="M2.22 2.22a.75.75 0 0 1 1.06 0l6.783 6.782a1 1 0 0 1 .935.935l6.782 6.783a.75.75 0 1 1-1.06 1.06l-6.783-6.782a1 1 0 0 1-.935-.935L2.22 3.28a.75.75 0 0 1 0-1.06ZM3.636 16.364a9.004 9.004 0 0 1-1.39-10.936L3.349 6.53a7.503 7.503 0 0 0 1.348 8.773.75.75 0 0 1-1.061 1.061ZM6.464 13.536a5 5 0 0 1-1.213-5.103l1.262 1.262a3.493 3.493 0 0 0 1.012 2.78.75.75 0 0 1-1.06 1.06ZM16.364 3.636a9.004 9.004 0 0 1 1.39 10.937l-1.103-1.104a7.503 7.503 0 0 0-1.348-8.772.75.75 0 1 1 1.061-1.061ZM13.536 6.464a5 5 0 0 1 1.213 5.103l-1.262-1.262a3.493 3.493 0 0 0-1.012-2.78.75.75 0 0 1 1.06-1.06Z"></path>
+</svg>
+
+    <span data-railsfast--offline-banner-target="label" class="text-sm font-semibold leading-tight"></span>
+  </div>
+</div>
+
+      
+
+
+
+
+
+      
+  <div class="bg-gradient-to-b from-gray-50 to-white min-h-screen">
+    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-26 sm:py-32 lg:py-42">
+      <header class="mb-8 sm:mb-12 max-w-3xl mx-auto">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 tracking-tight leading-tight">
+          Codex limits: usage limits by plan and when they reset
+        </h1>
+
+          <p class="mt-3 sm:mt-4 text-lg sm:text-xl text-gray-600">
+            What OpenAI actually publishes about Codex usage on every ChatGPT plan, how the windows reset, and what to do when you run out.
+          </p>
+
+          <p class="mt-4 text-sm text-gray-500">
+            Last updated <time datetime="2026-11-29">November 29, 2026</time>
+          </p>
+      </header>
+
+        <figure class="mb-8 sm:mb-12 -mx-4 sm:mx-0">
+          <img alt="Abstract illustration of a glowing gauge that is about three quarters full" width="1200" height="675" fetchpriority="high" class="w-full h-auto rounded-none sm:rounded-xl shadow-sm mx-auto" src="https://railsfast.com/assets/content/codex-limits-d0eaca59.webp" />
+        </figure>
+
+      <div class="prose prose-base sm:prose-lg prose-gray max-w-3xl mx-auto prose-headings:font-bold prose-a:text-slate-700 hover:prose-a:text-green-700 prose-code:before:content-none prose-code:after:content-none prose-table:block prose-table:overflow-x-auto prose-table:text-sm">
+        <p>Codex is not unlimited on any ChatGPT plan. As of November 29, 2026, Plus and Business Standard seats have a 5-hour limit plus a weekly limit, while Pro plans and Business Premium seats have no 5-hour limit but still have a weekly allowance. OpenAI does not publish a fixed number of messages for any plan: it publishes ranges (for example, 15-160 local messages per 5 hours with GPT-6.1 Sol on Plus) and says your real remaining usage is whatever your usage dashboard shows.</p>
+
+<p>Everything below comes from OpenAI&#39;s own pricing page and help center, checked on November 29, 2026. These limits change often, so the date matters. Where OpenAI gives a range or says &quot;varies&quot;, this page says exactly that and does not invent a single number.</p>
+<h2 id="codex-usage-limits-by-plan">Codex usage limits by plan</h2>
+
+<p>This is what OpenAI publishes for each plan as of November 29, 2026. Prices are USD per month.</p>
+
+<table><thead>
+<tr>
+<th>Plan</th>
+<th>Price</th>
+<th>5-hour limit</th>
+<th>Weekly limit</th>
+<th>What OpenAI publishes about the amount</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Free</td>
+<td>$0</td>
+<td>Not published</td>
+<td>Not published</td>
+<td>GPT-6 Luna at Standard speed in the desktop app, subject to rollout. No Codex Cloud.</td>
+</tr>
+<tr>
+<td>Go</td>
+<td>$8</td>
+<td>Not published</td>
+<td>Not published</td>
+<td>Codex for &quot;lightweight coding tasks&quot;. GPT-6 Luna at Standard speed in the desktop app, subject to rollout. No Codex Cloud.</td>
+</tr>
+<tr>
+<td>Plus</td>
+<td>$20</td>
+<td>Yes</td>
+<td>&quot;Weekly limits may also apply&quot;</td>
+<td>Local-message ranges per 5 hours, by model (table below).</td>
+</tr>
+<tr>
+<td>Pro 100</td>
+<td>$100</td>
+<td>None currently</td>
+<td>Yes, number not published</td>
+<td>No numbers. OpenAI says it doubled this plan&#39;s Work and Codex allowance.</td>
+</tr>
+<tr>
+<td>Pro 200</td>
+<td>$200</td>
+<td>None currently</td>
+<td>Yes, number not published</td>
+<td>No numbers. &quot;More usage than Pro 100&quot;.</td>
+</tr>
+<tr>
+<td>Pro 500</td>
+<td>$500</td>
+<td>None currently</td>
+<td>Yes, number not published</td>
+<td>No numbers. &quot;The highest included usage of the three plans&quot;. Allowance doubled too.</td>
+</tr>
+<tr>
+<td>Business, Standard seat</td>
+<td>$25 per user monthly, $20 per user billed annually</td>
+<td>Yes</td>
+<td>Yes, number not published</td>
+<td>Same local-message ranges as Plus.</td>
+</tr>
+<tr>
+<td>Business, Premium seat</td>
+<td>$125 per user monthly, $100 per user billed annually</td>
+<td>None</td>
+<td>Yes, number not published</td>
+<td>Higher included usage than Standard. No numbers.</td>
+</tr>
+<tr>
+<td>Enterprise and Edu, flexible pricing</td>
+<td>Contact sales</td>
+<td>No fixed rate limits</td>
+<td>No fixed rate limits</td>
+<td>Usage scales with credits.</td>
+</tr>
+<tr>
+<td>Enterprise and Edu, without flexible pricing</td>
+<td>Contact sales</td>
+<td>Same as Plus, for most features</td>
+<td>Same as Plus, for most features</td>
+<td>&quot;The same per-seat usage limits as Plus for most features&quot;.</td>
+</tr>
+<tr>
+<td>API key</td>
+<td>Pay per token</td>
+<td>Not applicable</td>
+<td>Not applicable</td>
+<td>Billed at API rates, not from any ChatGPT allowance.</td>
+</tr>
+</tbody></table>
+
+<p>A few details that the table can&#39;t hold:</p>
+
+<ul>
+<li><strong>Pro 200.</strong> OpenAI canceled a planned reduction to Pro 200. If you had the lower Pro 200 allowance, it doubled to match the higher one; if you already had the higher one, you keep it. Every Pro 200 subscription now has the same Work and Codex allowance.</li>
+<li><strong>Bigger allowance, not twice the tasks.</strong> OpenAI says a larger allowance &quot;does not guarantee twice as many completed tasks&quot;, because usage still depends on the model, task and settings.</li>
+<li><strong>Unlimited is not unlimited.</strong> The Pro help article says &quot;any unlimited access included with Pro is subject to abuse guardrails.&quot;</li>
+<li><strong>New Business workspaces.</strong> Standard and Premium seats in Business workspaces created from November 23 through November 30, 2026 get double the weekly Work and Codex usage through December 31, 2026. Standard&#39;s 5-hour limit still applies.</li>
+</ul>
+<h3 id="how-much-codex-usage-you-get-with-chatgpt-plus">How much Codex usage you get with ChatGPT Plus</h3>
+
+<p>This is the only table of numbers OpenAI publishes. It shows estimated local messages per 5-hour window for Plus and Business Standard seats, as of November 29, 2026.</p>
+
+<table><thead>
+<tr>
+<th>Model</th>
+<th>Plus</th>
+<th>Business Standard</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>GPT-6.2 Astra</td>
+<td>6-50</td>
+<td>6-50</td>
+</tr>
+<tr>
+<td>GPT-6.2 Sol</td>
+<td>17-180</td>
+<td>17-180</td>
+</tr>
+<tr>
+<td>GPT-6 Astra</td>
+<td>5-45</td>
+<td>5-45</td>
+</tr>
+<tr>
+<td>GPT-6.1 Sol</td>
+<td>15-160</td>
+<td>15-160</td>
+</tr>
+<tr>
+<td>GPT-6.1 Terra</td>
+<td>35-285</td>
+<td>35-285</td>
+</tr>
+<tr>
+<td>GPT-6 Sol</td>
+<td>15-150</td>
+<td>15-150</td>
+</tr>
+<tr>
+<td>GPT-6 Luna</td>
+<td>350-3,000</td>
+<td>350-3,000</td>
+</tr>
+</tbody></table>
+
+<p>How to read it:</p>
+
+<ul>
+<li><strong>These are estimates, not caps.</strong> OpenAI&#39;s words: &quot;These estimates are not fixed message limits; check your usage dashboard for current limits and reset times.&quot;</li>
+<li><strong>The range is wide on purpose.</strong> A small script or a routine function uses a fraction of your allowance. A long task that keeps a lot of context in play uses much more per message. Model choice, context, reasoning, tool use, retrieval and caching all count, so prompt length alone is a poor guide.</li>
+<li><strong>Cloud tasks cost more.</strong> &quot;Cloud tasks may use more of your allowance than local messages.&quot; Local messages and cloud chats share the same allowance.</li>
+<li><strong>The weekly limit sits on top.</strong> Staying under the 5-hour range every window does not mean you can&#39;t hit the weekly limit.</li>
+<li><strong>The two OpenAI pages disagree slightly.</strong> The Business help article lists 15-150 for GPT-6.1 Sol on Standard seats; the developer pricing page lists 15-160. Both were checked the same day.</li>
+</ul>
+<h2 id="how-the-5-hour-and-weekly-windows-reset">How the 5-hour and weekly windows reset</h2>
+
+<p>There are two windows. The short one is the 5-hour window (Plus and Business Standard; Enterprise and Edu without flexible pricing get the same per-seat limits as Plus for most features). The long one is the weekly window, which Plus, Pro and Business seats have. OpenAI&#39;s reset page mentions a monthly allowance for Go and doesn&#39;t say how Free is windowed.</p>
+
+<p>What OpenAI says about resets, as of November 29, 2026:</p>
+
+<ul>
+<li><strong>The reset time is on your account, not on a public schedule.</strong> OpenAI does not publish a fixed hour or weekday when limits reset for everyone. It tells you to check the reset time in Settings, Usage or the Codex usage dashboard.</li>
+<li><strong>The two windows are tracked separately.</strong> Hitting the 5-hour limit and waiting it out does nothing for your weekly limit.</li>
+<li><strong>Your weekly reset date can move.</strong> OpenAI says using a full banked reset &quot;refreshes your 5-hour and weekly Codex usage windows and changes your weekly reset date.&quot;</li>
+<li><strong>Changing plan mid-week counts what you already used.</strong> If you move from Pro 200 to Pro 100 inside the same weekly window, the usage already counted that week is compared against the new, smaller weekly allowance.</li>
+</ul>
+
+<p>OpenAI does not explain in its docs exactly when a 5-hour window starts counting (on your first message or on a rolling basis). Some third-party sites describe the mechanics, but none cite OpenAI, so this page doesn&#39;t repeat their claims. The reset time on your usage page is the number to trust.</p>
+<h2 id="is-codex-unlimited">Is Codex unlimited?</h2>
+
+<p>No. Every ChatGPT plan that includes Codex has a usage allowance. The closest thing to unlimited is Enterprise or Edu with flexible pricing, which has &quot;no fixed rate limits&quot;, but there you pay for usage through credits. Pro has no 5-hour limit but has a weekly allowance, and Pro&#39;s &quot;unlimited&quot; features are subject to abuse guardrails.</p>
+<h2 id="is-codex-usage-separate-from-chatgpt">Is Codex usage separate from ChatGPT?</h2>
+
+<p>Partly. As of November 29, 2026:</p>
+
+<ul>
+<li><strong>Shared:</strong> Codex, ChatGPT Work, ChatGPT for Excel and Workspace Agents draw from one shared allowance and credit pool, on plans where those features exist (OpenAI&#39;s Business rate card also lists ChatGPT for PowerPoint). A long Work task can eat into your Codex week.</li>
+<li><strong>Separate:</strong> regular ChatGPT Chat has its own limits. The weekly GPT-6 Pro message limits in Chat are &quot;separate from your Work and Codex allowance&quot;, and Chat&#39;s own limits for things like file uploads, image generation and voice are not part of that pool.</li>
+<li><strong>Voice inside Codex:</strong> voice time in Work or Codex on desktop is metered separately where flexible pricing applies, but the tasks you start by voice use the shared Work and Codex pool.</li>
+</ul>
+<h2 id="where-to-check-codex-usage">Where to check Codex usage</h2>
+
+<p>You have three places to look:</p>
+
+<ol>
+<li><strong>The usage dashboard.</strong> It shows your current limits and reset times. In ChatGPT it is under Settings, Usage, and in the Codex app under Usage &amp; billing (also where you see your credit balance).</li>
+<li><strong><code>/status</code> in the Codex CLI.</strong> Type it in an active session to see the active model, approval policy and current token usage. OpenAI&#39;s help center says to use it to see your remaining limits during a session.</li>
+<li><strong><code>/usage</code> in the Codex CLI.</strong> It opens a usage menu where you can show token activity or redeem an earned reset. You can jump straight to a view:</li>
+</ol>
+
+<pre><code>/usage daily
+/usage weekly
+/usage cumulative
+</code></pre>
+
+<p>If you want the limits always on screen, <code>/statusline</code> lets you add a rate-limits item to the CLI footer.</p>
+
+<p>OpenAI suggests checking the dashboard &quot;every week or two to understand your pace and remaining capacity.&quot; When a limit hits, the dashboard tells you which allowance is exhausted (the 5-hour or the weekly one), your credit balance and the reset time.</p>
+<h2 id="what-happens-when-you-hit-the-codex-limit">What happens when you hit the Codex limit</h2>
+
+<p>If Codex is failing rather than rate-limited, check <a href="/status/codex">whether Codex is down</a> first.</p>
+
+<p>The task you&#39;re in the middle of gets to finish. OpenAI: &quot;If you reach your usage limits during an active turn, the agent will be able to continue working on that turn, subject to fair use limits.&quot;</p>
+
+<p>After that turn, the limit notice shows the options for your account. Depending on plan, the options are to add credits, use an available reset, upgrade, or wait until the reset time shown.</p>
+
+<p>Things that do not help:</p>
+
+<ul>
+<li><strong>Starting a new chat.</strong> OpenAI says outright that &quot;starting a new chat does not reset your usage limits.&quot;</li>
+<li><strong>Asking support.</strong> &quot;OpenAI Support does not reset ChatGPT or Codex usage limits.&quot; Support will investigate if you think usage was counted wrong or access didn&#39;t come back after the stated reset time.</li>
+</ul>
+<h2 id="how-to-get-more-codex-usage">How to get more Codex usage</h2>
+<h3 id="buy-credits">Buy credits</h3>
+
+<p>Credits are the pay-as-you-go top-up. Your plan&#39;s included usage is spent first; after that, credits let you keep working.</p>
+
+<ul>
+<li><strong>Who can buy them:</strong> eligible Plus and Pro users can buy credits without changing plans. Business, Edu and Enterprise workspaces with flexible pricing buy workspace credits. On Free and Go, credit purchases are available only to &quot;a limited group&quot; of users; if you don&#39;t see Add credits, it isn&#39;t available to you yet.</li>
+<li><strong>Where:</strong> Settings, Usage in ChatGPT, or Usage &amp; Billing in the Codex app. There&#39;s also an automatic reload option with a minimum balance, a target balance and an optional monthly cap.</li>
+<li><strong>How fast they go:</strong> credits are charged per million tokens, and the rate depends on the model. A few examples from OpenAI&#39;s rate table at Standard speed:</li>
+</ul>
+
+<table><thead>
+<tr>
+<th>Model</th>
+<th>Input</th>
+<th>Cached input</th>
+<th>Output</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>GPT-6.2 Sol</td>
+<td>50 credits</td>
+<td>2.5 credits</td>
+<td>250 credits</td>
+</tr>
+<tr>
+<td>GPT-6.1 Sol</td>
+<td>50 credits</td>
+<td>2.5 credits</td>
+<td>250 credits</td>
+</tr>
+<tr>
+<td>GPT-6.2 Astra</td>
+<td>200 credits</td>
+<td>10 credits</td>
+<td>1,000 credits</td>
+</tr>
+<tr>
+<td>GPT-6 Luna</td>
+<td>2.5 credits</td>
+<td>0.25 credits</td>
+<td>12.5 credits</td>
+</tr>
+</tbody></table>
+
+<ul>
+<li><strong>Expiry:</strong> credits expire 12 months after purchase (180 days for purchases in Japan after November 13, 2026). Unused credits don&#39;t roll over, and they are not API credits.</li>
+</ul>
+
+<p>The price of a credit in dollars depends on your plan or agreement and is shown at checkout; OpenAI&#39;s pricing page doesn&#39;t publish a single figure, so it isn&#39;t given here.</p>
+<h3 id="upgrade">Upgrade</h3>
+
+<p>Plus to Pro removes the 5-hour limit. Inside Pro, Pro 200 has more usage than Pro 100 and Pro 500 has the most. On Business, moving a member from a Standard to a Premium seat removes the 5-hour limit and raises their allowance. See the plan table above for prices, and <a href="/codex-vs-claude-code">Codex vs Claude Code</a> if you&#39;re weighing the two agents against each other.</p>
+<h3 id="use-a-banked-rate-limit-reset">Use a banked rate-limit reset</h3>
+
+<p>Some Plus and Pro referral promotions give you a banked reset when a referral succeeds. To use one, open Settings, Usage &amp; billing in the desktop app (or Usage settings on the web) and look under Usage limit resets, or type <code>/usage</code> in the CLI and select Redeem reset, if your version shows it. A banked reset restores each covered allowance that is below 100% back to 100%: the 5-hour and weekly allowances on Plus and Business Standard, the weekly allowance only on Pro 100, 200 and 500. Using a full banked reset also changes your weekly reset date. OpenAI says a banked reset must be used within 30 days of being added to your bank, unless the offer says otherwise.</p>
+
+<p>OpenAI also hands out occasional one-time resets to eligible users. It says plainly that &quot;Future resets are not guaranteed.&quot; Eligible Plus and Pro personal accounts may also be offered a paid instant reset, which restores both the 5-hour and weekly usage immediately. It pulls your normal weekly allowance forward rather than adding usage.</p>
+<h3 id="run-local-chats-on-an-api-key">Run local chats on an API key</h3>
+
+<p>Any user can run extra local Codex chats with an API key. That usage is billed at standard API rates and doesn&#39;t touch your ChatGPT allowance. The catch: API-key sessions have no cloud features (no GitHub code review, no Slack). <a href="/what-is-codex">What is Codex</a> explains the different ways to run it.</p>
+<h2 id="why-your-codex-limit-runs-out-faster-than-expected">Why your Codex limit runs out faster than expected</h2>
+
+<p>The same prompt can cost very different amounts. These are the multipliers OpenAI documents, as of November 29, 2026:</p>
+
+<table><thead>
+<tr>
+<th>What you turned on</th>
+<th>Included usage</th>
+<th>With credits</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Fast mode, GPT-6.2 Astra or GPT-6.2 Sol</td>
+<td>2x</td>
+<td>2x</td>
+</tr>
+<tr>
+<td>Fast mode, GPT-6.1 and GPT-6 models</td>
+<td>2.5x</td>
+<td>2x</td>
+</tr>
+<tr>
+<td>Ultrafast, GPT-6.2 Astra or GPT-6.2 Sol</td>
+<td>6x</td>
+<td>3x through February 28, 2027, then 6x</td>
+</tr>
+<tr>
+<td>Ultrafast, GPT-6 Astra or GPT-6.1 Sol</td>
+<td>8x</td>
+<td>6x</td>
+</tr>
+<tr>
+<td>Image generation in a turn</td>
+<td>Uses your allowance 3-5x faster on average</td>
+<td>Draws from credits</td>
+</tr>
+</tbody></table>
+
+<p>Multipliers are relative to Standard speed on the same model. Ultrafast is only on Pro 500 and, on Pro 200, for GPT-6.2 Sol in Codex. Pro 100 does not include it and buying credits does not unlock it.</p>
+
+<p>The other big drains are context. Practical ways to make limits last:</p>
+
+<ul>
+<li>Be precise and drop context the agent doesn&#39;t need.</li>
+<li>Give it only the relevant files.</li>
+<li>Keep <code>AGENTS.md</code> small; on larger projects, nest <code>AGENTS.md</code> files in subfolders so each task only loads what it needs.</li>
+<li>Turn off MCP servers you aren&#39;t using. Every <a href="/what-is-mcp">MCP server</a> adds context to each message.</li>
+<li>Pick a smaller model when it will do the job.</li>
+</ul>
+
+<p>A codebase with clear conventions and tests also means fewer wasted turns, because the agent spends less time guessing and fixing its own mistakes. That&#39;s the idea behind <a href="/why-rails">RailsFast</a>, a Rails template that ships with an <code>AGENTS.md</code> and a test suite ready for agents. For a wider look at working this way, see <a href="/vibe-coding">vibe coding</a> and <a href="/how-to-use-claude-code">how to use Claude Code</a>.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="when-does-the-codex-weekly-limit-reset">When does the Codex weekly limit reset?</h3>
+
+<p>There is no single reset day for everyone. Your weekly reset time is tied to your account and shown in Settings, Usage or the Codex usage dashboard. Using a banked reset changes your weekly reset date, so check the dashboard after you use one.</p>
+<h3 id="why-does-codex-have-a-weekly-limit">Why does Codex have a weekly limit?</h3>
+
+<p>OpenAI doesn&#39;t give a reason in its docs. What it does document is that Codex usage depends heavily on the model, context and task size, and that every plan&#39;s included allowance is finite, with Pro&#39;s unlimited features &quot;subject to abuse guardrails&quot;. The weekly window caps total use across the week, while the 5-hour window (on Plus and Business Standard) caps bursts.</p>
+<h3 id="where-do-i-check-my-codex-usage">Where do I check my Codex usage?</h3>
+
+<p>Open Settings, Usage in ChatGPT, or Usage &amp; billing in the Codex app. In the Codex CLI, type <code>/status</code> during a session, or <code>/usage</code> for daily, weekly or cumulative token activity.</p>
+<h3 id="how-do-i-see-my-codex-usage-in-the-cli">How do I see my Codex usage in the CLI?</h3>
+
+<p>Type <code>/status</code> to see the active model and current token usage, or <code>/usage daily</code>, <code>/usage weekly</code> or <code>/usage cumulative</code> for account token activity. You can also add a rate-limits item to the footer with <code>/statusline</code>.</p>
+<h3 id="is-codex-usage-separate-from-chatgpt">Is Codex usage separate from ChatGPT?</h3>
+
+<p>Codex shares one allowance and credit pool with ChatGPT Work and the other agentic features such as Workspace Agents. Regular ChatGPT Chat has its own limits, so chatting doesn&#39;t use your Codex allowance.</p>
+<h3 id="do-chatgpt-and-codex-share-usage">Do ChatGPT and Codex share usage?</h3>
+
+<p>Codex and ChatGPT Work share the same pool, so a long Work task reduces what you have left for Codex. Normal Chat messages are counted separately. Credits are drawn from one pool shared with Work and the other agentic features.</p>
+<h3 id="how-do-i-reset-my-codex-usage-limit">How do I reset my Codex usage limit?</h3>
+
+<p>You can&#39;t reset it on demand, a new chat doesn&#39;t reset it, and OpenAI Support won&#39;t reset it. Your options are to wait for the reset time shown, use a banked reset if you have one, buy a paid instant reset or credits where offered, or upgrade your plan.</p>
+<h3 id="how-do-i-use-a-rate-limit-reset-in-codex">How do I use a rate limit reset in Codex?</h3>
+
+<p>If you have a banked reset, open Settings, Usage &amp; billing in the desktop app (or Usage settings on the web) and look under Usage limit resets, or type <code>/usage</code> in the CLI and choose Redeem reset. On Plus it restores both your 5-hour and weekly allowances; on Pro 100, 200 and 500 it restores the weekly allowance. Banked resets must be used within 30 days of being added unless the offer says otherwise.</p>
+<h3 id="how-many-rate-limit-resets-do-you-get-in-codex">How many rate limit resets do you get in Codex?</h3>
+
+<p>There&#39;s no fixed number. Banked resets come from some Plus and Pro referral promotions, and your balance and history are under Usage limit resets in your usage settings. OpenAI occasionally grants one-time resets too, but says future resets are not guaranteed.</p>
+<h3 id="how-much-codex-usage-do-you-get-with-chatgpt-plus">How much Codex usage do you get with ChatGPT Plus?</h3>
+
+<p>OpenAI estimates a range of local messages per 5-hour window, by model: for example 15-160 with GPT-6.1 Sol, 17-180 with GPT-6.2 Sol and 350-3,000 with GPT-6 Luna, as of November 29, 2026. A weekly limit also applies. These are estimates, not fixed limits.</p>
+<h3 id="how-many-codex-tokens-do-i-get">How many Codex tokens do I get?</h3>
+
+<p>OpenAI doesn&#39;t publish a token allowance for any plan. Your allowance is shown as usage remaining and a reset time, and <code>/usage</code> in the CLI shows the tokens you&#39;ve used. Tokens only become a fixed price once you&#39;re on credits or an API key, where each model has a rate per million tokens.</p>
+<h3 id="is-codex-available-for-free-users">Is Codex available for free users?</h3>
+
+<p>Yes. Codex is included on Free and Go, with GPT-6 Luna at Standard speed in the desktop app, subject to rollout. OpenAI doesn&#39;t publish how much usage Free or Go get, and Codex Cloud is not included on either plan.</p>
+<h2 id="sources">Sources</h2>
+
+<p>All checked on November 29, 2026.</p>
+
+<ul>
+<li>OpenAI, Codex pricing (plans, included usage table, speed multipliers, token rates, what happens at the limit, where to see usage): <a href="https://developers.openai.com/codex/pricing">https://developers.openai.com/codex/pricing</a> (redirects to <a href="https://learn.chatgpt.com/docs/pricing">https://learn.chatgpt.com/docs/pricing</a>)</li>
+<li>OpenAI Help Center, Using Codex with your ChatGPT plan (availability, usage limits by plan, banked and one-time resets, support and resets): <a href="https://help.openai.com/en/articles/11369540">https://help.openai.com/en/articles/11369540</a></li>
+<li>OpenAI Help Center, About ChatGPT Pro tiers (Pro 100, 200 and 500, allowance changes, weekly window, Ultrafast): <a href="https://help.openai.com/en/articles/9793128">https://help.openai.com/en/articles/9793128</a></li>
+<li>OpenAI Help Center, Using Credits for Flexible Usage in ChatGPT (Personal plans): <a href="https://help.openai.com/en/articles/12642688">https://help.openai.com/en/articles/12642688</a></li>
+<li>OpenAI Help Center, ChatGPT Business models and limits (Standard and Premium seats, local-message estimates, new-workspace promotion): <a href="https://help.openai.com/en/articles/12003714">https://help.openai.com/en/articles/12003714</a></li>
+<li>OpenAI Help Center, How resets work in Codex (banked, automatic and instant resets, what each restores): <a href="https://help.openai.com/en/articles/20001498-how-resets-work-in-codex">https://help.openai.com/en/articles/20001498-how-resets-work-in-codex</a></li>
+<li>OpenAI Help Center, Paid weekly Work and Codex rate limit resets: <a href="https://help.openai.com/en/articles/20001507-paid-weekly-work-and-codex-rate-limit-resets">https://help.openai.com/en/articles/20001507-paid-weekly-work-and-codex-rate-limit-resets</a></li>
+<li>OpenAI Help Center, ChatGPT Work and Codex (shared allowance): <a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex">https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex</a></li>
+<li>OpenAI Help Center, Managing billing and seats in ChatGPT Business (seat prices): <a href="https://help.openai.com/en/articles/8792536">https://help.openai.com/en/articles/8792536</a></li>
+<li>OpenAI Help Center, ChatGPT Desktop Referral Promotions (banked reset expiry): <a href="https://help.openai.com/en/articles/20001271">https://help.openai.com/en/articles/20001271</a></li>
+<li>OpenAI, Slash commands in Codex CLI (<code>/status</code>, <code>/usage</code>, <code>/statusline</code>): <a href="https://learn.chatgpt.com/docs/cli/slash-commands">https://learn.chatgpt.com/docs/cli/slash-commands</a></li>
+<li>ChatGPT pricing: <a href="https://chatgpt.com/pricing">https://chatgpt.com/pricing</a></li>
+</ul>
+
+      </div>
+
+        <nav class="mt-12 max-w-3xl mx-auto" aria-label="More guides">
+          <h2 class="text-xl font-bold text-gray-900 mb-4">More guides</h2>
+          <ul class="grid gap-x-6 gap-y-2 sm:grid-cols-2">
+              <li><a class="text-slate-700 underline decoration-gray-300 underline-offset-4 hover:text-green-700" href="/how-to-use-claude-code">How to use Claude Code: setup, first session and habits</a></li>
+              <li><a class="text-slate-700 underline decoration-gray-300 underline-offset-4 hover:text-green-700" href="/claude-code-pricing">Claude Code pricing: every plan, limit and API rate</a></li>
+              <li><a class="text-slate-700 underline decoration-gray-300 underline-offset-4 hover:text-green-700" href="/what-is-codex">What is Codex? OpenAI&#39;s coding agent, explained</a></li>
+              <li><a class="text-slate-700 underline decoration-gray-300 underline-offset-4 hover:text-green-700" href="/codex-vs-claude-code">Codex vs Claude Code: a fair side-by-side for 2026</a></li>
+              <li><a class="text-slate-700 underline decoration-gray-300 underline-offset-4 hover:text-green-700" href="/what-is-mcp">What is MCP? The Model Context Protocol explained</a></li>
+              <li><a class="text-slate-700 underline decoration-gray-300 underline-offset-4 hover:text-green-700" href="/claude-code-vs-cursor">Claude Code vs Cursor: price, models and which to pick</a></li>
+              <li><a class="text-slate-700 underline decoration-gray-300 underline-offset-4 hover:text-green-700" href="/claude-pro-vs-max">Claude Pro vs Max: price, usage limits and when to upgrade</a></li>
+              <li><a class="text-slate-700 underline decoration-gray-300 underline-offset-4 hover:text-green-700" href="/claude-code-skills">Claude Code skills: what they are and how to use them</a></li>
+          </ul>
+        </nav>
+
+        <footer class="mt-8 sm:mt-12 pt-8 max-w-3xl mx-auto">
+          <div class="bg-gray-900 rounded-2xl p-8 text-center">
+            <h3 class="text-2xl font-bold text-white mb-3">
+              Building an app with coding agents?
+            </h3>
+            <p class="text-gray-400 mb-6">
+              RailsFast is a Ruby on Rails template for web, iOS and Android. Auth, payments, email and deploys are wired and tested, so your agent starts from working code.
+            </p>
+            <a class="inline-flex items-center gap-2 rounded-full bg-yellow-400 px-6 py-3 font-semibold text-gray-900 shadow-lg transition hover:bg-yellow-300 hover:-translate-y-0.5" data-turbo="false" href="/">
+              See what&#39;s included
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5">
+                <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+              </svg>
+</a>          </div>
+        </footer>
+    </article>
+  </div>
+
+    </main>
+
+      
+<div class="bg-dark-bg">
+  <footer class="relative  z-20 bg-dark-bg/60 backdrop-blur-xl border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Expanded multi-column footer (auto-populated from CMS) -->
+        <div class="py-12 lg:py-16">
+          <div class="grid grid-cols-1 gap-12 lg:grid-cols-6">
+            <!-- Brand & Social -->
+            <div class="lg:col-span-2">
+              <a class="inline-flex items-center group" href="/">
+                <img height="28" alt="RailsFast logo" class="h-7 w-auto group-hover:scale-105 transition-transform duration-200" src="https://assets.rameerez.com/railsfast/railsfast-logo.png" />
+</a>              <p class="mt-5 text-sm text-gray-400 leading-relaxed max-w-xs">
+                Build and launch your SaaS fast with a modern Rails 8+ base.
+              </p>
+                <div class="mt-5 flex items-center space-x-4">
+                      <a target="_blank" rel="noopener" class="text-gray-400 hover:text-white transition-colors duration-200" href="https://x.com/railsfast">
+                        
+  <svg viewBox="0 0 24 24" aria-hidden="true" class="h-5 w-5">
+    <g><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></g>
+  </svg>
+
+</a>                      <a target="_blank" rel="noopener" class="text-gray-400 hover:text-white transition-colors duration-200" href="https://github.com/railsfast">
+                        
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" class="h-5 w-5">
+    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+  </svg>
+
+</a>                </div>
+              <div class="mt-4 text-xs text-gray-500">
+                <a target="_blank" rel="dofollow" class="hover:text-gray-300 transition-colors" href="https://railsfast.com">built with RailsFast</a>
+              </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="lg:col-span-4">
+              <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-8">
+                <!-- Product (always shown) -->
+                <div>
+                  <h3 class="text-xs font-medium uppercase tracking-wider text-gray-500">Product</h3>
+                  <ul class="mt-4 space-y-3">
+                    <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/">Home</a></li>
+                    <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/pricing">Pricing</a></li>
+                    <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/status">Status of AI and dev tools</a></li>
+                    <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/stripe-fee-calculator">Stripe fee calculator</a></li>
+                    <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/website-launch-checklist">Website launch checklist</a></li>
+                      <li><a target="_blank" rel="noopener" class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="https://railsfast.com/docs">
+  <span class="inline-flex items-center group">
+    Docs
+    <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon" class="w-3 h-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+  <path fill-rule="evenodd" d="M15.75 2.25H21a.75.75 0 0 1 .75.75v5.25a.75.75 0 0 1-1.5 0V4.81L8.03 17.03a.75.75 0 0 1-1.06-1.06L19.19 3.75h-3.44a.75.75 0 0 1 0-1.5Zm-10.5 4.5a1.5 1.5 0 0 0-1.5 1.5v10.5a1.5 1.5 0 0 0 1.5 1.5h10.5a1.5 1.5 0 0 0 1.5-1.5V10.5a.75.75 0 0 1 1.5 0v8.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V8.25a3 3 0 0 1 3-3h8.25a.75.75 0 0 1 0 1.5H5.25Z" clip-rule="evenodd"></path>
+</svg>
+
+  </span>
+</a></li>
+                      <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="https://railsfast.com/docs/license">License</a></li>
+                  </ul>
+                </div>
+
+                <!-- Dynamic cornerstone sections (from footer_section frontmatter) -->
+                  <div>
+                    <h3 class="text-xs font-medium uppercase tracking-wider text-gray-500">Learn</h3>
+                    <ul class="mt-4 space-y-3">
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/what-is-mcp">What is MCP</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/what-is-codex">What is Codex</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/how-to-use-claude-code">How to use Claude Code</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/codex-limits">Codex limits</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/claude-code-pricing">Claude Code pricing</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/codex-vs-claude-code">Codex vs Claude Code</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/claude-code-vs-cursor">Claude Code vs Cursor</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/claude-pro-vs-max">Claude Pro vs Max</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/claude-code-skills">Claude Code skills</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/what-is-claude-cowork">What is Claude Cowork</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/cursor-pricing">Cursor pricing</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/claude-api-pricing">Claude API pricing</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/claude-code-errors">Claude Code errors</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/how-to-use-codex">How to use Codex</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/claude-opus-vs-sonnet">Claude Opus vs Sonnet</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/claude-md">CLAUDE.md guide</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/how-to-download-lovable-project">Download from Lovable</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/best-vibe-coding-tools">Best vibe coding tools</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/how-do-apps-make-money">How apps make money</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/lovable-alternatives">Lovable alternatives</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/replit-vs-lovable">Replit vs Lovable</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/app-terms-of-service-template">App terms template</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/app-privacy-policy-template">Privacy policy template</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/how-to-publish-an-app">Publish an app</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/is-saas-dead">Is SaaS dead?</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/saas-tech-stack">SaaS tech stack</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/how-does-robinhood-make-money">How Robinhood makes money</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/how-does-duolingo-make-money">How Duolingo makes money</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/how-does-whatsapp-make-money">How WhatsApp makes money</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/how-does-telegram-make-money">How Telegram makes money</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/how-does-discord-make-money">How Discord makes money</a></li>
+                        <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/how-does-chatgpt-make-money">How ChatGPT makes money</a></li>
+                    </ul>
+                  </div>
+
+                <!-- Resources (Blog + other discovered sections) -->
+
+                <!-- Legal (always shown) -->
+                <div>
+                  <h3 class="text-xs font-medium uppercase tracking-wider text-gray-500">Legal</h3>
+                  <ul class="mt-4 space-y-3">
+                    <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/legal/privacy">Privacy</a></li>
+                    <li><a class="text-sm text-gray-400 hover:text-white transition-colors duration-200" href="/legal/terms">Terms</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom bar with copyright -->
+        <div class="border-t border-white/10 py-6">
+          <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-sm text-gray-500">
+              &copy; 2026 RailsFast
+            </div>
+          </div>
+        </div>
+
+
+      <!-- Disclaimer Row (always shown) -->
+      <div class="border-t border-white/10 py-6">
+        <div class="text-xs text-gray-600 max-w-3xl text-center mx-auto italic">
+          * Disclaimer: RailsFast doesn't guarantee any profits, outcomes, or business success. Examples shown are for inspiration only, and may represent extraordinary or outlier cases, not the average result you may get. Your mileage may vary (a lot!). Always do your own research, and remember: building something real takes work, not just a boilerplate template.
+          <br><br>
+          **RailsFast is not endorsed by or affiliated with any of the companies or organizations mentioned or referenced. All trademarks, logos, and brand names are the property of their respective owners and are used for identification purposes only.
+        </div>
+      </div>
+
+    </div>
+  </footer>
+</div>
+
+
+      
+<div data-controller="lead-magnet"
+     data-lead-magnet-dismiss-days-value="7"
+     data-lead-magnet-show-delay-value="2000"
+     data-lead-magnet-scroll-threshold-value="0.1"
+     class="fixed bottom-0 left-0 right-0 z-50 pointer-events-none">
+
+  <div data-lead-magnet-target="banner"
+       class="pointer-events-auto translate-y-full opacity-0 transition-all duration-300 ease-out">
+
+    <div class="mx-auto max-w-2xl px-4 pb-4 sm:pb-6">
+      <div class="relative overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 bg-[#141414]/95 backdrop-blur-xl shadow-2xl shadow-black/50">
+
+        <button type="button"
+                data-action="click->lead-magnet#dismiss"
+                class="absolute top-2 right-2 sm:top-3 sm:right-3 p-1.5 rounded-lg text-zinc-500 hover:text-white hover:bg-white/10 transition-colors z-10"
+                aria-label="Close">
+          <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon" class="h-5 w-5">
+  <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"></path>
+</svg>
+
+        </button>
+
+        <div class="p-4 sm:p-6">
+
+          <div data-lead-magnet-target="form">
+            <div class="flex flex-col items-center text-center gap-3 sm:gap-4">
+
+              <div class="w-24 h-24 sm:w-32 sm:h-32">
+                <img alt="Checklist" class="w-full h-full object-contain" src="/assets/landing_page/lead_magnet/checklist-icon-c4c92b51.webp" />
+              </div>
+
+              <div>
+                <h3 class="text-xl sm:text-2xl font-bold text-white leading-tight">
+                  Grab your <span class="text-transparent bg-clip-text bg-gradient-to-t from-accent to-accent-light">free</span> launch checklist 🚀
+                </h3>
+                <p class="text-sm text-zinc-400 mt-1 leading-snug">
+                  The definitive checklist to launch any project. It includes pre-launch steps & a detailed launch checklist you can go through to get your new project off the ground.
+                </p>
+              </div>
+
+              <form data-action="submit->lead-magnet#submit" class="w-full max-w-md">
+                <div class="flex flex-col sm:flex-row gap-2 sm:gap-3">
+                  <div class="relative flex-1">
+                    <input type="email"
+                           data-lead-magnet-target="emailInput"
+                           placeholder="you@example.com"
+                           required
+                           class="w-full px-4 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all">
+                  </div>
+                  <button type="submit"
+                          data-lead-magnet-target="submitButton"
+                          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-t from-accent-deep to-accent text-white font-semibold text-sm hover:brightness-110 transition-all whitespace-nowrap cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                    Get the checklist now
+                  </button>
+                </div>
+                <div class="flex justify-center" data-lead-magnet-target="turnstileContainer">
+                  <div class="cloudflare-turnstile"><div class="cf-turnstile" data-sitekey="0x4AAAAAACL3Kuc7PZ2yU4KX" data-size="normal" data-action="other" data-theme="dark"></div></div>
+                </div>
+                <p data-lead-magnet-target="errorMessage"
+                   class="hidden text-xs text-red-400 mt-2"></p>
+              </form>
+
+            </div>
+
+            <div class="flex items-center justify-center gap-2 mt-3 pt-3 border-t border-white/5">
+              <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon" class="h-3 w-3 text-zinc-500">
+  <path fill-rule="evenodd" d="M10 1a4.5 4.5 0 0 0-4.5 4.5V9H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-.5V5.5A4.5 4.5 0 0 0 10 1Zm3 8V5.5a3 3 0 1 0-6 0V9h6Z" clip-rule="evenodd"></path>
+</svg>
+
+              <span class="text-xs text-zinc-500">Secure connection. No spam.</span>
+            </div>
+          </div>
+
+          <div data-lead-magnet-target="successMessage" class="hidden">
+            <div class="flex items-center gap-4">
+              <div class="shrink-0 flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 border border-emerald-500/20">
+                <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon" class="h-6 w-6 text-emerald-400">
+  <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd"></path>
+</svg>
+
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">Check your inbox!</h3>
+                <p class="text-sm text-zinc-400">The checklist is on its way to your email.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+  </body>
+
+</html>

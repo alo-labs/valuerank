@@ -1135,7 +1135,7 @@ def test_plan_anchors_freeze_over_measured_plan_rows_only():
     assert not v.plan_measured({"plan": {"notRanked": None, "grade": "assumption"}}) and not v.plan_measured({"plan": {"notRanked": pr.NOT_RANKED_NO_ROUTE}})
     result, frozen = scored()
     # O226: the fixture's ranking is the default common-leaf one, whose version keeps its suffix (FILE_TRACK is max).
-    assert frozen["anchorVersion"] == f"v3-2026-10-19-a{v.ANCHOR_POLICY['version']}-common" == "v3-2026-10-19-a13-common"
+    assert frozen["anchorVersion"] == f"v3-2026-10-19-a{v.ANCHOR_POLICY['version']}-common" == "v3-2026-10-19-a14-common"
     # A non-main workload whose references are b (measured) and c (no route): one measured Plan reference.
     rows = {row["id"]: row for row in result["rows"]}
     for row_id in ("b", "c"):
@@ -2127,6 +2127,10 @@ def test_an_agent_pin_must_be_the_exact_record_when_one_exists():
     assert v.agent_record_for(luna, {}, {luna_real: {}}) == luna_real
     # O54: MiMo-V2.6-Pro's record at high is exact too.
     assert v.exact_agent_records(mimo, {"A - MiMo-V2.6-Pro (high)": {}}) == ["A - MiMo-V2.6-Pro (high)"]
+    # E4a: persistent is its own Coding Agent effort in the grammar, matching only a persistent configuration.
+    persistent = {"id": "gpt-6.3-astra-persistent", "name": "GPT-6.3 Astra (persistent)", "family": "GPT-6.3 Astra", "effort": "persistent"}
+    assert v.parse_agent_label("Codex - GPT-6.3 Astra (Persistent)") == {"agent": "Codex", "model": "GPT-6.3 Astra", "effort": "persistent"}
+    assert v.exact_agent_records(persistent, {"Codex - GPT-6.3 Astra (Persistent)": {}, "Codex - GPT-6.3 Astra (Max)": {}}) == ["Codex - GPT-6.3 Astra (Persistent)"]
 
 
 def test_frontiercode_cross_source_reads_cognitions_2_0_board_at_exact_configurations():
@@ -2348,6 +2352,12 @@ def test_o71_coverage_is_keyed_by_model_and_plan_not_provider():
     assert ("GPT-6.1 Terra", "ChatGPT Pro 200") not in dates and ("GPT-6.1 Sol", "Kimi Plus") not in dates
     assert len(v.o71_coverage({"searchLog": [earlier, {**partial, "plans": None, "stages": stages[:2]}]}, configurations, plans)["uncovered"]) == 3
     assert v.check_o71_coverage({"searchLog": [earlier, {**partial, "plans": None}]}, configurations, plans) == {"cells": 5, "uncovered": []}
+    # E4a (Advisor finding): Muse Code plans are Meta's, so Meta cells are counted; Tencent has no listed plan yet.
+    assert v.plan_seller("Muse Code Power") == "Meta" and v.plan_seller("Muse Code Everyday") == "Meta"
+    assert v.plan_seller("Tencent Hy4 Flash") is None
+    meta_configs = [{"family": "Muse Ember 1.1", "developer": "Meta"}]
+    meta_plans = {"Muse Code Everyday": 5, "Muse Code High": 15, "Muse Code Power": 50, "Muse Code Maximum": 200}
+    assert v.o71_coverage({"searchLog": []}, meta_configs, meta_plans)["cells"] == 4
 
 
 def test_o222_requires_four_stages_and_a_search_of_every_fallback_cell():

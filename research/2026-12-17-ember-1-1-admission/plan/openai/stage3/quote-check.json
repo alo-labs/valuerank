@@ -1,0 +1,68 @@
+{
+  "checkedOn": "2026-12-17",
+  "rule": "each quote must be an exact substring of its archived copy after tag stripping and whitespace normalisation (HTML entities decoded)",
+  "result": {
+    "exact": 3,
+    "notExact": 5,
+    "total": 8
+  },
+  "rows": [
+    {
+      "id": "E1",
+      "source": "S3",
+      "archive": "research/2026-12-17-ember-1-1-admission/plan/openai/stage1/archive/openai-gpt63-astra.html",
+      "exactSubstring": true,
+      "quote": "increasing GPT-6.3 Astra usage by 3x compared to GPT-6.2 Astra for ChatGPT Plus, Pro, and Business users"
+    },
+    {
+      "id": "E2",
+      "source": "S1",
+      "archive": "research/2026-12-17-ember-1-1-admission/plan/openai/stage1/archive/openai-codex-pricing.md",
+      "exactSubstring": false,
+      "quote": "GPT-6.3 Astra 18-150 local messages per five-hour period on Plus (vs GPT-6.2 Astra 6-50 in same table)"
+    },
+    {
+      "id": "E3",
+      "source": "S2",
+      "archive": "research/2026-12-17-ember-1-1-admission/plan/openai/stage1/archive/openai-help-20001625-shared-usage.html",
+      "exactSubstring": false,
+      "quote": "Starting in December, Plus, Pro, and Business plans' usage allowance will be shared across ChatGPT and Codex"
+    },
+    {
+      "id": "E4",
+      "source": "S5",
+      "archive": "research/2026-12-17-ember-1-1-admission/plan/openai/stage1/archive/aicodingdaily-subscription-usage.html",
+      "exactSubstring": false,
+      "quote": "GPT-6.3-Astra Updated 5 days ago Low 32% 4% $5.98 Medium 42% 6% $7.82 High 85% 12% $15.88 (Plus $20 table)"
+    },
+    {
+      "id": "E5",
+      "source": "S6",
+      "archive": "research/2026-12-17-ember-1-1-admission/plan/openai/stage1/archive/arctic-author-IndividualPlus2011.json",
+      "exactSubstring": true,
+      "quote": "OpenAI kept their promise; the allowance is now 3x of Astra 6.2. 3.05x compared to my previous measurements."
+    },
+    {
+      "id": "E6",
+      "source": "S6",
+      "archive": "research/2026-12-17-ember-1-1-admission/plan/openai/stage1/archive/arctic-author-IndividualPlus2011.json",
+      "exactSubstring": false,
+      "quote": "GPT-6.3 Astra $17.8 per 5 hours $106.8 per week (IndividualPlus2011 table, Plus account)"
+    },
+    {
+      "id": "E7",
+      "source": "S9",
+      "archive": "research/2026-12-17-ember-1-1-admission/plan/openai/stage1/archive/openai-help-9793128-pro-tiers.html",
+      "exactSubstring": false,
+      "quote": "GPT-6.3 Astra supports Fast where available and doesn't offer Ultrafast"
+    },
+    {
+      "id": "E8",
+      "source": "S4",
+      "archive": "research/2026-12-17-ember-1-1-admission/plan/openai/stage1/archive/openai-help-6825453-release-notes.html",
+      "exactSubstring": true,
+      "quote": "December 14, 2026 Chat and Work are now in one place"
+    }
+  ],
+  "note": "Five of eight quotes are not exact substrings: E2, E3, E4, E6 and E7 (longest verbatim prefixes match). The claim in stage3/README.md that every quote is an exact substring was wrong and is corrected there."
+}

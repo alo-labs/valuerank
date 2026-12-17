@@ -1,0 +1,538 @@
+{
+  "asOf": "2026-12-17",
+  "cutoff": "2026-12-17",
+  "lane": "E3 Tencent (Executor, Haiku 5.5 Max, rung 2)",
+  "provider": "Tencent",
+  "providerSlug": "tencent",
+  "window": {
+    "start": "2026-11-17",
+    "end": "2026-12-17",
+    "basis": "30 days ending 2026-12-17 (E213); readings dated after 2026-12-17 are queued, not admitted"
+  },
+  "freshnessSince": "2026-11-26",
+  "rule": "A report counts only if it is end-user, dated inside the window, opened in full, one model (Tencent Hy4 Flash, tencent-hy4-flash), one named Token Plan tier, and ties a credit meter (credits used, balance or percent) to tokens or API-priced dollars over the same span (O124, O80/O82, O86, O87). Provider coefficients, allotments and fees are terms, never measurements; they appear only in the arithmetic labelled [provider-derived].",
+  "cells": [
+    {
+      "label": "Intl Lite",
+      "plan": "Token Plan Personal (international, USD 7/month, 1000 credits)",
+      "model": "Hy4 flash (hy4-flash)",
+      "eligibleReports": 0,
+      "verdict": "No eligible report found; plan terms verified on archived doc 1300/81315 (listed on all four tiers)."
+    },
+    {
+      "label": "Intl Standard",
+      "plan": "Token Plan Personal (international, USD 17/month, 2600 credits)",
+      "model": "Hy4 flash (hy4-flash)",
+      "eligibleReports": 0,
+      "verdict": "No eligible report found; plan terms verified on doc 1300/81315."
+    },
+    {
+      "label": "Intl Pro",
+      "plan": "Token Plan Personal (international, USD 51/month, 7900 credits)",
+      "model": "Hy4 flash (hy4-flash)",
+      "eligibleReports": 0,
+      "verdict": "No eligible report found; plan terms verified on doc 1300/81315."
+    },
+    {
+      "label": "Intl Max",
+      "plan": "Token Plan Personal (international, USD 103/month, 15900 credits)",
+      "model": "Hy4 flash (hy4-flash)",
+      "eligibleReports": 0,
+      "verdict": "No eligible report found. The nafnlaus post of 2026-09-01 (a $103 plan) is outside the window and names DeepSeek V4 Flash and GLM models, not Hy4 Flash; ineligible."
+    },
+    {
+      "label": "China Hy Lite",
+      "plan": "Hy Token Plan (CNY 28/month, 560 credits)",
+      "model": "Hy4 flash (hy4-flash)",
+      "eligibleReports": 0,
+      "verdict": "No eligible report found. Plan, price, credits and model inclusion verified on archived 1823/130060 and 1823/133811; China Hy4 flash coefficients now verified (1823/133811)."
+    },
+    {
+      "label": "China Hy Standard",
+      "plan": "Hy Token Plan (CNY 78/month, 1560 credits)",
+      "model": "Hy4 flash (hy4-flash)",
+      "eligibleReports": 0,
+      "verdict": "No eligible report found; plan terms verified on 1823/130060."
+    },
+    {
+      "label": "China Hy Pro",
+      "plan": "Hy Token Plan (CNY 238/month, 4760 credits)",
+      "model": "Hy4 flash (hy4-flash)",
+      "eligibleReports": 0,
+      "verdict": "No eligible report found; plan terms verified on 1823/130060."
+    },
+    {
+      "label": "China Hy Max",
+      "plan": "Hy Token Plan (CNY 468/month, 9360 credits)",
+      "model": "Hy4 flash (hy4-flash)",
+      "eligibleReports": 0,
+      "verdict": "No eligible report found; plan terms verified on 1823/130060."
+    },
+    {
+      "label": "China 通用 Lite",
+      "plan": "通用 Token Plan (CNY 39/month, 780 credits)",
+      "model": "Hy4 flash (hy4-flash)",
+      "eligibleReports": 0,
+      "verdict": "No eligible report found. Hy4 flash is listed on the 通用 tiers per 1823/130060 and the 限时优惠 table on 1823/140042 (Hy4 flash 8.8 折 and 5 折 windows)."
+    },
+    {
+      "label": "China 通用 Standard",
+      "plan": "通用 Token Plan (CNY 99/month, 1980 credits)",
+      "model": "Hy4 flash (hy4-flash)",
+      "eligibleReports": 0,
+      "verdict": "No eligible report found; plan terms verified on 1823/130060."
+    },
+    {
+      "label": "China 通用 Pro",
+      "plan": "通用 Token Plan (CNY 299/month, 5980 credits)",
+      "model": "Hy4 flash (hy4-flash)",
+      "eligibleReports": 0,
+      "verdict": "No eligible report found; plan terms verified on 1823/130060."
+    },
+    {
+      "label": "China 通用 Max",
+      "plan": "通用 Token Plan (CNY 599/month, 11980 credits)",
+      "model": "Hy4 flash (hy4-flash)",
+      "eligibleReports": 0,
+      "verdict": "No eligible report found; plan terms verified on 1823/130060."
+    },
+    {
+      "label": "WorkBuddy/CodeBuddy credits",
+      "plan": "WorkBuddy and CodeBuddy credit pool (first-party, not a Token Plan)",
+      "model": "Hy4 flash",
+      "eligibleReports": 0,
+      "verdict": "Not a Token Plan meter. WorkBuddy's page (archived) says the Token Plan 'latest supports Hy4, Hy4 flash'; no credit-to-token tie for Hy4 flash found. Recorded as evidence only."
+    },
+    {
+      "label": "Yuanbao membership",
+      "plan": "Yuanbao (consumer chat membership)",
+      "model": "Hy4 flash",
+      "eligibleReports": 0,
+      "verdict": "Not a meter: the archived pages show no Hy4 flash, credit or token-allowance terms. Evidence only."
+    },
+    {
+      "label": "TokenHub pay-as-you-go",
+      "plan": "Pay-as-you-go API (not a subscription)",
+      "model": "Hy4 flash",
+      "eligibleReports": 0,
+      "verdict": "Not a plan. Published list prices (intl USD 0.070/0.281/0.003 per 1M; China CNY 0.5/2/0.02 per 1M) are provider figures, never allowance evidence."
+    }
+  ],
+  "reports": [],
+  "reportsConsidered": [
+    {
+      "id": "nafnlaus-bsky-2026-08-22",
+      "observer": "nafnlaus (Bluesky)",
+      "url": "https://bsky.app/profile/nafnlaus (posts 2026-08-22)",
+      "date": "2026-08-22",
+      "plan": "Tencent Cloud Token Plan (tier not stated)",
+      "model": "DeepSeek V4 Flash (not Hy4 flash)",
+      "unit": "credits",
+      "quoted": "Cache Miss = 62.857 credits/1M ... Billed: 15,921.804 credits",
+      "archive": "stage1/archive/bsky-nafn-orig.json",
+      "eligible": false,
+      "reason": "outside window; wrong model; credit tie for DeepSeek only",
+      "archiveSha256": "d5ae382c9476c172433e52e97a0271ad7bb94a3dfe28a6515b928f00a0ce01c4",
+      "archiveBytes": 11201,
+      "window": "2026-11-17..2026-12-17",
+      "inWindow": false,
+      "o124": "not admitted: no intake-form submission with a meter screenshot or ledger excerpt, and no staged-search report",
+      "o165": "not grandfathered: no report of this cell was on file before the cutoff",
+      "o86": "not paired (not eligible)",
+      "meterMove": "n/a (not eligible)",
+      "listPriceCost": "n/a (not eligible)"
+    },
+    {
+      "id": "nafnlaus-bsky-2026-09-01",
+      "observer": "nafnlaus (Bluesky)",
+      "url": "https://bsky.app/profile/nafnlaus (posts 2026-09-01)",
+      "date": "2026-09-01",
+      "plan": "$103 Token Plan (later confirmed as intl Max USD 103)",
+      "model": "GLM-5.2 / GLM-5.3 Flash (not Hy4 flash)",
+      "unit": "none",
+      "quoted": "the pool of models they let you pick from is dated. Cheaper and better to use e.g. full-price GLM 5.3 Flash than the discounted GLM-5.2",
+      "archive": "stage1/archive/bsky-nafn-follow.json",
+      "eligible": false,
+      "reason": "outside window; wrong model; no meter figure",
+      "archiveSha256": "5a7fbd07626c17538f12613fbada3360dc161dad653a8e3285475a9f49f9c0a8",
+      "archiveBytes": 11765,
+      "window": "2026-11-17..2026-12-17",
+      "inWindow": false,
+      "o124": "not admitted: no intake-form submission with a meter screenshot or ledger excerpt, and no staged-search report",
+      "o165": "not grandfathered: no report of this cell was on file before the cutoff",
+      "o86": "not paired (not eligible)",
+      "meterMove": "n/a (not eligible)",
+      "listPriceCost": "n/a (not eligible)"
+    },
+    {
+      "id": "hn-chriddyp-2026-11-18",
+      "observer": "chriddyp (Hacker News, item 50540077)",
+      "url": "https://news.ycombinator.com/item?id=50540077",
+      "date": "2026-11-18",
+      "plan": "OpenRouter (third-party API), not a Token Plan",
+      "model": "Hy4 flash (via a benchmark)",
+      "unit": "USD",
+      "quoted": "Only cost $0.13 to answer 43 data analytics questions",
+      "archive": "stage1/archive/hn-item-50538184.json",
+      "eligible": false,
+      "reason": "wrong plan (third-party route); no Token Plan meter tie",
+      "archiveSha256": "9de0163dc906d4376b938be536d15ddb59ba273fbcf93323018dd7fd95c48a85",
+      "archiveBytes": 13043,
+      "window": "2026-11-17..2026-12-17",
+      "inWindow": true,
+      "o124": "not admitted: no intake-form submission with a meter screenshot or ledger excerpt, and no staged-search report",
+      "o165": "not grandfathered: no report of this cell was on file before the cutoff",
+      "o86": "not paired (not eligible)",
+      "meterMove": "n/a (not eligible)",
+      "listPriceCost": "n/a (not eligible)"
+    },
+    {
+      "id": "hn-openrouter-commenters-2026-11",
+      "observer": "thesurlydev (id 50540052, 2026-11-18T00:03Z); ketzu (id 50542324, 2026-11-18T05:45Z)",
+      "url": "https://news.ycombinator.com/item?id=50538184",
+      "date": "2026-11-18",
+      "plan": "OpenRouter / OpenCode",
+      "model": "Hy4 flash",
+      "unit": "none",
+      "quoted": "I've been using this model via openrouter for the last couple of days",
+      "archive": "stage1/archive/hn-item-50538184.json",
+      "eligible": false,
+      "reason": "wrong plan; no meter",
+      "archiveSha256": "9de0163dc906d4376b938be536d15ddb59ba273fbcf93323018dd7fd95c48a85",
+      "archiveBytes": 13043,
+      "window": "2026-11-17..2026-12-17",
+      "inWindow": true,
+      "o124": "not admitted: no intake-form submission with a meter screenshot or ledger excerpt, and no staged-search report",
+      "o165": "not grandfathered: no report of this cell was on file before the cutoff",
+      "o86": "not paired (not eligible)",
+      "meterMove": "n/a (not eligible)",
+      "listPriceCost": "n/a (not eligible)"
+    },
+    {
+      "id": "bsky-labmed-2026-12-12",
+      "observer": "LabMed Discovery (Bluesky)",
+      "url": "at://did:plc:uzxvz4mczdbqhkrw7r2opgne/app.bsky.feed.post/3n4hoflwmck2z",
+      "date": "2026-12-12",
+      "plan": "none",
+      "model": "none (clinical flowchart image)",
+      "unit": "none",
+      "quoted": "共消耗 0 0.68 Hy4 flash 12月8日 21:14 (caption on an albumin/RCV chart)",
+      "archive": "stage4/archive/bsky-labmed-2026-12-12-image.webp",
+      "eligible": false,
+      "reason": "the image is an albumin / reference-change-value flowchart with no Token Plan, credit or Hy4 flash figures; the caption is not a meter",
+      "archiveSha256": "cd97cf4eece5822ff878cb8086e35bafab2c7eb56a633ff0a60a30dd4225d867",
+      "archiveBytes": 427878,
+      "window": "2026-11-17..2026-12-17",
+      "inWindow": true,
+      "o124": "not admitted: no intake-form submission with a meter screenshot or ledger excerpt, and no staged-search report",
+      "o165": "not grandfathered: no report of this cell was on file before the cutoff",
+      "o86": "not paired (not eligible)",
+      "meterMove": "n/a (not eligible)",
+      "listPriceCost": "n/a (not eligible)"
+    },
+    {
+      "id": "bsky-openrouter-posters-2026-11-to-12",
+      "observer": "Bluesky posters on OpenCode / HF Router (lunaterrace, modelradar, criticalnexus, tawann)",
+      "url": "https://bsky.app/ (searchPosts 'Hy4 flash')",
+      "date": "2026-11-30 to 2026-12-06",
+      "plan": "OpenCode Go / OpenCode free; HF Router",
+      "model": "Hy4 flash",
+      "unit": "USD (list prices)",
+      "quoted": "Pricing: $0.07 / $0.28 per 1M tokens",
+      "archive": "stage4/archive/bsky-hy4flash.json",
+      "eligible": false,
+      "reason": "third-party routes; no Token Plan meter tie",
+      "archiveSha256": "81a1e1a2c666d7f89660dda310474bbda8392b6dd3b1610d3dec7238d7c6bf76",
+      "archiveBytes": 45118,
+      "window": "2026-11-17..2026-12-17",
+      "inWindow": true,
+      "o124": "not admitted: no intake-form submission with a meter screenshot or ledger excerpt, and no staged-search report",
+      "o165": "not grandfathered: no report of this cell was on file before the cutoff",
+      "o86": "not paired (not eligible)",
+      "meterMove": "n/a (not eligible)",
+      "listPriceCost": "n/a (not eligible)"
+    },
+    {
+      "id": "github-issues-tokenplan-2026-11-to-12",
+      "observer": "openvibely #1678 (GitHub issue, configuration text)",
+      "url": "https://api.github.com/search/issues (archived)",
+      "date": "2026-11-17",
+      "plan": "catalogue and client issues",
+      "model": "Hy4 flash",
+      "unit": "none",
+      "quoted": "Use the exact TokenHub model ID `hy4-flash`; do not substitute `hy4`, the retiring `hy4-preview`, or a Token Plan model identifier.",
+      "archive": "stage1/archive/gh-openvibely-1678.json",
+      "eligible": false,
+      "reason": "configuration guidance for a client; names no plan tier and no meter",
+      "archiveSha256": "d84940d67783b279356c57c459297f494a3aaac27f44491cb8e46d60f1cd1111",
+      "archiveBytes": 8552,
+      "window": "2026-11-17..2026-12-17",
+      "inWindow": true,
+      "o124": "not admitted: no intake-form submission with a meter screenshot or ledger excerpt, and no staged-search report",
+      "o165": "not grandfathered: no report of this cell was on file before the cutoff",
+      "o86": "not paired (not eligible)",
+      "meterMove": "n/a (not eligible)",
+      "listPriceCost": "n/a (not eligible)"
+    }
+  ],
+  "providerTerms": {
+    "note": "Provider-published terms only. Never counted as reports or allowance evidence (AGENTS.md).",
+    "intlPersonal": {
+      "doc": "intl 1300/81315 (updated 2026-12-16)",
+      "tiers": [
+        {
+          "tier": "Lite",
+          "usd": 7,
+          "credits": 1000
+        },
+        {
+          "tier": "Standard",
+          "usd": 17,
+          "credits": 2600
+        },
+        {
+          "tier": "Pro",
+          "usd": 51,
+          "credits": 7900
+        },
+        {
+          "tier": "Max",
+          "usd": 103,
+          "credits": 15900
+        }
+      ],
+      "hy4flashListed": true,
+      "forfeit": "credits not used in the monthly period are forfeited"
+    },
+    "chinaHy": {
+      "doc": "1823/130060 (updated 2026-12-15)",
+      "tiers": [
+        {
+          "tier": "Lite",
+          "cny": 28,
+          "credits": 560
+        },
+        {
+          "tier": "Standard",
+          "cny": 78,
+          "credits": 1560
+        },
+        {
+          "tier": "Pro",
+          "cny": 238,
+          "credits": 4760
+        },
+        {
+          "tier": "Max",
+          "cny": 468,
+          "credits": 9360
+        }
+      ],
+      "hy4flashListed": true
+    },
+    "chinaGeneral": {
+      "doc": "1823/130060",
+      "tiers": [
+        {
+          "tier": "Lite",
+          "cny": 39,
+          "credits": 780
+        },
+        {
+          "tier": "Standard",
+          "cny": 99,
+          "credits": 1980
+        },
+        {
+          "tier": "Pro",
+          "cny": 299,
+          "credits": 5980
+        },
+        {
+          "tier": "Max",
+          "cny": 599,
+          "credits": 11980
+        }
+      ],
+      "hy4flashListed": true
+    },
+    "creditPrice": "1 CNY = 20 credits (doc 1823/133811)",
+    "hy4flashCoefficients": {
+      "intlListCreditsPer1M": {
+        "nonCachedInput": 10.938,
+        "output": 43.906,
+        "cachedInput": 0.469,
+        "doc": "1300/81316"
+      },
+      "intlPromo50pct_2026-11-16_to_2026-12-03": {
+        "nonCachedInput": 5.469,
+        "output": 21.953,
+        "cachedInput": 0.234,
+        "doc": "1300/81316"
+      },
+      "intlPromo1_2026-12-04_to_2026-12-16_1200BJT": {
+        "nonCachedInput": 9.625,
+        "output": 38.638,
+        "cachedInput": 0.413,
+        "doc": "1300/81316"
+      },
+      "chinaListCreditsPer1M": {
+        "nonCachedInput": 10,
+        "output": 40,
+        "cachedInput": 0.4,
+        "doc": "1823/133811 (刊例价; 10 积分 = CNY 0.5)"
+      },
+      "chinaLimitedTime_2026-11-16_to_2026-12-03_2259BJT": {
+        "nonCachedInput": 5,
+        "output": 20,
+        "cachedInput": 0.2,
+        "doc": "1823/140042 (5 折)"
+      },
+      "chinaLimitedTime_2026-12-04_0000_to_2026-12-16_1200BJT": {
+        "nonCachedInput": 8.8,
+        "output": 35.2,
+        "cachedInput": 0.352,
+        "doc": "1823/140042 (8.8 折)"
+      }
+    },
+    "pricePayAsYouGo": {
+      "intlUsdPer1M": {
+        "input": 0.07,
+        "output": 0.281,
+        "cachedInput": 0.003,
+        "source": "press release, 2026-11-16"
+      },
+      "chinaCnyPer1M": {
+        "input": 0.5,
+        "output": 2,
+        "cachedInput": 0.02,
+        "source": "1823/130055"
+      }
+    }
+  },
+  "arithmeticLabelledProviderDerived": [
+    "[provider-derived, not a report] intl Max 15,900 credits at list output 43.906 credits per 1M = about 362 million output tokens a month if every credit were spent on output (15,900 / 43.906 x 1,000,000 ≈ 362.1M). Ceiling on terms; no meter was read.",
+    "[provider-derived, not a report] China Hy Max 9,360 credits at list output 40 credits per 1M = about 234 million output tokens a month (9,360 / 40 x 1,000,000 = 234M). Ceiling on terms; no meter was read."
+  ],
+  "o165": {
+    "grandfathered": false,
+    "note": "no report was archived before the cutoff; nothing to grandfather"
+  },
+  "o86": {
+    "rule": "concordant if the largest lower bound is at most 1.20x the smallest upper bound",
+    "pairsChecked": 0,
+    "result": "vacuous: no eligible report, so no pair is tested"
+  },
+  "o234": {
+    "ownMeasurement": false,
+    "note": "no owner measurement of Tencent exists in the repo or the lane; the owner's O234 rule would count as two concordant reports if one existed"
+  },
+  "o124": {
+    "status": "no intake-form submission and no staged-search report; route not admitted"
+  },
+  "o80o82": "No five-hour reading found; none converted. Weekly-to-monthly x52/12 not applied because no weekly reading exists.",
+  "queued": [],
+  "eligibleReportCount": 0,
+  "note": "reportsConsidered lists every candidate the four stages found, each with its window, archive path and SHA-256, O124/O165 status and O86 status. None is eligible; reports is empty by design.",
+  "supplementCandidates": [
+    {
+      "source": "Mac session WebSearch supplement",
+      "url": "https://news.qq.com/rain/a/20261130A0COZ300",
+      "archive": "stage1/archive-websearch/qq-20261130-hy4flash-free-extended.html",
+      "sha256": "74f29d7d0bedaf05398af19918fa8f39f95c104490f50d5383612003788b0a80",
+      "fetchedUtc": "2026-12-17T07:25:58Z",
+      "eligible": false,
+      "reason": "press/provider aggregate; WorkBuddy, not a Token Plan tier"
+    },
+    {
+      "source": "Mac session WebSearch supplement",
+      "url": "https://post.smzdm.com/p/az878nqp/",
+      "archive": "stage1/archive-websearch/smzdm-az878nqp.html",
+      "sha256": "bf260699709b09281cfbb6614516e80d46a65f71e957a0766ea9dff930e37eee",
+      "fetchedUtc": "2026-12-17T07:25:59Z",
+      "eligible": false,
+      "reason": "commentary; no named tier or meter"
+    },
+    {
+      "source": "Mac session WebSearch supplement",
+      "url": "https://post.smzdm.com/p/ak83r3lr/",
+      "archive": "stage1/archive-websearch/smzdm-ak83r3lr.html",
+      "sha256": "1d7f6da84a1b3cb6dbef80838a388a8f4a7f3d85ad792ae4dd7fbacd32773913",
+      "fetchedUtc": "2026-12-17T07:26:02Z",
+      "eligible": false,
+      "reason": "commentary; no named tier or meter"
+    },
+    {
+      "source": "Mac session WebSearch supplement",
+      "url": "https://www.toutiao.com/article/7708705319920173577/",
+      "archive": "stage1/archive-websearch/toutiao-7708705319920173577.html",
+      "sha256": "9b56a6acdcb27eb620b5ee1ad870ad67964c70131b6fc31e8bd946b39c1e309e",
+      "fetchedUtc": "2026-12-17T07:26:05Z",
+      "eligible": false,
+      "reason": "commentary; no meter"
+    },
+    {
+      "source": "Mac session WebSearch supplement",
+      "url": "https://developer.cloud.tencent.cn/article/2786471",
+      "archive": "stage1/archive-websearch/dev-tencent-2786471.html",
+      "sha256": "e2e925bf633f05d761ce4e499cd06b16d60b0d7843929b9d40bc35c60948d512",
+      "fetchedUtc": "2026-12-17T07:26:06Z",
+      "eligible": false,
+      "reason": "guide; no meter"
+    },
+    {
+      "source": "Mac session WebSearch supplement",
+      "url": "https://developer.cloud.tencent.com/article/2791808",
+      "archive": "stage1/archive-websearch/dev-tencent-2791808.html",
+      "sha256": "331deffec5769d11b9aa579caf501c456efb8f83b1db782b4ca01a9a876637bb",
+      "fetchedUtc": "2026-12-17T07:26:08Z",
+      "eligible": false,
+      "reason": "provider round estimates are terms"
+    },
+    {
+      "source": "Mac session WebSearch supplement",
+      "url": "https://developer.cloud.tencent.com/article/2805821",
+      "archive": "stage1/archive-websearch/dev-tencent-2805821.html",
+      "sha256": "900ee39fedeb41517185fd6b139aaf9df3b18fc9129d87b04f72505c59fcc696",
+      "fetchedUtc": "2026-12-17T07:26:09Z",
+      "eligible": false,
+      "reason": "provider round estimates are terms"
+    },
+    {
+      "source": "Mac session WebSearch supplement",
+      "url": "https://github.com/jiaale/token-plan-hy4-flash-guides",
+      "archive": "stage1/archive-websearch/gh-jiaale-token-plan-hy4-flash-guides.html",
+      "sha256": "a9fb1cedca5593a96fb63cf414986283e3cdfe5f87d8ff4a798e028a60a296a3",
+      "fetchedUtc": "2026-12-17T07:26:09Z",
+      "eligible": false,
+      "reason": "template, no figure; promotional links"
+    },
+    {
+      "source": "Mac session WebSearch supplement",
+      "url": "https://note.com/kazu_t/n/n40ca31eeab94?hl=en",
+      "archive": "stage1/archive-websearch/note-kazu-t-n40ca31eeab94.html",
+      "sha256": "58208191020da141c5cf0ccc10a40727131b819e4c0da567cac2c247936e79f8",
+      "fetchedUtc": "2026-12-17T07:26:10Z",
+      "eligible": false,
+      "reason": "WorkBuddy free tier; no meter"
+    },
+    {
+      "source": "Mac session WebSearch supplement",
+      "url": "https://coding-plan.org/plans/tencentcloud",
+      "archive": "stage1/archive-websearch/coding-plan-org-tencentcloud.html",
+      "sha256": "48dedf37bafad816609b4a64c4ee53f73aafb3c19818a67e6c2dccd35d95cfa3",
+      "fetchedUtc": "2026-12-17T07:26:11Z",
+      "eligible": false,
+      "reason": "catalogue"
+    },
+    {
+      "source": "Mac session WebSearch supplement",
+      "url": "https://www.hvoyai.com/en/coding-plans/tencent/token_plan/",
+      "archive": "stage1/archive-websearch/hvoyai-token_plan.html",
+      "sha256": "b96a60b8b2b6241a3f33d22f6950c0fef0d1e5e97e6e695e7bdf12e9e5b76f74",
+      "fetchedUtc": "2026-12-17T07:26:12Z",
+      "eligible": false,
+      "reason": "catalogue"
+    }
+  ]
+}

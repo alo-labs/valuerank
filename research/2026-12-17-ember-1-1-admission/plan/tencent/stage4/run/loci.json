@@ -1,0 +1,13 @@
+{
+  "loci": [
+    {"name": "eligible-meter-reports-exist", "one_line": "Does any dated end-user report tie a Token Plan meter to Hy4 Flash tokens/dollars on a named tier in 2026-11-17..2026-12-17?", "flavor": "dialectical", "importance": 10, "uncertainty": 8, "disagreement": 5, "decision_impact": 10, "composite_score": 33, "source_budget": 12, "rationale": "This is the load-bearing question: provider terms exist on all tiers, but allowance evidence requires eligible meter reports. Negative in reached venues; unreached venues keep uncertainty high."},
+    {"name": "china-hy4flash-coefficients", "one_line": "Are China Hy Token Plan Hy4 flash credit coefficients (and promo windows) published anywhere readable?", "flavor": "technical", "importance": 9, "uncertainty": 9, "disagreement": 4, "decision_impact": 8, "composite_score": 30, "source_budget": 10, "rationale": "Stage 2-3 gap carried into Stage 4 query explicitly. China tiers/models now verified; coefficients remain the one substantive Part A hole. Intl values must not be assumed to transfer."},
+    {"name": "provider-terms-vs-measurements", "one_line": "Can provider coefficients/allotments count as allowance evidence, or is the eligible-report bar correctly unmet?", "flavor": "dialectical", "importance": 8, "uncertainty": 3, "disagreement": 6, "decision_impact": 9, "composite_score": 26, "source_budget": 8, "rationale": "Rules are settled (terms never numerators) but the computable-from-terms ceiling tempts misclassification; draft must hold the line explicitly per cell."},
+    {"name": "other-model-changes-confusion", "one_line": "Which since-2026-11-26 changes are Hy4-flash-specific vs other-model (DeepSeek discontinuation, Kimi cache-write, Hy3 routing)?", "flavor": "synthesis", "importance": 7, "uncertainty": 4, "disagreement": 5, "decision_impact": 6, "composite_score": 22, "source_budget": 5, "rationale": "Correct typing prevents false Hy4-flash change records; DeepSeek Dec 10 discontinuation is the main misread risk."},
+    {"name": "promo-revert-dec16", "one_line": "Did Hy4 flash credit prices revert to list on 2026-12-16 12:00 Beijing, and was Promo1 extended?", "flavor": "technical", "importance": 7, "uncertainty": 5, "disagreement": 3, "decision_impact": 6, "composite_score": 21, "source_budget": 5, "rationale": "81316 (updated Dec 16 16:47) still shows Promo1 ending Dec 16 12:00; verify no extension text was missed in fetched body."}
+  ],
+  "skip_loci": [
+    {"name": "enterprise-token-plan", "reason": "Out of scope per wrapper (personal tiers only); enterprise evidence-only"},
+    {"name": "yuanbao-codebuddy", "reason": "No API meter tie found in stages 1-3; consumer surfaces out of scope unless meter tie appears"}
+  ]
+}

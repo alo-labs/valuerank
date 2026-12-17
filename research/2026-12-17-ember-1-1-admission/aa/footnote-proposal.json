@@ -1,0 +1,40 @@
+{
+  "basis": "Every distinct note text across chart footnotes/tooltips, cost-chart legend+rows, model pages (aa-pages.json) and Coding Agent Index (coding_agents_capture.json), classified by exact text against data/aa/aa_footnote_register.json.",
+  "alreadyRegistered": [
+    "The model or provider declined some tasks on safety grounds"
+  ],
+  "newNotes": [
+    {
+      "text": "Persistent reasoning gives the model a deadline instead of an effort level. We set the deadline to each evaluation's time limit, far below the 24-hour maximum.",
+      "kind": "not a pricing omission",
+      "factor": null,
+      "reason": "AA explains GPT-6.3 Astra's persistent-reasoning deadline (set to each evaluation's time limit, far below the 24-hour maximum); it names no pricing term omitted from any cost figure.",
+      "surfaces": [
+        "chart:GPT-6.3 Astra (persistent)",
+        "page:gpt-6.3-astra",
+        "page:gpt-6.3-astra-high",
+        "page:gpt-6.3-astra-medium",
+        "page:gpt-6.3-astra-persistent",
+        "page:gpt-6.3-astra-xhigh",
+        "tooltip:GPT-6.3 Astra (persistent)*"
+      ]
+    }
+  ],
+  "allSurfaces": {
+    "Persistent reasoning gives the model a deadline instead of an effort level. We set the deadline to each evaluation's time limit, far below the 24-hour maximum.": [
+      "chart:GPT-6.3 Astra (persistent)",
+      "page:gpt-6.3-astra",
+      "page:gpt-6.3-astra-high",
+      "page:gpt-6.3-astra-medium",
+      "page:gpt-6.3-astra-persistent",
+      "page:gpt-6.3-astra-xhigh",
+      "tooltip:GPT-6.3 Astra (persistent)*"
+    ],
+    "The model or provider declined some tasks on safety grounds": [
+      "chart-payload-note",
+      "cost-chart-legend",
+      "cost-chart:frontiercode",
+      "cost-chart:itbench-aa"
+    ]
+  }
+}

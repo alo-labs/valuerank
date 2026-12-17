@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Hy4-flash - Model Details</title>
+  <!-- Shared styles: business depends on global.css; do not append a version/max_age suffix; must be loaded before page styles -->
+  <link rel="stylesheet"
+    href="https://cloudcache.tencent-cloud.com/open_proj/proj_qcloud_v2/gateway/portal/css/global.css" />
+  <style>
+    :root {
+      --text-primary: rgba(0, 0, 0, 0.9);
+      --text-secondary: rgba(0, 0, 0, 0.7);
+      --text-tertiary: rgba(0, 0, 0, 0.5);
+      --text-disabled: rgba(0, 0, 0, 0.3);
+      --brand: #0052d9;
+      --brand-hover: #266fe8;
+      --brand-btn: #005bf0;
+      --brand-light: #e3ecff;
+      --brand-on-light: #0034b5;
+      --success-light: #e7f8f0;
+      --success-on-light: #088f50;
+      --border: #e6e9ef;
+      --border-secondary: #e9ecf1;
+      --row-border: rgba(230, 233, 239, 0.64);
+      --bg-hover: #f7f8fb;
+      --table-head: rgba(242, 244, 248, 0.64);
+      --font:
+        "PingFang SC", "SF Pro Text", -apple-system, BlinkMacSystemFont,
+        "Helvetica Neue", "Microsoft YaHei", sans-serif;
+      --font-mono: "SF Mono", Menlo, Consolas, "Courier New", monospace;
+      --content-width: 1200px;
+    }
+
+    html,
+    body {
+      background: #fff;
+    }
+
+    /* Base styles are scoped to the business area only, to avoid affecting the shared nav/footer */
+    .page-body,
+    .page-body *,
+    .toast {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    .page-body,
+    .toast {
+      color: var(--text-primary);
+      font-family: var(--font);
+      font-size: 12px;
+      line-height: 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-body a {
+      color: var(--brand);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .page-body a:hover {
+      color: var(--brand-hover);
+    }
+
+    .page-body img {
+      display: block;
+    }
+
+    .page-body button {
+      font-family: inherit;
+    }
+
+    /* ============ Page body ============ */
+    .page-body {
+      position: relative;
+      overflow: hidden;
+      padding: 32px 20px 64px;
+    }
+
+    .page-body__light {
+      position: absolute;
+      top: -84px;
+      right: 40px;
+      width: 640px;
+      height: 120px;
+      opacity: 0.36;
+      background: linear-gradient(90deg,
+          #acf7ec 0%,
+          #5fb9f8 36%,
+          #b2ecff 64%,
+          #acf7ec 100%);
+      border-radius: 9999px;
+      filter: blur(100px);
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      max-width: var(--content-width);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    /* ============ Model header ============ */
+    .model-header {
+      display: flex;
+      gap: 20px;
+    }
+
+    .model-header__logo {
+      flex: none;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border: 1px solid var(--border-secondary);
+      border-radius: 12px;
+    }
+
+    .model-header__logo img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .model-header__main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .model-header__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 32px;
+    }
+
+    .model-header__name-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .model-header__name {
+      font-family: "SF Pro Text", var(--font);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 32px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 20px;
+      padding: 0 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--bg-hover);
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .model-header__actions {
+      flex: none;
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 32px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: #000;
+      background: #fff;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      white-space: nowrap;
+      transition:
+        background 0.2s,
+        border-color 0.2s;
+    }
+
+    /* Increase specificity to avoid the color override from .page-body a */
+    .page-body .btn {
+      color: #000;
+    }
+
+    .page-body .btn:hover {
+      color: #000;
+      background: var(--bg-hover);
+    }
+
+    .page-body .btn--primary {
+      color: rgba(255, 255, 255, 0.9);
+      background: var(--brand-btn);
+      border-color: var(--brand-btn);
+    }
+
+    .page-body .btn--primary:hover {
+      color: #fff;
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+    }
+
+    .model-header__id {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-secondary);
+      line-height: 20px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      opacity: 0.9;
+    }
+
+    .icon-btn:hover {
+      opacity: 1;
+    }
+
+    /* ============ Shared section styles ============ */
+    .section__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 24px;
+      margin-bottom: 12px;
+    }
+
+    .section__title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .section__title {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 24px;
+      white-space: nowrap;
+    }
+
+    .section__divider {
+      flex: none;
+      width: 1px;
+      height: 16px;
+      background: var(--border);
+    }
+
+    .section__subtitle {
+      color: var(--text-tertiary);
+    }
+
+    .section__desc {
+      color: var(--text-secondary);
+      line-height: 24px;
+      text-align: justify;
+    }
+
+    /* Two-column KV grid (pricing / capabilities / I/O / limits / protocols) */
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 120px;
+    }
+
+    .kv-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      height: 48px;
+      border-bottom: 1px solid var(--row-border);
+    }
+
+    .kv-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      color: var(--text-secondary);
+    }
+
+    .kv-value {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .kv-value b {
+      font-family: "SF Pro Text", var(--font);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .kv-value del {
+      margin-right: 4px;
+      color: var(--text-tertiary);
+      text-decoration-color: var(--text-tertiary);
+    }
+
+    .kv-texts {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .kv-texts__divider {
+      width: 1px;
+      height: 12px;
+      background: var(--border);
+    }
+
+    .kv-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      color: var(--text-primary);
+    }
+
+    .kv-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      cursor: pointer;
+    }
+
+    .kv-copy:hover {
+      color: var(--brand);
+    }
+
+    /* Discount badge */
+    .discount-tag {
+      display: inline-flex;
+      align-items: center;
+      height: 20px;
+      padding: 0 6px;
+      font-size: 11px;
+      font-weight: 500;
+      border: 0.6px solid transparent;
+      border-radius: 2px;
+      background:
+        linear-gradient(90deg,
+          rgba(255, 120, 0, 0.08) 36%,
+          rgba(255, 167, 96, 0.08) 100%) padding-box,
+        linear-gradient(#fff, #fff) padding-box,
+        linear-gradient(90deg, #ff7800 36%, #fac235 100%) border-box;
+    }
+
+    .discount-tag span {
+      background: linear-gradient(180deg, #ffa760 0%, #ff7800 64%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .capsule {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 12px;
+    }
+
+    .capsule--blue {
+      color: var(--brand-on-light);
+      background: var(--brand-light);
+    }
+
+    /* Toast (stacked above the shared top nav) */
+    .toast {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      z-index: 10000;
+      padding: 8px 16px;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.8);
+      border-radius: 4px;
+      transform: translate(-50%, -8px);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 0.2s,
+        transform 0.2s;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ============ Responsive ============ */
+    @media (max-width: 1024px) {
+      .kv-grid {
+        column-gap: 48px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .page-body {
+        padding: 24px 16px 48px;
+      }
+
+      .container {
+        gap: 32px;
+      }
+
+      .model-header__row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .model-header__actions {
+        flex-wrap: wrap;
+      }
+
+      .kv-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .kv-item--placeholder {
+        display: none;
+      }
+
+      .section__head {
+        flex-wrap: wrap;
+      }
+
+      .section__title-wrap {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Shared component loader: must be placed before the main container to prevent nav flicker -->
+  <script src="https://cloud.tencent.com/qccomponent/portal-kit/v2/loader.js"></script>
+
+  <main class="page-body">
+    <div class="page-body__light" aria-hidden="true"></div>
+    <div class="container">
+      <!-- Model header -->
+      <section class="model-header">
+        <div class="model-header__logo" id="modelLogo"></div>
+        <div class="model-header__main">
+          <div class="model-header__row">
+            <div class="model-header__name-row">
+              <span class="model-header__name" id="modelName"></span>
+              <div class="tag-list" id="modelTags"></div>
+            </div>
+            <div class="model-header__actions">
+              <a class="btn btn--primary" id="btnExperience">Try Now</a>
+              <a class="btn" id="btnDiff">Compare Models</a>
+            </div>
+          </div>
+          <div class="model-header__id">
+            <span>Model ID: <span id="modelId"></span></span>
+            <button class="icon-btn" type="button" id="copyModelId" aria-label="Copy model ID"><svg id="file-copy"
+                class="ruyi-icon ruyi-icon-file-copy" role="img" aria-label="copy" xmlns="http://www.w3.org/2000/svg"
+                width="16" height="16" viewBox="0 0 16 16" style="cursor: pointer;">
+                <g fill="none">
+                  <path
+                    d="M5.99984 2.66663H10.276L12.6665 5.05691V10.6666H5.99984V2.66663ZM7.33317 3.99996V9.33329H11.3332V5.99972H9.33317V3.99996H7.33317Z"
+                    fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" fill-opacity="0.9"></path>
+                  <path d="M4.99984 6.66663H3.6665L3.6665 13H9.99984V11.6666H4.99984V6.66663Z" fill="currentColor"
+                    fill-opacity="0.9"></path>
+                </g>
+              </svg></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Model Overview -->
+      <section id="sectionIntro">
+        <div class="section__head">
+          <div class="section__title-wrap">
+            <h2 class="section__title">Model Overview</h2>
+          </div>
+        </div>
+        <p class="section__desc" id="modelDesc"></p>
+      </section>
+
+      <!-- Pricing -->
+      <section>
+        <div class="section__head">
+          <div class="section__title-wrap" id="priceTitle">
+            <h2 class="section__title">Pricing</h2>
+          </div>
+        </div>
+        <div class="kv-grid" id="priceGrid"></div>
+      </section>
+
+      <!-- Model capabilities (text models only) -->
+      <section id="sectionAbility">
+        <div class="section__head">
+          <div class="section__title-wrap">
+            <h2 class="section__title">Model Capabilities</h2>
+            <span class="section__divider"></span>
+            <span class="section__subtitle">Capabilities and tool integrations supported by the model</span>
+          </div>
+        </div>
+        <div class="kv-grid" id="abilityGrid"></div>
+      </section>
+
+      <!-- Input and Output Modalities -->
+      <section>
+        <div class="section__head">
+          <div class="section__title-wrap">
+            <h2 class="section__title">Input and Output Modalities</h2>
+            <span class="section__divider"></span>
+            <span class="section__subtitle">Supported input and output formats</span>
+          </div>
+        </div>
+        <div class="kv-grid" id="inOutGrid"></div>
+      </section>
+
+      <!-- Model Limits -->
+      <section>
+        <div class="section__head">
+          <div class="section__title-wrap">
+            <h2 class="section__title">Model Limits</h2>
+            <span class="section__divider"></span>
+            <span class="section__subtitle">Context window and rate limits</span>
+          </div>
+        </div>
+        <div class="kv-grid" id="limitGrid"></div>
+      </section>
+
+      <!-- API Protocols -->
+      <section id="sectionProtocol">
+        <div class="section__head">
+          <div class="section__title-wrap">
+            <h2 class="section__title">API Protocols</h2>
+          </div>
+        </div>
+        <div class="kv-grid" id="protocolGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==================== Model data ==================== */
+    const MODEL_INFO = {
+      displayName: "Hy4 flash",
+      description:
+        "Hy4 flash has roughly one-quarter the parameters of the flagship model, and matches flagship open-source model quality on everyday tasks at a lower price. It is well suited for high-frequency, large-scale workloads such as coding assistance, agentic workflows, document and chart understanding, and everyday productivity.",
+      modelName: "Hy4 flash",
+      modelId: "hy4-flash",
+      modelType: "Text",
+      modelSeries: "",
+      brand: "Hunyuan",
+      modelImage: {
+        url: "https://qcloudimg.tencent-cloud.cn/raw/672552a315809509bda19ecb65230671.png",
+      },
+      provider: "",
+      status: "online",
+      scenarios: [],
+      tags: ["Text Generation", "Reasoning", "Visual Understanding"],
+      modelChargingInfo: [
+        {
+          type: "Uniform",
+          name: "",
+          scenario: "",
+          countUnit: "",
+          reference: "",
+          chargeUnit: "TOKEN",
+          chargingItems: [
+            {
+              priceName: "Input",
+              displayName: "Input",
+              price: "0.07",
+              peakPrice: "",
+              priceUnit: "USD/million tokens",
+              specification: "",
+              usage: "",
+              referencePrice: "",
+              discountRate: 0.5,
+              discountPrice: "0.035",
+            },
+            {
+              priceName: "Output",
+              displayName: "Output",
+              price: "0.281",
+              peakPrice: "",
+              priceUnit: "USD/million tokens",
+              specification: "",
+              usage: "",
+              referencePrice: "",
+              discountRate: 0.5,
+              discountPrice: "0.1405",
+            },
+            {
+              priceName: "Cache",
+              displayName: "Cache Hit",
+              price: "0.003",
+              peakPrice: "",
+              priceUnit: "USD/million tokens",
+              specification: "",
+              usage: "",
+              referencePrice: "",
+              discountRate: 0.5,
+              discountPrice: "0.0015",
+            },
+          ],
+        },
+      ],
+      modelSpecSet: {
+        size: "",
+        qpm: "300",
+        tpm: "10000000",
+        rpm: "",
+        ipm: "",
+        maxInputToken: "960k",
+        maxOutputToken: "64k",
+        contextLength: "1024K",
+        maxInferenceToken: "",
+        concurrency: "",
+        resolutions: [],
+        aspectRatios: [],
+        frameRates: [],
+        inputDescription: "",
+      },
+      chargeTypes: [],
+      paymentEnabled: false,
+      freeInfo: {
+        enabled: true,
+        capacitySize: 1000000,
+        unit: "token",
+      },
+      modelAccessInfo: {
+        modelSiteRegions: [
+          {
+            regions: ["ap-guangzhou", "ap-singapore"],
+            site: "domestic",
+          },
+        ],
+      },
+      createdAt: "2026-11-11T14:10:06.757+08:00",
+      updatedAt: "2026-11-11T14:10:06.757+08:00",
+      releaseAt: "2026-11-16T00:00:00.000Z",
+      summary: "A lighter, more efficient workhorse model for everyday use, built for high-frequency, large-scale scenarios such as everyday productivity.",
+      offlineAt: null,
+      modelBadges: [],
+      APIReference: "https://cloud.tencent.com/document/product/1823/132252",
+      disabledExperience: false,
+      extraModelIds: [],
+      providerIntroduction: "",
+      modelCapabilities: [
+        {
+          name: "AnthropicAPI",
+          value:
+            'curl -s -X POST \'https://test-tokenhub.tencentmaas.com/v1/messages\' \\\n  -H \'Content-Type: application/json\' \\\n  -H \'anthropic-version: 2023-06-01\' \\\n  -H "x-api-key: YOUR_API_KEY" \\\n  -d \'{\n    "model": "hy4-flash",\n    "messages": [{ "role": "user", "content": "Hello" }]\n  }\'',
+          displayName: "Anthropic API",
+          description: "Supports the Anthropic Messages API",
+          reference: "",
+        },
+        {
+          name: "Cache",
+          value: "true",
+          displayName: "Prompt Caching",
+          description: "Whether the model supports prompt caching",
+          reference: "",
+        },
+        {
+          name: "CompletionsAPI",
+          value:
+            'curl -X POST \'https://test-tokenhub.tencentmaas.com/v1/chat/completions\' \\\n  -H \'Authorization: Bearer YOUR_API_KEY\' \\\n  -H \'Content-Type: application/json\' \\\n  -d \'{\n    "model": "hy4-flash",\n    "messages": [\n      {"role": "system", "content": "You are a helpful assistant."},\n      {"role": "user", "content": "Hello"}\n    ],\n    "stream": false\n  }\'',
+          displayName: "Chat Completions API",
+          description: "Supports the OpenAI-compatible Chat Completions API",
+          reference: "",
+        },
+        {
+          name: "DeepThink",
+          value: "true",
+          displayName: "Reasoning",
+          description: "Whether the model supports reasoning",
+          reference: "",
+        },
+        {
+          name: "FunctionCall",
+          value: "true",
+          displayName: "Function Calling",
+          description: "Whether the model supports function calling",
+          reference: "",
+        },
+        {
+          name: "InputImage",
+          value: "true",
+          displayName: "Image Input",
+          description: "Whether the model accepts image inputs",
+          reference: "",
+        },
+        {
+          name: "InputText",
+          value: "true",
+          displayName: "Text Input",
+          description: "Whether the model accepts text inputs",
+          reference: "",
+        },
+        {
+          name: "OutputText",
+          value: "true",
+          displayName: "Text Output",
+          description: "Whether the model produces text outputs",
+          reference: "",
+        },
+        {
+          name: "ResponsesAPI",
+          value:
+            'curl -X POST \'https://test-tokenhub.tencentmaas.com/v1/responses\' \\\n  -H \'Authorization: Bearer YOUR_API_KEY\' \\\n  -H \'Content-Type: application/json\' \\\n  -d \'{\n    "model": "hy4-flash",\n    "instructions": "You are a helpful assistant.",\n    "input": "Hello",\n    "stream": false\n  }\'',
+          displayName: "Responses API",
+          description: "Supports the Responses API",
+          reference: "",
+        },
+        {
+          name: "StructOutput",
+          value: "true",
+          displayName: "Structured Outputs",
+          description: "Whether the model supports structured outputs",
+          reference: "",
+        },
+      ],
+    };
+
+    /* ==================== Dictionary config (keep in sync with modelInfo) ==================== */
+    const ASSET = "./CodeBuddyAssets/4704_28817/";
+    const ABILITY_FILTER = [
+      "Experience",
+      "DeepThink",
+      "FunctionCall",
+      "StructOutput",
+      "Cache",
+      "WebSearch",
+    ];
+    const INPUT_ABILITY_FILTER = [
+      "InputText",
+      "InputImage",
+      "InputVideo",
+      "Input3DModelFile",
+      "InputAudio",
+      "InputFile",
+    ];
+    const OUTPUT_ABILITY_FILTER = [
+      "OutputText",
+      "OutputImage",
+      "OutputVideo",
+      "Output3DModelFile",
+      "OutputAudio",
+      "OutputFile",
+    ];
+    const IN_OUTPUT_SHORT_NAME_MAP = {
+      InputText: "Text",
+      InputImage: "Image",
+      InputVideo: "Video",
+      Input3DModelFile: "3D Model",
+      InputAudio: "Audio",
+      InputFile: "File",
+      OutputText: "Text",
+      OutputImage: "Image",
+      OutputVideo: "Video",
+      Output3DModelFile: "3D Model",
+      OutputAudio: "Audio",
+      OutputFile: "File",
+    };
+    const LIMIT_FIELD_CONFIGS = [
+      {
+        key: "maxInputToken",
+        label: "Max Input Tokens",
+        modelTypes: ["Text", "Multimodal", "Embedding"],
+      },
+      {
+        key: "maxOutputToken",
+        label: "Max Output Tokens",
+        modelTypes: ["Text", "Multimodal", "Embedding"],
+      },
+      {
+        key: "contextLength",
+        label: "Context Window",
+        modelTypes: ["Text", "Multimodal", "Embedding"],
+      },
+      {
+        key: "tpm",
+        label: "Max TPM",
+        modelTypes: ["Text", "Multimodal", "Embedding"],
+      },
+      {
+        key: "qpm",
+        label: "Max RPM",
+        modelTypes: ["Text", "Multimodal", "Embedding"],
+      },
+      { key: "concurrency", label: "Default Concurrency" },
+    ];
+    const PROTOCOL_ITEMS = [
+      { key: "CompletionsAPI", label: "Chat Completions", showPath: true },
+      { key: "ResponsesAPI", label: "Responses", showPath: true },
+      {
+        key: "EmbeddingsMultimodalAPI",
+        label: "Embeddings Multimodal API",
+        showPath: true,
+      },
+      { key: "EmbeddingsAPI", label: "Embeddings API", showPath: true },
+      { key: "OpenAPI", label: "OpenAPI", showPath: false },
+      { key: "AnthropicAPI", label: "Anthropic", showPath: true },
+    ];
+
+    /* ==================== Utilities ==================== */
+    const $ = (id) => document.getElementById(id);
+
+    /** Create an element (text is always set via textContent to prevent XSS) */
+    const h = (tag, attrs = {}, children = []) => {
+      const el = document.createElement(tag);
+      Object.entries(attrs).forEach(([k, v]) => {
+        if (k === "className") el.className = v;
+        else if (k === "text") el.textContent = v;
+        else if (k.startsWith("on"))
+          el.addEventListener(k.slice(2).toLowerCase(), v);
+        else el.setAttribute(k, v);
+      });
+      []
+        .concat(children)
+        .filter(Boolean)
+        .forEach((c) => el.append(c));
+      return el;
+    };
+
+    const icon = (file, size = 16, alt = "") =>
+      h("img", { src: ASSET + file, width: size, height: size, alt });
+
+    /** Check icon (check-circle) */
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const CHECK_CIRCLE_PATH =
+      "M8.00016 14C11.3139 14 14.0002 11.3137 14.0002 8.00004C14.0002 4.68633 11.3139 2.00004 8.00016 2.00004C4.68646 2.00004 2.00016 4.68633 2.00016 8.00004C2.00016 11.3137 4.68645 14 8.00016 14ZM15.3335 8.00004C15.3335 12.0501 12.0503 15.3334 8.00016 15.3334C3.95008 15.3334 0.66683 12.0501 0.666831 8.00004C0.666831 3.94995 3.95008 0.666707 8.00016 0.666707C12.0503 0.666708 15.3335 3.94995 15.3335 8.00004ZM7.3335 10.6095L4.72402 8.00004L5.66683 7.05723L7.3335 8.7239L10.6668 5.39057L11.6096 6.33337L7.3335 10.6095Z";
+    const checkIcon = () => {
+      const svg = document.createElementNS(SVG_NS, "svg");
+      svg.setAttribute("class", "ruyi-icon ruyi-icon-check-circle");
+      svg.setAttribute("width", "16");
+      svg.setAttribute("height", "16");
+      svg.setAttribute("viewBox", "0 0 16 16");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("aria-label", "Supported");
+      const path = document.createElementNS(SVG_NS, "path");
+      path.setAttribute("d", CHECK_CIRCLE_PATH);
+      path.setAttribute("fill", "currentColor");
+      path.setAttribute("fill-rule", "evenodd");
+      path.setAttribute("clip-rule", "evenodd");
+      path.setAttribute("fill-opacity", "0.9");
+      svg.append(path);
+      return h("span", { className: "kv-check" }, svg);
+    };
+
+    let toastTimer;
+    const showToast = (msg) => {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("is-show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("is-show"), 1600);
+    };
+
+    const copyText = async (text) => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = h("textarea", {
+            style: "position:fixed;left:-9999px;top:-9999px",
+          });
+          ta.value = text;
+          document.body.append(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        showToast("Copied");
+      } catch (e) {
+        showToast("Copy failed");
+      }
+    };
+
+    /** Render the KV grid in rows of 2; append a placeholder when the count is odd */
+    const renderGrid = (container, items) => {
+      container.replaceChildren(...items);
+      if (items.length % 2 === 1) {
+        container.append(
+          h("div", {
+            className: "kv-item kv-item--placeholder",
+            style: "visibility:hidden",
+          }),
+        );
+      }
+    };
+
+    const kvItem = (labelChildren, valueChildren, valueClass = "kv-value") =>
+      h("div", { className: "kv-item" }, [
+        h("span", { className: "kv-label" }, labelChildren),
+        h("span", { className: valueClass }, valueChildren),
+      ]);
+
+    const extractPaths = (curl) => [
+      ...new Set(curl?.match(/\/v1\/[^\s'"\\]+/g) || []),
+    ];
+
+    const formatDiscount = (rate) =>
+      `Limited-time ${Number(((1 - rate) * 100).toFixed(1))}% off`;
+
+    /* ==================== Rendering ==================== */
+    const info = MODEL_INFO;
+    const isTextModel = ["Text", "MultiModal"].includes(info.modelType);
+
+    // Header
+    const renderHeader = () => {
+      document.title = `${info.displayName} - Model Details`;
+      $("modelName").textContent = info.displayName;
+      $("modelId").textContent = info.modelId;
+      $("modelLogo").append(
+        info.modelImage?.url
+          ? h("img", { src: info.modelImage.url, alt: info.displayName })
+          : h("span", { text: info.displayName?.slice(0, 2) || "M" }),
+      );
+      $("modelTags").replaceChildren(
+        ...(info.tags || []).map((tag) =>
+          h("span", { className: "tag", text: tag }),
+        ),
+      );
+      $("copyModelId").addEventListener("click", () =>
+        copyText(info.modelId),
+      );
+
+      const exp = $("btnExperience");
+      if (info.disabledExperience) {
+        exp.setAttribute("aria-disabled", "true");
+        exp.title = "Playground is not available for this model";
+        exp.style.opacity = "0.4";
+        exp.style.pointerEvents = "none";
+      } else {
+        exp.href =
+          "https://console.tencentcloud.com/tokenhub/models/detail?modelId=hy4-flash&regionId=1&from=featured";
+      }
+      $("btnDiff").href =
+        "https://console.tencentcloud.com/tokenhub/models/diff?models=hy4-flash,hy4&regionId=1&from=featured";
+    };
+
+    // Model Overview
+    const renderIntro = () => {
+      if (!info.description) {
+        $("sectionIntro").remove();
+        return;
+      }
+      $("modelDesc").textContent = info.description;
+    };
+
+    // Pricing
+    const renderPrice = () => {
+      const chargingInfo = info.modelChargingInfo || [];
+      const current = chargingInfo[0];
+      const items = (current?.chargingItems || []).filter(
+        (item) => !!item?.priceName,
+      );
+      const hasTokenPriceGuide = items.some(
+        (item) => item.priceName === "Token",
+      );
+
+      if (chargingInfo.length > 1) {
+        $("priceTitle").append(
+          h("span", { className: "capsule capsule--blue", text: "Tiered Pricing" }),
+        );
+      }
+      if (hasTokenPriceGuide) {
+        $("priceTitle").append(
+          h("span", { className: "section__divider" }),
+          h("span", {
+            className: "section__subtitle",
+            text: "Cost = Token price × Token usage",
+          }),
+        );
+      }
+
+      renderGrid(
+        $("priceGrid"),
+        items.map((item) => {
+          const label = [h("span", { text: item.displayName })];
+          if (item.discountPrice) {
+            label.push(
+              h(
+                "span",
+                { className: "discount-tag" },
+                h("span", { text: formatDiscount(item.discountRate) }),
+              ),
+            );
+          }
+          const value = item.discountPrice
+            ? [
+              h("del", { text: item.price }),
+              h("b", { text: item.discountPrice }),
+              h("span", { text: item.priceUnit }),
+            ]
+            : [
+              h("b", { text: item.price }),
+              h("span", { text: item.priceUnit }),
+            ];
+          return kvItem(label, value);
+        }),
+      );
+    };
+
+    // Model Capabilities
+    const renderAbility = () => {
+      if (!isTextModel) {
+        $("sectionAbility").remove();
+        return;
+      }
+      const abilities = ABILITY_FILTER.map((name) =>
+        info.modelCapabilities.find((c) => c.name === name),
+      ).filter(Boolean);
+      renderGrid(
+        $("abilityGrid"),
+        abilities.map((a) =>
+          kvItem(
+            h("span", { text: a.displayName }),
+            a.value === "true" ? checkIcon() : null,
+          ),
+        ),
+      );
+    };
+
+    // Input and Output Modalities
+    const renderInOut = () => {
+      const build = (label, filter) => {
+        const list = info.modelCapabilities.filter((c) =>
+          filter.includes(c.name),
+        );
+        const texts = [];
+        list.forEach((c, index) => {
+          if (index > 0)
+            texts.push(h("span", { className: "kv-texts__divider" }));
+          texts.push(
+            h("span", {
+              text: IN_OUTPUT_SHORT_NAME_MAP[c.name] || c.displayName,
+            }),
+          );
+        });
+        return kvItem(h("span", { text: label }), texts, "kv-texts");
+      };
+      const items = [
+        build("Input Modalities", INPUT_ABILITY_FILTER),
+        build("Output Modalities", OUTPUT_ABILITY_FILTER),
+      ];
+      const desc = info.modelSpecSet?.inputDescription;
+      if (desc) {
+        items.push(
+          kvItem(
+            h("span", { text: "Input Description" }),
+            h("span", { text: desc, title: desc }),
+          ),
+        );
+      }
+      renderGrid($("inOutGrid"), items);
+    };
+
+    // Model Limits
+    const renderLimit = () => {
+      const limits = LIMIT_FIELD_CONFIGS.filter(
+        (c) => !c.modelTypes || c.modelTypes.includes(info.modelType),
+      )
+        .map((c) => ({
+          name: c.label,
+          value: info.modelSpecSet?.[c.key] || "-",
+        }))
+        .filter((item) => item.value !== "-");
+      renderGrid(
+        $("limitGrid"),
+        limits.map((l) =>
+          kvItem(h("span", { text: l.name }), h("b", { text: l.value })),
+        ),
+      );
+    };
+
+    // API Protocols
+    const renderProtocol = () => {
+      const supported = PROTOCOL_ITEMS.map((item) => {
+        const cap = info.modelCapabilities.find((c) => c.name === item.key);
+        if (!cap?.value) return null;
+        return {
+          ...item,
+          paths: item.showPath ? extractPaths(cap.value) : [],
+        };
+      }).filter(Boolean);
+
+      if (!supported.length) {
+        $("sectionProtocol").remove();
+        return;
+      }
+      renderGrid(
+        $("protocolGrid"),
+        supported.map((item) => {
+          if (item.showPath && item.paths.length) {
+            const text = item.paths.join(", ");
+            const value = h(
+              "span",
+              {
+                className: "kv-copy",
+                title: "Click to copy",
+                onClick: () => copyText(text),
+              },
+              [h("span", { text }), checkIcon("3.svg", 16, "Copy")],
+            );
+            return kvItem(h("span", { text: item.label }), value);
+          }
+          return kvItem(h("span", { text: item.label }), checkIcon());
+        }),
+      );
+    };
+
+    renderHeader();
+    renderIntro();
+    renderPrice();
+    renderAbility();
+    renderInOut();
+    renderLimit();
+    renderProtocol();
+  </script>
+
+  <!-- Initialize the shared top nav and footer -->
+  <script>
+    if (window.QCPortalKit) {
+      window.QCPortalKit.init({
+        topNav: { theme: "default" },
+        footer: { theme: "default" },
+      });
+    }
+  </script>
+</body>
+
+</html>

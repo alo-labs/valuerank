@@ -21,6 +21,14 @@ def test_efforts_match_requires_the_same_label_or_a_documented_equivalent():
     assert em.efforts_match("qwen3.8-max", None, "high") is False
     assert em.efforts_match("unknown-model", None, "max") is False
     assert em.efforts_match("unknown-model", None, None) is True  # both unlabeled
+    # E4a: GPT-6.3 Astra (persistent) matches only persistent, never another effort.
+    assert em.efforts_match("gpt-6.3-astra-persistent", "persistent", "persistent") is True
+    assert em.efforts_match("gpt-6.3-astra-persistent", "persistent", "max") is False
+    assert em.efforts_match("gpt-6.3-astra", "max", "persistent") is False
+    # E4a: Tencent Hy4 Flash is plotted bare (effort None on the chart) at its page effort high.
+    assert em.efforts_match("tencent-hy4-flash", None, "high") is True
+    assert em.efforts_match("tencent-hy4-flash", None, "max") is False
+    assert em.efforts_match("tencent-hy4-flash", None, None) is True
 
 
 ROWS = [
@@ -58,6 +66,20 @@ def test_select_tb4_row_gives_each_ranked_effort_of_a_family_only_its_own_row():
     assert em.select_tb4_row("gpt-6.1-sol-xhigh", "xhigh", rows) is None
     assert em.tb4_model_ids("Opus 5.5") == ("claude-opus-5-5",)
     assert em.tb4_model_ids("Unknown") == ()
+    assert em.tb4_model_ids("GPT-6.3 Astra") == ("gpt-6.3-astra-persistent", "gpt-6.3-astra-medium", "gpt-6.3-astra-high", "gpt-6.3-astra-xhigh", "gpt-6.3-astra")
+    assert em.tb4_model_ids("Muse Ember 1.1") == ("muse-ember-1-1",)
+    assert em.tb4_model_ids("Tencent Hy4 Flash") == ("tencent-hy4-flash",)
+    assert em.tb4_model_ids("Hy4 Flash") == ("tencent-hy4-flash",)
+
+
+def test_select_tb4_row_persistent_and_tencent_exact_configurations_only():
+    rows = [{"model": "GPT-6.3 Astra (max)", "agent": "Codex", "resolutionRatePct": 68.2},
+            {"model": "Muse Ember 1.1 (xhigh)", "agent": "Muse Code", "resolutionRatePct": 47.3},
+            {"model": "Hy4 Flash (none)", "agent": "mini-SWE-agent", "resolutionRatePct": 11.8}]
+    assert em.select_tb4_row("gpt-6.3-astra", "max", rows)["resolutionRatePct"] == 68.2
+    assert em.select_tb4_row("gpt-6.3-astra-persistent", "persistent", rows) is None
+    assert em.select_tb4_row("muse-ember-1-1", "max", rows) is None  # xhigh is not max
+    assert em.select_tb4_row("tencent-hy4-flash", "high", rows) is None  # labelled "none", not the page effort
 
 
 def test_select_tb4_row_handles_rows_without_an_agent():

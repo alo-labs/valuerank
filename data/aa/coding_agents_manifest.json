@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-12-03",
+  "reviewedOn": "2026-12-17",
   "capture": "data/aa/coding_agents_capture.json",
   "rule": "Owner decision O64 (2026-10-25): every Coding Agent Index row AA lists is registered here by AA's row id, either as the exact record of one cohort configuration or as not a cohort configuration with a reason. A captured row whose id is absent, whose label differs, or a registered row AA no longer lists stops the build until this manifest is reviewed; the label grammar of E267 is a cross-check, and any disagreement with it also stops the build.",
   "rows": {
@@ -64,8 +64,23 @@
       "classification": "exact",
       "configurationId": "claude-opus-5-5"
     },
+    "50bbc9b99245e3d4c258a6fbd7af8575": {
+      "label": "Claude Code - Claude Opus 5.5 (Medium, Default Fallback)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
     "4d278d53a18fbdcb5138d11466ea0b1b": {
       "label": "Claude Code - Claude Sonnet 5.5 (Max, Default Fallback)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "45dbb3a650507c245c8c41f002b48efb": {
+      "label": "Claude Code - Claude Sonnet 5.5 (Medium, Default Fallback)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "79f7a4eb55eacb3274109fe6f099ebcb": {
+      "label": "Claude Code - ERNIE 5.5 Flash Preview",
       "classification": "other",
       "reason": "model outside the cohort (O51)"
     },
@@ -164,18 +179,48 @@
       "classification": "exact",
       "configurationId": "gpt-6.2-sol-xhigh"
     },
+    "0e83808f70b1124acfd892d02c7ac3f2": {
+      "label": "Codex - GPT-6.3 Astra (High)",
+      "classification": "exact",
+      "configurationId": "gpt-6.3-astra-high"
+    },
+    "bfc98a2316b83cc166359582d5a49452": {
+      "label": "Codex - GPT-6.3 Astra (Low)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "5ed77e67e5fff5913148e72e3ae8da3f": {
+      "label": "Codex - GPT-6.3 Astra (Max)",
+      "classification": "exact",
+      "configurationId": "gpt-6.3-astra"
+    },
+    "8c895278ebc286c44186261ca2b8ec96": {
+      "label": "Codex - GPT-6.3 Astra (Medium)",
+      "classification": "exact",
+      "configurationId": "gpt-6.3-astra-medium"
+    },
+    "daf1acd838198b2c92621a77d40774ba": {
+      "label": "Codex - GPT-6.3 Astra (Xhigh)",
+      "classification": "exact",
+      "configurationId": "gpt-6.3-astra-xhigh"
+    },
     "4553886307abc03b6a785a5e0a54bcec": {
-      "label": "DeepSeek Harness - DeepSeek V4.1 Flash 1017 (Max)",
+      "label": "DSH - DeepSeek V4.1 Flash 1017 (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "d20d174e8840a19217422250b19d1368": {
+      "label": "DSH - DeepSeek V4.1 Flash 1214 (Max)",
       "classification": "other",
       "reason": "model outside the cohort (O51)"
     },
     "c22f4fc2ed19f3839b073eee07189cb1": {
-      "label": "DeepSeek Harness - GLM-5.3-Flash (Max)",
+      "label": "DSH - GLM-5.3-Flash (Max)",
       "classification": "other",
       "reason": "model outside the cohort (O51)"
     },
     "3f41f2dc009ca8115d3ac2793a0aa4c5": {
-      "label": "DeepSeek Harness - GPT-6 Luna (Max)",
+      "label": "DSH - GPT-6 Luna (Max)",
       "classification": "other",
       "reason": "another effort or variant of a cohort model, not a cohort configuration"
     },
@@ -194,6 +239,11 @@
       "classification": "other",
       "reason": "several models in one row (E267)"
     },
+    "67d0d20f297e10e1de111e2291ceebed": {
+      "label": "GitHub Copilot - Copilot Fusion (max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
     "1a01cc82b1cc49d878a39abd10332271": {
       "label": "GitHub Copilot - GLM-5.3-Flash (Max)",
       "classification": "other",
@@ -203,6 +253,16 @@
       "label": "GitHub Copilot - GPT-6 Luna (Max)",
       "classification": "other",
       "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "018a76df24f4269c568214cea47695e6": {
+      "label": "GitHub Copilot - MAI Code 2",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "00d00ed401f759e666d469a0f7e99133": {
+      "label": "GitHub Copilot - MAI Code 2.1 (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
     },
     "e95951bb3d47e678e458c095051a40b5": {
       "label": "Grok Build - GLM-5.3-Flash (Max)",
@@ -273,6 +333,11 @@
       "label": "Muse Code - Muse Ember (Max)",
       "classification": "exact",
       "configurationId": "muse-ember"
+    },
+    "f9ae65b1cb63ed0a2f249b75a6f9d0fc": {
+      "label": "Muse Code - Muse Ember 1.1 (Max)",
+      "classification": "exact",
+      "configurationId": "muse-ember-1-1"
     },
     "8180f45e6f53fc70033de79909aa3b6c": {
       "label": "Muse Code - Muse Spark 1.3 (Max)",

@@ -1,0 +1,5669 @@
+{
+ "schema": "valuerank-coverage/2026-12-17 (E2b build_coverage.py; 2026-12-03 shape kept, extended with vulcan-bench and argo-bench boards)",
+ "capturedAt": "2026-12-17T04:54:47Z (AA pages); third-party boards read 2026-12-17T04:27:35Z..04:28:14Z (E2a) plus rendered tbench.ai 2026-12-17T04:52:05Z",
+ "readAt": {
+  "bug-hunt": "2026-12-17T04:27:37Z",
+  "vulcan-bench": "2026-12-17T04:27:41Z",
+  "livebench2-overall": "2026-12-17T04:27:35Z",
+  "aicd": "2026-12-17T04:28:14Z (Livewire all-rows); page 2026-12-17T04:28:11Z",
+  "argo-bench": "2026-12-17T04:27:53Z",
+  "tbench-4": "2026-12-17T04:52:05.303Z"
+ },
+ "cutoff": "release cutoff is fixed by E4's build (O65); this coverage is built for a cutoff on or before 2026-12-22 so the 2026-12-17 leaf searches sit within 7 days (O36)",
+ "previousCutoff": "2026-12-03 (research/2026-12-03-recapture/third-party/coverage-2026-12-03.json, 31 configurations)",
+ "cohort": "research/2026-12-17-ember-1-1-admission/aa/cohort.json (38 configurations: 16 frontier, 13 near, 9 retained; sha256 5b52f23259ae9785394b9ccb0a61dd79df486410d499d966e7581f62b7446287)",
+ "retained": [
+  "claude-haiku-5-5-low",
+  "claude-haiku-5-5-medium",
+  "muse-ember-xhigh",
+  "muse-ember",
+  "gpt-6.1-sol-medium",
+  "gemini-4-carbon",
+  "claude-opus-5-5",
+  "claude-haiku-5-5",
+  "gpt-6-luna-xhigh"
+ ],
+ "statusRule": "exact = source row names the same model version and the same reasoning effort as the AA configuration; plausible = same model, effort not confirmable (no cohort cell is plausible at this cutoff: every non-exact cell is absent with the reason in its note); absent = no exact row (schema word kept from 2026-12-03). No value is transferred across efforts or versions (O36). Harness rules as before (E206 Bug Hunt largest-sample; E268 AICD single-row selection). Terminal-Bench coverage is the rendered tbench.ai 4.1 read (gap-fill reference; the leaf itself is AA's run, O37, and AA carries it for every configuration).",
+ "laterRowCheck": "No Bug Hunt row is dated on/after 2026-12-17 (newest 2026-12-14, O69 clear on this capture); AI Coding Daily newest tested 2026-12-15; tbench.ai newest release date 2026-12-14; LiveBench 20261106 edited in place 2026-12-16 (before the capture day). E4 re-checks O60/O69 against the release cutoff instant.",
+ "aaLeaves": {
+  "gpt-6-luna-low": {
+   "aaSlug": "gpt-6-luna-low",
+   "values": {
+    "frontierCode": 0.0219545454545455,
+    "gdpPdf": 0.09,
+    "automationBench": 0.12049187272690505,
+    "hle": 0.102,
+    "tbScience": 0.00952380952380952,
+    "critpt": 0.095,
+    "terminalBench": 0,
+    "omniscience": -18.1
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-luna-low (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gpt-6-luna-medium": {
+   "aaSlug": "gpt-6-luna-medium",
+   "values": {
+    "frontierCode": 0.127693181818182,
+    "gdpPdf": 0.138,
+    "automationBench": 0.4046136879135791,
+    "hle": 0.151,
+    "tbScience": 0.0142857142857143,
+    "critpt": 0.275,
+    "terminalBench": 0.0252525252525253,
+    "omniscience": -13.566666666666666
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-luna-medium (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "tencent-hy4-flash": {
+   "aaSlug": "tencent-hy4-flash",
+   "values": {
+    "frontierCode": 0.199553535353535,
+    "gdpPdf": 0.178,
+    "automationBench": 0.6096875873915528,
+    "hle": 0.179,
+    "tbScience": 0.0428571428571429,
+    "critpt": 0.31,
+    "terminalBench": 0.171717171717172,
+    "omniscience": -24.666666666666668
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/tencent-hy4-flash (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "muse-ember-1-1": {
+   "aaSlug": "muse-ember-1-1",
+   "values": {
+    "frontierCode": 0.297312878787879,
+    "gdpPdf": 0.274,
+    "automationBench": 0.7159383396642525,
+    "hle": 0.29,
+    "tbScience": 0.271428571428571,
+    "critpt": 0.465,
+    "terminalBench": 0.54040404040404,
+    "omniscience": 6.833333333333333
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/muse-ember-1-1 (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gpt-6.1-terra-high": {
+   "aaSlug": "gpt-6-1-terra-high",
+   "values": {
+    "frontierCode": 0.37457904040404,
+    "gdpPdf": 0.28,
+    "automationBench": 0.584605963496433,
+    "hle": 0.354,
+    "tbScience": 0.333333333333333,
+    "critpt": 0.615,
+    "terminalBench": 0.429292929292929,
+    "omniscience": 27.766666666666666
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-1-terra-high (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gpt-6.1-terra-xhigh": {
+   "aaSlug": "gpt-6-1-terra-xhigh",
+   "values": {
+    "frontierCode": 0.368595202020202,
+    "gdpPdf": 0.266,
+    "automationBench": 0.5992855956353923,
+    "hle": 0.423,
+    "tbScience": 0.419047619047619,
+    "critpt": 0.605,
+    "terminalBench": 0.464646464646465,
+    "omniscience": 28.933333333333334
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-1-terra-xhigh (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gpt-6.2-sol-medium": {
+   "aaSlug": "gpt-6-2-sol-medium",
+   "values": {
+    "frontierCode": 0.413984848484848,
+    "gdpPdf": 0.292,
+    "automationBench": 0.7028139746749251,
+    "hle": 0.507,
+    "tbScience": 0.604761904761905,
+    "critpt": 0.64,
+    "terminalBench": 0.535353535353535,
+    "omniscience": 34.2
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-2-sol-medium (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gpt-6.2-sol-high": {
+   "aaSlug": "gpt-6-2-sol-high",
+   "values": {
+    "frontierCode": 0.40224898989899,
+    "gdpPdf": 0.288,
+    "automationBench": 0.6985330673395808,
+    "hle": 0.583,
+    "tbScience": 0.676190476190476,
+    "critpt": 0.615,
+    "terminalBench": 0.580808080808081,
+    "omniscience": 38.3
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-2-sol-high (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gpt-6.2-sol-xhigh": {
+   "aaSlug": "gpt-6-2-sol-xhigh",
+   "values": {
+    "frontierCode": 0.427523484848485,
+    "gdpPdf": 0.284,
+    "automationBench": 0.705524736092306,
+    "hle": 0.618,
+    "tbScience": 0.666666666666667,
+    "critpt": 0.625,
+    "terminalBench": 0.55050505050505,
+    "omniscience": 38.6
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-2-sol-xhigh (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gpt-6.2-sol": {
+   "aaSlug": "gpt-6-2-sol",
+   "values": {
+    "frontierCode": 0.443797727272727,
+    "gdpPdf": 0.3,
+    "automationBench": 0.7127833267998683,
+    "hle": 0.64,
+    "tbScience": 0.676190476190476,
+    "critpt": 0.625,
+    "terminalBench": 0.601010101010101,
+    "omniscience": 40.36666666666667
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-2-sol (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gpt-6.3-astra-high": {
+   "aaSlug": "gpt-6-3-astra-high",
+   "values": {
+    "frontierCode": 0.449530050505051,
+    "gdpPdf": 0.32,
+    "automationBench": 0.740688687058994,
+    "hle": 0.66,
+    "tbScience": 0.780952380952381,
+    "critpt": 0.705,
+    "terminalBench": 0.641414141414141,
+    "omniscience": 43.1
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-high (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gpt-6.2-astra-xhigh": {
+   "aaSlug": "gpt-6-2-astra-xhigh",
+   "values": {
+    "frontierCode": 0.489513383838384,
+    "gdpPdf": 0.28,
+    "automationBench": 0.7605659882991926,
+    "hle": 0.673,
+    "tbScience": 0.785714285714286,
+    "critpt": 0.705,
+    "terminalBench": 0.661616161616162,
+    "omniscience": 48.266666666666666
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-2-astra-xhigh (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gpt-6.3-astra-xhigh": {
+   "aaSlug": "gpt-6-3-astra-xhigh",
+   "values": {
+    "frontierCode": 0.446460858585859,
+    "gdpPdf": 0.332,
+    "automationBench": 0.7470701448242315,
+    "hle": 0.691,
+    "tbScience": 0.79047619047619,
+    "critpt": 0.71,
+    "terminalBench": 0.666666666666667,
+    "omniscience": 44.9
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-xhigh (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gpt-6.2-astra": {
+   "aaSlug": "gpt-6-2-astra",
+   "values": {
+    "frontierCode": 0.453801767676768,
+    "gdpPdf": 0.298,
+    "automationBench": 0.7724838304241671,
+    "hle": 0.722,
+    "tbScience": 0.780952380952381,
+    "critpt": 0.715,
+    "terminalBench": 0.646464646464647,
+    "omniscience": 50
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-2-astra (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gpt-6.3-astra": {
+   "aaSlug": "gpt-6-3-astra",
+   "values": {
+    "frontierCode": 0.483619949494949,
+    "gdpPdf": 0.316,
+    "automationBench": 0.7616766210177293,
+    "hle": 0.739,
+    "tbScience": 0.828571428571429,
+    "critpt": 0.72,
+    "terminalBench": 0.661616161616162,
+    "omniscience": 43.2
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-3-astra (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "claude-fable-5-2": {
+   "aaSlug": "claude-fable-5-2",
+   "values": {
+    "frontierCode": 0.487597222222222,
+    "gdpPdf": 0.242,
+    "automationBench": 0.7642233832611831,
+    "hle": 0.802,
+    "tbScience": 0.733333333333333,
+    "critpt": 0.765,
+    "terminalBench": 0.616161616161616,
+    "omniscience": 66.76666666666667
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/claude-fable-5-2 (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gpt-6-luna-high": {
+   "aaSlug": "gpt-6-luna-high",
+   "values": {
+    "frontierCode": 0.186015151515152,
+    "gdpPdf": 0.182,
+    "automationBench": 0.4782449139916615,
+    "hle": 0.156,
+    "tbScience": 0.0285714285714286,
+    "critpt": 0.31,
+    "terminalBench": 0.0505050505050505,
+    "omniscience": -12.8
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-luna-high (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gpt-6.1-terra-medium": {
+   "aaSlug": "gpt-6-1-terra-medium",
+   "values": {
+    "frontierCode": 0.345359343434343,
+    "gdpPdf": 0.284,
+    "automationBench": 0.5780171778957812,
+    "hle": 0.313,
+    "tbScience": 0.247619047619048,
+    "critpt": 0.565,
+    "terminalBench": 0.318181818181818,
+    "omniscience": 26.6
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-1-terra-medium (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gpt-6.2-sol-low": {
+   "aaSlug": "gpt-6-2-sol-low",
+   "values": {
+    "frontierCode": 0.313682323232323,
+    "gdpPdf": 0.286,
+    "automationBench": 0.6323411367140339,
+    "hle": 0.345,
+    "tbScience": 0.371428571428571,
+    "critpt": 0.58,
+    "terminalBench": 0.378787878787879,
+    "omniscience": 24.766666666666666
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-2-sol-low (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gpt-6.3-astra-medium": {
+   "aaSlug": "gpt-6-3-astra-medium",
+   "values": {
+    "frontierCode": 0.447755555555556,
+    "gdpPdf": 0.324,
+    "automationBench": 0.7231829635089111,
+    "hle": 0.562,
+    "tbScience": 0.733333333333333,
+    "critpt": 0.665,
+    "terminalBench": 0.606060606060606,
+    "omniscience": 40.63333333333333
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-medium (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gpt-6.1-sol": {
+   "aaSlug": "gpt-6-1-sol",
+   "values": {
+    "frontierCode": 0.406262878787879,
+    "gdpPdf": 0.31,
+    "automationBench": 0.6486844882398171,
+    "hle": 0.588,
+    "tbScience": 0.580952380952381,
+    "critpt": 0.695,
+    "terminalBench": 0.565656565656566,
+    "omniscience": 42.03333333333333
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-1-sol (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gpt-6.2-astra-medium": {
+   "aaSlug": "gpt-6-2-astra-medium",
+   "values": {
+    "frontierCode": 0.46559797979798,
+    "gdpPdf": 0.284,
+    "automationBench": 0.7283488043087559,
+    "hle": 0.56,
+    "tbScience": 0.747619047619048,
+    "critpt": 0.675,
+    "terminalBench": 0.590909090909091,
+    "omniscience": 44.766666666666666
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-2-astra-medium (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gemini-4-neon-medium": {
+   "aaSlug": "gemini-4-neon-medium",
+   "values": {
+    "frontierCode": 0.369268434343434,
+    "gdpPdf": 0.328,
+    "automationBench": 0.7780512672067629,
+    "hle": 0.636,
+    "tbScience": 0.547619047619048,
+    "critpt": 0.615,
+    "terminalBench": 0.55050505050505,
+    "omniscience": 51.1
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gemini-4-neon-medium (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gpt-6.2-astra-high": {
+   "aaSlug": "gpt-6-2-astra-high",
+   "values": {
+    "frontierCode": 0.471319444444444,
+    "gdpPdf": 0.286,
+    "automationBench": 0.7601806664137661,
+    "hle": 0.659,
+    "tbScience": 0.752380952380952,
+    "critpt": 0.715,
+    "terminalBench": 0.621212121212121,
+    "omniscience": 46.766666666666666
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-2-astra-high (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gemini-4-neon-high": {
+   "aaSlug": "gemini-4-neon-high",
+   "values": {
+    "frontierCode": 0.432772727272727,
+    "gdpPdf": 0.334,
+    "automationBench": 0.792440904479822,
+    "hle": 0.684,
+    "tbScience": 0.657142857142857,
+    "critpt": 0.59,
+    "terminalBench": 0.636363636363636,
+    "omniscience": 53.766666666666666
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gemini-4-neon-high (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "claude-fable-5-2-high": {
+   "aaSlug": "claude-fable-5-2-high",
+   "values": {
+    "frontierCode": 0.491275757575758,
+    "gdpPdf": 0.218,
+    "automationBench": 0.7135975994544773,
+    "hle": 0.738,
+    "tbScience": 0.7,
+    "critpt": 0.73,
+    "terminalBench": 0.601010101010101,
+    "omniscience": 64.03333333333333
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/claude-fable-5-2-high (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gemini-4-neon": {
+   "aaSlug": "gemini-4-neon",
+   "values": {
+    "frontierCode": 0.444105303030303,
+    "gdpPdf": 0.28,
+    "automationBench": 0.7933804374911678,
+    "hle": 0.713,
+    "tbScience": 0.7,
+    "critpt": 0.605,
+    "terminalBench": 0.651515151515151,
+    "omniscience": 54.766666666666666
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gemini-4-neon (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "claude-fable-5-2-xhigh": {
+   "aaSlug": "claude-fable-5-2-xhigh",
+   "values": {
+    "frontierCode": 0.475810858585859,
+    "gdpPdf": 0.214,
+    "automationBench": 0.7416293165236524,
+    "hle": 0.758,
+    "tbScience": 0.676190476190476,
+    "critpt": 0.735,
+    "terminalBench": 0.616161616161616,
+    "omniscience": 64.76666666666667
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/claude-fable-5-2-xhigh (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gpt-6.3-astra-persistent": {
+   "aaSlug": "gpt-6-3-astra-persistent",
+   "values": {
+    "frontierCode": 0.480535858585859,
+    "gdpPdf": 0.32,
+    "automationBench": 0.7483851335962113,
+    "hle": 0.746,
+    "tbScience": 0.79047619047619,
+    "critpt": 0.715,
+    "terminalBench": 0.636363636363636,
+    "omniscience": 43.833333333333336
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-persistent (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "claude-haiku-5-5-low": {
+   "aaSlug": "claude-haiku-5-5-low",
+   "values": {
+    "frontierCode": 0.0803666666666667,
+    "gdpPdf": 0.112,
+    "automationBench": 0.22910812181110643,
+    "hle": 0.141,
+    "tbScience": 0.019047619047619,
+    "critpt": 0.215,
+    "terminalBench": 0.126262626262626,
+    "omniscience": 2.1666666666666665
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/claude-haiku-5-5-low (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "claude-haiku-5-5-medium": {
+   "aaSlug": "claude-haiku-5-5-medium",
+   "values": {
+    "frontierCode": 0.16091994949495,
+    "gdpPdf": 0.152,
+    "automationBench": 0.2858961481429316,
+    "hle": 0.168,
+    "tbScience": 0.0714285714285714,
+    "critpt": 0.305,
+    "terminalBench": 0.151515151515152,
+    "omniscience": 4.166666666666667
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/claude-haiku-5-5-medium (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "muse-ember-xhigh": {
+   "aaSlug": "muse-ember-xhigh",
+   "values": {
+    "frontierCode": 0.21974898989899,
+    "gdpPdf": 0.224,
+    "automationBench": 0.6670632837564682,
+    "hle": 0.236,
+    "tbScience": 0.176190476190476,
+    "critpt": 0.385,
+    "terminalBench": 0.358585858585859,
+    "omniscience": 7.733333333333333
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/muse-ember-xhigh (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "muse-ember": {
+   "aaSlug": "muse-ember",
+   "values": {
+    "frontierCode": 0.26967601010101,
+    "gdpPdf": 0.228,
+    "automationBench": 0.6807901586086508,
+    "hle": 0.251,
+    "tbScience": 0.2,
+    "critpt": 0.39,
+    "terminalBench": 0.419191919191919,
+    "omniscience": 7.366666666666666
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/muse-ember (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gpt-6.1-sol-medium": {
+   "aaSlug": "gpt-6-1-sol-medium",
+   "values": {
+    "frontierCode": 0.333875757575758,
+    "gdpPdf": 0.3,
+    "automationBench": 0.6257350970435687,
+    "hle": 0.46,
+    "tbScience": 0.371428571428571,
+    "critpt": 0.67,
+    "terminalBench": 0.47979797979798,
+    "omniscience": 40.166666666666664
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-1-sol-medium (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gemini-4-carbon": {
+   "aaSlug": "gemini-4-carbon",
+   "values": {
+    "frontierCode": 0.405606060606061,
+    "gdpPdf": 0.284,
+    "automationBench": 0.7781660572624064,
+    "hle": 0.691,
+    "tbScience": 0.647619047619048,
+    "critpt": 0.69,
+    "terminalBench": 0.661616161616162,
+    "omniscience": 53.5
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gemini-4-carbon (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "claude-opus-5-5": {
+   "aaSlug": "claude-opus-5-5",
+   "values": {
+    "frontierCode": 0.468989141414141,
+    "gdpPdf": 0.262,
+    "automationBench": 0.6953868128636069,
+    "hle": 0.679,
+    "tbScience": 0.59047619047619,
+    "critpt": 0.68,
+    "terminalBench": 0.590909090909091,
+    "omniscience": 48.13333333333333
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/claude-opus-5-5 (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "claude-haiku-5-5": {
+   "aaSlug": "claude-haiku-5-5-xhigh",
+   "values": {
+    "frontierCode": 0.299334090909091,
+    "gdpPdf": 0.182,
+    "automationBench": 0.35953889773428194,
+    "hle": 0.288,
+    "tbScience": 0.180952380952381,
+    "critpt": 0.475,
+    "terminalBench": 0.287878787878788,
+    "omniscience": 7.833333333333333
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/claude-haiku-5-5-xhigh (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  },
+  "gpt-6-luna-xhigh": {
+   "aaSlug": "gpt-6-luna-xhigh",
+   "values": {
+    "frontierCode": 0.184238888888889,
+    "gdpPdf": 0.186,
+    "automationBench": 0.47800686767566575,
+    "hle": 0.189,
+    "tbScience": 0.0523809523809524,
+    "critpt": 0.37,
+    "terminalBench": 0.0808080808080808,
+    "omniscience": -12.966666666666667
+   },
+   "missing": [],
+   "source": "https://artificialanalysis.ai/models/gpt-6-luna-xhigh (E1 page captured 2026-12-17T04:54:47Z, aa-pages.json)"
+  }
+ },
+ "benchmarks": [
+  {
+   "key": "bug-hunt",
+   "name": "Bug Hunt Bench",
+   "updated": "2026-12-14",
+   "readAt": "2026-12-17T04:27:37Z",
+   "sourceUrl": "https://bughunt.productcompass.pm/data/benchmark.json; https://github.com/phuryn/bug-hunt-bench/tree/436b2f3ffeae4fbb6c38ceb06af9435549b703aa/results",
+   "sourceCommit": "436b2f3ffeae4fbb6c38ceb06af9435549b703aa",
+   "metric": "planted bugs fixed of 105 (the board's published mean), with the genuine unplanted bugs fixed (extras); the O163/O170 leaf is planted + extras as a percentage of the board's largest planted count plus its largest unplanted count over every run on the whole board (recomputed at every release). `value` here is the planted mean (2026-12-03 shape); `leafFound` and `leafPctAtThisScale` carry the O170 leaf computation.",
+   "matching": "the board's current row (not superseded) for the same model and effort; the owner's largest-sample mean when repeated runs exist (E206), a tie broken only by a recorded selection reason (no cohort tie arises)",
+   "harness": "each model's native agentic CLI (named per row)",
+   "o69Check": "no row is dated on or after 2026-12-17 (newest 2026-12-14); meta.updated is 2026-12-14; HEAD 436b2f3 is dated 2026-12-14 (O69 clear on this capture; E4 re-checks at build)",
+   "scale": {
+    "maxPlanted": 64.7,
+    "maxUnplanted": 92.3,
+    "scale": 157.0,
+    "maxPlantedRuns": [
+     "GPT-6.3 Astra (max effort) - mean of 3"
+    ],
+    "maxUnplantedRuns": [
+     "DeepSeek V4.1 Flash 1214 (max effort, DeepSeek Harness) - mean of 3"
+    ],
+    "note": "O170 denominator over every run in the 254-run board at 436b2f3. E4's build sets the same scale from data/bug_hunt.json (value_v3.set_bug_hunt_scale)."
+   },
+   "coverage": {
+    "gpt-6-luna-low": {
+     "status": "exact",
+     "value": 4.7,
+     "sourceLabel": "GPT-6 Luna (low effort) - mean of 3",
+     "effort": "low",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "CODEX CLI 0.174.0",
+     "date": "2026-12-08",
+     "nRuns": 3,
+     "featured": false,
+     "extras": 3.7,
+     "leafFound": 8.4,
+     "leafPctAtThisScale": 5.3503,
+     "supersededRowsOnBoard": [
+      {
+       "id": "GPT-6 Luna (low effort)",
+       "fixed": 4,
+       "extras": 9,
+       "nRuns": 1,
+       "date": "2026-09-23"
+      }
+     ]
+    },
+    "gpt-6-luna-medium": {
+     "status": "exact",
+     "value": 3.7,
+     "sourceLabel": "GPT-6 Luna (medium effort) - mean of 3",
+     "effort": "medium",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "CODEX CLI 0.174.0",
+     "date": "2026-12-08",
+     "nRuns": 3,
+     "featured": false,
+     "extras": 2.3,
+     "leafFound": 6.0,
+     "leafPctAtThisScale": 3.8217,
+     "supersededRowsOnBoard": [
+      {
+       "id": "GPT-6 Luna (medium effort)",
+       "fixed": 4,
+       "extras": 0,
+       "nRuns": 1,
+       "date": "2026-09-23"
+      }
+     ]
+    },
+    "tencent-hy4-flash": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No Tencent Hy4 Flash row at any effort. The board's Tencent rows are Hy4 Preview (default effort, 2026-08-28), a different model and effort; nothing is transferred (O36). No mention of 'Hy4 Flash' in the 254-run board at 436b2f3."
+    },
+    "muse-ember-1-1": {
+     "status": "exact",
+     "value": 34.8,
+     "sourceLabel": "Muse Ember 1.1 (max effort, Muse Code, Meta API) - mean of 5",
+     "effort": "max",
+     "note": null,
+     "harness": "Muse Code / Meta API",
+     "harnessVersion": "Muse Code 1.4.28",
+     "date": "2026-12-09",
+     "nRuns": 5,
+     "featured": false,
+     "extras": 71.2,
+     "leafFound": 106.0,
+     "leafPctAtThisScale": 67.5159,
+     "supersededRowsOnBoard": [
+      {
+       "id": "Muse Ember 1.1 (max effort, Muse Code, Meta API) - mean of 3",
+       "fixed": 35.3,
+       "extras": 78,
+       "nRuns": 3,
+       "date": "2026-12-09"
+      }
+     ]
+    },
+    "gpt-6.1-terra-high": {
+     "status": "exact",
+     "value": 9.7,
+     "sourceLabel": "GPT-6.1 Terra (high effort) - mean of 3",
+     "effort": "high",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.159.0",
+     "date": "2026-10-26",
+     "nRuns": 3,
+     "featured": false,
+     "extras": 6.7,
+     "leafFound": 16.4,
+     "leafPctAtThisScale": 10.4459
+    },
+    "gpt-6.1-terra-xhigh": {
+     "status": "exact",
+     "value": 11.3,
+     "sourceLabel": "GPT-6.1 Terra (xhigh effort) - mean of 3",
+     "effort": "xhigh",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.159.0",
+     "date": "2026-10-26",
+     "nRuns": 3,
+     "featured": false,
+     "extras": 17,
+     "leafFound": 28.3,
+     "leafPctAtThisScale": 18.0255
+    },
+    "gpt-6.2-sol-medium": {
+     "status": "exact",
+     "value": 45.7,
+     "sourceLabel": "GPT-6.2 Sol (medium effort) - mean of 3",
+     "effort": "medium",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.166.0",
+     "date": "2026-11-18",
+     "nRuns": 3,
+     "featured": false,
+     "extras": 49.3,
+     "leafFound": 95.0,
+     "leafPctAtThisScale": 60.5096
+    },
+    "gpt-6.2-sol-high": {
+     "status": "exact",
+     "value": 49.7,
+     "sourceLabel": "GPT-6.2 Sol (high effort) - mean of 3",
+     "effort": "high",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.166.0",
+     "date": "2026-11-18",
+     "nRuns": 3,
+     "featured": false,
+     "extras": 52.7,
+     "leafFound": 102.4,
+     "leafPctAtThisScale": 65.2229
+    },
+    "gpt-6.2-sol-xhigh": {
+     "status": "exact",
+     "value": 49,
+     "sourceLabel": "GPT-6.2 Sol (xhigh effort) - mean of 3",
+     "effort": "xhigh",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.166.0",
+     "date": "2026-11-18",
+     "nRuns": 3,
+     "featured": true,
+     "extras": 52.3,
+     "leafFound": 101.3,
+     "leafPctAtThisScale": 64.5223
+    },
+    "gpt-6.2-sol": {
+     "status": "exact",
+     "value": 54.7,
+     "sourceLabel": "GPT-6.2 Sol (max effort) - mean of 3",
+     "effort": "max",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.166.0",
+     "date": "2026-11-18",
+     "nRuns": 3,
+     "featured": true,
+     "extras": 56,
+     "leafFound": 110.7,
+     "leafPctAtThisScale": 70.5096
+    },
+    "gpt-6.3-astra-high": {
+     "status": "exact",
+     "value": 59.7,
+     "sourceLabel": "GPT-6.3 Astra (high effort) - mean of 3",
+     "effort": "high",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.177.1",
+     "date": "2026-12-11",
+     "nRuns": 3,
+     "featured": false,
+     "extras": 63.3,
+     "leafFound": 123.0,
+     "leafPctAtThisScale": 78.3439
+    },
+    "gpt-6.2-astra-xhigh": {
+     "status": "exact",
+     "value": 60.2,
+     "sourceLabel": "GPT-6.2 Astra (xhigh effort) - mean of 5",
+     "effort": "xhigh",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.166.0",
+     "date": "2026-11-18",
+     "nRuns": 5,
+     "featured": false,
+     "extras": 72,
+     "leafFound": 132.2,
+     "leafPctAtThisScale": 84.2038,
+     "supersededRowsOnBoard": [
+      {
+       "id": "GPT-6.2 Astra (xhigh effort) - mean of 3",
+       "fixed": 60,
+       "extras": 76,
+       "nRuns": 3,
+       "date": "2026-11-18"
+      }
+     ]
+    },
+    "gpt-6.3-astra-xhigh": {
+     "status": "exact",
+     "value": 63.3,
+     "sourceLabel": "GPT-6.3 Astra (xhigh effort) - mean of 3",
+     "effort": "xhigh",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.177.1",
+     "date": "2026-12-11",
+     "nRuns": 3,
+     "featured": true,
+     "extras": 59.7,
+     "leafFound": 123.0,
+     "leafPctAtThisScale": 78.3439
+    },
+    "gpt-6.2-astra": {
+     "status": "exact",
+     "value": 62.7,
+     "sourceLabel": "GPT-6.2 Astra (max effort) - mean of 3",
+     "effort": "max",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.166.0",
+     "date": "2026-11-18",
+     "nRuns": 3,
+     "featured": false,
+     "extras": 60,
+     "leafFound": 122.7,
+     "leafPctAtThisScale": 78.1529
+    },
+    "gpt-6.3-astra": {
+     "status": "exact",
+     "value": 64.7,
+     "sourceLabel": "GPT-6.3 Astra (max effort) - mean of 3",
+     "effort": "max",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.177.1",
+     "date": "2026-12-11",
+     "nRuns": 3,
+     "featured": true,
+     "extras": 66,
+     "leafFound": 130.7,
+     "leafPctAtThisScale": 83.2484
+    },
+    "claude-fable-5-2": {
+     "status": "exact",
+     "value": 58,
+     "sourceLabel": "Fable 5.2 (max effort) - mean of 3",
+     "effort": "max",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration).",
+     "harness": "Claude Code",
+     "harnessVersion": "Claude Code 2.1.321",
+     "date": "2026-11-09",
+     "nRuns": 3,
+     "featured": true,
+     "extras": 24.7,
+     "leafFound": 82.7,
+     "leafPctAtThisScale": 52.6752
+    },
+    "gpt-6-luna-high": {
+     "status": "exact",
+     "value": 8.6,
+     "sourceLabel": "GPT-6 Luna (high effort) - mean of 5",
+     "effort": "high",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "CODEX CLI 0.174.0",
+     "date": "2026-12-08",
+     "nRuns": 5,
+     "featured": false,
+     "extras": 3.2,
+     "leafFound": 11.8,
+     "leafPctAtThisScale": 7.5159,
+     "supersededRowsOnBoard": [
+      {
+       "id": "GPT-6 Luna (high effort)",
+       "fixed": 9,
+       "extras": 9,
+       "nRuns": 1,
+       "date": "2026-09-23"
+      }
+     ]
+    },
+    "gpt-6.1-terra-medium": {
+     "status": "exact",
+     "value": 7.3,
+     "sourceLabel": "GPT-6.1 Terra (medium effort) - mean of 3",
+     "effort": "medium",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.159.0",
+     "date": "2026-10-27",
+     "nRuns": 3,
+     "featured": false,
+     "extras": 7.3,
+     "leafFound": 14.6,
+     "leafPctAtThisScale": 9.2994
+    },
+    "gpt-6.2-sol-low": {
+     "status": "exact",
+     "value": 36,
+     "sourceLabel": "GPT-6.2 Sol (low effort) - mean of 3",
+     "effort": "low",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.166.0",
+     "date": "2026-11-18",
+     "nRuns": 3,
+     "featured": false,
+     "extras": 28.7,
+     "leafFound": 64.7,
+     "leafPctAtThisScale": 41.2102
+    },
+    "gpt-6.3-astra-medium": {
+     "status": "exact",
+     "value": 52,
+     "sourceLabel": "GPT-6.3 Astra (medium effort) - mean of 3",
+     "effort": "medium",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.177.1",
+     "date": "2026-12-11",
+     "nRuns": 3,
+     "featured": false,
+     "extras": 46,
+     "leafFound": 98,
+     "leafPctAtThisScale": 62.4204
+    },
+    "gpt-6.1-sol": {
+     "status": "exact",
+     "value": 44.3,
+     "sourceLabel": "GPT-6.1 Sol (max effort) - mean of 3",
+     "effort": "max",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.159.0",
+     "date": "2026-09-30",
+     "nRuns": 3,
+     "featured": false,
+     "extras": 65.3,
+     "leafFound": 109.6,
+     "leafPctAtThisScale": 69.8089,
+     "supersededRowsOnBoard": [
+      {
+       "id": "GPT-6.1 Sol (max effort)",
+       "fixed": 44,
+       "extras": 59,
+       "nRuns": 1,
+       "date": "2026-09-29"
+      }
+     ]
+    },
+    "gpt-6.2-astra-medium": {
+     "status": "exact",
+     "value": 50.3,
+     "sourceLabel": "GPT-6.2 Astra (medium effort) - mean of 3",
+     "effort": "medium",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.166.0",
+     "date": "2026-11-18",
+     "nRuns": 3,
+     "featured": false,
+     "extras": 62.7,
+     "leafFound": 113.0,
+     "leafPctAtThisScale": 71.9745
+    },
+    "gemini-4-neon-medium": {
+     "status": "exact",
+     "value": 44,
+     "sourceLabel": "Gemini 4 Neon (medium effort, Antigravity CLI 1.5.20) - mean of 3",
+     "effort": "medium",
+     "note": null,
+     "harness": "Antigravity CLI",
+     "harnessVersion": "Antigravity CLI 1.5.20",
+     "date": "2026-12-01",
+     "nRuns": 3,
+     "featured": false,
+     "extras": 24.3,
+     "leafFound": 68.3,
+     "leafPctAtThisScale": 43.5032,
+     "supersededRowsOnBoard": [
+      {
+       "id": "Gemini 4 Neon (medium effort, Antigravity CLI 1.5.16) - mean of 3",
+       "fixed": 48.3,
+       "extras": 20.7,
+       "nRuns": 3,
+       "date": "2026-11-25"
+      },
+      {
+       "id": "Gemini 4 Neon (medium effort, Antigravity CLI) - mean of 3",
+       "fixed": 47.7,
+       "extras": 23,
+       "nRuns": 3,
+       "date": "2026-11-19"
+      }
+     ]
+    },
+    "gpt-6.2-astra-high": {
+     "status": "exact",
+     "value": 59.6,
+     "sourceLabel": "GPT-6.2 Astra (high effort) - mean of 5",
+     "effort": "high",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.166.0",
+     "date": "2026-11-18",
+     "nRuns": 5,
+     "featured": false,
+     "extras": 76.2,
+     "leafFound": 135.8,
+     "leafPctAtThisScale": 86.4968
+    },
+    "gemini-4-neon-high": {
+     "status": "exact",
+     "value": 57.6,
+     "sourceLabel": "Gemini 4 Neon (high effort, Antigravity CLI 1.5.20) - mean of 5",
+     "effort": "high",
+     "note": null,
+     "harness": "Antigravity CLI",
+     "harnessVersion": "Antigravity CLI 1.5.20",
+     "date": "2026-12-02",
+     "nRuns": 5,
+     "featured": true,
+     "extras": 43.2,
+     "leafFound": 100.8,
+     "leafPctAtThisScale": 64.2038,
+     "supersededRowsOnBoard": [
+      {
+       "id": "Gemini 4 Neon (high effort, Antigravity CLI) - mean of 3",
+       "fixed": 57,
+       "extras": 43.7,
+       "nRuns": 3,
+       "date": "2026-11-19"
+      },
+      {
+       "id": "Gemini 4 Neon (high effort, Antigravity CLI 1.5.16) - mean of 3",
+       "fixed": 56,
+       "extras": 36.3,
+       "nRuns": 3,
+       "date": "2026-11-25"
+      }
+     ]
+    },
+    "claude-fable-5-2-high": {
+     "status": "exact",
+     "value": 43,
+     "sourceLabel": "Fable 5.2 (high effort) - mean of 2",
+     "effort": "high",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration).",
+     "harness": "Claude Code",
+     "harnessVersion": "Claude Code 2.1.321",
+     "date": "2026-11-10",
+     "nRuns": 2,
+     "featured": false,
+     "extras": 16.5,
+     "leafFound": 59.5,
+     "leafPctAtThisScale": 37.8981
+    },
+    "gemini-4-neon": {
+     "status": "exact",
+     "value": 60.4,
+     "sourceLabel": "Gemini 4 Neon (xhigh effort, Antigravity CLI 1.5.20) - mean of 5",
+     "effort": "xhigh",
+     "note": null,
+     "harness": "Antigravity CLI",
+     "harnessVersion": "Antigravity CLI 1.5.20",
+     "date": "2026-12-02",
+     "nRuns": 5,
+     "featured": true,
+     "extras": 48.6,
+     "leafFound": 109.0,
+     "leafPctAtThisScale": 69.4268,
+     "supersededRowsOnBoard": [
+      {
+       "id": "Gemini 4 Neon (xhigh effort, Antigravity CLI) - mean of 3",
+       "fixed": 63,
+       "extras": 60.3,
+       "nRuns": 3,
+       "date": "2026-11-19"
+      },
+      {
+       "id": "Gemini 4 Neon (xhigh effort, Antigravity CLI 1.5.16) - mean of 3",
+       "fixed": 61,
+       "extras": 42,
+       "nRuns": 3,
+       "date": "2026-11-25"
+      }
+     ]
+    },
+    "claude-fable-5-2-xhigh": {
+     "status": "exact",
+     "value": 49,
+     "sourceLabel": "Fable 5.2 (xhigh effort) - mean of 3",
+     "effort": "xhigh",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration).",
+     "harness": "Claude Code",
+     "harnessVersion": "Claude Code 2.1.321",
+     "date": "2026-11-10",
+     "nRuns": 3,
+     "featured": true,
+     "extras": 16.7,
+     "leafFound": 65.7,
+     "leafPctAtThisScale": 41.8471
+    },
+    "gpt-6.3-astra-persistent": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.3 Astra (max effort) - mean of 3 (max) = 64.7; GPT-6.3 Astra (xhigh effort) - mean of 3 (xhigh) = 63.3; GPT-6.3 Astra (high effort) - mean of 3 (high) = 59.7; GPT-6.3 Astra (medium effort) - mean of 3 (medium) = 52; GPT-6.3 Astra (low effort) - mean of 3 (low) = 50.3. The board runs GPT-6.3 Astra at low/medium/high/xhigh/max only; its 'persistent' AA effort has no Bug Hunt row and max is not transferred."
+    },
+    "claude-haiku-5-5-low": {
+     "status": "exact",
+     "value": 11,
+     "sourceLabel": "Haiku 5.5 (low effort)",
+     "effort": "low",
+     "note": null,
+     "harness": "Claude Code",
+     "harnessVersion": "Claude Code 2.1.292",
+     "date": "2026-10-08",
+     "nRuns": 1,
+     "featured": false,
+     "extras": 2,
+     "leafFound": 13,
+     "leafPctAtThisScale": 8.2803
+    },
+    "claude-haiku-5-5-medium": {
+     "status": "exact",
+     "value": 12,
+     "sourceLabel": "Haiku 5.5 (medium effort)",
+     "effort": "medium",
+     "note": null,
+     "harness": "Claude Code",
+     "harnessVersion": "Claude Code 2.1.292",
+     "date": "2026-10-08",
+     "nRuns": 1,
+     "featured": false,
+     "extras": 4,
+     "leafFound": 16,
+     "leafPctAtThisScale": 10.1911
+    },
+    "muse-ember-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No Muse Ember (1.0) row, and no mention of the bare name without a version qualifier for these configurations, in the 254-run board at 436b2f3. The board's Meta rows are Muse Spark 1.2/1.3, Muse Wonder (Full) 1.0 and Muse Ember 1.1 (a different model version); none is transferred (O36)."
+    },
+    "muse-ember": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No Muse Ember (1.0) row, and no mention of the bare name without a version qualifier for these configurations, in the 254-run board at 436b2f3. The board's Meta rows are Muse Spark 1.2/1.3, Muse Wonder (Full) 1.0 and Muse Ember 1.1 (a different model version); none is transferred (O36)."
+    },
+    "gpt-6.1-sol-medium": {
+     "status": "exact",
+     "value": 29,
+     "sourceLabel": "GPT-6.1 Sol (medium effort) - mean of 2",
+     "effort": "medium",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "codex-cli 0.159.0",
+     "date": "2026-09-30",
+     "nRuns": 2,
+     "featured": false,
+     "extras": 30.5,
+     "leafFound": 59.5,
+     "leafPctAtThisScale": 37.8981,
+     "supersededRowsOnBoard": [
+      {
+       "id": "GPT-6.1 Sol (medium effort)",
+       "fixed": 28,
+       "extras": 32,
+       "nRuns": 1,
+       "date": "2026-09-29"
+      }
+     ]
+    },
+    "gemini-4-carbon": {
+     "status": "exact",
+     "value": 57.3,
+     "sourceLabel": "Gemini 4 Carbon (high effort, Antigravity CLI) - mean of 3",
+     "effort": "high",
+     "note": null,
+     "harness": "Antigravity CLI",
+     "harnessVersion": "agy 1.5.5",
+     "date": "2026-11-10",
+     "nRuns": 3,
+     "featured": true,
+     "extras": 25,
+     "leafFound": 82.3,
+     "leafPctAtThisScale": 52.4204
+    },
+    "claude-opus-5-5": {
+     "status": "exact",
+     "value": 41.7,
+     "sourceLabel": "Opus 5.5 (max effort) - mean of 3",
+     "effort": "max",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration).",
+     "harness": "Claude Code",
+     "harnessVersion": "Claude Code 2.1.280",
+     "date": "2026-09-23",
+     "nRuns": 3,
+     "featured": true,
+     "extras": 9,
+     "leafFound": 50.7,
+     "leafPctAtThisScale": 32.293,
+     "supersededRowsOnBoard": [
+      {
+       "id": "Opus 5.5 (max effort)",
+       "fixed": 43,
+       "extras": 9,
+       "nRuns": 1,
+       "date": "2026-09-22"
+      },
+      {
+       "id": "Opus 5.5 (max effort) - mean of 2",
+       "fixed": 41,
+       "extras": 9,
+       "nRuns": 2,
+       "date": "2026-09-23"
+      }
+     ]
+    },
+    "claude-haiku-5-5": {
+     "status": "exact",
+     "value": 18.3,
+     "sourceLabel": "Haiku 5.5 (xhigh effort) - mean of 3",
+     "effort": "xhigh",
+     "note": null,
+     "harness": "Claude Code",
+     "harnessVersion": "Claude Code 2.1.292",
+     "date": "2026-10-07",
+     "nRuns": 3,
+     "featured": false,
+     "extras": 6.7,
+     "leafFound": 25.0,
+     "leafPctAtThisScale": 15.9236
+    },
+    "gpt-6-luna-xhigh": {
+     "status": "exact",
+     "value": 19,
+     "sourceLabel": "GPT-6 Luna (xhigh effort) - mean of 5",
+     "effort": "xhigh",
+     "note": null,
+     "harness": "Codex CLI",
+     "harnessVersion": "CODEX CLI 0.174.0",
+     "date": "2026-12-08",
+     "nRuns": 5,
+     "featured": false,
+     "extras": 16.8,
+     "leafFound": 35.8,
+     "leafPctAtThisScale": 22.8025,
+     "supersededRowsOnBoard": [
+      {
+       "id": "GPT-6 Luna (xhigh effort)",
+       "fixed": 14,
+       "extras": 12,
+       "nRuns": 1,
+       "date": "2026-09-23"
+      }
+     ]
+    }
+   },
+   "coverageCounts": {
+    "exact": 34,
+    "plausible": 0,
+    "absent": 4
+   }
+  },
+  {
+   "key": "vulcan-bench",
+   "name": "VulcanBench Frontier v4 (archived)",
+   "version": "Frontier v4 (archived 2026-12-05; runs on request only)",
+   "updated": "2026-12-15 (page 'Updated 2026-12-15'; the board was archived on 2026-12-05 when Frontier v5 launched)",
+   "readAt": "2026-12-17T04:27:41Z",
+   "sourceUrl": "https://vulcanbench.com/leaderboard.html; https://vulcanbench.com/assets/data/swe-v4-board.csv (repo copy at HEAD 0227db0a)",
+   "sourceCommit": "0227db0af5a7e0703b45327cd3ffa4290d424ad9",
+   "metric": "the board's headline combined score (combined_33, 0-100) over the row's judged tasks (E364: the headline over judged tasks is the leaf value; where the board publishes combined_timeouts_zero -- each timed-out run counted as 0 over all 23 -- it is recorded beside the value as combinedTimeoutsZero). Rows judged on fewer than the suite's 23 tasks are flagged (nJudged < 23).",
+   "harness": "each model's vendor agent CLI (Claude Code, Codex, Antigravity, Muse Code), named per row",
+   "coverage": {
+    "gpt-6-luna-low": {
+     "status": "exact",
+     "value": 40.831,
+     "sourceLabel": "GPT-6 Luna (low)",
+     "effort": "low",
+     "note": null,
+     "stderr": 2.0415,
+     "harness": "Codex",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-gpt6-luna-v316.html",
+     "protocol": "code-quality-maintenance-v3.16",
+     "csvLine": 106,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 106",
+     "combinedTimeoutsZero": 40.831
+    },
+    "gpt-6-luna-medium": {
+     "status": "exact",
+     "value": 45.7192,
+     "sourceLabel": "GPT-6 Luna (medium)",
+     "effort": "medium",
+     "note": null,
+     "stderr": 1.3221,
+     "harness": "Codex",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-gpt6-luna-v316.html",
+     "protocol": "code-quality-maintenance-v3.16",
+     "csvLine": 103,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 103",
+     "combinedTimeoutsZero": 45.7192
+    },
+    "tencent-hy4-flash": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No Tencent Hy4 Flash row at any effort on the v4 board."
+    },
+    "muse-ember-1-1": {
+     "status": "exact",
+     "value": 84.5848,
+     "sourceLabel": "Muse Ember 1.1 (max)",
+     "effort": "max",
+     "note": "E364: judged on 22 of the suite's 23 tasks; the headline combined score over judged tasks is the leaf value, and the board's timeouts-as-0 figure is 84.5848.",
+     "stderr": 2.5894,
+     "harness": "Muse Code",
+     "nJudged": 22,
+     "passedOf23": 23,
+     "flagNlt23": true,
+     "report": "benchmarks/swe-v4-muse-ember11-v336.html",
+     "protocol": "code-quality-maintenance-v3.36",
+     "csvLine": 68,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 68",
+     "combinedTimeoutsZero": 84.5848
+    },
+    "gpt-6.1-terra-high": {
+     "status": "exact",
+     "value": 79.1898,
+     "sourceLabel": "GPT-6.1 Terra (high)",
+     "effort": "high",
+     "note": null,
+     "stderr": 3.3765,
+     "harness": "Codex",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-gpt61-terra-v329.html",
+     "protocol": "code-quality-maintenance-v3.29",
+     "csvLine": 84,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 84"
+    },
+    "gpt-6.1-terra-xhigh": {
+     "status": "exact",
+     "value": 83.6751,
+     "sourceLabel": "GPT-6.1 Terra (extra-high)",
+     "effort": "xhigh",
+     "note": null,
+     "stderr": 2.0925,
+     "harness": "Codex",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-gpt61-terra-v329.html",
+     "protocol": "code-quality-maintenance-v3.29",
+     "csvLine": 75,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 75"
+    },
+    "gpt-6.2-sol-medium": {
+     "status": "exact",
+     "value": 88.9414,
+     "sourceLabel": "GPT-6.2 Sol (medium)",
+     "effort": "medium",
+     "note": null,
+     "stderr": 0.4667,
+     "harness": "Codex",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-gpt62-sol-v331.html",
+     "protocol": "code-quality-maintenance-v3.31",
+     "csvLine": 32,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 32"
+    },
+    "gpt-6.2-sol-high": {
+     "status": "exact",
+     "value": 88.8619,
+     "sourceLabel": "GPT-6.2 Sol (high)",
+     "effort": "high",
+     "note": null,
+     "stderr": 0.3263,
+     "harness": "Codex",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-gpt62-sol-v331.html",
+     "protocol": "code-quality-maintenance-v3.31",
+     "csvLine": 34,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 34"
+    },
+    "gpt-6.2-sol-xhigh": {
+     "status": "exact",
+     "value": 89.0059,
+     "sourceLabel": "GPT-6.2 Sol (extra-high)",
+     "effort": "xhigh",
+     "note": null,
+     "stderr": 0.4319,
+     "harness": "Codex",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-gpt62-sol-v331.html",
+     "protocol": "code-quality-maintenance-v3.31",
+     "csvLine": 31,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 31"
+    },
+    "gpt-6.2-sol": {
+     "status": "exact",
+     "value": 88.7438,
+     "sourceLabel": "GPT-6.2 Sol (max)",
+     "effort": "max",
+     "note": null,
+     "stderr": 0.4027,
+     "harness": "Codex",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-gpt62-sol-v331.html",
+     "protocol": "code-quality-maintenance-v3.31",
+     "csvLine": 36,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 36"
+    },
+    "gpt-6.3-astra-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No GPT-6.3 Astra row at any effort on the archived v4 board (GPT-6.2 Astra rows are a different model version; nothing is transferred, O36). The v4 board now runs only on request (E2a README)."
+    },
+    "gpt-6.2-astra-xhigh": {
+     "status": "exact",
+     "value": 89.0531,
+     "sourceLabel": "GPT-6.2 Astra (extra-high)",
+     "effort": "xhigh",
+     "note": null,
+     "stderr": 0.3556,
+     "harness": "Codex",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-gpt62-astra-v333.html",
+     "protocol": "code-quality-maintenance-v3.33",
+     "csvLine": 30,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 30"
+    },
+    "gpt-6.3-astra-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No GPT-6.3 Astra row at any effort on the archived v4 board (GPT-6.2 Astra rows are a different model version; nothing is transferred, O36). The v4 board now runs only on request (E2a README)."
+    },
+    "gpt-6.2-astra": {
+     "status": "exact",
+     "value": 89.4201,
+     "sourceLabel": "GPT-6.2 Astra (max)",
+     "effort": "max",
+     "note": null,
+     "stderr": 0.4111,
+     "harness": "Codex",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-gpt62-astra-v333.html",
+     "protocol": "code-quality-maintenance-v3.33",
+     "csvLine": 24,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 24"
+    },
+    "gpt-6.3-astra": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No GPT-6.3 Astra row at any effort on the archived v4 board (GPT-6.2 Astra rows are a different model version; nothing is transferred, O36). The v4 board now runs only on request (E2a README)."
+    },
+    "claude-fable-5-2": {
+     "status": "exact",
+     "value": 93.846,
+     "sourceLabel": "Fable 5.2 (max)",
+     "effort": "max",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration).",
+     "stderr": 0.418,
+     "harness": "Claude Code",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-fable52-v330.html",
+     "protocol": "code-quality-maintenance-v3.30.2",
+     "csvLine": 2,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 2"
+    },
+    "gpt-6-luna-high": {
+     "status": "exact",
+     "value": 57.3514,
+     "sourceLabel": "GPT-6 Luna (high)",
+     "effort": "high",
+     "note": null,
+     "stderr": 3.7954,
+     "harness": "Codex",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-gpt6-luna-v316.html",
+     "protocol": "code-quality-maintenance-v3.16",
+     "csvLine": 99,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 99",
+     "combinedTimeoutsZero": 57.3514
+    },
+    "gpt-6.1-terra-medium": {
+     "status": "exact",
+     "value": 80.0953,
+     "sourceLabel": "GPT-6.1 Terra (medium)",
+     "effort": "medium",
+     "note": null,
+     "stderr": 2.6116,
+     "harness": "Codex",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-gpt61-terra-v329.html",
+     "protocol": "code-quality-maintenance-v3.29",
+     "csvLine": 83,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 83"
+    },
+    "gpt-6.2-sol-low": {
+     "status": "exact",
+     "value": 88.436,
+     "sourceLabel": "GPT-6.2 Sol (low)",
+     "effort": "low",
+     "note": null,
+     "stderr": 0.3481,
+     "harness": "Codex",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-gpt62-sol-v331.html",
+     "protocol": "code-quality-maintenance-v3.31",
+     "csvLine": 39,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 39"
+    },
+    "gpt-6.3-astra-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No GPT-6.3 Astra row at any effort on the archived v4 board (GPT-6.2 Astra rows are a different model version; nothing is transferred, O36). The v4 board now runs only on request (E2a README)."
+    },
+    "gpt-6.1-sol": {
+     "status": "exact",
+     "value": 88.3478,
+     "sourceLabel": "GPT-6.1 Sol (max)",
+     "effort": "max",
+     "note": null,
+     "stderr": 0.331,
+     "harness": "Codex",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-gpt61-sol-v318.html",
+     "protocol": "code-quality-maintenance-v3.18",
+     "csvLine": 42,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 42"
+    },
+    "gpt-6.2-astra-medium": {
+     "status": "exact",
+     "value": 88.8873,
+     "sourceLabel": "GPT-6.2 Astra (medium)",
+     "effort": "medium",
+     "note": null,
+     "stderr": 0.3333,
+     "harness": "Codex",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-gpt62-astra-v333.html",
+     "protocol": "code-quality-maintenance-v3.33",
+     "csvLine": 33,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 33"
+    },
+    "gemini-4-neon-medium": {
+     "status": "exact",
+     "value": 87.4833,
+     "sourceLabel": "Gemini 4 Neon (medium)",
+     "effort": "medium",
+     "note": null,
+     "stderr": 0.4919,
+     "harness": "Antigravity",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-gemini4-neon-v332.html",
+     "protocol": "code-quality-maintenance-v3.32",
+     "csvLine": 52,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 52"
+    },
+    "gpt-6.2-astra-high": {
+     "status": "exact",
+     "value": 89.2617,
+     "sourceLabel": "GPT-6.2 Astra (high)",
+     "effort": "high",
+     "note": null,
+     "stderr": 0.3057,
+     "harness": "Codex",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-gpt62-astra-v333.html",
+     "protocol": "code-quality-maintenance-v3.33",
+     "csvLine": 26,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 26"
+    },
+    "gemini-4-neon-high": {
+     "status": "exact",
+     "value": 87.8685,
+     "sourceLabel": "Gemini 4 Neon (high)",
+     "effort": "high",
+     "note": null,
+     "stderr": 0.4601,
+     "harness": "Antigravity",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-gemini4-neon-v332.html",
+     "protocol": "code-quality-maintenance-v3.32",
+     "csvLine": 48,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 48"
+    },
+    "claude-fable-5-2-high": {
+     "status": "exact",
+     "value": 92.7612,
+     "sourceLabel": "Fable 5.2 (high)",
+     "effort": "high",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration).",
+     "stderr": 0.4336,
+     "harness": "Claude Code",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-fable52-v330.html",
+     "protocol": "code-quality-maintenance-v3.30.2",
+     "csvLine": 5,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 5"
+    },
+    "gemini-4-neon": {
+     "status": "exact",
+     "value": 87.7024,
+     "sourceLabel": "Gemini 4 Neon (extra-high)",
+     "effort": "xhigh",
+     "note": "E364: judged on 22 of the suite's 23 tasks; the headline combined score over judged tasks is the leaf value, with no timeouts-as-0 figure published.",
+     "stderr": 0.5109,
+     "harness": "Antigravity",
+     "nJudged": 22,
+     "passedOf23": 23,
+     "flagNlt23": true,
+     "report": "benchmarks/swe-v4-gemini4-neon-v332.html",
+     "protocol": "code-quality-maintenance-v3.32",
+     "csvLine": 50,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 50"
+    },
+    "claude-fable-5-2-xhigh": {
+     "status": "exact",
+     "value": 93.246,
+     "sourceLabel": "Fable 5.2 (extra-high)",
+     "effort": "xhigh",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration).",
+     "stderr": 0.4481,
+     "harness": "Claude Code",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-fable52-v330.html",
+     "protocol": "code-quality-maintenance-v3.30.2",
+     "csvLine": 3,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 3"
+    },
+    "gpt-6.3-astra-persistent": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No GPT-6.3 Astra row at any effort on the archived v4 board (GPT-6.2 Astra rows are a different model version; nothing is transferred, O36). The v4 board now runs only on request (E2a README)."
+    },
+    "claude-haiku-5-5-low": {
+     "status": "exact",
+     "value": 84.4242,
+     "sourceLabel": "Haiku 5.5 (low)",
+     "effort": "low",
+     "note": null,
+     "stderr": 1.9742,
+     "harness": "Claude Code",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-haiku55-v324.html",
+     "protocol": "code-quality-maintenance-v3.24",
+     "csvLine": 70,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 70"
+    },
+    "claude-haiku-5-5-medium": {
+     "status": "exact",
+     "value": 84.03,
+     "sourceLabel": "Haiku 5.5 (medium)",
+     "effort": "medium",
+     "note": "E364: judged on 22 of the suite's 23 tasks; the headline combined score over judged tasks is the leaf value, with no timeouts-as-0 figure published.",
+     "stderr": 2.4972,
+     "harness": "Claude Code",
+     "nJudged": 22,
+     "passedOf23": 23,
+     "flagNlt23": true,
+     "report": "benchmarks/swe-v4-haiku55-v324.html",
+     "protocol": "code-quality-maintenance-v3.24",
+     "csvLine": 74,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 74"
+    },
+    "muse-ember-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No Muse Ember (1.0) row at any effort on the v4 board. The board's Meta rows are Muse Wonder Full and Muse Ember 1.1 (a different model version); nothing is transferred (O36)."
+    },
+    "muse-ember": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No Muse Ember (1.0) row at any effort on the v4 board. The board's Meta rows are Muse Wonder Full and Muse Ember 1.1 (a different model version); nothing is transferred (O36)."
+    },
+    "gpt-6.1-sol-medium": {
+     "status": "exact",
+     "value": 86.441,
+     "sourceLabel": "GPT-6.1 Sol (medium)",
+     "effort": "medium",
+     "note": null,
+     "stderr": 0.7823,
+     "harness": "Codex",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-gpt61-sol-v318.html",
+     "protocol": "code-quality-maintenance-v3.18",
+     "csvLine": 60,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 60"
+    },
+    "gemini-4-carbon": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No Gemini 4 Carbon row at any effort on the v4 board (Gemini 4 Neon only). The v5 board publishes draft data at top effort only, not results, and is not the leaf (O230)."
+    },
+    "claude-opus-5-5": {
+     "status": "exact",
+     "value": 90.2197,
+     "sourceLabel": "Opus 5.5 (max)",
+     "effort": "max",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration).",
+     "stderr": 1.0241,
+     "harness": "Claude Code",
+     "nJudged": 23,
+     "passedOf23": 23,
+     "flagNlt23": false,
+     "report": "benchmarks/swe-v4-opus55-v315.html",
+     "protocol": "code-quality-maintenance-v3.15",
+     "csvLine": 18,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 18"
+    },
+    "claude-haiku-5-5": {
+     "status": "exact",
+     "value": 91.8273,
+     "sourceLabel": "Haiku 5.5 (extra-high)",
+     "effort": "xhigh",
+     "note": "E364: judged on 22 of the suite's 23 tasks; the headline combined score over judged tasks is the leaf value, with no timeouts-as-0 figure published.",
+     "stderr": 0.3934,
+     "harness": "Claude Code",
+     "nJudged": 22,
+     "passedOf23": 23,
+     "flagNlt23": true,
+     "report": "benchmarks/swe-v4-haiku55-v324.html",
+     "protocol": "code-quality-maintenance-v3.24",
+     "csvLine": 13,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 13"
+    },
+    "gpt-6-luna-xhigh": {
+     "status": "exact",
+     "value": 78.7864,
+     "sourceLabel": "GPT-6 Luna (extra-high)",
+     "effort": "xhigh",
+     "note": "E364: judged on 21 of the suite's 23 tasks; the headline combined score over judged tasks is the leaf value, and the board's timeouts-as-0 figure is 71.9354.",
+     "stderr": 3.016,
+     "harness": "Codex",
+     "nJudged": 21,
+     "passedOf23": 23,
+     "flagNlt23": true,
+     "report": "benchmarks/swe-v4-gpt6-luna-v316.html",
+     "protocol": "code-quality-maintenance-v3.16",
+     "csvLine": 86,
+     "locator": "third-party/vulcan/swe-v4-board.csv line 86",
+     "combinedTimeoutsZero": 71.9354
+    }
+   },
+   "coverageCounts": {
+    "exact": 29,
+    "plausible": 0,
+    "absent": 9
+   },
+   "flaggedNlt23": [
+    "claude-haiku-5-5",
+    "claude-haiku-5-5-medium",
+    "gemini-4-neon",
+    "gpt-6-luna-xhigh",
+    "muse-ember-1-1"
+   ]
+  },
+  {
+   "key": "livebench2-overall",
+   "name": "LiveBench 2.0 Overall",
+   "version": "LiveBench 2.0 release 20261106",
+   "updated": "2026-11-06 (release date); the release was edited in place on 2026-12-16 (five models added since the 2026-12-03 capture: muse-ember-1.1, gpt-6.3-astra, deepseek-v4.1-flash-1214, minimax-m4, qwen4-35b-a3b; HTTP Last-Modified 2026-12-16T20:40:51Z on every release file, a site redeploy). No existing 20261106 row was removed or edited (E2a README).",
+   "readAt": "2026-12-17T04:27:35Z",
+   "sourceUrl": "https://livebench.ai/data/20261106/table.csv",
+   "pinnedReleaseStatus": "Release 20261106 stays pinned (owner decision O211; PLAN.md progress note 2026-12-17: stay on 20261106 for this release; the new 20261216 release -- harder Coding, drops 17 models -- is a later owner choice, not taken here). The in-place additions count: muse-ember-1.1 (max, Overall 69.88) and gpt-6.3-astra (max, 85.03) were added in place on 2026-12-16 and are exact rows for their max configurations.",
+   "weights": {
+    "long_agentic": 2.0,
+    "reasoning": 1.0,
+    "coding": 1.5,
+    "browser": 1.0,
+    "data_analysis": 1.0,
+    "research": 1.0,
+    "design": 1.5
+   },
+   "harness": "LiveBench's own; one run per model at its highest supported effort (effort from the site bundle's model metadata)",
+   "metric": "weighted mean of the seven category scores with the release's _overall_weights (as O67), 0-100; reproduced in rows.json and cross-checked against the table CSV categories",
+   "inPlaceEdit20261216": {
+    "addedModels": [
+     "muse-ember-1.1",
+     "gpt-6.3-astra",
+     "deepseek-v4.1-flash-1214",
+     "minimax-m4",
+     "qwen4-35b-a3b"
+    ],
+    "lastModified": "2026-12-16T20:40:51Z (every file of every release; redeploy header)",
+    "note": "Release 20261106 was edited in place on 2026-12-16; this brief records that edit and counts the added rows. The source's own last update (2026-12-16) precedes the 2026-12-17 capture day (O60 on this capture)."
+   },
+   "coverage": {
+    "gpt-6-luna-low": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6-luna at max only (Overall 60.42); not transferred."
+    },
+    "gpt-6-luna-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6-luna at max only (Overall 60.42); not transferred."
+    },
+    "tencent-hy4-flash": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No Tencent Hy4 Flash row in release 20261106 (the board's nearest rows are Hy4/Hy4 Preview-class entries 'hy4'/'hy4-preview' are not in this release; the 20261106 table holds no Tencent row). Nothing is transferred (O36)."
+    },
+    "muse-ember-1-1": {
+     "status": "exact",
+     "value": 69.88,
+     "sourceLabel": "muse-ember-1.1",
+     "effort": "max",
+     "note": null,
+     "categories": {
+      "Long Agentic": 40.1,
+      "Reasoning": 90.6,
+      "Coding": 78.2,
+      "Browser": 63.7,
+      "Data Analysis": 80.0,
+      "Research": 90.9,
+      "Design": 70.8
+     }
+    },
+    "gpt-6.1-terra-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.1-terra at max only (Overall 78.57); not transferred."
+    },
+    "gpt-6.1-terra-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.1-terra at max only (Overall 78.57); not transferred."
+    },
+    "gpt-6.2-sol-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.2-sol at max only (Overall 80.31); not transferred."
+    },
+    "gpt-6.2-sol-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.2-sol at max only (Overall 80.31); not transferred."
+    },
+    "gpt-6.2-sol-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.2-sol at max only (Overall 80.31); not transferred."
+    },
+    "gpt-6.2-sol": {
+     "status": "exact",
+     "value": 80.31,
+     "sourceLabel": "gpt-6.2-sol",
+     "effort": "max",
+     "note": null,
+     "categories": {
+      "Long Agentic": 63.6,
+      "Reasoning": 90.6,
+      "Coding": 83.7,
+      "Browser": 88.2,
+      "Data Analysis": 81.1,
+      "Research": 90.1,
+      "Design": 80.0
+     }
+    },
+    "gpt-6.3-astra-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.3-astra at max only (Overall 85.03); not transferred."
+    },
+    "gpt-6.2-astra-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.2-astra at max only (Overall 84.87); not transferred."
+    },
+    "gpt-6.3-astra-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.3-astra at max only (Overall 85.03); not transferred."
+    },
+    "gpt-6.2-astra": {
+     "status": "exact",
+     "value": 84.87,
+     "sourceLabel": "gpt-6.2-astra",
+     "effort": "max",
+     "note": null,
+     "categories": {
+      "Long Agentic": 70.8,
+      "Reasoning": 91.6,
+      "Coding": 91.9,
+      "Browser": 93.0,
+      "Data Analysis": 84.1,
+      "Research": 91.5,
+      "Design": 82.8
+     }
+    },
+    "gpt-6.3-astra": {
+     "status": "exact",
+     "value": 85.03,
+     "sourceLabel": "gpt-6.3-astra",
+     "effort": "max",
+     "note": null,
+     "categories": {
+      "Long Agentic": 74.4,
+      "Reasoning": 90.1,
+      "Coding": 89.1,
+      "Browser": 96.6,
+      "Data Analysis": 82.9,
+      "Research": 86.8,
+      "Design": 84.3
+     }
+    },
+    "claude-fable-5-2": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench has Claude Fable 5.2 at xhigh only (Overall 84.88). Its notes.json states that the max-effort run scored 84.2 overall (against 84.9 at xhigh) but publishes no row or category scores for that run, so the weighted Overall cannot be rebuilt from categories. The stated 84.2 is carried as siteNoteOverallAtMax (the owner-admitted O227 site note, SITE_NOTES_ADMITTED in valuerank/value_v3.py); E4 records it as the site-note leaf with no category scores, exactly as at v3.11.0. This coverage build marks the table-row cell absent and the site-note value separately so the decision stays visible.",
+     "siteNoteOverallAtMax": 84.2,
+     "categories": null
+    },
+    "gpt-6-luna-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6-luna at max only (Overall 60.42); not transferred."
+    },
+    "gpt-6.1-terra-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.1-terra at max only (Overall 78.57); not transferred."
+    },
+    "gpt-6.2-sol-low": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.2-sol at max only (Overall 80.31); not transferred."
+    },
+    "gpt-6.3-astra-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.3-astra at max only (Overall 85.03); not transferred."
+    },
+    "gpt-6.1-sol": {
+     "status": "exact",
+     "value": 81.17,
+     "sourceLabel": "gpt-6.1-sol",
+     "effort": "max",
+     "note": null,
+     "categories": {
+      "Long Agentic": 64.7,
+      "Reasoning": 92.6,
+      "Coding": 82.1,
+      "Browser": 93.3,
+      "Data Analysis": 82.7,
+      "Research": 90.0,
+      "Design": 79.6
+     }
+    },
+    "gpt-6.2-astra-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.2-astra at max only (Overall 84.87); not transferred."
+    },
+    "gemini-4-neon-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gemini-4-neon at xhigh only (Overall 87.44); not transferred."
+    },
+    "gpt-6.2-astra-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.2-astra at max only (Overall 84.87); not transferred."
+    },
+    "gemini-4-neon-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gemini-4-neon at xhigh only (Overall 87.44); not transferred."
+    },
+    "claude-fable-5-2-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has claude-fable-5.2 at xhigh only (Overall 84.88); not transferred."
+    },
+    "gemini-4-neon": {
+     "status": "exact",
+     "value": 87.44,
+     "sourceLabel": "gemini-4-neon",
+     "effort": "xhigh",
+     "note": null,
+     "categories": {
+      "Long Agentic": 82.6,
+      "Reasoning": 89.6,
+      "Coding": 89.7,
+      "Browser": 95.6,
+      "Data Analysis": 85.3,
+      "Research": 94.5,
+      "Design": 81.5
+     }
+    },
+    "claude-fable-5-2-xhigh": {
+     "status": "exact",
+     "value": 84.88,
+     "sourceLabel": "claude-fable-5.2",
+     "effort": "xhigh",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration). LiveBench shows Claude Fable 5.2 at xhigh: its notes.json states the max-effort run scored 84.2 overall against 84.9 at xhigh; the weighted Overall rebuilt here rounds to the site's published value.",
+     "categories": {
+      "Long Agentic": 82.9,
+      "Reasoning": 88.8,
+      "Coding": 79.2,
+      "Browser": 86.9,
+      "Data Analysis": 81.5,
+      "Research": 94.5,
+      "Design": 85.1
+     }
+    },
+    "gpt-6.3-astra-persistent": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.3-astra at max only (Overall 85.03); not transferred."
+    },
+    "claude-haiku-5-5-low": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has claude-haiku-5.5 at max only (Overall 68.94); not transferred."
+    },
+    "claude-haiku-5-5-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has claude-haiku-5.5 at max only (Overall 68.94); not transferred."
+    },
+    "muse-ember-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No Muse Ember (1.0) row in release 20261106 and no muse-ember key in the table at any effort. The board's Meta row is muse-ember-1.1 (max, Overall 69.88), a different model version; nothing is transferred (O36)."
+    },
+    "muse-ember": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No Muse Ember (1.0) row in release 20261106 and no muse-ember key in the table at any effort. The board's Meta row is muse-ember-1.1 (max, Overall 69.88), a different model version; nothing is transferred (O36)."
+    },
+    "gpt-6.1-sol-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6.1-sol at max only (Overall 81.17); not transferred."
+    },
+    "gemini-4-carbon": {
+     "status": "exact",
+     "value": 83.33,
+     "sourceLabel": "gemini-4-carbon",
+     "effort": "high",
+     "note": null,
+     "categories": {
+      "Long Agentic": 71.8,
+      "Reasoning": 90.6,
+      "Coding": 91.0,
+      "Browser": 80.0,
+      "Data Analysis": 86.5,
+      "Research": 92.5,
+      "Design": 80.2
+     }
+    },
+    "claude-opus-5-5": {
+     "status": "exact",
+     "value": 83.44,
+     "sourceLabel": "claude-opus-5.5",
+     "effort": "max",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration).",
+     "categories": {
+      "Long Agentic": 72.8,
+      "Reasoning": 92.2,
+      "Coding": 87.1,
+      "Browser": 88.4,
+      "Data Analysis": 80.3,
+      "Research": 88.9,
+      "Design": 83.3
+     }
+    },
+    "claude-haiku-5-5": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has claude-haiku-5.5 at max only (Overall 68.94); not transferred."
+    },
+    "gpt-6-luna-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "LiveBench 2.0 has gpt-6-luna at max only (Overall 60.42); not transferred."
+    }
+   },
+   "coverageCounts": {
+    "exact": 9,
+    "plausible": 0,
+    "absent": 29
+   },
+   "siteNoteOverallAtMax": {
+    "claude-fable-5-2": 84.2
+   }
+  },
+  {
+   "key": "aicd",
+   "name": "AI Coding Daily LLM Coding Leaderboard",
+   "version": "Board as rerun 2026-12-06: Total (max 100) = Laravel (10) + React-TS (10) + Bug Finding (20) + Python (20) + Improve-Speed (20) + Edge-case (4 projects, max 20), plus a consistency penalty (<= 0). Verified: total = the six project scores + penalty on all 75 rows.",
+   "readAt": "2026-12-17T04:28:14Z (Livewire all-rows); page 2026-12-17T04:28:11Z",
+   "pageReadAt": "2026-12-17T04:28:11Z",
+   "sourceUrl": "https://aicodingdaily.com/leaderboard (every row: Livewire POST with hiddenOlderModelIds=[]; 75 rows)",
+   "rows": 75,
+   "boardHeader": {
+    "maxima": {
+     "total": 100,
+     "laravel": 10,
+     "react": 10,
+     "bug": 20,
+     "python": 20,
+     "speed": 20,
+     "edge": 20
+    },
+    "edgeProjects": 4,
+    "lastUpdate": "December 15th, 2026 (Added Deepseek-v4.1-Flash-1214)",
+    "previousMaxima20261203": {
+     "total": 100,
+     "laravel": 20,
+     "react": 20,
+     "bug": 10,
+     "python": 20,
+     "speed": 10,
+     "edge": 20
+    },
+    "note": "Since the 2026-12-03 read the board reran (2026-12-06, PLAN.md) with new project maxima: Laravel 20->10, React-TS 20->10, Bug Finding 10->20, Improve-Speed 10->20 (Python 20 and Edge 20 unchanged). Every one of the 75 rows in this capture is scored at the new maxima (none carries a Laravel score above 10), with tested dates 2026-12-04..2026-12-15."
+   },
+   "leaf": {
+    "computationNewBoardWeights": "Laravel + React-TS + Python + Improve-Speed + Edge-case = 80 points at the new maxima, scaled to 0-100 (x100/80). Bug Finding and the consistency penalty stay out. This is the PLAN.md recommendation (follow the board; leaf 80 points scaled to 0-100); E4 applies the owner's choice.",
+    "computationO228": "The O228 90-point mix (Laravel 20 + React-TS 20 + Python 20 + Edge 20 + Improve-Speed 10, Bug Finding and penalty excluded) reconstructed at its own weights from the new rows: 2*Laravel + 2*React-TS + Python + Edge + Speed/2, max 90, scaled x100/90 for comparison. A row keeps the leaf only with all five components (O228); every row in this capture has all five.",
+    "decision": "Both computations are reported per cell (valueNew80Scaled100 is the cell `value`; valueO228Points90/valueO228Scaled100 beside it). E4 applies the owner's choice and amends quality.AICD_POINTS / the swe_tracks unit accordingly; this build decides nothing.",
+    "previousLeaf20261203": "Laravel + React-TS + Python + Edge-case (max 80, Improve-Speed excluded; O228 then added Improve-Speed at its 10-point maximum for a 90-point leaf, stored in data/swe_tracks.json as 'points of 90' with the five components)."
+   },
+   "values": "value = the new-board-weights 80-point sum scaled to 0-100; components, the O228 90-point reconstruction, and diagnostics (board total max 100, bug finding, penalty) are stored per cell",
+   "totalIdentityCheck": "75 of 75 rows satisfy total = six project scores + penalty within 0.02",
+   "coverage": {
+    "gpt-6-luna-low": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6-Luna (Max) [Codex CLI, 2026-12-06] = 75.73; GPT-6-Luna (Xhigh) [Codex CLI, 2026-12-06] = 71.78; GPT-6-Luna (High) [Codex CLI, 2026-12-05] = 66.88; GPT-6-Luna (Medium) [Codex CLI, 2026-12-04] = 52.01."
+    },
+    "gpt-6-luna-medium": {
+     "status": "exact",
+     "value": 57.84,
+     "sourceLabel": "GPT-6-Luna (Medium)",
+     "effort": "medium",
+     "note": null,
+     "valueNew80Scaled100": 57.84,
+     "valueO228Points90": 58.69,
+     "valueO228Scaled100": 65.21,
+     "rows": [
+      {
+       "laravel": 8.17,
+       "react": 7.09,
+       "python": 14.83,
+       "speed": 5.68,
+       "edge": 10.5,
+       "bug": 7.78,
+       "penalty": -2.04,
+       "new80Points": 46.27,
+       "new80Scaled100": 57.84,
+       "o228Points90": 58.69,
+       "o228Scaled100": 65.21,
+       "total": 52.01,
+       "harness": "Codex CLI",
+       "tested": "2026-12-04",
+       "cost": "$0.01 <1% / week",
+       "time": "02:02",
+       "rank": "70"
+      }
+     ],
+     "components": {
+      "laravel": 8.17,
+      "react": 7.09,
+      "python": 14.83,
+      "speed": 5.68,
+      "edge": 10.5,
+      "leafMaxNew": 80,
+      "leafMaxO228": 90
+     },
+     "diagnostics": {
+      "total": 52.01,
+      "totalMax": 100,
+      "bug": 7.78,
+      "penalty": -2.04,
+      "note": "Bug Finding and the consistency penalty are not in either leaf computation."
+     }
+    },
+    "tencent-hy4-flash": {
+     "status": "exact",
+     "value": 68.79,
+     "sourceLabel": "Tencent Hy4 Flash (High)",
+     "effort": "high",
+     "note": null,
+     "valueNew80Scaled100": 68.79,
+     "valueO228Points90": 68.93,
+     "valueO228Scaled100": 76.59,
+     "rows": [
+      {
+       "laravel": 8.81,
+       "react": 8.84,
+       "python": 16.73,
+       "speed": 7.5,
+       "edge": 13.15,
+       "bug": 10.28,
+       "penalty": -2.43,
+       "new80Points": 55.03,
+       "new80Scaled100": 68.79,
+       "o228Points90": 68.93,
+       "o228Scaled100": 76.59,
+       "total": 62.88,
+       "harness": "OpenCode",
+       "tested": "2026-12-06",
+       "cost": "$0.01",
+       "time": "03:03",
+       "rank": "58"
+      }
+     ],
+     "components": {
+      "laravel": 8.81,
+      "react": 8.84,
+      "python": 16.73,
+      "speed": 7.5,
+      "edge": 13.15,
+      "leafMaxNew": 80,
+      "leafMaxO228": 90
+     },
+     "diagnostics": {
+      "total": 62.88,
+      "totalMax": 100,
+      "bug": 10.28,
+      "penalty": -2.43,
+      "note": "Bug Finding and the consistency penalty are not in either leaf computation."
+     }
+    },
+    "muse-ember-1-1": {
+     "status": "exact",
+     "value": 79.75,
+     "sourceLabel": "Muse Ember 1.1 (Max)",
+     "effort": "max",
+     "note": null,
+     "valueNew80Scaled100": 79.75,
+     "valueO228Points90": 74.35,
+     "valueO228Scaled100": 82.61,
+     "rows": [
+      {
+       "laravel": 8.45,
+       "react": 9.0,
+       "python": 15.8,
+       "speed": 13.8,
+       "edge": 16.75,
+       "bug": 17.08,
+       "penalty": -0.04,
+       "new80Points": 63.8,
+       "new80Scaled100": 79.75,
+       "o228Points90": 74.35,
+       "o228Scaled100": 82.61,
+       "total": 80.84,
+       "harness": "OpenCode",
+       "tested": "2026-12-09",
+       "cost": "$0.03",
+       "time": "03:15",
+       "rank": "21"
+      }
+     ],
+     "components": {
+      "laravel": 8.45,
+      "react": 9.0,
+      "python": 15.8,
+      "speed": 13.8,
+      "edge": 16.75,
+      "leafMaxNew": 80,
+      "leafMaxO228": 90
+     },
+     "diagnostics": {
+      "total": 80.84,
+      "totalMax": 100,
+      "bug": 17.08,
+      "penalty": -0.04,
+      "note": "Bug Finding and the consistency penalty are not in either leaf computation."
+     }
+    },
+    "gpt-6.1-terra-high": {
+     "status": "exact",
+     "value": 63.05,
+     "sourceLabel": "GPT-6.1-Terra (High)",
+     "effort": "high",
+     "note": null,
+     "valueNew80Scaled100": 63.05,
+     "valueO228Points90": 62.78,
+     "valueO228Scaled100": 69.76,
+     "rows": [
+      {
+       "laravel": 8.06,
+       "react": 8.09,
+       "python": 14.77,
+       "speed": 7.62,
+       "edge": 11.9,
+       "bug": 15.7,
+       "penalty": 0.0,
+       "new80Points": 50.44,
+       "new80Scaled100": 63.05,
+       "o228Points90": 62.78,
+       "o228Scaled100": 69.76,
+       "total": 66.14,
+       "harness": "Codex CLI",
+       "tested": "2026-12-05",
+       "cost": "$0.05 2% / week",
+       "time": "00:51",
+       "rank": "50"
+      }
+     ],
+     "components": {
+      "laravel": 8.06,
+      "react": 8.09,
+      "python": 14.77,
+      "speed": 7.62,
+      "edge": 11.9,
+      "leafMaxNew": 80,
+      "leafMaxO228": 90
+     },
+     "diagnostics": {
+      "total": 66.14,
+      "totalMax": 100,
+      "bug": 15.7,
+      "penalty": 0.0,
+      "note": "Bug Finding and the consistency penalty are not in either leaf computation."
+     }
+    },
+    "gpt-6.1-terra-xhigh": {
+     "status": "exact",
+     "value": 71.0,
+     "sourceLabel": "GPT-6.1-Terra (Xhigh)",
+     "effort": "xhigh",
+     "note": null,
+     "valueNew80Scaled100": 71.0,
+     "valueO228Points90": 68.44,
+     "valueO228Scaled100": 76.04,
+     "rows": [
+      {
+       "laravel": 8.12,
+       "react": 8.75,
+       "python": 15.57,
+       "speed": 10.46,
+       "edge": 13.9,
+       "bug": 17.64,
+       "penalty": -0.49,
+       "new80Points": 56.8,
+       "new80Scaled100": 71.0,
+       "o228Points90": 68.44,
+       "o228Scaled100": 76.04,
+       "total": 73.95,
+       "harness": "Codex CLI",
+       "tested": "2026-12-05",
+       "cost": "$0.07 5% / week",
+       "time": "01:35",
+       "rank": "35"
+      }
+     ],
+     "components": {
+      "laravel": 8.12,
+      "react": 8.75,
+      "python": 15.57,
+      "speed": 10.46,
+      "edge": 13.9,
+      "leafMaxNew": 80,
+      "leafMaxO228": 90
+     },
+     "diagnostics": {
+      "total": 73.95,
+      "totalMax": 100,
+      "bug": 17.64,
+      "penalty": -0.49,
+      "note": "Bug Finding and the consistency penalty are not in either leaf computation."
+     }
+    },
+    "gpt-6.2-sol-medium": {
+     "status": "exact",
+     "value": 86.89,
+     "sourceLabel": "GPT-6.2-Sol (Medium)",
+     "effort": "medium",
+     "note": null,
+     "valueNew80Scaled100": 86.89,
+     "valueO228Points90": 81.83,
+     "valueO228Scaled100": 90.92,
+     "rows": [
+      {
+       "laravel": 9.56,
+       "react": 9.59,
+       "python": 17.5,
+       "speed": 13.66,
+       "edge": 19.2,
+       "bug": 17.22,
+       "penalty": -0.5,
+       "new80Points": 69.51,
+       "new80Scaled100": 86.89,
+       "o228Points90": 81.83,
+       "o228Scaled100": 90.92,
+       "total": 86.23,
+       "harness": "Codex CLI",
+       "tested": "2026-12-06",
+       "cost": "$0.21 8% / week",
+       "time": "03:16",
+       "rank": "8"
+      }
+     ],
+     "components": {
+      "laravel": 9.56,
+      "react": 9.59,
+      "python": 17.5,
+      "speed": 13.66,
+      "edge": 19.2,
+      "leafMaxNew": 80,
+      "leafMaxO228": 90
+     },
+     "diagnostics": {
+      "total": 86.23,
+      "totalMax": 100,
+      "bug": 17.22,
+      "penalty": -0.5,
+      "note": "Bug Finding and the consistency penalty are not in either leaf computation."
+     }
+    },
+    "gpt-6.2-sol-high": {
+     "status": "exact",
+     "value": 87.34,
+     "sourceLabel": "GPT-6.2-Sol (High)",
+     "effort": "high",
+     "note": null,
+     "valueNew80Scaled100": 87.34,
+     "valueO228Points90": 81.84,
+     "valueO228Scaled100": 90.93,
+     "rows": [
+      {
+       "laravel": 9.59,
+       "react": 9.59,
+       "python": 17.27,
+       "speed": 14.42,
+       "edge": 19.0,
+       "bug": 17.84,
+       "penalty": 0.0,
+       "new80Points": 69.87,
+       "new80Scaled100": 87.34,
+       "o228Points90": 81.84,
+       "o228Scaled100": 90.93,
+       "total": 87.71,
+       "harness": "Codex CLI",
+       "tested": "2026-12-06",
+       "cost": "$0.29 10% / week",
+       "time": "05:07",
+       "rank": "5"
+      }
+     ],
+     "components": {
+      "laravel": 9.59,
+      "react": 9.59,
+      "python": 17.27,
+      "speed": 14.42,
+      "edge": 19.0,
+      "leafMaxNew": 80,
+      "leafMaxO228": 90
+     },
+     "diagnostics": {
+      "total": 87.71,
+      "totalMax": 100,
+      "bug": 17.84,
+      "penalty": 0.0,
+      "note": "Bug Finding and the consistency penalty are not in either leaf computation."
+     }
+    },
+    "gpt-6.2-sol-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2-Sol (High) [Codex CLI, 2026-12-06] = 87.71; GPT-6.2-Sol (Medium) [Codex CLI, 2026-12-06] = 86.23; GPT-6.2-Sol (Low) [Codex CLI, 2026-12-04] = 85.66."
+    },
+    "gpt-6.2-sol": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2-Sol (High) [Codex CLI, 2026-12-06] = 87.71; GPT-6.2-Sol (Medium) [Codex CLI, 2026-12-06] = 86.23; GPT-6.2-Sol (Low) [Codex CLI, 2026-12-04] = 85.66."
+    },
+    "gpt-6.3-astra-high": {
+     "status": "exact",
+     "value": 91.37,
+     "sourceLabel": "GPT-6.3-Astra (High)",
+     "effort": "high",
+     "note": null,
+     "valueNew80Scaled100": 91.37,
+     "valueO228Points90": 85.14,
+     "valueO228Scaled100": 94.6,
+     "rows": [
+      {
+       "laravel": 9.64,
+       "react": 9.92,
+       "python": 18.5,
+       "speed": 15.04,
+       "edge": 20.0,
+       "bug": 16.08,
+       "penalty": 0.0,
+       "new80Points": 73.1,
+       "new80Scaled100": 91.37,
+       "o228Points90": 85.14,
+       "o228Scaled100": 94.6,
+       "total": 89.18,
+       "harness": "Codex CLI",
+       "tested": "2026-12-12",
+       "cost": "$0.79 12% / week",
+       "time": "04:30",
+       "rank": "2"
+      }
+     ],
+     "components": {
+      "laravel": 9.64,
+      "react": 9.92,
+      "python": 18.5,
+      "speed": 15.04,
+      "edge": 20.0,
+      "leafMaxNew": 80,
+      "leafMaxO228": 90
+     },
+     "diagnostics": {
+      "total": 89.18,
+      "totalMax": 100,
+      "bug": 16.08,
+      "penalty": 0.0,
+      "note": "Bug Finding and the consistency penalty are not in either leaf computation."
+     }
+    },
+    "gpt-6.2-astra-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2-Astra (High) [Codex CLI, 2026-12-06] = 87.88; GPT-6.2-Astra (Medium) [Codex CLI, 2026-12-06] = 87.51."
+    },
+    "gpt-6.3-astra-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.3-Astra (High) [Codex CLI, 2026-12-12] = 89.18; GPT-6.3-Astra (Medium) [Codex CLI, 2026-12-12] = 88.83; GPT-6.3-Astra (Low) [Codex CLI, 2026-12-13] = 85.96."
+    },
+    "gpt-6.2-astra": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2-Astra (High) [Codex CLI, 2026-12-06] = 87.88; GPT-6.2-Astra (Medium) [Codex CLI, 2026-12-06] = 87.51."
+    },
+    "gpt-6.3-astra": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.3-Astra (High) [Codex CLI, 2026-12-12] = 89.18; GPT-6.3-Astra (Medium) [Codex CLI, 2026-12-12] = 88.83; GPT-6.3-Astra (Low) [Codex CLI, 2026-12-13] = 85.96."
+    },
+    "claude-fable-5-2": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration). Non-matching rows at other efforts: Fable 5.2 (Medium) [Claude Code, 2026-12-06] = 89.43."
+    },
+    "gpt-6-luna-high": {
+     "status": "exact",
+     "value": 70.79,
+     "sourceLabel": "GPT-6-Luna (High)",
+     "effort": "high",
+     "note": null,
+     "valueNew80Scaled100": 70.79,
+     "valueO228Points90": 68.11,
+     "valueO228Scaled100": 75.68,
+     "rows": [
+      {
+       "laravel": 8.45,
+       "react": 7.92,
+       "python": 15.53,
+       "speed": 9.78,
+       "edge": 14.95,
+       "bug": 10.7,
+       "penalty": -0.45,
+       "new80Points": 56.63,
+       "new80Scaled100": 70.79,
+       "o228Points90": 68.11,
+       "o228Scaled100": 75.68,
+       "total": 66.88,
+       "harness": "Codex CLI",
+       "tested": "2026-12-05",
+       "cost": "$0.01 1% / week",
+       "time": "03:22",
+       "rank": "48"
+      }
+     ],
+     "components": {
+      "laravel": 8.45,
+      "react": 7.92,
+      "python": 15.53,
+      "speed": 9.78,
+      "edge": 14.95,
+      "leafMaxNew": 80,
+      "leafMaxO228": 90
+     },
+     "diagnostics": {
+      "total": 66.88,
+      "totalMax": 100,
+      "bug": 10.7,
+      "penalty": -0.45,
+      "note": "Bug Finding and the consistency penalty are not in either leaf computation."
+     }
+    },
+    "gpt-6.1-terra-medium": {
+     "status": "exact",
+     "value": 66.08,
+     "sourceLabel": "GPT-6.1-Terra (Medium)",
+     "effort": "medium",
+     "note": null,
+     "valueNew80Scaled100": 66.08,
+     "valueO228Points90": 64.71,
+     "valueO228Scaled100": 71.9,
+     "rows": [
+      {
+       "laravel": 8.14,
+       "react": 8.09,
+       "python": 15.67,
+       "speed": 8.76,
+       "edge": 12.2,
+       "bug": 14.86,
+       "penalty": -1.49,
+       "new80Points": 52.86,
+       "new80Scaled100": 66.08,
+       "o228Points90": 64.71,
+       "o228Scaled100": 71.9,
+       "total": 66.23,
+       "harness": "Codex CLI",
+       "tested": "2026-12-04",
+       "cost": "$0.04 2% / week",
+       "time": "00:35",
+       "rank": "49"
+      }
+     ],
+     "components": {
+      "laravel": 8.14,
+      "react": 8.09,
+      "python": 15.67,
+      "speed": 8.76,
+      "edge": 12.2,
+      "leafMaxNew": 80,
+      "leafMaxO228": 90
+     },
+     "diagnostics": {
+      "total": 66.23,
+      "totalMax": 100,
+      "bug": 14.86,
+      "penalty": -1.49,
+      "note": "Bug Finding and the consistency penalty are not in either leaf computation."
+     }
+    },
+    "gpt-6.2-sol-low": {
+     "status": "exact",
+     "value": 85.78,
+     "sourceLabel": "GPT-6.2-Sol (Low)",
+     "effort": "low",
+     "note": null,
+     "valueNew80Scaled100": 85.78,
+     "valueO228Points90": 80.92,
+     "valueO228Scaled100": 89.91,
+     "rows": [
+      {
+       "laravel": 9.22,
+       "react": 9.42,
+       "python": 17.8,
+       "speed": 12.68,
+       "edge": 19.5,
+       "bug": 17.08,
+       "penalty": -0.04,
+       "new80Points": 68.62,
+       "new80Scaled100": 85.78,
+       "o228Points90": 80.92,
+       "o228Scaled100": 89.91,
+       "total": 85.66,
+       "harness": "Codex CLI",
+       "tested": "2026-12-04",
+       "cost": "$0.13 5% / week",
+       "time": "01:40",
+       "rank": "10"
+      }
+     ],
+     "components": {
+      "laravel": 9.22,
+      "react": 9.42,
+      "python": 17.8,
+      "speed": 12.68,
+      "edge": 19.5,
+      "leafMaxNew": 80,
+      "leafMaxO228": 90
+     },
+     "diagnostics": {
+      "total": 85.66,
+      "totalMax": 100,
+      "bug": 17.08,
+      "penalty": -0.04,
+      "note": "Bug Finding and the consistency penalty are not in either leaf computation."
+     }
+    },
+    "gpt-6.3-astra-medium": {
+     "status": "exact",
+     "value": 90.57,
+     "sourceLabel": "GPT-6.3-Astra (Medium)",
+     "effort": "medium",
+     "note": null,
+     "valueNew80Scaled100": 90.57,
+     "valueO228Points90": 84.25,
+     "valueO228Scaled100": 93.61,
+     "rows": [
+      {
+       "laravel": 9.51,
+       "react": 9.67,
+       "python": 18.5,
+       "speed": 14.78,
+       "edge": 20.0,
+       "bug": 16.37,
+       "penalty": 0.0,
+       "new80Points": 72.46,
+       "new80Scaled100": 90.57,
+       "o228Points90": 84.25,
+       "o228Scaled100": 93.61,
+       "total": 88.83,
+       "harness": "Codex CLI",
+       "tested": "2026-12-12",
+       "cost": "$0.40 6% / week",
+       "time": "01:54",
+       "rank": "3"
+      }
+     ],
+     "components": {
+      "laravel": 9.51,
+      "react": 9.67,
+      "python": 18.5,
+      "speed": 14.78,
+      "edge": 20.0,
+      "leafMaxNew": 80,
+      "leafMaxO228": 90
+     },
+     "diagnostics": {
+      "total": 88.83,
+      "totalMax": 100,
+      "bug": 16.37,
+      "penalty": 0.0,
+      "note": "Bug Finding and the consistency penalty are not in either leaf computation."
+     }
+    },
+    "gpt-6.1-sol": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No AI Coding Daily row for this model at any effort."
+    },
+    "gpt-6.2-astra-medium": {
+     "status": "exact",
+     "value": 88.79,
+     "sourceLabel": "GPT-6.2-Astra (Medium)",
+     "effort": "medium",
+     "note": null,
+     "valueNew80Scaled100": 88.79,
+     "valueO228Points90": 82.83,
+     "valueO228Scaled100": 92.03,
+     "rows": [
+      {
+       "laravel": 9.21,
+       "react": 9.59,
+       "python": 18.23,
+       "speed": 14.0,
+       "edge": 20.0,
+       "bug": 16.48,
+       "penalty": 0.0,
+       "new80Points": 71.03,
+       "new80Scaled100": 88.79,
+       "o228Points90": 82.83,
+       "o228Scaled100": 92.03,
+       "total": 87.51,
+       "harness": "Codex CLI",
+       "tested": "2026-12-06",
+       "cost": "$0.45 20% / week",
+       "time": "02:10",
+       "rank": "6"
+      }
+     ],
+     "components": {
+      "laravel": 9.21,
+      "react": 9.59,
+      "python": 18.23,
+      "speed": 14.0,
+      "edge": 20.0,
+      "leafMaxNew": 80,
+      "leafMaxO228": 90
+     },
+     "diagnostics": {
+      "total": 87.51,
+      "totalMax": 100,
+      "bug": 16.48,
+      "penalty": 0.0,
+      "note": "Bug Finding and the consistency penalty are not in either leaf computation."
+     }
+    },
+    "gemini-4-neon-medium": {
+     "status": "exact",
+     "value": 81.76,
+     "sourceLabel": "Gemini 4 Neon (Medium)",
+     "effort": "medium",
+     "note": null,
+     "valueNew80Scaled100": 81.76,
+     "valueO228Points90": 76.11,
+     "valueO228Scaled100": 84.57,
+     "rows": [
+      {
+       "laravel": 8.48,
+       "react": 9.0,
+       "python": 16.87,
+       "speed": 13.56,
+       "edge": 17.5,
+       "bug": 16.04,
+       "penalty": 0.0,
+       "new80Points": 65.41,
+       "new80Scaled100": 81.76,
+       "o228Points90": 76.11,
+       "o228Scaled100": 84.57,
+       "total": 81.45,
+       "harness": "Antigravity",
+       "tested": "2026-12-05",
+       "cost": "$0.60 11% / week",
+       "time": "04:03",
+       "rank": "18"
+      }
+     ],
+     "components": {
+      "laravel": 8.48,
+      "react": 9.0,
+      "python": 16.87,
+      "speed": 13.56,
+      "edge": 17.5,
+      "leafMaxNew": 80,
+      "leafMaxO228": 90
+     },
+     "diagnostics": {
+      "total": 81.45,
+      "totalMax": 100,
+      "bug": 16.04,
+      "penalty": 0.0,
+      "note": "Bug Finding and the consistency penalty are not in either leaf computation."
+     }
+    },
+    "gpt-6.2-astra-high": {
+     "status": "exact",
+     "value": 89.47,
+     "sourceLabel": "GPT-6.2-Astra (High)",
+     "effort": "high",
+     "note": null,
+     "valueNew80Scaled100": 89.47,
+     "valueO228Points90": 83.61,
+     "valueO228Scaled100": 92.9,
+     "rows": [
+      {
+       "laravel": 9.37,
+       "react": 9.92,
+       "python": 17.77,
+       "speed": 14.52,
+       "edge": 20.0,
+       "bug": 16.3,
+       "penalty": 0.0,
+       "new80Points": 71.58,
+       "new80Scaled100": 89.47,
+       "o228Points90": 83.61,
+       "o228Scaled100": 92.9,
+       "total": 87.88,
+       "harness": "Codex CLI",
+       "tested": "2026-12-06",
+       "cost": "$0.72 35% / week",
+       "time": "05:29",
+       "rank": "4"
+      }
+     ],
+     "components": {
+      "laravel": 9.37,
+      "react": 9.92,
+      "python": 17.77,
+      "speed": 14.52,
+      "edge": 20.0,
+      "leafMaxNew": 80,
+      "leafMaxO228": 90
+     },
+     "diagnostics": {
+      "total": 87.88,
+      "totalMax": 100,
+      "bug": 16.3,
+      "penalty": 0.0,
+      "note": "Bug Finding and the consistency penalty are not in either leaf computation."
+     }
+    },
+    "gemini-4-neon-high": {
+     "status": "exact",
+     "value": 81.33,
+     "sourceLabel": "Gemini 4 Neon (High)",
+     "effort": "high",
+     "note": null,
+     "valueNew80Scaled100": 81.33,
+     "valueO228Points90": 76.28,
+     "valueO228Scaled100": 84.76,
+     "rows": [
+      {
+       "laravel": 8.9,
+       "react": 8.75,
+       "python": 15.8,
+       "speed": 12.86,
+       "edge": 18.75,
+       "bug": 18.54,
+       "penalty": -0.49,
+       "new80Points": 65.06,
+       "new80Scaled100": 81.33,
+       "o228Points90": 76.28,
+       "o228Scaled100": 84.76,
+       "total": 83.11,
+       "harness": "Antigravity",
+       "tested": "2026-12-06",
+       "cost": "$0.98 18% / week",
+       "time": "07:26",
+       "rank": "14"
+      }
+     ],
+     "components": {
+      "laravel": 8.9,
+      "react": 8.75,
+      "python": 15.8,
+      "speed": 12.86,
+      "edge": 18.75,
+      "leafMaxNew": 80,
+      "leafMaxO228": 90
+     },
+     "diagnostics": {
+      "total": 83.11,
+      "totalMax": 100,
+      "bug": 18.54,
+      "penalty": -0.49,
+      "note": "Bug Finding and the consistency penalty are not in either leaf computation."
+     }
+    },
+    "claude-fable-5-2-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration). Non-matching rows at other efforts: Fable 5.2 (Medium) [Claude Code, 2026-12-06] = 89.43."
+    },
+    "gemini-4-neon": {
+     "status": "exact",
+     "value": 83.35,
+     "sourceLabel": "Gemini 4 Neon (Xhigh)",
+     "effort": "xhigh",
+     "note": null,
+     "valueNew80Scaled100": 83.35,
+     "valueO228Points90": 77.3,
+     "valueO228Scaled100": 85.89,
+     "rows": [
+      {
+       "laravel": 9.04,
+       "react": 8.75,
+       "python": 15.8,
+       "speed": 14.34,
+       "edge": 18.75,
+       "bug": 19.84,
+       "penalty": 0.0,
+       "new80Points": 66.68,
+       "new80Scaled100": 83.35,
+       "o228Points90": 77.3,
+       "o228Scaled100": 85.89,
+       "total": 86.52,
+       "harness": "Antigravity",
+       "tested": "2026-12-06",
+       "cost": "$1.72 28% / week",
+       "time": "11:28",
+       "rank": "7"
+      }
+     ],
+     "components": {
+      "laravel": 9.04,
+      "react": 8.75,
+      "python": 15.8,
+      "speed": 14.34,
+      "edge": 18.75,
+      "leafMaxNew": 80,
+      "leafMaxO228": 90
+     },
+     "diagnostics": {
+      "total": 86.52,
+      "totalMax": 100,
+      "bug": 19.84,
+      "penalty": 0.0,
+      "note": "Bug Finding and the consistency penalty are not in either leaf computation."
+     }
+    },
+    "claude-fable-5-2-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration). Non-matching rows at other efforts: Fable 5.2 (Medium) [Claude Code, 2026-12-06] = 89.43."
+    },
+    "gpt-6.3-astra-persistent": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.3-Astra (High) [Codex CLI, 2026-12-12] = 89.18; GPT-6.3-Astra (Medium) [Codex CLI, 2026-12-12] = 88.83; GPT-6.3-Astra (Low) [Codex CLI, 2026-12-13] = 85.96."
+    },
+    "claude-haiku-5-5-low": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Haiku 5.5 (High) [Claude Code, 2026-12-06] = 72.21; Haiku 5.5 (Medium) [Claude Code, 2026-12-07] = 71.9."
+    },
+    "claude-haiku-5-5-medium": {
+     "status": "exact",
+     "value": 72.15,
+     "sourceLabel": "Haiku 5.5 (Medium)",
+     "effort": "medium",
+     "note": null,
+     "valueNew80Scaled100": 72.15,
+     "valueO228Points90": 71.69,
+     "valueO228Scaled100": 79.66,
+     "rows": [
+      {
+       "laravel": 8.66,
+       "react": 8.5,
+       "python": 17.43,
+       "speed": 6.38,
+       "edge": 16.75,
+       "bug": 14.18,
+       "penalty": 0.0,
+       "new80Points": 57.72,
+       "new80Scaled100": 72.15,
+       "o228Points90": 71.69,
+       "o228Scaled100": 79.66,
+       "total": 71.9,
+       "harness": "Claude Code",
+       "tested": "2026-12-07",
+       "cost": "$0.03 <1% / week",
+       "time": "02:21",
+       "rank": "41"
+      }
+     ],
+     "components": {
+      "laravel": 8.66,
+      "react": 8.5,
+      "python": 17.43,
+      "speed": 6.38,
+      "edge": 16.75,
+      "leafMaxNew": 80,
+      "leafMaxO228": 90
+     },
+     "diagnostics": {
+      "total": 71.9,
+      "totalMax": 100,
+      "bug": 14.18,
+      "penalty": 0.0,
+      "note": "Bug Finding and the consistency penalty are not in either leaf computation."
+     }
+    },
+    "muse-ember-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Muse Ember 1.0 (Max) [OpenCode, 2026-12-06] = 60.12."
+    },
+    "muse-ember": {
+     "status": "exact",
+     "value": 64.89,
+     "sourceLabel": "Muse Ember 1.0 (Max)",
+     "effort": "max",
+     "note": "The board names the model 'Muse Ember 1.0'; AA names this configuration 'Muse Ember' (no version). No other Muse Ember version appears on this board for this family, so '1.0' is read as the model's release name, not a second version (as at the 2026-12-03 read). Flag for the owner (O36 asks for the same model version).",
+     "valueNew80Scaled100": 64.89,
+     "valueO228Points90": 64.35,
+     "valueO228Scaled100": 71.5,
+     "rows": [
+      {
+       "laravel": 7.98,
+       "react": 8.34,
+       "python": 14.33,
+       "speed": 7.76,
+       "edge": 13.5,
+       "bug": 10.62,
+       "penalty": -2.41,
+       "new80Points": 51.91,
+       "new80Scaled100": 64.89,
+       "o228Points90": 64.35,
+       "o228Scaled100": 71.5,
+       "total": 60.12,
+       "harness": "OpenCode",
+       "tested": "2026-12-06",
+       "cost": "$0.03",
+       "time": "02:12",
+       "rank": "59"
+      }
+     ],
+     "components": {
+      "laravel": 7.98,
+      "react": 8.34,
+      "python": 14.33,
+      "speed": 7.76,
+      "edge": 13.5,
+      "leafMaxNew": 80,
+      "leafMaxO228": 90
+     },
+     "diagnostics": {
+      "total": 60.12,
+      "totalMax": 100,
+      "bug": 10.62,
+      "penalty": -2.41,
+      "note": "Bug Finding and the consistency penalty are not in either leaf computation."
+     }
+    },
+    "gpt-6.1-sol-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No AI Coding Daily row for this model at any effort."
+    },
+    "gemini-4-carbon": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Gemini 4 Carbon (Medium) [Antigravity, 2026-12-06] = 84.58."
+    },
+    "claude-opus-5-5": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration). Non-matching rows at other efforts: Opus 5.5 (High) [Claude Code, 2026-12-07] = 83.99; Opus 5.5 (Medium) [Claude Code, 2026-12-07] = 82.91; Opus 5.5 (Low) [Claude Code, 2026-12-07] = 73.24."
+    },
+    "claude-haiku-5-5": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Haiku 5.5 (High) [Claude Code, 2026-12-06] = 72.21; Haiku 5.5 (Medium) [Claude Code, 2026-12-07] = 71.9."
+    },
+    "gpt-6-luna-xhigh": {
+     "status": "exact",
+     "value": 74.5,
+     "sourceLabel": "GPT-6-Luna (Xhigh)",
+     "effort": "xhigh",
+     "note": null,
+     "valueNew80Scaled100": 74.5,
+     "valueO228Points90": 71.45,
+     "valueO228Scaled100": 79.39,
+     "rows": [
+      {
+       "laravel": 8.51,
+       "react": 8.59,
+       "python": 16.0,
+       "speed": 10.5,
+       "edge": 16.0,
+       "bug": 12.78,
+       "penalty": -0.6,
+       "new80Points": 59.6,
+       "new80Scaled100": 74.5,
+       "o228Points90": 71.45,
+       "o228Scaled100": 79.39,
+       "total": 71.78,
+       "harness": "Codex CLI",
+       "tested": "2026-12-06",
+       "cost": "$0.02 2% / week",
+       "time": "08:41",
+       "rank": "43"
+      }
+     ],
+     "components": {
+      "laravel": 8.51,
+      "react": 8.59,
+      "python": 16.0,
+      "speed": 10.5,
+      "edge": 16.0,
+      "leafMaxNew": 80,
+      "leafMaxO228": 90
+     },
+     "diagnostics": {
+      "total": 71.78,
+      "totalMax": 100,
+      "bug": 12.78,
+      "penalty": -0.6,
+      "note": "Bug Finding and the consistency penalty are not in either leaf computation."
+     }
+    }
+   },
+   "coverageCounts": {
+    "exact": 20,
+    "plausible": 0,
+    "absent": 18
+   }
+  },
+  {
+   "key": "argo-bench",
+   "name": "Argo-Bench v1.4.3 (TextQL)",
+   "version": "v1.4.3 (All settings view; data chunk ClNXxhj3.js)",
+   "updated": "2026-12-14 (board data time 2026-12-14T19:58:23Z)",
+   "readAt": "2026-12-17T04:27:53Z",
+   "sourceUrl": "https://argo-bench.com/#leaderboard (data chunk parsed as text in the E2a capture; 27 models, 90 rows)",
+   "metric": "mean task score out of 100 over 210 enterprise data-science tasks (O231)",
+   "harness": "the benchmark's published reference agent (warehouse, sandbox and tools); the board names no other agent",
+   "boardNote": "Argo-Bench runs every model at low/medium/high/extra-high only -- there is no max (or persistent) rung on this board, so a max-effort configuration cannot have an exact Argo-Bench row (AGENTS.md, O231).",
+   "coverage": {
+    "gpt-6-luna-low": {
+     "status": "exact",
+     "value": 4.9796,
+     "sourceLabel": "GPT-6 Luna Low",
+     "effort": "low",
+     "note": null,
+     "solvedShare": 0.9524,
+     "costPerTaskUsd": 0.0028,
+     "nTasks": 210
+    },
+    "gpt-6-luna-medium": {
+     "status": "exact",
+     "value": 10.4613,
+     "sourceLabel": "GPT-6 Luna Medium",
+     "effort": "medium",
+     "note": null,
+     "solvedShare": 1.9048,
+     "costPerTaskUsd": 0.019,
+     "nTasks": 210
+    },
+    "tencent-hy4-flash": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No Tencent Hy4 Flash row at any setting on Argo-Bench (no Tencent row on the board)."
+    },
+    "muse-ember-1-1": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Muse Ember 1.1 Low = 30.1993; Muse Ember 1.1 Medium = 31.6722; Muse Ember 1.1 High = 33.2596; Muse Ember 1.1 Extra high = 38.0377. Argo-Bench has no max/persistent rung (low to extra-high only); the exact configuration cannot be ranked in the AI Coding Daily ranking on this leaf (O231)."
+    },
+    "gpt-6.1-terra-high": {
+     "status": "exact",
+     "value": 41.4944,
+     "sourceLabel": "GPT-6.1 Terra High",
+     "effort": "high",
+     "note": null,
+     "solvedShare": 24.2857,
+     "costPerTaskUsd": 0.1746,
+     "nTasks": 210
+    },
+    "gpt-6.1-terra-xhigh": {
+     "status": "exact",
+     "value": 44.0251,
+     "sourceLabel": "GPT-6.1 Terra Extra high",
+     "effort": "xhigh",
+     "note": null,
+     "solvedShare": 23.8095,
+     "costPerTaskUsd": 0.27,
+     "nTasks": 210
+    },
+    "gpt-6.2-sol-medium": {
+     "status": "exact",
+     "value": 49.4149,
+     "sourceLabel": "GPT-6.2 Sol Medium",
+     "effort": "medium",
+     "note": null,
+     "solvedShare": 28.5714,
+     "costPerTaskUsd": 0.3115,
+     "nTasks": 210
+    },
+    "gpt-6.2-sol-high": {
+     "status": "exact",
+     "value": 52.8465,
+     "sourceLabel": "GPT-6.2 Sol High",
+     "effort": "high",
+     "note": null,
+     "solvedShare": 28.0952,
+     "costPerTaskUsd": 0.4626,
+     "nTasks": 210
+    },
+    "gpt-6.2-sol-xhigh": {
+     "status": "exact",
+     "value": 58.6177,
+     "sourceLabel": "GPT-6.2 Sol Extra high",
+     "effort": "xhigh",
+     "note": null,
+     "solvedShare": 30,
+     "costPerTaskUsd": 0.5802,
+     "nTasks": 210
+    },
+    "gpt-6.2-sol": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2 Sol Low = 24.0983; GPT-6.2 Sol Medium = 49.4149; GPT-6.2 Sol High = 52.8465; GPT-6.2 Sol Extra high = 58.6177. Argo-Bench has no max/persistent rung (low to extra-high only); the exact configuration cannot be ranked in the AI Coding Daily ranking on this leaf (O231)."
+    },
+    "gpt-6.3-astra-high": {
+     "status": "exact",
+     "value": 65.2159,
+     "sourceLabel": "GPT-6.3 Astra High",
+     "effort": "high",
+     "note": null,
+     "solvedShare": 40,
+     "costPerTaskUsd": 2.049,
+     "nTasks": 210
+    },
+    "gpt-6.2-astra-xhigh": {
+     "status": "exact",
+     "value": 62.6049,
+     "sourceLabel": "GPT-6.2 Astra Extra high",
+     "effort": "xhigh",
+     "note": null,
+     "solvedShare": 33.8095,
+     "costPerTaskUsd": 2.1659,
+     "nTasks": 210
+    },
+    "gpt-6.3-astra-xhigh": {
+     "status": "exact",
+     "value": 66.8305,
+     "sourceLabel": "GPT-6.3 Astra Extra high",
+     "effort": "xhigh",
+     "note": null,
+     "solvedShare": 39.0476,
+     "costPerTaskUsd": 3.3736,
+     "nTasks": 210
+    },
+    "gpt-6.2-astra": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2 Astra Low = 38.6363; GPT-6.2 Astra Medium = 55.4064; GPT-6.2 Astra High = 63.9006; GPT-6.2 Astra Extra high = 62.6049. Argo-Bench has no max/persistent rung (low to extra-high only); the exact configuration cannot be ranked in the AI Coding Daily ranking on this leaf (O231)."
+    },
+    "gpt-6.3-astra": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.3 Astra Low = 44.41; GPT-6.3 Astra Medium = 61.7641; GPT-6.3 Astra High = 65.2159; GPT-6.3 Astra Extra high = 66.8305. Argo-Bench has no max/persistent rung (low to extra-high only); the exact configuration cannot be ranked in the AI Coding Daily ranking on this leaf (O231)."
+    },
+    "claude-fable-5-2": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration). Non-matching rows at other efforts: Claude Fable 5.2 Low = 58.0438; Claude Fable 5.2 Medium = 56.0588; Claude Fable 5.2 High = 64.4619; Claude Fable 5.2 Extra high = 70.0108. Argo-Bench has no max/persistent rung (low to extra-high only); the exact configuration cannot be ranked in the AI Coding Daily ranking on this leaf (O231)."
+    },
+    "gpt-6-luna-high": {
+     "status": "exact",
+     "value": 10.3732,
+     "sourceLabel": "GPT-6 Luna High",
+     "effort": "high",
+     "note": null,
+     "solvedShare": 2.381,
+     "costPerTaskUsd": 0.0392,
+     "nTasks": 210
+    },
+    "gpt-6.1-terra-medium": {
+     "status": "exact",
+     "value": 32.8742,
+     "sourceLabel": "GPT-6.1 Terra Medium",
+     "effort": "medium",
+     "note": null,
+     "solvedShare": 17.619,
+     "costPerTaskUsd": 0.1184,
+     "nTasks": 210
+    },
+    "gpt-6.2-sol-low": {
+     "status": "exact",
+     "value": 24.0983,
+     "sourceLabel": "GPT-6.2 Sol Low",
+     "effort": "low",
+     "note": null,
+     "solvedShare": 12.8571,
+     "costPerTaskUsd": 0.1157,
+     "nTasks": 210
+    },
+    "gpt-6.3-astra-medium": {
+     "status": "exact",
+     "value": 61.7641,
+     "sourceLabel": "GPT-6.3 Astra Medium",
+     "effort": "medium",
+     "note": null,
+     "solvedShare": 33.8095,
+     "costPerTaskUsd": 0.7782,
+     "nTasks": 210
+    },
+    "gpt-6.1-sol": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.1 Sol Low = 22.6795; GPT-6.1 Sol Medium = 34.4148; GPT-6.1 Sol High = 41.5972; GPT-6.1 Sol Extra high = 47.3769. Argo-Bench has no max/persistent rung (low to extra-high only); the exact configuration cannot be ranked in the AI Coding Daily ranking on this leaf (O231)."
+    },
+    "gpt-6.2-astra-medium": {
+     "status": "exact",
+     "value": 55.4064,
+     "sourceLabel": "GPT-6.2 Astra Medium",
+     "effort": "medium",
+     "note": null,
+     "solvedShare": 30.4762,
+     "costPerTaskUsd": 0.976,
+     "nTasks": 210
+    },
+    "gemini-4-neon-medium": {
+     "status": "exact",
+     "value": 60.7171,
+     "sourceLabel": "Gemini 4 Neon Medium",
+     "effort": "medium",
+     "note": null,
+     "solvedShare": 37.1429,
+     "costPerTaskUsd": 2.1416,
+     "nTasks": 210
+    },
+    "gpt-6.2-astra-high": {
+     "status": "exact",
+     "value": 63.9006,
+     "sourceLabel": "GPT-6.2 Astra High",
+     "effort": "high",
+     "note": null,
+     "solvedShare": 35.2381,
+     "costPerTaskUsd": 1.8357,
+     "nTasks": 210
+    },
+    "gemini-4-neon-high": {
+     "status": "exact",
+     "value": 64.3894,
+     "sourceLabel": "Gemini 4 Neon High",
+     "effort": "high",
+     "note": null,
+     "solvedShare": 39.0476,
+     "costPerTaskUsd": 5.7934,
+     "nTasks": 210
+    },
+    "claude-fable-5-2-high": {
+     "status": "exact",
+     "value": 64.4619,
+     "sourceLabel": "Claude Fable 5.2 High",
+     "effort": "high",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration).",
+     "solvedShare": 35.2381,
+     "costPerTaskUsd": 6.64,
+     "nTasks": 210
+    },
+    "gemini-4-neon": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Gemini 4 Neon Low = 50.0202; Gemini 4 Neon Medium = 60.7171; Gemini 4 Neon High = 64.3894."
+    },
+    "claude-fable-5-2-xhigh": {
+     "status": "exact",
+     "value": 70.0108,
+     "sourceLabel": "Claude Fable 5.2 Extra high",
+     "effort": "xhigh",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration).",
+     "solvedShare": 40.4762,
+     "costPerTaskUsd": 13.3183,
+     "nTasks": 210
+    },
+    "gpt-6.3-astra-persistent": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.3 Astra Low = 44.41; GPT-6.3 Astra Medium = 61.7641; GPT-6.3 Astra High = 65.2159; GPT-6.3 Astra Extra high = 66.8305. Argo-Bench has no max/persistent rung (low to extra-high only); the exact configuration cannot be ranked in the AI Coding Daily ranking on this leaf (O231)."
+    },
+    "claude-haiku-5-5-low": {
+     "status": "exact",
+     "value": 12.6041,
+     "sourceLabel": "Claude Haiku 5.5 Low",
+     "effort": "low",
+     "note": null,
+     "solvedShare": 4.2857,
+     "costPerTaskUsd": 0.094,
+     "nTasks": 210
+    },
+    "claude-haiku-5-5-medium": {
+     "status": "exact",
+     "value": 15.4447,
+     "sourceLabel": "Claude Haiku 5.5 Medium",
+     "effort": "medium",
+     "note": null,
+     "solvedShare": 6.6667,
+     "costPerTaskUsd": 0.2272,
+     "nTasks": 210
+    },
+    "muse-ember-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No Muse Ember (1.0) row at any setting on Argo-Bench. The board's Meta rows are Muse Ember 1.1 (a different model version), Muse Spark 1.3 and Muse Wonder; nothing is transferred (O36)."
+    },
+    "muse-ember": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "No Muse Ember (1.0) row at any setting on Argo-Bench. The board's Meta rows are Muse Ember 1.1 (a different model version), Muse Spark 1.3 and Muse Wonder; nothing is transferred (O36)."
+    },
+    "gpt-6.1-sol-medium": {
+     "status": "exact",
+     "value": 34.4148,
+     "sourceLabel": "GPT-6.1 Sol Medium",
+     "effort": "medium",
+     "note": null,
+     "solvedShare": 18.0952,
+     "costPerTaskUsd": 0.2546,
+     "nTasks": 210
+    },
+    "gemini-4-carbon": {
+     "status": "exact",
+     "value": 62.2111,
+     "sourceLabel": "Gemini 4 Carbon High",
+     "effort": "high",
+     "note": null,
+     "solvedShare": 38.5714,
+     "costPerTaskUsd": 6.212,
+     "nTasks": 210
+    },
+    "claude-opus-5-5": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration). Non-matching rows at other efforts: Claude Opus 5.5 Low = 29.7345; Claude Opus 5.5 Medium = 48.0815; Claude Opus 5.5 High = 52.993; Claude Opus 5.5 Extra high = 58.2616. Argo-Bench has no max/persistent rung (low to extra-high only); the exact configuration cannot be ranked in the AI Coding Daily ranking on this leaf (O231)."
+    },
+    "claude-haiku-5-5": {
+     "status": "exact",
+     "value": 22.98,
+     "sourceLabel": "Claude Haiku 5.5 Extra high",
+     "effort": "xhigh",
+     "note": null,
+     "solvedShare": 10.4762,
+     "costPerTaskUsd": 1.0188,
+     "nTasks": 210
+    },
+    "gpt-6-luna-xhigh": {
+     "status": "exact",
+     "value": 12.8048,
+     "sourceLabel": "GPT-6 Luna Extra high",
+     "effort": "xhigh",
+     "note": null,
+     "solvedShare": 5.7143,
+     "costPerTaskUsd": 0.0571,
+     "nTasks": 210
+    }
+   },
+   "coverageCounts": {
+    "exact": 26,
+    "plausible": 0,
+    "absent": 12
+   }
+  },
+  {
+   "key": "tbench-4",
+   "name": "Terminal-Bench 4.1 (tbench.ai, rendered read)",
+   "version": "4.1",
+   "updated": "leaderboard as rendered 2026-12-17 (built-in browser); newest release date on the board 2026-12-14",
+   "readAt": "2026-12-17T04:52:05.303Z",
+   "sourceUrl": "https://www.tbench.ai/?version=4.1 (built-in-browser rendered read, tbench-scrape-2026-12-17.json; 60 rendered rows)",
+   "basis": "RENDERED read (orchestrator note 2026-12-17): tbench-scrape-2026-12-17.json (4.1) supersedes batches/rows-v41.json; tbench-v40-scrape-2026-12-17.json (4.0, 44 rows, distinct board, no Muse Ember 1.1 row) supersedes rows-v40.json. The rendered table lists one row per model (its best effort in the default view) plus the payload-only lower-effort rows are NOT in this read; matching below is against the rendered rows only. Version 4.0 values are never matched (AA's Index runs 4.1; terminalBench leaf).",
+   "versionsOffered": {
+    "4.1": "rendered (60 rows; scrapedAt 2026-12-17T04:52:05.303Z)",
+    "4.0": "rendered, distinct board (44 rows; scrapedAt 2026-12-17T04:54:23.510Z; reference only, never matched)"
+   },
+   "note": "Reference/gap-fill only: ValueRank's Terminal-Bench leaf is AA's own 4.1 run (O37); tbench.ai fills a gap only where AA lacks the value. E1's AA pages carry terminalBench41 for every cohort configuration, so no gap fill is needed at this cutoff (see ranking-membership.md). The rendered read is reported in full so E4 can audit it.",
+   "rowChangesVsPayload": "Rendered 4.1 shows 60 rows against 73 in the flight payload (rows-v41.json, evidence only). Accuracy values agree where both exist (e.g. Muse Ember 1.1 (xhigh) 47.27 payload vs 47.3 rendered).",
+   "coverage": {
+    "gpt-6-luna-low": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6 Luna (max) = 15.2."
+    },
+    "gpt-6-luna-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6 Luna (max) = 15.2."
+    },
+    "tencent-hy4-flash": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "The rendered board lists 'Hy4 Flash (none)' (11.8% ± 2.8%, mini-swe-agent). Tencent Hy4 Flash is AA's high-effort configuration (aaVariant high; AA page effort high), so the '(none)' row is not an exact match and is not transferred (O36; a row without an effort would be at most plausible, and the base name also lacks the sponsor qualifier). The flight payload (rows-v41.json, not used) likewise holds only the (none) row for this base name."
+    },
+    "muse-ember-1-1": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Muse Ember 1.1 (xhigh) = 47.3."
+    },
+    "gpt-6.1-terra-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.1 Terra (max) = 53.3."
+    },
+    "gpt-6.1-terra-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.1 Terra (max) = 53.3."
+    },
+    "gpt-6.2-sol-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2 Sol (max) = 61.5."
+    },
+    "gpt-6.2-sol-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2 Sol (max) = 61.5."
+    },
+    "gpt-6.2-sol-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2 Sol (max) = 61.5."
+    },
+    "gpt-6.2-sol": {
+     "status": "exact",
+     "value": 61.5,
+     "sourceLabel": "GPT-6.2 Sol (max)",
+     "effort": "max",
+     "note": null,
+     "agent": "Codex",
+     "ci95": 2.8,
+     "date": "Nov 17, 2026",
+     "version": "4.1",
+     "rank": "8"
+    },
+    "gpt-6.3-astra-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.3 Astra (max) = 68.2."
+    },
+    "gpt-6.2-astra-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2 Astra (max) = 62.1."
+    },
+    "gpt-6.3-astra-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.3 Astra (max) = 68.2."
+    },
+    "gpt-6.2-astra": {
+     "status": "exact",
+     "value": 62.1,
+     "sourceLabel": "GPT-6.2 Astra (max)",
+     "effort": "max",
+     "note": null,
+     "agent": "Codex",
+     "ci95": 2.3,
+     "date": "Nov 17, 2026",
+     "version": "4.1",
+     "rank": "7"
+    },
+    "gpt-6.3-astra": {
+     "status": "exact",
+     "value": 68.2,
+     "sourceLabel": "GPT-6.3 Astra (max)",
+     "effort": "max",
+     "note": null,
+     "agent": "Codex",
+     "ci95": 2.1,
+     "date": "Dec 11, 2026",
+     "version": "4.1",
+     "rank": "2"
+    },
+    "claude-fable-5-2": {
+     "status": "exact",
+     "value": 65.8,
+     "sourceLabel": "Fable 5.2 (max)",
+     "effort": "max",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration).",
+     "agent": "Claude Code",
+     "ci95": 2.8,
+     "date": "Nov 9, 2026",
+     "version": "4.1",
+     "rank": "3"
+    },
+    "gpt-6-luna-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6 Luna (max) = 15.2."
+    },
+    "gpt-6.1-terra-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.1 Terra (max) = 53.3."
+    },
+    "gpt-6.2-sol-low": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2 Sol (max) = 61.5."
+    },
+    "gpt-6.3-astra-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.3 Astra (max) = 68.2."
+    },
+    "gpt-6.1-sol": {
+     "status": "exact",
+     "value": 60.9,
+     "sourceLabel": "GPT-6.1 Sol (max)",
+     "effort": "max",
+     "note": null,
+     "agent": "Codex",
+     "ci95": 3.0,
+     "date": "Sep 29, 2026",
+     "version": "4.1",
+     "rank": "10"
+    },
+    "gpt-6.2-astra-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2 Astra (max) = 62.1."
+    },
+    "gemini-4-neon-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Gemini 4 Neon (xhigh) = 61.2."
+    },
+    "gpt-6.2-astra-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.2 Astra (max) = 62.1."
+    },
+    "gemini-4-neon-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Gemini 4 Neon (xhigh) = 61.2."
+    },
+    "claude-fable-5-2-high": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration). Non-matching rows at other efforts: Fable 5.2 (max) = 65.8."
+    },
+    "gemini-4-neon": {
+     "status": "exact",
+     "value": 61.2,
+     "sourceLabel": "Gemini 4 Neon (xhigh)",
+     "effort": "xhigh",
+     "note": null,
+     "agent": "Antigravity CLI",
+     "ci95": 2.8,
+     "date": "Nov 18, 2026",
+     "version": "4.1",
+     "rank": "9"
+    },
+    "claude-fable-5-2-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration). Non-matching rows at other efforts: Fable 5.2 (max) = 65.8."
+    },
+    "gpt-6.3-astra-persistent": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.3 Astra (max) = 68.2."
+    },
+    "claude-haiku-5-5-low": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Haiku 5.5 (max) = 40.0."
+    },
+    "claude-haiku-5-5-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Haiku 5.5 (max) = 40.0."
+    },
+    "muse-ember-xhigh": {
+     "status": "exact",
+     "value": 30.6,
+     "sourceLabel": "Muse Ember (xhigh)",
+     "effort": "xhigh",
+     "note": null,
+     "agent": "Muse Code",
+     "ci95": 3.8,
+     "date": "Nov 9, 2026",
+     "version": "4.1",
+     "rank": "33"
+    },
+    "muse-ember": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Muse Ember (xhigh) = 30.6."
+    },
+    "gpt-6.1-sol-medium": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6.1 Sol (max) = 60.9."
+    },
+    "gemini-4-carbon": {
+     "status": "exact",
+     "value": 64.5,
+     "sourceLabel": "Gemini 4 Carbon (high)",
+     "effort": "high",
+     "note": null,
+     "agent": "Antigravity CLI",
+     "ci95": 3.2,
+     "date": "Oct 28, 2026",
+     "version": "4.1",
+     "rank": "5"
+    },
+    "claude-opus-5-5": {
+     "status": "exact",
+     "value": 65.8,
+     "sourceLabel": "Opus 5.5 (max)",
+     "effort": "max",
+     "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration).",
+     "agent": "Claude Code",
+     "ci95": 3.1,
+     "date": "Sep 22, 2026",
+     "version": "4.1",
+     "rank": "3"
+    },
+    "claude-haiku-5-5": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: Haiku 5.5 (max) = 40.0."
+    },
+    "gpt-6-luna-xhigh": {
+     "status": "absent",
+     "value": null,
+     "sourceLabel": null,
+     "effort": null,
+     "note": "Non-matching rows at other efforts: GPT-6 Luna (max) = 15.2."
+    }
+   },
+   "coverageCounts": {
+    "exact": 9,
+    "plausible": 0,
+    "absent": 29
+   }
+  }
+ ],
+ "membership": {
+  "tracks": {
+   "common": {
+    "label": "ValueRank ranking",
+    "leaves": [
+     "frontierCode",
+     "terminalBench",
+     "bugHunt",
+     "vulcanBench",
+     "gdpPdf",
+     "automationBench",
+     "omniscience",
+     "hle",
+     "tbScience",
+     "critpt"
+    ]
+   },
+   "max": {
+    "label": "Frontier Leaders ranking",
+    "leaves": [
+     "frontierCode",
+     "terminalBench",
+     "bugHunt",
+     "livebench2Overall",
+     "vulcanBench",
+     "gdpPdf",
+     "automationBench",
+     "omniscience",
+     "hle",
+     "tbScience",
+     "critpt"
+    ]
+   },
+   "aicd": {
+    "label": "AI Coding Daily ranking",
+    "leaves": [
+     "frontierCode",
+     "terminalBench",
+     "bugHunt",
+     "aiCodingDaily",
+     "vulcanBench",
+     "gdpPdf",
+     "automationBench",
+     "argoBench",
+     "omniscience",
+     "hle",
+     "tbScience",
+     "critpt"
+    ]
+   }
+  },
+  "perConfiguration": [
+   {
+    "modelId": "gpt-6-luna-low",
+    "displayName": "GPT-6 Luna (low)",
+    "chartTier": "frontier",
+    "effort": "low",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": [
+      "aiCodingDaily"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6-luna-medium",
+    "displayName": "GPT-6 Luna (medium)",
+    "chartTier": "frontier",
+    "effort": "medium",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "tencent-hy4-flash",
+    "displayName": "Tencent Hy4 Flash",
+    "chartTier": "frontier",
+    "effort": "high",
+    "missingByRanking": {
+     "common": [
+      "bugHunt",
+      "vulcanBench"
+     ],
+     "max": [
+      "bugHunt",
+      "livebench2Overall",
+      "vulcanBench"
+     ],
+     "aicd": [
+      "bugHunt",
+      "vulcanBench",
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "argoBench",
+     "bugHunt",
+     "livebench2Overall",
+     "vulcanBench"
+    ]
+   },
+   {
+    "modelId": "muse-ember-1-1",
+    "displayName": "Muse Ember 1.1 (max)",
+    "chartTier": "frontier",
+    "effort": "max",
+    "missingByRanking": {
+     "common": [],
+     "max": [],
+     "aicd": [
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "argoBench"
+    ]
+   },
+   {
+    "modelId": "gpt-6.1-terra-high",
+    "displayName": "GPT-6.1 Terra (high)",
+    "chartTier": "frontier",
+    "effort": "high",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6.1-terra-xhigh",
+    "displayName": "GPT-6.1 Terra (xhigh)",
+    "chartTier": "frontier",
+    "effort": "xhigh",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6.2-sol-medium",
+    "displayName": "GPT-6.2 Sol (medium)",
+    "chartTier": "frontier",
+    "effort": "medium",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6.2-sol-high",
+    "displayName": "GPT-6.2 Sol (high)",
+    "chartTier": "frontier",
+    "effort": "high",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6.2-sol-xhigh",
+    "displayName": "GPT-6.2 Sol (xhigh)",
+    "chartTier": "frontier",
+    "effort": "xhigh",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": [
+      "aiCodingDaily"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6.2-sol",
+    "displayName": "GPT-6.2 Sol (max)",
+    "chartTier": "frontier",
+    "effort": "max",
+    "missingByRanking": {
+     "common": [],
+     "max": [],
+     "aicd": [
+      "aiCodingDaily",
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "argoBench"
+    ]
+   },
+   {
+    "modelId": "gpt-6.3-astra-high",
+    "displayName": "GPT-6.3 Astra (high)",
+    "chartTier": "frontier",
+    "effort": "high",
+    "missingByRanking": {
+     "common": [
+      "vulcanBench"
+     ],
+     "max": [
+      "livebench2Overall",
+      "vulcanBench"
+     ],
+     "aicd": [
+      "vulcanBench"
+     ]
+    },
+    "missingUnion": [
+     "livebench2Overall",
+     "vulcanBench"
+    ]
+   },
+   {
+    "modelId": "gpt-6.2-astra-xhigh",
+    "displayName": "GPT-6.2 Astra (xhigh)",
+    "chartTier": "frontier",
+    "effort": "xhigh",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": [
+      "aiCodingDaily"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6.3-astra-xhigh",
+    "displayName": "GPT-6.3 Astra (xhigh)",
+    "chartTier": "frontier",
+    "effort": "xhigh",
+    "missingByRanking": {
+     "common": [
+      "vulcanBench"
+     ],
+     "max": [
+      "livebench2Overall",
+      "vulcanBench"
+     ],
+     "aicd": [
+      "aiCodingDaily",
+      "vulcanBench"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "livebench2Overall",
+     "vulcanBench"
+    ]
+   },
+   {
+    "modelId": "gpt-6.2-astra",
+    "displayName": "GPT-6.2 Astra (max)",
+    "chartTier": "frontier",
+    "effort": "max",
+    "missingByRanking": {
+     "common": [],
+     "max": [],
+     "aicd": [
+      "aiCodingDaily",
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "argoBench"
+    ]
+   },
+   {
+    "modelId": "gpt-6.3-astra",
+    "displayName": "GPT-6.3 Astra (max)",
+    "chartTier": "frontier",
+    "effort": "max",
+    "missingByRanking": {
+     "common": [
+      "vulcanBench"
+     ],
+     "max": [
+      "vulcanBench"
+     ],
+     "aicd": [
+      "aiCodingDaily",
+      "vulcanBench",
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "argoBench",
+     "vulcanBench"
+    ]
+   },
+   {
+    "modelId": "claude-fable-5-2",
+    "displayName": "Claude Fable 5.2 (max)",
+    "chartTier": "frontier",
+    "effort": "max",
+    "missingByRanking": {
+     "common": [],
+     "max": [],
+     "aicd": [
+      "aiCodingDaily",
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "argoBench"
+    ]
+   },
+   {
+    "modelId": "gpt-6-luna-high",
+    "displayName": "GPT-6 Luna (high)",
+    "chartTier": "near",
+    "effort": "high",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6.1-terra-medium",
+    "displayName": "GPT-6.1 Terra (medium)",
+    "chartTier": "near",
+    "effort": "medium",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6.2-sol-low",
+    "displayName": "GPT-6.2 Sol (low)",
+    "chartTier": "near",
+    "effort": "low",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6.3-astra-medium",
+    "displayName": "GPT-6.3 Astra (medium)",
+    "chartTier": "near",
+    "effort": "medium",
+    "missingByRanking": {
+     "common": [
+      "vulcanBench"
+     ],
+     "max": [
+      "livebench2Overall",
+      "vulcanBench"
+     ],
+     "aicd": [
+      "vulcanBench"
+     ]
+    },
+    "missingUnion": [
+     "livebench2Overall",
+     "vulcanBench"
+    ]
+   },
+   {
+    "modelId": "gpt-6.1-sol",
+    "displayName": "GPT-6.1 Sol (max)",
+    "chartTier": "near",
+    "effort": "max",
+    "missingByRanking": {
+     "common": [],
+     "max": [],
+     "aicd": [
+      "aiCodingDaily",
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "argoBench"
+    ]
+   },
+   {
+    "modelId": "gpt-6.2-astra-medium",
+    "displayName": "GPT-6.2 Astra (medium)",
+    "chartTier": "near",
+    "effort": "medium",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gemini-4-neon-medium",
+    "displayName": "Gemini 4 Neon (medium)",
+    "chartTier": "near",
+    "effort": "medium",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6.2-astra-high",
+    "displayName": "GPT-6.2 Astra (high)",
+    "chartTier": "near",
+    "effort": "high",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gemini-4-neon-high",
+    "displayName": "Gemini 4 Neon (high)",
+    "chartTier": "near",
+    "effort": "high",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "claude-fable-5-2-high",
+    "displayName": "Claude Fable 5.2 (high)",
+    "chartTier": "near",
+    "effort": "high",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": [
+      "aiCodingDaily"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gemini-4-neon",
+    "displayName": "Gemini 4 Neon (xhigh)",
+    "chartTier": "near",
+    "effort": "xhigh",
+    "missingByRanking": {
+     "common": [],
+     "max": [],
+     "aicd": [
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "argoBench"
+    ]
+   },
+   {
+    "modelId": "claude-fable-5-2-xhigh",
+    "displayName": "Claude Fable 5.2 (xhigh)",
+    "chartTier": "near",
+    "effort": "xhigh",
+    "missingByRanking": {
+     "common": [],
+     "max": [],
+     "aicd": [
+      "aiCodingDaily"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily"
+    ]
+   },
+   {
+    "modelId": "gpt-6.3-astra-persistent",
+    "displayName": "GPT-6.3 Astra (persistent)",
+    "chartTier": "near",
+    "effort": "persistent",
+    "missingByRanking": {
+     "common": [
+      "bugHunt",
+      "vulcanBench"
+     ],
+     "max": [
+      "bugHunt",
+      "livebench2Overall",
+      "vulcanBench"
+     ],
+     "aicd": [
+      "bugHunt",
+      "aiCodingDaily",
+      "vulcanBench",
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "argoBench",
+     "bugHunt",
+     "livebench2Overall",
+     "vulcanBench"
+    ]
+   },
+   {
+    "modelId": "claude-haiku-5-5-low",
+    "displayName": "Claude Haiku 5.5 (low)",
+    "chartTier": "retained",
+    "effort": "low",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": [
+      "aiCodingDaily"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "claude-haiku-5-5-medium",
+    "displayName": "Claude Haiku 5.5 (medium)",
+    "chartTier": "retained",
+    "effort": "medium",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "muse-ember-xhigh",
+    "displayName": "Muse Ember (xhigh)",
+    "chartTier": "retained",
+    "effort": "xhigh",
+    "missingByRanking": {
+     "common": [
+      "bugHunt",
+      "vulcanBench"
+     ],
+     "max": [
+      "bugHunt",
+      "livebench2Overall",
+      "vulcanBench"
+     ],
+     "aicd": [
+      "bugHunt",
+      "aiCodingDaily",
+      "vulcanBench",
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "argoBench",
+     "bugHunt",
+     "livebench2Overall",
+     "vulcanBench"
+    ]
+   },
+   {
+    "modelId": "muse-ember",
+    "displayName": "Muse Ember (max)",
+    "chartTier": "retained",
+    "effort": "max",
+    "missingByRanking": {
+     "common": [
+      "bugHunt",
+      "vulcanBench"
+     ],
+     "max": [
+      "bugHunt",
+      "livebench2Overall",
+      "vulcanBench"
+     ],
+     "aicd": [
+      "bugHunt",
+      "vulcanBench",
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "argoBench",
+     "bugHunt",
+     "livebench2Overall",
+     "vulcanBench"
+    ]
+   },
+   {
+    "modelId": "gpt-6.1-sol-medium",
+    "displayName": "GPT-6.1 Sol (medium)",
+    "chartTier": "retained",
+    "effort": "medium",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": [
+      "aiCodingDaily"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gemini-4-carbon",
+    "displayName": "Gemini 4 Carbon (high)",
+    "chartTier": "retained",
+    "effort": "high",
+    "missingByRanking": {
+     "common": [
+      "vulcanBench"
+     ],
+     "max": [
+      "vulcanBench"
+     ],
+     "aicd": [
+      "aiCodingDaily",
+      "vulcanBench"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "vulcanBench"
+    ]
+   },
+   {
+    "modelId": "claude-opus-5-5",
+    "displayName": "Claude Opus 5.5 (max)",
+    "chartTier": "retained",
+    "effort": "max",
+    "missingByRanking": {
+     "common": [],
+     "max": [],
+     "aicd": [
+      "aiCodingDaily",
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "argoBench"
+    ]
+   },
+   {
+    "modelId": "claude-haiku-5-5",
+    "displayName": "Claude Haiku 5.5 (xhigh)",
+    "chartTier": "retained",
+    "effort": "xhigh",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": [
+      "aiCodingDaily"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6-luna-xhigh",
+    "displayName": "GPT-6 Luna (xhigh)",
+    "chartTier": "retained",
+    "effort": "xhigh",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   }
+  ],
+  "completeByRanking": {
+   "common": [
+    "gpt-6-luna-low",
+    "gpt-6-luna-medium",
+    "muse-ember-1-1",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-xhigh",
+    "gpt-6.2-sol",
+    "gpt-6.2-astra-xhigh",
+    "gpt-6.2-astra",
+    "claude-fable-5-2",
+    "gpt-6-luna-high",
+    "gpt-6.1-terra-medium",
+    "gpt-6.2-sol-low",
+    "gpt-6.1-sol",
+    "gpt-6.2-astra-medium",
+    "gemini-4-neon-medium",
+    "gpt-6.2-astra-high",
+    "gemini-4-neon-high",
+    "claude-fable-5-2-high",
+    "gemini-4-neon",
+    "claude-fable-5-2-xhigh",
+    "claude-haiku-5-5-low",
+    "claude-haiku-5-5-medium",
+    "gpt-6.1-sol-medium",
+    "claude-opus-5-5",
+    "claude-haiku-5-5",
+    "gpt-6-luna-xhigh"
+   ],
+   "max": [
+    "muse-ember-1-1",
+    "gpt-6.2-sol",
+    "gpt-6.2-astra",
+    "claude-fable-5-2",
+    "gpt-6.1-sol",
+    "gemini-4-neon",
+    "claude-fable-5-2-xhigh",
+    "claude-opus-5-5"
+   ],
+   "aicd": [
+    "gpt-6-luna-medium",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.2-sol-medium",
+    "gpt-6.2-sol-high",
+    "gpt-6-luna-high",
+    "gpt-6.1-terra-medium",
+    "gpt-6.2-sol-low",
+    "gpt-6.2-astra-medium",
+    "gemini-4-neon-medium",
+    "gpt-6.2-astra-high",
+    "gemini-4-neon-high",
+    "claude-haiku-5-5-medium",
+    "gpt-6-luna-xhigh"
+   ]
+  },
+  "incomplete": [
+   {
+    "modelId": "gpt-6-luna-low",
+    "displayName": "GPT-6 Luna (low)",
+    "chartTier": "frontier",
+    "effort": "low",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": [
+      "aiCodingDaily"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6-luna-medium",
+    "displayName": "GPT-6 Luna (medium)",
+    "chartTier": "frontier",
+    "effort": "medium",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "tencent-hy4-flash",
+    "displayName": "Tencent Hy4 Flash",
+    "chartTier": "frontier",
+    "effort": "high",
+    "missingByRanking": {
+     "common": [
+      "bugHunt",
+      "vulcanBench"
+     ],
+     "max": [
+      "bugHunt",
+      "livebench2Overall",
+      "vulcanBench"
+     ],
+     "aicd": [
+      "bugHunt",
+      "vulcanBench",
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "argoBench",
+     "bugHunt",
+     "livebench2Overall",
+     "vulcanBench"
+    ]
+   },
+   {
+    "modelId": "muse-ember-1-1",
+    "displayName": "Muse Ember 1.1 (max)",
+    "chartTier": "frontier",
+    "effort": "max",
+    "missingByRanking": {
+     "common": [],
+     "max": [],
+     "aicd": [
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "argoBench"
+    ]
+   },
+   {
+    "modelId": "gpt-6.1-terra-high",
+    "displayName": "GPT-6.1 Terra (high)",
+    "chartTier": "frontier",
+    "effort": "high",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6.1-terra-xhigh",
+    "displayName": "GPT-6.1 Terra (xhigh)",
+    "chartTier": "frontier",
+    "effort": "xhigh",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6.2-sol-medium",
+    "displayName": "GPT-6.2 Sol (medium)",
+    "chartTier": "frontier",
+    "effort": "medium",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6.2-sol-high",
+    "displayName": "GPT-6.2 Sol (high)",
+    "chartTier": "frontier",
+    "effort": "high",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6.2-sol-xhigh",
+    "displayName": "GPT-6.2 Sol (xhigh)",
+    "chartTier": "frontier",
+    "effort": "xhigh",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": [
+      "aiCodingDaily"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6.2-sol",
+    "displayName": "GPT-6.2 Sol (max)",
+    "chartTier": "frontier",
+    "effort": "max",
+    "missingByRanking": {
+     "common": [],
+     "max": [],
+     "aicd": [
+      "aiCodingDaily",
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "argoBench"
+    ]
+   },
+   {
+    "modelId": "gpt-6.3-astra-high",
+    "displayName": "GPT-6.3 Astra (high)",
+    "chartTier": "frontier",
+    "effort": "high",
+    "missingByRanking": {
+     "common": [
+      "vulcanBench"
+     ],
+     "max": [
+      "livebench2Overall",
+      "vulcanBench"
+     ],
+     "aicd": [
+      "vulcanBench"
+     ]
+    },
+    "missingUnion": [
+     "livebench2Overall",
+     "vulcanBench"
+    ]
+   },
+   {
+    "modelId": "gpt-6.2-astra-xhigh",
+    "displayName": "GPT-6.2 Astra (xhigh)",
+    "chartTier": "frontier",
+    "effort": "xhigh",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": [
+      "aiCodingDaily"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6.3-astra-xhigh",
+    "displayName": "GPT-6.3 Astra (xhigh)",
+    "chartTier": "frontier",
+    "effort": "xhigh",
+    "missingByRanking": {
+     "common": [
+      "vulcanBench"
+     ],
+     "max": [
+      "livebench2Overall",
+      "vulcanBench"
+     ],
+     "aicd": [
+      "aiCodingDaily",
+      "vulcanBench"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "livebench2Overall",
+     "vulcanBench"
+    ]
+   },
+   {
+    "modelId": "gpt-6.2-astra",
+    "displayName": "GPT-6.2 Astra (max)",
+    "chartTier": "frontier",
+    "effort": "max",
+    "missingByRanking": {
+     "common": [],
+     "max": [],
+     "aicd": [
+      "aiCodingDaily",
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "argoBench"
+    ]
+   },
+   {
+    "modelId": "gpt-6.3-astra",
+    "displayName": "GPT-6.3 Astra (max)",
+    "chartTier": "frontier",
+    "effort": "max",
+    "missingByRanking": {
+     "common": [
+      "vulcanBench"
+     ],
+     "max": [
+      "vulcanBench"
+     ],
+     "aicd": [
+      "aiCodingDaily",
+      "vulcanBench",
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "argoBench",
+     "vulcanBench"
+    ]
+   },
+   {
+    "modelId": "claude-fable-5-2",
+    "displayName": "Claude Fable 5.2 (max)",
+    "chartTier": "frontier",
+    "effort": "max",
+    "missingByRanking": {
+     "common": [],
+     "max": [],
+     "aicd": [
+      "aiCodingDaily",
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "argoBench"
+    ]
+   },
+   {
+    "modelId": "gpt-6-luna-high",
+    "displayName": "GPT-6 Luna (high)",
+    "chartTier": "near",
+    "effort": "high",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6.1-terra-medium",
+    "displayName": "GPT-6.1 Terra (medium)",
+    "chartTier": "near",
+    "effort": "medium",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6.2-sol-low",
+    "displayName": "GPT-6.2 Sol (low)",
+    "chartTier": "near",
+    "effort": "low",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6.3-astra-medium",
+    "displayName": "GPT-6.3 Astra (medium)",
+    "chartTier": "near",
+    "effort": "medium",
+    "missingByRanking": {
+     "common": [
+      "vulcanBench"
+     ],
+     "max": [
+      "livebench2Overall",
+      "vulcanBench"
+     ],
+     "aicd": [
+      "vulcanBench"
+     ]
+    },
+    "missingUnion": [
+     "livebench2Overall",
+     "vulcanBench"
+    ]
+   },
+   {
+    "modelId": "gpt-6.1-sol",
+    "displayName": "GPT-6.1 Sol (max)",
+    "chartTier": "near",
+    "effort": "max",
+    "missingByRanking": {
+     "common": [],
+     "max": [],
+     "aicd": [
+      "aiCodingDaily",
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "argoBench"
+    ]
+   },
+   {
+    "modelId": "gpt-6.2-astra-medium",
+    "displayName": "GPT-6.2 Astra (medium)",
+    "chartTier": "near",
+    "effort": "medium",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gemini-4-neon-medium",
+    "displayName": "Gemini 4 Neon (medium)",
+    "chartTier": "near",
+    "effort": "medium",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6.2-astra-high",
+    "displayName": "GPT-6.2 Astra (high)",
+    "chartTier": "near",
+    "effort": "high",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gemini-4-neon-high",
+    "displayName": "Gemini 4 Neon (high)",
+    "chartTier": "near",
+    "effort": "high",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "claude-fable-5-2-high",
+    "displayName": "Claude Fable 5.2 (high)",
+    "chartTier": "near",
+    "effort": "high",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": [
+      "aiCodingDaily"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gemini-4-neon",
+    "displayName": "Gemini 4 Neon (xhigh)",
+    "chartTier": "near",
+    "effort": "xhigh",
+    "missingByRanking": {
+     "common": [],
+     "max": [],
+     "aicd": [
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "argoBench"
+    ]
+   },
+   {
+    "modelId": "claude-fable-5-2-xhigh",
+    "displayName": "Claude Fable 5.2 (xhigh)",
+    "chartTier": "near",
+    "effort": "xhigh",
+    "missingByRanking": {
+     "common": [],
+     "max": [],
+     "aicd": [
+      "aiCodingDaily"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily"
+    ]
+   },
+   {
+    "modelId": "gpt-6.3-astra-persistent",
+    "displayName": "GPT-6.3 Astra (persistent)",
+    "chartTier": "near",
+    "effort": "persistent",
+    "missingByRanking": {
+     "common": [
+      "bugHunt",
+      "vulcanBench"
+     ],
+     "max": [
+      "bugHunt",
+      "livebench2Overall",
+      "vulcanBench"
+     ],
+     "aicd": [
+      "bugHunt",
+      "aiCodingDaily",
+      "vulcanBench",
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "argoBench",
+     "bugHunt",
+     "livebench2Overall",
+     "vulcanBench"
+    ]
+   },
+   {
+    "modelId": "claude-haiku-5-5-low",
+    "displayName": "Claude Haiku 5.5 (low)",
+    "chartTier": "retained",
+    "effort": "low",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": [
+      "aiCodingDaily"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "claude-haiku-5-5-medium",
+    "displayName": "Claude Haiku 5.5 (medium)",
+    "chartTier": "retained",
+    "effort": "medium",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "muse-ember-xhigh",
+    "displayName": "Muse Ember (xhigh)",
+    "chartTier": "retained",
+    "effort": "xhigh",
+    "missingByRanking": {
+     "common": [
+      "bugHunt",
+      "vulcanBench"
+     ],
+     "max": [
+      "bugHunt",
+      "livebench2Overall",
+      "vulcanBench"
+     ],
+     "aicd": [
+      "bugHunt",
+      "aiCodingDaily",
+      "vulcanBench",
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "argoBench",
+     "bugHunt",
+     "livebench2Overall",
+     "vulcanBench"
+    ]
+   },
+   {
+    "modelId": "muse-ember",
+    "displayName": "Muse Ember (max)",
+    "chartTier": "retained",
+    "effort": "max",
+    "missingByRanking": {
+     "common": [
+      "bugHunt",
+      "vulcanBench"
+     ],
+     "max": [
+      "bugHunt",
+      "livebench2Overall",
+      "vulcanBench"
+     ],
+     "aicd": [
+      "bugHunt",
+      "vulcanBench",
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "argoBench",
+     "bugHunt",
+     "livebench2Overall",
+     "vulcanBench"
+    ]
+   },
+   {
+    "modelId": "gpt-6.1-sol-medium",
+    "displayName": "GPT-6.1 Sol (medium)",
+    "chartTier": "retained",
+    "effort": "medium",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": [
+      "aiCodingDaily"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gemini-4-carbon",
+    "displayName": "Gemini 4 Carbon (high)",
+    "chartTier": "retained",
+    "effort": "high",
+    "missingByRanking": {
+     "common": [
+      "vulcanBench"
+     ],
+     "max": [
+      "vulcanBench"
+     ],
+     "aicd": [
+      "aiCodingDaily",
+      "vulcanBench"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "vulcanBench"
+    ]
+   },
+   {
+    "modelId": "claude-opus-5-5",
+    "displayName": "Claude Opus 5.5 (max)",
+    "chartTier": "retained",
+    "effort": "max",
+    "missingByRanking": {
+     "common": [],
+     "max": [],
+     "aicd": [
+      "aiCodingDaily",
+      "argoBench"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "argoBench"
+    ]
+   },
+   {
+    "modelId": "claude-haiku-5-5",
+    "displayName": "Claude Haiku 5.5 (xhigh)",
+    "chartTier": "retained",
+    "effort": "xhigh",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": [
+      "aiCodingDaily"
+     ]
+    },
+    "missingUnion": [
+     "aiCodingDaily",
+     "livebench2Overall"
+    ]
+   },
+   {
+    "modelId": "gpt-6-luna-xhigh",
+    "displayName": "GPT-6 Luna (xhigh)",
+    "chartTier": "retained",
+    "effort": "xhigh",
+    "missingByRanking": {
+     "common": [],
+     "max": [
+      "livebench2Overall"
+     ],
+     "aicd": []
+    },
+    "missingUnion": [
+     "livebench2Overall"
+    ]
+   }
+  ]
+ },
+ "counts": {
+  "bug-hunt": {
+   "exact": 34,
+   "plausible": 0,
+   "absent": 4
+  },
+  "vulcan-bench": {
+   "exact": 29,
+   "plausible": 0,
+   "absent": 9
+  },
+  "livebench2-overall": {
+   "exact": 9,
+   "plausible": 0,
+   "absent": 29
+  },
+  "aicd": {
+   "exact": 20,
+   "plausible": 0,
+   "absent": 18
+  },
+  "argo-bench": {
+   "exact": 26,
+   "plausible": 0,
+   "absent": 12
+  },
+  "tbench-4": {
+   "exact": 9,
+   "plausible": 0,
+   "absent": 29
+  }
+ },
+ "aaMissingCounts": {
+  "frontierCode": 0,
+  "terminalBench": 0,
+  "gdpPdf": 0,
+  "automationBench": 0,
+  "omniscience": 0,
+  "hle": 0,
+  "tbScience": 0,
+  "critpt": 0
+ }
+}

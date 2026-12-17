@@ -1,0 +1,5 @@
+# Draft B — steelman admission, then O86
+Steelman: Ultra Fable has two observers — the only two-observer priced cell — so admission looks plausible. Test: full-week equivalents $1,049.09-1,161.77 (orwamahmoud, x2 on repriced $524.55-580.89) vs $712 fit. Largest lower 1,049.09 > 1.20 x 712 = 854.40: discordant [[interim-ultra-fable-concordance]]. Cap basis: 524.55 > 1.20 x 356 = 427.20: discordant. $712-as-cap doubled: 1,424 > 1.20 x 1,161.78 = 1,394.14: still discordant. Plus orwamahmoud tier is price-inferred (provisional, never one of two admitting reports) [[orwamahmoud-bluesky-fable-thread]].
+Huryn steelman: two cells measured in-window. Bar: one observer per cell, unstated week-to-month conversion, unlocated raw data, free-reset flag inside window [[huryn-x-2123650574373605874]] [[interim-huryn-basis]] [[interim-freshness-2026-11-26]].
+Apprehensive Ultra Opus $2,480/week steelman: concordant with out-of-window O218 band, but window rule admits nothing here; one in-window observer [[apprehensive-sky5123-author-history]].
+Verdict: no admission survives its own test. Confidence high over reached venues.

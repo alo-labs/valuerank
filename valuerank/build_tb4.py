@@ -31,6 +31,8 @@ EXACT_ALIAS = {
     "Gemini 4 Neon (xhigh)": "gemini-4-neon",
     "Muse Ember (xhigh)": "muse-ember-xhigh",
     "Opus 5.5 (max)": "claude-opus-5-5",
+    # E4a (2026-12-17 tbench.ai scrape): GPT-6.3 Astra's exact max row; Muse Ember 1.1 (xhigh only) and Tencent ("none") get no alias.
+    "GPT-6.3 Astra (max)": "gpt-6.3-astra",
 }
 
 

@@ -1,0 +1,53 @@
+{
+  "searchedOn": "2026-12-17",
+  "targetedCells": false,
+  "singleProvider": true,
+  "freshnessCheck": true,
+  "scope": "Tencent only (E3 lane tencent, O222 four-stage search on every Tencent first-party plan that sells the cohort model Tencent Hy4 Flash: Token Plan Personal international and China, 通用 and Hy tiers; plus WorkBuddy/CodeBuddy and Yuanbao evidence). Window 2026-11-17 to 2026-12-17 (E213); O167 freshness since 2026-11-26.",
+  "record": "research/2026-12-17-ember-1-1-admission/plan/tencent/README.md",
+  "providers": ["Tencent"],
+  "models": ["Tencent Hy4 Flash"],
+  "plans": [
+    "Token Plan Personal (international, Lite/Standard/Pro/Max)",
+    "Hy Token Plan (China, Lite/Standard/Pro/Max)",
+    "通用 Token Plan (China, Lite/Standard/Pro/Max)",
+    "WorkBuddy and CodeBuddy credits (evidence only)",
+    "Yuanbao membership (evidence only)",
+    "TokenHub pay-as-you-go (not a plan)"
+  ],
+  "reached": "Tencent Cloud docs (intl 1300/81315, 81316, 81317, 81318; China 1823/130060, 130055, 130076, 133811, 140042, 130079, 128947); Tencent product and pricing pages; WorkBuddy and Yuanbao pages; HF model card and licence; OpenRouter; models.dev; AA model page; Hacker News Algolia (item 50538184); Bluesky searchPosts; GitHub issue and code search; Arctic Shift (one sweep); V2EX; Silver Bullet (search-cli absent, WebSearch/curl); HyperResearch 0.13.3 full tier.",
+  "unreachable": "reddit.com directly (HTTP 403); Arctic Shift other-subreddit queries (400/422 timeouts); pullpush.io (403); X search (login); LINUX DO and Zhihu (Cloudflare or login, not attempted); CSDN search (JS shell); Tencent Cloud developer search (no Hy4 results); intl 81316 re-fetched in plain curl returns a gcaptcha shell (archived copy from the Pi lane is byte-exact and readable).",
+  "stages": [
+    {
+      "stage": "plain web search",
+      "actualStage": "plain web search",
+      "record": "research/2026-12-17-ember-1-1-admission/plan/tencent/stage1/README.md",
+      "outcome": "7 Bing queries (EN and ZH), HN Algolia, GitHub search, Bluesky searchPosts, Arctic Shift; 39 archived files (MANIFEST rows 39; plus 1 added on resume, 40 in total). No eligible report; O167: no limit, price, metering or availability announcement since 2026-11-26 found on Tencent's own pages."
+    },
+    {
+      "stage": "Claude's Deep Research",
+      "actualStage": "Claude's Deep Research",
+      "record": "research/2026-12-17-ember-1-1-admission/plan/tencent/stage2/README.md",
+      "outcome": "anthropic-skills:deep-research researcher loop by hand (no Agent tool); intl docs 81315 to 81318 read in full; promo coefficients recorded as typed metering changes (see changes.json); 13 archived files, all hashed. No eligible report."
+    },
+    {
+      "stage": "Silver Bullet's Deep Research",
+      "actualStage": "Silver Bullet's Deep Research",
+      "record": "research/2026-12-17-ember-1-1-admission/plan/tencent/stage3/README.md",
+      "outcome": "silver-deep-research, deep mode, all nine phases (vloop-rollup.json); validate_report PASS; verify_claim_support --strict PASS (5 claims, 0 unsupported); 5 archived files. No eligible report."
+    },
+    {
+      "stage": "HyperResearch",
+      "actualStage": "HyperResearch",
+      "record": "research/2026-12-17-ember-1-1-admission/plan/tencent/stage4/README.md",
+      "outcome": "hyperresearch 0.13.3 full tier, 16 steps by hand, run verify PASSED (15 checks), run finish status done; first try (omniroute/claude/ember-1.1-free, 404 model_not_found) moved to stage4/failed-try1/; rerun with omniroute/ember-1.1-free; 28 archived files. Found the China Hy4 flash coefficients on 1823/133811 that it had recorded as not found (archived here by this lane). No eligible report."
+    }
+  ],
+  "changesFound": "research/2026-12-17-ember-1-1-admission/plan/tencent/changes.json",
+  "qualifyingNewReports": 0,
+  "qualifyingNewReportsNote": "no end-user Token Plan meter reading of Tencent Hy4 Flash inside 2026-11-17 to 2026-12-17 was found in any stage; the in-window candidates were ruled out (wrong plan, wrong model, or no meter)",
+  "logged": [
+    {"provider": "Tencent", "item": "Hy4 flash promo coefficient windows (intl and China) and the China Token Plan 'Hy4 flash 8.8 折' window; recorded as metering, not split, see changes.json"},
+    {"provider": "Tencent", "item": "Hy3 discontinuation 2026-12-30 and Hy4-preview discontinuation 2026-12-07 (other models, not Hy4 flash); DeepSeek-V4-Flash vendor-direct discontinuation 2026-12-10 (other model); Kimi K3 cache-write counting from 2026-11-20 (other model)"}
+  ]
+}

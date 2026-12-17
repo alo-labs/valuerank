@@ -59,10 +59,45 @@ def test_route_is_fresh_at_the_release_cutoff_and_flagged_dated_after_it(ember_r
     selected = [c for c in candidates if c["route"]["id"] == ember_route["id"]]
     assert selected and selected[0]["grade"] == "reports"
     assert selected[0]["expiry"] == "fresh"
-    assert date.fromisoformat(selected[0]["evidenceDate"]) > day
+    # The Ember 1.1 evidence window ends on the v3.13.0 cutoff day itself (2026-12-17), so it is dated on, not
+    # after, the cutoff. The dated-after-the-cutoff scenario is exercised at the original 2026-12-03 cutoff.
+    assert date.fromisoformat(selected[0]["evidenceDate"]) == day
+    fixture_day = date(2026, 12, 3)
+    fixture_candidates = plan_routes.route_candidates(
+        "muse-ember-1-1", "max", routes_doc["routes"], fixture_day, window=window, faults=faults,
+        families={"muse-ember-1-1": "Muse Ember 1.1"},
+    )
+    fixture_selected = [c for c in fixture_candidates if c["route"]["id"] == ember_route["id"]]
+    assert fixture_selected and fixture_selected[0]["grade"] == "reports"
+    assert fixture_selected[0]["expiry"] == "fresh"
+    assert date.fromisoformat(fixture_selected[0]["evidenceDate"]) > fixture_day
+    assert any("dated after the 2026-12-03 cutoff" in flag for flag in planpricing._flags(fixture_selected[0], "muse-ember-1-1", fixture_day, exact=True))
+    assert any("owner-admitted evidence dated after the 2026-12-03 cutoff (O234)" in flag for flag in plan_routes.plan_cost(1000.0, fixture_selected[0], fixture_day)["flags"])
 
 
 def test_meter_denomination_recorded(routes_doc):
     meters = routes_doc["evidencePolicy"]["meterDenominations"]
     assert "Muse Code Power" in meters
     assert meters["Muse Code Power"]["denomination"] in plan_routes.METER_DENOMINATIONS
+
+
+def test_o234_route_prices_a_muse_ember_1_1_max_plan_row(routes_doc):
+    """E4a step 5: the O234 route prices a Muse Ember 1.1 (max) Plan row (selected, not diagnostic)."""
+
+    from datetime import date
+
+    from valuerank.site import planpricing
+
+    day, window, faults = planpricing.release_context(routes_doc)
+    candidates = plan_routes.route_candidates(
+        "muse-ember-1-1", "max", routes_doc["routes"], day, window=window, faults=faults,
+        families={"muse-ember-1-1": "Muse Ember 1.1"},
+    )
+    selection = plan_routes.favorable_selection(candidates)
+    assert selection["selected"] is not None
+    assert selection["selected"]["route"]["id"] == "muse-code-power-muse-ember-1-1-owner-reading"
+    assert selection["selected"]["grade"] == "reports"
+    cost = plan_routes.plan_cost(1000.0, selection["selected"])
+    assert cost["costUsd"] is not None and cost["costUsd"] < 1000.0
+    # Plan row identity: one row per configuration on its most favorable plan (O219).
+    assert selection["selected"]["route"]["plan"] == "Muse Code Power"

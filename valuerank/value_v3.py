@@ -92,7 +92,7 @@ LIVEBENCH_CATEGORY_TASKS = {"long_agentic": 18, "reasoning": 4, "coding": 29, "b
 SAMPLING_ASSUMPTIONS = (
     "tasks are independent and each leaf's score is a mean over its published task count (a binomial leaf drawn from its Jeffreys posterior Beta(k + 1/2, n - k + 1/2), O142; plug-in SDs with the proportion (k + 1/2) / (n + 1), I28); attempts averaged within a task and tasks shared across models are ignored, so the noise is approximate",
     f"AA-Omniscience: each of {SAMPLING_TASKS['omniscience']:,} questions scores +1, 0 or -1, with the shares from AA's accuracy and hallucination rate",
-    "AI Coding Daily: judged points over its eight graded projects read as a binomial share of 90 points (an assumption; the board publishes no error)",
+    "AI Coding Daily: judged points over its eight graded projects read as a binomial share of 80 points (an assumption; the board publishes no error) (O236)",
     "Argo-Bench: the mean task score over its 210 tasks read as a binomial share (an assumption; the board states one range for its 95% intervals, ±2 to 8 points, and no row's own error); VulcanBench's published standard error is read as it stands",
 )
 MEASUREMENT_STREAM = "S1M"  # E162/E165: S1 plus conventional range sensitivity inside published 95% intervals (Terminal-Bench today)
@@ -197,7 +197,7 @@ def track_records(documents: dict) -> dict:
     return {(record["modelId"], record["leaf"]): {**record, "sourceMeta": tracks["sources"][record["leaf"]]} for record in tracks["records"]}
 
 
-TRACK_UNITS = {"percent": q.percent_z, "points of 90": q.aicd_z}
+TRACK_UNITS = {"percent": q.percent_z, "points of 80": q.aicd_z}  # O236
 
 
 def leaf_evidence(model_id: str, effort: str | None, page: dict, tb4_rows: list[dict], bug_hunt: dict | None,
@@ -452,7 +452,16 @@ def valuation_contract(caveat: str | None) -> dict:
 # the 2026-10-17 snapshot), which identifies the prices AA applied. Price records registered beyond AA's displayed
 # prices (E141) name superseded or promotional tariffs; when AA's cost reconciles with one of them instead, the join
 # decides between exact revaluation and owner decision O29.
+# E366: a banded (in-force long-context) record explains a cost that prices part of the demand at the provider's long
+# rates; the gate tries such records after the flat check and before superseded ones, and the compatible outcome
+# carries the implied band tokens and the record id. Nothing else changes.
 VALUATION_TOLERANCE = 1e-9
+# E366: an implied band count must sit within this of a whole number. AA publishes category costs as binary floats
+# derived from integer token counts at few-decimal prices, so an exactly-solved count lands within ~1e-6 tokens of an
+# integer (measured <= 2e-6 over the flipped rows); a non-integer solution (Fable 5.2) is ~0.15-0.85 tokens away. The
+# relative 1e-9 (the VALUATION_TOLERANCE scale) with a 1e-6-token floor separates the two by orders of magnitude.
+BAND_TOKEN_TOLERANCE = 1e-9
+BAND_TOKEN_FLOOR = 1e-6
 INPUT_CATEGORIES = {"input": "nonCacheInput", "cacheRead": "cacheRead", "cacheWrite": "cacheWrite"}
 GATE_COMPATIBLE = "compatible as captured"
 GATE_REVALUED = "compatible after evidenced revaluation"
@@ -504,26 +513,117 @@ def reconciles(page: dict, prices: dict) -> bool | None:
     return abs(output - tokens["output"]) <= VALUATION_TOLERANCE * tokens["output"] and input_ok
 
 
+def _band_count(value: float, total) -> int | None:
+    """E366: a solved band count, or None unless it is a whole number within [0, total] (BAND_TOKEN_TOLERANCE)."""
+
+    rounded = round(value)
+    if abs(value - rounded) > max(BAND_TOKEN_FLOOR, BAND_TOKEN_TOLERANCE * abs(value)):
+        return None
+    return rounded if 0 <= rounded <= total else None
+
+
+def reconciles_banded(page: dict, record: dict) -> dict | None:
+    """E366: implied band tokens {input, output} under an in-force banded record, or None/False.
+
+    Solves sum_f c_f/p_f = T_in + (m_in - 1) L_in and c_out/p_out = T_out + (m_out - 1) L_out at the record's short
+    prices p (which must be AA's displayed prices). Returns the whole-number band tokens when both solve within
+    [0, T]; False when the page is published but no such band explains it; None when the equations are
+    unidentified (unpublished costs/totals, a malformed record, or differing per-category input multipliers -- E157:
+    category totals cannot split those, with or without a declaration).
+    """
+
+    short, long_prices = record.get("prices"), record.get("longPrices")
+    keys = (*INPUT_CATEGORIES, "output")
+    if not isinstance(short, dict) or not isinstance(long_prices, dict) or set(short) != set(keys) or set(long_prices) != set(keys):
+        return None
+    if any(not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(value) or value < 0 for value in (*short.values(), *long_prices.values())):
+        return None
+    declared = record.get("inputMultipliers")
+    if declared is not None and (not isinstance(declared, dict) or set(declared) != set(INPUT_CATEGORIES)
+                                 or any(not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(value) for value in declared.values())):
+        return None
+    multipliers = {}
+    for key in keys:
+        if short[key] == 0:
+            multipliers[key] = None
+        elif long_prices[key] == 0:
+            return False  # a priced category's cost cannot come from a free long tariff
+        else:
+            multipliers[key] = long_prices[key] / short[key]
+    if declared is not None and any(abs(multipliers[key] - declared[key]) > VALUATION_TOLERANCE * max(1.0, abs(declared[key]))
+                                     for key in INPUT_CATEGORIES if multipliers[key] is not None):
+        return None  # the declared split does not match the registered long prices
+    page_prices = displayed_prices(page)
+    if page_prices is None:
+        return None
+    if any(page_prices[key] != short[key] for key in keys):
+        return False  # the record's short tariff is not the tariff AA displays for this page
+    cost, tokens = page.get("intelligenceIndexCost") or {}, page.get("canonicalIntelligenceIndexTokenCount") or {}
+    if any(cost.get(field) is None for field in (*INPUT_CATEGORIES.values(), "output")) or not tokens.get("input") or not tokens.get("output"):
+        return None
+    if any(short[key] == 0 and cost[field] > 0 for key, field in INPUT_CATEGORIES.items()):
+        return False
+    # sum_f c_f/p_f - T_in = sum_f (m_f - 1) L_f is one equation in the three unknown category band counts, so
+    # L_in is identified only when the priced input categories share one multiplier. A record's declaration of
+    # differing multipliers does not identify it either (still E157): the split of the band across categories is
+    # unpublished, so no aggregate solve is honest. That check sits after the mismatch return above.
+    if declared is not None and len(set(declared.values())) > 1:
+        return None
+    input_mults = [multipliers[key] for key in INPUT_CATEGORIES if multipliers[key] is not None]
+    if not input_mults or max(input_mults) - min(input_mults) > VALUATION_TOLERANCE * max(1.0, max(input_mults)):
+        return None  # differing input multipliers (beyond float noise): L_in unidentified (E157)
+    mult_in = input_mults[0]
+    implied_in = sum(cost[field] / short[key] for key, field in INPUT_CATEGORIES.items() if short[key] > 0) * 1e6
+    implied_out = cost["output"] / short["output"] * 1e6
+    if mult_in == 1:
+        if abs(implied_in - tokens["input"]) > VALUATION_TOLERANCE * tokens["input"]:
+            return False
+        band_in = 0
+    else:
+        band_in = _band_count((implied_in - tokens["input"]) / (mult_in - 1), tokens["input"])
+        if band_in is None:
+            return False
+    if multipliers["output"] == 1:
+        if abs(implied_out - tokens["output"]) > VALUATION_TOLERANCE * tokens["output"]:
+            return False
+        band_out = 0
+    else:
+        band_out = _band_count((implied_out - tokens["output"]) / (multipliers["output"] - 1), tokens["output"])
+        if band_out is None:
+            return False
+    return {"input": band_in, "output": band_out}
+
+
 def valuation_gate(page: dict, records: list[dict], captured_at: str | None) -> dict:
     """E170: the one outcome of joining the prices AA applied with the price records in force at the release cutoff V.
 
     v1's records in force at V are AA's displayed prices at capture. A component without published category costs
     (the Coding Agent Index, the chart components) is valued by AA at the configuration's listed prices, so it shares
     the Index outcome. Ratios r = in-force price / applied price run over categories with a positive Index cost.
+    E366: after the flat check fails, in-force banded records are tried (outcome compatible as captured, with
+    impliedBandTokens and the record id) before any superseded record.
     """
 
     in_force = displayed_prices(page)
-    gate = {"inForce": {"source": "AA's displayed prices at capture", "observedAt": captured_at, "prices": in_force}, "factor": None, "bounds": None, "flag": None, "appliedRecord": None}
+    gate = {"inForce": {"source": "AA's displayed prices at capture", "observedAt": captured_at, "prices": in_force}, "factor": None, "bounds": None, "flag": None, "appliedRecord": None, "impliedBandTokens": None}
     if in_force is None:
         return {**gate, "outcome": GATE_UNVERIFIED, "flag": GATE_UNVERIFIED, "reason": "AA displays no complete price vector for the configuration"}
     check = reconciles(page, in_force)
     if check is not False:
         reason = "AA's Index category costs reconcile exactly with its displayed prices" if check else "category costs not published: AA's documented rule (listed prices) names the basis"
         return {**gate, "outcome": GATE_COMPATIBLE, "reason": reason}
+    for record in records:
+        if record.get("kind") != "banded":
+            continue
+        band = reconciles_banded(page, record)
+        if isinstance(band, dict):
+            applied = {key: record[key] for key in ("id", "tariffStatus", "effectiveFrom", "effectiveUntil", "threshold", "observedAt") if key in record}
+            return {**gate, "outcome": GATE_COMPATIBLE, "appliedRecord": applied, "impliedBandTokens": band,
+                    "reason": "AA's Index category costs reconcile with its displayed prices plus the in-force long-context band of the registered record (E366)"}
     cost = page["intelligenceIndexCost"]
     active = [key for key in in_force if cost[INPUT_CATEGORIES.get(key, key)] > 0]
     for record in records:
-        if not reconciles(page, record["prices"]):
+        if record.get("kind") == "banded" or not reconciles(page, record.get("prices") or {}):
             continue
         applied = {key: record[key] for key in ("id", "tariffStatus", "effectiveFrom", "effectiveUntil") if key in record}
         flagged = {**gate, "outcome": GATE_NOT_IN_FORCE, "appliedRecord": applied, "flag": NOT_IN_FORCE_FLAGS[record.get("tariffStatus", "superseded")],
@@ -724,7 +824,7 @@ def check_o71_search(policy: dict, providers: set[str] = frozenset()) -> None:
 
 
 # Reviewer 74 M1: each first-party plan's seller, by the plan's name in plan_reports.json's listed plans.
-PLAN_SELLER = {"Claude": "Anthropic", "ChatGPT": "OpenAI", "Google AI": "Google", "MiMo": "Xiaomi", "Kimi": "Kimi", "MiniMax": "MiniMax"}
+PLAN_SELLER = {"Claude": "Anthropic", "ChatGPT": "OpenAI", "Google AI": "Google", "MiMo": "Xiaomi", "Kimi": "Kimi", "MiniMax": "MiniMax", "Muse Code": "Meta", "Token Plan": "Tencent"}  # E4a: Meta cells counted (Advisor finding); E4c: Tencent International Token Plan tiers listed (first-party plans exist; China CNY tiers unlisted, the build lists no non-USD plan)
 
 
 def check_freshness(policy: dict, release_day: date) -> dict | None:
@@ -883,7 +983,7 @@ def check_source_clocks(clocks: list[dict], release_day: date, cutoff: datetime)
 
 # E267: the effort names AA prints; any other parenthesis after a model name is not a recognised form. Since the
 # 2026-10-30 capture AA capitalises them and writes the fallback inside the parenthesis ("(Max, Default Fallback)").
-AGENT_EFFORTS = "minimal|low|medium|high|xhigh|max"
+AGENT_EFFORTS = "minimal|low|medium|high|xhigh|max|persistent"  # E4a: persistent is its own configuration, never another effort
 _KEYED_EFFORT = re.compile(rf" \(\{{'reasoning_effort': '(?P<effort>{AGENT_EFFORTS})'\}}\)\Z")
 _PLAIN_EFFORT = re.compile(rf" \((?P<effort>{AGENT_EFFORTS})(?:, default fallback)?\)\Z", re.IGNORECASE)
 # O54: the owner stated that AA's effort-less MiMo-V2.6-Pro configuration is high, so a record at high is exact too.
@@ -1112,7 +1212,8 @@ def assemble(configurations: list[dict], documents: dict, *, release_day: date, 
             agent_records.get(agent_labels[model_id]),
             {slug: chart_rows.get(slug, {}).get(labels.get(slug)) for slug in basket.CHART_COMPONENTS},
         )
-        gate = valuation_gate(page, [item for item in price_records if item["aaSlug"] == configuration["aaSlug"]], documents["snapshot"].get("capturedAt"))
+        # E366: a banded record scopes a model line (aaSlugs); a superseded record scopes one configuration (aaSlug).
+        gate = valuation_gate(page, [item for item in price_records if item.get("aaSlug") == configuration["aaSlug"] or configuration["aaSlug"] in item.get("aaSlugs", [])], documents["snapshot"].get("capturedAt"))
         if gate["outcome"] == GATE_REVALUED:
             components = revalue(components, gate["factor"])
         candidates = plan_routes.route_candidates(model_id, effort, routes, release_day, window=window, faults=faults, families=families)
@@ -1676,7 +1777,7 @@ def bar_levels(assembled: dict) -> tuple[list[str], list[dict]]:
 # E160: the registered rule that selects each workload's anchor references (separate from workload admission).
 ANCHOR_POLICY = {
     "policyId": "complete-evidence-panel",
-    "version": 13,  # a13: re-frozen for O230 and O231 (VulcanBench joins every ranking and Argo-Bench the AI Coding Daily ranking, so leaf weights and the ranked populations change); a12: re-frozen for O227 and O228 (Claude Fable 5.2 (max) enters the LiveBench leaf from its site note, and the AI Coding Daily leaf becomes 90 points with Improve-Speed, so leaf scores and the ranked populations change); a11: re-frozen for O225 (Vibe Code Bench leaves the max-effort ranking, whose leaf weights and ranked population change); a10: re-frozen for O223 (the 2026-12-03 re-capture: the cohort moves to the new cutoff and O145 drops the 14 retained configurations, so every ranked population changes); a9: re-frozen for O224 (no API-cost fallback: a configuration without an eligible Plan route has no Plan row; the Plan rule text changes, its reference population does not); a8: re-frozen for O222 (GPT-6.2 Sol and Astra gain their O45 ChatGPT routes, so their Plan rows leave the API-cost fallback); a7: re-frozen for O221 (Code Migration leaves the max-effort ranking, whose ranked population grows); a6: re-frozen for O220 (GDPval-AA and AA-LCR leave every ranking, so the ranked populations grow); a5: re-frozen for O219 (the Plan anchors over one row per configuration, on its most favorable plan); a4: O170's 0-100 Bug Hunt scale
+    "version": 14,  # a14: re-frozen for the 2026-12-17 re-capture (the 38-row cohort: Muse Ember 1.1, GPT-6.3 Astra and Tencent Hy4 Flash enter, nine O145-retained rows stay listed, and the AI Coding Daily leaf follows the board weights at 80 points, O236; the previous a13 objects are kept in research/2026-12-17-ember-1-1-admission/e4c/previous-anchors/ for the O12 dual run); a13: re-frozen for O230 and O231 (VulcanBench joins every ranking and Argo-Bench the AI Coding Daily ranking, so leaf weights and the ranked populations change); a12: re-frozen for O227 and O228 (Claude Fable 5.2 (max) enters the LiveBench leaf from its site note, and the AI Coding Daily leaf becomes 90 points with Improve-Speed, so leaf scores and the ranked populations change); a11: re-frozen for O225 (Vibe Code Bench leaves the max-effort ranking, whose leaf weights and ranked population change); a10: re-frozen for O223 (the 2026-12-03 re-capture: the cohort moves to the new cutoff and O145 drops the 14 retained configurations, so every ranked population changes); a9: re-frozen for O224 (no API-cost fallback: a configuration without an eligible Plan route has no Plan row; the Plan rule text changes, its reference population does not); a8: re-frozen for O222 (GPT-6.2 Sol and Astra gain their O45 ChatGPT routes, so their Plan rows leave the API-cost fallback); a7: re-frozen for O221 (Code Migration leaves the max-effort ranking, whose ranked population grows); a6: re-frozen for O220 (GDPval-AA and AA-LCR leave every ranking, so the ranked populations grow); a5: re-frozen for O219 (the Plan anchors over one row per configuration, on its most favorable plan); a4: O170's 0-100 Bug Hunt scale
     "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
     "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions are scored on these anchors and flagged, and are outside the Plan clip gate; a configuration without an eligible route has no Plan row (O224)",
     "minimumReferences": 2,
@@ -1980,7 +2081,7 @@ def noise_companion(answer: str | None, level: float, setter_sd: float | None, c
     cost, quality, sd = by_id[answer]
 
     def delta(value: float, spread: float) -> float:
-        scale = math.sqrt(spread ** 2 + setter_sd ** 2)
+        scale = math.sqrt(spread * spread + setter_sd * setter_sd)  # x*x, not x**2: libm pow() differs by 1 ulp across platforms (golden byte-diff)
         return (value - level) / scale if scale else (math.inf if value >= level else -math.inf)
 
     own = delta(quality, sd)
@@ -3844,13 +3945,13 @@ def sampling_sd(key: str, observation: q.Observation, source: dict, tasks_of: di
             # E361 (O227): a note-sourced Overall has no category scores; its SD reads the Overall as every category's
             # score, under the release's weights.
             categories, weights = {name: observation.z for name in LIVEBENCH_CATEGORY_TASKS}, q.LIVEBENCH_CATEGORY_WEIGHTS
-        variance = sum(weights[name] ** 2 * _binomial_variance(categories[name], tasks) for name, tasks in LIVEBENCH_CATEGORY_TASKS.items())
+        variance = sum(weights[name] * weights[name] * _binomial_variance(categories[name], tasks) for name, tasks in LIVEBENCH_CATEGORY_TASKS.items())  # x*x not x**2 (libm pow determinism)
         return livebench_factor * 100.0 * math.sqrt(variance) / sum(weights[name] for name in LIVEBENCH_CATEGORY_TASKS)
     tasks = (tasks_of or SAMPLING_TASKS)[key]
     if key == "omniscience" and source.get("accuracy") is not None and source.get("hallucinationRate") is not None:
         correct = source["accuracy"]
         wrong = source["hallucinationRate"] * (1.0 - correct)
-        index_sd = 100.0 * math.sqrt(max(0.0, correct + wrong - (correct - wrong) ** 2) / tasks)
+        index_sd = 100.0 * math.sqrt(max(0.0, correct + wrong - (correct - wrong) * (correct - wrong)) / tasks)  # x*x not x**2 (libm pow determinism)
         return index_sd / 2.0  # O28: z = (I + 100) / 2
     # I28: a Jeffreys-type plug-in, (k + 1/2) / (n + 1), keeps the SD positive at a 0% or 100% score.
     p = (min(1.0, max(0.0, z / 100.0)) * tasks + 0.5) / (tasks + 1.0)
@@ -3881,7 +3982,8 @@ def quality_sd(row: dict, tasks_of: dict | None = None, bug_hunt_rho: float = 0.
     """O39: a row's analytic quality SD from its leaves' task-sampling SDs (cost is not drawn)."""
 
     observations, provenance = row["evidence"]["observations"], row["evidence"]["provenance"]
-    return math.sqrt(sum((q.LEAF_BY_KEY[key].weight / 100.0 * sampling_sd(key, value, provenance.get(key) or {}, tasks_of, bug_hunt_rho, livebench_factor)) ** 2
+    # x*x, not x**2: float ** int calls C pow(), whose last ulp differs between macOS and glibc libm; multiplication is IEEE-exact everywhere.
+    return math.sqrt(sum((lambda term: term * term)(q.LEAF_BY_KEY[key].weight / 100.0 * sampling_sd(key, value, provenance.get(key) or {}, tasks_of, bug_hunt_rho, livebench_factor))
                          for key, value in observations.items()))
 
 
@@ -3891,8 +3993,8 @@ def rank_separability(assembled: dict, per_row: dict, exchange: dict | None = No
     adjacent ranks are separable, per basis (a diagnostic beside the ranks; scores and labels unchanged)."""
 
     sd = {row["id"]: (1.0 - BETA) * quality_sd(row) for row in assembled["rows"]}
-    # E263, O228: AI Coding Daily's noise reads its eight graded projects as n = 8 trials of the points share (wide); the
-    # narrow reading, n = 90 (one trial per point), is a named sensitivity in the ranking that has the leaf.
+    # E263, O228; O236: AI Coding Daily's noise reads its eight graded projects as n = 8 trials of the points share (wide); the
+    # narrow reading, n = 80 (one trial per point), is a named sensitivity in the ranking that has the leaf.
     narrow = {row["id"]: (1.0 - BETA) * quality_sd(row, tasks_of={**SAMPLING_TASKS, "aiCodingDaily": AICD_NARROW_TASKS}) for row in assembled["rows"]}
     # O48: the Plan basis is ranked over plan rows; a plan row carries its configuration's quality noise.
     plan_rows = (plan_assembled or assembled)["rows"]
@@ -3977,7 +4079,7 @@ def rank_separability(assembled: dict, per_row: dict, exchange: dict | None = No
         doubling = ((exchange or {}).get(basis) or {}).get("valuePointsPerCostDoubling")
         # I28: the factor by which a cost (on the Plan basis, a transferred multiple) can be wrong before the value moves
         # by the median separation threshold; a tolerance, not an estimate of any transfer's error.
-        result[basis]["costTolerance"] = None if median is None or not doubling else 2.0 ** (median / doubling)
+        result[basis]["costTolerance"] = None if median is None or not doubling else math.exp2(median / doubling)  # exp2, not 2.0**: libm pow determinism
         # E272 as corrected by E305 (reviewer 81): a clipped assumption row has slope 0 at its anchor, but a large enough error
         # in its multiple moves its cost back across the anchor, so its tolerance is finite in one direction and unreachable
         # in the other; each is published.
@@ -3997,7 +4099,7 @@ def clipped_tolerance(scores: dict, exchange: dict, median: float | None, doubli
     if median is None or not doubling or exchange.get("anchorLow") is None:
         return {"status": "unavailable"}
     low, high, cost = exchange["anchorLow"], exchange["anchorHigh"], scores["costUsd"]
-    reach = 2.0 ** (median / doubling)
+    reach = math.exp2(median / doubling)  # exp2, not 2.0**: libm pow determinism
     if reach > high / low:
         return {"status": "unreachable in either direction: the threshold exceeds the whole cost scale"}
     if scores["costScore"] == 0.0:
@@ -4007,7 +4109,7 @@ def clipped_tolerance(scores: dict, exchange: dict, median: float | None, doubli
 
 SEPARABILITY_CORRELATIONS = (0.0, 0.3, 0.6)
 BUG_HUNT_RHOS = (-1.0, 0.0, 1.0)  # E309: planted/unplanted correlation stress endpoints (not estimates)
-AICD_NARROW_TASKS = 90  # E263: one trial per point of 90 (O228), the narrow reading of AI Coding Daily's noise
+AICD_NARROW_TASKS = 80  # E263: one trial per point of 80 (O236), the narrow reading of AI Coding Daily's noise
 SEPARABILITY_BIAS = ("net direction not established: treating two rows' errors as independent overstates the threshold, because every row "
                      "is scored on the same tasks and attempts are averaged within a task; sources it omits (run-to-run and harness "
                      "variance, AA's single cost run and, on the Plan basis, owner-assumption error) work the other way")
@@ -4029,7 +4131,7 @@ def _separable(gap: float, first: str, second: str, sd: dict) -> bool:
 def separation(first: float, second: float, rho: float) -> float:
     """O39: the 95% separation threshold for two value SDs whose errors correlate at rho."""
 
-    return 1.96 * math.sqrt(max(0.0, first ** 2 + second ** 2 - 2.0 * rho * first * second))
+    return 1.96 * math.sqrt(max(0.0, first * first + second * second - 2.0 * rho * first * second))  # x*x not x**2 (libm pow determinism)
 
 
 def _bands_on_workload(ranked: list[tuple[float, str]], off: set, sd: dict, configuration_of: dict) -> dict:
@@ -4455,7 +4557,7 @@ EVIDENCE_FILES = {
     "roster": ("aa_mapping.json", "editorial roster: every configuration AA plots on its rendered frontier or within 3 Index points of it (O51)"),
     "bugHuntScoreboard": ("bug_hunt_scoreboard.json", "the owner's combined scoreboard at the pinned commit (O31 roster check)"),
     "planRoutes": ("plan_cost_routes.json", "editorial Plan evidence registry"),
-    "priceRecords": ("price_records.json", "editorial E141 price-record registry (superseded and promotional tariffs)"),
+    "priceRecords": ("price_records.json", "editorial E141/E366 price-record registry (superseded, promotional and in-force banded tariffs)"),
     "leafEvidence": ("leaf_evidence.json", "editorial supplementary leaf evidence and the exhaustive-search log (O36)"),
     "cognitionFrontierCode": ("cognition_frontiercode.json", "Cognition's FrontierCode leaderboard data (https://cognition.com/data/frontiercode-leaderboard/data.json), captured unchanged (O37)"),
     "sweTracks": ("swe_tracks.json", "research/2026-10-23-swe-benchmarks/build_swe_tracks.py from the verified coverage captures (O53-O55)"),

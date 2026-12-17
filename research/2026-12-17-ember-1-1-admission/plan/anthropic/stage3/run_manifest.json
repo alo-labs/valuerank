@@ -1,0 +1,40 @@
+{
+  "version": "3.0.0",
+  "workflow_id": "WF-SILVER-DEEP-RESEARCH",
+  "atomic_flow": "AF-DECIDE",
+  "flow_step": "FS-SILVER_DEEP_RESEARCH",
+  "question": "What measured end-user allowance do Claude Fable 5.2, Haiku 5.5 and Opus 5.5 get on Claude Pro, Max 5x and Max 20x from reports measured 2026-11-18..2026-12-17, and did Anthropic change any limit, price or metering since 2026-11-26?",
+  "mode": "deep",
+  "research_type": "default",
+  "started_at": "2026-12-17T05:12:36.974747+00:00",
+  "search_cli": {
+    "status": "not_installed",
+    "providers_available": [],
+    "fallback_reason": "search-cli ('search') not installed in this Pi session (checked 2026-12-17); fallback to curl against public endpoints (HN Algolia, Arctic Shift, Bluesky api.bsky.app, Anthropic pages, gh), recorded per brief"
+  },
+  "fallback_reason": "search-cli not installed; curl fallback",
+  "provider_config": {
+    "primary": "curl fallback (search-cli unavailable)",
+    "scholarly": null
+  },
+  "assumptions": [
+    {
+      "assumption_id": "asm_00000001",
+      "text": "Qualifying report = dated meter fraction tied to API-priced dollars/tokens for one named model on one named tier, measured at least partly in 2026-11-18..2026-12-17 (E213 window)",
+      "materiality": "high",
+      "status": "user_confirmed"
+    },
+    {
+      "assumption_id": "asm_00000002",
+      "text": "Five-hour readings never convert (O80/O82); weekly to monthly x52/12; efforts pool (O87); concordance O86 1.20x",
+      "materiality": "high",
+      "status": "user_confirmed"
+    },
+    {
+      "assumption_id": "asm_00000003",
+      "text": "Fable 5.2 on Claude Pro is usage-credits only, so no included-allowance cell exists there",
+      "materiality": "high",
+      "status": "user_confirmed"
+    }
+  ]
+}

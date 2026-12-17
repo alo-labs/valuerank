@@ -124,7 +124,7 @@ def basket_readiness(rows: list[dict], admission: dict, main_workload: str) -> d
             continue
         total = row["cost"]["costUsd"]
         split = {component: row["components"][component]["costUsd"] / total for component in row["cost"]["components"]}
-        shares[row["id"]] = {"shares": split, "hhi": sum(share ** 2 for share in split.values())}
+        shares[row["id"]] = {"shares": split, "hhi": sum(share * share for share in split.values())}  # x*x, not x**2: libm pow determinism
     families = sorted({family for members in COMPONENT_FAMILIES.values() for family in members})
     overlap = {
         family: sorted(component for component, members in COMPONENT_FAMILIES.items() if family in members)

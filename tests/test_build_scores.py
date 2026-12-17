@@ -66,8 +66,8 @@ def log_searches(*model_ids):
     """O36: an exhaustive search logged on the cutoff for every leaf of the named configurations, with its open-web step (I28)."""
 
     def fn(document):
-        document["searches"] += [{"modelId": model_id, "leaf": leaf.key, "searchedOn": "2026-11-26", "result": "not found", "sources": [],
-                                  "openWeb": {"searchedOn": "2026-11-26", "queries": [f"{model_id} {leaf.key}"], "candidates": []}}
+        document["searches"] += [{"modelId": model_id, "leaf": leaf.key, "searchedOn": "2026-12-17", "result": "not found", "sources": [],
+                                  "openWeb": {"searchedOn": "2026-12-17", "queries": [f"{model_id} {leaf.key}"], "candidates": []}}
                                  for model_id in model_ids for leaf in quality.ALL_LEAVES.values()]
     return fn
 
@@ -453,7 +453,7 @@ def test_manifest_and_outputs_list_expected_relative_paths(world, capsys):
     manifest = json.loads((world / "data/run_manifest.json").read_text())
     scoring = manifest["scoring"]
     assert scoring["weights"] == json.loads((world / "data/scores.json").read_text())["weights"]
-    assert scoring["observedAt"] == "2026-12-03T06:46:36Z"  # the build clock (pinned_clock)
+    assert scoring["observedAt"] == "2026-12-17T08:32:22Z"  # the build clock (pinned_clock)
     # O51: DeepSeek V4 Flash is off the frontier, so no committed claim targets a cohort configuration.
     assert scoring["providerClaimsUsed"] == []
     assert scoring["primaryMissingFields"]
@@ -617,7 +617,7 @@ def aa_edit(model_id, **changes):
 
 
 AA_IDENTITY_CASES = [
-    (aa_edit("gpt-6-luna-high", aaUrl="https://artificialanalysis.ai/models/not-a-row"), "must identify one exact selected source URL"),
+    (aa_edit("gpt-6-luna-medium", aaUrl="https://artificialanalysis.ai/models/not-a-row"), "must identify one exact selected source URL"),
     (aa_edit("gpt-6.2-sol", aaSlug="other-slug"), "source slug does not match"),
     (aa_edit("gpt-6.2-sol", displayName="GPT-6 Astra"), "family does not match selected catalog identity"),
     (aa_edit("gpt-6.2-sol", aaVariant="min"), "effort does not match selected catalog variant"),
@@ -672,6 +672,45 @@ def test_a_reasoning_only_frontier_identity_matches_a_catalog_model_with_no_effo
         run_main(world)
     except ValueError as error:
         assert "reasoning-only frontier identity" not in str(error) and "effort does not match" not in str(error)
+
+
+def test_capture_row_matches_tencent_chart_bare_against_page_effort_high():
+    """E4a: Tencent Hy4 Flash is chart-bare (capture effort None, inventory "reasoning") at page effort high; neither
+    "reasoning" nor "high" alone reads it before the equivalence, and a second bare/effort plotting would be ambiguous."""
+
+    capture = {"model_name": "Tencent Hy4 Flash", "family": "Tencent Hy4 Flash", "effort": None, "fallback": None,
+               "intelligence_index_display": 24, "total_cost_usd": 52.21}
+    base = {"name": "Tencent Hy4 Flash", "family": "Tencent Hy4 Flash", "intelligenceIndex": 24,
+            "totalCostUsd": 52.21, "sourceUrl": "https://artificialanalysis.ai/models/tencent-hy4-flash"}
+    assert build_scores.capture_row_matches({**base, "evaluatedVariant": "reasoning"}, capture) is True
+    assert build_scores.capture_row_matches({**base, "evaluatedVariant": "high"}, capture) is True
+    assert build_scores.capture_row_matches({**base, "evaluatedVariant": "max"}, capture) is False
+    plotted = {"frontier": [capture], "near_frontier": []}
+    assert build_scores.plotted_name_state(plotted)["noEffort"] == ["Tencent Hy4 Flash"]
+
+
+def test_capture_row_matches_persistent_is_its_own_configuration():
+    capture = {"model_name": "GPT-6.3 Astra (persistent)", "family": "GPT-6.3 Astra", "effort": "persistent", "fallback": None,
+               "intelligence_index_display": 63, "total_cost_usd": 15263.63}
+    base = {"name": "GPT-6.3 Astra (persistent)", "family": "GPT-6.3 Astra", "intelligenceIndex": 63,
+            "totalCostUsd": 15263.63, "sourceUrl": "https://artificialanalysis.ai/models/gpt-6-3-astra-persistent"}
+    assert build_scores.capture_row_matches({**base, "evaluatedVariant": "persistent"}, capture) is True
+    assert build_scores.capture_row_matches({**base, "evaluatedVariant": "max"}, capture) is False
+
+
+def test_rendered_path_stops_when_a_family_is_plotted_both_bare_and_with_its_page_effort():
+    """E214 extended: were AA to plot Tencent Hy4 Flash both bare and as (high), the build still stops."""
+
+    def both(document):
+        document["points"].append(
+            {**next(item for item in document["points"] if item.get("model_name") == "Tencent Hy4 Flash"),
+             "model_name": "Tencent Hy4 Flash (high)", "effort": "high"})
+
+    with pytest.raises(ValueError, match="both with and without effort"):
+        build_scores.check_rendered_path({"rendered_pareto_svg_path": "M 0 10 L 10 0",
+                                          "frontier": [{"svg_x": 0, "svg_y": 10}, {"svg_x": 10, "svg_y": 0}],
+                                          "points": [{"family": "Tencent Hy4 Flash", "model_name": "Tencent Hy4 Flash", "effort": None, "fallback": None, "svg_x": 0},
+                                                     {"family": "Tencent Hy4 Flash", "model_name": "Tencent Hy4 Flash (high)", "effort": "high", "fallback": None, "svg_x": 1}]})
 
 
 def test_a_fallback_in_the_inventory_must_be_named_by_the_catalog_identity(world):
@@ -1260,13 +1299,13 @@ def test_every_model_row_reports_its_aa_frontier_tier(world):
         assert got == want, family
         seen_tiers.add(want[0])
         assert "frontierSelection" in model  # existing field untouched
-    assert seen_tiers == {"frontier", "near", None}  # O145 applied at O223: nothing is retained
+    assert seen_tiers == {"frontier", "near", None, "left cohort"}  # O145 at the 2026-12-17 re-capture: nine retained rows
     # e.g. GPT-6.1 Sol (xhigh) and (low), Claude Opus 5.5 (xhigh) (retained, O145). The synthetic Claude Sonnet 5.5 (high) is no
     # sibling of a plotted family here (Sonnet 5.5 is retained only), so no sibling reports the unplotted tier; it is checked below.
-    assert sibling_tiers == {"frontier", "near"}
+    assert sibling_tiers == {"frontier", "near", "left cohort"}
     rows = model_rows(world)
     # O51: a plotted sibling enters the cohort on its own point; an unplotted one (the synthetic Claude Sonnet 5.5 (high)) does not.
-    assert rows["claude-haiku-5-5-low"]["rankingInclusionReasons"] == ["Plotted on or within the near gap of AA's rendered frontier (O51)"]
+    assert rows["claude-haiku-5-5-low"]["rankingInclusionReasons"][0].startswith("Left AA's rendered frontier and near gap at this release")
     assert rows["claude-haiku-5-5-low"]["frontierSelection"] is None and rows["claude-haiku-5-5-low"]["family"] == "Claude Haiku 5.5"
     assert rows["gpt-6.2-sol-low"]["rankingInclusionReasons"] == ["Plotted on or within the near gap of AA's rendered frontier (O51)"]
     assert rows[OFF_COHORT_ID]["rankingInclusionReasons"] == [] and rows[OFF_COHORT_ID]["rankingEligible"] is False
@@ -1283,9 +1322,9 @@ def test_footnote_of_the_best_configuration_is_passed_through(world):
     inventory = json.loads((world / FILES["inventory"]).read_text())
     luna = [r for r in inventory["rows"] if r["family"] == "GPT-6 Luna"]
     best = max(luna, key=lambda r: (r["intelligenceIndex"], -r["totalCostUsd"]))
-    # O33: the family's primary configuration (GPT-6 Luna (high)) carries its best frontier point's footnote.
+    # O33: the family's primary configuration (GPT-6 Luna (medium), its highest rendered-frontier point at the 2026-12-17 capture) carries its best frontier point's footnote.
     primary = inv_row(inventory, "GPT-6 Luna")["requiredFamilyModelId"]
-    assert primary == "gpt-6-luna-high"
+    assert primary == "gpt-6-luna-medium"
     assert model_rows(world)[primary]["aaFrontierFootnote"] == "note " + best["aaId"]
     assert model_rows(world)[primary]["aaFrontierConfiguration"] == best["name"]
 
@@ -1328,7 +1367,7 @@ def test_near_family_without_overlap_coverage_still_ranks(world):
     # E278 (reviewer 74 M1): a new cohort family needs a three-stage O71 search that names it on its seller's plans.
     with pytest.raises(ValueError, match=r"no three-stage O71 search names these cohort model and plan cells \(O71, O75\): GPT-5.5 on ChatGPT Plus"):
         run_main(world)
-    edit(world, "routes", lambda document: next(entry for entry in document["evidencePolicy"]["searchLog"] if entry["searchedOn"] == "2026-11-26")["models"].append("GPT-5.5"))
+    edit(world, "routes", lambda document: next(entry for entry in document["evidencePolicy"]["searchLog"] if entry["searchedOn"] == "2026-12-17" and not entry.get("targetedCells"))["models"].append("GPT-5.5"))
     # O36: without Bug Hunt the near family enters the cohort but is listed, not ranked, once its search is logged.
     with pytest.raises(ValueError, match=r"gpt-5.5: no exhaustive search for (bugHunt|frontierCode|aiCodingDaily)"):
         run_main(world)
@@ -1371,10 +1410,10 @@ def test_a_frontier_family_must_rank_its_highest_rendered_frontier_point(world):
     """E193: a catalog that tracks a lower frontier point of a frontier family fails the build."""
 
     def fn(document):
-        document["models"]["claude-haiku-5-5-medium"].update(
-            aaUrl=AA_URL + "claude-haiku-5-5-low", aaSlug="claude-haiku-5-5-low", aaVariant="low")
+        document["models"]["gpt-6-luna-medium"].update(
+            aaUrl=AA_URL + "gpt-6-luna-low", aaSlug="gpt-6-luna-low", aaVariant="low")
     edit(world, "aa", fn)
-    with pytest.raises(ValueError, match=r"must rank its highest rendered-frontier point \(E193\): Claude Haiku 5.5"):
+    with pytest.raises(ValueError, match=r"must rank its highest rendered-frontier point \(E193\): GPT-6 Luna"):
         run_main(world)
 
 
@@ -1418,14 +1457,14 @@ def test_the_cohort_is_every_plotted_frontier_and_near_configuration(world):
     plotted = {row["sourceUrl"] for row in inventory["rows"] + inventory["nearFrontierRows"]}
     # O145: a configuration that left the frontier and near gap at this release stays a cohort row for one more release.
     retained = {row["sourceUrl"] for row in inventory["retainedRows"]}
-    assert not retained and not retained & plotted  # O145 applied at O223: no configuration is retained
+    assert retained and not retained & plotted  # O145 at the 2026-12-17 re-capture: nine configurations retained one release
     for model in model_rows(world).values():
         assert bool(model["rankingInclusionReasons"]) is (model["aaUrl"] in plotted | retained), model["id"]
         if model["aaUrl"] in retained:
             assert model["aaFrontierTier"] == "left cohort", model["id"]
             assert model["rankingInclusionReasons"][0].startswith("Left AA's rendered frontier and near gap at this release"), model["id"]
     rows = model_rows(world)
-    assert len([m for m in rows.values() if m["rankingInclusionReasons"]]) == 31
+    assert len([m for m in rows.values() if m["rankingInclusionReasons"]]) == 38
     assert rows[OFF_COHORT_ID]["rankingStatus"] == "excluded_from_primary_cohort"
     # O53: a cohort row is ranked in each ranking whose full set it has, and listed when it has none.
     assert rows["gpt-6.2-astra-high"]["rankingEligible"] is True and rows["gpt-6.2-astra-high"]["rankings"] == {"max": False, "aicd": True, "common": True}
@@ -1578,11 +1617,16 @@ def test_bug_hunt_version_suffixes_match_only_registered_aliases():
     assert build_scores.scoreboard_matches(["opus 5.5"], [{"model": "Opus 5.5 - notes"}]) == []
     with pytest.raises(ValueError, match="without a registered alias"):
         build_scores.scoreboard_matches(["muse spark"], [{"model": "Muse Spark 1.3 (high effort)"}])
+    # E4b (2026-12-17): Muse Ember 1.1 is its own roster model; the bare "Muse Ember" roster names must not claim
+    # its board rows, and its own roster name must match them exactly (no version transfer to Muse Ember 1.0).
+    rows_11 = [{"model": "Muse Ember 1.1 (max effort, Muse Code, Meta API) - mean of 5"}]
+    assert build_scores.scoreboard_matches(["muse ember 1.1"], rows_11) == [("max", "Muse Ember 1.1 (max effort, Muse Code, Meta API) - mean of 5")]
+    assert build_scores.scoreboard_matches(["muse ember", "muse ember (xhigh)"], rows_11, family_names={"muse ember", "muse ember 1.1"}) == []
 
 
 def test_a_retained_configuration_is_a_left_cohort_row(world):
     """O145: a previous-release cohort configuration that left the frontier and near gap stays a cohort row for one more
-    release, flagged "left cohort". O223 applied O145, so no current row is retained and the fixture rosters one."""
+    release, flagged "left cohort". at the 2026-12-17 re-capture nine rows are retained and the fixture rosters a synthetic one."""
 
     add_off_cohort(world)
     url = AA_URL + "claude-sonnet-5-5-high"

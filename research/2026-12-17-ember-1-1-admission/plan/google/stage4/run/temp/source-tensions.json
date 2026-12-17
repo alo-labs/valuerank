@@ -1,0 +1,110 @@
+{
+ "tensions": [
+  {
+   "name": "Aggregator corroborates but never admits",
+   "side_a": {
+    "position": "Wokey restates Carbon Pro ~$40/wk and Neon ~$121/wk post-Dec-1",
+    "evidence": "vault Wokey note weekly/5h table",
+    "proponents": [
+     "antigravity-limits-dec-2026-pro-121-neon-40-carbon-wokey"
+    ]
+   },
+   "side_b": {
+    "position": "Admission requires dated end-user measurements; aggregators are O11/O124 cross-check only",
+    "evidence": "reports.json wokey-aggregator flags; #2199 dated measurement is the countable form",
+    "proponents": [
+     "gh-issue-2199-carbon-5h-measurement"
+    ]
+   },
+   "resolution": "Both hold at different bars: Wokey corroborates direction (and its 3x claim matches #2199), but only primary dated readings count. Draft labels every Wokey figure aggregator.",
+   "origin": "comparisons",
+   "decision_relevance": "high"
+  },
+  {
+   "name": "Carbon 3x weight: measured change or aggregator invention?",
+   "side_a": {
+    "position": "Weight doubled to 3x on 2026-12-01 (halved allowance)",
+    "evidence": "Wokey: halved Dec 1, billed at 3x list; #2199 2026-12-03 ~3x per-dollar consumption",
+    "proponents": [
+     "antigravity-limits-dec-2026-pro-121-neon-40-carbon-wokey",
+     "gh-issue-2199-carbon-5h-measurement"
+    ]
+   },
+   "side_b": {
+    "position": "No Google announcement; pre-Dec-1 1.5x rests on aggregator retrospect alone",
+    "evidence": "plans/faq/models pages state no weights; stage1 changelog review",
+    "proponents": [
+     "plansmd",
+     "faqmd"
+    ]
+   },
+   "resolution": "Side A on substance post-Dec-1 (two evidence types agree), Side B on status (unannounced). Proposed metering record for E4, factor 0.5 aggregator-stated.",
+   "origin": "orphan-scan",
+   "decision_relevance": "high"
+  },
+  {
+   "name": "Ultra 20x ledgers: allowances or bugs?",
+   "side_a": {
+    "position": "ferghost1 ledger implies ~$306/wk Neon; qxjz12345 ~$1,050-1,140/wk Carbon equivalent",
+    "evidence": "#2086/#2622 bodies with token ledgers",
+    "proponents": [
+     "gh-issue-2086-comments-ultra20x",
+     "gh-issue-2622-carbon-ultra20x-anomaly"
+    ]
+   },
+   "side_b": {
+    "position": "Suspected sizing/entitlement bugs; ANOM needs corroboration that does not exist",
+    "evidence": "thread flags in reports.json; no second observer stages 1-4",
+    "proponents": [
+     "gh-issue-2086-comments-ultra20x"
+    ]
+   },
+   "resolution": "Side B: pending ANOM readings never count without corroboration; verdicts stay 0 counted with candidates enumerated.",
+   "origin": "contradiction-graph",
+   "decision_relevance": "high"
+  },
+  {
+   "name": "Neon-Pro trio independence",
+   "side_a": {
+    "position": "Three concordant legs pass O86",
+    "evidence": "AICD/Kevin13/12HCL arithmetic 119.83 <= 137.93",
+    "proponents": [
+     "ai-subscription-usage-limits-chatgpt-vs-claude-vs-gemini-20-vs-100-plans-ai-codi",
+     "antigravity-cli-custom-agents-agent-use-4x-the-gemini-quota-of-the-default-agent",
+     "paid-google-ai-pro-student-discount-antigravity-gemini-quota-about-36x-smaller-s"
+    ]
+   },
+   "side_b": {
+    "position": "Kevin13/12HCL share thread lineage = weaker independence",
+    "evidence": "reports.json same-thread flags",
+    "proponents": [
+     "paid-google-ai-pro-student-discount-antigravity-gemini-quota-about-36x-smaller-s"
+    ]
+   },
+   "resolution": "Complication absorbed: AICD + one forum leg still form a concordant pair; PASS unchanged with caveat carried.",
+   "origin": "comparisons",
+   "decision_relevance": "medium"
+  },
+  {
+   "name": "Carbon list-price step moves plan cells?",
+   "side_a": {
+    "position": "Dec pricing table: Carbon $4/$20 (was $2/$10 intro)",
+    "evidence": "ai.google.dev pricing note Carbon rows",
+    "proponents": [
+     "gemini-developer-api-pricing-gemini-api-google-ai-studio"
+    ]
+   },
+   "side_b": {
+    "position": "No Google quota-dollar figure links list price to the plan meter",
+    "evidence": "plans/faq absence verified stages 1-4",
+    "proponents": [
+     "plansmd",
+     "faqmd"
+    ]
+   },
+   "resolution": "Synthesis: price record stands (direction unclear for plans); no cell verdict moves on price alone.",
+   "origin": "orphan-scan",
+   "decision_relevance": "medium"
+  }
+ ]
+}

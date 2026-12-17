@@ -1,0 +1,2 @@
+# Critique (2 cycles, deep mode)
+Cycle 1: claims C4/C5 quotes are table fragments without period text in the same span — period established from surrounding doc text in stage2 README; downgrading support expectation to needs_review if strict checker requires full sentence. Cycle 2: China CNY coefficients still unreadable (JS shell) — recorded as gap, intl USD used; "no reports found" is bounded by reached venues (Reddit/X/LINUX DO partial).

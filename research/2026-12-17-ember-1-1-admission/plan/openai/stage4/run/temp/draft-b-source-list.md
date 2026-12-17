@@ -1,0 +1,31 @@
+# Draft B — must_read_note_ids (n=28)
+Angle: steelman-contrarian/depth (see draft-angles.md)
+
+- interim-gpt63-plus-second-observer
+- interim-3x-claim-vs-pro-test
+- interim-gpt62-pairs-concordance
+- interim-shared-meter-sizes
+- 67711
+- 67942
+- 68526
+- x-semianalysis-2132309660
+- codex-usage-limits-december-2026-plus-163m-tokens-137
+- individualplus2011-table
+- ai-subscription-usage-limits-chatgpt-vs-claude-vs-gemini-20-vs-100-plans-ai-codi
+- 67551
+- 68137
+- 68496
+- 68494
+- 68466
+- 68483
+- gh-search-codex-astra-weekly
+- gh-search-codex-tokens-weekly
+- gh-search-codex-pro200-weekly
+- gh-search-codex-weekly-dollars
+- oa-topic-1433255-unsustainable
+- oa-topic-1433999-3x
+- oa-community-astra-weekly
+- bsky-astra-limit
+- hn-astra-limit
+- x-thsottiaux-2131473806
+- introducing-gpt63-astra-openai
