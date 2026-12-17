@@ -152,3 +152,57 @@ def test_price_records_review_records_e4b_and_e170():
         "anthropic-claude-haiku-5-5-banded-2026-12-17", "meta-muse-ember-1-0-banded-2026-12-17"}
     assert all(r["kind"] == "banded" and r["tariffStatus"] == "in-force" for r in doc["records"])
     assert "E4b" in doc["review"] and "unverified" in doc["review"] and "E366" in doc["review"]
+
+
+# --- E366 phase B: the banded re-freeze clears the E20 hold ------------------
+# Phase A registered four in-force banded records; Phase B re-freezes a14 in
+# place (never published) on the same cohort with the now-verified references.
+# Acceptance (brief step 4): releaseHold.hold is false on all three rankings
+# with no gate state edited; Fable 5.2 (no provider long rates) stays
+# unverified and out of every anchor panel.
+
+
+def _scores():
+    return json.loads((ROOT / "data/scores.json").read_text())
+
+
+def _sections(scores):
+    return {"common": scores["v3"], **scores.get("v3Tracks", {})}
+
+
+def test_release_hold_clears_after_the_banded_refreeze():
+    scores = _scores()
+    assert scores["observedAt"] == "2026-12-17T08:32:22Z"  # the pinned cutoff must not move
+    assert scores["releaseHold"] == {"hold": False, "heldRankings": []}
+    for track, section in _sections(scores).items():
+        assert section["gates"]["hold"] is False, track
+        assert section["anchorVersion"].startswith("v3-2026-12-17-a14"), track
+
+
+def test_banded_rows_are_anchor_references_and_fable_52_is_not():
+    scores = _scores()
+    # The eleven Phase-A rows: Muse Ember (base/xhigh) are listed, not ranked,
+    # in every ranking (O36), and Haiku 5.5 (xhigh) is not in the 38-row cohort,
+    # so the nine ranked banded rows must each be an API reference somewhere.
+    banded = ["gpt-6-luna-low", "gpt-6-luna-medium", "gpt-6-luna-high", "gpt-6-luna-xhigh",
+              "gpt-6.1-sol", "gpt-6.1-sol-medium",
+              "claude-haiku-5-5", "claude-haiku-5-5-low", "claude-haiku-5-5-medium"]
+    refs = set()
+    for section in _sections(scores).values():
+        for entry in section["workloads"].values():
+            refs.update(entry["anchors"]["api"]["referenceIds"] if entry["anchors"]["api"] else [])
+    for row in banded:
+        assert row in refs, row
+    # Every ranked banded row carries its banded record and whole band tokens.
+    for section in _sections(scores).values():
+        for row in section["rows"]:
+            if row["id"] in banded + ["muse-ember", "muse-ember-xhigh"]:
+                assert row["valuationGate"]["outcome"] == "compatible as captured", row["id"]
+                assert row["valuationGate"].get("impliedBandTokens"), row["id"]
+    for fable in ("claude-fable-5-2", "claude-fable-5-2-high", "claude-fable-5-2-xhigh"):
+        assert fable not in refs
+    # ... and Fable 5.2 keeps the unverified outcome wherever it is ranked.
+    for section in _sections(scores).values():
+        for row in section["rows"]:
+            if row["id"].startswith("claude-fable-5-2"):
+                assert row["valuationGate"]["outcome"] == "valuation basis unverified", row["id"]

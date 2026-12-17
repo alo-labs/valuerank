@@ -7,11 +7,9 @@ cutoff? A price record is added only for such a tariff. Pages are archived in th
 (captured 2026-12-17T04:54:47Z), and reconciliation is `valuerank.value_v3.valuation_gate` with no
 records (every page's Index category costs checked against its displayed prices).
 
-## Result: no record added
+## Result: no superseded/promotional record added; four banded records added by E366 (below)
 
-AA's displayed per-1M (input/output) prices equal the standing list prices read today, and every
-failure to reconcile is an AA-side cost/token inconsistency in the captured page payload, not a
-tariff difference. Detail:
+AA's displayed per-1M (input/output) prices equal the standing short-band list prices read today. The failures to reconcile flat are **not** a payload inconsistency and not a display error: AA's category costs now price the providers' long-context band (E366, next section), so they reconcile exactly under the in-force banded tariff while displayed prices and token totals stand still. No superseded or promotional tariff is in force. Detail:
 
 - **OpenAI** (`openai-developers-api-pricing.html`, Standard): gpt-6.3-astra $8/$40 (cached $0.40) —
   equal on every GPT-6.3 Astra configuration, persistent included (effort does not change the
@@ -34,15 +32,23 @@ tariff difference. Detail:
   (JS-rendered; manifest). AA displays $0.07/$0.281/$0.003 and its cost reconciles exactly. No
   superseded tariff evidenced; no record.
 
-## The 13 unverified gates are not price records
+## E366 correction: eleven of the thirteen verify banded; Fable 5.2 stays unverified
 
-With no records, `valuation_gate` returns "valuation basis unverified" for 13 configurations
-(GPT-6 Luna low/medium/high/xhigh, GPT-6.1 Sol medium/max, Claude Fable 5.2 high/xhigh/max,
-Claude Haiku 5.5 low/medium/xhigh, Muse Ember xhigh/max): their captured category costs do not
-reconcile with their displayed prices under any cache-write rule (e.g. GPT-6 Luna (low)'s implied
-output tokens are 5,838,874 against a published 5,823,065; Fable 5.2's input categories overrun
-the published input total). The same outcome held for Fable 5.2 at v3.11.0 (scores.json), with an
-empty registry. Registering a price record cannot fix this: a record only changes the outcome
-when AA's cost reconciles with the record's prices *instead of* the displayed ones, and no
-provider tariff read today differs from AA's displayed prices. E4c records this as a held/labels
-matter for the release build, not a price-record matter; the registry's `review` text says so.
+The paragraph this section replaces called the failures an "AA-side cost/token inconsistency in the captured page
+payload". That diagnosis is **wrong** and is corrected here (E366): between AA's 2026-12-03 and 2026-12-17 captures the
+eleven flipped rows' category costs rose while displayed prices, Index and token totals stayed identical, because AA
+now prices the providers' long-context band. Solving `sum_f c_f/p_f = T_in + (m_in - 1) L_in` and
+`c_out/p_out = T_out + (m_out - 1) L_out` gives whole-number band tokens within [0, T] for GPT-6 Luna
+low/medium/high/xhigh (OpenAI >272K, 2x/1.5x; Luna low `{input 9018063, output 31618}`), GPT-6.1 Sol base/medium
+(same OpenAI band), Claude Haiku 5.5 low/medium/xhigh (Anthropic >100K, 5x/5x), and Muse Ember base/xhigh
+(Meta >200K, 3x on every published category). Four in-force banded records are therefore registered in
+`data/price_records.json` (evidence: `research/2026-12-17-ember-1-1-admission/e4e/prices/` plus `e4b/prices/` for
+Anthropic; method and solves in `e4e/REPORT-PHASE-A.md`). A banded record cures a row exactly as E170's "with E157 band
+and category demand" path allows: AA's cost reconciles with the banded tariff instead of the flat displayed vector.
+
+Claude Fable 5.2 (base/high/xhigh) is the exception that proves the rule: the archived Anthropic page lists
+`longContext: null` for it (no provider page shows long rates), and its band equations give non-integers and a
+negative L_out under any trial band, so no record is registered and it stays "valuation basis unverified" (it was
+unverified already on main). Muse Ember 1.1 publishes no long-context rates and reconciles flat. With the banded
+records joined, a14 was re-frozen in place and the E20 clip gate clears on all three rankings
+(`e4e/REPORT-PHASE-B.md`); no gate state was edited.

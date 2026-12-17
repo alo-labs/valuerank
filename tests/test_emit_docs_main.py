@@ -111,15 +111,16 @@ def test_readme_flags_unranked_plan_and_subset_rows(emitted):
     # O175: the Opus rows' 0.03-0.04% Index residual is within the materiality band, so no partial component.
     # O235: Opus 5.5 rests on Wokey's fresh owner-admitted median, so its route is no longer possibly superseded (it flags no route state).
     assert rows["Claude Opus 5.5 (max)"][10] == "—"
+    # E366: GPT-6.1 Sol (max) now verifies banded (its record joined), so the unverified flag is gone.
     # O91-O95: a route resting on a controlled measurement inside an accounting-fault window is flagged.
-    assert rows["GPT-6.1 Sol (max)"][10] == "valuation basis unverified, route possibly superseded, fault window"
+    assert rows["GPT-6.1 Sol (max)"][10] == "route possibly superseded, fault window"
     # O45: GPT-6.1 Sol keeps its own SemiAnalysis figure; another Claude model takes Opus 5.5's figure as an assumption.
     assert rows["GPT-6.1 Sol (max)"][9] == "ChatGPT Pro 500 $500 · GPT-6.1 Sol (10.772×, measured)"
-    # At the 2026-12-17 capture Haiku 5.5's pages print no pricing-omission note (the register entry is retained, but no
-    # captured surface carries it now), so the row carries the unverified-valuation flag instead of an AA cost caveat.
+    # E366: Haiku 5.5 (medium) now verifies banded; at the 2026-12-17 capture its pages print no
+    # pricing-omission note either, so the row carries no flag.
     aicd = ranking_rows(readme, "### AI Coding Daily ranking")
     assert aicd["Claude Haiku 5.5 (medium)"][9] == "Claude Pro $20 · common Claude assumption (Wokey, O235) (44.4167×, assumption)"
-    assert aicd["Claude Haiku 5.5 (medium)"][10] == "valuation basis unverified"
+    assert aicd["Claude Haiku 5.5 (medium)"][10] == "—"
     # O224/O17: rows without an admitted Plan route are not ranked on Plan (no Plan rank, value, cost or route; never an
     # API-cost fallback); a row scored on a subset workload is flagged subset cost. Since O222 GPT-6.2 Sol and Astra take
     # their O45 routes, so only the two Gemini families have no plan route;
@@ -176,8 +177,9 @@ def test_readme_states_what_the_interval_outputs_support(emitted):
     # test_unevaluable_rows_and_subset_workload_intervals_are_printed.
     api_sentence = next(line for line in readme.splitlines() if line.startswith("- API basis, main workload"))
     # O226: the headline is the ValueRank (common-leaf) ranking, so the frontier spans the efforts it ranks.
+    # E366: with the banded rows anchor-eligible, GPT-6 Luna (low)/(medium) join the definite frontier.
     assert ("is GPT-6.2 Astra (xhigh), GPT-6.2 Astra (high), GPT-6.2 Astra (medium), GPT-6.2 Sol (max), GPT-6.2 Sol (xhigh), GPT-6.2 Sol (high), "
-            "GPT-6.2 Sol (medium), Muse Ember 1.1 (max); the possible frontier adds none.") in api_sentence
+            "GPT-6.2 Sol (medium), Muse Ember 1.1 (max), GPT-6 Luna (low), GPT-6 Luna (medium); the possible frontier adds none.") in api_sentence
     # Claude Fable 5.2 rests on a provider-claimed leaf, so it competes without a label of its own (E183).
     assert "Competing without a label of its own (E183): Claude Fable 5.2 (max):" in api_sentence
     assert "Not evaluable" not in api_sentence
@@ -189,12 +191,12 @@ def test_readme_states_what_the_interval_outputs_support(emitted):
     assert "labels withheld" not in api_sentence
     # E196: the nominal cost weight is printed with cost's covariance allocation of value variance; on the 28-row panel both
     # allocations are negative (dearer configurations score higher on quality).
-    assert "value is a 25% cost score (nominal weight; -34% of API and -70% of Plan value variance)" in readme  # v3.13.0 panel
-    assert ("That weight is nominal: on the current panel cost's covariance allocation of value variance is -34% on the API basis and "
+    assert "value is a 25% cost score (nominal weight; -37% of API and -70% of Plan value variance)" in readme  # E366 panel (banded refreeze)
+    assert ("That weight is nominal: on the current panel cost's covariance allocation of value variance is -37% on the API basis and "
             "-70% on the Plan basis; a negative allocation means dearer configurations score higher on quality") in readme
     assert "Plan basis: interval outputs not evaluated (no row has FullCost and an identified M_W (E61/E67))." in readme
     assert "so the Plan ranking is labelled exploratory" in readme
-    assert "Muse Ember 1.1 leads the Plan ranking at 60.7; Muse Ember 1.1 leads the API ranking at 61.4" in readme
+    assert "Muse Ember 1.1 leads the Plan ranking at 60.7; Muse Ember 1.1 leads the API ranking at 56.6" in readme
     # E203: the displayed record on the headline scale, beside the interval claims (displayedCheapest.api.bars).
     assert ("- API basis, displayed record (not a claim; E203): cheapest at or above quality 57.6: GPT-6.2 Sol (medium) ($376.68 per basket run; 15 reach it); "
             "at or above quality 41.4: Muse Ember 1.1 (max) ($50.21 per basket run; 22 reach it); "

@@ -311,8 +311,8 @@ def test_model_document_leaves_components_routes_and_scenarios(bundle, v3_rows):
     for plan in doc["plans"]:
         assert plan["usdPerRun"] == pytest.approx(doc["cost"]["apiUsd"] / plan["valueMultiple"]) and plan["case"] in (2, 3, "identified")
     assert doc["scenarios"]["status"] == "current" and {run["stratum"] for run in doc["scenarios"]["api"]} == {"S0", "S1", "S2", "S1M", "S1T"}
-    # v3.13.0: GPT-6.1 Sol (max) keeps the unverified-valuation withheld label (E170/E222), so it carries no definite/possible verdict.
-    assert doc["intervals"]["api"]["withheld"].startswith("no interval label: unverified valuation basis")
+    # E366: GPT-6.1 Sol (max) now verifies banded, so it carries a definite/possible verdict (disproved), not a withheld label.
+    assert doc["intervals"]["api"] == {"definite": "disproved", "possible": "disproved"}
 
 
 def test_unranked_and_subset_documents(bundle, synthetic, v3_rows):
@@ -442,7 +442,8 @@ def test_changelog_document(bundle):
 def test_index_page(bundle):
     page = viewmodel.index_page(bundle)
     # O226: the headline is the ValueRank ranking's.
-    assert page["headline"]["api"] == "Muse Ember 1.1 leads the API ranking at 61.4; GPT-6.2 Astra (xhigh) leads on quality."
+    # E366: the banded re-freeze lowers the common API low anchor, so Ember 1.1's value reads 56.6.
+    assert page["headline"]["api"] == "Muse Ember 1.1 leads the API ranking at 56.6; GPT-6.2 Astra (xhigh) leads on quality."
     assert page["headline"]["plan"] == "Muse Ember 1.1 leads the Plan ranking at 60.7; GPT-6.2 Astra (xhigh) leads on quality."
     assert page["picks"] == bundle.rankings["picks"] and page["rankingsJson"] is bundle.rankings
     assert len(page["models"]) == 29 and page["dimensions"] == bundle.rankings["dimensions"]

@@ -1208,7 +1208,7 @@ Each routed row's amount with what it measures, how it was derived and which obj
 
 ## Evidence bundle
 
-Bundle hash `960bf8113b12cce30362114adaee58a0eb3d31e25ffee0501b93021d85110839`: every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages.
+Bundle hash `e958e4e8ee9c0df8960aa6bddeb181bf964bee1a5bbc1ecf33bc8ddae45ec1bd`: every published output is rebuilt from these artifacts at the pinned publication clock (npm run verify:docs), never from live pages.
 
 | Key | Artifact | SHA-256 | Captured | Extractor |
 |---|---|---|---|---|
@@ -1223,7 +1223,7 @@ Bundle hash `960bf8113b12cce30362114adaee58a0eb3d31e25ffee0501b93021d85110839`: 
 | roster | `data/aa_mapping.json` | `ef693404a178dbffe3595641ed3ff99a7ffade96108d3fd09ed6c3105ef45ab3` | 2026-12-17T04:41:09Z | editorial roster: every configuration AA plots on its rendered frontier or within 3 Index points of it (O51) |
 | bugHuntScoreboard | `data/bug_hunt_scoreboard.json` | `0c4cd3128bae587656c249f07c20d3dc98568510e2ed58354a3b7afefe0b59e8` | 2026-12-17T04:27:37Z | the owner's combined scoreboard at the pinned commit (O31 roster check) |
 | planRoutes | `data/plan_cost_routes.json` | `896a1d5a956635c3439b22ea8fd5b2d9a2da1311abf5bcdf0361e672a8316dca` | 2026-12-17 | editorial Plan evidence registry |
-| priceRecords | `data/price_records.json` | `8199ebb91e433f43be00ff3ba28f125574c1c97f856f73002f51c57c75bf8946` | 2026-12-17T08:00:00Z | editorial E141 price-record registry (superseded and promotional tariffs) |
+| priceRecords | `data/price_records.json` | `59f2c224df279dbafee4c01e2d987dbc95f6ee65f583a636629c19ddac385e04` | 2026-12-17T09:39:00Z | editorial E141/E366 price-record registry (superseded, promotional and in-force banded tariffs) |
 | leafEvidence | `data/leaf_evidence.json` | `950e1fbe7ba0feef963f827d817e2a34a94d66c051258de86644f9aa7388b000` | 2026-12-17 | editorial supplementary leaf evidence and the exhaustive-search log (O36) |
 | cognitionFrontierCode | `data/cognition_frontiercode.json` | `3cdaa39685b20a177424eab2d4cf300a98d128b0355082e232a67fa3edebdaac` | 2026-12-03 | Cognition's FrontierCode leaderboard data (https://cognition.com/data/frontiercode-leaderboard/data.json), captured unchanged (O37) |
 | sweTracks | `data/swe_tracks.json` | `49ee915819baebbeb70e1a42841fb9618297ce22894bc6aef7ccdd31e772a4d9` | 2026-12-17T04:28:14Z | research/2026-10-23-swe-benchmarks/build_swe_tracks.py from the verified coverage captures (O53-O55) |
@@ -1232,9 +1232,9 @@ Bundle hash `960bf8113b12cce30362114adaee58a0eb3d31e25ffee0501b93021d85110839`: 
 | fallbackPrices | `data/fallback_prices.json` | `3ab915c9d8ad8a357d7dbcc326dd39a2af64e89b5ef312477d68ea3f3cf50ea9` | 2026-11-01T11:59:15Z | editorial capture of the list API prices of AA's named fallback models (O158 sensitivity only) |
 | sourceRereads | `data/source_rereads.json` | `c982efc6c6080bd7b224d5b0e4dd7c92efbd0f6bad9f3630799273b096b4ab95` | 2026-11-26 | editorial record of the O68 re-reads, each 'unchanged' result verified against the re-read file |
 | aaFootnotes | `data/aa/aa_footnote_register.json` | `9d4f3f2f92ea8c86d2c7f68310d6f20e0bc29b2e9979d07950a98efc7c121eda` | 2026-12-17T04:41:09Z | editorial register of every AA note the captures record (the chart's footnotes, and from O103 the model pages, Coding Agent Index and cost charts), by exact text, each classified once (O100, O103) |
-| anchors:common | `data/v3_frozen_common.json` | `109b233fdf31f0044c939d7f574c30462455153230704b96730308a995caa8d7` | 2026-12-17 | valuerank.value_v3 freeze |
-| anchors | `data/v3_frozen.json` | `40177423aa55fd5d7838928f199af96cd67e092fbbde380fe8765f5eee6638d9` | 2026-12-17 | valuerank.value_v3 freeze |
-| anchors:aicd | `data/v3_frozen_aicd.json` | `975d876bb127c0f9cf2f6f3ee51dde1eff2f6d335c44a9de10fb6d671b2bc621` | 2026-12-17 | valuerank.value_v3 freeze |
+| anchors:common | `data/v3_frozen_common.json` | `b12a516eed91dbdf94966a4c262592f12f98e152de0aadf4faa3f7974c59855b` | 2026-12-17 | valuerank.value_v3 freeze |
+| anchors | `data/v3_frozen.json` | `5dd1ce6995e7ef70f34b3ac12bd5bfa2c65c2dfb9540f4f26aa737787ce15f50` | 2026-12-17 | valuerank.value_v3 freeze |
+| anchors:aicd | `data/v3_frozen_aicd.json` | `fb4a93474c24f1bb51ed69a3c9e632341ec38594f277b38ff966e79d7f3c1984` | 2026-12-17 | valuerank.value_v3 freeze |
 
 
 ## AA intelligence and total-cost comparison

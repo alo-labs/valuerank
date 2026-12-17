@@ -98,12 +98,12 @@ A configuration's basket cost is the sum of AA's published costs for the admitte
 
 ## Cost score and anchors
 
-Cost score S_C = 100 × (ln c_H − ln c) / (ln c_H − ln c_L), clipped to 0–100. The anchors are frozen per workload and basis: c_L is half the cheapest reference cost and c_H twice the dearest, so no reference configuration clips. A release is held when more than max(1, 10% of ranked rows) clip on a basis or any ranked row lies beyond an anchor by more than a factor of 2 (owner decision O12). The gate counts ranked rows only; a listed configuration beyond the anchors never holds a release and is disclosed (owner decision O58). ValueRank ranking: no listed configuration lies beyond the API anchors. Frontier Leaders ranking: no listed configuration lies beyond the API anchors. AI Coding Daily ranking, listed beyond the API anchors: Claude Fable 5.2 (max) (above the high anchor, by a factor of 3.6, a point on AA's rendered frontier); Claude Fable 5.2 (xhigh) (above the high anchor, by a factor of 2.0); Claude Fable 5.2 (high) (above the high anchor, by a factor of 1.2); Claude Opus 5.5 (above the high anchor, by a factor of 1.3); Muse Ember 1.1 (below the low anchor, by a factor of 1.7, a point on AA's rendered frontier); GPT-6 Luna (low) (below the low anchor, by a factor of 9.9, a point on AA's rendered frontier); GPT-6.3 Astra (persistent) (above the high anchor, by a factor of 2.1); Gemini 4 Carbon (above the high anchor, by a factor of 1.0); Tencent Hy4 Flash (below the low anchor, by a factor of 2.2, a point on AA's rendered frontier).
+Cost score S_C = 100 × (ln c_H − ln c) / (ln c_H − ln c_L), clipped to 0–100. The anchors are frozen per workload and basis: c_L is half the cheapest reference cost and c_H twice the dearest, so no reference configuration clips. A release is held when more than max(1, 10% of ranked rows) clip on a basis or any ranked row lies beyond an anchor by more than a factor of 2 (owner decision O12). The gate counts ranked rows only; a listed configuration beyond the anchors never holds a release and is disclosed (owner decision O58). ValueRank ranking: no listed configuration lies beyond the API anchors. Frontier Leaders ranking: no listed configuration lies beyond the API anchors. AI Coding Daily ranking, listed beyond the API anchors: Claude Fable 5.2 (max) (above the high anchor, by a factor of 3.6, a point on AA's rendered frontier); Claude Fable 5.2 (xhigh) (above the high anchor, by a factor of 2.0); Claude Fable 5.2 (high) (above the high anchor, by a factor of 1.2); Claude Opus 5.5 (above the high anchor, by a factor of 1.3); GPT-6 Luna (low) (below the low anchor, by a factor of 2.2, a point on AA's rendered frontier); GPT-6.3 Astra (persistent) (above the high anchor, by a factor of 2.1); Gemini 4 Carbon (above the high anchor, by a factor of 1.0).
 
 | Workload | Basis | Low anchor c_L (USD) | High anchor c_H (USD) | References | Status |
 |---|---|---:|---:|---:|---|
-| `9c122a3ecb672aae` (main) | api | $25.11 | $14,096.74 | 17 | frozen |
-| `9c122a3ecb672aae` (main) | plan | $2.30 | $323.59 | 10 | frozen |
+| `9c122a3ecb672aae` (main) | api | $4.43 | $14,096.74 | 26 | frozen |
+| `9c122a3ecb672aae` (main) | plan | $2.30 | $323.59 | 12 | frozen |
 
 **Anchor policy** (`complete-evidence-panel` v14). Population: ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel. Plan anchors: the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions are scored on these anchors and flagged, and are outside the Plan clip gate; a configuration without an eligible route has no Plan row (O224). At least 2 references; below that, anchors unavailable: configurations on that workload get no cost score (the main workload must meet the minimum). Lifetime: reference IDs and costs are frozen; a population or rule change is a new anchor version with an old/new bridge, and evidence lost after freezing never rebuilds an anchor.
 
@@ -111,14 +111,14 @@ Cost score S_C = 100 × (ln c_H − ln c) / (ln c_H − ln c_L), clipped to 0–
 
 | Basis | Anchor ratio c_H / c_L | Value points per cost doubling | Quality points that offset it |
 |---|---:|---:|---:|
-| api | 561.5 | 2.74 | 3.65 |
+| api | 3183.2 | 2.15 | 2.86 |
 | plan | 140.7 | 3.50 | 4.67 |
 
 **Within-cohort influence (E91, E126).** Cost's share of the value dispersion on the common-workload panel, 0.25 × SD(S_C) / (0.25 × SD(S_C) + 0.75 × SD(S_Q)), is published and flagged below 10% or above 90%; the flag is informational and the cost weight never changes (O2). Because cost and quality covary, that ratio describes dispersion; the value-variance allocation Cov(0.25 S_C, V) / Var(V) and the Kendall tau of the cost-only and quality-only orderings against the value ordering show contribution (E189).
 
 | Basis | Panel | Cost's share | Status | Cost's variance allocation | Tau, cost vs value | Tau, quality vs value |
 |---|---:|---:|---|---:|---:|---:|
-| api | 29 | 36.2% | defined | -34.4% | -0.20 | 0.55 |
+| api | 29 | 31.8% | defined | -37.2% | -0.29 | 0.64 |
 | plan | 29 | 38.9% | defined | -70.1% | -0.31 | 0.53 |
 
 ## Quality
@@ -173,7 +173,7 @@ Plan cost = basket API cost ÷ a subscription route's Value Multiple, at full ut
 
 **Interval outputs (O25).** Each observed leaf is placed anywhere inside its published reporting precision, each missing leaf anywhere in 0–100 and each cost inside its rounding. A configuration is on the **definite frontier** when no other configuration can beat it on both cost and quality for any values in those boxes, and on the **possible frontier** when some values put it there. The **cheapest above a quality bar** is confirmed only when its worst cost is below the best cost of every other configuration that could qualify. The bar is pinned by policy `quality-quartile-ladder` v3: the lower quartile, lower median (the headline bar) and upper quartile, each the displayed quality at zero-based position floor((n - 1) * k / 4), k = 1, 2, 3 (O34) of non-provisional ranked configurations with a displayed quality, ordered by displayed quality ascending, then configuration ID, selected deterministic at anchor freeze, before any bar outcome is computed; the displayed quality at each ladder position, frozen as a level; the configuration at that position is recorded for audit and competes like any other; a frozen level is never a configuration, so no bar can return its setter by construction; whether a result compares alternatives is published per result (possibleQualifierN, E198); fixed for the anchor version; replaced only by a versioned re-freeze that publishes old- and new-bar results on the common evaluable panel. Current headline bar: quality 57.6 (the displayed quality of Claude Opus 5.5 at freeze); ladder: quality 41.4, quality 61.9.
 
-**Scenario shares** are frequencies over declared streams, never probabilities (10,000 scenarios per run, seed 20261217, input hash `11c4b7c49e2cdfdf`):
+**Scenario shares** are frequencies over declared streams, never probabilities (10,000 scenarios per run, seed 20261217, input hash `9cb3c00c1aea3bdd`):
 
 - **S0**: published-record reporting precision.
 - **S1**: published-record reporting precision + conventional identification of missing leaves.
@@ -193,9 +193,9 @@ Diagnostics are published beside the ranking and never change a score: Terminal-
 
 | Rule | Status | Detail |
 |---|---|---|
-| clip gate (E20) | fired | release held; remedy: O12 versioned re-freeze of the anchors with a dual run (O120) |
+| clip gate (E20) | passed | no basis exceeds the clipping allowance |
 | cost influence flag (E91) | passed | cost not discriminating (< 10%); informational only; beta never changes (O2) |
-| realised influence (E272) | fired | API: cost term offsetting (-34% of value variance); Plan: cost term offsetting (-70% of value variance); informational only, beta never changes (O2) |
+| realised influence (E272) | fired | API: cost term offsetting (-37% of value variance); Plan: cost term offsetting (-70% of value variance); informational only, beta never changes (O2) |
 | quality influence flag (E126) | passed | quality not discriminating (cost share > 90%); informational only |
 | subset scoring (O17) | vacuous | subset rows scored on their own workload and anchors |
 | partial component flag (E37) | vacuous | AA declined- or missing-task markers, or an Index reconstruction that misses AA's total (E209) |
@@ -204,7 +204,7 @@ Diagnostics are published beside the ranking and never change a score: Terminal-
 | Plan evidence lifecycle and change detection (E18, E151, E269, O77, O79) | fired | 13 of 29 plan rows carry a possibly-superseded or expired route: gpt-6-luna-high@chatgpt-pro-500, gpt-6-luna-low@chatgpt-pro-500, gpt-6-luna-medium@chatgpt-pro-500, gpt-6-luna-xhigh@chatgpt-pro-500, gpt-6.1-sol-medium@chatgpt-pro-500, gpt-6.1-sol@chatgpt-pro-500, gpt-6.1-terra-high@chatgpt-pro-500, gpt-6.1-terra-medium@chatgpt-pro-500, gpt-6.1-terra-xhigh@chatgpt-pro-500, gpt-6.2-astra-high@chatgpt-pro-500, gpt-6.2-astra-medium@chatgpt-pro-500, gpt-6.2-astra-xhigh@chatgpt-pro-500, gpt-6.2-astra@chatgpt-pro-500 |
 | acknowledged accounting-fault windows (O91, O92, O93, O95, O96) | fired | 13 of 29 plan rows rest on a measurement inside an acknowledged fault window; they stay selected and yield to two concordant user reports for their own model and plan, and the transfers resting on them follow: gpt-6-luna-high@chatgpt-pro-500, gpt-6-luna-low@chatgpt-pro-500, gpt-6-luna-medium@chatgpt-pro-500, gpt-6-luna-xhigh@chatgpt-pro-500, gpt-6.1-sol-medium@chatgpt-pro-500, gpt-6.1-sol@chatgpt-pro-500, gpt-6.1-terra-high@chatgpt-pro-500, gpt-6.1-terra-medium@chatgpt-pro-500, gpt-6.1-terra-xhigh@chatgpt-pro-500, gpt-6.2-astra-high@chatgpt-pro-500, gpt-6.2-astra-medium@chatgpt-pro-500, gpt-6.2-astra-xhigh@chatgpt-pro-500, gpt-6.2-astra@chatgpt-pro-500 |
 | AA cost omits a pricing term (O94, O98, O100, O106, O108, O109, O114) | passed | no AA cost note names an omitted pricing term |
-| valuation-basis gate (E170) | fired | rows outside the scored valuation outcomes: claude-fable-5-2, claude-fable-5-2-high, claude-fable-5-2-xhigh, claude-haiku-5-5, claude-haiku-5-5-low, claude-haiku-5-5-medium, gpt-6-luna-high, gpt-6-luna-low, gpt-6-luna-medium, gpt-6-luna-xhigh, gpt-6.1-sol, gpt-6.1-sol-medium |
+| valuation-basis gate (E170) | fired | rows outside the scored valuation outcomes: claude-fable-5-2, claude-fable-5-2-high, claude-fable-5-2-xhigh |
 | source clocks and evidence freshness (O59, O60, O65, E211, E216, E217, E218) | passed | every capture is within its age gate and none after the cutoff unless its source predates the cutoff's day; the build stops otherwise |
 | build-stopping evidence gates (O64, O69, O71, O75, O99, O100, O101, O103, O105-O111, E195, E204, E225) | passed | the Coding Agent Index manifest (O64), the Terminal-Bench agent list (E225), cutoff-day row dates (O69), the three-stage all-provider plan search (O71, O75), the typed change records behind every route flag and partition split, which also produce each route's label and blocking dates within its launch- and schedule-bounded span (O99, O101, O105, O107, O110, O111), the register of AA notes covering every captured one, with the chart's inventory and duplicate-entry checks, the post-O103 capture notes, the basket-chart labels and chart-level notes' named rows (O100, O103, O106, O108) and the frontier path checks (E195, E204) hold; the build stops otherwise |
 | score swing gate (E177) | vacuous | not evaluated: no cross-release replay bridge is built (E177) |
