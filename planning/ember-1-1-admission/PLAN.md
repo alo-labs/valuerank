@@ -115,3 +115,16 @@ Not adopted:
 - No owner question now: admitting every frontier/near entrant, applying O234 to the ranked Plan rows ("reflected
   everywhere as applies", O234) and listing (not ranking) any note-only LiveBench value are all set by existing rules.
   A deferral of any entrant would need a dated owner roster decision; none is planned.
+
+## Progress notes
+
+- 2026-12-17 04:30Z E2a done (commit e936d94; reviewed by the Orchestrator against the raw captures: Bug Hunt sha
+  70f4edc0..., 254 runs, meta 2026-12-14; VulcanBench CSV rows 64/65/67/68/79 are Ember 1.1). Ember 1.1 rows: Bug Hunt
+  six efforts; VulcanBench v4 five (max and medium judged on 22 of 23, E364 headline); LiveBench 20261106 (added in
+  place) max 69.88; Argo low-xhigh; AI Coding Daily max only; tbench.ai xhigh (payload; rendered read pending in the
+  built-in browser). Consequence: Ember 1.1 cannot be ranked in AI Coding Daily (max-only AICD vs no max on Argo).
+- LiveBench: stay on release 20261106 (O211) for this release; the new 20261216 release (harder Coding, drops 17
+  models) is a later owner choice, not taken here.
+- AI Coding Daily re-ran on 2026-12-06 with new project maxima (Laravel 10, React-TS 10, Bug Finding 20, Python 20,
+  Improve-Speed 20, Edge 20). Owner card posted (recommended: follow the board, leaf 80 points scaled to 0-100). E4
+  proceeds on the recommendation and switches if the owner picks otherwise.
