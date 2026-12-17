@@ -1,12 +1,17 @@
-"""Plan pricing for Bug Hunt board rows at site-build time (Advisor points 1-5).
+"""Plan pricing for benchmark board rows at site-build time (Advisor points 1-5).
 
-The release context mirrors ``value_v3.assemble`` (release day = the report
-window's end, E213; the window and accounting-fault days from the route
-registry's evidence policy; AA families from the cohort configurations), and
-selection is ``plan_routes.favorable_selection`` (O219) over
-``plan_routes.route_candidates`` -- never ``plan_costs.select_best_route``.
-Each row gains ``plan`` (or null) and ``planFrontier``; the document gains the
-Plan frontier ids and counts. Board rank is unchanged on both bases.
+Shared by every stand-alone benchmark page (Bug Hunt, Terminal-Bench): a future
+benchmark page gets the Plan / API switch by passing its rows, its committed name
+map and its quality accessor to ``price_rows``. The release context mirrors
+``value_v3.assemble`` (release day = the report window's end, E213; the window and
+accounting-fault days from the route registry's evidence policy; AA families from
+the cohort configurations), and selection is ``plan_routes.favorable_selection``
+(O219) over ``plan_routes.route_candidates`` -- never
+``plan_costs.select_best_route``. Pricing is model first, then effort, at any
+harness ("Any harness"), dividing by the comparison multiple (the lower bound
+when one is recorded, E74). Each row gains ``plan`` (or null) and
+``planFrontier``; the document gains the Plan frontier ids and counts. Board rank
+is unchanged on both bases.
 """
 
 from __future__ import annotations
@@ -54,14 +59,13 @@ def _resembles(name: str, stems: set[str]) -> bool:
                or "-".join(stem.split("-")[:2]) == head for stem in stems)
 
 
-def _pricing_id(row: dict, base_id: str, cohort_by_family: dict, routed_ids: set[str]) -> tuple[str, str | None, bool]:
+def _pricing_id(family: str, base: str, effort_label: str, cohort_by_family: dict, routed_ids: set[str]) -> tuple[str, str | None, bool]:
     """(pricing model id, configuration effort, exact-effort): the cohort exact
     config when one matches family + effort, else an effort-suffixed route id
     where one exists, else the base id at the board effort (model-level pricing,
     O87/O89; not exact-effort, so the row is flagged effort-invariant)."""
 
-    family, base = BUG_HUNT_NAMES[row["model"]]
-    effort = (row.get("effort") or "").casefold() or None
+    effort = effort_label.casefold() or None
     for config in cohort_by_family.get(family, []):
         if (config.get("effort") or "").casefold() == effort:
             return config["id"], config.get("effort"), True
@@ -102,9 +106,22 @@ def _flags(selected: dict, pricing_id: str, release_day: date, exact: bool = Fal
     return flags
 
 
-def price_rows(rows: list[dict], routes_doc: dict, configurations: list[dict]) -> list[dict]:
-    """Every board row copied with ``plan`` (or null) and ``planFrontier`` attached."""
+def price_rows(rows: list[dict], routes_doc: dict, configurations: list[dict], *, names: dict | None = None,
+             model_of=None, effort_of=None, quality_of=None, id_of=None) -> list[dict]:
+    """Every row copied with ``plan`` (or null) and ``planFrontier`` attached.
 
+    ``names`` maps a row's model name to ``(family, base route id)`` (default: the Bug Hunt map).
+    ``model_of`` / ``effort_of`` / ``quality_of`` / ``id_of`` read a row's model name, effort label,
+    quality and frontier-dominance identity; their defaults are the Bug Hunt board's fields
+    (``model`` / ``effort`` / ``total`` / ``id``). The Plan frontier is the board's dominance rule on
+    plan cost against quality, computed over the plan-priced rows.
+    """
+
+    names = BUG_HUNT_NAMES if names is None else names
+    model_of = model_of or (lambda row: row["model"])
+    effort_of = effort_of or (lambda row: row.get("effort") or "")
+    quality_of = quality_of or (lambda row: row["total"])
+    id_of = id_of or (lambda row: row["id"])
     release_day, window, faults = release_context(routes_doc)
     routes = routes_doc["routes"]
     routed_ids = {model_id for route in routes for model_id in route.get("modelIds") or []}
@@ -113,7 +130,7 @@ def price_rows(rows: list[dict], routes_doc: dict, configurations: list[dict]) -
     for config in configurations:
         cohort_by_family.setdefault(configuration_family(config), []).append(config)
     # Non-cohort pricing ids pool report routes over their family (O87) like cohort configs do.
-    for name, (family, base_id) in BUG_HUNT_NAMES.items():
+    for name, (family, base_id) in names.items():
         families.setdefault(base_id, family)
         for effort in EFFORTS:
             families.setdefault(f"{base_id}-{effort}", family)
@@ -121,15 +138,16 @@ def price_rows(rows: list[dict], routes_doc: dict, configurations: list[dict]) -
     cache: dict[tuple[str, str | None], dict | None] = {}
     priced = []
     for row in rows:
-        entry = BUG_HUNT_NAMES.get(row["model"])
+        model_name = model_of(row)
+        entry = names.get(model_name)
         if entry is None:
-            if _resembles(row["model"], stems):
+            if _resembles(model_name, stems):
                 raise ValueError(
-                    f"{row['model']}: Bug Hunt board name has no entry in the committed name map "
-                    f"but resembles a routed family; add it to valuerank/bug_hunt_names.py (Advisor point 4)")
+                    f"{model_name}: board name has no entry in the committed name map "
+                    f"but resembles a routed family; add it to the committed name map (Advisor point 4)")
             priced.append({**row, "plan": None, "planFrontier": False})
             continue
-        pricing_id, effort, exact = _pricing_id(row, entry[1], cohort_by_family, routed_ids)
+        pricing_id, effort, exact = _pricing_id(entry[0], entry[1], effort_of(row), cohort_by_family, routed_ids)
         key = (pricing_id, effort)
         if key not in cache:
             selected = plan_routes.favorable_selection(
@@ -157,10 +175,10 @@ def price_rows(rows: list[dict], routes_doc: dict, configurations: list[dict]) -
     # The Plan frontier: the same dominance rule as the board's cost frontier, on plan cost.
     plan_priced = [row for row in priced if row["plan"] is not None]
     frontier = {
-        row["id"] for row in plan_priced
-        if not any(other is not row and other["plan"]["costUsd"] <= row["plan"]["costUsd"] and other["total"] >= row["total"]
-                   and (other["plan"]["costUsd"] < row["plan"]["costUsd"] or other["total"] > row["total"]) for other in plan_priced)
+        id_of(row) for row in plan_priced
+        if not any(other is not row and other["plan"]["costUsd"] <= row["plan"]["costUsd"] and quality_of(other) >= quality_of(row)
+                   and (other["plan"]["costUsd"] < row["plan"]["costUsd"] or quality_of(other) > quality_of(row)) for other in plan_priced)
     }
     for row in priced:
-        row["planFrontier"] = row["id"] in frontier
+        row["planFrontier"] = id_of(row) in frontier
     return priced

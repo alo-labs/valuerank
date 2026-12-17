@@ -154,11 +154,33 @@ test('a failed fetch marks every chart as failed instead of throwing', async () 
   assert.equal(parts.panels[0].chart.getAttribute('data-chart-status'), 'error');
 });
 
+test('the Terminal-Bench page basis toggle defaults to plan, syncs to the URL and re-plots the chart', async () => {
+  const page = indexPage({ pathname: '/benchmarks/terminal-bench-4/' });
+  armed(page.win);
+  const planned = { model: 'M (max)', baseModel: 'M', agent: 'A', costUsd: 1000, resolutionRatePct: 50, uncertaintyPct: 1, tokens: '1B', rankLabel: '1', plan: { costUsd: 100, valueMultiple: 10, routeId: 'r', planLabel: 'Plan', grade: 'reports', flags: [] }, planFrontier: true };
+  add(page.win.document.body, 'script', { id: 'page-data', type: 'application/json' }, JSON.stringify({ rows: [planned], totalRows: 1 }));
+  const { api, plan } = page.toggle;
+  chartParts(page.win, ['tb4']);
+  const charts = bootTb4(page.win);
+  assert.equal(charts.state().basis, 'plan');
+  lastObserver().show();
+  await charts.idle();
+  assert.deepEqual(page.win.Plotly.of('newPlot')[0].args[1][1].x, [100], 'plan cost plotted by default');
+  api.click();
+  await charts.idle();
+  assert.equal(page.win.history.calls.at(-1), '/benchmarks/terminal-bench-4/?basis=api');
+  assert.equal(page.win.document.documentElement.getAttribute('data-basis'), 'api');
+  assert.deepEqual(page.win.Plotly.of('newPlot').at(-1).args[1][1].x, [1000], 'api cost after the toggle');
+  plan.click();
+  await charts.idle();
+  assert.equal(page.win.history.calls.at(-1), '/benchmarks/terminal-bench-4/');
+});
+
 test('Terminal-Bench draws from its embedded rows and a single tab needs no URL state', async () => {
   const page = indexPage();
   armed(page.win);
   add(page.win.document.body, 'script', { id: 'page-data', type: 'application/json' }, JSON.stringify({
-    rows: [{ model: 'M', baseModel: 'M', agent: 'A', costUsd: 100, resolutionRatePct: 50, uncertaintyPct: 1, tokens: '1B', rankLabel: '1' }],
+    rows: [{ model: 'M', baseModel: 'M', agent: 'A', costUsd: 100, resolutionRatePct: 50, uncertaintyPct: 1, tokens: '1B', rankLabel: '1', plan: { costUsd: 10, valueMultiple: 10, routeId: 'r', planLabel: 'Plan', grade: 'reports', flags: [] }, planFrontier: true }],
   }));
   const { tabs } = chartParts(page.win, ['tb4']);
   const charts = bootTb4(page.win);

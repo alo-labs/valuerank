@@ -414,7 +414,9 @@ def test_benchmarks_document(bundle, v3):
 def test_tb4_document(bundle, data, synthetic):
     tb4 = json.loads((data / "tb4.json").read_text())
     doc = bundle.tb4
-    assert doc["rows"] == tb4["rows"] and doc["frontierCount"] >= 1 and len(doc["cohortMapping"]) == 31
+    # Rows carry their site-build Plan pricing; stripping it reproduces the source document exactly.
+    stripped = [{key: value for key, value in row.items() if key not in ("plan", "planFrontier")} for row in doc["rows"]]
+    assert stripped == tb4["rows"] and doc["frontierCount"] >= 1 and len(doc["cohortMapping"]) == 31
     assert doc["cohortMapping"]["gpt-6-2-astra"]["status"] == "official"
     # A provider claim fills a cohort configuration with no official row (data/tb4.json has none this release; synthetic claim).
     assert doc["cohortMapping"]["claude-haiku-5-5"]["status"] == "missing"

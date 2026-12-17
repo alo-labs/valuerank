@@ -58,11 +58,15 @@ export const livebench = [
   { id: 'd', name: 'No cost', overallScore: 50, costPerSuccessfulTaskUsd: null, pareto: false },
 ];
 
+export const tb4Plan = (costUsd, valueMultiple = 10) => ({
+  costUsd, valueMultiple, routeId: 'r-fixture', planLabel: 'A plan $20', grade: 'reports', flags: [],
+});
+
 export const tb4Rows = [
-  { model: 'A (max)', baseModel: 'A', agent: 'Codex', resolutionRatePct: 58.2, uncertaintyPct: 2.8, tokens: '1.5B', rankLabel: '1', costUsd: 3300 },
-  { model: 'B (high)', baseModel: 'B', agent: 'Claude', resolutionRatePct: 40, uncertaintyPct: 3, tokens: '1B', rankLabel: '2', costUsd: 1000 },
-  { model: 'C (low)', baseModel: 'C', agent: 'Gemini', resolutionRatePct: 35, uncertaintyPct: 3, tokens: '1B', rankLabel: '3', costUsd: 1500 },
-  { model: 'D (free)', baseModel: 'D', agent: 'X', resolutionRatePct: 10, uncertaintyPct: 1, tokens: '1M', rankLabel: '4', costUsd: 0 },
+  { model: 'A (max)', baseModel: 'A', agent: 'Codex', resolutionRatePct: 58.2, uncertaintyPct: 2.8, tokens: '1.5B', rankLabel: '1', costUsd: 3300, plan: tb4Plan(330), planFrontier: true },
+  { model: 'B (high)', baseModel: 'B', agent: 'Claude', resolutionRatePct: 40, uncertaintyPct: 3, tokens: '1B', rankLabel: '2', costUsd: 1000, plan: tb4Plan(100), planFrontier: true },
+  { model: 'C (low)', baseModel: 'C', agent: 'Gemini', resolutionRatePct: 35, uncertaintyPct: 3, tokens: '1B', rankLabel: '3', costUsd: 1500, plan: tb4Plan(150), planFrontier: false },
+  { model: 'D (free)', baseModel: 'D', agent: 'X', resolutionRatePct: 10, uncertaintyPct: 1, tokens: '1M', rankLabel: '4', costUsd: 0, plan: null, planFrontier: false },
 ];
 
 /** Fake graph div that reports a rendered Plotly layout and annotation text boxes. */

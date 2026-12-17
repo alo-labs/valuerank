@@ -356,6 +356,22 @@ def test_tb4_sections(pages):
     assert dom.one("div", **{"data-chart": "tb4"})
 
 
+def test_tb4_plan_api_basis_toggle_and_rows(pages):
+    _, dom, page = pages["benchmark_tb4"]
+    toggle = dom.one("div", id="basis-toggle")
+    assert {b.attrs["data-basis"] for b in toggle.walk() if b.tag == "button"} == {"plan", "api"}
+    chart_section = dom.one("section", id="score-vs-cost")
+    assert "1 of 2 rows have a plan route" in chart_section.all_text()
+    assert "Plan basis" in chart_section.all_text()
+    rows = [n for n in dom.one("section", id="official-rows").walk() if n.tag == "tr"][1:]
+    assert len(rows) == len(page["tb4Json"]["rows"])
+    assert rows[1].attrs.get("data-basis-only") == "api", "an unrouted row hides in Plan mode"
+    assert "data-basis-only" not in rows[0].attrs
+    first_cells = [n.all_text().strip() for n in rows[0].walk() if n.tag == "td"]
+    assert "$330" in first_cells[-1] and "$3,300" in first_cells[-1]
+    assert "Plan frontier" in rows[0].all_text()
+
+
 def test_tb4_row_without_a_published_cost_renders_not_published(env):
     page = load("benchmark_tb4")
     page["tb4Json"]["rows"][1]["costUsd"] = None
@@ -363,7 +379,7 @@ def test_tb4_row_without_a_published_cost_renders_not_published(env):
     dom = Dom()
     dom.feed(html)
     cells = [n.all_text().strip() for n in dom.one("section", id="official-rows").walk() if n.tag == "td" and "cell-num" in n.attrs.get("class", "")]
-    assert "Not published" in cells and "$3,300" in cells
+    assert "Not published" in cells and any("$3,300" in cell for cell in cells)
 
 
 def test_home_bug_hunt_tab(pages):

@@ -6,7 +6,7 @@
   "tb4Json": {
     "version": "4.0",
     "observedAt": "2030-01-01T00:00:00Z",
-    "frontierCount": 2,
+    "frontierCount": 1,
     "source": {
       "publisher": "Terminal-Bench / Harbor",
       "targetUrl": "https://example.test/tb4",
@@ -36,7 +36,17 @@
         "releaseDate": "Sep 3, 2029",
         "tokens": "1.5B",
         "costUsd": 3300.0,
-        "cohortModelId": "alpha-one"
+        "cohortModelId": "alpha-one",
+        "plan": {
+          "modelId": "alpha-one",
+          "valueMultiple": 10.0,
+          "routeId": "r-alpha",
+          "planLabel": "ChatGPT Plus $20",
+          "grade": "reports",
+          "flags": [],
+          "costUsd": 330.0
+        },
+        "planFrontier": true
       },
       {
         "rank": 2,
@@ -49,7 +59,9 @@
         "releaseDate": "Sep 4, 2029",
         "tokens": "2B",
         "costUsd": 4000.0,
-        "cohortModelId": "beta-two"
+        "cohortModelId": "beta-two",
+        "plan": null,
+        "planFrontier": false
       }
     ],
     "providerClaims": [
@@ -64,7 +76,14 @@
         "caveat": "Provider reports the exact version."
       }
     ],
-    "providerClaimPolicy": "Use exact-version provider claims only."
+    "providerClaimPolicy": "Use exact-version provider claims only.",
+    "pricedBasisRows": 2,
+    "planPricedRows": 1,
+    "planFrontierRows": 1,
+    "planFrontier": [
+      "Alpha <b>x</b> One (max)"
+    ],
+    "rowsWithoutCostN": 0
   },
   "key": "tb4",
   "scripts": [

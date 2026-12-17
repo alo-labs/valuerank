@@ -46,6 +46,8 @@ from valuerank.plan_allowances import allowance_range, class_label, load_allowan
 from valuerank.plan_costs import COST_WEIGHT_PCT
 from valuerank.publication import AA_METHODOLOGY_URL, BENCHMARK_URLS, model_inclusion, plan_evidence_label
 from valuerank.release import DATE, VERSION
+from valuerank import exact_match
+from valuerank.bug_hunt_names import TERMINAL_BENCH_NAMES
 from valuerank.site import evidence
 from valuerank.site import planpricing
 from valuerank.site.changelog import build_changelog, model_history
@@ -518,7 +520,7 @@ def _track_bundle(data: Path, track: str) -> Bundle:
         models={},
         plans=_plans(inputs, entries, v3),
         benchmarks=_benchmarks(inputs, v3),
-        tb4=_tb4(inputs, roster),
+        tb4=_tb4(inputs, roster, configurations_from_scores(scores)),
         changelog=build_changelog(inputs["history"], current, names),
         livebench=_livebench(inputs),
     )
@@ -945,7 +947,7 @@ def _livebench(inputs: dict) -> dict:
     return {"release": document["release"], "observedAt": document["observedAt"], "rows": rows}
 
 
-def _tb4(inputs: dict, roster: list[dict]) -> dict:
+def _tb4(inputs: dict, roster: list[dict], configurations: list[dict]) -> dict:
     document = inputs["tb4"]
     claims = {claim["cohortModelId"]: claim for claim in document["providerClaims"]}
     best, frontier = -float("inf"), 0
@@ -963,7 +965,23 @@ def _tb4(inputs: dict, roster: list[dict]) -> dict:
         else:
             entry = {"status": "missing", "rank": None, "resolutionRatePct": None, "evaluatedModel": None}
         mapping[slugify(model_id)] = entry
-    return {**document, "frontierCount": frontier, "cohortMapping": mapping}
+    rows = planpricing.price_rows(
+        document["rows"], inputs["routes"], configurations,
+        names=TERMINAL_BENCH_NAMES,
+        model_of=lambda row: row["baseModel"],
+        effort_of=lambda row: exact_match.split_effort(row["model"])[1] or "",
+        quality_of=lambda row: row["resolutionRatePct"],
+        id_of=lambda row: row["model"],
+    )
+    priced = [row for row in rows if (row["costUsd"] or 0) > 0]
+    plan_priced = [row for row in priced if row["plan"] is not None]
+    return {
+        **document, "rows": rows, "frontierCount": frontier, "cohortMapping": mapping,
+        "planPricedRows": len(plan_priced),
+        "pricedBasisRows": len(priced),
+        "planFrontier": [row["model"] for row in plan_priced if row["planFrontier"]],
+        "planFrontierRows": sum(1 for row in plan_priced if row["planFrontier"]),
+    }
 
 
 # --- page view models ------------------------------------------------------------------------

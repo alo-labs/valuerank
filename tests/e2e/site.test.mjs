@@ -365,6 +365,17 @@ describe('charts, model, plans and listing pages', () => {
     await page.waitForFunction(() => document.querySelector('[data-chart="tb4"]').dataset.chartStatus === 'ready');
     assert.equal(await page.locator('[data-chart="tb4"] .main-svg').count() > 0, true);
     assert.deepEqual(offsite, [], 'the page requests nothing from another host (Ālo Labs house rule)');
+    // The Plan / API switch (owner scope addition): Plan is the site default, syncs to ?basis=,
+    // hides rows without a plan route and names the counts.
+    assert.equal(await page.locator('#basis-toggle [data-basis="plan"]').getAttribute('aria-pressed'), 'true');
+    assert.match(await page.locator('#score-vs-cost').innerText(), /24 of 52 rows have a plan route/);
+    assert.equal(await page.locator('#official-rows tbody tr[data-basis-only="api"]:visible').count(), 0, 'unrouted rows hide in Plan mode');
+    assert.equal(await page.locator('#official-rows tbody tr[data-basis-only="api"]').count(), 31);
+    assert.ok(await page.locator('#official-rows tbody tr:visible').count() > 10);
+    await page.locator('#basis-toggle [data-basis="api"]').click();
+    assert.match(page.url(), /basis=api/);
+    assert.equal(await page.locator('#official-rows tbody tr').count(), 55);
+    assert.equal(await page.locator('#official-rows tbody tr:visible').count(), 55);
     await context.close();
   });
 

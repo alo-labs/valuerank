@@ -80,3 +80,34 @@ BUG_HUNT_NAMES: dict[str, tuple[str, str]] = {
 }
 
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
+
+# Terminal-Bench 4.1 board-only base names (the bases its map does not already carry, above). Same
+# committed map, so any future stand-alone benchmark page prices through the shared helper with its
+# own name map merged in the same shape (base name -> (family label, base route model id)). Ids with
+# no route record stay unpriced until a route names them (no sibling-version transfer).
+TB4_NAMES: dict[str, tuple[str, str]] = {
+    "Beam 1.0": ("Beam 1.0", "beam-1-0"),
+    "Copilot Fusion": ("Copilot Fusion", "copilot-fusion"),
+    "DeepSeek V4 Pro 0813": ("DeepSeek V4 Pro 0813", "deepseek-v4-pro-0813"),
+    "Ember-1": ("Ember-1", "ember-1"),
+    "GLM-5.3-Flash": ("GLM-5.3 Flash", "glm-5.3-flash"),
+    "GPT-5.4 Mini": ("GPT-5.4 Mini", "gpt-5.4-mini"),
+    "Gemini 3.1 Pro": ("Gemini 3.1 Pro", "gemini-3-1-pro"),
+    "Hy4": ("Hy4", "hy4"),
+    "Hy4 Flash": ("Hy4 Flash", "hy4-flash"),
+    "Inkling": ("Inkling", "inkling"),
+    "Inkling Small": ("Inkling Small", "inkling-small"),
+    "Inkling Small 2": ("Inkling Small 2", "inkling-small-2"),
+    "MiMo V2.6 Flash": ("MiMo-V2.6-Flash", "mimo-v2-6-flash"),
+    "MiMo V2.6 Pro": ("MiMo-V2.6-Pro", "mimo-v2-6-pro"),
+    "MiniMax M3": ("MiniMax M3", "minimax-m3"),
+    "Muse Ember": ("Muse Ember", "muse-ember"),
+    "Muse Wonder": ("Muse Wonder", "muse-wonder"),
+    "Nemotron 3.5 Super VL": ("Nemotron 3.5 Super VL", "nemotron-3-5-super-vl"),
+    "Qwen3.8-Max-0902": ("Qwen3.8-Max", "qwen3.8-max"),
+    "Qwen4 Max": ("Qwen4 Max", "qwen4-max"),
+}
+
+# The Terminal-Bench page's merged map: every Bug Hunt entry (identical pricing for shared bases)
+# plus its own board-only names.
+TERMINAL_BENCH_NAMES: dict[str, tuple[str, str]] = {**BUG_HUNT_NAMES, **TB4_NAMES}

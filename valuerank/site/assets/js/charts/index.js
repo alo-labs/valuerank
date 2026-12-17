@@ -85,6 +85,7 @@ export function mountCharts(root, data, config) {
       const input = INPUTS[entry.source](data, { models });
       const opts = optionsFor(entry);
       if (entry.source === 'bughunt') opts.totalRows = data.bughunt?.totalRows;
+      if (entry.source === 'tb4') opts.totalRows = data.tb4?.totalRows;
       const ok = await entry.render(el, input, opts, plotly);
       el.setAttribute('data-chart-status', ok ? 'ready' : 'empty');
     } catch {
