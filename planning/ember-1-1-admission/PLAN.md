@@ -128,6 +128,8 @@ Not adopted:
 - AI Coding Daily re-ran on 2026-12-06 with new project maxima (Laravel 10, React-TS 10, Bug Finding 20, Python 20,
   Improve-Speed 20, Edge 20). Owner card posted (recommended: follow the board, leaf 80 points scaled to 0-100). E4
   proceeds on the recommendation and switches if the owner picks otherwise.
+  OWNER DECIDED 2026-12-17 05:15Z: follow the board's new weights (80 points scaled to 0-100). E4 records it as
+  the next O-number after the allowance thread's.
 - 2026-12-17 05:15Z: Pi lanes have no web search tool (bash/curl only). E2b's I28 open-web queries are being re-run
   by the Mac Remote Control session with WebSearch. Each E3 lane's stage 1 (and the web-search part of stage 2) gets a
   WebSearch supplement from the Mac session after the lane ends, recorded in its stage folder. Stage 4 HyperResearch runs
