@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-17",
+  "capture": "data/aa/coding_agents_capture.json",
+  "rule": "Owner decision O64 (2026-10-25): every Coding Agent Index row AA lists is registered here by AA's row id, either as the exact record of one cohort configuration or as not a cohort configuration with a reason. A captured row whose id is absent, whose label differs, or a registered row AA no longer lists stops the build until this manifest is reviewed; the label grammar of E267 is a cross-check, and any disagreement with it also stops the build.",
+  "rows": {
+    "bdeb89e3a86551106e671c63fa1415bc": {
+      "label": "Antigravity CLI - Gemini 4 Argon (High)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "7814cb87040ea234c69eca79cd85486d": {
+      "label": "Antigravity CLI - Gemini 4 Carbon (High)",
+      "classification": "exact",
+      "configurationId": "gemini-4-carbon"
+    },
+    "8e5d9d2dc96b716e4d0b96706efc4548": {
+      "label": "Antigravity CLI - Gemini 4 Hydrogen (Xhigh)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "f547ba043e9627fd184c2e7e5fb35998": {
+      "label": "Antigravity CLI - Gemini 4 Neon (Xhigh)",
+      "classification": "exact",
+      "configurationId": "gemini-4-neon"
+    },
+    "98e53b1f02eee089dc8221078e300b3e": {
+      "label": "Claude Code - Claude Fable 5.1 (Max, Default Fallback)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "37d7db5622db33bcc5c6824d564246e7": {
+      "label": "Claude Code - Claude Fable 5.2 (High, Default Fallback)",
+      "classification": "exact",
+      "configurationId": "claude-fable-5-2-high"
+    },
+    "09e56f8cd938c59b1a9a600141535ab0": {
+      "label": "Claude Code - Claude Fable 5.2 (Low, Default Fallback)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "78442b1eea1f0b696ab08b6d12ec9354": {
+      "label": "Claude Code - Claude Fable 5.2 (Max, Default Fallback)",
+      "classification": "exact",
+      "configurationId": "claude-fable-5-2"
+    },
+    "b02d0ed1020688cc426aebb910ee1cd8": {
+      "label": "Claude Code - Claude Fable 5.2 (Medium, Default Fallback)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "9820ee072540fb8c51becfc2b1f274c8": {
+      "label": "Claude Code - Claude Fable 5.2 (Xhigh, Default Fallback)",
+      "classification": "exact",
+      "configurationId": "claude-fable-5-2-xhigh"
+    },
+    "2b8b120200b4dc63bb579d5a53b52b70": {
+      "label": "Claude Code - Claude Haiku 5.5 (Max)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "e594775f1aa1026d8fa9385fa35f68b4": {
+      "label": "Claude Code - Claude Opus 5.5 (Max, Default Fallback)",
+      "classification": "exact",
+      "configurationId": "claude-opus-5-5"
+    },
+    "50bbc9b99245e3d4c258a6fbd7af8575": {
+      "label": "Claude Code - Claude Opus 5.5 (Medium, Default Fallback)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "4d278d53a18fbdcb5138d11466ea0b1b": {
+      "label": "Claude Code - Claude Sonnet 5.5 (Max, Default Fallback)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "45dbb3a650507c245c8c41f002b48efb": {
+      "label": "Claude Code - Claude Sonnet 5.5 (Medium, Default Fallback)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "79f7a4eb55eacb3274109fe6f099ebcb": {
+      "label": "Claude Code - ERNIE 5.5 Flash Preview",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "a4291647f76dc1a9477ff2298d9ed924": {
+      "label": "Claude Code - GLM-5.3-Flash (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "3a3258eaf545a337b6138a06e5e7f743": {
+      "label": "Claude Code - GPT-6 Luna (Max)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "6e872dc3aa0bc90635d8ae831e28f074": {
+      "label": "Claude Code - Qwen3.8 Max",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "b4fbcf18275aad4049cd12448d37af9f": {
+      "label": "Claude Code - Step 5 Preview",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "537f87161342041f30c641448bc50d80": {
+      "label": "Codex - GLM-5.3-Flash (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "97f24b3f300fe06034101d053f3a894b": {
+      "label": "Codex - GPT-6 Astra (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "44059b1749b7773326c3ee04acbfaba2": {
+      "label": "Codex - GPT-6 Luna (Max)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "5146f276cbceb4e9fdeb5834609f805b": {
+      "label": "Codex - GPT-6.1 Sol (Max)",
+      "classification": "exact",
+      "configurationId": "gpt-6.1-sol"
+    },
+    "1fece3eef716cd9668b972cced54606c": {
+      "label": "Codex - GPT-6.1 Terra (Max)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "f60010d6306ed860deef16152e949af3": {
+      "label": "Codex - GPT-6.2 Astra (High)",
+      "classification": "exact",
+      "configurationId": "gpt-6.2-astra-high"
+    },
+    "e7d93c34f5c806bec7608750fc56e91a": {
+      "label": "Codex - GPT-6.2 Astra (Low)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "7853ef55ffc046be0c351cb5ba7d0290": {
+      "label": "Codex - GPT-6.2 Astra (Max)",
+      "classification": "exact",
+      "configurationId": "gpt-6.2-astra"
+    },
+    "eae5a29e0ed56a9c2aa5b6e82dd082e2": {
+      "label": "Codex - GPT-6.2 Astra (Medium)",
+      "classification": "exact",
+      "configurationId": "gpt-6.2-astra-medium"
+    },
+    "d2d75a8abf0ca8d8888f99cff7bee543": {
+      "label": "Codex - GPT-6.2 Astra (Xhigh)",
+      "classification": "exact",
+      "configurationId": "gpt-6.2-astra-xhigh"
+    },
+    "c4f606fc3bab9772d3e2ab6c95ebed5a": {
+      "label": "Codex - GPT-6.2 Sol (High)",
+      "classification": "exact",
+      "configurationId": "gpt-6.2-sol-high"
+    },
+    "8178a0ab530e25e65f53d836ef248eae": {
+      "label": "Codex - GPT-6.2 Sol (Low)",
+      "classification": "exact",
+      "configurationId": "gpt-6.2-sol-low"
+    },
+    "eb55a750b7784b3f03c16efc3c39e1ff": {
+      "label": "Codex - GPT-6.2 Sol (Max)",
+      "classification": "exact",
+      "configurationId": "gpt-6.2-sol"
+    },
+    "2827f8a25558cdb94dfada79c70b0d8c": {
+      "label": "Codex - GPT-6.2 Sol (Medium)",
+      "classification": "exact",
+      "configurationId": "gpt-6.2-sol-medium"
+    },
+    "2b66aa9f8afa482977259846d9b207ba": {
+      "label": "Codex - GPT-6.2 Sol (Xhigh)",
+      "classification": "exact",
+      "configurationId": "gpt-6.2-sol-xhigh"
+    },
+    "0e83808f70b1124acfd892d02c7ac3f2": {
+      "label": "Codex - GPT-6.3 Astra (High)",
+      "classification": "exact",
+      "configurationId": "gpt-6.3-astra-high"
+    },
+    "bfc98a2316b83cc166359582d5a49452": {
+      "label": "Codex - GPT-6.3 Astra (Low)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "5ed77e67e5fff5913148e72e3ae8da3f": {
+      "label": "Codex - GPT-6.3 Astra (Max)",
+      "classification": "exact",
+      "configurationId": "gpt-6.3-astra"
+    },
+    "8c895278ebc286c44186261ca2b8ec96": {
+      "label": "Codex - GPT-6.3 Astra (Medium)",
+      "classification": "exact",
+      "configurationId": "gpt-6.3-astra-medium"
+    },
+    "daf1acd838198b2c92621a77d40774ba": {
+      "label": "Codex - GPT-6.3 Astra (Xhigh)",
+      "classification": "exact",
+      "configurationId": "gpt-6.3-astra-xhigh"
+    },
+    "4553886307abc03b6a785a5e0a54bcec": {
+      "label": "DSH - DeepSeek V4.1 Flash 1017 (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "d20d174e8840a19217422250b19d1368": {
+      "label": "DSH - DeepSeek V4.1 Flash 1214 (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "c22f4fc2ed19f3839b073eee07189cb1": {
+      "label": "DSH - GLM-5.3-Flash (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "3f41f2dc009ca8115d3ac2793a0aa4c5": {
+      "label": "DSH - GPT-6 Luna (Max)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "ccbc84fee48d3dad8838002184be5448": {
+      "label": "Devin CLI - GLM-5.3-Flash",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "8722627839efa6fb2bcdad00c61243aa": {
+      "label": "Devin CLI - GPT-6 Luna (Max)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "5dfda0c81da51afcbeb49869c14445b2": {
+      "label": "Devin Fusion CLI - Claude Opus 5.5 Max + GPT-6 Luna High",
+      "classification": "other",
+      "reason": "several models in one row (E267)"
+    },
+    "67d0d20f297e10e1de111e2291ceebed": {
+      "label": "GitHub Copilot - Copilot Fusion (max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "1a01cc82b1cc49d878a39abd10332271": {
+      "label": "GitHub Copilot - GLM-5.3-Flash (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "dfd188afcae3249e8cbe71d4aa258568": {
+      "label": "GitHub Copilot - GPT-6 Luna (Max)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "018a76df24f4269c568214cea47695e6": {
+      "label": "GitHub Copilot - MAI Code 2",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "00d00ed401f759e666d469a0f7e99133": {
+      "label": "GitHub Copilot - MAI Code 2.1 (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "e95951bb3d47e678e458c095051a40b5": {
+      "label": "Grok Build - GLM-5.3-Flash (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "580ca1c6ed3818b292db409a5422192b": {
+      "label": "Grok Build - GPT-6 Luna (Max)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "7989f86ae8d744efb7608655672ab296": {
+      "label": "Grok Build - Grok 4.7 (Xhigh)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "028d3cd51f559101d7c9850e48d97c20": {
+      "label": "Kimi Code CLI - GLM-5.3-Flash (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "6c628b1c977e8577c72675a117254587": {
+      "label": "Kimi Code CLI - GPT-6 Luna (Max)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "291529f5989be92da6395f4bb93da395": {
+      "label": "Kimi Code CLI - Kimi K3.1 Pro",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "e00a520b90336304cd56ead289bb59f2": {
+      "label": "Mirror - Beam 1.0",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "53505a729c3f149f67bdea5edc344694": {
+      "label": "Mistral Vibe - GLM-5.3-Flash (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "1c8122baf8cdaeecb765871a36701037": {
+      "label": "Mistral Vibe - GPT-6 Luna (Max)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "ad1f505937d9446886b286573593bd42": {
+      "label": "Mistral Vibe - Mistral Large 4 (High)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "da3088d1680debe97b7b536e6908c548": {
+      "label": "Mistral Vibe - Mistral Large 4 (Medium)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "0f1d2103f6d103bd8a53a5b62d0c7853": {
+      "label": "Muse Code - GLM-5.3-Flash (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "9f43d3f7d2b5d32942a5e3409b4e8a64": {
+      "label": "Muse Code - GPT-6 Luna (Max)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "ab4f6cb89f990484067eca06109875b3": {
+      "label": "Muse Code - Muse Ember (Max)",
+      "classification": "exact",
+      "configurationId": "muse-ember"
+    },
+    "f9ae65b1cb63ed0a2f249b75a6f9d0fc": {
+      "label": "Muse Code - Muse Ember 1.1 (Max)",
+      "classification": "exact",
+      "configurationId": "muse-ember-1-1"
+    },
+    "8180f45e6f53fc70033de79909aa3b6c": {
+      "label": "Muse Code - Muse Spark 1.3 (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "f83b8dc1b834e06b1dd1142e29bc77fc": {
+      "label": "Muse Code - Muse Wonder (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "e9150db5061429910b5341e4f8bdc7a1": {
+      "label": "Muse Code - Muse Wonder Full (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "5188996d2a6dad5165cdeebb51f983fe": {
+      "label": "OpenCode - GLM-5.3 (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "f45d850dff25dbb0c4d04ff33c2dd83a": {
+      "label": "OpenCode - GLM-5.3-Flash (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "9dcfa6581ac43bf4b2143d9fcaed8caa": {
+      "label": "OpenCode - GPT-6 Luna (Max)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "8af1e279b720966f0d7d0edb8de49b56": {
+      "label": "Pi - GLM-5.3-Flash (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "9a8c4acd21727620f6c6ce0a4d6bb514": {
+      "label": "Pi - GPT-6 Luna (Max)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "bee6601c0f98dfc96670b3f571896461": {
+      "label": "Qwen Code - GLM-5.3-Flash (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "9cb2ff4cbf2f3b86ad32c066a7ef0e86": {
+      "label": "Qwen Code - GPT-6 Luna (Max)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "d04b23380964b9c6f01543ad9c6ae5cf": {
+      "label": "ZCode - GLM-5.3-Flash (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "850219a44de5b013a6c14881408a5e46": {
+      "label": "ZCode - GPT-6 Luna (Max)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    },
+    "824e2e0e0a0c18bd6dd031ab569a8088": {
+      "label": "mini-swe-agent - GLM-5.3-Flash (Max)",
+      "classification": "other",
+      "reason": "model outside the cohort (O51)"
+    },
+    "b2557f69840e380290b64385d1fb71dd": {
+      "label": "mini-swe-agent - GPT-6 Luna (Max)",
+      "classification": "other",
+      "reason": "another effort or variant of a cohort model, not a cohort configuration"
+    }
+  }
+}
