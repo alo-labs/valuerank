@@ -73,7 +73,7 @@ They are added here after checking each against its archived bytes:
 Verification: C1 and C3 charts match the post text (the post states "$71 at launch and about $53 now"; the chart labels
 "$53" and "$39"). C2 and C4 rows are the same numbers in the 12-02 and 12-17 snapshots (the 12-17 snapshot has the
 relative stamp "20 days ago" for the GPT-6.2 rows, i.e. 2026-11-27 on the 12-17 clock).
-Arithmetic [arith]: C1 and C2 concord (largest lower 48.0 ≤ 1.20 × smallest upper 60.00? 48.0 ≤ 72.0 yes; ratio 0.80);
+Arithmetic [arith]: C1 and C2 concord (largest lower 48.0 ÷ smallest upper 60.0 = 0.80, pass if ≤ 1.20);
 C3 and C4 concord (35.41 ≤ 1.20 × 37.88 = 45.46; ratio 0.94).
 
 Build check (read-only): `evaluate` at 2026-12-17 gives GPT-6.2 Sol and GPT-6.2 Astra on ChatGPT Plus `passes`, each with

@@ -33,7 +33,7 @@ Verdict key: **PASS** = two independent window-stated weekly observers, concorda
 |---|---|---|---|---|
 | GPT-6 Luna | FAIL (0): no weekly/monthly report in window | FAIL (0) | FAIL (0) | FAIL (0) |
 | GPT-6.1 Terra | FAIL (0): only 5h readings (O82) | FAIL (0) | FAIL (0) | FAIL (0) |
-| GPT-6.1 Sol | FAIL (0) in window (pre-window weekly readings 2026-10 are outside the window) | FAIL (0) | FAIL (0) | FAIL (0) |
+| GPT-6.1 Sol | FAIL (0) in window (its weekly readings are from 2026-10, outside the window) | FAIL (0) | FAIL (0) | FAIL (0) |
 | GPT-6.2 Sol | **PASS**: AI Coding Daily $47.45–60.84 (2026-11-27) + SearchInformed/FinalEditor5344 $48–60 (2026-11-26..27); concordant 0.80 | FAIL (0): Pro readings are model-mixed or % only | FAIL (0) | FAIL (0) |
 | GPT-6.2 Astra | **PASS**: AI Coding Daily $35.41–37.88 (2026-11-27) + SearchInformed $35–43 (2026-11-28..29); concordant 0.94 | FAIL (0) | FAIL (0) | FAIL (0) |
 | GPT-6.3 Astra | FAIL (1): AI Coding Daily $120.31–170.86 (2026-12-12). Second observer blocked: IndividualPlus2011's $106.80 is a 5h x6 derivation with no window stated (O194/O82); GitHub #67711 (token ledger, window stated, ~$103–112 [arith]) is candidate-only (user-measured tokens, anomaly claim, not priced by the observer). | FAIL (0): no priced Pro reading; reports are % or model-mixed | FAIL (0): counter-evidence #67942 (1.06x per token, Pro) | FAIL (0) |

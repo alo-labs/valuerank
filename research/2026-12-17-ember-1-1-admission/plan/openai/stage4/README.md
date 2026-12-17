@@ -60,7 +60,7 @@ does not pass.
   The tracker lists a reset on **2026-12-12** "for all" (`s4-codex-si-resets.html`). A registered reset would split the
   GPT-6.3 Astra partition (O112/O156); see Part D for why the build check does not change any verdict.
 - **2026-12-13 05:18:05 UTC** — "@kimmonismus The 3X is permanent on GPT-6.3 Astra." (thsottiaux, X reply; archived
-  `s4-x-thsottiaux-2131981965352116608.json`). The tracker row carries this as a secondary repost.
+  `s4-x-thsottiaux-2131981965352116608.json`). The tracker row quotes this same reply.
 - **2026-12-14 (Chat/Work merge, shared meter)** — stage 1 row 2 stands; the GitHub reports below describe its effect
   (zero-Chat Pro users see a lower multiplier, #68496; reset dates moved, #68137, #68494). Reported, not measured by us.
 - Changes found: no new limit, price or availability change beyond stage 1's two (2026-12-11 3× launch and 2026-12-14
