@@ -64,13 +64,13 @@
         "Google AI Ultra 20x"
       ],
       "modelIds": [
-        "gemini-4-neon",
-        "gemini-4-carbon"
+        "gemini-4-argon",
+        "gemini-3-8-flash"
       ],
       "date": "2026-11-30",
       "type": "availability",
       "direction": "unclear",
-      "basis": "Gemini 4 Argon and Gemini 3.8 Flash leave Antigravity 2026-11-30 (9to5Google 2026-11-23 article archived in 2026-12-02 stage1; antigravity models table with Argon removed). Neither is a cohort model: flags nothing for the Neon or Carbon cells. Already in announcedChanges.",
+      "basis": "Gemini 4 Argon and Gemini 3.8 Flash leave Antigravity on 2026-11-30 (9to5Google 2026-11-23 article: 'set to leave Antigravity on November 30'; the current models table in stage1/archive/antigravity-models.md no longer lists Argon's paid-plan rows as available). Scoped to these two model ids, which are not cohort models, so it flags no Neon or Carbon route (applies() scopes by modelIds).",
       "archive": "stage1/archive/9to5-carbon-pro.html; stage1/archive/antigravity-models.md"
     }
   ],

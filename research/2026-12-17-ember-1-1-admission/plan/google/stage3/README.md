@@ -8,7 +8,7 @@ search-cli: not installed — host curl/fetch fallback recorded in run_manifest.
 - validate_report.py: PASS (warnings only: 7 sources < recommended 10)
 - verify_citations.py --lenient: PASS (7/7 URLs verified)
 - verify_claim_support.py --strict: PASS (0 factual unsupported; 3 recommendation-type claims uncited by design)
-- phase_gate.py --mode deep: PASS (10/10 phases)
+- phase_gate.py --mode deep: PASS (9/9 phases; the gate log lists 9)
 
 ## Outcome
 No new concordant pair. Corroborates Stage 1/2: Neon x Pro weekly ~$120 (GH#2199 Dec 3: $1.20/point);
