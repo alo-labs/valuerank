@@ -4,7 +4,7 @@ Provider slug `meta`. Owned folder `research/2026-12-17-ember-1-1-admission/plan
 
 **Scope.** Every cohort model of Meta (efforts pooled, O87) on every first-party Muse Code plan: Muse Ember 1.1 (`muse-ember-1-1`, frontier, max) and Muse Ember 1.0 (`muse-ember`, retained) × Everyday $5, High $15, Power $50, Maximum $200 = 8 cells. Window: 2026-11-03..2026-12-03 extended to 2026-12-17; readings dated after 2026-12-17 are queued (none found).
 
-**Result, one line.** No new concordant weekly or monthly pair in any cell. The only admitted pair is the owner's own O234 reading on Muse Ember 1.1 × Power (already routed). Stage 4 (HyperResearch) is **partial**: its agent steps did not run (see `stage4/README.md`), so the four-stage search for Meta is **not complete** under O222.
+**Result, one line.** No new concordant weekly or monthly pair in any cell. The only admitted pair is the owner's own O234 reading on Muse Ember 1.1 × Power (already routed). Stage 4 (HyperResearch) is **complete**: all 16 steps ran by hand in resumed run 3 and `run verify`/`run finish` passed (see `stage4/README.md`), so the four-stage search for Meta is complete under O222.
 
 ## Stages (in order, each with its own README, archive and SHA-256 manifest)
 
@@ -13,7 +13,7 @@ Provider slug `meta`. Owned folder `research/2026-12-17-ember-1-1-admission/plan
 | 1 | Plain web search + O167 freshness (since 2026-11-26) | `stage1/README.md` | 23 queries plus API sweeps; 25 archived files, 0 hash mismatches. No change to fees or limit sizes; one **metering-scope wording change** (see change records). No new reading. |
 | 2 | Claude's Deep Research (method by hand) | `stage2/README.md` | Three lanes; 4 archived files, 0 mismatches. Reddit 2026-12-13..17 not reached (Arctic Shift 422). No new reading; no second observer. |
 | 3 | Silver Bullet Deep Research (deep mode) | `stage3/README.md` | 10 sources, 8 quotes, 16 claims. validate_report PASS; verify_citations PASS (9/10; [9] 404 disclosed); verify_claim_support strict PASS (7 factual claims supported, 0 factual unsupported; 9 synthesis claims unsupported by design). phase_gate PASS. No second observer. |
-| 4 | HyperResearch 0.13.3 (headless, own venv and vault) | `stage4/README.md` | **PARTIAL.** Steps 1–2 done; agent steps 3–16 not run (headless `claude -p` returned 401). Verify fails; not patched. 10 vault notes and 5 raw archives fetched (15 manifest rows, 0 mismatches). No new reading. |
+| 4 | HyperResearch 0.13.3 (own venv and vault, by-hand pipeline) | `stage4/README.md` | **COMPLETE.** Steps 1–16+14.5 done by hand (browser-fetcher skipped); verify PASSED, finish done. 14 vault notes (10 kept + 4 gap-fill) and 5 raw archives (20 manifest rows, 0 mismatches). No new reading; no second observer. |
 
 ## Per-cell verdicts (8 cells)
 
@@ -52,19 +52,20 @@ Reached: Meta docs, product, blog and changelog pages; trackers; HN Algolia; Git
 
 - **Ember 1.1 × Everyday:** a second independent observer's weekly reading (concordant with A1 within 1.20×) would make a pair.
 - **Ember 1.1 × High, Maximum; Ember 1.0 × all weekly cells:** no measurement on file; each needs its own measured reading (O232 scaling is labelled only).
-- **Stage 4:** re-run the agent steps (fresh `claude auth login`, owner action) and pass `run verify`; until then the Meta four-stage search is recorded as partial and the build's `check_o71_search` would not count it as staged.
+- **Stage 4:** complete in resumed run 3 (by-hand pipeline; `run verify` passed, `run finish` done). No further owner action needed for staging.
 
 ## Build notes for E4 (not edited here; owned folder only)
 
 - `listedPlans` / `PLAN_SELLER` do not yet name Muse Code (`valuerank/value_v3.py` PLAN_SELLER has no Muse prefix), so Meta cells are not counted by `check_o71_coverage`. E4 to add.
 - `data/price_records.json` observedAt is 2026-11-26 with 0 records; E218 requires ≤ 7 days old. Not this lane's file.
-- `search-log-entry.json` is provided for E4 to append to `evidencePolicy.searchLog`; it records Stage 4 as partial.
+- `search-log-entry.json` is provided for E4 to append to `evidencePolicy.searchLog`; it records all four stages complete (Stage 4 completed in resumed run 3).
 
 ## Files
 
 - `reports.json`: 8 cells, 3 counted reports, rejected list, archive paths and SHA-256.
-- `search-log-entry.json`: one record, four stages in order, with the partial Stage 4 outcome.
+- `search-log-entry.json`: one record, four stages in order, all complete.
 - `stage1/`, `stage2/`, `stage3/`, `stage4/`: each with `README.md`, `MANIFEST.tsv` (sha256, bytes), `archive/`, `not-reached.tsv`.
+- `stage4/final_report.md`, `stage4/run-verify.json`, `stage4/run-report.json`, `stage4/run/`: completed HyperResearch run archive (run 3).
 - `reports/`: `MANIFEST.tsv` and the byte-identical copy of the O234 owner note (`owner-muse-power-value-2026-12-17.md`).
 
 TDD log: `/Users/shafqat/projects/valuerank-ember11/e3-meta/TDD-LOG.md`.

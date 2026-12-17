@@ -1,0 +1,4 @@
+# Draft A — breadth (structured, collect)
+Terms: Muse Code Everyday $5, High $15, Power $50, Maximum $200 monthly; High 5x, Power 20x, Maximum 80x Everyday; Everyday 10-50 prompts per 5 hours; five-hour and weekly allowances both apply. API denominator: Ember 1.1 $0.002/$0.07/$0.35, Ember 1.0 $0.004/$0.10/$0.50 up to 200K ($0.012/$0.30/$1.50 over) per 1M.
+Readings: A1 Ember 1.1 Everyday weekly $6.40/wk ($6.18-6.64), $27.74/mo, 5.55x, single observer. A2 Ember 1.0 Everyday five-hour $1.35/5h ($1.16-1.62), never converted. Owner Ember 1.1 Power weekly $126-139, $546-602/mo, 10.92-12.05x, admitted by O234 standing.
+Verdicts: 1.1 Everyday no pair (one observer); 1.1 High none; 1.1 Power admitted pair (owner); 1.1 Maximum none; 1.0 Everyday five-hour only; 1.0 High/Power/Maximum none. Changes: video-creation wording only; fees/limits unchanged; Dec 8/16 changelog silent on limits.

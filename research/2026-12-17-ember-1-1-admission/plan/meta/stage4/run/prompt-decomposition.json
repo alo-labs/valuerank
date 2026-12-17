@@ -1,0 +1,45 @@
+{
+  "sub_questions": [
+    "What weekly/monthly allowance does Muse Ember 1.1 get on Muse Code Everyday, High, Power and Maximum?",
+    "What weekly/monthly allowance does Muse Ember 1.0 get on each Muse Code tier?",
+    "What five-hour allowances exist for Ember 1.1 and Ember 1.0 (kept in five-hour units)?",
+    "Is there a second independent concordant end-user observer beyond slopsubs and beyond the O234 owner Power reading?",
+    "Did Meta change any Muse Code limit, price or metering since 2026-11-26?"
+  ],
+  "entities": [
+    {"name": "Muse Ember 1.1", "type": "model", "required_fields": ["weekly allowance per tier", "five-hour allowance", "observer/date/flags"]},
+    {"name": "Muse Ember 1.0", "type": "model", "required_fields": ["weekly allowance per tier", "five-hour allowance", "observer/date/flags"]},
+    {"name": "Muse Code Everyday $5", "type": "plan", "required_fields": ["Ember 1.1 reading", "Ember 1.0 reading"]},
+    {"name": "Muse Code High $15", "type": "plan", "required_fields": ["Ember 1.1 reading", "Ember 1.0 reading"]},
+    {"name": "Muse Code Power $50", "type": "plan", "required_fields": ["Ember 1.1 reading", "Ember 1.0 reading"]},
+    {"name": "Muse Code Maximum $200", "type": "plan", "required_fields": ["Ember 1.1 reading", "Ember 1.0 reading"]},
+    {"name": "NavHur/slopsubs", "type": "observer", "required_fields": ["readings", "dates", "flags"]},
+    {"name": "ValueRank owner O234 reading", "type": "observer", "required_fields": ["weekly bracket", "multiple", "caveats"]}
+  ],
+  "required_formats": ["per-cell table (model x tier)", "concor­dance test per cell"],
+  "required_sections": ["## 5. Per-cell verdicts and what would settle each cell"],
+  "required_section_headings": [
+    "## 1. Muse Code plan terms and changes since 2026-11-26",
+    "## 2. Ember 1.1 measured allowances by tier",
+    "## 3. Ember 1.0 measured allowances by tier",
+    "## 4. The hunt for a second independent observer",
+    "## 5. Per-cell verdicts and what would settle each cell"
+  ],
+  "time_horizons": ["to 2026-12-17"],
+  "time_periods": [
+    {"period": "2026-12-08", "type": "event-anchored", "primary_source": "slopsubs Ember 1.1 Everyday weekly measurement", "issuer": "NavHur/slopsubs"},
+    {"period": "2026-11-16", "type": "event-anchored", "primary_source": "slopsubs Ember 1.0 Everyday five-hour measurement", "issuer": "NavHur/slopsubs"},
+    {"period": "2026-12-16 to 2026-12-17", "type": "event-anchored", "primary_source": "owner O234 Muse Code Power dashboard/call-log reading", "issuer": "ValueRank owner"}
+  ],
+  "scope_conditions": ["Muse Code only (not Muse app plans)", "five-hour readings never converted", "provider marketing figures never numerators", "readings after 2026-12-17 queued"],
+  "pipeline_tier": "full",
+  "response_format": "structured",
+  "citation_style": "wikilink",
+  "levers": {
+    "register": "analyze",
+    "register_confidence": "high",
+    "domain_notes": "Sourcing: primary Meta docs and raw end-user measurements (GitHub PR bodies, forum posts) outrank trackers and marketing; a qualifying reading must pair a gauge move with known tokens/list-cost for one named model+tier with an archive hash. Recency to 2026-12-17 matters; post-cutoff readings are queued.",
+    "inference_depth": "deep",
+    "rationale": {"register": "query asks for measured allowances and a yes/no second-observer verdict - evaluation-shaped", "inference_depth": "answer likely lives in gray literature (GitHub issues, Reddit mirrors); inference over absences required"}
+  }
+}

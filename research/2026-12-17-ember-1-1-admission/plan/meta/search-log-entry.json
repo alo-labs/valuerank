@@ -1,7 +1,7 @@
 {
   "searchedOn": "2026-12-17",
   "targetedCells": true,
-  "scope": "Meta (provider slug meta): every cohort model of Meta (Muse Ember 1.1 frontier max; Muse Ember 1.0 retained, efforts pooled O87) on every first-party Muse Code plan (Everyday $5, High $15, Power $50, Maximum $200), eight cells, in the four O222 stages. Report window 2026-11-03..2026-12-03 extended to 2026-12-17; readings after 2026-12-17 queued. Stage 4 is PARTIAL (see stage4 outcome).",
+  "scope": "Meta (provider slug meta): every cohort model of Meta (Muse Ember 1.1 frontier max; Muse Ember 1.0 retained, efforts pooled O87) on every first-party Muse Code plan (Everyday $5, High $15, Power $50, Maximum $200), eight cells, in the four O222 stages. Report window 2026-11-03..2026-12-03 extended to 2026-12-17; readings after 2026-12-17 queued. Stage 4 completed 2026-12-17 (run 3, by-hand pipeline; verify+finish passed).",
   "record": "research/2026-12-17-ember-1-1-admission/plan/meta/README.md",
   "providers": [
     "Meta"
@@ -42,10 +42,10 @@
     },
     {
       "stage": "HyperResearch",
-      "actualStage": "HyperResearch 0.13.3 (full profile, own venv and vault outside the repo, headless pipeline)",
+      "actualStage": "HyperResearch 0.13.3 (full profile, own venv and vault outside the repo; 16 steps run by hand per Tencent route, browser-fetcher skipped)",
       "record": "research/2026-12-17-ember-1-1-admission/plan/meta/stage4/README.md",
-      "outcome": "PARTIAL: steps 1-2 done; steps 3-16 (agent steps) not run because the headless agent returned 401 (expired OAuth); verify fails; no HyperResearch synthesis claimed. Fetched 10 vault notes and 5 raw archives (MANIFEST 15 rows, 0 mismatches). No second observer; no admitted reading."
+      "outcome": "COMPLETE: steps 1-16+14.5 done by hand (each SKILL.md read fresh); run verify PASSED (2728 words, 30.06 citations/1000w) and run finish done; cite-check 66 pairs 0 dangling. Vault 14 notes (10 kept + PR172/PR84 + plans.md/owner imports) and 5 raw archives; 20 MANIFEST rows, 0 mismatches. No second observer; no new admitted reading."
     }
   ],
-  "auditNote": "Stage 4 did not complete. The O71/O222 gate requires all four stages recorded; this entry records the stage as partial, so it is not a completed staged search for the build's check_o71_search until the agent steps are run and verify passes. A re-run is needed before the Meta cells count as fully staged."
+  "auditNote": "All four stages recorded complete for Meta in this entry. Stage 4 completed in resumed run 3 after run 2 recorded it partial (headless claude 401; not retried, no re-authentication). The O71/O222 gate counts this entry as a completed staged search subject to E4 listedPlans/PLAN_SELLER additions for Muse Code."
 }
