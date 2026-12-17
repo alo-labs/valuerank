@@ -4,8 +4,8 @@
     "label": "Frontier Leaders ranking",
     "href": "/rankings/frontier-leaders/"
   },
-  "version": "v3.11.0",
-  "publishDate": "December 8, 2026",
+  "version": "v3.12.0",
+  "publishDate": "December 17, 2026",
   "observedAt": "2026-12-03T06:46:36Z",
   "methodologyVersion": "3.11.0",
   "basketVersion": "SDLC basket v1",
@@ -703,7 +703,7 @@
       "rankNote": null,
       "overall": {
         "api": 52.401203518128135,
-        "plan": 58.00615850974596
+        "plan": 54.88200600904459
       },
       "quality": 63.50112660030654,
       "qualityRank": 7,
@@ -723,7 +723,7 @@
       },
       "costDims": {
         "api": 19.10143427159291,
-        "plan": 41.521254238064216
+        "plan": 29.024644235258723
       },
       "raw": {
         "frontierCode": 0.468989141414141,
@@ -747,27 +747,28 @@
       },
       "cost": {
         "apiUsd": 11109.815873733918,
-        "planUsd": 188.62166169327534,
+        "planUsd": 250.1269989381003,
         "notRanked": null,
         "route": {
-          "id": "claude-pro-opus55-semianalysis",
-          "planLabel": "Claude Pro $20 · Opus 5.5",
+          "id": "claude-pro-wokey-o235",
+          "planLabel": "Claude Pro $20 · Wokey gateway median (49 accounts, week 12-07 to 12-14), owner-admitted, no owner reading (O235)",
           "planFeeUsd": 20,
-          "valueMultiple": 58.9,
-          "grade": "measured",
+          "valueMultiple": 44.4167,
+          "grade": "estimate",
           "assumptionKind": null,
-          "evidenceLabel": "Controlled account measurement / workload projection",
-          "sourceModel": "Opus 5.5",
-          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-          "sourceDate": "2026-10-06"
+          "evidenceLabel": "Wokey gateway median admitted as a concordant report pair by the owner, corroborated by owner measurement where one exists (O235)",
+          "sourceModel": null,
+          "sourceUrl": "https://wokey.ai/claude-pro-vs-max",
+          "sourceDate": "2026-12-14"
         },
         "subset": false,
         "partialComponents": [],
         "workload": "2774ca1a24867d8c",
         "planFlags": [
           "workload-unmatched",
-          "possibly-superseded",
-          "valuation basis unverified"
+          "owner-admitted evidence dated after the 2026-12-03 cutoff (O235)",
+          "valuation basis unverified",
+          "observed-usage multiple; full utilisation not established"
         ]
       },
       "grade": "measured",
@@ -803,140 +804,10 @@
         ],
         "plan": [
           4,
-          5
+          6
         ]
       },
       "bandExcludesTransfer": false
-    },
-    {
-      "slug": "claude-fable-5-2-xhigh",
-      "name": "Claude Fable 5.2 (xhigh)",
-      "shortName": "Fable 5.2 (xhigh)",
-      "developer": "Anthropic",
-      "aaUrl": "https://artificialanalysis.ai/models/claude-fable-5-2-xhigh",
-      "aaVariant": "xhigh",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 62.2167392403357,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "frontier",
-      "aaFrontierConfiguration": "Claude Fable 5.2 (xhigh)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 5,
-        "plan": 5
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 52.77668749273628,
-        "plan": 56.63336446307931
-      },
-      "quality": 67.15230205815897,
-      "qualityRank": 4,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 47.5810858585859,
-        "terminalBench": 61.616161616161605,
-        "bugHunt": 47.19827586206897,
-        "livebench2Overall": 84.88,
-        "vulcanBench": 93.246,
-        "gdpPdf": 21.4,
-        "automationBench": 74.16293165236524,
-        "omniscience": 82.38333333333333,
-        "hle": 75.8,
-        "tbScience": 67.6190476190476,
-        "critpt": 73.5
-      },
-      "costDims": {
-        "api": 9.649843796468211,
-        "plan": 25.076551677840346
-      },
-      "raw": {
-        "frontierCode": 0.475810858585859,
-        "terminalBench": 61.616161616161605,
-        "bugHunt": 65.7,
-        "livebench2Overall": 84.88,
-        "vulcanBench": 93.246,
-        "gdpPdf": 0.214,
-        "automationBench": 0.7416293165236524,
-        "omniscience": 64.76666666666667,
-        "hle": 0.758,
-        "tbScience": 0.676190476190476,
-        "critpt": 0.735
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 15655.237756438804,
-        "planUsd": 273.4539346102848,
-        "notRanked": null,
-        "route": {
-          "id": "claude-max5x-claude-fable-5-2-xhigh-common-opus55-assumption",
-          "planLabel": "Claude Max 5x $100 · common Claude assumption",
-          "planFeeUsd": 100,
-          "valueMultiple": 57.25,
-          "grade": "assumption",
-          "assumptionKind": "transfer",
-          "evidenceLabel": "Provisional assumption",
-          "sourceModel": "Opus 5.5",
-          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-          "sourceDate": "2026-10-06"
-        },
-        "subset": false,
-        "partialComponents": [],
-        "workload": "2774ca1a24867d8c",
-        "planFlags": [
-          "workload-unmatched",
-          "owner-named transfer (assumption)",
-          "possibly-superseded",
-          "valuation basis unverified"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": {
-          "withheld": "no interval label: unverified valuation basis (E222), a provider-claimed leaf (E233), or a change-flagged (E228) Plan route; competes at its published record"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 0.0
-        },
-        "plan": null
-      },
-      "flags": [],
-      "tier": "Expensive",
-      "band": {
-        "api": [
-          5,
-          7
-        ],
-        "plan": [
-          4,
-          5
-        ]
-      },
-      "bandExcludesTransfer": true
     },
     {
       "slug": "gpt-6-2-astra",
@@ -958,7 +829,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 3,
-        "plan": 6
+        "plan": 5
       },
       "rankWithinWorkload": {
         "api": null,
@@ -1064,8 +935,139 @@
           3
         ],
         "plan": [
-          6,
+          4,
+          6
+        ]
+      },
+      "bandExcludesTransfer": true
+    },
+    {
+      "slug": "claude-fable-5-2-xhigh",
+      "name": "Claude Fable 5.2 (xhigh)",
+      "shortName": "Fable 5.2 (xhigh)",
+      "developer": "Anthropic",
+      "aaUrl": "https://artificialanalysis.ai/models/claude-fable-5-2-xhigh",
+      "aaVariant": "xhigh",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 62.2167392403357,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "frontier",
+      "aaFrontierConfiguration": "Claude Fable 5.2 (xhigh)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 5,
+        "plan": 6
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 52.77668749273628,
+        "plan": 53.40554250774854
+      },
+      "quality": 67.15230205815897,
+      "qualityRank": 4,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 47.5810858585859,
+        "terminalBench": 61.616161616161605,
+        "bugHunt": 47.19827586206897,
+        "livebench2Overall": 84.88,
+        "vulcanBench": 93.246,
+        "gdpPdf": 21.4,
+        "automationBench": 74.16293165236524,
+        "omniscience": 82.38333333333333,
+        "hle": 75.8,
+        "tbScience": 67.6190476190476,
+        "critpt": 73.5
+      },
+      "costDims": {
+        "api": 9.649843796468211,
+        "plan": 12.165263856517278
+      },
+      "raw": {
+        "frontierCode": 0.475810858585859,
+        "terminalBench": 61.616161616161605,
+        "bugHunt": 65.7,
+        "livebench2Overall": 84.88,
+        "vulcanBench": 93.246,
+        "gdpPdf": 0.214,
+        "automationBench": 0.7416293165236524,
+        "omniscience": 64.76666666666667,
+        "hle": 0.758,
+        "tbScience": 0.676190476190476,
+        "critpt": 0.735
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 15655.237756438804,
+        "planUsd": 366.0331483852888,
+        "notRanked": null,
+        "route": {
+          "id": "claude-max20x-claude-fable-5-2-xhigh-common-opus55-assumption",
+          "planLabel": "Claude Ultra $200 · common Claude assumption (Wokey, O235)",
+          "planFeeUsd": 200,
+          "valueMultiple": 42.77,
+          "grade": "assumption",
+          "assumptionKind": "transfer",
+          "evidenceLabel": "Provisional assumption",
+          "sourceModel": null,
+          "sourceUrl": "https://wokey.ai/claude-max-limits",
+          "sourceDate": "2026-12-14"
+        },
+        "subset": false,
+        "partialComponents": [],
+        "workload": "2774ca1a24867d8c",
+        "planFlags": [
+          "workload-unmatched",
+          "owner-named transfer (assumption)",
+          "owner-admitted evidence dated after the 2026-12-03 cutoff (O235)",
+          "valuation basis unverified",
+          "observed-usage multiple; full utilisation not established"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": false,
+        "plan": false
+      },
+      "frontierStatus": {
+        "api": {
+          "withheld": "no interval label: unverified valuation basis (E222), a provider-claimed leaf (E233), or a change-flagged (E228) Plan route; competes at its published record"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": "Expensive",
+      "band": {
+        "api": [
+          5,
           7
+        ],
+        "plan": [
+          4,
+          6
         ]
       },
       "bandExcludesTransfer": true
@@ -1143,19 +1145,19 @@
       },
       "cost": {
         "apiUsd": 33790.329950933854,
-        "planUsd": 590.2241039464428,
+        "planUsd": 790.0474620279133,
         "notRanked": null,
         "route": {
-          "id": "claude-max5x-claude-fable-5-2-common-opus55-assumption",
-          "planLabel": "Claude Max 5x $100 · common Claude assumption",
-          "planFeeUsd": 100,
-          "valueMultiple": 57.25,
+          "id": "claude-max20x-claude-fable-5-2-common-opus55-assumption",
+          "planLabel": "Claude Ultra $200 · common Claude assumption (Wokey, O235)",
+          "planFeeUsd": 200,
+          "valueMultiple": 42.77,
           "grade": "assumption",
           "assumptionKind": "transfer",
           "evidenceLabel": "Provisional assumption",
-          "sourceModel": "Opus 5.5",
-          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-          "sourceDate": "2026-10-06"
+          "sourceModel": null,
+          "sourceUrl": "https://wokey.ai/claude-max-limits",
+          "sourceDate": "2026-12-14"
         },
         "subset": false,
         "partialComponents": [],
@@ -1163,8 +1165,9 @@
         "planFlags": [
           "workload-unmatched",
           "owner-named transfer (assumption)",
-          "possibly-superseded",
-          "valuation basis unverified"
+          "owner-admitted evidence dated after the 2026-12-03 cutoff (O235)",
+          "valuation basis unverified",
+          "observed-usage multiple; full utilisation not established"
         ]
       },
       "grade": "measured",
@@ -1196,7 +1199,7 @@
           7
         ],
         "plan": [
-          6,
+          7,
           7
         ]
       },
@@ -4299,7 +4302,7 @@
       "rankNote": null,
       "overall": {
         "api": 52.401203518128135,
-        "plan": 58.00615850974596
+        "plan": 54.88200600904459
       },
       "quality": 63.50112660030654,
       "qualityRank": 7,
@@ -4319,7 +4322,7 @@
       },
       "costDims": {
         "api": 19.10143427159291,
-        "plan": 41.521254238064216
+        "plan": 29.024644235258723
       },
       "raw": {
         "frontierCode": 0.468989141414141,
@@ -4343,27 +4346,28 @@
       },
       "cost": {
         "apiUsd": 11109.815873733918,
-        "planUsd": 188.62166169327534,
+        "planUsd": 250.1269989381003,
         "notRanked": null,
         "route": {
-          "id": "claude-pro-opus55-semianalysis",
-          "planLabel": "Claude Pro $20 · Opus 5.5",
+          "id": "claude-pro-wokey-o235",
+          "planLabel": "Claude Pro $20 · Wokey gateway median (49 accounts, week 12-07 to 12-14), owner-admitted, no owner reading (O235)",
           "planFeeUsd": 20,
-          "valueMultiple": 58.9,
-          "grade": "measured",
+          "valueMultiple": 44.4167,
+          "grade": "estimate",
           "assumptionKind": null,
-          "evidenceLabel": "Controlled account measurement / workload projection",
-          "sourceModel": "Opus 5.5",
-          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-          "sourceDate": "2026-10-06"
+          "evidenceLabel": "Wokey gateway median admitted as a concordant report pair by the owner, corroborated by owner measurement where one exists (O235)",
+          "sourceModel": null,
+          "sourceUrl": "https://wokey.ai/claude-pro-vs-max",
+          "sourceDate": "2026-12-14"
         },
         "subset": false,
         "partialComponents": [],
         "workload": "2774ca1a24867d8c",
         "planFlags": [
           "workload-unmatched",
-          "possibly-superseded",
-          "valuation basis unverified"
+          "owner-admitted evidence dated after the 2026-12-03 cutoff (O235)",
+          "valuation basis unverified",
+          "observed-usage multiple; full utilisation not established"
         ]
       },
       "grade": "measured",
@@ -4399,152 +4403,15 @@
         ],
         "plan": [
           4,
-          5
+          6
         ]
       },
       "bandExcludesTransfer": false,
       "key": "claude-opus-5-5--claude-pro",
       "planRow": {
         "plan": "Claude Pro",
-        "routeId": "claude-pro-opus55-semianalysis",
-        "multiple": 58.9,
-        "representative": true
-      }
-    },
-    {
-      "slug": "claude-fable-5-2-xhigh",
-      "name": "Claude Fable 5.2 (xhigh) · Claude Max 5x",
-      "shortName": "Fable 5.2 (xhigh)",
-      "developer": "Anthropic",
-      "aaUrl": "https://artificialanalysis.ai/models/claude-fable-5-2-xhigh",
-      "aaVariant": "xhigh",
-      "rankingEligible": true,
-      "exclusionReasons": [],
-      "intelligenceIndex": {
-        "value": 62.2167392403357,
-        "status": "measured"
-      },
-      "speed": null,
-      "aaFrontierTier": "frontier",
-      "aaFrontierConfiguration": "Claude Fable 5.2 (xhigh)",
-      "aaFrontierIntelligenceGap": 0,
-      "aaFrontierFootnote": null,
-      "rank": {
-        "api": 5,
-        "plan": 5
-      },
-      "rankWithinWorkload": {
-        "api": null,
-        "plan": null
-      },
-      "rankNote": null,
-      "overall": {
-        "api": 52.77668749273628,
-        "plan": 56.63336446307931
-      },
-      "quality": 67.15230205815897,
-      "qualityRank": 4,
-      "dims": {
-        "costComposite": null,
-        "frontierCode": 47.5810858585859,
-        "terminalBench": 61.616161616161605,
-        "bugHunt": 47.19827586206897,
-        "livebench2Overall": 84.88,
-        "vulcanBench": 93.246,
-        "gdpPdf": 21.4,
-        "automationBench": 74.16293165236524,
-        "omniscience": 82.38333333333333,
-        "hle": 75.8,
-        "tbScience": 67.6190476190476,
-        "critpt": 73.5
-      },
-      "costDims": {
-        "api": 9.649843796468211,
-        "plan": 25.076551677840346
-      },
-      "raw": {
-        "frontierCode": 0.475810858585859,
-        "terminalBench": 61.616161616161605,
-        "bugHunt": 65.7,
-        "livebench2Overall": 84.88,
-        "vulcanBench": 93.246,
-        "gdpPdf": 0.214,
-        "automationBench": 0.7416293165236524,
-        "omniscience": 64.76666666666667,
-        "hle": 0.758,
-        "tbScience": 0.676190476190476,
-        "critpt": 0.735
-      },
-      "coverage": {
-        "pct": 100.0,
-        "costAvailable": true,
-        "missing": [],
-        "provisional": false,
-        "provisionalReasons": []
-      },
-      "cost": {
-        "apiUsd": 15655.237756438804,
-        "planUsd": 273.4539346102848,
-        "notRanked": null,
-        "route": {
-          "id": "claude-max5x-claude-fable-5-2-xhigh-common-opus55-assumption",
-          "planLabel": "Claude Max 5x $100 · common Claude assumption",
-          "planFeeUsd": 100,
-          "valueMultiple": 57.25,
-          "grade": "assumption",
-          "assumptionKind": "transfer",
-          "evidenceLabel": "Provisional assumption",
-          "sourceModel": "Opus 5.5",
-          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-          "sourceDate": "2026-10-06"
-        },
-        "subset": false,
-        "partialComponents": [],
-        "workload": "2774ca1a24867d8c",
-        "planFlags": [
-          "workload-unmatched",
-          "owner-named transfer (assumption)",
-          "possibly-superseded",
-          "valuation basis unverified"
-        ]
-      },
-      "grade": "measured",
-      "pareto": {
-        "api": false,
-        "plan": false
-      },
-      "frontierStatus": {
-        "api": {
-          "withheld": "no interval label: unverified valuation basis (E222), a provider-claimed leaf (E233), or a change-flagged (E228) Plan route; competes at its published record"
-        },
-        "plan": null
-      },
-      "scenario": {
-        "api": {
-          "top1": 0.0,
-          "top3": 0.0,
-          "frontier": 0.0
-        },
-        "plan": null
-      },
-      "flags": [],
-      "tier": "Expensive",
-      "band": {
-        "api": [
-          5,
-          7
-        ],
-        "plan": [
-          4,
-          5
-        ]
-      },
-      "bandExcludesTransfer": true,
-      "key": "claude-fable-5-2-xhigh--claude-max-5x",
-      "planRow": {
-        "plan": "Claude Max 5x",
-        "routeId": "claude-max5x-claude-fable-5-2-xhigh-common-opus55-assumption",
-        "multiple": 57.25,
+        "routeId": "claude-pro-wokey-o235",
+        "multiple": 44.4167,
         "representative": true
       }
     },
@@ -4568,7 +4435,7 @@
       "aaFrontierFootnote": null,
       "rank": {
         "api": 3,
-        "plan": 6
+        "plan": 5
       },
       "rankWithinWorkload": {
         "api": null,
@@ -4674,8 +4541,8 @@
           3
         ],
         "plan": [
-          6,
-          7
+          4,
+          6
         ]
       },
       "bandExcludesTransfer": true,
@@ -4688,8 +4555,146 @@
       }
     },
     {
+      "slug": "claude-fable-5-2-xhigh",
+      "name": "Claude Fable 5.2 (xhigh) · Claude Max 20x",
+      "shortName": "Fable 5.2 (xhigh)",
+      "developer": "Anthropic",
+      "aaUrl": "https://artificialanalysis.ai/models/claude-fable-5-2-xhigh",
+      "aaVariant": "xhigh",
+      "rankingEligible": true,
+      "exclusionReasons": [],
+      "intelligenceIndex": {
+        "value": 62.2167392403357,
+        "status": "measured"
+      },
+      "speed": null,
+      "aaFrontierTier": "frontier",
+      "aaFrontierConfiguration": "Claude Fable 5.2 (xhigh)",
+      "aaFrontierIntelligenceGap": 0,
+      "aaFrontierFootnote": null,
+      "rank": {
+        "api": 5,
+        "plan": 6
+      },
+      "rankWithinWorkload": {
+        "api": null,
+        "plan": null
+      },
+      "rankNote": null,
+      "overall": {
+        "api": 52.77668749273628,
+        "plan": 53.40554250774854
+      },
+      "quality": 67.15230205815897,
+      "qualityRank": 4,
+      "dims": {
+        "costComposite": null,
+        "frontierCode": 47.5810858585859,
+        "terminalBench": 61.616161616161605,
+        "bugHunt": 47.19827586206897,
+        "livebench2Overall": 84.88,
+        "vulcanBench": 93.246,
+        "gdpPdf": 21.4,
+        "automationBench": 74.16293165236524,
+        "omniscience": 82.38333333333333,
+        "hle": 75.8,
+        "tbScience": 67.6190476190476,
+        "critpt": 73.5
+      },
+      "costDims": {
+        "api": 9.649843796468211,
+        "plan": 12.165263856517278
+      },
+      "raw": {
+        "frontierCode": 0.475810858585859,
+        "terminalBench": 61.616161616161605,
+        "bugHunt": 65.7,
+        "livebench2Overall": 84.88,
+        "vulcanBench": 93.246,
+        "gdpPdf": 0.214,
+        "automationBench": 0.7416293165236524,
+        "omniscience": 64.76666666666667,
+        "hle": 0.758,
+        "tbScience": 0.676190476190476,
+        "critpt": 0.735
+      },
+      "coverage": {
+        "pct": 100.0,
+        "costAvailable": true,
+        "missing": [],
+        "provisional": false,
+        "provisionalReasons": []
+      },
+      "cost": {
+        "apiUsd": 15655.237756438804,
+        "planUsd": 366.0331483852888,
+        "notRanked": null,
+        "route": {
+          "id": "claude-max20x-claude-fable-5-2-xhigh-common-opus55-assumption",
+          "planLabel": "Claude Ultra $200 · common Claude assumption (Wokey, O235)",
+          "planFeeUsd": 200,
+          "valueMultiple": 42.77,
+          "grade": "assumption",
+          "assumptionKind": "transfer",
+          "evidenceLabel": "Provisional assumption",
+          "sourceModel": null,
+          "sourceUrl": "https://wokey.ai/claude-max-limits",
+          "sourceDate": "2026-12-14"
+        },
+        "subset": false,
+        "partialComponents": [],
+        "workload": "2774ca1a24867d8c",
+        "planFlags": [
+          "workload-unmatched",
+          "owner-named transfer (assumption)",
+          "owner-admitted evidence dated after the 2026-12-03 cutoff (O235)",
+          "valuation basis unverified",
+          "observed-usage multiple; full utilisation not established"
+        ]
+      },
+      "grade": "measured",
+      "pareto": {
+        "api": false,
+        "plan": false
+      },
+      "frontierStatus": {
+        "api": {
+          "withheld": "no interval label: unverified valuation basis (E222), a provider-claimed leaf (E233), or a change-flagged (E228) Plan route; competes at its published record"
+        },
+        "plan": null
+      },
+      "scenario": {
+        "api": {
+          "top1": 0.0,
+          "top3": 0.0,
+          "frontier": 0.0
+        },
+        "plan": null
+      },
+      "flags": [],
+      "tier": "Expensive",
+      "band": {
+        "api": [
+          5,
+          7
+        ],
+        "plan": [
+          4,
+          6
+        ]
+      },
+      "bandExcludesTransfer": true,
+      "key": "claude-fable-5-2-xhigh--claude-max-20x",
+      "planRow": {
+        "plan": "Claude Max 20x",
+        "routeId": "claude-max20x-claude-fable-5-2-xhigh-common-opus55-assumption",
+        "multiple": 42.77,
+        "representative": true
+      }
+    },
+    {
       "slug": "claude-fable-5-2",
-      "name": "Claude Fable 5.2 (max) · Claude Max 5x",
+      "name": "Claude Fable 5.2 (max) · Claude Max 20x",
       "shortName": "Fable 5.2 (max)",
       "developer": "Anthropic",
       "aaUrl": "https://artificialanalysis.ai/models/claude-fable-5-2",
@@ -4760,19 +4765,19 @@
       },
       "cost": {
         "apiUsd": 33790.329950933854,
-        "planUsd": 590.2241039464428,
+        "planUsd": 790.0474620279133,
         "notRanked": null,
         "route": {
-          "id": "claude-max5x-claude-fable-5-2-common-opus55-assumption",
-          "planLabel": "Claude Max 5x $100 · common Claude assumption",
-          "planFeeUsd": 100,
-          "valueMultiple": 57.25,
+          "id": "claude-max20x-claude-fable-5-2-common-opus55-assumption",
+          "planLabel": "Claude Ultra $200 · common Claude assumption (Wokey, O235)",
+          "planFeeUsd": 200,
+          "valueMultiple": 42.77,
           "grade": "assumption",
           "assumptionKind": "transfer",
           "evidenceLabel": "Provisional assumption",
-          "sourceModel": "Opus 5.5",
-          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-          "sourceDate": "2026-10-06"
+          "sourceModel": null,
+          "sourceUrl": "https://wokey.ai/claude-max-limits",
+          "sourceDate": "2026-12-14"
         },
         "subset": false,
         "partialComponents": [],
@@ -4780,8 +4785,9 @@
         "planFlags": [
           "workload-unmatched",
           "owner-named transfer (assumption)",
-          "possibly-superseded",
-          "valuation basis unverified"
+          "owner-admitted evidence dated after the 2026-12-03 cutoff (O235)",
+          "valuation basis unverified",
+          "observed-usage multiple; full utilisation not established"
         ]
       },
       "grade": "measured",
@@ -4813,16 +4819,16 @@
           7
         ],
         "plan": [
-          6,
+          7,
           7
         ]
       },
       "bandExcludesTransfer": true,
-      "key": "claude-fable-5-2--claude-max-5x",
+      "key": "claude-fable-5-2--claude-max-20x",
       "planRow": {
-        "plan": "Claude Max 5x",
-        "routeId": "claude-max5x-claude-fable-5-2-common-opus55-assumption",
-        "multiple": 57.25,
+        "plan": "Claude Max 20x",
+        "routeId": "claude-max20x-claude-fable-5-2-common-opus55-assumption",
+        "multiple": 42.77,
         "representative": true
       }
     },
@@ -7526,7 +7532,7 @@
       "other": {
         "slug": "gpt-6-2-astra",
         "label": "Best quality, any cost",
-        "reason": "GPT-6.2 Astra (max) has the best quality score (70.5) before cost; it ranks #6 in the Plan ranking.",
+        "reason": "GPT-6.2 Astra (max) has the best quality score (70.5) before cost; it ranks #5 in the Plan ranking.",
         "score": 70.50975992467406,
         "unit": "quality"
       },

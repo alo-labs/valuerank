@@ -53,9 +53,10 @@ HOW_VALUERANK_DIFFERS = "; ".join(f"{item['sites']} {item['difference']}" for it
 
 PLAN_UNIT_CLAIM = (
     "The plan unit is API-priced usage per dollar of fee at full use of the plan. What it rests on differs by route and is "
-    "printed on each: a measured capacity, observed consumption, an owner-named transfer or a published quota. The SemiAnalysis "
-    "figures were measured on agentic, cache-heavy sessions. It is not a cash saving, it is model-specific, and it can change "
-    "without a price change."
+    "printed on each: a measured capacity, observed consumption, an owner-named transfer or a published quota. The Claude "
+    "figures are Wokey's gateway medians (O235), measured as the API value of a full week of mixed-model, cache-heavy gateway traffic "
+    "and corroborated by the owner's own accounts; the SemiAnalysis figures (ChatGPT) were measured on agentic, cache-heavy sessions. "
+    "It is not a cash saving, it is model-specific, and it can change without a price change."
 )
 FAILURE_RATE_CAVEAT = (
     "The API cost is Artificial Analysis' published spend to run the basket's evaluations at API rates. Its definition does not "
@@ -63,8 +64,9 @@ FAILURE_RATE_CAVEAT = (
 )
 MAXIMUM_RULE = (
     "Each configuration is ranked once, on the plan whose selected route gives the lowest Plan cost (owner decision O219). Taking "
-    "the lowest of several plan costs favors the configuration when the multiples are uncertain. For Claude models and GPT-6.1 Sol "
-    "the tiers of one provider differ by a few percent, less than measurements of one plan disagree; for the other GPT models "
+    "the lowest of several plan costs favors the configuration when the multiples are uncertain. For GPT-6.1 Sol the tiers of one "
+    "provider differ by a few percent, less than measurements of one plan disagree; Claude Pro (44.4×), Max (34.0×) and Ultra (42.8×) differ "
+    "by up to a third on Wokey's medians, whose middle halves span about 6 to 10 percent of each median; for the other GPT models "
     "ChatGPT Plus differs from the Pro tiers by up to a third, on transferred or end-user-reported multiples. Either way the choice "
     "of tier is not established by the evidence. The other plans are published beside the row. Other parties' measurements exist "
     "for only some plans, and each plan's range says how many ranked Plan rows are priced on it."

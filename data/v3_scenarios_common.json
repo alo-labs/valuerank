@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "inputHash": "6c0e97c802aa116825bc12f2c89ec2040e43f4a0cd79a28d56708f96ff27baa0",
+  "inputHash": "9913f55a60af68eecf590a4c5a5af2965911c7447ff2ebb6d4c62caaf3a23c12",
   "seed": 20261203,
   "scenarios": 10000,
   "generator": {
     "module": "random (Mersenne Twister)",
-    "python": "3.13.18"
+    "python": "3.15.0"
   },
   "streamDescriptions": {
     "S0": "published-record reporting precision",
@@ -1931,10 +1931,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.72191466473908,
+              "valueVariance": 1.7219146647390797,
               "valueSd": 1.3122174609183799,
               "costTerm": 0.0,
-              "qualityTerm": 1.72191466473908,
+              "qualityTerm": 1.7219146647390797,
               "covarianceTerm": 0.0
             }
           },
@@ -2181,10 +2181,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 2.4274789615450714,
-              "valueSd": 1.558036893512176,
+              "valueVariance": 2.427478961545071,
+              "valueSd": 1.5580368935121758,
               "costTerm": 0.0,
-              "qualityTerm": 2.4274789615450714,
+              "qualityTerm": 2.427478961545071,
               "covarianceTerm": 0.0
             }
           },
@@ -2306,10 +2306,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.6378475264751269,
+              "valueVariance": 1.637847526475127,
               "valueSd": 1.2797841718333318,
               "costTerm": 0.0,
-              "qualityTerm": 1.6378475264751269,
+              "qualityTerm": 1.637847526475127,
               "covarianceTerm": 0.0
             }
           }
@@ -4001,10 +4001,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.42331478125672,
+              "valueVariance": 1.4233147812567202,
               "valueSd": 1.1930275693615466,
               "costTerm": 0.0,
-              "qualityTerm": 1.42331478125672,
+              "qualityTerm": 1.4233147812567202,
               "covarianceTerm": 0.0
             }
           },
@@ -4501,10 +4501,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 0.5742113557540263,
+              "valueVariance": 0.5742113557540262,
               "valueSd": 0.7577673493586446,
               "costTerm": 0.0,
-              "qualityTerm": 0.5742113557540263,
+              "qualityTerm": 0.5742113557540262,
               "covarianceTerm": 0.0
             }
           },
@@ -4708,10 +4708,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.3439655725046287,
-              "valueSd": 1.1592952913320353,
+              "valueVariance": 1.3439655725046284,
+              "valueSd": 1.1592952913320351,
               "costTerm": 0.0,
-              "qualityTerm": 1.3439655725046287,
+              "qualityTerm": 1.3439655725046284,
               "covarianceTerm": 0.0
             }
           },
@@ -5365,9 +5365,9 @@
         "seed": 20261203,
         "alternative": false,
         "panel": [
-          "claude-fable-5-2-high@claude-max-5x",
-          "claude-fable-5-2-xhigh@claude-max-5x",
-          "claude-fable-5-2@claude-max-5x",
+          "claude-fable-5-2-high@claude-max-20x",
+          "claude-fable-5-2-xhigh@claude-max-20x",
+          "claude-fable-5-2@claude-max-20x",
           "claude-haiku-5-5-low@claude-pro",
           "claude-haiku-5-5-medium@claude-pro",
           "claude-haiku-5-5@claude-pro",
@@ -5521,7 +5521,7 @@
               "covarianceTerm": 0.0
             }
           },
-          "claude-fable-5-2@claude-max-5x": {
+          "claude-fable-5-2@claude-max-20x": {
             "top3": {
               "share": 0.0,
               "monteCarloSe": 0.0
@@ -5646,7 +5646,7 @@
               "covarianceTerm": 0.0
             }
           },
-          "claude-fable-5-2-xhigh@claude-max-5x": {
+          "claude-fable-5-2-xhigh@claude-max-20x": {
             "top3": {
               "share": 0.0,
               "monteCarloSe": 0.0
@@ -5671,7 +5671,7 @@
               "covarianceTerm": 0.0
             }
           },
-          "claude-fable-5-2-high@claude-max-5x": {
+          "claude-fable-5-2-high@claude-max-20x": {
             "top3": {
               "share": 0.0,
               "monteCarloSe": 0.0
@@ -6056,7 +6056,7 @@
               "monteCarloSe": 0.0
             },
             "frontier": {
-              "share": 0.0,
+              "share": 1.0,
               "monteCarloSe": 0.0
             },
             "qualifies": {},
@@ -6417,15 +6417,15 @@
         "transfers": "off",
         "excluded": [
           {
-            "row": "claude-fable-5-2-high@claude-max-5x",
+            "row": "claude-fable-5-2-high@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
-            "row": "claude-fable-5-2-xhigh@claude-max-5x",
+            "row": "claude-fable-5-2-xhigh@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
-            "row": "claude-fable-5-2@claude-max-5x",
+            "row": "claude-fable-5-2@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
@@ -6804,15 +6804,15 @@
         "transfers": "off",
         "excluded": [
           {
-            "row": "claude-fable-5-2-high@claude-max-5x",
+            "row": "claude-fable-5-2-high@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
-            "row": "claude-fable-5-2-xhigh@claude-max-5x",
+            "row": "claude-fable-5-2-xhigh@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
-            "row": "claude-fable-5-2@claude-max-5x",
+            "row": "claude-fable-5-2@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
@@ -7189,15 +7189,15 @@
         "transfers": "off",
         "excluded": [
           {
-            "row": "claude-fable-5-2-high@claude-max-5x",
+            "row": "claude-fable-5-2-high@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
-            "row": "claude-fable-5-2-xhigh@claude-max-5x",
+            "row": "claude-fable-5-2-xhigh@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
-            "row": "claude-fable-5-2@claude-max-5x",
+            "row": "claude-fable-5-2@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
@@ -7575,15 +7575,15 @@
         "transfers": "off",
         "excluded": [
           {
-            "row": "claude-fable-5-2-high@claude-max-5x",
+            "row": "claude-fable-5-2-high@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
-            "row": "claude-fable-5-2-xhigh@claude-max-5x",
+            "row": "claude-fable-5-2-xhigh@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
-            "row": "claude-fable-5-2@claude-max-5x",
+            "row": "claude-fable-5-2@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
@@ -7961,15 +7961,15 @@
         "transfers": "off",
         "excluded": [
           {
-            "row": "claude-fable-5-2-high@claude-max-5x",
+            "row": "claude-fable-5-2-high@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
-            "row": "claude-fable-5-2-xhigh@claude-max-5x",
+            "row": "claude-fable-5-2-xhigh@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
-            "row": "claude-fable-5-2@claude-max-5x",
+            "row": "claude-fable-5-2@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
@@ -8335,10 +8335,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.296799014005306,
+              "valueVariance": 1.2967990140053063,
               "valueSd": 1.1387708347184284,
               "costTerm": 0.0,
-              "qualityTerm": 1.296799014005306,
+              "qualityTerm": 1.2967990140053063,
               "covarianceTerm": 0.0
             }
           }
@@ -8347,15 +8347,15 @@
         "transfers": "off",
         "excluded": [
           {
-            "row": "claude-fable-5-2-high@claude-max-5x",
+            "row": "claude-fable-5-2-high@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
-            "row": "claude-fable-5-2-xhigh@claude-max-5x",
+            "row": "claude-fable-5-2-xhigh@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
-            "row": "claude-fable-5-2@claude-max-5x",
+            "row": "claude-fable-5-2@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
@@ -8936,8 +8936,8 @@
               "successes": 4983,
               "scenarios": 10000,
               "interval": [
-                0.4834789275962941,
-                0.5131231746075637
+                0.483478927596272,
+                0.5131231746075866
               ],
               "perLookError": 0.003125,
               "confidenceLevel": 0.996875,
@@ -8968,8 +8968,8 @@
               "successes": 5104,
               "scenarios": 10000,
               "interval": [
-                0.4955745559682416,
-                0.5252125834778183
+                0.49557455596822086,
+                0.5252125834778414
               ],
               "perLookError": 0.003125,
               "confidenceLevel": 0.996875,
@@ -9028,8 +9028,8 @@
               "successes": 5053,
               "scenarios": 10000,
               "interval": [
-                0.49047534389512204,
-                0.5201181021736667
+                0.4904753438950987,
+                0.5201181021736774
               ],
               "perLookError": 0.003125,
               "confidenceLevel": 0.996875,
@@ -9062,8 +9062,8 @@
               "successes": 4947,
               "scenarios": 10000,
               "interval": [
-                0.47988189782633306,
-                0.5095246561048778
+                0.4798818978263225,
+                0.5095246561049012
               ],
               "perLookError": 0.003125,
               "confidenceLevel": 0.996875,
@@ -9345,8 +9345,8 @@
               "successes": 5035,
               "scenarios": 10000,
               "interval": [
-                0.4886759889353608,
-                0.5183196829974963
+                0.4886759889353386,
+                0.5183196829975067
               ],
               "perLookError": 0.003125,
               "confidenceLevel": 0.996875,
@@ -9377,8 +9377,8 @@
               "successes": 5027,
               "scenarios": 10000,
               "interval": [
-                0.487876337063162,
-                0.5175203241423441
+                0.4878763370631285,
+                0.5175203241423669
               ],
               "perLookError": 0.003125,
               "confidenceLevel": 0.996875,
@@ -9437,8 +9437,8 @@
               "successes": 5048,
               "scenarios": 10000,
               "interval": [
-                0.48997550387130473,
-                0.5196185604931525
+                0.48997550387129296,
+                0.5196185604931747
               ],
               "perLookError": 0.003125,
               "confidenceLevel": 0.996875,
@@ -9471,8 +9471,8 @@
               "successes": 4987,
               "scenarios": 10000,
               "interval": [
-                0.4838786448331154,
-                0.5135229627345168
+                0.48387864483308207,
+                0.5135229627345388
               ],
               "perLookError": 0.003125,
               "confidenceLevel": 0.996875,
@@ -9747,8 +9747,8 @@
               "successes": 4965,
               "scenarios": 10000,
               "interval": [
-                0.4816803170025037,
-                0.5113240110646391
+                0.48168031700249325,
+                0.5113240110646613
               ],
               "perLookError": 0.003125,
               "confidenceLevel": 0.996875,
@@ -9779,8 +9779,8 @@
               "successes": 4980,
               "scenarios": 10000,
               "interval": [
-                0.48317914587167077,
-                0.5128233273093761
+                0.48317914587163746,
+                0.512823327309399
               ],
               "perLookError": 0.003125,
               "confidenceLevel": 0.996875,
@@ -9839,8 +9839,8 @@
               "successes": 4996,
               "scenarios": 10000,
               "interval": [
-                0.4847780431750385,
-                0.5144224514611457
+                0.4847780431750158,
+                0.5144224514611793
               ],
               "perLookError": 0.003125,
               "confidenceLevel": 0.996875,
@@ -9873,8 +9873,8 @@
               "successes": 5013,
               "scenarios": 10000,
               "interval": [
-                0.4864770372654833,
-                0.5161213551668846
+                0.4864770372654612,
+                0.5161213551669179
               ],
               "perLookError": 0.003125,
               "confidenceLevel": 0.996875,

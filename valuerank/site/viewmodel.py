@@ -763,7 +763,7 @@ def _model_doc(source: dict, entry: dict, row: dict | None, inputs: dict, curren
 
 def _allowance_evidence(inputs: dict) -> list[dict]:
     """Independent allowance measurements per plan (research Tables 3 and 3b), graded, with the dated range and the
-    ids of the routes priced on that plan. Shown for comparison: only the SemiAnalysis rows are route figures."""
+    ids of the routes priced on that plan. Shown for comparison: only the rows a route rests on are route figures (Wokey's for Claude, O235; SemiAnalysis's for ChatGPT)."""
 
     routes = {route["id"]: route for route in inputs["routes"]["routes"]}
     ranked = ranked_route_ids(inputs["scores"])
@@ -778,6 +778,12 @@ def _allowance_evidence(inputs: dict) -> list[dict]:
                 {"id": route_id, "planLabel": routes[route_id].get("planLabel"), "valueMultiple": routes[route_id]["valueMultiple"]}
                 for route_id in route_ids_for_plan(plan, inputs["routes"])
                 if routes[route_id].get("evidenceClass") in plan_routes.CONTROLLED_KINDS
+            ],
+            # O235: the owner-admitted routes (Wokey's gateway medians, the O234 owner reading) the plan is priced on.
+            "ownerAdmittedRoutes": [
+                {"id": route_id, "planLabel": routes[route_id].get("planLabel"), "valueMultiple": routes[route_id]["valueMultiple"]}
+                for route_id in route_ids_for_plan(plan, inputs["routes"])
+                if routes[route_id].get("ownerMeasurementReportPair")
             ],
             "range": allowance_range(plan),
             "asOfNote": inputs["allowances"].get("asOfNote"),

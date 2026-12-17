@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "inputHash": "2be99aaa9194e71b1b4c8febc43aeea5381f8a9537650d27e36a87a4ea53f160",
+  "inputHash": "8a0b2e986e7f631d4652a3f050072363757fd7a8b99650192f2248f4d03b6e6d",
   "seed": 20261203,
   "scenarios": 10000,
   "generator": {
     "module": "random (Mersenne Twister)",
-    "python": "3.13.18"
+    "python": "3.15.0"
   },
   "streamDescriptions": {
     "S0": "published-record reporting precision",
@@ -543,10 +543,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.6085423645362706,
-              "valueSd": 1.2682832351396398,
+              "valueVariance": 1.6085423645362715,
+              "valueSd": 1.26828323513964,
               "costTerm": 0.0,
-              "qualityTerm": 1.6085423645362706,
+              "qualityTerm": 1.6085423645362715,
               "covarianceTerm": 0.0
             }
           },
@@ -1543,8 +1543,8 @@
         "seed": 20261203,
         "alternative": false,
         "panel": [
-          "claude-fable-5-2-xhigh@claude-max-5x",
-          "claude-fable-5-2@claude-max-5x",
+          "claude-fable-5-2-xhigh@claude-max-20x",
+          "claude-fable-5-2@claude-max-20x",
           "claude-opus-5-5@claude-pro",
           "gemini-4-neon@google-ai-pro",
           "gpt-6.1-sol@chatgpt-pro-500",
@@ -1603,7 +1603,7 @@
               "covarianceTerm": 0.0
             }
           },
-          "claude-fable-5-2@claude-max-5x": {
+          "claude-fable-5-2@claude-max-20x": {
             "top3": {
               "share": 0.0,
               "monteCarloSe": 0.0
@@ -1653,7 +1653,7 @@
               "covarianceTerm": 0.0
             }
           },
-          "claude-fable-5-2-xhigh@claude-max-5x": {
+          "claude-fable-5-2-xhigh@claude-max-20x": {
             "top3": {
               "share": 0.0,
               "monteCarloSe": 0.0
@@ -1867,11 +1867,11 @@
         "transfers": "off",
         "excluded": [
           {
-            "row": "claude-fable-5-2-xhigh@claude-max-5x",
+            "row": "claude-fable-5-2-xhigh@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
-            "row": "claude-fable-5-2@claude-max-5x",
+            "row": "claude-fable-5-2@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
@@ -1913,8 +1913,8 @@
         "rows": {
           "gemini-4-neon@google-ai-pro": {
             "top3": {
-              "share": 0.9919,
-              "monteCarloSe": 0.000896347588829244
+              "share": 1.0,
+              "monteCarloSe": 0.0
             },
             "top1": {
               "share": 0.0,
@@ -1929,10 +1929,10 @@
               "status": "defined",
               "label": "scenario dispersion under the declared kernels",
               "scenarios": 10000,
-              "valueVariance": 1.6283270857214844,
-              "valueSd": 1.2760592014955594,
+              "valueVariance": 1.628327085721484,
+              "valueSd": 1.2760592014955592,
               "costTerm": 0.0,
-              "qualityTerm": 1.6283270857214844,
+              "qualityTerm": 1.628327085721484,
               "covarianceTerm": 0.0
             }
           },
@@ -1963,16 +1963,16 @@
           },
           "claude-opus-5-5@claude-pro": {
             "top3": {
-              "share": 0.0081,
-              "monteCarloSe": 0.0008963475888292443
+              "share": 0.0,
+              "monteCarloSe": 0.0
             },
             "top1": {
               "share": 0.0,
               "monteCarloSe": 0.0
             },
             "frontier": {
-              "share": 0.0045,
-              "monteCarloSe": 0.0006693093455196931
+              "share": 0.0,
+              "monteCarloSe": 0.0
             },
             "qualifies": {},
             "dispersion": {
@@ -2016,11 +2016,11 @@
         "transfers": "off",
         "excluded": [
           {
-            "row": "claude-fable-5-2-xhigh@claude-max-5x",
+            "row": "claude-fable-5-2-xhigh@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
-            "row": "claude-fable-5-2@claude-max-5x",
+            "row": "claude-fable-5-2@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
@@ -2163,11 +2163,11 @@
         "transfers": "off",
         "excluded": [
           {
-            "row": "claude-fable-5-2-xhigh@claude-max-5x",
+            "row": "claude-fable-5-2-xhigh@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
-            "row": "claude-fable-5-2@claude-max-5x",
+            "row": "claude-fable-5-2@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
@@ -2311,11 +2311,11 @@
         "transfers": "off",
         "excluded": [
           {
-            "row": "claude-fable-5-2-xhigh@claude-max-5x",
+            "row": "claude-fable-5-2-xhigh@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
-            "row": "claude-fable-5-2@claude-max-5x",
+            "row": "claude-fable-5-2@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
@@ -2356,16 +2356,16 @@
         "rows": {
           "gemini-4-neon@google-ai-pro": {
             "top3": {
-              "share": 0.9,
-              "monteCarloSe": 0.0029999999999999996
+              "share": 0.9997,
+              "monteCarloSe": 0.00017317909804591517
             },
             "top1": {
               "share": 0.0,
               "monteCarloSe": 0.0
             },
             "frontier": {
-              "share": 0.9554,
-              "monteCarloSe": 0.002064239327209904
+              "share": 0.9555,
+              "monteCarloSe": 0.002062031765031761
             },
             "qualifies": {},
             "dispersion": {
@@ -2406,16 +2406,16 @@
           },
           "claude-opus-5-5@claude-pro": {
             "top3": {
-              "share": 0.1008,
-              "monteCarloSe": 0.0030106371418688106
+              "share": 0.0003,
+              "monteCarloSe": 0.00017317909804592468
             },
             "top1": {
               "share": 0.0,
               "monteCarloSe": 0.0
             },
             "frontier": {
-              "share": 0.0569,
-              "monteCarloSe": 0.0023165144074665284
+              "share": 0.0002,
+              "monteCarloSe": 0.00014140721339450828
             },
             "qualifies": {},
             "dispersion": {
@@ -2431,8 +2431,8 @@
           },
           "gpt-6.1-sol@chatgpt-pro-500": {
             "top3": {
-              "share": 0.9992,
-              "monteCarloSe": 0.00028272955275316074
+              "share": 1.0,
+              "monteCarloSe": 0.0
             },
             "top1": {
               "share": 0.0011,
@@ -2459,11 +2459,11 @@
         "transfers": "off",
         "excluded": [
           {
-            "row": "claude-fable-5-2-xhigh@claude-max-5x",
+            "row": "claude-fable-5-2-xhigh@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
-            "row": "claude-fable-5-2@claude-max-5x",
+            "row": "claude-fable-5-2@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
@@ -2504,16 +2504,16 @@
         "rows": {
           "gemini-4-neon@google-ai-pro": {
             "top3": {
-              "share": 0.9072,
-              "monteCarloSe": 0.0029015196018638235
+              "share": 0.9998,
+              "monteCarloSe": 0.0001414072133945005
             },
             "top1": {
               "share": 0.0,
               "monteCarloSe": 0.0
             },
             "frontier": {
-              "share": 0.9594,
-              "monteCarloSe": 0.0019736169841182453
+              "share": 0.9597,
+              "monteCarloSe": 0.0019666191802176648
             },
             "qualifies": {},
             "dispersion": {
@@ -2554,16 +2554,16 @@
           },
           "claude-opus-5-5@claude-pro": {
             "top3": {
-              "share": 0.0933,
-              "monteCarloSe": 0.0029085238524034834
+              "share": 0.0002,
+              "monteCarloSe": 0.00014140721339450828
             },
             "top1": {
               "share": 0.0,
               "monteCarloSe": 0.0
             },
             "frontier": {
-              "share": 0.0524,
-              "monteCarloSe": 0.002228323136351638
+              "share": 0.0004,
+              "monteCarloSe": 0.0001999599959991998
             },
             "qualifies": {},
             "dispersion": {
@@ -2579,8 +2579,8 @@
           },
           "gpt-6.1-sol@chatgpt-pro-500": {
             "top3": {
-              "share": 0.9995,
-              "monteCarloSe": 0.00022355088906106927
+              "share": 1.0,
+              "monteCarloSe": 0.0
             },
             "top1": {
               "share": 0.0018,
@@ -2607,11 +2607,11 @@
         "transfers": "off",
         "excluded": [
           {
-            "row": "claude-fable-5-2-xhigh@claude-max-5x",
+            "row": "claude-fable-5-2-xhigh@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {
-            "row": "claude-fable-5-2@claude-max-5x",
+            "row": "claude-fable-5-2@claude-max-20x",
             "reason": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)"
           },
           {

@@ -972,9 +972,10 @@ def select_route(candidates: list[dict]) -> dict | None:
     return route_selection(candidates)["selected"]
 
 
-def plan_cost(api_cost: float | None, selected: dict | None) -> dict:
+def plan_cost(api_cost: float | None, selected: dict | None, release_day: date | None = None) -> dict:
     """Plan cost for one row: API basket cost / M; a row with no eligible route has no Plan cost and is not ranked on
-    the Plan basis (O224: never an API-cost fallback)."""
+    the Plan basis (O224: never an API-cost fallback). With the release day, evidence an owner decision admitted although it
+    is dated after the cutoff (O203, O234, O235) is flagged."""
 
     if api_cost is None:
         return {"costUsd": None, "notRanked": None, "flags": []}
@@ -995,6 +996,11 @@ def plan_cost(api_cost: float | None, selected: dict | None) -> dict:
         flags.append(selected["expiry"])
     if selected.get("faultWindow"):
         flags.append(FAULT_FLAG)
+    # O235: Wokey's 2026-12-14 medians (and a transfer resting on them) are dated after the 2026-12-03 cutoff, admitted by owner
+    # decision without moving the cutoff; the row says so.
+    stamp = selected.get("evidenceDate")
+    if release_day is not None and stamp and date.fromisoformat(stamp) > release_day and (route.get("ownerDecision") or route.get("ownerMeasurementReportPair")):
+        flags.append(f"owner-admitted evidence dated after the {release_day.isoformat()} cutoff ({route.get('ownerDecision', 'O234')})")
     if route.get("acrossResets"):
         flags.append(plan_admission.ACROSS_RESETS_FLAG)
     # E144: a candidate carries its provenance's (the donor's, for a transfer) valuation and capacity status.

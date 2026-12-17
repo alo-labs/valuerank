@@ -8,11 +8,11 @@
   "summary": {
     "rank": {
       "api": 17,
-      "plan": 21
+      "plan": 22
     },
     "overall": {
       "api": 47.493498208135904,
-      "plan": 50.52085275349325
+      "plan": 48.469824258429526
     },
     "quality": 62.19049678027457,
     "qualityRank": 9,
@@ -212,19 +212,19 @@
   ],
   "cost": {
     "apiUsd": 10674.123268420837,
-    "planUsd": 186.44756800735087,
+    "planUsd": 249.57033594624355,
     "notRanked": null,
     "route": {
-      "id": "claude-max5x-claude-fable-5-2-xhigh-common-opus55-assumption",
-      "planLabel": "Claude Max 5x $100 · common Claude assumption",
-      "planFeeUsd": 100,
-      "valueMultiple": 57.25,
+      "id": "claude-max20x-claude-fable-5-2-xhigh-common-opus55-assumption",
+      "planLabel": "Claude Ultra $200 · common Claude assumption (Wokey, O235)",
+      "planFeeUsd": 200,
+      "valueMultiple": 42.77,
       "grade": "assumption",
       "assumptionKind": "transfer",
       "evidenceLabel": "Provisional assumption",
-      "sourceModel": "Opus 5.5",
-      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-      "sourceDate": "2026-10-06"
+      "sourceModel": null,
+      "sourceUrl": "https://wokey.ai/claude-max-limits",
+      "sourceDate": "2026-12-14"
     },
     "subset": false,
     "partialComponents": [],
@@ -232,12 +232,13 @@
     "planFlags": [
       "workload-unmatched",
       "owner-named transfer (assumption)",
-      "possibly-superseded",
-      "valuation basis unverified"
+      "owner-admitted evidence dated after the 2026-12-03 cutoff (O235)",
+      "valuation basis unverified",
+      "observed-usage multiple; full utilisation not established"
     ],
     "costScore": {
       "api": 3.402502491719895,
-      "plan": 15.511920673149303
+      "plan": 7.307806692894376
     },
     "components": [
       {
@@ -309,56 +310,56 @@
     "planAmount": {
       "amountKind": "assumed API-equivalent consumption (owner-named transfer)",
       "amountTarget": "assumed consumption",
-      "amountUsd": 5725.0,
+      "amountUsd": 8554.0,
       "derivation": "authorised assumption: the donor's multiple times this route's cash",
       "feePeriod": "month",
-      "subscriptionCashUsd": 100,
+      "subscriptionCashUsd": 200,
       "additionalCashUsd": 0.0,
-      "grossCashUsd": 100.0,
+      "grossCashUsd": 200.0,
       "workload": "the route's measurement workload",
-      "measurementObjectId": "claude-max5x-claude-fable-5-2-xhigh-common-opus55-assumption",
+      "measurementObjectId": "claude-max20x-claude-fable-5-2-xhigh-common-opus55-assumption",
       "capacitySolutionId": null,
-      "cashObjectId": "claude-max5x-claude-fable-5-2-xhigh-common-opus55-assumption:month cash",
+      "cashObjectId": "claude-max20x-claude-fable-5-2-xhigh-common-opus55-assumption:month cash",
       "purchasePolicyId": "subscription fee for the fee period, no additional cash declared",
-      "capacityStatus": "capacity established on the measurement workload",
+      "capacityStatus": "observed usage; capacity not established",
       "valuationStatus": "unverified",
-      "donorRouteId": "claude-max5x-opus55-semianalysis",
+      "donorRouteId": "claude-max20x-wokey-o235",
       "interpretationLabel": "assumed API-equivalent consumption (owner-named transfer), API-priced USD per month"
     }
   },
   "plans": [
     {
-      "id": "claude-max5x-claude-fable-5-2-xhigh-common-opus55-assumption",
-      "planLabel": "Claude Max 5x $100 · common Claude assumption",
-      "planFeeUsd": 100,
-      "valueMultiple": 57.25,
+      "id": "claude-max20x-claude-fable-5-2-xhigh-common-opus55-assumption",
+      "planLabel": "Claude Ultra $200 · common Claude assumption (Wokey, O235)",
+      "planFeeUsd": 200,
+      "valueMultiple": 42.77,
       "grade": "assumption",
       "assumptionKind": null,
       "evidenceLabel": "Provisional assumption",
-      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-      "sourceDate": "2026-10-06",
+      "sourceUrl": "https://wokey.ai/claude-max-limits",
+      "sourceDate": "2026-12-14",
       "case": 2,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 186.44756800735087,
+      "usdPerRun": 249.57033594624355,
       "selected": true,
-      "planRank": 21,
-      "planValue": 50.52085275349325
+      "planRank": 22,
+      "planValue": 48.469824258429526
     },
     {
-      "id": "claude-max20x-claude-fable-5-2-xhigh-common-opus55-assumption",
-      "planLabel": "Claude Max 20x $200 · common Claude assumption",
-      "planFeeUsd": 200,
-      "valueMultiple": 58.63,
+      "id": "claude-max5x-claude-fable-5-2-xhigh-common-opus55-assumption",
+      "planLabel": "Claude Max $100 · common Claude assumption (Wokey, O235)",
+      "planFeeUsd": 100,
+      "valueMultiple": 34.0167,
       "grade": "assumption",
       "assumptionKind": null,
       "evidenceLabel": "Provisional assumption",
-      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-      "sourceDate": "2026-10-06",
+      "sourceUrl": "https://wokey.ai/claude-max-limits",
+      "sourceDate": "2026-12-14",
       "case": 2,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 182.05906990313554,
+      "usdPerRun": 313.79067541592326,
       "selected": false,
       "planRank": null,
       "planValue": null
@@ -530,10 +531,18 @@
     },
     {
       "version": "v3.11.0",
-      "date": "2026-12-08",
+      "date": null,
       "rank": {
         "api": 17,
-        "plan": 21
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.12.0",
+      "date": "2026-12-17",
+      "rank": {
+        "api": 17,
+        "plan": 22
       }
     }
   ],
@@ -554,11 +563,11 @@
       "rankingEligible": true,
       "rank": {
         "api": 17,
-        "plan": 21
+        "plan": 22
       },
       "overall": {
         "api": 47.493498208135904,
-        "plan": 50.52085275349325
+        "plan": 48.469824258429526
       }
     },
     {
@@ -569,11 +578,11 @@
       "rankingEligible": true,
       "rank": {
         "api": 5,
-        "plan": 5
+        "plan": 6
       },
       "overall": {
         "api": 52.77668749273628,
-        "plan": 56.63336446307931
+        "plan": 53.40554250774854
       }
     },
     {
