@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {%- from "partials/fmt.html" import num, usd -%}
 {%- from "partials/chart.html" import chart -%}
+{%- from "partials/basis_toggle.html" import basis_toggle -%}
 {% block content %}
 {%- set b = page.bugHunt -%}
 <header class="page-head">
@@ -12,6 +13,8 @@
 
 <section class="block" id="score-vs-cost" aria-labelledby="svc-title">
   <h2 id="svc-title" class="section-title">Bugs fixed against cost</h2>
+  {{ basis_toggle(site) }}
+  <p class="note"><span data-basis-only="plan">Plan basis: {{ b.planPricedRows }} of {{ b.pricedBasisRows }} rows have a plan route. Plan cost per run is the board cost divided by the selected route's Value Multiple (its lower bound when a range is recorded), on the route's most favorable plan (O219); rows without a plan route are not shown on this basis.</span><span data-basis-only="api">API basis: the board's cost per run at API rates{{ ", as published" if b.unpricedRows }}.</span></p>
   {{ chart([["bughunt", "Bugs fixed against cost", "Scatter chart of bugs fixed, planted plus unplanted, against cost per run for each live Bug Hunt Bench row"]]) }}
   <p class="muted">The frontier joins the configurations no cheaper configuration beats: nothing to their left fixes more bugs. Cost is the board's per-run figure on a log scale; it mixes list-rate estimates, bills and floors as the board labels them.{% if b.unpricedRows %} {{ b.unpricedRows | length }} {{ "row" if b.unpricedRows | length == 1 else "rows" }} without a positive cost {{ "is" if b.unpricedRows | length == 1 else "are" }} listed below but not plotted.{% endif %}</p>
 </section>
@@ -20,10 +23,10 @@
   <h2 id="rows-title" class="section-title">All configurations</h2>
   <div class="table-wrap" tabindex="0" role="region" aria-label="Bug Hunt ranking table; scrolls sideways on small screens">
     <table class="data-table">
-      <thead><tr><th scope="col" class="col-num">Rank</th><th scope="col" class="col-model">Configuration</th><th scope="col">Harness</th><th scope="col" class="col-num">Planted</th><th scope="col" class="col-num">Unplanted</th><th scope="col" class="col-num">Total</th><th scope="col" class="col-num">Planted rank</th><th scope="col" class="col-num">Cost per run</th><th scope="col">Frontier</th></tr></thead>
+      <thead><tr><th scope="col" class="col-num">Rank</th><th scope="col" class="col-model">Configuration</th><th scope="col">Harness</th><th scope="col" class="col-num">Planted</th><th scope="col" class="col-num">Unplanted</th><th scope="col" class="col-num">Total</th><th scope="col" class="col-num">Planted rank</th><th scope="col" class="col-num"><span data-basis-only="plan">Plan cost per run</span><span data-basis-only="api">Cost per run</span></th><th scope="col">Frontier</th></tr></thead>
       <tbody>
         {%- for r in b.rows %}
-        <tr>
+        <tr{% if r.plan is none %} data-basis-only="api"{% endif %}>
           <td class="cell-num">{{ r.rank }}</td>
           <th scope="row" class="cell-model"><span class="model-id"><span class="model-name">{{ r.id }}</span><span class="model-dev">{{ r.vendor }} &middot; {{ r.nRuns }} {{ "run" if r.nRuns == 1 else "runs" }}</span></span></th>
           <td>{{ r.harness }}</td>
@@ -31,8 +34,8 @@
           <td class="cell-num">{{ num(r.unplanted) }}</td>
           <td class="cell-num"><strong>{{ num(r.total) }}</strong></td>
           <td class="cell-num">{{ r.plantedRank }}</td>
-          <td class="cell-num" title="{{ b.costKindLabels[r.costKind] }}">{% if (r.costUsd or 0) > 0 %}{{ usd(r.costUsd, 2) }}{% else %}<span class="na">{{ b.costKindLabels[r.costKind] }}</span>{% endif %}</td>
-          <td>{% if r.frontier %}<span class="badge badge-measured" title="On the cost frontier: no cheaper configuration fixes more bugs.">Frontier</span>{% endif %}</td>
+          <td class="cell-num"><span data-basis-only="api" title="{{ b.costKindLabels[r.costKind] }}">{% if (r.costUsd or 0) > 0 %}{{ usd(r.costUsd, 2) }}{% else %}<span class="na">{{ b.costKindLabels[r.costKind] }}</span>{% endif %}</span>{% if r.plan %}<span data-basis-only="plan" title="{{ r.plan.planLabel }} ({{ r.plan.grade }}; {{ r.plan.valueMultiple }}x)">{{ usd(r.plan.costUsd, 2) }}</span>{% endif %}</td>
+          <td><span data-basis-only="api">{% if r.frontier %}<span class="badge badge-measured" title="On the cost frontier: no cheaper configuration fixes more bugs.">Frontier</span>{% endif %}</span>{% if r.planFrontier %}<span data-basis-only="plan"><span class="badge badge-measured" title="On the Plan cost frontier: no cheaper configuration on a plan fixes more bugs.">Plan frontier</span></span>{% endif %}</td>
         </tr>
         {%- endfor %}
       </tbody>

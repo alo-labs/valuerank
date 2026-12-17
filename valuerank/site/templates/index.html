@@ -41,7 +41,7 @@
 <section class="block leaderboard" aria-labelledby="table-title">
   <div class="block-head">
     <h2 id="table-title" class="section-title">Leaderboard</h2>
-    <div class="leaderboard-controls" data-value-only>
+    <div class="leaderboard-controls">
       {{ basis_toggle(site) }}
     </div>
   </div>
@@ -73,16 +73,16 @@
   </div>
   {%- endfor %}
   {%- set bh = page.bugHunt %}
-  {#- The Bug Hunt ranking ranks the board itself: no value score, basis or cost weight, so its tab hides those controls. #}
+  {#- The Bug Hunt ranking ranks the board itself: no value score or cost weight; its cost basis follows the one leaderboard toggle. #}
   <div class="track-panel" role="tabpanel" id="track-panel-bughunt" aria-labelledby="track-tab-bughunt" data-track-panel="bughunt" hidden>
-    <p class="track-lead"><strong>{{ bh.label }}.</strong> {{ bh.lead }} Board updated {{ bh.boardUpdated }}, read {{ bh.readAt[:10] }} from <a href="{{ bh.source.url }}" rel="noopener">{{ bh.source.publisher }}</a>.</p>
+    <p class="track-lead"><strong>{{ bh.label }}.</strong> {{ bh.lead }} Board updated {{ bh.boardUpdated }}, read {{ bh.readAt[:10] }} from <a href="{{ bh.source.url }}" rel="noopener">{{ bh.source.publisher }}</a>. <span data-basis-only="plan">{{ bh.planPricedRows }} of {{ bh.pricedBasisRows }} rows have a plan route; plan cost is the board cost divided by the selected route's Value Multiple.</span></p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="{{ bh.label }}, top {{ bh.rows | length }}; scrolls sideways on small screens">
       <table class="data-table table-cards home-table bughunt-table">
         <caption class="sr-only">{{ bh.label }}: the configurations that fixed the most bugs, planted plus unplanted</caption>
         <thead><tr><th scope="col" class="num" data-col="rank">Rank</th><th scope="col" data-col="name">Configuration</th><th scope="col" data-col="harness">Harness</th><th scope="col" class="num" data-col="planted">Planted</th><th scope="col" class="num" data-col="unplanted">Unplanted</th><th scope="col" class="num" data-col="total">Total</th><th scope="col" class="num" data-col="runCost">Cost per run</th></tr></thead>
         <tbody>
           {%- for r in bh.rows %}
-          <tr>
+          <tr data-basis-only="api">
             <td data-col="rank" data-label="Rank" class="num">{{ r.rank }}</td>
             <th scope="row" data-col="name" data-label="Configuration" class="cell-model"><span class="model-id"><span class="model-name">{{ r.id }}</span><span class="model-dev">{{ r.vendor }}{% if r.frontier %} &middot; on the cost frontier{% endif %}</span></span></th>
             <td data-col="harness" data-label="Harness">{{ r.harness }}</td>
@@ -90,6 +90,17 @@
             <td data-col="unplanted" data-label="Unplanted" class="num">{{ num(r.unplanted) }}</td>
             <td data-col="total" data-label="Total" class="num"><strong>{{ num(r.total) }}</strong></td>
             <td data-col="runCost" data-label="Cost per run" class="num" title="{{ bh.costKindLabels[r.costKind] }}">{% if (r.costUsd or 0) > 0 %}{{ usd(r.costUsd, 2) }}{% else %}<span class="na">{{ bh.costKindLabels[r.costKind] }}</span>{% endif %}</td>
+          </tr>
+          {%- endfor %}
+          {%- for r in bh.planRows %}
+          <tr data-basis-only="plan">
+            <td data-col="rank" data-label="Rank" class="num">{{ r.rank }}</td>
+            <th scope="row" data-col="name" data-label="Configuration" class="cell-model"><span class="model-id"><span class="model-name">{{ r.id }}</span><span class="model-dev">{{ r.vendor }}{% if r.planFrontier %} &middot; on the Plan cost frontier{% endif %}</span></span></th>
+            <td data-col="harness" data-label="Harness">{{ r.harness }}</td>
+            <td data-col="planted" data-label="Planted" class="num">{{ num(r.planted) }}</td>
+            <td data-col="unplanted" data-label="Unplanted" class="num">{{ num(r.unplanted) }}</td>
+            <td data-col="total" data-label="Total" class="num"><strong>{{ num(r.total) }}</strong></td>
+            <td data-col="runCost" data-label="Plan cost per run" class="num" title="{{ r.plan.planLabel }}">{{ usd(r.plan.costUsd, 2) }}</td>
           </tr>
           {%- endfor %}
         </tbody>

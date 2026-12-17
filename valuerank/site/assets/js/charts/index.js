@@ -83,7 +83,9 @@ export function mountCharts(root, data, config) {
     try {
       const plotly = await getPlotly();
       const input = INPUTS[entry.source](data, { models });
-      const ok = await entry.render(el, input, optionsFor(entry), plotly);
+      const opts = optionsFor(entry);
+      if (entry.source === 'bughunt') opts.totalRows = data.bughunt?.totalRows;
+      const ok = await entry.render(el, input, opts, plotly);
       el.setAttribute('data-chart-status', ok ? 'ready' : 'empty');
     } catch {
       rendered.delete(key);

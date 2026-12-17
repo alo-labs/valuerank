@@ -924,7 +924,17 @@
         "costKind": "list",
         "rank": 1,
         "plantedRank": 1,
-        "frontier": true
+        "frontier": true,
+        "plan": {
+          "modelId": "alpha",
+          "costUsd": 0.45,
+          "valueMultiple": 10.0,
+          "routeId": "r-alpha",
+          "planLabel": "Plan $20",
+          "grade": "reports",
+          "flags": []
+        },
+        "planFrontier": true
       },
       {
         "id": "Beta (high effort)",
@@ -942,7 +952,9 @@
         "costKind": "bill",
         "rank": 2,
         "plantedRank": 2,
-        "frontier": false
+        "frontier": false,
+        "plan": null,
+        "planFrontier": false
       },
       {
         "id": "Gamma (max effort)",
@@ -960,7 +972,9 @@
         "costKind": "unknown",
         "rank": 3,
         "plantedRank": 3,
-        "frontier": false
+        "frontier": false,
+        "plan": null,
+        "planFrontier": false
       },
       {
         "id": "Delta (free)",
@@ -978,7 +992,9 @@
         "costKind": "free",
         "rank": 4,
         "plantedRank": 4,
-        "frontier": false
+        "frontier": false,
+        "plan": null,
+        "planFrontier": false
       }
     ],
     "json": {
@@ -992,7 +1008,17 @@
           "total": 90.3,
           "costUsd": 4.5,
           "costKind": "list",
-          "frontier": true
+          "frontier": true,
+          "plan": {
+            "modelId": "alpha",
+            "costUsd": 0.45,
+            "valueMultiple": 10.0,
+            "routeId": "r-alpha",
+            "planLabel": "Plan $20",
+            "grade": "reports",
+            "flags": []
+          },
+          "planFrontier": true
         },
         {
           "id": "Beta (high effort)",
@@ -1003,9 +1029,45 @@
           "total": 70.5,
           "costUsd": 12.25,
           "costKind": "bill",
-          "frontier": false
+          "frontier": false,
+          "plan": null,
+          "planFrontier": false
         }
-      ]
-    }
+      ],
+      "totalRows": 2
+    },
+    "planRows": [
+      {
+        "id": "Alpha <b>x</b> One (max effort) - mean of 3",
+        "model": "Alpha <b>x</b> One",
+        "vendor": "Acme",
+        "harness": "Codex CLI",
+        "effort": "max",
+        "nRuns": 3,
+        "date": "2026-12-01",
+        "local": false,
+        "planted": 50.3,
+        "unplanted": 40.0,
+        "total": 90.3,
+        "costUsd": 4.5,
+        "costKind": "list",
+        "rank": 1,
+        "plantedRank": 1,
+        "frontier": true,
+        "plan": {
+          "modelId": "alpha",
+          "costUsd": 0.45,
+          "valueMultiple": 10.0,
+          "routeId": "r-alpha",
+          "planLabel": "Plan $20",
+          "grade": "reports",
+          "flags": []
+        },
+        "planFrontier": true
+      }
+    ],
+    "planPricedRows": 1,
+    "pricedBasisRows": 2,
+    "planFrontierRows": 1
   }
 }
