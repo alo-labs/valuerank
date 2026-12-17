@@ -1,7 +1,7 @@
 # E4g report: folding the O209 confirmation round of r248 / v3.13.0
 
 Executor lane E4g (Ember 1.1 Max, Pi --freehand, effort max) on `claude/project-thread-kdy18n`.
-Findings: `research/2026-12-17-ember-1-1-admission/o209/CONFIRM-r248.md` (Fable 5.2 Medium, at
+Findings: `research/2026-12-17-ember-1-1-admission/o209/CONFIRM-r248.md` (Opus 5.5 High, at
 a3d645ef). Brief: `planning/ember-1-1-admission/E4G-CONFIRM-FIX-BRIEF.md`.
 No AA, board or web reads; no anchor re-freeze. All regeneration pinned to
 2026-12-17T08:32:22Z via `research/2026-12-17-ember-1-1-admission/e4c/regen.sh`.
