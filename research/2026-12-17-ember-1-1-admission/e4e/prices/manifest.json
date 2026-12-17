@@ -1,0 +1,32 @@
+{
+ "capturedBy": "built-in browser read (rendered page checked) plus plain HTTPS fetch of the same URLs for the archived bytes",
+ "files": [
+  {
+   "file": "openai-developers-api-pricing.html",
+   "url": "https://developers.openai.com/api/docs/pricing?context-length=long&latest-pricing-expanded=true",
+   "status": 200,
+   "fetchedAt": "2026-12-17T09:37:56Z",
+   "note": "Raw server HTML (identical bytes for context-length=short). It server-renders the Short tables and the long-context rule text ('Above 272,000 input tokens, Long rates apply to all input and output tokens in that request'); the flagship Long rates are not in this HTML, they come from the client module below.",
+   "bytes": 622404,
+   "sha256": "aea4d3e496d7f22c5ec2db249fbed67b41b5f1234d7779408dc6896065a744fe"
+  },
+  {
+   "file": "openai-pricing-data.Y2R97SI_.js",
+   "url": "https://developers.openai.com/_astro/pricing-data.Y2R97SI_.js?dpl=dpl_D2XwKrEthToXYrp6cbqH1Lk9Jhg2",
+   "status": 200,
+   "fetchedAt": "2026-12-17T09:38:33Z",
+   "note": "Client module the pricing page loads; its exported map r holds the Long (>272K) rates per tier (ultrafast, standard, fast, batch, flex). Standard: gpt-6-luna {input .2, output .75, cachedInput .02, cacheWrite .25}; gpt-6.1-sol {input 4, output 15, cachedInput .2, cacheWrite 5}.",
+   "bytes": 4926,
+   "sha256": "000ed6ba34f25d453aa3d73307eb34c9d841b87e6c3794ef6e9d8de7d7f071a3"
+  },
+  {
+   "file": "meta-dev-pricing-rate-limits.html",
+   "url": "https://dev.meta.ai/docs/pricing-rate-limits",
+   "status": 200,
+   "fetchedAt": "2026-12-17T09:39:00Z",
+   "note": "Raw server HTML. Muse Ember 1.0: over 200K input tokens the whole request is billed at long-context rates (cached 0.012, input 0.30, output 1.50 vs 0.004/0.10/0.50). Muse Ember 1.1 has no long-context rates.",
+   "bytes": 342678,
+   "sha256": "bdd3776eba4993e40de21509dc1cf27d3a90d055c7ec9009b917b039bbd267ad"
+  }
+ ]
+}
