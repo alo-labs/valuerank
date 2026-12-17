@@ -19,10 +19,10 @@ Brief: planning/ember-1-1-admission/E4F-O209-FIX-BRIEF.md. Review: research/2026
 
 ## TDD red (M2, M3 code changes)
 
-Test file: `research/2026-12-17-ember-1-1-admission/e4f/test_o209_fixes.py` (new; brief: code changes need a test that fails first).
+Test file: `tests/test_o209_r248_fixes.py` (new; brief: code changes need a test that fails first).
 Runner on this Mac: `~/projects/valuerank/.venv/bin/python -m pytest` (Python 3.13.12, pytest 9.1.1; read-only use of that venv's interpreter, no writes to that clone; the Homebrew 3.15 has no pytest and /usr/bin/python3 is 3.9, which cannot parse emit_docs.py's PEP 701 f-strings).
 
-Command: `~/projects/valuerank/.venv/bin/python -m pytest research/2026-12-17-ember-1-1-admission/e4f/test_o209_fixes.py -q -o addopts="" -p no:cacheprovider`
+Command: `~/projects/valuerank/.venv/bin/python -m pytest tests/test_o209_r248_fixes.py -q -o addopts="" -p no:cacheprovider`
 
 Red excerpt:
 ```
@@ -54,7 +54,7 @@ H1 regeneration (perplexity/tools/, no hand edits): `review_copy.py draft-r248.m
 Regen: `bash research/2026-12-17-ember-1-1-admission/e4c/regen.sh` (venv python first on PATH, VALUERANK_NOW read from ranking_summary.json inside the script) -> CHECK_OK. methodology.md:143 now "points of 80 | z = 100 × points / 80 (O236)"; site/plans carries amended O234 note; changelog carries labels-issued sentence.
 
 Green (touched modules only, venv python, `-o addopts=""` to skip coverage gate on this Mac):
-- `test_o209_fixes.py tests/test_e366_banded_valuation.py tests/test_owner_measurement_route.py tests/test_e4b_aicd.py` -> 31 passed.
+- `tests/test_o209_r248_fixes.py tests/test_e366_banded_valuation.py tests/test_owner_measurement_route.py tests/test_e4b_aicd.py` -> 31 passed.
 - `tests/test_draft_figures.py tests/test_emit_docs_main.py tests/test_emit_docs_golden.py` -> 53 passed.
 - `tests/test_site_viewmodel_golden.py tests/test_plan_allowances.py` -> 42 passed.
 - `tests/test_value_v3.py` -> 143 passed.

@@ -53,7 +53,7 @@ while outside the cohort, and since the 2026-12-17 admission prices Muse Ember
 1.1 (max)'s Plan rows in ValueRank and Frontier Leaders. The note was hand-written
 at fa25d947 and `apply_plan_registry.py` never rewrote it, so the rewrite now lives
 in `e4c/apply_plan_registry.py` (idempotent, keyed on the stale sentence) and the
-script was re-run. Red/green: `test_o209_fixes.py::test_m2_o234_route_note_amended`.
+script was re-run. Red/green: `tests/test_o209_r248_fixes.py::test_m2_o234_route_note_amended`.
 
 ### M3 — O236 leftovers (fixed, TDD for the code half)
 `valuerank/emit_docs.py:60` now "z = 100 × points / 80 (O236)" (was /90), so
@@ -62,7 +62,7 @@ Draft :28 now states the 90-point leaf held until O236 replaced it with the
 board's 80 points; draft :79 now says the bug-finding column is 20 points since
 the board's 2026-12-06 re-weighting (O236); the :91 heading is annotated
 "(the leaf is 80 points since O236)". Red/green:
-`test_o209_fixes.py::test_m3_aicd_formula_divides_by_80`.
+`tests/test_o209_r248_fixes.py::test_m3_aicd_formula_divides_by_80`.
 
 ### M4 — history frozen as literals (fixed; one scoped note)
 Frozen in `draft-r248.src.md`:
@@ -171,4 +171,4 @@ Text/data: draft-r248.src.md (+ rendered), ledger.md, AGENTS.md, e4c/README.md,
 price_records.json (+ e4e view), plan_cost_routes.json. Regenerated: docs
 (README/methodology/raw-data), site (plans, changelog), data/scores.json,
 data/figures.json, perplexity draft/changes copies. New: this folder's
-REPORT.md, TDD-LOG.md, test_o209_fixes.py.
+REPORT.md, TDD-LOG.md, tests/test_o209_r248_fixes.py.
