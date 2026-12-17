@@ -724,7 +724,7 @@ def check_o71_search(policy: dict, providers: set[str] = frozenset()) -> None:
 
 
 # Reviewer 74 M1: each first-party plan's seller, by the plan's name in plan_reports.json's listed plans.
-PLAN_SELLER = {"Claude": "Anthropic", "ChatGPT": "OpenAI", "Google AI": "Google", "MiMo": "Xiaomi", "Kimi": "Kimi", "MiniMax": "MiniMax"}
+PLAN_SELLER = {"Claude": "Anthropic", "ChatGPT": "OpenAI", "Google AI": "Google", "MiMo": "Xiaomi", "Kimi": "Kimi", "MiniMax": "MiniMax", "Muse Code": "Meta"}  # E4a: Meta cells counted (Advisor finding); Tencent sells no listed first-party plan yet (TODO E3)
 
 
 def check_freshness(policy: dict, release_day: date) -> dict | None:
@@ -883,7 +883,7 @@ def check_source_clocks(clocks: list[dict], release_day: date, cutoff: datetime)
 
 # E267: the effort names AA prints; any other parenthesis after a model name is not a recognised form. Since the
 # 2026-10-30 capture AA capitalises them and writes the fallback inside the parenthesis ("(Max, Default Fallback)").
-AGENT_EFFORTS = "minimal|low|medium|high|xhigh|max"
+AGENT_EFFORTS = "minimal|low|medium|high|xhigh|max|persistent"  # E4a: persistent is its own configuration, never another effort
 _KEYED_EFFORT = re.compile(rf" \(\{{'reasoning_effort': '(?P<effort>{AGENT_EFFORTS})'\}}\)\Z")
 _PLAIN_EFFORT = re.compile(rf" \((?P<effort>{AGENT_EFFORTS})(?:, default fallback)?\)\Z", re.IGNORECASE)
 # O54: the owner stated that AA's effort-less MiMo-V2.6-Pro configuration is high, so a record at high is exact too.

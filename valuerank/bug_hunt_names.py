@@ -39,6 +39,7 @@ BUG_HUNT_NAMES: dict[str, tuple[str, str]] = {
     "GPT-6.2 Astra": ("GPT-6.2 Astra", "gpt-6.2-astra"),
     "GPT-6.2 Sol": ("GPT-6.2 Sol", "gpt-6.2-sol"),
     "GPT-6.3 Astra": ("GPT-6.3 Astra", "gpt-6.3-astra"),
+    "Tencent Hy4 Flash": ("Tencent Hy4 Flash", "tencent-hy4-flash"),  # E4a: chart-bare family; page effort high recorded in exact_match
     "Gemini 3.7 Flash": ("Gemini 3.7 Flash", "gemini-3.7-flash"),
     "Gemini 3.8 Flash": ("Gemini 3.8 Flash", "gemini-3.8-flash"),
     "Gemini 4 Argon": ("Gemini 4 Argon", "gemini-4-argon"),
@@ -79,7 +80,7 @@ BUG_HUNT_NAMES: dict[str, tuple[str, str]] = {
     "gpt-oss-20b": ("gpt-oss-20b", "gpt-oss-20b"),
 }
 
-EFFORTS = ("low", "medium", "high", "xhigh", "max")
+EFFORTS = ("low", "medium", "high", "xhigh", "max", "persistent")  # E4a: persistent is its own configuration
 
 # Terminal-Bench 4.1 board-only base names (the bases its map does not already carry, above). Same
 # committed map, so any future stand-alone benchmark page prices through the shared helper with its
@@ -94,7 +95,7 @@ TB4_NAMES: dict[str, tuple[str, str]] = {
     "GPT-5.4 Mini": ("GPT-5.4 Mini", "gpt-5.4-mini"),
     "Gemini 3.1 Pro": ("Gemini 3.1 Pro", "gemini-3-1-pro"),
     "Hy4": ("Hy4", "hy4"),
-    "Hy4 Flash": ("Hy4 Flash", "hy4-flash"),
+    "Hy4 Flash": ("Tencent Hy4 Flash", "tencent-hy4-flash"),  # E4a: tbench.ai base name for Tencent Hy4 Flash
     "Inkling": ("Inkling", "inkling"),
     "Inkling Small": ("Inkling Small", "inkling-small"),
     "Inkling Small 2": ("Inkling Small 2", "inkling-small-2"),

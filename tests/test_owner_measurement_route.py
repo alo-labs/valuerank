@@ -66,3 +66,25 @@ def test_meter_denomination_recorded(routes_doc):
     meters = routes_doc["evidencePolicy"]["meterDenominations"]
     assert "Muse Code Power" in meters
     assert meters["Muse Code Power"]["denomination"] in plan_routes.METER_DENOMINATIONS
+
+
+def test_o234_route_prices_a_muse_ember_1_1_max_plan_row(routes_doc):
+    """E4a step 5: the O234 route prices a Muse Ember 1.1 (max) Plan row (selected, not diagnostic)."""
+
+    from datetime import date
+
+    from valuerank.site import planpricing
+
+    day, window, faults = planpricing.release_context(routes_doc)
+    candidates = plan_routes.route_candidates(
+        "muse-ember-1-1", "max", routes_doc["routes"], day, window=window, faults=faults,
+        families={"muse-ember-1-1": "Muse Ember 1.1"},
+    )
+    selection = plan_routes.favorable_selection(candidates)
+    assert selection["selected"] is not None
+    assert selection["selected"]["route"]["id"] == "muse-code-power-muse-ember-1-1-owner-reading"
+    assert selection["selected"]["grade"] == "reports"
+    cost = plan_routes.plan_cost(1000.0, selection["selected"])
+    assert cost["costUsd"] is not None and cost["costUsd"] < 1000.0
+    # Plan row identity: one row per configuration on its most favorable plan (O219).
+    assert selection["selected"]["route"]["plan"] == "Muse Code Power"

@@ -116,6 +116,8 @@ def test_read_json_and_variant_key(tmp_path):
         ("Adaptive Reasoning Max", {"effort": "max", "ambiguous": False, "reasoning": True, "fallback": False}),
         ("high or low", {"effort": None, "ambiguous": True, "reasoning": None, "fallback": False}),
         ("Fallback mini", {"effort": "mini", "ambiguous": False, "reasoning": None, "fallback": True}),
+        ("Model (persistent)", {"effort": "persistent", "ambiguous": False, "reasoning": None, "fallback": False}),
+        ("gpt-6-3-astra-persistent", {"effort": "persistent", "ambiguous": False, "reasoning": None, "fallback": False}),
         (None, {"effort": None, "ambiguous": False, "reasoning": None, "fallback": False}),
     ],
 )
@@ -137,6 +139,9 @@ def test_canonical_variant_splits_effort_reasoning_and_fallback(text, expected):
         ("high", "Model (low)", None, None),  # effort contradiction
         ("reasoning", "Model non-reasoning", None, None),  # mode contradiction
         ("reasoning", "Model", False, None),  # explicit boolean contradiction
+        ("persistent", "GPT-6.3 Astra (persistent)", True, {"effort": "persistent", "reasoning": True, "fallback": False}),
+        ("persistent", "GPT-6.3 Astra (max)", None, None),  # persistent is its own configuration, never another effort
+        ("max", "GPT-6.3 Astra (persistent)", None, None),
     ],
 )
 def test_combined_variant_merges_or_rejects_contradictions(declared, label, reasoning, expected):
@@ -169,6 +174,16 @@ def test_a_chart_row_without_the_fallback_qualifier_matches_a_page_that_names_on
     page = roster_item(aaVariant="high", aaName="Model A (High, Default Fallback)", aaShortName="Model A (high)")
     assert rec.exact_roster_match(row(), [("m", page)]) == "m"
     assert rec.exact_roster_match(row(evaluatedVariant="high with fallback"), [("m", page)]) == "m"
+
+
+def test_exact_roster_match_persistent_never_matches_another_effort():
+    """E4a: GPT-6.3 Astra (persistent) is its own configuration (no transfer across efforts) but must reconcile on its own slug."""
+
+    prow = row(aa_id="gpt-6-3-astra-persistent", name="GPT-6.3 Astra (persistent)", evaluatedVariant="persistent")
+    page = roster_item(aaSlug="gpt-6-3-astra-persistent", aaVariant="persistent", aaName="GPT-6.3 Astra (Persistent)", aaShortName="GPT-6.3 Astra (persistent)")
+    assert rec.exact_roster_match(prow, [("gpt-6.3-astra-persistent", page)]) == "gpt-6.3-astra-persistent"
+    max_page = roster_item(aaSlug="gpt-6-3-astra-persistent", aaVariant="max", aaName="GPT-6.3 Astra (Max)", aaShortName="GPT-6.3 Astra (max)")
+    assert rec.exact_roster_match(prow, [("gpt-6.3-astra", max_page)]) is None
 
 
 def test_exact_roster_match_ambiguous_returns_none():

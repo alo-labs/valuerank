@@ -674,6 +674,45 @@ def test_a_reasoning_only_frontier_identity_matches_a_catalog_model_with_no_effo
         assert "reasoning-only frontier identity" not in str(error) and "effort does not match" not in str(error)
 
 
+def test_capture_row_matches_tencent_chart_bare_against_page_effort_high():
+    """E4a: Tencent Hy4 Flash is chart-bare (capture effort None, inventory "reasoning") at page effort high; neither
+    "reasoning" nor "high" alone reads it before the equivalence, and a second bare/effort plotting would be ambiguous."""
+
+    capture = {"model_name": "Tencent Hy4 Flash", "family": "Tencent Hy4 Flash", "effort": None, "fallback": None,
+               "intelligence_index_display": 24, "total_cost_usd": 52.21}
+    base = {"name": "Tencent Hy4 Flash", "family": "Tencent Hy4 Flash", "intelligenceIndex": 24,
+            "totalCostUsd": 52.21, "sourceUrl": "https://artificialanalysis.ai/models/tencent-hy4-flash"}
+    assert build_scores.capture_row_matches({**base, "evaluatedVariant": "reasoning"}, capture) is True
+    assert build_scores.capture_row_matches({**base, "evaluatedVariant": "high"}, capture) is True
+    assert build_scores.capture_row_matches({**base, "evaluatedVariant": "max"}, capture) is False
+    plotted = {"frontier": [capture], "near_frontier": []}
+    assert build_scores.plotted_name_state(plotted)["noEffort"] == ["Tencent Hy4 Flash"]
+
+
+def test_capture_row_matches_persistent_is_its_own_configuration():
+    capture = {"model_name": "GPT-6.3 Astra (persistent)", "family": "GPT-6.3 Astra", "effort": "persistent", "fallback": None,
+               "intelligence_index_display": 63, "total_cost_usd": 15263.63}
+    base = {"name": "GPT-6.3 Astra (persistent)", "family": "GPT-6.3 Astra", "intelligenceIndex": 63,
+            "totalCostUsd": 15263.63, "sourceUrl": "https://artificialanalysis.ai/models/gpt-6-3-astra-persistent"}
+    assert build_scores.capture_row_matches({**base, "evaluatedVariant": "persistent"}, capture) is True
+    assert build_scores.capture_row_matches({**base, "evaluatedVariant": "max"}, capture) is False
+
+
+def test_rendered_path_stops_when_a_family_is_plotted_both_bare_and_with_its_page_effort():
+    """E214 extended: were AA to plot Tencent Hy4 Flash both bare and as (high), the build still stops."""
+
+    def both(document):
+        document["points"].append(
+            {**next(item for item in document["points"] if item.get("model_name") == "Tencent Hy4 Flash"),
+             "model_name": "Tencent Hy4 Flash (high)", "effort": "high"})
+
+    with pytest.raises(ValueError, match="both with and without effort"):
+        build_scores.check_rendered_path({"rendered_pareto_svg_path": "M 0 10 L 10 0",
+                                          "frontier": [{"svg_x": 0, "svg_y": 10}, {"svg_x": 10, "svg_y": 0}],
+                                          "points": [{"family": "Tencent Hy4 Flash", "model_name": "Tencent Hy4 Flash", "effort": None, "fallback": None, "svg_x": 0},
+                                                     {"family": "Tencent Hy4 Flash", "model_name": "Tencent Hy4 Flash (high)", "effort": "high", "fallback": None, "svg_x": 1}]})
+
+
 def test_a_fallback_in_the_inventory_must_be_named_by_the_catalog_identity(world):
     """AA's chart no longer prints "with fallback", but an inventory row that still does must match the catalog's own labels."""
 

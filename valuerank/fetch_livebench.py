@@ -60,6 +60,9 @@ COHORT_MAP = {
         "claude-fable-5-2-high", "gemini-4-neon", "gemini-4-carbon", "gemini-4-neon-high", "claude-opus-5-5",
         "gpt-6.2-astra-medium", "gemini-4-neon-medium", "gpt-6.1-sol", "gpt-6.1-terra-xhigh", "claude-haiku-5-5",
         "gpt-6-luna-xhigh",
+        # E4a (2026-12-17 cohort): no verified exact row in the pinned legacy release for the new configurations.
+        "gpt-6.3-astra", "gpt-6.3-astra-medium", "gpt-6.3-astra-high", "gpt-6.3-astra-xhigh", "gpt-6.3-astra-persistent",
+        "muse-ember-1-1", "tencent-hy4-flash",
     )},
 }
 

@@ -27,6 +27,7 @@ import re
 from urllib.parse import urlparse
 
 from valuerank.paths import DATA, ROOT
+from valuerank.exact_match import CHART_BARE_PAGE_EFFORT as _CHART_BARE_PAGE_EFFORT
 INVENTORY = DATA / "aa_reconciliation_inventory.json"
 REPORT = DATA / "aa_reconciliation_report.json"
 MAX_AGE_DAYS = 7
@@ -55,7 +56,7 @@ def variant_key(row):
 def canonical_variant(value):
     """Separate effort, reasoning mode, and fallback instead of comparing phrases."""
     text = str(value or "").lower().replace("_", "-")
-    efforts = set(re.findall(r"\b(xhigh|high|medium|low|max|mini)\b", text))
+    efforts = set(re.findall(r"\b(xhigh|high|medium|low|max|mini|persistent)\b", text))  # E4a: persistent is its own configuration, never another effort
     nonreasoning = "non-reasoning" in text or "non reasoning" in text
     return {"effort": next(iter(efforts)) if len(efforts) == 1 else None,
             "ambiguous": len(efforts) > 1,
@@ -126,8 +127,13 @@ def exact_roster_match(row, roster):
         if item.get("aaSlug") != row["aaId"]:
             continue
         selected = combined_variant(item.get("aaVariant"), " ".join(str(item.get(key) or "") for key in ("aaName", "aaShortName")), item.get("isReasoning"))
-        if selected is None or captured["effort"] != selected["effort"]:
+        if selected is None:
             continue
+        # E4a: a chart-bare row (captured effort None, e.g. Tencent Hy4 Flash) matches its recorded page effort.
+        if captured["effort"] != selected["effort"]:
+            page_effort = _CHART_BARE_PAGE_EFFORT.get(row["aaId"])
+            if captured["effort"] is not None or page_effort is None or selected["effort"] != page_effort:
+                continue
         # E214 (2026-11-26): AA's chart dropped the "with fallback" wording while its model pages still name the "Default Fallback"
         # serving setting, so a chart row without the qualifier matches a page that names one; a chart row that names it still
         # needs a page that does (the qualifier is a serving setting, never a second configuration).

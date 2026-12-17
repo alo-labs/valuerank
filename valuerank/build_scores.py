@@ -138,6 +138,14 @@ DEVELOPER = {
     "Gemini 4 Neon (high)": "Google DeepMind",
     "GPT-6.2 Astra (medium)": "OpenAI",
     "Gemini 4 Neon (medium)": "Google DeepMind",
+    # 2026-12-17 cohort (E4a): Muse Ember 1.1, GPT-6.3 Astra (incl. persistent), Tencent Hy4 Flash.
+    "Muse Ember 1.1": "Meta",
+    "GPT-6.3 Astra (medium)": "OpenAI",
+    "GPT-6.3 Astra (high)": "OpenAI",
+    "GPT-6.3 Astra (xhigh)": "OpenAI",
+    "GPT-6.3 Astra (max)": "OpenAI",
+    "GPT-6.3 Astra (persistent)": "OpenAI",
+    "Tencent Hy4 Flash": "Tencent",
 }
 
 SHORT = {
@@ -233,6 +241,14 @@ SHORT = {
     "Gemini 4 Neon (high)": "Gem 4 Neon (high)",
     "GPT-6.2 Astra (medium)": "GPT-6.2 Astra (medium)",
     "Gemini 4 Neon (medium)": "Gem 4 Neon (medium)",
+    # 2026-12-17 cohort (E4a).
+    "Muse Ember 1.1": "Muse Ember 1.1",
+    "GPT-6.3 Astra (medium)": "GPT-6.3 Astra (medium)",
+    "GPT-6.3 Astra (high)": "GPT-6.3 Astra (high)",
+    "GPT-6.3 Astra (xhigh)": "GPT-6.3 Astra (xhigh)",
+    "GPT-6.3 Astra (max)": "GPT-6.3 Astra (max)",
+    "GPT-6.3 Astra (persistent)": "GPT-6.3 Astra (persistent)",
+    "Tencent Hy4 Flash": "Tencent Hy4 Flash",
 }
 
 # The priority values are ValueRank's quality priorities, not the Artificial
@@ -372,6 +388,15 @@ def check_rendered_path(capture):
     twins = sorted(f"{family} ({effort})" for (family, effort), seen in states.items() if len(seen) > 1)
     if twins:
         raise ValueError("AA plots configurations both with and without fallback (a matching decision is required, E214): " + "; ".join(twins))
+    # E214 extended (E4a): a chart-bare configuration recorded once at its page effort (Tencent Hy4 Flash: bare = high)
+    # must never also be plotted with that effort; the equivalence would be ambiguous.
+    bare_families = {item.get("family") for item in capture.get("points", []) if not item.get("effort")}
+    both_ways = sorted({f"{item.get('family')} ({item.get('model_name')})"
+                        for item in capture.get("points", [])
+                        if item.get("family") in bare_families and item.get("effort") is not None
+                        and item.get("family") in {name for name in CHART_BARE_PAGE_EFFORT}})
+    if both_ways:
+        raise ValueError("AA plots configurations both with and without effort (a matching decision is required, E214): " + "; ".join(both_ways))
 
 
 def frontier_order(row):
@@ -477,20 +502,39 @@ def near_order(row):
     return (row["intelligenceGap"], row["totalCostUsd"], row["name"])
 
 
+# E4a: chart-bare label -> page effort, recorded once (Tencent Hy4 Flash: no effort on the chart = high on its page).
+CHART_BARE_PAGE_EFFORT = {"Tencent Hy4 Flash": "high"}
+
+
+def _expected_capture_efforts(item, capture_item):
+    """Capture efforts an inventory row may carry: its own, plus (chart-bare rows) the recorded page effort (E4a)."""
+
+    inventory_effort = str(item.get("evaluatedVariant") or "").casefold()
+    page_effort = CHART_BARE_PAGE_EFFORT.get(item.get("name"))
+    if inventory_effort == "reasoning":
+        efforts = {None}
+        if page_effort:
+            efforts.add(page_effort)
+        return efforts, inventory_effort
+    efforts = {frontier_effort(inventory_effort)}
+    if page_effort is not None and frontier_effort(inventory_effort) == page_effort:
+        efforts.add(None)  # bare chart label carrying its page effort (E4a)
+    return efforts, inventory_effort
+
+
 def capture_row_matches(item, capture_item):
     """True when an inventory row agrees with its capture row on identity, display index and cost."""
 
     if capture_item is None:
         return False
-    inventory_effort = str(item.get("evaluatedVariant") or "").casefold()
-    expected_capture_effort = None if inventory_effort == "reasoning" else frontier_effort(inventory_effort)
+    expected_efforts, inventory_effort = _expected_capture_efforts(item, capture_item)
     capture_fallback = capture_item.get("fallback")
     captured_has_fallback = capture_fallback is True or "fallback" in str(capture_fallback or "").casefold()
     url = item.get("sourceUrl")
     return not (
         capture_item.get("model_name") != item.get("name")
         or capture_item.get("family") != item.get("family")
-        or capture_item.get("effort") != expected_capture_effort
+        or capture_item.get("effort") not in expected_efforts
         or captured_has_fallback != ("fallback" in inventory_effort)
         or capture_item.get("intelligence_index_display") != item.get("intelligenceIndex")
         or round(require_number(capture_item.get("total_cost_usd"), f"{url}.total_cost_usd"), 2)
@@ -831,7 +875,7 @@ def main(*, root: Path = ROOT, data: Path = DATA) -> int:
         inventory_effort = str(frontier_item.get("evaluatedVariant") or "").casefold()
         selected_effort = aa_model.get("aaVariant")
         if inventory_effort == "reasoning":
-            if selected_effort is not None:
+            if selected_effort is not None and CHART_BARE_PAGE_EFFORT.get(frontier_item.get("name")) != selected_effort:
                 raise ValueError(f"AA reasoning-only frontier identity has an unexpected selected effort for {model_id}")
         else:
             normalized_effort = frontier_effort(inventory_effort)
