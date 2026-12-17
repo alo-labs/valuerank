@@ -1,0 +1,42 @@
+{
+  "searchedOn": "2026-12-17",
+  "providers": [
+    "Google"
+  ],
+  "models": [
+    "Gemini 4 Neon",
+    "Gemini 4 Carbon"
+  ],
+  "scope": "E3 lane (Google only): Gemini 4 Neon and Gemini 4 Carbon on Google AI Pro, Google AI Ultra 5x and Google AI Ultra 20x (Antigravity and the Gemini app); O167 freshness check since 2026-11-26. Other lanes (Anthropic, OpenAI, Meta, Tencent) are separate records.",
+  "singleProvider": true,
+  "record": "research/2026-12-17-ember-1-1-admission/plan/google/",
+  "stages": [
+    {
+      "stage": "plain web search",
+      "actualStage": "plain web search",
+      "record": "research/2026-12-17-ember-1-1-admission/plan/google/stage1/README.md",
+      "outcome": "official docs, pricing, changelog and blog fetched raw; AI Coding Daily re-read; 19 Google AI forum topics; GitHub antigravity-cli issues 2199, 2280, 2622 and comments; Hacker News; Arctic Shift (Reddit) partly (HTTP 422 timeouts); Bluesky 403 earlier. No provider-announced limit, price or metering change to the six cells since 2026-11-26 except the 2026-12-01 Carbon API price step and the reported global reset (not announced)."
+    },
+    {
+      "stage": "Claude's Deep Research",
+      "actualStage": "Claude's Deep Research",
+      "record": "research/2026-12-17-ember-1-1-admission/plan/google/stage2/README.md",
+      "outcome": "anthropic-skills:deep-research method by hand (no Agent tool); HN, Bluesky (api.bsky.app), Wokey, AI Coding Daily, official pages. No new concordant pair. Wokey aggregator corroborates the 2026-12-01 Carbon quota-weight doubling."
+    },
+    {
+      "stage": "Silver Bullet's Deep Research",
+      "actualStage": "Silver Bullet's Deep Research",
+      "record": "research/2026-12-17-ember-1-1-admission/plan/google/stage3/README.md",
+      "outcome": "silver-deep-research, deep mode, all nine phases (phase_gate pass, validate_report pass with warnings, verify_citations 7/7, verify_claim_support 0 factual unsupported). 7 sources, 7 evidence spans verified as exact substrings, 3 recommendation claims uncited by design. No new concordant pair."
+    },
+    {
+      "stage": "HyperResearch",
+      "actualStage": "HyperResearch",
+      "record": "research/2026-12-17-ember-1-1-admission/plan/google/stage4/README.md",
+      "outcome": "PARTIAL: hyperresearch 0.13.3 installed in its own venv; vault created; headless /hyperresearch pipeline not run (claude -p returns 401, expired OAuth; owner re-login needed). Fetch layer only: 8 pages fetched and archived (MANIFEST.tsv). No cell verdict from this stage."
+    }
+  ],
+  "changesFound": "research/2026-12-17-ember-1-1-admission/plan/google/README.md and change-records.json: Carbon API list price $2/$10 -> $4/$20 on 2026-12-01 (price, unclear); Carbon quota-weight doubling 2026-12-01 per Wokey and GitHub #2199 (metering, aggregator and observer, not announced); reported global reset 2026-12-01 (reset); Argon and Gemini 3.8 Flash leave Antigravity 2026-11-30 (availability, not cohort models).",
+  "qualifyingNewReports": 0,
+  "qualifyingNewReportsNote": "no new report is concordant on any unrouted cell; candidate reports are in research/2026-12-17-ember-1-1-admission/plan/google/reports.json with per-cell O86 notes; Stage 4 did not run, so the four-stage record is incomplete for this lane."
+}

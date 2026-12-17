@@ -1,0 +1,387 @@
+{
+  "asOf": "2026-12-17",
+  "cutoff": "2026-11-26",
+  "reportWindow": {
+    "start": "2026-11-17",
+    "end": "2026-12-17"
+  },
+  "note": "Google lane (E3, 2026-12-17). Candidate reports from the four stages with archive and SHA-256; O86 concordance per cell is in README.md. Readings dated after 2026-12-17 are queued, not admitted. Stage 4 is partial: the HyperResearch 16-step pipeline could not authenticate (see stage4/README.md).",
+  "reports": [
+    {
+      "id": "gh2199-banmaczk-pro-neon-carbon-dec3",
+      "provider": "Google",
+      "plan": "Google AI Pro",
+      "modelIds": [
+        "gemini-4-neon",
+        "gemini-4-carbon"
+      ],
+      "effort": "Neon high; Carbon low and high",
+      "observer": "banmaczk (GitHub antigravity-cli #2199)",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/2199",
+      "reportDate": "2026-12-03",
+      "windowStart": "2026-12-03",
+      "windowEnd": "2026-12-03",
+      "unit": "5h (measured); weekly only as a stated ratio",
+      "meterMove": "Neon High 4.02 pts of 5h for $1.2059; Carbon Low 11.55-12.54 pts for $1.2540; Carbon High 8.50-8.98 pts for $0.8977",
+      "listPriceCost": "[arith] Neon $3/$0.15/$15 and Carbon $4/$0.20/$20 per 1M (archived pricing); 5h full meter ~ $30 Neon, ~ $10.0-10.9 Carbon",
+      "archive": "stage1/archive/gh-issue-2199-api.json",
+      "sha256": "5c07478ad50414e9e75d069acf0cf727a4245f34c57908f020c15c0fae907c25",
+      "O124_O165": "found by the staged search; archived with SHA-256 (O165)",
+      "o86": {
+        "Gemini 4 Neon x Google AI Pro": "5h only here; no weekly meter fraction, so no weekly pair",
+        "Gemini 4 Carbon x Google AI Pro": "5h only; weekly is a DER ratio, not counted"
+      },
+      "flags": [
+        "DER weekly",
+        "single observer for Carbon Pro",
+        "5h unit only (O82)"
+      ]
+    },
+    {
+      "id": "gh2280-yuansamas3-ultra20x-dec11",
+      "provider": "Google",
+      "plan": "Google AI Ultra 20x",
+      "modelIds": [
+        "gemini-4-neon",
+        "gemini-4-carbon"
+      ],
+      "effort": "high",
+      "observer": "Yuansamas3 (GitHub #2280 comment 7624365000)",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/2280#issuecomment-7624365000",
+      "reportDate": "2026-12-11",
+      "windowStart": "2026-12-11T13:56:12Z",
+      "windowEnd": "2026-12-11T14:11:18Z",
+      "unit": "5h only (gemini-5h shards)",
+      "meterMove": "Neon and Carbon phases interleaved; 1% quantized 5h readings (observer's own bounds)",
+      "listPriceCost": "Neon 20-turn $8.9374; Carbon 20-turn $12.4538 (observer's list-price totals)",
+      "archive": "stage1/archive/gh-issue-2280-comments-api.json",
+      "sha256": "8788ed23fdc51c31973beeafbd3a09d47e040b377ac1b68db11df433a2f8e9d8",
+      "O124_O165": "found by the staged search; archived with SHA-256",
+      "o86": {
+        "Gemini 4 Neon x Google AI Ultra 20x": "not counted: 5h unit only (O82) and observer's own inference",
+        "Gemini 4 Carbon x Google AI Ultra 20x": "not counted: 5h only, same reasons"
+      },
+      "flags": [
+        "5h only",
+        "derived (observer inference)",
+        "1% quantization"
+      ]
+    },
+    {
+      "id": "gh2280-pho3nix90-ultra-dec13",
+      "provider": "Google",
+      "plan": "Google AI Ultra (tier not stated)",
+      "modelIds": [
+        "gemini-4-neon"
+      ],
+      "effort": "not stated (single-turn ACP runs)",
+      "observer": "Pho3niX90 (GitHub #2280 comment 7672497682)",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/2280#issuecomment-7672497682",
+      "reportDate": "2026-12-13",
+      "windowStart": null,
+      "windowEnd": "2026-12-13",
+      "unit": "weekly and 5h (deltas)",
+      "meterMove": "weekly -0.06591% for $0.1569 (run A); -0.06366% for $0.1572 (run B); 5h -0.26366% / -0.25465%",
+      "listPriceCost": "[arith] run A weekly ceiling ~ $238; run B ~ $247 per week at Neon $3/$15",
+      "archive": "stage1/archive/gh-issue-2280-comments-api.json",
+      "sha256": "8788ed23fdc51c31973beeafbd3a09d47e040b377ac1b68db11df433a2f8e9d8",
+      "O124_O165": "found by the staged search; archived with SHA-256",
+      "o86": {
+        "Gemini 4 Neon x Google AI Ultra 5x": "not counted: tier (5x or 20x) not stated",
+        "Gemini 4 Neon x Google AI Ultra 20x": "not counted: tier not stated"
+      },
+      "flags": [
+        "tierUnstated",
+        "window start unstated"
+      ]
+    },
+    {
+      "id": "gh2086-ferghost1-ultra20x-neon-dec1",
+      "provider": "Google",
+      "plan": "Google AI Ultra 20x (consumer, per observer)",
+      "modelIds": [
+        "gemini-4-neon"
+      ],
+      "effort": "high (172 calls) and xhigh (18 calls)",
+      "observer": "ferghost1 (GitHub antigravity-cli #2086 comment 7305115247)",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/2086#issuecomment-7305115247",
+      "reportDate": "2026-12-01",
+      "windowStart": "2026-12-01T07:40Z (simultaneous reset)",
+      "windowEnd": "2026-12-01T09:35Z",
+      "unit": "weekly and 5h",
+      "meterMove": "weekly 4.37% used; 5h 6.13% used; uncached 2,008,841; cache read 20,315,182; output 285,546 (observer's ledger)",
+      "listPriceCost": "[arith] $13.36 at Neon list prices -> weekly ~ $305.7 per 4.37 pts; 5h ~ $217.9 per 6.13 pts (reference only)",
+      "archive": "stage4/archive/gh-issue-2086-comments-api.json",
+      "sha256": "69a2f79411b7583f22c8c3a9d8bd2616c636874b7d2d6a262a99946cd1723a8a",
+      "O124_O165": "found by the staged search (2026-12-02 stage 4 saw the issue page as HTTP 403); comment archived here with SHA-256",
+      "o86": {
+        "Gemini 4 Neon x Google AI Ultra 20x": "not counted: thread is a suspected weekly-sizing bug (ANOM, O99/O101 needs corroboration)"
+      },
+      "flags": [
+        "ANOM bug-state thread",
+        "single model; counted only if corroborated"
+      ]
+    },
+    {
+      "id": "gh2086-mkask-dev-ultra20x-dec2",
+      "provider": "Google",
+      "plan": "Google AI Ultra 20x (EUR 219.99 stated)",
+      "modelIds": [
+        "gemini-4-carbon",
+        "gemini-4-hydrogen"
+      ],
+      "effort": "high",
+      "observer": "mkask-dev (GitHub #2086 comment 7354815996)",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/2086#issuecomment-7354815996",
+      "reportDate": "2026-12-02",
+      "windowStart": "2026-11-25",
+      "windowEnd": "2026-12-02",
+      "unit": "single 168h cycle (weekly bar)",
+      "meterMove": "post-Dec-1 ~19-20M output tokens for >90% of the weekly bar in ~36h (observer)",
+      "listPriceCost": "not computed (mixed Carbon and Hydrogen)",
+      "archive": "stage4/archive/gh-issue-2086-comments-api.json",
+      "sha256": "69a2f79411b7583f22c8c3a9d8bd2616c636874b7d2d6a262a99946cd1723a8a",
+      "O124_O165": "found by the staged search; archived with SHA-256",
+      "o86": {
+        "Gemini 4 Carbon x Google AI Ultra 20x": "not counted: mixed models (Carbon High with Hydrogen High)"
+      },
+      "flags": [
+        "MIX",
+        "derived"
+      ]
+    },
+    {
+      "id": "gh2622-qxjz12345-ultra20x-dec16",
+      "provider": "Google",
+      "plan": "Google AI Ultra 20x ($199.99 stated)",
+      "modelIds": [
+        "gemini-4-carbon"
+      ],
+      "effort": "mixed",
+      "observer": "qxjz12345 (GitHub antigravity-cli #2622)",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/2622",
+      "reportDate": "2026-12-16",
+      "windowStart": "2026-11-21",
+      "windowEnd": "2026-12-16",
+      "unit": "weekly (observer's API-equivalent)",
+      "meterMove": "weekly bucket hard-locked at ~$1,050-1,140 API-equivalent; 97.8% of calls Carbon (observer's claim); 5h:weekly ratio 4.0000",
+      "listPriceCost": "observer's own API-equivalent (derived)",
+      "archive": "stage1/archive/gh-issue-2622-api.json",
+      "sha256": "f8a7dec80481f5be14b02b3a3791354e0888bc727e0041d66ff49e382d1d4798",
+      "O124_O165": "found by the staged search; archived with SHA-256",
+      "o86": {
+        "Gemini 4 Carbon x Google AI Ultra 20x": "not counted: self-described entitlement bug (ANOM), derived API-equivalent, mixed remainder"
+      },
+      "flags": [
+        "ANOM",
+        "derived",
+        "mixed remainder"
+      ]
+    },
+    {
+      "id": "gh2280-yuansamas3-mix-dec6",
+      "provider": "Google",
+      "plan": "Google AI Ultra 20x ($199.99 stated)",
+      "modelIds": [
+        "gemini-4-neon",
+        "gemini-4-carbon"
+      ],
+      "effort": "xhigh (Neon) and low (Carbon)",
+      "observer": "Yuansamas3 (GitHub #2280 issue body)",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/2280",
+      "reportDate": "2026-12-06",
+      "windowStart": "2026-12-06T02:58Z",
+      "windowEnd": "2026-12-06T03:57Z",
+      "unit": "weekly and 5h (shares as %)",
+      "meterMove": "weekly 4% and 5h 5% for $9.21 list cost across mixed sessions",
+      "listPriceCost": "$9.21 (observer's list-price total)",
+      "archive": "stage1/archive/gh-issue-2280-api.json",
+      "sha256": "c06fe185ef3c117daa7f0d21e39bb79bd1c8056d598a4406f2954ce5387d6fe4",
+      "O124_O165": "found by the staged search; archived with SHA-256",
+      "o86": {
+        "Gemini 4 Neon x Google AI Ultra 20x": "not counted: mixed models",
+        "Gemini 4 Carbon x Google AI Ultra 20x": "not counted: mixed models"
+      },
+      "flags": [
+        "MIX",
+        "ANOM (claims ~75-80% cut vs Nov)"
+      ]
+    },
+    {
+      "id": "huryn-ultra5x-neon-month",
+      "provider": "Google",
+      "plan": "Google AI Ultra 5x",
+      "modelIds": [
+        "gemini-4-neon"
+      ],
+      "effort": "not stated",
+      "observer": "Pawel Huryn (X)",
+      "url": "https://x.com/PawelHuryn/status/2123650574373605874",
+      "reportDate": "2026-11-20",
+      "windowStart": "2026-11-19",
+      "windowEnd": "2026-11-20",
+      "unit": "monthly (already monthly; x52/12 not applied)",
+      "meterMove": "25.8x (25.3-26.3x) of plan price per month (observer's chart)",
+      "listPriceCost": "[arith] 25.8 x $99.99 = ~$2,580 (range $2,530-2,630); observer warns CLI token counts read 10-38% low",
+      "archive": "stage1/archive/x-pawelhuryn-2123650574373605874.json",
+      "sha256": "1d71ce2661d8fd4cc06cb80c95bddcfe5fe7cc077053536eabb368630d6df4e7",
+      "O124_O165": "already in data/plan_reports.json; archive copied here (same bytes as 2026-11-26)",
+      "o86": {
+        "Gemini 4 Neon x Google AI Ultra 5x": "one report (single observer): fails the pair rule"
+      },
+      "flags": [
+        "single observer"
+      ]
+    },
+    {
+      "id": "wokey-aggregator-dec",
+      "provider": "Google",
+      "plan": "Google AI Pro; Ultra 20x",
+      "modelIds": [
+        "gemini-4-carbon",
+        "gemini-4-neon"
+      ],
+      "effort": "not stated",
+      "observer": "Wokey (aggregator)",
+      "url": "https://wokey.ai/antigravity-limits",
+      "reportDate": "2026-12-05",
+      "windowStart": "2026-12-01",
+      "windowEnd": "2026-12-05",
+      "unit": "weekly and 5h (aggregated)",
+      "meterMove": "Carbon AI Pro ~$80 -> ~$40/week and ~$20 -> ~$10/5h after 13:30 UTC 2026-12-01; Neon and Hydrogen unchanged",
+      "listPriceCost": "observer's figures (derived)",
+      "archive": "stage2/archive/wokey.html",
+      "sha256": "8d1982097d406ac7e3441b9c8bbd0291e5a72ace3d6970a6d0b996f2cdb22704",
+      "O124_O165": "aggregator: never admits (O11/O124); cross-check only",
+      "o86": {
+        "Gemini 4 Carbon x Google AI Pro": "corroboration only"
+      },
+      "flags": [
+        "aggregator"
+      ]
+    },
+    {
+      "id": "zydr114-neon-ultra5x-nov19",
+      "provider": "Google",
+      "plan": "Google AI Ultra 5x",
+      "modelIds": [
+        "gemini-4-neon"
+      ],
+      "effort": "Extra",
+      "observer": "Zydr114 (forum 202481)",
+      "url": "https://discuss.ai.google.dev/t/202481",
+      "reportDate": "2026-11-19",
+      "windowStart": "2026-11-19",
+      "windowEnd": "2026-11-19",
+      "unit": "weekly (approximate)",
+      "meterMove": "~15% of weekly for ~17.5M uncached input (cache-eviction anomaly)",
+      "listPriceCost": "not computed (uncached tokens only)",
+      "archive": "stage4/archive/discuss.ai.google.dev_t_202481__29cf9077b3fb.raw",
+      "sha256": "29cf9077b3fb0cb5be8d7b3eaccc6a93d0dff2690a28ed19771c39935b14fabd",
+      "O124_O165": "archived here (copied from the 2026-12-02 stage 4 archive)",
+      "o86": {
+        "Gemini 4 Neon x Google AI Ultra 5x": "excluded (conditional; cache-eviction anomaly)"
+      },
+      "flags": [
+        "ANOM",
+        "partial tokens"
+      ]
+    },
+    {
+      "id": "kevin13-aipro-neon-wk-admitted",
+      "provider": "Google",
+      "plan": "Google AI Pro",
+      "modelIds": [
+        "gemini-4-neon"
+      ],
+      "effort": "high (default agent)",
+      "observer": "Kevin13 (forum 206231 / 205982)",
+      "url": "https://discuss.ai.google.dev/t/206231",
+      "reportDate": "2026-11-30",
+      "windowStart": "2026-11-27",
+      "windowEnd": "2026-11-30",
+      "unit": "weekly",
+      "meterMove": "$0.562 for 0.469% weekly; $1.20 per 1% after the revert",
+      "listPriceCost": "[arith] ~$120 per week",
+      "archive": "stage1/archive/forum-206231-kevin13.json",
+      "sha256": "8cddad58e7e1b25c254b22d8158aaf698ccb3578b295292a74562d3a1517005e",
+      "O124_O165": "already admitted 2026-12-03 (data/plan_reports.json)",
+      "o86": {
+        "Gemini 4 Neon x Google AI Pro": "admitted pair member (not new)"
+      },
+      "flags": [
+        "same thread as 12HCL"
+      ]
+    },
+    {
+      "id": "aicodingdaily-aipro-neon-wk-admitted",
+      "provider": "Google",
+      "plan": "Google AI Pro",
+      "modelIds": [
+        "gemini-4-neon"
+      ],
+      "effort": "medium/high/xhigh",
+      "observer": "AI Coding Daily (tracker re-run)",
+      "url": "https://aicodingdaily.com/subscription-usage",
+      "reportDate": "2026-11-26",
+      "windowStart": "2026-11-26",
+      "windowEnd": "2026-11-26",
+      "unit": "weekly",
+      "meterMove": "$11.68 at 8%, $19.10 at 16%, $33.03 at 21% (tracker)",
+      "listPriceCost": "[arith] $115.8-161.1 per week",
+      "archive": "stage1/archive/aicodingdaily-subscription-usage.html",
+      "sha256": "25223776915c615e88fc6c2deaec162443efb11329ed83ddfc22e940622fec38",
+      "O124_O165": "already admitted (data/plan_reports.json)",
+      "o86": {
+        "Gemini 4 Neon x Google AI Pro": "admitted pair member (not new)"
+      },
+      "flags": [
+        "tracker"
+      ]
+    },
+    {
+      "id": "12hcl-aipro-neon-wk-admitted",
+      "provider": "Google",
+      "plan": "Google AI Pro (student)",
+      "modelIds": [
+        "gemini-4-neon"
+      ],
+      "effort": "high",
+      "observer": "12HCL (forum 206181)",
+      "url": "https://discuss.ai.google.dev/t/206181",
+      "reportDate": "2026-11-27",
+      "windowStart": "2026-11-25",
+      "windowEnd": "2026-11-25",
+      "unit": "weekly",
+      "meterMove": "$18.39 for 16% of weekly (25 Nov)",
+      "listPriceCost": "[arith] ~$114.94 per week",
+      "archive": "stage1/archive/forum-206181-12hcl.json",
+      "sha256": "0e6a414eaa9929d7c9856ec1ada4984eb9f73576a424135758a4703f245cb0b7",
+      "O124_O165": "already admitted (data/plan_reports.json)",
+      "o86": {
+        "Gemini 4 Neon x Google AI Pro": "admitted pair member (not new)"
+      },
+      "flags": [
+        "same thread as Kevin13"
+      ]
+    }
+  ],
+  "preWindowNotCounted": [
+    {
+      "id": "ubelai-ultra20x-carbon-nov11",
+      "reportDate": "2026-11-11",
+      "cell": "Gemini 4 Carbon x Google AI Ultra 20x",
+      "reason": "before the 2026-11-17 window start; introductory $2/$10 price basis (O212)",
+      "archive": "research/2026-11-26-plan-allowances/archive/reddit/1xt8owo-ubelai-ultra20x-carbon-audit.posts.json",
+      "sha256": "e1277a3d18124da6515ac4c99fc4b4fa18a83d0f2031f5b706632d846efde02f"
+    },
+    {
+      "id": "yiji-kong-ultra5x-carbon-nov13",
+      "reportDate": "2026-11-13",
+      "cell": "Gemini 4 Carbon x Google AI Ultra 5x",
+      "reason": "before the window start; derived five-hour inference (3.00x multiplier) at the introductory price",
+      "archive": "research/2026-11-26-plan-allowances/archive/google-forum/196351-yiji-kong-m_b4.topic.json",
+      "sha256": "1ad2acd17cbb2f607a26709604475762f71726f569bbbb656e19394db1300f0b"
+    }
+  ]
+}
