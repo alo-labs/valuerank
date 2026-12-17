@@ -34,7 +34,7 @@ Counted readings: 3 (A1 weekly, A2 five-hour, OWN Power weekly). Rejected and re
 
 ## Fees (first-party, the denominator only)
 
-Muse Code Everyday $5.00/month, High $15.00/month, Power $50.00/month, Maximum $200.00/month (`dev.meta.ai/products/muse-code`, fetched 2026-12-17T06:56Z; the same four fees in the 2026-11-26 and 2026-12-12 product-page archives). API rates (verbatim, `stage1/archive/meta-pricing-rate-limits.html`): Ember 1.1 cached $0.002 / input $0.07 / output $0.35 per 1M tokens; Ember 1.0 up to 200K $0.004 / $0.10 / $0.50, over 200K $0.012 / $0.30 / $1.50.
+Muse Code Everyday $5.00/month, High $15.00/month, Power $50.00/month, Maximum $200.00/month (`dev.meta.ai/products/muse-code`, fetched 2026-12-17T06:56Z; the same four fees in the 2026-11-26 and 2026-12-02 product-page archives in `research/2026-12-12-muse-code-plan-multiples/archive/`). API rates (verbatim, `stage1/archive/meta-pricing-rate-limits.html`): Ember 1.1 cached $0.002 / input $0.07 / output $0.35 per 1M tokens; Ember 1.0 up to 200K $0.004 / $0.10 / $0.50, over 200K $0.012 / $0.30 / $1.50.
 
 ## Change records (O99 / O105 / O111), proposed for the owner
 

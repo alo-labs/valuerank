@@ -14,7 +14,7 @@
 | Steps 3–16 | critics, drafting, cite-check, polish, readability | **not run**; no subagent spawner in the Pi lane, and `claude -p` returns 401 |
 | Verify | `hyperresearch run verify` | **fails** (report-exists, critic/patch/polish artifacts missing); not re-interpreted; `run finish` not run |
 
-Non-HyperResearch web search: `hyperresearch research` returns `NO_SEARCH` under crawl4ai ("Use your agent's built-in search, then pipe URLs into `hyperresearch fetch`"). The Pi lane has no WebSearch tool (stated in `../../research/2026-12-17-ember-1-1-admission/plan/PLAN` progress notes), so the search side is the same degraded equivalent as Stages 1–3: direct API and page fetches.
+Non-HyperResearch web search: `hyperresearch research` returns `NO_SEARCH` under crawl4ai ("Use your agent's built-in search, then pipe URLs into `hyperresearch fetch`"). The Pi lane has no WebSearch tool (stated in `planning/ember-1-1-admission/PLAN.md`, progress notes of 2026-12-17 05:15Z), so the search side is the same degraded equivalent as Stages 1–3: direct API and page fetches.
 
 ## Notes and archives
 
@@ -24,7 +24,7 @@ Non-HyperResearch web search: `hyperresearch research` returns `NO_SEARCH` under
 
 ## Findings from the Stage 4 additions (no admitted reading)
 
-1. **First-party fees (`dev.meta.ai/products/muse-code`, 06:56Z):** Everyday $5.00/month; High Usage $15.00/month; Power $50.00/month; Maximum $200.00/month. Unchanged from the 2026-11-26 and 2026-12-12 product-page archives. Fee evidence only (denominator), not an allowance.
+1. **First-party fees (`dev.meta.ai/products/muse-code`, 06:56Z):** Everyday $5.00/month; High Usage $15.00/month; Power $50.00/month; Maximum $200.00/month. Unchanged from the 2026-11-26 and 2026-12-02 product-page archives. Fee evidence only (denominator), not an allowance.
 2. **Changelog (`dev.meta.ai/docs/muse-code/changelog`, 2026-12-08 and 2026-12-16 sections):** CLI release notes; the only usage-related lines are "muse usage shows your subscription allowance (window and weekly use, reset times, tier)" and the usage-limit stop message. **No limit, price or metering change is announced.** The 2026-12-16 section adds Muse Image 2 and Muse Video 2 generation (Dec 16).
 3. **Configuration page (`dev.meta.ai/docs/muse-code/configuration`):** the contributor-mode setting and telemetry settings; no allowance figures.
 4. **Reddit via Arctic Shift (r/MetaAI, 25 posts, window to 2026-12-18):** referral-code posts only ("1 billion tokens" invite codes); none reports a gauge %, tokens or dollars for a Muse Code plan. **Not a reading.**
