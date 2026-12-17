@@ -25,6 +25,8 @@ ENTRANTS = ROOT / "research" / "2026-10-31-plan-allowances-v5-entrants"
 NOVEMBER = ROOT / "research" / "2026-11-05-plan-allowances"
 RELEASE = ROOT / "research" / "2026-11-26-plan-allowances"
 O222 = ROOT / "research" / "2026-12-02-plan-allowances"
+E3_PLAN = ROOT / "research" / "2026-12-17-ember-1-1-admission" / "plan"
+OWNER_READING = ROOT / "research" / "2026-12-17-muse-ember-1-1-plan-reading"
 
 
 def record_files() -> list[Path]:
@@ -45,6 +47,29 @@ def record_files() -> list[Path]:
     files += sorted((RELEASE / "archive").rglob("*.md")) + sorted((RELEASE / "archive").rglob("*.json"))
     # O222 (2026-12-02): the four-stage search of the fallback models: its record, queued reports and stage READMEs.
     files += [O222 / "README.md", O222 / "reports.json"] + sorted(O222.glob("stage[1-3]/README.md")) + [O222 / "stage4" / "final_report.md"]
+    # E3 (2026-12-17, v3.13.0): the December all-provider search lanes. Only the files the tabulated rows cite as
+    # their source and archive are registered (each row's ``source``/``archive.file``), not a blanket lane glob:
+    # the archived HTML copies are excluded (they carry the URL but never the tabulated value, and the lane
+    # reports.json/stage README carries both, derived in the open). The owner's O234 reading note is likewise
+    # registered because the owner-ember11-power-wk row cites it.
+    rows = json.loads((ROOT / "data" / "plan_reports.json").read_text(encoding="utf-8"))["reports"]
+    cited = []
+    for row in rows:
+        cited += [ROOT / path for path in row["source"]]
+        archive_file = (row.get("archive") or {}).get("file")
+        if archive_file:
+            cited.append(ROOT / archive_file)
+    registered = set(files)
+    for path in cited:
+        if path.is_file() and path not in registered and path.suffix not in {".html"}:
+            # Bound the provenance corpus to the E3 lanes and the owner reading cited above; skip archive payloads
+            # (.html/.json under stage*/archive) whose text never carries a tabulated value.
+            parts = path.parts
+            if "archive" in parts:
+                continue
+            if E3_PLAN in path.parents or OWNER_READING in path.parents:
+                files.append(path)
+                registered.add(path)
     return files
 
 

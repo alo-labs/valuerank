@@ -59,7 +59,20 @@ def test_route_is_fresh_at_the_release_cutoff_and_flagged_dated_after_it(ember_r
     selected = [c for c in candidates if c["route"]["id"] == ember_route["id"]]
     assert selected and selected[0]["grade"] == "reports"
     assert selected[0]["expiry"] == "fresh"
-    assert date.fromisoformat(selected[0]["evidenceDate"]) > day
+    # The Ember 1.1 evidence window ends on the v3.13.0 cutoff day itself (2026-12-17), so it is dated on, not
+    # after, the cutoff. The dated-after-the-cutoff scenario is exercised at the original 2026-12-03 cutoff.
+    assert date.fromisoformat(selected[0]["evidenceDate"]) == day
+    fixture_day = date(2026, 12, 3)
+    fixture_candidates = plan_routes.route_candidates(
+        "muse-ember-1-1", "max", routes_doc["routes"], fixture_day, window=window, faults=faults,
+        families={"muse-ember-1-1": "Muse Ember 1.1"},
+    )
+    fixture_selected = [c for c in fixture_candidates if c["route"]["id"] == ember_route["id"]]
+    assert fixture_selected and fixture_selected[0]["grade"] == "reports"
+    assert fixture_selected[0]["expiry"] == "fresh"
+    assert date.fromisoformat(fixture_selected[0]["evidenceDate"]) > fixture_day
+    assert any("dated after the 2026-12-03 cutoff" in flag for flag in planpricing._flags(fixture_selected[0], "muse-ember-1-1", fixture_day, exact=True))
+    assert any("owner-admitted evidence dated after the 2026-12-03 cutoff (O234)" in flag for flag in plan_routes.plan_cost(1000.0, fixture_selected[0], fixture_day)["flags"])
 
 
 def test_meter_denomination_recorded(routes_doc):

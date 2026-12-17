@@ -13,9 +13,10 @@ import json
 
 import pytest
 
+from valuerank import plan_routes
 from valuerank.paths import DATA
-from valuerank.site import viewmodel
-from valuerank.value_v3 import configurations_from_scores
+from valuerank.site import planpricing, viewmodel
+from valuerank.value_v3 import configuration_family, configurations_from_scores
 
 
 @pytest.fixture(scope="module")
@@ -26,6 +27,11 @@ def bundle():
 @pytest.fixture(scope="module")
 def scores():
     return json.loads((DATA / "scores.json").read_text())
+
+
+@pytest.fixture(scope="module")
+def routes_doc():
+    return json.loads((DATA / "plan_cost_routes.json").read_text())
 
 
 @pytest.fixture(scope="module")
@@ -42,7 +48,7 @@ def by_model(doc):
     return {row["model"]: row for row in doc["rows"]}
 
 
-def test_cohort_rows_get_exactly_plans_candidate_multiple_and_route(tb4, scores):
+def test_cohort_rows_get_exactly_plans_candidate_multiple_and_route(tb4, scores, routes_doc):
     """Parity with Bug Hunt: a cohort row carries plans.json's representative Plan row for its configuration."""
     representative = {
         item["configurationId"]: item
@@ -55,8 +61,20 @@ def test_cohort_rows_get_exactly_plans_candidate_multiple_and_route(tb4, scores)
             continue
         expected = representative.get(cohort_id)
         if expected is None:
-            # Gemini 4 Carbon and Muse Ember have no eligible route: null, hidden in Plan mode.
-            assert row["plan"] is None, row["model"]
+            # Cohort but unranked in ValueRank (no representative Plan row): GPT-6.3 Astra is priced from the
+            # route registry (O45 routes) on this board; Gemini 4 Carbon and Muse Ember have no eligible route
+            # and stay null, hidden in Plan mode. Parity is with the registry's favourable selection.
+            day, window, faults = planpricing.release_context(routes_doc)
+            configurations = {item["id"]: item for item in configurations_from_scores(scores)}
+            families = {item["id"]: configuration_family(item) for item in configurations.values()}
+            candidates = plan_routes.route_candidates(cohort_id, configurations[cohort_id].get("effort"), routes_doc["routes"], day, window=window, faults=faults, families=families)
+            registry_selected = plan_routes.favorable_selection(candidates)["selected"]
+            if registry_selected is None:
+                assert row["plan"] is None, row["model"]
+            else:
+                assert row["plan"] is not None, row["model"]
+                assert row["plan"]["routeId"] == registry_selected["route"]["id"], row["model"]
+                assert row["plan"]["valueMultiple"] == pytest.approx(plan_routes.comparison_multiple(registry_selected["route"])), row["model"]
             continue
         checked += 1
         assert row["plan"] is not None, row["model"]
@@ -129,8 +147,8 @@ def test_effort_is_matched_model_first_then_effort(tb4):
 def test_counts_and_plan_frontier(tb4):
     priced = [row for row in tb4["rows"] if (row["costUsd"] or 0) > 0]
     plan_priced = [row for row in priced if row["plan"] is not None]
-    assert tb4["pricedBasisRows"] == len(priced) == 52
-    assert tb4["planPricedRows"] == len(plan_priced) == 24
+    assert tb4["pricedBasisRows"] == len(priced) == 56
+    assert tb4["planPricedRows"] == len(plan_priced) == 25
     # Frontier recomputed independently on plan cost against the resolution rate.
     expected = {
         row["model"] for row in plan_priced
@@ -154,7 +172,7 @@ def test_api_document_and_frontier_count_are_unchanged(tb4, source_rows):
         if row["costUsd"] is not None and row["resolutionRate"] > best:
             best, frontier = row["resolutionRate"], frontier + 1
     assert tb4["frontierCount"] == frontier
-    assert tb4["rowN"] == len(source_rows) == 55
+    assert tb4["rowN"] == len(source_rows) == 60
 
 
 def test_tb4_page_carries_the_priced_document(bundle):

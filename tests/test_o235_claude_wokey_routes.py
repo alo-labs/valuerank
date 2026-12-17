@@ -116,7 +116,14 @@ def test_route_grades_as_reports_and_is_fresh_though_dated_after_the_cutoff(by_i
         route = by_id[route_id]
         assert plan_routes.evidence_grade(route, "claude-opus-5-5") == "reports"
         assert plan_routes.expiry_status(route, day, by_id) == "fresh"
-        assert plan_routes.evidence_date(route, by_id) > day  # O234/O203 precedent: admitted by owner decision, cutoff not moved
+    # At the v3.13.0 cutoff (2026-12-17) the Wokey evidence (2026-12-07..14) is no longer after the cutoff: the
+    # owner-admission-after-cutoff scenario is exercised at the original 2026-12-03 cutoff, where every Wokey
+    # route's evidence date (measurement-window end) is strictly after that day and still fresh.
+    fixture_day = date(2026, 12, 3)
+    for route_id in WOKEY:
+        route = by_id[route_id]
+        assert plan_routes.evidence_date(route, by_id) > fixture_day  # O234/O203 precedent: admitted by owner decision, cutoff not moved
+        assert plan_routes.expiry_status(route, fixture_day, by_id) == "fresh"
 
 
 # --- selection ---------------------------------------------------------------------------------------------------------
@@ -237,12 +244,32 @@ def test_no_route_still_cites_semianalysis_except_the_opus_figures_and_their_o88
 
 
 def test_plan_cost_flags_the_post_cutoff_owner_admission(by_id, routes_doc, context, families):
-    day = context[0]
-    selected = selection_for("claude-opus-5-5", "max", routes_doc, context, families)["selected"]
-    cost = plan_routes.plan_cost(1000.0, selected, day)
+    # At the original 2026-12-03 cutoff the Wokey evidence (2026-12-14) is post-cutoff owner-admitted (O235) and
+    # flagged; at the committed v3.13.0 cutoff (2026-12-17) it is no longer post-cutoff and must not be flagged.
+    fixture_day = date(2026, 12, 3)
+    day_f, window, faults = context
+    candidates = plan_routes.route_candidates("claude-opus-5-5", "max", routes_doc["routes"], fixture_day, window=window, faults=faults, families=families)
+    selected = plan_routes.favorable_selection(candidates)["selected"]
+    assert selected["route"]["id"] == "claude-pro-wokey-o235"
+    cost = plan_routes.plan_cost(1000.0, selected, fixture_day)
     assert cost["costUsd"] == pytest.approx(1000.0 / 44.4167, abs=0.01)
     assert any("O235" in flag and "after the 2026-12-03 cutoff" in flag for flag in cost["flags"]), cost["flags"]
-    assert date.fromisoformat(cost["evidenceDate"]) > day
+    assert date.fromisoformat(cost["evidenceDate"]) > fixture_day
+    # Coverage: plan_routes.py line 1003 (the owner-admitted flag) is reached only in this post-cutoff scenario.
+    # Committed-cutoff behaviour: same selection, no such flag.
+    committed = plan_routes.plan_cost(1000.0, selection_for("claude-opus-5-5", "max", routes_doc, context, families)["selected"], day_f)
+    assert not any("owner-admitted evidence dated after" in flag for flag in committed["flags"]), committed["flags"]
+    # Site flags (planpricing.py:105-108): a transfer resting on the owner-admitted Wokey donor, dated after the
+    # fixture cutoff, carries both the dated-after flag and the rests-on flag. Fable 5.2's Ultra transfer rests
+    # on claude-max20x-wokey-o235 (evidence 2026-12-14 > 2026-12-03); at the committed cutoff it is not dated after.
+    transfer_candidates = plan_routes.route_candidates("claude-fable-5-2", "max", routes_doc["routes"], fixture_day, window=window, faults=faults, families=families)
+    transfer = next(item for item in transfer_candidates if item["route"]["id"] == "claude-max20x-claude-fable-5-2-common-opus55-assumption")
+    assert transfer["route"].get("ownerDecision") == "O235" and not transfer["route"].get("ownerMeasurementReportPair")
+    site_flags = planpricing._flags(transfer, "claude-fable-5-2", fixture_day, exact=True)
+    assert "dated after the 2026-12-03 cutoff" in site_flags, site_flags
+    assert "rests on an owner-admitted Wokey figure (O235)" in site_flags, site_flags
+    committed_flags = planpricing._flags(transfer, "claude-fable-5-2", day_f, exact=True)
+    assert "dated after the 2026-12-17 cutoff" not in committed_flags, committed_flags
 
 
 def test_claude_application_text_names_wokey_and_the_precedence(routes_doc):

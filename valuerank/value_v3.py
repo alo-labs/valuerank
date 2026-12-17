@@ -1980,7 +1980,7 @@ def noise_companion(answer: str | None, level: float, setter_sd: float | None, c
     cost, quality, sd = by_id[answer]
 
     def delta(value: float, spread: float) -> float:
-        scale = math.sqrt(spread ** 2 + setter_sd ** 2)
+        scale = math.sqrt(spread * spread + setter_sd * setter_sd)  # x*x, not x**2: libm pow() differs by 1 ulp across platforms (golden byte-diff)
         return (value - level) / scale if scale else (math.inf if value >= level else -math.inf)
 
     own = delta(quality, sd)
@@ -3844,13 +3844,13 @@ def sampling_sd(key: str, observation: q.Observation, source: dict, tasks_of: di
             # E361 (O227): a note-sourced Overall has no category scores; its SD reads the Overall as every category's
             # score, under the release's weights.
             categories, weights = {name: observation.z for name in LIVEBENCH_CATEGORY_TASKS}, q.LIVEBENCH_CATEGORY_WEIGHTS
-        variance = sum(weights[name] ** 2 * _binomial_variance(categories[name], tasks) for name, tasks in LIVEBENCH_CATEGORY_TASKS.items())
+        variance = sum(weights[name] * weights[name] * _binomial_variance(categories[name], tasks) for name, tasks in LIVEBENCH_CATEGORY_TASKS.items())  # x*x not x**2 (libm pow determinism)
         return livebench_factor * 100.0 * math.sqrt(variance) / sum(weights[name] for name in LIVEBENCH_CATEGORY_TASKS)
     tasks = (tasks_of or SAMPLING_TASKS)[key]
     if key == "omniscience" and source.get("accuracy") is not None and source.get("hallucinationRate") is not None:
         correct = source["accuracy"]
         wrong = source["hallucinationRate"] * (1.0 - correct)
-        index_sd = 100.0 * math.sqrt(max(0.0, correct + wrong - (correct - wrong) ** 2) / tasks)
+        index_sd = 100.0 * math.sqrt(max(0.0, correct + wrong - (correct - wrong) * (correct - wrong)) / tasks)  # x*x not x**2 (libm pow determinism)
         return index_sd / 2.0  # O28: z = (I + 100) / 2
     # I28: a Jeffreys-type plug-in, (k + 1/2) / (n + 1), keeps the SD positive at a 0% or 100% score.
     p = (min(1.0, max(0.0, z / 100.0)) * tasks + 0.5) / (tasks + 1.0)
@@ -3881,7 +3881,8 @@ def quality_sd(row: dict, tasks_of: dict | None = None, bug_hunt_rho: float = 0.
     """O39: a row's analytic quality SD from its leaves' task-sampling SDs (cost is not drawn)."""
 
     observations, provenance = row["evidence"]["observations"], row["evidence"]["provenance"]
-    return math.sqrt(sum((q.LEAF_BY_KEY[key].weight / 100.0 * sampling_sd(key, value, provenance.get(key) or {}, tasks_of, bug_hunt_rho, livebench_factor)) ** 2
+    # x*x, not x**2: float ** int calls C pow(), whose last ulp differs between macOS and glibc libm; multiplication is IEEE-exact everywhere.
+    return math.sqrt(sum((lambda term: term * term)(q.LEAF_BY_KEY[key].weight / 100.0 * sampling_sd(key, value, provenance.get(key) or {}, tasks_of, bug_hunt_rho, livebench_factor))
                          for key, value in observations.items()))
 
 
@@ -3977,7 +3978,7 @@ def rank_separability(assembled: dict, per_row: dict, exchange: dict | None = No
         doubling = ((exchange or {}).get(basis) or {}).get("valuePointsPerCostDoubling")
         # I28: the factor by which a cost (on the Plan basis, a transferred multiple) can be wrong before the value moves
         # by the median separation threshold; a tolerance, not an estimate of any transfer's error.
-        result[basis]["costTolerance"] = None if median is None or not doubling else 2.0 ** (median / doubling)
+        result[basis]["costTolerance"] = None if median is None or not doubling else math.exp2(median / doubling)  # exp2, not 2.0**: libm pow determinism
         # E272 as corrected by E305 (reviewer 81): a clipped assumption row has slope 0 at its anchor, but a large enough error
         # in its multiple moves its cost back across the anchor, so its tolerance is finite in one direction and unreachable
         # in the other; each is published.
@@ -3997,7 +3998,7 @@ def clipped_tolerance(scores: dict, exchange: dict, median: float | None, doubli
     if median is None or not doubling or exchange.get("anchorLow") is None:
         return {"status": "unavailable"}
     low, high, cost = exchange["anchorLow"], exchange["anchorHigh"], scores["costUsd"]
-    reach = 2.0 ** (median / doubling)
+    reach = math.exp2(median / doubling)  # exp2, not 2.0**: libm pow determinism
     if reach > high / low:
         return {"status": "unreachable in either direction: the threshold exceeds the whole cost scale"}
     if scores["costScore"] == 0.0:
@@ -4029,7 +4030,7 @@ def _separable(gap: float, first: str, second: str, sd: dict) -> bool:
 def separation(first: float, second: float, rho: float) -> float:
     """O39: the 95% separation threshold for two value SDs whose errors correlate at rho."""
 
-    return 1.96 * math.sqrt(max(0.0, first ** 2 + second ** 2 - 2.0 * rho * first * second))
+    return 1.96 * math.sqrt(max(0.0, first * first + second * second - 2.0 * rho * first * second))  # x*x not x**2 (libm pow determinism)
 
 
 def _bands_on_workload(ranked: list[tuple[float, str]], off: set, sd: dict, configuration_of: dict) -> dict:

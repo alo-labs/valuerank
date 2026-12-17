@@ -10,7 +10,7 @@ import pytest
 from valuerank import plan_routes
 from valuerank.paths import DATA
 from valuerank.site import viewmodel
-from valuerank.value_v3 import configurations_from_scores
+from valuerank.value_v3 import configuration_family, configurations_from_scores
 
 
 @pytest.fixture(scope="module")
@@ -37,7 +37,7 @@ def by_id(view):
     return {row["id"]: row for row in view["rows"]}
 
 
-def test_cohort_configs_get_exactly_plans_candidate_multiple_and_route(view, scores):
+def test_cohort_configs_get_exactly_plans_candidate_multiple_and_route(view, scores, routes_doc):
     """Advisor 2 parity: every cohort config on the board carries plans.json's representative Plan row."""
     representative = {
         item["configurationId"]: item
@@ -53,7 +53,20 @@ def test_cohort_configs_get_exactly_plans_candidate_multiple_and_route(view, sco
             continue
         expected = representative.get(model_id)
         if expected is None:
-            assert plan is None, row["id"]
+            # Cohort but unranked in ValueRank (no representative Plan row), e.g. GPT-6.3 Astra: the board still
+            # prices it from the route registry (O45 common-GPT routes) when a route exists, and null otherwise.
+            # Parity is then with the registry's own favourable selection for that configuration.
+            from valuerank.site import planpricing
+
+            day, window, faults = planpricing.release_context(routes_doc)
+            families = {item["id"]: configuration_family(item) for item in configurations.values()}
+            candidates = plan_routes.route_candidates(model_id, configurations[model_id].get("effort"), routes_doc["routes"], day, window=window, faults=faults, families=families)
+            registry_selected = plan_routes.favorable_selection(candidates)["selected"]
+            if registry_selected is None:
+                assert plan is None, row["id"]
+            else:
+                assert plan["routeId"] == registry_selected["route"]["id"], row["id"]
+                assert plan["valueMultiple"] == pytest.approx(plan_routes.comparison_multiple(registry_selected["route"])), row["id"]
             continue
         checked += 1
         # plans.json candidates name the base route; the scores plan row names its #m<n> partition.
@@ -103,8 +116,11 @@ def test_non_cohort_models_with_route_records_are_priced(view):
 def test_rows_without_a_route_are_null_and_no_sibling_transfer(view):
     rows = view["rows"]
     by_model = {(r["model"], r["effort"]): r for r in rows}
-    # No sibling-version transfer (Advisor 6).
-    assert by_model[("GPT-6.3 Astra", "max")]["plan"] is None
+    # No sibling-version transfer (Advisor 6): GPT-6.3 Astra now has its own O45 common-GPT routes (v3.13.0), so
+    # it is priced on its own route, never on GPT-6.2's; the route id is the 6.3 route, not a sibling transfer.
+    gpt63 = by_model[("GPT-6.3 Astra", "max")]["plan"]
+    assert gpt63 is not None and gpt63["routeId"] == "chatgpt-pro500-gpt-6.3-astra-common-gpt-assumption"
+    assert gpt63["valueMultiple"] == pytest.approx(10.772)
     assert by_model[("GPT-5.6 Terra", "max")]["plan"] is None
     assert by_model[("Haiku 4.5", "default")]["plan"] is None
     assert by_model[("DeepSeek V4.1 Flash 1214", "max")]["plan"] is None
