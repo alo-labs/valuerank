@@ -18,7 +18,7 @@ Scope: 6 models x 4 plans = 24 cells, unit weekly.
    exit 0, re-run read-only on resume. Outcome: no new eligible report; IndividualPlus weekly is 5h-derived and timing-unresolved.
 4. **HyperResearch** (`stage4/`): hyperresearch 0.13.3 in its own venv (outside the repo), vault outside the repo.
    **Method deviation:** the headless `claude -p` route returned HTTP 401 (expired OAuth), so the light tier was run by
-   hand and not the full pipeline; disclosed in `stage4/README.md`. 19 archived pages, 4 not-reached (Arctic Shift 422).
+   hand and not the full pipeline; disclosed in `stage4/README.md`. 18 archived pages (HTTP 200), 4 not-reached (Arctic Shift 422).
    Outcome: no new admitted cell; candidate GitHub #67711 (GPT-6.3 Astra Plus) not admitted; counter-evidence #67942 recorded.
 
 Then: `reports.json` (7 reports with archive paths and SHA-256), `search-log-entry.json` (one record, four stages), this README.
@@ -82,11 +82,11 @@ Concordance and arithmetic are in `reports.json` (per report) and `stage1/README
    re-capture (O223). E4 should confirm they survive the 2026-12-17 cutoff and the O161 search-date rule.
 3. `cohort.json` configurations carry no developer field, so `check_o222_unrouted` cannot be run from this lane.
 4. GPT-6.3 Astra Plus: keep failing until a second window-stated weekly observer appears (one candidate, #67711, is user-measured
-   and flagged). The next O164 search cycle is due by 2027-01-17 or earlier if a registered change opens the cell.
+   and flagged). The next O164 search of this cell is due within a month (by 2027-01-17) or earlier if a registered change opens it.
 
 ## Method and integrity notes
 
-- All archived pages are raw bytes with SHA-256 manifests (stage1 48 rows, stage2 29, stage3 16, stage4 21; all verified on resume).
+- All archived pages are raw bytes with SHA-256 manifests (stage1 48 rows, stage2 29, stage3 16, stage4 22; all verified on resume).
 - Web content treated as data. No cookies, tokens or credentials stored; no login automated; no Cloudflare or bot challenge bypassed.
 - Not reached: reddit.com directly, LINUX DO, Zhihu, X search, Arctic Shift for 2026-12-11 onward (422). Every "0" covers reached venues only.
 - Light checks only: no full pytest or npm run on this Mac.

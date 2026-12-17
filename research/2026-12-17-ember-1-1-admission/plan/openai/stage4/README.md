@@ -31,7 +31,7 @@ does not pass.
   from the archived JSON. Full bodies fetched by issue number for 4 issues (#67551, #67711, #68137, #68496; `s4-gh-issue-*.json`).
 - Qiita (`GPT-6.3 Astra`, 20 newest): 200. None is a Plus/Pro weekly reading.
 - OpenAI Developer Community search (`GPT-6.3 Astra weekly`): 200, 18 topics. Read the snippets; the long threads
-  (1433255, 1432483) are the same users as the GitHub reports.
+  (1433255, 1432483) carry Pro and Plus complaints in the same period; I did not check whether their authors are the GitHub reporters.
 - Primary pages (archived, byte-exact): OpenAI "Choosing a model in ChatGPT" (20001354), "ChatGPT Work and Codex usage" (20001275),
   the Codex reset tracker (codex.si-resets.com), and the 2026-12-11 launch tweet and the 2026-12-12 "Reset landed" tweet by
   thsottiaux (fxtwitter mirror, `s4-x-thsottiaux-*.json`).
@@ -59,8 +59,8 @@ does not pass.
 - **2026-12-12 04:09:55 UTC** — "Happy GPT-6.3 Astra day. Reset landed." (thsottiaux, X; `s4-x-thsottiaux-2131602423676641488.json`).
   The tracker lists a reset on **2026-12-12** "for all" (`s4-codex-si-resets.html`). A registered reset would split the
   GPT-6.3 Astra partition (O112/O156); see Part D for why the build check does not change any verdict.
-- **2026-12-13 05:18:05 UTC** — "The 3X is permanent on GPT-6.3 Astra" (kimmonismus, quoting thsottiaux on X, per the tracker).
-  The tracker row is a secondary repost; the primary is the 2026-12-11 launch tweet above.
+- **2026-12-13 05:18:05 UTC** — "@kimmonismus The 3X is permanent on GPT-6.3 Astra." (thsottiaux, X reply; archived
+  `s4-x-thsottiaux-2131981965352116608.json`). The tracker row carries this as a secondary repost.
 - **2026-12-14 (Chat/Work merge, shared meter)** — stage 1 row 2 stands; the GitHub reports below describe its effect
   (zero-Chat Pro users see a lower multiplier, #68496; reset dates moved, #68137, #68494). Reported, not measured by us.
 - Changes found: no new limit, price or availability change beyond stage 1's two (2026-12-11 3× launch and 2026-12-14
@@ -70,7 +70,7 @@ does not pass.
 
 | # | Issue / post | Date | Plan | Model, effort | Window stated? | Figures | Eligible? | Why |
 |---|---|---|---|---|---|---|---|---|
-| B1 | openai/codex #67711 (scottconverse) | 2026-12-13 | ChatGPT Plus (Windows app) | GPT-6.3 Astra; mixed (80+ scheduled turns) | yes: 2026-12-12 22:54 → 12-13 06:41 MT (UTC 05:54–13:41 on 12-13) | 60,160,028 tokens; weekly 29%→54% (25 pts); 5h windows 42%→100%, 0→98% | **candidate only** | token ledger, no $ priced by observer (user disclaims retail pricing); model stated; weekly 25 pts → arithmetic weekly ~$103–112 at list price (see Part C); the observer asks for a restore and reports an accounting anomaly (possible bug): anomaly-flagged by the build's rule |
+| B1 | openai/codex #67711 (scottconverse) | 2026-12-13 | ChatGPT Plus (Windows app) | GPT-6.3 Astra; effort not stated in the body (mixed, 81 idle turns) | yes: 2026-12-12 22:54 → 12-13 06:41 MT (UTC 05:54–13:41 on 12-13) | 60,160,028 tokens; weekly 29%→54% (25 pts); 5h windows 42%→100%, 0→98% | **candidate only** | token ledger, no $ priced by observer (user disclaims retail pricing); model stated; weekly 25 pts → arithmetic weekly ~$103–112 at list price (see Part C); the observer asks for a restore and reports an accounting anomaly (possible bug): anomaly-flagged by the build's rule |
 | B2 | openai/codex #67148 (fabricio-lp) | 2026-12-11 | ChatGPT Plus (Linux CLI) | Astra, **medium** (model "as reported by the user") | 5h only (13:10–13:15 UTC) | 3.03M tokens; 5h 7%→86%; weekly 1%→13% | no | 5-hour reading (never converts, O82); model not verified by observer; weekly 12 pts (sub-window) |
 | B3 | openai/codex #67644 (Vuki73) | 2026-12-13 | ChatGPT Plus (Windows) | Astra, Medium | 5h windows only | none priced; 5h 100%→0% in 5 min, weekly 74%→57% | no | 5h only; the 19 pt weekly drop coincides with a reconnect; no token count |
 | B4 | openai/codex #67825 (kkkkk2010) | 2026-12-14 | Plus | Astra, High | no window ("in just two hours") | "35% of weekly in 2 hours"; "5h 43m per week" arithmetic | no | % only, no token or $ count; not a window-stated reading |
@@ -115,7 +115,7 @@ Daily's 2026-12-12 GPT-6.3 Astra row (`[120.31, 170.86]`):
 - With a 2026-12-12 `reset` record added: the same result (the candidate is still counted; `acrossResets` would be set,
   O156). **No verdict changes.**
 - GPT-6.2 Sol and Astra on ChatGPT Plus → `passes`, admitting `AI Coding Daily` and `FinalEditor5344 (SearchInformed)`.
-  These two cells are the stage-1 correction (see README Part 0 below).
+  These two cells are the stage-1 correction (see `stage1/README.md`, Correction section).
 
 ## Per-cell verdicts (stage 4)
 
