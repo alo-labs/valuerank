@@ -1,0 +1,58 @@
+{
+  "sub_questions": [
+    "What are the Tencent Cloud Token Plan Personal tiers (international USD and China CNY): price, credits per month, models per tier?",
+    "What are the Hy4 flash credit deduction coefficients (non-cached input, output, cached input per 1M tokens) at list price and under every promotion, with exact Beijing-time windows?",
+    "What are the quota refresh, forfeit, exhaustion, and model-library change rules?",
+    "What limit, price, metering, or availability changes occurred since 2026-11-26 (typed, verbatim quotes), and which are Hy4-flash-specific versus other-model changes?",
+    "Are there end-user reports dated 2026-11-17 to 2026-12-17 tying a Token Plan credit meter to tokens or API-priced dollars for Hy4 Flash alone on one named tier, swept across Reddit (Arctic Shift), Hacker News, Bluesky, GitHub, V2EX, forums, and blogs?",
+    "For Hy4 Flash x Lite/Standard/Pro/Max (international and China separately), how many independent eligible reports exist per cell, with values or not found?"
+  ],
+  "entities": [
+    {"name": "Token Plan Personal Lite (intl USD)", "type": "tier", "required_fields": ["price", "credits_per_month", "hy4flash_included", "coefficients"]},
+    {"name": "Token Plan Personal Standard (intl USD)", "type": "tier", "required_fields": ["price", "credits_per_month", "hy4flash_included", "coefficients"]},
+    {"name": "Token Plan Personal Pro (intl USD)", "type": "tier", "required_fields": ["price", "credits_per_month", "hy4flash_included", "coefficients"]},
+    {"name": "Token Plan Personal Max (intl USD)", "type": "tier", "required_fields": ["price", "credits_per_month", "hy4flash_included", "coefficients"]},
+    {"name": "Hy Token Plan Lite/Standard/Pro/Max (China CNY)", "type": "tier", "required_fields": ["price_cny", "credits_per_month", "hy4flash_included", "coefficients"]},
+    {"name": "Hy4 flash (hy4-flash) promotions Nov-Dec 2026", "type": "metering-window", "required_fields": ["list_coefficients", "promo_coefficients", "beijing_windows", "revert_time"]},
+    {"name": "End-user meter reports 2026-11-17..2026-12-17", "type": "report-corpus", "required_fields": ["observer", "venue", "tier", "model", "date", "meter_figure", "token_or_dollar_figure", "eligibility"]}
+  ],
+  "required_formats": [
+    "Part A tier table (intl USD and China CNY separately): price, credits/month, models, Hy4 flash coefficients",
+    "Typed change records since 2026-11-26 with verbatim quotes",
+    "Part B eligible-report table with eligibility flags",
+    "Per-cell verdict table: Hy4 Flash x Lite/Standard/Pro/Max intl and China separately, N independent eligible reports or not found"
+  ],
+  "required_sections": [
+    "## Sources"
+  ],
+  "required_section_headings": [
+    "## 1. Part A: Token Plan Personal Tiers, Coefficients, and Changes Since 2026-11-26",
+    "## 2. Part B: End-User Meter Reports, 2026-11-17 to 2026-12-17",
+    "## 3. Per-Cell Verdicts and Eligible Report Counts",
+    "## Sources"
+  ],
+  "time_horizons": ["as of 2026-12-17"],
+  "time_periods": [
+    {"period": "2026-11-17 to 2026-12-17", "type": "report-window", "primary_source": "dated end-user posts tying Token Plan meter to Hy4 Flash tokens/dollars", "issuer": "Tencent Cloud Token Plan users"},
+    {"period": "since 2026-11-26", "type": "freshness-window", "primary_source": "Tencent Cloud Token Plan docs/announcements (intl docs 1300/81315-81318 and China equivalents) as updated around 2026-12-16", "issuer": "Tencent Cloud"},
+    {"period": "2026-11-16 to 2026-12-03 22:59:59 Beijing", "type": "promotion-window", "primary_source": "intl doc 1300/81316 credit deduction rules promotion table", "issuer": "Tencent Cloud"},
+    {"period": "2026-12-04 00:00 to 2026-12-16 12:00 Beijing", "type": "promotion-window", "primary_source": "intl doc 1300/81316 Promotion 1 table", "issuer": "Tencent Cloud"}
+  ],
+  "scope_conditions": [
+    "Personal (individual) tiers only as Plan-basis candidates; enterprise tiers evidence only",
+    "Provider-published coefficients/fees are terms, never measurements or eligible reports",
+    "Eligible report: dated 2026-11-17..2026-12-17, opened, one model (Hy4 Flash), one named tier, meter tied to tokens/dollars same span",
+    "Five-hour figures never convert; weekly to monthly x52/12",
+    "No cookies/tokens/logins; no Cloudflare bypass; headless fetches only"
+  ],
+  "pipeline_tier": "full",
+  "response_format": "structured",
+  "citation_style": "inline",
+  "levers": {
+    "register": "analyze",
+    "register_confidence": "high",
+    "domain_notes": "Sourcing: Tencent Cloud first-party docs (intl mirror readable; China CNY docs may be JS shells — hunt mirrors, secondary quotations, and PAYG pages) for Part A terms; dated venue APIs (HN Algolia, Bluesky, GitHub, Arctic Shift Reddit, V2EX) for Part B meter reports. Provider terms never count as measurements. Recency window is Nov-Dec 2026; every claim needs URL + date.",
+    "inference_depth": "deep",
+    "rationale": {"register": "query asks to verify or refute prior findings and issue per-cell verdicts — evaluation-shaped", "inference_depth": "load-bearing evidence (China coefficients, obscure forum meter posts) likely sits beyond clear web surfaces; revisit at loci analysis"}
+  }
+}

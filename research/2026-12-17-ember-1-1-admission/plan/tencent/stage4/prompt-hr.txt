@@ -1,0 +1,21 @@
+You are running Stage 4 of a four-stage research ladder: HyperResearch (hyperresearch 0.13.3, profile full).
+
+SETUP (already done; do not reinstall):
+- Own virtualenv: /Users/shafqat/projects/valuerank-ember11/e3-tencent/hr-venv. Use the CLI as /Users/shafqat/projects/valuerank-ember11/e3-tencent/hr-venv/bin/hyperresearch.
+- Vault, outside the repository: /Users/shafqat/projects/valuerank-ember11/e3-tencent/hr-vault. Run hyperresearch commands with cwd=/Users/shafqat/projects/valuerank-ember11/e3-tencent/hr-vault.
+- Pipeline instructions: vault .claude/skills/hyperresearch/SKILL.md (router) and .claude/skills/hyperresearch-<N>-*/SKILL.md (16 steps). Subagent role definitions: vault .claude/agents/*.md.
+- You have no Skill or Agent tool. Run the pipeline BY HAND. Read the router, then for each step read that step's SKILL.md and do its procedure yourself, one role after another. Record each step in research/runs/<vault_tag>/temp/orchestrator-notes.md. Use run init already done: tag tencent-hy4flash-allowance-76467f, profile full, query in research/runs/tencent-hy4flash-allowance-76467f/query.md. Record every step transition with `hyperresearch run step`. Do not drop steps the full tier requires; if a step cannot run, write why and carry on. Skip the browser-fetcher role (no real browser) and record that.
+
+QUESTION (canonical query in query.md): Tencent Hy4 Flash end-user allowances on Token Plan Personal tiers + changes since 2026-11-26. Prior stages found intl tiers $7/$17/$51/$103 for 1000/2600/7900/15900 credits, Hy4 flash listed all tiers, list coefficients 10.938/43.906/0.469 cr/1M, promos Nov16-Dec3 50% and Dec4-16 reduced, revert Dec16 12:00 Beijing; China Hy tiers 28/78/238/468 CNY for 560/1560/4760/9360 credits; zero eligible meter reports. Verify independently; hunt China coefficients and any meter reports they missed.
+
+RULES:
+- Provider-published coefficients/fees are terms, never measurements. Eligible report = dated 2026-11-17..2026-12-17, opened, one model (Hy4 Flash), one named tier, meter tied to tokens/dollars same span.
+- Five-hour figures never convert; weekly->monthly x52/12. PAYG Hy4 flash: $0.07/$0.281/$0.003 per 1M (AA/Tencent); China 0.5/2/0.02 CNY.
+- Archive every relied page raw into the repo stage4/archive/ with MANIFEST.tsv rows (url, fetched_utc, sha256, bytes, file, http_status) — canonical column order. Log unreachable in not-reached.tsv, queries in queries.md.
+- Security: no cookies/tokens/logins; no Cloudflare bypass; headless fetches only (hyperresearch fetch / curl). Write only under vault + repo stage4 folder: /Users/shafqat/projects/valuerank-ember11/e3-tencent/repo/research/2026-12-17-ember-1-1-admission/plan/tencent/stage4/
+- Keep tool output light (summaries, files for bulk). Update orchestrator notes so a cut-off can resume via `hyperresearch run resume`.
+
+OUTPUT:
+- `hyperresearch run verify <tag>` and `run finish` if available; save run-verify.json + run-report.json into repo stage4/.
+- Copy final report to repo stage4/final_report.md and run dir (minus huge temp duplicates ok) to repo stage4/run/.
+- Write repo stage4/README.md: method+volume, tier/steps (skips with reasons), reached/not reached, Part A table, Part B table, per-cell verdicts, what stage 4 added, one line: qualifying reports found? Write files early, update as you go.

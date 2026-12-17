@@ -1,0 +1,212 @@
+{
+  "asOf": "2026-12-17",
+  "lane": "E3 Tencent",
+  "note": "Typed change records proposed under O99/O105/O111 for the Tencent plans. Proposed only; E4 decides typing and factors. Every quote is copied verbatim from an archived page (stage path in each record). Dates are Beijing time as printed on the page.",
+  "records": [
+    {
+      "id": "tencent-hy4flash-intl-promo50-2026-11-16",
+      "provider": "Tencent",
+      "plans": [
+        "Token Plan Personal (international)",
+        "Hy Token Plan (China)",
+        "通用 Token Plan (China)"
+      ],
+      "models": [
+        "hy4-flash"
+      ],
+      "date": "2026-11-16",
+      "effective": "2026-11-16 to 2026-12-03 22:59:59 (Beijing)",
+      "type": "metering",
+      "direction": "benign",
+      "factor": 0.5,
+      "factorNote": "invocation fees settled at 50% of list (credit coefficients x0.5); intl 10.938/43.906/0.469 -> 5.469/21.953/0.234; China 10/40/0.4 -> 5/20/0.2 credits per 1M",
+      "quote": "The invocation fees of the following models are settled at 50% (50% off) of the list price. The discount applies only to usage actually incurred during the promotion period. After the promotion ends, the list price will be restored.",
+      "sources": [
+        "stage2/archive/tencent-doc-intl-1300-81316.html",
+        "stage4/archive/cn-1823-140042.html"
+      ],
+      "splitsPartition": false,
+      "reason": "a metering-only coefficient discount (O99): logged, not split; no bundled grant (O111)",
+      "basis": "provider announcement (O77, O101) on Tencent's own pricing page: The invocation fees of the following models are settled at 50% (50% off) of the list price. The discount applies only to usage actually incurred during the promotion period. After the promotion ends, the list price will be restored. [archived: stage2/archive/tencent-doc-intl-1300-81316.html; stage4/archive/cn-1823-140042.html]"
+    },
+    {
+      "id": "tencent-hy4flash-china-limited-2026-11-16",
+      "provider": "Tencent",
+      "plans": [
+        "Hy Token Plan (China)",
+        "通用 Token Plan (China)"
+      ],
+      "models": [
+        "hy4-flash"
+      ],
+      "date": "2026-11-16",
+      "effective": "2026-11-16 to 2026-12-03 22:59:59 (Beijing), printed as 活动时间 for the 5 折 Hy4 flash row",
+      "type": "metering",
+      "direction": "benign",
+      "factor": 0.5,
+      "factorNote": "China Hy4 flash 5 折 row: 10 / 40 / 0.4 -> 5 / 20 / 0.2 credits per 1M; the 50% rule text reads 下列模型调用费用按刊例价格的 50%（5 折） 结算",
+      "quote": "活动时间 ：2026年11月16日起至 2026年12月3日 22:59:59（北京时间） 适用套餐 ：通用 Token Plan、Hy Token Plan 优惠规则 ：下列模型调用费用按刊例价格的 50%（5 折） 结算",
+      "sources": [
+        "stage4/archive/cn-1823-140042.html"
+      ],
+      "splitsPartition": false,
+      "reason": "a metering-only coefficient discount (O99): logged, not split; no bundled grant (O111)",
+      "basis": "provider announcement (O77, O101) on Tencent's activity page: 活动时间 ：2026年11月16日起至 2026年12月3日 22:59:59（北京时间） 适用套餐 ：通用 Token Plan、Hy Token Plan 优惠规则 ：下列模型调用费用按刊例价格的 50%（5 折） 结算 [archived: stage4/archive/cn-1823-140042.html]"
+    },
+    {
+      "id": "tencent-hy4flash-intl-promo1-2026-12-04",
+      "provider": "Tencent",
+      "plans": [
+        "Token Plan Personal (international)"
+      ],
+      "models": [
+        "hy4-flash"
+      ],
+      "date": "2026-12-04",
+      "effective": "2026-12-04 00:00 to 2026-12-16 12:00 (Beijing)",
+      "type": "metering",
+      "direction": "benign",
+      "factor": 0.88,
+      "factorNote": "input coefficient 9.625 / 10.938 = 0.880 (output 38.638/43.906 = 0.880; cached 0.413/0.469 = 0.881)",
+      "quote": "Promotion 1 Promotion Period : 00:00:00 December 4, 2026 to 12:00:00 December 16, 2026 (Beijing time)",
+      "sources": [
+        "stage2/archive/tencent-doc-intl-1300-81316.html"
+      ],
+      "splitsPartition": false,
+      "reason": "coefficient change inside the window and after the 2026-11-26 freshness cutoff; metering only (O99)",
+      "basis": "provider announcement (O77, O101) on Tencent's own pricing page: Promotion 1 Promotion Period : 00:00:00 December 4, 2026 to 12:00:00 December 16, 2026 (Beijing time) [archived: stage2/archive/tencent-doc-intl-1300-81316.html]"
+    },
+    {
+      "id": "tencent-hy4flash-intl-promo1-revert-2026-12-16",
+      "provider": "Tencent",
+      "plans": [
+        "Token Plan Personal (international)"
+      ],
+      "models": [
+        "hy4-flash"
+      ],
+      "date": "2026-12-16",
+      "effective": "2026-12-16 12:00 (Beijing), reverts to list",
+      "type": "metering",
+      "direction": "adverse",
+      "factor": 1.1365,
+      "factorNote": "relative to promo 1: input 10.938 / 9.625 = 1.1365; output 43.906 / 38.638 = 1.1363; cached 0.469 / 0.413 = 1.1356. Relative to list the revert is unchanged.",
+      "quote": "After the promotion ends, the credit prices of applicable models will revert to the list prices shown in Credit Deduction Prices .",
+      "sources": [
+        "stage2/archive/tencent-doc-intl-1300-81316.html"
+      ],
+      "splitsPartition": false,
+      "reason": "reversion to list after Promotion 1 (9.625 -> 10.938); the page does not print a separate 12:00 revert instant for the intl promotion beyond the Promotion 1 end time, so the end time is recorded as printed",
+      "basis": "provider announcement (O77, O101) on Tencent's own pricing page: After the promotion ends, the credit prices of applicable models will revert to the list prices shown in Credit Deduction Prices . [archived: stage2/archive/tencent-doc-intl-1300-81316.html]"
+    },
+    {
+      "id": "tencent-hy4flash-china-limited-2026-12-04",
+      "provider": "Tencent",
+      "plans": [
+        "Hy Token Plan (China)",
+        "通用 Token Plan (China)"
+      ],
+      "models": [
+        "hy4-flash"
+      ],
+      "date": "2026-12-04",
+      "effective": "2026-12-04 00:00:00 to 2026-12-16 12:00:00 (Beijing)",
+      "type": "metering",
+      "direction": "benign",
+      "factor": 0.88,
+      "factorNote": "China Hy4 flash credit prices 10/40/0.4 -> 8.8/35.2/0.352 (8.8 折)",
+      "quote": "优惠活动 1 活动时间 ：2026年12月4日 00:00:00 至 2026年12月16日 12:00:00（北京时间）",
+      "sources": [
+        "stage4/archive/cn-1823-140042.html"
+      ],
+      "splitsPartition": false,
+      "reason": "metering-only credit-price activity (O99)",
+      "basis": "provider announcement (O77, O101) on Tencent's activity page: 优惠活动 1 活动时间 ：2026年12月4日 00:00:00 至 2026年12月16日 12:00:00（北京时间） [archived: stage4/archive/cn-1823-140042.html]"
+    },
+    {
+      "id": "tencent-token-plan-credit-model-2026-08-31",
+      "provider": "Tencent",
+      "plans": [
+        "Token Plan Personal (China, both series)"
+      ],
+      "models": [
+        "all tiers"
+      ],
+      "date": "2026-08-31",
+      "effective": "from 2026-08-31 17:00 (Beijing)",
+      "type": "metering",
+      "direction": "unchanged",
+      "factor": null,
+      "factorNote": "a unit/metering change (credits replace the older deduction model) that pre-dates the window and the 2026-11-26 cutoff; background only",
+      "quote": "套餐自2026年8月31日17:00（北京时间）起调整为积分抵扣模式，详细抵扣规则请参见 套餐内积分抵扣规则 。",
+      "sources": [
+        "stage4/archive/cn-130060-tokenplan.html",
+        "stage4/archive/cn-1823-133811.html"
+      ],
+      "splitsPartition": false,
+      "reason": "background: the deduction unit changed before the window; no window report relies on the older unit",
+      "basis": "provider announcement (O77, O101) on Tencent's own pricing page: 套餐自2026年8月31日17:00（北京时间）起调整为积分抵扣模式，详细抵扣规则请参见 套餐内积分抵扣规则 。 [archived: stage4/archive/cn-130060-tokenplan.html; stage4/archive/cn-1823-133811.html]"
+    },
+    {
+      "id": "tencent-hy4flash-model-list-no-change",
+      "provider": "Tencent",
+      "plans": [
+        "Token Plan Personal (international)",
+        "Hy Token Plan (China)",
+        "通用 Token Plan (China)"
+      ],
+      "models": [
+        "hy4-flash"
+      ],
+      "date": "2026-12-16",
+      "effective": "page last updated 2026-12-15 23:02:01 (China) and 2026-12-16 16:47:26 (intl)",
+      "type": "availability",
+      "direction": "unchanged",
+      "factor": 1,
+      "factorNote": "Hy4 flash is listed on every intl and China tier in the archived pages; no removal found",
+      "quote": "All four tiers support the following models.",
+      "sources": [
+        "stage2/archive/tencent-doc-intl-1300-81315.html",
+        "stage4/archive/cn-130060-tokenplan.html"
+      ],
+      "splitsPartition": false,
+      "reason": "no availability change for Hy4 flash since 2026-11-26; logged as unchanged",
+      "basis": "provider announcement (O77, O101) on Tencent's own pricing page: All four tiers support the following models. [archived: stage2/archive/tencent-doc-intl-1300-81315.html; stage4/archive/cn-130060-tokenplan.html]"
+    },
+    {
+      "id": "tencent-other-model-changes-not-hy4flash",
+      "provider": "Tencent",
+      "plans": [
+        "Token Plan Personal (international)",
+        "Hy Token Plan (China)",
+        "通用 Token Plan (China)"
+      ],
+      "models": [
+        "deepseek-v4-flash (vendor direct)",
+        "hy4-preview",
+        "hy3",
+        "kimi-k3"
+      ],
+      "date": "2026-12-07 to 2026-12-30",
+      "effective": "hy4-preview 2026-12-07; DeepSeek-V4-Flash vendor direct 2026-12-10; hy3 2026-12-30; Kimi K3 cache write from 2026-11-20",
+      "type": "availability",
+      "direction": "adverse",
+      "factor": null,
+      "factorNote": "these are other models; recorded so they are not filed as Hy4 flash changes",
+      "quote": "Hy4-preview (to be discontinued on 2026-12-07); DeepSeek-V4-Flash Official Release (Vendor Direct) (to be discontinued on December 10, 2026); Hy3（将于2026年12月30日下线）",
+      "sources": [
+        "stage2/archive/tencent-doc-intl-1300-81316.html",
+        "stage2/archive/tencent-doc-intl-1300-81315.html",
+        "stage4/archive/cn-130060-tokenplan.html"
+      ],
+      "splitsPartition": false,
+      "reason": "other models; not Hy4 flash; logged only",
+      "basis": "provider announcement (O77, O101) on Tencent's own pricing page: Hy4-preview (to be discontinued on 2026-12-07); DeepSeek-V4-Flash Official Release (Vendor Direct) (to be discontinued on December 10, 2026); Hy3（将于2026年12月30日下线） [archived: stage2/archive/tencent-doc-intl-1300-81316.html; stage2/archive/tencent-doc-intl-1300-81315.html; stage4/archive/cn-130060-tokenplan.html]"
+    }
+  ],
+  "notChanges": [
+    "The 2026-11-26 to 2026-12-17 window contains no Hy4 flash limit, plan price, credit allotment or availability change found on the archived Tencent pages.",
+    "The international Hy4 flash coefficient change on 2026-12-04 and its 2026-12-16 revert are coefficient (metering) moves, not allotment cuts; they are recorded above.",
+    "WorkBuddy and CodeBuddy credit pools are not Token Plan meters; nothing about them is recorded as a Hy4 flash change."
+  ]
+}

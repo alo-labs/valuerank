@@ -1,0 +1,2 @@
+# Decision record
+Recommendation: E4 should NOT add a Tencent Token Plan route on this evidence. Why: terms verified (tiers, inclusion, coefficients, promos) but zero eligible end-user meter reports for Hy4 Flash in window; provider-published coefficients cannot serve as numerator. Alternatives: (a) wait for meter reports; (b) owner decision on O46/O198-style exception (not this stage to grant). Confidence: high on terms, high that no in-window meter report was in reached venues.
