@@ -1,0 +1,22 @@
+url	stage	http_or_error	note
+https://dev.meta.ai/docs/muse-code/pricing	stage1	404	wrong URL guessed; correct page is /docs/pricing-rate-limits (200)
+https://www.meta.ai/muse-code	stage1	401	login wall; dev.meta.ai docs used instead
+https://search.pullpush.io/search/submissions/?q=muse%20code%20ember&after=2026-10-02&size=100	stage1	HTTP Error 403: Forbidden	
+https://search.pullpush.io/search/comments/?q=muse%20code%20ember&after=2026-10-02&size=100	stage1	HTTP Error 403: Forbidden	
+https://search.pullpush.io/search/submissions/?q=ember%201.1%20weekly&after=2026-10-02&size=100	stage1	HTTP Error 403: Forbidden	
+https://search.pullpush.io/search/comments/?q=ember%201.1%20weekly&after=2026-10-02&size=100	stage1	HTTP Error 403: Forbidden	
+https://search.pullpush.io/search/submissions/?q=muse%20code%20usage%20limit&after=2026-10-02&size=100	stage1	HTTP Error 403: Forbidden	
+https://search.pullpush.io/search/comments/?q=muse%20code%20usage%20limit&after=2026-10-02&size=100	stage1	HTTP Error 403: Forbidden	
+https://search.pullpush.io/search/submissions/?q=muse%20code%20weekly%20limit&after=2026-10-02&size=100	stage1	HTTP Error 403: Forbidden	
+https://search.pullpush.io/search/comments/?q=muse%20code%20weekly%20limit&after=2026-10-02&size=100	stage1	HTTP Error 403: Forbidden	
+https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=MetaAI&query=ember&after=2026-10-02&before=2026-12-18&limit=50	stage1	HTTP Error 429: Too Many Requests	
+https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=MetaAI&query=muse%20code&after=2026-10-02&before=2026-12-18&limit=50	stage1	HTTP Error 429: Too Many Requests	
+https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=LocalLLaMA&query=ember&after=2026-10-02&before=2026-12-18&limit=50	stage1	HTTP Error 429: Too Many Requests	
+https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=LocalLLaMA&query=muse%20code&after=2026-10-02&before=2026-12-18&limit=50	stage1	HTTP Error 429: Too Many Requests	
+https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=MuseAgent&query=ember&after=2026-10-02&before=2026-12-18&limit=50	stage1	HTTP Error 429: Too Many Requests	
+https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=MuseAgent&query=muse%20code&after=2026-10-02&before=2026-12-18&limit=50	stage1	HTTP Error 429: Too Many Requests	
+https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=singularity&query=ember&after=2026-10-02&before=2026-12-18&limit=50	stage1	HTTP Error 429: Too Many Requests	
+https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=singularity&query=muse%20code&after=2026-10-02&before=2026-12-18&limit=50	stage1	HTTP Error 429: Too Many Requests	
+https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=*&query=ember&after=2026-10-02	stage1	429	Too Many Requests (retried singly 2026-12-17, still 429); prior 2026-12-12 Arctic archives relied on via stage1 of that run
+https://search.pullpush.io/search/*	stage1	403	Cloudflare challenge page; not bypassed
+https://dev.meta.ai/docs/changelog	stage1	404	no such page; Meta docs/blog/pricing pages used

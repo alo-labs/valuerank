@@ -1,0 +1,8 @@
+url	stage	http_or_error	note
+https://api.github.com/search (HyperResearch search)	stage4	NO_SEARCH	hyperresearch research: crawl4ai has no search provider; search is host/agent search (none in Pi lane)
+https://html.duckduckgo.com/html/?q=muse+code+weekly+usage	stage4	202	bot challenge page (captcha markers); not automated
+https://old.reddit.com/r/MetaAI/search/?q=ember&restrict_sr=1&sort=new&t=month	stage4	200 (landing)	returned "Welcome to Reddit" landing page (145 words); not a source; note deleted from vault
+https://www.reddit.com/r/MetaAI/search.json?q=muse%20code&restrict_sr=1&sort=new&t=week&limit=25	stage4	403	Reddit public JSON blocked; not bypassed
+https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=LocalLLaMA&query=muse%20code&after=2026-12-12&before=2026-12-18&limit=25	stage4	422	Arctic Shift timeout ("slow down"); same for LocalLLaMA ember, MuseAgent ember/muse code, singularity muse code, MetaAI ember
+https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=MetaAI&query=muse&after=2026-12-12&before=2026-12-17&limit=100	stage4	422	Arctic Shift timeout (limit 100 retry); the limit-25 window (to 12-18) was archived instead
+https://dev.meta.ai/docs/muse-code/subscriptions (re-fetch)	stage4	n/a	not refetched in stage 4 (archived in stage1 at 05:05:27Z); crawl4ai vault copy from 05:13Z kept

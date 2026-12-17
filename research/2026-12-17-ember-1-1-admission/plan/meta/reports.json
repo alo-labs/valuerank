@@ -1,0 +1,299 @@
+{
+  "asOf": "2026-12-17",
+  "cutoff": "2026-12-03",
+  "window": {
+    "start": "2026-11-03",
+    "end": "2026-12-03",
+    "previousEnd": "2026-12-03",
+    "extendedTo": "2026-12-17",
+    "queuedAfter": "2026-12-17"
+  },
+  "note": "Meta lane (E3, provider slug meta). Every (model, plan) cell and each candidate reading, with the status the rules give. Counts only end-user measurements priced at API rates; five-hour readings stay five-hour (O80/O82); weekly to monthly x52/12; concordance = largest lower <= 1.20 x smallest upper; the owner's own reading counts as two concordant reports (O234). Tier scaling (O232) is labelled and never counts toward a pair.",
+  "cells": [
+    {
+      "model": "muse-ember-1-1",
+      "plan": "Muse Code Everyday",
+      "fee": 5,
+      "verdict": "no pair; one weekly reading (A1, single observer)",
+      "reportIds": [
+        "slopsubs-a1-ember11-everyday-wk"
+      ],
+      "o86Concordance": "not concordant: one observer"
+    },
+    {
+      "model": "muse-ember-1-1",
+      "plan": "Muse Code High",
+      "fee": 15,
+      "verdict": "no reports",
+      "reportIds": [],
+      "o86Concordance": "none"
+    },
+    {
+      "model": "muse-ember-1-1",
+      "plan": "Muse Code Power",
+      "fee": 50,
+      "verdict": "admitted pair by O234 (owner measurement, two concordant reports)",
+      "reportIds": [
+        "owner-ember11-power-wk"
+      ],
+      "o86Concordance": "passes by O234 standing: 10.92 <= 1.20 x 12.05"
+    },
+    {
+      "model": "muse-ember-1-1",
+      "plan": "Muse Code Maximum",
+      "fee": 200,
+      "verdict": "no reports (O232 scaling deferred per O234)",
+      "reportIds": [],
+      "o86Concordance": "none"
+    },
+    {
+      "model": "muse-ember",
+      "plan": "Muse Code Everyday",
+      "fee": 5,
+      "verdict": "no weekly pair; five-hour reading only (A2, never converted)",
+      "reportIds": [
+        "slopsubs-a2-ember10-everyday-5h"
+      ],
+      "o86Concordance": "not applicable to a weekly pair"
+    },
+    {
+      "model": "muse-ember",
+      "plan": "Muse Code High",
+      "fee": 15,
+      "verdict": "no reports; O233 on hold",
+      "reportIds": [],
+      "o86Concordance": "none"
+    },
+    {
+      "model": "muse-ember",
+      "plan": "Muse Code Power",
+      "fee": 50,
+      "verdict": "no reports; O233 on hold",
+      "reportIds": [],
+      "o86Concordance": "none"
+    },
+    {
+      "model": "muse-ember",
+      "plan": "Muse Code Maximum",
+      "fee": 200,
+      "verdict": "no reports; O233 on hold",
+      "reportIds": [],
+      "o86Concordance": "none"
+    }
+  ],
+  "reports": [
+    {
+      "id": "slopsubs-a1-ember11-everyday-wk",
+      "provider": "Meta",
+      "plan": "Muse Code Everyday",
+      "modelId": "muse-ember-1-1",
+      "effort": "high (clamped)",
+      "observer": "NavHur/slopsubs (PedroNavHur)",
+      "measuredOn": "2026-12-08",
+      "unit": "week",
+      "windowStated": true,
+      "meterMove": "35% -> 63% (28 points; whole-percent gauge, 27-29)",
+      "tokens": {
+        "cachedIn": 150800000,
+        "freshIn": 7900000,
+        "out": 2680000
+      },
+      "listPriceCostUsd": 1.7926,
+      "weeklyAllowanceUsd": {
+        "point": 6.402,
+        "range": [
+          6.181,
+          6.639
+        ]
+      },
+      "monthlyAllowanceUsd": {
+        "point": 27.74,
+        "range": [
+          26.79,
+          28.77
+        ],
+        "conversion": "weekly x 52/12"
+      },
+      "valueMultiple": {
+        "point": 5.55,
+        "range": [
+          5.36,
+          5.75
+        ],
+        "denominator": 5
+      },
+      "o124o165Status": "single observer: not an admitted pair. Archived (SHA-256 below); O165 satisfied",
+      "o86": "not concordant (one observer)",
+      "inside": "Ember 1.1 free week (API promo, Dec 8-15); the plan gauge still moved",
+      "archive": {
+        "file": "research/2026-12-17-ember-1-1-admission/plan/meta/stage1/archive/gh-slopsubs-plans-md.txt",
+        "url": "https://raw.githubusercontent.com/NavHur/slopsubs/main/research/plans.md",
+        "fetchedAt": "2026-12-17T05:05:48Z",
+        "sha256": "fbc7fa76657c0f600863691b0b98fb9cd527c8f5852bb5047d40beff2fde50d3",
+        "bytes": 9114
+      },
+      "archiveAlso": [
+        {
+          "file": "research/2026-12-17-ember-1-1-admission/plan/meta/stage1/archive/gh-slopsubs-pr172.json",
+          "url": "https://api.github.com/repos/NavHur/slopsubs/pulls/172",
+          "fetchedAt": "2026-12-17T05:05:48Z",
+          "sha256": "7bc5fce07b4b411bc4b155d2edb794aaf092300a453b30408dae357583270114",
+          "bytes": 20778
+        }
+      ],
+      "status": "counted as one report, not a pair"
+    },
+    {
+      "id": "slopsubs-a2-ember10-everyday-5h",
+      "provider": "Meta",
+      "plan": "Muse Code Everyday",
+      "modelId": "muse-ember",
+      "effort": "high",
+      "observer": "NavHur/slopsubs",
+      "measuredOn": "2026-11-16",
+      "unit": "five-hour",
+      "windowStated": true,
+      "meterMove": "3% of 5h window (2.5-3.5)",
+      "tokens": {
+        "approx": "10 runs, ~39K input and a few hundred output each"
+      },
+      "listPriceCostUsd": {
+        "upperBound": 0.0405,
+        "note": "cache state unknown"
+      },
+      "fiveHourAllowanceUsd": {
+        "point": 1.35,
+        "range": [
+          1.157,
+          1.62
+        ]
+      },
+      "conversionToWeekly": "none (O80/O82)",
+      "o86": "not applicable (five-hour unit; no weekly/monthly pair)",
+      "archive": {
+        "file": "research/2026-12-17-ember-1-1-admission/plan/meta/stage1/archive/gh-slopsubs-pr84.json",
+        "url": "https://api.github.com/repos/NavHur/slopsubs/pulls/84",
+        "fetchedAt": "2026-12-17T05:05:49Z",
+        "sha256": "3a8da7a5449e299c18b0945ed59eb4b09257e83eec2f6af37fba5c34a9a8ea74",
+        "bytes": 22112
+      },
+      "status": "counted as one five-hour report; not convertible"
+    },
+    {
+      "id": "owner-ember11-power-wk",
+      "provider": "Meta",
+      "plan": "Muse Code Power",
+      "modelId": "muse-ember-1-1",
+      "observer": "ValueRank owner (own Muse Code account)",
+      "measuredOn": "2026-12-16..2026-12-17",
+      "unit": "week",
+      "windowStated": "weekly meter brackets",
+      "meterMove": "dashboard weekly 3-6% vs API spend (8,933 calls, ~96% cache)",
+      "listPriceCostUsd": 7.77,
+      "weeklyAllowanceUsd": {
+        "range": [
+          126,
+          139
+        ],
+        "note": "intersection of five readings' bracket"
+      },
+      "monthlyAllowanceUsd": {
+        "range": [
+          546,
+          602
+        ],
+        "conversion": "weekly x 52/12"
+      },
+      "valueMultiple": {
+        "set": [
+          10.92,
+          11.48,
+          12.05
+        ],
+        "lowerBoundUsedForPlanCost": 10.92
+      },
+      "o124o165Status": "owner measurement counted as two concordant reports (O234); the 2026-12-17 note is dated on the cutoff day, not after it",
+      "o86": "passes by O234 standing (two concordant reports); 10.92 <= 1.20 x 12.05",
+      "archive": {
+        "file": "research/2026-12-17-ember-1-1-admission/plan/meta/reports/archive/owner-muse-power-value-2026-12-17.md",
+        "url": "repo:research/2026-12-17-muse-ember-1-1-plan-reading/2026-12-17-muse-power-value.md",
+        "fetchedAt": "2026-12-17T01:20:00Z",
+        "sha256": "5142a8fbcd0a0981505fcdc9c835792b27c2bf3debc8277293883cb02f43630a",
+        "bytes": 2465
+      },
+      "caveats": [
+        "observed usage, capacity not established",
+        "~96% cached mix may not transport",
+        "weekly meter carried Everyday usage over after the mid-week upgrade (inferred)"
+      ],
+      "status": "admitted pair (O234); already routed as muse-code-power-muse-ember-1-1-owner-reading"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "hn-sieve-2026-12-17",
+      "reason": "qualitative mention; no gauge % or tokens/dollars",
+      "archive": {
+        "file": "research/2026-12-17-ember-1-1-admission/plan/meta/stage1/archive/hn-muse_code_ember.json",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?query=muse%20code%20ember&numericFilters=created_at_i>1760227200&hitsPerPage=50",
+        "fetchedAt": "2026-12-17T05:06:03Z",
+        "sha256": "26c67f56e9aa566f65087b01c77a7bc947590975596ea7af63f9426a5700b804",
+        "bytes": 240460
+      }
+    },
+    {
+      "id": "slopsubs-feat-plans-ghsearch",
+      "reason": "same observer and measurement as A1 (restatement)",
+      "archive": {
+        "file": "research/2026-12-17-ember-1-1-admission/plan/meta/stage1/archive/ghsearch-ember-weekly.json",
+        "url": "https://api.github.com/search/issues?q=muse%20code%20ember%20weekly&per_page=30",
+        "fetchedAt": "2026-12-17T05:06:12Z",
+        "sha256": "d2de757a1c08646d0cb3fa3516b7407a04719acfcf6fb89d68797a614db88640",
+        "bytes": 222316
+      }
+    },
+    {
+      "id": "developing-today-1167-1301",
+      "reason": "pooled High account, no model, no tokens: plan level only",
+      "archive": {
+        "file": "research/2026-12-17-ember-1-1-admission/plan/meta/stage2/archive/gh-devtoday-1301.json",
+        "url": "https://api.github.com/repos/developing-today/code/issues/1301/comments?per_page=100",
+        "fetchedAt": "2026-12-17T05:07:43Z",
+        "sha256": "9bb42bf1eab41ce21f1e66d5b1a7b90443d6bbc8579484b91e8880c9b9c9a938",
+        "bytes": 27342
+      }
+    },
+    {
+      "id": "masc-pr54694",
+      "reason": "Ember 1.0 session, gauge did not move (3%->3%, 1%->1%): below resolution",
+      "archive": {
+        "file": "research/2026-12-17-ember-1-1-admission/plan/meta/stage2/archive/gh-masc-pr54694.json",
+        "url": "https://api.github.com/repos/jeong-sik/masc/pulls/54694",
+        "fetchedAt": "2026-12-17T05:07:43Z",
+        "sha256": "6996c2d4e9d97c8c64817a31571ae69e36b0a47eefbf8c2e99bb4634038871c9",
+        "bytes": 32779
+      }
+    },
+    {
+      "id": "reddit-metaai-2026-12-12..18",
+      "reason": "25 referral-code posts; no gauge reading",
+      "archive": {
+        "file": "research/2026-12-17-ember-1-1-admission/plan/meta/stage4/archive/arcticshift-metaai-muse-2026-12-12.json"
+      }
+    },
+    {
+      "id": "reddit-singularity-ember-2026-12-12..18",
+      "reason": "one post, no reading",
+      "archive": {
+        "file": "research/2026-12-17-ember-1-1-admission/plan/meta/stage4/archive/arcticshift-singularity-ember-2026-12-12.json"
+      }
+    }
+  ],
+  "queued": [],
+  "notReached": [
+    "Reddit 2026-12-13..17 for LocalLLaMA, MuseAgent, singularity (muse code) and MetaAI (ember) — Arctic Shift 422 timeouts",
+    "PullPush (403)",
+    "X and Threads search (login walls)",
+    "linux.do and Zhihu (403 / Cloudflare)"
+  ]
+}

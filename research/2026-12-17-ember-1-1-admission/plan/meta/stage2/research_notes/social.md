@@ -1,0 +1,4 @@
+# Stage 2 lane: social (Reddit mirrors, HN, Bluesky, V2EX, X-by-id)
+Sweeps this stage: Arctic Shift MetaAI posts 2026-12-12..18 limit25 -> HTTP 422 timeout (logged, not counted); HN sieve author history -> single 2026-12-17 comment with NO gauge figure ("unlimited Muse Ember this month", Everyday subscription stated, no %/tokens/$ meter pairing) — not a reading; V2EX sov2ex search "muse code ember" -> 34067 generic hits, top hits unrelated (old) — no Muse Code gauge reading in retrieved hits; Bluesky/HN carried from Stage 1 sweeps (no gauge pairing).
+Reddit 2026-12-13..17 remains NOT covered (Arctic 429/422, PullPush 403, reddit.com not bypassed). Prior record to 2026-12-12 (r/MetaAI etc. in 2026-12-12 archives) stands: Wren-Assistant qualitative only, BladeMasterRUSH mixed-model $50-plan token estimate (no meter) — neither qualifying.
+No second observer found in this lane.
