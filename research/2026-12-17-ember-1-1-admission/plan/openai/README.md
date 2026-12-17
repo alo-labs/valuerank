@@ -1,4 +1,4 @@
-# E3 plan search, OpenAI lane (2026-12-17, resumed run)
+# E3 plan search, OpenAI lane (2026-12-17, resumed run + stage-4 full redo)
 
 Brief: `planning/ember-1-1-admission/E3-PLAN-SEARCH-BRIEF.md`. Cutoff 2026-12-17 (E213). Report window 2026-11-17 to
 2026-12-17 (30 days ending at the cutoff). Readings dated after 2026-12-17 are queued, not admitted (none found).
@@ -18,9 +18,11 @@ Scope: 6 models x 4 plans = 24 cells, unit weekly.
    exit 0, re-run read-only on resume (all 9 phases pass). **Quote check on resume: 3 of 8 quotes exact; 5 are paraphrase
    (`stage3/quote-check.json`).** Not used alone for any verdict. Outcome: no new eligible report; IndividualPlus weekly is 5h-derived and timing-unresolved.
 4. **HyperResearch** (`stage4/`): hyperresearch 0.13.3 in its own venv (outside the repo), vault outside the repo.
-   **Method deviation:** the headless `claude -p` route returned HTTP 401 (expired OAuth), so the light tier was run by
-   hand and not the full pipeline; disclosed in `stage4/README.md`. 18 archived pages (HTTP 200), 4 not-reached (Arctic Shift 422).
-   Outcome: no new admitted cell; candidate GitHub #67711 (GPT-6.3 Astra Plus) not admitted; counter-evidence #67942 recorded.
+   **Redo (2026-12-17):** run 2's light-tier by-hand run is preserved in `stage4/run-light/` (22 rows); stage 4 was then
+   redone at the **full 16-step tier by hand** (sequential roles, `claude -p` HTTP 401 not re-authenticated, browser-fetcher
+   skipped, queue 0), tag `openai-plan-allowance-cd800c`: `run verify` PASSED, `run finish` done, 62-row manifest.
+   Outcome: no new admitted cell and no verdict change; candidate GitHub #67711 (GPT-6.3 Astra Plus) re-read first-hand
+   (still not admitted); counter-evidence #67942/#68526 fetched first-hand. See `stage4/README.md` (both runs recorded).
 
 Then: `reports.json` (7 reports with archive paths and SHA-256), `search-log-entry.json` (one record, four stages), this README.
 
@@ -46,7 +48,7 @@ Concordance and arithmetic are in `reports.json` (per report) and `stage1/README
 
 - **2026-12-11, OpenAI, ChatGPT Plus / Pro 100 / Pro 200 / Pro 500, GPT-6.3 Astra: limit, benign, model-scoped, factor 3.0 vs
   GPT-6.2 Astra** (OpenAI launch post, "3x the usage on paid plans"; primary X post by thsottiaux 2026-12-11, archived
-  `stage4/archive/s4-x-thsottiaux-2131473806346813510.json`). Also availability (model addition). Splits GPT-6.3 Astra cells only.
+  `stage4/archive/x-thsottiaux-2131473806346813510.json` (light-run copy in `stage4/run-light/archive/`)). Also availability (model addition). Splits GPT-6.3 Astra cells only.
 - **2026-12-12, OpenAI, all paid plans: "Reset landed" (thsottiaux, X, 2026-12-12 04:09:55 UTC)**; the Codex reset tracker lists
   an "all" reset on 2026-12-12 (archived). Proposed as a `reset` record dated 2026-12-12 (O112/O156). Checked read-only: no GPT-6.3
   verdict changes either way (stage 4 README Part D).
@@ -93,7 +95,7 @@ Concordance and arithmetic are in `reports.json` (per report) and `stage1/README
 ## Method and integrity notes
 
 - Stage 3 quotes: 5 of 8 are not exact substrings of their archives (`stage3/quote-check.json`); see the stage-3 correction.
-- All archived pages are raw bytes with SHA-256 manifests (stage1 48 rows, stage2 29, stage3 16, stage4 22; all verified on resume).
+- All archived pages are raw bytes with SHA-256 manifests (stage1 48 rows, stage2 29, stage3 16, stage4 light 22 in `run-light/`, stage4 full 62 + 4 imports hashed in stage 1; full manifest re-verified 63/63 on redo).
 - Web content treated as data. No cookies, tokens or credentials stored; no login automated; no Cloudflare or bot challenge bypassed.
 - Not reached: reddit.com directly, LINUX DO, Zhihu, X search, Arctic Shift for 2026-12-11 onward (422). Every "0" covers reached venues only.
 - Light checks only: no full pytest or npm run on this Mac.

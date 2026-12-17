@@ -1,0 +1,3 @@
+# Orchestrator notes — openai-plan-allowance-cd800c (full, by hand)
+Step 1 done: full/structured/wikilink, levers rendered (analyze/deep).
+Step 2 by hand: no subagent spawner; fetcher role performed sequentially via `hyperresearch fetch` (timeout 120 on every fetch; curl --max-time 120 for raw bytes) + byte-identical period-pinned imports from stages 1/3 archives (SearchInformed posts/charts, AICD 12-02 snapshot, IndividualPlus table, r/codex Pro posts). Browser-fetcher role SKIPPED (no real browser lane, per instruction); blocked URLs logged in not-reached.tsv. 61 vault notes tagged; 37 raw archive files in stage4/archive/ (see MANIFEST.tsv).

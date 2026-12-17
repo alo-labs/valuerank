@@ -1,0 +1,207 @@
+{
+ "sub_questions": [
+  "What limit, price, metering or model-availability changes did OpenAI announce or put in force since 2026-11-26 for Plus, Pro 100, Pro 200 and Pro 500 (typed, with verbatim quotes)?",
+  "What weekly allowance does GPT-6.2 Sol get on ChatGPT Plus, and is it concordant between two independent window-stated observers?",
+  "What weekly allowance does GPT-6.2 Astra get on ChatGPT Plus, and is it concordant between two independent window-stated observers?",
+  "Does GPT-6.3 Astra on ChatGPT Plus have a second window-stated weekly observer besides AI Coding Daily (2026-12-12)?",
+  "Are there any eligible priced weekly or monthly reports for GPT-6 Luna, GPT-6.1 Terra or GPT-6.1 Sol on any plan in the window?",
+  "Are there any eligible priced weekly or monthly reports on Pro 100, Pro 200 or Pro 500 for any cohort model in the window?",
+  "What counter-evidence bears on the 2026-12-11 3x claim (notably the Pro two-account test) and could overturn the change record?"
+ ],
+ "entities": [
+  {
+   "name": "GPT-6 Luna",
+   "type": "model",
+   "required_fields": [
+    "weekly allowance per plan",
+    "five-hour allowance (kept in 5h)",
+    "observer/date/eligibility flags"
+   ]
+  },
+  {
+   "name": "GPT-6.1 Terra",
+   "type": "model",
+   "required_fields": [
+    "weekly allowance per plan",
+    "five-hour allowance (kept in 5h)",
+    "observer/date/eligibility flags"
+   ]
+  },
+  {
+   "name": "GPT-6.1 Sol",
+   "type": "model",
+   "required_fields": [
+    "weekly allowance per plan",
+    "five-hour allowance (kept in 5h)",
+    "observer/date/eligibility flags"
+   ]
+  },
+  {
+   "name": "GPT-6.2 Sol",
+   "type": "model",
+   "required_fields": [
+    "weekly allowance per plan",
+    "five-hour allowance (kept in 5h)",
+    "observer/date/eligibility flags"
+   ]
+  },
+  {
+   "name": "GPT-6.2 Astra",
+   "type": "model",
+   "required_fields": [
+    "weekly allowance per plan",
+    "five-hour allowance (kept in 5h)",
+    "observer/date/eligibility flags"
+   ]
+  },
+  {
+   "name": "GPT-6.3 Astra",
+   "type": "model",
+   "required_fields": [
+    "weekly allowance per plan",
+    "five-hour allowance (kept in 5h)",
+    "observer/date/eligibility flags"
+   ]
+  },
+  {
+   "name": "ChatGPT Plus ($20)",
+   "type": "plan",
+   "required_fields": [
+    "per-model weekly readings",
+    "concordance per cell"
+   ]
+  },
+  {
+   "name": "ChatGPT Pro 100 ($100)",
+   "type": "plan",
+   "required_fields": [
+    "per-model weekly readings",
+    "concordance per cell"
+   ]
+  },
+  {
+   "name": "ChatGPT Pro 200 ($200)",
+   "type": "plan",
+   "required_fields": [
+    "per-model weekly readings",
+    "concordance per cell"
+   ]
+  },
+  {
+   "name": "ChatGPT Pro 500 ($500)",
+   "type": "plan",
+   "required_fields": [
+    "per-model weekly readings",
+    "concordance per cell"
+   ]
+  },
+  {
+   "name": "AI Coding Daily",
+   "type": "observer",
+   "required_fields": [
+    "readings",
+    "dates",
+    "plan sections"
+   ]
+  },
+  {
+   "name": "FinalEditor5344 / SearchInformed",
+   "type": "observer",
+   "required_fields": [
+    "readings",
+    "windows",
+    "chart figures"
+   ]
+  },
+  {
+   "name": "IndividualPlus2011",
+   "type": "observer",
+   "required_fields": [
+    "5h readings",
+    "derived weekly",
+    "window stated?"
+   ]
+  },
+  {
+   "name": "scottconverse (GitHub #67711)",
+   "type": "observer",
+   "required_fields": [
+    "token ledger",
+    "weekly move",
+    "window",
+    "anomaly claim"
+   ]
+  }
+ ],
+ "required_formats": [
+  "Part A typed change table since 2026-11-26 with verbatim quotes",
+  "Part B eligible-report table with eligibility flags per report",
+  "per-cell verdict table (6 models x 4 plans) with concordance test per cell",
+  "counter-evidence section"
+ ],
+ "required_sections": [
+  "## 5. Per-cell verdicts and what would settle each cell"
+ ],
+ "required_section_headings": [
+  "## 1. OpenAI plan terms and changes since 2026-11-26",
+  "## 2. GPT-6.2 Sol and GPT-6.2 Astra on ChatGPT Plus: the two passing cells",
+  "## 3. GPT-6.3 Astra: the open Plus cell and the counter-evidence",
+  "## 4. The hunt for a second observer and for Pro-tier readings",
+  "## 5. Per-cell verdicts and what would settle each cell"
+ ],
+ "time_horizons": [
+  "to 2026-12-17"
+ ],
+ "time_periods": [
+  {
+   "period": "2026-11-17 to 2026-12-17",
+   "type": "report-window",
+   "primary_source": "dated end-user posts tying a weekly/monthly meter to API-priced dollars or tokens for one named model on one named tier",
+   "issuer": "OpenAI plan users (AI Coding Daily, SearchInformed, Reddit/GitHub observers)"
+  },
+  {
+   "period": "since 2026-11-26",
+   "type": "freshness-window",
+   "primary_source": "OpenAI launch post, release notes, help pages and Codex changelog as updated 2026-12-11..2026-12-14",
+   "issuer": "OpenAI"
+  },
+  {
+   "period": "2026-11-26 to 2026-11-29",
+   "type": "event-anchored",
+   "primary_source": "SearchInformed benchmark posts 1y753sp and 1y8h9ix with chart JPEGs",
+   "issuer": "FinalEditor5344 (SearchInformed)"
+  },
+  {
+   "period": "2026-12-12",
+   "type": "event-anchored",
+   "primary_source": "AI Coding Daily GPT-6.3 Astra Plus row and IndividualPlus2011 table",
+   "issuer": "AI Coding Daily; IndividualPlus2011"
+  },
+  {
+   "period": "2026-12-11",
+   "type": "event-anchored",
+   "primary_source": "OpenAI introducing-GPT-6.3-Astra post, release notes and thsottiaux X launch post",
+   "issuer": "OpenAI; thsottiaux"
+  }
+ ],
+ "scope_conditions": [
+  "OpenAI first-party plans only (Plus, Pro 100/200/500); efforts pool per model (O87)",
+  "Eligible report: dated 2026-11-17..2026-12-17, opened, one model, one named tier, meter tied to API-priced dollars/tokens same span, window stated; five-hour readings stay five-hour and never convert (O80/O82); weekly to monthly x52/12",
+  "Provider marketing figures and published multipliers are terms, never measurements; only end-user measurements priced at API rates count",
+  "Concordant pair (O86): largest lower <= 1.20 x smallest upper; readings after 2026-12-17 queued, not admitted",
+  "No cookies/tokens/logins; no Cloudflare bypass; headless fetches only (hyperresearch fetch / curl with timeout)"
+ ],
+ "pipeline_tier": "full",
+ "response_format": "structured",
+ "citation_style": "wikilink",
+ "levers": {
+  "register": "analyze",
+  "register_confidence": "high",
+  "domain_notes": "Sourcing: primary OpenAI pages (launch post, help centre, release notes, API pricing/model pages) for Part A terms; dated venue APIs and raw issue/post bodies (AI Coding Daily, Arctic Shift Reddit archives, GitHub openai/codex issues, HN Algolia, Bluesky) for Part B meter reports. A qualifying reading must pair a weekly/monthly gauge move with known tokens/list-cost for one named model+tier with a stated window and an archive hash. Recency to the 2026-12-17 cutoff matters; post-cutoff readings are queued.",
+  "inference_depth": "deep",
+  "rationale": {
+   "register": "query asks for measured allowances and yes/no second-observer + pass/fail verdicts per cell - evaluation-shaped",
+   "inference_depth": "answer likely lives in gray literature (GitHub issues, Reddit mirrors, tracker rows); inference over absences required"
+  }
+ }
+}

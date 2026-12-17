@@ -1,0 +1,112 @@
+{
+ "clusters": [
+  {
+   "cluster_id": "3x-claim-vs-pro-test",
+   "fight": "Is GPT-6.3 Astra usage ~3x 6.2 Astra on paid plans (launch claim) or ~1.06x per token (Pro two-account test)?",
+   "side_a": {
+    "position": "3X usage on paid plans, permanent",
+    "claims": [
+     "We are launching GPT-6.3 Astra with 3x the usage on paid plans"
+    ],
+    "sources": [
+     "introducing-gpt63-astra-openai",
+     "x-thsottiaux-2131473806",
+     "x-thsottiaux-2131981965"
+    ]
+   },
+   "side_b": {
+    "position": "Per-token weekly cost ~1.06x vs 6.2 (3.21M vs 3.40M weighted tokens/point)",
+    "claims": [
+     "6.3 Astra costs 1.06x a 6.2 token per weekly point"
+    ],
+    "sources": [
+     "67942"
+    ]
+   },
+   "evidence_quality_delta": "A: provider announcement + AICD Plus hull consistent with a raise on Plus; B: single observer controlled test on Pro, credit weights not API prices \u2014 neither is a priced pair",
+   "scope_overlap": "possibly scoped differently (Plus vs Pro; credit weights vs dollars) \u2014 both could hold; genuine decision relevance high because the typed limit record assumes 3.0 on all paid plans",
+   "decision_relevance": "high"
+  },
+  {
+   "cluster_id": "gpt63-plus-second-observer",
+   "fight": "Does GPT-6.3 Astra Plus have a second eligible weekly observer (IndividualPlus derived / #67711 token ledger) or only AICD?",
+   "side_a": {
+    "position": "AICD is the sole firm weekly observer; others fail window/pricing legs",
+    "claims": [
+     "weekly hull $120.31-170.86 (AICD)",
+     "week $106.80 is 5h x6 derivation, no windowStart"
+    ],
+    "sources": [
+     "ai-subscription-usage-limits-chatgpt-vs-claude-vs-gemini-20-vs-100-plans-ai-codi",
+     "individualplus2011-table"
+    ]
+   },
+   "side_b": {
+    "position": "#67711 is window-stated and concordant arithmetically (~$103-112/wk, 1.08 vs hull) so it could pair",
+    "claims": [
+     "weekly 29% to 54% (25 pts), 60,160,028 tokens, window stated"
+    ],
+    "sources": [
+     "67711"
+    ]
+   },
+   "evidence_quality_delta": "A stronger on eligibility rules (O194/O82/no-observer-pricing/anomaly); B stronger on window statedness alone",
+   "scope_overlap": "genuine disagreement on admissibility, not on arithmetic",
+   "decision_relevance": "high"
+  },
+  {
+   "cluster_id": "shared-meter-effect",
+   "fight": "Did the Dec 14 Chat/Work shared meter change effective limits (faster drawdown reports) or only metering scope with no sizes?",
+   "side_a": {
+    "position": "Metering only, no sizes published, splits nothing",
+    "claims": [
+     "usage allowance will be shared across ChatGPT and Codex"
+    ],
+    "sources": [
+     "understanding-chatgpt-and-codex-shared-usage-limits-openai-help-center",
+     "chatgpt-release-notes-openai-help-center"
+    ]
+   },
+   "side_b": {
+    "position": "Users report lower per-token multiplier / moved resets after merge (#68496/#68137/#68494)",
+    "claims": [
+     "977,982,830 vs 290,963,925 tokens at 50%"
+    ],
+    "sources": [
+     "68496",
+     "68137"
+    ]
+   },
+   "evidence_quality_delta": "A: primary text with no sizes; B: unpriced observer claims, mixed models/efforts",
+   "scope_overlap": "scoped differently \u2014 report can be true as experience without proving a size change",
+   "decision_relevance": "medium"
+  },
+  {
+   "cluster_id": "dec12-reset-effect",
+   "fight": "Did the Dec 12 'Reset landed' reset split the GPT-6.3 partition (O112/O156)?",
+   "side_a": {
+    "position": "Propose reset record 2026-12-12; build check shows no verdict change either way",
+    "claims": [
+     "Reset landed",
+     "tracker lists an all reset"
+    ],
+    "sources": [
+     "x-thsottiaux-2131602423",
+     "codex-si-resets"
+    ]
+   },
+   "side_b": {
+    "position": "No registered split needed; AICD row is post-reset and still single-observer",
+    "claims": [
+     "weekly hull $120.31-170.86"
+    ],
+    "sources": [
+     "ai-subscription-usage-limits-chatgpt-vs-claude-vs-gemini-20-vs-100-plans-ai-codi"
+    ]
+   },
+   "evidence_quality_delta": "both sides agree on facts; disagreement is classificatory",
+   "scope_overlap": "both right on facts",
+   "decision_relevance": "medium"
+  }
+ ]
+}

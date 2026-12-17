@@ -1,0 +1,34 @@
+# Draft C — must_read_note_ids (n=31)
+Angle: synthesis/practitioner (see draft-angles.md)
+
+- interim-gpt63-plus-second-observer
+- interim-3x-claim-vs-pro-test
+- interim-gpt62-pairs-concordance
+- interim-shared-meter-sizes
+- pricingmd
+- pricing-openai-api
+- gpt-63-astra-model-openai-api
+- understanding-chatgpt-and-codex-shared-usage-limits-openai-help-center
+- about-chatgpt-pro-tiers-openai-help-center
+- chatgpt-rate-card-for-enterprise-and-edu-credit-based-pricing-openai-help-center
+- aicodingdaily-2026-12-02-snapshot
+- searchinformed-sol62-post
+- searchinformed-astra62-post
+- 67942
+- 67711
+- 68526
+- 68496
+- 68137
+- codex-si-resets
+- learn-whatsnew-gpt63
+- oa-topic-1429732-launch
+- oa-topic-1411466-keepseparate
+- choosing-a-model-in-chatgpt-openai-help-center
+- gh-search-codex-plus-limit
+- gh-search-codex-allowance
+- oa-community-pro500
+- oa-community-pro100-63
+- v2ex-codex63
+- qiita-astra
+- arctic-author-individualplus
+- arctic-author-finaleditor

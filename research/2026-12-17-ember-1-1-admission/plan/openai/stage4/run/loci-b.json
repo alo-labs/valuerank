@@ -1,0 +1,40 @@
+{
+ "loci": [
+  {
+   "name": "gpt62-pairs-concordance",
+   "one_line": "Are the GPT-6.2 Sol/Astra Plus pairs truly concordant under O86 with tight bounds?",
+   "flavor": "technical",
+   "importance": 9,
+   "uncertainty": 4,
+   "disagreement": 3,
+   "decision_impact": 9,
+   "source_budget": 10,
+   "rationale": "Hull vs tight-bounds readings-encoding decides whether both cells pass; arithmetic must be re-derived.",
+   "corpus_evidence": [
+    "aicodingdaily-2026-12-02-snapshot",
+    "searchinformed-sol62-post",
+    "searchinformed-astra62-post"
+   ]
+  },
+  {
+   "name": "gpt63-plus-second-observer",
+   "one_line": "Second-observer admissibility for GPT-6.3 Astra Plus",
+   "flavor": "dialectical",
+   "importance": 10,
+   "uncertainty": 8,
+   "disagreement": 7,
+   "decision_impact": 10,
+   "source_budget": 15,
+   "rationale": "Duplicate of analyst A locus (dedupe).",
+   "corpus_evidence": [
+    "67711"
+   ]
+  }
+ ],
+ "skip_loci": [
+  {
+   "name": "reset-split-effect",
+   "reason": "Build check shows no verdict change; classificatory only."
+  }
+ ]
+}

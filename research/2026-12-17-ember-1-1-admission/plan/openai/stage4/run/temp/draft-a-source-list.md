@@ -1,0 +1,32 @@
+# Draft A — must_read_note_ids (n=29)
+Angle: strongest-thesis/breadth (see draft-angles.md)
+
+- interim-gpt63-plus-second-observer
+- interim-3x-claim-vs-pro-test
+- interim-gpt62-pairs-concordance
+- interim-shared-meter-sizes
+- introducing-gpt63-astra-openai
+- chatgpt-release-notes-openai-help-center
+- understanding-chatgpt-and-codex-shared-usage-limits-openai-help-center
+- about-chatgpt-pro-tiers-openai-help-center
+- pricingmd
+- pricing-openai-api
+- gpt-63-astra-model-openai-api
+- ai-subscription-usage-limits-chatgpt-vs-claude-vs-gemini-20-vs-100-plans-ai-codi
+- aicodingdaily-2026-12-02-snapshot
+- searchinformed-sol62-post
+- searchinformed-astra62-post
+- individualplus2011-table
+- 67711
+- 67942
+- 68526
+- x-thsottiaux-2131473806
+- x-thsottiaux-2131602423
+- x-thsottiaux-2131981965
+- x-semianalysis-2132309660
+- codex-si-resets
+- gh-search-codex-63-weekly
+- arctic-codex-pro-posts-dec
+- 68494
+- choosing-a-model-in-chatgpt-openai-help-center
+- agentic-tools-in-chatgpt-openai-help-center

@@ -1,0 +1,91 @@
+{
+ "tensions": [
+  {
+   "name": "3x paid plans vs Pro 1.06x test",
+   "side_a": {
+    "position": "GPT-6.3 Astra has 3X usage on paid plans (permanent)",
+    "evidence": "Launch post + thsottiaux X 2026-12-11/12-13; AICD Plus hull consistent with raise",
+    "proponents": [
+     "introducing-gpt63-astra-openai",
+     "x-thsottiaux-2131473806",
+     "x-thsottiaux-2131981965"
+    ]
+   },
+   "side_b": {
+    "position": "Per-token weekly cost is ~1.06x vs 6.2 on Pro (credit weights)",
+    "evidence": "Two-account test: 3.40M (6.2) vs 3.21M (6.3) weighted tokens per point",
+    "proponents": [
+     "67942"
+    ]
+   },
+   "resolution": "Commit: 3.0 stands as the provider-announced typed record (all paid plans) WITH counter-evidence disclosed. Load-bearing reason: primary announcement wording covers paid plans generally, while #67942 is a credit-weight test (not API-priced dollars) on Pro only \u2014 it contests the Pro arm without overturning the announcement or creating an admitted reading. Flagged for E4.",
+   "origin": "comparisons",
+   "decision_relevance": "high"
+  },
+  {
+   "name": "#67711 concordance vs eligibility",
+   "side_a": {
+    "position": "#67711 (~$103-112/wk arith) concords with AICD hull (1.08) and is window-stated, so it should pair",
+    "evidence": "Token ledger 60,160,028 + weekly 25 pts over stated window",
+    "proponents": [
+     "67711"
+    ]
+   },
+   "side_b": {
+    "position": "#67711 is not admitted: observer does not price at API rates and states an accounting anomaly",
+    "evidence": "Observer disclaimer + reconcile request; build anomaly rule; IndividualPlus weekly likewise derived",
+    "proponents": [
+     "individualplus2011-table",
+     "ai-subscription-usage-limits-chatgpt-vs-claude-vs-gemini-20-vs-100-plans-ai-codi"
+    ]
+   },
+   "resolution": "Commit: side B. Concordance (O86) is one leg; observer-priced measurement and non-anomaly are separate legs. #67711 stays candidate-only; GPT-6.3 Plus FAIL (1).",
+   "origin": "comparisons",
+   "decision_relevance": "high"
+  },
+  {
+   "name": "Shared meter sizes: none published vs faster drawdown",
+   "side_a": {
+    "position": "Metering only, no sizes, splits nothing",
+    "evidence": "Help 20001625 shared-allowance text with no sizes; release notes merge wording",
+    "proponents": [
+     "understanding-chatgpt-and-codex-shared-usage-limits-openai-help-center",
+     "chatgpt-release-notes-openai-help-center"
+    ]
+   },
+   "side_b": {
+    "position": "Effective allowance fell for some Pro users after Dec 14/15 merge",
+    "evidence": "#68496/#68137/#68494 percent/token claims, mixed models/efforts, cause not established",
+    "proponents": [
+     "68496",
+     "68137"
+    ]
+   },
+   "resolution": "Commit: metering-only record; size question open, flagged for E4. Load-bearing reason: primary text publishes no sizes and observer claims cannot isolate model/effort/merge effects.",
+   "origin": "orphan-scan",
+   "decision_relevance": "medium"
+  },
+  {
+   "name": "Hull vs tight-bounds encoding for 6.2 passes",
+   "side_a": {
+    "position": "Hull encoding (valueLower/Upper spanning efforts) passes both 6.2 Plus cells",
+    "evidence": "Precedent aicodingdaily-plus-sol62-wk; ratios 0.80/0.94",
+    "proponents": [
+     "aicodingdaily-2026-12-02-snapshot",
+     "searchinformed-sol62-post",
+     "searchinformed-astra62-post"
+    ]
+   },
+   "side_b": {
+    "position": "Tight per-effort bounds could flip marginal cells (shown for 6.3: fails either way)",
+    "evidence": "Readings-encoding sensitivity computed in stage-1/TDD analysis",
+    "proponents": [
+     "ai-subscription-usage-limits-chatgpt-vs-claude-vs-gemini-20-vs-100-plans-ai-codi"
+    ]
+   },
+   "resolution": "Commit: hull encoding per precedent; sensitivity disclosed. GPT-6.3 FAIL is encoding-invariant; 6.2 passes are encoding-dependent and flagged for E4 confirmation.",
+   "origin": "contradiction-graph",
+   "decision_relevance": "medium"
+  }
+ ]
+}
