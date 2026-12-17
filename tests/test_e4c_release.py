@@ -144,5 +144,11 @@ def test_o236_token_replaces_placeholder_in_code_and_data():
 def test_price_records_review_records_e4b_and_e170():
     doc = json.loads((ROOT / "data/price_records.json").read_text())
     assert doc["observedAt"].startswith("2026-12-17")
-    assert doc["records"] == []
-    assert "E4b" in doc["review"] and "unverified" in doc["review"]
+    # E366 (phase A): four in-force banded records replace the empty registry; the
+    # E4b review still records that no superseded/promotional tariff is in force and
+    # that Fable 5.2 (no provider-page long rates) stays unverified.
+    assert {r["id"] for r in doc["records"]} == {
+        "openai-gpt-6-luna-banded-2026-12-17", "openai-gpt-6-1-sol-banded-2026-12-17",
+        "anthropic-claude-haiku-5-5-banded-2026-12-17", "meta-muse-ember-1-0-banded-2026-12-17"}
+    assert all(r["kind"] == "banded" and r["tariffStatus"] == "in-force" for r in doc["records"])
+    assert "E4b" in doc["review"] and "unverified" in doc["review"] and "E366" in doc["review"]

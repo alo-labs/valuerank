@@ -452,7 +452,16 @@ def valuation_contract(caveat: str | None) -> dict:
 # the 2026-10-17 snapshot), which identifies the prices AA applied. Price records registered beyond AA's displayed
 # prices (E141) name superseded or promotional tariffs; when AA's cost reconciles with one of them instead, the join
 # decides between exact revaluation and owner decision O29.
+# E366: a banded (in-force long-context) record explains a cost that prices part of the demand at the provider's long
+# rates; the gate tries such records after the flat check and before superseded ones, and the compatible outcome
+# carries the implied band tokens and the record id. Nothing else changes.
 VALUATION_TOLERANCE = 1e-9
+# E366: an implied band count must sit within this of a whole number. AA publishes category costs as binary floats
+# derived from integer token counts at few-decimal prices, so an exactly-solved count lands within ~1e-6 tokens of an
+# integer (measured <= 2e-6 over the flipped rows); a non-integer solution (Fable 5.2) is ~0.15-0.85 tokens away. The
+# relative 1e-9 (the VALUATION_TOLERANCE scale) with a 1e-6-token floor separates the two by orders of magnitude.
+BAND_TOKEN_TOLERANCE = 1e-9
+BAND_TOKEN_FLOOR = 1e-6
 INPUT_CATEGORIES = {"input": "nonCacheInput", "cacheRead": "cacheRead", "cacheWrite": "cacheWrite"}
 GATE_COMPATIBLE = "compatible as captured"
 GATE_REVALUED = "compatible after evidenced revaluation"
@@ -504,26 +513,117 @@ def reconciles(page: dict, prices: dict) -> bool | None:
     return abs(output - tokens["output"]) <= VALUATION_TOLERANCE * tokens["output"] and input_ok
 
 
+def _band_count(value: float, total) -> int | None:
+    """E366: a solved band count, or None unless it is a whole number within [0, total] (BAND_TOKEN_TOLERANCE)."""
+
+    rounded = round(value)
+    if abs(value - rounded) > max(BAND_TOKEN_FLOOR, BAND_TOKEN_TOLERANCE * abs(value)):
+        return None
+    return rounded if 0 <= rounded <= total else None
+
+
+def reconciles_banded(page: dict, record: dict) -> dict | None:
+    """E366: implied band tokens {input, output} under an in-force banded record, or None/False.
+
+    Solves sum_f c_f/p_f = T_in + (m_in - 1) L_in and c_out/p_out = T_out + (m_out - 1) L_out at the record's short
+    prices p (which must be AA's displayed prices). Returns the whole-number band tokens when both solve within
+    [0, T]; False when the page is published but no such band explains it; None when the equations are
+    unidentified (unpublished costs/totals, a malformed record, or differing per-category input multipliers -- E157:
+    category totals cannot split those, with or without a declaration).
+    """
+
+    short, long_prices = record.get("prices"), record.get("longPrices")
+    keys = (*INPUT_CATEGORIES, "output")
+    if not isinstance(short, dict) or not isinstance(long_prices, dict) or set(short) != set(keys) or set(long_prices) != set(keys):
+        return None
+    if any(not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(value) or value < 0 for value in (*short.values(), *long_prices.values())):
+        return None
+    declared = record.get("inputMultipliers")
+    if declared is not None and (not isinstance(declared, dict) or set(declared) != set(INPUT_CATEGORIES)
+                                 or any(not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(value) for value in declared.values())):
+        return None
+    multipliers = {}
+    for key in keys:
+        if short[key] == 0:
+            multipliers[key] = None
+        elif long_prices[key] == 0:
+            return False  # a priced category's cost cannot come from a free long tariff
+        else:
+            multipliers[key] = long_prices[key] / short[key]
+    if declared is not None and any(abs(multipliers[key] - declared[key]) > VALUATION_TOLERANCE * max(1.0, abs(declared[key]))
+                                     for key in INPUT_CATEGORIES if multipliers[key] is not None):
+        return None  # the declared split does not match the registered long prices
+    page_prices = displayed_prices(page)
+    if page_prices is None:
+        return None
+    if any(page_prices[key] != short[key] for key in keys):
+        return False  # the record's short tariff is not the tariff AA displays for this page
+    cost, tokens = page.get("intelligenceIndexCost") or {}, page.get("canonicalIntelligenceIndexTokenCount") or {}
+    if any(cost.get(field) is None for field in (*INPUT_CATEGORIES.values(), "output")) or not tokens.get("input") or not tokens.get("output"):
+        return None
+    if any(short[key] == 0 and cost[field] > 0 for key, field in INPUT_CATEGORIES.items()):
+        return False
+    # sum_f c_f/p_f - T_in = sum_f (m_f - 1) L_f is one equation in the three unknown category band counts, so
+    # L_in is identified only when the priced input categories share one multiplier. A record's declaration of
+    # differing multipliers does not identify it either (still E157): the split of the band across categories is
+    # unpublished, so no aggregate solve is honest. That check sits after the mismatch return above.
+    if declared is not None and len(set(declared.values())) > 1:
+        return None
+    input_mults = [multipliers[key] for key in INPUT_CATEGORIES if multipliers[key] is not None]
+    if not input_mults or max(input_mults) - min(input_mults) > VALUATION_TOLERANCE * max(1.0, max(input_mults)):
+        return None  # differing input multipliers (beyond float noise): L_in unidentified (E157)
+    mult_in = input_mults[0]
+    implied_in = sum(cost[field] / short[key] for key, field in INPUT_CATEGORIES.items() if short[key] > 0) * 1e6
+    implied_out = cost["output"] / short["output"] * 1e6
+    if mult_in == 1:
+        if abs(implied_in - tokens["input"]) > VALUATION_TOLERANCE * tokens["input"]:
+            return False
+        band_in = 0
+    else:
+        band_in = _band_count((implied_in - tokens["input"]) / (mult_in - 1), tokens["input"])
+        if band_in is None:
+            return False
+    if multipliers["output"] == 1:
+        if abs(implied_out - tokens["output"]) > VALUATION_TOLERANCE * tokens["output"]:
+            return False
+        band_out = 0
+    else:
+        band_out = _band_count((implied_out - tokens["output"]) / (multipliers["output"] - 1), tokens["output"])
+        if band_out is None:
+            return False
+    return {"input": band_in, "output": band_out}
+
+
 def valuation_gate(page: dict, records: list[dict], captured_at: str | None) -> dict:
     """E170: the one outcome of joining the prices AA applied with the price records in force at the release cutoff V.
 
     v1's records in force at V are AA's displayed prices at capture. A component without published category costs
     (the Coding Agent Index, the chart components) is valued by AA at the configuration's listed prices, so it shares
     the Index outcome. Ratios r = in-force price / applied price run over categories with a positive Index cost.
+    E366: after the flat check fails, in-force banded records are tried (outcome compatible as captured, with
+    impliedBandTokens and the record id) before any superseded record.
     """
 
     in_force = displayed_prices(page)
-    gate = {"inForce": {"source": "AA's displayed prices at capture", "observedAt": captured_at, "prices": in_force}, "factor": None, "bounds": None, "flag": None, "appliedRecord": None}
+    gate = {"inForce": {"source": "AA's displayed prices at capture", "observedAt": captured_at, "prices": in_force}, "factor": None, "bounds": None, "flag": None, "appliedRecord": None, "impliedBandTokens": None}
     if in_force is None:
         return {**gate, "outcome": GATE_UNVERIFIED, "flag": GATE_UNVERIFIED, "reason": "AA displays no complete price vector for the configuration"}
     check = reconciles(page, in_force)
     if check is not False:
         reason = "AA's Index category costs reconcile exactly with its displayed prices" if check else "category costs not published: AA's documented rule (listed prices) names the basis"
         return {**gate, "outcome": GATE_COMPATIBLE, "reason": reason}
+    for record in records:
+        if record.get("kind") != "banded":
+            continue
+        band = reconciles_banded(page, record)
+        if isinstance(band, dict):
+            applied = {key: record[key] for key in ("id", "tariffStatus", "effectiveFrom", "effectiveUntil", "threshold", "observedAt") if key in record}
+            return {**gate, "outcome": GATE_COMPATIBLE, "appliedRecord": applied, "impliedBandTokens": band,
+                    "reason": "AA's Index category costs reconcile with its displayed prices plus the in-force long-context band of the registered record (E366)"}
     cost = page["intelligenceIndexCost"]
     active = [key for key in in_force if cost[INPUT_CATEGORIES.get(key, key)] > 0]
     for record in records:
-        if not reconciles(page, record["prices"]):
+        if record.get("kind") == "banded" or not reconciles(page, record.get("prices") or {}):
             continue
         applied = {key: record[key] for key in ("id", "tariffStatus", "effectiveFrom", "effectiveUntil") if key in record}
         flagged = {**gate, "outcome": GATE_NOT_IN_FORCE, "appliedRecord": applied, "flag": NOT_IN_FORCE_FLAGS[record.get("tariffStatus", "superseded")],
@@ -1112,7 +1212,8 @@ def assemble(configurations: list[dict], documents: dict, *, release_day: date, 
             agent_records.get(agent_labels[model_id]),
             {slug: chart_rows.get(slug, {}).get(labels.get(slug)) for slug in basket.CHART_COMPONENTS},
         )
-        gate = valuation_gate(page, [item for item in price_records if item["aaSlug"] == configuration["aaSlug"]], documents["snapshot"].get("capturedAt"))
+        # E366: a banded record scopes a model line (aaSlugs); a superseded record scopes one configuration (aaSlug).
+        gate = valuation_gate(page, [item for item in price_records if item.get("aaSlug") == configuration["aaSlug"] or configuration["aaSlug"] in item.get("aaSlugs", [])], documents["snapshot"].get("capturedAt"))
         if gate["outcome"] == GATE_REVALUED:
             components = revalue(components, gate["factor"])
         candidates = plan_routes.route_candidates(model_id, effort, routes, release_day, window=window, faults=faults, families=families)
@@ -4456,7 +4557,7 @@ EVIDENCE_FILES = {
     "roster": ("aa_mapping.json", "editorial roster: every configuration AA plots on its rendered frontier or within 3 Index points of it (O51)"),
     "bugHuntScoreboard": ("bug_hunt_scoreboard.json", "the owner's combined scoreboard at the pinned commit (O31 roster check)"),
     "planRoutes": ("plan_cost_routes.json", "editorial Plan evidence registry"),
-    "priceRecords": ("price_records.json", "editorial E141 price-record registry (superseded and promotional tariffs)"),
+    "priceRecords": ("price_records.json", "editorial E141/E366 price-record registry (superseded, promotional and in-force banded tariffs)"),
     "leafEvidence": ("leaf_evidence.json", "editorial supplementary leaf evidence and the exhaustive-search log (O36)"),
     "cognitionFrontierCode": ("cognition_frontiercode.json", "Cognition's FrontierCode leaderboard data (https://cognition.com/data/frontiercode-leaderboard/data.json), captured unchanged (O37)"),
     "sweTracks": ("swe_tracks.json", "research/2026-10-23-swe-benchmarks/build_swe_tracks.py from the verified coverage captures (O53-O55)"),
