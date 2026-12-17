@@ -44,7 +44,14 @@ RELEASE_NOTES = {"v3.10.0": ("Two owner decisions; the ValueRank ranking is unch
                              "every ranking; Frontier Leaders drops to 7 configurations, below the 8 its like-for-like workload check needs, "
                              "so that ranking's interval labels are withheld again (O187). O231: Argo-Bench joins the AI Coding Daily ranking "
                              "at 5 of the 20 general-professional-work points; Gemini 4 Neon (xhigh) has no Argo-Bench row and leaves that "
-                             "ranking. Anchors re-frozen as a13.")}
+                             "ranking. Anchors re-frozen as a13."),
+                 "v3.12.0": ("One owner decision changes every Claude Plan multiple; the ValueRank ranking is the same ranking as v3.11.0's, so rank "
+                             "changes against it are listed. O235: Wokey's 2026-12-14 gateway medians (Claude Pro $205 a week, 44.42x; Claude Max 5x $785, "
+                             "34.02x; Claude Max 20x $1,974, 42.77x; monthly = weekly x 52/12), corroborated by the owner's own measurement, replace "
+                             "SemiAnalysis's Opus 5.5 figures as the Claude plan multiples (Opus 5.5 at the reports grade; every other Claude model, "
+                             "Fable 5.1 included, as the labelled transfer). The SemiAnalysis Opus routes stay recorded and are outranked; the O218 Ultra "
+                             "report route and SemiAnalysis's Fable 5.1 routes are excluded. The evidence is dated after the 2026-12-03 cutoff and admitted "
+                             "by the owner's decision without moving it; no anchors are re-frozen.")}
 
 # A history key is "v" plus major, minor and patch with no separators (v190, v3100); major and patch are one digit.
 _KEY = re.compile(r"^v(\d)(\d+)(\d)$")

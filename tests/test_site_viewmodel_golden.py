@@ -227,7 +227,9 @@ def test_plan_cost_is_api_cost_over_the_selected_multiple_or_absent_without_a_ro
         else:
             route = routes[cost["route"]["id"]]
             # A report route is scored at its E33 pool (unrounded), not the registry's rounded valueMultiple.
-            multiple = (plan_routes.pooled_reports(route["independentReports"])["multiple"] if route.get("independentReports")
+            # O234, O235: an owner-admitted route (Wokey's medians, the owner's reading) is priced at its recorded multiple, not pooled.
+            multiple = (plan_routes.pooled_reports(route["independentReports"])["multiple"]
+                        if route.get("independentReports") and not route.get("ownerMeasurementReportPair")
                         else plan_routes.comparison_multiple(route))
             assert cost["planUsd"] == pytest.approx(cost["apiUsd"] / multiple)
 
@@ -346,7 +348,8 @@ def test_transfer_rows_are_unevaluable_in_the_transfers_off_plan_streams(bundle)
     assert astra["cost"]["planAmount"]["amountUsd"] == pytest.approx(5386.0) and astra["cost"]["planAmount"]["donorRouteId"] == "chatgpt-pro500-gpt61sol-semianalysis"
     opus = bundle.models["claude-opus-5-5"]
     assert all(run["unevaluable"] is None for run in opus["scenarios"]["plan"]) and len(opus["scenarios"]["plan"]) == 7
-    assert opus["cost"]["planAmount"]["amountKind"] == "measured-workload capacity"
+    # O235: Opus 5.5 is priced on Wokey's owner-admitted gateway median (observed usage, capacity not established).
+    assert opus["cost"]["planAmount"]["amountKind"] == "observed eligible consumption (capacity not established)"
 
 
 def test_model_history_and_frontier_notes(bundle):
@@ -368,7 +371,7 @@ def test_model_history_and_frontier_notes(bundle):
 def test_plans_document(bundle, v3, synthetic):
     plans = bundle.plans
     # O45/O46: one route record per model and plan.
-    assert plans["asOf"] == "2026-12-03" and len(plans["routes"]) == 217 and len(plans["candidates"]) == 28  # O226, O230, O234
+    assert plans["asOf"] == "2026-12-03" and len(plans["routes"]) == 219 and len(plans["candidates"]) == 28  # O226, O230, O234, O235 (+3 Wokey routes, +2 Fable 5.1 transfers, -2 Fable 5.1 SemiAnalysis, -1 O218)
     assert plans["identificationYield"] == v3["identificationYield"]
     route = next(r for r in plans["routes"] if r["id"] == "claude-pro-opus55-semianalysis")
     assert route["grade"] == "measured" and route["modelSlugs"] == ["claude-opus-5-5"] and route["valueMultiple"] == 58.9
@@ -575,29 +578,37 @@ def test_plans_document_carries_upstream_and_allowance_evidence(bundle, scores):
     plans = bundle.plans
     assert plans["upstream"] == {"aaIndexVersion": scores["frontierSelection"]["indexVersion"], "observedAt": scores["observedAt"][:10]}
     entries = plans["allowanceEvidence"]
-    assert [e["plan"] for e in entries] == ["Claude Max 20x", "ChatGPT Pro 200", "Muse Code Power"]  # O234
-    claude, gpt = entries[0], entries[1]
-    assert "claude-max20x-opus55-semianalysis" in claude["routeIds"] and "claude-max20x-opus55-user-reports" in claude["routeIds"]
+    assert [e["plan"] for e in entries] == ["Claude Max 20x", "Claude Max 5x", "Claude Pro", "ChatGPT Pro 200", "Muse Code Power"]  # O234, O235
+    claude, gpt = entries[0], entries[3]
+    # O235: the O218 user-report route is excluded; Wokey's Max 20x route is the owner-admitted one priced on the plan.
+    assert "claude-max20x-opus55-semianalysis" in claude["routeIds"] and "claude-max20x-wokey-o235" in claude["routeIds"]
+    assert "claude-max20x-opus55-user-reports" not in claude["routeIds"]
+    assert [r["id"] for r in claude["ownerAdmittedRoutes"]] == ["claude-max20x-wokey-o235"] and claude["ownerAdmittedRoutes"][0]["valueMultiple"] == 42.77
     assert "chatgpt-pro200-gpt61sol-semianalysis" in gpt["routeIds"]
-    assert [r["id"] for r in claude["measuredRoutes"]] == ["claude-max20x-opus55-semianalysis", "claude-max20x-fable51-semianalysis"]
+    assert [r["id"] for r in claude["measuredRoutes"]] == ["claude-max20x-opus55-semianalysis"]  # O235: Fable 5.1's SemiAnalysis route moved to excludedRoutes
     assert claude["measuredRoutes"][0] == {"id": "claude-max20x-opus55-semianalysis", "planLabel": "Claude Max $200 · Opus 5.5", "valueMultiple": 58.63}
     assert [r["id"] for r in gpt["measuredRoutes"]] == ["chatgpt-pro200-gpt61sol-semianalysis", "chatgpt-pro200-gpt6astra-semianalysis"]
     routes = json.loads((bundle.data / "plan_cost_routes.json").read_text())["routes"]
     assert all(route["plan"] == "Claude Max 20x" for route in routes if route["id"] in claude["routeIds"])
     assert len(claude["routeIds"]) == sum(1 for route in routes if route.get("plan") == "Claude Max 20x")
-    assert claude["range"] == {
-        "weeklyUsd": {"low": 1751, "high": 2930}, "monthlyMultiple": {"low": 35.0, "high": 58.6},
-        "measurerCount": 3, "earliest": "2026-09-25", "latest": "2026-10-12", "supersededCount": 1,
+    assert claude["range"] == {  # O235: plus Wokey's 2026-12-14 median (and its middle half) and the owner's sourcevo reading
+        "weeklyUsd": {"low": 1630, "high": 2930}, "monthlyMultiple": {"low": 35.0, "high": 58.6},
+        "measurerCount": 5, "earliest": "2026-09-25", "latest": "2026-12-17", "supersededCount": 1,
         "supersededBy": "past ValueRank's 90-day evidence expiry and 30-day grace",
     }
+    pro = next(e for e in entries if e["plan"] == "Claude Pro")
+    max5 = next(e for e in entries if e["plan"] == "Claude Max 5x")
+    assert pro["range"]["weeklyUsd"] == {"low": 193, "high": 213} and pro["range"]["monthlyMultiple"] == {"low": 41.82, "high": 46.15}
+    assert [r["valueMultiple"] for r in pro["ownerAdmittedRoutes"]] == [44.4167] and [r["valueMultiple"] for r in max5["ownerAdmittedRoutes"]] == [34.0167]
     assert gpt["range"]["supersededCount"] == 2 and gpt["range"]["monthlyMultiple"] == {"low": 10.42, "high": 13.4}
-    muse = entries[2]
+    muse = entries[4]
     assert muse["routeIds"] == ["muse-code-power-muse-ember-1-1-owner-reading"]
     assert muse["range"]["monthlyMultiple"] == {"low": 10.92, "high": 12.05}
-    assert claude["asOfNote"] == "Snapshot of 2026-10-17; not refreshed since." and "2026-10-30" in claude["changeNote"]
-    assert claude["rankedRows"].startswith("No ranked Plan row") and gpt["changeNote"] is None
+    assert claude["asOfNote"].startswith("Claude rows updated 2026-12-17") and "2026-10-30" in claude["changeNote"]
+    assert claude["rankedRows"] == "3 ranked Plan rows are priced on this plan." and gpt["changeNote"] is None  # O235: Fable 5.2 on Max 20x
+    assert gpt["rankedRows"].startswith("No ranked Plan row")
     grades = {m["measurer"]: m["grade"] for m in claude["measurements"]}
-    assert grades["Wokey"] == "measured" and grades["Hacker News post (aray07)"] == "estimate"
+    assert grades["Wokey"] == "measured" and grades["Wokey (gateway medians, 2026-12-14 update)"] == "measured" and grades["Hacker News post (aray07)"] == "estimate"
     for entry in entries:
         for m in entry["measurements"]:
             assert {"evidenceClass", "evidenceLabel", "grade", "sourceGrade", "reportedFigure", "planLabelAsReported", "method",
@@ -614,7 +625,7 @@ def test_pages_carry_positioning_and_plan_basis_notes(bundle, scores):
     assert "v5.0" in expected_notes["aaDependence"] and "2026-12-03" in expected_notes["aaDependence"]
     opus = viewmodel.model_page(bundle, "claude-opus-5-5")
     assert opus["basisNotes"] == expected_notes
-    assert [e["plan"] for e in opus["allowanceEvidence"]] == ["Claude Max 20x"]
+    assert [e["plan"] for e in opus["allowanceEvidence"]] == ["Claude Max 20x", "Claude Max 5x", "Claude Pro"]  # O235: Opus 5.5 is priced on all three Claude plans
     assert [e["plan"] for e in viewmodel.model_page(bundle, "gpt-6-1-sol")["allowanceEvidence"]] == ["ChatGPT Pro 200"]
     no_routes = next(slug for slug, document in bundle.models.items() if not document["plans"])
     assert viewmodel.model_page(bundle, no_routes)["allowanceEvidence"] == []

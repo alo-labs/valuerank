@@ -214,19 +214,19 @@
   ],
   "cost": {
     "apiUsd": 36.78961556316905,
-    "planUsd": 0.6246114696633116,
+    "planUsd": 0.8282834060875538,
     "notRanked": null,
     "route": {
       "id": "claude-pro-claude-haiku-5-5-low-common-opus55-assumption",
-      "planLabel": "Claude Pro $20 · common Claude assumption",
+      "planLabel": "Claude Pro $20 · common Claude assumption (Wokey, O235)",
       "planFeeUsd": 20,
-      "valueMultiple": 58.9,
+      "valueMultiple": 44.4167,
       "grade": "assumption",
       "assumptionKind": "transfer",
       "evidenceLabel": "Provisional assumption",
-      "sourceModel": "Opus 5.5",
-      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-      "sourceDate": "2026-10-06"
+      "sourceModel": null,
+      "sourceUrl": "https://wokey.ai/claude-pro-vs-max",
+      "sourceDate": "2026-12-14"
     },
     "subset": false,
     "partialComponents": [],
@@ -234,8 +234,9 @@
     "planFlags": [
       "workload-unmatched",
       "owner-named transfer (assumption)",
-      "possibly-superseded",
-      "valuation basis unverified"
+      "owner-admitted evidence dated after the 2026-12-03 cutoff (O235)",
+      "valuation basis unverified",
+      "observed-usage multiple; full utilisation not established"
     ],
     "costScore": {
       "api": 72.77303059153377,
@@ -302,7 +303,7 @@
     "planAmount": {
       "amountKind": "assumed API-equivalent consumption (owner-named transfer)",
       "amountTarget": "assumed consumption",
-      "amountUsd": 1178.0,
+      "amountUsd": 888.334,
       "derivation": "authorised assumption: the donor's multiple times this route's cash",
       "feePeriod": "month",
       "subscriptionCashUsd": 20,
@@ -313,63 +314,63 @@
       "capacitySolutionId": null,
       "cashObjectId": "claude-pro-claude-haiku-5-5-low-common-opus55-assumption:month cash",
       "purchasePolicyId": "subscription fee for the fee period, no additional cash declared",
-      "capacityStatus": "capacity established on the measurement workload",
+      "capacityStatus": "observed usage; capacity not established",
       "valuationStatus": "unverified",
-      "donorRouteId": "claude-pro-opus55-semianalysis",
+      "donorRouteId": "claude-pro-wokey-o235",
       "interpretationLabel": "assumed API-equivalent consumption (owner-named transfer), API-priced USD per month"
     }
   },
   "plans": [
     {
       "id": "claude-pro-claude-haiku-5-5-low-common-opus55-assumption",
-      "planLabel": "Claude Pro $20 · common Claude assumption",
+      "planLabel": "Claude Pro $20 · common Claude assumption (Wokey, O235)",
       "planFeeUsd": 20,
-      "valueMultiple": 58.9,
+      "valueMultiple": 44.4167,
       "grade": "assumption",
       "assumptionKind": null,
       "evidenceLabel": "Provisional assumption",
-      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-      "sourceDate": "2026-10-06",
+      "sourceUrl": "https://wokey.ai/claude-pro-vs-max",
+      "sourceDate": "2026-12-14",
       "case": 2,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 0.6246114696633116,
+      "usdPerRun": 0.8282834060875538,
       "selected": true,
       "planRank": 26,
       "planValue": 42.661316053783054
     },
     {
       "id": "claude-max20x-claude-haiku-5-5-low-common-opus55-assumption",
-      "planLabel": "Claude Max 20x $200 · common Claude assumption",
+      "planLabel": "Claude Ultra $200 · common Claude assumption (Wokey, O235)",
       "planFeeUsd": 200,
-      "valueMultiple": 58.63,
+      "valueMultiple": 42.77,
       "grade": "assumption",
       "assumptionKind": null,
       "evidenceLabel": "Provisional assumption",
-      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-      "sourceDate": "2026-10-06",
+      "sourceUrl": "https://wokey.ai/claude-max-limits",
+      "sourceDate": "2026-12-14",
       "case": 2,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 0.6274878997640977,
+      "usdPerRun": 0.8601733823513923,
       "selected": false,
       "planRank": null,
       "planValue": null
     },
     {
       "id": "claude-max5x-claude-haiku-5-5-low-common-opus55-assumption",
-      "planLabel": "Claude Max 5x $100 · common Claude assumption",
+      "planLabel": "Claude Max $100 · common Claude assumption (Wokey, O235)",
       "planFeeUsd": 100,
-      "valueMultiple": 57.25,
+      "valueMultiple": 34.0167,
       "grade": "assumption",
       "assumptionKind": null,
       "evidenceLabel": "Provisional assumption",
-      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-      "sourceDate": "2026-10-06",
+      "sourceUrl": "https://wokey.ai/claude-max-limits",
+      "sourceDate": "2026-12-14",
       "case": 2,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 0.6426133722824289,
+      "usdPerRun": 1.0815163012040865,
       "selected": false,
       "planRank": null,
       "planValue": null
@@ -551,7 +552,15 @@
     },
     {
       "version": "v3.11.0",
-      "date": "2026-12-08",
+      "date": null,
+      "rank": {
+        "api": 26,
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.12.0",
+      "date": "2026-12-17",
       "rank": {
         "api": 26,
         "plan": 26

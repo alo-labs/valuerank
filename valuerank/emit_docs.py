@@ -838,6 +838,8 @@ def allowance_range_lines(allowance_document, route_document, ranked=frozenset()
         if routes:
             tail = f" ValueRank prices {len(routes)} route{'' if len(routes) == 1 else 's'} on this plan"
             tail += ("; measured on the exact model: " + ", ".join(f"{route['planLabel']} at {route['valueMultiple']:.2f}×" for route in measured)) if measured else ""
+            admitted = [route for route in routes if route.get("ownerMeasurementReportPair")]
+            tail += ("; owner-admitted, priced on the plan: " + ", ".join(f"{route['planLabel']} at {route['valueMultiple']:.2f}×" for route in admitted)) if admitted else ""
             tail += "."
         else:
             tail = " No ValueRank route is priced on this plan."
@@ -852,7 +854,7 @@ def allowance_markdown(facts):
     return (
         f"\n\n### Allowance measurements by measurer\n\n{document.get('asOfNote') or 'Snapshot of ' + document.get('asOf', 'an unrecorded date') + '.'} "
         "Other parties' measurements of what a plan's allowance is worth at API list rates, shown for comparison as dated ranges by measurer with "
-        "an evidence class. The SemiAnalysis rows are the figures ValueRank's routes use; the others never enter a route. Allowances are "
+        "an evidence class. For Claude (owner decision O235) the Wokey rows are the figures ValueRank's routes use, and the SemiAnalysis Opus 5.5 rows stay recorded and are outranked; for ChatGPT the SemiAnalysis rows are the figures the routes use; the others never enter a route. Allowances are "
         "model-specific, so a range measured on Opus 5.5 or an unstated model does not bound a route on another model. Weekly equivalents and "
         "implied multiples are the research analyst's arithmetic. "
         "The snapshot is `data/plan_allowance_measurements.json`.\n\n"
@@ -1085,7 +1087,7 @@ Scenario shares by stream, diagnostics and the release gates are in [scores.md](
 - [Artificial Analysis methodology]({AA_METHODOLOGY_URL}) and its model pages: Intelligence Index component scores and the per-task evaluation costs of the basket.
 - [AA Coding Agent Index v2.1]({AA_CODING_AGENTS_URL}): the Coding Agent Index cost (FrontierCode 2.0, Terminal-Bench and SWE-Atlas-QnA-AA) for each exact configuration (O50); AA withdrew DeepSWE v1.1 in October 2026 and it is no longer a leaf (O49).
 - AA's own Terminal-Bench 4.1 run (the leaf; [tbench.ai]({TERMINAL_BENCH_URL}) rows fill a gap and serve as a cross-check, O37), [Bug Hunt Bench]({BUG_HUNT_URL}) owner-published runs, [Cognition's FrontierCode leaderboard]({facts.leaf_evidence['cognitionCapture']['url']}) and model-provider results for leaves AA has not run (O36).
-- [SemiAnalysis subscription measurements]({SEMIANALYSIS_URL}) (owner-selected 2026-10-07) for the Claude and ChatGPT plan Value Multiples; owner-named transfers are labelled as assumptions.
+- [SemiAnalysis subscription measurements]({SEMIANALYSIS_URL}) (owner-selected 2026-10-07) for the ChatGPT plan Value Multiples; [Wokey's gateway medians](https://wokey.ai/claude-max-limits) (2026-12-14, admitted by owner decision O235 and corroborated by the owner's own measurement) for the Claude plan Value Multiples, the SemiAnalysis Claude figures staying recorded and outranked; owner-named transfers are labelled as assumptions.
 - The evidence bundle in `data/scores.json` lists every input artifact with its SHA-256; bundle hash `{v3['evidenceBundle']['bundleHash']}`.
 - [Methodology co-design record]({SPEC_DIR}): the reviewed specification, every owner and editor decision, and each reviewer's findings.
 

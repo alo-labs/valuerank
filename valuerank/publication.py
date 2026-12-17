@@ -48,6 +48,15 @@ BENCHMARK_URLS = {
 
 
 def plan_evidence_label(route):
+    label = _plan_evidence_label(route)
+    outranked = route.get("outrankedBy")
+    if outranked:
+        # O235: a route that stays recorded but that a newer owner-admitted route outranks (O78) says so.
+        label += f"; outranked on this plan by {outranked['route']} ({outranked['decision']}, O78)"
+    return label
+
+
+def _plan_evidence_label(route):
     if route.get("followsReportPair"):
         # O96, O97: the same-model route now carries its donor's replacing report pair.
         return f"Concordant user reports ({route['followsReportPair']}), followed from the same model's replaced measurement (owner decisions O96, O97)"
@@ -56,7 +65,11 @@ def plan_evidence_label(route):
         return "Same-model measurement from another effort (owner decisions O88, O90)"
     if route.get("ownerMeasurementReportPair"):
         # O234 (2026-12-17): the owner's own measurement, counted as a concordant report pair by owner decision.
-        return "Owner measurement counted as a concordant report pair (O234)"
+        # O235 (2026-12-17): Wokey's gateway medians for the Claude plans, admitted the same way and corroborated by the owner's own.
+        decision = route.get("ownerDecision", "O234")
+        if route.get("sourceEvidenceId") == "wokey-2026-12-14":
+            return f"Wokey gateway median admitted as a concordant report pair by the owner, corroborated by owner measurement where one exists ({decision})"
+        return f"Owner measurement counted as a concordant report pair ({decision})"
     if route.get("evidenceClass") == "user_assumption":
         return "Provisional assumption"
     if route.get("evidenceClass") == "provider_quota_ceiling":

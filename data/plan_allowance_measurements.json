@@ -1,8 +1,8 @@
 {
   "schemaVersion": "valuerank-plan-allowance-measurements/v1",
-  "asOf": "2026-10-17",
+  "asOf": "2026-12-17",
   "source": "research/2026-10-17-value-ranking-sites-landscape/research_report.md, Tables 3 and 3b (F4), with the analyst's arithmetic for weekly equivalents and implied multiples.",
-  "note": "Independent measurements of what a subscription allowance is worth at API list rates, shown as dated ranges by measurer beside the plan routes. They are shown for comparison: the SemiAnalysis rows are the figures ValueRank's routes use; the others never enter a route. Weekly equivalents and implied monthly multiples are the research analyst's arithmetic (a month is 4 or 4.33 weeks; implied monthly multiple is the weekly figure times four divided by the fee). Measurements use different methods, dates and priced models, so none replicates another. SemiAnalysis dates follow data/plan_cost_routes.json (publication 2026-10-06); the research bibliography lists 2026-10-05. A row marked supersededBy (measured under an allocation that has since changed, or past ValueRank's evidence expiry) is listed but left out of the plan's range. A window's report date is its end where the research gives only the window.",
+  "note": "Independent measurements of what a subscription allowance is worth at API list rates, shown as dated ranges by measurer beside the plan routes. They are shown for comparison: for Claude (O235) the Wokey rows are the figures ValueRank's routes use (the SemiAnalysis Opus 5.5 rows stay recorded and are outranked); for ChatGPT the SemiAnalysis rows are the figures the routes use; the others never enter a route. Weekly equivalents and implied monthly multiples are the research analyst's arithmetic (a month is 4 or 4.33 weeks; implied monthly multiple is the weekly figure times four divided by the fee). Measurements use different methods, dates and priced models, so none replicates another. SemiAnalysis dates follow data/plan_cost_routes.json (publication 2026-10-06); the research bibliography lists 2026-10-05. A row marked supersededBy (measured under an allocation that has since changed, or past ValueRank's evidence expiry) is listed but left out of the plan's range. A window's report date is its end where the research gives only the window.",
   "evidenceClasses": {
     "controlled_account_measurement": "Controlled, account-based measurement (research class 1): meter movement on real subscription accounts priced at API rates.",
     "single_seat_measurement": "Single-seat or single-author measurement (research class 2): one person's own account, logs or recollection.",
@@ -104,9 +104,143 @@
           },
           "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
           "note": "The primary article is partly paywalled. This is the measurement ValueRank's Claude routes use."
+        },
+        {
+          "measurer": "Wokey (gateway medians, 2026-12-14 update)",
+          "evidenceClass": "controlled_account_measurement",
+          "sourceGrade": null,
+          "reportedFigure": "$1,974 a week (middle half $1,779-$2,098), about $8,554 a month, 43x the fee, 25 accounts",
+          "planLabelAsReported": "Claude Ultra (Max 20x)",
+          "method": "Median of account medians across subscription accounts behind the measurer's gateway (limit changes against traffic served, spans of at least 10 points, at least 70% gateway coverage), priced at official API rates at one fixed traffic split; monthly = weekly x 52/12. Admitted at the reports grade by owner decision O235 and entered as a route.",
+          "pricedModel": "mixed-model, plan-level (Ultra mix: Opus 5.5 about 50%, Fable 5.2 about 37%, other about 13%); treated as Opus 5.5's figure on the plan by owner authorisation (O235)",
+          "window": {
+            "start": "2026-12-07",
+            "end": "2026-12-14"
+          },
+          "reportDate": "2026-12-14",
+          "weeklyEquivalentUsd": {
+            "low": 1779,
+            "high": 2098
+          },
+          "impliedMonthlyMultiple": {
+            "low": 38.55,
+            "high": 45.46
+          },
+          "sourceUrl": "https://wokey.ai/claude-max-limits",
+          "note": "Median $1,974 a week = 42.77x on the fee (the route's priced figure); the range is the middle half of accounts. Dated after the 2026-12-03 cutoff; admitted by owner decision O235. Archived under research/2026-12-17-claude-wokey-allowance/."
+        },
+        {
+          "measurer": "ValueRank owner (own account)",
+          "evidenceClass": "single_seat_measurement",
+          "sourceGrade": null,
+          "reportedFigure": "Weekly allowance $1,630-1,860 API-list (monthly $7,063-8,060; 35.3-40.3x)",
+          "planLabelAsReported": "Claude Ultra (Max 20x)",
+          "method": "Owner's OmniRoute call logs and Claude Code transcripts priced at Anthropic list rates (anthropic-2026-12-04 table) against the dashboard weekly-percent readings; monthly = weekly x 52/12. Corroborates Wokey's median (O235); observed usage, capacity not established.",
+          "pricedModel": "mixed (Opus 5.5, Fable 5.2, Sonnet 5.5, Haiku 5.5 as used)",
+          "window": {
+            "start": "2026-12-08",
+            "end": "2026-12-15"
+          },
+          "reportDate": "2026-12-17",
+          "weeklyEquivalentUsd": {
+            "low": 1630,
+            "high": 1860
+          },
+          "impliedMonthlyMultiple": {
+            "low": 35.32,
+            "high": 40.3
+          },
+          "sourceUrl": "research/2026-12-17-claude-wokey-allowance/2026-12-17-claude-allowance-measurement.md",
+          "note": "Account sourcevo, after the two corrections (best-covered stretches; Wokey's traffic split with a 1-hour cache write counted at twice an input token, which no public source confirms): 6-17% below Wokey's median. Without the corrections the week is about $1,264 measured, $1,280-1,780 as estimated."
         }
       ],
-      "changeNote": "All four were measured before Anthropic's 2026-10-30 change to Max 20x."
+      "changeNote": "The four earlier figures were measured before Anthropic's 2026-10-30 change to Max 20x; the Wokey (2026-12-14) and owner (2026-12-17) figures follow it, and Wokey's later figure replaces its own 2026-10-12 one in ValueRank's route (O235)"
+    },
+    {
+      "plan": "Claude Max 5x",
+      "provider": "Anthropic",
+      "planFeeUsd": 100,
+      "measurements": [
+        {
+          "measurer": "Wokey (gateway medians, 2026-12-14 update)",
+          "evidenceClass": "controlled_account_measurement",
+          "sourceGrade": null,
+          "reportedFigure": "$785 a week (middle half $741-$826), about $3,402 a month, 34x the fee, 10 accounts",
+          "planLabelAsReported": "Claude Max (Max 5x)",
+          "method": "Median of account medians across subscription accounts behind the measurer's gateway (limit changes against traffic served, spans of at least 10 points, at least 70% gateway coverage), priced at official API rates at one fixed traffic split; monthly = weekly x 52/12. Admitted at the reports grade by owner decision O235 and entered as a route.",
+          "pricedModel": "mixed-model, plan-level (Ultra mix: Opus 5.5 about 50%, Fable 5.2 about 37%, other about 13%); treated as Opus 5.5's figure on the plan by owner authorisation (O235)",
+          "window": {
+            "start": "2026-11-30",
+            "end": "2026-12-07"
+          },
+          "reportDate": "2026-12-14",
+          "weeklyEquivalentUsd": {
+            "low": 741,
+            "high": 826
+          },
+          "impliedMonthlyMultiple": {
+            "low": 32.11,
+            "high": 35.79
+          },
+          "sourceUrl": "https://wokey.ai/claude-max-limits",
+          "note": "Median $785 a week = 34.0167x on the fee (the route's priced figure); the range is the middle half of accounts. The data week 2026-11-30 to 2026-12-07 spans the 2026-12-03 cutoff; the page is dated 2026-12-14. Admitted by owner decision O235."
+        },
+        {
+          "measurer": "ValueRank owner (own account)",
+          "evidenceClass": "single_seat_measurement",
+          "sourceGrade": null,
+          "reportedFigure": "Weekly allowance $800-1,000 API-list (monthly $3,467-4,333; 34.7-43.3x)",
+          "planLabelAsReported": "Claude Max (Max 5x)",
+          "method": "Owner's OmniRoute call logs and Claude Code transcripts priced at Anthropic list rates (anthropic-2026-12-04 table) against the dashboard weekly-percent readings; monthly = weekly x 52/12. Corroborates Wokey's median (O235); observed usage, capacity not established.",
+          "pricedModel": "mixed (Opus 5.5, Fable 5.2, Sonnet 5.5, Haiku 5.5 as used)",
+          "window": {
+            "start": "2026-12-09",
+            "end": "2026-12-16"
+          },
+          "reportDate": "2026-12-17",
+          "weeklyEquivalentUsd": {
+            "low": 800,
+            "high": 1000
+          },
+          "impliedMonthlyMultiple": {
+            "low": 34.67,
+            "high": 43.33
+          },
+          "sourceUrl": "research/2026-12-17-claude-wokey-allowance/2026-12-17-claude-allowance-measurement.md",
+          "note": "Account gmail, up to the 100% cap on 2026-12-13: about $890 a week, a floor (its cloud Fable sessions are in no local log), 13% above Wokey's median."
+        }
+      ]
+    },
+    {
+      "plan": "Claude Pro",
+      "provider": "Anthropic",
+      "planFeeUsd": 20,
+      "measurements": [
+        {
+          "measurer": "Wokey (gateway medians, 2026-12-14 update)",
+          "evidenceClass": "controlled_account_measurement",
+          "sourceGrade": null,
+          "reportedFigure": "$205 a week (middle half $193-$213), about $888 a month, 44x the fee, 49 accounts",
+          "planLabelAsReported": "Claude Pro",
+          "method": "Median of account medians across subscription accounts behind the measurer's gateway (limit changes against traffic served, spans of at least 10 points, at least 70% gateway coverage), priced at official API rates at one fixed traffic split; monthly = weekly x 52/12. Admitted at the reports grade by owner decision O235 and entered as a route.",
+          "pricedModel": "mixed-model, plan-level (Ultra mix: Opus 5.5 about 50%, Fable 5.2 about 37%, other about 13%); treated as Opus 5.5's figure on the plan by owner authorisation (O235)",
+          "window": {
+            "start": "2026-12-07",
+            "end": "2026-12-14"
+          },
+          "reportDate": "2026-12-14",
+          "weeklyEquivalentUsd": {
+            "low": 193,
+            "high": 213
+          },
+          "impliedMonthlyMultiple": {
+            "low": 41.82,
+            "high": 46.15
+          },
+          "sourceUrl": "https://wokey.ai/claude-pro-vs-max",
+          "note": "Median $205 a week = 44.4167x on the fee (the route's priced figure); the range is the middle half of accounts. Dated after the 2026-12-03 cutoff; admitted by owner decision O235. Archived under research/2026-12-17-claude-wokey-allowance/."
+        }
+      ]
     },
     {
       "plan": "ChatGPT Pro 200",
@@ -233,5 +367,5 @@
       ]
     }
   ],
-  "asOfNote": "Snapshot of 2026-10-17; not refreshed since."
+  "asOfNote": "Claude rows updated 2026-12-17 (Wokey gateway medians and the owner's own readings, O235); the other rows are the 2026-10-17 snapshot, not refreshed since."
 }

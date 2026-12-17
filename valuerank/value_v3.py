@@ -1172,7 +1172,7 @@ def assemble(configurations: list[dict], documents: dict, *, release_day: date, 
         row["aaUncountedNotes"] = uncounted_notes(row, admitted, documents.get("aaFootnotes"))
         row["cost"] = basket.row_cost(row["components"], admitted)
         selected = row["routeSelection"]["selected"]
-        row["plan"] = plan_routes.plan_cost(row["cost"]["costUsd"], selected)
+        row["plan"] = plan_routes.plan_cost(row["cost"]["costUsd"], selected, release_day)
     return {
         "rows": rows, "admission": admission, "admitted": admitted, "deferred": [{"component": component, "reason": DEFERRED_MIGRATION} for component in deferred],
         "frozenBelowThreshold": [{"component": component, "status": FROZEN_BELOW} for component in below],
@@ -1256,7 +1256,7 @@ def plan_variants(assembled: dict) -> dict:
             "id": f"{row['id']}@{plan_slug(plan)}",
             "configurationId": row["id"],
             "planName": plan,
-            "plan": plan_routes.plan_cost(row["cost"]["costUsd"], selection["selected"]),
+            "plan": plan_routes.plan_cost(row["cost"]["costUsd"], selection["selected"], date.fromisoformat(assembled["releaseDay"])),
             "representative": True,
         })
     return {**assembled, "rows": rows}

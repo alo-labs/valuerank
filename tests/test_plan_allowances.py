@@ -20,7 +20,7 @@ ENTRY = {
 
 def test_committed_snapshot_loads_and_is_internally_consistent():
     document = pa.load_allowance_measurements(DATA / "plan_allowance_measurements.json")
-    assert [plan["plan"] for plan in document["plans"]] == ["Claude Max 20x", "ChatGPT Pro 200", "Muse Code Power"]  # O234
+    assert [plan["plan"] for plan in document["plans"]] == ["Claude Max 20x", "Claude Max 5x", "Claude Pro", "ChatGPT Pro 200", "Muse Code Power"]  # O234, O235
     for plan in document["plans"]:
         for measurement in plan["measurements"]:
             assert measurement["evidenceClass"] in document["evidenceClasses"]

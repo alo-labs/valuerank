@@ -8,11 +8,11 @@
   "summary": {
     "rank": {
       "api": 16,
-      "plan": 14
+      "plan": 19
     },
     "overall": {
       "api": 48.29684618258714,
-      "plan": 53.26849808830947
+      "plan": 51.21746959324574
     },
     "quality": 61.26719956825175,
     "qualityRank": 10,
@@ -212,19 +212,19 @@
   ],
   "cost": {
     "apiUsd": 6545.301907403579,
-    "planUsd": 114.32841759656907,
+    "planUsd": 153.0348820996862,
     "notRanked": null,
     "route": {
-      "id": "claude-max5x-claude-fable-5-2-high-common-opus55-assumption",
-      "planLabel": "Claude Max 5x $100 · common Claude assumption",
-      "planFeeUsd": 100,
-      "valueMultiple": 57.25,
+      "id": "claude-max20x-claude-fable-5-2-high-common-opus55-assumption",
+      "planLabel": "Claude Ultra $200 · common Claude assumption (Wokey, O235)",
+      "planFeeUsd": 200,
+      "valueMultiple": 42.77,
       "grade": "assumption",
       "assumptionKind": "transfer",
       "evidenceLabel": "Provisional assumption",
-      "sourceModel": "Opus 5.5",
-      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-      "sourceDate": "2026-10-06"
+      "sourceModel": null,
+      "sourceUrl": "https://wokey.ai/claude-max-limits",
+      "sourceDate": "2026-12-14"
     },
     "subset": false,
     "partialComponents": [],
@@ -232,12 +232,13 @@
     "planFlags": [
       "workload-unmatched",
       "owner-named transfer (assumption)",
-      "possibly-superseded",
-      "valuation basis unverified"
+      "owner-admitted evidence dated after the 2026-12-03 cutoff (O235)",
+      "valuation basis unverified",
+      "observed-usage multiple; full utilisation not established"
     ],
     "costScore": {
       "api": 9.385786025593312,
-      "plan": 29.272393648482662
+      "plan": 21.068279668227706
     },
     "components": [
       {
@@ -309,56 +310,56 @@
     "planAmount": {
       "amountKind": "assumed API-equivalent consumption (owner-named transfer)",
       "amountTarget": "assumed consumption",
-      "amountUsd": 5725.0,
+      "amountUsd": 8554.0,
       "derivation": "authorised assumption: the donor's multiple times this route's cash",
       "feePeriod": "month",
-      "subscriptionCashUsd": 100,
+      "subscriptionCashUsd": 200,
       "additionalCashUsd": 0.0,
-      "grossCashUsd": 100.0,
+      "grossCashUsd": 200.0,
       "workload": "the route's measurement workload",
-      "measurementObjectId": "claude-max5x-claude-fable-5-2-high-common-opus55-assumption",
+      "measurementObjectId": "claude-max20x-claude-fable-5-2-high-common-opus55-assumption",
       "capacitySolutionId": null,
-      "cashObjectId": "claude-max5x-claude-fable-5-2-high-common-opus55-assumption:month cash",
+      "cashObjectId": "claude-max20x-claude-fable-5-2-high-common-opus55-assumption:month cash",
       "purchasePolicyId": "subscription fee for the fee period, no additional cash declared",
-      "capacityStatus": "capacity established on the measurement workload",
+      "capacityStatus": "observed usage; capacity not established",
       "valuationStatus": "unverified",
-      "donorRouteId": "claude-max5x-opus55-semianalysis",
+      "donorRouteId": "claude-max20x-wokey-o235",
       "interpretationLabel": "assumed API-equivalent consumption (owner-named transfer), API-priced USD per month"
     }
   },
   "plans": [
     {
-      "id": "claude-max5x-claude-fable-5-2-high-common-opus55-assumption",
-      "planLabel": "Claude Max 5x $100 · common Claude assumption",
-      "planFeeUsd": 100,
-      "valueMultiple": 57.25,
+      "id": "claude-max20x-claude-fable-5-2-high-common-opus55-assumption",
+      "planLabel": "Claude Ultra $200 · common Claude assumption (Wokey, O235)",
+      "planFeeUsd": 200,
+      "valueMultiple": 42.77,
       "grade": "assumption",
       "assumptionKind": null,
       "evidenceLabel": "Provisional assumption",
-      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-      "sourceDate": "2026-10-06",
+      "sourceUrl": "https://wokey.ai/claude-max-limits",
+      "sourceDate": "2026-12-14",
       "case": 2,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 114.32841759656907,
+      "usdPerRun": 153.0348820996862,
       "selected": true,
-      "planRank": 14,
-      "planValue": 53.26849808830947
+      "planRank": 19,
+      "planValue": 51.21746959324574
     },
     {
-      "id": "claude-max20x-claude-fable-5-2-high-common-opus55-assumption",
-      "planLabel": "Claude Max 20x $200 · common Claude assumption",
-      "planFeeUsd": 200,
-      "valueMultiple": 58.63,
+      "id": "claude-max5x-claude-fable-5-2-high-common-opus55-assumption",
+      "planLabel": "Claude Max $100 · common Claude assumption (Wokey, O235)",
+      "planFeeUsd": 100,
+      "valueMultiple": 34.0167,
       "grade": "assumption",
       "assumptionKind": null,
       "evidenceLabel": "Provisional assumption",
-      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-      "sourceDate": "2026-10-06",
+      "sourceUrl": "https://wokey.ai/claude-max-limits",
+      "sourceDate": "2026-12-14",
       "case": 2,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 111.63741953613473,
+      "usdPerRun": 192.41437021826277,
       "selected": false,
       "planRank": null,
       "planValue": null
@@ -522,10 +523,18 @@
     },
     {
       "version": "v3.11.0",
-      "date": "2026-12-08",
+      "date": null,
       "rank": {
         "api": 16,
-        "plan": 14
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.12.0",
+      "date": "2026-12-17",
+      "rank": {
+        "api": 16,
+        "plan": 19
       }
     }
   ],
@@ -546,11 +555,11 @@
       "rankingEligible": true,
       "rank": {
         "api": 16,
-        "plan": 14
+        "plan": 19
       },
       "overall": {
         "api": 48.29684618258714,
-        "plan": 53.26849808830947
+        "plan": 51.21746959324574
       }
     },
     {

@@ -491,42 +491,47 @@ def test_api_basis_compares_cost_per_index_point_not_run_cost():
 # --- owner-authorised Claude shared-plan assumption (2026-10-18) -------------
 
 
-def test_every_claude_model_resolves_to_a_claude_plan_route_at_opus_55_multiples(repo_copy):
-    # Owner decision 2026-10-18 (Option 2): Opus 5.5's measured SemiAnalysis multiples apply to every
-    # Claude model as a labelled assumption; Opus 5.5 itself keeps its exact measured routes, and so does
-    # Fable 5.1 (SemiAnalysis measured it on Max 5x and Max 20x; it is not offered on Pro).
+def test_every_claude_model_resolves_to_a_claude_plan_route_on_wokey_medians(repo_copy):
+    # Owner decision O235 (2026-12-17): Wokey's gateway medians (Pro 44.4167x, Max 5x 34.0167x, Max 20x 42.77x) are every Claude
+    # model's plan multiple: Opus 5.5 at the reports grade, every other Claude model, Fable 5.1 included, as the labelled transfer
+    # (O40, O217). The legacy ``select_best_route`` here picks the highest multiple on any plan, so it still sees the recorded
+    # SemiAnalysis Opus 5.5 routes (outranked in the v3 comparator through O78, not deleted).
     routes = plan_costs.load_plan_routes(repo_copy / "data" / "plan_cost_routes.json")
     mapping = json.loads((repo_copy / "data" / "aa_mapping.json").read_text(encoding="utf-8"))
     claude_ids = [entry["id"] for entry in mapping if entry["id"].startswith("claude-")]
     # O223/O145 (2026-12-03): Claude Haiku 5.5 (high) and Claude Sonnet 5.5 left the cohort; Haiku's other efforts remain.
     assert "claude-haiku-5-5-medium" in claude_ids and "claude-haiku-5-5" in claude_ids and "claude-opus-5-5" in claude_ids
     opus = plan_costs.select_best_route("claude-opus-5-5", routes)
-    assert opus["provider"] == "Anthropic" and opus["evidenceClass"] == "controlled_account_workload_projection"
+    assert opus["provider"] == "Anthropic" and opus["evidenceClass"] == "controlled_account_workload_projection"  # recorded, outranked in v3
+    wokey = {route["plan"]: route for route in routes["routes"] if route["id"].endswith("-wokey-o235")}
+    assert {plan: route["valueMultiple"] for plan, route in wokey.items()} == {"Claude Pro": 44.4167, "Claude Max 5x": 34.0167, "Claude Max 20x": 42.77}
     for model_id in claude_ids:
         route = plan_costs.select_best_route(model_id, routes)
         if model_id.startswith("claude-fable-5-2"):
-            # O217: Fable 5.2 has its own meter (a Fable meter capped at half the weekly pool), and the owner chose Opus 5.5's multiples
+            # O217: Fable 5.2 has its own meter (a Fable meter capped at half the weekly pool), and the owner chose the plan figure
             # as a labelled assumption on the Max plans; Claude Pro is excluded because Fable 5.2 is on Pro only through usage credits.
-            assert route is not None and route["evidenceClass"] == "user_assumption" and route["sourceModel"] == "Opus 5.5", model_id
-            assert route["plan"] in {"Claude Max 5x", "Claude Max 20x"} and "O217" in route["notes"]
+            assert route is not None and route["evidenceClass"] == "user_assumption" and route["donorRouteId"].endswith("-wokey-o235"), model_id
+            assert route["plan"] in {"Claude Max 5x", "Claude Max 20x"} and "O217" in route["notes"] and "O235" in route["notes"]
             continue
         assert route is not None, model_id
         assert route["provider"] == "Anthropic"
-        if model_id == "claude-fable-5-1":
+        if model_id == "claude-opus-5-5":
             continue
-        assert route["valueMultiple"] == opus["valueMultiple"] and route["plan"] == opus["plan"]
-        if model_id != "claude-opus-5-5":
-            assert route["evidenceClass"] == "user_assumption" and route["sourceModel"] == "Opus 5.5"
-            assert "2026-10-18" in route["notes"]
+        # Every other Claude model takes the plan's Wokey median as the labelled transfer, and no model carries a SemiAnalysis multiple.
+        assert route["evidenceClass"] == "user_assumption" and route["sourceEvidenceId"] == "wokey-2026-12-14" and route["sourceModel"] is None
+        assert route["valueMultiple"] == wokey[route["plan"]]["valueMultiple"] and "O235" in route["notes"]
 
 
-def test_fable_5_1_keeps_its_own_measured_max_routes_and_has_no_pro_route(repo_copy):
+def test_fable_5_1_moves_to_wokey_on_max_without_a_pro_route(repo_copy):
+    # O235 (owner, 2026-12-17 05:15 UTC: "Move Fable 5.1 to Wokey too"): SemiAnalysis's exact Fable 5.1 routes (12.73x, 12.425x) are
+    # excluded and Fable 5.1 takes Wokey's Max 5x and Max 20x medians as the O40 labelled transfer; it has no Pro route (as before).
     routes = plan_costs.load_plan_routes(repo_copy / "data" / "plan_cost_routes.json")
     fable = [route for route in routes["routes"] if "claude-fable-5-1" in route["modelIds"]]
-    assert sorted((route["plan"], route["valueMultiple"]) for route in fable) == [("Claude Max 20x", 12.425), ("Claude Max 5x", 12.73)]
+    assert sorted((route["plan"], route["valueMultiple"]) for route in fable) == [("Claude Max 20x", 42.77), ("Claude Max 5x", 34.0167)]
     for route in fable:
-        assert route["evidenceClass"] == "controlled_account_workload_projection" and route["sourceModel"] == "Fable 5.1"
-        assert "semianalysis" in route["id"]
-    assert not any("claude-fable-5-1" in route["modelIds"] for route in routes["routes"] if route["evidenceClass"] == "user_assumption")
+        assert route["evidenceClass"] == "user_assumption" and route["sourceEvidenceId"] == "wokey-2026-12-14"
+        assert route["donorRouteId"].endswith("-wokey-o235") and "sub-cap" in route["notes"]
+    excluded = {entry["id"]: entry for entry in routes["excludedRoutes"]}
+    assert {excluded[rid]["valueMultiple"] for rid in ("claude-max5x-fable51-semianalysis", "claude-max20x-fable51-semianalysis")} == {12.73, 12.425}
     best = plan_costs.select_best_route("claude-fable-5-1", routes)
-    assert (best["plan"], best["valueMultiple"]) == ("Claude Max 5x", 12.73)
+    assert (best["plan"], best["valueMultiple"]) == ("Claude Max 20x", 42.77)

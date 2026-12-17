@@ -78,7 +78,9 @@ def _flags(selected: dict, pricing_id: str, release_day: date, exact: bool = Fal
     route = selected["route"]
     flags = []
     if route.get("ownerMeasurementReportPair"):
-        flags.append("owner measurement counted as a concordant report pair (O234)")
+        decision = route.get("ownerDecision", "O234")
+        flags.append(f"Wokey gateway median admitted as a concordant report pair ({decision})" if route.get("sourceEvidenceId") == "wokey-2026-12-14"
+                     else f"owner measurement counted as a concordant report pair ({decision})")
     if route.get("scaledFromRouteId"):
         flags.append("scaled at Meta's Muse Code tier ratio (O232)")
     if not exact or pricing_id not in (route.get("modelIds") or []):
@@ -101,6 +103,9 @@ def _flags(selected: dict, pricing_id: str, release_day: date, exact: bool = Fal
     evidence_day = selected.get("evidenceDate")
     if evidence_day and date.fromisoformat(evidence_day) > release_day:
         flags.append(f"dated after the {release_day.isoformat()} cutoff")
+        # O235: a transfer resting on an owner-admitted donor says so too.
+        if route.get("ownerDecision") == "O235" and not route.get("ownerMeasurementReportPair"):
+            flags.append("rests on an owner-admitted Wokey figure (O235)")
     if route.get("sameModelAcrossEfforts"):
         flags.append(plan_routes.CROSS_EFFORT_FLAG)
     return flags
