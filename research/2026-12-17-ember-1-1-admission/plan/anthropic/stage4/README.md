@@ -9,7 +9,7 @@ Outcome: not completed. No stage-4 search, fetch-based research, synthesis or ve
 - Two plain `hyperresearch fetch` calls (Anthropic help pages "Claude Fable 5.2 launch offers" and "What is a limit reset?") saved as vault notes. These are fetches, not a stage-4 search. The same pages are archived by plain GET in `stage1/supplement/`, with SHA-256 in `stage1/MANIFEST.tsv`.
 
 ## Why it did not run
-- `claude -p` (needed by the headless pipeline) failed five times, at about 05:56, 06:34, 06:55, 07:20 and 07:28 UTC. The message: "Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` ...". `claude auth status` reports `loggedIn: true` with `loginExpiresAt` 2026-12-15T10:51:53Z.
+- `claude -p` (needed by the headless pipeline) failed five times, at about 05:55, 06:34, 06:55, 07:20 and 07:28 UTC. The message: "Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` ...". `claude auth status` reports `loggedIn: true` with `loginExpiresAt` 2026-12-15T10:51:53Z.
 - `hyperresearch research` refuses to search with the builtin provider: "Provider 'builtin' cannot search. Use your agent's built-in search, then pipe URLs into 'hyperresearch fetch'." So the search step needs an agent session with search.
 - No credential was read, printed, copied or minted, and no re-authentication was attempted from this lane.
 
