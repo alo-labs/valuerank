@@ -4,8 +4,8 @@
 Run from anywhere:  python3 research/2026-12-17-ember-1-1-admission/plan/anthropic/check_deliverables.py
 
 Structural checks (exit 1 if any fail): deliverables exist; every manifest row has an ISO fetch time, an existing
-file and a matching SHA-256; every reports.json archive exists and hashes; nine cells named; the four stages are
-recorded in order.
+file and a matching SHA-256; every reports.json archive exists and hashes; 13 cells named (nine Pro/Max cells and four
+plan-scope rows); the four stages are recorded in order.
 
 Substantive checks (exit 2 if any fail, lane incomplete): stage 4 actually run and archived; stage 1 done with the
 WebSearch standard mode the brief asks for.
@@ -67,7 +67,7 @@ except (OSError, ValueError) as e:
     check(structural, "reports.json parses", False, str(e))
 else:
     check(structural, "reports.json parses", True)
-check(structural, "nine cells named", len(R.get("cells", [])) == 9, f"{len(R.get('cells', []))} cells")
+check(structural, "13 cells named (9 Pro/Max + Free, Team standard, Team premium, Enterprise)", len(R.get("cells", [])) == 13, f"{len(R.get('cells', []))} cells")
 arch_n, arch_bad = 0, []
 for rep in R.get("reports", []):
     for a in rep.get("archive", []):

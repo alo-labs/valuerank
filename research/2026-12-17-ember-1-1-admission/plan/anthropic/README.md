@@ -24,8 +24,12 @@ Lane: E3, provider Anthropic (slug `anthropic`). Cutoff 2026-12-17. Window 2026-
 | 7 | Claude Pro | Haiku 5.5 | none | n/a | 0 eligible; route unchanged |
 | 8 | Claude Max 5x | Haiku 5.5 | none (hhspiny 5-hour reading is outside the window) | n/a | 0 eligible; route unchanged |
 | 9 | Claude Max 20x (Ultra) | Haiku 5.5 | none | n/a | 0 eligible; route unchanged |
+| 10 | Claude Free | Haiku 5.5 | none (Free lists Haiku with limited usage, no numeric allowance) | n/a | 0 priced reports; no Plan row (O224) |
+| 11 | Team standard seat ($20) | Opus 5.5, Fable 5.2, Haiku 5.5 | none (Team HN searches 0 hits; 2026-12-02 Team post is an unpriced anecdote) | n/a | 0 priced reports; no Plan route (O224) |
+| 12 | Team premium seat ($100) | Opus 5.5, Fable 5.2, Haiku 5.5 | none (leo114119 Team Premium row, 2026-10-06, is outside the window) | n/a | 0 priced reports; no route change |
+| 13 | Enterprise seat (usage at API rates) | all | not an allowance: priced at US$20/seat plus API usage | n/a | No Plan basis; no Plan row |
 
-No cell is admitted. Every existing route stays as it is. Stage 4 can only add reports, so the verdicts are the safe default until it runs.
+Thirteen cells named (nine Pro/Max cells and four plan-scope rows). No cell is admitted. Every existing route stays as it is. Stage 4 can only add reports, so the verdicts are the safe default until it runs.
 
 ## Change records (proposed in `reports.json`; not written to `data/`)
 
