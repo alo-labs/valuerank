@@ -1,0 +1,68 @@
+"""O234: the owner's Ember 1.1 Muse Code Power reading as an admitted concordant report pair."""
+
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from valuerank import plan_routes
+from valuerank.paths import DATA
+from valuerank.publication import plan_evidence_label
+from valuerank.site import evidence
+
+
+@pytest.fixture(scope="module")
+def routes_doc():
+    return json.loads((DATA / "plan_cost_routes.json").read_text())
+
+
+@pytest.fixture(scope="module")
+def ember_route(routes_doc):
+    matches = [r for r in routes_doc["routes"] if r["id"] == "muse-code-power-muse-ember-1-1-owner-reading"]
+    assert len(matches) == 1
+    return matches[0]
+
+
+def test_route_record_numbers(ember_route):
+    assert ember_route["modelIds"] == ["muse-ember-1-1"]
+    assert ember_route["plan"] == "Muse Code Power"
+    assert ember_route["planPriceUsd"] == 50
+    assert ember_route["valueMultipleLower"] == pytest.approx(10.92)
+    assert ember_route["valueMultiple"] == pytest.approx(11.48)
+    assert ember_route["valueMultipleUpper"] == pytest.approx(12.05)
+    assert ember_route["identification"] == "set-identified"
+    # Monthly = weekly x 52/12 is in the notes, and the mid matches fee x multiple.
+    assert ember_route["apiEquivalentUsd"] == pytest.approx(11.48 * 50)
+    assert "52/12" in ember_route["notes"]
+    assert "O234" in ember_route["planLabel"] or "owner measurement" in ember_route["planLabel"]
+
+
+def test_route_grades_as_reports_not_assumption_or_diagnostic(ember_route):
+    assert plan_routes.evidence_grade(ember_route, "muse-ember-1-1") == "reports"
+    # The site grade for an O234 route is estimate (reports), never assumption.
+    assert evidence.route_grade(ember_route.get("evidenceClass"), bool(ember_route.get("sameModelAcrossEfforts")), ember_route) == "estimate"
+    label = plan_evidence_label(ember_route)
+    assert "owner measurement" in label.lower() and "O234" in label
+
+
+def test_route_is_fresh_at_the_release_cutoff_and_flagged_dated_after_it(ember_route, routes_doc):
+    from datetime import date
+
+    from valuerank.site import planpricing
+
+    day, window, faults = planpricing.release_context(routes_doc)
+    candidates = plan_routes.route_candidates(
+        "muse-ember-1-1", "max", routes_doc["routes"], day, window=window, faults=faults,
+        families={"muse-ember-1-1": "Muse Ember 1.1"},
+    )
+    selected = [c for c in candidates if c["route"]["id"] == ember_route["id"]]
+    assert selected and selected[0]["grade"] == "reports"
+    assert selected[0]["expiry"] == "fresh"
+    assert date.fromisoformat(selected[0]["evidenceDate"]) > day
+
+
+def test_meter_denomination_recorded(routes_doc):
+    meters = routes_doc["evidencePolicy"]["meterDenominations"]
+    assert "Muse Code Power" in meters
+    assert meters["Muse Code Power"]["denomination"] in plan_routes.METER_DENOMINATIONS

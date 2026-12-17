@@ -1,7 +1,8 @@
 // Page boot modules: wire the shared behaviour, the page's public JSON and the chart layer together.
 // Each entry file in this directory is two lines (import + call with the browser window), so everything
 // here takes the window and can be driven by a fake DOM in tests.
-import { createUrlSync, defaultState, initApp } from '../app.js';
+import { createUrlSync, defaultState, initApp, initBasisToggle } from '../app.js';
+import { DEFAULT_COLUMNS } from '../filters.js';
 import { initIndex, initRankings, loadData } from '../rankings.js';
 import { mountCharts } from '../charts/index.js';
 import { loadPlotly } from '../charts/plotly-loader.js';
@@ -107,15 +108,32 @@ export async function bootBenchmarks(win) {
 }
 
 export function bootTb4(win) {
-  const emit = emitter(win);
-  initApp(win, (dark) => emit('vr:theme', { dark }));
-  return mount(win, { rankings: {}, tb4: embedded(win.document, 'page-data') });
+  return bootBasisPage(win, 'tb4');
 }
 
 export function bootBugHunt(win) {
+  return bootBasisPage(win, 'bughunt');
+}
+
+/** A stand-alone page whose chart and table follow the cost basis: it defaults to Plan (the site
+ *  default), syncs ?basis= to the URL like the rankings pages, and re-plots on every toggle. */
+function bootBasisPage(win, source) {
   const emit = emitter(win);
   initApp(win, (dark) => emit('vr:theme', { dark }));
-  return mount(win, { rankings: {}, bughunt: embedded(win.document, 'page-data') });
+  const defaults = {
+    basis: 'plan', w: 25, sort: 'rank', dir: 'asc', cols: [...DEFAULT_COLUMNS],
+    provider: [], grade: [], route: 'all', cov: 0, q: '', compare: [], chart: '',
+  };
+  const sync = createUrlSync(win, defaults);
+  const basis = sync.read().basis;
+  const container = win.document.getElementById('basis-toggle');
+  if (container) {
+    initBasisToggle(container, basis, (next) => {
+      sync.write({ ...defaults, basis: next });
+      emit('vr:state', { basis: next });
+    });
+  }
+  return mount(win, { rankings: {}, [source]: embedded(win.document, 'page-data') }, { initialState: { basis } });
 }
 
 export async function bootChangelog(win) {

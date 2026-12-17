@@ -3,6 +3,7 @@
 {%- from "partials/footnotes.html" import fn_name, fn_item, fn_section -%}
 {%- from "partials/fmt.html" import num, usd -%}
 {%- from "partials/chart.html" import chart -%}
+{%- from "partials/basis_toggle.html" import basis_toggle -%}
 {% block content %}
 {%- set t = page.tb4Json -%}
 <header class="page-head">
@@ -13,23 +14,26 @@
 
 <section class="block" id="score-vs-cost" aria-labelledby="svc-title">
   <h2 id="svc-title" class="section-title">Score against cost</h2>
+  {{ basis_toggle(site) }}
+  <p class="note"><span data-basis-only="plan">Plan basis: {{ t.planPricedRows }} of {{ t.pricedBasisRows }} rows have a plan route. Plan cost is the row's total cost divided by the selected route's Value Multiple (its lower bound when a range is recorded), on the route's most favorable plan (O219); rows without a plan route are not shown on this basis.</span><span data-basis-only="api">API basis: the row's total cost at API rates.</span></p>
   {{ chart([["tb4", "Resolution against cost", "Scatter chart of Terminal-Bench resolution rate against run cost for each official row"]]) }}
+  <p class="muted">The frontier joins the rows no cheaper row beats: nothing to its left resolves more tasks. Cost is the leaderboard's total figure on a log scale.{% if t.rowsWithoutCostN %} {{ t.rowsWithoutCostN }} {{ "row" if t.rowsWithoutCostN == 1 else "rows" }} without a positive cost {{ "is" if t.rowsWithoutCostN == 1 else "are" }} listed below but not plotted.{% endif %}</p>
 </section>
 
 <section class="block" id="official-rows" aria-labelledby="rows-title">
   <h2 id="rows-title" class="section-title">Official leaderboard rows</h2>
   <div class="table-wrap" tabindex="0" role="region" aria-label="Official leaderboard rows table">
     <table class="data-table">
-      <thead><tr><th scope="col" class="col-num">Rank</th><th scope="col" class="col-model">Model</th><th scope="col">Agent</th><th scope="col" class="col-num">Resolved</th><th scope="col" class="col-num">&plusmn;</th><th scope="col" class="col-num">Cost (USD)</th></tr></thead>
+      <thead><tr><th scope="col" class="col-num">Rank</th><th scope="col" class="col-model">Model</th><th scope="col">Agent</th><th scope="col" class="col-num">Resolved</th><th scope="col" class="col-num">&plusmn;</th><th scope="col" class="col-num"><span data-basis-only="plan">Plan cost (USD)</span><span data-basis-only="api">Cost (USD)</span></th></tr></thead>
       <tbody>
         {%- for r in t.rows %}
-        <tr>
+        <tr{% if r.plan is none %} data-basis-only="api"{% endif %}>
           <td class="cell-num">{{ r.rank }}</td>
           <th scope="row" class="cell-model"><span class="model-id">{% call fn_name("tb4-official", 1, r.model, "tb4-official-" ~ loop.index) %}<span class="model-name">{{ r.model }}</span>{% endcall %}<span class="model-dev">{{ r.releaseDate }} &middot; {{ r.tokens }} tokens</span></span></th>
           <td>{{ r.agent }}</td>
           <td class="cell-num">{{ num(r.resolutionRatePct) }}%</td>
           <td class="cell-num">{{ num(r.uncertaintyPct) }}</td>
-          <td class="cell-num">{% if r.costUsd is none %}Not published{% else %}{{ usd(r.costUsd, 0) }}{% endif %}</td>
+          <td class="cell-num"><span data-basis-only="api">{% if r.costUsd is none %}Not published{% else %}{{ usd(r.costUsd, 0) }}{% endif %}</span>{% if r.plan %}<span data-basis-only="plan" title="{{ r.plan.planLabel }} ({{ r.plan.grade }}; {{ r.plan.valueMultiple }}x)">{{ usd(r.plan.costUsd, 0) }}</span>{% if r.planFrontier %}<span data-basis-only="plan"><span class="badge badge-measured" title="On the Plan cost frontier: no cheaper configuration on a plan resolves more tasks.">Plan frontier</span></span>{% endif %}{% endif %}</td>
         </tr>
         {%- endfor %}
       </tbody>

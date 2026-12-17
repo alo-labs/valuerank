@@ -581,4 +581,4 @@ def test_plan_basis_caveats_and_allowance_ranges_are_published(emitted):
     assert "measured on the exact model: Claude Max $200 · Opus 5.5 at 58.63×" in readme
     assert readme.index("### Allowance measurements by measurer") > readme.index("- **fault window**")
     assert "- ChatGPT Pro 200: $480 to $670 per week (10.4× to 13.4× the $200 fee) across 2 measurers, 2026-10-04 to 2026-10-06; 2 further figures are listed but not in the range (measured before the September 29 allocation change)" in readme
-    assert readme.count("No ranked Plan row is priced on this plan") == 2
+    assert readme.count("No ranked Plan row is priced on this plan") == 3  # O234 Muse Code Power

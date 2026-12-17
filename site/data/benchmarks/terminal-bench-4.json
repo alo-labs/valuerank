@@ -84,7 +84,9 @@
       "releaseDate": "Nov 17, 2026",
       "tokens": "3.3B",
       "costUsd": 2000.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 2,
@@ -98,7 +100,20 @@
       "releaseDate": "Sep 22, 2026",
       "tokens": "8.0B",
       "costUsd": 4700.0,
-      "cohortModelId": "claude-opus-5-5"
+      "cohortModelId": "claude-opus-5-5",
+      "plan": {
+        "modelId": "claude-opus-5-5",
+        "valueMultiple": 58.9,
+        "routeId": "claude-pro-opus55-semianalysis",
+        "planLabel": "Claude Pro $20 · Opus 5.5",
+        "grade": "controlled",
+        "flags": [
+          "controlled measurement",
+          "possibly-superseded"
+        ],
+        "costUsd": 79.79626485568761
+      },
+      "planFrontier": true
     },
     {
       "rank": 2,
@@ -112,7 +127,20 @@
       "releaseDate": "Nov 9, 2026",
       "tokens": "15.7B",
       "costUsd": 16500.0,
-      "cohortModelId": "claude-fable-5-2"
+      "cohortModelId": "claude-fable-5-2",
+      "plan": {
+        "modelId": "claude-fable-5-2",
+        "valueMultiple": 57.25,
+        "routeId": "claude-max5x-claude-fable-5-2-common-opus55-assumption",
+        "planLabel": "Claude Max 5x $100 · common Claude assumption",
+        "grade": "assumption",
+        "flags": [
+          "owner assumption: owner-named transfer",
+          "possibly-superseded"
+        ],
+        "costUsd": 288.2096069868996
+      },
+      "planFrontier": false
     },
     {
       "rank": 4,
@@ -126,7 +154,9 @@
       "releaseDate": "Oct 28, 2026",
       "tokens": "3.8B",
       "costUsd": 1400.0,
-      "cohortModelId": "gemini-4-carbon"
+      "cohortModelId": "gemini-4-carbon",
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 5,
@@ -140,7 +170,21 @@
       "releaseDate": "Sep 28, 2026",
       "tokens": "19.4B",
       "costUsd": 7300.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": {
+        "modelId": "claude-sonnet-5-5",
+        "valueMultiple": 58.9,
+        "routeId": "claude-pro-claude-sonnet-5-5-common-opus55-assumption",
+        "planLabel": "Claude Pro $20 · common Claude assumption",
+        "grade": "assumption",
+        "flags": [
+          "effort-invariant allowance (O87/O88)",
+          "owner assumption: owner-named transfer",
+          "possibly-superseded"
+        ],
+        "costUsd": 123.93887945670629
+      },
+      "planFrontier": false
     },
     {
       "rank": 6,
@@ -154,7 +198,21 @@
       "releaseDate": "Nov 17, 2026",
       "tokens": "1.1B",
       "costUsd": 1400.0,
-      "cohortModelId": "gpt-6.2-astra"
+      "cohortModelId": "gpt-6.2-astra",
+      "plan": {
+        "modelId": "gpt-6.2-astra",
+        "valueMultiple": 10.772,
+        "routeId": "chatgpt-pro500-gpt-6.2-astra-common-gpt-assumption",
+        "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+        "grade": "assumption",
+        "flags": [
+          "owner assumption: owner-named transfer",
+          "possibly-superseded",
+          "measured inside an acknowledged accounting-fault window (O91, O92)"
+        ],
+        "costUsd": 129.96658002227997
+      },
+      "planFrontier": false
     },
     {
       "rank": 7,
@@ -168,7 +226,20 @@
       "releaseDate": "Nov 17, 2026",
       "tokens": "1.1B",
       "costUsd": 300.0,
-      "cohortModelId": "gpt-6.2-sol"
+      "cohortModelId": "gpt-6.2-sol",
+      "plan": {
+        "modelId": "gpt-6.2-sol",
+        "valueMultiple": 11.715489746485206,
+        "routeId": "chatgpt-plus-gpt-6.2-sol-user-reports",
+        "planLabel": "ChatGPT Plus $20 · GPT-6.2 Sol · two end-user reports (O223, O218 precedent)",
+        "grade": "reports",
+        "flags": [
+          "concordant end-user reports",
+          "saturation unverified"
+        ],
+        "costUsd": 25.607124114465957
+      },
+      "planFrontier": true
     },
     {
       "rank": 8,
@@ -182,7 +253,20 @@
       "releaseDate": "Nov 18, 2026",
       "tokens": "3.2B",
       "costUsd": 1900.0,
-      "cohortModelId": "gemini-4-neon"
+      "cohortModelId": "gemini-4-neon",
+      "plan": {
+        "modelId": "gemini-4-neon",
+        "valueMultiple": 27.93044843893488,
+        "routeId": "google-ai-pro-gemini-4-neon-user-reports",
+        "planLabel": "Google AI Pro $19.99 · Gemini 4 Neon · end-user reports (O223, O218 precedent)",
+        "grade": "reports",
+        "flags": [
+          "concordant end-user reports",
+          "saturation unverified"
+        ],
+        "costUsd": 68.0261186695238
+      },
+      "planFrontier": false
     },
     {
       "rank": 9,
@@ -196,7 +280,21 @@
       "releaseDate": "Sep 29, 2026",
       "tokens": "1.5B",
       "costUsd": 600.0,
-      "cohortModelId": "gpt-6.1-sol"
+      "cohortModelId": "gpt-6.1-sol",
+      "plan": {
+        "modelId": "gpt-6.1-sol",
+        "valueMultiple": 10.772,
+        "routeId": "chatgpt-pro500-gpt61sol-semianalysis",
+        "planLabel": "ChatGPT Pro 500 $500 · GPT-6.1 Sol",
+        "grade": "controlled",
+        "flags": [
+          "controlled measurement",
+          "possibly-superseded",
+          "measured inside an acknowledged accounting-fault window (O91, O92)"
+        ],
+        "costUsd": 55.69996286669142
+      },
+      "planFrontier": false
     },
     {
       "rank": 10,
@@ -210,7 +308,21 @@
       "releaseDate": "Sep 3, 2026",
       "tokens": "1.5B",
       "costUsd": 3300.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": {
+        "modelId": "gpt-6-astra",
+        "valueMultiple": 14.485,
+        "routeId": "chatgpt-pro200-gpt6astra-semianalysis",
+        "planLabel": "ChatGPT Pro 200 $200 · GPT-6 Astra",
+        "grade": "controlled",
+        "flags": [
+          "effort-invariant allowance (O87/O88)",
+          "controlled measurement",
+          "possibly-superseded"
+        ],
+        "costUsd": 227.82188470831895
+      },
+      "planFrontier": false
     },
     {
       "rank": 11,
@@ -224,7 +336,21 @@
       "releaseDate": "Oct 24, 2026",
       "tokens": "3.2B",
       "costUsd": 1100.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": {
+        "modelId": "kimi-k3-1-pro",
+        "valueMultiple": 1.5,
+        "routeId": "opencode-go-kimi-k3-1-pro-dollar-limit",
+        "planLabel": "OpenCode Go $10 · Kimi K3.1 Pro · published dollar limit ($15 a month)",
+        "grade": "assumption",
+        "flags": [
+          "effort-invariant allowance (O87/O88)",
+          "owner assumption: O198 published dollar limit",
+          "published dollar limit: full use of the limit assumed (O198)"
+        ],
+        "costUsd": 733.3333333333334
+      },
+      "planFrontier": false
     },
     {
       "rank": 12,
@@ -238,7 +364,21 @@
       "releaseDate": "Sep 1, 2026",
       "tokens": "2.3B",
       "costUsd": 4900.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": {
+        "modelId": "claude-fable-5-1",
+        "valueMultiple": 12.73,
+        "routeId": "claude-max5x-fable51-semianalysis",
+        "planLabel": "Claude Max $100 · Fable 5.1",
+        "grade": "controlled",
+        "flags": [
+          "effort-invariant allowance (O87/O88)",
+          "controlled measurement",
+          "possibly-superseded"
+        ],
+        "costUsd": 384.91751767478394
+      },
+      "planFrontier": false
     },
     {
       "rank": 13,
@@ -252,7 +392,9 @@
       "releaseDate": "Nov 12, 2026",
       "tokens": "3.6B",
       "costUsd": 800.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 14,
@@ -266,7 +408,21 @@
       "releaseDate": "Sep 30, 2026",
       "tokens": "2.8B",
       "costUsd": 1100.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": {
+        "modelId": "gemini-4-argon",
+        "valueMultiple": 3.0,
+        "routeId": "opencode-go-gemini-4-argon-dollar-limit",
+        "planLabel": "OpenCode Go $10 · Gemini 4 Argon · published dollar limit ($30 a month)",
+        "grade": "assumption",
+        "flags": [
+          "effort-invariant allowance (O87/O88)",
+          "owner assumption: O198 published dollar limit",
+          "published dollar limit: full use of the limit assumed (O198)"
+        ],
+        "costUsd": 366.6666666666667
+      },
+      "planFrontier": false
     },
     {
       "rank": 15,
@@ -280,7 +436,21 @@
       "releaseDate": "Jul 24, 2026",
       "tokens": "6.9B",
       "costUsd": 6100.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": {
+        "modelId": "claude-opus-5",
+        "valueMultiple": 58.9,
+        "routeId": "claude-pro-claude-opus-5-common-opus55-assumption",
+        "planLabel": "Claude Pro $20 · common Claude assumption",
+        "grade": "assumption",
+        "flags": [
+          "effort-invariant allowance (O87/O88)",
+          "owner assumption: owner-named transfer",
+          "possibly-superseded"
+        ],
+        "costUsd": 103.56536502546689
+      },
+      "planFrontier": false
     },
     {
       "rank": 15,
@@ -294,7 +464,22 @@
       "releaseDate": "Oct 26, 2026",
       "tokens": "8.5B",
       "costUsd": 900.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": {
+        "modelId": "gpt-6.1-terra",
+        "valueMultiple": 10.772,
+        "routeId": "chatgpt-pro500-gpt-6.1-terra-common-gpt-assumption",
+        "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+        "grade": "assumption",
+        "flags": [
+          "effort-invariant allowance (O87/O88)",
+          "owner assumption: owner-named transfer",
+          "possibly-superseded",
+          "measured inside an acknowledged accounting-fault window (O91, O92)"
+        ],
+        "costUsd": 83.54994430003713
+      },
+      "planFrontier": false
     },
     {
       "rank": 17,
@@ -308,7 +493,22 @@
       "releaseDate": "Sep 22, 2026",
       "tokens": "5.0B",
       "costUsd": 1500.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": {
+        "modelId": "gpt-6-sol",
+        "valueMultiple": 10.772,
+        "routeId": "chatgpt-pro500-gpt-6-sol-common-gpt-assumption",
+        "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+        "grade": "assumption",
+        "flags": [
+          "effort-invariant allowance (O87/O88)",
+          "owner assumption: owner-named transfer",
+          "possibly-superseded",
+          "measured inside an acknowledged accounting-fault window (O91, O92)"
+        ],
+        "costUsd": 139.24990716672855
+      },
+      "planFrontier": false
     },
     {
       "rank": 18,
@@ -322,7 +522,9 @@
       "releaseDate": "Oct 12, 2026",
       "tokens": "5.5B",
       "costUsd": 2500.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 19,
@@ -336,7 +538,9 @@
       "releaseDate": "Nov 16, 2026",
       "tokens": "11.6B",
       "costUsd": 1300.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 20,
@@ -350,7 +554,21 @@
       "releaseDate": "Jun 9, 2026",
       "tokens": "3.8B",
       "costUsd": 7300.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": {
+        "modelId": "claude-fable-5",
+        "valueMultiple": 58.9,
+        "routeId": "claude-pro-claude-fable-5-common-opus55-assumption",
+        "planLabel": "Claude Pro $20 · common Claude assumption",
+        "grade": "assumption",
+        "flags": [
+          "effort-invariant allowance (O87/O88)",
+          "owner assumption: owner-named transfer",
+          "possibly-superseded"
+        ],
+        "costUsd": 123.93887945670629
+      },
+      "planFrontier": false
     },
     {
       "rank": 21,
@@ -364,7 +582,9 @@
       "releaseDate": "Aug 14, 2026",
       "tokens": "8.7B",
       "costUsd": 2700.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 22,
@@ -378,7 +598,20 @@
       "releaseDate": "Oct 7, 2026",
       "tokens": "12.1B",
       "costUsd": 1000.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": {
+        "modelId": "claude-haiku-5-5-max",
+        "valueMultiple": 58.9,
+        "routeId": "claude-pro-claude-haiku-5-5-max-common-opus55-assumption",
+        "planLabel": "Claude Pro $20 · common Claude assumption",
+        "grade": "assumption",
+        "flags": [
+          "owner assumption: owner-named transfer",
+          "possibly-superseded"
+        ],
+        "costUsd": 16.977928692699493
+      },
+      "planFrontier": true
     },
     {
       "rank": 23,
@@ -392,7 +625,9 @@
       "releaseDate": "Sep 21, 2026",
       "tokens": "5.5B",
       "costUsd": 3700.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 24,
@@ -406,7 +641,22 @@
       "releaseDate": "Jun 26, 2026",
       "tokens": "4.4B",
       "costUsd": 2500.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": {
+        "modelId": "gpt-5.6-sol",
+        "valueMultiple": 10.772,
+        "routeId": "chatgpt-pro500-gpt-5.6-sol-common-gpt-assumption",
+        "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+        "grade": "assumption",
+        "flags": [
+          "effort-invariant allowance (O87/O88)",
+          "owner assumption: owner-named transfer",
+          "possibly-superseded",
+          "measured inside an acknowledged accounting-fault window (O91, O92)"
+        ],
+        "costUsd": 232.08317861121427
+      },
+      "planFrontier": false
     },
     {
       "rank": 24,
@@ -420,7 +670,21 @@
       "releaseDate": "Oct 17, 2026",
       "tokens": "8.2B",
       "costUsd": 200.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": {
+        "modelId": "deepseek-v4-1-flash-1017",
+        "valueMultiple": 10.0,
+        "routeId": "opencode-go-deepseek-v4-1-flash-1017-dollar-limit",
+        "planLabel": "OpenCode Go $10 · DeepSeek V4.1 Flash · published dollar limit ($100 a month)",
+        "grade": "assumption",
+        "flags": [
+          "effort-invariant allowance (O87/O88)",
+          "owner assumption: O198 published dollar limit",
+          "published dollar limit: full use of the limit assumed (O198)"
+        ],
+        "costUsd": 20.0
+      },
+      "planFrontier": false
     },
     {
       "rank": 26,
@@ -434,7 +698,9 @@
       "releaseDate": "Nov 4, 2026",
       "tokens": "5.3B",
       "costUsd": 300.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 27,
@@ -448,7 +714,9 @@
       "releaseDate": "Aug 26, 2026",
       "tokens": "8.2B",
       "costUsd": 400.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 28,
@@ -462,7 +730,9 @@
       "releaseDate": "Nov 9, 2026",
       "tokens": "8.1B",
       "costUsd": 200.0,
-      "cohortModelId": "muse-ember-xhigh"
+      "cohortModelId": "muse-ember-xhigh",
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 29,
@@ -476,7 +746,9 @@
       "releaseDate": "Oct 6, 2026",
       "tokens": "5.8B",
       "costUsd": 700.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 30,
@@ -490,7 +762,9 @@
       "releaseDate": "Sep 2, 2026",
       "tokens": "3.0B",
       "costUsd": 4600.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 30,
@@ -504,7 +778,21 @@
       "releaseDate": "Sep 22, 2026",
       "tokens": "7.8B",
       "costUsd": 300.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": {
+        "modelId": "mimo-v2-6-pro",
+        "valueMultiple": 1.5,
+        "routeId": "opencode-go-mimo-v2-6-pro-dollar-limit",
+        "planLabel": "OpenCode Go $10 · MiMo-V2.6-Pro · published dollar limit ($15 a month)",
+        "grade": "assumption",
+        "flags": [
+          "effort-invariant allowance (O87/O88)",
+          "owner assumption: O198 published dollar limit",
+          "published dollar limit: full use of the limit assumed (O198)"
+        ],
+        "costUsd": 200.0
+      },
+      "planFrontier": false
     },
     {
       "rank": 32,
@@ -518,7 +806,21 @@
       "releaseDate": "May 28, 2026",
       "tokens": "6.4B",
       "costUsd": 6500.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": {
+        "modelId": "claude-opus-4.8",
+        "valueMultiple": 58.9,
+        "routeId": "claude-pro-claude-opus-4.8-common-opus55-assumption",
+        "planLabel": "Claude Pro $20 · common Claude assumption",
+        "grade": "assumption",
+        "flags": [
+          "effort-invariant allowance (O87/O88)",
+          "owner assumption: owner-named transfer",
+          "possibly-superseded"
+        ],
+        "costUsd": 110.35653650254669
+      },
+      "planFrontier": false
     },
     {
       "rank": 33,
@@ -532,7 +834,9 @@
       "releaseDate": "Jul 16, 2026",
       "tokens": "4.9B",
       "costUsd": 1900.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 34,
@@ -546,7 +850,9 @@
       "releaseDate": "Sep 24, 2026",
       "tokens": "11.9B",
       "costUsd": 4700.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 35,
@@ -560,7 +866,9 @@
       "releaseDate": "Jun 26, 2026",
       "tokens": "5.7B",
       "costUsd": 1700.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 36,
@@ -574,7 +882,9 @@
       "releaseDate": "Aug 12, 2026",
       "tokens": "4.0B",
       "costUsd": 3600.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 37,
@@ -588,7 +898,9 @@
       "releaseDate": "Aug 28, 2026",
       "tokens": "6.0B",
       "costUsd": 700.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 38,
@@ -602,7 +914,9 @@
       "releaseDate": "Sep 2, 2026",
       "tokens": "17.2B",
       "costUsd": 1800.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 39,
@@ -616,7 +930,22 @@
       "releaseDate": "Jun 26, 2026",
       "tokens": "11.6B",
       "costUsd": 300.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": {
+        "modelId": "gpt-5.6-luna",
+        "valueMultiple": 10.772,
+        "routeId": "chatgpt-pro500-gpt-5.6-luna-common-gpt-assumption",
+        "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+        "grade": "assumption",
+        "flags": [
+          "effort-invariant allowance (O87/O88)",
+          "owner assumption: owner-named transfer",
+          "possibly-superseded",
+          "measured inside an acknowledged accounting-fault window (O91, O92)"
+        ],
+        "costUsd": 27.84998143334571
+      },
+      "planFrontier": false
     },
     {
       "rank": 40,
@@ -630,7 +959,22 @@
       "releaseDate": "Sep 22, 2026",
       "tokens": "9.9B",
       "costUsd": 200.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": {
+        "modelId": "mimo-v2-6-flash",
+        "valueMultiple": 1.148,
+        "routeId": "mimo-tokenplan-max-mimo-v2-6-flash-quota-ceiling",
+        "planLabel": "MiMo Token Plan Max $100 · quota ceiling (provider-derived)",
+        "grade": "assumption",
+        "flags": [
+          "effort-invariant allowance (O87/O88)",
+          "owner assumption: O46 provider quota ceiling",
+          "possibly-superseded",
+          "provider quota ceiling: full use of the quota assumed (O46)"
+        ],
+        "costUsd": 174.21602787456447
+      },
+      "planFrontier": false
     },
     {
       "rank": 41,
@@ -644,7 +988,22 @@
       "releaseDate": "Sep 22, 2026",
       "tokens": "3.9B",
       "costUsd": 100.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": {
+        "modelId": "gpt-6-luna",
+        "valueMultiple": 10.772,
+        "routeId": "chatgpt-pro500-gpt-6-luna-common-gpt-assumption",
+        "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+        "grade": "assumption",
+        "flags": [
+          "effort-invariant allowance (O87/O88)",
+          "owner assumption: owner-named transfer",
+          "possibly-superseded",
+          "measured inside an acknowledged accounting-fault window (O91, O92)"
+        ],
+        "costUsd": 9.28332714444857
+      },
+      "planFrontier": true
     },
     {
       "rank": 42,
@@ -658,7 +1017,9 @@
       "releaseDate": "Sep 2, 2026",
       "tokens": "9.0B",
       "costUsd": null,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 43,
@@ -672,7 +1033,9 @@
       "releaseDate": "Nov 5, 2026",
       "tokens": "27.5B",
       "costUsd": 1000.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 44,
@@ -686,7 +1049,9 @@
       "releaseDate": "Aug 13, 2026",
       "tokens": "11.1B",
       "costUsd": 1300.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 44,
@@ -700,7 +1065,9 @@
       "releaseDate": "Jul 16, 2026",
       "tokens": "3.4B",
       "costUsd": 2100.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 46,
@@ -714,7 +1081,21 @@
       "releaseDate": "Jun 30, 2026",
       "tokens": "21.6B",
       "costUsd": 9600.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": {
+        "modelId": "claude-sonnet-5",
+        "valueMultiple": 58.9,
+        "routeId": "claude-pro-claude-sonnet-5-common-opus55-assumption",
+        "planLabel": "Claude Pro $20 · common Claude assumption",
+        "grade": "assumption",
+        "flags": [
+          "effort-invariant allowance (O87/O88)",
+          "owner assumption: owner-named transfer",
+          "possibly-superseded"
+        ],
+        "costUsd": 162.9881154499151
+      },
+      "planFrontier": false
     },
     {
       "rank": 47,
@@ -728,7 +1109,9 @@
       "releaseDate": "Nov 16, 2026",
       "tokens": "4.5B",
       "costUsd": 0.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 48,
@@ -742,7 +1125,9 @@
       "releaseDate": "Jun 1, 2026",
       "tokens": "16.5B",
       "costUsd": 1100.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 49,
@@ -756,7 +1141,9 @@
       "releaseDate": "Aug 13, 2026",
       "tokens": "3.8B",
       "costUsd": 700.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 50,
@@ -770,7 +1157,9 @@
       "releaseDate": "Oct 16, 2026",
       "tokens": "4.1B",
       "costUsd": 200.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 51,
@@ -784,7 +1173,9 @@
       "releaseDate": "Feb 19, 2026",
       "tokens": "7.9B",
       "costUsd": 3700.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 52,
@@ -798,7 +1189,9 @@
       "releaseDate": "Mar 17, 2026",
       "tokens": "4.2B",
       "costUsd": 700.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 53,
@@ -812,7 +1205,9 @@
       "releaseDate": "Jul 30, 2026",
       "tokens": "0.4B",
       "costUsd": 0.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 54,
@@ -826,7 +1221,9 @@
       "releaseDate": "Oct 15, 2026",
       "tokens": "3.3B",
       "costUsd": 200.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "rank": 55,
@@ -840,7 +1237,9 @@
       "releaseDate": "Jul 17, 2026",
       "tokens": "1.4B",
       "costUsd": 1000.0,
-      "cohortModelId": null
+      "cohortModelId": null,
+      "plan": null,
+      "planFrontier": false
     }
   ],
   "cohortRows": {
@@ -1145,5 +1544,14 @@
       "resolutionRatePct": 30.6,
       "evaluatedModel": "Muse Ember (xhigh)"
     }
-  }
+  },
+  "planPricedRows": 24,
+  "pricedBasisRows": 52,
+  "planFrontier": [
+    "Opus 5.5 (max)",
+    "GPT-6.2 Sol (max)",
+    "Haiku 5.5 (max)",
+    "GPT-6 Luna (max)"
+  ],
+  "planFrontierRows": 4
 }

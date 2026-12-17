@@ -160,6 +160,10 @@ def evidence_grade(route: dict, model_id: str) -> str:
         return "controlled" if (same_model or cross_effort) and source_kind in CONTROLLED_KINDS else "assumption"
     if kind in REPORT_KINDS and pooled_reports(route.get("independentReports") or []) is not None:
         return "reports"
+    # O234 (2026-12-17): the owner's own Muse Ember 1.1 Muse Code Power reading counts as an admitted
+    # concordant report pair by owner decision, with the standing of two concordant end-user reports.
+    if route.get("ownerMeasurementReportPair"):
+        return "reports"
     return "diagnostic"
 
 

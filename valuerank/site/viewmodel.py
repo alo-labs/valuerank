@@ -46,8 +46,12 @@ from valuerank.plan_allowances import allowance_range, class_label, load_allowan
 from valuerank.plan_costs import COST_WEIGHT_PCT
 from valuerank.publication import AA_METHODOLOGY_URL, BENCHMARK_URLS, model_inclusion, plan_evidence_label
 from valuerank.release import DATE, VERSION
+from valuerank import exact_match
+from valuerank.bug_hunt_names import TERMINAL_BENCH_NAMES
 from valuerank.site import evidence
+from valuerank.site import planpricing
 from valuerank.site.changelog import build_changelog, model_history
+from valuerank.value_v3 import configurations_from_scores
 from valuerank.site.picks import build_picks
 
 BASES = {
@@ -388,14 +392,26 @@ BUG_HUNT_COST_KINDS = {
 }
 
 
-def bug_hunt_view(board: dict) -> dict:
-    """The Bug Hunt ranking's page and tab document: the rescored board (``data/bug_hunt_board.json``) with its labels."""
+def bug_hunt_view(board: dict, routes_doc: dict, configurations: list[dict]) -> dict:
+    """The Bug Hunt ranking's page and tab document: the rescored board (``data/bug_hunt_board.json``) with its labels.
 
+    Rows carry their Plan pricing (``plan`` or null, ``planFrontier``) computed here at site-build time from the
+    route registry (Advisor point 1); the board document itself is unchanged and rank is the board's on both bases.
+    """
+
+    rows = planpricing.price_rows(board["rows"], routes_doc, configurations)
+    priced = [row for row in rows if (row["costUsd"] or 0) > 0]
+    plan_priced = [row for row in priced if row["plan"] is not None]
     return {
         **board,
+        "rows": rows,
         "short": "Bug Hunt", "label": "Bug Hunt ranking", "lead": BUG_HUNT_LEAD, "href": BUG_HUNT_PATH,
         "costKindLabels": BUG_HUNT_COST_KINDS,
         "unpricedRows": [row["id"] for row in board["rows"] if not (row["costUsd"] or 0) > 0],
+        "planPricedRows": len(plan_priced),
+        "pricedBasisRows": len(priced),
+        "planFrontier": [row["id"] for row in plan_priced if row["planFrontier"]],
+        "planFrontierRows": sum(1 for row in plan_priced if row["planFrontier"]),
     }
 
 
@@ -409,7 +425,9 @@ def build_bundle(data: Path = DATA, track: str | None = None) -> Bundle:
     primary = build_bundle(data, q.DEFAULT_TRACK)
     others = {other: build_bundle(data, other) for other in q.TRACKS if other != q.DEFAULT_TRACK}
     primary.extras["tracks"] = others
-    primary.extras["bugHunt"] = bug_hunt_view(json.loads((data / "bug_hunt_board.json").read_text()))
+    primary.extras["bugHunt"] = bug_hunt_view(json.loads((data / "bug_hunt_board.json").read_text()),
+                                           json.loads((data / "plan_cost_routes.json").read_text()),
+                                           configurations_from_scores(json.loads((data / "scores.json").read_text())))
     for slug, doc in primary.models.items():
         home = q.DEFAULT_TRACK
         if not doc["summary"]["rankingEligible"]:
@@ -502,7 +520,7 @@ def _track_bundle(data: Path, track: str) -> Bundle:
         models={},
         plans=_plans(inputs, entries, v3),
         benchmarks=_benchmarks(inputs, v3),
-        tb4=_tb4(inputs, roster),
+        tb4=_tb4(inputs, roster, configurations_from_scores(scores)),
         changelog=build_changelog(inputs["history"], current, names),
         livebench=_livebench(inputs),
     )
@@ -808,7 +826,7 @@ def _plans(inputs: dict, entries: dict, v3: dict) -> dict:
                 "planFeeUsd": route.get("planPriceUsd"),
                 "valueMultiple": route["valueMultiple"],
                 "apiEquivalentUsd": route.get("apiEquivalentUsd"),
-                "grade": evidence.route_grade(route.get("evidenceClass"), bool(route.get("sameModelAcrossEfforts"))),
+                "grade": evidence.route_grade(route.get("evidenceClass"), bool(route.get("sameModelAcrossEfforts")), route),
                 "evidenceLabel": plan_evidence_label(route),
                 "sourceModel": route.get("sourceModel"),
                 "sourceUrl": route.get("sourceUrl"),
@@ -929,7 +947,7 @@ def _livebench(inputs: dict) -> dict:
     return {"release": document["release"], "observedAt": document["observedAt"], "rows": rows}
 
 
-def _tb4(inputs: dict, roster: list[dict]) -> dict:
+def _tb4(inputs: dict, roster: list[dict], configurations: list[dict]) -> dict:
     document = inputs["tb4"]
     claims = {claim["cohortModelId"]: claim for claim in document["providerClaims"]}
     best, frontier = -float("inf"), 0
@@ -947,7 +965,23 @@ def _tb4(inputs: dict, roster: list[dict]) -> dict:
         else:
             entry = {"status": "missing", "rank": None, "resolutionRatePct": None, "evaluatedModel": None}
         mapping[slugify(model_id)] = entry
-    return {**document, "frontierCount": frontier, "cohortMapping": mapping}
+    rows = planpricing.price_rows(
+        document["rows"], inputs["routes"], configurations,
+        names=TERMINAL_BENCH_NAMES,
+        model_of=lambda row: row["baseModel"],
+        effort_of=lambda row: exact_match.split_effort(row["model"])[1] or "",
+        quality_of=lambda row: row["resolutionRatePct"],
+        id_of=lambda row: row["model"],
+    )
+    priced = [row for row in rows if (row["costUsd"] or 0) > 0]
+    plan_priced = [row for row in priced if row["plan"] is not None]
+    return {
+        **document, "rows": rows, "frontierCount": frontier, "cohortMapping": mapping,
+        "planPricedRows": len(plan_priced),
+        "pricedBasisRows": len(priced),
+        "planFrontier": [row["model"] for row in plan_priced if row["planFrontier"]],
+        "planFrontierRows": sum(1 for row in plan_priced if row["planFrontier"]),
+    }
 
 
 # --- page view models ------------------------------------------------------------------------
@@ -1044,14 +1078,17 @@ def _home_track(track: str, bundle: Bundle) -> dict:
 
 
 def _home_bug_hunt(view: dict) -> dict:
-    """The Bug Hunt tab: its first rows for the table and every priced row's point for the chart beside them."""
+    """The Bug Hunt tab: its first rows on each basis for the table and every priced row's point for the chart."""
 
-    points = [{key: row[key] for key in ("id", "vendor", "harness", "planted", "unplanted", "total", "costUsd", "costKind", "frontier")}
+    points = [{key: row[key] for key in ("id", "vendor", "harness", "planted", "unplanted", "total", "costUsd", "costKind", "frontier", "plan", "planFrontier")}
               for row in view["rows"] if (row["costUsd"] or 0) > 0]
+    plan_rows = sorted((row for row in view["rows"] if row["plan"] is not None), key=lambda row: row["rank"])[:HOME_ROWS]
     return {
-        **{key: view[key] for key in ("short", "label", "lead", "href", "liveRows", "frontierRows", "boardUpdated", "readAt", "source", "costKindLabels")},
+        **{key: view[key] for key in ("short", "label", "lead", "href", "liveRows", "frontierRows", "boardUpdated", "readAt", "source", "costKindLabels",
+                                       "planPricedRows", "pricedBasisRows", "planFrontierRows")},
         "rows": view["rows"][:HOME_ROWS],
-        "json": {"rows": points},
+        "planRows": plan_rows,
+        "json": {"rows": points, "totalRows": view["pricedBasisRows"]},
     }
 
 

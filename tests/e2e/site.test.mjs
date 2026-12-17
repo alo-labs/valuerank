@@ -118,17 +118,24 @@ describe('evidence footnotes', () => {
     await context.close();
   });
 
-  test('the Bug Hunt tab shows the rescored board, hides the value controls and links to its page', async () => {
+  test('the Bug Hunt tab shows the rescored board on the selected basis, hides the value chart and links to its page', async () => {
     const { page, context, errors } = await open('/');
     assert.equal(await page.locator('#track-panel-bughunt').isVisible(), false);
     await page.locator('#track-tab-aicd').click();
     await page.locator('#track-tab-aicd').press('ArrowRight');
     assert.equal(await page.locator('#track-tab-bughunt').getAttribute('aria-selected'), 'true');
     assert.equal(await page.locator('#track-panel-bughunt').isVisible(), true);
-    assert.equal(await page.locator('#track-panel-bughunt tbody tr').count(), 10);
+    // Default basis is Plan (the site default): the plan top 10 shows, the API rows are basis-hidden.
+    assert.equal(await page.locator('#track-panel-bughunt tbody tr[data-basis-only="plan"]').count(), 10);
+    assert.equal(await page.locator('#track-panel-bughunt tbody tr[data-basis-only="plan"]:visible').count(), 10);
+    assert.equal(await page.locator('#track-panel-bughunt tbody tr[data-basis-only="api"]:visible').count(), 0);
     assert.equal(await page.locator('#track-panel-bughunt [data-chart="bughunt"]').count(), 1);
-    assert.equal(await page.locator('#basis-toggle').isVisible(), false);
+    assert.match(await page.locator('#track-panel-bughunt').innerText(), /rows have a plan route/);
+    assert.equal(await page.locator('#basis-toggle').isVisible(), true, 'one basis toggle drives the Bug Hunt tab too');
     assert.equal(await page.locator('section[aria-labelledby="chart-title"]').isVisible(), false);
+    await page.locator('#basis-toggle [data-basis="api"]').click();
+    assert.equal(await page.locator('#track-panel-bughunt tbody tr[data-basis-only="api"]:visible').count(), 10);
+    assert.equal(await page.locator('#track-panel-bughunt tbody tr[data-basis-only="plan"]:visible').count(), 0);
     await page.locator('#track-tab-common').click();
     assert.equal(await page.locator('#basis-toggle').isVisible(), true);
     assert.equal(await page.locator('section[aria-labelledby="chart-title"]').isVisible(), true);
@@ -137,6 +144,12 @@ describe('evidence footnotes', () => {
     await page.waitForURL(/\/rankings\/bug-hunt\/$/);
     assert.equal(await page.locator('h1').innerText(), 'Bug Hunt ranking');
     assert.ok(await page.locator('#all-rows tbody tr').count() > 100);
+    // The bug-hunt page syncs basis to the URL and defaults to Plan: unrouted rows hide there.
+    assert.equal(await page.locator('#basis-toggle [data-basis="plan"]').getAttribute('aria-pressed'), 'true');
+    assert.match(await page.locator('#score-vs-cost').innerText(), /rows have a plan route/);
+    await page.locator('#basis-toggle [data-basis="api"]').click();
+    assert.match(page.url(), /basis=api/);
+    assert.ok(await page.locator('#all-rows tbody tr[data-basis-only="api"]:visible').count() > 10);
     assert.deepEqual(errors, []);
     await context.close();
   });
@@ -352,6 +365,17 @@ describe('charts, model, plans and listing pages', () => {
     await page.waitForFunction(() => document.querySelector('[data-chart="tb4"]').dataset.chartStatus === 'ready');
     assert.equal(await page.locator('[data-chart="tb4"] .main-svg').count() > 0, true);
     assert.deepEqual(offsite, [], 'the page requests nothing from another host (Ālo Labs house rule)');
+    // The Plan / API switch (owner scope addition): Plan is the site default, syncs to ?basis=,
+    // hides rows without a plan route and names the counts.
+    assert.equal(await page.locator('#basis-toggle [data-basis="plan"]').getAttribute('aria-pressed'), 'true');
+    assert.match(await page.locator('#score-vs-cost').innerText(), /24 of 52 rows have a plan route/);
+    assert.equal(await page.locator('#official-rows tbody tr[data-basis-only="api"]:visible').count(), 0, 'unrouted rows hide in Plan mode');
+    assert.equal(await page.locator('#official-rows tbody tr[data-basis-only="api"]').count(), 31);
+    assert.ok(await page.locator('#official-rows tbody tr:visible').count() > 10);
+    await page.locator('#basis-toggle [data-basis="api"]').click();
+    assert.match(page.url(), /basis=api/);
+    assert.equal(await page.locator('#official-rows tbody tr').count(), 55);
+    assert.equal(await page.locator('#official-rows tbody tr:visible').count(), 55);
     await context.close();
   });
 

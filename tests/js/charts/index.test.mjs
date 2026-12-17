@@ -8,7 +8,7 @@ import { models, dimensions, categories, bases, changelog, livebench, tb4Rows } 
 const data = {
   rankings: { defaultBasis: 'plan', costWeightPct: 20, dimensions, categories, bases, models },
   changelog, livebench, tb4: { rows: tb4Rows },
-  bughunt: { rows: [{ id: 'A (max effort)', vendor: 'V', harness: 'H', planted: 10, unplanted: 5, total: 15, costUsd: 2, costKind: 'list', frontier: true }] },
+  bughunt: { totalRows: 1, rows: [{ id: 'A (max effort)', vendor: 'V', harness: 'H', planted: 10, unplanted: 5, total: 15, costUsd: 2, costKind: 'list', frontier: true, plan: { costUsd: 2, valueMultiple: 1, routeId: 'r', planLabel: 'Plan', grade: 'reports', flags: [] }, planFrontier: true }] },
 };
 
 function setup({ keys = ['pareto', 'tb4'], tabs = false, plotly = createFakePlotly(), config = {} } = {}) {

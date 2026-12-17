@@ -651,3 +651,21 @@ test('a Plan band on an owner-named transfer is marked (I28) and the Plan basis 
   assert.equal(rowKey(data.planModels[1]), 'a@max');
   assert.equal(rowKey(data.models[0]), 'a');
 });
+
+test('the Bug Hunt tab follows the one basis toggle: its chart basis moves with the leaderboard toggle', async () => {
+  const { add } = await import('../helpers/fake-dom.mjs');
+  const page = indexPage();
+  const doc = page.win.document;
+  const list = page.tabs.common.parentNode;
+  const tab = add(list, 'button', { role: 'tab', 'data-track-tab': 'bughunt', 'aria-controls': 'track-panel-bughunt', 'aria-selected': 'false' });
+  add(doc.body, 'div', { id: 'track-panel-bughunt', 'data-track-panel': 'bughunt' });
+  const seen = [];
+  doc.addEventListener('vr:statechange', (e) => seen.push(e.detail));
+  initIndex(page.win);
+  tab.click();
+  page.toggle.plan.click();
+  assert.equal(seen.at(-1).state.basis, 'plan', 'plan basis announced for the Bug Hunt tab chart');
+  page.toggle.api.click();
+  assert.equal(seen.at(-1).state.basis, 'api');
+  assert.equal(doc.documentElement.getAttribute('data-basis'), 'api');
+});
