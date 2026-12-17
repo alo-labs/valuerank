@@ -141,3 +141,13 @@ Not adopted:
 - 2026-12-17 06:44Z: Claude-allowance release is v3.12.0 with O235, merge expected ~08:30Z (before 10:00Z). This
   release is therefore v3.13.0, next O-number O236 (AICD weights), draft r248. E4c brief ready
   (E4C-RELEASE-BUILD-BRIEF.md); starts after E3 lanes land and v3.12.0 is on main.
+- 2026-12-17 07:30Z: E3 Tencent done (four stages; Tencent sells first-party plans: International Token Plan
+  Lite/Standard/Pro/Max $7/$17/$51/$103 and China Hy/general plans; no admitted report, so Tencent Hy4 Flash has no
+  Plan row under O224 with a completed four-stage search). E4c adds Tencent's listed plans and seller. E3 Meta stages
+  1-3 done, no new pair (Ember 1.1 Power stays on O234); stage 4 being finished on rung 1. `claude -p` sign-in on the Mac
+  has expired, so HyperResearch's agent steps run through a nested Pi run on omniroute/ember-1.1-free (as Tencent did);
+  E4c records that as the stage-4 runner in the searchLog entry.
+- Editorial classification for E4c (Orchestrator, to be recorded as an E-number): Meta's Muse Code page now lists video
+  creation among the uses that share the plan allowance (new since 2026-12-12, undated). It changes what draws on the
+  meter, not the allowance's size and not a credit grant, so it is logged as metering-only (O83/O99): no partition
+  split, no flag. Disclosed beside the O234 route.
