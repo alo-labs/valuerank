@@ -23,8 +23,8 @@ corroborated by the owner's own measurement (agents-env ea7f741: Ultra $1,630-1,
 ~$890/wk floor, 13% above); they are treated as Opus 5.5's figure on each plan (mixed-model, plan-level data, by owner
 authorisation) and every other Claude model takes them as the O40/O217 labelled transfer; the SemiAnalysis Opus routes stay
 recorded and are outranked through O78; the O218 Ultra report route is excluded (O86-discordant with the owner's reading);
-evidence dated after the 2026-12-03 cutoff is admitted by this decision without moving the cutoff; Fable 5.1 keeps its own
-SemiAnalysis Fable-only figures (pending owner card, recommended); Pro rests on Wokey alone.
+evidence dated after the 2026-12-03 cutoff is admitted by this decision without moving the cutoff; Fable 5.1 moves to
+Wokey too (owner card, 2026-12-17 05:15 UTC: "Move Fable 5.1 to Wokey too"); Pro rests on Wokey alone.
 
 Figures (median priced; NO valueMultipleLower/Upper; middle half disclosed in report fields):
 - Claude Pro ($20): weekly 205 (193-213) -> monthly 888.33 -> 44.4167x
@@ -41,7 +41,11 @@ Steps:
    ~/projects/agents-env (omni/research/2026-12-17-claude-plan-value.md, claude/research/2026-12-17-claude-allowance-measurement.md)
    and a README. If the live pages no longer show these figures, STOP and report.
 3. Data per ADVISOR-1 point 2: three new routes (canonical plan keys), sourceEvidence "wokey-2026-12-14" entry, repoint the
-   48 transfers (keep ids), leave the 9 O88 routes and Fable 5.1 routes, move O218 to excludedRoutes, measurement rows in
+   48 transfers (keep ids), leave the 9 O88 routes; FABLE 5.1 (owner chose 2026-12-17 05:15 UTC): move
+   claude-max5x-fable51-semianalysis and claude-max20x-fable51-semianalysis to excludedRoutes (reason O235; they carry no
+   blockingChangeOn, so O78 cannot outrank them) and add two O40-style transfer routes for model id claude-fable-5-1 on
+   Claude Max 5x (34.0167x) and Claude Max 20x (42.77x) from the O235 donors, graded assumption, no Pro route (as before),
+   noting Fable's own weekly sub-cap (owner reading: at least ~$560/wk on Ultra) as the caution; move O218 to excludedRoutes, measurement rows in
    plan_allowance_measurements.json, measurementCapacityStatus recorded, text updates (evidencePolicy.claudeApplication,
    positioning.py, templates/plans.html, methodology source text), the "(O234)" hard-codes read route["ownerDecision"], and
    an O235 post-cutoff flag in plan_cost.
@@ -52,7 +56,7 @@ Steps:
    then the same with `npm run build:publication`. Do NOT run the full suite or e2e on the Mac.
 7. Commit in logical signed commits (tests; data+code; regenerated outputs) and push to origin claude/project-thread-7ye6iy.
 
-Acceptance: new test failed first then passes; plans.json shows 44.42x/34.02x/42.77x on every Claude route except Fable 5.1
+Acceptance: new test failed first then passes; plans.json shows 44.42x/34.02x/42.77x on every Claude route (Fable 5.1 included)
 and the O88 routes' superseded status; raw-data.md route table shows the O235 labels; rank moves roughly match ADVISOR-1
 point 4 (report the actual ones); no gate state edited; branch pushed.
 
