@@ -229,7 +229,8 @@ def test_repointed_route_ids_are_kept(by_id):
 
 def test_no_route_still_cites_semianalysis_except_the_opus_figures_and_their_o88_efforts(by_id):
     cites = {route_id for route_id, route in by_id.items() if route.get("sourceEvidenceId") == "semianalysis" and route.get("provider") == "Anthropic"}
-    assert cites == SEMIANALYSIS_OPUS | {route_id for route_id, route in by_id.items() if route.get("sameModelAcrossEfforts")}
+    assert cites == SEMIANALYSIS_OPUS | {route_id for route_id, route in by_id.items()
+                                         if route.get("sameModelAcrossEfforts") and route.get("provider") == "Anthropic"}
 
 
 # --- plan cost, text and the record ----------------------------------------------------------------------------------
@@ -266,3 +267,14 @@ def test_archive_holds_the_wokey_pages_and_owner_notes():
     readme = (archive / "README.md").read_text()
     for needle in ("sha256", "$1,974 ($1,779-$2,098)", "$785 ($741-$826)", "$205 ($193-$213)", "Data updated 2026-12-14"):
         assert needle.lower() in readme.lower(), needle
+
+
+def test_outranked_routes_say_so_in_their_record_and_label(by_id):
+    outranked = {route_id: route for route_id, route in by_id.items() if route.get("outrankedBy")}
+    assert len(outranked) == 3 + 9  # the SemiAnalysis Opus routes and the O88 efforts that follow them
+    for route_id, route in outranked.items():
+        assert route["outrankedBy"]["decision"] == "O235" and route["outrankedBy"]["route"] in WOKEY
+        assert by_id[route["outrankedBy"]["route"]]["plan"] == route["plan"]
+        label = plan_evidence_label(route)
+        assert "outranked on this plan by" in label and route["outrankedBy"]["route"] in label, route_id
+    assert "outranked" not in plan_evidence_label(by_id["claude-pro-wokey-o235"])

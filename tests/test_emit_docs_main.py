@@ -89,8 +89,9 @@ def test_readme_places_a_subset_workload_row_after_the_ranked_rows(repo_copy, pi
     assert emit(repo_copy) == 0
     rows = [cells(row) for row in table_rows((repo_copy / "README.md").read_text().split("### Frontier Leaders ranking", 1)[1], "| Plan rank | API rank | Configuration")]
     # O224: the subset-workload row keeps its own-workload Plan rank, so it precedes the rows not ranked on Plan.
-    assert [row[2].split("]")[0] for row in rows] == ["[GPT-6.2 Sol (max)", "[Gemini 4 Neon (xhigh)", "[Claude Opus 5.5 (max)", "[Claude Fable 5.2 (xhigh)",
-                                                  "[GPT-6.2 Astra (max)", "[Claude Fable 5.2 (max)", "[GPT-6.1 Sol (max)"]  # O230: Gemini 4 Carbon left
+    # O235: Wokey's Max 20x median (42.77x) puts GPT-6.2 Astra (max) ahead of Claude Fable 5.2 (xhigh).
+    assert [row[2].split("]")[0] for row in rows] == ["[GPT-6.2 Sol (max)", "[Gemini 4 Neon (xhigh)", "[Claude Opus 5.5 (max)", "[GPT-6.2 Astra (max)",
+                                                  "[Claude Fable 5.2 (xhigh)", "[Claude Fable 5.2 (max)", "[GPT-6.1 Sol (max)"]  # O230: Gemini 4 Carbon left
     sol = rows[6]
     assert (sol[0], sol[1]) == ("1 (own workload, O184)", "1 (own workload, O184)") and sol[10].startswith("subset cost")
 
@@ -108,15 +109,16 @@ def test_readme_flags_unranked_plan_and_subset_rows(emitted):
     rows = ranking_rows(readme)
     # E37: AA marks tasks of one of Claude Opus 5.5 (max)'s basket components missing or declined.
     # O175: the Opus rows' 0.03-0.04% Index residual is within the materiality band, so no partial component.
-    assert rows["Claude Opus 5.5 (max)"][10] == "route possibly superseded"
+    # O235: Opus 5.5 rests on Wokey's fresh owner-admitted median, so its route is no longer possibly superseded (it flags no route state).
+    assert rows["Claude Opus 5.5 (max)"][10] == "—"
     # O91-O95: a route resting on a controlled measurement inside an accounting-fault window is flagged.
     assert rows["GPT-6.1 Sol (max)"][10] == "route possibly superseded, fault window"
     # O45: GPT-6.1 Sol keeps its own SemiAnalysis figure; another Claude model takes Opus 5.5's figure as an assumption.
     assert rows["GPT-6.1 Sol (max)"][9] == "ChatGPT Pro 500 $500 · GPT-6.1 Sol (10.772×, measured)"
     # AA states its published cost for Claude Haiku 5.5 omits a pricing term (ranked in the AI Coding Daily ranking).
     aicd = ranking_rows(readme, "### AI Coding Daily ranking")
-    assert aicd["Claude Haiku 5.5 (medium)"][9] == "Claude Pro $20 · common Claude assumption (58.9×, assumption)"
-    assert aicd["Claude Haiku 5.5 (medium)"][10] == "AA cost caveat, route possibly superseded"
+    assert aicd["Claude Haiku 5.5 (medium)"][9] == "Claude Pro $20 · common Claude assumption (Wokey, O235) (44.4167×, assumption)"
+    assert aicd["Claude Haiku 5.5 (medium)"][10] == "AA cost caveat"
     # O224/O17: rows without an admitted Plan route are not ranked on Plan (no Plan rank, value, cost or route; never an
     # API-cost fallback); a row scored on a subset workload is flagged subset cost. Since O222 GPT-6.2 Sol and Astra take
     # their O45 routes, so only the two Gemini families have no plan route;
@@ -157,7 +159,7 @@ def test_readme_marks_a_row_without_a_plan_route_and_a_subset_cost_row(repo_copy
     assert emit(repo_copy) == 0
     rows = ranking_rows((repo_copy / "README.md").read_text())
     assert rows["GPT-6.2 Astra (max)"][9] == "—" and rows["GPT-6.2 Astra (max)"][10] == "not ranked on Plan"
-    assert rows["Claude Opus 5.5 (max)"][10] == "subset cost, route possibly superseded"
+    assert rows["Claude Opus 5.5 (max)"][10] == "subset cost"  # O235: Opus 5.5's Wokey route is fresh
     scores = {cells(row)[0].split("](")[0].lstrip("["): cells(row)
               for row in table_rows((repo_copy / "scores.md").read_text(), "| Configuration | Plan rank | Plan value")}
     assert scores["Claude Opus 5.5 (max)"][-1] == "subset" and scores["GPT-6.2 Astra (max)"][-1] == "main"
@@ -188,9 +190,9 @@ def test_readme_states_what_the_interval_outputs_support(emitted):
     assert "labels withheld" not in api_sentence
     # E196: the nominal cost weight is printed with cost's covariance allocation of value variance; on the 28-row panel both
     # allocations are negative (dearer configurations score higher on quality).
-    assert "value is a 25% cost score (nominal weight; -53% of API and -67% of Plan value variance)" in readme
+    assert "value is a 25% cost score (nominal weight; -53% of API and -60% of Plan value variance)" in readme  # O235: -67% before
     assert ("That weight is nominal: on the current panel cost's covariance allocation of value variance is -53% on the API basis and "
-            "-67% on the Plan basis; a negative allocation means dearer configurations score higher on quality") in readme
+            "-60% on the Plan basis; a negative allocation means dearer configurations score higher on quality") in readme
     assert "Plan basis: interval outputs not evaluated (no row has FullCost and an identified M_W (E61/E67))." in readme
     assert "so the Plan ranking is labelled exploratory" in readme
     assert "GPT-6.2 Sol (medium) leads the Plan ranking at 60.4; GPT-6.2 Astra (xhigh) leads the API ranking at 57.3" in readme
@@ -247,7 +249,8 @@ def test_methodology_leaf_weights_fill_the_quality_share(emitted):
     # any "remaining roster models" sentence must count none.
     remaining = re.search(r"The remaining (\d+) roster models? (?:is|are) not ranked", cohort)
     assert remaining is None or remaining.group(1) == "0"
-    assert "- Claude: User authorizes (2026-10-18, Option 2)" in text
+    assert "- Claude: Owner decision O235 (2026-12-17, Shafqat:" in text  # O235 replaced the O40 wording (its history is kept inside the sentence)
+    assert "O40 (2026-10-18, Option 2) first applied Opus 5.5's SemiAnalysis multiples" in text
 
 
 def test_scores_md_ranking_matches_scores_json(emitted):
@@ -267,7 +270,7 @@ def test_scores_md_ranking_matches_scores_json(emitted):
     # configuration since O219). O223: GPT-6.2 Sol takes its ChatGPT Plus report route, so GPT-6.2 Astra (max) rests on
     # an owner assumption in the max-effort ranking, with Claude Fable 5.2 (xhigh) on Claude Max 5x since O225.
     assert ("Plan streams S1, S2, S1 endpoint-heavy, S1M, S1T and S1T recentred run with owner assumptions off (owner-named transfers, O46 provider quota ceilings "
-            "and O198 published dollar limits; E167): Claude Fable 5.2 (max) on Claude Max 5x, Claude Fable 5.2 (xhigh) on Claude Max 5x, GPT-6.2 Astra (max) on ChatGPT Pro 500 depend on an owner assumption "
+            "and O198 published dollar limits; E167): Claude Fable 5.2 (max) on Claude Max 20x, Claude Fable 5.2 (xhigh) on Claude Max 20x, GPT-6.2 Astra (max) on ChatGPT Pro 500 depend on an owner assumption "
             "and are unevaluable there (—), never reselected or replaced by API cost.") in text
     assert "| $5,386 per month: assumed API-equivalent consumption (owner-named transfer) from chatgpt-pro500-gpt61sol-semianalysis |" in text
     assert "| GPT-6.1 Sol (max) | ChatGPT Pro 500 $500 · GPT-6.1 Sol (10.772×, measured) | $5,386 per month: measured-workload capacity |" in text
@@ -512,7 +515,8 @@ def test_calibration_reports_reversals_and_the_official_anchor_extremes(emitted)
     # The calibration reads the frozen Plan anchors (measuredOnlyPlanView.calibration); each ranking reports its reversals.
     assert ("Pairwise reversals: Gemini 4 Neon (high) and Gemini 4 Neon (medium); Gemini 4 Neon (high) and GPT-6.2 Sol (low); "
             "Gemini 4 Neon (medium) and GPT-6.2 Sol (low). Largest value change: 4.91 points.") in section
-    assert "Pairwise reversals: Claude Opus 5.5 (max) and GPT-6.2 Astra (max); Gemini 4 Neon (xhigh) and GPT-6.1 Sol (max);" in section
+    # O235: Opus 5.5's Plan value (Wokey 44.42x) no longer reverses with GPT-6.2 Astra (max) in the measured-only calibration.
+    assert "Pairwise reversals: Gemini 4 Neon (xhigh) and GPT-6.1 Sol (max); Gemini 4 Neon (xhigh) and GPT-6.1 Sol (medium);" in section
     assert "GPT-6.2 Astra (xhigh) and GPT-6.2 Sol (low). Largest value change: 4.44 points." in section
     assert "Pairwise reversals: none. Largest value change: 5.54 points." in section
     methodology = (emitted / "methodology.md").read_text()
@@ -577,8 +581,14 @@ def test_plan_basis_caveats_and_allowance_ranges_are_published(emitted):
     rows = table_rows(readme, "| Plan | Measurer |")
     assert len(rows) == sum(len(plan["measurements"]) for plan in measurements)
     assert rows[0].startswith("| Claude Max 20x | Wokey | Controlled account measurement (research source grade C2) | about $1,751 per week | $1,751 | 35.0× | 2026-10-05 to 2026-10-12 |")
-    assert "- Claude Max 20x: $1,751 to $2,930 per week (35.0× to 58.6× the $200 fee) across 3 measurers, 2026-09-25 to 2026-10-12; 1 further figure is listed but not in the range (past ValueRank's 90-day evidence expiry and 30-day grace). All four were measured before Anthropic's 2026-10-30 change to Max 20x." in readme
+    # O235: plus Wokey's 2026-12-14 median (middle half $1,779-2,098) and the owner's sourcevo reading ($1,630-1,860), dated 2026-12-17.
+    assert any(row.startswith("| Claude Max 20x | Wokey (gateway medians, 2026-12-14 update) | Controlled account measurement | $1,974 a week (middle half $1,779-$2,098)") for row in rows)
+    assert any(row.startswith("| Claude Pro | Wokey (gateway medians, 2026-12-14 update) |") for row in rows) and any(row.startswith("| Claude Max 5x | ValueRank owner") for row in rows)
+    assert ("- Claude Max 20x: $1,630 to $2,930 per week (35.0× to 58.6× the $200 fee) across 5 measurers, 2026-09-25 to 2026-12-17; 1 further figure is listed but not in the range "
+            "(past ValueRank's 90-day evidence expiry and 30-day grace). The four earlier figures were measured before Anthropic's 2026-10-30 change to Max 20x") in readme
+    assert "- Claude Pro: $193 to $213 per week (41.8× to 46.1× the $20 fee) from 1 measurer, 2026-12-14. ValueRank prices" in readme
+    assert "owner-admitted, priced on the plan: Claude Max $100 · Wokey gateway median (10 accounts, week 11-30 to 12-07), corroborated by owner measurement (O235) at 34.02×" in readme
     assert "measured on the exact model: Claude Max $200 · Opus 5.5 at 58.63×" in readme
     assert readme.index("### Allowance measurements by measurer") > readme.index("- **fault window**")
     assert "- ChatGPT Pro 200: $480 to $670 per week (10.4× to 13.4× the $200 fee) across 2 measurers, 2026-10-04 to 2026-10-06; 2 further figures are listed but not in the range (measured before the September 29 allocation change)" in readme
-    assert readme.count("No ranked Plan row is priced on this plan") == 3  # O234 Muse Code Power
+    assert readme.count("No ranked Plan row is priced on this plan") == 3  # O234 Muse Code Power; O235: Claude Max 5x (no ranked row) and ChatGPT Pro 200
