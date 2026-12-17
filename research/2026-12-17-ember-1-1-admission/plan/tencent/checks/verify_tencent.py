@@ -173,12 +173,16 @@ def t5():
 
 
 def t6():
+    """Every changed or untracked path (working tree and index) must sit under the owned folder."""
     status = subprocess.run(["git", "-C", REPO, "status", "--porcelain", "--untracked-files=all"],
                             capture_output=True, text=True).stdout.splitlines()
-    tracked = subprocess.run(["git", "-C", REPO, "diff", "--name-only"], capture_output=True, text=True).stdout.split()
-    stray = [l[3:] for l in status if not l[3:].startswith(REL + "/")]
-    ok = not stray and not tracked
-    return record("T6 no out-of-folder edits", ok, f"stray={stray[:5]} tracked_changes={tracked[:5]} status_lines={len(status)}")
+    touched = [l[3:] for l in status]
+    stray = [x for x in touched if not x.startswith(REL + "/")]
+    staged = subprocess.run(["git", "-C", REPO, "diff", "--cached", "--name-only"],
+                            capture_output=True, text=True).stdout.split()
+    stray += [x for x in staged if not x.startswith(REL + "/")]
+    return record("T6 no out-of-folder edits", not stray,
+                  f"changed_paths={len(touched)} outside_owned={stray[:5]}")
 
 
 def t7():

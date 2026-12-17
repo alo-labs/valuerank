@@ -40,4 +40,4 @@ No report tying a Tencent Token Plan credit meter to Hy4 Flash tokens/dollars on
 
 Identified the candidate first-party plans (personal Token Plan tiers in CNY) the brief assumed might not exist; priced Hy4 Flash pay-as-you-go (0.5/2/0.02 CNY per 1M) for later re-pricing; found the only Token Plan meter anecdote (nafnlaus, Aug–Sep, DeepSeek/GLM — ineligible). O167: no Tencent change found since 2026-11-26.
 
-Outcome: no eligible Tencent Hy4 Flash meter report in the 2026-11-17..2026-12-17 window on any Tencent first-party plan; O167 freshness since 2026-11-26 found no limit, price, metering or availability announcement (the Dec 4 promo coefficient change is recorded from stage 2). Records 39 archived files.
+Outcome: no eligible Tencent Hy4 Flash meter report in the 2026-11-17..2026-12-17 window on any Tencent first-party plan; O167 freshness since 2026-11-26 found no limit, price, metering or availability announcement (the Dec 4 promo coefficient change is recorded from stage 2). Records 40 archived files (39 from the Pi lane; workbuddy-act-pro-30163.html added on resume with its MANIFEST row).

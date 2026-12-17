@@ -12,10 +12,10 @@ Stage 4 changed one earlier finding: stage 2 said the China documents were unrea
 
 | # | Stage | Record | Outcome |
 |---|---|---|---|
-| 1 | Plain web search (WebSearch-equivalent Bing queries, HN, GitHub, Bluesky, Arctic Shift; O167 freshness) | `stage1/` | 39 archived files; no eligible report; no Tencent limit, price, metering or availability announcement since 2026-11-26 found on Tencent's own pages |
+| 1 | Plain web search (WebSearch-equivalent Bing queries, HN, GitHub, Bluesky, Arctic Shift; O167 freshness) | `stage1/` | 40 archived files (39 from the Pi lane, plus workbuddy-act-pro-30163.html added on resume); no eligible report; no Tencent limit, price, metering or availability announcement since 2026-11-26 found on Tencent's own pages |
 | 2 | Claude's Deep Research (`anthropic-skills:deep-research` method, researcher loop by hand) | `stage2/` | 13 archived files; intl docs 81315 to 81318 read in full; promo coefficients recorded as typed metering changes; no eligible report |
-| 3 | Silver Bullet's Deep Research (`silver-deep-research`, deep mode, all nine phases) | `stage3/` | 5 archived files; validate_report PASS; verify_claim_support strict PASS (5 claims, 0 unsupported); no eligible report |
-| 4 | HyperResearch 0.13.3 (PyPI, own venv and vault outside the repo, full tier, 16 steps by hand) | `stage4/` | 27 archived files (28 MANIFEST rows incl. one added on resume); run verify PASSED (15 checks), run finish done; no eligible report |
+| 3 | Silver Bullet's Deep Research (`silver-deep-research`, deep mode, all nine phases) | `stage3/` | 5 archived files; validate_report PASS (warnings: short report, 5 unique sources); verify_claim_support strict PASS (5 claims, 0 unsupported); no eligible report |
+| 4 | HyperResearch 0.13.3 (PyPI, own venv and vault outside the repo, full tier, 16 steps by hand) | `stage4/` | 28 archived files (24 from the nested run, plus 4 added on resume: 1823/133811, 1823/136601, 1823/140042 and the LabMed image); run verify PASSED (15 checks), run finish done; no eligible report |
 
 Stage 4 rerun: the first nested run used a bare model name and got `404 model_not_found` (`omniroute/claude/ember-1.1-free`). Those files are in `stage4/failed-try1/`. The rerun used the full id `omniroute/ember-1.1-free`, and its first assistant reply came back within 0.1 s. Transient 502 and 503 responses were retried and recovered.
 
