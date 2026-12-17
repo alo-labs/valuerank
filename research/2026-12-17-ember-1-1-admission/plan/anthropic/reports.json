@@ -1,0 +1,297 @@
+{
+  "asOf": "2026-12-17",
+  "lane": "E3 plan search, provider Anthropic (slug anthropic); owned folder research/2026-12-17-ember-1-1-admission/plan/anthropic/",
+  "window": {
+    "start": "2026-11-17",
+    "end": "2026-12-17",
+    "rule": "E213: the previous reportingWindow 2026-11-03..2026-12-03 is 30 days ending at its cutoff; rolled to cutoff 2026-12-17 gives 2026-11-17..2026-12-17. Readings dated after 2026-12-17 are queued, not admitted. (stage1/README.md said 11-18; corrected here, no verdict changes.)"
+  },
+  "stageStatus": {
+    "stage1": "done (plain web search via direct HTTP/API fetches; no WebSearch tool in this Pi session; O167 freshness check and O130 SemiAnalysis re-read done)",
+    "stage2": "done (Claude's Deep Research method run by hand)",
+    "stage3": "done (silver-deep-research deep mode, curl fallback)",
+    "stage4": "blocked, not run (Claude Code sign-in expired; see stage4/README.md)"
+  },
+  "admittedCells": [],
+  "cells": [
+    {
+      "cell": "Claude Pro x Claude Opus 5.5",
+      "plan": "Claude Pro ($20)",
+      "model": "claude-opus-5-5",
+      "inWindowReports": [],
+      "o86": "not applicable (no report)",
+      "verdict": "0 eligible reports in window. No route change.",
+      "existingRoute": "claude-pro-opus55-semianalysis (58.9x, SemiAnalysis controlled measurement) unchanged"
+    },
+    {
+      "cell": "Claude Max 5x x Claude Opus 5.5",
+      "plan": "Claude Max 5x ($100; named Claude Max)",
+      "model": "claude-opus-5-5",
+      "inWindowReports": ["huryn-max5x-opus55-month"],
+      "o86": "one report; no pair",
+      "verdict": "1 eligible report (Huryn, month, 45.2-47.6x). Not admitted: needs a second in-window report. sunaurus (weekly, 2026-10-14..11-11) is outside the window.",
+      "existingRoute": "claude-max5x-opus55-semianalysis (57.25x, controlled) unchanged"
+    },
+    {
+      "cell": "Claude Max 20x (Ultra) x Claude Opus 5.5",
+      "plan": "Claude Max 20x (named Claude Ultra, $200)",
+      "model": "claude-opus-5-5",
+      "inWindowReports": ["apprehensive-ultra-opus55-wk"],
+      "o86": "one in-window report; no pair",
+      "verdict": "1 in-window report (Apprehensive, weekly fit, $2,480). Not admitted: no second in-window report. The admitted route claude-max20x-opus55-user-reports (54.21x, O218) rests on WuM1ha1nho (2026-11-01..11-16) and gianfrugo (2026-11-08..11-14), both outside this window; O127 keeps it counting, and this lane does not change it. Pairwise, Apprehensive's 2,480 passes the 1.20 test against both (E4 may cite this; it admits nothing in this window).",
+      "existingRoute": "claude-max20x-opus55-user-reports (O218, 54.21x) unchanged; claude-max20x-opus55-semianalysis (58.63x) unchanged"
+    },
+    {
+      "cell": "Claude Pro x Claude Fable 5.2",
+      "plan": "Claude Pro ($20)",
+      "model": "claude-fable-5-2",
+      "inWindowReports": [],
+      "o86": "not applicable",
+      "verdict": "No included allowance: Fable 5.2 is on Pro only through usage credits (help article 'Claude Fable models on your plan', archived 2026-12-17; the one included Pro Fable week 2026-11-09..11-16 has ended). No cell to measure; no Plan route (O224). O217 excludes Pro.",
+      "existingRoute": "none for Fable 5.2 on Pro. Note for E4: claude-pro-claude-fable-5-common-opus55-assumption names model claude-fable-5 (not 5.2)."
+    },
+    {
+      "cell": "Claude Max 5x x Claude Fable 5.2",
+      "plan": "Claude Max 5x ($100; named Claude Max)",
+      "model": "claude-fable-5-2",
+      "inWindowReports": ["huryn-max5x-fable52-month"],
+      "o86": "one report; no pair",
+      "verdict": "1 eligible report (Huryn, month: whole-week 25.6-29.0x; half-week cap 13.6x). Not admitted: no second in-window report.",
+      "existingRoute": "claude-max5x-claude-fable-5-2-common-opus55-assumption (57.25x, user assumption, O217) unchanged"
+    },
+    {
+      "cell": "Claude Max 20x (Ultra) x Claude Fable 5.2",
+      "plan": "Claude Max 20x (named Claude Ultra, $200)",
+      "model": "claude-fable-5-2",
+      "inWindowReports": ["orwamahmoud-ultra-fable52-wk", "apprehensive-ultra-fable52-wk"],
+      "o86": "tested: DISCORDANT. Full-week basis: 1,049.09 > 1.20 x 712 = 854.40. Also discordant on the cap basis (524.55 > 1.20 x 356 = 427.20) and with 712 read as a cap value (1,424 > 1.20 x 1,161.78 = 1,394.14).",
+      "verdict": "0 admitting pairs. orwamahmoud is provisional (tier inferred from the $200 price), so it cannot be one of two admitting reports even if the pair passed. Not admitted.",
+      "existingRoute": "claude-max20x-claude-fable-5-2-common-opus55-assumption (58.63x, O217) unchanged"
+    },
+    {
+      "cell": "Claude Pro x Claude Haiku 5.5",
+      "plan": "Claude Pro ($20)",
+      "model": "claude-haiku-5-5",
+      "inWindowReports": [],
+      "o86": "not applicable",
+      "verdict": "0 eligible reports in window. No route change.",
+      "existingRoute": "claude-pro-claude-haiku-5-5-common-opus55-assumption (58.9x, user assumption) unchanged"
+    },
+    {
+      "cell": "Claude Max 5x x Claude Haiku 5.5",
+      "plan": "Claude Max 5x ($100; named Claude Max)",
+      "model": "claude-haiku-5-5",
+      "inWindowReports": [],
+      "o86": "not applicable",
+      "verdict": "0 eligible reports in window. hhspiny's Haiku reading (2026-11-16) is outside the window and 5-hour (never converted, O80/O82).",
+      "existingRoute": "claude-max5x-claude-haiku-5-5-common-opus55-assumption (57.25x) unchanged"
+    },
+    {
+      "cell": "Claude Max 20x (Ultra) x Claude Haiku 5.5",
+      "plan": "Claude Max 20x (named Claude Ultra, $200)",
+      "model": "claude-haiku-5-5",
+      "inWindowReports": [],
+      "o86": "not applicable",
+      "verdict": "0 eligible reports in window. No route change.",
+      "existingRoute": "claude-max20x-claude-haiku-5-5-common-opus55-assumption (58.63x) unchanged"
+    }
+  ],
+  "reports": [
+    {
+      "id": "huryn-max5x-opus55-month",
+      "cell": "Claude Max 5x x Claude Opus 5.5",
+      "observer": "Pawel Huryn (@PawelHuryn, productcompass.pm)",
+      "provider": "Anthropic",
+      "plan": "Claude Max 5x ($100/month; chart label 'Claude Max')",
+      "model": "claude-opus-5-5",
+      "effort": "not stated (efforts pool, O87)",
+      "entrypoint": "Claude Code (chart label)",
+      "reportDate": "2026-11-20",
+      "window": {"start": "2026-11-19", "end": "2026-11-20", "stated": true, "unit": "month"},
+      "meterMove": "Chart: 'Measured Nov 19 ... on each plan's own meter, at public API list rates. Assumes the whole week is usable. Claude Max's $100 of monthly API credits not counted.' The observer's week-to-month conversion is not stated; at 52/12 the monthly figure is $1,071 a week. The unit would change, not the verdict.",
+      "value": {"multipleLower": 45.2, "multipleUpper": 47.6, "statedMultiple": 46.4, "listPriceUsdLower": 4520, "listPriceUsdUpper": 4760, "statedUsdPerMonth": 4640},
+      "listPriceCost": "Stated by the observer at list rates (Opus 5.5 $4/$20 per MTok on the 2026-12-17 archive; unchanged from 2026-11-26). Not re-priced.",
+      "url": "https://x.com/PawelHuryn/status/2123650574373605874",
+      "archive": [
+        {"file": "stage1/supplement/huryn-x-2123650574373605874.json", "sha256": "1d71ce2661d8fd4cc06cb80c95bddcfe5fe7cc077053536eabb368630d6df4e7", "fetchedAt": "2026-11-26T03:32:13Z", "note": "fxtwitter copy; same bytes and hash as the 2026-11-26 archive and the registry"},
+        {"file": "stage1/supplement/huryn-x-chart.jpg", "sha256": "c6e5cac6d1a64b32bd724f60304bd7bffd5eaf32855ab310ed20ac2a449d53c3", "note": "chart; same hash as the registry"},
+        {"file": "stage1/supplement/huryn-x-live-2026-12-17.json", "sha256": "066c1b655386a2cf77d9cec5e0822a9fdf7c358d08a131f7a3dff1e57c87bf9f", "fetchedAt": "2026-12-17T07:23:18Z", "note": "live re-fetch; same tweet id 2123650574373605874; text contains 46.4x and 27.3x"}
+      ],
+      "o124": "Found by the staged search (stage 1 sweep and the registry). No intake-form submission, so the screenshot rule does not apply.",
+      "o165": "Archived with SHA-256 in this lane (required for reports first added after 2026-11-01; not in o165Grandfathered).",
+      "flags": [
+        "One observer.",
+        "Whole-week assumption stated by the observer.",
+        "Raw data not located: phuryn/experiments subscription-multipliers has 02-claude-max (Max 20x, a 3.5-minute test) and 05-claude-pro; no Max 5x Nov-19 folder found.",
+        "The free full reset (2026-11-10, usable to 2026-12-10, secondary source only) falls inside this window; whether the observer used it is not stated. Flagged under O111 (see changeRecords), not excluded."
+      ],
+      "eligibleInWindow": true,
+      "pairStatus": "one report in cell; no pair"
+    },
+    {
+      "id": "huryn-max5x-fable52-month",
+      "cell": "Claude Max 5x x Claude Fable 5.2",
+      "observer": "Pawel Huryn (@PawelHuryn, productcompass.pm)",
+      "provider": "Anthropic",
+      "plan": "Claude Max 5x ($100/month)",
+      "model": "claude-fable-5-2",
+      "effort": "not stated",
+      "entrypoint": "Claude Code (chart label)",
+      "reportDate": "2026-11-20",
+      "window": {"start": "2026-11-19", "end": "2026-11-20", "stated": true, "unit": "month"},
+      "meterMove": "Chart: 'Fable may use only half the week: 13.6x on Fable alone'; whole-week value 27.3x.",
+      "value": {
+        "wholeWeekBasis": {"multipleLower": 25.6, "multipleUpper": 29.0, "statedMultiple": 27.3, "listPriceUsdLower": 2560, "listPriceUsdUpper": 2900},
+        "halfWeekCapBasis": {"statedMultiple": 13.6, "approxUsdPerMonth": 1360}
+      },
+      "listPriceCost": "Stated by the observer at list rates (Fable 5.2 $8/$40 per MTok on the 2026-12-17 archive). Not re-priced.",
+      "url": "https://x.com/PawelHuryn/status/2123650574373605874",
+      "archive": [
+        {"file": "stage1/supplement/huryn-x-2123650574373605874.json", "sha256": "1d71ce2661d8fd4cc06cb80c95bddcfe5fe7cc077053536eabb368630d6df4e7"},
+        {"file": "stage1/supplement/huryn-x-chart.jpg", "sha256": "c6e5cac6d1a64b32bd724f60304bd7bffd5eaf32855ab310ed20ac2a449d53c3"},
+        {"file": "stage1/supplement/huryn-x-live-2026-12-17.json", "sha256": "066c1b655386a2cf77d9cec5e0822a9fdf7c358d08a131f7a3dff1e57c87bf9f"}
+      ],
+      "o124": "Found by the staged search (stage 1 and the registry).",
+      "o165": "Archived with SHA-256 in this lane.",
+      "flags": [
+        "One observer; two bases (whole-week and half-week cap). The registry counts the whole-week basis; the cap basis is shown.",
+        "Same unlocated raw data and free-reset flag as huryn-max5x-opus55-month."
+      ],
+      "eligibleInWindow": true,
+      "pairStatus": "one report in cell; no pair"
+    },
+    {
+      "id": "orwamahmoud-ultra-fable52-wk",
+      "cell": "Claude Max 20x (Ultra) x Claude Fable 5.2",
+      "observer": "orwamahmoud (Bluesky)",
+      "provider": "Anthropic",
+      "plan": "'$200/month Claude plan' (tier not stated; inferred from the price as Max 20x / Ultra)",
+      "tierProvisional": true,
+      "model": "claude-fable-5-2 (post says 'Fable 5.2 tokens')",
+      "effort": "not stated",
+      "entrypoint": "Claude Code (Nightshift projects)",
+      "reportDate": "2026-12-13",
+      "window": {"start": null, "end": "2026-12-13", "stated": false, "unit": "week", "note": "'overnight' before the post on 2026-12-13T19:38Z"},
+      "meterMove": "'I used my entire weekly Fable allowance (50% of my $200/month Claude plan's weekly limit) overnight across two Nightshift projects.' Then 'Free reset -> 0%'.",
+      "value": {
+        "statedUsd": 563.43,
+        "repricedFiveMinuteWrites": 524.55,
+        "repricedOneHourWrites": 580.89,
+        "fullWeekEquivalentLower": 1049.09,
+        "fullWeekEquivalentUpper": 1161.77,
+        "basis": "Stated figure is for the 50% Fable half-week; full-week equivalent is x2. Repricing at Anthropic list rates: input $8, output $40, 5m write $10, 1h write $16, read $0.20 per MTok (archived 2026-12-17)."
+      },
+      "tokens": "5,836 input; 3.66M output; 9.39M cache writes; 1.421B cache reads",
+      "listPriceCost": "Re-priced by this lane (arithmetic above)",
+      "url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at://did:plc:777yavg663dyqac5dozgdcjh/app.bsky.feed.post/3n4l6cmn6xs2r&depth=2",
+      "archive": [
+        {"file": "stage1/archive/bsky-orwamahmoud-fable-thread.json", "sha256": "084364105a6696246aef4f7bd5e280073a909f4babf8849e94e9a04c76a3a51a", "fetchedAt": "2026-12-17T05:09:09Z"}
+      ],
+      "o124": "Found by the staged search (stage 1).",
+      "o165": "Archived with SHA-256 in this lane.",
+      "flags": [
+        "Tier inferred from the price, so provisional: listed in the range test, never one of the two admitting reports.",
+        "Basis: stated figure is for the 50% Fable half-week; the recorder must choose the basis (both shown).",
+        "The 'Free reset' is stated after the measured use, so on the post's own account the reading does not span it; still flagged under O111."
+      ],
+      "eligibleInWindow": "provisional (tier inferred)",
+      "pairStatus": "pair tested against apprehensive-ultra-fable52-wk: discordant"
+    },
+    {
+      "id": "apprehensive-ultra-opus55-wk",
+      "cell": "Claude Max 20x (Ultra) x Claude Opus 5.5",
+      "observer": "Apprehensive_Sky5123 (Reddit)",
+      "provider": "Anthropic",
+      "plan": "Claude Ultra ($200 'Ultra plan'; named Max 20x before 2026-10-30)",
+      "model": "claude-opus-5-5",
+      "effort": "not stated",
+      "entrypoint": "Claude Code (post)",
+      "reportDate": "2026-12-02",
+      "window": {"start": null, "end": "2026-12-02", "stated": "4 weeks of usage; exact dates not stated; span overlaps the window", "unit": "week (a fit over ~22 meter readings)"},
+      "meterMove": "'Every time the weekly meter went up (about 22 readings)... A full week (100%) of my limit bought roughly: Opus: $2,480 of API-price usage'",
+      "value": {"lower": 2480, "upper": 2480},
+      "listPriceCost": "Stated by the observer at API list prices (not re-priced).",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yb0jdd/ (also r/ClaudeAI 1yazzxv, r/Anthropic 1yazhu4, all 2026-12-02)",
+      "archive": [
+        {"file": "stage2/archive/arctic-author-Apprehensive_Sky5123.json", "sha256": "96b9f21e28ccd2bedd88ebf436fe506583300c872c319877ad1f77b1f8cd1e49", "fetchedAt": "2026-12-17T05:11:16Z"},
+        {"file": "stage1/archive/arctic-posts-ClaudeAI-1.json", "sha256": "9aabb1f799eb23826f6c7efb2ce1ea749fdf5d90b087a3e9a0aa3338100e68f9", "fetchedAt": "2026-12-17T05:05:42Z"}
+      ],
+      "o124": "Found by the staged search (stage 1 and stage 2).",
+      "o165": "Archived with SHA-256 in this lane.",
+      "flags": [
+        "One account, a small fit, not an official figure (author's caveat).",
+        "Partly in window: the span is 4 weeks ending by 2026-12-02; exact dates not stated.",
+        "Concordant with the O218 pair's band (WuM1ha1nho 2,000-2,800; gianfrugo 2,600-2,617.6) under the 1.20 test, but those readings are outside this window."
+      ],
+      "eligibleInWindow": "partly (fit span overlaps the window)",
+      "pairStatus": "one in-window report in cell; no pair"
+    },
+    {
+      "id": "apprehensive-ultra-fable52-wk",
+      "cell": "Claude Max 20x (Ultra) x Claude Fable 5.2",
+      "observer": "Apprehensive_Sky5123 (Reddit)",
+      "provider": "Anthropic",
+      "plan": "Claude Ultra ($200)",
+      "model": "claude-fable-5-2",
+      "effort": "not stated",
+      "entrypoint": "Claude Code (post)",
+      "reportDate": "2026-12-02",
+      "window": {"start": null, "end": "2026-12-02", "stated": "same 4-week fit as above", "unit": "week (fit)"},
+      "meterMove": "'Fable: $712' in the same 4-week fit; the author says Fable rests on the fewest points.",
+      "value": {"lower": 712, "upper": 712, "basis": "full-week value as the author states it; the 50% Fable cap basis is not stated (the recorder must choose: 356 or 712 full-week)"},
+      "listPriceCost": "Stated by the observer (not re-priced).",
+      "url": "https://www.reddit.com/r/Anthropic/comments/1yazhu4/",
+      "archive": [
+        {"file": "stage2/archive/arctic-author-Apprehensive_Sky5123.json", "sha256": "96b9f21e28ccd2bedd88ebf436fe506583300c872c319877ad1f77b1f8cd1e49"}
+      ],
+      "o124": "Found by the staged search (stage 2).",
+      "o165": "Archived with SHA-256 in this lane.",
+      "flags": ["Same fit and caveats as apprehensive-ultra-opus55-wk.", "Fewest points for Fable."],
+      "eligibleInWindow": "partly (same fit)",
+      "pairStatus": "pair tested against orwamahmoud-ultra-fable52-wk: discordant"
+    }
+  ],
+  "consideredOutsideWindow": [
+    {"id": "sunaurus-max5x-opus-wk", "cell": "Max 5x x Opus 5.5", "window": "2026-10-14..2026-11-11", "reason": "ends before 2026-11-17"},
+    {"id": "wum1ha1nho-ultra-opus-wk", "cell": "Max 20x x Opus 5.5", "window": "2026-11-01..2026-11-16", "reason": "ends before the window start (part of the admitted O218 pair)"},
+    {"id": "gianfrugo-ultra-opus-wk", "cell": "Max 20x x Opus 5.5", "window": "2026-11-08..2026-11-14", "reason": "ends before the window start (part of the admitted O218 pair)"},
+    {"id": "mrc2021-ultra-opus-wk / mrc2021-ultra-fable52-wk / mrc2021-ultra-sonnet55-wk", "cell": "Max 20x x Opus / Fable", "window": "2026-11-12", "reason": "before the window start"},
+    {"id": "mulletiq-ultra-fable52-wk", "cell": "Max 20x x Fable 5.2", "window": "2026-11-14", "reason": "before the window start"},
+    {"id": "mulletiq-ultra-opus55-wk-earlier", "cell": "Max 20x x Opus 5.5", "window": "2026-09..2026-10", "reason": "before the window; not eligible in registry (splits)"},
+    {"id": "theo-ultra-opus55-wk / theo-ultra-fable52-month", "cell": "Max 20x x Opus / Fable", "window": "2026-08-11..2026-11-09", "reason": "before the window; crosses splits"},
+    {"id": "anshulj999-pro-opus55-5h / anshulj999-pro-fable52-5h", "cell": "Pro x Opus / Fable", "window": "2026-11-10", "reason": "before the window; 5-hour (O80/O82)"},
+    {"id": "hhspiny-max-opus55-5h / hhspiny-max-sonnet55-5h / hhspiny-max-haiku55-5h", "cell": "Max 5x x Opus / Haiku", "window": "2026-11-16", "reason": "before the window start; 5-hour (O80/O82)"},
+    {"id": "ExplanationFull1531 (Reddit 1yloga6)", "cell": "Max 20x x Fable 5.2 (and Opus, unpriced)", "window": "2026-12-15", "reason": "lower bound only (priced share is a floor; the Opus main-conversation share is unpriced); corroboration only, not admitted (stage1/README.md)"}
+  ],
+  "changeRecords": [
+    {
+      "id": "anthropic-purchased-credit-expiry-2026-12-07",
+      "provider": "Anthropic",
+      "plans": ["Claude Pro", "Claude Max 5x", "Claude Max 20x"],
+      "announcedOn": "2026-11-26",
+      "effective": "2026-12-07",
+      "type": "credit",
+      "direction": "adverse (purchased credits only)",
+      "change": "Usage credits purchased on or after 2026-12-07 expire 12 months after purchase; credits bought before 2026-12-07 do not expire; plan allowances untouched.",
+      "status": "In force from 2026-12-07 (provider announcement; O77, O99). Proposed for typing at the release where it takes effect (announcedChanges rule).",
+      "effect": "Flags and blocks routes resting on purchased credits (Fable 5.2 on Pro only). No partition split for included allowances (O99, O111).",
+      "source": "stage1/archive/anthropic-usage-credits.html (re-fetched 2026-12-17; 245,277 bytes; SHA-256 11ce6dbb079f2709a72c5c12c07fcdf82c8093db9de9feae13930e9990dab482 per stage3/MANIFEST.tsv)"
+    },
+    {
+      "id": "anthropic-free-full-reset-2026-11-10-flag",
+      "provider": "Anthropic",
+      "plans": ["Claude Pro", "Claude Max 5x", "Claude Max 20x", "Claude Team (standard and premium seats)"],
+      "date": "2026-11-10",
+      "expires": "2026-12-10 14:00 PT",
+      "type": "reset (bundled grant), flag only",
+      "status": "User-reported (limitdigest post on Bluesky, archived in stage1/archive/bsky-0.json and bsky-1.json). Not on the official 'What is a limit reset?' page (archived 2026-12-17). Not typed as a provider change until a primary source is found (O77).",
+      "effect": "If verified: flags and blocks readings that span the grant (O111), no split. The in-window Huryn readings (2026-11-19/20) fall inside the grant period and stay flagged until the observer says whether a reset was used."
+    }
+  ],
+  "notes": [
+    "No Anthropic cell is admitted. Every in-window cell has at most one eligible report, and the one pair tested (Ultra x Fable 5.2) is discordant.",
+    "No owner measurement of an Anthropic plan exists in the registry or in this window, so O234 does not apply.",
+    "No reading dated after 2026-12-17 was used. The Team and Enterprise searches (HN, Bluesky) found no priced reading (Bluesky search returned HTTP 403).",
+    "Stage 4 is not run, so under O222 and O224 no cell may be published as 'no Plan route' from this lane alone."
+  ]
+}
