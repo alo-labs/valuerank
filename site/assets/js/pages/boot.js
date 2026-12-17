@@ -108,15 +108,18 @@ export async function bootBenchmarks(win) {
 }
 
 export function bootTb4(win) {
-  const emit = emitter(win);
-  initApp(win, (dark) => emit('vr:theme', { dark }));
-  return mount(win, { rankings: {}, tb4: embedded(win.document, 'page-data') });
+  return bootBasisPage(win, 'tb4');
 }
 
 export function bootBugHunt(win) {
+  return bootBasisPage(win, 'bughunt');
+}
+
+/** A stand-alone page whose chart and table follow the cost basis: it defaults to Plan (the site
+ *  default), syncs ?basis= to the URL like the rankings pages, and re-plots on every toggle. */
+function bootBasisPage(win, source) {
   const emit = emitter(win);
   initApp(win, (dark) => emit('vr:theme', { dark }));
-  // The cost basis defaults to Plan (the site default) and syncs to ?basis=, like the rankings pages.
   const defaults = {
     basis: 'plan', w: 25, sort: 'rank', dir: 'asc', cols: [...DEFAULT_COLUMNS],
     provider: [], grade: [], route: 'all', cov: 0, q: '', compare: [], chart: '',
@@ -130,7 +133,7 @@ export function bootBugHunt(win) {
       emit('vr:state', { basis: next });
     });
   }
-  return mount(win, { rankings: {}, bughunt: embedded(win.document, 'page-data') }, { initialState: { basis } });
+  return mount(win, { rankings: {}, [source]: embedded(win.document, 'page-data') }, { initialState: { basis } });
 }
 
 export async function bootChangelog(win) {
