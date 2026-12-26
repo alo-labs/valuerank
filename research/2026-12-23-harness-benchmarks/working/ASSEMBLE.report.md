@@ -1,0 +1,5 @@
+Assembled `report-final.md` from `report.md`, clean tables (A, B1, B1x, B1y, B2/B2a/B2b by most-complete URL, CD, F), and `check.md` fixes. Tier D rows (15) + Synsun Tier C row kept as "(row not rewritten)" — no clean rows supplied for them. Fixed: DesignArena 404 (not 403), Vals 12/9/2026, Factory/Bito → corrected at bito.ai, OpenBench 771/699 + 36/42 removed, Composio three-set framing, Orbi 6/6 removed, YouTube 37/37 cited to known report, captures 62, lanes nine, Tier F intro arithmetic, Appendix 2 (19, HarnessRank/Minervini bullets removed), HowDoAIWaste re-tiered F→D. Six Tier B rows listed flagged/not counted: DesignArena, Andorra C1/C2/C4, Codesota, Vision2Web. All disagreements left under "Open conflicts".
+
+Counts (my arithmetic) — counted 384: Tier A 112 (76 confirmed / 12 corrected / 24 not re-checked); Tier B counted 193 of 199 listed (124 / 11 / 58); Tier C 11 (9 / 0 / 2); Tier D 16 (11 / 0 / 5); Tier F 52 (36 / 0 / 16). Total checked: 256 confirmed / 23 corrected / 105 not re-checked.
+
+<!-- tool calls: {"bash": 40} -->
