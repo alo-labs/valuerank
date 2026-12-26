@@ -1,0 +1,165 @@
+### Harness Leaderboard (HF, update) — roster/v0.1.19-20 facts
+- Primary URL: https://huggingface.co/spaces/harness-hub/harness-leaderboard
+- Other URLs traced to it: https://github.com/Agent-Field/harness-benchmarks
+- Publisher / date (lane line, verbatim): Publisher: Agent-Field (sells codeaf, a contestant). Date: 2026-11-29 (gh). Read 2026-12-23.
+- Harnesses / models (lane line): Harnesses/models: codeaf senior-dev (new run) vs 12 published HF Harness Leaderboard harnesses (kimi-code, grok-build, codex, opencode, claude-code, fx, deepseek-harness, pi, qwen-code, mini-swe-agent, openclaw, hermes) — **same model DeepSeek-V4.1-Flash high** per board rules. Same-model? **yes** (other rows are the board's published results, re-computed identically).
+- Task set / size / metric (lane line): Task set: Terminal-Bench 2.1, 87 tasks ×3 attempts.
+- Headline result (raw quoted line(s) from lane file): Headline (raw): “| **1** | **codeaf senior-dev** | **82.0%** | 75.1–88.5% | **89.7%** | **72.4%** | **$0.026** | **1.0×** |” vs pi “73.2% … $0.028”, codex/opencode/claude-code all 74.7%.
+- Tier: A — Tier: **A** (new run + board re-report; do not double-count the 12 board rows as a new test — the new contribution is codeaf's row).
+- Publisher sells a contestant (lane line): Publisher sells a contestant: **yes — codeaf**.
+- Status: update to known | Lane status line: Status: update to known (scores known; roster + new-harness results below are new). How read: HF API + curl raw README/CHANGELOG. Confidence: high.
+- Source lane file(s): d1-boards.md, d8-github.md (blocks: 22, 574)
+- How read: HF API + curl raw README/CHANGELOG. Confidence: high. | Confidence (lane): high
+- VERIFY PRIORITY: 1
+
+
+=====
+
+### LiveSWEBench / SWE-bench-Live
+- Primary URL: https://liveswebench.ai/
+- Other URLs traced to it: https://live-swe-bench.github.io/, https://www.liveswebench.com/, https://livebench.github.io/liveswebench/, https://github.com/livebench/liveswebench
+- Publisher / date (lane line, verbatim): Publisher: LiveBench team. Verbatim JS: "Aside from Amazon Q, all tools were evaluated using Claude 3.7 Sonnet as the LLM." and "Github Copilot was evaluated using the pre-release in VSCode Insiders to enable the agent mode."
+- Harnesses / models (lane line): Tools compared (verbatim CSV strings in JS): Agent mode: "Github Copilot,0.4339622641509434 SWE-Agent,0.4339622641509434 Windsurf,0.4339622641509434 OpenHands,0.41509433962264153 Cursor,0.39622641509433965 Claude Code,0.37735849056603776 Aider,0.2830188679245283 Amazon Q,0.24528301886792453"; Edit mode: "OpenHands,0.5227... SWE-Agent,0.5227... Cursor,0.5 Windsurf,0.4772... Claude Code,0.4090... Github Copilot,0.4090... Aider,0.3863... Amazon Q,0.25"; Autocomplete: "Github Copilot,0.4482... Amazon Q,0.4137... Cursor,0.4137... Windsurf,0.3793...".
+- Task set / size / metric (lane line): Same-model? Yes (except Amazon Q): Tier A for agent/edit modes. Task set: live SWE-bench style GitHub issues (exact N not in snippets fetched); modes agent/edit/autocomplete.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines quoted (built-in browser capture adv-02.txt): "SWE-Agent 47.83 43.40 52.27 N/A"; "OpenHands 46.89 41.51 52.27 N/A"; "Cursor 43.67 39.62 50.00 41.38"; "Claude Code 39.32 37.74 40.91 N/A"; "Aider 33.47 28.30 38.64 N/A"; "Aside from Amazon Q, all tools were evaluated using Claude 3.7 Sonnet as the LLM."
+- Tier: A — Same-model? Yes (except Amazon Q): Tier A for agent/edit modes. Task set: live SWE-bench style GitHub issues (exact N not in snippets fetched); modes agent/edit/autocomplete.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no.
+- Status: new | Lane status line: Status: lead/unread (agent column unknown). Exact errors recorded in Leads section. Confidence: low.
+- Source lane file(s): d1-boards.md, d1-boards-b.md, d5-social-b.md (blocks: 10, 43, 404)
+- How read: (see lane body; status line copied below) | Confidence (lane): low
+- VERIFY PRIORITY: 1
+
+
+=====
+
+### OpenBench (Harness Bench)
+- Primary URL: https://github.com/minghinmatthewlam/openbench
+- Other URLs traced to it: https://openbench.run/openbench/
+- Publisher / date (lane line, verbatim): Publisher: OpenBench. Verbatim: "Compares coding-agent harnesses while holding the model and task fixed. Each board is one result-sealed bundle." Header stats: "8 harnesses 4 models 5 result-sealed bundles 771 valid result rows 699 matched result rows updated 2026-07-21". Harnesses: aider, claude, codex, cursor, devin, grokbuild, opencode, pi. Models: deepseek-v4-flash, glm-5.2, gpt-5.6-sol, grok-4.5.
+- Harnesses / models (lane line): Harnesses/models: codex, pi, opencode, cursor, devin (+ claude open-model-only, null control) on gpt-5.5-medium frontier tier; open-model panels (glm/deepseek/kimi via pi/opencode). Same-model? **yes within tier**.
+- Task set / size / metric (lane line): Board "OpenBench: gpt-5.6 across 7 harnesses" (2026-07-21, matched 294 rows, 42 task/trials): verbatim rows "cursor 85.7% 72.2%–93.3% 36/42 42.9s", "devin 81.0% ... 34/42", "grokbuild 81.0% ... 34/42", "opencode 81.0% ... 34/42", "claude 76.2% 61.5%–86.5% 32/42 58.8s", "pi 76.2% 61.5%–86.5% 32/42 39.7s", "codex 73.8% 58.9%–84.7% 31/42 94.6s". Board "deepseek across 5 harnesses" (2026-07-20, matched 185 rows, 37 task/trials): "claude 81.1% 65.8%–90.5% 30/37 47.6s", "pi 75.7% 59.9%–86.6% 28/37 24.5s", "opencode 70.3% 54.2%–82.5% 26/37 40.3s". Caveat verbatim: "Scores are not comparable across bundles: task sets, trial counts, and timeout caps differ."
+- Headline result (raw quoted line(s) from lane file): Headline (raw, RESULTS M3): “codex 15/15 (100%) [0.796, 1.000] … pi 15/15 (100%) … opencode 15/15 … cursor 15/15 … devin* 15/15” with “token tax spans ~8× (pi 5.3k → codex 42.5k per solve)” (M4 pilot table). TB tier: “45 cells (3 harnesses × 5 TB tasks × 3 trials) and lands at 12/15 per harness (mean score 0.80)”.
+- Tier: A — Harnesses/models: codex, pi, opencode, cursor, devin (+ claude open-model-only, null control) on gpt-5.5-medium frontier tier; open-model panels (glm/deepseek/kimi via pi/opencode). Same-model? **yes within tier**.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no.
+- Status: update to known | Lane status line: Status: update to known (known §6 had only two Pi rows; full board list below is new). How read: curl raw HTML. Confidence: high. Same-model? YES by design (per-bundle).
+- Source lane file(s): d1-boards.md, d8-github.md (blocks: 12, 576)
+- How read: curl raw HTML. Confidence: high. Same-model? YES by design (per-bundle). | Confidence (lane): high
+- VERIFY PRIORITY: 1
+
+
+=====
+
+### Vals Harness Benchmark
+- Primary URL: https://www.vals.ai/benchmarks/harness-benchmark
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher: Vals AI. Page header: "Harness Benchmark Updated 12/9/2026" / "How do harnesses compare when run using fixed models on coding tasks?"
+- Harnesses / models (lane line): (harness list in verbatim body subsections below — no single 'Harnesses compared' bullet in lane file)
+- Task set / size / metric (lane line): (task/size line in verbatim body below — no single 'Task set' bullet in lane file)
+- Headline result (raw quoted line(s) from lane file): Publisher: Vals AI. Page header: "Harness Benchmark Updated 12/9/2026" / "How do harnesses compare when run using fixed models on coding tasks?"
+  - Additional quoted line: Tasks verbatim: "The benchmark includes a total of 155 tasks, taken from five coding benchmarks: Code Migration : 25 tasks ProgramBench : 30 tasks SWE-bench Multimodal : 40 tasks Terminal-Bench 4 : 35 tasks Vibe Code Bench : 25 tasks" (25+30+40+35+25=155). Models × harnesses: Claude Opus 5.5 in Claude Code/Pi/OpenCode; GPT-6.2 Sol in Codex/Pi/OpenCode; Gemini 4 Neon in Antigravity/Pi/OpenCode. Versions verbatim table: "Claude Code 2.1.332", "Codex 0.163.0", "Antigravity 1.4.2", "Pi 1.5.0", "OpenCode 1.18.29". Effort: "We run each model at medium reasoning effort".
+- Tier: A — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: update to known | Lane status line: Status: update to known (known §6 numbers confirmed verbatim on page; NEW: full task breakdown, harness versions, Gemini board, steps/subagent data). How read: curl raw HTML. Confidence: high.
+- Source lane file(s): d1-boards.md (blocks: 11)
+- How read: curl raw HTML. Confidence: high. | Confidence (lane): high
+- VERIFY PRIORITY: 1
+
+
+=====
+
+### Strands Agents — "We ran 94,000 trials to measure the cost of harness choice" (HN/Algolia + Bluesky-era trace to primary)
+- Primary URL: https://strandsagents.com/blog/we-ran-94000-trials-to-measure-the-cost-of-harness-choice/
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Strands Agents (AWS). Page: "October 13, 2026". Snapshot date in text: "The results reflect a snapshot taken on September 17, 2026."
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? **Yes within each provider family.** Six harnesses: Strands harness, OpenCode, Claude Code, oh-my-pi (OMP), Codex, DeepSeek Harness. 12 models spanning Anthropic, OpenAI, and open-weight families; high reasoning effort. Page: "By comparing harnesses running the same models on the same tasks, we could measure how harness selection affected efficiency and accuracy."
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: "roughly 94,000 benchmark trials across 8 benchmarks (ALFWorld, ContextBench, GAIA, LoCoMo, SWE-bench Pro, τ³-bench, Terminal-Bench 2.1, and WebShop)"; matched subset plotted = 82,400 trials across 9 models (Anthropic 32 shared combinations, 8,240 trials/harness across five harnesses; OpenAI 24 combinations, 6,180/harness across four; open-weight 16 combinations, 4,120/harness across four). Metrics: primary token usage; estimated $/trial (estimated from token usage where billed cost missing — page states dollar figures are estimates); accuracy = mean of combination-level scores excluding errored trials. Only SWE-bench Pro + Terminal-Bench 2.1 of the eight are coding tasks — scope note.
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "On OpenAI models, Strands harness has both the lowest estimated cost (~$0.20 per trial) and the highest accuracy (71.02%). The priciest harness, OMP (~$0.49), scores 69.73%."; "On open-weight models, the most expensive harness (OpenCode, ~$1.96) does post the top accuracy (42.93%), but it costs just over 3x the cheapest option, DeepSeek Harness (~$0.62)."; Anthropic arm: "cost per trial runs from about $0.74 to $1.57. That's roughly 2.1x the cost for the same models doing the same work" with "The most expensive harness on this chart (Claude Code, ~$1.57/trial) lands slightly below the most cost-efficient one on accuracy."
+- Tier: A — Tier: A (same-model harness contrasts) with D (cost/token emphasis); coding subset only 2 of 8 benchmarks — flagged.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: yes (Strands harness — AWS sells the winning/cheapest harness in the Anthropic/OpenAI arms).
+- Status: update to known | Lane status line: Status: **new to D5** (other lanes: d3-vendors.md marks "Strands Harbor 94k trials (2026-10-13)" as known from omp §§2/6 without re-reading numbers; this lane supplies the first quoted numbers. Mark **update to known** at MERGE if omp already counted it — D5 itself had not entered it). How read: curl raw HTML (strandsagents.com, HTTP 200) + HN Algolia API as discovery. Confidence: high for quoted lines; medium for coding-only subset (page aggregates all 8 benchmarks; no coding-only split quoted).
+- Source lane file(s): d5-social-b.md (blocks: 401)
+- How read: curl raw HTML (strandsagents.com, HTTP 200) + HN Algolia API as discovery. Confidence: high for q
+
+=====
+
+### Artificial Analysis Coding Agents (update check) + BenchLM mirror
+- Primary URL: https://artificialanalysis.ai/agents/coding-agents
+- Other URLs traced to it: https://benchlm.ai/
+- Publisher / date (lane line, verbatim): Publisher: Artificial Analysis. Verbatim: "We measure real-world performance of coding agents on software engineering tasks, including cost, token usage, and execution time." Index v2.1 components verbatim: "FrontierCode-AA 2.0 Software engineering tasks, 132 tasks By Cognition, implemented by Artificial Analysis Terminal-Bench 4.1 Agentic terminal use, 66 tasks By Laude Institute SWE-Atlas-QnA-AA Technical Q&A, 124 tasks By Scale AI, grading adjusted by Artificial Analysis" and "Each benchmark score is the mean score over three attempts per task."
+- Harnesses / models (lane line): Harnesses compared and models used; same-model comparison? Perplexity for Engineering (Gemini 4 Carbon + Claude Opus 5.5 mixed) vs GitHub Copilot Fusion vs Claude Code/Antigravity — **no** (different model mixes).
+- Task set / size / metric (lane line): Task set and size; metric: AA Coding Agent Index (composite). Metric: index points, $/task.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines quoted: "Perplexity's coding agent matches GitHub Copilot Fusion's 60 score on the Artificial Analysis index but averages $10.92 per task, 2.6 times the rival's $4.13 cost." (@gazewire.com); "Its CLI hit 60.2 on the Artificial Analysis index with Gemini 4 Carbon and Claude Opus 5.5. That 0.1-point edge over GitHub Copilot Fusion relies on pairing two frontier models." (@zubiqo.bsky.social); conflict-grade note: 60 vs 60.2 for the same product across the two posts — both recorded.
+- Tier: B — Publisher: Artificial Analysis. Verbatim: "We measure real-world performance of coding agents on software engineering tasks, including cost, token usage, and execution time." Index v2.1 components verbatim: "FrontierCode-AA 2.0 Software engineering tasks, 132 tasks By Cognition, implemented by Artificial Analysis Terminal-Bench 4.1 Agentic terminal use, 66 tasks By Laude Institute SWE-Atlas-QnA-AA Technical Q&A, 124 tasks By Scale AI, grading adjusted by Artificial Analysis" and "Each benchmark score is the mean score over three attempts per task."
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: update to known | Lane status line: Status: update to known. How read: curl raw HTML (headings/components) + built-in browser captures q01/q02 for BenchLM description. Confidence: medium for harness table (JS), high for index composition.
+- Source lane file(s): d1-boards.md, d5-social.md (blocks: 13, 396)
+- How read: curl raw HTML (headings/components) + built-in browser captures q01/q02 for BenchLM description. Confidence: medium for | Confidence (lane): medium for harness table (JS), high for index composition
+- VERIFY PRIORITY: 1
+
+
+=====
+
+### HAL — Holistic Agent Leaderboard (board + paper)
+- Primary URL: https://arxiv.org/abs/2510.11977
+- Other URLs traced to it: https://hal.cs.princeton.edu/
+- Publisher / date (lane line, verbatim): Publisher: SAgE team, Princeton University. Verbatim: "The HAL paper has been accepted to ICLR 2026!" homepage stats "26 597 Rollouts 9 Benchmarks" [page text: "26 597 Rollouts 9 Benchmarks"]; "Note: We have paused updating HAL leaderboard with new models and are currently focusing on measuring reliability in AI agents."
+- Harnesses / models (lane line): Scaffolds: SWE-Agent, HAL Generalist Agent. Top: "1 SWE-Agent Pareto optimal Claude Sonnet 4.5 High (September 2025) ✓ 72.00% $463.90 1" ; HAL Generalist best visible rank 13: "13 HAL Generalist Agent Pareto optimal Claude Haiku 4.5 High (October 2025) ✓ 44.00% $65.31 1".
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: 21,730 rollouts across 9 models and 9 benchmarks (coding, web, science, customer service); metric accuracy + cost (~$40,000 total stated)
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "We validate the harness by conducting 21,730 agent rollouts across 9 models and 9 benchmarks in coding, web navigation, science, and customer service with a total cost of about $40,000." — [arXiv abstract, arXiv:2510.11977](https://arxiv.org/abs/2510.11977)
+- Tier: B — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: new. How read: curl raw HTML. Confidence: high. Same-model? Each board has 2–3 scaffolds × many models, so same-model scaffold contrasts exist for overlapping models (e.g. SWE-Agent vs HAL Generalist on same Claude models).
+- Source lane file(s): d1-boards.md, d2-papers.md (blocks: 2, 69)
+- How read: curl raw HTML. Confidence: high. Same-model? Each board has 2–3 scaffolds × many models, so same-model scaffold contrast | Confidence (lane): high
+- VERIFY PRIORITY: 1
+
+
+=====
+
+### SWE-Agent-Arena / SE Arena (HF Space)
+- Primary URL: https://huggingface.co/spaces/SWE-Arena/SWE-Agent-Arena
+- Other URLs traced to it: https://github.com/Software-Engineering-Arena/SWE-Agent-Arena, https://swe-arena-swe-agent-arena.hf.space/, https://swe-arena-swe-agent-arena.hf.space/api/leaderboard
+- Publisher / date (lane line, verbatim): Publisher: SE Arena authors (Zhao 2025, FORGE). Verbatim: "An open-source platform for evaluating CLI coding agents on real software engineering tasks. Two anonymous agents tackle the same task in isolated environments — you compare their output and git diffs, then vote." and "Blind pairwise comparison with live-streaming output and side-by-side git diffs". Leaderboard metrics claimed: "Elo, Bradley-Terry MLE, PageRank, CEI (conversation efficiency), MCS (consistency), and Newman modularity".
+- Harnesses / models (lane line): (harness list in verbatim body subsections below — no single 'Harnesses compared' bullet in lane file)
+- Task set / size / metric (lane line): (task/size line in verbatim body below — no single 'Task set' bullet in lane file)
+- Headline result (raw quoted line(s) from lane file): Publisher: SE Arena authors (Zhao 2025, FORGE). Verbatim: "An open-source platform for evaluating CLI coding agents on real software engineering tasks. Two anonymous agents tackle the same task in isolated environments — you compare their output and git diffs, then vote." and "Blind pairwise comparison with live-streaming output and side-by-side git diffs". Leaderboard metrics claimed: "Elo, Bradley-Terry MLE, PageRank, CEI (conversation efficiency), MCS (consistency), and Newman modularity".
+- Tier: B — Tier: A by design (same scaffold/env, different CLI agent; models are each CLI's own — confounded in practice, mark A/B scope unclear). Publisher sells a contestant: no.
+- Publisher sells a contestant (lane line): Tier: A by design (same scaffold/env, different CLI agent; models are each CLI's own — confounded in practice, mark A/B scope unclear). Publisher sells a contestant: no.
+- Status: new | Lane status line: Status: new. How read: HF API + curl raw README. Confidence: medium (platform), low (current standings).
+- Source lane file(s): d1-boards.md, d1-boards-b.md (blocks: 19, 50)
+- How read: HF API + curl raw README. Confidence: medium (platform), low (current standings). | Confidence (lane): medium (platform), low (current standings)
+- VERIFY PRIORITY: 1
+
+
+=====
+
+### SWE-bench leaderboards (swebench.com)
+- Primary URL: https://www.swebench.com/
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher: SWE-bench team (Princeton/Stanford; footer "© 2026 SWE-bench Team"). Board names in JSON: Multilingual, Test (full), Verified, Lite, Multimodal. There is NO separate "bash-only" board page — bash-only is a Verified view: verbatim "we evaluate all LMs using mini-SWE-agent in a minimal bash environment. No tools, no special scaffold structure; just a simple ReAct agent loop." and "On the leaderboard, use the Agent dropdown to select between the mini-SWE-agent results and the full leaderboard with all agents."
+- Harnesses / models (lane line): Agents: RAG baseline 6, Amazon Q Developer Agent 4, SWE-agent 4, SWE-agent 1.0 1, Sonar Foundation Agent 1, Salesforce AI Research SAGE 1, Atlassian Rovo Dev 1, OpenHands 1, AutoCodeRover 1, AutoCodeRover-v2.0 1, Honeycomb 1, Factory Code Droid 1, AppMap Navie 1.
+- Task set / size / metric (lane line): Task sets (verbatim): Verified "A human-validated subset of 500 SWE-bench instances"; Lite "300 tasks" / "SWE-bench Lite provides a smaller, carefully selected subset of 300 tasks"; Multilingual "300 curated SWE-bench style tasks from 42 repositories representing 9 programming languages"; Multimodal v2 "V2 retains 480 tasks selected for reproducible evaluation" (Sep 1, 2026); original "We collect 2,294 task instances". Metric: resolved % (+ instance_cost where present).
+- Headline result (raw quoted line(s) from lane file): Top full-board: `"resolved": 79.2` Sonar Foundation Agent + Claude 4.5 Opus (2025-12-05) and live-SWE-agent + Claude 4.5 Opus medium 79.2 (2025-12-15) [values from JSON fields]; TRAE + Doubao-Seed-Code 78.8. Top bash-only (mini-SWE-agent): Claude 4.5 Opus (high) 76.8, mini-swe-agent_version 2.0.0, 2026-02-17; Gemini 3 Flash (high) 75.8; MiniMax M2.5 (high) 75.8.
+- Tier: B — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: update to known | Lane status line: Status: new (known report only noted absence of Pi/OMP on Verified/Multilingual/experiments). How read: curl raw HTML, parsed embedded JSON. Confidence: high.
+- Source lane file(s): d1-boards.md (blocks: 1)
+- How read: curl raw HTML, parsed embedded JSON. Confidence: high. | Confidence (lane): high
+- VERIFY PRIORITY: 1
+
+
+=====
+
+### Terminal-Bench (all versions on tbench.ai)
+- Primary URL: https://www.tbench.ai/
+- Other URLs traced to it: https://www.tbench.ai/benchmarks, https://ofhuhcpkvzjlejydnvyd.supabase.co/functions/v1/leaderboard-read
+- Publisher / date (lane line, verbatim): Publisher: Stanford / Harbor / Laude Institute (footer: "Hosted by Stanford / Harbor / Laude Institute"). Dates on /benchmarks: "Terminal-Bench 4.1 Mon Nov 09 2026 The current release."; "Terminal-Bench 4.0 Fri Aug 28 2026"; "Terminal-Bench 3.0 Thu Jul 30 2026"; "Terminal-Bench 2.1 Wed May 06 2026 A revision of Terminal-Bench 2.0 that fixes 28 tasks."; "Terminal-Bench 2.0 Fri Nov 07 2025". Also listed (no leaderboard link): Terminal-Bench-Science 0.1 Thu Aug 27 2026, Terminal-Bench Challenges Thu Jun 18 2026, Terminal-Bench 1.0 Mon May 19 2025.
+- Harnesses / models (lane line): Agents (row counts): GitHub Copilot (1), Claude Code (31), Codex (16), Antigravity CLI (6), Muse Code (4), mini-swe-agent (12), Grok Build (3), mini-SWE-agent (2) [case-variant, counted separately by API].
+- Task set / size / metric (lane line): #### Terminal-Bench 4.1 — 75 rows, 8 agent labels (7 distinct + case-variant duplicate) (per-version subsections in verbatim body below; n_trials/metric in API-quirk line there)
+- Headline result (raw quoted line(s) from lane file): Top rows (verbatim API): `"label": "GitHub Copilot"` / `"label": "Copilot Fusion"` `"reasoning_effort": "max"` `"accuracy": 71.21, "n_trials": 330` `"display_accuracy": "**71.2%** ± 2.9%"`; Claude Code Opus 5.6 max 70.3; Codex GPT-6.3 Astra max 68.18; Antigravity CLI Gemini 4 Carbon high 64.55; Muse Code Muse Ember 1.1 xhigh 47.27; mini-swe-agent Qwen4 Max xhigh 45.15; Grok Build Grok 4.7 xhigh 38.79; mini-SWE-agent Gemini 3.8 Flash high 18.18.
+- Tier: B — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: update to known | Lane status line: Status: update to known (known only as "no Pi/OMP"; harness lists below are new). How read: curl raw HTML + Harbor API JSON (Supabase leaderboard-read). Confidence: high for retrieved boards; medium for 4.1 date vs row dates (see note).
+- Source lane file(s): d1-boards.md (blocks: 0)
+- How read: curl raw HTML + Harbor API JSON (Supabase leaderboard-read). Confidence: high for retrieved boards; medium for 4.1 date | Confidence (lane): high for retrieved boards
+- VERIFY PRIORITY: 1

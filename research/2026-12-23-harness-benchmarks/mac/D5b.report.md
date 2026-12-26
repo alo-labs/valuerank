@@ -1,0 +1,9 @@
+Lane D5b complete. Full additions are in **d5-social-b.md** (197 lines; d5-social.md untouched). No new captures had arrived at final check (INDEX still 2026-12-23 03:24).
+
+**Advisor retries (exact):** Arctic Shift → HTTP 500 `{"data": null, "error": "Technical difficulties"}`; PullPush free-text → HTTP 000, 0 bytes (35s timeout); Reddit RSS → HTTP 302 login redirect. Bluesky `api.bsky.app`, Lobste.rs `/t/ai.json` etc., and Lemmy short queries confirmed working.
+
+**11 new D5 entries** (each traced to a primary, numbers quoted): Strands 94,000-trials harness-cost study (Tier A/D); SnowPR/Cortex Code REM (A, via capture adv-08; curl 403 bot-check recorded); DPAI Arena scoreboard (B, adv-01); LiveSWEBench same-LLM board (A, adv-02); Sigmabench (B, adv-04); Martian Code Review Bench (B/C scope-adjacent, adv-06); OpenHands Index recorded negative (single fixed SDK); QCoda 5×7 local bake-off (A, via q51); Vora OpenCode-vs-Claude-Code 9/9 token test (A/D, via q42); past.dev DolphinBench memory benchmark + Junie follow-up (F, via Reddit capture q20); Factory Droid 1.0 same-model Terminal-Bench 4 (A, vendor-run, via q13/q06). Plus OpenCastor robotics evaluator as Tier E lead.
+
+**Dedup/add-only section:** Hangar, Systima, Grigio Ship/5-harness, Efrain MiniMax, and HarnessMark confirmed already entered in D4 (social traces added, not recounted); Composio Kimi-K3 verified against D3 (known, no new facts); Databricks upgraded to **update to known** with first quoted same-model numbers (Pi vs Claude Code/Codex >2× cost, GLM-5.2 $1.28 vs Opus $1.94); FrontierHarness Reddit echoes, Codex-reviews-Claude 91.4%→82.8%, least-code and blind-arena posts left as leads. File ends with exact-error leads list (Snowflake 403, Morph 429, QCoda/aimec/Parallax 404s, Mastodon empty, untraced video/Reddit leads) and full Bluesky/Lemmy/Lobsters/HN-Algolia query log for D5b (all D5 queries excluded).
+
+<!-- tool calls: {"bash": 43} -->

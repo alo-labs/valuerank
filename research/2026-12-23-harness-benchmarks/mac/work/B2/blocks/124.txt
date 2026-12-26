@@ -1,0 +1,57 @@
+# row 124 | inv lines 6685-6740
+### Chinese (Bilibili video titles/descriptions via search API — video content not transcribed)
+- Primary URL: https://api.bilibili.com/x/web-interface/search/all/v2?keyword=
+- Other URLs traced to it: https://www.bilibili.com/video/, https://www.bilibili.com/video/BV1R5yhzuE6i/, https://www.bilibili.com/video/BV1YnK562EWX/, https://www.bilibili.com/video/BV15KQ6BAEJw/, https://www.bilibili.com/video/BV1x6Vt6dEef/, https://www.bilibili.com/video/BV1Fue26pEpY/, https://www.bilibili.com/video/BV14JhK6kEPY/, https://www.youtube.com/watch?v=fvIVGmwgk4w (+2 more in lane bodies)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: multiple creators; dates from API `pubdate` (converted) / page headers.
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? varies (see sub-items).
+- Task set / size / metric (lane line): Task set and size; metric: see sub-items. All are **small personal video tests** unless stated.
+- Headline result (raw quoted line(s) from lane file): Publisher / date: 老猫9vlog; 2026-11-21 10:37:52 (page header). Harnesses: Claude Code vs Codex; same-model? **yes** — same local model (Stratat running Qwen3.8-Flash-Next IQ3_XXS, 4080S 32G + 64G RAM), same prompt, each builds the "雨夜小卖部" (rainy-night corner shop) Three.js scene. Size: 1 run each.
+  - Additional quoted line: Publisher / date: BOSS级怪兽 (collection "Agent测评"); 2026-07-16 21:36:34. Harnesses: Claude Code vs OpenCode; same-model? **yes** — 同一个 MiniMax M3 [the same MiniMax M3] in both. Tasks: TypeScript fix, Node API security check, Docker optimisation, HTML5 mini-game (author-built "gauntlet" platform showing per-step actions, pass/fail per level, Token/time/resource, radar chart). Size: 1 run per harness as described (n not stated numerically). No numeric scores in the description.
+- Tier: B — URL: https://www.bilibili.com/video/BV1Fue26pEpY/ — 同一个DeepSeek模型下，官方Harness与OpenCode的编程能力对比 [Same DeepSeek model, official Harness vs OpenCode coding-ability comparison]; author 星小脉; pubdate 2026-09-18; 5,866 plays at search. Raw desc: 「用DeepSeek V4.1 Flash同一模型、同一套提示词，分别在官方原生Harness(DSH)和OpenCode里各跑四次，对比两者的界面信息、工具调用、代码质量、成本与速度。作者还请Codex和Opus做独立评判打分」[DeepSeek V4.1 Flash, same model+prompt, 4 runs each in native Harness (DSH) and OpenCode; compare UI/tool calls/code quality/cost/speed; Codex+Opus independent judging.] Size: 1 task (?) × 4 runs × 2 harnesses. Same-model? **yes**. Tier A/B (judge models confound judging, not contestants). Status: **new (tiny)**; how read: Bilibili search API (+ page pubdate); confidence **medium** (design from desc; scores in-video only).
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new (tiny, qualitative-only as accessible)**; how read: Bilibili search API + curl video page (gzip JSON `desc` field); video view API returned HTTP 412 (see Leads); confidence **medium** (design as described; outcome numbers not accessible without watching).
+- Source lane file(s): d6-nonenglish.md, d6-nonenglish-b.md (blocks: 434, 454)
+- How read: Bilibili search API + curl video page (gzip JSON `desc` field); video view API returned HTTP 412 (see Leads); confidence | Confidence (lane): medium** (design as described
+- VERIFY PRIORITY: 1
+- Verbatim lane body (copied exactly; merged blocks in order):
+  <!-- d6-nonenglish.md :: Chinese (Bilibili video titles/descriptions via search API — video content not transcribed) -->
+
+  - URL (primary search API): https://api.bilibili.com/x/web-interface/search/all/v2?keyword=... (video pages: https://www.bilibili.com/video/<BV>/). Counts below are from search-API titles + page descriptions only; **no numbers were inferred from video audio**.
+  - Publisher / who ran it; date: multiple creators; dates from API `pubdate` (converted) / page headers.
+  - Harnesses compared (list) and models used; same-model comparison? varies (see sub-items).
+  - Task set and size; metric: see sub-items. All are **small personal video tests** unless stated.
+
+  #### Bilibili — same local model + same prompt: Claude Code vs Codex building a Three.js scene (n=1)
+  - URL: https://www.bilibili.com/video/BV1R5yhzuE6i/ — Claude Code 和 Codex 到底差在哪？同一个本地模型、同一句提示词，实测对比 [Where exactly do Claude Code and Codex differ? Same local model, same prompt, measured comparison]
+  - Publisher / date: 老猫9vlog; 2026-11-21 10:37:52 (page header). Harnesses: Claude Code vs Codex; same-model? **yes** — same local model (Stratat running Qwen3.8-Flash-Next IQ3_XXS, 4080S 32G + 64G RAM), same prompt, each builds the "雨夜小卖部" (rainy-night corner shop) Three.js scene. Size: 1 run each.
+  - Headline (description, raw): 「模型固定、提示词固定，剩下的差别就是 Agent 本身——这是这次测试唯一想控制住的变量。」[Model fixed, prompt fixed — the remaining difference is the agent itself.] and the author's own limit: 「测试不算严谨，Codex 这边可能没开最高思考模式，样本只有一次，结论仅供参考。」[Test isn't rigorous; Codex may not have had max thinking on; sample is one run; for reference only.] No numeric result in the description (verdict is in-video only).
+  - Status: **new (tiny, qualitative-only as accessible)**; how read: Bilibili search API + curl video page (gzip JSON `desc` field); video view API returned HTTP 412 (see Leads); confidence **medium** (design as described; outcome numbers not accessible without watching).
+
+  #### Bilibili — Claude Code vs OpenCode on same MiniMax M3 "programmer gauntlet" (levels + tokens/time)
+  - URL: https://www.bilibili.com/video/BV1YnK562EWX/ — Claude Code 和 OpenCode 接入同一个模型，谁更能打？[Claude Code and OpenCode on the same model — who wins?]
+  - Publisher / date: BOSS级怪兽 (collection "Agent测评"); 2026-07-16 21:36:34. Harnesses: Claude Code vs OpenCode; same-model? **yes** — 同一个 MiniMax M3 [the same MiniMax M3] in both. Tasks: TypeScript fix, Node API security check, Docker optimisation, HTML5 mini-game (author-built "gauntlet" platform showing per-step actions, pass/fail per level, Token/time/resource, radar chart). Size: 1 run per harness as described (n not stated numerically). No numeric scores in the description.
+  - Headline (description, raw): 「同一个 MiniMax M3，分别接入 OpenCode 和 Claude Code，实际表现可能完全不同。」[The same MiniMax M3 in OpenCode vs Claude Code can perform completely differently.] Author caveat: 「一次测试不能说明谁绝对更强。」[One test can't prove who is absolutely stronger.]
+  - Status: **new (tiny)**; how read: search API + video-page `desc`; confidence **medium**.
+
+  #### Bilibili — Chinese AI coding tools deep comparison: CodeBuddy / Trae / Qoder (and 5-tool successor video)
+  - URL: https://www.bilibili.com/video/BV15KQ6BAEJw/ — 国产AI编程工具深度对比：CodeBuddy、Trae 与 Qoder 的全面评测 [Deep comparison of domestic AI coding tools: CodeBuddy, Trae and Qoder]; successor same author/series: 五款国产AI编程工具一周实测：TRAE/CodeBuddy/ZCode/Qoder/Harness 到底怎么选？(BV1rA8b6ZEFC, search-API listing).
+  - Publisher / date: swanmsg; 2026-03-24 23:53:47 (BV15K…); 57.3k plays at search time. Harnesses: CodeBuddy (Tencent), Trae (ByteDance), Qoder (Alibaba) — IDE/cloud agents; same-model? **no** (each tool's own Agent/completion stack; title promises Agent + code-completion testing, description itself carries no numbers).
+  - Task set/size/metric: not stated in accessible description (in-video only). A related search hit (BV1CAnz6KEAP, 模真真-AI消费指南) claims 「trae 你真的吓到我了，同一套题多烧一倍 token！13 个模型实测+自有API对照」[Trae burned 2× the tokens on the same problem set! 13 models measured + own-API control] — title-only, **confidence low**, not pursued to video numbers.
+  - Status: **new leads (Chinese IDE-agent comparisons exist and are popular; numbers locked in video)**; how read: search API + video-page title/desc; confidence **low** for any numeric claim (none quoted as fact here).
+
+  #### Bilibili — "100 小时测试 Claude Code vs Codex（真实结果）" [100-hour test]
+  - URL: https://www.bilibili.com/video/BV1x6Vt6dEef/ (设计之道; 2026-05-29 14:44:49; 4.2万 plays). Description accessible on the page is empty (tags only); the "100 hours" claim is title-only. Harnesses/models/tasks not extractable from text. Status: **lead only — confidence low**; see Leads (needs browser/subtitle access).
+
+  <!-- d6-nonenglish-b.md :: Bilibili — new Chinese video tests found via fresh queries (search-API description only; numbers in-video) -->
+
+  - Search API: https://api.bilibili.com/x/web-interface/search/all/v2?keyword=... (video pages return ad desc via curl in this lane — D6's gzip-JSON desc extraction no longer reproduces; pubdates converted from page `pubdate` epoch +08:00). No numbers inferred from video audio.
+  #### BV1Fue26pEpY — same DeepSeek model, official Harness (DSH) vs OpenCode, 4 runs each + Codex/Opus judging
+  - URL: https://www.bilibili.com/video/BV1Fue26pEpY/ — 同一个DeepSeek模型下，官方Harness与OpenCode的编程能力对比 [Same DeepSeek model, official Harness vs OpenCode coding-ability comparison]; author 星小脉; pubdate 2026-09-18; 5,866 plays at search. Raw desc: 「用DeepSeek V4.1 Flash同一模型、同一套提示词，分别在官方原生Harness(DSH)和OpenCode里各跑四次，对比两者的界面信息、工具调用、代码质量、成本与速度。作者还请Codex和Opus做独立评判打分」[DeepSeek V4.1 Flash, same model+prompt, 4 runs each in native Harness (DSH) and OpenCode; compare UI/tool calls/code quality/cost/speed; Codex+Opus independent judging.] Size: 1 task (?) × 4 runs × 2 harnesses. Same-model? **yes**. Tier A/B (judge models confound judging, not contestants). Status: **new (tiny)**; how read: Bilibili search API (+ page pubdate); confidence **medium** (design from desc; scores in-video only).
+  #### BV14JhK6kEPY — Pi vs OpenCode on same Qwen 3.8 (repost of YouTube)
+  - URL: https://www.bilibili.com/video/BV14JhK6kEPY/ — Pi Agent 对比 OpenCode：同样的 Qwen 3.8 模型，截然不同的结果 [Pi vs OpenCode: same Qwen 3.8 model, completely different results]; author 必要时我会逐帧学习; pubdate 2026-08-25; desc is YouTube link https://www.youtube.com/watch?v=fvIVGmwgk4w (repost/dub — trace to YouTube primary, do not double-count Chinese copy). Same-model? **yes** (title). Status: **new lead (copy traced)**; confidence low-medium.
+  #### BV1hmb26ZEws — DeepSeek Harness vs Claude Code on same DeepSeek Pro 0813 (4 demo tasks)
+  - URL: https://www.bilibili.com/video/BV1hmb26ZEws/ — DeepSeek Harness 实测 Claude Code 对比后…差距比我想的大 [DSH measured vs Claude Code — gap bigger than I thought]; author 程序员晓刘; pubdate 2026-08-16; 50,845 plays. Raw desc: 「这期用同一个 DeepSeek Pro 0813 模型，分别在 Claude Code 和 DeepSeek Harness 里完成同样的任务，对比工具链对最终效果的影响。实测内容包括：FPS 游戏 Demo、灯塔预警沙盘、手枪组装动画、显示器组装动画」[Same DeepSeek Pro 0813 in Claude Code and DSH on same tasks; FPS demo, lighthouse sandbox, pistol/display assembly animations.] Size: 4 tasks × 1 run(?) per harness. Same-model? **yes**. Status: **new (tiny)**; how read: search API; confidence medium.
+  #### BV1MH1WzLEZb — FrontierHarness Eval deep-read (known board, Chinese explainer)
+  - URL: https://www.bilibili.com/video/BV1MH1WzLEZb/ — Harness评测深度解读 [Harness evaluation deep-read]; author 晓辉博士; pubdate 2026-11-27. Raw desc: 「最近 FrontierHarness Eval做了一次同台评测：22 个 Coding Agent，统一接入 5 个开源模型，跑 62 道 Terminal-Bench 终端任务，每题重复 4 次，比通过率、耗时和每次通过的成本」[FrontierHarness Eval: 22 agents × 5 open models × 62 TB tasks × 4 repeats]. Traced to known FrontierHarness Eval v1.1 — **known, do not count**. Status: known copy; confidence high.
+
+  ---

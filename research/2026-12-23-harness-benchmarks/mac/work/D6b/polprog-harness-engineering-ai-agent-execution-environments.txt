@@ -1,0 +1,85 @@
+Harness Engineering: AI agent architecture | POLPROG 
+ Skip to content 
+ ⚠ JavaScript is disabled. Some features like dark mode, animations and dynamic filtering are unavailable. All content remains fully accessible. 
+ contact@polprog.pl Warsaw, Poland EN PL DE FR ES IT NL CS SK UK Solutions submenu SOLUTIONS We build software that solves real problems. Software development Custom Software Software built precisely for your needs Web Applications Fast, accessible web applications that users love Mobile Apps Native-feel apps on both platforms from a single codebase Technology and support Browser Extensions Extend the browser. Empower your users. IT Consulting Architecture decisions that pay dividends for years All services Products submenu PRODUCTS Our own apps and tools. Apps Mobile Apps (7) Browser Extensions (10) Release Center Web and tools Websites & web apps (26) Integrations & tools (119) Online Games (48) All Products Knowledge submenu KNOWLEDGE We share knowledge, experience and tools. Knowledge & learning Learning (237) Learning Roadmaps Developer Challenges Visualizations Technology Glossary Developer Reference Architecture Atlas Blog (56) Go to the knowledge base Technologies & analysis Technology Index AI Model Index Technology Map Open Source Explorer Technology Comparisons Technology Lifecycle Cloud and Infrastructure Browse technologies Tools & resources Online tools (107) Online tools submenu Numbers and calculations (16) Documents and presentation (12) AI and language models (11) Stack Builder Compatibility Center Templates Developer Cheat Sheets API Explorer All tools (107) Weekly briefing The week's top 10 in tech. Archive of editions Company submenu COMPANY Get to know us. Who we are About POLPROG Activity Arke AI model Information How we work Contact Get to know us Contact Contact Solutions Custom Software Web Applications Mobile Apps Browser Extensions IT Consulting Products Mobile Apps (7) Integrations & tools (119) Browser Extensions (10) Websites & web apps (26) Online Games (48) Release Center Knowledge Knowledge & learning Learning (237) Learning Roadmaps Developer Challenges Visualizations Technology Glossary Developer Reference Architecture Atlas Blog (56) Technologies & analysis Technology Index AI Model Index Technology Map Open Source Explorer Technology Comparisons Technology Lifecycle Cloud and Infrastructure Weekly briefing Tools & resources Online tools (107) Online tools submenu Numbers and calculations (16) Documents and presentation (12) AI and language models (11) Stack Builder Compatibility Center Templates Developer Cheat Sheets API Explorer Company About POLPROG Activity Arke AI model How we work Contact Email contact@polprog.pl Location Warsaw, Poland Sign in Sign up EN PL DE FR ES IT NL CS SK UK Light Dark System Esc Close Search Articles, tools, solutions and knowledge base guides All results (0) Tools (0) Apps (0) Knowledge base (0) Reference (0) News (0) Weekly briefings (0) Pages (0) Sort Relevance Newest first Name, A to Z Name, Z to A Start typing to search across articles, tools and apps. Search Search suggestions css tailwind css bootstrap seo react Popular topics CSS Tailwind Bootstrap SEO Frontend Performance React Next.js Contact 
+ Home 
+ Learning 
+ AI 
+ Harness Engineering: how to design execution environments for AI agents 
+ Harness Engineering: how to design execution environments for AI agents 
+ Harness engineering is the practice of designing the software layer and working environment that let an AI model complete multi-step tasks, use tools, verify results and stop safely. A model alone does not provide authorization, durable state or reliable execution. This guide explains how to build those capabilities and evaluate them in coding and business agents. 
+ AI 
+ Published 
+ 30 Nov 2026 
+ Written by 
+ POLPROG 
+ Reading time 
+ 11 min read 
+ Share 
+ Share this project 
+ A preview of the shared project. 
+ polprog.pl 
+ Harness Engineering: how to design execution environments for AI agents 
+ Learn how to design an AI agent harness: execution loops, tool contracts, permissions, isolation, memory, evaluations and production cost controls. 
+ AI 
+ polprog.pl/en/learning/harness-engineering-ai-agent-execution-environments 
+ Copy link 
+ Share via 
+ Share via app 
+ Listen to article 
+ Uses your browser’s built-in voice. No account required. 
+ Voice 
+ Speed 
+ 0.85× 1× 1.15× 1.3× 1.5× 1.75× 2× 
+ On this page 
+ Contents: quick navigation between sections 
+ Search the contents 
+ No entries match your search. 
+ 1. What is harness engineering, and how does it differ from prompt engineering? 
+ 2. The agent loop and component responsibilities 
+ 3. Tool contracts, MCP and action control 
+ 4. Context, durable state and recovery 
+ 5. Security: isolation, permissions and untrusted data 
+ 6. A harness for coding agents 
+ 7. Example: a support ticket agent 
+ 8. Evals, observability and cost per accepted outcome 
+ 9. How to choose and roll out a harness 
+ TL;DR 
+ Key takeaways 
+ The model proposes actions; the execution environment controls them. 
+ Context engineering is part of the harness, not a substitute for it. 
+ Enforce permissions and isolation outside the model. 
+ Persist task state and execution evidence, not just conversation history. 
+ Measure success, safety and cost per accepted outcome. 
+ Start with the simplest workflow that meets the requirements. 
+ What is harness engineering, and how does it differ from prompt engineering? 
+ Layers of an agent system 
+ Layer 
+ Responsibility 
+ Example check 
+ Model 
+ Proposed action 
+ Response correctness 
+ Context engineering 
+ Information selection 
+ Source relevance 
+ Harness 
+ Execution and state 
+ Step limit, approval, result record 
+ Sandbox 
+ Execution isolation 
+ Unauthorized access denied 
+ Evals 
+ Quality assessment 
+ Independent acceptance test 
+ There is no single normative definition. In the narrower sense, a harness controls model calls, tools, state and termination. In a broader sense, it includes the working environment: project documentation, automated checks, diagnostic feedback and architectural constraints. OpenAI's Codex case study illustrates the latter approach, but does not establish that every organization can dispense with human engineers. [1] [2] 
+ Prompt engineering shapes instructions; context engineering selects information available to a model call; harness engineering implements execution and control. Orchestration is the part of the harness that coordinates actions and components. A sandbox is a separate isolation environment. None of these terms alone describes a complete agent system. [3] [4] 
+ The agent loop and component responsibilities 
+ A typical cycle loads state, assembles context, calls the model, validates its proposed action, executes an authorized tool and records the result. The agent can then make another decision. Separate orchestration from the model provider adapter, access policy, tool executors and state repository. Changing models should not require rewriting business rules. [2] [4] 
+ Define explicit states: pending, running, awaiting approval, completed, failed and cancelled. Enforce step, time, token, cost and concurrency limits. A model that stops calling tools has not necessarily finished its task: completion must satisfy independent acceptance criteria. Exceeding a budget means stopping and persisting state, not automatically authorizing further spending. [5] 
+ Extend the state model with result verification and an uncertain external outcome. Reserve the maximum permitted cost before dispatch; concurrent workers must share an atomic budget reservation. Stopping the loop does not undo a completed action. On cancellation, stop scheduling new work and reconcile in-flight operations according to the tool contract. [5] [19] 
+ Tool contracts, MCP and action control 
+ Give each tool a clear purpose, typed arguments, bounded data access and predictable error categories. Return structured results, an operation identifier and evidence of confirmed execution. A JSON schema validates shape, not authorization or business rules. Model Context Protocol (MCP) simplifies tool and data integration but does not replace access policy or the agent loop. [6] [20] 
+ Derive user and tenant identity from a trusted session, never from model-generated arguments. Separate reads, proposals and writes. Before an irreversible or costly action, show its exact parameters, recipient, effects and cost; bind approval to an immutable operation version. Changed parameters require a fresh decision, and rejection must not be bypassed through another tool. [7] [8] 
+ Related reading: the POLPROG MCP guide. [17] Use the POLPROG MCP Tool Schema Builder to validate example arguments and results against a selected specification revision. It does not replace authorization tests or calls to a real server. [18] 
+ An approval should identify the task, approved parameters, approving identity, expiry and policy version. On resume, recheck 

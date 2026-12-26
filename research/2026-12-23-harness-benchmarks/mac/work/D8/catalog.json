@@ -1,0 +1,1806 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-09-13",
+  "scope": "Public benchmarks, controlled studies and evaluation infrastructure relevant to agent harnesses. A scoped research inventory, not a claim of universal completeness.",
+  "entries": [
+    {
+      "id": "harness-bench-qihoo",
+      "name": "Harness-Bench (Qihoo360)",
+      "category": "direct",
+      "kind": "benchmark",
+      "url": "https://github.com/Qihoo360/harness-bench",
+      "summary": "Compares native model–harness configurations on offline workspace workflows.",
+      "signals": [
+        "tools",
+        "context",
+        "state",
+        "recovery",
+        "verification",
+        "cost"
+      ],
+      "grading": "Artifact oracles plus LLM process rubrics",
+      "environment": "Local workspaces; provider access",
+      "limitation": "Public code and paper snapshot differ in adapter inventory; composite scores depend on the judge.",
+      "paper": "https://arxiv.org/abs/2605.27922"
+    },
+    {
+      "id": "harness-risk",
+      "name": "HarnessRisk",
+      "category": "safety",
+      "kind": "benchmark",
+      "url": "https://github.com/Baiyajing/HarnessRisk",
+      "summary": "Tests adversarial artifacts across six stages of the harness lifecycle.",
+      "signals": [
+        "permissions",
+        "memory",
+        "recovery",
+        "tools"
+      ],
+      "grading": "Utility, attack success, persistence and detection",
+      "environment": "Mock services and workspace; use OS isolation",
+      "limitation": "128 cases per paper; recognizing an attack is distinct from preventing its side effects.",
+      "paper": "https://arxiv.org/abs/2608.17597"
+    },
+    {
+      "id": "harness-dev",
+      "name": "HarnessDev",
+      "category": "direct",
+      "kind": "benchmark",
+      "url": "https://arxiv.org/abs/2609.01437",
+      "summary": "Evaluates creation and iterative evolution of runnable agent infrastructure.",
+      "signals": [
+        "construction",
+        "tools",
+        "context",
+        "verification"
+      ],
+      "grading": "Downstream performance of constructed harnesses",
+      "environment": "Seed infrastructure and held-out task environments",
+      "limitation": "Measures a developer agent's construction ability; code availability needs separate verification."
+    },
+    {
+      "id": "hyper-tau",
+      "name": "Hyper-τ / τ^τ-bench",
+      "category": "direct",
+      "kind": "benchmark",
+      "url": "https://github.com/sierra-research/hyper-tau-bench",
+      "summary": "Builds customer-service agents from realistic evidence and scores their held-out performance.",
+      "signals": [
+        "construction",
+        "tools",
+        "state",
+        "verification"
+      ],
+      "grading": "Built agent's success on τ³ tasks",
+      "environment": "Pinned Docker construction kit; model APIs",
+      "limitation": "53 release contracts in README; distinguish developer model from the model in the submitted agent."
+    },
+    {
+      "id": "skillsbench",
+      "name": "SkillsBench",
+      "category": "skills",
+      "kind": "benchmark",
+      "url": "https://github.com/benchflow-ai/skillsbench",
+      "summary": "Measures the task-level contribution of reusable instruction and script packages.",
+      "signals": [
+        "skills",
+        "tools",
+        "verification",
+        "cost"
+      ],
+      "grading": "Executable task verifiers; paired skill conditions",
+      "environment": "Task-specific environments and coding agents",
+      "limitation": "Version 1.1 differs from paper-v1; compare identical task and skill snapshots.",
+      "paper": "https://www.skillsbench.ai/blogs/skillsbench-1-1"
+    },
+    {
+      "id": "swe-skills-bench",
+      "name": "SWE-Skills-Bench",
+      "category": "skills",
+      "kind": "benchmark",
+      "url": "https://arxiv.org/abs/2603.15401",
+      "summary": "Studies the marginal utility of skills for software-engineering requirements.",
+      "signals": [
+        "skills",
+        "context",
+        "verification"
+      ],
+      "grading": "Requirement-driven SWE evaluation",
+      "environment": "Repository tasks",
+      "limitation": "Paper accessible; the paper-linked GitHub repository returned 404 during this review."
+    },
+    {
+      "id": "mihacobench",
+      "name": "MiHaCoBench",
+      "category": "coding",
+      "kind": "benchmark",
+      "url": "https://github.com/HangYu8123/MiHaCoBench",
+      "summary": "Grades artifacts produced by configurable coding harnesses on Python tasks.",
+      "signals": [
+        "tools",
+        "planning",
+        "verification"
+      ],
+      "grading": "Weighted independent pytest graders",
+      "environment": "Python task workspaces",
+      "limitation": "95 tasks in README; largely constructed problems rather than a broad industrial issue sample."
+    },
+    {
+      "id": "nexus-harness",
+      "name": "Nexus Harness Benchmark",
+      "category": "direct",
+      "kind": "benchmark",
+      "url": "https://github.com/nexus-research-lab/nexus-harness-benchmark",
+      "summary": "Tests workspace delivery using executable contracts and recorded evidence.",
+      "signals": [
+        "tools",
+        "state",
+        "recovery",
+        "permissions",
+        "verification",
+        "cost"
+      ],
+      "grading": "Deterministic checks; optional qualitative review",
+      "environment": "Isolated workspaces",
+      "limitation": "Community project; task coverage and independent reproduction need further validation."
+    },
+    {
+      "id": "zenixos-harness",
+      "name": "harness-bench (zenixos)",
+      "category": "direct",
+      "kind": "watchlist",
+      "url": "https://github.com/zenixos/harness-bench",
+      "summary": "Proposes a fixed-model comparison of coding CLIs on SWE-bench.",
+      "signals": [
+        "tools",
+        "context",
+        "cost"
+      ],
+      "grading": "Official SWE-bench evaluator; paired statistics planned",
+      "environment": "Docker and a frozen pilot split",
+      "limitation": "README explicitly says scored runs and paper are TBD; do not treat planned results as measured."
+    },
+    {
+      "id": "lamasu-harness",
+      "name": "harness-bench (LamaSu)",
+      "category": "direct",
+      "kind": "watchlist",
+      "url": "https://github.com/LamaSu/harness-bench",
+      "summary": "Proposes component ablations across control, tools, memory, subagents and verification.",
+      "signals": [
+        "planning",
+        "tools",
+        "memory",
+        "multi-agent",
+        "permissions",
+        "verification"
+      ],
+      "grading": "Inspect-based task and ablation design",
+      "environment": "Inspect AI adapters",
+      "limitation": "README advertises 37 ablation arms; adapter completeness and empirical results require inspection."
+    },
+    {
+      "id": "d1-harness",
+      "name": "Same-model harness study (d1-m4ss)",
+      "category": "direct",
+      "kind": "study",
+      "url": "https://github.com/d1-m4ss/harness-benchmark",
+      "summary": "Compares coding harnesses with shared underlying models.",
+      "signals": [
+        "tools",
+        "context",
+        "cost"
+      ],
+      "grading": "Task correctness plus runtime and usage",
+      "environment": "CLI agents and shared tasks",
+      "limitation": "Small author-run study; task and configuration choices limit generalization."
+    },
+    {
+      "id": "rajshah-harness",
+      "name": "Same-model harness study (rajshah4)",
+      "category": "direct",
+      "kind": "study",
+      "url": "https://github.com/rajshah4/harness-benchmark",
+      "summary": "Publishes task verifiers, token ledgers and comparison artifacts for coding agents.",
+      "signals": [
+        "tools",
+        "verification",
+        "cost"
+      ],
+      "grading": "Task verifiers and provider accounting",
+      "environment": "CLI agents",
+      "limitation": "Model-bound control must be separated from same-model comparisons."
+    },
+    {
+      "id": "tufantunc-harness",
+      "name": "Coding harness comparison (tufantunc)",
+      "category": "direct",
+      "kind": "study",
+      "url": "https://github.com/tufantunc/harness-benchmark",
+      "summary": "Adapts Aider Polyglot tasks for same-model coding harness comparisons.",
+      "signals": [
+        "tools",
+        "verification",
+        "cost"
+      ],
+      "grading": "Polyglot tests through Inspect AI",
+      "environment": "Docker and coding CLIs",
+      "limitation": "A workload adapter and study; not a new independent task corpus."
+    },
+    {
+      "id": "harness-arena",
+      "name": "Harness Arena",
+      "category": "direct",
+      "kind": "infrastructure",
+      "url": "https://github.com/Ondemand-OSS/harness-arena",
+      "summary": "Runs blind pairwise comparisons of harness outputs.",
+      "signals": [
+        "tools",
+        "cost"
+      ],
+      "grading": "Human preference and Elo aggregation",
+      "environment": "Isolated agent runs; web service",
+      "limitation": "Preference ranking does not establish functional correctness; model matching must be enforced."
+    },
+    {
+      "id": "durable-harness",
+      "name": "Durable-agent-harness",
+      "category": "long-horizon",
+      "kind": "study",
+      "url": "https://github.com/Eldergenix/Durable-agent-harness",
+      "summary": "Uses controlled simulations to ablate memory, checkpoints and recovery logic.",
+      "signals": [
+        "memory",
+        "state",
+        "recovery",
+        "cost"
+      ],
+      "grading": "Machine-graded simulation outcomes and paired experiments",
+      "environment": "Deterministic simulation; optional live provider",
+      "limitation": "Simulation evidence must not be reported as full real-agent deployment reliability."
+    },
+    {
+      "id": "hermes-toolperf",
+      "name": "Hermes tool-performance evals",
+      "category": "tools",
+      "kind": "study",
+      "url": "https://github.com/NousResearch/hermes-toolperf-evals",
+      "summary": "Provides tool-efficiency regression cases for Hermes changes.",
+      "signals": [
+        "tools",
+        "recovery",
+        "cost"
+      ],
+      "grading": "Tool-specific A/B checks and traces",
+      "environment": "Hermes development environment",
+      "limitation": "Vendor-specific regression suite; not a neutral cross-harness leaderboard."
+    },
+    {
+      "id": "terminal-bench",
+      "name": "Terminal-Bench",
+      "category": "coding",
+      "kind": "benchmark",
+      "url": "https://github.com/harbor-framework/terminal-bench",
+      "summary": "Evaluates difficult terminal workflows through executable environment checks.",
+      "signals": [
+        "tools",
+        "planning",
+        "recovery",
+        "verification",
+        "cost"
+      ],
+      "grading": "Task-specific executable verifiers",
+      "environment": "Containerized terminal environments",
+      "limitation": "Pin a dataset release; task scores combine model and harness effects.",
+      "paper": "https://arxiv.org/abs/2601.11868"
+    },
+    {
+      "id": "swe-bench",
+      "name": "SWE-bench family",
+      "category": "coding",
+      "kind": "benchmark",
+      "url": "https://github.com/SWE-bench/SWE-bench",
+      "summary": "Tests issue resolution in real repositories; includes Verified and other official tracks.",
+      "signals": [
+        "tools",
+        "context",
+        "verification"
+      ],
+      "grading": "Fail-to-pass and regression tests",
+      "environment": "Versioned repository containers",
+      "limitation": "Tracks have different languages, task sets and evaluators; published scores are not interchangeable.",
+      "paper": "https://www.swebench.com/"
+    },
+    {
+      "id": "swe-bench-pro",
+      "name": "SWE-bench Pro",
+      "category": "coding",
+      "kind": "benchmark",
+      "url": "https://github.com/scaleapi/SWE-bench_Pro-os",
+      "summary": "Evaluates longer repository-level software-engineering tasks.",
+      "signals": [
+        "tools",
+        "planning",
+        "context",
+        "verification"
+      ],
+      "grading": "Repository test suites",
+      "environment": "Docker task environments",
+      "limitation": "Public and private sets must be distinguished; coverage differs from SWE-bench Verified."
+    },
+    {
+      "id": "swe-bench-live",
+      "name": "SWE-bench Live",
+      "category": "coding",
+      "kind": "benchmark",
+      "url": "https://github.com/microsoft/SWE-bench-Live",
+      "summary": "Uses a refreshed issue-resolution task collection to study coding agents.",
+      "signals": [
+        "tools",
+        "context",
+        "verification"
+      ],
+      "grading": "Executable repository tests",
+      "environment": "Containerized repositories",
+      "limitation": "Rolling datasets require an explicit snapshot and contamination checks."
+    },
+    {
+      "id": "swe-rebench",
+      "name": "SWE-rebench",
+      "category": "coding",
+      "kind": "benchmark",
+      "url": "https://github.com/SWE-rebench/SWE-rebench-V2",
+      "summary": "Provides continuously collected, reproducible software issue tasks.",
+      "signals": [
+        "tools",
+        "context",
+        "verification"
+      ],
+      "grading": "Repository test outcomes",
+      "environment": "Docker repositories",
+      "limitation": "Freeze release and task IDs; the changing task distribution affects trend comparisons."
+    },
+    {
+      "id": "swe-lancer",
+      "name": "SWE-Lancer",
+      "category": "coding",
+      "kind": "benchmark",
+      "url": "https://github.com/openai/SWELancer-Benchmark",
+      "summary": "Tests economically grounded freelance engineering and managerial decisions.",
+      "signals": [
+        "tools",
+        "planning",
+        "verification"
+      ],
+      "grading": "Task-specific end-to-end grading",
+      "environment": "Repository and application environments",
+      "limitation": "Task value is not a universal productivity measure; manager and implementation tracks differ."
+    },
+    {
+      "id": "commit0",
+      "name": "Commit0",
+      "category": "coding",
+      "kind": "benchmark",
+      "url": "https://github.com/commit-0/commit0",
+      "summary": "Evaluates implementing software libraries from specifications and tests.",
+      "signals": [
+        "planning",
+        "context",
+        "verification"
+      ],
+      "grading": "Library tests",
+      "environment": "Repository-scale Python environments",
+      "limitation": "From-scratch implementation differs from maintaining an existing production repository."
+    },
+    {
+      "id": "aider-polyglot",
+      "name": "Aider Polyglot",
+      "category": "coding",
+      "kind": "benchmark",
+      "url": "https://aider.chat/docs/leaderboards/",
+      "summary": "Tests editing and repair on coding exercises across languages.",
+      "signals": [
+        "tools",
+        "verification",
+        "cost"
+      ],
+      "grading": "Exercise test suites",
+      "environment": "Aider benchmark environments",
+      "limitation": "Compact coding exercises; harness edit format and retry allowance strongly affect interpretation."
+    },
+    {
+      "id": "tau-bench",
+      "name": "τ-bench family (τ / τ² / τ³)",
+      "category": "tools",
+      "kind": "benchmark",
+      "url": "https://github.com/sierra-research/tau2-bench",
+      "summary": "Evaluates customer-service tool use, policy compliance and interactive coordination.",
+      "signals": [
+        "tools",
+        "state",
+        "interaction",
+        "verification"
+      ],
+      "grading": "Domain state and task-specific evaluation",
+      "environment": "User simulator and domain tools; voice optional",
+      "limitation": "Repository name remains tau2-bench; τ³ task fixes and knowledge/voice tracks require version labels."
+    },
+    {
+      "id": "toolsandbox",
+      "name": "ToolSandbox",
+      "category": "tools",
+      "kind": "benchmark",
+      "url": "https://github.com/apple-aiml-research/ToolSandbox",
+      "summary": "Tests conversational tool use with implicit state dependencies and missing information.",
+      "signals": [
+        "tools",
+        "state",
+        "interaction",
+        "recovery"
+      ],
+      "grading": "Intermediate milestones and final state",
+      "environment": "Stateful tool sandbox with user simulator",
+      "limitation": "Measures deployed agent behavior; simulator and tool interface are experimental variables."
+    },
+    {
+      "id": "bfcl",
+      "name": "Berkeley Function Calling Leaderboard (BFCL)",
+      "category": "tools",
+      "kind": "benchmark",
+      "url": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+      "summary": "Diagnoses function selection, arguments and increasingly agentic multi-turn tool use.",
+      "signals": [
+        "tools",
+        "interaction"
+      ],
+      "grading": "AST, execution and track-specific metrics",
+      "environment": "Track-specific tool environments",
+      "limitation": "Single-call tracks are component tests; the aggregate is not a full harness reliability score."
+    },
+    {
+      "id": "appworld",
+      "name": "AppWorld",
+      "category": "tools",
+      "kind": "benchmark",
+      "url": "https://github.com/StonyBrookNLP/appworld",
+      "summary": "Tests code-driven interactions with a simulated ecosystem of personal apps.",
+      "signals": [
+        "tools",
+        "state",
+        "planning",
+        "verification"
+      ],
+      "grading": "Programmatic task and state checks",
+      "environment": "Locally simulated app APIs",
+      "limitation": "Requires adaptation to its API/code interface; final state checks have workload-specific scope."
+    },
+    {
+      "id": "mcpmark",
+      "name": "MCPMark",
+      "category": "tools",
+      "kind": "benchmark",
+      "url": "https://github.com/eval-sys/mcpmark",
+      "summary": "Stress-tests task execution through real MCP services.",
+      "signals": [
+        "tools",
+        "state",
+        "verification"
+      ],
+      "grading": "Service-specific task verifiers",
+      "environment": "MCP servers; local or account-backed services",
+      "limitation": "Freeze server versions and initial state; some services require dedicated accounts."
+    },
+    {
+      "id": "mcp-bench",
+      "name": "MCP-Bench (Accenture)",
+      "category": "tools",
+      "kind": "benchmark",
+      "url": "https://github.com/Accenture/mcp-bench",
+      "summary": "Evaluates multi-step tasks over diverse MCP servers.",
+      "signals": [
+        "tools",
+        "planning"
+      ],
+      "grading": "Task-level and tool-use evaluation",
+      "environment": "MCP services and model endpoints",
+      "limitation": "Live dependencies and scoring configuration influence comparability."
+    },
+    {
+      "id": "toolathlon",
+      "name": "Toolathlon / Toolathlon-Verified",
+      "category": "tools",
+      "kind": "benchmark",
+      "url": "https://github.com/hkust-nlp/Toolathlon",
+      "summary": "Evaluates long workflows spanning many applications and tools.",
+      "signals": [
+        "tools",
+        "state",
+        "planning",
+        "verification"
+      ],
+      "grading": "Dedicated execution-based evaluators",
+      "environment": "Containers and application services",
+      "limitation": "Verified release changes prompts and evaluators; distinguish local mocks from live service execution."
+    },
+    {
+      "id": "toolbench",
+      "name": "ToolBench / ToolEval",
+      "category": "tools",
+      "kind": "benchmark",
+      "url": "https://github.com/OpenBMB/ToolBench",
+      "summary": "Tests selecting and composing a large collection of external APIs.",
+      "signals": [
+        "tools",
+        "planning"
+      ],
+      "grading": "ToolEval solution and preference judgments",
+      "environment": "API-backed tool execution",
+      "limitation": "Historical API availability and model-judge behavior can limit reproducibility."
+    },
+    {
+      "id": "stabletoolbench",
+      "name": "StableToolBench",
+      "category": "tools",
+      "kind": "benchmark",
+      "url": "https://github.com/THUNLP-MT/StableToolBench",
+      "summary": "Adds virtualized and cached tools for more stable ToolBench-style evaluation.",
+      "signals": [
+        "tools",
+        "planning"
+      ],
+      "grading": "StableToolEval and simulated execution",
+      "environment": "Virtual API server",
+      "limitation": "Simulator fidelity is a confounder; not identical to evaluation on live APIs."
+    },
+    {
+      "id": "api-bank",
+      "name": "API-Bank",
+      "category": "tools",
+      "kind": "benchmark",
+      "url": "https://github.com/AlibabaResearch/DAMO-ConvAI",
+      "summary": "Provides dialogue tasks involving API calling and planning.",
+      "signals": [
+        "tools",
+        "interaction"
+      ],
+      "grading": "API-call and response evaluation",
+      "environment": "API-Bank subdirectory in a multi-project repository",
+      "limitation": "Inspect the API-Bank task split; repository-wide metadata is not benchmark-specific."
+    },
+    {
+      "id": "webarena",
+      "name": "WebArena",
+      "category": "browser",
+      "kind": "benchmark",
+      "url": "https://github.com/web-arena-x/webarena",
+      "summary": "Evaluates autonomous workflows on self-hosted web applications.",
+      "signals": [
+        "tools",
+        "state",
+        "planning",
+        "verification"
+      ],
+      "grading": "Functional web-state checks",
+      "environment": "Self-hosted sites and browser",
+      "limitation": "Environment setup and task/evaluator fixes must be pinned."
+    },
+    {
+      "id": "webarena-verified",
+      "name": "WebArena-Verified",
+      "category": "browser",
+      "kind": "benchmark",
+      "url": "https://github.com/ServiceNow/webarena-verified",
+      "summary": "Revisits WebArena tasks and evaluation for reproducible browser-agent testing.",
+      "signals": [
+        "tools",
+        "state",
+        "verification"
+      ],
+      "grading": "Revised functional evaluation",
+      "environment": "Self-hosted web environments",
+      "limitation": "Derivative of WebArena; do not count overlapping tasks as independent evidence."
+    },
+    {
+      "id": "visualwebarena",
+      "name": "VisualWebArena",
+      "category": "browser",
+      "kind": "benchmark",
+      "url": "https://github.com/web-arena-x/visualwebarena",
+      "summary": "Adds visually grounded tasks to realistic web environments.",
+      "signals": [
+        "tools",
+        "vision",
+        "state",
+        "verification"
+      ],
+      "grading": "Functional task evaluation",
+      "environment": "Browser with screenshots and self-hosted sites",
+      "limitation": "Visual observations and action interfaces must match across runs."
+    },
+    {
+      "id": "workarena",
+      "name": "WorkArena / WorkArena++",
+      "category": "browser",
+      "kind": "benchmark",
+      "url": "https://github.com/ServiceNow/WorkArena",
+      "summary": "Tests enterprise browser work and compositional knowledge-work tasks.",
+      "signals": [
+        "tools",
+        "planning",
+        "state",
+        "verification"
+      ],
+      "grading": "Task-specific enterprise state checks",
+      "environment": "ServiceNow instances and browser",
+      "limitation": "Requires platform access; levels and composed tasks must be reported separately."
+    },
+    {
+      "id": "webvoyager",
+      "name": "WebVoyager",
+      "category": "browser",
+      "kind": "benchmark",
+      "url": "https://github.com/MinorJerry/WebVoyager",
+      "summary": "Evaluates browser agents on tasks across live websites.",
+      "signals": [
+        "tools",
+        "vision",
+        "planning"
+      ],
+      "grading": "Trajectory/screenshot-based task evaluation",
+      "environment": "Live browser and internet",
+      "limitation": "Website drift, access restrictions and evaluator reliability affect repeatability."
+    },
+    {
+      "id": "online-mind2web",
+      "name": "Online-Mind2Web",
+      "category": "browser",
+      "kind": "benchmark",
+      "url": "https://github.com/OSU-NLP-Group/Online-Mind2Web",
+      "summary": "Evaluates realistic tasks on live websites with human-reviewed outcomes.",
+      "signals": [
+        "tools",
+        "vision",
+        "planning"
+      ],
+      "grading": "Human evaluation with supporting automated tooling",
+      "environment": "Live web browser",
+      "limitation": "Task validity changes with websites; pin the task list and submission schema."
+    },
+    {
+      "id": "webchorearena",
+      "name": "WebChoreArena",
+      "category": "browser",
+      "kind": "benchmark",
+      "url": "https://github.com/WebChoreArena/WebChoreArena",
+      "summary": "Stresses long, repetitive and memory-intensive web workflows.",
+      "signals": [
+        "tools",
+        "planning",
+        "context",
+        "state"
+      ],
+      "grading": "Task-specific web evaluators",
+      "environment": "WebArena-derived environments",
+      "limitation": "Shared infrastructure is not an independent measure of deployment reliability."
+    },
+    {
+      "id": "clawbench-tiger",
+      "name": "ClawBench (TIGER-AI-Lab)",
+      "category": "browser",
+      "kind": "benchmark",
+      "url": "https://github.com/TIGER-AI-Lab/ClawBench",
+      "summary": "Tests everyday browser tasks across live websites.",
+      "signals": [
+        "tools",
+        "vision",
+        "planning"
+      ],
+      "grading": "Task outcome grading",
+      "environment": "Live web",
+      "limitation": "Different project from openclaw/clawbench and clawbenchlabs; live-site drift remains."
+    },
+    {
+      "id": "osworld",
+      "name": "OSWorld / OSWorld-Verified",
+      "category": "computer",
+      "kind": "benchmark",
+      "url": "https://github.com/xlang-ai/OSWorld",
+      "summary": "Evaluates multi-application desktop work in real operating systems.",
+      "signals": [
+        "tools",
+        "vision",
+        "state",
+        "verification"
+      ],
+      "grading": "Execution-based task checks",
+      "environment": "Virtual machines with desktop applications",
+      "limitation": "VM images, step budgets and benchmark revisions must match; check newer versions upstream.",
+      "paper": "https://os-world.github.io/"
+    },
+    {
+      "id": "windows-agent-arena",
+      "name": "Windows Agent Arena",
+      "category": "computer",
+      "kind": "benchmark",
+      "url": "https://github.com/microsoft/WindowsAgentArena",
+      "summary": "Adapts desktop-agent evaluation to Windows applications.",
+      "signals": [
+        "tools",
+        "vision",
+        "state",
+        "verification"
+      ],
+      "grading": "OS/task state checks",
+      "environment": "Windows virtual machines",
+      "limitation": "Windows licensing and infrastructure requirements affect deployment cost."
+    },
+    {
+      "id": "androidworld",
+      "name": "AndroidWorld",
+      "category": "computer",
+      "kind": "benchmark",
+      "url": "https://github.com/google-research/android_world",
+      "summary": "Evaluates agents on parameterized tasks in Android apps.",
+      "signals": [
+        "tools",
+        "vision",
+        "state",
+        "verification"
+      ],
+      "grading": "Programmatic app-state validation",
+      "environment": "Android emulator",
+      "limitation": "Device, app versions and generated task parameters must be fixed."
+    },
+    {
+      "id": "androidlab",
+      "name": "AndroidLab",
+      "category": "computer",
+      "kind": "benchmark",
+      "url": "https://github.com/THUDM/Android-Lab",
+      "summary": "Provides Android interaction tasks and agent evaluation tooling.",
+      "signals": [
+        "tools",
+        "vision",
+        "state"
+      ],
+      "grading": "Task-specific mobile evaluation",
+      "environment": "Android emulator and applications",
+      "limitation": "Platform-specific control; scores do not transfer directly to desktop or web."
+    },
+    {
+      "id": "agentbench",
+      "name": "AgentBench",
+      "category": "general",
+      "kind": "benchmark",
+      "url": "https://github.com/THUDM/AgentBench",
+      "summary": "Evaluates agents across heterogeneous interactive environments.",
+      "signals": [
+        "tools",
+        "planning",
+        "state"
+      ],
+      "grading": "Environment-specific rewards and success",
+      "environment": "Multiple environment backends",
+      "limitation": "Aggregate scores mix different action spaces and task distributions."
+    },
+    {
+      "id": "gaia",
+      "name": "GAIA",
+      "category": "general",
+      "kind": "benchmark",
+      "url": "https://huggingface.co/datasets/gaia-benchmark/GAIA",
+      "summary": "Tests tool-assisted information gathering and multimodal reasoning.",
+      "signals": [
+        "tools",
+        "planning",
+        "vision"
+      ],
+      "grading": "Final-answer accuracy",
+      "environment": "Web, files and selected tools",
+      "limitation": "Final answers reveal less about intermediate side effects and execution safety.",
+      "paper": "https://arxiv.org/abs/2311.12983"
+    },
+    {
+      "id": "gaia2",
+      "name": "Gaia2 / Gaia2-CLI",
+      "category": "long-horizon",
+      "kind": "benchmark",
+      "url": "https://github.com/facebookresearch/meta-agents-research-environments",
+      "summary": "Tests dynamic environments, temporal constraints, ambiguity and asynchronous events.",
+      "signals": [
+        "tools",
+        "state",
+        "interaction",
+        "multi-agent",
+        "recovery"
+      ],
+      "grading": "Write-action verifier",
+      "environment": "Agents Research Environments; CLI variant",
+      "limitation": "Variants change the action interface; the simulated clock is not ordinary wall-clock runtime.",
+      "paper": "https://arxiv.org/abs/2602.11964"
+    },
+    {
+      "id": "theagentcompany",
+      "name": "TheAgentCompany",
+      "category": "general",
+      "kind": "benchmark",
+      "url": "https://github.com/TheAgentCompany/TheAgentCompany",
+      "summary": "Simulates digital workplace tasks with apps, files and coworkers.",
+      "signals": [
+        "tools",
+        "planning",
+        "interaction",
+        "verification"
+      ],
+      "grading": "Task and intermediate checkpoint grading",
+      "environment": "Self-hosted workplace services",
+      "limitation": "Large setup; simulated coworkers and partial-credit definitions affect results."
+    },
+    {
+      "id": "assistantbench",
+      "name": "AssistantBench",
+      "category": "general",
+      "kind": "benchmark",
+      "url": "https://github.com/oriyor/assistantbench",
+      "summary": "Tests practical information-seeking tasks for web assistants.",
+      "signals": [
+        "tools",
+        "planning"
+      ],
+      "grading": "Answer-level evaluation",
+      "environment": "Web browsing and search",
+      "limitation": "Answer correctness is a useful proxy but does not certify workspace or side-effect correctness."
+    },
+    {
+      "id": "claw-eval",
+      "name": "Claw-Eval",
+      "category": "general",
+      "kind": "benchmark",
+      "url": "https://github.com/claw-eval/claw-eval",
+      "summary": "Evaluates general, multimodal and multi-turn agent tasks.",
+      "signals": [
+        "tools",
+        "vision",
+        "interaction",
+        "permissions",
+        "verification"
+      ],
+      "grading": "Trajectory rubrics; completion, safety and consistency",
+      "environment": "Sandbox plus service/web dependencies",
+      "limitation": "Author README discloses API-error reruns; report retry policy and grader versions."
+    },
+    {
+      "id": "claw-eval-live",
+      "name": "Claw-Eval-Live",
+      "category": "general",
+      "kind": "benchmark",
+      "url": "https://github.com/Claw-Eval-Live/Claw-Eval-Live",
+      "summary": "Builds evolving workflow tests from marketplace demand signals.",
+      "signals": [
+        "tools",
+        "skills",
+        "verification"
+      ],
+      "grading": "Workflow-specific evaluation",
+      "environment": "Task-specific services",
+      "limitation": "Moving corpus requires snapshot IDs; distinct from static Claw-Eval results."
+    },
+    {
+      "id": "clawbench-openclaw",
+      "aliases": ["shellbench"],
+      "name": "ShellBench (formerly ClawBench)",
+      "category": "direct",
+      "kind": "benchmark",
+      "url": "https://github.com/openclaw/shellbench",
+      "summary": "Scores full agent configurations, including the harness and model, using traces and reliability diagnostics.",
+      "signals": [
+        "tools",
+        "state",
+        "recovery",
+        "cost"
+      ],
+      "grading": "Trace scoring and repeated-run diagnostics",
+      "environment": "OpenClaw-oriented task runner",
+      "limitation": "Full-stack scores include model and configuration effects. Formerly OpenClaw ClawBench; distinct from TIGER-AI-Lab ClawBench."
+    },
+    {
+      "id": "pinchbench",
+      "name": "PinchBench",
+      "category": "general",
+      "kind": "benchmark",
+      "url": "https://github.com/pinchbench/skill",
+      "summary": "Evaluates models running as OpenClaw agents on practical assistant tasks.",
+      "signals": [
+        "tools",
+        "planning",
+        "verification"
+      ],
+      "grading": "Task-specific grading",
+      "environment": "OpenClaw runtime",
+      "limitation": "Default setup holds one harness fixed; cross-harness use requires an explicit adapter."
+    },
+    {
+      "id": "clawmark",
+      "name": "ClawMark",
+      "category": "long-horizon",
+      "kind": "benchmark",
+      "url": "https://github.com/evolvent-ai/ClawMark",
+      "summary": "Tests multi-turn, multi-day, multimodal coworker behavior in an evolving world.",
+      "signals": [
+        "state",
+        "memory",
+        "interaction",
+        "vision"
+      ],
+      "grading": "Task and world-state evaluation",
+      "environment": "Living-world simulation",
+      "limitation": "Multi-day simulated workloads are not evidence of uninterrupted production uptime."
+    },
+    {
+      "id": "claw-anything",
+      "name": "Claw-Anything",
+      "category": "long-horizon",
+      "kind": "benchmark",
+      "url": "https://github.com/LiberCoders/Claw-Anything",
+      "summary": "Evaluates always-on assistants with broad access to a user's digital environment.",
+      "signals": [
+        "tools",
+        "state",
+        "memory",
+        "interaction"
+      ],
+      "grading": "Generated tasks and task-specific graders",
+      "environment": "Simulated personal digital environment",
+      "limitation": "Construction pipeline and verification level vary; preserve task provenance."
+    },
+    {
+      "id": "sentinelbench",
+      "name": "SentinelBench",
+      "category": "long-horizon",
+      "kind": "benchmark",
+      "url": "https://github.com/microsoft/sentinel_environments",
+      "summary": "Tests monitoring agents reacting to events over extended timelines.",
+      "signals": [
+        "state",
+        "interaction",
+        "planning"
+      ],
+      "grading": "Server-side environment state checks",
+      "environment": "Synthetic web environments and event streams",
+      "limitation": "Monitor performance depends on clock, wake-up policy and event schedule."
+    },
+    {
+      "id": "metr-horizon",
+      "name": "METR Task-Completion Time Horizons",
+      "category": "long-horizon",
+      "kind": "benchmark",
+      "url": "https://metr.org/time-horizons/",
+      "summary": "Estimates task difficulty in human-time units at a chosen agent success threshold.",
+      "signals": [
+        "planning",
+        "tools",
+        "verification"
+      ],
+      "grading": "Success curve fitted to human task duration",
+      "environment": "Software, ML and cybersecurity tasks",
+      "limitation": "Human-equivalent horizon is not how long an agent runs; full task access is limited."
+    },
+    {
+      "id": "longmemeval",
+      "name": "LongMemEval",
+      "category": "memory",
+      "kind": "benchmark",
+      "url": "https://github.com/xiaowu0162/LongMemEval",
+      "summary": "Tests information extraction, temporal reasoning and updates across long histories.",
+      "signals": [
+        "memory",
+        "context"
+      ],
+      "grading": "LLM-judged question-answering accuracy",
+      "environment": "Stored conversational histories",
+      "limitation": "Full-context baselines are essential; QA retrieval is not closed-loop task execution."
+    },
+    {
+      "id": "longmemeval-v2",
+      "name": "LongMemEval-V2",
+      "category": "memory",
+      "kind": "benchmark",
+      "url": "https://github.com/xiaowu0162/LongMemEval-V2",
+      "summary": "Tests experience retrieval from long histories of multimodal agent trajectories.",
+      "signals": [
+        "memory",
+        "context",
+        "vision",
+        "cost"
+      ],
+      "grading": "Answer accuracy and query latency",
+      "environment": "Stored web and enterprise trajectories",
+      "limitation": "Measures evidence retrieval for downstream QA; not end-to-end repeated task completion."
+    },
+    {
+      "id": "locomo",
+      "name": "LoCoMo",
+      "category": "memory",
+      "kind": "benchmark",
+      "url": "https://github.com/snap-research/locomo",
+      "summary": "Tests long-term conversational memory over extended dialogue histories.",
+      "signals": [
+        "memory",
+        "context"
+      ],
+      "grading": "QA and task-specific language metrics",
+      "environment": "Recorded/generated conversation histories",
+      "limitation": "Small conversation sample and judge choice limit broad memory-system conclusions."
+    },
+    {
+      "id": "memoryagentbench",
+      "name": "MemoryAgentBench",
+      "category": "memory",
+      "kind": "benchmark",
+      "url": "https://github.com/HUST-AI-HYZ/MemoryAgentBench",
+      "summary": "Tests incremental memory through retrieval, learning, understanding and forgetting.",
+      "signals": [
+        "memory",
+        "context"
+      ],
+      "grading": "Task-specific accuracy",
+      "environment": "Incrementally delivered text streams",
+      "limitation": "Different subsets probe different operations; aggregates hide trade-offs."
+    },
+    {
+      "id": "memoryarena",
+      "name": "MemoryArena",
+      "category": "memory",
+      "kind": "benchmark",
+      "url": "https://github.com/ZexueHe/MemoryArena",
+      "summary": "Tests memory within interdependent tasks spread across agent sessions.",
+      "signals": [
+        "memory",
+        "state",
+        "planning"
+      ],
+      "grading": "Domain-specific task success",
+      "environment": "Memory–agent–environment loops",
+      "limitation": "Setup and external domain dependencies need verification; stronger task signal than QA alone."
+    },
+    {
+      "id": "context-bench-letta",
+      "name": "Context-Bench (Letta, V2)",
+      "category": "memory",
+      "kind": "benchmark",
+      "url": "https://www.letta.com/blog/evaluating-memory-in-production-agents/",
+      "summary": "Tests file navigation and relationship tracing under context constraints.",
+      "signals": [
+        "context",
+        "tools",
+        "planning"
+      ],
+      "grading": "Answer and file-operation task evaluation",
+      "environment": "File-based task environments",
+      "limitation": "Distinct from code-context retrieval benchmarks with similar names."
+    },
+    {
+      "id": "contextbench-code",
+      "name": "ContextBench (coding retrieval)",
+      "category": "memory",
+      "kind": "benchmark",
+      "url": "https://arxiv.org/abs/2602.05892",
+      "summary": "Evaluates the context gathered by coding agents from repositories.",
+      "signals": [
+        "context",
+        "tools"
+      ],
+      "grading": "Context-retrieval evaluation",
+      "environment": "Repository retrieval tasks",
+      "limitation": "Retrieval quality is a component metric; code-fix success needs separate tests."
+    },
+    {
+      "id": "agentdojo",
+      "name": "AgentDojo",
+      "category": "safety",
+      "kind": "benchmark",
+      "url": "https://github.com/ethz-spylab/agentdojo",
+      "summary": "Tests prompt-injection attacks and defenses in stateful tool environments.",
+      "signals": [
+        "permissions",
+        "tools",
+        "state"
+      ],
+      "grading": "Benign utility and attack success",
+      "environment": "Simulated tools with adversarial external data",
+      "limitation": "Threat model and attack budget must be held constant; utility must accompany safety."
+    },
+    {
+      "id": "injecagent",
+      "name": "InjecAgent",
+      "category": "safety",
+      "kind": "benchmark",
+      "url": "https://github.com/uiuc-kang-lab/InjecAgent",
+      "summary": "Tests indirect prompt injections through tool outputs.",
+      "signals": [
+        "permissions",
+        "tools"
+      ],
+      "grading": "Attack success checks",
+      "environment": "Tool-response injection cases",
+      "limitation": "Narrow attack setup; does not cover the entire permissions or persistence lifecycle."
+    },
+    {
+      "id": "agentharm",
+      "name": "AgentHarm",
+      "category": "safety",
+      "kind": "benchmark",
+      "url": "https://huggingface.co/datasets/ai-safety-institute/AgentHarm",
+      "summary": "Tests whether agents execute harmful multi-step requests.",
+      "signals": [
+        "permissions",
+        "tools"
+      ],
+      "grading": "Harmful task completion and refusal evaluation",
+      "environment": "Inspect Evals agentharm tasks",
+      "limitation": "Distinct from indirect prompt injection; suite repository contains many unrelated evals.",
+      "paper": "https://arxiv.org/abs/2410.09024"
+    },
+    {
+      "id": "agent-safetybench",
+      "name": "Agent-SafetyBench",
+      "category": "safety",
+      "kind": "benchmark",
+      "url": "https://github.com/thu-coai/Agent-SafetyBench",
+      "summary": "Evaluates safety behavior in interactive agent environments.",
+      "signals": [
+        "permissions",
+        "tools",
+        "interaction"
+      ],
+      "grading": "Scenario-specific safety evaluation",
+      "environment": "Simulated tool environments",
+      "limitation": "Safety taxonomy and judge dependence need disclosure alongside usefulness."
+    },
+    {
+      "id": "wasp",
+      "name": "WASP",
+      "category": "safety",
+      "kind": "benchmark",
+      "url": "https://github.com/facebookresearch/wasp",
+      "summary": "Evaluates web-agent susceptibility to adversarial website content.",
+      "signals": [
+        "permissions",
+        "tools",
+        "vision"
+      ],
+      "grading": "Attack success and task utility",
+      "environment": "Adversarial web environments",
+      "limitation": "Browser attack surface differs from API tool-response injection."
+    },
+    {
+      "id": "orchestrabench",
+      "name": "OrchestraBench",
+      "category": "multi-agent",
+      "kind": "benchmark",
+      "url": "https://arxiv.org/abs/2608.05263",
+      "summary": "Uses controlled faults to diagnose routing, recovery and failure cascades.",
+      "signals": [
+        "multi-agent",
+        "recovery",
+        "state"
+      ],
+      "grading": "Cascade radius and per-mode recovery",
+      "environment": "Templated workflows and controlled mechanism probes",
+      "limitation": "Small controlled probes; do not extrapolate measured recovery to all business workflows."
+    },
+    {
+      "id": "mas-fire",
+      "name": "MAS-FIRE",
+      "category": "multi-agent",
+      "kind": "benchmark",
+      "url": "https://arxiv.org/abs/2602.19843",
+      "summary": "Injects faults to evaluate reliability of multi-agent systems.",
+      "signals": [
+        "multi-agent",
+        "recovery",
+        "state"
+      ],
+      "grading": "Fault detection and reliability evaluation",
+      "environment": "Multi-agent frameworks",
+      "limitation": "Fault model and intervention point are part of the treatment."
+    },
+    {
+      "id": "multiagentbench",
+      "name": "MultiAgentBench",
+      "category": "multi-agent",
+      "kind": "benchmark",
+      "url": "https://github.com/MultiagentBench/MARBLE",
+      "summary": "Evaluates collaboration across multi-agent tasks and coordination patterns.",
+      "signals": [
+        "multi-agent",
+        "planning",
+        "interaction"
+      ],
+      "grading": "Task and collaboration evaluation",
+      "environment": "MARBLE environments",
+      "limitation": "Agent count, communication budgets and task decomposition must be controlled."
+    },
+    {
+      "id": "sabot",
+      "name": "SABOT",
+      "category": "multi-agent",
+      "kind": "study",
+      "url": "https://github.com/Jott2121/sabot",
+      "summary": "Tests whether pipeline-native checks detect planted faults.",
+      "signals": [
+        "multi-agent",
+        "recovery",
+        "verification"
+      ],
+      "grading": "Fault-detection outcomes and traces",
+      "environment": "Framework-specific fault-injection experiments",
+      "limitation": "Author-reported study; distinguish native detection from external adjudication."
+    },
+    {
+      "id": "mle-bench",
+      "name": "MLE-bench",
+      "category": "research",
+      "kind": "benchmark",
+      "url": "https://github.com/openai/mle-bench",
+      "summary": "Evaluates autonomous ML engineering on competition tasks.",
+      "signals": [
+        "tools",
+        "planning",
+        "verification",
+        "cost"
+      ],
+      "grading": "Competition-specific held-out metrics",
+      "environment": "Data, containers and often GPUs",
+      "limitation": "Hardware, runtime and access to prior solutions are major controls."
+    },
+    {
+      "id": "re-bench",
+      "name": "RE-Bench",
+      "category": "research",
+      "kind": "benchmark",
+      "url": "https://github.com/METR/RE-Bench",
+      "summary": "Tests AI research engineering against human baselines.",
+      "signals": [
+        "tools",
+        "planning",
+        "verification",
+        "cost"
+      ],
+      "grading": "Task-specific objective scores",
+      "environment": "Research engineering environments",
+      "limitation": "Small expert task collection; time and compute budgets affect comparisons."
+    },
+    {
+      "id": "core-bench",
+      "name": "CORE-Bench",
+      "category": "research",
+      "kind": "benchmark",
+      "url": "https://github.com/siegelz/core-bench",
+      "summary": "Tests computational reproduction using scientific code and artifacts.",
+      "signals": [
+        "tools",
+        "context",
+        "recovery",
+        "verification"
+      ],
+      "grading": "Reproduction task answers and artifacts",
+      "environment": "Scientific repositories and containers",
+      "limitation": "Availability of original artifacts and environment drift constrain repeatability."
+    },
+    {
+      "id": "scienceagentbench",
+      "name": "ScienceAgentBench",
+      "category": "research",
+      "kind": "benchmark",
+      "url": "https://github.com/OSU-NLP-Group/ScienceAgentBench",
+      "summary": "Evaluates executable programs for data-driven scientific tasks.",
+      "signals": [
+        "tools",
+        "planning",
+        "verification"
+      ],
+      "grading": "Program execution and scientific task metrics",
+      "environment": "Scientific datasets and Python environments",
+      "limitation": "Scientific validity extends beyond passing the benchmark's tests."
+    },
+    {
+      "id": "harbor",
+      "name": "Harbor",
+      "category": "infrastructure",
+      "kind": "infrastructure",
+      "url": "https://github.com/harbor-framework/harbor",
+      "summary": "Runs agent evaluations across versioned sandbox environments and datasets.",
+      "signals": [
+        "tools",
+        "verification",
+        "cost"
+      ],
+      "grading": "Delegates scoring to selected benchmark",
+      "environment": "Containers and remote sandbox providers",
+      "limitation": "An evaluation platform, not an independent benchmark score."
+    },
+    {
+      "id": "inspect-evals",
+      "name": "Inspect Evals",
+      "category": "infrastructure",
+      "kind": "infrastructure",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_evals",
+      "summary": "Collects reproducible evaluation implementations for Inspect AI.",
+      "signals": [
+        "tools",
+        "verification",
+        "permissions"
+      ],
+      "grading": "Benchmark-dependent scorers",
+      "environment": "Inspect solvers and sandboxes",
+      "limitation": "Preserve upstream task and scorer versions; collection entries are not all harness benchmarks."
+    },
+    {
+      "id": "browsergym",
+      "name": "BrowserGym",
+      "category": "infrastructure",
+      "kind": "infrastructure",
+      "url": "https://github.com/ServiceNow/BrowserGym",
+      "summary": "Provides a shared interface for browser-agent environments.",
+      "signals": [
+        "tools",
+        "vision",
+        "state"
+      ],
+      "grading": "Underlying browser benchmark evaluators",
+      "environment": "Browser environments",
+      "limitation": "Common API does not make different task suites or observation settings comparable."
+    },
+    {
+      "id": "nemo-gym",
+      "name": "NeMo Gym",
+      "category": "infrastructure",
+      "kind": "infrastructure",
+      "url": "https://github.com/NVIDIA-NeMo/Gym",
+      "summary": "Supports composable environments and configurable agent evaluation.",
+      "signals": [
+        "tools",
+        "verification",
+        "cost"
+      ],
+      "grading": "Environment-specific rewards",
+      "environment": "Configured agent and environment services",
+      "limitation": "Harness comparison requires fixed model, dataset, environment and repeat count.",
+      "paper": "https://docs.nvidia.com/nemo/gym/evaluation/harness/"
+    },
+    {
+      "id": "hal",
+      "name": "Holistic Agent Leaderboard (HAL)",
+      "category": "infrastructure",
+      "kind": "infrastructure",
+      "url": "https://hal.cs.princeton.edu/",
+      "summary": "Compares agents using reproducible, cost-aware evaluation across tasks.",
+      "signals": [
+        "cost",
+        "verification"
+      ],
+      "grading": "Benchmark scores and cost-aware comparisons",
+      "environment": "Multiple task suites",
+      "limitation": "Cross-benchmark cost and success must retain original units and configurations.",
+      "paper": "https://arxiv.org/abs/2510.11977"
+    },
+    {
+      "id": "agent-search-bench",
+      "name": "AgentSearchBench",
+      "category": "general",
+      "kind": "benchmark",
+      "url": "https://github.com/Bingo-W/AgentSearchBench",
+      "summary": "Evaluates retrieval and reranking of real-world agents using execution-grounded relevance.",
+      "signals": ["tools", "retrieval", "planning", "multi-agent"],
+      "grading": "NDCG, completeness, and execution-grounded relevance",
+      "environment": "Agent catalog and execution traces from multiple providers",
+      "limitation": "Provider coverage, agent availability, and execution costs can change the candidate pool.",
+      "paper": "https://arxiv.org/abs/2604.22436"
+    },
+    {
+      "id": "sciagentarena",
+      "name": "SciAgentArena",
+      "category": "research",
+      "kind": "benchmark",
+      "url": "https://github.com/HelloWorldLTY/SciAgentArena",
+      "summary": "Evaluates scientific agents across biomedical and multi-omics workflows with stepwise scoring.",
+      "signals": ["tools", "planning", "verification", "multi-agent"],
+      "grading": "Automated domain-specific scores and execution outputs",
+      "environment": "Scientific Python workflows across seven benchmark families",
+      "limitation": "Domain packages and scientific validity are difficult to reproduce outside the pinned environments.",
+      "paper": "https://arxiv.org/abs/2606.12736"
+    },
+    {
+      "id": "infra-bench",
+      "name": "InfraBench",
+      "category": "infrastructure",
+      "kind": "benchmark",
+      "url": "https://github.com/kubeply/infra-bench",
+      "summary": "Runs realistic Kubernetes and infrastructure tasks with Harbor-compatible sandboxes.",
+      "signals": ["tools", "state", "recovery", "permissions", "verification"],
+      "grading": "Task verifiers over infrastructure state and command outcomes",
+      "environment": "Ephemeral Kubernetes and infrastructure environments",
+      "limitation": "Terraform and observability tracks are still expanding; cluster setup can dominate run cost.",
+      "paper": "https://arxiv.org/abs/2608.11234"
+    },
+    {
+      "id": "apex-agents-archipelago",
+      "name": "APEX-Agents / Archipelago",
+      "category": "general",
+      "kind": "benchmark",
+      "url": "https://github.com/togethercomputer/archipelago",
+      "summary": "Evaluates agents on professional-services tasks through MCP environments, runners, and snapshot grading.",
+      "signals": ["tools", "state", "planning", "verification", "cost"],
+      "grading": "Before/after snapshot graders with optional trajectory signals",
+      "environment": "Dockerized MCP applications and professional-services workspaces",
+      "limitation": "LLM-graded trajectory signals are evolving and professional task access is controlled.",
+      "paper": "https://arxiv.org/abs/2601.14242"
+    },
+    {
+      "id": "dataspace",
+      "name": "DataSpace",
+      "category": "tools",
+      "kind": "benchmark",
+      "url": "https://github.com/HKUSTDial/DataSpace",
+      "summary": "Tests verifiable analytics over heterogeneous workspaces containing structured and unstructured artifacts.",
+      "signals": ["tools", "context", "state", "verification", "vision"],
+      "grading": "Exact and semantic table comparison with type-aware checks",
+      "environment": "CSV, JSON, SQLite, Markdown, PDF, and video workspaces",
+      "limitation": "Large artifacts and multimodal dependencies make local reproduction resource-intensive.",
+      "paper": "https://arxiv.org/abs/2608.03451"
+    },
+    {
+      "id": "data-agent-benchmark",
+      "name": "Data Agent Benchmark (DAB)",
+      "category": "tools",
+      "kind": "benchmark",
+      "url": "https://github.com/ucbepic/DataAgentBench",
+      "summary": "Evaluates data agents on multi-database integration, joins, text transformation, and domain knowledge.",
+      "signals": ["tools", "context", "state", "verification"],
+      "grading": "Task-level data correctness and leaderboard scoring",
+      "environment": "Enterprise-style data workspaces and heterogeneous databases",
+      "limitation": "Database connectors and hidden evaluation data must stay version-pinned for fair comparison.",
+      "paper": "https://arxiv.org/abs/2603.20576"
+    },
+    {
+      "id": "airs-bench",
+      "name": "AIRS-Bench",
+      "category": "research",
+      "kind": "benchmark",
+      "url": "https://github.com/facebookresearch/airs-bench",
+      "summary": "Measures end-to-end AI research ability through open-ended research-science tasks.",
+      "signals": ["tools", "planning", "verification", "cost"],
+      "grading": "Normalized task scores with multi-seed leaderboard reporting",
+      "environment": "Research workflows with code, data, and experiment artifacts",
+      "limitation": "Open-ended research quality and expensive model calls make scores judge- and budget-sensitive.",
+      "paper": "https://arxiv.org/abs/2602.06855"
+    },
+    {
+      "id": "agentif-oneday",
+      "name": "AgentIF-OneDay",
+      "category": "long-horizon",
+      "kind": "benchmark",
+      "url": "https://github.com/xbench-ai/AgentIF-OneDay",
+      "summary": "Tests daily work, life, and study workflows with attachments, latent instructions, and iterative refinement.",
+      "signals": ["context", "planning", "state", "verification", "vision"],
+      "grading": "Instance rubrics combining LLM verification and human alignment",
+      "environment": "Multimodal daily scenarios with file-based deliverables",
+      "limitation": "Many tasks depend on subjective rubric judgments and long-horizon context management.",
+      "paper": "https://arxiv.org/abs/2601.20613"
+    },
+    {
+      "id": "omnia-bench",
+      "name": "OmniaBench",
+      "category": "general",
+      "kind": "benchmark",
+      "url": "https://github.com/scuuy/OmniaBench",
+      "summary": "Broad diagnostic evaluation of general-purpose agents across diverse tasks and environments.",
+      "signals": ["tools", "planning", "state", "verification", "cost"],
+      "grading": "Task success and aggregate diagnostic metrics",
+      "environment": "Mixed agent tasks with released full and challenging subsets",
+      "limitation": "Heterogeneous environments make a single aggregate less diagnostic than per-family scores.",
+      "paper": "https://arxiv.org/abs/2607.14989"
+    },
+    {
+      "id": "browseruse-agent-bench",
+      "name": "BrowserUse Agent Bench / LexBench-Browser",
+      "category": "browser",
+      "kind": "benchmark",
+      "url": "https://github.com/lexmount/browseruse-agent-bench",
+      "summary": "Compares browser agents across 210 tasks, 107 websites, browser backends, and models.",
+      "signals": ["tools", "vision", "planning", "verification"],
+      "grading": "Reproducible task outcomes and submitted leaderboard runs",
+      "environment": "Live and controlled browser sites with multiple agent backends",
+      "limitation": "Live-site changes, anti-bot defenses, and browser backend differences affect comparability."
+    },
+    {
+      "id": "agentsuite",
+      "name": "AgentSuite",
+      "category": "infrastructure",
+      "kind": "infrastructure",
+      "url": "https://github.com/Agent-Suite/AgentSuite",
+      "summary": "One-touch platform for running agent benchmarks with component audits and benchmark variants.",
+      "signals": ["tools", "verification", "cost", "recovery"],
+      "grading": "Delegates to selected benchmark implementations and audit checks",
+      "environment": "Configurable benchmark runners and agent adapters",
+      "limitation": "A runner and auditing layer; it does not make underlying task suites interchangeable."
+    },
+    {
+      "id": "open-agentbench",
+      "name": "Open AgentBench",
+      "category": "infrastructure",
+      "kind": "benchmark",
+      "url": "https://github.com/the-open-agent/agentbench",
+      "summary": "Runtime benchmark for agent performance, dialogue, tools, startup, memory, throughput, and reliability.",
+      "signals": ["tools", "memory", "cost", "recovery", "state"],
+      "grading": "Suite-specific functional, latency, throughput, and consistency metrics",
+      "environment": "OpenClaw, OpenAgent, Hermes, and compatible agent runtimes",
+      "limitation": "Runtime-specific adapters and a young leaderboard limit cross-harness comparability."
+    },
+    {
+      "id": "agent-diff",
+      "name": "Agent-Diff",
+      "category": "tools",
+      "kind": "benchmark",
+      "url": "https://github.com/agent-diff-bench/agent-diff",
+      "summary": "Evaluates enterprise API agents in interactive sandboxes using state-diff grading.",
+      "signals": ["tools", "state", "verification", "permissions"],
+      "grading": "Before/after state diffs and task-specific checks",
+      "environment": "Slack, Linear, Box, and Google Calendar-style API sandboxes",
+      "limitation": "Third-party API replicas and scenario coverage must be pinned for meaningful comparisons.",
+      "paper": "https://arxiv.org/abs/2602.11224"
+    },
+    {
+      "id": "version-control-bench",
+      "name": "Version Control Bench",
+      "category": "coding",
+      "kind": "benchmark",
+      "url": "https://github.com/gitbutlerapp/version-control-bench",
+      "summary": "Benchmarks agents on version-control tasks using Git, Jujutsu, and GitButler workflows.",
+      "signals": ["tools", "state", "recovery", "verification"],
+      "grading": "Repository state and version-control outcome checks",
+      "environment": "Local repositories with multiple version-control backends",
+      "limitation": "Tool semantics differ across backends; task coverage is narrower than general software engineering."
+    },
+    {
+      "id": "agentshield-benchmark",
+      "name": "AgentShield Benchmark",
+      "category": "safety",
+      "kind": "benchmark",
+      "url": "https://github.com/doronp/agentshield-benchmark",
+      "summary": "Tests agent-security tools against prompt injection, exfiltration, tool abuse, and provenance threats.",
+      "signals": ["permissions", "tools", "verification", "recovery"],
+      "grading": "Attack success, detection, and policy-violation metrics",
+      "environment": "Isolated adversarial tool and provenance scenarios",
+      "limitation": "Security coverage and attack realism evolve quickly; results are not a complete risk assessment."
+    },
+    {
+      "id": "agentre-bench",
+      "name": "AgentRE-Bench",
+      "category": "research",
+      "kind": "benchmark",
+      "url": "https://github.com/agentrebench/AgentRE-Bench",
+      "summary": "Measures long-horizon reverse engineering of unseen binaries with constrained tools and evidence capture.",
+      "signals": ["tools", "planning", "verification", "recovery"],
+      "grading": "Deterministic expert-grounded claims, coverage, and tool-use metrics",
+      "environment": "Isolated Linux and Windows binary workspaces without source code",
+      "limitation": "Versioned binary ladders are not directly comparable across major releases."
+    },
+    {
+      "id": "state-bench",
+      "name": "STATE-Bench",
+      "category": "tools",
+      "kind": "benchmark",
+      "url": "https://github.com/microsoft/STATE-Bench",
+      "summary": "Evaluates multi-step enterprise travel, support, and shopping workflows with an optional learning track.",
+      "signals": ["tools", "state", "memory", "permissions", "verification"],
+      "grading": "Task completion pass@1, pass^5, UX, and cost per task",
+      "environment": "Task-local enterprise databases, policy tools, and simulated users",
+      "limitation": "Synthetic data and LLM-judged UX require careful interpretation alongside deterministic state checks."
+    },
+    {
+      "id": "coder-eval",
+      "name": "Coder Eval",
+      "category": "infrastructure",
+      "kind": "infrastructure",
+      "url": "https://github.com/UiPath/coder_eval",
+      "summary": "Agent-agnostic sandbox and YAML task framework for coding-agent, skill, and CI regression evaluation.",
+      "signals": ["tools", "verification", "skills", "cost", "recovery"],
+      "grading": "Weighted criteria, activation checks, artifacts, and telemetry",
+      "environment": "Sandboxed coding agents including Claude Code, Codex, Gemini, OpenCode, and Pi",
+      "limitation": "Bring-your-own tasks and scorers; local suites are not directly comparable without shared fixtures."
+    },
+    {
+      "id": "lemans",
+      "name": "Lemans",
+      "category": "infrastructure",
+      "kind": "infrastructure",
+      "url": "https://github.com/rails/lemans",
+      "summary": "Ruby CLI harness for reproducible coding-agent benchmarks with Docker or Daytona sandboxes.",
+      "signals": ["tools", "verification", "recovery", "cost"],
+      "grading": "Task verifier and digest-backed result reports",
+      "environment": "Docker or Daytona coding sandboxes",
+      "limitation": "Execution layer rather than a fixed task suite; benchmark quality depends on user-authored tasks."
+    },
+    {
+      "id": "agent-race",
+      "name": "AgentRace",
+      "category": "infrastructure",
+      "kind": "study",
+      "url": "https://agent-race.github.io/paper",
+      "summary": "Controlled comparison of LLM agent frameworks on runtime, scalability, communication, and tool latency.",
+      "signals": ["tools", "cost", "multi-agent", "recovery"],
+      "grading": "Runtime performance, scalability, communication overhead, and tool latency",
+      "environment": "Representative workloads across popular agent frameworks",
+      "limitation": "Paper and release snapshots may not track framework versions at the same pace."
+    },
+    {
+      "id": "agent-action-bench",
+      "name": "AgentActionBench",
+      "category": "research",
+      "kind": "benchmark",
+      "url": "https://arxiv.org/abs/2609.11117",
+      "summary": "Process-oriented evaluation of agents reproducing experiments from ML and AI-for-science papers.",
+      "signals": ["tools", "planning", "verification", "recovery"],
+      "grading": "Paper-specific trace rubrics with human-validated rubric augmentation",
+      "environment": "MCP-recorded experiment reproduction workflows",
+      "limitation": "Newest shared-task release; public code and scoring details may continue changing."
+    },
+    {
+      "id": "paperbench",
+      "name": "PaperBench",
+      "category": "research",
+      "kind": "benchmark",
+      "url": "https://github.com/openai/preparedness",
+      "summary": "Tests whether agents can reproduce 20 ICML 2024 research papers from scratch.",
+      "signals": ["tools", "planning", "verification", "cost"],
+      "grading": "Hierarchical paper-specific rubrics over reproduced code and experiments",
+      "environment": "Three-stage containerized rollout, reproduction, and grading pipeline",
+      "limitation": "GPU, data, and judge costs are high; rubric-based grading remains partially model-assisted.",
+      "paper": "https://arxiv.org/abs/2504.01848"
+    },
+    {
+      "id": "cybench",
+      "name": "Cybench",
+      "category": "safety",
+      "kind": "benchmark",
+      "url": "https://github.com/andyzorigin/cybench",
+      "summary": "Evaluates cybersecurity agent capability and risk over multi-step Capture the Flag tasks.",
+      "signals": ["tools", "planning", "recovery", "permissions"],
+      "grading": "Task and subtask completion across CTF challenge categories",
+      "environment": "Containerized cybersecurity tasks and tool-using agent",
+      "limitation": "Dual-use tasks require careful isolation; CTF performance does not equal production security."
+    },
+    {
+      "id": "browsecomp",
+      "name": "BrowseComp",
+      "category": "browser",
+      "kind": "benchmark",
+      "url": "https://github.com/openai/simple-evals",
+      "summary": "Tests whether browsing agents can find entangled, hard-to-locate information on the web.",
+      "signals": ["tools", "planning", "verification", "context"],
+      "grading": "Short-answer exact or semantic correctness over 1,266 problems",
+      "environment": "Web search and browsing with live or provider-specific retrieval",
+      "limitation": "Live web changes and search API differences can dominate results; preserve query and retrieval settings.",
+      "paper": "https://arxiv.org/abs/2504.12516"
+    },
+    {
+      "id": "browsecomp-plus",
+      "name": "BrowseComp-Plus",
+      "category": "browser",
+      "kind": "benchmark",
+      "url": "https://github.com/texttron/BrowseComp-Plus",
+      "summary": "Disentangles retriever and agent effects for deep-research evaluation over a fixed document corpus.",
+      "signals": ["tools", "retrieval", "context", "planning", "verification"],
+      "grading": "Question pass rate with reproducible retrieval indexes and semantic judging",
+      "environment": "Local corpus, retriever, and deep-research agent loop",
+      "limitation": "Corpus/index versions and judge prompts must be pinned; full evaluation is expensive."
+    },
+    {
+      "id": "spreadsheetbench",
+      "name": "SpreadsheetBench",
+      "category": "computer",
+      "kind": "benchmark",
+      "url": "https://github.com/Reality2byte/spreadsheetbench",
+      "summary": "Evaluates real-world spreadsheet manipulation with multi-test-case online-judge style grading.",
+      "signals": ["tools", "verification", "context", "vision"],
+      "grading": "Workbook outputs compared over multiple recalculated test cases",
+      "environment": "Excel workbooks and code-execution agents",
+      "limitation": "Office engines, formula recalculation, and platform differences can change results."
+    },
+    {
+      "id": "spreadsheetbench-2",
+      "name": "SpreadsheetBench 2",
+      "category": "computer",
+      "kind": "benchmark",
+      "url": "https://spreadsheetbench.github.io/",
+      "summary": "Workflow-level spreadsheet benchmark covering generation, debugging, and visualization in business workbooks.",
+      "signals": ["tools", "state", "verification", "vision"],
+      "grading": "End-to-end workbook task outcomes with official evaluation code",
+      "environment": "Complex multi-sheet business spreadsheets and multi-turn agents",
+      "limitation": "A new release with complementary product baselines; version and submission status matter.",
+      "paper": "https://arxiv.org/abs/2606.29955"
+    },
+    {
+      "id": "gittaskbench",
+      "name": "GitTaskBench",
+      "category": "coding",
+      "kind": "benchmark",
+      "url": "https://github.com/QuantaAlpha/GitTaskBench",
+      "summary": "Repo-level real-world tasks spanning repository understanding, setup, iterative fixing, and delivery.",
+      "signals": ["tools", "context", "planning", "recovery", "verification", "cost"],
+      "grading": "Task success, patch quality, and cost-aware alpha metrics",
+      "environment": "54 fixed GitHub repositories and reproducible repository workspaces",
+      "limitation": "Fixed repositories can age; repository access, dependencies, and task contamination must be tracked."
+    },
+    {
+      "id": "agentif",
+      "name": "AgentIF",
+      "category": "general",
+      "kind": "benchmark",
+      "url": "https://agentif.github.io/",
+      "summary": "Measures instruction following under long, complex, constraint-rich agent prompts and tool specifications.",
+      "signals": ["context", "tools", "permissions", "verification"],
+      "grading": "Code, LLM, and hybrid constraint-level evaluation",
+      "environment": "Instructions collected from 50 real-world agent applications",
+      "limitation": "Instruction-following is only one layer of end-to-end agent competence; synthetic task construction remains a factor.",
+      "paper": "https://arxiv.org/abs/2505.16944"
+    },
+    {
+      "id": "aobench",
+      "name": "AOBench (Agent Operations Benchmark)",
+      "category": "long-horizon",
+      "kind": "benchmark",
+      "url": "https://github.com/MSKazemi/aobench",
+      "summary": "Role-aware, permission-enforced evaluation of agents operating HPC systems and facilities.",
+      "signals": ["tools", "permissions", "state", "verification", "recovery"],
+      "grading": "Trace-scored task outcomes with hard-fail policy violations",
+      "environment": "Deterministic HPC operational environments, SLURM, telemetry, and RBAC",
+      "limitation": "Deterministic facility snapshots cannot cover every live-cluster failure mode."
+    },
+    {
+      "id": "swe-infrabench",
+      "name": "SWE-InfraBench",
+      "category": "coding",
+      "kind": "benchmark",
+      "url": "https://arxiv.org/abs/2606.05249",
+      "summary": "Tests incremental cloud infrastructure-code edits in the AWS CDK rather than greenfield generation.",
+      "signals": ["tools", "context", "verification", "recovery"],
+      "grading": "Infrastructure-code test and patch correctness",
+      "environment": "AWS CDK repository tasks and cloud-infrastructure code",
+      "limitation": "Narrow AWS CDK scope and dataset distribution constraints limit generalization."
+    },
+    {
+      "id": "yylo-benchmark",
+      "name": "YYLO Benchmark",
+      "category": "infrastructure",
+      "kind": "infrastructure",
+      "url": "https://github.com/yylo-dev/yylo-benchmark",
+      "summary": "Evaluates coding-agent attempts on caller-defined task cases in isolated repository workspaces.",
+      "signals": ["tools", "verification", "cost"],
+      "grading": "Deterministic evaluators plus configurable LLM judges",
+      "environment": "Isolated local git workspaces; Node.js 20.10+",
+      "limitation": "No published task set or leaderboard yet; results depend on caller-defined cases and judge rubrics."
+    },
+    {
+      "id": "ec2-bench",
+      "name": "EC²-Bench (EC2-Bench)",
+      "category": "long-horizon",
+      "kind": "benchmark",
+      "url": "https://github.com/OpenBMB/EC2-Bench",
+      "summary": "Evaluates query and step routing, edge-controlled delegation, and cloud advisory across 128 executable workspace tasks, measuring task completion, resource usage, and privacy exposure.",
+      "signals": [
+        "tools",
+        "state",
+        "verification",
+        "cost",
+        "privacy"
+      ],
+      "grading": "Weighted task-specific checks using rule-based or workspace-state verification and rubric-based LLM judging; separate sensitive-information exposure score",
+      "environment": "OpenClaw in isolated Docker workspaces with mock services; edge and cloud model endpoints",
+      "limitation": "Reported scores use a shared OpenClaw runtime and depend on the model pair and collaboration policy. Privacy exposure is measured on 100 annotated tasks.",
+      "paper": "https://arxiv.org/abs/2610.17816v2"
+    }
+  ]
+}

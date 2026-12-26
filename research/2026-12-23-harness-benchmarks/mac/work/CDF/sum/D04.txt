@@ -1,0 +1,13 @@
+### aictrl — Headless coding-agent CLI benchmark (fresh-container overhead, scripted model)
+- Primary URL: https://aictrl.dev/blog/headless-coding-agent-cli-benchmark
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / date: aictrl.dev (Bulat, co-authored with AI); tested 20 October 2026 (page undated in header; "21 October 2026" byline in text).
+- Harnesses / models (lane line): Harnesses compared: aictrl 0.5.4 (own), pi 1.3.0, Codex 0.163.0, OpenCode 2.1.0, Hermes Agent v0.22.2 (pinned source commit), Goose 1.55.0 — each with its native tool loop (toolsets explicitly unequal; pi restricted to 4 default tools, others' defaults include subagent tools). Same-model comparison? **Yes in setup** (one local scripted model, fixed 50 ms delay, for all six) — but the run measures harness overhead with a fake model, not coding ability.
+- Task set / size / metric (lane line): Task set and size: fresh 2-CPU/2 GiB containers, empty home; 20 measured single-response attempts per harness + 5 attempts at a 50-file-read memory task (48,000-byte/800-line fixture ×50 distinct paths → "Done."); 2 warmups discarded, interleaved order; separate token-capture campaign (5 single-response + 5 memory sessions, one reference tokenizer o200k_base). Metric: startup→first response, per-turn harness time, cgroup peak RSS, image footprint, token bytes.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw lines quoted: "On overhead per job, pi was the lightest overall. Our own CLI, aictrl , won no metric but came second on four: session time, harness time per turn, memory and image size."; "Goose reached the first response in 392 ms at the median, followed by Codex at 471, pi at 522 and aictrl at 579."; "OpenCode 2.1.0 took 926 ms and Hermes 5.5 s"; "pi had the lowest median cgroup peak at 154 MiB, followed by aictrl at 207."; "aictrl and pi covered all 25, OpenCode 80%, Hermes 72%, Goose 68% and Codex 40%." (context-coverage share); disclosure verbatim: "Disclosure: I build aictrl."
+- Tier: D — Tier: **D overhead only** (authors state verbatim: "this experiment does not measure whether an agent completes the task, which our next run will").
+- Publisher sells a contestant (lane line): Publisher sells a contestant: **yes** (aictrl; disclosed, and it lost most metrics).
+- Status: new | Lane status line: Status: **new**; how read: curl raw HTML; confidence **high**.
+- Source lane file(s): d3-vendors-b.md (blocks: 256)
+- How read: curl raw HTML; confidence **high**. | Confidence (lane): high**
+- VERIFY PRIORITY: 2

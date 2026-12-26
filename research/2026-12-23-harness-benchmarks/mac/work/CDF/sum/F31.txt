@@ -1,0 +1,13 @@
+### Entelligence GLM-5.2 vs Claude Opus inside Claude Code (Reddit → primary blog)
+- Primary URL: https://entelligence.ai/blogs/glm-5-2-vs-claude-opus-coding-benchmark
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Entelligence (entelligence.ai; Reddit handle u/entelligenceai17). Blog read 2026-12-23 via curl.
+- Harnesses / models (lane line): Harnesses compared and models used; same-model comparison? **No — same harness, different models (the inverse design, included because it isolates the model inside one harness).** One harness (Claude Code) on terminal-bench tasks; models GLM-5.2 vs Claude Opus.
+- Task set / size / metric (lane line): Task set and size; metric: 45 terminal-bench tasks, 40-turn budget, binary pass/fail by hidden tests, 1 run each (plus a double-budget rerun of the hardest tasks). Turns/tokens/cost recorded.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines quoted: "each solved exactly 25 of 45."; "they agreed on 43 of 45 (24 both solved, 19 both failed)"; "with prompt caching on, GLM landed at ~46% of Opus's spend (~$15 vs $32.67) for the identical result. Even uncached it was already ~10% cheaper."; "it runs ~37% more turns (760 vs 554) to reach the same answers". Blog header line: "GLM-5.2 matched Claude Opus on 45 real coding-agent tasks same results, same failures at ~46% of the cost with prompt caching on."
+- Tier: F — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new**; how read: Lemmy API full post bodies + curl primary blog. Confidence: **high**.
+- Source lane file(s): d5-social.md (blocks: 371)
+- How read: Lemmy API full post bodies + curl primary blog. Confidence: **high**. | Confidence (lane): high**
+- VERIFY PRIORITY: 2

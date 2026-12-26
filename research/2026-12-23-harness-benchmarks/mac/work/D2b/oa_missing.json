@@ -1,0 +1,110 @@
+{
+  "W7202211081": {
+    "title": "The Scaffolding Matters More Than the Interface: A Controlled Comparison of MCP and CLI Tool Use Across Seven Agent Scaffoldings, Five Language Models, and One Software Task",
+    "date": "2026-08-09",
+    "doi": "https://doi.org/10.48550/arxiv.2608.08654",
+    "ids": {
+      "openalex": "https://openalex.org/W7202211081",
+      "doi": "https://doi.org/10.48550/arxiv.2608.08654",
+      "arxiv": "https://arxiv.org/abs/2608.08654"
+    },
+    "abstract": "How much an AI coding agent costs to run can depend more on the agent scaffolding that drives it than on the interface through which it reaches its tools. We set out to measure the cost of tool use over the Model Context Protocol (MCP) against tool use over an ordinary command-line interface (CLI), a difference on which published estimates disagree by more than an order of magnitude while resting on practitioner reports that cannot be reproduced. We ran one fixed software task -- six operations against a private online git repository -- across seven agent scaffoldings and five language models, and we verified completion by inspecting the repository state rather than trusting the agent's self-report. The dominant effect was the scaffolding. Two of the seven ship no MCP support at all; they completed every run using only the CLI, which shows that MCP is unnecessary for this class of work, and they were 5.0x to 28x cheaper than the five scaffoldings that do support MCP, comparing CLI runs alone with no MCP server attached anywhere. The effect was largest for a small 27-billion-parameter model running locally, whose cost varied 139x across scaffoldings while it completed the task under all of them. The comparison we set out to make proved unstable: thirteen strictly paired MCP-to-CLI ratios span 0.43x to 29x, with outliers on both sides. The two interfaces separate on the cost of failure, where 12.9 per cent of the money spent on MCP runs bought no completed work against 2.2 per cent on CLI runs, but not on its frequency: failures were equally common in both, in the original runs and in their repetitions alike. Agents frequently ignored the interface they were assigned, so comparisons that do not verify actual behaviour measure an unknown mixture. The harness, the task, the verification and the complete dataset are released as open source.",
+    "authorships": [
+      "Marc Alier Forment",
+      "Mar\u00eda Jos\u00e9 Casany Guerrero",
+      "Francisco Jos\u00e9 Garc\u00eda\u2010Pe\u00f1alvo",
+      "Juanan Pereira"
+    ],
+    "primary": "https://arxiv.org/abs/2608.08654"
+  },
+  "W7226028469": {
+    "title": "JoyFrontBench: Evaluating Front-End Coding Agents through Goal-Oriented Acceptance Contracts",
+    "date": "2026-11-11",
+    "doi": "https://doi.org/10.48550/arxiv.2611.14952",
+    "ids": {
+      "openalex": "https://openalex.org/W7226028469",
+      "doi": "https://doi.org/10.48550/arxiv.2611.14952",
+      "arxiv": "https://arxiv.org/abs/2611.14952"
+    },
+    "abstract": "Front-end coding agents are expected to produce applications that fulfill user goals, yet high task scores can coexist with failures in essential workflows. Evaluating these agents therefore requires an explicit distinction between partial implementation and application success. We introduce JoyFrontBench, a benchmark that makes this distinction through goal-oriented acceptance contracts. Each contract identifies core tasks and mandatory criteria before generation: a core task passes only when all mandatory criteria are satisfied and a shared completion threshold is met, while application success requires every core task to pass on the same operational artifact within a single run. Derived from practitioner requirements, JoyFrontBench comprises 100 front-end development problems, 764 tasks, and 2,596 atomic criteria, with reviewed annotations linking user goals to core tasks and evidence requirements. The evaluation framework combines evidence-grounded judgments with deterministic record auditing and fixed scoring rules, preserving graded task assessment alongside explicit core-task and application-level acceptance. We evaluate five coding models under two agent harnesses, OpenHands and OpenCode, on the 70-problem test set; the remaining 30 problems form a public set for validation and diagnostic analyses. Under OpenHands, the mean Average Task Score (ATS) across models is 87.69%, while the mean Application Success Rate (ASR) is 51.52%. Further analyses reveal changes in model rankings across harnesses and variation in application success across repeated runs. These findings highlight the limitations of aggregate task scores in characterizing application success and motivate explicit assessment of core-goal fulfillment alongside graded task performance.",
+    "authorships": [
+      "Xiaoyi Qiao",
+      "Yicheng Wang",
+      "Jianan Lin",
+      "Xiaoyang Ji",
+      "Dongyi Lv",
+      "Yidan Huang",
+      "Shi Suo",
+      "Shiying Fan"
+    ],
+    "primary": "https://arxiv.org/abs/2611.14952"
+  },
+  "W7242007881": {
+    "title": "Model or Scaffold? Decomposing the Ability of AI Coding Agents with Explanatory Item Response Theory",
+    "date": "2026-11-30",
+    "doi": "https://doi.org/10.48550/arxiv.2611.41619",
+    "ids": {
+      "openalex": "https://openalex.org/W7242007881",
+      "doi": "https://doi.org/10.48550/arxiv.2611.41619",
+      "arxiv": "https://arxiv.org/abs/2611.41619"
+    },
+    "abstract": "A coding agent is a language model inside a scaffold, the program that gives the model its tools, prompts and retries. Leaderboards report one resolve rate per agent and cannot say how much belongs to the model and how much to the scaffold. We frame the question as a cross-classified explanatory item response model: Model, scaffold and the model-scaffold pair are crossed random effects on ability, and tasks are random items. Fitted as a generalized linear mixed model, it gives a variance partition, a likelihood ratio test of additivity, and standard errors for abilities and predictions. We apply it to simulated leaderboards, 166 runs of SWE-bench Verified and 143 runs of Terminal-Bench 2.0. On all SWE-bench runs, model and scaffold are largely confounded, because most models appear in only one scaffold. Where models and scaffolds cross, the model carries 81% to 91% of the ability variance, the scaffold 5% to 14% and the pair 4% to 5%. Ability is not strictly additive, but the departure is small: A held-out run is predicted from its model and scaffold within 4 to 7 percentage points. Adaptive testing recovers full-benchmark ability from 25 tasks with a correlation of .98.",
+    "authorships": [
+      "Okan Bulut"
+    ],
+    "primary": "https://arxiv.org/abs/2611.41619"
+  },
+  "W7213403503": {
+    "title": "Coding Agents Have Converged: Why the SWE-bench Leaderboard Can No Longer Order Its Top Entries, and What to Measure Instead",
+    "date": "2026-09-15",
+    "doi": "https://doi.org/10.48550/arxiv.2609.17394",
+    "ids": {
+      "openalex": "https://openalex.org/W7213403503",
+      "doi": "https://doi.org/10.48550/arxiv.2609.17394",
+      "arxiv": "https://arxiv.org/abs/2609.17394"
+    },
+    "abstract": "Small differences on coding-agent leaderboards are often read as an ordering of systems. We audit whether the published verdicts support this reading, using 254 SWE-bench submissions across four splits without running models. On Verified, the leading two entries each resolve 396 of 500 instances. The top ten share 285 successes and 51 failures, leaving 164 instances that distinguish their outcomes. Frontier solution sets have median nesting 0.935 against a score-implied baseline of 0.774, indicating strongly shared successes. Scores also depend on the evaluated model-scaffold pair: observed within-model scaffold ranges reach 29.8 percentage points, compared with the 8.8-point spread of the top thirty. Six of nine cell-mean interaction tests remain significant after Holm correction, although this observational design does not identify causal scaffold effects. Exact paired McNemar tests separate none of the 29 adjacent Verified top-thirty pairs at alpha=0.05, while the larger Test split separates 14 of 23. A stated leader-based rule yields three descriptive tiers, or two after Holm correction; non-rejection does not establish equivalence. We release the partition and a five-step audit protocol that profiles shared outcomes, tests paired differences, reports grouping sensitivity, and estimates the instance budget needed for resolution. The results motivate reporting comparison-set-specific resolution and model-scaffold provenance instead of interpreting small aggregate gaps as established rank differences.",
+    "authorships": [
+      "Fengshuo Liu",
+      "Ying Liu",
+      "Ruize Sun",
+      "Lie Luo",
+      "Siyuan Guo"
+    ],
+    "primary": "https://arxiv.org/abs/2609.17394"
+  },
+  "W7223776529": {
+    "title": "mcp-vs-cli-bench: an open benchmark for MCP versus CLI tool use across agent scaffoldings and models",
+    "date": "2026-08-08",
+    "doi": "https://doi.org/10.5281/zenodo.21851991",
+    "ids": {
+      "openalex": "https://openalex.org/W7223776529",
+      "doi": "https://doi.org/10.5281/zenodo.21851991"
+    },
+    "abstract": "An open, re-runnable benchmark comparing tool use over the Model Context Protocol against tool use over an ordinary command line, across seven agent scaffoldings (Claude Code, OpenAI Codex, qwen-code, Hermes, opencode, pi, and Tau) and five language models spanning hosted frontier systems and locally served open weights. One fixed workflow \u2014 six operations against a private GitHub repository \u2014 is run under each scaffolding and model in two arms: once with the official GitHub MCP server attached, and once with only a shell. Completion is scored over four independently checkable conditions by reading repository state back through the API after the run, never by accepting the agent's own report. Every request crosses a local proxy that records input, output, and cached tokens, the tools offered in each request, and the tools actually called, so a scaffolding cannot under-report by delegating work to a sub-agent. The repository contains the harness, the task and its verification, the scaffolding adapters, the cost model, the proxy configuration, the analysis and figure scripts, and every raw run record, including runs that were discarded and why. Locally served configurations are repeated three times so that run-to-run variation is measured rather than assumed. A verification script recomputes every number published in the accompanying paper directly from the dataset.",
+    "authorships": [
+      "Marc Alier",
+      "Mar\u00eda Jos\u00e9 Casany Guerrero",
+      "Francisco Jos\u00e9 Garc\u00eda\u2010Pe\u00f1alvo",
+      "Juanan Pereira"
+    ],
+    "primary": "https://doi.org/10.5281/zenodo.21851991"
+  },
+  "W7223803826": {
+    "title": "Matched Capabilities, Different Behaviors: A Controlled Study of MCP and CLI Interfaces for Language Agents",
+    "date": "2026-10-25",
+    "doi": "https://doi.org/10.48550/arxiv.2610.34298",
+    "ids": {
+      "openalex": "https://openalex.org/W7223803826",
+      "doi": "https://doi.org/10.48550/arxiv.2610.34298",
+      "arxiv": "https://arxiv.org/abs/2610.34298"
+    },
+    "abstract": "Language agents increasingly act through external tools and interactive environments, making the interface between the model and its executable capabilities part of the decision process. Model Context Protocol (MCP) and command-line interfaces (CLI) can expose the same semantic operations through markedly different model-facing representations. We study whether these representational differences change agent behavior when executable capabilities are matched. We introduce Matched Interface Comparison and Analysis (MICA), which renders MCP and CLI from a shared semantic action contract and routes decoded actions through the same runtime. Across six models and three interactive environments, matched interfaces produce substantial differences in task performance and interaction cost. These effects extend beyond surface validity to semantic action selection, failure pathways, and recovery. Matched-state probes localize sensitivity to capability presentation, realization, and feedback. Paired natural trajectories reveal structured divergence in 94.3% of 2,004 episodes and show that early differences propagate through subsequent interaction. This analysis identifies interface realization as a direct intervention boundary. We therefore introduce Decoupled Action Realization and Targeted Repair (DART), which preserves validated semantic commitments while repairing interface-specific realization. DART improves benchmark score in all six evaluated settings by up to 9.0 points and reduces MCP token cost in all three environments by up to 27.1k tokens per task. Together, these results establish interface representation as part of the closed-loop decision environment shaping agent behavior.",
+    "authorships": [
+      "Zhenning Shi",
+      "Liang Pang",
+      "Yongqi Li"
+    ],
+    "primary": "https://arxiv.org/abs/2610.34298"
+  }
+}

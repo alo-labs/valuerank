@@ -1,0 +1,116 @@
+== Detailed checks remaining ==
+-- L15 HL: 5 open models - source says 5 non-deprecated + Ripple deprecated. models list harness-leaderboard:150-154 = 6 incl Ripple, 5 counted. report says 5 open models (section3) plausibly ok. Check 'open models' wording in sources?
+captures/harness-leaderboard.txt:10:Which coding-agent harness should you run your open model in?
+-- L15 Oppi ranked first: capture? harness-leaderboard §7 says Oppi leader in capture. Check: L361 Overall ... but Performance Oppi? grep
+Bionic
+93.0
+=2
+Oppi
+91.2
+=2
+OpenCode
+89.5
+=6
+Cline
+89.1
+	
+27.3%
+	
+32.2%
+	
+27.2%
+	+3.0
+Leader: Oppi
+Tied with the leader (95% paired bootstrap CI of the difference covers 0): OpenCode −1.1mini-swe-agent −1.1Bionic −1.2Copilot CLI −1.3DeepSeek Harness −1.9
+Behind the leader: goose −2.0Kimi Code −2.1Claude Code −2.2Grok Build −2.3ZCode −2.3Cline −2.8Pi −3.2Hermes Agent −4.1OpenHands SDK −4.5Codex −5.1OpenClaw −5.3oh-my-pi −5.3Crush −6.2Reasonix −6.7Antigravity CLI −7.9Qwen Code −8.6MiniMax Code −8.8fx −10.6Mistral Vibe −12.2
+Models across harnesses
+
+DeepSeek-V4.1-Flash at high and low effort share the first place: across the 25 harnesses the board cannot separate their median scores. The harness matters most for Inkling 2 Mini at max effort: its worst harness, Mistral Vibe, scores 31.0 points below its median.
+
+#
+MODEL
+-- L16 Arena 25 task: frontierharness:424-425
+## 7. FrontierHarness Arena (related, not a ranked version — for completeness)
+
+Post: https://runta.com/blog/introducing-frontierharness-arena/ (curl raw HTML),
+`<time …>November 24, 2026</time>`. Lines quoted:
+"The Arena launches with a baseline: the 22 harnesses from FrontierHarness
+Eval v1.1 at their default settings, scored on the representative sample set
+across five models."
+"The Arena runs on the representative sample set, 25 of those 62 tasks"
+Its embedded data (`frontier-harness-eval-lite@v1.0.0`, 25 tasks × 4 attempts —
+`https://runta.com/_astro/hydrate.Cj8gX8iC.js`, curl raw JS) is a **sampled
+re-score**, not the v1.1 result: e.g. all-models OMP
+`{id:\`oh-my-pi\`,label:\`Oh My Pi\`,version:\`18.12.6\`,passRate:76.4,costPerPass:.2619,costPerTask:.2001,timePerPass:1481}`
+vs Pi `{id:\`pi\`,…,passRate:78.2,costPerPass:.2272,…}`,
+Claude Code `passRate:78.4`, Codex CLI `passRate:79.6`.
+Do not cite Arena-lite pass rates as v1.1 scores. (Arena board itself was not
+in scope for per-model rows; the post link is arena.frontierharness.org.)
+-- L17 MiniMax ranks third: discovery:72 says MiniMax Code is 3rd
+-- L18 AWS Qwen3.6-35B FP8 model name: discovery2-code FP8 is Qwen3.6-35B-A3B (?) check variants
+discovery2-code.md:25:   deliberately held off-frontier under `do-not-include/` (Qwen3.6-35B FP8: Codex 61.45 vs OMP 59.23).
+discovery2-code.md:136:Setup quoted from same file: "Qwen3.6-35B-A3B in FP8 on a single L40S (`g6e.4xlarge`), running `/swe3` over `mcp-gateway-registry-v2`. Two harnesses sit side by side under this model, both scored by `openai.gpt-5.6-sol` at high reasoning effort against ref `1.23.0`" and confound: "Both runs used `MAX_MODEL_LEN=262144` against the BF16 run's 200000. A larger window means less auto-compaction…" Run-summary JSONs confirm: omp `"mean_task_score_excl_failed": 59.23, "num_scored": 21` (`…/do-not-include/qwen3.6-35b-fp8/omp/swe3/mcp-gateway-registry-v2/run-summary.json`, judge `"evaluated_at": "2026-09-10T00:17:49.439077Z"`); codex `"mean_task_score_excl_failed": 61.45` (`…/codex/…/run-summary.json`, `"evaluated_at": "2026-09-11T07:12:48.933312Z"`). n = 21 tasks × 1 run. **This is the only OMP-vs-Codex same-model/same-dataset comparison in the repo**; it is excluded from every frontier/chart by design ("Moving a model directory in or out of here is therefore the whole mechanism").
+-- L18 Claude Code not tested on v2 in this pair: is that true? discovery2-code A4 says Pi v2, Claude Code v1 only. So v2 CC not tested - correct phrasing?
+-- L20 SoL CC run only with Opus5 in Table2: discovery2-code:178 says Opus block Claude Code 43.689, no OMP. Report says 'run only with Opus 5 in Table 2' - matches brief prompts:49
+-- L21 date 2026-08-04 Composio: discovery:261 Aug4 yes. Who ran: Composio (Reddit post by run owner) - discovery:226-228 Reddit authored by same run owner; Composio published. ok
+-- L23 Strands 12 claimed 9 plotted subset: discovery2-code:225 'matched subset plotted covers 82,400 trials across 9 models' yes. 94k over 8 benchmarks per cell not given: discovery:125-128 yes
+-- L23 versions Unstated in lane reads: check
+58:  OMP version in this test: `18.2.7`. Pi version: `0.80.7`. Claude Code: `2.1.280`. Codex: `0.153.4`.
+147:  adapters used 35–59% fewer output tokens on tasks both versions solved, at roughly the same accuracy"
+176:  No OMP/Pi/CC/Codex version numbers are given in the read portion. Treat as a small vendor-side record.
+369:  both DeepSeek V4 Flash routes (0731 and unversioned/0423), Nemotron 3.5 Lightning, Laguna S 2.1,
+387:  The version under test is currently 18, not the very latest, but I'd be surprised to see it suddenly
+563:  Kimi/DeepSeek Composio runs: harness versions not stated in pages read — record as unstated.
+-- L24 HF adapters date not read: discovery:137-138 'record date as not read' yes. Qwen4-35B-A3B for OMP cell: discovery figures: Qwen4... in Pi figure12, OMP figure11 model? Check: discovery:152 models named Inkling, Qwen4. Figure11 tasks... does it say Qwen4 for OMP? Search
+140:  "Figure 11 tracks cumulative tasks solved as the per-task output-token limit rises from 0 to 120k
+148:  (the four = OpenCode, Pi, Oh My Pi, DeepSeek Harness). And: "Figure 12. Cumulative tasks solved
+-- L25 Firment last of four OMP 4.30: discovery:168 table Firment4.95 Codex4.88 opencode4.55 omp4.30 yes
+-- L26 YouTube versions Pi1.8 OMP19.4.9 OpenCode2.5.0 discovery:191 yes. Date 2026-12-10 discovery:182 yes
+-- L27 Orbi author states cannot show... discovery2-web:65-69 yes
+-- L28 AI Tech 96/97 conflict discovery2-web:129-134 yes
+-- L82 infra 469 vs1539 harness-leaderboard:185-186 yes. All-models cost 0.1158/0.1089, per pass 0.3362/0.3213, time 1581/2146 yes L185-186
+-- L84 Frontier costs: frontierharness:438-439 OMP 0.564/task 0.983/pass 34.0, Pi 0.563/0.976/31.2 yes (note capture times 31m11s=31.18min rounds to 31.2, 33m57s=33.95->34.0 ok)
+-- L86 MiniMax tokens 23.82M vs17.35M discovery:55 per task columns yes. Top six span 1.31 discovery:63 yes
+-- L88 AWS FP8 tokens per task: discovery2-code:131-132 totals? Table columns? Check header context: rows show 10,186,260 and 4,850,652 without label in quote; report says tokens per task - need verify if those are totals or per task. Look at aws-check / discovery2-code around FP8
+### A3. The only same-model OMP-vs-Codex head-to-head (held off-frontier) + excluded-run warnings
+
+`benchmarks/swe-benchmark-data/do-not-include/README.md` @ abdc7c80f5af… (quoted verbatim):
+
+> "| [omp](qwen3.6-35b-fp8/omp/swe3/mcp-gateway-registry-v2/run-summary.json) | 2026-09-10 | 21/21 | 59.23 | 10,186,260 | $0.5555 |"
+> "| [codex](qwen3.6-35b-fp8/codex/swe3/mcp-gateway-registry-v2/run-summary.json) | 2026-09-11 | 21/21 | 61.45 | 4,850,652 | $0.2645 |"
+> "codex scores 2.22 higher on half the tokens, so it costs half as much per task. The score gap is inside the noise: the paired per-task delta is +2.22 with sd 8.27, a 95% confidence interval of -1.32 to +5.75, and codex ahead on 11 of 21 tasks."
+> "Both are excluded on **cost basis**, not on quality."
+
+Setup quoted from same file: "Qwen3.6-35B-A3B in FP8 on a single L40S (`g6e.4xlarge`), running `/swe3` over `mcp-gateway-registry-v2`. Two harnesses sit side by side under this model, both scored by `openai.gpt-5.6-sol` at high reasoning effort against ref `1.23.0`" and confound: "Both runs used `MAX_MODEL_LEN=262144` against the BF16 run's 200000. A larger window means less auto-compaction…" Run-summary JSONs confirm: omp `"mean_task_score_excl_failed": 59.23, "num_scored": 21` (`…/do-not-include/qwen3.6-35b-fp8/omp/swe3/mcp-gateway-registry-v2/run-summary.json`, judge `"evaluated_at": "2026-09-10T00:17:49.439077Z"`); codex `"mean_task_score_excl_failed": 61.45` (`…/codex/…/run-summary.json`, `"evaluated_at": "2026-09-11T07:12:48.933312Z"`). n = 21 tasks × 1 run. **This is the only OMP-vs-Codex same-model/same-dataset comparison in the repo**; it is excluded from every frontier/chart by design ("Moving a model directory in or out of here is therefore the whole mechanism").
+
+Second Codex run (published path, no OMP counterpart): `benchmarks/swe-benchmark-data/qwen.qwen3-coder-30b-a3b-instruct/codex/swe3/mcp-gateway-registry-v2/run-summary.json` — `"mean_task_score_excl_failed": 42.22, "num_scored": 19, "num_failed": 2`, judge `"evaluated_at": "2026-09-11T17:51:56.917789Z"`. My derived mean over its 21 per-task files incl. failed-task zeros is 38.20 (conflict explained by excl-failed rule; cite 42.22 as printed, n_scored=19).
+
+Excluded identity-failure run (must not be cited as Haiku 5.5): same README — "A 21-task omp `/swe3` run over `mcp-gateway-registry-v2` on 2026-10-08, requested as `us.anthropic.claude-haiku-5-5` and **answered by Haiku 4.5 on every turn**. omp 18.1.15 had no Claude 5.5 entries in its catalog" and "| Mean over the 13 judged | 55.58, one of them a 0 |". Folder `do-not-include/claude-haiku-5-5-resolved-as-haiku-4-5/omp/swe3/` holds only 13 scored tasks (scan count in A4 shows it under the nested path). Do not merge with the published Haiku 5.5 row (72.69).
+-- L90 SoL tokens: discovery2-code:173-175 Total tokens (B) 2.2235 etc yes
+-- L92 Composio Kimi costs/times discovery:238,242 yes; DeepSeek discovery:295-296 / verify:57-58 yes
+-- L94 YouTube totals Pi30min /bin/bash.20 OMP48 /bin/bash.57 discovery:185-186 yes (note section5 text: Pi took 30min and /bin/bash.20, OMP48 /bin/bash.57) Orbi 42443 vs10950 tokens and /bin/bash.00117 vs0.00098 discovery2-web:76,78 yes order: report says '42,443 against 10,950 tokens and 0.00117 against 0.00098' OMP against Pi implicit? context Orbi gives... ambiguous but numbers match omp higher
+-- L106 AA derived: verify:222-227 yes. Report says GLM 39(CC)30(Pi)28(Codex) and Luna 22,21,26 - order check: report L106 'GLM-5.3-Flash Max index points 39 (Claude Code), 30 (Pi), 28 (Codex) and GPT-6 Luna Max 22,21,26' - second triple order implied same CC,Pi,Codex = CC22 Pi21 Codex26 matches verify:218-220 yes
+-- L107 Vals dates: verify:153 Dec09 regraded Dec17 yes numbers yes
+-- L108 Arena 7 models... verify:239 'seven models and three harnesses...30 tasks...three times' yes. Report says 30 tasks each, 3 runs each - need precision: 30 per benchmark (SWE Lite + TB2.0) report says that
+-- L109 ProductCompass 42.2 (5 runs) 39.1 (7 runs) verify:276 'Seven runs each for DeepSeek Harness and Claude Code at max, five for every other row' yes Pi 5, CC7 correct. Date 2026-11-05 verify:260 yes
+-- L110 OpenBench 76.2%(32/42) gpt-5.6-sol and 100%(8/8) GLM-5.2 boards:47 yes. Warns not comparable boards:47 'Scores are not comparable across bundles' yes
+-- L111 Composio Pi vs Codex boards:37 Pi21 Codex20 CC19 DeepSeek V4 Pro0813 max yes
+-- L112-116 coordinator facts: prompts/REPORT.md:40-45 list them. Report marks not re-checked - check each: L112 says (coordinator fact, not re-checked against raw page) L113 (coordinator fact, not re-checked) L114 same L115 same L116 same. L112 conflicts note: brief prompts:46 note if lane shows... record conflict between figures - report does. Numbers DeepSeek Pi17 Codex16 CC15, Astra Codex22 CC21 Pi20 - prompts:40 yes GPT-6 Astra (29 tasks) - prompts says GPT-6 Astra (29 tasks) report same. L113 NullPilot 240 runs Pi1.8.0 CSV 6/10 4/10 1/10 prompts:42 yes date 2026-12-13 prompts:42 '13 Dec 2026' yes. L114 d1 2-4 tasks prompts:43 yes. L115 Databricks 2026-07-08 prompts:44 '8 Jul 2026' yes. L116 YuGiMob 3060 prompts:45 yes
+-- L120 boards neither list: check each vs boards.md summary + detailed
+13:Version menu found in the page JS chunk (raw): `{id:"4.1",label:"Terminal-Bench 4.1",package:"terminal-bench/terminal-bench",leaderboard:"4-1-0",datasetVersion:"5",runDataset:"terminal-bench/terminal-bench@4.1.0"},{id:"4.0",label:"Terminal-Bench 4.0",package:"terminal-bench/terminal-bench",leaderboard:"4-0-0",datasetVersion:"4",runDataset:"terminal-bench/terminal-bench@4.0.0"},{id:"3.0",label:"Terminal-Bench 3.0",package:"terminal-bench/terminal-bench",leaderboard:"3-0-0",datasetVersion:"1",runDataset:"terminal-bench/terminal-bench@3.0.0"},{id:"2.1",label:"Terminal-Bench 2.1",package:"terminal-bench/terminal-bench-2-1",leaderboard:"main",datasetVersion:"latest",runDataset:"terminal-bench/terminal-bench-2-1"},{id:"2.0",label:"Terminal-Bench 2.0",package:"terminal-bench/terminal-bench-2",leaderboard:"2-0",datasetVersion:"latest",runDataset:"terminal-bench/terminal-bench-2"}` — fetched from `https://www.tbench.ai/_next/static/chunks/3-tghtogtxwk2.js` (curl raw, HTTP 200). Data endpoint in same chunk (raw): `fetch("https://ofhuhcpkvzjlejydnvyd.supabase.co/functions/v1/leaderboard-read",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({package:e,name:t})})`. Note: there is no offered "1.0" on tbench.ai today; 1.0-era results live only in the old repo (row 1f).
+17:| Terminal-Bench 4.1 (`4-1-0`) | **neither** | No Pi/OMP row among 74 rows. Raw agent labels: `Counter({'Claude Code': 30, 'Codex': 16, 'mini-swe-agent': 12, 'Antigravity CLI': 6, 'Muse Code': 4, 'Grok Build': 3, 'mini-SWE-agent': 2, 'GitHub Copilot': 1})`; searches `oh-my-pi 0`, `"label":"Pi" 0`. Top raw metrics e.g. `"display_accuracy":"**71.2%** ± 2.9%"`. Leaderboard meta raw: `"name":"4-1-0","title":"Terminal-Bench 4.1"`. | https://www.tbench.ai/ (default version) | curl raw HTML (HTTP 200) embedded JSON **and** POST leaderboard-read API `{"package":"terminal-bench/terminal-bench","name":"4-1-0"}` (HTTP 200, 86682 B → `work/l3/tb_4_1_0__.json`, 74 rows) |
+45:| Harness-Bench (Qihoo360) | **neither** | Harness list raw: `\| **Harnesses** \| OpenClaw, Claude Code, Codex, Hermes, Nanobot, Goose, OpenCode, each in its own Docker image \|`; runner raw: `Select another harness with \`--harness\` (\`openclaw\`, \`claude-code\`, \`codex\`, \`hermes\`, \`nanobot\`, \`goose\`, \`opencode\`).` No Pi/OMP. Tasks raw: `300 sandboxed offline workflow tasks: 274 general and 26 multimodal (browser-verified frontend)`. | https://github.com/Qihoo360/harness-bench (paper https://arxiv.org/abs/2605.27922) | gh API README; website **unreadable**: `https://harness-bench.ai/` and `https://harness-bench.com/` curl HTTP `000`, 0 bytes |
+48:| Codesota | **neither** (model-score registry; no harness dimension) | Boards keyed by model ID, e.g. raw: `Terminal-Bench 4.0` / `24 model identifiers · 24 scores from Papers with Code via Eval Cards.`; `Terminal-Bench 2.1` / `78 model identifiers · 78 scores …`; `SWE-bench Verified` / `127 model identifiers · 127 scores …`. Site warning raw: `Agent scores depend on the harness, tools and budget.` Raw grep for `oh-my-pi`/`earendil`/`pi-agent` in tb40/tb21/swev/swe-agentic HTML: no harness row (only false hits in author/site metadata, e.g. "Composio" substring). | https://www.codesota.com/benchmarks/eval-cards/terminal-bench-4-0 ; …/terminal-bench-2-1 ; …/swe-bench-verified ; https://www.codesota.com/benchmark/swe-bench-verified-agentic | curl raw HTML (HTTP 200 each). `https://www.codesota.com/leaderboard` HTTP `404`, raw: `Page not found` / `The benchmark or page you're looking for doesn't exist yet.` |
+51:| SWE-rebench (swe-rebench.com) | **neither** | Header raw: `Resolved Rate (%)` / `Pass@3 (%)` / `Cost per Problem ($)`; top row raw: `1` / `Gemini Gemini 4 Neon [high]` / `82.7% ± 0.33%` / `87.0%` / `$3.93`. Agent rows present raw: `11` / `Anthropic Claude Code` / `Agent`, `21` / `OpenAI Codex` / `Agent`, `22` / `Cursor Cursor` / `Agent` — no Pi/OMP agent row; raw grep `oh-my-pi` in full HTML: `0`. Footer raw: `This is the final SWE-rebench leaderboard update`. | https://swe-rebench.com/ | curl raw HTML (HTTP 200, 9126634 B) + strip/grep. `https://www.swe-rebench.com/` HTTP `000`, 0 bytes |
+52:| Epoch AI benchmarks hub | **neither** (scaffolds named are own loop / Claude Code / Codex) | Scaffold raw: `our scaffold is a simple loop where models can take an individual action (e.g. reasoning and tool call), then see any output.` and `We also include results from other scaffolds, such as Claude Code or Codex, evaluated via Inspect-SWE .` Sample count raw: `We evaluate using the remaining 484 samples`. No Pi/OMP scaffold; grep `oh-my-pi`/`earendil` in hub + SWE-bench Verified page HTML: no hits. | https://epoch.ai/benchmarks ; https://epoch.ai/benchmarks/swe-bench-verified | curl raw HTML (HTTP 200). `https://epoch.ai/data-insight` HTTP `404`, raw heading `404 \| Epoch AI` |
+58:| VulcanBench | **neither** | Board CSV header raw: `rank,model,lab,harness,effort,best_effort,n,combined_33,combined_33_se,code_quality,passed,mean_minutes,mean_usd,mean_raw_tokens,median_output_tokens,mean_output_tokens,report,protocol,passed_of,combined_timeouts_zero`; top row raw: `1,Fable 5.2,Anthropic,Claude Code,max,True,23,93.8460,…`. Harness counter raw: `Counter({'Codex': 54, 'Claude Code': 25, 'Muse Code': 10, 'Mirror CLI 0.1.1': 5, 'Cursor': 4, 'Antigravity': 4, 'DeepSeek Harness 0.2.1-rc.2': 3, 'Kiro CLI 3.8.1': 1})` — no Pi/OMP. Page raw: `23 models, 106 model×effort columns, 2,399 runs.` | https://vulcanbench.com/leaderboard.html (+ `assets/data/swe-v4-board.csv`) | curl HTML (HTTP 200, 85890 B) + CSV (HTTP 200, 20226 B). `https://vulcanbench.com/leaderboard` HTTP `404`, raw: `404 \| Not in the record` / `This page failed its hidden test: it doesn't exist at this address.` |
+59:| Argo-Bench | **neither** (reference Inspect agent; model rungs only) | Settings raw: `\| harness \| Inspect AI 0.3.263, reference agent, one sample per question, one epoch \|`; `\| models \| \`rungs.json\`: 12 models, each at every reasoning-effort rung it supports except \`max\` and the no-thinking floors \|`. Rung example raw: `"key": "gpt-6-astra-low", "model": "openai/gpt-6-astra", "effort": "low"`. `gh search code "oh-my-pi" --repo TextQLLabs/Argo-Bench`: no hits. No Pi/OMP harness. | https://github.com/TextQLLabs/Argo-Bench | gh API README + `rungs.json` + search |
+60:| Exgentic (Open Agent Leaderboard) | **neither** | Framework agents raw: `\| **Claude Code** \| Anthropic Claude Code agent \|`, `\| **Codex CLI** \| OpenAI Codex CLI agent \|`, `\| **Gemini CLI** \| Google Gemini CLI agent \|` (plus LiteLLM/SmolAgents/OpenAI MCP). Published `results.csv` agents counter raw: `Counter({'claude-code': 30, 'openai-mcp': 30, 'smolagents': 30, 'litellm-react': 30, 'litellm-shortlist': 30})`; visible names `Claude_Code/OpenAI_Solo/Smolagent/React/React_+_Shortlisting`. Example row raw: `claudecode,claude-code,Claude_Code,claude_code_2.1.7,…,SWE-bench,…,claude-opus-4.5,97,0.7422680412371134,…`. No Pi/OMP agent in framework list or published CSV. | https://www.exgentic.ai/ (+ `/results.csv`) ; https://github.com/Exgentic/exgentic | curl HTML (HTTP 200) + CSV (HTTP 200, 22331 B) + gh README |
+61:| artificialanalysis.ai coding-agents | **Pi, no OMP** | Agent list raw: `Codex mini-swe-agent Grok Build Muse Code OpenCode Claude Code DSH Mistral Vibe Pi Bob Shell GitHub Copilot ZCode Kimi Code CLI Devin CLI Qwen Code` — Pi present, no OMP. Pi rows raw: `"agentRelease":{"key":"Pi:gpt-6-luna","name":"Pi - GPT-6 Luna"}`, `"agentCreator":{"slug":"earendil","name":"Earendil",…,"logo":"/img/logos/pi.svg"}` with `"indexScore":0.212053853046595` and component means `"datasetIndexName":"frontiercode-v2.0" … "mean":{"reward":0.192450252525252`, `"swe-atlas-qna" … 0.362903225806452`, `"terminal-bench-v4" … 0.0808080808080808`; and `"key":"Pi:glm-5-3-flash","name":"Pi - GLM-5.3-Flash"` with `"indexScore":0.29843260834148`, components `0.154502777777778` / `0.473118279569893` / `0.267676767676768`. **Ambiguity recorded:** each Pi chunk contains a second, larger `indexScore`/mean set (e.g. Luna `0.210987161942001`; GLM `0.354287699576409`) — likely a second comparison table embedded after the first; I do not assign those without column headers, so cite only the first set per row as above and flag the duplicate. OMP check raw: `oh-my-pi 0`, `"key":"OMP:` 0, `omp.sh` 0 in full HTML. Index definition raw: `The Artificial Analysis Coding Agent Index is a composite score built from FrontierCode-AA 2.0, Terminal-Bench 4.1, and SWE-Atlas-QnA-AA .` | https://artificialanalysis.ai/agents/coding-agents (requested https://artificialanalysis.ai/agents → effective this URL, HTTP 200, 1273425 B) | curl raw HTML embedded JSON. `https://artificialanalysis.ai/leaderboards/agents` HTTP `404`, raw: `Page not found` |
+71:- **gh code search empties** (SWE-bench/experiments, terminal-bench-1, Argo-Bench, Harness-Bench): empty output with exit 0. Per ADVISOR §3 this may be silent failure, so each "neither" also rests on a contents/README/CSV listing, stated per row.
+-- L122 unreadable list cross-check each:
+AA 404+Wayback {} verify:188,193 ; Reddit403 discovery2-web:431-432, old.reddit login discovery:485-487 ; Lobsters Anubis discovery2-web:435-436 ; X login shell discovery2-web:437-438 + capture INDEX ; DDG202 Code4458 boards:78 (also discovery:496-498 says Code:4a8a for DDG html? Conflict! boards says Code:4458, discovery says Code:4a8a - report uses 4458 which matches boards:78 and imec search. Need note)
+boards.md:46:| imec harness-cost blog | **unreadable / not found** | No page found. Exact errors: DuckDuckGo `https://html.duckduckgo.com/html/?q=imec+harness+cost+blog+Pi+agent+benchmark` HTTP `202` with no usable result lines; `https://lite.duckduckgo.com/lite/?q=...` HTTP `202` bot challenge raw: `Unfortunately, bots use DuckDuckGo too.` / `Code: 4458`; Bing `https://www.bing.com/search?q=imec+harness+cost+coding+agent` HTTP 200 but results were irrelevant (IMDb pages); `https://www.imec-int.com/en/articles` HTTP `404`; `https://www.imec-int.com/en/search?query=harness` HTTP 200 with no harness article in stripped text. Recorded as not located — **not** as "neither". | (search attempts above) | curl (DDG/Bing/imec-int.com) |
+boards.md:78:- DuckDuckGo lite search — HTTP `202`, raw `Unfortunately, bots use DuckDuckGo too.` / `Code: 4458` (imec search blocked; see imec row).
+discovery.md:498:the following challenge… Code: 4a8a". Bing `www.bing.com/search?q=…` → HTTP 200 but results were
+Brave429 captcha discovery:504-505 ; CSDN521 discovery2-web:417-422 (4 articles) ; Zhihu403 discovery2-web:424-426 ; DeepWiki429 discovery2-web:428-430 ; TerminalTrove/wikidocs/DCInside403 discovery2-web:411-416 ; harness-bench 000 boards:75 ; openbench.ai timeout28 boards:76 ; Frontier Wayback503 frontierharness:26-28 ; HF LAB_NOTEBOOK404 harness-leaderboard:377-382 ; Semantic Scholar MiniMax429 on 4 tries discovery3:176-178,201 ; GitHub code search CLI403 discovery2-code:202,277 ; Strands spreadsheets not located (same403) discovery2-code:248,280

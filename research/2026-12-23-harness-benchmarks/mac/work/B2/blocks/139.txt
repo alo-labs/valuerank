@@ -1,0 +1,37 @@
+# row 139 | inv lines 7071-7106
+### GitHub repo — usamadar/coding-agent-benchmark
+- Primary URL: https://github.com/usamadar/coding-agent-benchmark
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: repo owner
+- Harnesses / models (lane line): Harnesses compared: "Default agents: Claude Code (`claude-opus-4-6`) and Codex CLI (`gpt-5.4`)" (configurable). Same-model? **No by default**
+- Task set / size / metric (lane line): Task set and size: "11 tasks spanning multiple languages and categories" (bugfix/feature/scratch/refactor/multifile; listed 00–10 in README); hidden tests per task. Metric: "Test pass rate (correctness)", "Wall-clock time".
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source line (README): "The harness runs each configured agent against a set of isolated coding tasks, then executes hidden test suites to score the results. Agents work in temporary workspaces and never see the tests" — **no results numbers in README as fetched**
+  - Additional quoted line: Headline (raw): “Tasks fully passed        10/11           11/11” (claude-code vs codex columns); per-task table e.g. “04-python-feature-pagination   FAIL 9/10 20s   PASS 10/10 21s”.
+- Tier: B — Tier: **B**.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no.
+- Status: new | Lane status line: Status: **new**; how read: gh api readme; confidence **medium**
+- Source lane file(s): d4-community.md, d8-github.md (blocks: 319, 570)
+- How read: gh api readme; confidence **medium** | Confidence (lane): medium**
+- VERIFY PRIORITY: 1
+- Verbatim lane body (copied exactly; merged blocks in order):
+  <!-- d4-community.md :: GitHub repo — usamadar/coding-agent-benchmark -->
+
+  - URL: https://github.com/usamadar/coding-agent-benchmark (gh: 6 stars, pushed 2026-03-07 per API `pushed_at` in search listing dated 2026-09-24 — **date conflict between search-index updatedAt and repo pushed_at as displayed; pushed_at preferred**)
+  - Publisher / who ran it; date: repo owner
+  - Harnesses compared: "Default agents: Claude Code (`claude-opus-4-6`) and Codex CLI (`gpt-5.4`)" (configurable). Same-model? **No by default**
+  - Task set and size: "11 tasks spanning multiple languages and categories" (bugfix/feature/scratch/refactor/multifile; listed 00–10 in README); hidden tests per task. Metric: "Test pass rate (correctness)", "Wall-clock time".
+  - Headline result, raw source line (README): "The harness runs each configured agent against a set of isolated coding tasks, then executes hidden test suites to score the results. Agents work in temporary workspaces and never see the tests" — **no results numbers in README as fetched**
+  - Status: **new**; how read: gh api readme; confidence **medium**
+
+  <!-- d8-github.md :: usamadar/coding-agent-benchmark — Claude Code (opus-4-6) vs Codex CLI (gpt-5.4) -->
+
+  - URL: https://github.com/usamadar/coding-agent-benchmark (README.md)
+  - Publisher: usamadar. Date: run example 2026-03-07 (results/ in README). Read 2026-12-23.
+  - Harnesses/models: Claude Code + claude-opus-4-6 vs Codex CLI + gpt-5.4. Same-model? **no**.
+  - Task set: 11 synthetic tasks ×1.
+  - Metric: hidden-test pass, time.
+  - Headline (raw): “Tasks fully passed        10/11           11/11” (claude-code vs codex columns); per-task table e.g. “04-python-feature-pagination   FAIL 9/10 20s   PASS 10/10 21s”.
+  - Tier: **B**.
+  - Publisher sells a contestant: no.
+  - Status: **new**; how read: curl raw; confidence high.
+

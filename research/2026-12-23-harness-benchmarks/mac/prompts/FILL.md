@@ -1,0 +1,4 @@
+FILL LANE (Claude ladder medium tier, rung 3: plain Pi, Claude Sonnet latest, thinking high pinned). Two earlier lanes (Ember 1.1 scripted tables; Haiku Max rewrite) failed or timed out on these rows. Follow prompts/TBL.md for how to write each row, with these changes:
+- Your rows: the Tier B rows of report.md named in your SLICE line, MINUS any row whose primary URL already appears in tables-B1.md, tables-B2.md, tables-B2a.md or tables-B2b.md (grep the URL; those rows are done). List your remaining rows first in work/<LANE>/todo.txt.
+- Work in batches of 10: after each batch, append the finished rows to your output file at once (write the header row first). Keep each row quick: use the inventory entry's header lines (grep inventory.md for the URL, read about 25 lines after the match); read the verbatim body only when a field is missing.
+- End with a list of rows you could not finish.

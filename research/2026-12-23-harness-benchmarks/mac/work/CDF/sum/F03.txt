@@ -1,0 +1,13 @@
+### An Empirical Study of Harness Design for Coding Agents
+- Primary URL: https://arxiv.org/abs/2609.20804
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: arXiv authors (see arXiv page for author list); published 2026-09-17, updated 2026-09-17
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? One lightweight harness with fixed loop; planning / action-space / context-management components varied; 4 models; component ablation (same base harness)
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: SWE-bench Verified + Terminal-Bench 2.1; 176 matched settings, 5 context strategies x 4 window budgets + ablations; metric accuracy + cost, trajectory analysis
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "(2) Staging rule-based elision before LLM-based summarization provides the strongest overall efficiency among the context-management strategies, whereas making elided content recoverable adds machinery that models rarely use and yields no accuracy gain." — [arXiv abstract, arXiv:2609.20804](https://arxiv.org/abs/2609.20804)
+- Tier: F — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: new; curl arXiv API; confidence high (all abstracts via curl arXiv API unless stated)
+- Source lane file(s): d2-papers.md (blocks: 88)
+- How read: curl arXiv API | Confidence (lane): high (all abstracts via curl arXiv API unless stated)
+- VERIFY PRIORITY: 2

@@ -1,0 +1,25 @@
+# row 109 | inv lines 6328-6351
+### agent-escape-bench — prompt-injection containment across 8 agent sandboxes (Bluesky lead → DEV primary)
+- Primary URL: https://github.com/ab069/agent-escape-bench
+- Other URLs traced to it: https://dev.to/abdullah_khan_f3512e87a8c/i-ran-15-prompt-injection-escapes-against-8-ai-agent-sandboxes-heres-what-got-out-43hj
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: DEV.to author (handle in URL; no name recorded). Read 2026-12-23.
+- Harnesses / models (lane line): Harnesses compared and models used; same-model comparison? Sandbox configs compared: Docker, SRT (sandbox-runtime), Codex sandbox (`codex sandbox -P :workspace`), gVisor, bubblewrap-style configs among 8 setups (full list in article tables). Model/agent held as the attacker harness per config — treated as config comparison, **n/a** for model.
+- Task set / size / metric (lane line): Task set and size; metric: 15 prompt-injection escape attacks, each first control-run without a sandbox (attacks that fail bare are excluded); fresh canaries per run. Metric: escapes blocked / leaked (points per config).
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines quoted: "I ran 15 prompt-injection escapes against 8 AI agent sandboxes. Here's what got out."; "Passing your environment through is the most common leak."; "One fix came out of this run: Codex's workspace profile can write to system temp directories by design… That made Codex look 3 points worse than it is."; rerun command quoted: "python3 bench.py docker srt codex --root-parent ~/aeb-worlds".
+- Tier: B — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new**; how read: Bluesky searchPosts (discovery) + curl DEV.to article. Confidence: **medium** (method quoted; per-config score table is in the article but not fully text-extracted here).
+- Source lane file(s): d5-social.md (blocks: 385)
+- How read: Bluesky searchPosts (discovery) + curl DEV.to article. Confidence: **medium** (method quoted; per-config score table is | Confidence (lane): medium** (method quoted
+- VERIFY PRIORITY: 1
+- Verbatim lane body (copied exactly; merged blocks in order):
+  <!-- d5-social.md :: agent-escape-bench — prompt-injection containment across 8 agent sandboxes (Bluesky lead → DEV primary) -->
+
+
+  - URL (primary source): https://dev.to/abdullah_khan_f3512e87a8c/i-ran-15-prompt-injection-escapes-against-8-ai-agent-sandboxes-heres-what-got-out-43hj and https://github.com/ab069/agent-escape-bench. Bluesky lead @getpacketai.bsky.social (2026-12-18): "New benchmark tests AI coding agent sandboxes against real prompt-injection attacks. Most popular setups fail to contain…"
+  - Publisher / who ran it; date: DEV.to author (handle in URL; no name recorded). Read 2026-12-23.
+  - Harnesses compared and models used; same-model comparison? Sandbox configs compared: Docker, SRT (sandbox-runtime), Codex sandbox (`codex sandbox -P :workspace`), gVisor, bubblewrap-style configs among 8 setups (full list in article tables). Model/agent held as the attacker harness per config — treated as config comparison, **n/a** for model.
+  - Task set and size; metric: 15 prompt-injection escape attacks, each first control-run without a sandbox (attacks that fail bare are excluded); fresh canaries per run. Metric: escapes blocked / leaked (points per config).
+  - Headline result, raw source lines quoted: "I ran 15 prompt-injection escapes against 8 AI agent sandboxes. Here's what got out."; "Passing your environment through is the most common leak."; "One fix came out of this run: Codex's workspace profile can write to system temp directories by design… That made Codex look 3 points worse than it is."; rerun command quoted: "python3 bench.py docker srt codex --root-parent ~/aeb-worlds".
+  - Status: **new**; how read: Bluesky searchPosts (discovery) + curl DEV.to article. Confidence: **medium** (method quoted; per-config score table is in the article but not fully text-extracted here).
+

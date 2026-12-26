@@ -1,0 +1,14 @@
+### AIDev: Studying AI Coding Agents on GitHub (dataset paper)
+- Primary URL: https://huggingface.co/datasets/hao-li/AIDev
+- Other URLs traced to it: https://arxiv.org/abs/2602.09185, https://arxiv.org/abs/2602.08915, https://arxiv.org/abs/2602.04226, https://arxiv.org/abs/2602.00164, https://arxiv.org/abs/2604.00917, https://arxiv.org/abs/2605.22534, https://arxiv.org/abs/2606.13468, https://arxiv.org/abs/2609.17598 (+5 more in lane bodies)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: arXiv authors (see arXiv page for author list); published 2026-02-09, updated 2026-02-09
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? OpenAI Codex, Devin, GitHub Copilot, Cursor, Claude Code (dataset producers); models = each product's model at time of PR (not fixed)
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: 932,791 Agentic-PRs, 116,211 repos; curated subset 33,596 PRs / 2,807 repos >100 stars; metric descriptive dataset (substrate for comparisons below)
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "AIDev aggregates 932,791 Agentic-PRs produced by five agents: OpenAI Codex, Devin, GitHub Copilot, Cursor, and Claude Code." — [arXiv abstract, arXiv:2602.09185](https://arxiv.org/abs/2602.09185)
+  - Additional quoted line: Headline result, with the raw source line quoted: "OpenAI Codex achieves consistently high acceptance rates across all nine task categories (59.6%-88.6%), with stratified Chi-square tests confirming statistically significant advantages over other agents in several task categories." — [arXiv abstract, arXiv:2602.08915](https://arxiv.org/abs/2602.08915)
+- Tier: C — Tier: C (observational GitHub PR studies) for all AIDev papers.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no (academic dataset; agents are third-party products)
+- Status: new | Lane status line: Status: new (dataset underlying the PR-comparison papers below); curl arXiv API; confidence high (all abstracts via curl arXiv API unless stated)
+- Source lane file(s): d2-papers.md, d7-dimensions-b.md (blocks: 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 502)
+- How read: curl arXiv API | Confidence (lane): high (all abstracts via curl arXiv API unless stated)
+- VERIFY PRIORITY: 2

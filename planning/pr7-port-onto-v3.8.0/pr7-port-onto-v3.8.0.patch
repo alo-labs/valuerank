@@ -1,0 +1,1743 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 1582bb7..0b9fe3f 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -38,6 +38,16 @@
+ 
+ - Owner instruction (2026-12-02): always publish after any change. Every change goes into `main` through a PR, which is merged as soon as CI is green on its head (after the change's own checks and, for methodology text, the O209-style review are done), so the live site always reflects the repository; then confirm the deployed site shows the new version.
+ 
++## Upstream data licensing (open check, required before any commercial framing)
++
++- Status on 2026-10-17 (recorded 2026-12-01): unresolved. Artificial Analysis' Website Terms of Use, revised 2026-09-15, grant a personal, noncommercial licence to site content, bar scraping and commercial exploitation, and require attribution for the free API; its Data Platform Terms were not retrieved. LiveBench states no data licence, and the absence of a stated licence is not a grant. The research run `research/2026-10-17-value-ranking-sites-landscape/` (F10) states the question; it does not resolve it and gives no legal advice.
++- Before any commercial framing of ValueRank (paid access, sponsorship, advertising, commercial licensing of the data, or describing the site as a commercial product), confirm with Artificial Analysis whether ValueRank's publication of its cost and Intelligence Index figures falls under the free-API attribution terms or requires permission, and ask LiveBench for its data licence. Record both answers, with dates and the exact wording relied on, here and on the methodology page (`valuerank/positioning.py`, `LICENSING_STATUS`).
++- Until the answers are recorded, keep the published status note as it stands, keep attribution and direct source links on every Artificial Analysis and LiveBench value, and do not add commercial framing to the site, the README or the research outputs.
++
++## Positioning claim
++
++- State ValueRank's uniqueness narrowly, in the words of `valuerank/positioning.py`: the only site found that joins per-variant benchmark quality to subscription-plan cost in one ranked figure, with every number graded. Keep the conflict-of-interest note wherever the claim appears and never describe ValueRank as "the value ranking". Re-check the claim against the neighbour watch in `docs/refresh-and-release.md` on every refresh; independent allowance measurements (`data/plan_allowance_measurements.json`) are published beside the routes as dated ranges by measurer and are never a route numerator.
++
+ ## Subagents
+ 
+ - For work in this project, launch subagents with GPT-6.1 Sol at Medium reasoning effort (`model: gpt-6.1-sol`, `reasoning_effort: medium`). The user escalated from GPT-6 Luna Max to Sol Low; Sol Low's first 10 recorded assessments also averaged below 4.75, triggering the next effort level under the assessment policy. This preference applies only to ValueRank and must not be copied into global Codex instructions. Continue the assessment-based effort adjustment policy using actual completed-run scores.
+diff --git a/data/plan_allowance_measurements.json b/data/plan_allowance_measurements.json
+new file mode 100644
+index 0000000..9448a4e
+--- /dev/null
++++ b/data/plan_allowance_measurements.json
+@@ -0,0 +1,146 @@
++{
++  "schemaVersion": "valuerank-plan-allowance-measurements/v1",
++  "asOf": "2026-10-17",
++  "source": "research/2026-10-17-value-ranking-sites-landscape/research_report.md, Tables 3 and 3b (F4), with the analyst's arithmetic for weekly equivalents and implied multiples.",
++  "note": "Independent measurements of what a subscription allowance is worth at API list rates, shown as dated ranges by measurer beside the plan routes. They are context, not the Plan-basis numerator: routes keep the evidence selected under AGENTS.md. Weekly equivalents and implied monthly multiples are the research analyst's arithmetic (a month is 4 or 4.33 weeks; implied monthly multiple is the weekly figure times four divided by the fee). Measurements use different methods, dates and priced models, so none replicates another. SemiAnalysis dates follow data/plan_cost_routes.json (publication 2026-10-06); the research bibliography lists 2026-10-05.",
++  "evidenceClasses": {
++    "controlled_account_measurement": "Controlled, account-based measurement (research class 1): meter movement on real subscription accounts priced at API rates.",
++    "single_seat_measurement": "Single-seat or single-author measurement (research class 2): one person's own account, logs or recollection."
++  },
++  "plans": [
++    {
++      "plan": "Claude Max 20x",
++      "provider": "Anthropic",
++      "planFeeUsd": 200,
++      "measurements": [
++        {
++          "measurer": "Wokey",
++          "evidenceClass": "controlled_account_measurement",
++          "sourceGrade": "C2",
++          "reportedFigure": "about $1,751 per week",
++          "planLabelAsReported": "Claude Max 20x",
++          "method": "Median of account medians across at least five subscription accounts behind the measurer's gateway, priced at official API rates; remeasured weekly",
++          "pricedModel": "not stated",
++          "window": {"start": "2026-10-05", "end": "2026-10-12"},
++          "reportDate": "2026-10-12",
++          "weeklyEquivalentUsd": {"low": 1751, "high": 1751},
++          "impliedMonthlyMultiple": {"low": 35.0, "high": 35.0},
++          "sourceUrl": "https://wokey.ai/claude-usage-limits",
++          "note": null
++        },
++        {
++          "measurer": "Hacker News post (aray07)",
++          "evidenceClass": "single_seat_measurement",
++          "sourceGrade": "C3",
++          "reportedFigure": "about $1,949 per week",
++          "planLabelAsReported": "Claude Max 20x",
++          "method": "Header-capturing proxy over 11 sessions; quota described as price-weighted; the author's own tool",
++          "pricedModel": "not stated",
++          "window": null,
++          "reportDate": "2026-03-26",
++          "weeklyEquivalentUsd": {"low": 1949, "high": 1949},
++          "impliedMonthlyMultiple": {"low": 39.0, "high": 39.0},
++          "sourceUrl": "https://news.ycombinator.com/item?id=47536655",
++          "note": "Six months older than the other measurements; limits move without notice."
++        },
++        {
++          "measurer": "RemakeBench",
++          "evidenceClass": "controlled_account_measurement",
++          "sourceGrade": "B2",
++          "reportedFigure": "about $2,155 per week",
++          "planLabelAsReported": "Claude Max 20x (the account's plan string reads Pro)",
++          "method": "One account running Opus 5.5 in Claude Code for one week; logged API-equivalent spend divided by the app-reported 58% of the weekly quota",
++          "pricedModel": "Opus 5.5",
++          "window": {"start": "2026-09-24", "end": "2026-10-01"},
++          "reportDate": "2026-09-25",
++          "weeklyEquivalentUsd": {"low": 2136, "high": 2174},
++          "impliedMonthlyMultiple": {"low": 43.1, "high": 43.1},
++          "sourceUrl": "https://remakebench.com/capacity/plans/claude-max-20x",
++          "note": "The $2,136 to $2,174 range reflects rounding of the displayed 58%, not repeated measurements."
++        },
++        {
++          "measurer": "SemiAnalysis",
++          "evidenceClass": "controlled_account_measurement",
++          "sourceGrade": "B2",
++          "reportedFigure": "about $11,726 per month of Opus 5.5, 58.6 times the fee",
++          "planLabelAsReported": "Claude Max 20x",
++          "method": "Controlled token-type meter measurement on subscription accounts, priced at API rates, with an agentic workload projection",
++          "pricedModel": "Opus 5.5",
++          "window": null,
++          "reportDate": "2026-10-06",
++          "weeklyEquivalentUsd": {"low": 2710, "high": 2930},
++          "impliedMonthlyMultiple": {"low": 58.6, "high": 58.6},
++          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
++          "note": "The primary article is partly paywalled. This is the measurement ValueRank's Claude routes use."
++        }
++      ]
++    },
++    {
++      "plan": "ChatGPT Pro 200",
++      "provider": "OpenAI",
++      "planFeeUsd": 200,
++      "measurements": [
++        {
++          "measurer": "Hacker News comment (Tiberium)",
++          "evidenceClass": "single_seat_measurement",
++          "sourceGrade": "D4",
++          "reportedFigure": "about $2,200 per week on GPT-5.6 Sol; method not given",
++          "planLabelAsReported": "Pro 20x $200",
++          "method": "Not given",
++          "pricedModel": "GPT-5.6 Sol",
++          "window": null,
++          "reportDate": "2026-07-18",
++          "weeklyEquivalentUsd": {"low": 2200, "high": 2200},
++          "impliedMonthlyMultiple": {"low": 44.0, "high": 44.0},
++          "sourceUrl": "https://news.ycombinator.com/item?id=48963639",
++          "note": "Predates the September 29 allocation change; the plan was then labelled 20x."
++        },
++        {
++          "measurer": "RemakeBench",
++          "evidenceClass": "controlled_account_measurement",
++          "sourceGrade": "B2",
++          "reportedFigure": "about $1,532 per week",
++          "planLabelAsReported": "OpenAI Pro 20x",
++          "method": "Capacity Index weekly allowance table; monthly values are the weekly figure times four",
++          "pricedModel": "not stated",
++          "window": null,
++          "reportDate": "2026-09-25",
++          "weeklyEquivalentUsd": {"low": 1532, "high": 1532},
++          "impliedMonthlyMultiple": {"low": 30.6, "high": 30.6},
++          "sourceUrl": "https://remakebench.com/capacity",
++          "note": "Measured under the 20x label before the September 29 allocation change."
++        },
++        {
++          "measurer": "Inventive HQ",
++          "evidenceClass": "single_seat_measurement",
++          "sourceGrade": "C3",
++          "reportedFigure": "about $650 per week ($6.41 to $6.70 per 1% of the weekly meter); a grandfathered $200 plan about $1,300 per week until October 29",
++          "planLabelAsReported": "Pro $200 (new 10x tier)",
++          "method": "Session logs and usage-bar percentages on the author's own account; the author sells a usage-tracking tool",
++          "pricedModel": "not stated",
++          "window": null,
++          "reportDate": "2026-10-04",
++          "weeklyEquivalentUsd": {"low": 641, "high": 670},
++          "impliedMonthlyMultiple": {"low": 12.8, "high": 13.4},
++          "sourceUrl": "https://inventivehq.com/blog/codex-subscription-usage-measured",
++          "note": "The grandfathered allocation is excluded from the range."
++        },
++        {
++          "measurer": "SemiAnalysis",
++          "evidenceClass": "controlled_account_measurement",
++          "sourceGrade": "B2",
++          "reportedFigure": "about $2,084 per month of GPT-6.1 Sol, 10.4 times the fee",
++          "planLabelAsReported": "ChatGPT Pro 200",
++          "method": "Controlled token-type meter measurement on subscription accounts, priced at API rates, with an agentic workload projection",
++          "pricedModel": "GPT-6.1 Sol",
++          "window": null,
++          "reportDate": "2026-10-06",
++          "weeklyEquivalentUsd": {"low": 480, "high": 520},
++          "impliedMonthlyMultiple": {"low": 10.42, "high": 10.42},
++          "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
++          "note": "Current post-September 29 allocation. This is the measurement ValueRank's GPT-6.1 Sol route on this plan uses."
++        }
++      ]
++    }
++  ]
++}
+diff --git a/docs/architecture.md b/docs/architecture.md
+index 8b75df1..1263f83 100644
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -23,7 +23,7 @@ ValueRank turns pinned benchmark and pricing snapshots into a ranked publication
+ | 5 | `valuerank.build_aa_metrics` | `data/aa_mapping.json`, `data/aa/*` captures, `data/provider_claims.json` | `data/aa_metrics.json`, `data/coverage_matrix.json` | Local captures |
+ | 6 | `valuerank.build_scores` | `data/aa_deepswe.json`, `data/aa_metrics.json`, `data/livebench.json`, `data/tb4.json`, `data/bug_hunt.json`, `data/coverage_matrix.json`, `data/aa_reconciliation_inventory.json`, `data/run_manifest.json` | `data/scores.json`, `data/coverage_matrix.json`, `data/ranking_summary.json`, `data/run_manifest.json` | Offline |
+ | 7 | `valuerank.aa_reconciliation` | `data/aa_reconciliation_inventory.json`, `data/aa_metrics.json`, `data/scores.json` | `data/aa_reconciliation_report.json` | Offline; fails when the inventory is older than 7 days |
+-| 8 | `valuerank.emit_docs` | `data/` snapshots: scores, AA metrics, coverage matrix, AA DeepSWE, LiveBench, Terminal-Bench 4.0, Bug Hunt, run manifest, provider claims and plan cost routes | `README.md`, `methodology.md`, `scores.md`, `raw-data.md` (Markdown only) | Offline |
++| 8 | `valuerank.emit_docs` | `data/` snapshots: scores, AA metrics, coverage matrix, AA DeepSWE, LiveBench, Terminal-Bench 4.0, Bug Hunt, run manifest, provider claims, plan cost routes and plan allowance measurements | `README.md`, `methodology.md`, `scores.md`, `raw-data.md` (Markdown only) | Offline |
+ | 9 | `valuerank.site.build` | `data/` snapshots (through the view models), `valuerank/site/templates/`, `valuerank/site/assets/`, `valuerank/site/legacy/coding-agents-v0.3.html` | `site/`: pages, `site/data/`, `site/assets/`, redirect stubs, `site/archive/coding-agents-v0.3/`, `site/sitemap.xml`, `site/robots.txt` | Offline; Jinja2 |
+ | 10 | `scripts/generate-og-cards.mjs` | `site/data/*.json` | `site/og/<key>.png` for the nine core pages, `site/og/models/<slug>.png` per model, `site/og/archive.png` (38 cards) | Playwright |
+ 
+@@ -31,6 +31,8 @@ ValueRank turns pinned benchmark and pricing snapshots into a ranked publication
+ 
+ Stage 8 embeds `valuerank.plan_costs` (subscription routes from `data/plan_cost_routes.json` turned into effective plan costs: AA total cost ÷ Value Multiple ÷ AA Intelligence Index, in USD per Index point). It also calls `valuerank.aa_reconciliation` to render the frontier comparison tables.
+ 
++Stages 8 and 9 share two small modules. `valuerank.positioning` holds the words that must read the same in the README, the methodology and the site: the narrow uniqueness claim with its conflict-of-interest note and the "How ValueRank differs" paragraph, the plan-basis caveats (what the plan unit claims, the failure-rate caveat beside the API cost, the upstream-dependence note with the Index version, why the Plan ranking takes the most favourable plan tier) and the open licensing check. `valuerank.plan_allowances` loads `data/plan_allowance_measurements.json`, the independent measurements of plan allowances (research Tables 3 and 3b of `research/2026-10-17-value-ranking-sites-landscape/`), and derives the dated range per plan and the routes priced on it; those measurements are shown beside the routes and never used as the Plan-basis numerator.
++
+ `valuerank.build_deepswe` converts the historical DeepSWE Best page capture (`data/deepswe-scrape.json`) into `data/deepswe.json`. That file is retained for audit only; current DeepSWE values come from the hand-curated `data/aa_deepswe.json`.
+ 
+ ## The site generator
+diff --git a/docs/refresh-and-release.md b/docs/refresh-and-release.md
+index 53e9105..823ad29 100644
+--- a/docs/refresh-and-release.md
++++ b/docs/refresh-and-release.md
+@@ -38,6 +38,17 @@ Hand-curated snapshots (record the observation date and source inside each file)
+ - `data/aa_reconciliation_inventory.json`: the observed AA frontier (the reconciliation gate rejects inventories older than 7 days).
+ - `data/aa_mapping.json`: add or retire roster entries when the frontier changes.
+ - `data/provider_claims.json`, `data/plan_cost_routes.json`: provider claims and subscription routes with their evidence.
++- `data/plan_allowance_measurements.json`: independent measurements of plan allowances by measurer (dated ranges with an evidence class), shown beside the routes on `/plans/` and the model pages and in README. Add a measurement only with its date, method, priced model and source; it is context, never a route numerator (the numerator rules are in `AGENTS.md`).
++
++Neighbour watch (check on every refresh, record what changed in the research directory; set by `research/2026-10-17-value-ranking-sites-landscape/`):
++
++- RemakeBench Capacity Index: any aggregate score or ranking that joins plan cost to quality would end the narrow uniqueness claim in `valuerank/positioning.py`; also refresh its weekly allowance figures.
++- Wokey weekly figures: the cross-check series for Claude plan allowances (five-account gate, Monday cadence).
++- BenchLM best-value pages: the nearest formula-dependent API price-performance ranking; note any plan-cost or evidence-grade feature.
++- Klu plan footnotes: subscription-only models listed with plan prices; note any computed value metric.
++- SuperCLUE token-cost quadrant: confirm on the primary site (so far seen only through a national business daily).
++
++Update the positioning copy, the neighbour families it names and the allowance snapshot together when the watch finds a change.
+ 
+ Document the refresh in a new dated directory under `research/` (sources, evidence, decisions). Earlier refresh records such as `research/2026-09-29-valuerank-refresh-v4-3-2/` show the expected shape.
+ 
+diff --git a/docs/repository-layout.md b/docs/repository-layout.md
+index b6e6f25..65ab575 100644
+--- a/docs/repository-layout.md
++++ b/docs/repository-layout.md
+@@ -4,7 +4,7 @@ ValueRank is a research workspace with a small, reproducible publication pipelin
+ 
+ | Path | Kind | Notes |
+ |---|---|---|
+-| `valuerank/` | Pipeline code | One module per stage, run as `python3 -m valuerank.<stage>` (including `fetch_deepswe`, the DeepSWE chart capture, and `frontier`, the frontier and near-frontier classifier). The Markdown stages use the standard library only. |
++| `valuerank/` | Pipeline code | One module per stage, run as `python3 -m valuerank.<stage>` (including `fetch_deepswe`, the DeepSWE chart capture, and `frontier`, the frontier and near-frontier classifier). The Markdown stages use the standard library only. `positioning.py` (shared positioning copy and plan-basis caveats) and `plan_allowances.py` (independent allowance measurements) are imported by both the emitter and the site generator. |
+ | `valuerank/site/` | Site generator | `build.py` (orchestrator), `viewmodel.py`, `evidence.py`, `picks.py`, `changelog.py` and `export.py` (view models and public JSON), `templates/` (Jinja2 pages and partials), `assets/` (stylesheet, ES modules, charts, favicon; copied to `site/assets/`) and `legacy/` (the archived coding-agents v0.3 page). Needs Jinja2. |
+ | `scripts/` | Browser helpers | Playwright capture and Open Graph rendering (`scripts/README.md`). |
+ | `data/` | Canonical inputs and generated outputs | Committed JSON snapshots (`aa_mapping.json`, `bug_hunt.json`, …) and generated files (`scores.json`, `coverage_matrix.json`, `ranking_summary.json`, `run_manifest.json`, …). Browser HTML/text captures under `data/aa/` and `data/snapshots/` are local-only and ignored. |
+diff --git a/docs/site-data-contract.md b/docs/site-data-contract.md
+index 0eb7031..b6d8566 100644
+--- a/docs/site-data-contract.md
++++ b/docs/site-data-contract.md
+@@ -95,7 +95,11 @@ Rules:
+ 
+ ### `site/data/plans.json`
+ 
+-Routes, their evidence and the full candidate comparison (all 28 models): `{ "asOf", "policy": {…evidencePolicy text…}, "routes": [ {"id", "provider", "planLabel", "planFeeUsd", "valueMultiple", "apiEquivalentUsd", "grade", "evidenceLabel", "sourceModel", "sourceUrl", "sourceDate", "modelSlugs": [], "notes"} ], "candidates": [ {"slug", "name", "rank": {"api","plan"}, "intelligenceIndex": {…}, "apiUsd", "planUsdPerRun", "planUsdPerPoint", "fallback", "routeId"} ], "workedExample": {"slugs": ["claude-opus-5-5", "gpt-6-1-sol"]} }`.
++Routes, their evidence and the full candidate comparison (all 28 models): `{ "asOf", "upstream": {"aaIndexVersion", "observedAt"}, "policy": {…evidencePolicy text…}, "routes": [ {"id", "provider", "planLabel", "planFeeUsd", "valueMultiple", "apiEquivalentUsd", "grade", "evidenceLabel", "sourceModel", "sourceUrl", "sourceDate", "modelSlugs": [], "notes"} ], "candidates": [ {"slug", "name", "rank": {"api","plan"}, "intelligenceIndex": {…}, "apiUsd", "planUsdPerRun", "planUsdPerPoint", "fallback", "routeId"} ], "workedExample": {"slugs": ["claude-opus-5-5", "gpt-6-1-sol"]}, "allowanceEvidence": [ … ] }`.
++
++`upstream` names the Artificial Analysis Index version and snapshot date every API cost and Index value comes from (`scores.json` `benchmarkVersion` and `observedAt`).
++
++`allowanceEvidence` is the content of `data/plan_allowance_measurements.json` (independent measurements of what a plan's allowance is worth at API list rates; research Tables 3 and 3b of `research/2026-10-17-value-ranking-sites-landscape/`), one entry per plan: `{"plan", "provider", "planFeeUsd", "routeIds": [ids of the routes priced on that plan, matched on the route's `plan` name], "measuredRoutes": [ {"id", "planLabel", "valueMultiple"} for the exact controlled measurements among them, not O88 transfers or assumptions], "range": {"weeklyUsd": {"low","high"}, "monthlyMultiple": {"low","high"}, "measurerCount", "earliest", "latest"}, "measurements": [ {"measurer", "evidenceClass", "evidenceLabel", "grade", "sourceGrade", "reportedFigure", "planLabelAsReported", "method", "pricedModel", "window": {"start","end"} | null, "reportDate", "weeklyEquivalentUsd": {"low","high"}, "impliedMonthlyMultiple": {"low","high"}, "sourceUrl", "note"} ]}`. Measurement grades (`evidence.measurement_grade`): `controlled_account_measurement` is `measured`, `single_seat_measurement` is `estimate`, anything else is `assumption`. These measurements are context beside the routes ValueRank prices on the plan, never the Plan-basis numerator; on the plans page they are footnoted like the routes, numbered on from the last route.
+ 
+ ### `site/data/benchmarks.json`
+ 
+@@ -132,11 +136,13 @@ site = {"version", "publishDate", "observedAt", "nav": [{"label", "href", "key"}
+ | `index.html` | `headline` (one sentence per basis of at most 18 words, leading with the model name: `{"plan": "…", "api": "…"}`), `picks`, `models` (ranked 16, compact fields including `coverage`), `dimensions`, `chart`, `rankingsJson` (embedded as `rankings-data`) |
+ | `rankings.html` | `rankingsJson`, `nearFrontierGap` (string, from `modelInclusion`), `providers` (sorted developers), `grades`, `columns` (`[{key, label, sortable, default}]`; keys are the script catalogue: `rank`, `name`, `overall`, `quality`, `cost`, `grade`, `coverage`, `developer`, `qualityRank`, `speed`, `ii`, then one per non-cost dimension; `grade` is data only: it stays in the view state, URL, sort and CSV/JSON export but is never drawn as a column or offered in the column picker) |
+ | `models.html` | `models` (all 28 roster models, ranked first: `slug`, `name`, `developer`, `rank`, `overall`, `grade`, `rankingEligible`, `coveragePct`), `rankedCount`, `unrankedCount` |
+-| `model.html` | the model JSON above plus `related` (same developer) |
+-| `plans.html` | `plansJson`, `workedExample: {models: [{slug, name, routeLabel, planFeeUsd, valueMultiple, grade, evidenceLabel, indexValue, apiUsd, planUsdPerRun, planUsdPerPoint}]}`, `routesByProvider` |
++| `model.html` | the model JSON above plus `related` (same developer), `basisNotes` and `allowanceEvidence` (the `plans.json` entries whose `routeIds` intersect the model's `plans`) |
++| `plans.html` | `plansJson`, `workedExample: {models: [{slug, name, routeLabel, planFeeUsd, valueMultiple, grade, evidenceLabel, indexValue, apiUsd, planUsdPerRun, planUsdPerPoint}]}`, `routesByProvider`, `positioning`, `basisNotes` |
+ | `benchmarks.html` | `benchmarksJson` |
+ | `benchmark_tb4.html` | `tb4Json` (`data/tb4.json` plus `frontierCount` and `cohortMapping`) |
+-| `methodology.html` | `dimensions`, `costWeightPct`, `weights`, `workedExample: {slug, name, basis, overall, availableWeightPct, availablePriority, totalPriority, steps: [{key, label, weightPct, normalized, included, effectiveWeightPct, contribution}], missing}`, `modelInclusion` (the `rankings.modelInclusion` object above, rendered as the "Model inclusion" section), `faq` (list of `{q, a}` without release notes), `limitations` |
++| `methodology.html` | `dimensions`, `costWeightPct`, `weights`, `workedExample: {slug, name, basis, overall, availableWeightPct, availablePriority, totalPriority, steps: [{key, label, weightPct, normalized, included, effectiveWeightPct, contribution}], missing}`, `modelInclusion` (the `rankings.modelInclusion` object above, rendered as the "Model inclusion" section), `faq` (list of `{q, a}` without release notes), `limitations`, `positioning`, `basisNotes`, `licensing` |
++
++`positioning` (`valuerank.positioning.positioning()`) is `{"claim", "conflictOfInterest", "neighbours": [{"family", "sites", "difference"}], "contrast", "differs"}`: the narrow uniqueness claim, its conflict-of-interest note, the neighbour families (rendered as a list followed by the `contrast` sentence) and `differs`, the same material as one paragraph for the Markdown README. `partials/positioning.html` renders it so the methodology and the plans page carry the same words as the README. `basisNotes` (`valuerank.positioning.basis_notes(version, observedAt)`) is `{"aaIndexVersion", "observedAt", "unitClaim", "failureRate", "aaDependence", "maximumRule"}`: what the plan unit claims, the failure-rate caveat shown beside every API cost, the upstream-dependence note with the Index version, and why the Plan ranking takes a configuration's most favourable plan tier rather than a median of competing measurements. `licensing` is the open reuse-terms check (`valuerank.positioning.LICENSING_STATUS`).
+ | `changelog.html` | `changelogJson` |
+ | `data.html` | `files` (list of `{path, description, schema}`; `path` is absolute, for example `/data/rankings.json`) |
+ | `archive_banner.html` | `archiveDate`, `archiveHref`, `note` |
+diff --git a/tests/fixtures/site/templates/methodology.json b/tests/fixtures/site/templates/methodology.json
+index 375b937..8505144 100644
+--- a/tests/fixtures/site/templates/methodology.json
++++ b/tests/fixtures/site/templates/methodology.json
+@@ -144,8 +144,14 @@
+     "notQuantified": [
+       "benchmark repeatability (published confidence intervals, run-to-run ranges): not quantified in v1 scenario shares"
+     ],
+-    "costVarianceShare": {"api": 0.8, "plan": 0.6},
+-    "barLadder": ["quality 40.0", "quality 60.0"],
++    "costVarianceShare": {
++      "api": 0.8,
++      "plan": 0.6
++    },
++    "barLadder": [
++      "quality 40.0",
++      "quality 60.0"
++    ],
+     "barLevel": "quality 50.0 (the displayed quality of Alpha <b>x</b> One at freeze)",
+     "barPolicy": "lower median of non-provisional ranked configurations with a displayed quality"
+   },
+@@ -161,5 +167,32 @@
+       "anchorRatio": 1000.0
+     }
+   },
+-  "basketVersion": "SDLC basket v1"
++  "basketVersion": "SDLC basket v1",
++  "positioning": {
++    "claim": "Claim <b>x</b> sentence.",
++    "conflictOfInterest": "Conflict-of-interest sentence.",
++    "neighbours": [
++      {
++        "family": "Family A",
++        "sites": "Site A",
++        "difference": "does A"
++      },
++      {
++        "family": "Family B",
++        "sites": "Site B and Site C",
++        "difference": "do B"
++      }
++    ],
++    "contrast": "Contrast sentence about ValueRank.",
++    "differs": "How-differs paragraph naming Site A, Site B and Site C."
++  },
++  "basisNotes": {
++    "aaIndexVersion": "Example Index v0.1",
++    "observedAt": "2030-01-01",
++    "unitClaim": "Unit claim sentence.",
++    "failureRate": "Failure-rate sentence.",
++    "aaDependence": "Depends on Example Index v0.1 observed 2030-01-01.",
++    "maximumRule": "Maximum-rule sentence."
++  },
++  "licensing": "Licensing-status sentence."
+ }
+diff --git a/tests/fixtures/site/templates/model.json b/tests/fixtures/site/templates/model.json
+index bfcee7e..a8f8bac 100644
+--- a/tests/fixtures/site/templates/model.json
++++ b/tests/fixtures/site/templates/model.json
+@@ -606,5 +606,89 @@
+       "possible": "certified"
+     },
+     "plan": null
+-  }
++  },
++  "basisNotes": {
++    "aaIndexVersion": "Example Index v0.1",
++    "observedAt": "2030-01-01",
++    "unitClaim": "Unit claim sentence.",
++    "failureRate": "Failure-rate sentence.",
++    "aaDependence": "Depends on Example Index v0.1 observed 2030-01-01.",
++    "maximumRule": "Maximum-rule sentence."
++  },
++  "allowanceEvidence": [
++    {
++      "plan": "Alpha Pro",
++      "provider": "Alpha Labs",
++      "planFeeUsd": 200,
++      "routeIds": [
++        "r1",
++        "r-absent"
++      ],
++      "measuredRoutes": [],
++      "range": {
++        "weeklyUsd": {
++          "low": 1000,
++          "high": 1700
++        },
++        "monthlyMultiple": {
++          "low": 20.0,
++          "high": 34.0
++        },
++        "measurerCount": 2,
++        "earliest": "2029-12-01",
++        "latest": "2030-01-05"
++      },
++      "measurements": [
++        {
++          "measurer": "Measurer <b>x</b> One",
++          "evidenceClass": "controlled_account_measurement",
++          "evidenceLabel": "Controlled account measurement",
++          "grade": "measured",
++          "sourceGrade": "B2",
++          "reportedFigure": "about $1,700 per week",
++          "planLabelAsReported": "Alpha Pro",
++          "method": "Meter test on five accounts",
++          "pricedModel": "Alpha One",
++          "window": {
++            "start": "2030-01-01",
++            "end": "2030-01-05"
++          },
++          "reportDate": "2030-01-05",
++          "weeklyEquivalentUsd": {
++            "low": 1700,
++            "high": 1700
++          },
++          "impliedMonthlyMultiple": {
++            "low": 34.0,
++            "high": 34.0
++          },
++          "sourceUrl": "https://example.test/m1",
++          "note": null
++        },
++        {
++          "measurer": "Solo poster",
++          "evidenceClass": "single_seat_measurement",
++          "evidenceLabel": "Single-seat measurement",
++          "grade": "estimate",
++          "sourceGrade": "C3",
++          "reportedFigure": "about $1,000 per week",
++          "planLabelAsReported": "Alpha Pro 20x",
++          "method": "Own session logs",
++          "pricedModel": "not stated",
++          "window": null,
++          "reportDate": "2029-12-01",
++          "weeklyEquivalentUsd": {
++            "low": 1000,
++            "high": 1000
++          },
++          "impliedMonthlyMultiple": {
++            "low": 20.0,
++            "high": 20.0
++          },
++          "sourceUrl": null,
++          "note": "Older than the others."
++        }
++      ]
++    }
++  ]
+ }
+diff --git a/tests/fixtures/site/templates/plans.json b/tests/fixtures/site/templates/plans.json
+index 00dc90c..6b9f7d4 100644
+--- a/tests/fixtures/site/templates/plans.json
++++ b/tests/fixtures/site/templates/plans.json
+@@ -73,7 +73,87 @@
+       "setIdentified": 0,
+       "unidentified": 1,
+       "exploratory": true
+-    }
++    },
++    "upstream": {
++      "aaIndexVersion": "Example Index v0.1",
++      "observedAt": "2030-01-01"
++    },
++    "allowanceEvidence": [
++      {
++        "plan": "Alpha Pro",
++        "provider": "Alpha Labs",
++        "planFeeUsd": 200,
++        "routeIds": [
++          "r1",
++          "r-absent"
++        ],
++        "measuredRoutes": [],
++        "range": {
++          "weeklyUsd": {
++            "low": 1000,
++            "high": 1700
++          },
++          "monthlyMultiple": {
++            "low": 20.0,
++            "high": 34.0
++          },
++          "measurerCount": 2,
++          "earliest": "2029-12-01",
++          "latest": "2030-01-05"
++        },
++        "measurements": [
++          {
++            "measurer": "Measurer <b>x</b> One",
++            "evidenceClass": "controlled_account_measurement",
++            "evidenceLabel": "Controlled account measurement",
++            "grade": "measured",
++            "sourceGrade": "B2",
++            "reportedFigure": "about $1,700 per week",
++            "planLabelAsReported": "Alpha Pro",
++            "method": "Meter test on five accounts",
++            "pricedModel": "Alpha One",
++            "window": {
++              "start": "2030-01-01",
++              "end": "2030-01-05"
++            },
++            "reportDate": "2030-01-05",
++            "weeklyEquivalentUsd": {
++              "low": 1700,
++              "high": 1700
++            },
++            "impliedMonthlyMultiple": {
++              "low": 34.0,
++              "high": 34.0
++            },
++            "sourceUrl": "https://example.test/m1",
++            "note": null
++          },
++          {
++            "measurer": "Solo poster",
++            "evidenceClass": "single_seat_measurement",
++            "evidenceLabel": "Single-seat measurement",
++            "grade": "estimate",
++            "sourceGrade": "C3",
++            "reportedFigure": "about $1,000 per week",
++            "planLabelAsReported": "Alpha Pro 20x",
++            "method": "Own session logs",
++            "pricedModel": "not stated",
++            "window": null,
++            "reportDate": "2029-12-01",
++            "weeklyEquivalentUsd": {
++              "low": 1000,
++              "high": 1000
++            },
++            "impliedMonthlyMultiple": {
++              "low": 20.0,
++              "high": 20.0
++            },
++            "sourceUrl": null,
++            "note": "Older than the others."
++          }
++        ]
++      }
++    ]
+   },
+   "workedExample": {
+     "models": [
+@@ -114,5 +194,31 @@
+   "key": "plans",
+   "scripts": [
+     "/assets/js/pages/static.js"
+-  ]
++  ],
++  "positioning": {
++    "claim": "Claim <b>x</b> sentence.",
++    "conflictOfInterest": "Conflict-of-interest sentence.",
++    "neighbours": [
++      {
++        "family": "Family A",
++        "sites": "Site A",
++        "difference": "does A"
++      },
++      {
++        "family": "Family B",
++        "sites": "Site B and Site C",
++        "difference": "do B"
++      }
++    ],
++    "contrast": "Contrast sentence about ValueRank.",
++    "differs": "How-differs paragraph naming Site A, Site B and Site C."
++  },
++  "basisNotes": {
++    "aaIndexVersion": "Example Index v0.1",
++    "observedAt": "2030-01-01",
++    "unitClaim": "Unit claim sentence.",
++    "failureRate": "Failure-rate sentence.",
++    "aaDependence": "Depends on Example Index v0.1 observed 2030-01-01.",
++    "maximumRule": "Maximum-rule sentence."
++  }
+ }
+diff --git a/tests/test_emit_docs_isolation.py b/tests/test_emit_docs_isolation.py
+index 119e7a8..f49e5a6 100644
+--- a/tests/test_emit_docs_isolation.py
++++ b/tests/test_emit_docs_isolation.py
+@@ -43,3 +43,13 @@ def test_plan_policy_copy_states_the_claude_shared_plan_assumption(repo_copy, pi
+     methodology = (repo_copy / "methodology.md").read_text()
+     assert "- Claude: User authorizes (2026-10-18, Option 2) applying Opus 5.5's measured SemiAnalysis Claude plan multiples" in methodology
+     assert "Fable 5.1 measured 12.4-12.7x" in methodology
++
++
++def test_allowance_measurements_are_read_from_the_given_data_directory(repo_copy, pinned_clock):
++    def rename(document):
++        document["plans"][0]["measurements"][0]["measurer"] = "Isolated Measurer"
++    edit(repo_copy, "plan_allowance_measurements.json", rename)
++
++    emit_docs.main(root=repo_copy, data=repo_copy / "data")
++
++    assert "| Claude Max 20x | Isolated Measurer |" in (repo_copy / "README.md").read_text()
+diff --git a/tests/test_emit_docs_main.py b/tests/test_emit_docs_main.py
+index 9d28b43..84d40a1 100644
+--- a/tests/test_emit_docs_main.py
++++ b/tests/test_emit_docs_main.py
+@@ -12,6 +12,7 @@ import pytest
+ from test_emit_docs_support import committed, edit_json, emit
+ from valuerank import emit_docs
+ from valuerank import paths
++from valuerank import positioning
+ 
+ 
+ @pytest.fixture
+@@ -536,3 +537,40 @@ def test_a_basis_without_blockers_names_none(repo_copy, pinned_clock):
+     api_sentence = next(line for line in readme.splitlines() if line.startswith("- API basis, main workload"))
+     assert "Competing without a label" not in api_sentence
+     assert "**API basis, main workload: frontier.** Not evaluable:" in (repo_copy / "scores.md").read_text()
++
++
++# --- landscape handoff (research/2026-10-17): positioning, plan-basis caveats, allowance evidence by measurer ---
++
++
++def test_readme_and_methodology_state_the_narrow_claim_with_its_conflict_of_interest(emitted):
++    readme = (emitted / "README.md").read_text()
++    methodology = (emitted / "methodology.md").read_text()
++    for text in (readme, methodology):
++        assert positioning.CLAIM in text and positioning.CONFLICT_OF_INTEREST in text
++        assert "**How ValueRank differs.**" in text
++        for neighbour in positioning.NEIGHBOURS:
++            assert neighbour["sites"] in text
++    assert "## What ValueRank claims" in readme
++    assert readme.index("## What ValueRank claims") < readme.index("## Current result")
++    objective = methodology.split("## Objective and claim scope", 1)[1].split("\n## ", 1)[0]
++    assert positioning.CLAIM in objective
++    assert "## Open licensing check" in methodology and positioning.LICENSING_STATUS in methodology
++
++
++def test_plan_basis_caveats_and_allowance_ranges_are_published(emitted):
++    readme = (emitted / "README.md").read_text()
++    methodology = (emitted / "methodology.md").read_text()
++    scores = json.loads(committed("data/scores.json"))
++    note = positioning.aa_dependence_note(scores["benchmarkVersion"], scores["observedAt"][:10])
++    assert "v5.0" in note and "2026-11-26" in note
++    for text in (readme, methodology):
++        assert positioning.PLAN_UNIT_CLAIM in text and positioning.FAILURE_RATE_CAVEAT in text and note in text
++    assert positioning.MAXIMUM_RULE in methodology
++    measurements = json.loads(committed("data/plan_allowance_measurements.json"))["plans"]
++    assert "### Independent allowance measurements" in readme
++    rows = table_rows(readme, "| Plan | Measurer |")
++    assert len(rows) == sum(len(plan["measurements"]) for plan in measurements)
++    assert rows[0].startswith("| Claude Max 20x | Wokey | Controlled account measurement (research source grade C2) | about $1,751 per week | $1,751 | 35× | 2026-10-05 to 2026-10-12 (reported 2026-10-12) |")
++    assert "- Claude Max 20x: $1,751 to $2,930 per week (35× to 58.6× the $200 fee) across 4 measurers, 2026-03-26 to 2026-10-12." in readme
++    assert "measured: Claude Max $200 · Opus 5.5 at 58.63×" in readme
++    assert readme.index("### Independent allowance measurements") > readme.index("### Plan ranking")
+diff --git a/tests/test_emit_docs_units.py b/tests/test_emit_docs_units.py
+index 51c1aed..cc33453 100644
+--- a/tests/test_emit_docs_units.py
++++ b/tests/test_emit_docs_units.py
+@@ -745,3 +745,25 @@ def test_rank_text_shows_a_subset_rows_own_workload_rank():
+ 
+     assert ed.rank_text(3) == 3 and ed.rank_text(None) == ed.DASH and ed.rank_text(None, {"rank": None}) == ed.DASH
+     assert ed.rank_text(None, {"rankWithinWorkload": 1}) == "1 (own workload, O184)"
++
++
++def test_allowance_range_lines_name_exact_measurements_and_say_when_no_route_is_priced():
++    from valuerank import emit_docs as emitter
++
++    allowances = {"plans": [
++        {"plan": "P", "provider": "X", "planFeeUsd": 200, "measurements": [
++            {"measurer": "A", "evidenceClass": "controlled_account_measurement", "reportDate": "2030-01-05",
++             "weeklyEquivalentUsd": {"low": 1700, "high": 1700}, "impliedMonthlyMultiple": {"low": 34.0, "high": 34.0}}]},
++        {"plan": "Orphan", "provider": "Y", "planFeeUsd": 10, "measurements": [
++            {"measurer": "B", "evidenceClass": "single_seat_measurement", "reportDate": "2030-01-01",
++             "weeklyEquivalentUsd": {"low": 4, "high": 4}, "impliedMonthlyMultiple": {"low": 1.6, "high": 1.6}}]},
++    ]}
++    routes = {"routes": [
++        {"id": "m", "plan": "P", "planLabel": "P · exact", "valueMultiple": 34.5, "evidenceClass": "controlled_account_workload_projection"},
++        {"id": "t", "plan": "P", "planLabel": "P · transfer", "valueMultiple": 34.5, "evidenceClass": "user_assumption"},
++    ]}
++    lines = emitter.allowance_range_lines(allowances, routes).splitlines()
++    assert lines[0] == "- P: $1,700 per week (34× the $200 fee) from 1 measurer, 2030-01-05. ValueRank prices 2 routes on this plan; measured: P · exact at 34.5×."
++    assert lines[1] == "- Orphan: $4 per week (1.6× the $10 fee) from 1 measurer, 2030-01-01. No ValueRank route is priced on this plan."
++    only_transfer = {"routes": routes["routes"][1:]}
++    assert emitter.allowance_range_lines(allowances, only_transfer).splitlines()[0].endswith("ValueRank prices 1 route on this plan.")
+diff --git a/tests/test_plan_allowances.py b/tests/test_plan_allowances.py
+new file mode 100644
+index 0000000..447b24f
+--- /dev/null
++++ b/tests/test_plan_allowances.py
+@@ -0,0 +1,74 @@
++"""Independent allowance measurements: loader, ranges, labels and the route match (valuerank.plan_allowances)."""
++
++import json
++
++import pytest
++
++from valuerank import plan_allowances as pa
++from valuerank.paths import DATA
++
++ENTRY = {
++    "plan": "P", "provider": "X", "planFeeUsd": 200,
++    "measurements": [
++        {"measurer": "A", "evidenceClass": "controlled_account_measurement", "reportDate": "2030-01-05",
++         "weeklyEquivalentUsd": {"low": 1700, "high": 1800}, "impliedMonthlyMultiple": {"low": 34.0, "high": 36.0}},
++        {"measurer": "B", "evidenceClass": "single_seat_measurement", "reportDate": "2029-12-01",
++         "weeklyEquivalentUsd": {"low": 1000, "high": 1000}, "impliedMonthlyMultiple": {"low": 20.0, "high": 20.0}},
++    ],
++}
++
++
++def test_committed_snapshot_loads_and_is_internally_consistent():
++    document = pa.load_allowance_measurements(DATA / "plan_allowance_measurements.json")
++    assert [plan["plan"] for plan in document["plans"]] == ["Claude Max 20x", "ChatGPT Pro 200"]
++    for plan in document["plans"]:
++        for measurement in plan["measurements"]:
++            assert measurement["evidenceClass"] in document["evidenceClasses"]
++            assert measurement["weeklyEquivalentUsd"]["low"] <= measurement["weeklyEquivalentUsd"]["high"]
++            assert measurement["impliedMonthlyMultiple"]["low"] <= measurement["impliedMonthlyMultiple"]["high"]
++            assert measurement["sourceUrl"].startswith("https://") and measurement["reportDate"]
++
++
++def test_loader_rejects_malformed_documents(tmp_path):
++    path = tmp_path / "allowances.json"
++    path.write_text(json.dumps({"plans": "no"}))
++    with pytest.raises(ValueError, match="plans list"):
++        pa.load_allowance_measurements(path)
++    path.write_text(json.dumps({"plans": [{"measurements": []}]}))
++    with pytest.raises(ValueError, match="invalid allowance plan"):
++        pa.load_allowance_measurements(path)
++    path.write_text(json.dumps({"plans": [{"plan": "P", "planFeeUsd": 1, "measurements": [{"measurer": "A"}]}]}))
++    with pytest.raises(ValueError, match="invalid allowance measurement: P / A"):
++        pa.load_allowance_measurements(path)
++
++
++def test_allowance_range_spans_measurers_and_dates():
++    assert pa.allowance_range(ENTRY) == {
++        "weeklyUsd": {"low": 1000, "high": 1800}, "monthlyMultiple": {"low": 20.0, "high": 36.0},
++        "measurerCount": 2, "earliest": "2029-12-01", "latest": "2030-01-05",
++    }
++
++
++def test_class_labels():
++    assert pa.class_label("controlled_account_measurement") == "Controlled account measurement"
++    assert pa.class_label("single_seat_measurement") == "Single-seat measurement"
++    assert pa.class_label("odd_class") == "odd class"
++    assert pa.class_label(None) == "Unclassified"
++
++
++def test_route_ids_for_plan_match_on_the_plan_name():
++    routes = {"routes": [{"id": "a", "plan": "P"}, {"id": "b", "plan": "Q"}, {"id": "c", "plan": "P"}, {"id": "d"}]}
++    assert pa.route_ids_for_plan(ENTRY, routes) == ["a", "c"]
++
++
++def test_format_span_collapses_equal_bounds():
++    assert pa.format_span({"low": 1000, "high": 1700}, money=True) == "$1,000 to $1,700"
++    assert pa.format_span({"low": 1751, "high": 1751}, money=True) == "$1,751"
++    assert pa.format_span({"low": 20.0, "high": 34.5}) == "20× to 34.5×"
++    assert pa.format_span({"low": 10.42, "high": 10.42}) == "10.42×"
++
++
++def test_range_sentence_collapses_equal_bounds_and_counts_measurers():
++    assert pa.range_sentence(ENTRY) == "P: $1,000 to $1,800 per week (20× to 36× the $200 fee) across 2 measurers, 2029-12-01 to 2030-01-05"
++    single = {**ENTRY, "measurements": ENTRY["measurements"][1:]}
++    assert pa.range_sentence(single) == "P: $1,000 per week (20× the $200 fee) from 1 measurer, 2029-12-01"
+diff --git a/tests/test_site_templates.py b/tests/test_site_templates.py
+index 61855fe..6a4e8cc 100644
+--- a/tests/test_site_templates.py
++++ b/tests/test_site_templates.py
+@@ -508,7 +508,8 @@ def test_answer_page_footnotes_follow_the_server_rows(pages):
+ def test_plans_and_tb4_footnotes(pages):
+     _, dom, page = pages["plans"]
+     n_routes = sum(len(r) for r in page["routesByProvider"].values())
+-    assert len(dom.find_all("li", **{"class": "fn-item"})) == n_routes
++    n_measurements = sum(len(e["measurements"]) for e in page["plansJson"]["allowanceEvidence"])
++    assert len(dom.find_all("li", **{"class": "fn-item"})) == n_routes + n_measurements
+     assert dom.one("section", **{"aria-labelledby": "legend-title"})  # the grade legend stays
+     _, dom, page = pages["benchmark_tb4"]
+     official = dom.one("li", id="ev-tb4-official")
+@@ -519,6 +520,81 @@ def test_plans_and_tb4_footnotes(pages):
+     assert len(claims) == len(page["tb4Json"]["providerClaims"])
+ 
+ 
++# --- landscape handoff (research/2026-10-17): positioning, plan-basis caveats, allowance evidence by measurer ---
++
++
++def body_rows(table):
++    return [n for n in table.walk() if n.tag == "tr" and n.parent.tag == "tbody"]
++
++
++def test_plans_page_states_the_claim_the_caveats_and_the_allowance_evidence(pages):
++    _, dom, page = pages["plans"]
++    positioning = dom.one("section", id="positioning").all_text()
++    assert "Claim <b>x</b> sentence." in positioning and page["positioning"]["conflictOfInterest"] in positioning
++    assert "How ValueRank differs" in positioning and page["positioning"]["contrast"] in positioning
++    assert page["positioning"]["differs"] not in positioning  # the list carries the neighbours; the paragraph is not repeated
++    for neighbour in page["positioning"]["neighbours"]:
++        assert neighbour["sites"] in positioning and neighbour["difference"] in positioning
++    notes = page["basisNotes"]
++    worked = dom.one("section", id="worked-example").all_text()
++    assert notes["failureRate"] in worked and notes["unitClaim"] in worked
++    assert notes["aaDependence"] in dom.one("p", id="upstream-note").all_text()
++    section = dom.one("section", id="allowance-evidence")
++    entries = page["plansJson"]["allowanceEvidence"]
++    tables = [n for n in section.walk() if n.tag == "table"]
++    assert len(tables) == len(entries)
++    rows = body_rows(tables[0])
++    assert len(rows) == len(entries[0]["measurements"])
++    first = rows[0].all_text()
++    assert "Measurer <b>x</b> One" in first and "2030-01-05" in first and "$1,700" in first and "34.0" in first
++    assert any(n.tag == "a" and n.attrs.get("href") == "https://example.test/m1" for n in section.walk())
++    summary = dom.one(**{"data-allowance-range": "Alpha Pro"}).all_text()
++    for fragment in ("$1,000", "$1,700", "20.0", "34.0", "2 measurers", "2029-12-01", "2030-01-05", "prices 1 route on this plan"):
++        assert fragment in summary, fragment
++    assert "measured:" not in summary  # the fixture route r1 is an assumption, so no measured route is named
++    # the measurements are footnoted like the routes: markers in the table, graded entries at the foot, numbered on
++    refs = [a for sup in section.find_all("sup", **{"class": "fn-ref"}) for a in sup.children if a.tag == "a"] if hasattr(section, "find_all") else []
++    markers = [n for n in section.walk() if n.tag == "a" and n.attrs.get("href", "").startswith("#ev-allow-")]
++    n_routes = sum(len(r) for r in page["routesByProvider"].values())
++    assert [int(m.all_text()) for m in markers] == list(range(n_routes + 1, n_routes + 1 + len(entries[0]["measurements"])))
++    items = [n for n in dom.one("section", id="evidence-notes").walk() if n.tag == "li" and n.attrs.get("id", "").startswith("ev-allow-")]
++    badges = [c.attrs["class"] for item in items for c in item.walk() if c.tag == "span" and "badge" in c.attrs.get("class", "")]
++    assert badges == ["badge badge-measured", "badge badge-estimate"]
++    assert "research source grade B2" in items[0].all_text()
++
++
++def test_model_page_plan_section_carries_the_caveats_and_the_allowance_range(env, pages):
++    _, dom, page = pages["model"]
++    section = dom.one("section", id="plan-routes")
++    text = section.all_text()
++    notes = page["basisNotes"]
++    assert notes["failureRate"] in text and notes["unitClaim"] in text and notes["aaIndexVersion"] in text
++    summary = dom.one(**{"data-allowance-range": "Alpha Pro"}).all_text()
++    assert "$1,000" in summary and "$1,700" in summary and "2 measurers" in summary and "prices 1 route on this plan" in summary
++    assert any(n.tag == "a" and n.attrs.get("href") == "/plans/#allowance-evidence" for n in section.walk())
++    # an exact controlled measurement on the plan is named with its multiple, but only when it is one of this model's routes
++    exact = [{"id": "r1", "planLabel": "Pro $200", "valueMultiple": 10.7}, {"id": "r-absent", "planLabel": "Other", "valueMultiple": 3.0}]
++    _, measured = render_with(env, "model", lambda p: p["allowanceEvidence"][0].update(measuredRoutes=exact))
++    summary = measured.one(**{"data-allowance-range": "Alpha Pro"}).all_text()
++    assert "measured: Pro $200 at 10.70×" in summary and "Other" not in summary
++    # a model whose plans no measurer has studied says so instead of showing nothing
++    html = env.get_template("model.html").render(site=load("_site"), page={**page, "allowanceEvidence": []})
++    assert "No independent allowance measurement" in html and "data-allowance-range" not in html
++
++
++def test_methodology_states_positioning_plan_basis_and_licensing(pages):
++    _, dom, page = pages["methodology"]
++    toc = [a.attrs["href"] for a in dom.one("nav", **{"class": "toc"}).walk() if a.tag == "a"]
++    assert {"#positioning", "#plan-basis", "#licensing"} <= set(toc)
++    positioning = dom.one("section", id="positioning").all_text()
++    assert page["positioning"]["claim"] in positioning and page["positioning"]["conflictOfInterest"] in positioning
++    assert "How ValueRank differs" in positioning
++    basis = dom.one("section", id="plan-basis").all_text()
++    for key in ("unitClaim", "failureRate", "aaDependence", "maximumRule"):
++        assert page["basisNotes"][key] in basis, key
++    assert page["licensing"] in dom.one("section", id="licensing").all_text()
++
++
+ def test_badge_label_reads_user_measured(env):
+     macros = env.get_template("partials/badge.html").module
+     assert ">Measured<" in str(macros.badge("measured")) and "Owner-measured" not in str(macros.legend())
+diff --git a/tests/test_site_viewmodel_edges.py b/tests/test_site_viewmodel_edges.py
+index dfa4887..4b97e23 100644
+--- a/tests/test_site_viewmodel_edges.py
++++ b/tests/test_site_viewmodel_edges.py
+@@ -118,3 +118,23 @@ def test_a_plan_exploratory_label_only_when_the_identification_yield_says_so(dat
+     bundle = viewmodel.build_bundle(data)
+     page = viewmodel.methodology_page(bundle)
+     assert bundle.rankings["planExploratory"] is False and not any(item.startswith("Subscription Value Multiples") for item in page["limitations"])
++
++
++def test_allowance_plan_without_a_route_and_with_an_unknown_class_degrades_explicitly(data):
++    def change(document):
++        document["plans"].append({
++            "plan": "Orphan Plan", "provider": "Nobody", "planFeeUsd": 10,
++            "measurements": [{
++                "measurer": "Z", "evidenceClass": "hearsay", "sourceGrade": "D5", "reportedFigure": "about $4 per week",
++                "planLabelAsReported": "Orphan", "method": "Not given", "pricedModel": "not stated", "window": None,
++                "reportDate": "2026-01-01", "weeklyEquivalentUsd": {"low": 4, "high": 4},
++                "impliedMonthlyMultiple": {"low": 1.6, "high": 1.6}, "sourceUrl": None, "note": None,
++            }],
++        })
++    edit(data, "plan_allowance_measurements.json", change)
++    bundle = viewmodel.build_bundle(data)
++    orphan = bundle.plans["allowanceEvidence"][-1]
++    assert orphan["plan"] == "Orphan Plan" and orphan["routeIds"] == []
++    assert orphan["measurements"][0]["grade"] == "assumption" and orphan["measurements"][0]["evidenceLabel"] == "hearsay"
++    assert orphan["range"]["measurerCount"] == 1
++    assert all(entry["plan"] != "Orphan Plan" for slug in bundle.models for entry in viewmodel.model_page(bundle, slug)["allowanceEvidence"])
+diff --git a/tests/test_site_viewmodel_golden.py b/tests/test_site_viewmodel_golden.py
+index f37821e..1956e60 100644
+--- a/tests/test_site_viewmodel_golden.py
++++ b/tests/test_site_viewmodel_golden.py
+@@ -9,6 +9,7 @@ from pathlib import Path
+ import pytest
+ 
+ from valuerank import plan_routes
++from valuerank import positioning
+ from valuerank import quality as q
+ from valuerank.paths import DATA
+ from valuerank.release import DATE, VERSION
+@@ -544,3 +545,48 @@ def test_the_ai_coding_daily_ranking_is_a_bundle_of_its_own(bundle, scores):
+     assert page["heading"] == "AI Coding Daily ranking" and page["action"] == "/rankings/ai-coding-daily/"
+     assert [link["current"] for link in page["trackLinks"]] == [False, True, False]
+     assert viewmodel.rankings_page(bundle)["heading"] == "Rankings"
++
++
++# --- landscape handoff (research/2026-10-17): upstream, allowance evidence by measurer, positioning ----------------
++
++
++def test_plans_document_carries_upstream_and_allowance_evidence(bundle, scores):
++    plans = bundle.plans
++    assert plans["upstream"] == {"aaIndexVersion": scores["benchmarkVersion"], "observedAt": scores["observedAt"][:10]}
++    entries = plans["allowanceEvidence"]
++    assert [e["plan"] for e in entries] == ["Claude Max 20x", "ChatGPT Pro 200"]
++    claude, gpt = entries
++    assert "claude-max20x-opus55-semianalysis" in claude["routeIds"] and "claude-max20x-opus55-user-reports" in claude["routeIds"]
++    assert "chatgpt-pro200-gpt61sol-semianalysis" in gpt["routeIds"]
++    assert [r["id"] for r in claude["measuredRoutes"]] == ["claude-max20x-opus55-semianalysis", "claude-max20x-fable51-semianalysis"]
++    assert claude["measuredRoutes"][0] == {"id": "claude-max20x-opus55-semianalysis", "planLabel": "Claude Max $200 · Opus 5.5", "valueMultiple": 58.63}
++    assert [r["id"] for r in gpt["measuredRoutes"]] == ["chatgpt-pro200-gpt61sol-semianalysis", "chatgpt-pro200-gpt6astra-semianalysis"]
++    routes = json.loads((bundle.data / "plan_cost_routes.json").read_text())["routes"]
++    assert all(route["plan"] == "Claude Max 20x" for route in routes if route["id"] in claude["routeIds"])
++    assert len(claude["routeIds"]) == sum(1 for route in routes if route.get("plan") == "Claude Max 20x")
++    assert claude["range"] == {
++        "weeklyUsd": {"low": 1751, "high": 2930}, "monthlyMultiple": {"low": 35.0, "high": 58.6},
++        "measurerCount": 4, "earliest": "2026-03-26", "latest": "2026-10-12",
++    }
++    grades = {m["measurer"]: m["grade"] for m in claude["measurements"]}
++    assert grades["Wokey"] == "measured" and grades["Hacker News post (aray07)"] == "estimate"
++    for entry in entries:
++        for m in entry["measurements"]:
++            assert {"evidenceClass", "evidenceLabel", "grade", "sourceGrade", "reportedFigure", "planLabelAsReported", "method",
++                    "pricedModel", "window", "reportDate", "weeklyEquivalentUsd", "impliedMonthlyMultiple", "sourceUrl", "note"} <= set(m)
++
++
++def test_pages_carry_positioning_and_plan_basis_notes(bundle, scores):
++    expected_notes = positioning.basis_notes(scores["benchmarkVersion"], scores["observedAt"][:10])
++    plans = viewmodel.plans_page(bundle)
++    methodology = viewmodel.methodology_page(bundle)
++    assert plans["basisNotes"] == expected_notes == methodology["basisNotes"]
++    assert plans["positioning"] == positioning.positioning() == methodology["positioning"]
++    assert methodology["licensing"] == positioning.LICENSING_STATUS
++    assert "v5.0" in expected_notes["aaDependence"] and "2026-11-26" in expected_notes["aaDependence"]
++    opus = viewmodel.model_page(bundle, "claude-opus-5-5")
++    assert opus["basisNotes"] == expected_notes
++    assert [e["plan"] for e in opus["allowanceEvidence"]] == ["Claude Max 20x"]
++    assert [e["plan"] for e in viewmodel.model_page(bundle, "gpt-6-1-sol")["allowanceEvidence"]] == ["ChatGPT Pro 200"]
++    no_routes = next(slug for slug, document in bundle.models.items() if not document["plans"])
++    assert viewmodel.model_page(bundle, no_routes)["allowanceEvidence"] == []
+diff --git a/tests/test_site_viewmodel_units.py b/tests/test_site_viewmodel_units.py
+index 0c610a0..4ea06e1 100644
+--- a/tests/test_site_viewmodel_units.py
++++ b/tests/test_site_viewmodel_units.py
+@@ -334,3 +334,10 @@ def test_changelog_leaves_a_model_without_an_api_rank_out_of_the_current_snapsho
+     assert latest["ranks"] == {"a": 1} and "e" not in latest["added"]
+     assert latest["summary"].startswith("1 model ranked on 16 dimensions; Alpha")
+     assert latest["models"] == 3  # the cohort count is the release's own, not the ranked count
++
++
++def test_measurement_grades_follow_the_research_evidence_class():
++    assert evidence.measurement_grade("controlled_account_measurement") == "measured"
++    assert evidence.measurement_grade("single_seat_measurement") == "estimate"
++    assert evidence.measurement_grade("hearsay") == "assumption"
++    assert evidence.measurement_grade(None) == "assumption"
+diff --git a/valuerank/emit_docs.py b/valuerank/emit_docs.py
+index 179a5d9..c2bedcd 100644
+--- a/valuerank/emit_docs.py
++++ b/valuerank/emit_docs.py
+@@ -15,11 +15,13 @@ from datetime import date
+ from valuerank import basket
+ from valuerank import exact_match
+ from valuerank import plan_routes
++from valuerank import positioning
+ from valuerank import quality as q
+ from valuerank import scenarios
+ from valuerank import value_v3
+ from valuerank.aa_reconciliation import publication as aa_reconciliation_publication, reconcile as reconcile_aa
+ from valuerank.paths import DATA, ROOT
++from valuerank.plan_allowances import class_label, format_span, load_allowance_measurements, range_sentence, route_ids_for_plan
+ from valuerank.publication import (
+     AA_CODING_AGENTS_URL,
+     AA_DEEPSWE_URL,
+@@ -266,6 +268,7 @@ class Facts:
+         self.bundle = viewmodel.build_bundle(data, track)
+         self.scores = json.loads((data / "scores.json").read_text())
+         self.routes_document = json.loads((data / "plan_cost_routes.json").read_text())
++        self.allowances = load_allowance_measurements(data / "plan_allowance_measurements.json")
+         self.deepswe = json.loads((data / "aa_deepswe.json").read_text())
+         self.tb4 = json.loads((data / "tb4.json").read_text())
+         self.leaf_evidence = json.loads((data / "leaf_evidence.json").read_text())
+@@ -777,6 +780,81 @@ def run_label(run):
+     return run["stratum"]
+ 
+ 
++# --- positioning and plan-basis caveats (research/2026-10-17-value-ranking-sites-landscape/ handoff) ----------------
++
++
++def positioning_md():
++    """The narrow uniqueness claim with its conflict-of-interest note and the neighbour families, as README paragraphs."""
++
++    return (
++        f"{positioning.CLAIM} {positioning.CONFLICT_OF_INTEREST}\n\n"
++        f"**How ValueRank differs.** {positioning.HOW_VALUERANK_DIFFERS}"
++    )
++
++
++def basis_notes(facts):
++    """The plan-basis caveats for this publication's snapshot (Index version and observation date from scores.json)."""
++
++    return positioning.basis_notes(facts.scores["benchmarkVersion"], facts.scores["observedAt"][:10])
++
++
++ALLOWANCE_HEADERS = ["Plan", "Measurer", "Evidence class", "Reported figure", "Weekly equivalent (USD)", "Implied monthly multiple",
++                     "Window or date", "Method and priced model", "Source"]
++
++
++def allowance_rows(allowance_document):
++    """One table row per independent allowance measurement, plan by plan."""
++
++    rows = []
++    for plan in allowance_document["plans"]:
++        for m in plan["measurements"]:
++            window = m.get("window")
++            rows.append([
++                plan["plan"],
++                m["measurer"],
++                class_label(m["evidenceClass"]) + (f" (research source grade {m['sourceGrade']})" if m.get("sourceGrade") else ""),
++                (m.get("reportedFigure") or DASH) + (f" ({m['note']})" if m.get("note") else ""),
++                format_span(m["weeklyEquivalentUsd"], money=True),
++                format_span(m["impliedMonthlyMultiple"]),
++                f"{window['start']} to {window['end']} (reported {m['reportDate']})" if window else m["reportDate"],
++                f"{m.get('method') or DASH}; priced model: {m.get('pricedModel') or 'not stated'}",
++                f"[Source]({m['sourceUrl']})" if m.get("sourceUrl") else "Not linked",
++            ])
++    return rows
++
++
++def allowance_range_lines(allowance_document, route_document):
++    """One line per plan: the measured range, then how many routes ValueRank prices on that plan and which are measured."""
++
++    lines = []
++    for plan in allowance_document["plans"]:
++        routes = [route for route in route_document["routes"] if route["id"] in set(route_ids_for_plan(plan, route_document))]
++        # The exact controlled measurements on the plan; O88 same-model transfers and assumptions are counted, not named.
++        measured = [route for route in routes if route.get("evidenceClass") in plan_routes.CONTROLLED_KINDS]
++        if routes:
++            tail = f" ValueRank prices {len(routes)} route{'' if len(routes) == 1 else 's'} on this plan"
++            tail += ("; measured: " + ", ".join(f"{route['planLabel']} at {route['valueMultiple']:g}×" for route in measured)) if measured else ""
++            tail += "."
++        else:
++            tail = " No ValueRank route is priced on this plan."
++        lines.append(f"- {range_sentence(plan)}.{tail}")
++    return "\n".join(lines)
++
++
++def allowance_markdown(facts):
++    """README section: independent allowance measurements by measurer, as dated ranges with evidence classes."""
++
++    document = facts.allowances
++    return (
++        f"\n\n### Independent allowance measurements\n\nAllowance measurements as of {document.get('asOf', 'not recorded')}. Other parties' measurements "
++        "of what a plan's allowance is worth at API list rates, shown as dated ranges by measurer with an evidence class. They are context for the "
++        "routes ValueRank prices on the plan, never their numerator; weekly equivalents and implied multiples are the research analyst's arithmetic. "
++        "The snapshot is `data/plan_allowance_measurements.json`.\n\n"
++        + allowance_range_lines(document, facts.routes_document) + "\n\n"
++        + markdown_table(ALLOWANCE_HEADERS, allowance_rows(document), numeric={4, 5})
++    )
++
++
+ # --- README ------------------------------------------------------------------------------------
+ 
+ 
+@@ -969,6 +1047,7 @@ def readme(facts):
+     )
+     legend = "\n".join(f"- **{word}**: {text}." for word, text in FLAG_LEGEND)
+     intervals = "\n".join(f"- {sentence}" for sentence in interval_sentences(facts) + displayed_cheapest_sentences(facts))
++    notes = basis_notes(facts)
+     return f"""# ValueRank
+ **Frontier AI configurations ranked by value for software engineering and DevOps: benchmark quality against what the work costs**
+ 
+@@ -977,6 +1056,10 @@ def readme(facts):
+ **Methodology:** {v3['methodologyVersion']} · {v3['basketVersion']} · anchor version {v3['anchorVersion']}
+ **Scope:** {len(facts.ranked)} ranked configurations ({sum(1 for entry in facts.ranked if entry['overall']['api'] is not None)} with a value score) of a {len(facts.scores['models'])}-configuration AA-mapped roster; value is a {facts.cost_pct:.0f}% cost score (nominal weight{influence_text(v3, short=True)}) plus {facts.quality_pct:.0f}% quality over {len(q.LEAVES)} benchmark leaves
+ 
++## What ValueRank claims
++
++{positioning_md()}
++
+ ## Current result
+ 
+ ValueRank ranks frontier AI model configurations (see Model inclusion) by value for software engineering and DevOps work, separately for API buyers and for subscription (Plan) buyers. It publishes {len(q.TRACKS)} rankings (owner decision O53), each over the configurations that have its complete benchmark set: the **{q.TRACK_NAMES[q.DEFAULT_TRACK]}** below ({viewmodel.TRACK_LEADS[q.DEFAULT_TRACK][0].lower()}{viewmodel.TRACK_LEADS[q.DEFAULT_TRACK][1:-1]}) and {names(['the ' + q.TRACK_NAMES[track] for track in facts.tracks])} after it. The {q.TRACK_NAMES[q.DEFAULT_TRACK]}'s leaves: {leaf_set_text(q.LEAVES)}. Value is a fixed **{facts.cost_pct:.0f}%** cost score plus **{facts.quality_pct:.0f}%** benchmark quality.{influence_text(v3)}{negative_cost_banner(v3).replace(chr(10), ' ').replace('**', '')} Cost is the {method['costLabel']}: Artificial Analysis' (AA) published cost of running the {series(admitted)} once at API rates (the {q.TRACK_NAMES[q.DEFAULT_TRACK]}'s basket; each ranking admits its own components, E254), scored on a log scale against frozen anchors so cost ratios keep their size.{coding_share_text(v3)} Quality is the weighted mean of {len(q.LEAVES)} (in the {q.TRACK_NAMES[q.DEFAULT_TRACK]}; {', '.join(f'{len(q.TRACKS[track])} in the {q.TRACK_NAMES[track]}' for track in q.TRACKS if track != q.DEFAULT_TRACK)}) benchmark leaves on fixed 0–100 anchors, and every configuration ranked in a ranking has all of that ranking's leaves for its exact configuration (O36): a leaf AA has not run comes from another party's run of the same benchmark, then from the model provider's published result, and a configuration still missing one after a logged exhaustive search is listed, not ranked. The Plan ranking divides the basket's API cost by a subscription route's Value Multiple at full utilisation, with one row per configuration, on its most favorable plan (O48, O219); a configuration with no eligible route is not ranked on the Plan basis and stays ranked on the API basis (O224).{exploratory}
+@@ -985,7 +1068,7 @@ ValueRank ranks frontier AI model configurations (see Model inclusion) by value
+ 
+ {markdown_table(RANKING_HEADERS, table_rows, numeric={0, 1, 3, 4, 5, 6, 7, 8})}
+ 
+-Values are rounded for display; ranks are competition ranks (equal values share the better rank). The Plan rank is that of the configuration's own plan row (its selected route) in the Plan ranking of every plan below.{separability_text(facts)}{crosscheck_warning(facts.v3)}{plan_rows_table(facts)}
++Values are rounded for display; ranks are competition ranks (equal values share the better rank). The Plan rank is that of the configuration's own plan row (its selected route) in the Plan ranking of every plan below.{separability_text(facts)}{crosscheck_warning(facts.v3)}{plan_rows_table(facts)}{allowance_markdown(facts)}
+ 
+ {legend}
+ 
+@@ -1005,6 +1088,9 @@ Scenario shares by stream, diagnostics and the release gates are in [scores.md](
+ - **Cost keeps its magnitude.** The cost score is 100 × (ln c_H − ln c) / (ln c_H − ln c_L), clipped to 0–100, against anchors frozen with anchor version `{v3['anchorVersion']}`. A model entering or leaving the cohort does not move another model's score. At the API anchors, doubling cost costs {method['exchangeRate']['api']['valuePointsPerCostDoubling']:.2f} value points, which {method['exchangeRate']['api']['qualityPointsPerCostDoubling']:.2f} quality points offset.
+ - **Quality is measured, not ranked.** Each leaf ({len(q.LEAVES)} in the {q.TRACK_NAMES[q.DEFAULT_TRACK]}) is placed on fixed 0–100 anchors from its raw value, so quality no longer depends on which other models are ranked. Only configurations with every leaf are ranked (O36), so all ranked rows are scored on the same benchmarks; each leaf filled from another party or a provider is listed in [raw-data.md](raw-data.md#leaf-gap-fills-and-searches-o36).
+ - **Plan value is route evidence.** Each subscription route carries its Value Multiple, evidence grade (controlled measurement, concordant reports, owner-named assumption) and identification status; the Plan ranking is labelled exploratory until multiples are identified on the basket.
++- **The plan unit is an allowance, not a saving.** {notes['unitClaim']} Independent measurements of each plan's allowance are listed by measurer above.
++- **Cost covers every attempt.** {notes['failureRate']}
++- **One upstream.** {notes['aaDependence']}
+ - **Uncertainty is shown, not hidden.** Interval outputs certify which frontier and cheapest-above-a-bar claims the published record supports; scenario shares report frequencies over declared streams.
+ - v3 values are not numerically comparable with v2 or earlier releases.
+ 
+@@ -1102,6 +1188,7 @@ def methodology(facts):
+         f"{scenarios['scenarios']:,} scenarios per run, seed {scenarios['seed']}, input hash `{scenarios['inputHash'][:16]}`"
+         if scenarios.get("status") == "current" else f"scenario outputs {scenarios.get('status')}"
+     )
++    notes = basis_notes(facts)
+     return f"""# ValueRank Methodology
+ 
+ **Version:** {VERSION} (methodology {v3['methodologyVersion']})
+@@ -1113,6 +1200,8 @@ This page summarises how ValueRank scores value. The normative specification, it
+ 
+ ValueRank asks which frontier AI model configuration is lowest cost for the value it delivers on software-development work, once subscription economics and software-engineering benchmarks are weighed alongside general capability. It serves two buyers, ranked separately: **API buyers**, who pay per token (including through third-party agents), and **Plan buyers**, who use a provider subscription such as Claude Code, Codex or ChatGPT. The claim is scoped to value among the ranked configurations, under the published benchmark mix and evidence; it is not a market-wide optimum. Every ranked row is a **configuration**: a model version at one reasoning effort. Results are never transferred between versions or efforts.
+ 
++{positioning_md()}
++
+ ## Cohort
+ 
+ {len(facts.rows)} configurations are ranked:
+@@ -1174,6 +1263,8 @@ Coverage is the observed share of quality weight. A row is **provisional** when
+ 
+ Plan cost = basket API cost ÷ a subscription route's Value Multiple, at full utilisation. **The Plan ranking has one row per configuration, on its most favorable plan (owner decisions O48 and O219)**: among the plans on which the configuration has an eligible route, each plan's route chosen by the comparator below among that plan's candidates, the plan whose route gives the lowest Plan cost; its other plans are disclosed beside it and never ranked, and a configuration's own Plan figures (the main table, model pages and the Plan diagnostics) are those of that row. Every route record names one model and one plan (O45). A Value Multiple is the API-priced usage a subscription delivers per dollar of fee. Route evidence is graded: **controlled** measurements of the exact model (or, ranked just below them, of the same model at another effort: an O88 route, measured evidence under O90), **reports** (at least two independent, comparable end-user reports concordant within 20%), owner **assumptions** (a measured multiple transferred to another model, or an O46 quota ceiling, labelled), and **diagnostic** evidence, which is shown but never ranked. Two owner-authorised classes sit beside them: GPT-6.1 Sol and GPT-6 Astra keep their own SemiAnalysis figure on every ChatGPT plan (a figure that names a model without an effort binds to its unsuffixed, max row), and every other GPT row takes the lower of the two figures per plan as a labelled assumption (O45); each MiMo-V2.6 model takes, per Token Plan tier, the quota-implied ceiling — the tier's monthly credits valued at Xiaomi's API rate for that model over the list fee — labelled provider-derived and not a measurement (O46), because Xiaomi prices credits at parity with its API and no end-user measurement of a V2.6 billing period exists. Routes certifiably dearer than another identified route of at least equal grade are set aside (E88); the official route is then chosen by identification class, evidence grade, the comparison multiple, lower gross cash and route ID (E85). Evidence past its 90-day expiry and 30-day grace is demoted to diagnostic. A configuration without an eligible route has no Plan row: it is not ranked on the Plan basis and stays ranked on the API basis (owner decision O224). Each Plan row publishes its fee period, the cash paid and the selected multiple's amount (multiple × gross cash), typed by what the measurement establishes (E166): measured-workload capacity, observed eligible consumption with capacity not established, assumed API-equivalent consumption for an owner-named transfer (with its donor), consumption measured on the same model at another effort (an O88 route, with its donor), the full quota at API rates for an O46 ceiling, or identified target-workload capacity.
+ 
++**What the plan unit claims.** {notes['unitClaim']} {notes['failureRate']} {notes['aaDependence']} {notes['maximumRule']} Independent measurements of each plan's allowance are listed by measurer, with dates and evidence classes, in [README.md](README.md#independent-allowance-measurements) and on the [plans page]({SITE_URL}/plans/#allowance-evidence); the snapshot is `data/plan_allowance_measurements.json`.
++
+ **Identification (E61).** A multiple is measured on its own workload; it identifies the basket's multiple only when the workloads match. Today {yield_['pointIdentified']} of {yield_['rows']} Plan rows are point-identified and {yield_['setIdentified']} set-identified, so the Plan ranking is {'labelled exploratory' if yield_['exploratory'] else 'not labelled exploratory'}. A measured-only Plan view (`{measured['id']}`) re-runs the selection over {measured['admission']}, without owner assumptions. Because the official Plan rows include owner assumptions, a calibration diagnostic rescores the measured-only rows on anchors built from measured evidence alone (E164), so an assumption's effect through the exchange rate is visible.
+ 
+ **Subscription evidence policy** (as of {facts.routes_document['asOf']}; reporting window {routes_policy['reportingWindow']['start']} to {routes_policy['reportingWindow']['end']}{search_gap_text(routes_policy)}{report_search_text(facts.v3)}):
+@@ -1207,6 +1298,10 @@ Diagnostics are published beside the ranking and never change a score: Terminal-
+ 
+ {limitations}
+ 
++## Open licensing check
++
++{positioning.LICENSING_STATUS}
++
+ ## Machine-readable files
+ 
+ - [data/scores.json](data/scores.json): the `v3` section holds every row, workload, anchor, interval output, scenario result, diagnostic and the evidence bundle
+diff --git a/valuerank/plan_allowances.py b/valuerank/plan_allowances.py
+new file mode 100644
+index 0000000..726fa52
+--- /dev/null
++++ b/valuerank/plan_allowances.py
+@@ -0,0 +1,107 @@
++"""Independent allowance measurements shown beside the plan routes.
++
++``data/plan_allowance_measurements.json`` holds, per subscription plan, the
++measurements other parties have published of what the plan's allowance is worth
++at API list rates (research Tables 3 and 3b). They are context for the Plan
++basis, not its numerator: the routes in ``data/plan_cost_routes.json`` keep the
++evidence selected under ``AGENTS.md``. This module loads the snapshot, derives
++the dated range per plan and matches each plan to the routes priced on it.
++"""
++
++from __future__ import annotations
++
++import json
++from pathlib import Path
++
++from valuerank.paths import DATA
++
++DEFAULT_PATH = DATA / "plan_allowance_measurements.json"
++
++CLASS_LABELS = {
++    "controlled_account_measurement": "Controlled account measurement",
++    "single_seat_measurement": "Single-seat measurement",
++}
++
++_REQUIRED = ("measurer", "evidenceClass", "reportDate", "weeklyEquivalentUsd", "impliedMonthlyMultiple")
++
++
++def _is_range(value) -> bool:
++    return (
++        isinstance(value, dict)
++        and isinstance(value.get("low"), (int, float))
++        and isinstance(value.get("high"), (int, float))
++        and value["low"] <= value["high"]
++    )
++
++
++def load_allowance_measurements(path: str | Path = DEFAULT_PATH) -> dict:
++    """Load and validate the snapshot; every plan needs a name and fee, every measurement its ranges and date."""
++
++    document = json.loads(Path(path).read_text())
++    if not isinstance(document.get("plans"), list):
++        raise ValueError("allowance measurement document must contain a plans list")
++    for plan in document["plans"]:
++        if not plan.get("plan") or not isinstance(plan.get("planFeeUsd"), (int, float)) or not isinstance(plan.get("measurements"), list):
++            raise ValueError(f"invalid allowance plan: {plan.get('plan', '<missing plan>')}")
++        for measurement in plan["measurements"]:
++            if (
++                any(measurement.get(key) is None for key in _REQUIRED)
++                or not _is_range(measurement["weeklyEquivalentUsd"])
++                or not _is_range(measurement["impliedMonthlyMultiple"])
++            ):
++                raise ValueError(f"invalid allowance measurement: {plan['plan']} / {measurement.get('measurer', '<missing measurer>')}")
++    return document
++
++
++def class_label(evidence_class: str | None) -> str:
++    if evidence_class is None:
++        return "Unclassified"
++    return CLASS_LABELS.get(evidence_class, evidence_class.replace("_", " "))
++
++
++def allowance_range(plan: dict) -> dict:
++    """The span of the plan's measurements: weekly USD, implied monthly multiple, measurer count and dates."""
++
++    measurements = plan["measurements"]
++    return {
++        "weeklyUsd": {
++            "low": min(m["weeklyEquivalentUsd"]["low"] for m in measurements),
++            "high": max(m["weeklyEquivalentUsd"]["high"] for m in measurements),
++        },
++        "monthlyMultiple": {
++            "low": min(m["impliedMonthlyMultiple"]["low"] for m in measurements),
++            "high": max(m["impliedMonthlyMultiple"]["high"] for m in measurements),
++        },
++        "measurerCount": len(measurements),
++        "earliest": min(m["reportDate"] for m in measurements),
++        "latest": max(m["reportDate"] for m in measurements),
++    }
++
++
++def route_ids_for_plan(plan: dict, route_document: dict) -> list[str]:
++    """Ids of the routes priced on this plan (matched on the route's ``plan`` name)."""
++
++    return [route["id"] for route in route_document["routes"] if route.get("plan") == plan["plan"]]
++
++
++def _span(low, high, fmt) -> str:
++    return fmt(low) if low == high else f"{fmt(low)} to {fmt(high)}"
++
++
++def format_span(value_range: dict, money: bool = False) -> str:
++    """``$1,000 to $1,700`` for a money range, ``20× to 34×`` for a multiple; a single value when the bounds agree."""
++
++    fmt = (lambda value: f"${value:,.0f}") if money else (lambda value: f"{value:g}×")
++    return _span(value_range["low"], value_range["high"], fmt)
++
++
++def range_sentence(plan: dict) -> str:
++    """One sentence stating the plan's measured allowance range, its measurers and their dates."""
++
++    span = allowance_range(plan)
++    weekly = format_span(span["weeklyUsd"], money=True)
++    multiple = format_span(span["monthlyMultiple"])
++    count = span["measurerCount"]
++    measurers = f"across {count} measurers" if count != 1 else "from 1 measurer"
++    dates = _span(span["earliest"], span["latest"], str)
++    return f"{plan['plan']}: {weekly} per week ({multiple} the ${plan['planFeeUsd']:,.0f} fee) {measurers}, {dates}"
+diff --git a/valuerank/positioning.py b/valuerank/positioning.py
+new file mode 100644
+index 0000000..e90c6aa
+--- /dev/null
++++ b/valuerank/positioning.py
+@@ -0,0 +1,108 @@
++"""Positioning copy and plan-basis caveats shared by the Markdown emitter and the site.
++
++The wording follows the decision record and handoff of
++``research/2026-10-17-value-ranking-sites-landscape/``: the uniqueness claim is
++narrow, it carries its conflict-of-interest note wherever it appears, and the
++plan basis is presented with the unit it measures, the failure-rate caveat beside
++the API cost, the dependence on one upstream, and the reason the Plan ranking
++takes a configuration's most favourable plan tier rather than a median of
++competing measurements. ``LICENSING_STATUS`` states the open reuse-terms check
++recorded in ``AGENTS.md``; it is a statement of status, not legal advice.
++"""
++
++from __future__ import annotations
++
++RESEARCH_DATE = "2026-10-17"
++RESEARCH_PATH = "research/2026-10-17-value-ranking-sites-landscape/"
++RESEARCH_SOURCE_COUNT = 131
++
++CLAIM = (
++    "ValueRank is the only site we found that joins per-variant benchmark quality to subscription-plan cost "
++    "in one ranked figure, with every number graded as measured, claimed, estimated or assumed."
++)
++CONFLICT_OF_INTEREST = (
++    f"That claim is self-assessed: the landscape search behind it ({RESEARCH_DATE}, {RESEARCH_SOURCE_COUNT} graded sources) "
++    "was commissioned by ValueRank's owner, and it holds only for the sites that search found. It is not a claim to be "
++    "the only value ranking; at least thirteen sites rank models on API price-performance and two publish measured plan allowances."
++)
++NEIGHBOURS = (
++    {
++        "family": "Measured cost per task",
++        "sites": "Artificial Analysis",
++        "difference": "publishes intelligence against measured cost per task and the total cost to run its Index, but prices nothing on a subscription plan",
++    },
++    {
++        "family": "List-price aggregators",
++        "sites": "BenchLM and the list-price aggregators (TokenCost, Model Price Watch, CostGoat and others)",
++        "difference": "divide a score by a token list price or a blended price, so their value leaders depend on the formula chosen",
++    },
++    {
++        "family": "Plan-allowance measurers",
++        "sites": "Wokey and RemakeBench",
++        "difference": "measure what a subscription allowance is worth at API rates, but do not join it to a model-level quality figure",
++    },
++)
++VALUERANK_CONTRAST = (
++    "ValueRank prices the same measured SDLC basket at API rates and on each subscription plan's measured or stated allowance, "
++    "keeps every value pinned to the exact model configuration and date, and shows the evidence grade beside it."
++)
++HOW_VALUERANK_DIFFERS = "; ".join(f"{item['sites']} {item['difference']}" for item in NEIGHBOURS) + ". " + VALUERANK_CONTRAST
++
++PLAN_UNIT_CLAIM = (
++    "The plan unit is an API-equivalent allowance at list rates, measured on a cache-heavy workload and taken at full utilisation. "
++    "It is not a cash saving, it is model-specific, and it can change without a price change."
++)
++FAILURE_RATE_CAVEAT = (
++    "The API cost is Artificial Analysis' published spend to run the basket's evaluations at API rates. It covers every attempt, "
++    "failed ones included, and is not divided by the number of successes; LiveBench's cost per successful task is a different unit."
++)
++MAXIMUM_RULE = (
++    "Each configuration is ranked once, on its single most favourable plan tier (owner decision O219), with that plan's route chosen "
++    "by the official comparator. The choice is between plan tiers, each carrying one admitted measurement, not between competing "
++    "estimates of one plan, so taking the most favourable tier does not average noisy estimates upward. Independent measurements of "
++    "one plan disagree by up to 1.7 times, so the measured range is published beside the route, and a route's plan cost moves by the "
++    "same factor as its multiple. A median of competing measurements is not used because the eligible routes are not repeated "
++    "measurements of one quantity."
++)
++LICENSING_STATUS = (
++    "Open licensing check. Artificial Analysis' Website Terms of Use, revised 2026-09-15, grant a personal, noncommercial licence "
++    "to site content, bar scraping and commercial exploitation, and require attribution for the free API; LiveBench states no data "
++    "licence. Whether ValueRank's publication of Artificial Analysis cost and Index figures falls under those terms is unresolved. "
++    "Confirming it with Artificial Analysis, and asking LiveBench for its data licence, is recorded in AGENTS.md as a required "
++    "action before any commercial framing of the site. This is a statement of status, not legal advice."
++)
++
++
++def aa_dependence_note(index_version: str, observed_at: str) -> str:
++    """The upstream-dependence note, naming the Index version and snapshot date of this publication."""
++
++    return (
++        f"Every API cost and Intelligence Index value comes from one upstream, Artificial Analysis ({index_version} and its "
++        f"Coding Agent Index), snapshot observed {observed_at}. Five of the twelve price-performance aggregators surveyed on "
++        f"{RESEARCH_DATE} inherit the same upstream, so agreement with them is not independent confirmation."
++    )
++
++
++def positioning() -> dict:
++    """The positioning block rendered on the README, the methodology and the plans page."""
++
++    return {
++        "claim": CLAIM,
++        "conflictOfInterest": CONFLICT_OF_INTEREST,
++        "neighbours": [dict(item) for item in NEIGHBOURS],
++        "contrast": VALUERANK_CONTRAST,
++        "differs": HOW_VALUERANK_DIFFERS,
++    }
++
++
++def basis_notes(index_version: str, observed_at: str) -> dict:
++    """The plan-basis caveats for one publication snapshot."""
++
++    return {
++        "aaIndexVersion": index_version,
++        "observedAt": observed_at,
++        "unitClaim": PLAN_UNIT_CLAIM,
++        "failureRate": FAILURE_RATE_CAVEAT,
++        "aaDependence": aa_dependence_note(index_version, observed_at),
++        "maximumRule": MAXIMUM_RULE,
++    }
+diff --git a/valuerank/site/evidence.py b/valuerank/site/evidence.py
+index 55485e6..045a86f 100644
+--- a/valuerank/site/evidence.py
++++ b/valuerank/site/evidence.py
+@@ -32,3 +32,16 @@ def route_grade(evidence_class: str | None, same_model_across_efforts: bool = Fa
+     same model's controlled measurement at another effort) is measured evidence under O90, whatever its legacy class."""
+ 
+     return "measured" if same_model_across_efforts else _ROUTE_GRADES.get(evidence_class, "assumption")
++
++
++_MEASUREMENT_GRADES = {
++    "controlled_account_measurement": "measured",
++    "single_seat_measurement": "estimate",
++}
++
++
++def measurement_grade(evidence_class: str | None) -> str:
++    """Grade an independent allowance measurement (data/plan_allowance_measurements.json) by its research class:
++    controlled account measurements are ``measured``, single-seat ones ``estimate``, anything else ``assumption``."""
++
++    return _MEASUREMENT_GRADES.get(evidence_class, "assumption")
+diff --git a/valuerank/site/templates/methodology.html b/valuerank/site/templates/methodology.html
+index 2c93283..5c533b0 100644
+--- a/valuerank/site/templates/methodology.html
++++ b/valuerank/site/templates/methodology.html
+@@ -1,6 +1,7 @@
+ {% extends "base.html" %}
+ {%- from "partials/badge.html" import legend -%}
+ {%- from "partials/fmt.html" import num, usd -%}
++{%- from "partials/positioning.html" import positioning -%}
+ {% block content %}
+ {%- set w = page.workedExample -%}
+ <header class="page-head">
+@@ -11,17 +12,22 @@
+ 
+ <nav class="toc" aria-label="On this page">
+   <ul>
++    <li><a href="#positioning">What ValueRank claims</a></li>
+     <li><a href="#cost">Cost: the SDLC basket</a></li>
++    <li><a href="#plan-basis">Plan basis</a></li>
+     <li><a href="#weights">Quality leaves and weights</a></li>
+     <li><a href="#uncertainty">What the uncertainty outputs cover</a></li>
+     <li><a href="#model-inclusion">Model inclusion</a></li>
+     <li><a href="#worked-example">Worked example</a></li>
+     <li><a href="#evidence-grades">Evidence grades</a></li>
+     <li><a href="#limitations">Limitations</a></li>
++    <li><a href="#licensing">Licensing</a></li>
+     <li><a href="#faq">Questions</a></li>
+   </ul>
+ </nav>
+ 
++{{ positioning(page.positioning) }}
++
+ {%- set m = page.method -%}
+ <section class="block" id="cost" aria-labelledby="cost-title">
+   <h2 id="cost-title" class="section-title">Cost: the SDLC basket</h2>
+@@ -30,6 +36,14 @@
+   <p>On the Plan basis the basket's API cost is divided by the selected subscription route's Value Multiple at full utilisation; a configuration without an eligible route has no Plan cost and is not ranked on the Plan basis (owner decision O224).{% if m.planExploratory %} No Value Multiple is yet identified on the basket itself, so the Plan ranking is labelled exploratory.{% endif %}</p>
+ </section>
+ 
++<section class="block" id="plan-basis" aria-labelledby="plan-basis-title">
++  <h2 id="plan-basis-title" class="section-title">Plan basis: what the unit claims</h2>
++  <p>{{ page.basisNotes.unitClaim }}</p>
++  <p>{{ page.basisNotes.failureRate }}</p>
++  <p>{{ page.basisNotes.aaDependence }}</p>
++  <p>{{ page.basisNotes.maximumRule }} The measurements are listed by measurer on the <a href="/plans/#allowance-evidence">plans page</a>.</p>
++</section>
++
+ <section class="block" id="weights" aria-labelledby="weights-title">
+   <h2 id="weights-title" class="section-title">Quality leaves and weights</h2>
+   <div class="table-wrap" tabindex="0" role="region" aria-label="Dimensions and weights table">
+@@ -113,6 +127,11 @@
+   </ul>
+ </section>
+ 
++<section class="block" id="licensing" aria-labelledby="licensing-title">
++  <h2 id="licensing-title" class="section-title">Upstream data licensing</h2>
++  <p>{{ page.licensing }}</p>
++</section>
++
+ <section class="block" id="faq" aria-labelledby="faq-title">
+   <h2 id="faq-title" class="section-title">Questions</h2>
+   {%- for f in page.faq %}
+diff --git a/valuerank/site/templates/model.html b/valuerank/site/templates/model.html
+index e02f9a0..567d753 100644
+--- a/valuerank/site/templates/model.html
++++ b/valuerank/site/templates/model.html
+@@ -4,8 +4,11 @@
+ {%- from "partials/coverage_bar.html" import coverage_bar -%}
+ {%- from "partials/evidence_drawer.html" import evidence -%}
+ {%- from "partials/footnotes.html" import fn_name, fn_item, fn_section -%}
++{%- from "partials/positioning.html" import allowance_range -%}
+ {% block content %}
+ {%- set s = page.summary -%}
++{%- set routes_by_id = {} -%}
++{%- for r in page.plans %}{% if routes_by_id.update({r.id: r}) %}{% endif %}{% endfor -%}
+ {#- Evidence footnotes number through the dimension, basket-component and route tables in that order. -#}
+ {%- set n_dims = page.dimensions | length -%}
+ {%- set n_cost = n_dims + (page.cost.components | length if page.cost.components else 0) -%}
+@@ -64,7 +67,7 @@
+ 
+ <section class="block" id="plan-routes" aria-labelledby="routes-title">
+   <h2 id="routes-title" class="section-title">Cost and plan routes</h2>
+-  <p class="muted">Cost is the contestant-model API token cost of one run of the SDLC basket: <strong>{{ usd(page.cost.apiUsd, 2) }}</strong> at API rates{% if page.cost.planUsd is not none %} and <strong>{{ usd(page.cost.planUsd, 2) }}</strong> on the plan basis{% endif %}.
++  <p class="muted">Cost is the contestant-model API token cost of one run of the SDLC basket: <strong>{{ usd(page.cost.apiUsd, 2) }}</strong> at API rates{% if page.cost.planUsd is not none %} and <strong>{{ usd(page.cost.planUsd, 2) }}</strong> on the plan basis{% endif %}. {{ page.basisNotes.failureRate }}
+     {% if page.cost.notRanked %}No subscription route is admitted for this model, so it is not ranked on the plan basis (owner decision O224).{% elif page.cost.selectionReason %}Route chosen by: {{ page.cost.selectionReason }}.{% endif %}</p>
+   {%- set pa = page.cost.planAmount %}
+   {%- if pa %}
+@@ -112,6 +115,15 @@
+   {%- else %}
+   <p class="state-box">No subscription route names this model.</p>
+   {%- endif %}
++  <p class="note">{{ page.basisNotes.unitClaim }} Costs and Index values come from {{ page.basisNotes.aaIndexVersion }}, snapshot observed {{ page.basisNotes.observedAt }}.</p>
++  {%- if page.allowanceEvidence %}
++  {%- for entry in page.allowanceEvidence %}
++  {{ allowance_range(entry, routes_by_id) }}
++  {%- endfor %}
++  <p class="small"><a href="/plans/#allowance-evidence">Every measurement by measurer, with method and source</a></p>
++  {%- else %}
++  <p class="note">No independent allowance measurement covers this model's plans.</p>
++  {%- endif %}
+ </section>
+ 
+ {%- set sc = page.scenarios %}
+diff --git a/valuerank/site/templates/partials/positioning.html b/valuerank/site/templates/partials/positioning.html
+new file mode 100644
+index 0000000..6040036
+--- /dev/null
++++ b/valuerank/site/templates/partials/positioning.html
+@@ -0,0 +1,59 @@
++{#- Positioning block and independent allowance evidence, shared by the plans, model and methodology pages.
++    Tables carry no Evidence column (owner request 2026-10-21): each measurement's grade is footnoted through
++    fn_name / fn_item, numbered on from the page's route footnotes. -#}
++{%- from "partials/badge.html" import badge -%}
++{%- from "partials/fmt.html" import num, usd -%}
++{%- from "partials/footnotes.html" import fn_name, fn_item -%}
++{%- macro positioning(pos) -%}
++<section class="block" id="positioning" aria-labelledby="positioning-title">
++  <h2 id="positioning-title" class="section-title">What ValueRank claims</h2>
++  <p>{{ pos.claim }}</p>
++  <p class="note">{{ pos.conflictOfInterest }}</p>
++  <h3 class="subhead">How ValueRank differs</h3>
++  <ul class="plain-list">
++    {%- for n in pos.neighbours %}
++    <li><strong>{{ n.family }}.</strong> {{ n.sites }} {{ n.difference }}.</li>
++    {%- endfor %}
++  </ul>
++  <p>{{ pos.contrast }}</p>
++</section>
++{%- endmacro -%}
++{%- macro span(r, money=false) -%}
++{%- if money -%}{{ usd(r.low, 0) }}{% if r.low != r.high %} to {{ usd(r.high, 0) }}{% endif %}
++{%- else -%}{{ num(r.low, 1) }}&times;{% if r.low != r.high %} to {{ num(r.high, 1) }}&times;{% endif %}{%- endif -%}
++{%- endmacro -%}
++{#- The plan's measured range, then the routes ValueRank prices on that plan among routes_by_id (every route on the
++    plans page; the model's own routes on a model page), naming the measured ones. -#}
++{%- macro allowance_range(entry, routes_by_id) -%}
++{%- set on_plan = entry.routeIds | select("in", routes_by_id) | list -%}
++{%- set measured = entry.measuredRoutes | selectattr("id", "in", routes_by_id) | list -%}
++<p class="note" data-allowance-range="{{ entry.plan }}"><strong>{{ entry.plan }}</strong> ({{ entry.provider }}, {{ usd(entry.planFeeUsd, 0) }} fee): independent measurements put the allowance at {{ span(entry.range.weeklyUsd, true) }} per week, {{ span(entry.range.monthlyMultiple) }} the fee, from {{ entry.range.measurerCount }} measurer{{ "" if entry.range.measurerCount == 1 else "s" }} dated {{ entry.range.earliest }}{% if entry.range.earliest != entry.range.latest %} to {{ entry.range.latest }}{% endif %}.
++  {%- if on_plan %} ValueRank prices {{ on_plan | length }} route{{ "" if on_plan | length == 1 else "s" }} on this plan{% if measured %}; measured: {% for r in measured %}{{ r.planLabel }} at {{ num(r.valueMultiple, 2) }}&times;{{ ", " if not loop.last else "" }}{% endfor %}{% endif %}.{% else %} No ValueRank route is priced on this plan.{% endif %}</p>
++{%- endmacro -%}
++{#- One table per plan; footnote numbers continue from ``start`` and the ids are allow-<plan index>-<row>. -#}
++{%- macro allowance_table(entry, plan_index, start) -%}
++<div class="table-wrap" tabindex="0" role="region" aria-label="{{ entry.plan }} allowance measurements">
++  <table class="data-table">
++    <caption class="sr-only">Independent measurements of the {{ entry.plan }} allowance</caption>
++    <thead><tr><th scope="col" class="col-model">Measurer</th><th scope="col">Reported figure</th><th scope="col" class="col-num">Weekly equivalent (USD)</th><th scope="col" class="col-num">Implied monthly multiple</th><th scope="col">Window or date</th><th scope="col">Method and priced model</th></tr></thead>
++    <tbody>
++      {%- for m in entry.measurements %}
++      <tr>
++        <th scope="row" class="cell-model"><span class="model-id">{% call fn_name("allow-" ~ plan_index ~ "-" ~ loop.index, start + loop.index, m.measurer) %}{% if m.sourceUrl %}<a class="model-name" href="{{ m.sourceUrl }}" rel="noopener">{{ m.measurer }}</a>{% else %}<span class="model-name">{{ m.measurer }}</span>{% endif %}{% endcall %}<span class="model-dev">{{ m.planLabelAsReported }}</span></span></th>
++        <td>{{ m.reportedFigure }}{% if m.note %}<br><span class="muted small">{{ m.note }}</span>{% endif %}</td>
++        <td class="cell-num">{{ span(m.weeklyEquivalentUsd, true) }}</td>
++        <td class="cell-num">{{ span(m.impliedMonthlyMultiple) }}</td>
++        <td>{% if m.window %}{{ m.window.start }} to {{ m.window.end }}<br><span class="muted small">reported {{ m.reportDate }}</span>{% else %}{{ m.reportDate }}{% endif %}</td>
++        <td>{{ m.method }}<br><span class="muted small">Priced model: {{ m.pricedModel }}</span></td>
++      </tr>
++      {%- endfor %}
++    </tbody>
++  </table>
++</div>
++{%- endmacro -%}
++{#- The footnote entries for one plan's measurements, in the same order and with the same ids as the table. -#}
++{%- macro allowance_footnotes(entry, plan_index) -%}
++{%- for m in entry.measurements %}
++{% call fn_item("allow-" ~ plan_index ~ "-" ~ loop.index, m.measurer) %}{{ badge(m.grade, hint=m.evidenceLabel) }} <span class="fn-text">{{ m.evidenceLabel }}{% if m.sourceGrade %}, research source grade {{ m.sourceGrade }}{% endif %}</span> <span class="muted small">{{ m.reportDate }}</span>{% if m.sourceUrl %} <a href="{{ m.sourceUrl }}" rel="noopener">Source</a>{% endif %}{% endcall %}
++{%- endfor %}
++{%- endmacro -%}
+diff --git a/valuerank/site/templates/plans.html b/valuerank/site/templates/plans.html
+index ee14dc0..ebe9f27 100644
+--- a/valuerank/site/templates/plans.html
++++ b/valuerank/site/templates/plans.html
+@@ -2,6 +2,7 @@
+ {%- from "partials/badge.html" import badge, legend -%}
+ {%- from "partials/footnotes.html" import fn_name, fn_item, fn_section -%}
+ {%- from "partials/fmt.html" import num, usd, rank -%}
++{%- from "partials/positioning.html" import positioning, allowance_range, allowance_table, allowance_footnotes -%}
+ {% block content %}
+ {%- set routes_by_id = {} -%}
+ {%- for r in page.plansJson.routes %}{% if routes_by_id.update({r.id: r}) %}{% endif %}{% endfor -%}
+@@ -11,10 +12,12 @@
+   <p class="lead">A flat monthly fee can be a much cheaper way to use a model than paying per token. ValueRank prices the same SDLC basket both ways: at API rates, and on a subscription by dividing that API cost by the plan's Value Multiple, so plan and API-only models can be ranked together.</p>
+ </header>
+ 
++{{ positioning(page.positioning) }}
++
+ <section class="block" id="worked-example" aria-labelledby="example-title">
+   <h2 id="example-title" class="section-title">How the number is built</h2>
+   <ol class="steps">
+-    <li><strong>API cost of the basket.</strong> Artificial Analysis publishes what it cost to run each evaluation on the model at API rates. The SDLC basket adds up seven Intelligence Index evaluations and the Coding Agent Index.</li>
++    <li><strong>API cost of the basket.</strong> Artificial Analysis publishes what it cost to run each evaluation on the model at API rates. The SDLC basket adds up seven Intelligence Index evaluations and the Coding Agent Index. {{ page.basisNotes.failureRate }}</li>
+     <li><strong>Divide by the Value Multiple.</strong> The Value Multiple is how many dollars of API-priced work one subscription dollar buys at full use of the plan. Each route says whether its multiple is a measured capacity, observed consumption or an owner-authorised transfer from another model.</li>
+     <li><strong>The result is the plan cost of one basket run.</strong> It is scored on a log scale against frozen anchors, like the API cost.</li>
+   </ol>
+@@ -36,7 +39,7 @@
+     </table>
+   </div>
+   <div class="callout callout-info">
+-    <p><strong>What this does and does not claim.</strong> It prices one run of the basket on a plan at full utilisation, not what your own usage will cost. Each Value Multiple was measured on its own workload; {% if page.plansJson.identificationYield.exploratory %}none is yet identified on the basket, so the Plan ranking is exploratory{% else %}routes identified on the basket are marked{% endif %}. Assumptions are flagged on every route.</p>
++    <p><strong>What this does and does not claim.</strong> It prices one run of the basket on a plan at full utilisation, not what your own usage will cost. {{ page.basisNotes.unitClaim }} Each Value Multiple was measured on its own workload; {% if page.plansJson.identificationYield.exploratory %}none is yet identified on the basket, so the Plan ranking is exploratory{% else %}routes identified on the basket are marked{% endif %}. Assumptions are flagged on every route.</p>
+   </div>
+ </section>
+ 
+@@ -81,6 +84,17 @@
+   </details>
+ </section>
+ 
++<section class="block" id="allowance-evidence" aria-labelledby="allowance-title">
++  <h2 id="allowance-title" class="section-title">Allowance measurements by measurer</h2>
++  <p class="muted">Where other parties have measured what a plan's allowance is worth at API list rates, their figures are shown here as dated ranges with an evidence class, footnoted like the routes. They are context for the routes ValueRank prices on the plan, never their numerator. Weekly equivalents and implied multiples are the research analyst's arithmetic.</p>
++  {%- for entry in page.plansJson.allowanceEvidence %}
++  <h3 class="subhead">{{ entry.plan }}</h3>
++  {{ allowance_range(entry, routes_by_id) }}
++  {{ allowance_table(entry, loop.index, fn.n) }}
++  {%- set fn.n = fn.n + (entry.measurements | length) %}
++  {%- endfor %}
++</section>
++
+ <section class="block" id="candidates" aria-labelledby="candidates-title">
+   <h2 id="candidates-title" class="section-title">Every candidate side by side</h2>
+   {%- set y = page.plansJson.identificationYield %}
+@@ -103,6 +117,7 @@
+       </tbody>
+     </table>
+   </div>
++  <p class="note" id="upstream-note">{{ page.basisNotes.aaDependence }}</p>
+ </section>
+ 
+ <section class="block" aria-labelledby="legend-title">
+@@ -110,7 +125,7 @@
+   {{ legend() }}
+ </section>
+ 
+-{% call fn_section("Evidence for each route in the routes tables, numbered as in the tables.") %}
++{% call fn_section("Evidence for each route in the routes tables and each allowance measurement, numbered as in the tables.") %}
+   {%- set fn = namespace(n=0) %}
+   {%- for provider, routes in page.routesByProvider.items() %}
+   <h3 class="subhead">{{ provider }}</h3>
+@@ -121,6 +136,13 @@
+     {%- endfor %}
+   </ol>
+   {%- endfor %}
++  {%- for entry in page.plansJson.allowanceEvidence %}
++  <h3 class="subhead">{{ entry.plan }} allowance measurements</h3>
++  <ol class="footnotes" start="{{ fn.n + 1 }}">
++    {{ allowance_footnotes(entry, loop.index) }}
++  </ol>
++  {%- set fn.n = fn.n + (entry.measurements | length) %}
++  {%- endfor %}
+ {% endcall %}
+ {% endblock %}
+ {% block data %}<script type="application/json" id="page-data">{{ page.plansJson | tojson }}</script>{% endblock %}
+diff --git a/valuerank/site/viewmodel.py b/valuerank/site/viewmodel.py
+index 7f455e0..0ce0271 100644
+--- a/valuerank/site/viewmodel.py
++++ b/valuerank/site/viewmodel.py
+@@ -38,9 +38,11 @@ from typing import Any
+ 
+ from valuerank import basket
+ from valuerank import plan_routes
++from valuerank import positioning
+ from valuerank import quality as q
+ from valuerank import value_v3
+ from valuerank.paths import DATA
++from valuerank.plan_allowances import allowance_range, class_label, load_allowance_measurements, route_ids_for_plan
+ from valuerank.plan_costs import COST_WEIGHT_PCT
+ from valuerank.publication import AA_METHODOLOGY_URL, BENCHMARK_URLS, model_inclusion, plan_evidence_label
+ from valuerank.release import DATE, VERSION
+@@ -169,6 +171,7 @@ def _load(data: Path) -> dict[str, Any]:
+         "deepswe": read("aa_deepswe.json"),
+         "bugHunt": read("bug_hunt.json"),
+         "routes": read("plan_cost_routes.json"),
++        "allowances": load_allowance_measurements(data / "plan_allowance_measurements.json"),
+     }
+ 
+ 
+@@ -706,11 +709,56 @@ def _model_doc(source: dict, entry: dict, row: dict | None, inputs: dict, curren
+ # --- plans, benchmarks, TB4 -------------------------------------------------------------------
+ 
+ 
++def _allowance_evidence(inputs: dict) -> list[dict]:
++    """Independent allowance measurements per plan (research Tables 3 and 3b), graded, with the dated range and the
++    ids of the routes priced on that plan. Context beside the routes, never the Plan-basis numerator."""
++
++    routes = {route["id"]: route for route in inputs["routes"]["routes"]}
++    return [
++        {
++            "plan": plan["plan"],
++            "provider": plan.get("provider"),
++            "planFeeUsd": plan["planFeeUsd"],
++            "routeIds": route_ids_for_plan(plan, inputs["routes"]),
++            # The exact controlled measurements ValueRank prices on this plan (not O88 same-model transfers).
++            "measuredRoutes": [
++                {"id": route_id, "planLabel": routes[route_id].get("planLabel"), "valueMultiple": routes[route_id]["valueMultiple"]}
++                for route_id in route_ids_for_plan(plan, inputs["routes"])
++                if routes[route_id].get("evidenceClass") in plan_routes.CONTROLLED_KINDS
++            ],
++            "range": allowance_range(plan),
++            "measurements": [
++                {
++                    "measurer": m["measurer"],
++                    "evidenceClass": m["evidenceClass"],
++                    "evidenceLabel": class_label(m["evidenceClass"]),
++                    "grade": evidence.measurement_grade(m["evidenceClass"]),
++                    "sourceGrade": m.get("sourceGrade"),
++                    "reportedFigure": m.get("reportedFigure"),
++                    "planLabelAsReported": m.get("planLabelAsReported"),
++                    "method": m.get("method"),
++                    "pricedModel": m.get("pricedModel"),
++                    "window": m.get("window"),
++                    "reportDate": m["reportDate"],
++                    "weeklyEquivalentUsd": m["weeklyEquivalentUsd"],
++                    "impliedMonthlyMultiple": m["impliedMonthlyMultiple"],
++                    "sourceUrl": m.get("sourceUrl"),
++                    "note": m.get("note"),
++                }
++                for m in plan["measurements"]
++            ],
++        }
++        for plan in inputs["allowances"]["plans"]
++    ]
++
++
+ def _plans(inputs: dict, entries: dict, v3: dict) -> dict:
+     routes = inputs["routes"]
++    scores = inputs["scores"]
+     measured = {slugify(model_id): row for model_id, row in v3["measuredOnlyPlanView"]["rows"].items()}
+     return {
+         "asOf": routes.get("asOf"),
++        "upstream": {"aaIndexVersion": scores["benchmarkVersion"], "observedAt": scores["observedAt"][:10]},
+         "policy": routes["evidencePolicy"],
+         "identificationYield": v3["identificationYield"],
+         "routes": [
+@@ -747,6 +795,7 @@ def _plans(inputs: dict, entries: dict, v3: dict) -> dict:
+             if entry["rankingEligible"]
+         ],
+         "workedExample": {"slugs": ["claude-opus-5-5", "gpt-6-1-sol"]},
++        "allowanceEvidence": _allowance_evidence(inputs),
+     }
+ 
+ 
+@@ -973,6 +1022,13 @@ def models_page(bundle: Bundle) -> dict:
+     return {"models": models, "rankedCount": ranked, "unrankedCount": len(models) - ranked}
+ 
+ 
++def _basis_notes(bundle: Bundle) -> dict:
++    """The plan-basis caveats (unit, failure rate, upstream dependence, tier rule) for this publication's snapshot."""
++
++    upstream = bundle.plans["upstream"]
++    return positioning.basis_notes(upstream["aaIndexVersion"], upstream["observedAt"])
++
++
+ def model_page(bundle: Bundle, slug: str) -> dict:
+     document = bundle.models[slug]
+     related = [
+@@ -980,7 +1036,9 @@ def model_page(bundle: Bundle, slug: str) -> dict:
+         for m in bundle.rankings["models"]
+         if m["developer"] == document["developer"] and m["slug"] != slug
+     ]
+-    return {**document, "related": related}
++    route_ids = {plan["id"] for plan in document["plans"]}
++    allowance = [entry for entry in bundle.plans["allowanceEvidence"] if route_ids.intersection(entry["routeIds"])]
++    return {**document, "related": related, "basisNotes": _basis_notes(bundle), "allowanceEvidence": allowance}
+ 
+ 
+ def plans_page(bundle: Bundle) -> dict:
+@@ -1007,7 +1065,13 @@ def plans_page(bundle: Bundle) -> dict:
+     providers: dict[str, list] = {}
+     for route in sorted(bundle.plans["routes"], key=lambda item: item["id"]):
+         providers.setdefault(route["provider"], []).append(route)
+-    return {"plansJson": bundle.plans, "workedExample": {"models": example}, "routesByProvider": dict(sorted(providers.items()))}
++    return {
++        "plansJson": bundle.plans,
++        "workedExample": {"models": example},
++        "routesByProvider": dict(sorted(providers.items())),
++        "positioning": positioning.positioning(),
++        "basisNotes": _basis_notes(bundle),
++    }
+ 
+ 
+ def benchmarks_page(bundle: Bundle) -> dict:
+@@ -1086,6 +1150,9 @@ def methodology_page(bundle: Bundle) -> dict:
+         "faq": [{"q": question, "a": answer.format(cost=rankings["costWeightPct"], leaves=len(rankings["dimensions"]) - 1)} for question, answer in FAQ_TEMPLATE],
+         "limitations": [*LIMITATIONS, *([EXPLORATORY_LIMITATION] if rankings["planExploratory"] else [])],
+         "methodologyUrl": AA_METHODOLOGY_URL,
++        "positioning": positioning.positioning(),
++        "basisNotes": _basis_notes(bundle),
++        "licensing": positioning.LICENSING_STATUS,
+     }
+ 
+ 

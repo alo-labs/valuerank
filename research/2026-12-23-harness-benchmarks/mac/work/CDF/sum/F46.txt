@@ -1,0 +1,13 @@
+### Token optimizers benchmark ("The Token Savings Illusion") — 15 add-ons × 3 agents (Reddit → primary site)
+- Primary URL: https://github.com/merlinhu1/token-optimization-research
+- Other URLs traced to it: https://merlinhu1.github.io/token-optimization-research/, https://www.reddit.com/r/ClaudeCode/comments/1xajcnt/i_tested_15_token_optimizers_heres_what_actually/
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: independent researcher (no sponsors), 2026-10-20.
+- Harnesses / models (lane line): Harnesses compared and models used; same-model comparison? **Yes within each agent.** 15 token-saving add-ons (MCP indexes, compressors, hooks, skills) each vs the same agent bare. Agents: Claude Code, Codex CLI, OpenCode (page glossary: "Claude Code runs Claude Opus 5; Codex CLI and OpenCode run …"). Models per agent fixed.
+- Task set / size / metric (lane line): Task set and size; metric: six real upstream bug fixes × 2 repos (JS + Python); 15 tools × 3 agents × 2 repos = 79 combinations tested, promising ones rerun. Metric: cost = fresh input + 0.1×cached + 6×output; noise band from repeated bare runs.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines quoted: "Same six bug fixes, same pinned Claude Code build, no tools installed: across 7 identical runs the bill varied by up to 54.5%."; "Across 15 tools × 3 agents × 2 repos, only 9 of 79 combinations beat that noise when tested again."; "With Claude Code, 7 tools held up on a JavaScript repo and zero on a Python repo."
+- Tier: F — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new**; how read: Lemmy API body + curl primary site. Confidence: **high** for the headline counts (page's per-tool charts are interactive; counts quoted from post + page text).
+- Source lane file(s): d5-social.md (blocks: 376)
+- How read: Lemmy API body + curl primary site. Confidence: **high** for the headline counts (page's per-tool charts are interactive | Confidence (lane): high** for the headline counts (page's per-tool charts are i
+- VERIFY PRIORITY: 2

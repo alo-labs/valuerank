@@ -1,0 +1,5 @@
+Output complete: `d1-boards-b.md` (27 entries, ~37KB, 214 lines) in `/Users/shafqat/projects/harness-benchmarks`, scratch in `work/D1b/`.
+
+New boards found/opened (all advisor leads closed): Voratiq, Sigmabench, LogicStar Agents-in-the-Wild, Next.js Agent Evals, SWT-Bench, Stet, DPAI Arena (rows recovered from JS bundle), LiveSWEBench at liveswebench.ai (CSV rows in JS bundle, same-model), Gosu Evals (agents.js), AIMultiple A-CODE-CLI (Tier A, same Sonnet 4.6), Factory and Bito same-model tests upgraded from D1 capture-only leads to primary sources, Ondemand Harness Arena + Buffon (Tier E, no results), SWE-Agent-Arena live Elo via `/api/leaderboard`, Harbor TB2.0 submission roster (76 entries), HoMM3 Arena (adjacent), Agent Versus, AICharts aggregator. Updates: FrontierHarness Arena (capture and-01), Red Hat leaderboard harness slices, ProgramBench/CodeClash confirmed single-harness/model-only, OpenHands Index + Intelligence.ai still unread (exact 403/JS-shell errors recorded). All captures q01–q28 and and-01–and-06 read and cited; D1 lead retries recorded with exact errors in sections (a)/(b).
+
+<!-- tool calls: {"bash": 41} -->

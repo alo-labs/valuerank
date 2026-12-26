@@ -1,0 +1,13 @@
+### SelfBench (mupt-ai) — Per-repository coding-agent leaderboards from merged PRs
+- Primary URL: https://github.com/mupt-ai/self-bench
+- Other URLs traced to it: https://selfbench.dev, https://docs.selfbench.dev/api/public
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: mupt-ai (dari.dev); site read 2026-12-23; pi board "Released 2026-11-03"
+- Harnesses / models (lane line): Harnesses compared: varies per repository board (model × harness × reasoning settings). Example pi board settings include Pi, Codex, Claude Code harnesses. Same-model comparison? **Partly** — some same-model pairs exist (e.g. GPT-6.1 Sol in Pi High 88.4% vs Codex Low/High 83.7% on pi board); mostly agent+model=settings confounded (Tier B overall, with embedded same-model pairs)
+- Task set / size / metric (lane line): Task set and size: per-repo tasks rebuilt from merged PRs (Harbor-format, hidden tests, oracle/nop/determinism gates). Sizes as printed on index: pi 43 tasks × 18 settings; next.js 38×13; sentry 78×15; supabase 36×12; vercel 47×8; posthog 35×14. Runs-per-task not printed on public pages fetched.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines (selfbench.dev index as fetched): "earendil-works/pi 43 tasks, 18 settings, run by mupt-ai. Most accurate: GPT-6.1 Sol, 88.4% at $0.53 per task." / Pi board row: "GPT-6.1 Sol (Pi) (frontier) Pi High 88.4% $0.53" vs "GPT-6.1 Sol (Codex) Codex High 83.7% $0.55" vs "Claude Opus 5.5 Claude Code High 83.7% $1.44"
+- Tier: C — Harnesses compared: varies per repository board (model × harness × reasoning settings). Example pi board settings include Pi, Codex, Claude Code harnesses. Same-model comparison? **Partly** — some same-model pairs exist (e.g. GPT-6.1 Sol in Pi High 88.4% vs Codex Low/High 83.7% on pi board); mostly agent+model=settings confounded (Tier B overall, with embedded same-model pairs)
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no evidence (sells benchmarking service; "Dari Router" appears as a setting on pi board — router product could be self-interest; **record as unclear**)
+- Status: new | Lane status line: Status: **new**; how read: curl raw HTML (site + pi board) + gh API readme; confidence **high**
+- Source lane file(s): d4-community-b.md (blocks: 346)
+- How read: curl raw HTML (site + pi board) + gh API readme; confidence **high** | Confidence (lane): high**
+- VERIFY PRIORITY: 2

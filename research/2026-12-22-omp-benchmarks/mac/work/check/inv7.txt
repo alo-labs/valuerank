@@ -1,0 +1,141 @@
+== FP8 tokens: are 10,186,260 total or per task? Header in do-not-include README ==
+# do-not-include
+
+Benchmark runs kept as data points but held off the frontier, the charts and the vended `swe-router` model list.
+
+## How the exclusion works
+
+Every chart and frontier generator discovers models with a **shallow** scan of `swe-benchmark-data/`:
+
+```python
+for model_dir in sorted(p for p in data_dir.iterdir() if p.is_dir()):
+    repo_dir = model_dir / harness / skill / repo
+    if not repo_dir.is_dir():
+        continue
+```
+
+A run nested one level deeper is invisible to that scan. `do-not-include` is itself seen as a directory, but `do-not-include/<harness>/<skill>/<repo>` never exists, so it is skipped and nothing downstream sees the runs beneath it. [build_vended_models.py](../../scripts/build_vended_models.py) globs `*/{harness}/{skill}/{dataset}/run-summary.json`, whose single `*` sits at the model level, so a nested path does not match there either.
+
+Moving a model directory in or out of here is therefore the whole mechanism. There is no denylist in code to keep in sync.
+
+**Do not "fix" this by deleting a model's `performance-summary.json` instead.** [plot_cost_quality.py](../../scripts/plot_cost_quality.py) falls back to the run-summary cost estimate when no performance summary exists, and to `0.0` when that is missing too -- so a model with no cost data plots as free and dominates the frontier. Nesting the run is the safe removal; deleting its cost is not.
+
+## What is in here, and why
+
+### qwen3.6-35b-fp8
+
+Qwen3.6-35B-A3B in FP8 on a single L40S (`g6e.4xlarge`), running `/swe3` over `mcp-gateway-registry-v2`. Two harnesses sit side by side under this model, both scored by `openai.gpt-5.6-sol` at high reasoning effort against ref `1.23.0`:
+
+| Harness | Run date | Scored | Mean score | Tokens/task | $/task at c=10 |
+|---|---|--:|--:|--:|--:|
+| [omp](qwen3.6-35b-fp8/omp/swe3/mcp-gateway-registry-v2/run-summary.json) | 2026-09-10 | 21/21 | 59.23 | 10,186,260 | $0.5555 |
+| [codex](qwen3.6-35b-fp8/codex/swe3/mcp-gateway-registry-v2/run-summary.json) | 2026-09-11 | 21/21 | 61.45 | 4,850,652 | $0.2645 |
+
+Neither run failed a task, and both produced 126/126 artifacts. codex scores 2.22 higher on half the tokens, so it costs half as much per task. The score gap is inside the noise: the paired per-task delta is +2.22 with sd 8.27, a 95% confidence interval of -1.32 to +5.75, and codex ahead on 11 of 21 tasks. Its lead concentrates in the `implementation` artifact (52.5 against 46.4) and in the trivial complexity tier (+6.08). It takes 1.68x the turns to get there (2,822 against 1,679), each turn shorter, which is why it replays less transcript.
+
+**Read the token fields with the right convention before reusing these files.** The two harnesses report cache differently, and [token_accounting.py](../../scripts/token_accounting.py) resolves each one:
+
+- **omp**: `cache_read + cache_write` is a partition of `input_tokens`, so `total = input + output`. The detector confirms the signature on 18 of 21 tasks. On the other three the server-side `cache_read` counter overshoots the client-side `input_tokens` by 0.1-0.6%, because the two numbers come from different places, and the 5% tolerance still lands on partition.
+- **codex**: `DISJOINT_CACHE_AGENTS` declares the fields disjoint, so `total = input + output + cache_read`. Raw `input_tokens` therefore counts only fresh prompt tokens (3.65M across the run) where omp's counts the whole prompt (212.5M). Comparing those two fields directly is a units error; compare `total_tokens`.
+
+Both runs price on the same hardware-derived rate as the charts: the cheapest blended $/token in [throughput/qwen3.6-35b-fp8/performance-summary.json](../../../self-hosted/vllm/benchmark-output/throughput/qwen3.6-35b-fp8/performance-summary.json), which is $0.0545/1M at concurrency 10 (6,556 prompt + 55 decode tok/s, $1.298/hr). That sweep's own `min_task_cost_blended_usd` of $0.5555 already is the omp figure, because its `task_input_tokens` of 10,120,244 came from the omp run. State the operating point with any of these numbers: at c=1 the same tokens cost $0.9672 (omp) and $0.4606 (codex), and the box is KV-bound from c=5 on, where `kv_cache_usage.peak` reaches 1.00.
+
+Both are excluded on **cost basis**, not on quality. Two reasons, either of which alone is disqualifying:
+
+1. **The throughput sweep is on a different hardware basis from the fleet.** Every self-hosted point on the published frontier is priced on the canonical `p5en.48xlarge` arm so the whole fleet shares one basis. This model was swept on `g6e.4xlarge` at $1.298/hr, and there is no p5en sweep for it. Charting it would put two hardware bases on one cost axis, which [plot_cost_quality.py](../../scripts/plot_cost_quality.py) explicitly warns against.
+2. **The token counts are confounded with context window.** Both runs used `MAX_MODEL_LEN=262144` against the BF16 run's 200000. A larger window means less auto-compaction and a bigger transcript replayed per turn, and the omp run used roughly double the tokens per task (10.1M input vs 5.2M) for the same score. Whether that is the quantisation or the window is unresolved, and separating them needs an FP8 run at 200000 that is not planned.
+
+The omp run cost **$0.556 per task** on its own g6e basis, against **$0.493** for BF16 on 4x L40S recomputed on the same task tokens. The cheaper hardware does not win, because the box sustains a quarter of the throughput (67 tok/s peak against 145) and the model spends twice the tokens. The codex run at $0.2645 clears that bar, and would beat the BF16 point that currently anchors the cheap end of the omp `/swe3` frontier ($0.2594 at 59.24). That comparison crosses both a hardware basis and a precision, so treat it as the case for running an FP8 sweep on p5en rather than a result.
+
+The serving guide is [qwen3.6-35b-a3b-fp8.md](../../../self-hosted/vllm/models/qwen3.6-35b-a3b-fp8.md); the throughput measurement stays at `self-hosted/vllm/benchmark-output/throughput/qwen3.6-35b-fp8/`, where it is a valid record of what one L40S sustains and is unreachable from the charts while these runs are nested here.
+
+**What they are good for.** They show the model runs at full 256K context on a $1.298/hr single-GPU box at the same quality as its BF16 parent, and they measure what the harness costs on top: same model, same box, same tasks, 2.1x the cost per task under omp. That is a useful answer for anyone sizing a single-developer or small-team deployment, where the hourly rate matters more than throughput-normalised cost per task.
+
+### claude-haiku-5-5-resolved-as-haiku-4-5
+
+A 21-task omp `/swe3` run over `mcp-gateway-registry-v2` on 2026-10-08, requested as `us.anthropic.claude-haiku-5-5` and **answered by Haiku 4.5 on every turn**. omp 18.1.15 had no Claude 5.5 entries in its catalog, and its `--model` is a fuzzy match, so it sent each request to the nearest model it knew, `us.anthropic.claude-haiku-4-5-20251001-v1:0`, and reported no error. Each task's `metrics.json` still records the model the harness asked for, because this run predates the `models_used` field. The `omp-stream.jsonl` files, kept locally and never committed, name Haiku 4.5 on all 21 tasks.
+
+It is excluded on **identity**: the folder name says Haiku 5.5 and the model was Haiku 4.5. The real Haiku 5.5 run is at [claude-haiku-5-5](../claude-haiku-5-5/omp/swe3/mcp-gateway-registry-v2/run-summary.json).
+
+| | Value |
+|---|---|
+--- aws-check fp8 section ---
+FP8 pair re-verified: do-not-include README rows omp 59.23 and codex 61.45, 21/21 each, with line "the paired per-task delta is +2.22 with sd 8.27, a 95% confidence interval of -1.32 to +5.75, and codex ahead on 11 of 21 tasks" and "Both are excluded on cost basis, not on quality." Run-summaries confirm mean_task_score_excl_failed 59.23 (omp) and 61.45 (codex), same judge, same task->ref map.
+--- discovery2-code A3 full ---
+`benchmarks/swe-benchmark-data/do-not-include/README.md` @ abdc7c80f5af… (quoted verbatim):
+
+> "| [omp](qwen3.6-35b-fp8/omp/swe3/mcp-gateway-registry-v2/run-summary.json) | 2026-09-10 | 21/21 | 59.23 | 10,186,260 | $0.5555 |"
+> "| [codex](qwen3.6-35b-fp8/codex/swe3/mcp-gateway-registry-v2/run-summary.json) | 2026-09-11 | 21/21 | 61.45 | 4,850,652 | $0.2645 |"
+> "codex scores 2.22 higher on half the tokens, so it costs half as much per task. The score gap is inside the noise: the paired per-task delta is +2.22 with sd 8.27, a 95% confidence interval of -1.32 to +5.75, and codex ahead on 11 of 21 tasks."
+> "Both are excluded on **cost basis**, not on quality."
+
+Setup quoted from same file: "Qwen3.6-35B-A3B in FP8 on a single L40S (`g6e.4xlarge`), running `/swe3` over `mcp-gateway-registry-v2`. Two harnesses sit side by side under this model, both scored by `openai.gpt-5.6-sol` at high reasoning effort against ref `1.23.0`" and confound: "Both runs used `MAX_MODEL_LEN=262144` against the BF16 run's 200000. A larger window means less auto-compaction…" Run-summary JSONs confirm: omp `"mean_task_score_excl_failed": 59.23, "num_scored": 21` (`…/do-not-include/qwen3.6-35b-fp8/omp/swe3/mcp-gateway-registry-v2/run-summary.json`, judge `"evaluated_at": "2026-09-10T00:17:49.439077Z"`); codex `"mean_task_score_excl_failed": 61.45` (`…/codex/…/run-summary.json`, `"evaluated_at": "2026-09-11T07:12:48.933312Z"`). n = 21 tasks × 1 run. **This is the only OMP-vs-Codex same-model/same-dataset comparison in the repo**; it is excluded from every frontier/chart by design ("Moving a model directory in or out of here is therefore the whole mechanism").
+== HF adapters Qwen for OMP cell detail ==
+## 3. Hugging Face harness adapters — Qwen4 in Oh My Pi (NEW)
+
+- URL: https://huggingface.co/blog/harness-adapters-for-all — read via curl raw HTML (HTTP 200).
+  Title quoted: "Harness Adapters for All, Now!". No ISO date was taken from the HTML head in my
+  read (Brave dated it "2 weeks ago" relative to 2026-12-22); record date as **not read from source**.
+- Quoted setup lines: "We also trained adapters for Oh My Pi, OpenCode, and DeepSeek Harness."
+  "Figure 11 tracks cumulative tasks solved as the per-task output-token limit rises from 0 to 120k
+  for Oh My Pi at xhigh (avg@3 across ~90 Terminal-Bench 2.1 tasks and ~40 SWE-bench Pro hard tasks;
+  low and high base efforts not evaluated)."
+- **Quoted result line (the OMP number):** "Under a 32k token budget, the Oh My Pi adapter looks
+  much stronger than base xhigh (59% versus 41% on Terminal-Bench 2.1, and 48% versus 5% on
+  SWE-bench Pro)."
+- Quoted context: "That same split held on Terminal-Bench 2.1 and SWE-bench Pro: the four shortening
+  adapters used 35–59% fewer output tokens on tasks both versions solved, at roughly the same accuracy"
+  (the four = OpenCode, Pi, Oh My Pi, DeepSeek Harness). And: "Figure 12. Cumulative tasks solved
+  versus output-token limit per task for Qwen4-35B-A3B in Pi, comparing the xhigh adapter against
+  the base model at low, high, and xhigh reasoning effort (avg@2 on ~80 Terminal-Bench 2.1 and
+  ~50 SWE-bench Pro hard tasks)."
+- Harnesses/models: adapters trained per harness (Pi, OMP, Hermes, DeepSeek Harness, OpenCode, Codex
+  named: "All fixes for the harnesses we support (Pi, OMP, Hermes, DeepSeek Harness, OpenCode, Codex)
+  at the moment are merged…"). Models named: Inkling 2 Mini, Qwen4-35B-A3B. This is an adapter-vs-base
+  comparison **within** each harness, not OMP-vs-Pi ranking. The 59%/48% are OMP-adapter-under-32k
+  vs OMP-base-xhigh-under-32k. Do not re-label as OMP vs Pi.
+- Pi comparison in same post (quoted, different harness/model): "on Terminal-Bench 2.1, the Inkling 2 Mini
+  Pi adapter solved 70.8% of the 89 tasks in at least one of three attempts, compared with 56.2% for
+  the base model. Both used Pi at high reasoning effort with a one-hour limit per attempt."
+
+== L24 report model claim: Qwen4-35B-A3B for the OMP cell - is OMP figure model Qwen4 or unspecified? Fig11 in discovery:140-142 says For Oh My Pi at xhigh (avg@3 across ~90... ) no model named there; Fig12 Pi Qwen4. So report attributing Qwen4 to OMP cell may be inference. Check other sources: grep Qwen4 in discovery HF section
+15:3. Hugging Face "Harness Adapters for All" — Qwen4-35B-A3B in Oh My Pi adapter vs base xhigh (§3).
+134:## 3. Hugging Face harness adapters — Qwen4 in Oh My Pi (NEW)
+149:  versus output-token limit per task for Qwen4-35B-A3B in Pi, comparing the xhigh adapter against
+154:  at the moment are merged…"). Models named: Inkling 2 Mini, Qwen4-35B-A3B. This is an adapter-vs-base
+== L15 '5 open models' - capture title says open model singular generic. Models are GLM, DeepSeek, Flint?, Inkling, Qwen - are all open? Ripple excluded. Might be ok but check harness-leaderboard models list: Flint RecursiveSI - not necessarily open? Report wording '5 open models (section3)' - section3 lists them. Could be unsourced adjective 'open'. Minor.
+== L40 macro definition: Terminal-Bench 2.1 (87) DeepSWE v1.1 (108) - harness-leaderboard:145-149 yes
+== L42 group formed against first harness: source? harness-leaderboard:135 'first group is leader...' and brief prompts:33 says group formed against first harness in it. Also capture/board.html? Search allowed
+harness-leaderboard.md:135:> `The board computes a 95% confidence interval for the difference in their scores, from a bootstrap over tasks. If that interval includes zero, … tied: the first group is the leader and every harness tied with it` (board.html Method).
+captures/harness-leaderboard.txt:1341:Running the same harness twice on a task does not always give the same result, so a gap between harnesses matters only if it is larger than that noise. The rerun flip rate is how often two attempts of the same harness disagree on a task; the harness-swap rate is how often one attempt each of two harnesses disagree (in All models, the model-swap rate does the same for two models). The more the swap rate exceeds the rerun rate, the more the harnesses differ beyond chance. This follows arXiv 2610.04433, which found on SWE-bench Verified that swapping the harness flips as many tasks as re-running it. Two harnesses are statistically tied when the 95% confidence interval of their score difference, from a bootstrap over tasks, includes zero. Because a tie is not transitive, the leaderboard groups harnesses from the top: the first group is the leader and every harness tied with it, the next group starts at the best harness not yet grouped and holds every remaining harness tied with that one, and so on, and the harnesses of a group share one rank (=1, then =4 when three share first).
+prompts/REPORT.md:33:- A group is formed against the first harness in it. So say that oh-my-pi sits in a lower group than Pi. Do not say the board tested OMP against Pi directly, unless a pairwise result for that pair is in the board's /api/index or index/public.json. Look for one (in harness-leaderboard.md, the captures, and if needed by curl of those endpoints) and quote it if it exists; if not, say none was found.
+== L42 direct pairwise none in /api/index or index/public.json (checked by curl 2026-12-22) - report claims checked by curl this run; sources: harness-leaderboard.md does not state that search (no vs_head mention). But brief required look. Report's claim is its own check - cannot verify from source files; also numeric diff quoted is vs_head not vs Pi pair. So claim 'No direct...' is actually FALSE if vs_head/vs_leader structures exist? Wait JSON has vs_head and vs_leader per harness, but no pairwise OMP-vs-Pi object. The brief: 'unless a pairwise result for that pair is in /api/index or index/public.json' - JSON may contain pairwise comparisons elsewhere (debug?). Our earlier extraction showed only vs_head/vs_leader. Need check if payload contains pairwise diff matrix.
+/leaderboard/zai-org/GLM-5.3-Flash/stages/full/efforts/low/noise/harness_pairs [{'harnesses': ['oppi', 'mini-swe-agent'], 'flip': 0.302}, {'harnesses': ['oppi', 'grok-build'], 'flip': 0.318}, {'harnesses': ['oppi', 'fx'], 'flip': 0.3231}, {'harnesses': ['oppi', 'claude-code'], 'flip': 0.3151}, {'harnesses': ['oppi', 'opencode'], 'flip': 0.3091}, {'harnesses': ['oppi', 'hermes'
+/leaderboard/zai-org/GLM-5.3-Flash/stages/full/efforts/high/noise/harness_pairs [{'harnesses': ['oppi', 'bionic'], 'flip': 0.2391}, {'harnesses': ['oppi', 'goose'], 'flip': 0.2256}, {'harnesses': ['oppi', 'minimax-code'], 'flip': 0.2452}, {'harnesses': ['oppi', 'opencode'], 'flip': 0.2613}, {'harnesses': ['oppi', 'grok-build'], 'flip': 0.2595}, {'harnesses': ['oppi', 'pi'], 'fl
+/leaderboard/zai-org/GLM-5.3-Flash/stages/full/efforts/_all/noise/harness_pairs [{'harnesses': ['oppi', 'grok-build'], 'flip': 0.2888}, {'harnesses': ['oppi', 'bionic'], 'flip': 0.2718}, {'harnesses': ['oppi', 'opencode'], 'flip': 0.2852}, {'harnesses': ['oppi', 'minimax-code'], 'flip': 0.2743}, {'harnesses': ['oppi', 'fx'], 'flip': 0.288}, {'harnesses': ['oppi', 'mini-swe-agen
+/leaderboard/deepseek-ai/DeepSeek-V4.1-Flash/stages/full/efforts/low/noise/harness_pairs [{'harnesses': ['opencode', 'oppi'], 'flip': 0.2364}, {'harnesses': ['opencode', 'kimi-code'], 'flip': 0.2478}, {'harnesses': ['opencode', 'grok-build'], 'flip': 0.2184}, {'harnesses': ['opencode', 'bionic'], 'flip': 0.2486}, {'harnesses': ['opencode', 'deepseek-harness'], 'flip': 0.2339}, {'harness
+/leaderboard/deepseek-ai/DeepSeek-V4.1-Flash/stages/full/efforts/high/noise/harness_pairs [{'harnesses': ['oppi', 'grok-build'], 'flip': 0.2198}, {'harnesses': ['oppi', 'deepseek-harness'], 'flip': 0.2285}, {'harnesses': ['oppi', 'openhands-sdk'], 'flip': 0.2077}, {'harnesses': ['oppi', 'codex'], 'flip': 0.234}, {'harnesses': ['oppi', 'claude-code'], 'flip': 0.232}, {'harnesses': ['oppi'
+/leaderboard/deepseek-ai/DeepSeek-V4.1-Flash/stages/full/efforts/_all/noise/harness_pairs [{'harnesses': ['oppi', 'grok-build'], 'flip': 0.2333}, {'harnesses': ['oppi', 'opencode'], 'flip': 0.2369}, {'harnesses': ['oppi', 'deepseek-harness'], 'flip': 0.242}, {'harnesses': ['oppi', 'claude-code'], 'flip': 0.2385}, {'harnesses': ['oppi', 'codex'], 'flip': 0.2401}, {'harnesses': ['oppi', 'o
+/leaderboard/RecursiveSI/flint/stages/full/efforts/default/noise/harness_pairs [{'harnesses': ['bionic', 'copilot-cli'], 'flip': 0.1891}, {'harnesses': ['bionic', 'mini-swe-agent'], 'flip': 0.1903}, {'harnesses': ['bionic', 'zcode'], 'flip': 0.19}, {'harnesses': ['bionic', 'goose'], 'flip': 0.1831}, {'harnesses': ['bionic', 'kimi-code'], 'flip': 0.1755}, {'harnesses': ['bionic
+/leaderboard/RecursiveSI/flint/stages/full/efforts/_all/noise/harness_pairs [{'harnesses': ['bionic', 'copilot-cli'], 'flip': 0.1891}, {'harnesses': ['bionic', 'mini-swe-agent'], 'flip': 0.1903}, {'harnesses': ['bionic', 'zcode'], 'flip': 0.19}, {'harnesses': ['bionic', 'goose'], 'flip': 0.1831}, {'harnesses': ['bionic', 'kimi-code'], 'flip': 0.1755}, {'harnesses': ['bionic
+/leaderboard/ricursiveAI/Ripple-65B-Preview/stages/full/efforts/default/noise/harness_pairs [{'harnesses': ['codex', 'copilot-cli'], 'flip': 0.2914}, {'harnesses': ['codex', 'kimi-code'], 'flip': 0.2693}, {'harnesses': ['codex', 'opencode'], 'flip': 0.2822}, {'harnesses': ['codex', 'pi'], 'flip': 0.2674}, {'harnesses': ['codex', 'antigravity'], 'flip': 0.2962}, {'harnesses': ['codex', 'her
+/leaderboard/ricursiveAI/Ripple-65B-Preview/stages/full/efforts/_all/noise/harness_pairs [{'harnesses': ['codex', 'copilot-cli'], 'flip': 0.2914}, {'harnesses': ['codex', 'kimi-code'], 'flip': 0.2693}, {'harnesses': ['codex', 'opencode'], 'flip': 0.2822}, {'harnesses': ['codex', 'pi'], 'flip': 0.2674}, {'harnesses': ['codex', 'antigravity'], 'flip': 0.2962}, {'harnesses': ['codex', 'her
+/leaderboard/thinkingmachines/Inkling-2-Mini/stages/full/efforts/max/noise/harness_pairs [{'harnesses': ['opencode', 'oppi'], 'flip': 0.2625}, {'harnesses': ['opencode', 'cline'], 'flip': 0.2472}, {'harnesses': ['opencode', 'copilot-cli'], 'flip': 0.2618}, {'harnesses': ['opencode', 'mini-swe-agent'], 'flip': 0.2436}, {'harnesses': ['opencode', 'grok-build'], 'flip': 0.242}, {'harnesses
+/leaderboard/thinkingmachines/Inkling-2-Mini/stages/full/efforts/_all/noise/harness_pairs [{'harnesses': ['opencode', 'oppi'], 'flip': 0.2625}, {'harnesses': ['opencode', 'cline'], 'flip': 0.2472}, {'harnesses': ['opencode', 'copilot-cli'], 'flip': 0.2618}, {'harnesses': ['opencode', 'mini-swe-agent'], 'flip': 0.2436}, {'harnesses': ['opencode', 'grok-build'], 'flip': 0.242}, {'harnesses
+/leaderboard/Qwen/Qwen4-35B-A3B-FP8/stages/full/efforts/high/noise/harness_pairs [{'harnesses': ['claude-code', 'openhands-sdk'], 'flip': 0.3008}, {'harnesses': ['claude-code', 'deepseek-harness'], 'flip': 0.2852}, {'harnesses': ['claude-code', 'grok-build'], 'flip': 0.258}, {'harnesses': ['claude-code', 'qwen-code'], 'flip': 0.2915}, {'harnesses': ['claude-code', 'zcode'], 'fli
+/leaderboard/Qwen/Qwen4-35B-A3B-FP8/stages/full/efforts/_all/noise/harness_pairs [{'harnesses': ['claude-code', 'openhands-sdk'], 'flip': 0.3008}, {'harnesses': ['claude-code', 'deepseek-harness'], 'flip': 0.2852}, {'harnesses': ['claude-code', 'grok-build'], 'flip': 0.258}, {'harnesses': ['claude-code', 'qwen-code'], 'flip': 0.2915}, {'harnesses': ['claude-code', 'zcode'], 'fli
+/leaderboard/_all/stages/full/efforts/_all/noise/harness_pairs [{'harnesses': ['oppi', 'opencode'], 'flip': 0.2516}, {'harnesses': ['oppi', 'mini-swe-agent'], 'flip': 0.2562}, {'harnesses': ['oppi', 'bionic'], 'flip': 0.2508}, {'harnesses': ['oppi', 'copilot-cli'], 'flip': 0.2506}, {'harnesses': ['oppi', 'deepseek-harness'], 'flip': 0.2643}, {'harnesses': ['opp
+/leaderboard/_all/stages/full/efforts/high/noise/harness_pairs [{'harnesses': ['oppi', 'grok-build'], 'flip': 0.2647}, {'harnesses': ['oppi', 'openhands-sdk'], 'flip': 0.2618}, {'harnesses': ['oppi', 'deepseek-harness'], 'flip': 0.2788}, {'harnesses': ['oppi', 'claude-code'], 'flip': 0.2799}, {'harnesses': ['oppi', 'bionic'], 'flip': 0.2586}, {'harnesses': ['op
+/leaderboard/_all/stages/full/efforts/low/noise/harness_pairs [{'harnesses': ['oppi', 'opencode'], 'flip': 0.2727}, {'harnesses': ['oppi', 'grok-build'], 'flip': 0.2824}, {'harnesses': ['oppi', 'claude-code'], 'flip': 0.28}, {'harnesses': ['oppi', 'mini-swe-agent'], 'flip': 0.2841}, {'harnesses': ['oppi', 'fx'], 'flip': 0.2834}, {'harnesses': ['oppi', 'kimi-co
+done pair search
+debug keys <class 'bool'>
+top keys ['generated_at', 'leaderboard', 'runs', 'alerts', 'config', 'version', 'debug']
+== L54 I re-verified two claims against section5 and live payload - section5 in harness-leaderboard.md is per-effort rows, NOT _all combined. The two claims (OMP ahead only Qwen/Inkling; costs 4/5) - OMP ahead claim IS in section5 text L262 (per-effort macros show same ordering? GLM high/low Pi>OMP, DeepSeek Pi>OMP, Flint Pi>OMP, Inkling OMP>Pi, Qwen OMP>Pi - yes supports. Cost claim: section5 costs per effort: GLM high OMP0.1848>Pi0.153, low0.1185>0.08274; DeepSeek high0.07681>0.06592 low0.05488>0.05242; Flint OMP0.194<Pi0.2598; Inkling0.1173>0.08803; Qwen0.0502>0.01945 => 4/5 also holds per-effort. So claim stands via section5 even if _all combined numbers not in md.
+262:Per-model order (payload macros): oh-my-pi is **above** Pi on Qwen4-35B-A3B (`0.5763` vs `0.536`) and slightly above on Inkling-2-Mini (`0.4439` vs `0.4377`), and **below** Pi on GLM-5.3-Flash, DeepSeek-V4.1-Flash and Flint (see table). Reading note (no inference): on GLM-5.3-Flash Codex is last on macro at both efforts
+== L58 reward hacking scored 0 (curl feed+README...) frontierharness:154,171-174 yes
+== L71 tau3-bench spelling: report 'tau3-bench' vs source 'τ³-bench' - same thing transliterated, not numeric mismatch
+== L84 v1.0 median vs v1.1 average rule: report states must never compare - brief rule satisfied? Check report does not compare them numerically except stating both on own terms L84 - ok
+== L98 stencil date 2026-02-12 discovery:330, verify:124 yes. 16 models 180 tasks 3 runs discovery:336-338 yes fresh session yes
+== L124 closing caution: single run 25/30 ... first HF per model cells at a single effort - wording: 'the first Hugging Face per model cells at a single effort' - vague but brief rule: for single-run tests say gap too small. HF cells are NOT single run (3 attempts). Report L124 says caution covers ... first HF per model cells at a single effort - that could be misleading: HF per-model _all combines efforts, per-effort cells have 3 attempts each so not single-run. Is that a mismatch? Brief prompts:35 'For single-run tests of 25 or 30 tasks, say...' Report applying caution to HF single-effort cells is extra, not necessarily wrong number. Note as possible brief-rule? Hmm.
+For single run tests of 25 or 30 tasks, the closing caution applies throughout: a gap of a few tasks in one run is too small to settle the order. That caution covers both Composio tests, FrontierHarness v1.0, the first Hugging Face per model cells at a single effort, and the 21 task AWS runs.
+== Curl links check (sample) - do later with curl -I ==

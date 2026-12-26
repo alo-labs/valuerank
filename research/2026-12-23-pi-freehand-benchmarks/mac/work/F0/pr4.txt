@@ -1,0 +1,34 @@
+Count codemode usage and keep child markers out of codemode scripts state=open user=mraad
+## Problem
+
+Freehand mode keeps `codemode`, the default way pi reaches MCP servers, but two things went wrong inside codemode scripts:
+
+1. **A raw child marker leaked through.** Scripts read bash's `structuredContent.output`, which the `tool_result` handler passed through unchanged. A script that ran `pi -p` and returned an object passed the JSON-escaped `[freehand:usage]` line to the model and on to the parent's stdout, where a grandparent could count the child twice. This was seen in a live run.
+2. **Tool-reported usage was not counted.** Codemode reports the usage of `models.classify()` and `models.generateImages()` on its tool result, which the meter and budgets ignored.
+
+## Changes
+
+- `src/index.ts`: rewrite markers in a string `structuredContent.output` the same way as `content`, and add each tool result's own `usage` to the tally. pi reports a nested call's usage on its own event and merges it into the caller's message later, so each call is counted once.
+- `src/pricing.ts`: `tallyToolUsage()`. Tool usage names no model, so tokens with no cost make the cost unknown, as `tallyMessage` does.
+- `scripts/smoke-codemode.sh` / `just smoke-codemode [provider/model]`: a live check that a codemode script sees the `[child run]` summary, not the raw marker, and that `PI_FREEHAND_TOOLS=bash` uses bash alone. It runs `-ne -e builtin:codemode`, so an installed pi-freehand does not load twice.
+- Both smoke scripts: the optional model argument now expands safely under `set -u` on macOS's bash 3.2.
+- README/CHANGELOG/AGENTS: how scripts are checked, `--no-mcp` for bash-only runs (otherwise a late-connecting MCP server can offer `codemode` on turn 1, and that call is refused), `codemode.mode: "only"`, and the limit that a hard budget cannot stop `models.*` calls while a script runs.
+
+## Evidence
+
+- `just check`: typecheck, lint, 46 tests. The 3 new integration tests fail on `main` and pass here, and a unit test covers `tallyToolUsage`.
+- `scripts/smoke-codemode.sh`: **fails on `main`** ("a child marker leaked into the final answer") and **passes on this branch** with `azure-gw/gpt-6.2-sol` (cost n/a provider), with `google/gemini-flash-latest` (meter `$0.03 (self $0.02, 1 child run)`), and under `/bin/bash` 3.2 with no model argument.
+- Not verified live: the `models.*` cost path. No priced classifier or image model was reachable, so it is covered by unit and integration tests only.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01LwxK2Eoc6R2CfwAwseVwF1
+
+hint: if you need to wait for this pull request to be reviewed, merged, or closed before continuing, use this instead of polling:
+    gh event listen --resource https://github.com/seandavi/pi-freehand/pull/4 --event com.github.pull_request.review.submitted.v1,com.github.pull_request.state.changed.v1
+  - It prints the first event as a JSON line on stdout and exits; run it again to wait for the next one.
+  - Add `--timeout` to stop waiting after a while, for example `--timeout 30m`; it then exits with status 8.
+  - Events carry no details; read the pull request to see what changed.
+  - It misses changes made before it starts, so read the pull request once it is running.
+  - See `gh event listen --help` for other event types.
+  - Event subscriptions are in preview and may not be enabled for your account.

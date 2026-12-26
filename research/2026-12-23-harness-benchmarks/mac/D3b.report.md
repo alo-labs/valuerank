@@ -1,0 +1,7 @@
+D3b complete. Full result in `d3-vendors-b.md` (28 entries, additions only; `d3-vendors.md` untouched).
+
+Opened all Advisor leads at primary: Surge (Tier F, 100 tasks/Opus 5.5), Octomind (24/25 scoreboard), TestDino (full 11-agent table: Pi 1,894 to Kiro 31,798 first-call tokens, Tier D), aictrl (6-CLI fresh-container overhead, Tier D), AIMultiple (11 CLIs same Sonnet 4.6 / 17-row combined board — one run, two pages), Render + Endor Fable 5 (verified already in D3), IBM CUGA (adjacent Tier A), Databricks "Try Again" (update to known, model-focused), BenchGen (traced re-report of Harness-Bench + Artificial Analysis, not counted), Snowflake (403 again — no capture exists yet).
+
+New vendor primaries not in D3: 8090 Labs DeepSWE 7×5 matrix, Kimchi ×2 (GLM-5.2 13-pt spread; Kimchi 69.4% vs dsh 47.1%), Builder.io original gauntlet (9m9s vs 16m20s), Snorkel Agentic Coding 1.0/2.0 + SlopCodeBench, JetBrains Junie Eco (Tier F), Cline open evals (Tier F/D), Fireworks execution-tax (adjacent), OpenRouter real-usage ranking (Tier C), LangWatch/LogRocket/Nimbalyst (qualitative/secondary), Agent Versus update (Codex 10/10 published, Claude pending). imec blog located (aistack.imec-int.com) and verified, closing D3's unlocated lead. Full D3 company sitemap sweep done; all captures q01–q31 + and-01..06 read, with leads/errors and queries listed at end of file. Cross-lane duplicates (D4/D1b/D7) flagged to avoid double-counting.
+
+<!-- tool calls: {"bash": 39} -->

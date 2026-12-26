@@ -1,0 +1,5 @@
+Done. Wrote `chart/compute.py` (stdlib only, run with `python3 -I chart/compute.py`), its output `chart/points.json`, and `chart/compute-notes.md`; scratch in `work/compute/`. No other file changed.
+
+Base result: cost index OMP 0.932, Pi 0.641, Claude Code 1.961, Codex 0.853; mean pass rate OMP 60.76, Claude Code 60.19, Pi 60.16, Codex 59.09; frontier Pi and OMP; variant tally Pi 16, OMP 12, Codex 5, Claude Code 3; leaving out Composio Kimi K3 leaves Pi only. Claude Code 1.961 (vs Advisor 1.960) and Codex 0.853 (vs 0.854) trace to one input: data.json uses FH11 Claude Code $1.555 while the Advisor used $1.55; using $1.55 reproduces theirs exactly. Joint bootstrap (20000 draws, seed 1, tests resampled plus binomial pass resampling): Pi 98.8%, OMP 43.9%; the tests-only replication on the same draws gives Pi 98.77%, OMP 48.06%, matching the Advisor (98.7%, 47.9%) within Monte Carlo noise, and a scratch replay of boot.py logic reproduced the Advisor exactly. Full comparison and reasons are in `chart/compute-notes.md`.
+
+<!-- tool calls: {"bash": 11} -->

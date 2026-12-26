@@ -1,0 +1,13 @@
+### Agent Retrieval Bench (arXiv:2607.24882) — upstream file retrieval for coding agents
+- Primary URL: https://arxiv.org/abs/2607.24882
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher sells a contestant: no
+- Harnesses / models (lane line): (harness list in verbatim body subsections below — no single 'Harnesses compared' bullet in lane file)
+- Task set / size / metric (lane line): Task set and size: "427 samples across 25 repositories: 345 positive examples, 50 natural no-gold examples, and 32 counterfactual controls" over "308 base-commit snapshots, 392,000 files, and 7.9 million chunks". Four positive tasks (code2test, comment2context, trace2code, edit2ripple).
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines quoted: "Qwen3-Embedding-4B has the best sample-weighted MRR on positive samples, Qwen3-Embedding-8B the best Recall@20, and RepoMap the best budgeted context yield at 8K tokens" ; "Logged trajectories also miss every gold file on 27-35 percent of samples."
+- Tier: F — Tier: F (retrieval-component comparison feeding agents; scope unclear as a harness ranking)
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new; how read: curl arXiv abs; confidence high. This is the context/memory dimension d7-dimensions.md left as a single HF-dataset lead.
+- Source lane file(s): d7-dimensions-b.md (blocks: 532)
+- How read: curl arXiv abs; confidence high. This is the context/memory dimension d7-dimensions.md left as a single HF-dataset lead. | Confidence (lane): high
+- VERIFY PRIORITY: 2

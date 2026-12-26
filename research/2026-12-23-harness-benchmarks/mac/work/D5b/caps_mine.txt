@@ -1,0 +1,2778 @@
+
+### captures/q01.txt
+[page 1]
+Web results
+FrontierHarness Eval: AI coding agent harness benchmark
+frontierharness.org
+https://frontierharness.org
+Benchmark of 21 AI coding agent harnesses, including Claude Code, Codex CLI and OpenCode, on 5 models and 62 tasks. Leaderboard of pass rate, cost and ...
+AI Coding Agent Benchmarks & Leaderboard
+Artificial Analysis
+https://artificialanalysis.ai › agents › coding-agents
+We measure real-world performance of coding agents on software engineering tasks, including cost, token usage, and execution time.
+HarnessTax: How Much Does the Harness Matter for ...
+Arena AI
+https://arena.ai › blog › coding-agents-harness-tax
+16 Sept 2026 — Harness choice has little effect on task success rate, but can significantly affect the cost on the benchmarks we test. The same model can ...
+AA Coding Agents Leaderboard & Scores — December 2026
+BenchLM
+https://benchlm.ai › Benchmarks
+AA Coding Agents is separate from BenchLM model-only rankings. Its rows combine an agent harness, a host model, execution settings, and provider routing, so ...Read more
+AI Overview
+Coding agent harness benchmarks [Highlight start] measure how much the surrounding scaffolding—prompts, tool schemas, sandboxes, retries, and execution loops—changes cost, speed, and pass rates when holding the underlying LLM constant [Highlight end]. Across recent 2026 evaluations, the harness tax (cost differences on the same model) is consistently much wider than accuracy differences.⁠
+frontierharness.org +5
+Key Benchmarks & Leaderboards
+FrontierHarness Eval: Open benchmark comparing 21 harness configurations across 5 models and 62 tasks (software engineering, science, data, systems, ML, security) on pass rate, cost, and speed.
+Artificial Analysis Coding Agent Benchmarks: Composite index (v2.1) blending FrontierCode-AA 2.0, Terminal-Bench 4.1, and SWE-Atlas-QnA-AA, tracking quality, wall time, token usage, and cost.
+TERMINAL-BENCH: Focuses on agentic terminal execution (4.1), reporting resolution rate, cost, and tokens.
+Harness Bench: Evaluates model-harness effects in sandboxed workflows using task-specific oracles rather than LLM judges.
+Process & multi-turn suites: Guides note specialized suites like StaminaBench (long multi-turn change-request survival) and SkillsBench (curated vs. self-generated skills).⁠
+Artificial Analysis +4
+What the Data Actually Shows
+Big cost swings, modest accuracy gaps: In the HarnessTax analysis on SWE-bench Lite, Claude Code averaged ~2.0× Pi's cost and ~1.6× Codex's cost on shared models, while pass-rate shifts generally stayed within a few points. Databricks' internal multi-million-line repo study likewise found harnesses could more than double per-task spend for the same model and reasoning level without better quality.⁠
+Arena AI +2
+Heavy startup overhead: TestDino's harness-overhead run found a 16.8× spread in initial context sent before doing work—from ~1,894 tokens (Pi) up to ~31,480–31,798 tokens (Claude Code and Kiro CLI), mostly from tool schemas that get re-sent across steps.⁠
+TestDino
+Failure modes aren't just "smarter model" gaps: Summaries of Harness-Bench highlight contract/schema violations and retry/environment handling as major differentiators, and provider-default pairings don't always win every task.
+Practical Ways to Cut Harness Waste
+Benchmark cost per verified pass (not raw token price) on your own repo tasks.
+Trim unused MCP servers/tool schemas, keep repo instructions concise, and filter test logs before they hit context.
+Test pairing open-weight or mid-tier models with lighter harnesses before defaulting to the heaviest stack.⁠
+Databricks +4
+[AI Overview sources]
+frontierharness.org — FrontierHarness Eval: AI coding agent harness benchmark — # FrontierHarness Eval ... # Leaderboard v1.0v1.1 Evaluate your own harness Al...
+Arena AI — HarnessTax: How Much Does the Harness Matter for Coding ... — 16 Sept 2026
+Artificial Analysis — AI Coding Agent Benchmarks & Leaderboard - Artificial Analysis
+Databricks — Benchmarking Coding Agents on Databricks' Multi-Million Line Codebase | Databricks Blog — 8 Jul 2026
+TestDino — Harness Overhead Benchmark: 11 Coding Agents ... - TestDino — 21 Nov 2026 — ## Conclusion This harness overhead benchmark found a 16.8 times spread in what 11 coding agents send before they do anything: 1,8...
+benchgen.com — Harness Benchmarking: The Model + Harness Guide (2026) — 3 Aug 2026 — | Harness-Bench | 106 oracle-checkable tasks × 6 harnesses × 8 models = 5,088 trajectories | 23.8-point gap between best harness (
+TERMINAL-BENCH — TERMINAL-BENCH 4.1 benchmark to measure and evolve with the frontier of agent work. Leaderboard columns: RANK, MOD...
+GitHub — GitHub - aarora79/agentic-coding-harness-benchmarks: Benchmark how well any model performs real-world, long-horizon coding tasks across coding agents (harnesses) -- Claude Code and pi. Run models three ways -- Anthropic on Amazon Bedrock, open-weight on Bedrock via a LiteLLM proxy, or self-hosted on EC2 with vLLM -- score them with an LLM judge, and plot the cost/quality Pareto frontier. — agentic-coding-harness-benchmarks: Benchmarks coding models across harnesses (claude, pi, omp, kiro, codex, strands) on real repo ...
+www.harness-bench.ai — Harness Bench: Measuring Harness Effects in Realistic Agent Workflows — A benchmark for measuring model-harness configuration effects across 300 sandboxed agent tasks in realistic workflo...
+daily.dev·AICodeKing 5m — Harness Arena (Fully Tested): This NEW Benchmark TESTED...
+Sponsored Result
+Choreo Agent Manager - AI Agent Evaluation Metrics — choreolabs.com — https://www.choreolabs.com
+Harness Overhead Benchmark: 11 Coding Agents ...
+TestDino
+https://testdino.com › Blog
+21 Nov 2026 — A harness overhead benchmark measures the input tokens a coding agent sends to the model that do not come from your task: its system prompt, ...Read more
+aarora79/agentic-coding-harness-benchmarks ...
+GitHub
+https://github.com › aarora79 › agentic-coding-harness-b...
+The benchmark harness drives real coding tasks from real repositories through a coding agent, across models and hosting paths, and an independent judge scores
+Harness Benchmarking: The Model + Harness Guide (2026)
+benchgen.com
+https://benchgen.com › Blog
+3 Aug 2026 — Harness benchmarking is the practice of evaluating an AI agent's scaffolding — memory, tools, context management, permissions, and orchestration
+TERMINAL-BENCH
+https://www.tbench.ai
+A benchmark to measure and evolve with the frontier of agent work. Claude Code 65.8 $4.7k 3 Fable 5.2(max) Grok Build 19.7 $3.6k 43
+Best Agent Harnesses in 2026: 32 AI ...
+Modern Data 101
+https://www.moderndata101.com › blogs › what-are-to...
+5 Nov 2026 — Coding Agent Harnesses from Model Vendors and Editors · 1. Claude Code · 2. OpenAI Codex · 3. Gemini CLI · 4. Cursor.Read more
+People also search for: Coding agent harness benchmark review; github; Coding agent benchmark leaderboard; AI coding agent benchmarks; Coding agent harness leaderboard; AI coding benchmark leaderboard; Best coding agents benchmark; Harness benchmark huggingface
+[page 2] https://www.google.com/search?q=coding+agent+harness+benchmark&start=10 — 10 results
+1. Benchmarking Coding Agents on Databricks' Multi-Million ... | Databricks | https://www.databricks.com › All blogs › Platform | 8 Jul 2026 — Benchmark AI coding models using real coding tasks from your organization's merged pull requests, evaluated against existing tests. Databricks ...
+2. Best Agent Harnesses in 2026: 32 AI ... | Modern Data 101 | https://www.moderndata101.com › blogs › what-are-to... | 5 Nov 2026 — Coding Agent Harnesses from Model Vendors and Editors · 1. Claude Code · 2. OpenAI Codex · 3. Gemini CLI · 4. Cursor.
+3. 8 Best AI Agent Harnesses in 2026: Performance, Cost ... | Composio | https://composio.dev › content › best-ai-agent-harnesses | 4 Aug 2026 — Compare 8 AI agent harnesses for Kimi K3 across 25 real-world tasks, including results for accuracy, speed, token use, and cost in 2026.
+4. Harness Arena: How to Compare AI Coding Agent ... | MindStudio | https://www.mindstudio.ai › blog › harness-arena-agent-... | 18 Sept 2026 — Harness Arena lets you judge Claude Code, Codex, OpenCode, and other agent harnesses blind on real coding tasks. Here's how the comparison ...
+5. We Benchmarked Coding Agent Harnesses. Thinking ... | Surge AI | https://surgehq.ai › blog › benchmarking-coding-agent-... | 3 Nov 2026 — We benchmarked 4 coding-agent harness setups on 100 real software engineering tasks. Simply letting Claude think harder beat all of them. The ...
+6. Top Agent Harnesses: Claude Code vs Codex | AIMultiple | https://aimultiple.com › Agentic AI › AI Agents | 20 Jul 2026 — Coding and software engineering tasks. For pure software engineering, Claude Code leads on raw benchmark performance with its 88.6% SWE-bench ...
+7. What is the best harness for AI coding? | Factory | Agent-Native Software Development | https://factory.com › Articles | 28 Sept 2026 — Compare AI coding harnesses using task completion, model flexibility, verification, and cost, with dated Terminal-Bench results and ...
+8. Best AI Coding Agents in 2026: Harness, Cost, and ... | Firecrawl | https://www.firecrawl.dev › blog › best-ai-coding-agents | 7 Dec 2026 — On benchmarks, GPT-5.5 reports 82.7 percent on Terminal-Bench 2.0 and 58.6 percent on SWE-Bench Pro. Notably, Claude Opus 4.7 beats it on SWE- ...
+9. Announcing the Artificial Analysis Coding Agent Index! ... | X · ArtificialAnlys | 1.5K+ likes · 7 months ago | Our new coding agent benchmarks measure how combinations of agent harnesses and models perform on 3 leading benchmarks, token usage, cost ...
+10. DSH: Coding Agent Index Score, Performance & Price | Artificial Analysis | https://artificialanalysis.ai › agents › deepseek-harness | Compared with other coding agents, DSH is below average on the Coding Agent Index, but well priced. It's also notably fast. Its best result uses DeepSeek ...
+
+### captures/q02.txt
+[page 1] 9 results
+1. AI Coding Agent Benchmarks & Leaderboard | Artificial Analysis | https://artificialanalysis.ai › agents › coding-agents | We measure real-world performance of coding agents on software engineering tasks, including cost, token usage, and execution time.
+2. Harness Leaderboard - a Hugging Face Space by ... | Hugging Face | https://huggingface.co › spaces › harness-leaderboard | 14 Dec 2026 — Select a model and a reasoning effort, then view a leaderboard that ranks various coding‑agent harnesses based on multiple runs with confidence | Results | Reliability | Debug
+3. Which Coding-Agent Harness Actually Makes Your Model ... | Medium · Sai Dheeraj Gummadi | 2 weeks ago | The Harness Leaderboard answers a question most AI benchmarks ignore: for a given model, which coding-agent harness should you run it in?
+4. AA Coding Agents Leaderboard & Scores — December 2026 | BenchLM | https://benchlm.ai › Benchmarks | A display-only Artificial Analysis leaderboard for coding-agent systems, combining agent harnesses, host models, and execution settings across software- ...
+5. FrontierHarness Eval: AI coding agent harness benchmark | frontierharness.org | https://frontierharness.org | Benchmark of 21 AI coding agent harnesses, including Claude Code, Codex CLI and OpenCode, on 5 models and 62 tasks. Leaderboard of pass rate, cost and speed.
+6. Harness Leaderboard, with CodeAF added (2026) | AgentField | https://agentfield.ai › Writing › Essays | 29 Nov 2026 — The Harness Leaderboard on Hugging Face asks which coding-agent harness to run an open model in. It holds the model, weights and reasoning ...
+7. Harness Leaderboard - Kimi Code, Hermes, Pi, Claude ... | Reddit · r/LocalLLaMA | 120+ comments · 1 month ago | This web tool lets you pick a model, its stage, and the reasoning effort to see how different coding‑agent harnesses perform. It shows a ... | We NEED a harness benchmark leaderboard : r/AI_Agents | 26 posts | 30 Jun 2026 | which is the best agent harness? : r/LLMDevs - Reddit | 32 posts | 21 Aug 2026 | More results from www.reddit.com
+8. RyanAlberts/best-of-Agent-Harnesses: 🏆 Ranked list ... | GitHub | https://github.com › ryanalberts › best-of-agent-harnesses | 1 day ago — Ranked list of 187 AI agent harnesses, plus templates, playbooks, MCP, and learning resources. Coding harness configs and SDKs
+9. Agent Leaderboard | SkillsBench | https://skillsbench.ai › leaderboard | See how Claude Code, Codex CLI, Gemini CLI, OpenHands, and open-source agents perform with and without skills. The definitive AI agent skills leaderboard.
+[page 2] https://www.google.com/search?q=harness+leaderboard+coding+agents&start=10 — 10 results
+1. Leaderboard - FrontierHarness Eval | frontierharness.org | https://frontierharness.org › leaderboard | Benchmark of 21 AI coding agent harnesses, including Claude Code, Codex CLI and OpenCode, on 5 models and 62 tasks. Leaderboard of pass rate, cost and speed.
+2. Harness Overhead Benchmark: 11 Coding Agents ... | TestDino | https://testdino.com › Blog | 21 Nov 2026 — We measured 11 coding agents in one Playwright repo. The first call alone ranged from 1,894 to 31,798 tokens.
+3. Nine Coding Agents Tested on the Same AI Models - ToKnow.ai | toknow.ai | https://toknow.ai › posts › harness-leaderboard-s... | PDF | 9 Nov 2026 — The Harness Leaderboard is a public scoreboard for developers choosing a coding agent. It keeps the AI model fixed and swaps the program ... | 2 pages
+4. HarnessTax: How Much Does the Harness Matter for ... | Arena AI | https://arena.ai › blog › coding-agents-harness-tax | 16 Sept 2026 — We tested 21 coding agent model–harness combinations across Claude Code, Codex CLI, and Pi to understand how harness choice affects performance ...
+5. Harness Benchmarking: The Model + Harness Guide (2026) | benchgen.com | https://benchgen.com › Blog | 3 Aug 2026 — Quick answer: Harness benchmarking is the practice of evaluating an AI agent's scaffolding — memory, tools, context management, permissions, and ...
+6. A Comparison of AI Agent Harnesses in 2026 | Winder.AI | https://winder.ai › ai-agent-harness-comparison | 20 Aug 2026 — A comparison of AI agent harnesses in 2026: Claude Code, Codex, OpenCode, Qwen Code, DeepSeek Harness, Goose and Zed Agent, plus when you ...
+7. Best AI Coding Agents (December 2026): Ranked by ... - Morph | morphllm.com | https://www.morphllm.com › ai-coding-agent | On the Terminal-Bench 4.1 leaderboard at tbench.ai (December 19, 2026), GitHub Copilot with Copilot Fusion holds the top entry at 71.2%. Codex with GPT-6.3 ...
+8. TERMINAL-BENCH | TERMINAL-BENCH | https://www.tbench.ai | 1, Copilot Fusion(max), GitHub Copilot ; 2, GPT-6.3 Astra(max), Codex ; 3, Opus 5.5(max), Claude Code ; 3, Fable 5.2(max), Claude Code.
+9. Best Agent Harnesses in 2026: 32 AI ... | Modern Data 101 | https://www.moderndata101.com › blogs › what-are-to... | 5 Nov 2026 — 1. Claude Code. Claude Code is Anthropic's terminal coding agent, written in TypeScript and tied to Anthropic models. · 2. OpenAI Codex · 3.
+10. AI Coding Harness Leaderboards | TerminalFeed | terminalfeed.io | https://terminalfeed.io › harnesses | WHAT IS A HARNESS? The harness is the agent scaffold that wraps a base language model: the system prompt, the tools, the file-edit format, ...
+
+### captures/q03.txt
+[page 1] 7 results
+1. Gemini vs Codex vs Claude Code: Does Gemini Have a ... | TeamoRouter | https://teamorouter.com › blogs › claude-vs-gemini-vs-c... | 6 Jul 2026 — Claude Code is strongest at complex reasoning and architecture work, Codex at sandboxed execution and GitHub workflows, Gemini CLI at speed, ...
+2. Claude Code vs Codex vs Gemini CLI: best coding agent 2026 | polprog.pl | https://polprog.pl › Home › Learning › AI | 17 Jul 2026 — An up-to-date comparison of Claude Code, OpenAI Codex, and Gemini CLI: benchmarks, models, pricing, worktrees, subagents, security, privacy…
+3. Codex vs Claude Code vs Gemini CLI: Bug Bounty lab ... | YesWeHack | https://www.yeswehack.com › llm-series-summary | 16 Oct 2026 — Codex went furthest in autonomous exploit validation, Claude Code was strongest at discovery but needed human help to finish, and Gemini CLI ... | How we tested Claude Code... | Claude Code: strong discovery...
+4. Claude Code vs Codex vs Gemini CLI: Which to Use When | Parallel Code App | https://parallelcode.app › blog › claude-code-vs-codex-... | 2 Dec 2026 — Codex CLI was fast across the board. Gemini CLI was quick for straightforward work but sometimes needed more back-and-forth on complex tasks. | Missing: benchmark | Show results with: benchmark
+5. Codex vs Gemini CLI vs Claude Code: 2026 comparison | colombani.ai | https://colombani.ai › ... › AI Agents & Claude Code | 26 Nov 2026 — Codex, Gemini CLI (now Antigravity CLI) and Claude Code compared: pricing, default models, licences and enterprise access, ...
+6. I tested Claude Code, Codex, Gemini, and the most ... | Reddit · r/LLMDevs | 10+ comments · 3 months ago | I tested Claude Code, Codex, Gemini, and the most popular open source models through OpenCode, and compared what each one did to what it said it ... | CLI: Gemini vs Claude Code vs Codex : r/GeminiCLI | 27 posts | 1 May 2026 | It's not Codex vs Claude vs Gemini - use them all! | 60 posts | 1 Sept 2025 | More results from www.reddit.com
+7. Claude Code vs Cursor vs Codex vs Gemini: The 2026 ... | BrainGrid | https://www.braingrid.ai › Blog | 17 Jul 2026 — Cursor shipped a stronger agent. Claude Code shipped a web and cloud experience. Codex shipped local execution. Gemini shipped a CLI.
+[page 2] https://www.google.com/search?q=claude+code+vs+codex+vs+gemini+cli+benchmark&start=10 — 10 results
+1. Gemini CLI vs Claude Code vs Codex: I Benchmarked All ... | Medium · Aniruddha Kawarase | 20+ likes · 8 months ago | I use Gemini CLI for 60% of tasks (quick fixes, exploration, prototyping) and Claude Code for 40% (complex implementations, refactoring, review) ...
+2. Codex vs Claude Code: Gemini CLI, Copilot, Cursor Compared | antonioblago.com | https://www.antonioblago.com › blog › codex-vs-claud... | 1 Nov 2026 — Codex vs Claude Code compared with Gemini CLI, Copilot CLI and Cursor: prices, models, sandbox, benchmarks and my own setup.
+3. Codex vs Claude Code vs Gemini CLI: Terminal AI Agents ... | We The Flywheel | https://wetheflywheel.com › AI Coding Tools | 10 Apr 2026 — In blind evaluations where developers rated output without knowing the source, Claude Code won 67% of comparisons versus Codex CLI's 25%. Claude ...
+4. Claude Code vs Codex vs Gemini CLI and Antigravity CLI | IntuitionLabs | https://intuitionlabs.ai › Articles | 11 Apr 2026 — The key difference is workflow: Claude Code automates project search and changes (minimizing developer effort), whereas Codex/Gemini provide ...
+5. Multi-Agent AI Code Review: Claude vs Codex vs Gemini | Metavert | https://meditations.metavert.io › multi-agent-code-review | 29 Nov 2026 — If you add one reviewer to Claude, Gemini will catch more overall; Codex catches more of the serious bugs Claude misses, in a fraction of the ...
+6. Claude Code vs Codex vs Gemini CLI: 2026 Verdict - Pivio | pivio.app | https://pivio.app › Blog | 29 May 2026 — There's no single winner between Claude Code, Codex, and Gemini CLI in 2026; the right pick tracks your task and your budget.
+7. Claude Code vs. Codex vs. Gemini Code Assist | Educative | https://www.educative.io › blog › claude-code-vs-codex-... | Gemini Code Assist takes the win here because it produced a working solution with minimal additions to the code. Codex produced the cleanest and most readable ...
+8. Gemini CLI vs. Claude Code: Differences and Use Cases ... | DataCamp | https://www.datacamp.com › Blog › Artificial Intelligence | 22 May 2026 — Gemini CLI has a free tier, an open-source codebase, and better fit for Google Cloud workflows. Claude Code has more consistent output on ...
+9. Claude Code vs Codex CLI vs Gemini CLI: 2026 ranking | bunnyhoneyclub.com | https://www.bunnyhoneyclub.com › Blog › Claude | 3 Jul 2026 — Codex CLI wins the benchmark; Claude Code wins the actual daily ... and Codex CLI's 83.4% reflects real strength here, not benchmark gaming.
+10. Claude Code vs OpenAI Codex vs Gemini CLI (2026) - amux | amux.io | https://amux.io › Guides | One-sentence verdict: Claude Code leads on code quality and ecosystem depth; Gemini CLI wins on context window and cost; Codex is the right choice if you're ...
+
+### captures/q04.txt
+[page 1] 9 results
+1. Same Model, Different Harness: Different Coding-Agent ... | arXiv | https://arxiv.org › abs | by S Lewis · 2026 · Cited by 12 — Abstract page for arXiv paper 2608.26218: Same Model, Different Harness: Different Coding-Agent Results. ... We compare two configurations of the ...
+2. Same Model, Different Harness — 8090 Research | 8090 | https://www.8090.ai › research › same-model-different-... | 9 Oct 2026 — Same Model, Different Harness ... Most coding benchmarks rank models, but nobody actually runs a model on its own. Every coding agent pairs a ...
+3. Same Model, Different Coding-Agent Harness | DEV Community | https://dev.to › gabrielanhaia › same-model-different-c... | 25 Oct 2026 — Same Model, Different Coding-Agent Harness: Scores Mostly Held, Cost Moved Up to 3x · Surprise us. That is the whole assignment.
+4. Same Model, Different Results: What Actually Separates AI ... | Kimchi Coding | https://kimchi.dev › blog › same-model-different-harness... | 6 Sept 2026 — Same model, same 89 tasks, same benchmark. The harness made a 13-point difference. Here's what that means. If you compare AI coding tools like ...
+5. AI Coding Agent Benchmarks & Leaderboard | Artificial Analysis | https://artificialanalysis.ai › agents › coding-agents | The same model run through each coding agent harness, at maximum reasoning effort. Each harness uses its default settings, or the settings published for GLM-5.3 ...
+6. Same Model, Different Harness: Different Coding-Agent ... | arXiv | https://arxiv.org › html | 26 Aug 2026 — Both paired arms use the same model weights and therefore share any benchmark exposure in pretraining. This pairing prevents arm assignment from ...
+7. Same Model. Different Harness. 68% to 88%. - Medium | Medium · Aditya Inamdar | 2 months ago | Eight different harnesses, the same 25 tasks, the same model underneath. The success rate went from 68% to 88%. Here is what a harness is, ...
+8. Best Coding Agent Harness 2026: Same Model, 14 ... | benchgen.com | https://benchgen.com › Blog | 10 Dec 2026 — Best Coding Agent Harness 2026: Same Model, 14 Harnesses, Up to 11 Points Apart · The Rank Flip: The Best Harness for One Model Is the Worst for ...
+9. Same Model, 13 Harnesses: What Artificial Analysis Found | CellCog | https://cellcog.ai › Blog › Choosing a platform | 24 Nov 2026 — The result fits what we see on our own side: the same model behaves differently depending on the tools, memory and loop around it. Our harness ...
+[page 2] https://www.google.com/search?q=%22same+model%22+different+harness+coding+agent+benchmark&start=10 — 10 results
+1. Same Model, Different Harness: Different Coding-Agent ... | DAIR.AI | https://academy.dair.ai › papers › the-harness-moves-w... | 26 Aug 2026 — ... coding agent's benchmark number is a property of the model-plus-harness. ... Same Model, Different Harness: Different Coding-Agent Results. Sydney ...
+2. Same Model, Different Harness: Different Coding-Agent Results | Semantic Scholar | https://www.semanticscholar.org › paper › Same-Model... | Same Model, Different Harness: Different Coding-Agent Results · S. Lewis · Published 26 August 2026 · Computer Science.
+3. HarnessTax: How Much Does the Harness Matter for ... | Arena AI | https://arena.ai › blog › coding-agents-harness-tax | 16 Sept 2026 — The same model often achieves a similar success rate at substantially different costs. GPT-5.6 Luna offers the lowest cost on both benchmarks, ...
+4. FrontierHarness tested 9 agent harnesses with same ... | Reddit · r/AI_Agents | 10+ comments · 3 months ago | FrontierHarness tested 9 harnesses on 30 tasks using the same model. Claude Code and DSH Creator both passed 19. Median cost per pass: $18.34 vs ...
+5. Same Model, 17x the Cost: How Your Harness Decides ... | AgentConn | https://agentconn.com › blog › eval-harness-benchmark-... | 2 Sept 2026 — The same model in a different harness could score 67% or 95%. What This Means for You. The "best model" question was a 2024 question. In 2026 ...
+6. The Harness Tax: Agent Benchmark on One Model | prompt2bot | https://prompt2bot.com › blog › the-harness-tax-bench... | 3 Sept 2026 — Testing identical customer service exchange flows on the same model, the standard reference harness emitted 3,406 completion tokens of ...
+7. What is an AI coding harness? Harness vs agent vs model | Contenox | https://contenox.com › Basics | 21 Nov 2026 — The short version, as LangChain puts it: agent = model + harness. Swap the harness and the same model behaves differently, sometimes by a lot.
+8. The harness is the runtime. Same model. ... | X · paddix | 150+ likes · 5 months ago | The Databricks coding-agent benchmark has a big takeaway: The harness is the runtime. Same model. Same codebase. Very different cost/perf.
+9. Coding Agent Benchmarks: Why a Leaderboard Is Not Your ... | yagni.app | https://yagni.app › blog › coding-agent-benchmark | 25 Oct 2026 — Why do the same model's scores disagree across leaderboards? Because the harness is doing more of the work than the leaderboard admits. A ...
+10. Harness Overhead Benchmark: 11 Coding Agents ... | TestDino | https://testdino.com › Blog | 21 Nov 2026 — Same model, different harness: the cost gap without the accuracy gap. Study (2026), Harnesses compared, Overhead finding, Accuracy finding. Liu ...
+
+### captures/q05.txt
+[page 1] 9 results
+1. Best AI Coding Agents: Arena Performance & Rankings | Arena AI | https://arena.ai › Leaderboard › Agent | 20 hours ago — 1 Claude Fable 5.2 (Max) · 2 GPT-6.3 Astra (Max) · 3 Claude Opus 5.5 (Max) · 4 GPT-6.3 Astra (Medium) · 5 Claude Sonnet 5.5 (Max) · 6 Gemini 4 Neon ( ...
+2. Agent Arena Leaderboard: AI Agent Rankings & Benchmarks | Arena AI | https://arena.ai › leaderboard › agent | 20 hours ago — See which AI agents perform best on real coding, chat, and work tasks. Explore rankings, performance, and reliability based on 1.5M+ ...
+3. AI Coding Agent Leaderboard: PR Arena | AI Coding Agent Leaderboard | https://prarena.ai | AI Coding Agent Leaderboard #1 OpenAI Codex 9,992,845 ready / 10,426,521 all PRs 91.2% Success Rate ready #2 Cursor Agents 1,882,552 ready. Copilot coding ...
+4. AI Coding Agent Benchmarks & Leaderboard | Artificial Analysis | https://artificialanalysis.ai › agents › coding-agents | We measure real-world performance of coding agents on software engineering tasks, including cost, token usage, and execution time.
+5. AI Coding Leaderboard: Best AI Models for Coding | Arena AI | https://arena.ai › leaderboard › code | Find the best coding model based on real user evaluations. See live rankings for writing code and shipping working apps, from developer votes on real builds.
+6. Arena Leaderboard - a Hugging Face Space by lmarena-ai | Hugging Face | https://huggingface.co › spaces › arena-leaderboard | Open this page to see the LMArena leaderboard displayed directly in a full‑screen view. The page requires no input; it simply loads and shows the ...
+7. DesignArena (Agentic) Leaderboard - Intelligence.AI | intelligence.ai | https://intelligence.ai › code › overall-agentic | DesignArena (Agentic) ; #1. Claude Opus 5.5 (high). 1463 ; #2. GPT-6 Astra (max). 1402 ; #3. GPT-6.3 Astra (max). 1397 ; #4. GPT-6.1 Sol (max). 1387 ; #5. Claude ...
+8. Arena Leaderboard: Official AI Model Rankings & ... | Arena AI | https://arena.ai › leaderboard | Coding Index. Which agents are best at real coding work? 1 Claude Fable 5.21,492; 2 GPT-6.3 Astra (Max)1,428; 3 Claude Opus 5.5 (Max)1,422. Alignment Index.
+9. Arena.ai | X · arena | 250.5K+ followers | Dive into the Agent Arena Index: Agent Arena Leaderboard: AI Agent Rankings & Benchmarks · From arena.ai.
+[page 2] https://www.google.com/search?q=coding+agent+arena+leaderboard&start=10 — 10 results
+1. AI Model Leaderboards & Benchmarks | Scale AI | https://labs.scale.com › leaderboard | Explore leaderboards with expert-driven LLM benchmarks and updated AI model rankings across coding, reasoning and more.
+2. Kilo - Best AI Coding Models 2026 | Live AI Leaderboard | Kilo Code | https://kilo.ai › leaderboard | Compare the best AI coding models by real Kilo usage, industry benchmarks, pricing, speed, and context window. See live rankings for coding and agent ... | Missing: arena ‎| Show results with: arena
+3. SWE-bench Leaderboards | SWE-bench Leaderboards | https://www.swebench.com | Official Leaderboards ; 29. GPT-5. OpenHands, 71.80 ; 10. GPT 5.2 high. mini-SWE-agent, 71.80 ...
+4. Arena.ai Agents Leaderboard or DeepSWE is the way to ... | Reddit · r/codex | 30+ comments · 6 months ago | Arena.ai Agents Leaderboard or DeepSWE is the way to go for comparing coding models - OpenAI is leading. Comparison.
+5. AgentArena Leaderboard & Model Scores | llmleaderboard.com | https://llmleaderboard.com › Benchmarks | 16 Nov 2026 — AgentArena results. Each row identifies its benchmark version and evaluation track. Scores from different versions are not directly comparable.
+6. Agent Arena: A Platform for Evaluating and Comparing ... | Gorilla, Berkeley | https://gorilla.cs.berkeley.edu › blogs › 14_agent_arena | Check out the latest rankings for each category on our leaderboard: Agent Arena Leaderboard. ⚖️ Evaluating Agents with the Extended Bradley-Terry Model. The ...
+7. Rankings | Dabl Club | dablclub.com | https://dablclub.com › rankings | A leaderboard of coding agents and models — agent harnesses ranked by their best model, and models ranked across 9 public benchmarks.
+8. Make Sure Coding Agents Choose Your Skill - Skills Arena | skillsarena.ai | https://www.skillsarena.ai › leaderboard | The Leaderboard is being built. Public skill rankings and competitive stats are on the way.
+9. LiveBench 2.0 - A challenging, contamination-free long ... | LiveBench | https://livebench.ai | Leaderboard ; ▸. Claude Opus 5.5. 82.3, 72.8, 84.5 ; ▸. Gemini 4 Carbon. 82.2, 71.8, 80.8 ...
+10. Coding Agents Rankings | OpenRouter | https://openrouter.ai › Apps | Coding Agents ranked by token usage on OpenRouter: Hermes Agent, pi, Claude Code, and 47 more.
+
+### captures/q06.txt
+[page 1] 8 results
+1. Claude Code vs Codex vs OpenCode: Which AI ... | Medium · unicodeveloper | 550+ likes · 7 months ago | Codex (GPT-5.5) wins on terminal/shell work. Terminal-Bench 2.0 measures real-world agentic tasks in a shell: Claude Opus 4.7 wins on hard ... | What Each Tool Actually Is | The Benchmark Deception | UI/UX: Three Different...
+2. Best AI coding agents 2026: ranking and comparison | Contenox | https://contenox.com › Compare | 4 Nov 2026 — Claude Code and Codex occupied the top positions in the public Terminal-Bench 4.0 results. OpenCode had no submitted row, so this comparison ...
+3. Claude Code vs OpenCode: Coding Agent Comparison | Artificial Analysis | https://artificialanalysis.ai › coding-agents › comparisons | Comparison ; Terminal-Bench 4.1. 69. 40. Claude Code has a higher Terminal-Bench 4.1 score than OpenCode ; SWE-Atlas-QnA-AA. 58. 59. OpenCode has a higher SWE- ...
+4. Every AI Coding Agent Ranked: Terminal-Bench 2.0 ... | We The Flywheel | https://wetheflywheel.com › AI Coding Tools | 25 May 2026 — Claude Code outperforms Codex on code quality benchmarks (SWE-bench, blind evaluations) that test different skills. Is Roo Code better than ...
+5. Claude Code vs Codex vs OpenCode: The Honest Verdict ... | HackerNoon | https://hackernoon.com › claude-code-vs-codex-vs-ope... | 15 Jul 2026 — OpenCode is the slowest, the most RAM-hungry, and the most prone to release-day roughness. And all three share one failure mode: they produce ...
+6. Claude Code, Codex, OpenCode, OpenClaw, Hermes, mini ... | efraingaray.com | https://efraingaray.com › Home › Blog | 25 Oct 2026 — No difference between two harnesses survives the multiple-comparison correction. OpenCode was the cheapest and fastest; Raven, the most ...
+7. TERMINAL-BENCH | TERMINAL-BENCH | https://www.tbench.ai | A benchmark to measure and evolve with the frontier of agent work. Claude Code 65.8% ± 3.1% Claude Code 63.9% Claude Code 23.6% | Missing: opencode ‎| Show results with: opencode
+8. Best Terminal Coding Agents in 2026 - Critique CLI | critique.sh | https://www.critique.sh › Blog | 16 Aug 2026 — Compare the best terminal coding agents in 2026: Claude Code, Codex CLI, OpenCode, Aider, talks to a model, edits files, and runs commands. ...
+[page 2] https://www.google.com/search?q=terminal-bench+agents+comparison+opencode+claude+code+codex&start=10 — 10 results
+1. Codex vs Claude Code vs OpenCode vs Cursor | Context.dev | https://www.context.dev › blog › codex-vs-claude-code... | 18 Oct 2026 — OpenCode feels a lot like Claude Code in the terminal: a TUI, plan and build agents, subagents, skills, hooks, and MCP. The difference is ...
+2. Codex vs Claude Code (Nov 2026): Prices, Limits, Benchmarks | openchamber.dev | https://openchamber.dev › Blog | 16 Nov 2026 — Claude Code with Opus 5.5 solves more tasks on the public agent benchmarks: 65.8% against 60.9% for Codex with GPT-6.1 Sol on Terminal-Bench 4.1 ...
+3. Terminal-Bench 4.1: Copilot vs Claude Code vs Codex ... | YouTube · NextGenTools | 6 views · 6 days ago | 8:05 | In December 2026, autocomplete is dead and autonomous terminal coding agents are fighting over real production repositories.
+4. Best AI Coding Agents (December 2026): Ranked by ... - Morph | morphllm.com | https://www.morphllm.com › ai-coding-agent | On Terminal-Bench 4.1 (December 2026), GitHub Copilot + Copilot Fusion leads at 71.2%, Codex + GPT-6.3 Astra scores 68.2%, and Claude Code + Opus 5.5 / Fable ...
+5. Claude Code vs Codex vs Aider: 2026 CLI Agent ... | CodeMySpec | https://codemyspec.com › Blog | 17 Mar 2026 — At a glance: Claude Code, Codex, Gemini CLI, Aider, OpenCode and Goose compared: current models, prices, limits, and which ones have benchmark ...
+6. Claude Code vs Codex vs OpenCode vs Pi: what's different? | learnosapp.com | https://learnosapp.com › blog › claude-code-vs-codex-vs... | 3 Oct 2026 — Claude Code and Codex both enforce limits at the OS level, not just in prompts. OpenCode gives you fine-grained allow/ask/deny rules but no OS ...
+7. opencode vs Codex vs Claude Code: Which Coding Agent? | Aleksei Aleinikov | https://www.alekseialeinikov.com › ... › Topics › AI | 14 Jul 2026 — A vendor-neutral comparison of the three AI coding agents that matter today — Claude Code, Codex, and opencode: how the agent loop works, where ...
+8. What is the best harness for AI coding? | Factory | Agent-Native Software Development | https://factory.com › Articles | 28 Sept 2026 — With Claude Opus 5.5, Droid scored 3.0 to 7.6 points higher than Cursor, OpenCode, Devin, and Claude Code. These are Factory-reported results ...
+9. OpenCode vs Codex vs Claude Code (2026 Comparison) | Nimbalyst | https://nimbalyst.com › blog › claude-code-vs-codex-vs... | 1 Feb 2026 — OpenCode was 78% slower overall but more thorough (more tests generated). Claude Code is built for speed; OpenCode is built for thoroughness.
+10. OpenCode vs Claude Code vs Codex CLI - ai.dosa.dev | ai.dosa.dev | https://ai.dosa.dev › Blog | 24 Oct 2026 — OpenCode, Claude Code, and Codex CLI compared on license, model choice, pricing, permissions, and automation, with facts checked against each ...
+
+### captures/q07.txt
+[page 1] 8 results
+1. Claude Code vs OpenCode: Coding Agent Comparison | Artificial Analysis | https://artificialanalysis.ai › coding-agents › comparisons | Token Usage per Task. 21.9M · 17.7M · OpenCode has a lower token usage per task than Claude Code ; Cache Hit Rate. 94%. 97%. OpenCode has a higher cache hit rate ...
+2. OpenCode vs Claude Code (2026): Which AI ... | Nimbalyst | https://nimbalyst.com › Blog | 26 Apr 2026 — OpenCode wins on openness, model choice, and LSP-aware self-correction. Claude Code wins on speed, polish, and raw model quality on complex ...
+3. OpenCode vs Claude Code (2026): After 100 hours of usage | Composio | https://composio.dev › content › claude-code-vs-open-c... | 11 Jun 2026 — Claude Code wins if you want state-of-the-art models (Opus) at a discounted price and ease of use. Pick OpenCode if you want a low-cost ... | Pricing: Claude Code vs... | Memory: CLAUDE.md vs... | Models: Claude Code vs...
+4. OpenCode vs Claude Code (2026): An Honest Comparison | Totalum | https://www.totalum.app › Home › Blog | 7 Jul 2026 — OpenCode wins on openness, model choice, local model support, and cost control. Claude Code wins on speed, ease of use, and access to ... | Quick Answer | What OpenCode and Claude... | OpenCode vs Claude Code...
+5. Claude Code vs Codex vs OpenCode: Which AI ... | Medium · unicodeveloper | 550+ likes · 7 months ago | Claude Code (Opus 4.7) leads on SWE-bench Pro (64.3% vs 58.6%), which tests harder real-world multi-file problems. Codex (GPT-5.5) leads on SWE ...
+6. OpenCode vs Claude Code (December 2026) - Morph | morphllm.com | https://www.morphllm.com › Comparisons | Claude Code completes tasks ~45% faster, but OpenCode generates ~29% more tests. top models score ~77% on Pro vs 87%+ on Verified.
+7. Benchmarking Claude Code vs. OpenCode on AutoAgents | Simon Shine | https://simonshine.dk › articles › autoagents-claude-vs-o... | 22 Feb 2026 — While Claude Code's execution is faster, the OpenCode CLI feels more snappy with better modern terminal integration, e.g. copy-paste buffering ...
+8. OpenCode vs Claude Code: 29% More Tests, 78% Slower | AlterSquare | https://altersquare.io › Blog | 24 Feb 2026 — OpenCode also excelled in test generation, producing 94 tests in benchmarks compared to Claude Code's 73, a 29% increase in coverage. However, ...
+[page 2] https://www.google.com/search?q=opencode+vs+claude+code+benchmark&start=10 — 10 results
+1. Claude Code vs OpenCode: Which Terminal AI ... | Firecrawl | https://www.firecrawl.dev › blog › claude-code-vs-ope... | 1 Jun 2026 — Claude Code vs OpenCode: Which ... A controlled benchmark found Claude Code faster and OpenCode more thorough using the same model.
+2. Claude Code vs Codex vs OpenCode: The Honest Verdict ... | HackerNoon | https://hackernoon.com › claude-code-vs-codex-vs-ope... | 15 Jul 2026 — Codex wins when the hard part is volume and throughput on well-specified tasks. OpenCode wins when the constraint is control: a specific model, ...
+3. OpenCode vs Claude Code: An Honest Comparison (2026) | Git AutoReview | https://gitautoreview.com › Blog | 19 Oct 2026 — OpenCode ships under MIT and Claude Code does not ship its source at all. That is the cleanest line between them, and it decides more than most ...
+4. OpenCode vs Claude Code: Real Threat or Just Another ... | Guayoyo Tech | https://guayoyo.tech › Blog | 19 May 2026 — When comparing both using the same model (Claude Sonnet 4.5), Claude Code wins by 8 percentage points on complex tasks. In independent tests ...
+5. I benchmarked Claude Code and OpenCode on a heavy ... | LogRocket Blog | https://blog.logrocket.com › benchmarked-claude-open... | 28 May 2026 — OpenCode had the cleaner run in this benchmark. It finished faster and did not introduce code-level migration mistakes. Claude Code's run was ...
+6. OpenCode vs Claude Code: Which Agentic Tool Should ... | DataCamp | https://www.datacamp.com › Blog › Artificial Intelligence | 22 Jul 2026 — OpenCode took nearly twice as long overall, but generated 29% more tests. The extra time came from OpenCode running full test suites and safety ...
+7. OpenCode vs ClaudeCode as agentic harness test | Reddit · r/opencodeCLI | 10+ comments · 9 months ago | TLDR: On refactoring task OpenCode with Sonnet 4.6 performed significantly better than Claude Code with same model and a bit cheaper (but ...
+8. OpenCode vs Claude Code: Which AI Coding Assistant Is ... | Get Orchestra | https://www.getorchestra.io › ... › Comparisons | 28 Sept 2026 — OpenCode vs Claude Code compared on architecture, real cost per developer, model choice and governance, and which one fits your team.
+9. OpenCode vs Claude Code: 2026 Comparison | NeuralTrust | https://neuraltrust.ai › Blog | 10 Nov 2026 — Claude Code holds the top two rows on the official Terminal-Bench 4.0 leaderboard, with Opus 5.5 at 64.8%. OpenCode is not listed there. On the ...
+10. OpenCode vs Claude Code 2026: Agent Comparison | Spokenly | https://spokenly.app › Blog | 30 Jun 2026 — OpenCode is better if provider choice, open-source control, and a vendor-neutral agent matter most. Claude Code is better if you want ... | Missing: benchmark ‎| Show results with: benchmark
+
+### captures/q08.txt
+[page 1] 9 results
+1. Aider vs Claude Code: Pricing, Autonomy & Verdict (2026) | Codegen | https://codegen.com › Comparisons | 25 Jun 2026 — Aider wins on cost transparency and control. Claude Code's pricing buys more capability but introduces metering friction that is hard to predict ...
+2. Aider vs Claude Code (2026): $0 With Any LLM vs ... - Morph | morphllm.com | https://www.morphllm.com › Comparisons | Claude Code scored 55.5% but required 745 seconds and 397K tokens. Claude Code is more accurate, but 3x slower and uses 3x more tokens. Aider wins on cost and ...
+3. Claude Code vs Aider in 2026 | Build This Now | https://www.buildthisnow.com › Blog | 19 Jun 2026 — Claude Code and Aider are both terminal agents. Claude Code is a paid subscription with a 1M-token context and managed sessions. Aider is free, ...
+4. Aider vs Claude Code: Terminal-Based AI Coding Agents ... | Zen van Riel | https://zenvanriel.com › ai-engineer-blog › aider-vs-cla... | 24 Jan 2026 — Claude Code handles the planning and execution. Faster but requires more trust. (Aider advantage): Aider lets you use cheaper models for simple ...
+5. Aider vs Claude Code in 2026: Git-First Open Source vs ... | developersdigest.tech | https://www.developersdigest.tech › Blog | 18 Apr 2026 — Aider is git-first and model-agnostic by design. · Claude Code is runtime-first with subagents, hooks, and deeper workflow orchestration.
+6. Aider vs Claude Code in 2026: honest comparison | Bleak AI | https://bleakai.com › Comparisons | →In benchmarks, Claude Code scored 55.5% on combined tasks vs Aider's 52.7% →Claude Code's code works without human edits 78% of the time vs 71% for Aider
+7. Aider vs Claude Code: Open-Source CLI vs Anthropic's ... | Kunal Ganglani | https://www.kunalganglani.com › Blog | 10 May 2026 — Aider wins on flexibility, cost, and open-source values; Claude Code wins on agentic depth. But run Claude's model inside Aider and the gap ...
+8. Aider Uses 4.2x Fewer Tokens Than Claude Code (2026) | morphllm.com | https://www.morphllm.com › Comparisons | Claude Code uses 4.2x more tokens than Aider on the same tasks, but its code works without human edits 78% of the time (vs. 71% for Aider).
+9. At last, Claude 4's Aider Polyglot Coding Benchmark ... | Reddit · r/ClaudeAI | 60+ comments · 1 year ago | The coding problems are secondary; the aider benchmark is designed to test a model's ability to control aider and perform diff and whole edits ... | How does Claude Code perform against aider? - Reddit | 23 posts | 7 Jun 2025 | Aider LLM leaderboards and benchmark results - Reddit | 63 posts | 27 May 2025 | More results from www.reddit.com
+[page 2] https://www.google.com/search?q=aider+vs+claude+code+benchmark&start=10 — 10 results
+1. Claude Code vs Aider - by Andrew Keenan Richardson | Substack · Mechanistic Mind | 8 likes · 1 year ago | Aider maintains a sophisticated repo map, but involves the user in decisions about what files to focus on. Winner: Claude Code. Aider is ...
+2. Aider vs Claude Code 2026: CLI AI Agent Comparison | QASkills.sh | https://qaskills.sh › Compare | Aider and Claude Code are the two leading CLI AI agents in 2026. Aider is the open-source pioneer — git-integrated, model-agnostic, BYO API key.
+3. Claude Code vs Aider (2026): Anthropic Agent vs Open ... | skills-hub.ai | https://skills-hub.ai › Compare | 5 days ago — Short answer. Claude Code wins on agent autonomy, sub-agents, scheduled tasks, and IDE integrations. Aider wins on simplicity, git-aware diffing ...
+4. I Tested Claude Code, Codex, Gemini CLI, and Aider Back- ... | Artificial Intelligence in Plain English | https://ai.plainenglish.io › i-tested-claude-code-codex-g... | 6 Apr 2026 — I Tested Claude Code, Codex, Gemini CLI, and Aider Back-to-Back. Here's What I Actually Bill With. Benchmarks don't pay invoices.
+5. Claude Code vs Aider (2027): We tried both - see who wins | rfp.wiki | https://www.rfp.wiki › ... › Claude Code | 21 Nov 2026 — Claude Code 3.6 ⭐ (1533 reviews) vs Aider 3.5 ⭐. Side-by-side AI Code Assistants (AI-CA) comparison across Code Generation & Completion ...
+6. Aider vs Claude Code: Which AI Agent Is Better? (2026) | Standard Compute | https://standardcompute.com › Best AI Agent | In our editorial scoring, Claude Code leads in 5 of six categories (output quality, autonomy, reliability, speed and ease of use), while Aider leads in 1 (value) ...
+7. Claude Code vs Aider: 2026 Comparison | Phos AI Labs | https://phosailabs.com › Blog | 24 Apr 2026 — Where Aider wins. Model flexibility; Git-first workflow; Open-source and community; Lower cost at scale ; Where Claude Code wins. Deeper autonomy ...
+8. Agentic CLI Tools Compared: Claude Code vs Cline vs Aider | AIMultiple | https://aimultiple.com › Agentic AI › AI Agents | This benchmark tests both agents on the same foundation model: Claude Sonnet 4.6. Any difference in score is therefore a difference in orchestration: how the ...
+9. Codex CLI Wins?! Aider vs Claude Code vs Gemini ... | YouTube · CLI Stack | 1.2K+ views · 2 months ago | 16:15 | Overall: Codex CLI · Best for work where you must choose the model, including a local one: Aider · Best for teams already living on a Claude plan ... | 11 key moments in this video
+10. Aider vs Claude Code: Source-Backed Task-Fit Test (2026) | WhichAI | https://whichai.guide › Compare | 14 Jul 2026 — No winner has been declared. Run Aider and Claude Code against the same frozen task and publish the raw scores before recommending either one.
+
+### captures/q09.txt
+[page 1] 7 results
+1. AI coding benchmark with Claude Code, Cursor, Codex ... | Reddit · r/AI_Agents | 2 comments · 9 months ago | The highest combined score was achieved by Cursor + Claude Opus 4.6 (0.75). GPT-Codex-5.2, reached 0.677. | We benchmarked Cursor vs Claude Code vs Codex on 10 ... | 12 posts | 29 Jul 2026 | Claude vs Codex vs Cursor — what would you pick for ... | 30 posts | 16 Feb 2026 | More results from www.reddit.com
+2. Cursor vs Claude Code vs Codex (2026) - Morph | morphllm.com | https://www.morphllm.com › Comparisons | Cursor hit $1B ARR. Claude Code writes 135K GitHub commits/day. Codex runs at 1000 tok/sec on Cerebras. We compared architecture, pricing, and benchmarks.
+3. Claude Code vs Cursor vs Codex vs Gemini: The 2026 ... | BrainGrid | https://www.braingrid.ai › Blog | 17 Jul 2026 — An honest comparison of the four major AI coding agents in 2026, and the uncomfortable finding underneath the benchmarks: the agent you pick ...
+4. Claude Code vs Codex vs Cursor (2026): Which to Choose? | TestMu AI | https://www.testmuai.com › Blog › AI | 9 Dec 2026 — Claude Code leads on hard-task success in current measurements, Codex leads on cost, and Cursor's results track the model you choose.
+5. Claude Code vs Cursor vs Codex (2026): Which AI Coder Wins | duet.so | https://duet.so › Blog › ai | 10 Nov 2026 — Honest 2026 comparison of Claude Code, Cursor, and Codex — speed, pricing, agent quality, and when to pick each. Covers Claude Opus 5.5 and ...
+6. AI Coding Agent Benchmarks: Cursor vs Claude Code vs Codex | aimec.io | https://aimec.io › Learn | 22 Sept 2026 — Codex completed 47 autonomously for an 87.0% success rate, compared with 33 for Claude Code, or 61.1%. Codex also recorded a median completion ...
+7. Claude Code vs Cursor vs Codex 2026 | AIToolsRecap | https://aitoolsrecap.com › Blog › claude-code-vs-cursor-... | 16 Jun 2026 — Claude Code wins on autonomous session length. Cursor wins on daily IDE ergonomics and Tab autocomplete inside VS Code. Codex wins on async ...
+[page 2] https://www.google.com/search?q=cursor+vs+claude+code+vs+codex+benchmark+results&start=10 — 10 results
+1. Claude Code vs Cursor/Grok Build vs Codex: same Opus | Bito AI | https://bito.ai › blog › claude-code-vs-cursor-vs-codex-... | Claude Code (85.0% overall) and the Cursor/Grok Build CLI (83.7%) led. The Cursor/Grok Build IDE scored 79.3%, almost 6 points under Claude Code, and cost $7.89 ...
+2. Claude Code vs Cursor vs Codex: 2026 SWE-bench Pro ... | vantaige.io | https://vantaige.io › blog › claude-code-cursor-codex-d... | 7 Jul 2026 — On identical high-complexity tasks, Claude Code completes them using approximately 5.5x fewer tokens than Cursor (reported, May 2026). Entry ...
+3. Claude Code vs Codex CLI vs Cursor - The AI Engineer | Substack · The AI Engineer | 20+ likes · 3 months ago | Claude Code reads widest. Cursor splits work across isolated worktrees. Codex runs inside a sandbox the operating system enforces. Paid ...
+4. Claude Code vs Codex: Benchmarks, Cost and Verdict - Aivy | aivy.com.au | https://aivy.com.au › resources › claude-code-vs-codex | 28 May 2026 — Claude Code's model wins agentic coding and reasoning, while Codex's model is genuinely stronger on tasks run in the terminal. Read these as ...
+5. I Stopped Asking Which Coding Agent Is Best. I Started Asking ... | Medium · Bhavyansh | 9 likes · 4 months ago | A growing pile of 2026 benchmark research says the Claude Code vs. Codex vs. Cursor debate was never measuring what practitioners actually ...
+6. Codex vs Claude Code vs OpenCode vs Cursor | Context.dev | https://www.context.dev › blog › codex-vs-claude-code... | 18 Oct 2026 — The same model can score differently in Claude Code, Cursor, and OpenCode because the prompts, tools, and context handling differ. Effort ...
+7. Claude Code vs. Cursor vs. Codex vs. Antigravity | The New Stack | https://thenewstack.io › claude-code-vs-cursor-vs-codex... | 1 Jun 2026 — Codex is the outlier because it has no line item of its own and rides on top of ChatGPT plans, which drove its rapid growth, though heavier work ...
+8. Claude Code vs Codex vs Cursor: Coding Agent Costs in ... | Cognee | https://www.cognee.ai › Blog › Deep Dives | 9 Nov 2026 — Claude Code, Codex, and Cursor's entry plans cost $8–$20 a month; heavy-use tiers run at $100–$200, and OpenAI's Pro 500 tier goes up to $500.
+9. Claude Code vs Cursor vs Copilot vs Codex (2026) | Genie9 | https://genie9.com › blog › claude-code-vs-cursor-vs-c... | 4 Sept 2026 — The two leading agents are separated by 0.3 percentage points on a benchmark where the error bars are ±3. That is a tie, and anyone telling you ...
+10. Best AI Coding Agent? (5 Tests, 1 Winner) | YouTube · AI Tools Battles | 4 views · 5 days ago | 8:39 | Claude Code vs Codex vs Cursor, December 2026. Three coding agents, five real tests, one winner — using published benchmarks and independent ...
+
+### captures/q10.txt
+[page 1] 9 results
+1. OpenHands vs SWE-agent | Codesota | https://codesota.com › agentic › openhands-vs-swe-agent | Two leading open-source agentic coding frameworks compared: OpenHands (AllHands) vs SWE-agent (Princeton) on SWE-Bench, tool model, and architecture.
+2. Coding agent frameworks | giete.ma | https://www.giete.ma › blog › coding-agent-frameworks | Notes on modern coding agent setups — from minimal scaffolding in Agentless to structured interfaces in SWE-Agent and platform generality in OpenHands.
+3. The Autonomous Coding Agent Landscape (2026) | AI Engineering from Scratch | https://aiengineeringfromscratch.com › learn › coding-a... | Claude Sonnet 4.5 on SWE-agent v1 scored 43.2% on SWE-bench Verified; the same model inside Cline's autonomous scaffold scored 59.8%.
+4. SWE-Effi: Holistic Effectiveness Evaluation of AI Systems ... | GitHub | https://centre-for-software-excellence.github.io › SWE-Effi | SWE-Effi, a new leaderboard and metrics to re-evaluate AI agent systems. Focusing Paper AI system comparison on SWE-bench tasks … openhands swe-agent Scaffold
+5. Understanding Automated Program Repair Agents through ... | ACM Digital Library | https://dl.acm.org › doi › full | by I Ceka · 2026 · Cited by 18 — We analyze patches generated by one workflow-based agent (Agentless) and one open-process agent (SWE-Agent), comparing these to the developer-written solutions
+6. an agentless approach to automatically solve software ... | GitHub | https://github.com › openautocoder › agentless | Comparison Below shows the comparison graph between Agentless and the best open-source agent-based approaches on SWE-bench lite
+7. Understanding Automated Program Repair Agents Through ... | Columbia University | https://www.cs.columbia.edu › apr-agents-issta26 | PDF | by IRA CEKA · 2025 · Cited by 18 — We analyze patches generated by one workflow-based agent (Agentless) and one open-process agent (SWE-Agent), comparing these to the developer-written solutions ... | 21 pages
+8. AI Coding Benchmarks Explained: SWE-bench, LiveBench, ... | OpenHands | https://www.openhands.dev › blog › ai-coding-benchma... | 25 Jun 2026 — SWE-bench Pro numbers run far lower on harder held-out tasks. You should read any single score against its scaffold and its date.
+9. SWE-Effi: Re-Evaluating Software AI Agent System ... | arXiv | https://arxiv.org › html | 11 Sept 2025 — AutoCodeRover, Agentless, and Agentless-Mini are procedure-based scaffolds that use LLMs to solve software engineering problems in a structured ...
+[page 2] https://www.google.com/search?q=agent+scaffold+comparison+swe-bench+openhands+swe-agent+agentless&start=10 — 10 results
+1. Coding Agents - Open Source Approaches | by Jonas Tebbe | Medium · Jonas Tebbe | 1 year ago | SWE-bench is the go-to benchmark for evaluating coding agents at the moment. The authors took the problems from 2,294 real-world GitHub issues ...
+2. 8 benchmarks shaping the next generation of AI agents | Tessl | https://tessl.io › Blog | 27 Nov 2025 — SWE-Bench: A benchmark for real-world software engineering tasks. Debuted back in 2023 by researchers from Princeton, SWE-Bench evaluates ...
+3. 16% → 38% → 48% on SWE-bench Lite | ai-muninn | https://ai-muninn.com › Home › Blog | 20 Apr 2026 — How does Qwen 3.6 35B compare to Claude 3.7 Sonnet on SWE-bench Lite? Qwen 3.6-35B-A3B FP8 scored 48.33% on our scaffold, slightly above SWE ...
+4. SWE-bench Leaderboards | SWE-bench Leaderboards | https://www.swebench.com | Defaults to bash-only setting (run with mini-SWE-agent). Compare results. Bash Only. Agent mini-SWE-agent ... OpenHands, 71.80, -. 2025-08-07, -. 10. GPT 5.2 high. | Missing: scaffold ‎| Show results with: scaffold
+5. Agent Benchmarks Compared: What Each One Actually ... | agentic-design.ai | https://agentic-design.ai › benchmarks | Agent benchmarks compared. 15 benchmarks, grouped by the question they answer rather than by who published them. Each one is followed by the thing its own ...
+6. AI Agent Benchmarks: SWE-bench, GAIA, WebArena, and ... | OpenLegion | https://www.openlegion.ai › Home › Learn | 19 Jun 2026 — AI agent benchmarks are standardized task suites measuring agent performance on specific categories of work: software engineering ... | Missing: openhands ‎| Show results with: openhands
+7. OpenHands vs SWE-agent (2026) | Startupbricks | https://www.startupbricks.in › Software Comparisons | In-depth 2026 comparison between OpenHands and SWE-agent. Compare architecture, GitHub community, Docker deployment, and self-hosted features.
+8. SWE-bench / Autonomous Coding Agents. | Codesota | https://codesota.com › tasks › swe-bench | Side-by-side comparison of 14 autonomous coding agents on SWE-bench Verified: cost per task, headline score, sandbox model, iteration loop, license.
+9. OpenHands vs SWE-agent: Comparing Autonomous AI ... | deska.dev | https://deska.dev › Blog | 2 Aug 2026 — A technical comparison of OpenHands vs SWE-agent. Explore their architectures, environments, and how Deska integrates these AI agents into a ...
+10. I benchmarked 4 coding agents on SWE-bench with the ... | Reddit · r/ClaudeAI | 10+ comments · 9 months ago | Live-SWE-Agent, 72.0%, $0.86. OpenHands, 70.0%, $1.77. Sonar Foundation, 70.0%, $1.98. The cost difference is what jumped out at me. The most ... | Missing: scaffold ‎| Show results with: scaffold
+
+### captures/q11.txt
+[page 1] 8 results
+1. Coding Agent Benchmarks 2026 (SWE-Bench, ... | Presenc AI | https://presenc.ai › ... › AI Benchmarks & Leaderboards | Key Findings · Top coding agents reach 74-78 percent on SWE-Bench Verified in May 2026; the benchmark is approaching saturation faster than most expected.
+2. Best Coding Agent Models in 2026: Claude, GPT, Gemini ... | gate.ai | https://gate.ai › Blog | 1 Oct 2026 — Coding Agents are changing how AI programming models should be evaluated. ... Task Completion Rate, Tests Passed, Tool Call Success Rate ...
+3. Best AI Coding Agents in 2026: Harness, Cost, and ... | Firecrawl | https://www.firecrawl.dev › blog › best-ai-coding-agents | 7 Dec 2026 — A sourced comparison of the 8 best AI coding agents in 2026, ranked on harness depth, remote agents, token cost, and benchmark accuracy.
+4. Best AI Coding Agents (December 2026): Ranked by ... - Morph | morphllm.com | https://www.morphllm.com › ai-coding-agent | Best AI Coding Agents (December 2026): Ranked by Terminal-Bench 4.1, Price, and Source. An AI coding agent edits code, runs commands, and fixes failures on its ...
+5. AI Coding Models Statistics 2026: The Real Cost per Task | Preuve AI | https://preuve.ai › Blog | 16 Oct 2026 — From the Coding Agent Index, the range of time taken by coding agents on an individual task is around 6 minutes to 87 minutes. It's the slower ...
+6. AI Coding Agent Benchmark 2026: Which Agents Finish ... | DIY AI | https://diyai.io › AI Tools › Code Generation | 20 Aug 2026 — Benchmark AI coding agents on real repository work using accepted diffs, retries, elapsed time, review burden and effective cost per ...
+7. AI Coding Agents in 2026: What the Benchmarks Don't Tell ... | AskCodi | https://www.askcodi.com › Blog | 29 May 2026 — AI coding agents got genuinely good in 2026. The benchmarks we rank them with are quietly falling apart. Here's what the leaderboards miss and ...
+8. Best AI Coding Agents 2026: Ranked After Testing 10+ Tools | Levelop | https://levelop.dev › Blog | 22 Aug 2026 — Best AI Coding Agents 2026: Ranked After Testing 10+ Tools · 1. Claude Code. Claude Code is the agent I reach for when the task is genuinely hard ...
+[page 2] https://www.google.com/search?q=%22coding+agents%22+compared+tested+tasks+pass+rate+2026&start=10 — 10 results
+1. Coding Agents Pass Up to 91% of Tasks in a New ... | DEV Community | https://dev.to › gabrielanhaia › coding-agents-pass-up-t... | 14 Oct 2026 — LSCBench gave six coding agents 450 tasks that never mention security. Up to 91.3% of tasks got working code. At most 25.1% got secure code.
+2. "Best AI Coding Agents in 2027: 14 Tools Ranked ... | Rework | https://resources.rework.com › tools › best-ai-coding-age... | 11 Dec 2026 — This guide ranks 14 AI coding agents (tools that plan, edit, run, and often ship code across multiple steps with only periodic supervision, not ...
+3. What is the best harness for AI coding? | Factory | Agent-Native Software Development | https://factory.com › Articles | 28 Sept 2026 — Test fixture maintenance with coding agents can remove hidden dependencies, reduce setup cost, and preserve the behavior each test proves.
+4. Coding Agents Finish Under 8% of Team Assignments: Study | i10x AI | https://i10x.ai › news › coding-agents-swe-cowork-orga... | 17 Nov 2026 — Study: Top Coding Agents Pass 63% of Tests but Finish Under 8% of Assignments. SWE-CoWork drops coding agents into a simulated company with 26 ...
+5. The Best AI Coding Agents in 2026, Ranked by Actual ... | octomind.run | https://octomind.run › blog › best-ai-coding-agents-2026 | 7 Sept 2026 — The Best AI Coding Agents in 2026, Ranked by Actual Benchmark Data · #1: Octomind — 24/25 solved, $63.43, 3.6 hours · #2: Claude Code — 23/25 ...
+6. The best AI coding agents in 2026, compared | daily.dev | https://daily.dev › Blog › Trends | 8 Aug 2026 — Compare five AI coding agents by autonomy, reliability, and cost to pick the right tool for your workflow and review capacity.
+7. Your AI-coding agents might need an org chart | LeadDev | https://leaddev.com › your-ai-coding-agents-might-nee... | 4 Aug 2026 — While Claude scored 91.4% by itself, passing its output to Codex dragged the final pass rate down to 82.8%. ... AI-coding agents are now the ...
+8. OpenAI Coding Agents Hit 46% Task Completion Rate in ... | Emergent | https://emergent.sh › News | 19 Nov 2026 — OpenAI's coding agents now complete 46% of 2-4 hour research tasks, up from 23% in March 2026. Median daily spend hits $2400 as agent ...
+9. LLM Coding Benchmarks in 2026: What Predicts Results | Blaxel | https://blaxel.ai › Blog | 20 Mar 2026 — Terminal-Bench is the benchmark to watch for coding agents that live in a shell. Leaders on version 2.1 score around 90% on Artificial ...
+10. AI coding agents still need human cleanup on nearly three out ... | the-decoder.com | https://the-decoder.com › ai-coding-agents-still-need-hu... | 8 Nov 2026 — AI coding agents still need human cleanup on nearly three out of four tasks in a real-world test ; According to the paper ; Behind GPT-6 Astra, ...
+
+### captures/q12.txt
+[page 1] 9 results
+1. AI Coding Agent Benchmarks & Leaderboard | Artificial Analysis | https://artificialanalysis.ai › agents › coding-agents | We measure real-world performance of coding agents on software engineering tasks, including cost, token usage, and execution time. Cost per Task by Harness: ...
+2. Coding Agent Costs Depend on the Harness | 株式会社Elith | https://www.elith.ai › knowledge › ai-agent-cost-optimi... | 9 Dec 2026 — On all four benchmarks, Pi sat no other setup beat it on both cost from USD 0.93 to USD 2.84, or 3.0×. The success rate went from 63.3% to 60.0 ...
+3. FrontierHarness tested 9 agent harnesses with same ... | Reddit · r/AI_Agents | 10+ comments · 3 months ago | Pass rates: 50% to 67%. Cost per pass: $1.05 to $18.34. FrontierHarness tested 9 harnesses on 30 tasks using the same model. Claude Code and DSH ... | We NEED a harness benchmark leaderboard : r/AI_Agents | 26 posts | 30 Jun 2026 | comparing the best AI coding agent setups by cost per ... | 17 posts | 23 Oct 2026 | More results from www.reddit.com
+4. HarnessTax: How Much Does the Harness Matter for ... | Arena AI | https://arena.ai › blog › coding-agents-harness-tax | 16 Sept 2026 — Harness choice has little effect on task success rate, but can significantly affect the cost on the benchmarks we test. The same model can ...
+5. Harness tax: why coding agents cost up to 5x more | AI Accelerator Institute | https://www.aiacceleratorinstitute.com › the-harness-tax-... | 11 Dec 2026 — A median premium of 1.33x. Across 36 comparisons where success rates were similar, the median cost overhead was 1.33x, peaking at 5.1x for ...
+6. What a 17.5x Cost Gap Between Coding Harnesses Actually ... | Medium · Ali Süleyman TOPUZ | 3 months ago | Cost per successful task, on the other hand, ranged from about a dollar to over eighteen dollars. one harness solving a bug for $2.50, another ...
+7. Same Model, 17x the Cost: How Your Harness Decides ... | AgentConn | https://agentconn.com › blog › eval-harness-benchmark-... | 2 Sept 2026 — The cost per successful pass ranges from $1.05 to $18.34. while scoring a comparable 63.3%, cost $18.34 per task — the most expensive option by ...
+8. Harness Overhead Benchmark: 11 Coding Agents ... | TestDino | https://testdino.com › Blog | 21 Nov 2026 — A harness overhead benchmark measures the input tokens a coding agent sends to the model. Claude Code cost about 2.0 times Pi and 1.6 times ...
+9. Your AI coding agent could cost 5x more depending on ... | The New Stack | https://thenewstack.io › coding-agent-harness-costs | 17 Nov 2026 — The same AI model can cost up to five times more to run depending on which coding agent harness it's paired with, a new benchmark of 22 setups
+[page 2] https://www.google.com/search?q=coding+agent+benchmark+cost+per+task+harness&start=10 — 10 results
+1. Best AI Coding Agents in 2026: Harness, Cost, and ... | Firecrawl | https://www.firecrawl.dev › blog › best-ai-coding-agents | 7 Dec 2026 — As of June 2026, pricing runs Free, Pro at $10, Pro+ at $39, and Max at $100, metered in GitHub AI Credits where one credit equals one cent.
+2. Tokenomics for coding agents: benchmark cost and quality ... | Amazon Web Services | https://aws.amazon.com › blogs › tokenomics-for-codin... | 21 Oct 2026 — The gap can be wide: one model cost about $8 per task under the lighter harness and about $24 under the heavier one. The heavier harness ...
+3. Why Your Coding Agent Costs 5x More Than It Should (It Is ... | DEV Community | https://dev.to › castillodk › why-your-coding-agent-cos... | 17 Nov 2026 — Cost per task is the average bill of one attempt. Cost per pass is that bill divided by how often the harness succeeded. The second is the ...
+4. The Harness Tax: Cost per Solved Task Beats the Leaderboard | autocoder.dev | https://autocoder.dev › Blog › AI | 12 Oct 2026 — Here is what an agent harness actually is, the benchmark numbers that show it — not the model — drives cost, and how to measure the only metric ...
+5. We ran 94000 trials to measure the cost of harness choice | Strands Agents | https://strandsagents.com › blog › we-ran-94000-trials-t... | 13 Oct 2026 — On OpenAI models, Strands harness has both the lowest estimated cost (~$0.20 per trial) and the highest accuracy (71.02%). The priciest harness, ...
+6. Cost per Accepted Coding Task: How to Compare AI Agents | WhatLLM | https://whatllm.org › coding-model-cost-per-solved-task | 16 Jul 2026 — Setup A costs $40 in model, tool and review time and produces 10 accepted changes: $4 per accepted change. Setup B costs $60 and produces 15: ...
+7. Harness Benchmarking: The Model + Harness Guide (2026) | benchgen.com | https://benchgen.com › Blog | 3 Aug 2026 — Another found a 32x cost difference — $0.07 versus $2.26 per task — for the identical model across three coding harnesses, with near-identical ...
+8. AI Coding Agents Ranked by Real Usage and Cost (2026) | OpenRouter | https://openrouter.ai › blog › insights › ai-coding-agents | 4 Dec 2026 — What does a session cost in each coding agent? ; DeepSeek V4.1 Flash, $0.30 / $1.20 peak, $0.15 / $0.60 off-peak, $0.027 ; GLM 5.3 Flash, $0.03 / ...
+9. 8 Best AI Agent Harnesses in 2026: Performance, Cost ... | Composio | https://composio.dev › content › best-ai-agent-harnesses | 4 Aug 2026 — Hermes Agent passed 20 tasks and had the lowest total estimated cost at $9.28. It also had the lowest cost per successful task at $0.46. Oh My ...
+10. AI Agent Benchmark Costs: Real Numbers for 2026 - Inferya | inferya.com | https://inferya.com › Guides | A single SWE-bench Verified run costs a median of $163, with per-task costs from $0.08 (DeepSeek R1) to $32.00 (Claude Opus 4.1 High), a 400x spread driven ...
+
+### captures/q13.txt
+[page 1] 7 results
+1. Factory and Claude Code: compare completed work | Factory | Agent-Native Software Development | https://factory.com › Articles | 24 Sept 2026 — Factory reports Droid scoring 7.6 points higher than Claude Code, taking 26% less time per passed task, and using 17% fewer tokens. These are ...
+2. Factory AI vs Claude Code (2026): plans, Droid, cloud | continuumcode.ai | https://continuumcode.ai › Guides › Head to head | 30 Nov 2026 — The newest benchmark is vendor-run. Factory's October 2026 Terminal-Bench 4 runs put Droid ahead of Claude Code on Claude Opus 5.5. Treat that ...
+3. Droid vs Claude Code - Developers Digest | developersdigest.tech | https://www.developersdigest.tech › compare › droid-vs... | Droid posted a 58.75% score on Terminal-Bench, a top result when it was reported, much as model choice.
+4. Factory Says Its Droid Beats Claude Code by 8 Points on the ... | biggo.com | https://finance.biggo.com › news | 3 Nov 2026 — Droid 1.0 coding agent outperforms Anthropic's Claude Code by 8 percentage points on Terminal Bench 4 while running identical models, at 17% ...
+5. 20x Claude Code user here. Just tried Factory Droid and it ... | Reddit · r/FactoryAi | 10+ comments · 9 months ago | Just tried Factory Droid and it feels like cheating. Benchmarks do all the talk! Factory Droid Vs Charm | BEWARE of factory.ai. 10x more expensive than Claude ... | 25 posts | 3 Mar 2026 | Droid vs Claude code? : r/ChatGPTCoding - Reddit | 19 posts | 10 Dec 2025 | More results from www.reddit.com
+6. Factory Droid vs Claude Code: Which AI Coding CLI ... - BSWEN | bswen.com | https://docs.bswen.com › blog › 2026-03-05-factory-dro... | 5 Mar 2026 — Factory Droid gives you multiple AI models at a flat price. Claude Code gives you the best Claude experience but locks you in. | Missing: benchmark ‎| Show results with: benchmark
+7. The #1 Software Development Agent on Terminal-Bench | Factory | Agent-Native Software Development | https://factory.com › News | 25 Sept 2025 — Droid with Opus (58.8%) and Sonnet (50.5%) beats Claude Code with Opus (43.2%), and Droid with GPT-5 (52.5%) tops Codex CLI (42.8%).
+[page 2] https://www.google.com/search?q=factory+droid+vs+claude+code+benchmark&start=10 — 10 results
+1. Claude Code vs Factory AI (2026): Agent CLI | aicentralresources.com | https://www.aicentralresources.com › Compare Tools | Claude Code vs Factory AI Droid 2026: compare Anthropic's $20–$200/mo interactive CLI vs Factory's BYOM ($20–$200/mo) autonomous Jira-to-PR Droids & Cloud.
+2. Droid has reached #1 on Terminal-Bench, the most ... | X · factory | 170+ likes · 1 year ago | Droid has reached #1 on Terminal-Bench, the most challenging general software development benchmark, outperforming popular tools like Claude ...
+3. 7 AI Agent Harnesses Compared in Production (2026) | Searchmaxxed | https://www.searchmaxxed.com › Research › ai harnesses | 28 Nov 2026 — Claude Code ( v2.1.325 ) still leads on single-repo coding. Why did Claude Code and Factory Droid fail as standing fleet replacements? Both ...
+4. Anthropic Claude Code vs Factory Compared - Agentic Index | agenticindex.io | https://agenticindex.io › Compare | Factory lets a team pick models from Anthropic, OpenAI, Google. Compare features, pricing and when to choose each. Scored independently from public ...
+5. Claude Code vs Droid (Factory AI): Which Terminal Agent? | developersdigest.tech | https://www.developersdigest.tech › blog › claude-code... | Pick the right AI coding tool and ship faster with it. Tested comparisons and tutorials for Claude Code, Cursor, Codex and the latest models.
+6. Factory vs Claude Code | 1DevTool | https://1devtool.com › Compare | Factory sells Droid agents at $20 Pro, $100 Plus (about 5x) and $200 Max (about 10x), and it has the most carefully documented limit structure in this ...
+7. Factory Droid vs Claude Code: same price, different models | YouTube · darjus-dev | 1 view · 4 days ago | 1:13 | Factory Droid vs Claude Code: the paid plans cost the same, step for step ($20, $100, $200 a month), so the real difference is which AI ...
+8. Review Benchmark | Factory Documentation | https://docs.factory.com › benchmarks › review-bench... | Cost vs. Quality ... GPT-5.2 leads on quality at about 40% of the cost of Claude Opus 4.6. Open-source models like Kimi K2.5 and MiniMax M2.7 deliver ~75–86% of ...
+9. Testing Droid by Factory AI vs Claude Code and Copilot CLI | rbaconsulting.com | https://www.rbaconsulting.com › blog › breaking-free-f... | 31 Oct 2025 — Breaking Free from AI Lock-In: Testing Droid by Factory AI vs Claude Code and Copilot CLI. Claude Code made waves when it first released. It ...
+10. Droid vs Claude Code: terminal agent comparison - Continuum | continuumcode.ai | https://continuumcode.ai › Guides › Head to head | Droid offers model choice and a larger Factory orchestration path. Claude Code offers the direct Anthropic agent experience and comes with Claude plans many ...
+
+### captures/q14.txt
+[page 1] 8 results
+1. Amp vs Claude Code (2026) | OpenComputer | https://opencomputer.dev › compare › amp-vs-claude-co... | 27 Nov 2026 — Amp is better for model choice and control over cloud machines. Claude Code is better for a single predictable subscription built around ... | Missing: benchmark ‎| Show results with: benchmark
+2. Amp vs Claude Code: Both CLIs Missed Ruff - Alex Dunlop | alexdunlop.com | https://www.alexdunlop.com › Writing › Claude Code | 15 Jun 2026 — I ran Amp and Claude Code on one FastMCP job. Both CLIs missed ruff. Cursor's lint caught it. Megawatt is $20, Gigawatt $200. | Amp is the coding agent... | Amp vs Claude Code splits on...
+3. Amp Code vs Claude Code vs Cursor Comparison 2026 | Agensi | https://www.agensi.io › Learn › Comparisons | 14 May 2026 — Claude Code is a terminal-first agent for command-line workflows, Amp Code excels in large mono-repos with superior code intelligence. Claude ...
+4. Amp vs Claude Code: Which One Actually Fits Your Team | clockedcode.com | https://clockedcode.com › Blog | 17 Sept 2026 — Amp's team pitch actually wins Where Claude Code's depth wins instead. Pick Amp if you're buying for a team that wants to share threads and one ...
+5. Amp vs Claude Code (2026) | developertoolkit.ai | https://developertoolkit.ai › Home › Compare tools | Amp by Sourcegraph vs Claude Code compared (Dec 2026): Amp removes model knobs & adds shareable team threads. Claude Code gives deep hooks & Max pricing.
+6. Claude Code vs Amp: Choosing the Right Terminal-First AI ... | deska.dev | https://deska.dev › Blog | 2 Aug 2026 — Claude Code is generally better for debugging complex issues because it can autonomously run commands, read error logs, and iterate on solutions ...
+7. Amp vs Claude Code: Routed Models and Orbs, or Anthropic's ... | gildhq.com | https://gildhq.com › comparisons › amp-vs-claude-code | All practitioners rate Amp +69, 24 points above Claude Code at +45. Most of the gap is in praise, with 42 of Amp's 56 sources positive against 64 of Claude ...
+8. Claude Code vs Amp Code: Compared | Phos AI Labs | https://phosailabs.com › Blog | 24 Apr 2026 — Claude Code vs Amp Code compared on codebase search, model support, autonomy, and enterprise fit. Find the right AI coding agent for your ...
+[page 2] https://www.google.com/search?q=amp+vs+claude+code+benchmark&start=10 — 9 results
+1. Amp vs Claude Code (2026): Comparison - AICentralResources | aicentralresources.com | https://www.aicentralresources.com › Compare Tools | Compare Amp vs Claude Code (2026). Side-by-side breakdown of features, real pricing, pros & cons, and verdict for AI Pair Programming & Terminal Agents.
+2. Amp vs Claude Code (2026): Own Model Keys vs Subscription | theaiagentindex.com | https://theaiagentindex.com › Compare | Amp works with models from more than one provider. Claude Code runs Anthropic's models only. The certification row is accurate: Claude Code lists a wider set, ...
+3. Claude Code vs Amp vs Codex: runtime comparison | phxagents | https://phxagents.dev › compatibility | Which runtime should I use? Use Claude Code for the full phxagents plugin, including custom agents, enforcement hooks, commands, and plugin-root ...
+4. Ampcode vs Claude Code Comparison 2026 | Intelligent Tools | https://intelligenttools.co › Compare | A side by side look at Ampcode and Claude Code: pricing, features and what each one is best for.
+5. AI Coding Agent Benchmarks & Leaderboard | Artificial Analysis | https://artificialanalysis.ai › agents › coding-agents | We measure real-world performance of coding agents on software engineering tasks, including cost, token usage, and execution time. | Missing: amp ‎| Show results with: amp
+6. Amp vs Claude Code (2026): Pricing, Features, Verdict | ai.dosa.dev | https://ai.dosa.dev › Compare | 25 Nov 2026 — Amp vs Claude Code compared: pricing, key features, who each tool is best for, recent updates, and verdicts. Updated Nov 25, 2026.
+7. Amp vs Claude Code | Terminal Trove | https://terminaltrove.com › compare › ai-coding-agents | Amp vs Claude Code ; - · 21 supported models. Amp supports 21 models. Claude models: Claude Opus 5.5, Claude Fable 5.2, Claude Sonnet 5.5, Claude Haiku 5.5. GPT ...
+8. We ran 52 controlled benchmarks on Claude Code. Agent ... | Reddit · r/ClaudeAI | 40+ comments · 8 months ago | We ran 52 controlled benchmarks on Claude Code. Agent Teams cost 73-124% more than sequential with zero quality gain. Comparison. | Missing: amp ‎| Show results with: amp
+9. What does Amp do better than Claude Code or Codex? I ... | Hacker News | https://news.ycombinator.com › item | It has better search and context management under the hood, which matters for big companies. But you can also see quantitatively that Sourcegraph produces ...
+
+### captures/q15.txt
+[page 1] 7 results
+1. Claude Code vs Kimi Code CLI: Coding Agent Comparison | Artificial Analysis | https://artificialanalysis.ai › coding-agents › comparisons | Comparison between Claude Code and Kimi Code CLI across the Artificial Analysis Coding Agent Index, including benchmark scores, cost, execution time, and token ...
+2. Kimi CLI vs Claude Code: The Budget Question in 2026 | developersdigest.tech | https://www.developersdigest.tech › Blog | 10 Jun 2026 — Kimi K2.6 is competitive on coding benchmarks, but Claude Opus 4.8 - available in Claude Code for heavier tasks - is widely considered the ...
+3. Kimi Code vs Claude Code: Pricing, Benchmarks, and ... | MyClaw.ai | https://myclaw.ai › Blog | 30 Jul 2026 — In the Kimi Code vs Claude Code decision, Claude remains the safer all-purpose choice, while Kimi is the stronger value challenger.
+4. Kimi K2.7-Code vs Claude Opus 4.8 Coding Verdict | Totalum | https://www.totalum.app › Blog | 8 Aug 2026 — Moonshot's headline numbers compare K2.7-Code against K2.6 on its own benchmark suite: +21.8% on Kimi Code Bench v2, +11.0% on Program Bench, + ... | Quick Answer | Kimi K2.7-Code vs Claude... | When to choose Kimi K2.7...
+5. Kimi K3.1 vs Claude: Pricing, Benchmarks, Verdict ... - Morph | morphllm.com | https://www.morphllm.com › kimi-k3-1-vs-claude | 9 Nov 2026 — Claude Code, it scores 65.7 on Terminal-Bench. Claude keeps the lead on computer use, office-task Elo and per Intelligence Index task for K3.1 ... | Missing: cli ‎| Show results with: cli
+6. Kimi Code CLI vs Claude Code 2026 | AIToolsRecap | https://aitoolsrecap.com › Blog › kimi-code-cli-vs-claude... | 22 May 2026 — Claude Code (Opus 4.7) leads on SWE-Bench Pro at 64.3% vs Kimi Code CLI's 58.6%, with first-party IDE integrations and enterprise support.
+7. Kimi Code vs Claude Code: An Honest Comparison (2026) | CodeAgentSwarm | https://www.codeagentswarm.com › Home › Guides | 31 Oct 2026 — Claude Code is still the better harness. It is more stable, works on more platforms, has up to 1M context on every plan, on benchmarks.
+[page 2] https://www.google.com/search?q=kimi+cli+vs+claude+code+benchmark&start=10 — 10 results
+1. Kimi vs. Claude for code review: which is better? | Kodus | https://kodus.io › Blog | 28 Nov 2026 — Based on our benchmark results, Kimi K3.1 Pro is the best option among the three models when maximizing bug detection is the priority. Claude ...
+2. Kimi vs Claude: Model Versions & API Trade-offs | Novita AI | https://novita.ai › compare › kimi-vs-claude | 2 Dec 2026 — Kimi K3's closest benchmark to Claude is SciCode, 59.5% versus 66.9% (7.4 pp); its largest gap is agentic coding, 12.6% versus 59.6% on ...
+3. I Spent Two Weeks Comparing Claude Code and Kimi K2. ... | Medium · Suresh Kumar Ariya Gowder | 7 months ago | Claude Code leads on the two benchmarks that matter most for pure software engineering — SWE-bench Verified and SWE-bench Pro. Those are hard to ...
+4. Kimi K2.6 vs Claude Opus 4.6 vs GPT-5.4: Agentic Coding ... | Verdent AI | https://www.verdent.ai › guides › kimi-k2-6-vs-claude-o... | 22 Apr 2026 — Three-way comparison of Kimi K2.6, Claude Opus 4.6, and GPT-5.4 on agentic coding benchmarks, cost, and real trade-offs for production ...
+5. Kimi Code vs Claude Code: The $19 Myth in 2026 | AIReiter | https://aireiter.com › Blog | 23 Jul 2026 — For a year the pitch wrote itself: Kimi Code is the $19 terminal agent that does what Claude Code does for a fifth of the price.
+6. Kimi vs Claude Code: Is Kimi Better for Coding? (2026) | Layer3Labs | https://www.layer3labs.io › Resources | Claude Code is the more mature, widely adopted agent, while Kimi Code is newer but moving fast. Maturity shows up as fewer rough edges, more predictable ...
+7. Open source Kimi-K2.5 is now beating Claude Opus 4.5 in ... | Reddit · r/singularity | 160+ comments · 10 months ago | 0:22 | Open source Kimi-K2.5 is now beating Claude Opus 4.5 in many benchmarks including coding. Meme.
+8. Kimi K2.5 Developer Guide: Benchmarks, Kimi Code CLI, ... | NxCode | https://www.nxcode.io › Resources › News | 13 Feb 2026 — Kimi Code CLI rivals Claude Code: The open-source terminal-first coding agent supports MCP tools, VS Code integration, and autonomous code ...
+9. Kimi K3 vs Claude: Which AI Model Is Better for Coding in ... | TutorGPT | https://tutorgpt.io › blog › kimi-k3-vs-claude-for-codin... | 30 Jul 2026 — If you need a one-sentence answer: Kimi K3 wins on raw coding output and cost. Claude wins on writing quality, safety design, ...
+10. Kimi vs. Claude: Which AI Model Family Is Better in 2026? | Emergent | https://emergent.sh › learn | 11 Nov 2026 — Kimi vs. Claude compared: Kimi K3.1 Pro vs. Claude Opus 5.5 on benchmarks, pricing, coding, and open weights, including which one to choose.
+
+### captures/q16.txt
+[page 1] 9 results
+1. Qwen Code vs Gemini CLI: The Fork and Its Original - GILD | gildhq.com | https://gildhq.com › comparisons › qwen-code-vs-gemi... | Gemini CLI is the better choice for teams that hold a Code Assist subscription or Vertex AI billing and need its system settings file, until each contract ends ...
+2. Gemini CLI vs Qwen Code: AI Coding Tool Comparison | Stack18 | https://www.stack18.com › Compare | Gemini CLI is tied to Gemini models; Qwen Code supports OpenAI, Anthropic and Gemini-compatible APIs as well as local models. We declare no overall winner, ... | Missing: benchmark ‎| Show results with: benchmark
+3. Qwen Code > Gemini CLI : r/Qwen_AI | Reddit · r/Qwen_AI | 10+ comments · 1 year ago | Compared to Gemini CLI, Qwen is a much better experience. Gemini 2.5 Pro tops benchmarks often but Qwen Coder has been much better to use in my ... | Experiences with CC, Codex CLI, Qwen Coder (Gemini ... | 71 posts | 19 Aug 2025 | Qwen Code CLI >>> Gemini CLI (my experience) : r ... | 12 posts | 15 Mar 2026 | More results from www.reddit.com
+4. Qwen vs. Gemini: Benchmarks, Pricing, Coding | Emergent | https://emergent.sh › learn | 24 Nov 2026 — Gemini leads independent coding benchmarks, Qwen responds sooner, while Gemini delivers stronger end-to-end throughput in the measured ... | Missing: cli ‎| Show results with: cli
+5. Claude Code vs. Gemini CLI vs. Cursor vs. Qwen Code | Medium · Fendy Feng | 20+ likes · 1 year ago | The tool achieves 37.5% accuracy on agentic coding benchmarks. Qwen Code demonstrates strong performance on agentic coding tasks, with  ... | Cost | Capabilities & Features | Performance | Ecosystem Integration and...
+6. Qwen Code is good but not great | InfoWorld | https://www.infoworld.com › Artificial Intelligence | 16 Sept 2025 — Qwen Code's Qwen3-Coder model doesn't seem as good as its benchmark scores imply, but the tools are free and the usage limits are generous.
+7. Agentic AI Comparison: Gemini CLI vs Qwen3‑Coder | AI Agent Store | https://aiagentstore.ai › compare-ai-agents › gemini-cli-... | Both agents offer strong autonomy for code generation but Gemini CLI, with Gemini model backend, is generally considered more accurate and independent in ...
+8. How Hybrid Prompt Chaining with Qwen Code and Gemini ... | DEV Community | https://dev.to › samestrin › maximizing-ai-efficiency-bu... | 25 Aug 2025 — Benchmarks across six repositories showed it consistently outperforms single-shot prompts with: Up to 72% faster execution 36–83% fewer tokens ...
+9. Gemini CLI vs Qwen Code: Which AI Agent Is Better? (2026) | Standard Compute | https://standardcompute.com › Best AI Agent | In our editorial scoring, Qwen Code leads in 2 of six categories (autonomy and value), while Gemini CLI leads in 1 (speed). On price, Gemini CLI runs paid code ... | Missing: benchmark ‎| Show results with: benchmark
+[page 2] https://www.google.com/search?q=qwen+code+vs+gemini+cli+benchmark&start=10 — 10 results
+1. Gemini CLI vs Qwen Code: Which AI Agent Is Better? (2026) | Standard Compute | https://standardcompute.com › Best AI Agent | In our editorial scoring, Qwen Code leads in 2 of six categories (autonomy and value), while Gemini CLI leads in 1 (speed). On price, Gemini CLI runs paid code ... | Missing: benchmark ‎| Show results with: benchmark
+2. It is interesting that the Gemini 3 beats every other model ... | Hacker News | https://news.ycombinator.com › item | Gemini 3 beats Sonnet 4.5 on TerminalBench 2.0 by a nice margin (54% vs. 43%), which is also agentic coding (CLI instead of python).
+3. Qwen 3.8 vs Gemini 3.1 Pro: Now Half the Output Cost | OrcaRouter | https://www.orcarouter.ai › Blog | 20 Jul 2026 — Qwen3.8-Max is GA at $2/$6 — half Gemini 3.1 Pro's output price, and within 2 points on GPQA. But only Gemini's numbers are audited.
+4. Claude vs Gemini vs Codex vs Qwen vs MiniMax | Milvus | https://milvus.io › Blog | 26 Feb 2026 — We tested Claude, Gemini, Codex, Qwen, and MiniMax on real bug detection. The best model hit 53%. After adversarial debate, detection jumped ...
+5. Gemini vs Qwen: Pricing, Benchmarks & Models (2026) | Price Per Token | https://pricepertoken.com › Compare | Gemini's cheapest model starts at $0.07/M input tokens and Qwen's starts at $0.00/M. Qwen is the cheaper option at the low end. See per-provider API pricing ...
+6. Claude Code vs Codex vs Gemini CLI vs Qwen: My Results | boonkgim.com | https://boonkgim.com › Posts › Vibe Coding | 11 Nov 2025 — Claude Code vs Codex vs Gemini CLI vs Qwen: My Results. The winner ... I always find coding benchmarks don't reflect real-world usability.
+7. Gemini vs Qwen (2026): benchmarks, price and top models | Respan | https://www.respan.ai › models › compare › gemini-vs-q... | On the Respan Index coding score, Gemini's best is Gemini 4 Carbon at 69.1 and Qwen's best is Qwen3.8-Max at 40.0. The coding score blends SWE-bench, Terminal- ... | Missing: cli ‎| Show results with: cli
+8. Gemini CLI and Qwen Code outperform Claude ... | LinkedIn · Samuel Kalu | 5 reactions · 1 year ago | Why Gemini CLI + Qwen Code Are Quietly Beating Claude Code (Even for Free) I've been benchmarking these tools head-to-head for coding ...
+9. Gemini CLI vs Qwen Code: Comparison (2026) | FAUN.dev | https://faun.dev › toolbox › gemini-cli-vs-qwen-code | Qwen Code wins the overall score (80/100) against Gemini CLI (74/100). Both tools are rated on the same 13 criteria. The widest gap of the comparison is model ...
+10. Enterprise Coding Agent Benchmarks: Gemini vs GPT | 2026 | Algoramming | https://www.algoramming.com › Blogs | 15 Oct 2026 — Compare Gemini 4 Argon, GPT-6 Astra, and Qwen 3.8 Max on DeepSWE, Terminal-Bench 4.0, token economics, and enterprise coding workflows.
+
+### captures/q17.txt
+[page 1] 7 results
+1. Goose vs Claude Code in 2026: Open-Source Agent ... - Morph | morphllm.com | https://www.morphllm.com › Comparisons | Is Claude Code better than Goose? On benchmarks, yes. Claude Code scores 72.7% on SWE-bench Verified compared to Goose's ~45% with the same backend model.
+2. Goose vs Claude Code (2026): Comparison | aicentralresources.com | https://www.aicentralresources.com › Compare Tools | Compare Goose vs Claude Code (2026). Side-by-side breakdown of features, real pricing, pros & cons, and verdict for AI Pair Programming & Terminal Agents.
+3. Claude Code vs Goose: Which AI Agent? | Phos AI Labs | https://phosailabs.com › Blog | 26 Apr 2026 — Claude Code vs Goose compared on pricing, model flexibility, MCP support, and developer workflow fit. Goose wins Model agnosticism True open- ...
+4. I tried to save $1200 by vibe coding for free | ZDNET | https://www.zdnet.com › ... › Artificial Intelligence | 10 Feb 2026 — Goose is not at Claude Code's level. Even in my simple test, Goose failed five times before it got it right. Claude Code does. This AI stack ...
+5. Claude Code vs Goose (2026): Pricing, Features, Verdict | ai.dosa.dev | https://ai.dosa.dev › Compare | 1 Nov 2026 — Claude Code is Freemium; Goose is Free. Check each tool's broad task automation. It runs locally on your machine via a desktop app, CLI, or API…
+6. Free AI Coding Agent: Goose vs Claude Code Compared | me-techtech.com | https://me-techtech.com › free-ai-coding-agent-goose-v... | 22 Apr 2026 — A free AI coding agent called Goose now rivals Claude Code's $200/month features. We compare performance, privacy, setup, and the language ...
+7. AI Coding Benchmark: Claude Code vs Cursor | AIMultiple | https://aimultiple.com › AI › AI Coding | 21 Aug 2026 — The cost gap is large. Capable CLI tools cost roughly $1 to $3.25 per task (Opencode $1.03, Claude Code $1.83, Grok $2.03, Goose $3.23), with ... | AI coding benchmark results | CLI agents vs AI code editors... | Methodology
+[page 2] https://www.google.com/search?q=goose+vs+claude+code+benchmark&start=10 — 10 results
+1. How does goose compare to claude code #3133 | GitHub | https://github.com › aaif-goose › goose › discussions | 29 Jun 2025 — so basically goose gives you everything Claude Code does plus local control, more flexibility, broader integrations, and full automation.
+2. Goose vs Claude Code: CLI AI Assistants for Development ... | sanj.dev | https://sanj.dev › Post | Goose wins on pure cost. But Claude Code's reasoning capabilities justify the subscription for serious development teams. Verdict. Choose Goose if: You're ...
+3. The “Claude Code Killer” Hype: What Pi and Goose ... | Medium · Itai Spector | 20+ likes · 8 months ago | Claude Code's multi-file reasoning is still the benchmark. The ... If your pain is cost or rate limits — Goose is worth serious evaluation.
+4. Goose vs Claude Code: Open Source vs Subscription | bytereviewer.com | https://www.bytereviewer.com › goose-vs-claude-code | 3 Dec 2026 — Goose is Block's free open-source agent. Claude Code is Anthropic's $20/mo coding agent. This post compares scope, cost, and when each fits.
+5. Claude Code vs Goose CLI | Terminal Trove | https://terminaltrove.com › compare › ai-coding-agents | Claude Code vs Goose CLI ; 58% · Fable 5.2 (xhigh, with default fallback) · 4 supported models. Claude Code supports 4 models. Claude models: Claude Fable 5.2, ... | Missing: benchmark ‎| Show results with: benchmark
+6. Claude Code vs goose | FAUN.dev | https://faun.dev › toolbox › claude-code-vs-goose-agent | 3 Dec 2026 — goose wins the overall score (84/100) against Claude Code (78/100). Both tools are rated on the same 13 criteria. The widest gap of the ...
+7. Community-Inspired Benchmarking: The Goose Vibe Check | Goose docs | https://goose-docs.ai › 2025/03/31 › goose-benchmark | 31 Mar 2025 — See how open source AI models measure up in our first Goose agent benchmark tests.
+8. I compared all 6 major CLI coding agents : r/vibecoding | Reddit · r/vibecoding | 30+ comments · 9 months ago | Morph found Claude Code's output works without human edits 78% of the time vs 71% for Aider -- but Aider uses 4.2x fewer tokens. The $20/mo ...
+9. Claude Code vs Goose: Block's OSS Agent 2026 | LOW/CODE Agency | https://www.lowcode.agency › Blog | 4 Dec 2026 — Claude code vs goose looks like a simple CLI agent comparison. Both are terminal-native, both autonomous, both capable of editing code and ...
+10. Best AI coding agents 2026: ranking and comparison | Contenox | https://contenox.com › Compare | 4 Nov 2026 — Claude Code has the top two benchmark rows and, per its docs, runs in the terminal, VS Code, JetBrains, a desktop app and the browser on one ...
+
+### captures/q18.txt
+[page 1] 10 results
+1. How Much Does the Harness Matter for Coding Agents? | arXiv | https://arxiv.org › abs | 3 Dec 2026 — For a fixed model, the harness has little effect on success rate but a much larger effect on cost, which we call the harness tax. With Claude ...
+2. AI Overview | The harness tax is | [Highlight start] | the extra API cost you pay for running the same coding model inside a heavier agent harness (wrapper) without getting a meaningful bump in task success | [Highlight end] | . In the HarnessTax arXiv paper, researchers found that harness choices often swing costs by roughly 1.5x to 5x—and up to 10x–24x in extreme subagent settings—while pass rates usually stay close.⁠ | Arena AI | +5 | What drives the tax | Per-call logs from the study point to three main culprits:⁠ | GPTunneL | Heavy prefixes re-sent every turn: Long system prompts, inst
+3. HarnessTax: How Much Does the Harness Matter for ... | Arena AI | https://arena.ai › blog › coding-agents-harness-tax | 16 Sept 2026 — [10] And you may be paying such a hidden “harness tax” when you accept a coding agent's default harness without comparing alternatives.
+4. Harness tax: why coding agents cost up to 5x more | AI Accelerator Institute | https://www.aiacceleratorinstitute.com › the-harness-tax-... | 11 Dec 2026 — The harness tax: your coding agent could be paying 5x for the same answer · What the harness actually controls · Harness tax by the numbers · Where ...
+5. HarnessTax: How Much Does the Harness Matter for Coding ... | GitHub | https://harnesstax.github.io | Your coding agent's harness tax accountant. See where your coding agent's money goes. Runs locally, with no extra cost or model calls. In a terminal
+6. How Much Does the Harness Matter for Coding Agents? | Hugging Face | https://huggingface.co › papers | 2 Dec 2026 — 1. For a fixed model, the harness has little effect on success rate but a much larger effect on cost, which we call the harness tax. With Claude ...
+7. The Harness Tax: Does the Coding Harness Matter? (2026) | aq.dev | https://aq.dev › Guides | 20 Sept 2026 — The harness tax is the share of a coding agent's cost that pays for the harness itself: the system prompt, tool schemas, and scaffolding the ... | What the harness tax is | What the 2026 measurements... | So should your team...
+8. Why Coding Agent Harnesses Multiply Costs by 5x | GPTunneL | https://www.gptunnel.ru › Home › Blog | 13 Dec 2026 — Across the 36 pairs with similar success rates, the median harness tax was 1.33x, peaking at 5.1x: On SWE-bench Lite, GPT-5.6 Luna in Claude ...
+9. The Hidden Cost Layer in Your Coding Agent Stack | VECTOR Labs | AI | https://vector-labs.ai › insights › the-hidden-cost-layer-in... | 10 Dec 2026 — A practical guide to understanding harness tax in production coding agent deployments - covering how agent harness selection affects cost ...
+10. How Much Does the Harness Matter for Coding Agents? | YouTube · AI Papers Podcast Daily | 4 views · 2 weeks ago | 42:25 | ... harness tax was 1.33 times the cost, up to 5.1 times. Claude Fable 5 on Terminal-Bench 4.0 cost 2.1 times as much in Claude Code as in Pi ...
+[page 2] https://www.google.com/search?q=%22harness+tax%22+coding+agents&start=10 — 10 results
+1. The Harness Tax: Your Coding Agent's Wrapper ... - Medium | Medium · Clemence Ayekple | 1 month ago | The Harness Tax: Your Coding Agent's Wrapper Can Triple the Bill Without Making It Smarter · Claude Code, Anthropic's full-featured agent CLI ...
+2. Why the Same Model Costs More in Some Coding Agents | ZenMux | https://zenmux.ai › blog › harness-tax | 1 day ago — The harness tax is the extra cost a coding agent's harness adds to the same model. The harness is the software around the model: system ...
+3. Tianyin Xu on X | X · tianyin_xu | 20+ likes · 1 week ago | @melissapan and her team did an in-depth analysis of how coding-agent harnesses (Claude Code ... harness tax of 1.33× (and up to 5.1×) at similar ...
+4. The Harness Tax: Agent Benchmark on One Model | prompt2bot | https://prompt2bot.com › blog › the-harness-tax-bench... | 3 Sept 2026 — What is the agent harness tax? The harness tax is the extra token usage, latency, and failure rate introduced by an agent runtime's system ...
+5. The "Harness Tax": Why Your Coding Agent Costs 3x More ... | LinkedIn · Mark A. | 1 month ago | The "Harness Tax": Why Your Coding Agent Costs 3x More Without Being Smarter When selecting an AI coding assistant, leaders usually obsess ...
+6. Harness Overhead Benchmark: 11 Coding Agents ... | TestDino | https://testdino.com › Blog | 21 Nov 2026 — The harness tax is the term the HarnessTax study from UC Berkeley Sky Lab and Arena uses for the extra cost a harness adds for the same model ...
+7. The Harness Tax: Why the Same AI Model Can Deliver ... | Atomicwork | https://www.atomicwork.com › blog › harness-tax-ai-ag... | 17 Sept 2026 — The Harness Tax: Why the Same AI Model Can Deliver Very Different Results ... The researchers ran seven models through three coding-agent ...
+8. The agent harness tax: same model, up to 5x cost | Definable | https://definable.ai › blog › agent-harness-tax | 22 Oct 2026 — The agent harness tax: same model, up to 5x cost. The same model can cost up to 5x more in another harness. Where an agent's money goes, what ...
+9. HarnessTax Study: Coding Agent Wrappers Triple Costs ... | MLQ.ai | https://mlq.ai › news › harnesstax-study-coding-agent-... | 9 Dec 2026 — ... harness tax. With Claude Fable 5 on Terminal-Bench 4.0, for example, Claude Code cost 2.1x as much as Pi with no statistically ...
+10. UC Berkeley Study Finds Coding Agent Harnesses Swing ... | Reddit · r/AgentsOfAI | 6 comments · 1 week ago | The study, titled "HarnessTax: How Much Does the Harness Matter for Coding Agents? ... the harness tax shows up right there. does the paper break ...
+
+### captures/q19.txt
+[page 1] 10 results
+1. We NEED a harness benchmark leaderboard : r/AI_Agents | Reddit · r/AI_Agents | 20+ comments · 5 months ago | Mostly I just want to spark the idea that harness benchmarking is an unexplored part of vibe coding / coding-agent evaluation.
+2. FrontierHarness tested 9 agent harnesses with same ... | Reddit · r/AI_Agents | 10+ comments · 3 months ago | FrontierHarness tested 9 harnesses on 30 tasks using the same model. Claude Code and DSH Creator both passed 19. Median cost per pass: $18.34 vs ...
+3. Harness Leaderboard - Kimi Code, Hermes, Pi, Claude ... | Reddit · r/LocalLLaMA | 120+ comments · 1 month ago | This web tool lets you pick a model, its stage, and the reasoning effort to see how different coding‑agent harnesses perform. It shows a ...
+4. Putting together a benchmark for agentic harnesses, any ... | Reddit · r/LocalLLaMA | 10+ comments · 7 months ago | what benchmark tracks coding agent (not just models) performance? 1 ... Harness Arena - open-source blind benchmark for agent harnesses.
+5. AA introduces Coding Agent Index | Reddit · r/singularity | 50+ comments · 7 months ago | Coding Agent Index includes 3 leading benchmarks that represent a broad spectrum of coding agent use: ➤ SWE-Bench-Pro-Hard-AA, 150 realistic  ...
+6. Observation: the best agent harness for each model will be ... | Reddit · r/AI_Agents | 10+ comments · 6 months ago | How are you benchmarking coding agents without accidentally benchmarking the harness? 1. 11. What is the best harness in your opinion? r/dogs.
+7. Which coding harness writes the least code? 20 harnesses ... | Reddit · r/LocalLLaMA | 40+ comments · 1 week ago | Everyone discusses token efficiency, but not enough benchmarks measure actual code output. This is important for reducing tech debt and bloat. The X axis ... | 45 answers | · | Top answer: | I as a human harness writes the least code.
+8. I compared 6 'agent harness' projects and wrote down ... | Reddit · r/AI_Agents | 7 comments · 3 months ago | Harness Arena (Fully Tested): This NEW Benchmark TESTED Every AGENT HARNESS (which is the best?) I built an open-source blind benchmark for AI  ...
+9. I built an open-source blind benchmark for AI agent ... | Reddit · r/LLMDevs | 6 comments · 3 months ago | I’ve been trying to compare agent harnesses like Claude Code, Codex, Hermes, OpenClaw and others, and kept running into the same problem: most comparisons ... | 6 answers | · | Top answer: | Pin three things or the Elo is noise: same model, same tool surface, same hard token budget ...
+10. I built a coding agent that gets 87% on benchmarks with ... | Reddit · r/LocalLLaMA | 370+ comments · 7 months ago | The result: 87/100 benchmark tasks pass with a Gemma 4 model that only activates 4B parameters per token. OpenCode scores ~75% with 14B models.
+[page 2] https://www.google.com/search?q=site%3Areddit.com+coding+agent+harness+benchmark&start=10 — 10 results
+1. Evaluation / Benchmark for our local Coding Agents | Reddit · r/LocalLLM | 8 comments · 5 months ago | Are you aware of any good agentic coding benchmarks that are reasonably straightforward to set up and use?
+2. Does the agent harness matter more than the model? What ... | Reddit · r/AI_Agents | 10+ comments · 5 days ago | Same model, same benchmark, different harness: Claude Sonnet 4.5 scored 68% on SWE-bench Verified Mini with one scaffold and 34% with another, according ...
+3. How are you benchmarking coding agents without ... | Reddit · r/LLMDevs | 10+ comments · 2 months ago | yeah, freeze the harness and log every tool/model call first, then compare success rate and wall time separately. otherwise you're mostly ...
+4. What AI harness for coding? : r/AI_Agents | Reddit · r/AI_Agents | 70+ comments · 4 months ago | I've tried a lot of AI coding harnesses — agnostic ones like pi.dev CLI, OpenCode CLI/desktop, Hermes CLI/desktop, and Cline — plus paid options ...
+5. what benchmark tracks coding agent (not just models) ... | Reddit · r/opencodeCLI | 6 comments · 9 months ago | maybe a dumb question, but my understanding is that, benchmarks like SWEBench compare the power of each model (Claude Opus vs GPT 5.3 vs Gemini 3.1 Pro ...
+6. Which model, which harness? I have data for you. | Reddit · r/LocalLLaMA | 50+ comments · 2 months ago | I keep testing harness & model setups on real tasks: basic math, vision, computer use (reading emails, navigating stores) and coding. I created a benchmark ...
+7. The agent harness matters more than the model you pick | Reddit · r/AI_Agents | 40+ comments · 5 months ago | Same weights, same benchmark, different harness. People report 10 to 20 point swings on identical models from scaffold changes alone. There's ...
+8. New agentic benchmark: Session-Bench compares what ... | Reddit · r/PiCodingAgent | 4 months ago | New agentic benchmark: Session-Bench compares what 10 coding harnesses preserve after the work is done. News. r/PiCodingAgent - New agentic ...
+9. How are you benchmarking coding agents without ... | Reddit · r/ClaudeCode | 10+ comments · 2 months ago | I’ve been trying to compare a couple model/provider combinations for coding work and I’m realizing how hard it is to keep the comparison clean. If ...
+10. Coding benchmarks that are quickly showcasing deep ... | Reddit · r/LocalLLaMA | 30+ comments · 3 months ago | A benchmark tested 15 coding agents on tasks that evolve over multiple checkpoints. Code quality got worse in most runs. I made a video breaking ...
+
+### captures/q20.txt
+[page 1] 10 results
+1. Claude code vs codex honest opinion after using for 2 ... | Reddit · r/ClaudeCode | 5 comments · 8 months ago | Is anyone actually running Claude Code or Codex with a different company's model? Does it hold up? e.g. CC with Geminig, Codex with Opus etc.
+2. Claude Code vs Codex : r/ClaudeCode | Reddit · r/ClaudeCode | 10+ comments · 6 months ago | Curious if anyone has used both claude code with pro subscription and codex with gpt plus. So basically the same tier.
+3. Smart people - Please create a STANDARD benchmark ... | Reddit · r/ClaudeCode | 3 comments · 1 year ago | We built 76K lines of code with Claude Code. Then we benchmarked it. 118 functions were running up to 446x slower than necessary.
+4. Codex Vs Claude (BRUTAL) : r/ClaudeAI | Reddit · r/ClaudeAI | 60+ comments · 8 months ago | This is why adverserial review is best, using either the codex Claude Code skill or a tool like roborev (not affiliated, just a user) or the ...
+5. Long-time Claude Code user. Tried Codex for the first ... | Reddit · r/codex | 50+ comments · 4 months ago | I use both and Claude Code is significantly better. I signed up for Codex a month ago and it's not bad, but I use Claude Code and Kimi K3 and ...
+6. Codex vs. Claude Code on outcomes - built a free, open- ... | Reddit · r/codex | 5 comments · 5 months ago | Codex vs. Claude Code on outcomes - built a free, open-source local dashboard that compares what each actually shipped.
+7. Claude Code vs Codex: Speed vs Reliability | Reddit · r/ChatGPTCoding | 5 comments · 1 year ago | Study: Codex reviewing Claude's code dropped the pass rate from 91.4% to 82.8% · r/codex - Study: Codex reviewing Claude's code dropped the pass ...
+8. Best combination of Claude and Codex : r/ClaudeAI | Reddit · r/ClaudeAI | 7 comments · 1 month ago | I am currently running some benchmarks to test ... What's the best way to have Claude Code and Codex work together for a single project?
+9. native Codex/Claude Code at max effort vs a main+worker ... | Reddit · r/AIToolsPerformance | 2 comments · 2 months ago | Benchmark: native Codex/Claude Code at max effort vs a main+worker model harness on 3 frozen coding tasks (9 runs per arm).
+10. Curious how people here compare Codex vs Claude for ... | Reddit · r/vibecoding | 9 comments · 6 months ago | I’m a full-time iOS developer and recently shipped a football side project called MatchLog. Lately I’ve been using Codex heavily during development ... | 9 answers | · | Top answer: | "I’ve been using Cursor, but I keep hearing people rave about Claude. Can someone break down the difference between them? To be honest, Claude's interface ...
+[page 2] https://www.google.com/search?q=site%3Areddit.com+%22claude+code%22+vs+codex+benchmark+tested&start=10 — 10 results
+1. CC vs. CODEX for someone who is bad at coding? | Reddit · r/ClaudeCode | 20+ comments · 1 year ago | If choosing one: Claude Code is better at hand-holding and explaining mistakes; Codex is better if you give tight I/O contracts and tests. For ...
+2. Measuring the long-term memory of the leading coding ... | Reddit · r/BlackboxAI_ | 4 comments · 3 weeks ago | Adding our past.dev plugin on top of their built-in memory lifted Claude Code to 89.7% and Codex to 85.8%. Devin, with past.dev, scored ...
+3. Experience Report (Sep 2025): Claude Code vs Codex | Reddit · r/ClaudeCode | 6 comments · 1 year ago | I wanted to share my recent experience with Claude Code and Codex, in case it helps anyone. I started a few months ago with Claude Code after ...
+4. Codex vs Claude Code Usage Comparison : r/OpenaiCodex | Reddit · r/OpenaiCodex | 20+ comments · 5 months ago | Codex vs Claude Code Usage Comparison. Which CLI tool gives more usage you ...
+5. Codex quality is surpassing Claude Code for me | Reddit · r/ClaudeCode | 100+ comments · 8 months ago | I've tried Codex again after exclusively using Claude Code for about 10 months. Here's what I'd say about it. 18. 15. Codex or Claude Code?
+6. Claude Benchmark/compare : r/codex | Reddit · r/codex | 7 comments · 2 months ago | Is switching from ChatGPT/Codex to Claude/Claude Code difficult? r/codex. • 1mo ago. Is switching from ChatGPT/Codex to Claude/Claude Code ...
+7. Gpt (and Codex) vs Claude (and CCode) | Reddit · r/codex | 9 comments · 6 months ago | Claude Code is the better tool to assist you. But codex is better to implement your code.
+8. Codex vs Claude Code speed from my local logs: ~38 tok/s ... | Reddit · r/codex | 6 comments · 1 month ago | If Claude Code is more capable than Codex but also reaches token limits faster, is it fair to compare them this way? r/ ...
+9. Observed Claude Code vs Codex weekly usage burn rate | Reddit · r/codex | 10+ comments · 5 months ago | I have been comparing my observed weekly usage limits for Claude Code and Codex, and I wanted to ask whether other users are seeing something similar. ...
+10. Claude code or Codex? : r/ChatGPTCoding | Reddit · r/ChatGPTCoding | 50+ comments · 1 year ago | I’ve been using the Claude Code €20 subscription for coding, but my plan just ended. Now I’m wondering if I should switch to ChatGPT Plus (€20) ...
+
+### captures/q21.txt
+[page 1] 1 results
+1. Bret Taylor on X: "Meta-benchmark idea | X · btaylor | 100+ likes · 9 months ago | When new coding agents or models come out, we can run against the harness to directly compare to previous model versions. “This model wrote a ...
+[page 2] https://www.google.com/search?q=site%3Ax.com+harness+benchmark+coding+agents&start=10 — 0 results
+
+### captures/q22.txt
+[page 1] 0 results
+[page 2] https://www.google.com/search?q=site%3Alobste.rs+coding+agent+benchmark&start=10 — 0 results
+
+### captures/adv-01.txt
+https://dpaia.dev
+[get_page_text] Title: DPAI — Developer Productivity AIrena
+URL: https://dpaia.dev/
+Source element: <main>
+---
+Developer Productivity AI Arena
+
+Measure AI-driven developer productivity gains
+
+About
+
+DPAI Arena is the industry's first open, multi-language, multi-framework, and multi-workflow benchmarking platform designed to measure the effectiveness of AI coding agents for real-world software engineering tasks. Built around a flexible, track-based architecture, it enables fair, reproducible comparisons across various workflows, such as patching, bug fixing, PR review, test generation, static analysis, and more.
+
+Open
+Multi-language
+Reproducible
+Verifiable
+Scoreboard
+Rank	Agent	Version	Model	Vendor	Duration	Score
+1	Claude Code	2.1.119	Claude Opus 1M (max ultrathink)	Anthropic	13 h 24 m	66.0
+2	Claude Code	2.1.118	Claude Opus 4.7 (max ultrathink)	Anthropic	11 h 45 m	64.9
+3	Codex CLI	0.124.0	GPT-5.4 (xHigh)	OpenAI	12 h 10 m	64.7
+4	Codex CLI	0.125.0	GPT-5.5 (xHigh)	OpenAI	12 h 21 m	64.1
+5	Junie CLI*	1512.1	Gemini 3.1 Pro Preview	JetBrains	12 h 32 m	63.7
+6	Junie CLI*	1512.1	Gemini 3 Flash	JetBrains	12 h 31 m	63.3
+7	Gemini CLI	0.39.0	Gemini 3.1 Pro	Google	12 h 31 m	62.6
+8	Junie CLI*	1512.1	Claude Opus 4.6 (max)	JetBrains	12 h 26 m	62.5
+9	Claude Code	2.1.119	Claude Opus 4.6 (max ultrathink)	Anthropic	12 h 34 m	62.4
+10	Junie CLI*	1512.1	Claude Sonnet 4.6 (max)	JetBrains	11 h 33 m	62.2
+11	Gemini CLI	0.39.0	Gemini 3 Flash	Google	11 h 50 m	61.9
+12	Junie CLI*	1512.1	GPT-5.4 (xhigh)	JetBrains	11 h 40 m	60.8
+13	Junie CLI*	1512.1	GPT-5.3-Codex (xhigh)	JetBrains	12 h 32 m	60.6
+14	Claude Code	2.1.118	Claude Sonnet 4.6 (max ultrathink)	Anthropic	12 h 10 m	60.1
+15	Junie CLI*	1512.1	Grok 4.1 Fast Reasoning	JetBrains	10 h 57 m	47.7
+-	Copilot CLI (Coming soon)	-	-	Microsoft	-	NaN
+-	Junie (Coming soon)	-	-	JetBrains	-	NaN
+View Benchmarks
+Contribute Benchmark
+Why Join?
+Technology Vendor
+
+Contribute by providing benchmarks for your languages, frameworks, or libraries to ensure AI tools are trained on relevant datasets and tasks, and thus deliver the best experience for your users.
+
+Coding agent provider
+
+Train your tools and evaluate new features on relevant, verified workloads. Share your results to demonstrate leadership within your target tech stacks and task domains.
+
+Software developer
+
+Validate and use existing benchmarks from technology vendors or bring your own datasets to run on the decoupled on-premises infrastructure. Share results and identify optimal AI tools.
+
+Join DPAI Arena
+Principles
+
+The foundation of DPAI Arena rests on a few core principles that ensure fairness, consistency, and real-world relevance. These principles ensure that the project serves as a credible, collaborative, and scalable foundation for evaluating AI-driven developer productivity.
+
+Trusted and transparent
+
+Evaluation pipelines, infrastructure, and scoring rules are consolidated, reproducible, and freely available for verification.
+
+Relevant to real-world use cases
+
+Benchmarks are built using industry-validated datasets and tasks with contributions or approval from framework communities and software organizations, ensuring they reflect production-level development scenarios.
+
+Extensible and open to contributions
+
+Datasets for each benchmark are contributed and validated by domain experts to ensure diversity and represent real-world workloads.
+
+Neutral
+
+The framework is free from vendor or AI bias, providing a standardized approach for evaluation and scoring across all benchmarks and tasks.
+
+Benchmark Guidelines
+
+Our technical framework enables a Bring Your Own Dataset (BYOD) approach, allowing contributors to create and share domain-specific benchmarks while leveraging the shared infrastructure for execution and evaluation. Whether you're developing an AI coding agent, maintaining a framework, or validating tool performance, you can easily integrate your workloads into the Arena. To explore the implementation details, dataset schemas, and contribution workflow, visit our GitHub repository — the technical home of DPAI Arena, where the community collaborates to shape the future of AI benchmarking.
+
+View GitHub Repository
+Governance
+
+The Developer Productivity AI Arena (DPAI Arena) is an open-source organization. JetBrains intends to contribute this project to the Linux Foundation as an open, vendor-neutral project, ensuring transparency and inclusivity in the governance.
+
+An open Technical Steering Committee (TSC) will oversee the platform's evolution, guiding benchmark development, dataset governance, and community contributions. This governance model fosters collaboration between AI tools providers, technology vendors, and end users to maintain fairness, trust, and measurable progress in AI-assisted software development.
+
+Join DPAI Arena
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "DPAI — Developer Productivity AIrena" ("https://dpaia.dev/")
+
+
+### captures/adv-02.txt
+https://liveswebench.ai
+[get_page_text] Title: LiveSWEBench
+URL: https://liveswebench.ai/
+Source element: <main>
+---
+About
+
+LiveSWEBench is a benchmark designed to evaluate the software engineering capabilities of AI agent applications. We aim to answer the following questions:
+
+How skilled are AI coding assistants when operating fully autonomously?
+How effective are AI coding assistants at operating under developer instruction?
+How useful are AI coding assistants at supplementing developer code writing?
+
+To answer these questions, we evaluate the performance of each assistant on three task types:
+
+Agentic Programming, where the assistant is given a high-level task and must complete it fully autonomously.
+Targeted editing, where the assistant is given a more direct instruction and file to edit (still operating as an agent).
+Autocompletion, where the assistant is given partial code snippets and must complete them.
+
+Our task collection and evaluation framework is heavily inspired by that of SWE-Bench.
+
+We plan to evaluate release new tasks and evaluate more tools regularly to keep up with the latest developments and ensure the benchmark remains contamination-free.
+
+Questions? Contact us at contact@livebench.ai or open a GitHub issue.
+
+Leaderboard
+Agentic Programming
+Targeted Editing
+Autocomplete
+Tool
+	
+Average
+▼
+	
+Agent % Resolved
+	
+Edit % Resolved
+	
+Autocomplete % Resolved
+
+SWE-Agent	47.83	43.40	52.27	N/A
+OpenHands	46.89	41.51	52.27	N/A
+Cursor	43.67	39.62	50.00	41.38
+Github Copilot*	43.04	43.40	40.91	44.83
+Windsurf	43.02	43.40	47.73	37.93
+Claude Code	39.32	37.74	40.91	N/A
+Aider	33.47	28.30	38.64	N/A
+Amazon Q	30.30	24.53	25.00	41.38
+
+*Github Copilot was evaluated using the pre-release in VSCode Insiders to enable the agent mode.
+
+Aside from Amazon Q, all tools were evaluated using Claude 3.7 Sonnet as the LLM.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "LiveSWEBench" ("https://liveswebench.ai/")
+
+
+### captures/adv-03.txt
+https://index.openhands.dev
+[get_page_text] Title: OpenHands Index
+URL: https://index.openhands.dev/home
+Source element: <main>
+---
+The OpenHands Index is a comprehensive benchmark for evaluating AI coding agents across real-world software engineering tasks. As agents become more capable, we need ways to measure their performance across diverse challenges, from fixing bugs to building applications.
+
+The OpenHands Index assesses models across five categories: Issue Resolution (fixing bugs), Greenfield (building new apps), Frontend (UI development), Testing (test generation), and Information Gathering. All models are currently evaluated using the OpenHands Software Agent SDK. This provides a single view of both performance and cost efficiency, enabling fair comparisons between agents.
+
+For methodology details, see the About page.
+
+OpenHands Index Overall Leaderboard (Aggregate)
+Show incomplete entries (0 entries with fewer than 5 categories)
+Show only open models (17 open, 16 closed)
+Show all labels on scatter plots
+Mark systems by
+Plot
+Plot
+
+Note: Agents without cost data are displayed to the right of the vertical divider line.
+
+Show / Hide Table View
+▼
+Language Model
+	
+SDK Version
+	
+Average Score
+	
+Average Cost
+	
+Average Runtime
+	
+Issue Resolution Score
+	
+Issue Resolution Cost
+	
+Issue Resolution Runtime
+	
+Frontend Score
+	
+Frontend Cost
+	
+Frontend Runtime
+	
+Greenfield Score
+	
+Greenfield Cost
+	
+Greenfield Runtime
+	
+Testing Score
+	
+Testing Cost
+	
+Testing Runtime
+	
+Information Gathering Score
+	
+Information Gathering Cost
+	
+Information Gathering Runtime
+	
+Date
+	
+Categories Attempted
+	
+Logs
+	
+Visualization
+
+GLM-5.1
+	
+v1.18.1
+	
+
+81.000
+
+	
+
+$5.54
+
+	
+
+1367s
+
+	
+
+95.800
+
+	
+
+$1.43
+
+	
+
+1078s
+
+	
+
+70.600
+
+	
+
+$4.39
+
+	
+
+1868s
+
+	
+
+0.0
+
+	
+
+$12.49
+
+	
+
+1094s
+
+	
+
+91.900
+
+	
+
+$1.47
+
+	
+
+1085s
+
+	
+
+84.200
+
+	
+
+$7.91
+
+	
+
+1328s
+
+	
+2026-06-11
+	
+5/5
+	
+
+⬇️ ⬇️ ⬇️ ⬇️ ⬇️
+
+	
+
+📊 📊 📊 📊 📊
+
+Language Model
+	
+SDK Version
+	
+Average Score
+	
+Average Cost
+	
+Average Runtime
+	
+Issue Resolution Score
+	
+Issue Resolution Cost
+	
+Issue Resolution Runtime
+	
+Frontend Score
+	
+Frontend Cost
+	
+Frontend Runtime
+	
+Greenfield Score
+	
+Greenfield Cost
+	
+Greenfield Runtime
+	
+Testing Score
+	
+Testing Cost
+	
+Testing Runtime
+	
+Information Gathering Score
+	
+Information Gathering Cost
+	
+Information Gathering Runtime
+	
+Date
+	
+Categories Attempted
+	
+Logs
+	
+Visualization
+
+claude-fable-5
+	
+v1.18.1
+	
+
+81.000
+
+	
+
+$5.54
+
+	
+
+459s
+
+	
+
+95.800
+
+	
+
+$1.43
+
+	
+
+222s
+
+	
+
+70.600
+
+	
+
+$4.39
+
+	
+
+551s
+
+	
+
+62.500
+
+	
+
+$12.49
+
+	
+
+1094s
+
+	
+
+91.900
+
+	
+
+$1.47
+
+	
+
+220s
+
+	
+
+84.200
+
+	
+
+$7.91
+
+	
+
+206s
+
+	
+2026-06-11
+	
+5/5
+	
+
+⬇️ ⬇️ ⬇️ ⬇️ ⬇️
+
+	
+
+📊 📊 📊 📊 📊
+
+claude-opus-4-8
+	
+v1.18.1
+	
+
+71.880
+
+	
+
+$2.46
+
+	
+
+359s
+
+	
+
+83.800
+
+	
+
+$0.75
+
+	
+
+159s
+
+	
+
+50.000
+
+	
+
+$1.81
+
+	
+
+317s
+
+	
+
+62.500
+
+	
+
+$7.83
+
+	
+
+941s
+
+	
+
+84.300
+
+	
+
+$0.73
+
+	
+
+164s
+
+	
+
+78.800
+
+	
+
+$1.17
+
+	
+
+212s
+
+	
+2026-05-30
+	
+5/5
+	
+
+⬇️ ⬇️ ⬇️ ⬇️ ⬇️
+
+	
+
+📊 📊 📊 📊 📊
+
+claude-opus-4-7
+	
+v1.11.0
+	
+
+69.660
+
+	
+
+$2.31
+
+	
+
+303s
+
+	
+
+81.600
+
+	
+
+$1.33
+
+	
+
+233s
+
+	
+
+48.500
+
+	
+
+$2.83
+
+	
+
+372s
+
+	
+
+56.200
+
+	
+
+$5.69
+
+	
+
+636s
+
+	
+
+80.800
+
+	
+
+$0.82
+
+	
+
+143s
+
+	
+
+81.200
+
+	
+
+$0.89
+
+	
+
+129s
+
+	
+2026-04-20
+	
+5/5
+	
+
+⬇️ ⬇️ ⬇️ ⬇️ ⬇️
+
+	
+
+📊 📊 📊 📊 📊
+
+claude-opus-4-6
+	
+v1.11.0
+	
+
+66.720
+
+	
+
+$2.34
+
+	
+
+501s
+
+	
+
+76.800
+
+	
+
+$0.77
+
+	
+
+207s
+
+	
+
+41.800
+
+	
+
+$2.37
+
+	
+
+602s
+
+	
+
+56.200
+
+	
+
+$7.69
+
+	
+
+1030s
+
+	
+
+78.800
+
+	
+
+$0.43
+
+	
+
+138s
+
+	
+
+80.000
+
+	
+
+$0.44
+
+	
+
+526s
+
+	
+2026-03-26
+	
+5/5
+	
+
+⬇️ ⬇️ ⬇️ ⬇️ ⬇️
+
+	
+
+📊 📊 📊 📊 📊
+
+GPT-5.5
+	
+v1.18.1
+	
+
+65.940
+
+	
+
+$2.31
+
+	
+
+423s
+
+	
+
+78.200
+
+	
+
+$1.52
+
+	
+
+294s
+
+	
+
+38.200
+
+	
+
+$2.81
+
+	
+
+458s
+
+	
+
+43.800
+
+	
+
+$5.56
+
+	
+
+1029s
+
+	
+
+83.400
+
+	
+
+$0.92
+
+	
+
+183s
+
+	
+
+86.100
+
+	
+
+$0.74
+
+	
+
+151s
+
+	
+2026-04-28
+	
+5/5
+	
+
+⬇️ ⬇️ ⬇️ ⬇️ ⬇️
+
+	
+
+📊 📊 📊 📊 📊
+
+GPT-5.4
+	
+v1.13.0
+	
+
+64.280
+
+	
+
+$1.44
+
+	
+
+473s
+
+	
+
+75.600
+
+	
+
+$0.63
+
+	
+
+284s
+
+	
+
+36.800
+
+	
+
+$1.45
+
+	
+
+458s
+
+	
+
+56.200
+
+	
+
+$4.04
+
+	
+
+1173s
+
+	
+
+70.400
+
+	
+
+$0.47
+
+	
+
+228s
+
+	
+
+82.400
+
+	
+
+$0.61
+
+	
+
+224s
+
+	
+2026-04-22
+	
+5/5
+	
+
+⬇️ ⬇️ ⬇️ ⬇️ ⬇️
+
+	
+
+📊 📊 📊 📊 📊
+
+Gemini-3.5-Flash
+	
+v1.24.0
+	
+
+62.640
+
+	
+
+$3.02
+
+	
+
+784s
+
+	
+
+78.600
+
+	
+
+$1.53
+
+	
+
+428s
+
+	
+
+39.700
+
+	
+
+$1.99
+
+	
+
+706s
+
+	
+
+37.500
+
+	
+
+$7.91
+
+	
+
+1760s
+
+	
+
+76.200
+
+	
+
+$1.03
+
+	
+
+368s
+
+	
+
+81.200
+
+	
+
+$2.63
+
+	
+
+656s
+
+	
+2026-06-11
+	
+5/5
+	
+
+⬇️ ⬇️ ⬇️ ⬇️ ⬇️
+
+	
+
+📊 📊 📊 📊 📊
+
+claude-opus-4-5
+	
+v1.8.3
+	
+
+60.580
+
+	
+
+$3.08
+
+	
+
+525s
+
+	
+
+76.600
+
+	
+
+$1.82
+
+	
+
+325s
+
+	
+
+41.200
+
+	
+
+$2.54
+
+	
+
+671s
+
+	
+
+37.500
+
+	
+
+$9.11
+
+	
+
+1264s
+
+	
+
+78.500
+
+	
+
+$1.38
+
+	
+
+268s
+
+	
+
+69.100
+
+	
+
+$0.55
+
+	
+
+97s
+
+	
+2026-04-29
+	
+5/5
+	
+
+⬇️ ⬇️ ⬇️ ⬇️ ⬇️
+
+	
+
+📊
+
+Gemini-3.1-Pro
+	
+v1.11.5
+	
+
+60.560
+
+	
+
+$1.54
+
+	
+
+786s
+
+	
+
+76.800
+
+	
+
+$1.87
+
+	
+
+716s
+
+	
+
+44.100
+
+	
+
+$1.24
+
+	
+
+1868s
+
+	
+
+25.000
+
+	
+
+$1.18
+
+	
+
+446s
+
+	
+
+75.100
+
+	
+
+$1.62
+
+	
+
+466s
+
+	
+
+81.800
+
+	
+
+$1.80
+
+	
+
+434s
+
+	
+2026-06-10
+	
+5/5
+	
+
+⬇️ ⬇️ ⬇️ ⬇️ ⬇️
+
+	
+
+📊 📊 📊 📊 📊
+
+GPT-5.2
+	
+v1.8.3
+	
+
+58.840
+
+	
+
+$1.87
+
+	
+
+833s
+
+	
+
+74.600
+
+	
+
+$0.86
+
+	
+
+476s
+
+	
+
+30.900
+
+	
+
+$2.77
+
+	
+
+1571s
+
+	
+
+50.000
+
+	
+
+$4.70
+
+	
+
+1580s
+
+	
+
+73.200
+
+	
+
+$0.56
+
+	
+
+347s
+
+	
+
+65.500
+
+	
+
+$0.48
+
+	
+
+189s
+
+	
+2026-01-26
+	
+5/5
+	
+
+⬇️ ⬇️ ⬇️ ⬇️ ⬇️
+
+	
+
+📊
+
+GPT-5.2-Codex
+	
+v1.8.3
+	
+
+58.280
+
+	
+
+$2.12
+
+	
+
+915s
+
+	
+
+73.800
+
+	
+
+$0.94
+
+	
+
+438s
+
+	
+
+35.900
+
+	
+
+$2.97
+
+	
+
+1434s
+
+	
+
+43.800
+
+	
+
+$5.50
+
+	
+
+1559s
+
+	
+
+67.000
+
+	
+
+$0.66
+
+	
+
+344s
+
+	
+
+70.900
+
+	
+
+$0.55
+
+	
+
+799s
+
+	
+2026-01-26
+	
+5/5
+	
+
+⬇️ ⬇️ ⬇️ ⬇️ ⬇️
+
+	
+
+📊
+
+GLM-5.1
+	
+v1.11.5
+	
+
+58.240
+
+	
+
+$3.00
+
+	
+
+1367s
+
+	
+
+75.000
+
+	
+
+$1.54
+
+	
+
+748s
+
+	
+
+41.200
+
+	
+
+$6.92
+
+	
+
+3031s
+
+	
+
+37.500
+
+	
+
+$5.31
+
+	
+
+2498s
+
+	
+
+70.200
+
+	
+
+$0.76
+
+	
+
+280s
+
+	
+
+67.300
+
+	
+
+$0.47
+
+	
+
+280s
+
+	
+2026-04-10
+	
+5/5
+	
+
+⬇️ ⬇️ ⬇️ ⬇️ ⬇️
+
+	
+
+📊 📊 📊 📊 📊
+
+Pareto ⓘ
+On frontier
+Model Openness ⓘ
+Open
+Closed
+Column Descriptions ⓘ
+Winners by Category
+
+Top 5 performing systems in each benchmark category.
+
+🐛 Issue Resolution	🌱 Greenfield	🎨 Frontend	🧪 Testing	🔍 Information Gathering
+95.8	claude-fable-5 🥇	62.5	claude-fable-5 🥇	70.6	claude-fable-5 🥇	91.9	claude-fable-5 🥇	86.1	GPT-5.5 🥇
+83.8	claude-opus-4-8 🥈	62.5	claude-opus-4-8 🥈	50.0	claude-opus-4-8 🥈	84.3	claude-opus-4-8 🥈	84.2	claude-fable-5 🥈
+81.6	claude-opus-4-7 🥉	56.2	claude-opus-4-7 🥉	48.5	claude-opus-4-7 🥉	83.4	GPT-5.5 🥉	82.4	GPT-5.4 🥉
+78.6	Gemini-3.5-Flash	56.2	GPT-5.4	44.1	Gemini-3.1-Pro	81.1	MiniMax-M3	
+
+### captures/adv-04.txt
+https://sigmabench.com
+[get_page_text] Title: Real-world coding agent benchmark and leaderboard - Sigmabench
+URL: https://sigmabench.com/
+Source element: <body>
+---
+You won't know which agent works best for you unless you benchmark your codebase.
+Home
+Methodology
+Company
+Latest
+Contact
+Sigmabench: the real-world benchmark for coding agents.
+Model-only benchmarks don't reflect real-world engineering environments. On production codebases, Sigmabench shows agent performance varies 30-60%, meaning there is no universal "best agent", only the best for your codebase.
+Book Benchmark Call
+View Sample Report
+Latest Leaderboard
+We compare the latest agents on Sigmascore, Accuracy, Consistency, and Speed, grouping them by relative performance Tiers for each metric.
+Share
+Alerts
+Sigmascore
+Accuracy
+Consistency
+Speed
+Best First
+Best Last
+Cursor CLI
+Composer-1
+Accuracy:
+39.1%
+Consistency:
+50.9%
+Speed:
+39.5%
+42.9%
+Codex CLI
+GPT-5.3 Codex
+Accuracy:
+46.7%
+Consistency:
+63.5%
+Speed:
+22.8%
+40.7%
+Codex CLI
+new
+GPT-5.4 Mini
+Accuracy:
+39.1%
+Consistency:
+62.0%
+Speed:
+25.1%
+39.4%
+Cursor CLI
+Composer-1.5
+Accuracy:
+38.6%
+Consistency:
+51.4%
+Speed:
+28.3%
+38.3%
+OpenCode
+Gemini 3 Flash Preview
+Accuracy:
+40.6%
+Consistency:
+57.2%
+Speed:
+23.1%
+37.7%
+Cursor CLI
+Grok Code Fast 1
+Accuracy:
+34.4%
+Consistency:
+47.6%
+Speed:
+32.4%
+37.6%
+Codex CLI
+GPT-5.4
+Accuracy:
+43.8%
+Consistency:
+62.8%
+Speed:
+17.9%
+36.6%
+Cursor CLI
+new
+Composer 2
+Accuracy:
+35.1%
+Consistency:
+51.9%
+Speed:
+24.6%
+35.5%
+OpenCode
+Gemini 3 Pro Preview
+Accuracy:
+38.1%
+Consistency:
+51.2%
+Speed:
+18.4%
+33.0%
+OpenCode
+Kimi K2.5
+Accuracy:
+39.4%
+Consistency:
+46.8%
+Speed:
+18.9%
+32.7%
+Codex CLI
+GPT-5.2-Codex
+Accuracy:
+45.9%
+Consistency:
+50.3%
+Speed:
+14.8%
+32.4%
+Gemini CLI
+Gemini 3 Flash Preview
+Accuracy:
+38.0%
+Consistency:
+50.2%
+Speed:
+17.9%
+32.4%
+Claude Code
+Claude 4.5 Opus
+Accuracy:
+43.1%
+Consistency:
+49.8%
+Speed:
+15.3%
+32.0%
+Claude Code
+Claude 4.6 Opus
+Accuracy:
+47.6%
+Consistency:
+52.1%
+Speed:
+12.4%
+31.3%
+Claude Code
+Claude 4.6 Sonnet
+Accuracy:
+48.3%
+Consistency:
+50.3%
+Speed:
+12.7%
+31.3%
+Codex CLI
+GPT-5.1-Codex-Max
+Accuracy:
+44.3%
+Consistency:
+49.9%
+Speed:
+12.5%
+30.2%
+OpenCode
+GPT-5.2 Codex
+Accuracy:
+43.3%
+Consistency:
+45.9%
+Speed:
+13.1%
+29.6%
+Gemini CLI
+Gemini 3 Pro Preview
+Accuracy:
+36.0%
+Consistency:
+46.0%
+Speed:
+14.6%
+28.9%
+OpenCode CLI
+Gemini 3.1 Pro Preview
+Accuracy:
+40.2%
+Consistency:
+52.0%
+Speed:
+11.5%
+28.8%
+Codex CLI
+GPT-5.1-Codex-Mini
+Accuracy:
+40.0%
+Consistency:
+42.6%
+Speed:
+12.2%
+27.5%
+Gemini CLI
+Gemini 3.1 Pro Preview
+Accuracy:
+40.1%
+Consistency:
+45.6%
+Speed:
+11.1%
+27.3%
+OpenCode
+GPT-5.1 Codex Mini
+Accuracy:
+38.9%
+Consistency:
+42.9%
+Speed:
+9.4%
+25.1%
+OpenCode
+MiniMax M2.5
+Accuracy:
+33.8%
+Consistency:
+34.6%
+Speed:
+13.5%
+25.1%
+Claude Code
+Claude Haiku 4.5
+Accuracy:
+26.2%
+Consistency:
+32.8%
+Speed:
+17.2%
+24.6%
+Codex CLI
+GPT-5.1-Codex
+Accuracy:
+40.2%
+Consistency:
+40.3%
+Speed:
+7.9%
+23.4%
+Gemini CLI
+Gemini 2.5 Flash
+Accuracy:
+17.9%
+Consistency:
+30.6%
+Speed:
+18.1%
+21.5%
+Warp
+Request
+Amp
+Request
+Mistral Vibe CLI
+Request
+Show All
+Why the best coding agent depends on your codebase.
+Across the Sigmabench dataset, coding agent performance varies widely between similar codebases. These differences emerge from the unique characteristics of each codebase — shaped over time by the humans who built it — and cannot be reliably inferred from large-scale features like programming language, problem domain, or codebase size. This makes common decisions hard to answer with confidence:
+Which agent should we standardize on?
+Are we using the right agent for our codebase?
+Would switching agents materially improve accuracy or speed?
+Are recent improvements real, or just hype?
+Sigmabench lets you run the same benchmark used for the public leaderboard on your own codebase, so you can answer these questions with data — measuring accuracy, consistency, and speed in your real-world development environment.
+Book Benchmark Call
+View Sample Report
+Benchmarks are read-only and SOC 2-compliant.
+Latest Insights
+OpenCode + Kimi K2.5: Open Source, Open Weight Agentic Coding is Here
+30th January 2026
+OpenCode vs Codex CLI (5.1 Codex Mini + 5.2 Codex)
+29th January 2026
+OpenCode vs Gemini CLI on Gemini 3 (Flash + Pro)
+27th January 2026
+Codex CLI (GPT-5.2 Codex) is the most accurate we've tested, ranks #3 on Sigmabench
+21st January 2026
+All Posts
+Home
+Methodology
+Company
+Latest
+Contact
+Privacy
+Terms
+© Sigmabench 2026
+Cookie Notice
+We use cookies for analytics to understand how the site is used and improve it. You can accept or reject analytics cookies. See our Privacy Policy for more information.
+Accept
+Reject
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "Real-world coding agent benchmark and leaderboard - Sigmabench" ("https://sigmabench.com/")
+
+
+### captures/adv-06.txt
+https://codereview.withmartian.com
+[get_page_text] Title: Code Review Bench - Code Review Benchmark | Martian
+URL: https://codereview.withmartian.com/
+Source element: <main>
+---
+An Unbiased OSS Benchmark
+For Code Review Agents
+Measure which tools actually catch bugs, improve
+code, and get their suggestions adopted by developers.
+
+Modify the benchmark to fit your use case.
+Online Tracker
+Real open source repos
+Offline Benchmark
+50 hard-to-find bugs
+Last month
+Filters
+Share
+Code Review Leaderboard
+Overall online leaderboard balancing noise and thoroughness | Across 11,072 scored PRs
+	Tool	
+F1 Score
+	
+Precision
+	
+Recall
+	
+Total PRs
+
+ 
+	
+Tool
+	
+F1 Score
+	
+Precision
+	
+Recall
+	
+Total PRs
+
+#1
+	
+GitHub Copilot
+	69.1%	78.1%	62.0%	736,542
+
+#2
+	
+Coderabbit
+	68.9%	73.5%	64.9%	579,688
+
+#3
+	
+Cubic Dev AI
+	68.7%	72.3%	65.4%	64,462
+
+#4
+	
+Greptile
+	67.2%	86.1%	55.2%	111,473
+
+#5
+	
+Cursor
+	66.4%	83.0%	55.3%	68,287
+
+#6
+	
+Kody AI
+	65.8%	74.5%	59.0%	4,477
+
+#7
+	
+Claude
+	65.2%	72.5%	59.2%	128,563
+
+#8
+	
+Macroscope
+	64.7%	89.7%	50.6%	16,113
+
+#9
+	
+ChatGPT Codex Connector
+	62.3%	78.7%	51.5%	392,716
+
+#10
+	
+Qodo Code Review
+	60.3%	74.9%	50.4%	18,797
+
+#11
+	
+Kilo Code
+	57.8%	65.6%	51.6%	11,170
+
+#12
+	
+Devin AI Integration
+	57.1%	64.4%	51.3%	147,292
+
+#13
+	
+Gemini Code Assist
+	51.7%	60.3%	45.3%	27,463
+
+#14
+	
+CodeAnt AI
+	47.5%	74.2%	34.9%	10,741
+See more
+The most balanced Code Review Tool
+Last month | Across 11,072 scored PRs
+Recall | More thorough →
+60
+62
+64
+66
+68
+70
+72
+74
+76
+78
+80
+82
+84
+86
+88
+90
+30
+35
+40
+45
+50
+55
+60
+65
+70
+GitHub Copilot
+Precision: 78.1%
+Recall: 62.0%
+Sample Size: 183 PRs
+GitHub Copilot
+Precision: 78.1%
+Recall: 62.0%
+Sample Size: 183 PRs
+GitHub Copilot
+Precision: 78.1%
+Recall: 62.0%
+Sample Size: 183 PRs
+Coderabbit
+Precision: 73.5%
+Recall: 64.9%
+Sample Size: 1,672 PRs
+Coderabbit
+Precision: 73.5%
+Recall: 64.9%
+Sample Size: 1,672 PRs
+Coderabbit
+Precision: 73.5%
+Recall: 64.9%
+Sample Size: 1,672 PRs
+Cubic Dev AI
+Precision: 72.3%
+Recall: 65.4%
+Sample Size: 1,253 PRs
+Cubic Dev AI
+Precision: 72.3%
+Recall: 65.4%
+Sample Size: 1,253 PRs
+Cubic Dev AI
+Precision: 72.3%
+Recall: 65.4%
+Sample Size: 1,253 PRs
+Greptile
+Precision: 86.1%
+Recall: 55.2%
+Sample Size: 1,258 PRs
+Greptile
+Precision: 86.1%
+Recall: 55.2%
+Sample Size: 1,258 PRs
+Greptile
+Precision: 86.1%
+Recall: 55.2%
+Sample Size: 1,258 PRs
+Cursor
+Precision: 83.0%
+Recall: 55.3%
+Sample Size: 967 PRs
+Cursor
+Precision: 83.0%
+Recall: 55.3%
+Sample Size: 967 PRs
+Cursor
+Precision: 83.0%
+Recall: 55.3%
+Sample Size: 967 PRs
+Kody AI
+Precision: 74.5%
+Recall: 59.0%
+Sample Size: 243 PRs
+Kody AI
+Precision: 74.5%
+Recall: 59.0%
+Sample Size: 243 PRs
+Kody AI
+Precision: 74.5%
+Recall: 59.0%
+Sample Size: 243 PRs
+Claude
+Precision: 72.5%
+Recall: 59.2%
+Sample Size: 418 PRs
+Claude
+Precision: 72.5%
+Recall: 59.2%
+Sample Size: 418 PRs
+Claude
+Precision: 72.5%
+Recall: 59.2%
+Sample Size: 418 PRs
+Macroscope
+Precision: 89.7%
+Recall: 50.6%
+Sample Size: 135 PRs
+Macroscope
+Precision: 89.7%
+Recall: 50.6%
+Sample Size: 135 PRs
+Macroscope
+Precision: 89.7%
+Recall: 50.6%
+Sample Size: 135 PRs
+ChatGPT Codex Connector
+Precision: 78.7%
+Recall: 51.5%
+Sample Size: 1,621 PRs
+ChatGPT Codex Connector
+Precision: 78.7%
+Recall: 51.5%
+Sample Size: 1,621 PRs
+ChatGPT Codex Connector
+Precision: 78.7%
+Recall: 51.5%
+Sample Size: 1,621 PRs
+Qodo Code Review
+Precision: 74.9%
+Recall: 50.4%
+Sample Size: 942 PRs
+Qodo Code Review
+Precision: 74.9%
+Recall: 50.4%
+Sample Size: 942 PRs
+Qodo Code Review
+Precision: 74.9%
+Recall: 50.4%
+Sample Size: 942 PRs
+Kilo Code
+Precision: 65.6%
+Recall: 51.6%
+Sample Size: 861 PRs
+Kilo Code
+Precision: 65.6%
+Recall: 51.6%
+Sample Size: 861 PRs
+Kilo Code
+Precision: 65.6%
+Recall: 51.6%
+Sample Size: 861 PRs
+Devin AI Integration
+Precision: 64.4%
+Recall: 51.3%
+Sample Size: 327 PRs
+Devin AI Integration
+Precision: 64.4%
+Recall: 51.3%
+Sample Size: 327 PRs
+Devin AI Integration
+Precision: 64.4%
+Recall: 51.3%
+Sample Size: 327 PRs
+Gemini Code Assist
+Precision: 60.3%
+Recall: 45.3%
+Sample Size: 560 PRs
+Gemini Code Assist
+Precision: 60.3%
+Recall: 45.3%
+Sample Size: 560 PRs
+Gemini Code Assist
+Precision: 60.3%
+Recall: 45.3%
+Sample Size: 560 PRs
+CodeAnt AI
+Precision: 74.2%
+Recall: 34.9%
+Sample Size: 632 PRs
+CodeAnt AI
+Precision: 74.2%
+Recall: 34.9%
+Sample Size: 632 PRs
+CodeAnt AI
+Precision: 74.2%
+Recall: 34.9%
+Sample Size: 632 PRs
+Precision | Less noisy →
+How has the most balanced code review tool changed in last month?
+EVOLUTION | Last month | Across 11,072 scored PRs
+Rank
+Score
+Day
+Week
+Rank
+23 Nov
+30 Nov
+7 Dec
+14 Dec
+#1
+#2
+#3
+#4
+#5
+#6
+#7
+#8
+#9
+#10
+#11
+#12
+#13
+#14
+#15
+#16
+#17
+AUGMENT CODE
+BAZ REVIEWER
+CHATGPT CODEX CONNECTOR
+CLAUDE
+CODEANT AI
+CODERABBIT
+CUBIC DEV AI
+CURSOR
+DEVIN AI INTEGRATION
+GEMINI CODE ASSIST
+GITHUB COPILOT
+GRAPHITE
+GREPTILE
+KILO CODE
+KODY AI
+MACROSCOPE
+QODO CODE REVIEW
+click to hide · double-click to isolate
+How has open source PR volume for code review tools changed in last month?
+PR VOLUME | Last month | Across 11,072 scored PRs
+Rank
+PR Count
+Day
+Week
+Rank
+23 Nov
+24 Nov
+25 Nov
+26 Nov
+27 Nov
+28 Nov
+29 Nov
+30 Nov
+1 Dec
+2 Dec
+3 Dec
+4 Dec
+5 Dec
+6 Dec
+7 Dec
+8 Dec
+9 Dec
+10 Dec
+11 Dec
+12 Dec
+13 Dec
+14 Dec
+15 Dec
+16 Dec
+17 Dec
+18 Dec
+19 Dec
+20 Dec
+21 Dec
+22 Dec
+#1
+#2
+#3
+#4
+#5
+#6
+#7
+#8
+#9
+#10
+#11
+#12
+#13
+#14
+#15
+#16
+#17
+AUGMENT CODE
+BAZ REVIEWER
+CHATGPT CODEX CONNECTOR
+CLAUDE
+CODEANT AI
+CODERABBIT
+CUBIC DEV AI
+CURSOR
+DEVIN AI INTEGRATION
+GEMINI CODE ASSIST
+GITHUB COPILOT
+GRAPHITE
+GREPTILE
+KILO CODE
+KODY AI
+MACROSCOPE
+QODO CODE REVIEW
+click to hide · double-click to isolate
+How we Built this Benchmark
+
+We analyzed thousands of real pull requests across GitHub where AI code review bots actively participated — tools like CodeRabbit, Copilot, and more.
+
+For each PR, we collected the complete review timeline: every bot suggestion, developer response, code change, and every resolved conversation thread.
+
+We then used LLM-powered analysis to measure what actually matters: did the bot's suggestions lead to real code changes?
+
+Each PR is scored on precision, recall, and F1, giving us a rigorous, data-driven picture of w
+
+### captures/adv-08.txt
+https://www.snowflake.com/en/blog/engineering/Benchmarking-coding-agents/
+[get_page_text] Title: Benchmarking Coding Agents at Scale
+URL: https://www.snowflake.com/en/blog/engineering/Benchmarking-coding-agents/
+Source element: <body>
+---
+Skip to content
+Product
+Solutions
+Why Snowflake
+Resources
+Developers
+Pricing
+
+LANGUAGES
+
+English
+
+日本語
+
+영어
+
+中文（简体）
+
+Português (Brasil)
+
+Deutsch
+
+Français
+
+Español
+
+Italiano
+
+SIGN IN
+CONTACT SALES
+START FOR FREE
+ENGINEERING BLOG
+INSIDE THE DATA CLOUD
+Core Platform
+Gen AI
+Machine Learning
+Blog
+/
+Gen AI
+/
+SnowPR: Benchmarking Coding Agents on Snowflake's 43-Million-Line Monorepo
+Oct 27, 2026
+/
+13 min read
+GEN AI
+Copy post link
+Open in Claude
+Open in ChatGPT
+SnowPR: Benchmarking Coding Agents on Snowflake's 43-Million-Line Monorepo
+Soyoung Yoon +5
+Summary
+Public benchmarks don't look like our everyday work: SWE-bench tasks come from Python projects with about 3,000 source files each, and models are increasingly tuned to such sets. Our monorepo has 63,000 nontest source files and 17 million lines of nontest code, mostly Java and C++, built as one Bazel graph.
+SnowPR is real Snowflake work: 65 merged pull requests (PRs) across 11 product areas, from the SQL compiler to the C++ execution engine. Each is graded by the hidden tests that shipped with it, run with our own Bazel builds.
+Built with extra hardening: An LLM judge narrows thousands of merged changes, and available tasks are validated by human authors. Each task needs enough new and regression tests, passes with the real fix and fails without it, and survives 11 automatic checks and an adversarial review. Every stage but the description runs from a script, so SnowPR can follow our CI.
+Cortex Code's REM mode* helps: REM mode exposes the agent's file, shell and SQL operations as Python functions inside one REPL tool. With opus-5, it matched the pass rate of code mode*, Claude Code and Cursor at the lowest cost, and solved the most tasks of any agent, 62 of 65. With haiku-5.5, it passed more trials than Claude Code, at $0.24 a trial.
+Monorepo features make tasks hard: Changes that span Java and C++ pass 55% of trials, against 80% for Java alone.
+
+* REM mode (REPL Execution Model): a Cortex Code mode that exposes the agent's file, shell, search and SQL operations as Python functions inside one REPL tool. It is internal only for now and not yet available to customers.
+
+* Code mode: a Cortex Code mode that gives the agent only file, shell and code-search tools (documentation).
+
+At Snowflake, engineers write more and more of their code with AI coding agents, and the number of agents and models to choose from grows every month. Although public benchmarks help us follow that market, they cannot tell us which agent works best on the actual code our engineers change every day.
+
+Most public benchmarks draw their tasks from a few dozen open source projects, and models are increasingly tuned to score well on them. A high score there says little about our 43-million-line Java and C++ monorepo, built with Bazel, where many tests start their own FoundationDB. So we built SnowPR, a benchmark made from our own merged pull requests and graded by the tests that shipped with them.
+
+SnowPR has 65 tasks across 11 product areas. Each task is a real pull request that Snowflake engineers reviewed and merged: 62 come from our monorepo and three from a separate Go repository for developer tools. The agent gets the code from before the change and a description of what to build. As in SWE-bench, the hidden tests that shipped with the PR decide pass or fail, run with our own Bazel builds on our remote build farm.
+
+SnowPR also has a second job. Snowflake builds its own coding agent, Cortex Code, so SnowPR is more than a scoreboard for outside agents. It is also a test bench for our own harness. We used it to compare Cortex Code's two modes, code mode and REM mode, with Cursor, OpenAI's Codex and Anthropic's Claude Code, on the same models where we could. REM mode is internal only for now.
+
+An agent here is a harness plus a model, working inside our repository with the context we keep there for coding agents, including skills. We ran multiple models with different harnesses (Figure 1). Each tried each task three times. pass@1 is the share of all trials that pass, and pass@3 is the share of tasks solved at least once.
+
+Figure 1: Pass@3 against cost per trial for seven agents: opus-5 in four harnesses and haiku-5.5 in three, on 65 tasks with three trials each. The x-axis breaks between $0.35 and $1. The line joins the agents that no other agent shown beats on both cost and pass@3. coco-rem is Cortex Code in REM mode and coco-code is Cortex Code in code mode. Cost per trial includes subagents and is billed or token-priced.
+
+What is in SnowPR
+
+SnowPR covers the range of work our engineers do, not one kind of bug (Figure 2). Of its 65 tasks, 52 change the Java control plane: the services that compile queries, manage metadata and run features such as Apache Iceberg™ tables, data sharing and Snowflake Cortex AI. The SQL compiler and the metadata layer lead with 10 tasks each. Eight tasks change the C++ execution engine, two change hybrid tables across Java and C++, and three change Go developer tools.
+
+Figure 2: SnowPR's 65 tasks by product area, split by difficulty we predicted when building each task. Areas above the line are in the Java control plane.
+
+When we built the tasks, we predicted 43 to be hard, 19 medium and three easy. Most hard labels mark tasks from our hard-PR mining pass (Figure 5).
+
+A SnowPR task is also bigger and reaches further than a typical public task (Figure 3).
+
+Scale and depth: Counting only nontest sources, the way SWE-bench does, our monorepo has 21 times more files and 39 times more lines than the average SWE-bench repository. At the median, the files a task changes sit nine folders deep.
+Larger changes: The reference fix changes 4.0 files and 262 lines on average, against 1.7 files and 33 lines in SWE-bench. In 3

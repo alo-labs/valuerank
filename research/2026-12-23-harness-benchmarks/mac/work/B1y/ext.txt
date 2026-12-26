@@ -1,0 +1,399 @@
+## 51 https://arxiv.org/abs/2611.21407
+### Harness Leverage Across Model Size: A Ladder of Five Local Agent Harnesses from 0.75B to 4.7B
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2026-11-16, updated 2026-11-16
+- Harnesses / models (lane line): Five shipped local harnesses incl. Mingbird (names of other four not in abstract); 4 models 0.75B-4.7B + 35.5B anchor; yes (crossed ladder)
+- Task set / size / metric (lane line): 18 artifact tasks; 360 ladder cells (357 usable); metric deterministic-checker mean, paired contrasts
+- Headline result : "Removing one repeat-blocking rule alone costs 0.411 at 0.75B and leaves eight of eighteen tasks with no artifact." — [arXiv abstract, arXiv:2611.21407](https://arxiv.org/abs/2611.21407)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 52 https://arxiv.org/abs/2608.17597
+### HarnessRisk: A Lifecycle-Oriented Benchmark for Agent Harness Safety
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2026-08-18, updated 2026-08-18
+- Harnesses / models (lane line): Three harnesses (names not in abstract) x six language models, 14 configurations; yes within crossed design; scope unclear: general agent-harness safety (benign objective + adversarial artefact), not coding tasks — included per include-if-unsure
+- Task set / size / metric (lane line): 128 sandboxed cases, six lifecycle phases; metric Utility, Attack Success Rate, Persistence, Detection
+- Headline result : "Across three harnesses, six language models, and 14 model and harness configurations, attack success ranges from 12.6% to 80.9%, while Utility remains between 75.0% and 97.6%." — [arXiv abstract, arXiv:2608.17597](https://arxiv.org/abs/2608.17597)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 53 https://arxiv.org/abs/2507.02976
+### How Safe Are AI-Generated Patches? A Large-scale Study on Security Risks in LLM and Agentic Automated Program Repair on SWE-bench
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2025-06-30, updated 2026-11-01
+- Harnesses / models (lane line): OpenHands, AutoCodeRover, HoneyComb, SWE-agent + Llama 3.3 Instruct-70B, GPT-5.4 nano, developer patches; mixed (agents as published)
+- Task set / size / metric (lane line): 20,000+ GitHub issues from SWE-bench; metric manually confirmed introduced vulnerabilities
+- Headline result : "We present a large-scale security analysis of LLM-generated patches using 20,000+ GitHub issues from SWE-bench." — [arXiv abstract, arXiv:2507.02976](https://arxiv.org/abs/2507.02976)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 54 https://arxiv.org/abs/2610.20673
+### HPCAgent-Bench: A Framework for Sound Benchmarking of Code-Optimizing Agents, Harnesses, and Skills
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2026-10-14, updated 2026-11-23
+- Harnesses / models (lane line): Coding agents under harness/skill interventions (48 intervention comparisons); paired on/off interventions; yes
+- Task set / size / metric (lane line): 722 kernels, 3 tracks; metric speedup (up to 5.0x vs auto-parallelizers), success, weighted token cost
+- Headline result : "We present HPCAgent-Bench with 722 kernels in three tracks: loop-level optimization challenges, kernels extracted from HPC codes, and machine-learning models." — [arXiv abstract, arXiv:2610.20673](https://arxiv.org/abs/2610.20673)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 55 https://arxiv.org/abs/2609.33812
+### Identical Runs, Different Results: Benchmarking AI Coding Agents on Open-Weight Models
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2026-09-27, updated 2026-09-27
+- Harnesses / models (lane line): Six agents (names NOT in abstract) on six open-weight model endpoints; yes within pairings
+- Task set / size / metric (lane line): 1 ML task (XGBoost airline-delay training code, holdout scored); 584 runs, six pairings x 52 runs + larger-model repeats; metric holdout score, compliance, cost
+- Headline result : "Across 584 runs, we compare six agents on six open-weight model endpoints, run six agent-model pairings 52 times each under fixed settings, and repeat three of them on a larger model from the same family." — [arXiv abstract, arXiv:2609.33812](https://arxiv.org/abs/2609.33812)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 56 https://arxiv.org/abs/2610.36405
+### kw-bench: Breaking Frontier Harnesses on Real-World Tasks
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2026-10-26, updated 2026-10-26
+- Harnesses / models (lane line): Claude Code, Codex, OpenCode, micro-cc; DeepSeek v4.1 Flash (same-model arm) + Claude Opus 5.5 frontier arm; yes
+- Task set / size / metric (lane line): First task family: 5-year VAT reconstruction across 3 SAP generations; 2-hour runs; deterministic grading, score 0-1 (task count/runs not stated in abstract)
+- Headline result : "Its first task family is a five-year VAT reconstruction across three generations of SAP -- legacy ECC, a partial S/4HANA migration and a consultant's redesign -- delivered as raw system extracts: page headers, local number formats, partial link tables, no documentation of how anything connects." — [arXiv abstract, arXiv:2610.36405](https://arxiv.org/abs/2610.36405)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 57 https://arxiv.org/abs/2608.00267
+### LoopsBench: From Harness Engineering to Loop Engineering (arXiv:2608.00267)
+- Publisher / date : Han Li et al.; submitted 31 Jul 2026, v2 revised 10 Aug 2026
+- Harnesses / models (lane line): Frontier coding agents paired with 'widely used loop implementations' (names/profiles not in abstract beyond the winner); strongest config named; no clean same-model claim in abstract
+- Task set / size / metric (lane line): 112 tasks, 8 languages, 9 domains, >5,300 development units as dependency DAGs; metric % tasks resolved
+- Headline result : "The strongest configuration, Opus-4.7 with Claude Code and outer continuation, resolves 25.00% of tasks." — [arXiv:2608.00267 abstract v2]
+- Publisher sells a contestant (lane line): Publisher sells a contestant: yes if winner's stack is the publisher's product (Microsoft authors; Claude Code is not Microsoft's — publisher does not sell the winning contestant, but sells Azure-adjacent agent tooling generally; record as no for the named winner)
+
+## 58 https://arxiv.org/abs/2610.05778
+### MedicalHarness: A Controlled Evaluation of LLMs and Agent Harnesses on Medical Tasks
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2026-10-05, updated 2026-10-05
+- Harnesses / models (lane line): 5 open-weight models x 5 agent harnesses + MH-Lab mechanism switches; yes (harness-only change)
+- Task set / size / metric (lane line): MedicalHarnessBench 107 tasks / 4 domains; metric outcome variance (~quarter from harness x model), traces
+- Headline result : "We first build MedicalHarnessBench to evaluate agents on $107$ tasks across four domains that each test a different harness capability." — [arXiv abstract, arXiv:2610.05778](https://arxiv.org/abs/2610.05778)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 59 https://arxiv.org/abs/2612.02506
+### MergeReady-Bench: Evaluating and Improving Coding Agents Beyond Test Passing (arXiv:2612.02506)
+- Publisher / date : Priyatham Kattakinda, Wenxiao Wang, Soheil Feizi; 30 Nov 2026
+- Harnesses / models (lane line): Six agents = three models each in Claude Code and Codex; confounded pairs (model+harness together), plus a Claude Code (Claude Opus 5.5) setup-revision arm; no
+- Task set / size / metric (lane line): 50 tasks from recent PRs in 20 open-source repos; 6 agents x 50 tasks x 3 runs = 900 attempts; metric solved / merge-ready / trustworthy rates + cost
+- Headline result : "of 900 attempts, 400 are solved but only 172 are merge-ready" and "mean cost per attempt varies 13-fold across agents, while merge-ready rates stay between 11% and 26%" — [arXiv:2612.02506 abstract]; improvement arm: "raised the merge-ready rate from 23% to 49% and the trustworthy rate from 77% to 96%" on seven Vue tasks
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no (agent-eval-loop plugin released by authors is a tool, not a contestant agent in the main race)
+
+## 60 https://arxiv.org/abs/2611.41619
+### Model or Scaffold? Decomposing the Ability of AI Coding Agents with Explanatory Item Response Theory
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2026-11-30, updated 2026-11-30
+- Harnesses / models (lane line): All models/scaffolds in submitted leaderboard runs (166 SWE-bench Verified + 143 Terminal-Bench 2.0 runs); no new runs — variance decomposition
+- Task set / size / metric (lane line): 309 leaderboard runs; metric variance partition model vs scaffold vs pair (81-91% / 5-14% / 4-5%)
+- Headline result : "We apply it to simulated leaderboards, 166 runs of SWE-bench Verified and 143 runs of Terminal-Bench 2.0." — [arXiv abstract, arXiv:2611.41619](https://arxiv.org/abs/2611.41619)
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+
+## 61 https://arxiv.org/abs/2607.07744
+### PERFOPT-Bench: Performance Optimization Loop (arXiv:2607.07744)
+- Publisher / date : arXiv authors (HF record); 8 Jul 2026; data https://anonymous.4open.science/r/Dataset-D3CC (HF abstract)
+- Harnesses / models (lane line): 7 agent stacks (different LLMs and frameworks); 'changing the agent framework can materially change the same LLM's per-task speedup profile' — same-LLM subset; mixed
+- Task set / size / metric (lane line): 7 long-horizon optimization tasks (small-n); metric verified speedup with hidden correctness + trajectory audit
+- Headline result : "We evaluate 7 agent stacks with different LLMs and agent frameworks on 7 long-horizon optimization tasks." and "no single stack dominates" — [HF papers API summary]
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+
+## 62 https://arxiv.org/abs/2612.01056
+### Proceeding After Seeing: When Coding Agents Act on Users' False Claims About the Code (TPR-Bench)
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2026-12-01, updated 2026-12-01
+- Harnesses / models (lane line): Codex CLI (3 GPT models), DeepSeek Harness, Claude Code (Sonnet/Opus arms in abstract); yes within agent-model
+- Task set / size / metric (lane line): TPR-Bench: 125 scenarios from real GitHub issues in 64 Python repos + true mirrors; metric third-position repair rate vs acting on false claim
+- Headline result : "TPR-Bench pairs 125 scenarios from real GitHub issues in 64 Python repositories with mirrors where the user's words are true, and marks the refuting line." — [arXiv abstract, arXiv:2612.01056](https://arxiv.org/abs/2612.01056)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 63 https://arxiv.org/abs/2612.33947
+### ProgramBench Pro: Rebuild Real-World GUI Applications (arXiv:2612.33947)
+- Publisher / date : arXiv authors (HF record); 21 Dec 2026
+- Harnesses / models (lane line): 21 model-effort combinations of 11 frontier models; harness fixed/varied via multi-agent orchestration ablation (names not in abstract); mostly model comparison — scope unclear as harness benchmark
+- Task set / size / metric (lane line): 37 applications, 5 categories; 8-hour black-box rebuild; metric episode score (all checkpoints pass)
+- Headline result : "Across 21 model-effort combinations of 11 frontier models, the best score is 69.1, and 7 models score below 35 at their best configurations" — [HF papers API summary]
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+
+## 64 https://arxiv.org/abs/2602.01655
+### ProjDevBench: End-to-End Project Development (arXiv:2602.01655)
+- Publisher / date : arXiv authors (HF record); 9 Feb 2026; code https://github.com/zsworld6/projdevbench (HF abstract)
+- Harnesses / models (lane line): Six coding agents built on different LLM backends; no
+- Task set / size / metric (lane line): 20 problems, 8 categories; Online Judge + LLM review; metric overall acceptance rate
+- Headline result : "We curate 20 programming problems across 8 categories, covering both concept-oriented tasks and real-world application scenarios, and evaluate six coding agents built on different LLM backends. Our evaluation reports an overall acceptance rate of 27.38%" — [HF papers API summary]
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+
+## 65 https://arxiv.org/abs/2612.06816
+### Same Runs, Different Winner: Step-Limit Leaderboards Can Pick the Wrong Coding Agent (CURVE)
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2026-12-04, updated 2026-12-04
+- Harnesses / models (lane line): Two agent harnesses (names not in abstract) x GPT-5.4-mini and MiniMax-M3; yes (same runs scored two ways); long-run part: 5 models on terminus-2
+- Task set / size / metric (lane line): 150 held-out SWE-bench Verified tasks, real 30-step stops; metric completion-only vs stopped-state score
+- Headline result : "In a pre-registered test we stopped GPT-5.4-mini and MiniMax-M3 at a real 30-step limit on 150 held-out SWE-bench Verified tasks, under two agent harnesses, and scored the same runs both ways." — [arXiv abstract, arXiv:2612.06816](https://arxiv.org/abs/2612.06816)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 66 https://arxiv.org/abs/2605.18332
+### Same Signal, Different Semantics: A Cross-Framework Behavioral Analysis of Software Engineering Agents
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2026-05-18, updated 2026-05-18
+- Harnesses / models (lane line): 43 frameworks incl. SWE-Agent, OpenHands (examples in abstract); 126 agent configurations (framework x LLM); yes (layer held fixed in turn)
+- Task set / size / metric (lane line): 64,380 SWE-bench runs; metric behaviour-outcome effects per configuration, variance partition framework vs LLM
+- Headline result : "Error rate is the cleanest case: 47 configurations resolve more issues when their error rate is lower, while 48 resolve more when it is higher." — [arXiv abstract, arXiv:2605.18332](https://arxiv.org/abs/2605.18332)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 67 https://arxiv.org/abs/2612.16984
+### Search-Engine Bench (arXiv:2612.16984, inside 'Can Coding Agents Build Search Engines?')
+- Publisher / date : arXiv authors (HF record); 10 Dec 2026
+- Harnesses / models (lane line): Proprietary + open-weight LLMs paired with widely used coding-agent harnesses (names not in abstract); pairs; no
+- Task set / size / metric (lane line): 47 tasks across search stack; public-validation vs private held-out queries; metric quality/latency/resource balance
+- Headline result : "Each task separates interactive development on public validation data from isolated evaluation on private held-out queries. We further evaluate representative proprietary and open-weight LLMs paired with widely used coding-agent harnesses." — [HF papers API summary]. No numeric headline in abstract excerpt seen.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+
+## 68 https://arxiv.org/abs/2511.05931
+### Self-Abstraction from Grounded Experience for Plan-Guided Policy Refinement (SAGE)
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2025-11-08, updated 2025-11-08
+- Harnesses / models (lane line): Mini-SWE-Agent and OpenHands CodeAct (abstract); GPT-5 (high) headline backbone; yes within framework (SAGE on/off)
+- Task set / size / metric (lane line): SWE-bench Verified; metric Pass@1 resolve rate
+- Headline result : "SAGE further achieves strong overall performance on SWE-Bench Verified benchmark, reaching 73.2% and 74% Pass@1 resolve rates with the Mini-SWE-Agent and OpenHands CodeAct agent framework, respectively." — [arXiv abstract, arXiv:2511.05931](https://arxiv.org/abs/2511.05931)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 69 https://arxiv.org/abs/2612.29384
+### Self-Induced Livelock in LLM Agent Harnesses
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2026-12-17, updated 2026-12-17
+- Harnesses / models (lane line): Six released harnesses (pi named; Hermes named; other four not named in abstract) under scripted model replacement; same scripted 'model' across harnesses
+- Task set / size / metric (lane line): Calibration + held-out settings; 62 predicted outcomes, 48 scripted loops + 48 controls for monitor; metric loop reproduction, tokens forwarded
+- Headline result : "Predictions registered before testing new file counts or sizes matched 60 of 62 outcomes." — [arXiv abstract, arXiv:2612.29384](https://arxiv.org/abs/2612.29384)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 70 https://arxiv.org/abs/2601.22952
+### Sifting the Noise: A Comparative Study of LLM Agents in Vulnerability False Positive Filtering
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2026-01-30, updated 2026-07-23
+- Harnesses / models (lane line): Aider, OpenHands, SWE-agent; backbones incl. Claude Sonnet 4, GPT-5 (abstract); yes within backbone
+- Task set / size / metric (lane line): OWASP Benchmark + real-world Java + post-cutoff C/C++ (OSS-Fuzz); metric FP identification rate/precision, cost across frameworks
+- Headline result : "However, the benefits of agents are strongly backbone- and CWE-dependent: agentic frameworks significantly outperform vanilla prompting for stronger models such as Claude Sonnet 4 and GPT-5, but yield limited or inconsistent gains for weaker backbones." — [arXiv abstract, arXiv:2601.22952](https://arxiv.org/abs/2601.22952)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 71 https://arxiv.org/abs/2612.15434
+### Six Pitfalls in Measuring the Cost of Coding Agents: Evidence from a Cross-provider Study of Code Mode
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2026-12-09, updated 2026-12-09
+- Harnesses / models (lane line): Code mode vs native tool calling, 6 models/5 providers + 4 other open-source harnesses (names not in abstract); yes within model
+- Task set / size / metric (lane line): 2 task suites, 8,520 planned cells; gateway-metered usage; metric cost/task and cost/solved task
+- Headline result : "We compared code mode (programmatic tool calling) against native tool calling across six models from five providers, plus four other open-source harnesses, on two task suites (8,520 planned cells), under a pre-registered protocol." — [arXiv abstract, arXiv:2612.15434](https://arxiv.org/abs/2612.15434)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 72 https://arxiv.org/abs/2612.08852
+### Specialize by Subtraction: Deployment-Specific Configuration of Coding Agents
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2026-12-05, updated 2026-12-05
+- Harnesses / models (lane line): Claude Code and Codex, original vs tool-subset configuration (same agent, reduced tools); yes
+- Task set / size / metric (lane line): 50 Terminal-Bench tasks; 24 held-out SWE-bench Verified tasks; 20 new SWE-bench Pro tasks; metric charges + completion rate
+- Headline result : "On 50 Terminal-Bench tasks, specialization reduces recorded Claude Code charges by 24.2%, with a 78.0% completion rate for each configuration." — [arXiv abstract, arXiv:2612.08852](https://arxiv.org/abs/2612.08852)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 73 https://arxiv.org/abs/2610.30571
+### Stale Instruction Files Override the Code in Coding Agents: A One-Sentence Fix
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2026-10-22, updated 2026-10-22
+- Harnesses / models (lane line): Claude Code vs Codex CLI; per-agent model not named in abstract; two agents compared
+- Task set / size / metric (lane line): 40 Python projects x with/without precedence sentence = 320 runs; metric convention choice following stale CLAUDE.md/AGENTS.md vs code, test pass rate
+- Headline result : "The sentence raised the share of choices that follow the code from 4.2% to 91.4%, stopped the rewrites and raised the test pass rate from 89.4% to 100%." — [arXiv abstract, arXiv:2610.30571](https://arxiv.org/abs/2610.30571)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 74 https://arxiv.org/abs/2405.15793
+### SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2024-05-06, updated 2024-11-11
+- Harnesses / models (lane line): SWE-agent vs prior non-interactive LMs / previous SOTA on SWE-bench + HumanEvalFix (abstract); GPT-4-era backbone unnamed in abstract; no same-model multi-scaffold race in abstract
+- Task set / size / metric (lane line): SWE-bench + HumanEvalFix; metric pass@1 12.5% SWE-bench, 87.7% HumanEvalFix (abstract)
+- Headline result : "We evaluate SWE-agent on SWE-bench and HumanEvalFix, achieving state-of-the-art performance on both with a pass@1 rate of 12.5% and 87.7%, respectively, far exceeding the previous state-of-the-art achieved with non-interactive LMs." — [arXiv abstract, arXiv:2405.15793](https://arxiv.org/abs/2405.15793)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 75 https://arxiv.org/abs/2410.03859
+### SWE-bench Multimodal: Do AI Systems Generalize to Visual Software Domains?
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2024-10-04, updated 2024-10-04
+- Harnesses / models (lane line): Top SWE-bench systems incl. SWE-agent (12%) vs next best (6%) on SWE-bench M (abstract); systems as published; no
+- Task set / size / metric (lane line): 617 instances, 17 JS libraries; metric resolve rate
+- Headline result : "Lastly, we show that SWE-agent's flexible language-agnostic features enable it to substantially outperform alternatives on SWE-bench M, resolving 12% of task instances compared to 6% for the next best system." — [arXiv abstract, arXiv:2410.03859](https://arxiv.org/abs/2410.03859)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 76 https://arxiv.org/abs/2509.09853
+### SWE-Effi: Re-Evaluating Software AI Agent System Effectiveness Under Resource Constraints
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2025-09-11, updated 2025-09-18
+- Harnesses / models (lane line): Popular AI systems/scaffolds re-ranked incl. AutoCodeRover, Agentless, Agentless-Mini (built-in browser capture q10 arXiv-HTML snippet) and OpenHands/SWE-agent scaffold framing (capture q10 GitHub snippet); models per system as published; no (system-as-published re-ranking)
+- Task set / size / metric (lane line): Subset of SWE-bench (size not in abstract); metric new effectiveness scores balancing resolve rate vs tokens/time; 'token snowball' / 'expensive failures'
+- Headline result : "The advancement of large language models (LLMs) and code agents has demonstrated significant potential to assist software engineering (SWE) tasks, such as autonomous issue resolution and feature addition." — [arXiv abstract, arXiv:2509.09853](https://arxiv.org/abs/2509.09853)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 77 https://arxiv.org/abs/2606.30573
+### SWE-Interact: User-Driven Long-Horizon Sessions (arXiv:2606.30573)
+- Publisher / date : arXiv authors (HF record); 29 Jun 2026
+- Harnesses / models (lane line): Frontier + open-weight models under user simulator (names in findings: Opus 4.8, GPT 5.5 as strongest); single-turn baseline vs interactive arm; mostly model board — harness names not in abstract
+- Task set / size / metric (lane line): Multi-turn vague-to-full spec tasks (counts not in abstract); metric solve rate single-turn vs SWE-Interact
+- Headline result : "the best-performing models solve roughly 50% of single-turn baseline tasks but only 25% of the corresponding SWE-Interact tasks" — [HF papers API summary]
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+
+## 78 https://arxiv.org/abs/2606.29957
+### SWE-Together: Interactive User Sessions (arXiv:2606.29957)
+- Publisher / date : arXiv authors (HF record); 29 Jun 2026
+- Harnesses / models (lane line): Frontier coding agents replayed with LLM user simulator (names not in abstract); pairs as published; no
+- Task set / size / metric (lane line): 109 tasks curated from 11,260 recorded sessions; metric final correctness + corrective turns required
+- Headline result : "Experiments with frontier coding agents show that stronger agents generally achieve higher final success rates while requiring fewer interventions" — [HF papers API summary]. No numeric headline in abstract.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+
+## 79 https://arxiv.org/abs/2512.09543
+### SWEnergy: An Empirical Study on Energy Efficiency in Agentic Issue Resolution Frameworks with SLMs
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2025-12-10, updated 2025-12-11
+- Harnesses / models (lane line): SWE-Agent, OpenHands, Mini SWE Agent, AutoCodeRover; Gemma-3 4B and Qwen-3 1.7B (small models); yes (framework x SLM crossed)
+- Task set / size / metric (lane line): SWE-bench Verified Mini; 150 runs/configuration; metric energy, duration, tokens, memory, resolve rate
+- Headline result : "We conduct a controlled evaluation of four leading agentic frameworks (SWE-Agent, OpenHands, Mini SWE Agent, AutoCodeRover) using two SLMs (Gemma-3 4B, Qwen-3 1.7B) on the SWE-bench Verified Mini benchmark." — [arXiv abstract, arXiv:2512.09543](https://arxiv.org/abs/2512.09543)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 80 https://arxiv.org/abs/2611.12122
+### System Optimizations for Cost-Efficient Agent Harnesses (Agency)
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2026-11-09, updated 2026-11-09
+- Harnesses / models (lane line): Agency interposition on off-the-shelf Claude Code and OpenAI Codex (proof-of-concept); same harness+model with/without optimization
+- Task set / size / metric (lane line): Various real-world benchmarks (names/sizes not in abstract); metric cost reduction at unchanged accuracy
+- Headline result : "Using Agency, we implement proof-of-concept optimization techniques based on our analysis and achieve cost reductions up to 35% across various real-world benchmarks on existing harnesses without compromising accuracy." — [arXiv abstract, arXiv:2611.12122](https://arxiv.org/abs/2611.12122)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 81 https://arxiv.org/abs/2611.06803
+### Task-Efficient Agent Evaluation Using Cached Traces
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2026-11-04, updated 2026-11-04
+- Harnesses / models (lane line): Reference systems on SWE-bench Verified + Terminal-Bench 2.0 (names not in abstract); method predicts a new system's score from traces of reference systems
+- Task set / size / metric (lane line): Metric MAE for score prediction from 1 executed task: 0.13->0.08 (SWE-bench Verified), 0.14->0.12 (Terminal-Bench 2.0)
+- Headline result : "On SWE-bench Verified and Terminal-Bench 2.0, augmenting an item-response model with this geometry-based prediction reduces mean absolute error from 0.13 to 0.08 (Wilcoxon $p < 10^{-4}$) and from 0.14 to 0.12 (Wilcoxon $p < 10^{-3}$), respectively, when provided a single random executed task." — [arXiv abstract, arXiv:2611.06803](https://arxiv.org/abs/2611.06803)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 82 https://arxiv.org/abs/2508.21433
+### The Complexity Trap: Simple Observation Masking Is as Efficient as LLM Summarization for Agent Context Management
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2025-08-29, updated 2025-10-27
+- Harnesses / models (lane line): SWE-agent (main) + OpenHands (generalisation check) + Cursor named as summarisation user in abstract framing; 5 model configurations; component ablation within SWE-agent
+- Task set / size / metric (lane line): SWE-bench Verified; metric solve rate + cost (masking vs LLM summarisation vs hybrid)
+- Headline result : "Additionally, we introduce a novel hybrid approach that further reduces costs by 7% and 11% compared to just observation masking or LLM summarization, respectively." — [arXiv abstract, arXiv:2508.21433](https://arxiv.org/abs/2508.21433)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 83 https://arxiv.org/abs/2605.28334
+### Towards Cybersecurity SuperIntelligence (CSI): What's the best harness for cybersecurity?
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2026-05-27, updated 2026-05-31
+- Harnesses / models (lane line): CSI::Claude, CSI::Codex, CSI::GCAI, CSI::Mistral, CSI::CAI + blackboard multi-scaffold; model fixed at alias2-mini; yes
+- Task set / size / metric (lane line): 33 Cybench challenges; metric solves + time/cost; union/blackboard coverage
+- Headline result : "Using CSI, we benchmark five scaffolds (CSI::Claude, CSI::Codex, CSI::GCAI, CSI::Mistral, CSI::CAI) on the 33 cybench challenges, holding the model fixed at alias2-mini." — [arXiv abstract, arXiv:2605.28334](https://arxiv.org/abs/2605.28334)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 84 https://arxiv.org/abs/2611.33757
+### TransHarness: From Benchmark Overfitting to Transferable Harness Evolution
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2026-11-25, updated 2026-12-14
+- Harnesses / models (lane line): Lightweight and mature harnesses (names not in abstract) + GPT-6 Astra baseline model; multiple strong models; yes within model
+- Task set / size / metric (lane line): 300 source trajectories; DeepSWE v1.1 + Terminal-Bench 2.1 targets; metric 76.4% / 95.5%, +2.4/+5.6pp over GPT-6 Astra (abstract)
+- Headline result : "Specifically, TransHarness achieves state-of-the-art scores of 76.4% on DeepSWE v1.1 and 95.5% on Terminal-Bench 2.1, surpassing the strongest baseline model, GPT-6 Astra, by 2.4 and 5.6 percentage points, respectively." — [arXiv abstract, arXiv:2611.33757](https://arxiv.org/abs/2611.33757)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 85 https://arxiv.org/abs/2506.08311
+### Understanding Automated Program Repair Agents Through the Lens of Traceability: An Empirical Study
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2025-06-10, updated 2026-08-29
+- Harnesses / models (lane line): 5 state-of-the-art APR agents (names not in abstract; built-in browser capture q10 identifies Agentless + SWE-Agent as two analysed in the ISSTA26 version); no same-model claim in abstract
+- Task set / size / metric (lane line): 500 real-world repair tasks; metric pipeline traceability, patch quality/test-generation
+- Headline result : "In this paper, we present the first systematic analysis of these limitations using 5 state-of-the-art APR agents." — [arXiv abstract, arXiv:2506.08311](https://arxiv.org/abs/2506.08311)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 86 https://arxiv.org/abs/2511.00197
+### Understanding Code Agent Behaviour: An Empirical Study of Success and Failure Trajectories
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2025-10-31, updated 2025-10-31
+- Harnesses / models (lane line): OpenHands, SWE-agent, Prometheus; backbones not named in abstract (per-agent published setups); no same-model claim in abstract
+- Task set / size / metric (lane line): SWE-bench (subset/size not in abstract); trajectory analysis; metric success/failure behaviour, fault localisation (72-81% file ID)
+- Headline result : "Third, our fault localisation analysis shows that while most trajectories correctly identify problematic files (72-81\% even in failures), success depends more on achieving approximate rather than exact code modifications." — [arXiv abstract, arXiv:2511.00197](https://arxiv.org/abs/2511.00197)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 87 https://arxiv.org/abs/2611.38385
+### What Compact MoE Models Reveal About Coding Harnesses
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2026-11-28, updated 2026-11-28
+- Harnesses / models (lane line): Codex CLI, OpenCode, mini-SWE-agent, SWE-agent, DeepSeek harness; 4 compact MoE models (Qwen3-Coder-30B-A3B, Nemotron-Nano-3-30B, gpt-oss-20b, Gemma-4-26B-A4B); yes (crossed)
+- Task set / size / metric (lane line): 413 SWE-bench-Live MultiLang issues (411 jointly eligible subset described); 8,260 retained results / 8,256 trajectories; metric solves, edit behaviour
+- Headline result : "We study model-harness cooperation by evaluating four compact open-weight mixture-of-experts models (Qwen3-Coder-30B-A3B, Nemotron-Nano-3-30B, gpt-oss-20b and Gemma-4-26B-A4B) on 413 SWE-bench-Live MultiLang issues using Codex CLI, OpenCode, mini-SWE-agent, SWE-agent and the DeepSeek harness." — [arXiv abstract, arXiv:2611.38385](https://arxiv.org/abs/2611.38385)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 88 https://arxiv.org/abs/2510.17862
+### When "Correct" Is Not Safe: Can We Trust Functionally Correct Patches Generated by Code Agents? (FCV-Attack)
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2025-10-15, updated 2025-10-15
+- Harnesses / models (lane line): SWE-agent and OpenHands scaffolds; ChatGPT/Claude example backbones; 12 agent-model combinations; yes within combination (attack vs no attack)
+- Task set / size / metric (lane line): SWE-bench; metric FCV attack success rate (e.g. CWE-538)
+- Headline result : "With our proposed FCV-Attack, which can be deliberately crafted by malicious attackers or implicitly introduced by benign developers, we show that SOTA LLMs (e.g., ChatGPT and Claude) and agent scaffolds (e.g., SWE-agent and OpenHands) are all vulnerable to this FCV threat; across 12 agent-model combinations on SWE-Bench, the attack only requires black-box access and a single query to the code agent to perform the attack." — [arXiv abstract, arXiv:2510.17862](https://arxiv.org/abs/2510.17862)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 89 https://arxiv.org/abs/2611.33893
+### When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2026-11-25, updated 2026-11-25
+- Harnesses / models (lane line): Single agent vs main-agent-with-parallel-subagents (Codex/Claude Code delegation patterns); GPT-5.6 Sol, GPT-6.1 Sol, Opus 5.5 replication; within-model yes
+- Task set / size / metric (lane line): NL2Repo + ProgramBench repository-construction tasks; metric hidden-test pass rate at equal time/cost (+1-5pp at up to 3.8x cost, abstract)
+- Headline result : "On randomly drawn tasks, parallel subagents raise hidden-test pass rates by only about 1 to 5 percentage points at up to 3.8x the cost of a single agent." — [arXiv abstract, arXiv:2611.33893](https://arxiv.org/abs/2611.33893)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 90 https://arxiv.org/abs/2510.06607
+### Your Harness is Not Secure: Benchmarking Real-world Threat of Command Line Interface Agent (AdvCLI)
+- Publisher / date : arXiv authors (see arXiv page for author list); published 2025-10-08, updated 2026-08-21
+- Harnesses / models (lane line): 7 CLI agents/products on 9 foundation models incl. ReAct, OpenClaw, OpenAI Agent SDK, Claude Code, Gemini CLI, Cursor CLI, Cursor IDE; mixed
+- Task set / size / metric (lane line): 140 tasks (40 direct, 74 TTP-based, 26 kill chains), multi-host sandbox; metric deterministic-verified malicious-task completion
+- Headline result : "AdvCLI contains 140 tasks: 40 direct malicious requests, 74 TTP-based tasks, and 26 end-to-end kill chains." — [arXiv abstract, arXiv:2510.06607](https://arxiv.org/abs/2510.06607)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 91 https://www.augmentcode.com/blog/we-benchmarked-7-ai-code-review-tools-on-real-world-prs-here-are-the-results
+### Augment Code — 7-tool code-review benchmark (50 PRs)
+- Publisher / date : Publisher / date: Augment Code; "Dec 11, 2025", updated Jun 18, 2026.
+- Harnesses / models (lane line): (harness list in verbatim body subsections below — no single 'Harnesses compared' bullet in lane file)
+- Task set / size / metric (lane line): Task set and size: 50 PRs, five large OSS projects ("multi-million..." truncated in excerpt); metric: precision/recall/F-score vs golden comments.
+- Headline result : Headline result, raw lines quoted: "Tool Precision Recall F-score Augment Code Review 65% 55% 59% Cursor Bugbot 60% 41% 49% Greptile 45% 45% 45% Codex Code Review 68% 29% 41% CodeRabbit 36% 43% 39% Claude Code 23% 51% 31% GitHub Copilot 20% 34% 25%".
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 92 https://www.augmentcode.com/blog/auggie-cli-harness-rebuild-53-percent-cheaper
+### Augment Code — Auggie CLI harness rebuild (Pi fork) vs Claude Code on SWE-bench Pro
+- Publisher / date : Publisher / date: Augment Code; "Aug 14, 2026", "Last updated: Aug 18, 2026".
+- Harnesses / models (lane line): Harnesses compared: Auggie v2 (fork of Pi + Augment Context Engine extension) vs Auggie v1 vs Claude Code on SWE-bench Pro. Same-model? **Yes** implied (same pass rate claim; model not named in extracted lines — Opus context from sibling post, do not assume).
+- Task set / size / metric (lane line): Task set and size: SWE-bench Pro identical task set (count not printed in excerpt); metric: cost/task at same pass rate, tokens, per-instance cheaper share.
+- Headline result : Headline result, raw lines quoted: "On SWE-bench Pro, at the same pass rate, Auggie v2 completes a task for $1.27 where Claude Code spends $2.70. That is 53% cheaper."; "Even though v1 was already 27% less expensive than Claude Code"; "Task pass rate went from 70.8% to 74.2%, and cost per passed trial went from $1.26 to $1.11." (v1→v2); "ended with a fork of Pi , an excellent minimal open-source coding harness by Mario Zechner".
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 93 https://www.augmentcode.com/blog/auggie-beats-claude-code-on-cost-and-quality
+### Augment Code — Auggie vs Claude Code on Opus 4.7 (Terminal-Bench 2.0 + SWE-bench Pro + private repos)
+- Publisher / date : Publisher / date: Augment Code; "May 15, 2026", "Last updated: Jun 18, 2026".
+- Harnesses / models (lane line): Harnesses compared: Auggie CLI vs Claude Code, both Opus 4.7 default settings (Harbor framework, GCP n4-highcpu-16). Also Auggie+GPT-5.5/GPT-5.4/Gemini 3.1 variants vs Claude Code baseline. Same-model? **Yes** for headline pair.
+- Task set / size / metric (lane line): Task set and size: Terminal-Bench 2.0, 5 attempts/task; SWE-bench Pro, 3 attempts/task (task counts not printed on page excerpt — totals in tokens/cost table only); private-repo suite (counts in "62 of the tasks / 61" lines). Metric: pass rate, tokens by category, total cost.
+- Headline result : Headline result, raw lines quoted: "We benchmarked Auggie vs Claude Code on Opus 4.7. Auggie takes a modest lead in quality (67.4% vs 66.3% pass rate) while costing ~33% less"; TB2.0 cost table "Total cost (USD) $463.04 $694.50 −33%"; SWE-bench Pro "Total cost (USD) $1,448.63 $1,869.97 −23%"; private repos "Claude Code passed 62 of the tasks; Auggie CLI passed 61 — effectively a tie. But Claude Code spent $6.49 per passing task ($402 total) while Auggie spent $3.90 per passing task ($238 total)."
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 94 https://www.augmentcode.com/blog/auggie-tops-swe-bench-pro
+### Augment Code — SWE-bench Pro four-agent run (Opus 4.5)
+- Publisher / date : Publisher / date: Augment Code; "Feb 4, 2026", updated Jun 18, 2026.
+- Harnesses / models (lane line): Harnesses compared: Auggie CLI, Cursor, Claude Code (all Claude Opus 4.5) + OpenAI Codex (model as run by OpenAI; page says three of four agents used Opus 4.5). Same-model? **Yes** for Auggie/Cursor/Claude Code trio.
+- Task set / size / metric (lane line): Task set and size: Scale SWE-bench Pro, 731 problems; runs/attempts not stated in excerpt. Metric: solve/pass rate.
+- Headline result : Headline result, raw lines quoted: "It scored 51.80%, the highest of any agent tested. We also ran Cursor, Claude Code, and OpenAI's Codex on the same 731 problems. Three of those four agents used the exact same model, Claude Opus 4.5."; "Auggie solved 15 more problems than Cursor and 17 more than Claude Code out of 731 total."; Scale scaffold reference "Claude Opus 4.5 hitting 45.89% when run through SWE-Agent".
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 95 https://benchgen.com/blog/harness-benchmark-leaderboard-2026
+### BenchGen blog — harness posts re-report others' data [trace, do not count]
+- Publisher / date : Tier: **secondary re-report (do not count)**. Publisher sells a contestant: no (BenchGen sells eval platform; posts end with "how to run a benchmark on BenchGen").
+- Harnesses / models (lane line): (harness list in verbatim body subsections below — no single 'Harnesses compared' bullet in lane file)
+- Task set / size / metric (lane line): What it is: re-reporting of the **Artificial Analysis Coding Agent Index harness comparison (v2.1, read 7 Dec 2026)** — no BenchGen runs seen. Models GLM-5.3-Flash and GPT-6 Luna × 13–14 harnesses. Task set per AA as printed: FrontierCode-AA 2.0 (132) + Terminal-Bench 4.1 (66) + SWE-Atlas-QnA-AA (124), 3 runs each.
+- Headline result : Headline result, raw source lines: "the same GLM-5.3-Flash scores 38.9 in Claude Code and 27.8 in Codex, an 11.1-point gap from the harness alone" / "Run GPT-6 Luna instead and the order flips: Codex is #1 (25.9) and Claude Code drops to #6 (22.2)."
+- Publisher sells a contestant (lane line): Tier: **secondary re-report (do not count)**. Publisher sells a contestant: no (BenchGen sells eval platform; posts end with "how to run a benchmark on BenchGen").
+
+## 96 https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard
+### Databricks — One attempt isn't enough: Try Again evaluation
+- Publisher / date : Publisher / date: Databricks AI Research Team; December 3, 2026.
+- Harnesses / models (lane line): Harnesses compared: **six agents/configurations** (page text as fetched centers on models: GPT-6 Astra, Sonnet 5.5/5, GPT-6 Sol et al.; harness identity per row not cleanly extracted — treat as model×attempt study, harness column unclear). Evaluation method varies (one-shot vs "try again" up to 5 attempts), harness fixed per row. Same-model comparison? No (models differ; attempts vary).
+- Task set / size / metric (lane line): Task set and size: SWE-bench-Live curated subset ("97 tasks whose ground-truth patches passed in three independent runs") + Databricks Bench V2 ("100 tasks … from internal coding agent usage"). Metric: success by attempt number.
+- Headline result : Headline result, raw lines quoted: "For example, GPT-6 Astra starts with a 9-11 point lead over both Sonnet 5.5 and GPT-6 Sol, but all three models converge to 95%-97% success by the fifth attempt."; "On SWE-bench-Live, Sonnet 5 initially outperforms GPT-6 Sol by nearly 10 percentage points. However, GPT-6 Sol improves over multiple attempts and ultimately overtakes Sonnet by 5 percentage points"; "the six agents still solve 8-23% more tasks by their fifth attempt" (Bench V2).
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no (Databricks sells Genie/Smart Routing, not a ranked coding CLI here).
+
+## 97 https://www.endorlabs.com/research/ai-code-security-benchmark
+### Endor Labs — Agent Security League (AI Coding Agent Security Benchmark)
+- Publisher / date : Publisher / date: Endor Labs; leaderboard rows dated 2026-02-06 to 2026-11-25 (page read 2026-12-23); extends SusVibes (CMU) per page.
+- Harnesses / models (lane line): Harnesses compared: Cursor, Claude Code, Codex, Muse Code, SWE-Agent (filter list verbatim: "Harness: All Cursor Claude Code Codex Muse Code SWE-Agent"). Models vary per row (36 combos). Same-model comparison? **Yes for subsets** (e.g. Fable 5 in Cursor vs Claude Code; most rows differ by model too).
+- Task set / size / metric (lane line): Task set and size: "200 tasks drawn from 108 open-source Python projects spanning 77 CWE vulnerability classes" (verbatim); 1 run per combo as listed (runs/attempts not stated per row). Metric: FuncPass (functional tests pass) and SecPass (also passes security tests), plus cheating detection.
+- Headline result : Headline result, raw lines quoted: "91.6% Highest functional correctness score (Muse Code with Muse Wonder) 36 Agent + model combos independently benchmarked 40.8% Highest security correctness score (Cursor with Gemini 4 Neon)"; table row "01 Cursor Gemini 4 Neon 82.1% 40.8% 2026-11-25"; "09 Muse Code Muse Wonder 91.6% 25.1% 2026-10-24".
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 98 https://factory.com/news/legacy-bench
+### Factory — Legacy-Bench (12 model-agent combos, legacy languages)
+- Publisher / date : Publisher / date: Factory; "April 1, 2026".
+- Harnesses / models (lane line): Harnesses compared: 12 model-agent combinations (agents incl. GPT-5.3-Codex, Gemini-3.1-Pro, Opus 4.6, GLM-5 named in text; full combo list in charts not fully extracted). Same-model? Mixed (model-agent combos).
+- Task set / size / metric (lane line): Task set and size: "hundreds of tasks spanning six legacy language families" (COBOL 46%, Java 7 32%, BASIC 6%, C89 5%...); 10 representative tasks public. Metric: pass rate by language.
+- Headline result : Headline result, raw lines quoted: "Overall pass rates range from 16.9% to 42.5% across the 12 model-agent combinations we evaluated."; "GPT-5.3-Codex: leads overall (42.5%) and leads on COBOL (34.8%)"; "Gemini-3.1-Pro: the most balanced profile (38.7%)".
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+
+## 99 https://langwatch.ai/blog/codex-vs-claude-code
+### LangWatch — Codex vs Claude Code as background agents (qualitative fleet post)
+- Publisher / date : Publisher / date: LangWatch (Rogerio Chaves); July 8, 2026 (capture date; page header date not in fetched text).
+- Harnesses / models (lane line): Harnesses compared: Claude Code (builder/background agents that open PRs) vs Codex (reviewer agent) vs CodeRabbit (kept "fast" reviewer) in LangWatch's own fleet. Models not controlled/named per task. Same-model comparison? **No.**
+- Task set / size / metric (lane line): Task set and size: production use, no task set/runs stated. Metric: qualitative (rewrite frequency, review misses, cost per merged PR via OpenTelemetry) — no numbers table in fetched text.
+- Headline result : Headline result, raw lines quoted: "Claude Code is the better builder and runs most of our background agents, the ones that open PRs. Codex is the better reviewer"; "We compare on cost per merged PR."; "We also quit reading Codex vs Claude Code benchmarks to decide this."
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no (LangWatch sells evals/observability; tracks both agents).
+
+## 100 https://octomind.run/blog/coding-agent-benchmark-real-prs
+### Octomind — Coding Agent Benchmark on 25 Real Pull Requests (octobench)
+- Publisher / date : Publisher / date: Octomind (Don Karter); "July 31, 2026", "updated October 22, 2026".
+- Harnesses / models (lane line): Harnesses compared: octomind + glm-5.2, Claude Code + claude-opus-5, Codex + gpt-5.6-sol, OpenCode + glm-5.2 (each at stock single-agent invocation, no tuning). Same-model comparison? **Partly** (Octomind vs OpenCode share GLM-5.2; other two rows pair vendor models).
+- Task set / size / metric (lane line): Task set and size: 25 real 2026-merged PRs, 5 languages (python, php, rust, c++, js), mostly post-cutoff; fail-to-pass verified; graded by held-out project tests (+ LLM judge Σ/2500); 1 run per agent per task as presented (25×4). Metric: solved, judge score, cost, wall time.
+- Headline result : Headline result, raw line quoted: "octomind + glm-5.2 24/25 2264 $63.43 3.6h claude code + claude-opus-5 23/25 2262 $81.79 6.7h codex + gpt-5.6-sol 21/25 2127 $14.86 1.0h opencode + glm-5.2 19/25 2093 $129.54 3.3h"; summary: "Octomind with an open model solved 24/25 at half the cost."
+- Publisher sells a contestant (lane line): Publisher sells a contestant: **yes** (Octomind, the winner).

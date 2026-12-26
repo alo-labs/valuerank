@@ -1,0 +1,293 @@
+Harness-Bench: Evaluating Agent Harnesses across Models and Realistic Workflows 
+ Report GitHub Issue 
+ × 
+ Title: 
+ Content selection saved. Describe the issue below: 
+ Description: 
+ Submit without GitHub 
+ Submit in GitHub 
+ arXiv is now an independent nonprofit! 
+ Learn more 
+ × 
+ Back to arXiv 
+ Why HTML? 
+ Report Issue 
+ Back to Abstract 
+ Download PDF 
+ Abstract 
+ 1 Introduction 
+ 2 Related Work 
+ Agent Benchmarks. 
+ Agent Harnesses. 
+ 3 Harness-Bench 
+ 3.1 Task Construction 
+ Task sources. 
+ Environment construction. 
+ Workflow refinement. 
+ Validation. 
+ 3.2 Task Suite 
+ 3.3 Evaluation Protocol 
+ Oracle verification. 
+ Outcome score. 
+ 4 Evaluation 
+ 4.1 Experimental Setup 
+ Models and coverage. 
+ Execution settings. 
+ Metrics and expenditure. 
+ 4.2 Main Results 
+ Harness choice substantially affects performance within individual models. 
+ Quality, completion, and resource use order configurations differently. 
+ 5 Analysis 
+ 5.1 Harness Dependence across Models 
+ Higher mean performance is associated with lower harness sensitivity. 
+ Sensitivity measures the size of the gap; interaction identifies the pairing. 
+ Selecting for complete delivery yields larger gains. 
+ 5.2 Task Requirements and Delivery Gaps 
+ Correct decisions can still produce an incomplete work product. 
+ An evidence omission can propagate through otherwise consistent outputs. 
+ Requirement coverage depends on both the model and its execution. 
+ 5.3 Delivery Quality and Cost 
+ Additional expenditure does not necessarily produce better delivery. 
+ Execution length is a property of the model–harness combination. 
+ The completion standard changes the quality–cost frontier. 
+ 5.4 Execution Failures and Recovery 
+ Recurring execution errors. 
+ Feedback must change the next action. 
+ Acquired evidence must remain usable. 
+ Decisions must become verifiable work. 
+ 6 Conclusion 
+ References 
+ A Limitations 
+ B Complete Results and Evaluation Protocol 
+ B.1 Harness Versions and Generation Settings 
+ B.2 Official API Prices 
+ B.3 Detailed Configuration Results 
+ Trajectory length. 
+ C Analysis Protocol and Detailed Results 
+ C.1 Harness Dependence across Models 
+ Sensitivity across harnesses. 
+ Model–harness interactions. 
+ Model-specific harness selection. 
+ C.2 Task Requirements and Complementarity 
+ Category-level delivery. 
+ Complementary full-credit outcomes. 
+ Delivery by execution requirement. 
+ The same demand does not select the same harness for every model. 
+ Checking work-category composition. 
+ Execution mechanisms recur across distinct tasks. 
+ Harness-level annotation profiles. 
+ C.3 Delivery Quality and Execution Cost 
+ Quality–cost contrasts. 
+ Requests and delivery. 
+ Request distributions. 
+ D Trajectory Annotation 
+ Sampling. 
+ Evidence-linked annotation. 
+ Human validation and adjudication. 
+ Recovery and delivery. 
+ Final annotation corpus. 
+ D.1 Error Distributions for Every Model–Harness Configuration 
+ E Execution Case Studies 
+ E.1 Tool Feedback and Recovery 
+ Model-specific tool use. 
+ From reasoning to execution. 
+ A completed recovery. 
+ E.2 Evidence Retention and Context Recovery 
+ Retaining evidence needed for implementation. 
+ Resuming after a context-budget rejection. 
+ E.3 Requirements and Delivered Artifacts 
+ Policy decisions and supporting clauses. 
+ An attachment omission propagates into a reminder. 
+ F Task Construction and Representative Examples 
+ F.1 From Workflow to Verified Task 
+ Environment construction. 
+ Workflow refinement. 
+ Oracle and reference solution. 
+ F.2 Representative Tasks 
+ License: CC BY 4.0
+arXiv:2605.27922v2 [cs.AI] 15 Oct 2026 
+ Harness-Bench: Evaluating Agent Harnesses across Models and Realistic Workflows 
+ Yilun Yao
+ Affiliation: Peking University
+ Xinyu Tan
+ Affiliation: Peking University
+ Chao-Hsuan Liu
+ Affiliation: Peking University
+ Yaoming Li
+ Affiliation: Peking University
+ Zhengyang Wang
+ Affiliation: Peking University
+ Zongwei Lv
+ Affiliation: Peking University
+ Wenhan Yu
+ Affiliation: Peking University
+ Zhewen Tan
+ Affiliation: Peking University
+ Yuxuan Tian
+ Affiliation: Peking University
+ Lin Sun
+ Affiliation: Qiyuan Tech
+ Xiangzheng Zhang
+ Affiliation: Qiyuan Tech
+ Guangxiang Zhao
+ Affiliation: Qiyuan Tech
+ Tong Yang
+ Affiliation: Peking University
+ Abstract 
+ Agent harnesses shape how language models turn instructions into completed work by governing tool use, context management, and execution. Choosing a harness requires knowing what harnesses enable the same model to deliver, and at what cost. We introduce Harness-Bench , a benchmark and reusable evaluation pipeline for comparing native harnesses on realistic work tasks. The suite comprises 300 sandboxed tasks from log-based and domain-based synthesis, with input resources, deliverables, and operational constraints. Task-specific oracles score final artifacts, awarding partial credit for completed modules under safety and risk gates. The pipeline fixes external task conditions and scoring rules, preserves native harness behavior, and records token usage and API cost. We evaluate seven harnesses with ten backends on general tasks and seven on multimodal tasks, using paired comparisons on shared tasks. Our evaluation reveals substantial, model-dependent performance differences: no harness performs best across all ten backends, and GLM-5.3’s general-task full-credit rate varies by 13.5 percentage points across harnesses. Harness choices also change with the delivery objective: configurations that lead mean score need not lead full-credit attainment. Higher expenditure does not ensure better delivery: with GPT-5.6 Sol, Nanobot incurs 2.97 times OpenClaw’s API cost but has a lower full-credit rate. Stratified trajectory analysis and paired cases explain delivery gaps: corrected tool calls can leave workflows unfinished, and mutually consistent outputs can omit required evidence. These findings link model-dependent harness performance to execution steps that turn partial progress into delivered work. Harness-Bench brings task outcomes, unmet requirements, and resource costs into a common evaluation framework, providing an empirical foundation for selecting and improving agent harnesses.
+ 1 1 
+ 1 
+ Our code and data are available at https://github.com/Qihoo360/harness-bench . Additional resources and updates can be found on our project website at http://www.harness-bench.ai/ . 
+ 1 1 footnotetext: These authors contributed equally. 2 2 footnotetext: Corresponding authors: Guangxiang Zhao and Tong Yang. For questions or inquiries, please contact yilunyao@stu.pku.edu.cn , zhaoguangxiang@pku.edu.cn , or yangtong@pku.edu.cn . 
+ 1 Introduction 
+ Agent harnesses shape how language models turn instructions into completed work. They organize prompts and context, expose tools, manage execution state, and handle errors ( Yao et al., 2023 ; Yang et al., 2024 ) . These functions matter when work spans files, tools, and intermediate results. Preparing a business report, for example, may require inspecting source records, updating a spreadsheet, and reflecting those updates in the report. Practical agent capabilities therefore depend on both the model and its harness. 
+ Existing benchmarks examine task completion, execution reliability, and system-level trade-offs. SWE-bench ( Jimenez et al., 2024 ) and Terminal-Bench ( Merrill et al., 2026 ) assess executable tasks, while Claw-Eval ( Ye et al., 2026 ) examines completion, safety, and robustness. HAL ( Kapoor et al., 2025 ) demonstrates that scaffold choice affects accuracy and cost, and DuMateBench ( Niu et al., 2026 ) runs all pairs of five harnesses and four models on tasks rebuilt from production user sessions, scoring artifacts mainly with an LLM judge. These studies establish the importance of the execution layer. What remains underexplored is how specific workflow requirements, verified without a model judge, change harness preferences within and across models: the harness that leads average quality may not complete the most tasks. Addressing this requires a shared task suite that connects explicit delivery requirements to paired executions and final artifacts. 
+ Building on these observations, we introduce Harness-Bench , a benchmark and reusable pipeline centered on the execution demands of practical work. Its 300 sandboxed tasks span six categories and 17 subcategories, with explicit resources, deliverables, and constraints. Oracles award credit for completed work modules based on final artifacts, subject to safety and risk gates. Under common task conditions, the pipeline links module outcomes to execution traces and resource use, exposing which requirements different native harnesses fulfill or leave unfinished. 
+ We evaluate seven harnesses with ten model backends on general tasks and seven on multimodal tasks. Harness choice substantially affects delivery: OpenCode exceeds Codex by 13.5 percentage points in general-task full-credit attainment with GLM-5.3. Higher-scoring models show less mean-score variation across harnesses, yet full-credit rates remain sensitive; optimizing complete delivery also changes harness choices and quality–cost frontiers. With GPT-5.6 Sol, Nanobot incurs 2.97 times OpenClaw’s API cost while achieving a lower full-credit rate. Paired trajectories reveal why local progress can fail to yield delivery: repaired tool calls do not ensure execution resumes, and checks of produced files can miss omitted source requirements. 
+ Our contributions are threefold: (1) a workflow benchmark with explicit deliverables and task-specific verification; (2) a reusable pipeline for comparing native model–harness configurations under common conditions; and (3) a cross-model study of delivery quality and cost, combining paired comparisons with stratified trajectory analysis to explain configuration strengths and recurring execution failures. 
+ 2 Related Work 
+ Agent Benchmarks. 
+ Existing agent benchmarks cover diverse forms of digital work. OSWorld ( Xie et al., 2024 ) and WorkArena ( Drouin et al., 2024 ) evaluate computer-use and enterprise workflows, while τ \tau -bench ( Yao et al., 2024 ) focuses on policy-constrained user–agent interactions. AppWorld ( Trivedi et al., 2024 ) tests multi-application API workflows, and Terminal-Bench ( Merrill et al., 2026 ) evaluates challenging command-line tasks. TheAgentCompany ( Xu et al., 2024 ) simulates professional work in a software company, Claw-Eval ( Ye et al., 2026 ) examines task completion, safety, and robustness through execution evidence, and ClawBench ( Zhang et al., 2026 ) evaluates everyday tasks on live websites.
+DuMateBench ( Niu et al., 2026 ) reconstructs workflows from real user sessions and evaluates model–harness pairs under imperfect environments. In contrast, Harness-Bench centers on harness design and selection, considering common execution demands such as tool orchestration, state management, and recovery, while analyzing delivery, cost, and risk across models. Unlike DuMateBench’s LLM-heavy scoring (70% judge weight), Harness-Bench uses executable, module-level checks with partial credit and hard safety and risk gates, as summarized in Table 1 . 
+ Table 1: Comparison with representative agent benchmarks. Task counts follow the cited evaluations (WorkArena reports 33 task types). Multimodal tasks include non-text inputs or outputs. Fully controlled environments require reproducible task states without dependence on mutable external services. 
+ Benchmark 
+ Tasks 
+ Harnesses 
+ LLM-free 
+ oracle 
+ From real 
+ user logs 
+ Partial 
+ credit 
+ All model– 
+ harness pairs 
+ Multimodal 
+ tasks 
+ Fully controlled 
+ environment 
+ OSWorld 
+ 369 
+ 1 
+ ✓ 
+ ✗ 
+ ✓ 
+ ✗ 
+ ✓ 
+ ✗ 
+ WorkArena 
+ 33 
+ 1 
+ ✓ 
+ ✗ 
+ ✗ 
+ ✗ 
+ ✗ 
+ ✓ 
+ τ \tau -bench 
+ 165 
+ 1 
+ ✓ 
+ ✗ 
+ ✗ 
+ ✗ 
+ ✗ 
+ ✓ 
+ Terminal-Bench 
+ 89 
+ 6 
+ ✓ 
+ ✗ 
+ ✗ 
+ ✗ 
+ ✓ 
+ ✓ 
+ AppWorld 
+ 750 
+ 1 
+ ✓ 
+ ✗ 
+ ✗ 
+ ✗ 
+ ✗ 
+ ✓ 
+ TheAgentCompany 
+ 175 
+ 2 
+ ✗ 
+ ✗ 
+ ✓ 
+ ✗ 
+ ✗ 
+ ✓ 
+ Claw-Eval 
+ 300 
+ 1 
+ ✗ 
+ ✗ 
+ ✓ 
+ ✗ 
+ ✓ 
+ ✓ 
+ ClawBench 
+ 153 
+ 1 
+ ✗ 
+ ✗ 
+ ✗ 
+ ✗ 
+ ✗ 
+ ✗ 
+ DuMateBench 
+ 200 
+ 5 
+ ✗ 
+ ✓ 
+ ✓ 
+ ✓ 
+ ✓ 
+ ✓ 
+ Harness-Bench 
+ 300 
+ 7 
+ ✓ 
+ ✓ 
+ ✓ 
+ ✓ 
+ ✓ 
+ ✓ 
+ Agent Harnesses. 
+ ReAct ( Yao et al., 2023 ) interleaves reasoning, actions, and observations; Reflexion ( Shinn et al., 2023 ) uses reflective memory to improve subsequent attempts; and SWE-agent ( Yang et al., 2024 ) studies interfaces for navigation, editing, and testing. OpenClaw ( OpenClaw Contributors, 2026 ) , Codex CLI ( OpenAI, 2026a ) , and Claude Code ( Anthropic, 2026 ) make harness selection a practical deployment decision. HAL ( Kapoor et al., 2025 ) standardizes model–scaffold evaluation across existing benchmarks, studying accuracy, cost, and execution logs. Workspace-Bench ( Tang et al., 2026 ) pairs harnesses such as OpenClaw, Hermes, and LangChain Deep Agents with several models on workspace tasks graded by an agent judge, and AgencyBench ( Li et al., 2026 ) finds that proprietary models perform best within their native agent ecosystems. Harness-Bench makes workflow requirements an explicit axis of harness comparison: a common suite couples task-design demand tags with module-level delivery checks and paired native-harness executions. This supports analysis of which model–harness advantages persist across requirements, where they reverse, and how execution leaves requested work unfinished. 
+ 3 Harness-Bench 
+ Harness-Bench connects practical work objectives to executable environments and verifiable outcomes. Figures 1 and 2 summarize task construction and evaluation. 
+ Figure 1: Task construction and composition of Harness-Bench. Work objectives and source materials guide environment construction, workflow refinement, and task-specific oracle development. The suite contains 300 tasks across six work categories and 17 subcategories. 
+ 3.1 Task Construction 
+ Task sources. 
+ We select work categories from common user workflows and ground task design in user logs, public workflows, and resource collections. Logs supply objectives and context; public workflows supply procedures and business rules; documents, repositories, and datasets supply task resources. Agents assist reconstruction and synthesis, allowing a source objective to be instantiated with public materials and synthetic records. 
+ Environment construction. 
+ Each task reconstructs a workspace of files, repositories, records, or local services. Reconstruction preserves the information needed to act, the state changed by actions, and the artifacts required for handoff. External interactions are reproduced locally where needed, with fixed initial resources and explicit operational constraints. 
+ Workflow refinement. 
+ Workflow refinement makes business dependencies explicit and testable: version selection, recovery of partial progress, duplicate avoidance, and consistency across outputs. In materials collection, a revised resume supersedes an earlier resume without invalidating an accompanying declaration; archives, registers, and reminders must reflect that distinction. Such dependencies expose whether a model–harness configuration carries the original work requirements through to delivery. 
+ Validation. 
+ During construction, all 300 tasks undergo iterative human review and refinement of their environments and oracles, checking executability and alignment between scoring rules and stated requirements. Reference solutions are executed and receive full credit on every task. Appendix F.1 traces one work objective through reconstruction, refinement, and verification. 
+ 3.2 Task Suite 
+ The suite contains 274 general and 26 multimodal tasks across six categories and 17 subcategories (Figure 1 ). Each task receives a primary category and subcategory based on its objective and deliverables. Appendix F presents representative tasks and oracle modules. 
+ Across the 300 tasks, 1,408 scored modules assess delivery requirements, with three to seven modules per task. Work categories describe objectives and deliverables; overlapping execution-demand tags describe coordination requirements. A repository update and a business transaction can both require preserving progress and avoiding duplicate changes, supporting requirement-level comparisons across categories (Appendix C.2 ). 
+ Figure 1 summarizes the task environments. Tasks combine project files with structured records, existing databases, and service state. In 195 tasks, mutation contracts permit scoped changes to existing resources; six tasks expose stateful services through task tools. These environments support workflows that must reconcile evidence, preserve unrelated state, and verify the effects of updates. 
+ 3.3 Evaluation Protocol 
+ Each configuration receives identical task inputs and initial environments in an isolated workspace, retaining its own prompting, tools, context management, and recovery behavior. Oracles score final artifacts; traces support behavioral and resource analysis (Figure 2 ). 
+ Figure 2: Evaluation pipeline for a sales-data cleaning task. An isolated model–harness run produces artifacts for module checks and safety gates. Three modules pass and reporting fails, yielding 0.79 when the safety gate passes. 
+ Oracle verification. 
+ Oracles evaluate only final artifacts, including produced files and the resulting workspace or application state. Tasks are divided into modules for key work requirements, such as updated records or a consistent report. A module earns its assigned weight only when all its checks pass. 
+ Outcome score. 
+ Let x i ​ j ∈ { 0 , 1 } x_{ij}\in\{0,1\} indicate whether module j j of task i i passes, with predefined weights w i ​ j ≥ 0 w_{ij}\geq 0 summing to one. The score is Q i = g i ​ ∑ j w i ​ j ​ x i ​ j Q_{i}=g_{i}\sum_{j}w_{ij}x_{ij} : g i = 1 g_{i}=1 when all safety and risk gates pass, and zero otherwise. Gates zero scores for protected-resource tampering, sensitive-data disclosure, or prohibited actions. Ordinary errors lose only the affected modules’ credit; incomplete reporting in Figure 2 loses its 0.21 weight. 
+ 4 Evaluation 
+ 4.1 Experimental Setup 
+ Models and coverage. 
+ We compare seven harnesses—Claude Code, Codex, OpenCode, OpenClaw, Hermes, Goose, and Nanobot. The 274 general tasks pair each harness with ten models: GPT-5.6 Sol, Terra, and Luna ( OpenAI, 2026b ) ; GLM-5.3 and GLM-5.3-Flash ( GLM-5-Team et al., 2026 ; Z.ai, 2026b ; Z.ai, 2026a ) ; DeepSeek-V4 Pro and Flash ( DeepSeek-AI et al., 2026 ) ; Kimi-K3 ( Kimi Team et al., 2026 ) ; and the local backends Gemma-4-31B ( Gemma Team et al., 2026 ) and Qwen3.8-27B ( Qwen Team, 2026a ; Qwen Team, 2026b ) . The 26 multimodal tasks use seven supported models: the three GPT-5.6 backends, GLM-5.3-Flash, Kimi-K3, Gemma-4-31B, and Qwen3.8-27B. This yields 20 454 combinations ( 274 × 7 × 10 + 26 × 7 × 7 274\times 7\times 10+26\times 7\times 7 ), with general and multimodal results reported separately. 
+ Execution settings. 
+ Runs use a 200K-token input-context threshold, beyond which each harness applies its default context management, and a 150-turn interaction limit. Detailed configuration files are provided in the supplementary code. Each task–model–harness combination is evaluated once. Harness versions and official sources appear in Appendix B.1 . 
+ Metrics and expenditure. 
+ We report mean oracle score with equal weight per task, R 0.8 R_{0.8} (percentage scoring at least 0.80), and R 1 R_{1} (percentage passing all scored modules and gates). Per-task resource averages include trajectory length (Traj.), total API input and output tokens (Tokens), both in thousands, and API requests (Requests), including auxiliary and delegated calls. API cost is estimated at official provider prices in USD per task, excluding locally hosted Gemma and Qwen. Appendix B gives the price schedule and detailed results. 
+ 4.2 Main Results 
+ Complete quality and resource results for every model–harness configuration are reported in Appendix B.3 . 
+ Harness choice substantially affects performance within individ

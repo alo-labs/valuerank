@@ -1,0 +1,36 @@
+# row 178 | inv lines 8053-8087
+### SlopCodeBench / SCBench (arXiv:2603.24755) — code degradation under iterative extension (maintainability + long-horizon)
+- Primary URL: https://arxiv.org/abs/2603.24755
+- Other URLs traced to it: https://github.com/SprocketLab/slop-code-bench, https://www.scbench.ai, https://github.com/michaelasper/benchmarks
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: SprocketLab authors (README citation Orlanski et al. 2026). Updated 2026-12-22 per gh repo metadata. Read 2026-12-23.
+- Harnesses / models (lane line): Harnesses compared: "Evaluating 15 coding agents across open and closed models" (abstract); README example runs claude_code with anthropic/opus-4.5, thinking levels and agent versions parameterised. Same-model? not stated as fixed in abstract — agent+model pairs likely.
+- Task set / size / metric (lane line): Task set and size: CONFLICT between versions recorded: HF summary (earlier text) "20 problems and 93 checkpoints"; current arXiv abs "36 problems and 196 checkpoints where agents repeatedly extend their own solutions". Quote the abs-page numbers (36/196) as current, HF numbers as earlier version — do not merge. Metric: checkpoint pass rate + structural erosion (concentrated complexity) + verbosity (redundant code), vs 473 open-source Python repos as human baseline.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines quoted (arXiv abs): "no agent fully solves any problem end-to-end, and the best agent passes 14.8% of checkpoints" ; "structural erosion rising in 77% of trajectories and verbosity in 75.5%" ; "agent code is 2.3x more verbose and 2.0x more eroded" than the 473 human repos.
+- Tier: B — Tier: B (agent pairs) with maintainability instrumentation; quality-guidance ablation inside it is Tier F.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no (open benchmark; agents are third-party)
+- Status: new | Lane status line: Status: new (also surfaced via built-in browser capture q27 YouTube listings naming SlopCodeBench — capture is a lead only, numbers above are from arXiv/repo). How read: curl arXiv abs + gh raw README; confidence high.
+- Source lane file(s): d7-dimensions-b.md, d8-github.md (blocks: 527, 568)
+- How read: curl arXiv abs + gh raw README; confidence high. | Confidence (lane): high
+- VERIFY PRIORITY: 1
+- Verbatim lane body (copied exactly; merged blocks in order):
+  <!-- d7-dimensions-b.md :: SlopCodeBench / SCBench (arXiv:2603.24755) — code degradation under iterative extension (maintainability + long-horizon) -->
+
+  - URL (primary): https://arxiv.org/abs/2603.24755 ; code https://github.com/SprocketLab/slop-code-bench ; site https://www.scbench.ai (README via gh raw)
+  - Publisher / who ran it; date: SprocketLab authors (README citation Orlanski et al. 2026). Updated 2026-12-22 per gh repo metadata. Read 2026-12-23.
+  - Harnesses compared: "Evaluating 15 coding agents across open and closed models" (abstract); README example runs claude_code with anthropic/opus-4.5, thinking levels and agent versions parameterised. Same-model? not stated as fixed in abstract — agent+model pairs likely.
+  - Task set and size: CONFLICT between versions recorded: HF summary (earlier text) "20 problems and 93 checkpoints"; current arXiv abs "36 problems and 196 checkpoints where agents repeatedly extend their own solutions". Quote the abs-page numbers (36/196) as current, HF numbers as earlier version — do not merge. Metric: checkpoint pass rate + structural erosion (concentrated complexity) + verbosity (redundant code), vs 473 open-source Python repos as human baseline.
+  - Headline result, raw source lines quoted (arXiv abs): "no agent fully solves any problem end-to-end, and the best agent passes 14.8% of checkpoints" ; "structural erosion rising in 77% of trajectories and verbosity in 75.5%" ; "agent code is 2.3x more verbose and 2.0x more eroded" than the 473 human repos.
+  - Tier: B (agent pairs) with maintainability instrumentation; quality-guidance ablation inside it is Tier F.
+  - Publisher sells a contestant: no (open benchmark; agents are third-party)
+  - Status: new (also surfaced via built-in browser capture q27 YouTube listings naming SlopCodeBench — capture is a lead only, numbers above are from arXiv/repo). How read: curl arXiv abs + gh raw README; confidence high.
+
+  <!-- d8-github.md :: michaelasper/benchmarks — SlopCodeBench reports (mostly single-harness; one cross-harness pair) -->
+
+  - URL: https://github.com/michaelasper/benchmarks (README.md)
+  - Publisher: michaelasper. Date: Jul–Aug 2026 reports. Read 2026-12-23.
+  - Content: per-model SlopCodeBench runs, mostly pi-only (Ox Alpha 7/39 strict, GLM-5.3 24/196 strict, Qwen3.8-27B 5/39 strict). Cross-harness pair: DeepSeek V4 Flash on OpenCode 1.18.10 (Jul 31) vs local pi max (Aug 7–8) on same 3 problems/17 checkpoints: “scored 1/17 and 5/17 after the quant and output-token cap both changed” — confounded by quant change. 
+  - Tier: **B** (one confounded cross-harness pair; rest single-harness, not counted separately).
+  - Same-model? no (quant/cap changed).
+  - Publisher sells a contestant: no.
+  - Status: **new**; how read: curl raw; confidence medium.
+

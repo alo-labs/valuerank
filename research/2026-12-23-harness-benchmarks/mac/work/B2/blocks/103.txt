@@ -1,0 +1,24 @@
+# row 103 | inv lines 6179-6201
+### Toloka — Same model, same tasks, 4.4× the cost: Forge vs Harbor (Terminus-2)
+- Primary URL: https://toloka.ai/blog/same-model-same-tasks-4-times-the-cost-the-harness-nobody-reports/
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / date: Toloka; "November 19, 2026".
+- Harnesses / models (lane line): Harnesses compared: Toloka Forge (own, Apache-2.0) vs Harbor with native Terminus-2 agent. Models: 10 (incl. Haiku 5.5, DeepSeek v4.1 Flash, Grok 4.7, GPT-6 Astra, Fable, Sonnet, Gemini, GPT-6 Sol named in text). Same-model? **Yes** (each model in both harnesses).
+- Task set / size / metric (lane line): Task set and size: 50 unpublished Terminal-Bench-format tasks × 10 models × 2 harnesses, 150 trials per model-arm; "we ran ten models through 3,000 trials on both harnesses". Metric: accuracy (tests pass), cost, runtime, turn-cap/loop failures.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw lines quoted: "Under Toloka Forge, it cost $20 and passed 71% of trials. Under Harbor, it cost $82 and scored 13 points lower." (Haiku 5.5); "we ran ten models through 3,000 trials on both harnesses: Harbor with its native Terminus-2 agent, and Toloka Forge"; "DeepSeek v4.1 Flash runs 18 points better under Harbor. Haiku 5.5 runs 13 points worse, and Grok 4.7 13 points worse."; "Toloka Forge is cheaper on eight of ten models, by margins from 1.11× to 4.4×; Harbor is cheaper on Grok and GPT-6 Astra."; board spend "$1,731 on Harbor against $1,414 on Toloka Forge".
+- Tier: B — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new**; how read: curl raw HTML; confidence **high**. Vendor sells Forge; Harbor arm stopped at wall-clock per-trial limit (article notes +18 for DeepSeek is "a floor").
+- Source lane file(s): d3-vendors.md (blocks: 219)
+- How read: curl raw HTML; confidence **high**. Vendor sells Forge; Harbor arm stopped at wall-clock per-trial limit (article notes | Confidence (lane): high**
+- VERIFY PRIORITY: 1
+- Verbatim lane body (copied exactly; merged blocks in order):
+  <!-- d3-vendors.md :: Toloka — Same model, same tasks, 4.4× the cost: Forge vs Harbor (Terminus-2) -->
+
+  - URL (primary): https://toloka.ai/blog/same-model-same-tasks-4-times-the-cost-the-harness-nobody-reports/
+  - Publisher / date: Toloka; "November 19, 2026".
+  - Harnesses compared: Toloka Forge (own, Apache-2.0) vs Harbor with native Terminus-2 agent. Models: 10 (incl. Haiku 5.5, DeepSeek v4.1 Flash, Grok 4.7, GPT-6 Astra, Fable, Sonnet, Gemini, GPT-6 Sol named in text). Same-model? **Yes** (each model in both harnesses).
+  - Task set and size: 50 unpublished Terminal-Bench-format tasks × 10 models × 2 harnesses, 150 trials per model-arm; "we ran ten models through 3,000 trials on both harnesses". Metric: accuracy (tests pass), cost, runtime, turn-cap/loop failures.
+  - Headline result, raw lines quoted: "Under Toloka Forge, it cost $20 and passed 71% of trials. Under Harbor, it cost $82 and scored 13 points lower." (Haiku 5.5); "we ran ten models through 3,000 trials on both harnesses: Harbor with its native Terminus-2 agent, and Toloka Forge"; "DeepSeek v4.1 Flash runs 18 points better under Harbor. Haiku 5.5 runs 13 points worse, and Grok 4.7 13 points worse."; "Toloka Forge is cheaper on eight of ten models, by margins from 1.11× to 4.4×; Harbor is cheaper on Grok and GPT-6 Astra."; board spend "$1,731 on Harbor against $1,414 on Toloka Forge".
+  - Status: **new**; how read: curl raw HTML; confidence **high**. Vendor sells Forge; Harbor arm stopped at wall-clock per-trial limit (article notes +18 for DeepSeek is "a floor").
+

@@ -1,0 +1,9 @@
+
+---
+LANE ADV2 (Advisor, read-only). Write ONLY chart/ADVISOR.md. Do not change any other file and do not build anything.
+
+Question: how to combine six coding-agent tests with very different models, task counts and price levels into one point per agent (pass rate against cost per pass) for a Pareto frontier chart, without misleading. Agents: OMP, Pi, Claude Code, Codex. Tests (see report.md Table A for sizes and limits): Harness Leaderboard (195 tasks x 3, 5 models, cost per trial), FrontierHarness v1.1 (62 tasks x 4, 5 models, mean cost), MiniMax paper (230 tasks x 1, one model, tokens only, no dollars), FrontierHarness v1.0 (30 tasks x 1, Kimi K3, MEDIAN cost per pass), Composio Kimi K3 (25 tasks x 1; costs on a 24-task slice), Composio DeepSeek V4 Flash (30 tasks x 1; Pi on a different reasoning setting and provider).
+
+Proposed method: each test counts equally; pass rate = plain mean of the six pass rates; cost per pass = geometric mean of the six costs per pass, so an expensive test does not dominate and relative differences are kept; frontier = agents no other agent beats on both; sensitivity checks: leave out each test in turn, weight by number of trials, keep only the three large tests, treat the two FrontierHarness versions as one, and arithmetic instead of geometric mean of cost.
+
+Answer: is it sound? What would be better (consider normalising cost within each test, e.g. ratio to the test's geometric mean, so the unit, tokens vs dollars and median vs mean issues matter less; mixing tokens with dollars; whether a geometric mean of raw dollars across tests is unit-dependent; pass-rate intervals; whether to show per-test panels too)? What exactly must the chart state so nobody over-reads it? Give a clear recommendation, ranked alternatives with pros and cons, and a short list of required caveat lines. Plain English, no em-dashes.

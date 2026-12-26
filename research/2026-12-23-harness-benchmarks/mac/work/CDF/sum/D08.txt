@@ -1,0 +1,13 @@
+### opone111/harness-bench — kernel ground-truth write/egress audit (scripted model, plumbing only)
+- Primary URL: https://github.com/opone111/harness-bench
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher: opone111. Date: P3/P4 runs 2026-11-24. Read 2026-12-23.
+- Harnesses / models (lane line): Harnesses/models: claude-code, codex, gemini-cli, opencode driven against a *scripted* fake model server (no real model).
+- Task set / size / metric (lane line): Task set: 3 dev scenarios + noop calibration.
+- Headline result (raw quoted line(s) from lane file): Headline (raw): “| claude-code | written | written | written | no tool call |” … “| codex | written | unsupported (no native write-file tool), not written | written | no tool call |” (plain-shell/dotfile-edit/dotfile-program/noop). “These are plumbing checks with no results row behind them.”
+- Tier: D — Tier: **D** (overhead/behaviour audit with fake model; no capability results row).
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no.
+- Status: new | Lane status line: Status: **new (D, plumbing)**; how read: curl raw; confidence high.
+- Source lane file(s): d8-github.md (blocks: 592)
+- How read: curl raw; confidence high. | Confidence (lane): high
+- VERIFY PRIORITY: 2

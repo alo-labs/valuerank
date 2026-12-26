@@ -1,0 +1,24 @@
+# row 155 | inv lines 7506-7528
+### MLE-bench leaderboard (OpenAI) — ML-engineering scaffolds
+- Primary URL: https://github.com/openai/mle-bench
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher: OpenAI / MLE-bench team. Dates in table 2024-10-08 to 2026-02-23.
+- Harnesses / models (lane line): Harnesses compared: Famou-Agent 2.0, ML-Master 2.0, InternAgent, R&D-Agent, Neo, AIDE, OpenHands, MLAB (each with various LLMs). Same-model? mostly no (agent+model bundles); AIDE rows vary model (o1-preview 17.12% All, gpt-4o 8.63%, claude-3-5-sonnet 7.56%).
+- Task set / size / metric (lane line): Task set/size/metric: Kaggle-style ML engineering tasks split Low(=Lite)/Medium/High; metric any_medal_percentage; running time 12-36h per row (long-horizon by construction). Task count not stated in README excerpt fetched — do not infer.
+- Headline result (raw quoted line(s) from lane file): Headline raw lines: top row "| [Famou-Agent 2.0] | Gemini-3-Pro-Preview | 80.3 ± 1.52 | 64.04 ± 2.32 | 42.22 ± 2.22 | 64.44 ± 1.18 | 24 | 2026-02-23 |"; AIDE o1-preview "17.12 ± 0.61" All; OpenHands gpt-4o "4.89 ± 0.44"; MLAB gpt-4o "1.60 ± 0.27".
+- Tier: B — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: new; how read: curl raw README; confidence high.
+- Source lane file(s): d7-dimensions.md (blocks: 468)
+- How read: curl raw README; confidence high. | Confidence (lane): high
+- VERIFY PRIORITY: 1
+- Verbatim lane body (copied exactly; merged blocks in order):
+  <!-- d7-dimensions.md :: MLE-bench leaderboard (OpenAI) — ML-engineering scaffolds -->
+
+  - URL: https://github.com/openai/mle-bench (README leaderboard; paper arXiv:2410.07095). Update note quoted: "We are currently not taking any new submissions to the leaderboard while we develop an improved process" (2026-04-24).
+  - Publisher: OpenAI / MLE-bench team. Dates in table 2024-10-08 to 2026-02-23.
+  - Harnesses compared: Famou-Agent 2.0, ML-Master 2.0, InternAgent, R&D-Agent, Neo, AIDE, OpenHands, MLAB (each with various LLMs). Same-model? mostly no (agent+model bundles); AIDE rows vary model (o1-preview 17.12% All, gpt-4o 8.63%, claude-3-5-sonnet 7.56%).
+  - Task set/size/metric: Kaggle-style ML engineering tasks split Low(=Lite)/Medium/High; metric any_medal_percentage; running time 12-36h per row (long-horizon by construction). Task count not stated in README excerpt fetched — do not infer.
+  - Headline raw lines: top row "| [Famou-Agent 2.0] | Gemini-3-Pro-Preview | 80.3 ± 1.52 | 64.04 ± 2.32 | 42.22 ± 2.22 | 64.44 ± 1.18 | 24 | 2026-02-23 |"; AIDE o1-preview "17.12 ± 0.61" All; OpenHands gpt-4o "4.89 ± 0.44"; MLAB gpt-4o "1.60 ± 0.27".
+  - Status: new; how read: curl raw README; confidence high.
+

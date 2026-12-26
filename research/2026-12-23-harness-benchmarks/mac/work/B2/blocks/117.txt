@@ -1,0 +1,25 @@
+# row 117 | inv lines 6521-6544
+### AutoDev Studio SDLC pipeline vs cold Claude Code (Reddit, via Lemmy mirror)
+- Primary URL: https://www.reddit.com/r/ArtificialInteligence/comments/1v7zx8a/opensource_sdlc_harness_that_beat_claude_code_on/
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: AutoDev Studio author (Reddit, 2026-07-27). Author handle not preserved in the mirror body extract.
+- Harnesses / models (lane line): Harnesses compared and models used; same-model comparison? AutoDev Studio multi-stage pipeline (per-stage model choice; coding stages natively on Claude Code, Codex, Cursor, Aider, or Gemini CLI) vs a cold single-agent Claude Code run. Models not fixed per stage in the post — **no**.
+- Task set / size / metric (lane line): Task set and size; metric: two large Python repos (35k and 82k lines); tasks where the pipeline localized well: 6 tasks. Metric: $ cost and turns per fix.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines quoted: "A cold Claude Code run spent 6.83 dollars and 207 turns hunting one bug in an 82,000 line repo. My pipeline localized and fixed the same bug for about 1.70 dollars."; "In my benchmarks on two large Python repos (35k and 82k lines), the tuned pipeline beat a cold single-agent run on 6 of 6 well-localized tasks, between 7 and 75 percent cheaper."
+- Tier: B — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new**; how read: Lemmy API post body (mirror). Confidence: **medium** (primary benchmark page/full body not retrieved; numbers are the author's self-report).
+- Source lane file(s): d5-social.md (blocks: 372)
+- How read: Lemmy API post body (mirror). Confidence: **medium** (primary benchmark page/full body not retrieved; numbers are the au | Confidence (lane): medium** (primary benchmark page/full body not retrieved
+- VERIFY PRIORITY: 1
+- Verbatim lane body (copied exactly; merged blocks in order):
+  <!-- d5-social.md :: AutoDev Studio SDLC pipeline vs cold Claude Code (Reddit, via Lemmy mirror) -->
+
+
+  - URL (primary source): the Reddit post itself (no separate benchmark page linked in the mirrored body; body truncated in mirror at ~5,600 chars — see leads). Post: https://www.reddit.com/r/ArtificialInteligence/comments/1v7zx8a/opensource_sdlc_harness_that_beat_claude_code_on/ (2026-07-27), via Lemmy post 49965624 (!ai_reddit).
+  - Publisher / who ran it; date: AutoDev Studio author (Reddit, 2026-07-27). Author handle not preserved in the mirror body extract.
+  - Harnesses compared and models used; same-model comparison? AutoDev Studio multi-stage pipeline (per-stage model choice; coding stages natively on Claude Code, Codex, Cursor, Aider, or Gemini CLI) vs a cold single-agent Claude Code run. Models not fixed per stage in the post — **no**. 
+  - Task set and size; metric: two large Python repos (35k and 82k lines); tasks where the pipeline localized well: 6 tasks. Metric: $ cost and turns per fix.
+  - Headline result, raw source lines quoted: "A cold Claude Code run spent 6.83 dollars and 207 turns hunting one bug in an 82,000 line repo. My pipeline localized and fixed the same bug for about 1.70 dollars."; "In my benchmarks on two large Python repos (35k and 82k lines), the tuned pipeline beat a cold single-agent run on 6 of 6 well-localized tasks, between 7 and 75 percent cheaper."
+  - Status: **new**; how read: Lemmy API post body (mirror). Confidence: **medium** (primary benchmark page/full body not retrieved; numbers are the author's self-report).
+

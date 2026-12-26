@@ -1,0 +1,25 @@
+# row 108 | inv lines 6303-6326
+### Agent Arena (local): AutoGen / CrewAI / LangGraph / MetaGPT vs author's GenOS (Reddit, via Lemmy mirror)
+- Primary URL: https://www.reddit.com/r/ArtificialInteligence/comments/1vya9if/i_benchmarked_autogen_crewai_langgraph_and/
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Reddit author (2026-08-25); framework under test includes the author's own "GenOS / Agent OS".
+- Harnesses / models (lane line): Harnesses compared and models used; same-model comparison? **Yes.** AutoGen (GroupChat), CrewAI (hierarchical), MetaGPT (SOP cascade), LangGraph (FSM), GenOS (author's). One local model for all: qwen2.5-coder:14b on an RTX A4500.
+- Task set / size / metric (lane line): Task set and size; metric: 1 task (Rust auth + rate-limiting middleware: sha2 + subtle::constant_time, <1ms under 10k load, 100% coverage, 0 clippy warnings), 1 run per framework. Metric: constraint satisfaction, tokens, compile/test outcomes.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines quoted: "Exact same local model for everyone (qwen2.5-coder:14b), isolated environments (sandboxes), same scaffolding."; AutoGen: "burning through 517,000 tokens"; GenOS: "It was the only one to deliver the 3 security constraints (SHA-256, validation, constant-time subtle) with a modular 117-line architecture. Out of 5 unit tests, 3 passed."; LangGraph "failed to compile the Rust code within the 6-iteration limit".
+- Tier: B — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new** (very small — 1 task; marked as such); how read: Lemmy API full body. Confidence: **medium** (raw-data section truncated in mirror).
+- Source lane file(s): d5-social.md (blocks: 373)
+- How read: Lemmy API full body. Confidence: **medium** (raw-data section truncated in mirror). | Confidence (lane): medium** (raw-data section truncated in mirror)
+- VERIFY PRIORITY: 1
+- Verbatim lane body (copied exactly; merged blocks in order):
+  <!-- d5-social.md :: Agent Arena (local): AutoGen / CrewAI / LangGraph / MetaGPT vs author's GenOS (Reddit, via Lemmy mirror) -->
+
+
+  - URL (primary source): the Reddit post itself. Post: https://www.reddit.com/r/ArtificialInteligence/comments/1vya9if/i_benchmarked_autogen_crewai_langgraph_and/ (2026-08-25), via Lemmy post 51112125. "Raw Data" section truncated in the mirror.
+  - Publisher / who ran it; date: Reddit author (2026-08-25); framework under test includes the author's own "GenOS / Agent OS".
+  - Harnesses compared and models used; same-model comparison? **Yes.** AutoGen (GroupChat), CrewAI (hierarchical), MetaGPT (SOP cascade), LangGraph (FSM), GenOS (author's). One local model for all: qwen2.5-coder:14b on an RTX A4500.
+  - Task set and size; metric: 1 task (Rust auth + rate-limiting middleware: sha2 + subtle::constant_time, <1ms under 10k load, 100% coverage, 0 clippy warnings), 1 run per framework. Metric: constraint satisfaction, tokens, compile/test outcomes.
+  - Headline result, raw source lines quoted: "Exact same local model for everyone (qwen2.5-coder:14b), isolated environments (sandboxes), same scaffolding."; AutoGen: "burning through 517,000 tokens"; GenOS: "It was the only one to deliver the 3 security constraints (SHA-256, validation, constant-time subtle) with a modular 117-line architecture. Out of 5 unit tests, 3 passed."; LangGraph "failed to compile the Rust code within the 6-iteration limit".
+  - Status: **new** (very small — 1 task; marked as such); how read: Lemmy API full body. Confidence: **medium** (raw-data section truncated in mirror).
+

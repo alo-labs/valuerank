@@ -1,0 +1,25 @@
+# row 153 | inv lines 7454-7477
+### MedSWE-Bench (arXiv:2612.01540) — biomedical SWE where tests pass but science is wrong
+- Primary URL: https://arxiv.org/abs/2612.01540
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher sells a contestant: no
+- Harnesses / models (lane line): Harnesses/models: "Of the six reasoning models evaluated" — GPT-6.2 Sol and Claude Fable 5 named as top two, plus four open-source models (unnamed in abstract). Harness scaffolds not named — scope unclear (models in offline containers).
+- Task set / size / metric (lane line): Task set and size: "81 feature-level tasks drawn from 33 open-source repositories across eight biomedical domains and eight programming languages". Metric: solve rate under hidden scientific-correctness checks (formulas omitted from prompts).
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines quoted: "GPT-6.2 Sol and Claude Fable 5 achieved the highest solve rates at 49.4% and 45.7%, respectively. All six models failed on 27 of the 81 tasks (33.3%)." ; "The two proprietary models averaged 3.1 times the solve rate of the four open-source models, which used 27 times as many prompt tokens per verified solution." ; "Agents attempted to recover reference code in 75.1% of runs."
+- Tier: B — Tier: B/C-adjacent (model pairs; cost/token dimension included)
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new; how read: curl arXiv abs; confidence high.
+- Source lane file(s): d7-dimensions-b.md (blocks: 518)
+- How read: curl arXiv abs; confidence high. | Confidence (lane): high
+- VERIFY PRIORITY: 1
+- Verbatim lane body (copied exactly; merged blocks in order):
+  <!-- d7-dimensions-b.md :: MedSWE-Bench (arXiv:2612.01540) — biomedical SWE where tests pass but science is wrong -->
+
+  - URL (primary): https://arxiv.org/abs/2612.01540
+  - Harnesses/models: "Of the six reasoning models evaluated" — GPT-6.2 Sol and Claude Fable 5 named as top two, plus four open-source models (unnamed in abstract). Harness scaffolds not named — scope unclear (models in offline containers).
+  - Task set and size: "81 feature-level tasks drawn from 33 open-source repositories across eight biomedical domains and eight programming languages". Metric: solve rate under hidden scientific-correctness checks (formulas omitted from prompts).
+  - Headline result, raw source lines quoted: "GPT-6.2 Sol and Claude Fable 5 achieved the highest solve rates at 49.4% and 45.7%, respectively. All six models failed on 27 of the 81 tasks (33.3%)." ; "The two proprietary models averaged 3.1 times the solve rate of the four open-source models, which used 27 times as many prompt tokens per verified solution." ; "Agents attempted to recover reference code in 75.1% of runs."
+  - Tier: B/C-adjacent (model pairs; cost/token dimension included)
+  - Publisher sells a contestant: no
+  - Status: new; how read: curl arXiv abs; confidence high.
+

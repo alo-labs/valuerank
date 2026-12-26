@@ -1,0 +1,13 @@
+### Zenn — Codex Cloud vs Claude Code Cloud VM performance (std-bench style, not code-quality)
+- Primary URL: https://zenn.dev/nossa/articles/9475b11d56fff7
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Zenn user のさ; published 2026/12/17. Small personal test (one project, one VM each) — mark size.
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? **no — models explicitly not compared**: 「今回は AI モデルではなく、この VM の性能を比べました。」[This time we compared VM performance, not the AI models.] Harnesses: Codex Cloud (ChatGPT Pro $100/mo tier) vs Claude Code Cloud (Claude Max $100/mo tier).
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: sysbench CPU (1- and 4-thread), sysbench memory, fio disk (aligned conditions, 2nd measurement, medians of 5 CPU runs / 3 disk runs), plus real project `npm test` (`vitest run --project fast`, 140 test files) × 5 runs each after warm-up. Metric: events/s, GiB/s, IOPS, wall time.
+- Headline result: (no quoted line extracted by MERGE — see verbatim lane body below; do not infer a number)
+- Tier: D — Harnesses compared (list) and models used; same-model comparison? **no — models explicitly not compared**: 「今回は AI モデルではなく、この VM の性能を比べました。」[This time we compared VM performance, not the AI models.] Harnesses: Codex Cloud (ChatGPT Pro $100/mo tier) vs Claude Code Cloud (Claude Max $100/mo tier).
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new**; how read: curl raw HTML; confidence **medium** (single VM per side, author-documented confounds).
+- Source lane file(s): d6-nonenglish.md (blocks: 423)
+- How read: curl raw HTML; confidence **medium** (single VM per side, author-documented confounds). | Confidence (lane): medium** (single VM per side, author-documented confounds)
+- VERIFY PRIORITY: 2

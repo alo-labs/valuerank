@@ -1,0 +1,13 @@
+### Systima — Claude Code Sends 4.7x More Tokens Than OpenCode Before Reading Your Prompt
+- Primary URL: https://systima.ai/blog/claude-code-vs-opencode-token-overhead
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Systima blog; 12 July 2026
+- Harnesses / models (lane line): Harnesses compared: Claude Code 2.1.207 vs OpenCode 1.17.18. Models: "both pinned to claude-sonnet-4-5 , July 2026", reduced matrix re-run on claude-fable-5, "cross-checked on a second model family". Same-model comparison? **Yes**
+- Task set / size / metric (lane line): Task set and size: T1 "Reply with exactly: OK" (three runs per harness); T2 seeded-file summary; T3 FizzBuzz write-run-test-fix loop; plus "A separate ten-lane benchmark, five runs per harness against a seeded, hash-verified test suite" (quality numbers not extracted — see Gaps). Metric: first-request tokens, cache tokens, whole-task tokens/cost.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines: "Claude Code used roughly 33,000 tokens of system prompt, tool schemas, and injected scaffolding before the prompt even arrived. OpenCode used about 7,000." / "First-turn payload (calibrated) ~32,800 tokens ~6,900 tokens" (Claude Code / OpenCode) / "on the same task wrote up to 54x more cache tokens than OpenCode" / "A small task that cost 121,000 tokens done directly cost 513,000 tokens when fanned out to two subagents." / Re-run reversal: "the same task took twice the requests and cost roughly 298,000 tokens against OpenCode's 133,000."
+- Tier: D — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new**; how read: curl raw HTML; confidence **high**
+- Source lane file(s): d4-community.md (blocks: 288)
+- How read: curl raw HTML; confidence **high** | Confidence (lane): high**
+- VERIFY PRIORITY: 2
